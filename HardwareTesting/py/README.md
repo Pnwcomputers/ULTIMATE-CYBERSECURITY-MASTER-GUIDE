@@ -15,7 +15,7 @@ Automate the full hardware qualification test suite so results are reproducible,
 - Generating documented test reports for hardware procurement or RMA
 - Scheduling periodic automated health checks on lab hardware
 
-Python orchestration scripts for diagnostics, benchmarking, and reliability stress testing on Manjaro Linux test benches. Designed for Z790/i9 platforms but works on any modern PC hardware.
+Python orchestration scripts for diagnostics, benchmarking, and reliability stress testing on Manjaro Linux test benches. They were designed around Z790/i9 systems; support on other hardware depends on the operating system, drivers, sensors, privileges, display session, and availability of each wrapped utility. Validate a new platform with non-destructive checks before relying on its results.
 
 These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memtester`, `sysbench`, etc.) and generate client-facing Markdown reports. Progress output and verdicts vary by script; some produce explicit PASS/FAIL or PASS/FAIL/REVIEW results, while `full_hw_suite.py` reports diagnostic errors without an overall verdict.
 

@@ -75,7 +75,7 @@ subfinder -d example.com -silent | httpx -td -server -title -asn # Subfinder →
 theHarvester -d example.com -b google       # Domain emails & subdomains via Google
 
 # Certificate transparency via crt.sh
-curl -s "https://crt.sh/?q=%25.target.com&output=json" | jq '.[].name_value' | sort -u
+curl -s "https://crt.sh/?q=%25.example.test&output=json" | jq '.[].name_value' | sort -u
 
 # --- IP Investigation ---
 asn 1.2.3.4                                # ASN + abuse contact
@@ -92,9 +92,9 @@ shodan host 1.2.3.4                        # Service and port identification
 ### Tool Overview & Commands
 | Tool | Purpose | Command / Usage |
 | :--- | :--- | :--- |
-| **[Photon](https://github.com/s0md3v/photon)** | Crawls site for secret keys, files, and URLs. | `python photon.py -u https://target.com` |
-| **[waybackurls](https://github.com/tomnomnom/waybackurls)**| Historical URL discovery via Wayback Machine. | `echo target.com \| waybackurls` |
-| **[Wget](https://osintteam.blog/master-real-world-web-app-enumeration-with-curl-wget-and-bash-a-step-by-step-guide-5f74ab34e795)** | Complete website mirroring for offline review. | `wget -r -l 2 -P output/ https://target.com` |
+| **[Photon](https://github.com/s0md3v/photon)** | Crawls site for secret keys, files, and URLs. | `python photon.py -u https://example.test` |
+| **[waybackurls](https://github.com/tomnomnom/waybackurls)**| Historical URL discovery via Wayback Machine. | `echo example.test \| waybackurls` |
+| **[Wget](https://osintteam.blog/master-real-world-web-app-enumeration-with-curl-wget-and-bash-a-step-by-step-guide-5f74ab34e795)** | Complete website mirroring for offline review. | `wget -r -l 2 -P output/ https://example.test` |
 
 ---
 
@@ -128,7 +128,7 @@ marketplace install all                    # Install all modules
 modules search                             # Search available modules
 
 # --- SpiderFoot ---
-spiderfoot -s target.com                   # Auto OSINT execution against a target
+spiderfoot -s example.test                   # Auto OSINT execution against a target
 ```
 
 ---
@@ -145,13 +145,13 @@ spiderfoot -s target.com                   # Auto OSINT execution against a targ
 ### Preservation Commands
 ```bash
 # Capture a self-contained HTML archive of a webpage
-monolith https://target.com -o evidence_$(date +%Y%m%d_%H%M%S).html
+monolith https://example.test -o evidence_$(date +%Y%m%d_%H%M%S).html
 
 # Capture a full-page screenshot
-cutycapt --url=https://target.com --out=screenshot.png
+cutycapt --url=https://example.test --out=screenshot.png
 
 # Force a target page to be archived in the Wayback Machine
-waybackpy --url "https://target.com" --save
+waybackpy --url "https://example.test" --save
 
 # Generate a Hash Manifest to prove file integrity
 sha256sum evidence_*.html screenshot_*.png > evidence_hashes.txt

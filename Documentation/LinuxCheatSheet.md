@@ -574,11 +574,11 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 
 **Google Dorking Quick Reference:**
 ```bash
-site:target.com filetype:pdf
-site:target.com inurl:admin
-site:target.com intitle:"index of"
-"@target.com" site:pastebin.com
-site:*.target.com -www
+site:example.test filetype:pdf
+site:example.test inurl:admin
+site:example.test intitle:"index of"
+"@example.test" site:pastebin.com
+site:*.example.test -www
 ```
 
 ---

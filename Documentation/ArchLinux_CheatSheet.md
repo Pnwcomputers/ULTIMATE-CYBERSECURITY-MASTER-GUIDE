@@ -697,11 +697,11 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 
 **Google Dorking Quick Reference:**
 ```bash
-site:target.com filetype:pdf
-site:target.com inurl:admin
-site:target.com intitle:"index of"
-"@target.com" site:pastebin.com
-site:*.target.com -www
+site:example.test filetype:pdf
+site:example.test inurl:admin
+site:example.test intitle:"index of"
+"@example.test" site:pastebin.com
+site:*.example.test -www
 ```
 
 ---
@@ -793,7 +793,8 @@ cd ..
 ```bash
 go install -v github.com/owasp-amass/amass/v4/...@latest
 go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
-go install github.com/sundowndev/phoneinfoga/v2/cmd/phoneinfoga@latest
+# PhoneInfoga: install a pinned release binary after verifying its published checksum.
+# https://sundowndev.github.io/phoneinfoga/getting-started/install/
 ```
 
 ---

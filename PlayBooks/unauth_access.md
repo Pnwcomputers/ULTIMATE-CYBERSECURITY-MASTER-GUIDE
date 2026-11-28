@@ -53,7 +53,7 @@ When an alert fires, gather the following information:
 | Field | Description | Example |
 |-------|-------------|---------|
 | **Alert Type** | Brute force or Impossible travel | `Multiple failed logins` |
-| **Target Account** | Username/UPN affected | `jsmith@company.com` |
+| **Target Account** | Username/UPN affected | `jsmith@example.com` |
 | **Source IP(s)** | Observed origin IP address(es), not automatically attributed to an attacker | `192.0.2.123` |
 | **Timestamp** | When the activity occurred | `2024-01-15 14:23:00 UTC` |
 | **Authentication Method** | Protocol used | `RDP, OWA, VPN, SSH` |
@@ -278,7 +278,7 @@ For each targeted account:
 Get-ADUser -Identity jsmith -Properties *
 
 # Microsoft Entra ID (PowerShell)
-Get-MgUser -UserId jsmith@company.com | Format-List
+Get-MgUser -UserId jsmith@example.com | Format-List
 ```
 
 > [!NOTE]
@@ -313,7 +313,7 @@ index=windows sourcetype="WinEventLog:Security" EventCode=4624
 ```kql
 # Azure AD - Success after failures
 SigninLogs
-| where UserPrincipalName == "jsmith@company.com"
+| where UserPrincipalName == "jsmith@example.com"
 | where ResultType == "0"
 | where TimeGenerated > ago(24h)
 | project TimeGenerated, IPAddress, Location, AppDisplayName, DeviceDetail
@@ -419,7 +419,7 @@ SigninLogs
 **Get Full Context:**
 
 ```kql
-let suspectUser = "jsmith@company.com";
+let suspectUser = "jsmith@example.com";
 SigninLogs
 | where TimeGenerated > ago(7d)
 | where UserPrincipalName == suspectUser
@@ -434,7 +434,7 @@ SigninLogs
 **Okta System Log Query:**
 
 ```
-eventType eq "user.session.start" and actor.alternateId eq "jsmith@company.com"
+eventType eq "user.session.start" and actor.alternateId eq "jsmith@example.com"
 ```
 
 **Key Fields:**
@@ -583,10 +583,10 @@ Set-ADUser -Identity jsmith -ChangePasswordAtLogon $true
 
 ```powershell
 # Block sign-in (Microsoft Graph PowerShell - AzureAD module retired March 2024)
-Update-MgUser -UserId jsmith@company.com -AccountEnabled $false
+Update-MgUser -UserId jsmith@example.com -AccountEnabled $false
 
 # Revoke all refresh tokens
-Revoke-MgUserSignInSession -UserId jsmith@company.com
+Revoke-MgUserSignInSession -UserId jsmith@example.com
 
 # Reset password
 # Use the approved Entra admin reset workflow to generate a unique random temporary password and require a change at next sign-in. Deliver it through the verified secure channel; do not place a reusable secret in scripts or logs.
@@ -604,7 +604,7 @@ Revoke-MgUserSignInSession -UserId jsmith@company.com
 
 ```powershell
 # Revoke all tokens
-Revoke-MgUserSignInSession -UserId jsmith@company.com
+Revoke-MgUserSignInSession -UserId jsmith@example.com
 ```
 
 **On-premises.** Confirm the server and account before using the [session logoff command](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logoff). Signing out can discard unsaved work.
@@ -647,33 +647,33 @@ New-NetFirewallRule -DisplayName "Block Attacker" -Direction Inbound -Action Blo
 
 ```powershell
 # Check inbox rules
-Get-InboxRule -Mailbox jsmith@company.com | Format-List Name, Description, Enabled, ForwardTo, RedirectTo, DeleteMessage
+Get-InboxRule -Mailbox jsmith@example.com | Format-List Name, Description, Enabled, ForwardTo, RedirectTo, DeleteMessage
 
 # Remove suspicious rules
-Remove-InboxRule -Mailbox jsmith@company.com -Identity "Suspicious Rule Name"
+Remove-InboxRule -Mailbox jsmith@example.com -Identity "Suspicious Rule Name"
 ```
 
 **Mailbox Forwarding:**
 
 ```powershell
 # Check forwarding
-Get-Mailbox -Identity jsmith@company.com | Format-List ForwardingAddress, ForwardingSmtpAddress, DeliverToMailboxAndForward
+Get-Mailbox -Identity jsmith@example.com | Format-List ForwardingAddress, ForwardingSmtpAddress, DeliverToMailboxAndForward
 
 # Remove forwarding
-Set-Mailbox -Identity jsmith@company.com -ForwardingAddress $null -ForwardingSmtpAddress $null
+Set-Mailbox -Identity jsmith@example.com -ForwardingAddress $null -ForwardingSmtpAddress $null
 ```
 
 **Mailbox Delegation:**
 
 ```powershell
 # Check delegation
-Get-MailboxPermission -Identity jsmith@company.com | Where-Object {$_.IsInherited -eq $false}
+Get-MailboxPermission -Identity jsmith@example.com | Where-Object {$_.IsInherited -eq $false}
 
 # Check send-as
-Get-RecipientPermission -Identity jsmith@company.com
+Get-RecipientPermission -Identity jsmith@example.com
 
 # Check calendar delegation
-Get-MailboxFolderPermission -Identity jsmith@company.com:\Calendar
+Get-MailboxFolderPermission -Identity jsmith@example.com:\Calendar
 ```
 
 **OAuth App Consents:**
@@ -691,10 +691,10 @@ Get-MailboxFolderPermission -Identity jsmith@company.com:\Calendar
 
 ```powershell
 # Check MFA status
-Get-MgUser -UserId jsmith@company.com -Property DisplayName,UserPrincipalName | Select-Object DisplayName  # MSOnline retired April 2024; use Get-MgUserAuthenticationMethod below for MFA details
+Get-MgUser -UserId jsmith@example.com -Property DisplayName,UserPrincipalName | Select-Object DisplayName  # MSOnline retired April 2024; use Get-MgUserAuthenticationMethod below for MFA details
 
 # Check authentication methods (Microsoft Graph)
-Get-MgUserAuthenticationMethod -UserId jsmith@company.com
+Get-MgUserAuthenticationMethod -UserId jsmith@example.com
 ```
 
 **If MFA was bypassed, investigate:**
@@ -737,23 +737,23 @@ VERIFICATION
 
 ```powershell
 # Exchange Online - Message trace
-Get-MessageTrace -SenderAddress jsmith@company.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date)
+Get-MessageTrace -SenderAddress jsmith@example.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date)
 
 # Mailbox audit log
-Search-UnifiedAuditLog -UserIds jsmith@company.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -RecordType ExchangeItem
+Search-UnifiedAuditLog -UserIds jsmith@example.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -RecordType ExchangeItem
 ```
 
 **Unified Audit Log:**
 
 ```powershell
-Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds jsmith@company.com -RecordType ExchangeItem
+Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds jsmith@example.com -RecordType ExchangeItem
 ```
 
 #### File Access (SharePoint/OneDrive)
 
 ```powershell
 # Unified Audit Log for file activity
-Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds jsmith@company.com -RecordType SharePointFileOperation | Select-Object -ExpandProperty AuditData | ConvertFrom-Json
+Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds jsmith@example.com -RecordType SharePointFileOperation | Select-Object -ExpandProperty AuditData | ConvertFrom-Json
 ```
 
 **KQL (Microsoft Sentinel):**
@@ -761,7 +761,7 @@ Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -Us
 ```kql
 OfficeActivity
 | where TimeGenerated > ago(7d)
-| where UserId == "jsmith@company.com"
+| where UserId == "jsmith@example.com"
 | where RecordType in ("SharePointFileOperation", "OneDriveFileOperation")
 | project TimeGenerated, Operation, SourceFileName, Site_Url, ClientIP
 | sort by TimeGenerated desc
@@ -772,7 +772,7 @@ OfficeActivity
 ```kql
 AzureActivity
 | where TimeGenerated > ago(7d)
-| where Caller == "jsmith@company.com"
+| where Caller == "jsmith@example.com"
 | project TimeGenerated, OperationName, ResourceGroup, Resource, ActivityStatus
 ```
 
@@ -821,7 +821,7 @@ Mark each box **only** after checking access and audit logs. For unknown outcome
 Enable-ADAccount -Identity jsmith
 
 # Azure AD
-Update-MgUser -UserId jsmith@company.com -AccountEnabled:$true
+Update-MgUser -UserId jsmith@example.com -AccountEnabled:$true
 ```
 
 ### 6.2 User Communication
@@ -866,7 +866,7 @@ Implement enhanced monitoring for 30 days:
 ```kql
 // Alert on any sign-in for this user
 SigninLogs
-| where UserPrincipalName == "jsmith@company.com"
+| where UserPrincipalName == "jsmith@example.com"
 | project TimeGenerated, IPAddress, Location, AppDisplayName, ResultType
 ```
 

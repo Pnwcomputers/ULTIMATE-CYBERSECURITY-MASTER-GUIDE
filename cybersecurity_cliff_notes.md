@@ -95,10 +95,10 @@ During security reviews, defensive study, or authorized assessments when you nee
 
 #### Google Dorking Examples
 ```
-site:target.com filetype:pdf
-site:target.com inurl:admin
-site:target.com intitle:"index of"
-site:target.com ext:sql | ext:txt
+site:example.test filetype:pdf
+site:example.test inurl:admin
+site:example.test intitle:"index of"
+site:example.test ext:sql | ext:txt
 ```
 
 ### Active Reconnaissance
@@ -121,8 +121,8 @@ dnsenum domain.com
 nmap -sn 192.168.1.0/24
 
 # Port scanning
-nmap -sS -p- -T4 target.com
-nmap -sV -O target.com
+nmap -sS -p- -T4 example.test
+nmap -sV -O example.test
 ```
 
 ---
@@ -306,9 +306,9 @@ Verify → Decrypt with Public Key → Compare Hashes
 #### SSL/TLS Testing
 ```bash
 # Test SSL/TLS
-sslscan target.com
-testssl.sh target.com
-nmap --script ssl-enum-ciphers target.com
+sslscan example.test
+testssl.sh example.test
+nmap --script ssl-enum-ciphers example.test
 ```
 
 ### PKI (Public Key Infrastructure)

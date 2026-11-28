@@ -117,7 +117,7 @@ LineageOS's own install process uses its own recovery ("Lineage Recovery") rathe
 8. Reboot into the OS: back arrow → **Reboot system now**. First boot can take up to ~15 minutes.
 9. Complete LineageOS setup.
 
-At this point you're running LineageOS 22.2 - the exact base the NetHunter image for this device expects - but your recovery is currently Lineage Recovery, not TWRP.
+At this point you're running LineageOS 22.2, one of the bases currently listed for the OnePlus 6/6T NetHunter entry. Before installing NetHunter, select an archive whose live image metadata explicitly matches LineageOS 22.2; the index also lists LineageOS 19.1, so a device name alone is not enough. Your recovery is currently Lineage Recovery, not TWRP.
 
 ---
 

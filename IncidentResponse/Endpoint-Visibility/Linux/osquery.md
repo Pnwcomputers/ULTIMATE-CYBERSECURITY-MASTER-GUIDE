@@ -1012,7 +1012,7 @@ Store the enrollment secret in a root-readable file and provide the CA certifica
 ```json
 {
   "options": {
-    "tls_hostname": "fleet.company.com",
+    "tls_hostname": "fleet.example.com",
     "tls_server_certs": "/etc/osquery/fleet-ca.pem",
     "enroll_secret_path": "/etc/osquery/enroll_secret",
     "enroll_tls_endpoint": "/api/osquery/enroll",

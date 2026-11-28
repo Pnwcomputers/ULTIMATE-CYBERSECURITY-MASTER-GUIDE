@@ -38,17 +38,17 @@ There's a second, different product called **NetHunter Pro**: a separate pure Ka
 
 ## 2. Important OnePlus-6-Specific Prerequisite: LineageOS Required
 
-This is the detail most guides gloss over and the one most likely to trip you up: **the current official Kali NetHunter image for the OnePlus 6/6T is built against LineageOS, not stock OxygenOS.**
+This is the detail most guides gloss over and the one most likely to trip you up: **the current official Kali NetHunter image entry for the OnePlus 6/6T targets named LineageOS bases, not stock OxygenOS.**
 
 Per Kali's official pre-built image list, the OnePlus 6/6T entry is:
 
 - Codename: `oneplus6`
-- Base ROM: LineageOS 19.1 or LineageOS 22.2
+- Supported base choices shown in the live index: LineageOS 19.1 or LineageOS 22.2
 - Select the current OnePlus 6/6T image from Kali's [live image index](https://nethunter.kali.org/images.html). Confirm device (`oneplus6`), ROM, Android version, and rootfs match before downloading; the filename changes by release.
 
-If your phone is currently on stock OxygenOS (even rooted/TWRP'd), you need to flash LineageOS 22.2 first - the NetHunter kernel/overlay is built specifically for that base. If you're already running LineageOS on the A6003, you're set.
+If your phone is currently on stock OxygenOS, do not flash an image labeled for LineageOS. Select one exact supported base from the live index and install the matching NetHunter image. This walkthrough uses LineageOS 22.2, but 22.2 is not the only base listed by Kali, and merely running some LineageOS release does not establish compatibility.
 
-Check your current ROM: **Settings → About phone**. If it says OxygenOS, flash LineageOS 22.2 for OnePlus 6 (enchilada) before continuing (standard LineageOS install via TWRP - download the LineageOS build for `enchilada`, flash it, then re-flash Magisk if you want root preserved on top of it).
+Check your current ROM under **Settings → About phone**. If it says OxygenOS and you are following this 22.2 walkthrough, stop and follow [Phase 3 of the companion rooting guide](Rooting.md#phase-3---install-lineageos-222), which uses the release-matched Lineage Recovery and official `enchilada` installation flow. Do not substitute a generic TWRP ROM-flash recipe; then return here only after confirming the installed base and selected NetHunter image match.
 
 ---
 
@@ -71,7 +71,7 @@ _[OnePlus 6 A6003 Rooting Guide:](Rooting.md)_
 - Bootloader unlocked ✅ (already done)
 - TWRP installed ✅ (already done)
 - Magisk root ✅ (already done)
-- Running LineageOS 22.2 (Android 15) on the OnePlus 6 - confirm per Section 2
+- Running LineageOS 22.2 (Android 15) for this walkthrough, with an image whose live index metadata explicitly matches that base
 - Developer Mode + USB Debugging enabled (Settings → About phone → tap Build number 7×, then Developer options → enable Advanced Reboot and Android Debugging)
 - **Image-specific storage requirement:** Kali's current pre-created image index marks the OnePlus 6/6T build with an `Install Disable_Dm-Verity_ForceEncrypt` note. Confirm the exact release's installation instructions before changing device encryption. Disabling force-encryption and formatting data erase user data and weaken at-rest protection; back up first and proceed only if required by that exact build. Do not treat this as a general Android or NetHunter prerequisite.
 - Battery reasonably charged, screen-awake settings adjusted (Android will kill background installs if the screen locks mid-flash)

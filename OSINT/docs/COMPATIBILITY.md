@@ -1,17 +1,19 @@
 # Platform Compatibility
 
-## Supported Operating Systems
+## Compatibility Targets
 
-| Platform | Status | Notes |
-|----------|--------|-------|
-| Tsurugi Linux | ✅ Fully Tested | Recommended — most OSINT tools pre-installed |
-| Kali Linux | ✅ Fully Tested | Excellent apt package coverage |
-| Ubuntu 22.04+ | ✅ Tested | Requires manual tool installation |
-| Debian 12+ | ✅ Tested | Requires manual tool installation |
-| Parrot OS | ✅ Tested | Good tool coverage |
-| Arch / Manjaro | ✅ Tested | Use pacman path in installer |
-| macOS | ⚠️ Partial | Some tools unavailable (nmap works, holehe/maigret work) |
-| Windows (WSL2) | ⚠️ Partial | Run Ubuntu 22.04 WSL2 layer; Docker required for RustScan |
+| Platform | Support target | Notes |
+|----------|----------------|-------|
+| Tsurugi Linux | Intended | Recommended starting point; verify the selected release and installed tool versions |
+| Kali Linux | Intended | Good apt package coverage; package names and versions vary by Kali snapshot |
+| Ubuntu 22.04+ | Intended | Requires manual tool installation and release-specific dependency checks |
+| Debian 12+ | Intended | Requires manual tool installation and release-specific dependency checks |
+| Parrot OS | Intended | Expected to have useful package coverage; not continuously tested here |
+| Arch / Manjaro | Intended | The installer contains a pacman path; rolling-release compatibility is not certified |
+| macOS | Limited target | Some tools or installer paths are unavailable; verify each selected tool upstream |
+| Windows (WSL2) | Limited target | Treat the WSL distribution as a separate Linux environment and verify Docker/tool requirements |
+
+These entries are compatibility **targets**, not evidence that the complete toolkit was run successfully on every listed operating-system release. The repository does not currently publish a cross-platform CI matrix or dated end-to-end test record for these combinations. Record the OS release, architecture, Python and Go versions, exact tool pins, and observed results before describing a platform as tested.
 
 ---
 
@@ -37,7 +39,7 @@
 
 ## Python Version
 
-Requires **Python 3.8+**. Tested on Python 3.10 and 3.11.
+The complete pinned installer currently requires **Python 3.10+**. Although some individual scripts and packages support older Python releases, the exact manifest includes packages whose publisher metadata requires Python 3.9+ and `maigret==0.6.6`, which requires Python 3.10+. Re-check [`Scripts/tool_pins.conf`](../../Scripts/tool_pins.conf) and the corresponding package metadata whenever pins change.
 
 ```bash
 python3 --version

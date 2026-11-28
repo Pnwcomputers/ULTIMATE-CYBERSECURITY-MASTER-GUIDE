@@ -285,7 +285,7 @@ deactivate
 echo "[*] Installing Go tools..."
 go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
 go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
-go install github.com/projectdiscovery/httpx/v2/cmd/httpx@latest
+go install github.com/projectdiscovery/httpx/cmd/httpx@latest
 go install github.com/tomnomnom/waybackurls@latest
 
 echo "[*] Setting up directories..."
@@ -623,9 +623,9 @@ echo "[+] OSINT VM setup complete!"
 #### Search Engines & Aggregators
 ```bash
 # Google Dorking
-site:target.com filetype:pdf
-site:target.com intitle:"index of"
-site:target.com inurl:admin
+site:example.test filetype:pdf
+site:example.test intitle:"index of"
+site:example.test inurl:admin
 
 # Shodan
 shodan search "org:Company Name"

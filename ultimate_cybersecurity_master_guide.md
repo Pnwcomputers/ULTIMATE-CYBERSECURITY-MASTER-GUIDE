@@ -659,16 +659,16 @@ smbclient //192.168.1.100/share -U username
 ### Directory & File Enumeration
 ```bash
 # Gobuster
-gobuster dir -u http://target.com -w /usr/share/wordlists/dirb/common.txt
-gobuster dir -u http://target.com -w wordlist.txt -x php,html,txt
+gobuster dir -u http://example.test -w /usr/share/wordlists/dirb/common.txt
+gobuster dir -u http://example.test -w wordlist.txt -x php,html,txt
 
 # Dirb
-dirb http://target.com
-dirb http://target.com wordlist.txt -X .php,.html
+dirb http://example.test
+dirb http://example.test wordlist.txt -X .php,.html
 
 # ffuf
-ffuf -u http://target.com/FUZZ -w wordlist.txt
-ffuf -u http://target.com/FUZZ -w wordlist.txt -mc 200,301,302
+ffuf -u http://example.test/FUZZ -w wordlist.txt
+ffuf -u http://example.test/FUZZ -w wordlist.txt -mc 200,301,302
 ```
 
 [Return to Table of Contents](#master-table-of-contents)
@@ -682,16 +682,16 @@ ffuf -u http://target.com/FUZZ -w wordlist.txt -mc 200,301,302
 ### Nikto Web Scanner
 ```bash
 # Basic scan
-nikto -h http://target.com
+nikto -h http://example.test
 
 # Scan with specific tests
-nikto -h http://target.com -Tuning 1234
+nikto -h http://example.test -Tuning 1234
 
 # Save output
-nikto -h http://target.com -o results.html -Format html
+nikto -h http://example.test -o results.html -Format html
 
 # Use proxy
-nikto -h http://target.com -useproxy http://127.0.0.1:8080
+nikto -h http://example.test -useproxy http://127.0.0.1:8080
 ```
 
 [Return to Table of Contents](#master-table-of-contents)
@@ -708,9 +708,9 @@ nikto -h http://target.com -useproxy http://127.0.0.1:8080
 admin'--
 
 # sqlmap automated testing
-sqlmap -u "http://target.com/page?id=1"
-sqlmap -u "http://target.com/page?id=1" --dbs
-sqlmap -u "http://target.com/page?id=1" -D database --tables
+sqlmap -u "http://example.test/page?id=1"
+sqlmap -u "http://example.test/page?id=1" --dbs
+sqlmap -u "http://example.test/page?id=1" -D database --tables
 ```
 ---
 > 📁 **Deep Dive:** [OSINT & Threat Intelligence](Tradecraft/osint-threat-intel.md)

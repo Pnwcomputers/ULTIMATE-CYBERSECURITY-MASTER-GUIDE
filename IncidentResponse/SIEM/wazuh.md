@@ -45,7 +45,7 @@ This guide covers deploying the Wazuh Manager using Docker and installing agents
 
 ### Network Requirements
 
-The [pinned Compose file](https://github.com/wazuh/wazuh-docker/blob/v4.14.10/single-node/docker-compose.yml) publishes these ports before local changes. Review the bindings before starting the stack.
+The [pinned Compose file](https://github.com/wazuh/wazuh-docker/blob/v4.14.11/single-node/docker-compose.yml) publishes these ports before local changes. Review the bindings before starting the stack.
 
 | Port | Protocol | Purpose |
 |------|----------|---------|
@@ -58,9 +58,9 @@ The [pinned Compose file](https://github.com/wazuh/wazuh-docker/blob/v4.14.10/si
 
 ---
 
-## Current Version Selection & Security Architecture (2026-11-21)
+## Current Version Selection & Security Architecture (2026-11-28)
 
-The existing installation walkthrough provides a **Docker-oriented Wazuh 4.x deployment reference**. Official [Wazuh 4.x release notes](https://documentation.wazuh.com/current/release-notes/index-4x.html) list **4.14.10 (2026-11-05)**; Wazuh **5.0 prereleases** have appeared but are **not interchangeable** with 4.x manager/agent rules, configuration or container layouts. Pin a tested release family and image tags rather than mixing `latest` packages. Confirm the actual stable status before any new installation.
+The existing installation walkthrough provides a **Docker-oriented Wazuh 4.x deployment reference**. Official [Wazuh 4.x release notes](https://documentation.wazuh.com/current/release-notes/index-4x.html) list **4.14.11 (2026-11-25)**; Wazuh **5.0 prereleases** have appeared but are **not interchangeable** with 4.x manager/agent rules, configuration or container layouts. Pin a tested release family and image tags rather than mixing `latest` packages. Confirm the actual stable status before any new installation.
 
 | Component | Function | Visibility & Trust Requirements |
 |---|---|---|
@@ -150,12 +150,12 @@ docker compose version
 ## 🚀 Part 2: Deploying the Wazuh Manager (Docker)
 
 > [!NOTE]
-> This guide pins the single-node Docker example to Wazuh `4.14.10`, with matching agent packages, using the [official Docker tag](https://github.com/wazuh/wazuh-docker/tree/v4.14.10/single-node). Check the [official release list](https://github.com/wazuh/wazuh/releases) and [Docker deployment requirements](https://documentation.wazuh.com/4.14/deployment-options/docker/wazuh-container.html) before deploying; newer releases can change compose files and defaults. Treat prereleases as evaluation builds.
+> This guide pins the single-node Docker example to Wazuh `4.14.11`, with matching agent packages, using the [official Docker tag](https://github.com/wazuh/wazuh-docker/tree/v4.14.11/single-node). Check the [official release list](https://github.com/wazuh/wazuh/releases) and [Docker deployment requirements](https://documentation.wazuh.com/4.14/deployment-options/docker/wazuh-container.html) before deploying; newer releases can change compose files and defaults. Treat prereleases as evaluation builds.
 
 ### Step 2.1: Clone the Wazuh Docker Repository
 
 ```bash
-git clone https://github.com/wazuh/wazuh-docker.git --branch v4.14.10 --single-branch
+git clone https://github.com/wazuh/wazuh-docker.git --branch v4.14.11 --single-branch
 cd wazuh-docker/single-node
 ```
 
@@ -234,8 +234,8 @@ On Linux, [Docker's published-port rules](https://docs.docker.com/engine/network
 Download from an elevated PowerShell prompt. Before installation, compare the downloaded MSI's SHA-512 hash with the pinned package entry in the [official Wazuh package list](https://documentation.wazuh.com/current/installation-guide/packages-list.html#wazuh-agent); stop if it differs.
 
 ```powershell
-$wazuhAgentMsi = Join-Path $env:TEMP 'wazuh-agent-4.14.10-1.msi'
-Invoke-WebRequest -Uri 'https://packages.wazuh.com/4.x/windows/wazuh-agent-4.14.10-1.msi' -OutFile $wazuhAgentMsi
+$wazuhAgentMsi = Join-Path $env:TEMP 'wazuh-agent-4.14.11-1.msi'
+Invoke-WebRequest -Uri 'https://packages.wazuh.com/4.x/windows/wazuh-agent-4.14.11-1.msi' -OutFile $wazuhAgentMsi
 Get-FileHash -LiteralPath $wazuhAgentMsi -Algorithm SHA512
 ```
 
@@ -282,13 +282,13 @@ Use the signed package repository for the endpoint's distribution. Follow the re
 **Debian/Ubuntu:**
 
 ```bash
-sudo WAZUH_MANAGER="<MANAGER-IP>" apt install -y wazuh-agent=4.14.10-1
+sudo WAZUH_MANAGER="<MANAGER-IP>" apt install -y wazuh-agent=4.14.11-1
 ```
 
 **RHEL/CentOS:**
 
 ```bash
-sudo WAZUH_MANAGER="<MANAGER-IP>" dnf install wazuh-agent-4.14.10-1
+sudo WAZUH_MANAGER="<MANAGER-IP>" dnf install wazuh-agent-4.14.11-1
 ```
 
 ### Step 5.3: Enable and Start the Service

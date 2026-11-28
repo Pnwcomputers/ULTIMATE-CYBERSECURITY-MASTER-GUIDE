@@ -33,7 +33,7 @@ Full domain/IP reconnaissance including:
 ```bash
 ./scammer_audit.sh -d example.com                    # Domain investigation
 ./scammer_audit.sh -i 192.168.1.1                    # IP investigation
-./scammer_audit.sh -d example.com -e scam@test.com  # Combined
+./scammer_audit.sh -d example.com -e scam@example.test  # Combined
 ./scammer_audit.sh -q -d example.com                 # Quick mode
 ```
 
@@ -46,7 +46,7 @@ Email OSINT including:
 
 ```bash
 ./email_audit.sh -e target@example.com               # Single email
-./email_audit.sh -e email1@test.com,email2@test.com # Multiple
+./email_audit.sh -e email1@example.test,email2@example.test # Multiple
 ./email_audit.sh -f emails.txt                       # From file
 ```
 

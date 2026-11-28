@@ -216,10 +216,10 @@ These workflows can be:
 
 ### Phase 1: Reconnaissance (Week 1)
 ```
-CompanyOSINT → company: Acme Corporation, domain: acme.com
-DomainRecon → domain: acme.com
-GitHubSecrets → target: acme.com
-BreachChecker → domain: acme.com
+CompanyOSINT → company: Example Organization, domain: example.com
+DomainRecon → domain: example.com
+GitHubSecrets → target: example.com
+BreachChecker → domain: example.com
 EmailOSINT → emails discovered from CompanyOSINT
 ```
 

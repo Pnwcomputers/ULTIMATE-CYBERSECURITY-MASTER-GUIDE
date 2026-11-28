@@ -454,27 +454,27 @@ grep "Failed password" /var/log/auth.log | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}
 
 **With `gobuster`:**
 ~~~bash
-gobuster dns -d target.com -w subdomains.txt -t 50
+gobuster dns -d example.test -w subdomains.txt -t 50
 ~~~
 
 **With `ffuf`:**
 ~~~bash
-ffuf -w subdomains.txt -u https://FUZZ.target.com -mc 200,301,302,403
+ffuf -w subdomains.txt -u https://FUZZ.example.test -mc 200,301,302,403
 ~~~
 
 **With `amass`:**
 ~~~bash
-amass enum -brute -w subdomains.txt -d target.com
+amass enum -brute -w subdomains.txt -d example.test
 ~~~
 
 **With `dnsx`:**
 ~~~bash
-dnsx -l subdomains.txt -d target.com -resp
+dnsx -l subdomains.txt -d example.test -resp
 ~~~
 
 **With `subfinder` (custom resolvers):**
 ~~~bash
-subfinder -d target.com -w subdomains.txt -o results.txt
+subfinder -d example.test -w subdomains.txt -o results.txt
 ~~~
 
 ---

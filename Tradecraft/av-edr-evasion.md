@@ -714,16 +714,41 @@ A complete analyst toolkit spans both platforms. The right tool depends on what 
 
 ### Windows Analysis Environment
 
-**FLARE VM** - Mandiant's Windows-based malware analysis distribution. Installs on top of a standard Windows VM and deploys 100+ analysis tools automatically. The Windows equivalent of REMnux.
+**FLARE VM** - Mandiant's Windows-based malware analysis distribution. It installs a large collection of analysis tools into a Windows VM. Treat the exact package set as release/configuration dependent rather than promising a fixed tool count.
+
+Use only a disposable VM that meets the current upstream requirements. Take a clean snapshot first, keep the VM separated from production and personal data, and record the existing execution-policy state. Mandiant's installer requires an effective `Unrestricted` policy and may reboot while it runs. The example below pins and verifies the installer reviewed on November 28, 2026 instead of fetching mutable `main`.
 
 ```powershell
-# Install FLARE VM on a clean Windows 10/11 VM
-# https://github.com/mandiant/flare-vm
-(New-Object net.webclient).DownloadFile('https://raw.githubusercontent.com/mandiant/flare-vm/main/install.ps1', "$env:USERPROFILE\Downloads\install.ps1")
-Unblock-File "$env:USERPROFILE\Downloads\install.ps1"
-Set-ExecutionPolicy Unrestricted -Force
-.\install.ps1
+# Run in an elevated PowerShell prompt inside the disposable VM.
+$flareCommit = '5dc321d336f2d1b0c77343bdfd8cd3ac01ba1b37'
+$flareExpectedSha256 = '43de9aade1c0dcc5de81394b3ef07b608482f957f32139c5811d77dfc77ca775'
+$flareInstaller = Join-Path $env:USERPROFILE 'Downloads\flare-vm-install.ps1'
+$policyRecord = Join-Path $env:USERPROFILE 'Desktop\flare-vm-prior-policy.txt'
+
+Get-ExecutionPolicy -Scope CurrentUser | Set-Content -LiteralPath $policyRecord
+$flareUrl = "https://raw.githubusercontent.com/mandiant/flare-vm/$flareCommit/install.ps1"
+Invoke-WebRequest -Uri $flareUrl -OutFile $flareInstaller
+$flareActualSha256 = (Get-FileHash -LiteralPath $flareInstaller -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($flareActualSha256 -ne $flareExpectedSha256) {
+    Remove-Item -LiteralPath $flareInstaller -Force
+    throw "FLARE-VM installer hash mismatch; nothing was executed."
+}
+
+Unblock-File -LiteralPath $flareInstaller
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Unrestricted -Force
+& $flareInstaller
 ```
+
+After FLARE-VM has completed all reboots and the installation has been validated, restore the recorded CurrentUser policy from an elevated PowerShell prompt:
+
+```powershell
+$policyRecord = Join-Path $env:USERPROFILE 'Desktop\flare-vm-prior-policy.txt'
+$previousPolicy = Get-Content -LiteralPath $policyRecord -Raw
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy $previousPolicy.Trim() -Force
+Remove-Item -LiteralPath $policyRecord -Force
+```
+
+Review the pinned script and the current [official FLARE-VM requirements](https://github.com/mandiant/flare-vm) before use. When intentionally updating the pin, obtain the new commit and SHA-256 independently and re-review the changed installer before replacing these values.
 
 Key tools installed by FLARE VM:
 
