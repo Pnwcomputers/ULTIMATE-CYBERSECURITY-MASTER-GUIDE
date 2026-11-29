@@ -1,0 +1,40 @@
+# Pod Security Admission levels are pinned to v1.37 (the node image's minor
+# version) instead of "latest", so a cluster upgrade cannot silently change
+# which checks a namespace enforces.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-lab-psa-restricted
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.37
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-lab-psa-warn
+  labels:
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/warn-version: v1.37
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-lab-vap
+  labels:
+    lab.example.test/image-policy: enforced
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-lab-vap-unbound
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-lab-rbac
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-lab-netpol

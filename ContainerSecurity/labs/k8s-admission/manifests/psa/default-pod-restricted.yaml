@@ -1,0 +1,14 @@
+# No securityContext at all: allowed by the baseline level, but it fails
+# four restricted checks.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: psa-default
+  namespace: k8s-lab-psa-restricted
+spec:
+  automountServiceAccountToken: false
+  containers:
+    - name: app
+      image: docker.io/library/busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+      imagePullPolicy: IfNotPresent
+      command: ["sleep", "3600"]

@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**470 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**478 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -17,7 +17,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Checklists | 18 | [Open section](#checklists) |
 | Cloud | 14 | [Open section](#cloud) |
 | Compliance | 5 | [Open section](#compliance) |
-| ContainerSecurity | 5 | [Open section](#containersecurity) |
+| ContainerSecurity | 13 | [Open section](#containersecurity) |
 | Cryptography | 16 | [Open section](#cryptography) |
 | Cyberdeck | 14 | [Open section](#cyberdeck) |
 | Data-Engineering | 18 | [Open section](#data-engineering) |
@@ -216,10 +216,18 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Document | Repository Path |
 | --- | --- |
 | [README — ContainerSecurity](./ContainerSecurity/README.md) | `ContainerSecurity/README.md` |
+| [ci-cd-threat-model-and-github-actions.md](./ContainerSecurity/ci-cd-threat-model-and-github-actions.md) | `ContainerSecurity/ci-cd-threat-model-and-github-actions.md` |
+| [container-runtime-detection.md](./ContainerSecurity/container-runtime-detection.md) | `ContainerSecurity/container-runtime-detection.md` |
 | [containers.md](./ContainerSecurity/containers.md) | `ContainerSecurity/containers.md` |
 | [docker-cli-operations-reference.md](./ContainerSecurity/docker-cli-operations-reference.md) | `ContainerSecurity/docker-cli-operations-reference.md` |
+| [kubernetes-admission-rbac-and-network-policy.md](./ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md) | `ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md` |
 | [kubernetes.md](./ContainerSecurity/kubernetes.md) | `ContainerSecurity/kubernetes.md` |
+| [README — ContainerSecurity/labs/k8s-admission](./ContainerSecurity/labs/k8s-admission/README.md) | `ContainerSecurity/labs/k8s-admission/README.md` |
+| [README — ContainerSecurity/labs/supply-chain](./ContainerSecurity/labs/supply-chain/README.md) | `ContainerSecurity/labs/supply-chain/README.md` |
+| [sbom-and-dependency-analysis.md](./ContainerSecurity/sbom-and-dependency-analysis.md) | `ContainerSecurity/sbom-and-dependency-analysis.md` |
+| [signing-and-provenance.md](./ContainerSecurity/signing-and-provenance.md) | `ContainerSecurity/signing-and-provenance.md` |
 | [software-supply-chain-assessment.md](./ContainerSecurity/software-supply-chain-assessment.md) | `ContainerSecurity/software-supply-chain-assessment.md` |
+| [workload-identity-and-secrets.md](./ContainerSecurity/workload-identity-and-secrets.md) | `ContainerSecurity/workload-identity-and-secrets.md` |
 
 ## Cryptography
 

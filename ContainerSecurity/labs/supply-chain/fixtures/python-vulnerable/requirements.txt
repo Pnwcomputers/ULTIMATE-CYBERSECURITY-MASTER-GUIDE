@@ -1,0 +1,3 @@
+# Synthetic lab fixture. Never install this file.
+# PyYAML < 5.4 is affected by GHSA-8q59-q68h-6hv4 / CVE-2020-14343.
+PyYAML==5.3.1

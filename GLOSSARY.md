@@ -2,7 +2,7 @@
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](./Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
-_Last reviewed: 2026-10-31 (selected tooling definitions)_
+_Last reviewed: 2026-11-28 (supply-chain and Kubernetes terms added from primary sources)_
 
 A quick reference for acronyms and terms used across this repository. Terms are grouped by domain; within each group they are alphabetical. Link to a term with an anchor, e.g. `[C2](GLOSSARY.md#c2--command-and-control)`.
 
@@ -106,6 +106,13 @@ still shows the old command, treat it per the note below.
 - **WIDS — Wireless Intrusion Detection System:** Uses wireless sensor and controller telemetry; deauth alerts need independent context.
 
 See the [Wireshark filters](./Documentation/wireshark.md) and [deauthentication guide](./Documentation/wifi-deauthentication-detection.md) for field examples.
+
+## Software Supply Chain & Kubernetes
+
+- **Admission Controller:** Code in the Kubernetes API server that intercepts a request to create, modify or delete an object after the request is authenticated and authorized, and before the object is persisted. Validating controllers can only accept or reject; mutating controllers can also change the object. Admission control does not apply to reads (`get`, `watch`, `list`). <https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/> · See [ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md](ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md).
+- **SBOM — Software Bill of Materials:** CISA describes an SBOM as "a nested inventory, a list of ingredients that make up software components". Common formats are SPDX and CycloneDX. An SBOM is an inventory, not proof of integrity. <https://www.cisa.gov/sbom> · See [ContainerSecurity/sbom-and-dependency-analysis.md](ContainerSecurity/sbom-and-dependency-analysis.md).
+- **SLSA — Supply-chain Levels for Software Artifacts:** Pronounced "salsa"; a set of incrementally adoptable guidelines for supply chain security, established by industry consensus. Version 1.2 is the current specification; its build provenance uses the predicate type `https://slsa.dev/provenance/v1`. Having provenance does not by itself mean a build meets a given SLSA level. <https://slsa.dev/spec/v1.2/about> · See [ContainerSecurity/signing-and-provenance.md](ContainerSecurity/signing-and-provenance.md).
+- **VEX — Vulnerability Exploitability eXchange:** A statement that ties a product, a vulnerability and an impact status. OpenVEX defines the statuses `not_affected`, `affected`, `fixed` and `under_investigation`, and a `not_affected` statement must carry a justification or an impact statement. Grype accepts VEX documents through `--vex`. <https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md> · See [ContainerSecurity/sbom-and-dependency-analysis.md](ContainerSecurity/sbom-and-dependency-analysis.md).
 
 ## Frameworks & Standards
 

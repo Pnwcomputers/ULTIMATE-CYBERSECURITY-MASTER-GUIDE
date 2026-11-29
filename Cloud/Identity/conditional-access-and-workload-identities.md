@@ -183,6 +183,8 @@ Grant access to a principal set such as `principalSet://iam.googleapis.com/proje
 - [Identity log sources](identity-log-sources.md)
 - [Token theft & session revocation](token-theft-and-session-revocation.md)
 - [Software supply-chain assessment](../../ContainerSecurity/software-supply-chain-assessment.md)
+- [CI/CD threat model & GitHub Actions](../../ContainerSecurity/ci-cd-threat-model-and-github-actions.md) - the workflow side of OIDC federation
+- [Workload identity & secrets](../../ContainerSecurity/workload-identity-and-secrets.md) - Kubernetes ServiceAccount tokens and cloud workload identity
 
 ---
 

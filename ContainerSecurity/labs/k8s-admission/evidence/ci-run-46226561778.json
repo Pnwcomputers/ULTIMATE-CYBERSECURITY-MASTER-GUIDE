@@ -1,0 +1,1276 @@
+{
+  "schema_version": 1,
+  "lab": "k8s-admission",
+  "generated_at": "2026-11-29T04:52:08+00:00",
+  "evidence_origin": "ci-observed",
+  "scope_statement": "Admission (Pod Security Admission, ValidatingAdmissionPolicy), RBAC authorization and NetworkPolicy enforcement decisions observed on one disposable single-node kind cluster with synthetic workloads. Not a managed or production cluster; other CNIs, admission configurations and Kubernetes versions were not tested.",
+  "git_commit": "25a96e03070a939ee4381f42899cd6de539d6400",
+  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46226561778",
+  "runner": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+  },
+  "tools": {
+    "pinned": {
+      "kind": "v0.33.0",
+      "kubectl": "v1.37.3",
+      "kubernetes_server": "v1.37.0"
+    },
+    "installed": {
+      "kind": "v0.33.0",
+      "kubectl": "v1.37.3",
+      "kubernetes_server": "v1.37.0"
+    },
+    "node_image": "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5",
+    "workload_image": "docker.io/library/busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"
+  },
+  "cluster": {
+    "context": "kind-k8s-admission-lab",
+    "nodes": [
+      {
+        "name": "k8s-admission-lab-control-plane",
+        "node_info": {
+          "architecture": "amd64",
+          "bootID": "a57dd00b-a8dc-4397-909f-147945ec5d4c",
+          "containerRuntimeVersion": "containerd://2.3.4",
+          "kernelVersion": "7.0.0-1020-azure",
+          "kubeProxyVersion": "",
+          "kubeletVersion": "v1.37.0",
+          "machineID": "afb2e48a9c0a4e9da2949297bc0cf44c",
+          "operatingSystem": "linux",
+          "osImage": "Debian GNU/Linux 13 (trixie)",
+          "runningInUserNamespace": false,
+          "swap": {
+            "capacity": 3221221376
+          },
+          "systemUUID": "626dcb6b-b0f2-436e-90a5-b687a95aea01"
+        }
+      }
+    ],
+    "kube_system_daemonsets": [
+      {
+        "name": "kindnet",
+        "images": [
+          "docker.io/kindest/kindnetd:v20260820-69b56db7"
+        ]
+      },
+      {
+        "name": "kube-proxy",
+        "images": [
+          "registry.k8s.io/kube-proxy:v1.37.0"
+        ]
+      }
+    ],
+    "setup": {
+      "applied": [
+        {
+          "command": [
+            "kubectl",
+            "apply",
+            "-f",
+            "manifests/namespaces.yaml"
+          ],
+          "returncode": 0,
+          "output_tail": "namespace/k8s-lab-psa-restricted created\nnamespace/k8s-lab-psa-warn created\nnamespace/k8s-lab-vap created\nnamespace/k8s-lab-vap-unbound created\nnamespace/k8s-lab-rbac created\nnamespace/k8s-lab-netpol created"
+        },
+        {
+          "command": [
+            "kubectl",
+            "apply",
+            "-f",
+            "manifests/vap/image-allowlist-policy.yaml"
+          ],
+          "returncode": 0,
+          "output_tail": "validatingadmissionpolicy.admissionregistration.k8s.io/image-allowlist.example.test created\nvalidatingadmissionpolicybinding.admissionregistration.k8s.io/image-allowlist-binding.example.test created"
+        },
+        {
+          "command": [
+            "kubectl",
+            "apply",
+            "-f",
+            "manifests/rbac/reader.yaml"
+          ],
+          "returncode": 0,
+          "output_tail": "serviceaccount/lab-reader created\nrole.rbac.authorization.k8s.io/pod-and-pod-logs-reader created\nrolebinding.rbac.authorization.k8s.io/lab-reader-reads-pods created"
+        }
+      ],
+      "service_accounts": [
+        {
+          "namespace": "k8s-lab-psa-restricted",
+          "default_sa": true
+        },
+        {
+          "namespace": "k8s-lab-psa-warn",
+          "default_sa": true
+        },
+        {
+          "namespace": "k8s-lab-vap",
+          "default_sa": true
+        },
+        {
+          "namespace": "k8s-lab-vap-unbound",
+          "default_sa": true
+        },
+        {
+          "namespace": "k8s-lab-rbac",
+          "default_sa": true
+        },
+        {
+          "namespace": "k8s-lab-netpol",
+          "default_sa": true
+        }
+      ],
+      "netpol_pods": {
+        "web": {
+          "wait": {
+            "command": [
+              "kubectl",
+              "wait",
+              "-n",
+              "k8s-lab-netpol",
+              "--for=condition=Ready",
+              "pod/web",
+              "--timeout=180s"
+            ],
+            "returncode": 0,
+            "output_tail": "pod/web condition met"
+          },
+          "ready": true,
+          "phase": "Running",
+          "images": [
+            "sha256:aaef90e065235eb0b2d9938be85d1b81add2902cf89affe2cdfa19be33476ac0"
+          ],
+          "image_ids": [
+            "docker.io/library/busybox@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"
+          ],
+          "pod_ip": "10.244.0.7"
+        },
+        "client-allowed": {
+          "wait": {
+            "command": [
+              "kubectl",
+              "wait",
+              "-n",
+              "k8s-lab-netpol",
+              "--for=condition=Ready",
+              "pod/client-allowed",
+              "--timeout=180s"
+            ],
+            "returncode": 0,
+            "output_tail": "pod/client-allowed condition met"
+          },
+          "ready": true,
+          "phase": "Running",
+          "images": [
+            "sha256:aaef90e065235eb0b2d9938be85d1b81add2902cf89affe2cdfa19be33476ac0"
+          ],
+          "image_ids": [
+            "docker.io/library/busybox@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"
+          ],
+          "pod_ip": "10.244.0.5"
+        },
+        "client-denied": {
+          "wait": {
+            "command": [
+              "kubectl",
+              "wait",
+              "-n",
+              "k8s-lab-netpol",
+              "--for=condition=Ready",
+              "pod/client-denied",
+              "--timeout=180s"
+            ],
+            "returncode": 0,
+            "output_tail": "pod/client-denied condition met"
+          },
+          "ready": true,
+          "phase": "Running",
+          "images": [
+            "sha256:aaef90e065235eb0b2d9938be85d1b81add2902cf89affe2cdfa19be33476ac0"
+          ],
+          "image_ids": [
+            "docker.io/library/busybox@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"
+          ],
+          "pod_ip": "10.244.0.6"
+        }
+      }
+    },
+    "setup_error": null
+  },
+  "kinds_selected": [
+    "netpol",
+    "psa",
+    "rbac",
+    "vap"
+  ],
+  "inputs": [
+    {
+      "path": "kind-config.yaml",
+      "sha256": "a60e5d93016989177507550c4f073b3f7f9e614f3eb6b9c8ee5da780aa013551",
+      "expected_sha256": "a60e5d93016989177507550c4f073b3f7f9e614f3eb6b9c8ee5da780aa013551",
+      "match": true
+    },
+    {
+      "path": "manifests/namespaces.yaml",
+      "sha256": "6a0df9c28574b9ee284d502f068d5a84c7663a69b41b675bc29c3d1df1667dc9",
+      "expected_sha256": "6a0df9c28574b9ee284d502f068d5a84c7663a69b41b675bc29c3d1df1667dc9",
+      "match": true
+    },
+    {
+      "path": "manifests/netpol/allow-web-from-access.yaml",
+      "sha256": "0d83d2c71069370f9021e7726f481299b0f53b372574baafc1aea05a3a1211de",
+      "expected_sha256": "0d83d2c71069370f9021e7726f481299b0f53b372574baafc1aea05a3a1211de",
+      "match": true
+    },
+    {
+      "path": "manifests/netpol/client-allowed.yaml",
+      "sha256": "d0ab870682c374e433595a869d4f8817f012773b2b39df9d607d0e8894c0b57f",
+      "expected_sha256": "d0ab870682c374e433595a869d4f8817f012773b2b39df9d607d0e8894c0b57f",
+      "match": true
+    },
+    {
+      "path": "manifests/netpol/client-denied.yaml",
+      "sha256": "878064c0a62755cf5eed1ca2ce54cf4b7a14e63e018846c1cce18450ce6f66c5",
+      "expected_sha256": "878064c0a62755cf5eed1ca2ce54cf4b7a14e63e018846c1cce18450ce6f66c5",
+      "match": true
+    },
+    {
+      "path": "manifests/netpol/default-deny-ingress.yaml",
+      "sha256": "a49f9b9d3f964153110b6d5c727c8c909de82293a298f8df5fa8a1a478df463b",
+      "expected_sha256": "a49f9b9d3f964153110b6d5c727c8c909de82293a298f8df5fa8a1a478df463b",
+      "match": true
+    },
+    {
+      "path": "manifests/netpol/web.yaml",
+      "sha256": "10bb52b92de30cc01729221c4ffd5fadc5692f65903cfe4e6bccb10d3d244a1c",
+      "expected_sha256": "10bb52b92de30cc01729221c4ffd5fadc5692f65903cfe4e6bccb10d3d244a1c",
+      "match": true
+    },
+    {
+      "path": "manifests/psa/compliant-pod.yaml",
+      "sha256": "479882e656f998268798ca761bc7d7b79b7b4aa0cc2b25ad2df6137026ce2c54",
+      "expected_sha256": "479882e656f998268798ca761bc7d7b79b7b4aa0cc2b25ad2df6137026ce2c54",
+      "match": true
+    },
+    {
+      "path": "manifests/psa/default-pod-restricted.yaml",
+      "sha256": "691e905941b12ad0d036f2bf49d77f3a8159c45b16e35d22bbe6af64be038455",
+      "expected_sha256": "691e905941b12ad0d036f2bf49d77f3a8159c45b16e35d22bbe6af64be038455",
+      "match": true
+    },
+    {
+      "path": "manifests/psa/default-pod-warn.yaml",
+      "sha256": "1067b571cc8c0f9dedd6f8d4d986755d146c25737d981291158cb8ed22a864c2",
+      "expected_sha256": "1067b571cc8c0f9dedd6f8d4d986755d146c25737d981291158cb8ed22a864c2",
+      "match": true
+    },
+    {
+      "path": "manifests/psa/privileged-deployment.yaml",
+      "sha256": "d3322fd69810cce80104e7d189511a5106d3b5f4a7bc84ba00460f2e72ef2754",
+      "expected_sha256": "d3322fd69810cce80104e7d189511a5106d3b5f4a7bc84ba00460f2e72ef2754",
+      "match": true
+    },
+    {
+      "path": "manifests/psa/privileged-pod.yaml",
+      "sha256": "3ccc8744bdea546274a7c8cc06e00833f74d47c0a3830680abd53d3fb433a1ed",
+      "expected_sha256": "3ccc8744bdea546274a7c8cc06e00833f74d47c0a3830680abd53d3fb433a1ed",
+      "match": true
+    },
+    {
+      "path": "manifests/rbac/reader.yaml",
+      "sha256": "a45808689c185412087f70306e1f2d3dd9de4322378cf7cfed724283c6058c08",
+      "expected_sha256": "a45808689c185412087f70306e1f2d3dd9de4322378cf7cfed724283c6058c08",
+      "match": true
+    },
+    {
+      "path": "manifests/vap/image-allowlist-policy.yaml",
+      "sha256": "edf841c49b77f84b9954d70aca8ef19d3799675782637f2dda35bf49e959bd32",
+      "expected_sha256": "edf841c49b77f84b9954d70aca8ef19d3799675782637f2dda35bf49e959bd32",
+      "match": true
+    },
+    {
+      "path": "manifests/vap/pinned-pod.yaml",
+      "sha256": "eba3156acd8456c650bddbb370792d74dbb2db8e913519f3368d350e494f9c03",
+      "expected_sha256": "eba3156acd8456c650bddbb370792d74dbb2db8e913519f3368d350e494f9c03",
+      "match": true
+    },
+    {
+      "path": "manifests/vap/tag-only-pod.yaml",
+      "sha256": "cfb564ba13ab816185bba8be8489dcb82f0f350832c74d957b55112216182c5b",
+      "expected_sha256": "cfb564ba13ab816185bba8be8489dcb82f0f350832c74d957b55112216182c5b",
+      "match": true
+    },
+    {
+      "path": "manifests/vap/unbound-namespace-pod.yaml",
+      "sha256": "12521dbe5631156ad0e97ed1ad14028de01c13214e0c4b8fa1a5c4d377fc25aa",
+      "expected_sha256": "12521dbe5631156ad0e97ed1ad14028de01c13214e0c4b8fa1a5c4d377fc25aa",
+      "match": true
+    },
+    {
+      "path": "manifests/vap/unlisted-registry-pod.yaml",
+      "sha256": "b3fdd65786867eb336364034c619fb25d60a8a61149ba9bd8144f67ccbec5fd4",
+      "expected_sha256": "b3fdd65786867eb336364034c619fb25d60a8a61149ba9bd8144f67ccbec5fd4",
+      "match": true
+    }
+  ],
+  "results": [
+    {
+      "id": "psa-enforce-rejects-privileged-pod",
+      "kind": "psa",
+      "type": "create",
+      "description": "enforce=restricted rejects a Pod that sets securityContext.privileged=true",
+      "inputs": [
+        "manifests/psa/privileged-pod.yaml"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "pods \"psa-privileged\" is forbidden",
+          "violates PodSecurity \"restricted:v1.37\"",
+          "privileged (container \"app\" must not set securityContext.privileged=true)"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "create",
+          "-f",
+          "manifests/psa/privileged-pod.yaml"
+        ],
+        "returncode": 1,
+        "output_tail": "Error from server (Forbidden): error when creating \"manifests/psa/privileged-pod.yaml\": pods \"psa-privileged\" is forbidden: violates PodSecurity \"restricted:v1.37\": privileged (container \"app\" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container \"app\" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container \"app\" must set securityContext.capabilities.drop=[\"ALL\"]), runAsNonRoot != true (pod or container \"app\" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container \"app\" must set securityContext.seccompProfile.type to \"RuntimeDefault\" or \"Localhost\")"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "psa-enforce-rejects-unhardened-pod",
+      "kind": "psa",
+      "type": "create",
+      "description": "enforce=restricted rejects a Pod with no securityContext (allowed by baseline)",
+      "inputs": [
+        "manifests/psa/default-pod-restricted.yaml"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "pods \"psa-default\" is forbidden",
+          "violates PodSecurity \"restricted:v1.37\"",
+          "allowPrivilegeEscalation != false",
+          "unrestricted capabilities",
+          "runAsNonRoot != true",
+          "seccompProfile"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "create",
+          "-f",
+          "manifests/psa/default-pod-restricted.yaml"
+        ],
+        "returncode": 1,
+        "output_tail": "Error from server (Forbidden): error when creating \"manifests/psa/default-pod-restricted.yaml\": pods \"psa-default\" is forbidden: violates PodSecurity \"restricted:v1.37\": allowPrivilegeEscalation != false (container \"app\" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container \"app\" must set securityContext.capabilities.drop=[\"ALL\"]), runAsNonRoot != true (pod or container \"app\" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container \"app\" must set securityContext.seccompProfile.type to \"RuntimeDefault\" or \"Localhost\")"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "psa-enforce-admits-restricted-pod",
+      "kind": "psa",
+      "type": "create",
+      "description": "enforce=restricted admits a compliant Pod, which then becomes Ready on the pinned image digest",
+      "inputs": [
+        "manifests/psa/compliant-pod.yaml"
+      ],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "pod/psa-compliant created"
+        ],
+        "output_lacks": [
+          "Warning"
+        ],
+        "image_id_contains": "sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "create",
+          "-f",
+          "manifests/psa/compliant-pod.yaml"
+        ],
+        "returncode": 0,
+        "output_tail": "pod/psa-compliant created",
+        "pod": {
+          "wait": {
+            "command": [
+              "kubectl",
+              "wait",
+              "-n",
+              "k8s-lab-psa-restricted",
+              "--for=condition=Ready",
+              "pod/psa-compliant",
+              "--timeout=180s"
+            ],
+            "returncode": 0,
+            "output_tail": "pod/psa-compliant condition met"
+          },
+          "ready": true,
+          "phase": "Running",
+          "images": [
+            "sha256:aaef90e065235eb0b2d9938be85d1b81add2902cf89affe2cdfa19be33476ac0"
+          ],
+          "image_ids": [
+            "docker.io/library/busybox@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"
+          ],
+          "pod_ip": "10.244.0.8"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "psa-warn-admits-with-warning",
+      "kind": "psa",
+      "type": "create",
+      "description": "warn=restricted (no enforce label) admits the same unhardened Pod and returns a warning",
+      "inputs": [
+        "manifests/psa/default-pod-warn.yaml"
+      ],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "Warning: would violate PodSecurity \"restricted:v1.37\"",
+          "pod/psa-default created"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "create",
+          "-f",
+          "manifests/psa/default-pod-warn.yaml"
+        ],
+        "returncode": 0,
+        "output_tail": "pod/psa-default created\nWarning: would violate PodSecurity \"restricted:v1.37\": allowPrivilegeEscalation != false (container \"app\" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container \"app\" must set securityContext.capabilities.drop=[\"ALL\"]), runAsNonRoot != true (pod or container \"app\" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container \"app\" must set securityContext.seccompProfile.type to \"RuntimeDefault\" or \"Localhost\")"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "psa-enforce-blocks-deployment-pods",
+      "kind": "psa",
+      "type": "replicaset-blocked",
+      "description": "enforce checks Pods, not workloads: the privileged Deployment is created but its ReplicaSet cannot create the Pod",
+      "inputs": [
+        "manifests/psa/privileged-deployment.yaml"
+      ],
+      "expected": {
+        "create_returncode": 0,
+        "condition_message_contains": "violates PodSecurity \"restricted:v1.37\""
+      },
+      "observed": {
+        "create": {
+          "command": [
+            "kubectl",
+            "create",
+            "-f",
+            "manifests/psa/privileged-deployment.yaml"
+          ],
+          "returncode": 0,
+          "output_tail": "deployment.apps/psa-privileged-deploy created\nWarning: would violate PodSecurity \"restricted:v1.37\": privileged (container \"app\" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container \"app\" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container \"app\" must set securityContext.capabilities.drop=[\"ALL\"]), runAsNonRoot != true (pod or container \"app\" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container \"app\" must set securityContext.seccompProfile.type to \"RuntimeDefault\" or \"Localhost\")"
+        },
+        "replicasets": 1,
+        "ready_replicas": 0,
+        "replica_failure_messages": [
+          "pods \"psa-privileged-deploy-9bc8f4d6f-gvq24\" is forbidden: violates PodSecurity \"restricted:v1.37\": privileged (container \"app\" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container \"app\" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container \"app\" must set securityContext.capabilities.drop=[\"ALL\"]), runAsNonRoot != true (pod or container \"app\" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container \"app\" must set securityContext.seccompProfile.type to \"RuntimeDefault\" or \"Localhost\")"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "vap-denies-unlisted-registry",
+      "kind": "vap",
+      "type": "create",
+      "description": "ValidatingAdmissionPolicy denies a digest-pinned image from a registry outside the allowlist",
+      "inputs": [
+        "manifests/vap/unlisted-registry-pod.yaml"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "ValidatingAdmissionPolicy 'image-allowlist.example.test' with binding 'image-allowlist-binding.example.test' denied request",
+          "every container image must come from docker.io/library/busybox (lab allowlist)"
+        ],
+        "output_lacks": [
+          "pinned by @sha256 digest"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "create",
+          "-f",
+          "manifests/vap/unlisted-registry-pod.yaml"
+        ],
+        "returncode": 1,
+        "output_tail": "Error from server (Forbidden): error when creating \"manifests/vap/unlisted-registry-pod.yaml\": pods \"vap-unlisted-registry\" is forbidden: ValidatingAdmissionPolicy 'image-allowlist.example.test' with binding 'image-allowlist-binding.example.test' denied request: every container image must come from docker.io/library/busybox (lab allowlist)"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "vap-denies-tag-only-image",
+      "kind": "vap",
+      "type": "create",
+      "description": "ValidatingAdmissionPolicy denies an allowlisted image referenced by tag only",
+      "inputs": [
+        "manifests/vap/tag-only-pod.yaml"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "ValidatingAdmissionPolicy 'image-allowlist.example.test' with binding 'image-allowlist-binding.example.test' denied request",
+          "every container image must be pinned by @sha256 digest"
+        ],
+        "output_lacks": [
+          "lab allowlist"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "create",
+          "-f",
+          "manifests/vap/tag-only-pod.yaml"
+        ],
+        "returncode": 1,
+        "output_tail": "Error from server (Forbidden): error when creating \"manifests/vap/tag-only-pod.yaml\": pods \"vap-tag-only\" is forbidden: ValidatingAdmissionPolicy 'image-allowlist.example.test' with binding 'image-allowlist-binding.example.test' denied request: every container image must be pinned by @sha256 digest"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "vap-admits-pinned-allowlisted-pod",
+      "kind": "vap",
+      "type": "create",
+      "description": "ValidatingAdmissionPolicy admits the allowlisted, digest-pinned image and the Pod becomes Ready",
+      "inputs": [
+        "manifests/vap/pinned-pod.yaml"
+      ],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "pod/vap-pinned created"
+        ],
+        "image_id_contains": "sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "create",
+          "-f",
+          "manifests/vap/pinned-pod.yaml"
+        ],
+        "returncode": 0,
+        "output_tail": "pod/vap-pinned created",
+        "pod": {
+          "wait": {
+            "command": [
+              "kubectl",
+              "wait",
+              "-n",
+              "k8s-lab-vap",
+              "--for=condition=Ready",
+              "pod/vap-pinned",
+              "--timeout=180s"
+            ],
+            "returncode": 0,
+            "output_tail": "pod/vap-pinned condition met"
+          },
+          "ready": true,
+          "phase": "Running",
+          "images": [
+            "sha256:aaef90e065235eb0b2d9938be85d1b81add2902cf89affe2cdfa19be33476ac0"
+          ],
+          "image_ids": [
+            "docker.io/library/busybox@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"
+          ],
+          "pod_ip": "10.244.0.10"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "vap-unbound-namespace-not-enforced",
+      "kind": "vap",
+      "type": "create",
+      "description": "Control: the same unlisted image is admitted (server dry run) in a namespace the binding does not select",
+      "inputs": [
+        "manifests/vap/unbound-namespace-pod.yaml"
+      ],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "pod/vap-unbound-control created (server dry run)"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "create",
+          "-f",
+          "manifests/vap/unbound-namespace-pod.yaml",
+          "--dry-run=server"
+        ],
+        "returncode": 0,
+        "output_tail": "pod/vap-unbound-control created (server dry run)"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "rbac-can-list-pods",
+      "kind": "rbac",
+      "type": "can-i",
+      "description": "Role grants list pods in its namespace",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "yes"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "auth",
+          "can-i",
+          "list",
+          "pods",
+          "--as",
+          "system:serviceaccount:k8s-lab-rbac:lab-reader",
+          "-n",
+          "k8s-lab-rbac"
+        ],
+        "returncode": 0,
+        "output_tail": "yes"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "rbac-can-get-pod-logs",
+      "kind": "rbac",
+      "type": "can-i",
+      "description": "Role grants get on the pods/log subresource",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "yes"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "auth",
+          "can-i",
+          "get",
+          "pods",
+          "--as",
+          "system:serviceaccount:k8s-lab-rbac:lab-reader",
+          "--subresource",
+          "log",
+          "-n",
+          "k8s-lab-rbac"
+        ],
+        "returncode": 0,
+        "output_tail": "yes"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "rbac-cannot-get-secrets",
+      "kind": "rbac",
+      "type": "can-i",
+      "description": "Role does not grant secrets",
+      "inputs": [],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "no"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "auth",
+          "can-i",
+          "get",
+          "secrets",
+          "--as",
+          "system:serviceaccount:k8s-lab-rbac:lab-reader",
+          "-n",
+          "k8s-lab-rbac"
+        ],
+        "returncode": 1,
+        "output_tail": "no"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "rbac-cannot-create-pods",
+      "kind": "rbac",
+      "type": "can-i",
+      "description": "Role is read-only",
+      "inputs": [],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "no"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "auth",
+          "can-i",
+          "create",
+          "pods",
+          "--as",
+          "system:serviceaccount:k8s-lab-rbac:lab-reader",
+          "-n",
+          "k8s-lab-rbac"
+        ],
+        "returncode": 1,
+        "output_tail": "no"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "rbac-cannot-create-rolebindings",
+      "kind": "rbac",
+      "type": "can-i",
+      "description": "No RBAC self-escalation via RoleBinding creation",
+      "inputs": [],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "no"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "auth",
+          "can-i",
+          "create",
+          "rolebindings",
+          "--as",
+          "system:serviceaccount:k8s-lab-rbac:lab-reader",
+          "-n",
+          "k8s-lab-rbac"
+        ],
+        "returncode": 1,
+        "output_tail": "no"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "rbac-cannot-list-pods-other-namespace",
+      "kind": "rbac",
+      "type": "can-i",
+      "description": "A RoleBinding grants nothing outside its namespace",
+      "inputs": [],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "no"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "auth",
+          "can-i",
+          "list",
+          "pods",
+          "--as",
+          "system:serviceaccount:k8s-lab-rbac:lab-reader",
+          "-n",
+          "default"
+        ],
+        "returncode": 1,
+        "output_tail": "no"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "rbac-cannot-list-nodes",
+      "kind": "rbac",
+      "type": "can-i",
+      "description": "No cluster-scoped access",
+      "inputs": [],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "no"
+        ]
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "auth",
+          "can-i",
+          "list",
+          "nodes",
+          "--as",
+          "system:serviceaccount:k8s-lab-rbac:lab-reader"
+        ],
+        "returncode": 1,
+        "output_tail": "no\nWarning: resource 'nodes' is not namespace scoped"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "rbac-token-lists-pods",
+      "kind": "rbac",
+      "type": "token",
+      "description": "A short-lived bound token from the TokenRequest API can list pods as the ServiceAccount",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "No resources found in k8s-lab-rbac namespace."
+        ]
+      },
+      "observed": {
+        "token_request": {
+          "command": [
+            "kubectl",
+            "create",
+            "token",
+            "lab-reader",
+            "-n",
+            "k8s-lab-rbac",
+            "--duration",
+            "10m"
+          ],
+          "returncode": 0
+        },
+        "command": [
+          "kubectl",
+          "--token",
+          "<redacted bound token>",
+          "get",
+          "pods",
+          "-n",
+          "k8s-lab-rbac"
+        ],
+        "returncode": 0,
+        "output_tail": "No resources found in k8s-lab-rbac namespace."
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "rbac-token-secrets-forbidden",
+      "kind": "rbac",
+      "type": "token",
+      "description": "The same token is refused when listing secrets",
+      "inputs": [],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "Error from server (Forbidden)",
+          "secrets is forbidden: User \"system:serviceaccount:k8s-lab-rbac:lab-reader\" cannot list resource \"secrets\" in API group \"\" in the namespace \"k8s-lab-rbac\""
+        ]
+      },
+      "observed": {
+        "token_request": {
+          "command": [
+            "kubectl",
+            "create",
+            "token",
+            "lab-reader",
+            "-n",
+            "k8s-lab-rbac",
+            "--duration",
+            "10m"
+          ],
+          "returncode": 0
+        },
+        "command": [
+          "kubectl",
+          "--token",
+          "<redacted bound token>",
+          "get",
+          "secrets",
+          "-n",
+          "k8s-lab-rbac"
+        ],
+        "returncode": 1,
+        "output_tail": "Error from server (Forbidden): secrets is forbidden: User \"system:serviceaccount:k8s-lab-rbac:lab-reader\" cannot list resource \"secrets\" in API group \"\" in the namespace \"k8s-lab-rbac\""
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "netpol-baseline-labelled-client-reaches",
+      "kind": "netpol",
+      "type": "reach",
+      "description": "Positive control: with no policy, the labelled client reaches web:8080",
+      "inputs": [],
+      "expected": {
+        "state": "reachable",
+        "confirm": 2
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "exec",
+          "-n",
+          "k8s-lab-netpol",
+          "client-allowed",
+          "--",
+          "wget",
+          "-q",
+          "-T",
+          "2",
+          "-O",
+          "-",
+          "http://<web pod IP>:8080/"
+        ],
+        "target_ip": "10.244.0.7",
+        "attempts": [
+          {
+            "returncode": 0,
+            "state": "reachable",
+            "output_tail": "k8s-admission-lab-ok"
+          },
+          {
+            "returncode": 0,
+            "state": "reachable",
+            "output_tail": "k8s-admission-lab-ok"
+          }
+        ],
+        "states": [
+          "reachable",
+          "reachable"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "netpol-baseline-unlabelled-client-reaches",
+      "kind": "netpol",
+      "type": "reach",
+      "description": "Positive control: with no policy, the unlabelled client reaches web:8080",
+      "inputs": [],
+      "expected": {
+        "state": "reachable",
+        "confirm": 2
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "exec",
+          "-n",
+          "k8s-lab-netpol",
+          "client-denied",
+          "--",
+          "wget",
+          "-q",
+          "-T",
+          "2",
+          "-O",
+          "-",
+          "http://<web pod IP>:8080/"
+        ],
+        "target_ip": "10.244.0.7",
+        "attempts": [
+          {
+            "returncode": 0,
+            "state": "reachable",
+            "output_tail": "k8s-admission-lab-ok"
+          },
+          {
+            "returncode": 0,
+            "state": "reachable",
+            "output_tail": "k8s-admission-lab-ok"
+          }
+        ],
+        "states": [
+          "reachable",
+          "reachable"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "netpol-default-deny-blocks-labelled-client",
+      "kind": "netpol",
+      "type": "reach",
+      "description": "default-deny-ingress blocks the labelled client",
+      "inputs": [
+        "manifests/netpol/default-deny-ingress.yaml"
+      ],
+      "expected": {
+        "state": "blocked",
+        "confirm": 3
+      },
+      "observed": {
+        "applied_first": [
+          {
+            "command": [
+              "kubectl",
+              "apply",
+              "-f",
+              "manifests/netpol/default-deny-ingress.yaml"
+            ],
+            "returncode": 0,
+            "output_tail": "networkpolicy.networking.k8s.io/default-deny-ingress created"
+          }
+        ],
+        "command": [
+          "kubectl",
+          "exec",
+          "-n",
+          "k8s-lab-netpol",
+          "client-allowed",
+          "--",
+          "wget",
+          "-q",
+          "-T",
+          "2",
+          "-O",
+          "-",
+          "http://<web pod IP>:8080/"
+        ],
+        "target_ip": "10.244.0.7",
+        "attempts": [
+          {
+            "returncode": 1,
+            "state": "blocked",
+            "output_tail": "wget: download timed out\ncommand terminated with exit code 1"
+          },
+          {
+            "returncode": 1,
+            "state": "blocked",
+            "output_tail": "wget: download timed out\ncommand terminated with exit code 1"
+          },
+          {
+            "returncode": 1,
+            "state": "blocked",
+            "output_tail": "wget: download timed out\ncommand terminated with exit code 1"
+          }
+        ],
+        "states": [
+          "blocked",
+          "blocked",
+          "blocked"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "netpol-default-deny-blocks-unlabelled-client",
+      "kind": "netpol",
+      "type": "reach",
+      "description": "default-deny-ingress blocks the unlabelled client",
+      "inputs": [],
+      "expected": {
+        "state": "blocked",
+        "confirm": 3,
+        "strict": true
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "exec",
+          "-n",
+          "k8s-lab-netpol",
+          "client-denied",
+          "--",
+          "wget",
+          "-q",
+          "-T",
+          "2",
+          "-O",
+          "-",
+          "http://<web pod IP>:8080/"
+        ],
+        "target_ip": "10.244.0.7",
+        "attempts": [
+          {
+            "returncode": 1,
+            "state": "blocked",
+            "output_tail": "wget: download timed out\ncommand terminated with exit code 1"
+          },
+          {
+            "returncode": 1,
+            "state": "blocked",
+            "output_tail": "wget: download timed out\ncommand terminated with exit code 1"
+          },
+          {
+            "returncode": 1,
+            "state": "blocked",
+            "output_tail": "wget: download timed out\ncommand terminated with exit code 1"
+          }
+        ],
+        "states": [
+          "blocked",
+          "blocked",
+          "blocked"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "netpol-allow-restores-labelled-client",
+      "kind": "netpol",
+      "type": "reach",
+      "description": "allow-web-from-access restores access for pods labelled access=true",
+      "inputs": [
+        "manifests/netpol/allow-web-from-access.yaml"
+      ],
+      "expected": {
+        "state": "reachable",
+        "confirm": 3
+      },
+      "observed": {
+        "applied_first": [
+          {
+            "command": [
+              "kubectl",
+              "apply",
+              "-f",
+              "manifests/netpol/allow-web-from-access.yaml"
+            ],
+            "returncode": 0,
+            "output_tail": "networkpolicy.networking.k8s.io/allow-web-from-access created"
+          }
+        ],
+        "command": [
+          "kubectl",
+          "exec",
+          "-n",
+          "k8s-lab-netpol",
+          "client-allowed",
+          "--",
+          "wget",
+          "-q",
+          "-T",
+          "2",
+          "-O",
+          "-",
+          "http://<web pod IP>:8080/"
+        ],
+        "target_ip": "10.244.0.7",
+        "attempts": [
+          {
+            "returncode": 0,
+            "state": "reachable",
+            "output_tail": "k8s-admission-lab-ok"
+          },
+          {
+            "returncode": 0,
+            "state": "reachable",
+            "output_tail": "k8s-admission-lab-ok"
+          },
+          {
+            "returncode": 0,
+            "state": "reachable",
+            "output_tail": "k8s-admission-lab-ok"
+          }
+        ],
+        "states": [
+          "reachable",
+          "reachable",
+          "reachable"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "netpol-allow-still-blocks-unlabelled-client",
+      "kind": "netpol",
+      "type": "reach",
+      "description": "The allow rule does not open web to the unlabelled client",
+      "inputs": [],
+      "expected": {
+        "state": "blocked",
+        "confirm": 3,
+        "strict": true
+      },
+      "observed": {
+        "command": [
+          "kubectl",
+          "exec",
+          "-n",
+          "k8s-lab-netpol",
+          "client-denied",
+          "--",
+          "wget",
+          "-q",
+          "-T",
+          "2",
+          "-O",
+          "-",
+          "http://<web pod IP>:8080/"
+        ],
+        "target_ip": "10.244.0.7",
+        "attempts": [
+          {
+            "returncode": 1,
+            "state": "blocked",
+            "output_tail": "wget: download timed out\ncommand terminated with exit code 1"
+          },
+          {
+            "returncode": 1,
+            "state": "blocked",
+            "output_tail": "wget: download timed out\ncommand terminated with exit code 1"
+          },
+          {
+            "returncode": 1,
+            "state": "blocked",
+            "output_tail": "wget: download timed out\ncommand terminated with exit code 1"
+          }
+        ],
+        "states": [
+          "blocked",
+          "blocked",
+          "blocked"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    }
+  ],
+  "summary": {
+    "pass": 24,
+    "fail": 0,
+    "error": 0,
+    "not-run": 0,
+    "total": 24,
+    "input_hashes_match": true,
+    "complete": true,
+    "overall": "pass",
+    "tool_pins_match": true
+  }
+}

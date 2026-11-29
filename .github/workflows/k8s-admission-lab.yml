@@ -1,0 +1,98 @@
+name: Kubernetes admission lab (kind, PSA, VAP, RBAC, NetworkPolicy)
+
+on:
+  pull_request:
+    paths:
+      - 'ContainerSecurity/labs/k8s-admission/**'
+      - 'tools/tests/test_k8s_admission_lab.py'
+      - '.github/workflows/k8s-admission-lab.yml'
+  # No branch filter (as in guide-tests.yml and identity-detections.yml), so
+  # feature branches get a run before a pull request exists.
+  push:
+    paths:
+      - 'ContainerSecurity/labs/k8s-admission/**'
+      - 'tools/tests/test_k8s_admission_lab.py'
+      - '.github/workflows/k8s-admission-lab.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LAB_DIR: ContainerSecurity/labs/k8s-admission
+  CLUSTER: k8s-admission-lab
+  # Pins mirror manifest.json "tools"/"images"; the offline tests fail if they drift.
+  KIND_VERSION: v0.33.0
+  KIND_SHA256: aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
+  KUBECTL_VERSION: v1.37.3
+  KUBECTL_SHA256: 9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c
+  NODE_IMAGE: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+
+jobs:
+  kind:
+    name: admission, RBAC and NetworkPolicy cases on a pinned kind cluster
+    # ubuntu-latest now resolves to Ubuntu 26.04; stay on the image the lab was built on.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Offline contract tests
+        run: PNWC_K8S_ADMISSION_PRODUCING_EVIDENCE=1 python3 -B -m unittest discover -s tools/tests -p 'test_k8s_admission_lab.py' -v
+      - name: Install pinned kind and kubectl (SHA-256 verified)
+        run: |
+          bin="$RUNNER_TEMP/bin"
+          mkdir -p "$bin"
+          curl -sSfL -o "$bin/kind" "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64"
+          echo "${KIND_SHA256}  $bin/kind" | sha256sum -c -
+          curl -sSfL -o "$bin/kubectl" "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+          echo "${KUBECTL_SHA256}  $bin/kubectl" | sha256sum -c -
+          chmod 0755 "$bin/kind" "$bin/kubectl"
+          "$bin/kind" version
+          "$bin/kubectl" version --client
+          docker version --format 'docker client {{.Client.Version}} server {{.Server.Version}}'
+      - name: Create disposable kind cluster (loopback API server, no host ports)
+        run: |
+          "$RUNNER_TEMP/bin/kind" create cluster --name "$CLUSTER" --image "$NODE_IMAGE" \
+            --config "$LAB_DIR/kind-config.yaml" --wait 180s
+          "$RUNNER_TEMP/bin/kubectl" --context "kind-$CLUSTER" get nodes -o wide
+          "$RUNNER_TEMP/bin/kubectl" --context "kind-$CLUSTER" -n kube-system get daemonsets,pods -o wide
+      - name: Run lab cases and write evidence manifest
+        run: |
+          python3 -B "$LAB_DIR/run_lab.py" --require-complete \
+            --context "kind-$CLUSTER" \
+            --kind "$RUNNER_TEMP/bin/kind" --kubectl "$RUNNER_TEMP/bin/kubectl" \
+            --evidence "$RUNNER_TEMP/k8s-admission-evidence.json"
+      - name: Evidence summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/k8s-admission-evidence.json" ]; then
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("| case | kind | status |"); print("|---|---|---|"); [print("| %s | %s | %s |" % (r["id"], r["kind"], r["status"])) for r in d["results"]]; print(); print("summary: %s" % d["summary"])' \
+              "$RUNNER_TEMP/k8s-admission-evidence.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Cluster diagnostics
+        if: failure()
+        run: |
+          k="$RUNNER_TEMP/bin/kubectl"
+          "$k" --context "kind-$CLUSTER" get pods,replicasets,networkpolicies -A -o wide || true
+          "$k" --context "kind-$CLUSTER" get events -A --sort-by=.lastTimestamp || true
+          "$k" --context "kind-$CLUSTER" -n k8s-lab-netpol describe pods || true
+          "$k" --context "kind-$CLUSTER" -n kube-system logs -l app=kindnet --tail=100 || true
+      - name: Upload evidence manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: k8s-admission-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/k8s-admission-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Delete kind cluster
+        if: always()
+        run: |
+          if [ -x "$RUNNER_TEMP/bin/kind" ]; then
+            "$RUNNER_TEMP/bin/kind" delete cluster --name "$CLUSTER" || true
+          fi

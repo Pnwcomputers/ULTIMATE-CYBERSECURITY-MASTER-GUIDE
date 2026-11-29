@@ -1,0 +1,2 @@
+# Synthetic lab fixture. 5.4 is the first patched version for GHSA-8q59-q68h-6hv4.
+PyYAML==5.4.1

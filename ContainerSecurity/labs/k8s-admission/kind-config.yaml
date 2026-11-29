@@ -1,0 +1,9 @@
+# Single-node kind cluster for the admission lab. The API server listens on
+# loopback only (kind's default, stated explicitly) and no host ports are
+# mapped, so nothing in the cluster is reachable from outside the runner.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  apiServerAddress: "127.0.0.1"
+nodes:
+  - role: control-plane

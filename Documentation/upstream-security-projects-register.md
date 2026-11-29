@@ -1,6 +1,6 @@
 # Security Project Source Register and Integration Coverage
 
-_Last reviewed: 2026-11-03 (source/documentation review; external tools and firmware not deployed)_
+_Last reviewed: 2026-11-28 (supply-chain and Kubernetes rows added; license cells for new rows read from each repository's license file via the GitHub API)_
 
 This is a provenance and maintenance register for the **newly curated GitHub
 projects** woven into the Ultimate Cybersecurity Master Guide. The referenced
@@ -24,8 +24,12 @@ cross-linked**, NOT installed, synchronized or production tested.
 | [CISA ScubaGear](https://github.com/cisagov/ScubaGear) | [M365 security baselines](../Cloud/m365-scuba-assessment.md) | CC0-1.0 |
 | [DefectDojo](https://github.com/DefectDojo/django-DefectDojo) | [Findings lifecycle](../PlayBooks/assessment-findings-lifecycle.md) | BSD-3-Clause |
 | [OpenSSF Scorecard](https://github.com/ossf/scorecard) | [Supply-chain](../ContainerSecurity/software-supply-chain-assessment.md) | Apache-2.0 |
-| [Syft](https://github.com/anchore/syft) and [OSV-Scanner](https://github.com/google/osv-scanner) | [SBOM and dependency vulnerability checks](../ContainerSecurity/software-supply-chain-assessment.md) | Apache-2.0 |
-| [Trivy](https://github.com/aquasecurity/trivy) and [Cosign](https://github.com/sigstore/cosign) | [Scan/signature verification workflow](../ContainerSecurity/software-supply-chain-assessment.md) | Apache-2.0 |
+| [Syft](https://github.com/anchore/syft) and [OSV-Scanner](https://github.com/google/osv-scanner) | [SBOM and dependency vulnerability checks](../ContainerSecurity/software-supply-chain-assessment.md); canonical: [SBOM & dependency analysis](../ContainerSecurity/sbom-and-dependency-analysis.md) | Apache-2.0 |
+| [Grype](https://github.com/anchore/grype) | [SBOM & dependency analysis](../ContainerSecurity/sbom-and-dependency-analysis.md); run in the [supply-chain tooling lab](../ContainerSecurity/labs/supply-chain/README.md) | Apache-2.0 |
+| [Trivy](https://github.com/aquasecurity/trivy) and [Cosign](https://github.com/sigstore/cosign) | [Scan/signature verification workflow](../ContainerSecurity/software-supply-chain-assessment.md); canonical for Cosign: [Signing & provenance](../ContainerSecurity/signing-and-provenance.md) | Apache-2.0 |
+| [SLSA specification](https://github.com/slsa-framework/slsa) and [slsa-verifier](https://github.com/slsa-framework/slsa-verifier) | [Signing & provenance](../ContainerSecurity/signing-and-provenance.md) | Specification: Community Specification License 1.0; slsa-verifier: Apache-2.0 |
+| [zizmor](https://github.com/zizmorcore/zizmor) and [actionlint](https://github.com/rhysd/actionlint) | [CI/CD threat model & GitHub Actions](../ContainerSecurity/ci-cd-threat-model-and-github-actions.md); run in the [supply-chain tooling lab](../ContainerSecurity/labs/supply-chain/README.md) | MIT |
+| [kind](https://github.com/kubernetes-sigs/kind) | [Kubernetes admission, RBAC & NetworkPolicy](../ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md); disposable cluster for the [admission lab](../ContainerSecurity/labs/k8s-admission/README.md) | Apache-2.0 |
 | [Gitleaks](https://github.com/gitleaks/gitleaks) | [Secrets audit](../ContainerSecurity/software-supply-chain-assessment.md) | MIT |
 | [Bellingcat Toolkit](https://github.com/bellingcat/toolkit) | [OSINT evidence verification](../OSINT/bellingcat-source-verification.md) | Review file license and provider terms |
 | [Mobile Verification Toolkit](https://github.com/mvt-project/mvt) | [Mobile forensic triage](../Mobile/mvt-forensic-triage.md) | Review source license per file |

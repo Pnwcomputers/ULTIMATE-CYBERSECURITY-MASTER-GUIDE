@@ -1,0 +1,24 @@
+# Enforce mode checks Pods, not workload objects, so this Deployment is
+# admitted and its ReplicaSet then fails to create the Pod.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: psa-privileged-deploy
+  namespace: k8s-lab-psa-restricted
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: psa-privileged-deploy
+  template:
+    metadata:
+      labels:
+        app: psa-privileged-deploy
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: app
+          image: docker.io/library/busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+          command: ["sleep", "3600"]
+          securityContext:
+            privileged: true

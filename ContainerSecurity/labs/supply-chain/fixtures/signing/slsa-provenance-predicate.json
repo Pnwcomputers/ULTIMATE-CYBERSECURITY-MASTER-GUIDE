@@ -1,0 +1,19 @@
+{
+  "buildDefinition": {
+    "buildType": "https://example.test/pnwc-lab-build/v1",
+    "externalParameters": {
+      "source": "https://example.test/example-org/example-repo",
+      "ref": "refs/heads/main"
+    },
+    "internalParameters": {},
+    "resolvedDependencies": []
+  },
+  "runDetails": {
+    "builder": {
+      "id": "https://example.test/pnwc-lab-builder"
+    },
+    "metadata": {
+      "invocationId": "pnwc-lab-synthetic-1"
+    }
+  }
+}

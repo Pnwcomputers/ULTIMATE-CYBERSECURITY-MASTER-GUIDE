@@ -1,6 +1,6 @@
 # Software Supply-Chain Assessment and SBOM Workflow
 
-_Last reviewed: 2026-11-24 (upstream and visual review; no artifacts scanned)_
+_Last reviewed: 2026-11-28 (cross-links to the canonical guides and the CI lab added; this page scans no artifacts)_
 
 **Related algorithmic trust models:** [Cryptographic Hashes, Certificate Chains, Merkle Trees & Signed Artifacts](../Algorithms/cryptography-parallels.md) explains how graph connectivity, signature verification, digest integrity and provenance solve distinct problems.
 
@@ -12,6 +12,7 @@ _Last reviewed: 2026-11-24 (upstream and visual review; no artifacts scanned)_
 | --- | --- |
 | [OpenSSF Scorecard](https://github.com/ossf/scorecard) | Repository security controls and supply-chain practices |
 | [Syft](https://github.com/anchore/syft) | Software Bill of Materials (SBOM) for owned filesystem/image |
+| [Grype](https://github.com/anchore/grype) | Match an SBOM, directory or image against its vulnerability database; `--fail-on <severity>` sets exit code 2 when a finding meets the threshold |
 | [OSV-Scanner](https://github.com/google/osv-scanner) | Match supported dependency inventories to OSV advisories |
 | [Trivy](https://github.com/aquasecurity/trivy) | Image/source vulnerability, misconfiguration and secrets checks |
 | [Gitleaks](https://github.com/gitleaks/gitleaks) | Find potential accidental secrets in a permitted repository |
@@ -28,10 +29,10 @@ These checks complement one another. A Scorecard result is not a security certif
 1. Define source, repo commit, image digest, target platform, registry, scope, owner and asset criticality. Confirm permitted scanning.
 2. Pin and record tool releases, vulnerability database timestamps, data-handling policies and any required API credentials.
 3. Assess repository security hygiene with Scorecard using documented read-only privileges.
-4. Generate an SBOM from a **pinned, approved** artifact using Syft; prefer standard CycloneDX or SPDX format and hash the result.
+4. Generate an SBOM from a **pinned, approved** artifact using Syft; prefer standard CycloneDX or SPDX format and hash the result. See [SBOM & dependency analysis](sbom-and-dependency-analysis.md).
 5. Evaluate dependency issues using OSV-Scanner and/or Trivy with supported source formats. Prefer resolved lockfiles for source analysis because version ranges in manifests may not identify installed packages; compare with an SBOM of the pinned build artifact where available. Document advisory IDs, affected versions, false positives and available mitigations.
 6. Run secrets detection against only authorized repository history. Store candidate secrets confidentially; do not paste into a public issue. Coordinate rotation of confirmed exposed credentials.
-7. Verify signatures and, separately, relevant attestations when applicable. For keyless verification, check the expected certificate identity and OIDC issuer under the configured trust roots. For key-based verification, trust the specified public key. Confirm the signed material is bound to the expected artifact digest, then evaluate attestation content under policy; successful signature verification alone does not validate every provenance claim.
+7. Verify signatures and, separately, relevant attestations when applicable. For keyless verification, check the expected certificate identity and OIDC issuer under the configured trust roots. For key-based verification, trust the specified public key. Confirm the signed material is bound to the expected artifact digest, then evaluate attestation content under policy; successful signature verification alone does not validate every provenance claim. See [Signing & provenance](signing-and-provenance.md).
 8. Deduplicate, risk-rank, assign remediation and retest through [client findings](../PlayBooks/assessment-findings-lifecycle.md).
 
 ## Attestations: verification and policy are separate
@@ -42,17 +43,22 @@ These checks complement one another. A Scorecard result is not a security certif
 
 An [in-toto Statement](https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md) identifies subjects (commonly by digest) and carries a typed predicate with claims such as build provenance. [SLSA provenance](https://slsa.dev/spec/v1.2/build-provenance) is one predicate type; its presence does not itself mean a build meets a chosen SLSA level. A verifier first checks signature trust and subject binding, then applies policy to predicate contents and assessment context. These stages answer different questions.
 
+**Canonical reference:** [Signing & provenance](signing-and-provenance.md) — this section is a summary.
+
 ## Safe read-only local version queries
 
 ~~~bash
 syft version
+grype version
 osv-scanner --version
 trivy --version
 gitleaks version
 cosign version
 ~~~
 
-These fail normally if tools are not installed. No packages or CI workflows were added by this guide. Review current upstream installation steps; do not execute downloaded shell scripts blindly.
+These fail normally if tools are not installed. This guide installs nothing. The separate [supply-chain tooling lab](labs/supply-chain/README.md) installs pinned, checksum-verified Syft, Grype, Cosign, actionlint and zizmor in CI and records what they did on synthetic fixtures (26 of 26 cases passed in [CI run 46226817429](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46226817429)). Review current upstream installation steps; do not execute downloaded shell scripts blindly.
+
+For pipeline-side controls (workflow permissions, action pinning and workflow linting), see [CI/CD threat model & GitHub Actions](ci-cd-threat-model-and-github-actions.md).
 
 ## Controls and deliverables
 
