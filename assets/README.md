@@ -16,6 +16,12 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Flipper firmware comparison](../Documentation/flipper-firmware-comparison.md) | [Firmware migration checkpoints](./diagrams/flipper-firmware-migration.svg) | Backup, migration and recovery |
 | [Portable device SD data](../Documentation/portable-device-sd-data.md) | [Portable device data paths](./diagrams/portable-device-data-paths.svg) | Local storage and export destinations |
 
+## Circuit Design Visuals
+
+| Diagram | Embedded guide & purpose |
+|---|---|
+| [Battery sense divider & ADC filter](./diagrams/adc-battery-sense.svg) | [Circuit Design](../HardwareHacking/CircuitDesign/README.md) shows voltage scaling, input filtering and ADC settling. |
+
 ## Algorithms & Cryptography Visual Guides
 
 These six original SVG diagrams use descriptive alternative text, avoid external fonts/scripts, and distinguish conceptual examples from validated product implementations.
