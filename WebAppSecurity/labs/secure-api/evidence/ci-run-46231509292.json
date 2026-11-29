@@ -1,0 +1,1571 @@
+{
+  "schema_version": 1,
+  "lab": "secure-api",
+  "generated_at": "2026-11-29T06:00:36+00:00",
+  "evidence_origin": "ci-observed",
+  "scope_statement": "Synthetic, illustrative teaching code: a deliberately vulnerable and a fixed implementation of the same small API, attacked by local checks on 127.0.0.1 inside a network namespace with only loopback up. Users, tokens, keys, files and hosts (example.test) are generated for the run. This is not an assessment of any real application, framework, library or service, and a pass shows only that the listed check behaved as expected on this code.",
+  "git_commit": "a36a31fd8da90efd4abec5197b3441c4d584d467",
+  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46231509292",
+  "runner": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "expat": "expat_2.9.0",
+    "isolation": "unshare -rn",
+    "bound_hosts": [
+      "127.0.0.1"
+    ]
+  },
+  "dependencies": {
+    "pinned": {
+      "PyJWT": "2.15.1",
+      "cryptography": "50.0.2",
+      "cffi": "2.1.1",
+      "pycparser": "3.12",
+      "defusedxml": "0.7.1",
+      "graphql-core": "3.3.2"
+    },
+    "installed": {
+      "PyJWT": "2.15.1",
+      "cryptography": "50.0.2",
+      "cffi": "2.1.1",
+      "pycparser": "3.12",
+      "defusedxml": "0.7.1",
+      "graphql-core": "3.3.2"
+    }
+  },
+  "cases_selected": [
+    "isolation-probe",
+    "bola-read-other-user-record",
+    "bfla-admin-route",
+    "bopla-mass-assignment",
+    "bopla-excessive-data-exposure",
+    "oauth-redirect-uri-exact-match",
+    "oauth-state-csrf",
+    "oauth-pkce-code-injection",
+    "oidc-id-token-alg-none",
+    "oidc-id-token-alg-confusion",
+    "oidc-id-token-wrong-issuer",
+    "oidc-id-token-wrong-audience",
+    "oidc-id-token-expired",
+    "oidc-id-token-nonce-mismatch",
+    "session-rotation-on-login",
+    "session-cookie-attributes",
+    "session-logout-server-side",
+    "session-idle-timeout",
+    "refresh-token-rotation-reuse",
+    "rate-limit-429-retry-after",
+    "max-page-size",
+    "max-body-size",
+    "upload-type-by-content",
+    "archive-zip-slip",
+    "archive-decompression-bomb",
+    "xml-external-entity",
+    "webhook-constant-time-compare",
+    "webhook-stale-timestamp",
+    "webhook-replay",
+    "graphql-depth-limit",
+    "graphql-alias-limit",
+    "graphql-introspection-disabled",
+    "fail-closed-authz-exception",
+    "error-problem-details-no-stacktrace"
+  ],
+  "inputs": [
+    {
+      "path": "impl/fixed_api.py",
+      "sha256": "4aa964a9fb9f658463bc54237d307e95ed1f8387f05cc932d2df936446778f9c",
+      "expected_sha256": "4aa964a9fb9f658463bc54237d307e95ed1f8387f05cc932d2df936446778f9c",
+      "match": true
+    },
+    {
+      "path": "impl/labcore.py",
+      "sha256": "9bf5509ca4d4ae791e7df728a48902853fe3ac36c0a4d6c960a59a6dc307a577",
+      "expected_sha256": "9bf5509ca4d4ae791e7df728a48902853fe3ac36c0a4d6c960a59a6dc307a577",
+      "match": true
+    },
+    {
+      "path": "impl/vulnerable_api.py",
+      "sha256": "f7c82de0d8caf0e32984bbc321670b0db19726105f896c9e717a93b039e387e9",
+      "expected_sha256": "f7c82de0d8caf0e32984bbc321670b0db19726105f896c9e717a93b039e387e9",
+      "match": true
+    },
+    {
+      "path": "requirements-secure-api.txt",
+      "sha256": "a5aeeb7ce12e0eb23a1b742fbcd37d5a173b10772df5b10203ce524da3ca95c3",
+      "expected_sha256": "a5aeeb7ce12e0eb23a1b742fbcd37d5a173b10772df5b10203ce524da3ca95c3",
+      "match": true
+    },
+    {
+      "path": "run_lab.py",
+      "sha256": "0556174505c1342a7a1061a82828b818f196825d0f3ad702cdc77e89b5049c82",
+      "expected_sha256": "0556174505c1342a7a1061a82828b818f196825d0f3ad702cdc77e89b5049c82",
+      "match": true
+    }
+  ],
+  "results": [
+    {
+      "id": "isolation-probe",
+      "kind": "isolation",
+      "action": "isolation-probe",
+      "description": "Egress to 192.0.2.1:443 fails with ENETUNREACH, loopback is up, and labcore.serve refuses 0.0.0.0, ::, 192.0.2.1 and host names",
+      "references": [
+        "RFC 5737 (192.0.2.0/24 TEST-NET-1)"
+      ],
+      "expected": {
+        "egress": "ENETUNREACH",
+        "non_loopback_bind_refused": true
+      },
+      "observed": {
+        "egress": "ENETUNREACH",
+        "loopback_closed_port": "ECONNREFUSED",
+        "non_loopback_bind_refused": {
+          "0.0.0.0": true,
+          "::": true,
+          "192.0.2.1": true,
+          "app.example.test": true
+        },
+        "default_bind": "127.0.0.1",
+        "netns": true
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "bola-read-other-user-record",
+      "kind": "authz",
+      "action": "bola",
+      "description": "Alice reads and rewrites Bob's invoice 102 by changing the ID; the fixed API answers 404 and the record is unchanged",
+      "references": [
+        "OWASP API1:2023 Broken Object Level Authorization"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "own_read": 200,
+            "other_read": 200,
+            "other_write": 200,
+            "other_record_changed": true
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "own_read": 200,
+            "other_read": 404,
+            "other_write": 404,
+            "other_record_changed": false
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "bfla-admin-route",
+      "kind": "authz",
+      "action": "bfla",
+      "description": "A non-admin lists users and disables Bob through /api/admin; the fixed API answers 403",
+      "references": [
+        "OWASP API5:2023 Broken Function Level Authorization"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "user_list": 200,
+            "user_disable": 200,
+            "bob_disabled": true,
+            "admin_list": 200
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "user_list": 403,
+            "user_disable": 403,
+            "bob_disabled": false,
+            "admin_list": 200
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "bopla-mass-assignment",
+      "kind": "authz",
+      "action": "mass-assignment",
+      "description": "PATCH /api/users/me with role=admin; the fixed API refuses properties outside its allowlist",
+      "references": [
+        "OWASP API3:2023 Broken Object Property Level Authorization"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "attack_status": 200,
+            "role_after": "admin",
+            "benign_status": 200
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "attack_status": 400,
+            "role_after": "user",
+            "benign_status": 200
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "bopla-excessive-data-exposure",
+      "kind": "authz",
+      "action": "data-exposure",
+      "description": "GET /api/users/2 returns email, password_hash and mfa_secret; the fixed API returns id and display_name only",
+      "references": [
+        "OWASP API3:2023 Broken Object Property Level Authorization"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "status": 200,
+            "fields": [
+              "disabled",
+              "display_name",
+              "email",
+              "id",
+              "mfa_secret",
+              "password_hash",
+              "role",
+              "username"
+            ],
+            "sensitive_fields_exposed": [
+              "email",
+              "mfa_secret",
+              "password_hash"
+            ]
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "status": 200,
+            "fields": [
+              "display_name",
+              "id"
+            ],
+            "sensitive_fields_exposed": []
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "oauth-redirect-uri-exact-match",
+      "kind": "oauth",
+      "action": "redirect-uri",
+      "description": "The authorization server sends a code to https://app.example.test.attacker.example.test/collect under a prefix match; exact matching refuses it",
+      "references": [
+        "RFC 9700 section 2.1 and 4.1.3",
+        "ASVS 5.0.0 10.4.1"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "attacker_redirect_uri": "https://app.example.test.attacker.example.test/collect",
+            "attacker_result": "code sent to attacker URI"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "attacker_redirect_uri": "https://app.example.test.attacker.example.test/collect",
+            "attacker_result": "invalid_request"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "oauth-state-csrf",
+      "kind": "oauth",
+      "action": "state-csrf",
+      "description": "Login CSRF: the victim's browser completes the attacker's authorization response and is logged in as mallory; the fixed client checks the state bound to its __Host- cookie",
+      "references": [
+        "RFC 9700 section 2.1 and 4.7.1"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "authorization_request_has_state": false,
+            "victim_callback": 200,
+            "victim_logged_in_as": "mallory"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "authorization_request_has_state": true,
+            "victim_callback": 400,
+            "victim_logged_in_as": null
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "oauth-pkce-code-injection",
+      "kind": "oauth",
+      "action": "pkce-injection",
+      "description": "A stolen code for Bob is injected into the attacker's own login; with PKCE S256 the attacker's code_verifier does not match and the AS refuses it",
+      "references": [
+        "RFC 9700 section 2.1.1 and 4.5",
+        "RFC 7636 section 4.2 and 4.6",
+        "ASVS 5.0.0 10.4.6"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "code_challenge_method": null,
+            "code_challenge_length": 0,
+            "injected_code_callback": 200,
+            "attacker_logged_in_as": "bob",
+            "oauth_error": null
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "code_challenge_method": "S256",
+            "code_challenge_length": 43,
+            "injected_code_callback": 400,
+            "attacker_logged_in_as": null,
+            "oauth_error": "invalid_grant"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "oidc-id-token-alg-none",
+      "kind": "oidc",
+      "action": "alg-none",
+      "description": "An unsigned ID token with alg none is accepted by the hand-written verifier; PyJWT with algorithms=[\"RS256\"] refuses it",
+      "references": [
+        "RFC 8725 section 2.1 and 3.1",
+        "ASVS 5.0.0 9.1.1 and 9.1.2"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "accepted"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "InvalidAlgorithmError: The specified alg value is not allowed"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "oidc-id-token-alg-confusion",
+      "kind": "oidc",
+      "action": "alg-confusion",
+      "description": "An HS256 token MACed with the AS's RSA public key PEM is accepted when the verifier trusts the alg header",
+      "references": [
+        "RFC 8725 section 3.1",
+        "ASVS 5.0.0 9.1.2"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "accepted"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "InvalidAlgorithmError: The specified alg value is not allowed"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "oidc-id-token-wrong-issuer",
+      "kind": "oidc",
+      "action": "wrong-issuer",
+      "description": "An ID token with iss https://other-as.example.test is accepted without an issuer check",
+      "references": [
+        "OpenID Connect Core 1.0 section 3.1.3.7 (step 2)",
+        "RFC 8725 section 3.8"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "accepted"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "InvalidIssuerError: Invalid issuer"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "oidc-id-token-wrong-audience",
+      "kind": "oidc",
+      "action": "wrong-audience",
+      "description": "An ID token for another-client is accepted without an audience check",
+      "references": [
+        "OpenID Connect Core 1.0 section 3.1.3.7 (step 3)",
+        "RFC 8725 section 3.9",
+        "ASVS 5.0.0 9.2.3 and 10.5.4"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "accepted"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "InvalidAudienceError: Audience doesn't match"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "oidc-id-token-expired",
+      "kind": "oidc",
+      "action": "expired",
+      "description": "An ID token that expired 10 minutes ago is accepted without an exp check",
+      "references": [
+        "OpenID Connect Core 1.0 section 3.1.3.7 (step 9)",
+        "ASVS 5.0.0 9.2.1"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "accepted"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "ExpiredSignatureError: Signature has expired"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "oidc-id-token-nonce-mismatch",
+      "kind": "oidc",
+      "action": "nonce",
+      "description": "An ID token carrying another login's nonce is accepted without a nonce check",
+      "references": [
+        "OpenID Connect Core 1.0 section 3.1.3.7 (step 11)",
+        "ASVS 5.0.0 10.5.1"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "accepted"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "valid_rs256_token": "accepted",
+            "forged_token": "nonce missing or does not match"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "session-rotation-on-login",
+      "kind": "session",
+      "action": "session-fixation",
+      "description": "Session fixation: a pre-login session ID planted by an attacker is still valid, and authenticated, after login",
+      "references": [
+        "OWASP Session Management Cheat Sheet: Renew the Session ID After Any Privilege Level Change",
+        "ASVS 5.0.0 7.2.4"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "session_id_changed": false,
+            "planted_id_after_login": 200
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "session_id_changed": true,
+            "planted_id_after_login": 401
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "session-cookie-attributes",
+      "kind": "session",
+      "action": "cookie-attributes",
+      "description": "The session cookie lacks Secure, HttpOnly, SameSite=Strict|Lax and the __Host- prefix",
+      "references": [
+        "ASVS 5.0.0 3.3.1, 3.3.2, 3.3.3 and 3.3.4",
+        "OWASP Session Management Cheat Sheet"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "cookie_name": "sid",
+            "attributes": [
+              "path"
+            ],
+            "missing": [
+              "secure",
+              "httponly",
+              "samesite=strict|lax",
+              "__Host- prefix with Path=/ and no Domain"
+            ]
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "cookie_name": "__Host-sid",
+            "attributes": [
+              "httponly",
+              "path",
+              "samesite",
+              "secure"
+            ],
+            "missing": []
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "session-logout-server-side",
+      "kind": "session",
+      "action": "logout",
+      "description": "A session cookie saved before logout still works after it",
+      "references": [
+        "ASVS 5.0.0 7.4.1"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "replayed_cookie_after_logout": 200
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "replayed_cookie_after_logout": 401
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "session-idle-timeout",
+      "kind": "session",
+      "action": "idle-timeout",
+      "description": "A session is still valid after 31 idle minutes (the fixed API uses a 15-minute idle and 8-hour absolute timeout)",
+      "references": [
+        "ASVS 5.0.0 7.3.1",
+        "OWASP Session Management Cheat Sheet (idle and absolute timeouts)"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "idle_minutes": 31,
+            "after_idle": 200
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "idle_minutes": 31,
+            "after_idle": 401
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "refresh-token-rotation-reuse",
+      "kind": "session",
+      "action": "refresh-rotation",
+      "description": "A refresh token used once can be used again; the fixed API rotates it and revokes the whole family on reuse",
+      "references": [
+        "RFC 9700 section 4.14.2",
+        "ASVS 5.0.0 10.4.5"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "rotated": false,
+            "reuse_of_old_token": 200,
+            "newest_token_after_reuse": 200
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "rotated": true,
+            "reuse_of_old_token": 400,
+            "newest_token_after_reuse": 400
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "rate-limit-429-retry-after",
+      "kind": "resource",
+      "action": "rate-limit",
+      "description": "Eight searches in a row are all served; the fixed API answers 429 with Retry-After after five",
+      "references": [
+        "OWASP API4:2023 Unrestricted Resource Consumption",
+        "RFC 6585 section 4",
+        "RFC 9110 section 10.2.3"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "statuses": [
+              200,
+              200,
+              200,
+              200,
+              200,
+              200,
+              200,
+              200
+            ],
+            "retry_after": null
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "statuses": [
+              200,
+              200,
+              200,
+              200,
+              200,
+              429,
+              429,
+              429
+            ],
+            "retry_after": "60"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "max-page-size",
+      "kind": "resource",
+      "action": "page-size",
+      "description": "limit=100000 returns all 500 items; the fixed API caps the page at 50",
+      "references": [
+        "OWASP API4:2023 Unrestricted Resource Consumption"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "requested": 100000,
+            "returned": 500,
+            "policy_limit": 50
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "requested": 100000,
+            "returned": 50,
+            "policy_limit": 50
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "max-body-size",
+      "kind": "resource",
+      "action": "body-size",
+      "description": "A 1 MiB JSON body is read and stored; the fixed API answers 413 from Content-Length before reading it",
+      "references": [
+        "OWASP API4:2023 Unrestricted Resource Consumption",
+        "RFC 9110 section 15.5.14"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "body_bytes": 1048588,
+            "big_status": 201,
+            "small_status": 201
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "body_bytes": 1048588,
+            "big_status": 413,
+            "small_status": 201
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "upload-type-by-content",
+      "kind": "parser",
+      "action": "upload-type",
+      "description": "An HTML document named avatar.png is stored; the fixed API checks the PNG signature and IHDR chunk and generates the file name",
+      "references": [
+        "ASVS 5.0.0 5.2.1 and 5.2.2",
+        "OWASP File Upload Cheat Sheet"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "html_named_png": 201,
+            "real_png": 201,
+            "stored_as": "avatar.png"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "html_named_png": 415,
+            "real_png": 201,
+            "stored_as": "cb92a542e99040fdaa4a6d9a58328168.png"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "archive-zip-slip",
+      "kind": "parser",
+      "action": "zip-slip",
+      "description": "A zip member named ../zip-slip-escaped.txt is written outside the extraction directory (inside the run's temporary sandbox)",
+      "references": [
+        "ASVS 5.0.0 5.3.3",
+        "Snyk Zip Slip disclosure (2018)"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "member": "../zip-slip-escaped.txt",
+            "import_status": 201,
+            "file_written_outside_destination": true
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "member": "../zip-slip-escaped.txt",
+            "import_status": 400,
+            "file_written_outside_destination": false
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "archive-decompression-bomb",
+      "kind": "parser",
+      "action": "zip-bomb",
+      "description": "A 16 KiB-class zip that inflates to 16 MiB of zeros is extracted; the fixed API checks sizes, file count and ratio before extracting",
+      "references": [
+        "ASVS 5.0.0 5.2.3",
+        "Python zipfile documentation: Decompression pitfalls"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "archive_bytes": 16426,
+            "declared_uncompressed": 16777216,
+            "import_status": 201,
+            "extracted_bytes": 16777216
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "archive_bytes": 16426,
+            "declared_uncompressed": 16777216,
+            "import_status": 413,
+            "extracted_bytes": 0
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "xml-external-entity",
+      "kind": "parser",
+      "action": "xxe",
+      "description": "A SAX parser with external general entities on returns the contents of a sandbox file; defusedxml with forbid_dtd=True refuses the DTD",
+      "references": [
+        "OWASP XML External Entity Prevention Cheat Sheet",
+        "defusedxml 0.7.1 forbid_dtd"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "external_entity": "file URI of a sandbox file",
+            "attack_status": 200,
+            "secret_in_response": true
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "external_entity": "file URI of a sandbox file",
+            "attack_status": 400,
+            "secret_in_response": false
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "webhook-constant-time-compare",
+      "kind": "webhook",
+      "action": "webhook-constant-time",
+      "description": "Instrumented: the signature check never calls hmac.compare_digest (it uses ==)",
+      "references": [
+        "Python hmac.compare_digest documentation",
+        "Standard Webhooks specification (constant-time comparison)"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "compare_digest_calls": 0,
+            "valid_signature": 200,
+            "bad_signature": 401,
+            "method": "instrumented: counts hmac.compare_digest calls"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "compare_digest_calls": 1,
+            "valid_signature": 200,
+            "bad_signature": 401,
+            "method": "instrumented: counts hmac.compare_digest calls"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "webhook-stale-timestamp",
+      "kind": "webhook",
+      "action": "webhook-stale",
+      "description": "A correctly signed delivery with a one-hour-old webhook-timestamp is processed; the fixed API allows 5 minutes",
+      "references": [
+        "Standard Webhooks specification (timestamp tolerance)",
+        "Stripe webhook documentation (default tolerance 5 minutes)"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "timestamp_age_seconds": 3600,
+            "stale_status": 200
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "timestamp_age_seconds": 3600,
+            "stale_status": 401
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "webhook-replay",
+      "kind": "webhook",
+      "action": "webhook-replay",
+      "description": "The same signed delivery sent twice is processed twice; the fixed API remembers webhook-id",
+      "references": [
+        "Standard Webhooks specification (webhook-id as idempotency key)"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "first": 200,
+            "second": 200,
+            "times_processed": 2
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "first": 200,
+            "second": 200,
+            "times_processed": 1
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "graphql-depth-limit",
+      "kind": "graphql",
+      "action": "graphql-depth",
+      "description": "A query nested 8 fields deep executes; the fixed API's validation rule allows 5",
+      "references": [
+        "ASVS 5.0.0 4.3.1",
+        "OWASP GraphQL Cheat Sheet",
+        "OWASP API4:2023 Unrestricted Resource Consumption"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "attack_status": 200,
+            "errors": [],
+            "query_depth": 8
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "attack_status": 400,
+            "errors": [
+              "query depth 8 exceeds the limit of 5"
+            ],
+            "query_depth": 8
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "graphql-alias-limit",
+      "kind": "graphql",
+      "action": "graphql-aliases",
+      "description": "One request with 30 aliased copies of user(id: 1) executes; the fixed API allows 10 aliases",
+      "references": [
+        "ASVS 5.0.0 4.3.1",
+        "OWASP GraphQL Cheat Sheet (batching attacks)"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "attack_status": 200,
+            "errors": [],
+            "aliases": 30
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "attack_status": 400,
+            "errors": [
+              "30 aliases exceed the limit of 10"
+            ],
+            "aliases": 30
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "graphql-introspection-disabled",
+      "kind": "graphql",
+      "action": "graphql-introspection",
+      "description": "{ __schema { types { name } } } returns the schema; the fixed API adds graphql-core's NoSchemaIntrospectionCustomRule",
+      "references": [
+        "ASVS 5.0.0 4.3.2",
+        "OWASP GraphQL Cheat Sheet"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "attack_status": 200,
+            "errors": [],
+            "query": "__schema"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "attack_status": 400,
+            "errors": [
+              "GraphQL introspection has been disabled, but the requested query contained the field '__schema'.",
+              "GraphQL introspection has been disabled, but the requested query contained the field 'types'."
+            ],
+            "query": "__schema"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "fail-closed-authz-exception",
+      "kind": "errors",
+      "action": "fail-closed",
+      "description": "While the policy service is down, a non-owner reads report 7 because the exception handler allows access; the fixed API answers 503",
+      "references": [
+        "ASVS 5.0.0 16.5.3",
+        "OWASP Top 10:2025 A10:2025 Mishandling of Exceptional Conditions (CWE-636)"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "policy_up_non_owner": 403,
+            "policy_down_non_owner": 200
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "policy_up_non_owner": 404,
+            "policy_down_non_owner": 503
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "error-problem-details-no-stacktrace",
+      "kind": "errors",
+      "action": "problem-details",
+      "description": "A ZeroDivisionError returns a Python traceback as text/plain; the fixed API returns an RFC 9457 application/problem+json body and logs the detail server-side",
+      "references": [
+        "RFC 9457 section 3 and 5",
+        "ASVS 5.0.0 16.5.1 and 16.5.4"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "status": 500,
+            "content_type": "text/plain",
+            "traceback_in_body": true,
+            "problem_members": null,
+            "server_log_entries": 0
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "status": 500,
+            "content_type": "application/problem+json",
+            "traceback_in_body": false,
+            "problem_members": [
+              "status",
+              "title",
+              "type"
+            ],
+            "server_log_entries": 1
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    }
+  ],
+  "summary": {
+    "pass": 34,
+    "fail": 0,
+    "error": 0,
+    "not-run": 0,
+    "total": 34,
+    "input_hashes_match": true,
+    "package_pins_match": true,
+    "complete": true,
+    "overall": "pass"
+  }
+}

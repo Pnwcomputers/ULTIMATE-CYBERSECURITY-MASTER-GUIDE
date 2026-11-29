@@ -1,6 +1,6 @@
 # Secure API Lab: Vulnerable vs Fixed
 
-_Last reviewed: 2026-11-28 (no CI evidence committed yet; synthetic, illustrative teaching code only)_
+_Last reviewed: 2026-11-28 (34 of 34 cases passed in CI run 46231509292; synthetic, illustrative teaching code only)_
 
 **Prerequisites:** [Web application testing methodology](../../methodology.md) · [OWASP Top 10 overview](../../owasp-top-10.md) · [Web application security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
 
@@ -117,7 +117,48 @@ The references are the requirement or section each check is built from: [OWASP A
 
 ## Observed CI Evidence
 
-No CI evidence is committed yet. This section is filled in only from an `evidence/ci-run-<id>.json` file downloaded from a CI run.
+Evidence: [`evidence/ci-run-46231509292.json`](./evidence/ci-run-46231509292.json), downloaded from the `secure-api-evidence-46231509292` artifact of [CI run 46231509292](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46231509292) (commit `a36a31f`).
+
+- **Runner:** Python 3.12.16 on `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`, `expat_2.9.0`, isolation `unshare -rn`; every server bound `127.0.0.1`.
+- **Dependencies:** PyJWT 2.15.1, cryptography 50.0.2, cffi 2.1.1, pycparser 3.12, defusedxml 0.7.1, graphql-core 3.3.2, all matching the pins.
+- **Summary:** 34 of 34 cases passed, with input hashes and dependency versions matching the manifest. In every non-probe case the vulnerable side reported `flaw_detected: true`, the fixed side `false`, and both sanity checks held.
+
+| Case | Kind | Vulnerable (flaw detected) | Fixed (no flaw) | Observed |
+| --- | --- | --- | --- | --- |
+| `isolation-probe` | isolation | egress `ENETUNREACH`, closed loopback port `ECONNREFUSED` | all four non-loopback binds refused | observed pass |
+| `bola-read-other-user-record` | authz | read 200, write 200, record changed: true | read 404, write 404, record changed: false | observed pass |
+| `bfla-admin-route` | authz | list 200, disable 200 | list 403, disable 403 | observed pass |
+| `bopla-mass-assignment` | authz | 200, role after: `admin` | 400, role after: `user` | observed pass |
+| `bopla-excessive-data-exposure` | authz | sensitive fields: `email`, `mfa_secret`, `password_hash` | sensitive fields: none | observed pass |
+| `oauth-redirect-uri-exact-match` | oauth | code sent to the attacker URI | `invalid_request` | observed pass |
+| `oauth-state-csrf` | oauth | callback 200, logged in as `mallory` | callback 400, not logged in | observed pass |
+| `oauth-pkce-code-injection` | oauth | no PKCE, callback 200, logged in as `bob` | method `S256`, callback 400, not logged in, `invalid_grant` | observed pass |
+| `oidc-id-token-alg-none` | oidc | accepted | `InvalidAlgorithmError` | observed pass |
+| `oidc-id-token-alg-confusion` | oidc | accepted | `InvalidAlgorithmError` | observed pass |
+| `oidc-id-token-wrong-issuer` | oidc | accepted | `InvalidIssuerError` | observed pass |
+| `oidc-id-token-wrong-audience` | oidc | accepted | `InvalidAudienceError` | observed pass |
+| `oidc-id-token-expired` | oidc | accepted | `ExpiredSignatureError` | observed pass |
+| `oidc-id-token-nonce-mismatch` | oidc | accepted | "nonce missing or does not match" | observed pass |
+| `session-rotation-on-login` | session | planted ID after login: 200 | planted ID after login: 401 | observed pass |
+| `session-cookie-attributes` | session | `sid`, missing 4 of 4 | `__Host-sid`, missing 0 of 4 | observed pass |
+| `session-logout-server-side` | session | replayed cookie: 200 | replayed cookie: 401 | observed pass |
+| `session-idle-timeout` | session | after 31 min: 200 | after 31 min: 401 | observed pass |
+| `refresh-token-rotation-reuse` | session | rotated: false, reuse 200, newest after reuse 200 | rotated: true, reuse 400, newest after reuse 400 | observed pass |
+| `rate-limit-429-retry-after` | resource | 0 of 8 got 429 | 3 of 8 got 429, `Retry-After: 60` | observed pass |
+| `max-page-size` | resource | 500 items | 50 items | observed pass |
+| `max-body-size` | resource | 1 MiB body: 201 | 1 MiB body: 413 | observed pass |
+| `upload-type-by-content` | parser | HTML as PNG: 201 | HTML as PNG: 415 | observed pass |
+| `archive-zip-slip` | parser | 201, written outside: true | 400, written outside: false | observed pass |
+| `archive-decompression-bomb` | parser | 201, 16777216 bytes extracted | 413, 0 bytes extracted | observed pass |
+| `xml-external-entity` | parser | 200, secret in response: true | 400, secret in response: false | observed pass |
+| `webhook-constant-time-compare` | webhook | `compare_digest` calls: 0 | `compare_digest` calls: 1 | observed pass |
+| `webhook-stale-timestamp` | webhook | 1-hour-old delivery: 200 | 1-hour-old delivery: 401 | observed pass |
+| `webhook-replay` | webhook | processed 2 time(s) | processed 1 time(s) | observed pass |
+| `graphql-depth-limit` | graphql | 200 | 400, "query depth 8 exceeds the limit of 5" | observed pass |
+| `graphql-alias-limit` | graphql | 200 | 400, "30 aliases exceed the limit of 10" | observed pass |
+| `graphql-introspection-disabled` | graphql | 200, schema returned | 400, introspection disabled error | observed pass |
+| `fail-closed-authz-exception` | errors | policy down: 200 | policy down: 503 | observed pass |
+| `error-problem-details-no-stacktrace` | errors | 500 `text/plain`, traceback: true | 500 `application/problem+json`, traceback: false | observed pass |
 
 ## Evidence Interpretation
 
