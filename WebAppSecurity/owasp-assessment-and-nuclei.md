@@ -1,6 +1,6 @@
 # OWASP Standards, Test Cases and Nuclei Template Review
 
-_Last reviewed: 2026-11-02 (upstream references; no target scanning performed)_
+_Last reviewed: 2026-11-29 (OWASP release status rechecked; no target scanning performed)_
 
 > [!CAUTION]
 > **Authorized testing only.** Identify written scope, approved accounts, maintenance

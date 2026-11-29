@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 650" role="img" aria-labelledby="title desc">
+  <title id="title">Identity token containment and revocation boundaries</title>
+  <desc id="desc">A stolen bearer credential may continue reaching a resource after a password reset or account change. Responders first preserve evidence and identify credential types, then disable or rotate the source credential, explicitly revoke sessions or add provider denies, contain resource access, hunt for persistence and newly issued credentials, and verify rejection at the identity provider and resource. Exact revocation behavior and delay are provider and token specific.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b8cbe0"/></marker>
+  </defs>
+  <rect width="1240" height="650" rx="22" fill="#0b1223"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="38" y="58" font-size="31" font-weight="700" fill="#f8fafc">Token theft: containment has several boundaries</text>
+    <text x="38" y="91" font-size="17" fill="#b8cbe0">A password reset alone does not prove that every issued token, key, cookie, or resource session is unusable.</text>
+
+    <rect x="40" y="135" width="250" height="150" rx="16" fill="#3a1f2b" stroke="#fb7185" stroke-width="2"/>
+    <text x="62" y="171" font-size="20" font-weight="700" fill="#fecdd3">Stolen credential</text>
+    <text x="62" y="207" font-size="16" fill="#f8fafc">Cookie • refresh token</text>
+    <text x="62" y="234" font-size="16" fill="#f8fafc">access token • API key</text>
+    <text x="62" y="261" font-size="16" fill="#f8fafc">signing key</text>
+
+    <path d="M290 210H350" stroke="#b8cbe0" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="365" y="135" width="250" height="150" rx="16" fill="#172d41" stroke="#60a5fa" stroke-width="2"/>
+    <text x="387" y="171" font-size="20" font-weight="700" fill="#93c5fd">Identity provider</text>
+    <text x="387" y="207" font-size="16" fill="#f8fafc">Disable or rotate source</text>
+    <text x="387" y="234" font-size="16" fill="#f8fafc">Revoke sessions/tokens</text>
+    <text x="387" y="261" font-size="16" fill="#f8fafc">Add provider deny if needed</text>
+
+    <path d="M615 210H675" stroke="#b8cbe0" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="690" y="135" width="250" height="150" rx="16" fill="#172d41" stroke="#c084fc" stroke-width="2"/>
+    <text x="712" y="171" font-size="20" font-weight="700" fill="#d8b4fe">Resource boundary</text>
+    <text x="712" y="207" font-size="16" fill="#f8fafc">Existing access token</text>
+    <text x="712" y="234" font-size="16" fill="#f8fafc">App/session cache</text>
+    <text x="712" y="261" font-size="16" fill="#f8fafc">Resource-based policy</text>
+
+    <path d="M940 210H1000" stroke="#b8cbe0" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="1015" y="135" width="185" height="150" rx="16" fill="#17352e" stroke="#34d399" stroke-width="2"/>
+    <text x="1037" y="171" font-size="20" font-weight="700" fill="#6ee7b7">Verify</text>
+    <text x="1037" y="207" font-size="16" fill="#f8fafc">New use rejected</text>
+    <text x="1037" y="234" font-size="16" fill="#f8fafc">Logs show outcome</text>
+    <text x="1037" y="261" font-size="16" fill="#f8fafc">No persistence remains</text>
+
+    <rect x="40" y="334" width="1160" height="216" rx="18" fill="#13263a" stroke="#405b73" stroke-width="2"/>
+    <text x="66" y="375" font-size="21" font-weight="700" fill="#f8fafc">Response order</text>
+    <circle cx="91" cy="421" r="20" fill="#60a5fa"/><text x="91" y="428" text-anchor="middle" font-size="18" font-weight="700" fill="#07111f">1</text>
+    <text x="125" y="416" font-size="17" font-weight="700" fill="#dceaf7">Preserve and classify</text><text x="125" y="441" font-size="15" fill="#b8cbe0">Record identifiers, issue time, source and evidence before destructive changes.</text>
+    <circle cx="91" cy="493" r="20" fill="#60a5fa"/><text x="91" y="500" text-anchor="middle" font-size="18" font-weight="700" fill="#07111f">2</text>
+    <text x="125" y="488" font-size="17" font-weight="700" fill="#dceaf7">Stop issuance and reuse</text><text x="125" y="513" font-size="15" fill="#b8cbe0">Rotate keys, revoke sessions, disable access, and apply resource controls where required.</text>
+    <circle cx="650" cy="421" r="20" fill="#60a5fa"/><text x="650" y="428" text-anchor="middle" font-size="18" font-weight="700" fill="#07111f">3</text>
+    <text x="684" y="416" font-size="17" font-weight="700" fill="#dceaf7">Hunt for persistence</text><text x="684" y="441" font-size="15" fill="#b8cbe0">Check grants, new keys, role assumptions, federation changes and created accounts.</text>
+    <circle cx="650" cy="493" r="20" fill="#60a5fa"/><text x="650" y="500" text-anchor="middle" font-size="18" font-weight="700" fill="#07111f">4</text>
+    <text x="684" y="488" font-size="17" font-weight="700" fill="#dceaf7">Prove containment</text><text x="684" y="513" font-size="15" fill="#b8cbe0">Test each credential class and resource; retain timestamps and provider responses.</text>
+
+    <rect x="40" y="580" width="1160" height="43" rx="10" fill="#4b3218" stroke="#f59e0b"/>
+    <text x="60" y="607" font-size="16" fill="#fde68a">Revocation delay and residual validity are provider-, service-, and token-specific; use the documented limits below.</text>
+  </g>
+</svg>

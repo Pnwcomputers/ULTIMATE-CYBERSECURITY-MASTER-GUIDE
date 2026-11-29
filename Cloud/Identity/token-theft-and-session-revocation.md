@@ -37,6 +37,10 @@ When credentials or sessions are compromised, revoke them in an order that actua
 | Long-lived workload secrets | Access keys, client secrets, service account keys | No user involved | [T1552 Unsecured Credentials](https://attack.mitre.org/techniques/T1552/) |
 | Forged SAML tokens | The IdP's token-signing private key | The attacker mints new tokens with any claims | [T1606.002 SAML Tokens](https://attack.mitre.org/techniques/T1606/002/) |
 
+![Identity token containment crosses credential, identity-provider and resource boundaries](../../assets/diagrams/identity-token-revocation-boundaries.svg)
+
+*Classify every credential type and verify rejection at the resource; provider-side changes alone are not proof of containment.*
+
 Useful Entra sign-in fields for spotting replay: `IPAddress`, `AutonomousSystemNumber`, `UserAgent`, `SessionId`, `UniqueTokenIdentifier`, `IncomingTokenType`, `AuthenticationProtocol` and `TokenProtectionStatusDetails` ([SigninLogs reference](https://learn.microsoft.com/azure/azure-monitor/reference/tables/signinlogs)). A session used from a new network shortly after an interactive sign-in elsewhere is a common lead; check non-interactive sign-ins (`AADNonInteractiveUserSignInLogs`) as well: Microsoft lists "A client app uses an OAuth 2.0 refresh token to get an access token" among the events recorded there. For confidential clients, the logged IP of a non-interactive sign-in is the IP of the original token issuance, not the source of the refresh request ([non-interactive sign-ins](https://learn.microsoft.com/entra/identity/monitoring-health/concept-noninteractive-sign-ins)).
 
 ## 🧾 Federation & SAML Signing-Certificate Abuse
@@ -108,8 +112,14 @@ The IAM console's **Revoke active sessions** action attaches the inline policy `
 Deactivate first (reversible), investigate, then delete:
 
 ```bash
-# Placeholders: replace with the compromised key ID and its owner
-aws iam update-access-key --access-key-id <access-key-id> --status Inactive --user-name <iam-user-name>
+# Set these from the incident record; do not paste angle-bracket placeholders
+# into a shell because `<...>` is input-redirection syntax.
+ACCESS_KEY_ID='AKIAEXAMPLE'
+IAM_USER_NAME='example-user'
+aws iam update-access-key \
+  --access-key-id "$ACCESS_KEY_ID" \
+  --status Inactive \
+  --user-name "$IAM_USER_NAME"
 ```
 
 Status values are `Active`, `Inactive` and `Expired`; an inactive key can be reactivated ([update-access-key](https://docs.aws.amazon.com/cli/latest/reference/iam/update-access-key.html)). Then search CloudTrail for `AssumeRole`, `GetSessionToken` and `GetFederationToken` calls made with the key and revoke any sessions it created, as described above. Hunt for `CreateAccessKey` on other users (detection [`aws_cloudtrail_create_access_key_for_other_user.yml`](detections/rules/aws/aws_cloudtrail_create_access_key_for_other_user.yml)).

@@ -1,6 +1,6 @@
 # 🪪 OAuth 2.0 & OpenID Connect Implementation
 
-_Last reviewed: 2026-11-28_
+_Last reviewed: 2026-11-29_
 
 > [!CAUTION]
 > **Authorized use only.** Forged tokens, stolen-code replays and redirect tricks are shown here so you can test your own client and authorization server. Use the local [Secure API lab](labs/secure-api/README.md) or systems in a written scope. See [LEGAL.md](../LEGAL.md).
@@ -40,7 +40,7 @@ An authorization-code flow with exact redirect URIs, PKCE S256, a per-transactio
 
 ## Standards Status
 
-| Document | Status (checked 2026-11-28) |
+| Document | Status (checked 2026-11-29) |
 | --- | --- |
 | RFC 9700 Best Current Practice for OAuth 2.0 Security | BCP 240, January 2025; updates RFC 6749, 6750 and 6819 |
 | RFC 7636 PKCE | Standards Track, September 2015 |
@@ -79,8 +79,10 @@ tx_id = secrets.token_urlsafe(24)
 verifier = secrets.token_urlsafe(48)  # 64 unreserved characters (RFC 7636 4.1: 43-128)
 tx = {"state": secrets.token_urlsafe(24), "nonce": secrets.token_urlsafe(24),
       "verifier": verifier, "created": self.env.clock.now()}
-...
-"code_challenge": labcore.pkce_s256(verifier), "code_challenge_method": "S256"
+authorization_parameters = {
+    "code_challenge": labcore.pkce_s256(verifier),
+    "code_challenge_method": "S256",
+}
 ```
 
 On the callback it pops the transaction (one-time use), compares `state` with `hmac.compare_digest`, rejects transactions older than 10 minutes, and sends `code_verifier` with the token request.

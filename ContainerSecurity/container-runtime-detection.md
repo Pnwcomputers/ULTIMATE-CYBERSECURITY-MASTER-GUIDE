@@ -1,6 +1,6 @@
 # 👁️ Container Runtime Detection
 
-_Last reviewed: 2026-11-28 (source and release review only; Falco, Tetragon and Kubernetes audit logging were **not** run or CI-verified in this repository, see [Why This Is Not CI-Verified Here](#why-this-is-not-ci-verified-here))_
+_Last reviewed: 2026-11-29 (source and release review only; Falco, Tetragon and Kubernetes audit logging were **not** run or CI-verified in this repository, see [Why This Is Not CI-Verified Here](#why-this-is-not-ci-verified-here))_
 
 **Prerequisites:** [Container security](containers.md) · [Kubernetes security](kubernetes.md) · [Detection content validation](../IncidentResponse/SIEM/detection-content-validation.md).
 
@@ -61,7 +61,7 @@ docker run --rm -it --cap-drop all --cap-add sys_admin --cap-add sys_resource --
 
 Pin the image by digest in production; this repository did not record a digest for it.
 
-**Rules.** The [falcosecurity/rules](https://github.com/falcosecurity/rules) repository ships three maturity levels: stable (`falco_rules.yaml`, the only file bundled with Falco by default), incubating and sandbox. Its README says only the latest rules release is guaranteed to work with the latest Falco, and advises treating the rules "as examples" that need tuning. The latest rules release on 2026-11-28 was `falco-rules-5.2.0`.
+**Rules.** The [falcosecurity/rules](https://github.com/falcosecurity/rules) repository ships three maturity levels: stable (`falco_rules.yaml`, the only file bundled with Falco by default), incubating and sandbox. Its README says only the latest rules release is guaranteed to work with the latest Falco, and advises treating the rules "as examples" that need tuning. The latest rules release on 2026-11-29 was `falco-rules-5.2.0`.
 
 ## Tetragon
 

@@ -525,7 +525,7 @@ pvesm add nfs truenas-nfs --server <truenas-ip> --export /mnt/tank/proxmox --con
 ```
 
 **High Availability** (Optional for lab):
-```bash
+```text
 # Proxmox VE 8.x and earlier: HA group assignment for critical VMs (OPNsense, monitoring)
 ha-manager add vm:<vmid> --group <groupname> --max_restart 3
 
@@ -1146,25 +1146,25 @@ resource "proxmox_vm_qemu" "kali" {
   target_node = "pve-node1"
   clone       = "kali-template"
   memory      = 16384
-  
+
   cpu {
     cores = 6
   }
-  
+
   network {
     id     = 0
     bridge = "vmbr1"
     model  = "virtio"
     tag    = 20
   }
-  
+
   disk {
     slot    = "scsi0"
     type    = "disk"
     storage = "local-lvm"
     size    = "40G"
   }
-  
+
   # ipconfig0 is a Proxmox cloud-init setting: it only takes effect when the
   # VM has a cloud-init drive and the template's guest runs cloud-init.
   disk {
@@ -1172,7 +1172,7 @@ resource "proxmox_vm_qemu" "kali" {
     type    = "cloudinit"
     storage = "local-lvm"
   }
-  
+
   ipconfig0 = "ip=10.20.20.10/24"
 }
 
@@ -1182,11 +1182,11 @@ resource "proxmox_vm_qemu" "metasploitable2" {
   target_node = "pve-node1"
   clone       = "metasploitable2-template"
   memory      = 2048
-  
+
   cpu {
     cores = 1
   }
-  
+
   # Legacy Ubuntu 8.04 guest: emulated e1000/IDE devices are the conservative
   # choice (see the manual import notes above).
   network {
@@ -1195,14 +1195,14 @@ resource "proxmox_vm_qemu" "metasploitable2" {
     model  = "e1000"
     tag    = 30
   }
-  
+
   disk {
     slot    = "ide0"
     type    = "disk"
     storage = "local-lvm"
     size    = "10G"
   }
-  
+
   # Metasploitable 2 has no cloud-init, so ipconfig0 would not apply.
   # Set the static IP (10.30.30.70/24) inside the guest instead.
 }

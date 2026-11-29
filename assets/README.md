@@ -1298,3 +1298,11 @@ Original conceptual workflow for using an upstream cybersecurity collection to f
 | Diagram | Embedded guide |
 |---|---|
 | [Curated security collection evaluation](./diagrams/curated-security-collection-evaluation.svg) | [Curated GitHub security collections](../Documentation/awesome-hacking-collections-integration.md) |
+
+## Identity Incident Response Visual
+
+Original conceptual response flow. Revocation behavior and delay vary by provider, service and credential type; the linked guide documents those limits.
+
+| Diagram | Embedded guide |
+|---|---|
+| [Identity token containment boundaries](./diagrams/identity-token-revocation-boundaries.svg) | [Token theft & session revocation](../Cloud/Identity/token-theft-and-session-revocation.md#-theft-patterns) |

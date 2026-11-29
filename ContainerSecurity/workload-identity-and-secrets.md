@@ -1,6 +1,6 @@
 # 🔑 Workload Identity & Secrets
 
-_Last reviewed: 2026-11-28 (bound-token RBAC behaviour observed in [k8s-admission lab](labs/k8s-admission/README.md) CI run 46226561778; encryption at rest, external secret stores and cloud workload identity are from vendor and project documentation and were not tested here)_
+_Last reviewed: 2026-11-29 (bound-token RBAC behaviour observed in [k8s-admission lab](labs/k8s-admission/README.md) CI run 46226561778; release versions were checked against the projects' GitHub releases; encryption at rest, external secret stores and cloud workload identity are from vendor and project documentation and were not tested here)_
 
 **Prerequisites:** [Kubernetes security](kubernetes.md) · [Kubernetes admission, RBAC & network policy](kubernetes-admission-rbac-and-network-policy.md) · [Conditional access & workload identities](../Cloud/Identity/conditional-access-and-workload-identities.md).
 
@@ -96,7 +96,7 @@ The docs verify the result by reading the raw etcd value and checking it starts 
 
 Keeping the source of truth in a dedicated secret manager gives you rotation, access logs and revocation that Kubernetes Secrets lack.
 
-| Project | Latest release (2026-11-28) | Model |
+| Project | Latest release (2026-11-29) | Model |
 | --- | --- | --- |
 | [External Secrets Operator](https://github.com/external-secrets/external-secrets) | v2.15.0 | Controller that syncs values from an external store into Kubernetes Secrets. CNCF Sandbox project |
 | [Secrets Store CSI Driver](https://github.com/kubernetes-sigs/secrets-store-csi-driver) | v1.6.2 | "A subproject of Kubernetes SIG Auth". Mounts secrets into Pods as a volume through a `SecretProviderClass`; provider plugins exist for AWS, Azure, GCP and Vault |

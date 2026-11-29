@@ -2,7 +2,7 @@
 
 **Related reading:** [Software supply-chain assessment](software-supply-chain-assessment.md)
 
-_Last reviewed: 2026-11-28 (worked examples observed in [k8s-admission lab](labs/k8s-admission/README.md) CI run 46226561778, 24 of 24 cases, on a disposable kind v0.33.0 / Kubernetes v1.37.0 cluster; other statements are from Kubernetes and project documentation)_
+_Last reviewed: 2026-11-29 (release metadata rechecked; worked examples observed in [k8s-admission lab](labs/k8s-admission/README.md) CI run 46226561778, 24 of 24 cases, on a disposable kind v0.33.0 / Kubernetes v1.37.0 cluster; other statements are from Kubernetes and project documentation)_
 
 **Prerequisites:** [Kubernetes security](kubernetes.md) · [Container security](containers.md) · [Glossary](../GLOSSARY.md).
 
@@ -206,7 +206,7 @@ Gaps to close in a real policy: this one does not match `ephemeralContainers` (a
 | --- | --- | --- | --- |
 | Runs in | API server (built in) | Admission webhook | Admission webhook |
 | Language | CEL | YAML and CEL policy CRDs | Rego in `ConstraintTemplate`s |
-| Latest release (2026-11-28) | Ships with Kubernetes | v1.20.0 | v3.23.1 |
+| Latest release (2026-11-29) | Ships with Kubernetes | v1.20.0 | v3.23.1 |
 | Mutation | No (validation only); the separate built-in `MutatingAdmissionPolicy` is stable since v1.36 (feature-gate reference), not tested here | Yes (`MutatingPolicy` and `ClusterPolicy` CRDs) | Yes (mutation CRDs) |
 | Image signature checks | No | Yes (`ImageValidatingPolicy` with `cosign` and `notary` attestors) | Not built in; the README lists external data support |
 | Reporting | `Audit` action records violations in the API server audit log | Policy report CRDs | Audit functionality (README) |

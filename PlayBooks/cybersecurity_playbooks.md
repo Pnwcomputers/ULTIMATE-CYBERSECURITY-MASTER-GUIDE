@@ -457,18 +457,18 @@ grep -i "DUMP" /var/log/mysql/mysql.log
 
 ```sql
 -- Suspicious database activity
-SELECT * FROM information_schema.processlist 
+SELECT * FROM information_schema.processlist
 WHERE command != 'Sleep' AND user != 'system_user';
 
 -- Large data extractions
-SELECT * FROM mysql.slow_log 
-WHERE query_time > 10 
+SELECT * FROM mysql.slow_log
+WHERE query_time > 10
 ORDER BY start_time DESC;
 
 -- Failed authentication attempts
-SELECT username, COUNT(*) AS failures FROM failed_logins 
+SELECT username, COUNT(*) AS failures FROM failed_logins
 WHERE timestamp > DATE_SUB(NOW(), INTERVAL 24 HOUR)
-GROUP BY username 
+GROUP BY username
 HAVING COUNT(*) > 10;
 ```
 
@@ -1205,7 +1205,7 @@ sha256sum malware.exe
 ```
 
 ### Phase 3: Behavioral Analysis (Sandbox)
-```bash
+```text
 # Recommended sandboxes:
 - CAPEv2 / Cuckoo3 (Cuckoo Sandbox 2.x is legacy and unmaintained)
 - Any.run
