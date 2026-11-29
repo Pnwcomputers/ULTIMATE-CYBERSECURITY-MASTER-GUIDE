@@ -1,0 +1,39 @@
+# Example Splunk scoping for the identity rules. The index names are
+# placeholders; replace them with the indexes your add-ons actually write to.
+name: PNWC identity detections - example Splunk index scoping
+priority: 30
+allowed_backends:
+  - splunk
+transformations:
+  - id: aws_cloudtrail_index
+    type: add_condition
+    conditions:
+      index: example_aws_cloudtrail
+    rule_conditions:
+      - type: logsource
+        product: aws
+        service: cloudtrail
+  - id: entra_auditlogs_index
+    type: add_condition
+    conditions:
+      index: example_entra_auditlogs
+    rule_conditions:
+      - type: logsource
+        product: azure
+        service: auditlogs
+  - id: entra_signinlogs_index
+    type: add_condition
+    conditions:
+      index: example_entra_signinlogs
+    rule_conditions:
+      - type: logsource
+        product: azure
+        service: signinlogs
+  - id: gcp_audit_index
+    type: add_condition
+    conditions:
+      index: example_gcp_audit
+    rule_conditions:
+      - type: logsource
+        product: gcp
+        service: gcp.audit

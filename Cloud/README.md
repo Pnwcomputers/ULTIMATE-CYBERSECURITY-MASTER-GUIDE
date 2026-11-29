@@ -222,6 +222,7 @@ Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/g
 | **[aws.md](./aws.md)** | AWS security - IAM, S3, IMDS/SSRF credential theft, enumeration & privesc, hardening, logging | ✅ Complete |
 | **[azure.md](./azure.md)** | Azure & Entra ID - roles, consent/illicit-grant attacks, ROADtools/AzureHound, hardening | ✅ Complete |
 | **[gcp.md](./gcp.md)** | GCP - IAM, service accounts, privilege escalation, assessment, hardening | ✅ Complete |
+| **[Identity/detections/](./Identity/detections/README.md)** | Identity Sigma rules for Entra ID, CloudTrail and Cloud Audit Logs, with CI-checked conversions and synthetic sqlite evaluation | 🧪 Experimental |
 
 ---
 
@@ -263,6 +264,7 @@ Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/g
 - [aws.md](aws.md) - Amazon Web Services security
 - [azure.md](azure.md) - Microsoft Azure & Entra ID security
 - [gcp.md](gcp.md) - Google Cloud Platform security
+- [Identity/detections/README.md](Identity/detections/README.md) - Identity detection rules and CI evidence
 - [../WebAppSecurity/README.md](../WebAppSecurity/README.md) - Web app security (cloud-hosted apps)
 - [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms
 

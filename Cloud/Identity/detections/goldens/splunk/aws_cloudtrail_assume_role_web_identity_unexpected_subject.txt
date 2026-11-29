@@ -1,0 +1,1 @@
+index="example_aws_cloudtrail" eventSource="sts.amazonaws.com" eventName="AssumeRoleWithWebIdentity" responseElements.provider="*token.actions.githubusercontent.com*" NOT (responseElements.subjectFromWebIdentityToken IN ("repo:example-org/example-repo:ref:refs/heads/main", "repo:example-org/example-repo:environment:production"))

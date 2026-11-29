@@ -1,0 +1,2 @@
+index="example_aws_cloudtrail" eventSource="iam.amazonaws.com" eventName="CreateAccessKey"
+| where NOT 'userIdentity.userName'='requestParameters.userName'

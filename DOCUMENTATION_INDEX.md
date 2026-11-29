@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**461 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**462 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -15,7 +15,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | CAD | 9 | [Open section](#cad) |
 | CaseStudies | 7 | [Open section](#casestudies) |
 | Checklists | 18 | [Open section](#checklists) |
-| Cloud | 5 | [Open section](#cloud) |
+| Cloud | 6 | [Open section](#cloud) |
 | Compliance | 5 | [Open section](#compliance) |
 | ContainerSecurity | 5 | [Open section](#containersecurity) |
 | Cryptography | 16 | [Open section](#cryptography) |
@@ -186,6 +186,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 | Document | Repository Path |
 | --- | --- |
+| [README — Cloud/Identity/detections](./Cloud/Identity/detections/README.md) | `Cloud/Identity/detections/README.md` |
 | [README — Cloud](./Cloud/README.md) | `Cloud/README.md` |
 | [aws.md](./Cloud/aws.md) | `Cloud/aws.md` |
 | [azure.md](./Cloud/azure.md) | `Cloud/azure.md` |

@@ -1,0 +1,1 @@
+SELECT * FROM logs WHERE Category='RoleManagement' COLLATE NOCASE AND (ActivityDisplayName='Add member to role' COLLATE NOCASE OR ActivityDisplayName='Add eligible member to role' COLLATE NOCASE)

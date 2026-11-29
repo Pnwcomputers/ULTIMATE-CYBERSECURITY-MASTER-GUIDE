@@ -1,0 +1,1 @@
+SELECT * FROM logs WHERE eventSource='signin.amazonaws.com' COLLATE NOCASE AND eventName='ConsoleLogin' COLLATE NOCASE AND `userIdentity.type`='Root' COLLATE NOCASE

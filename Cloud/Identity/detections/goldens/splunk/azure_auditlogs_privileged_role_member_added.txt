@@ -1,0 +1,1 @@
+index="example_entra_auditlogs" Category="RoleManagement" (ActivityDisplayName IN ("Add member to role", "Add eligible member to role"))

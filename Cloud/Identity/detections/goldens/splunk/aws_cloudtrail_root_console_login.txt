@@ -1,0 +1,1 @@
+index="example_aws_cloudtrail" eventSource="signin.amazonaws.com" eventName="ConsoleLogin" userIdentity.type="Root"

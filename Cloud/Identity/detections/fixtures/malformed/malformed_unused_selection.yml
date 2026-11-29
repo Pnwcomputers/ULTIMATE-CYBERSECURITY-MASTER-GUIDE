@@ -1,0 +1,16 @@
+title: PNWC Malformed Identity Rule - Unused Selection
+id: 2a87b604-4a46-418f-92ad-cbb830499ec4
+status: experimental
+description: Intentionally broken fixture. A detection item is defined but never used in the condition.
+author: PNWC identity detections
+date: 2026-11-28
+logsource:
+    product: gcp
+    service: gcp.audit
+detection:
+    selection:
+        protoPayload.serviceName: iam.googleapis.com
+    filter_never_used:
+        protoPayload.methodName: google.iam.admin.v1.CreateServiceAccountKey
+    condition: selection
+level: low

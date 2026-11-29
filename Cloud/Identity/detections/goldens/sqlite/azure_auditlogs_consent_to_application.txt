@@ -1,0 +1,1 @@
+SELECT * FROM logs WHERE Category='ApplicationManagement' COLLATE NOCASE AND ActivityDisplayName='Consent to application' COLLATE NOCASE

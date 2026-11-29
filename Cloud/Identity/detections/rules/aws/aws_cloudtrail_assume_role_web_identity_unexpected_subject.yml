@@ -1,0 +1,37 @@
+title: AWS AssumeRoleWithWebIdentity From Unexpected GitHub OIDC Subject
+id: 25d094f2-f203-4de9-b86b-be800c80a67b
+status: experimental
+description: |
+    Detects an STS AssumeRoleWithWebIdentity event for the GitHub Actions OIDC
+    provider whose responseElements.subjectFromWebIdentityToken is not in the
+    allowlist placeholder aws_github_oidc_allowed_subjects. A broad role trust policy
+    (for example a wildcard sub condition) lets workflows from other repositories or
+    branches obtain the role.
+references:
+    - https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html
+    - https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html
+    - https://docs.github.com/actions/reference/security/oidc
+    - https://attack.mitre.org/techniques/T1078/004/
+author: PNWC identity detections
+date: 2026-11-28
+tags:
+    - attack.initial-access
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.stealth
+    - attack.t1078.004
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: sts.amazonaws.com
+        eventName: AssumeRoleWithWebIdentity
+        responseElements.provider|contains: 'token.actions.githubusercontent.com'
+    filter_main_allowed_subject:
+        responseElements.subjectFromWebIdentityToken|expand: '%aws_github_oidc_allowed_subjects%'
+    condition: selection and not filter_main_allowed_subject
+falsepositives:
+    - New repositories, branches or environments that were approved but not yet added to the allowlist.
+    - GitHub immutable subject formats (repo:OWNER@OWNER-ID/REPO@REPO-ID:...) differ from the legacy format, so list both during migration.
+level: medium

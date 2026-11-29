@@ -1,0 +1,1 @@
+{job=~".+"} | logfmt | protoPayload_serviceName=~`(?i)^cloudresourcemanager\.googleapis\.com$` and protoPayload_methodName=~`(?i).*setIamPolicy$`

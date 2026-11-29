@@ -1,0 +1,29 @@
+title: GCP Project, Folder or Organization Allow Policy Changed
+id: e9e3d86b-e691-4f25-ae05-98879413bc77
+status: experimental
+description: |
+    Detects Resource Manager Admin Activity audit log entries for setIamPolicy on a
+    project, folder or organization. Google recommends alerting on allow-policy
+    changes; review the binding delta for owner, editor or IAM admin roles.
+references:
+    - https://docs.cloud.google.com/resource-manager/docs/audit-logging
+    - https://docs.cloud.google.com/resource-manager/docs/super-admin-best-practices
+    - https://attack.mitre.org/techniques/T1098/003/
+author: PNWC identity detections
+date: 2026-11-28
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098.003
+logsource:
+    product: gcp
+    service: gcp.audit
+detection:
+    selection:
+        protoPayload.serviceName: cloudresourcemanager.googleapis.com
+        protoPayload.methodName|endswith: setIamPolicy
+    condition: selection
+falsepositives:
+    - Infrastructure-as-code pipelines and administrators applying approved IAM changes.
+    - The rule matches every allow-policy change, not only owner grants.
+level: medium

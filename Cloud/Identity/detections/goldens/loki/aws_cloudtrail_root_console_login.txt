@@ -1,0 +1,1 @@
+{job=~".+"} | logfmt | eventSource=~`(?i)^signin\.amazonaws\.com$` and eventName=~`(?i)^ConsoleLogin$` and userIdentity_type=~`(?i)^Root$`
