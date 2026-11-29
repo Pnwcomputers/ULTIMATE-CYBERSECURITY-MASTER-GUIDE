@@ -159,6 +159,7 @@ Step-by-step containment, eradication, and recovery guides.
 | Playbook | Scenario | Focus |
 |----------|----------|-------|
 | **Malware Outbreak** | Ransomware / Worms | Isolation, identification, and eradication steps. |
+| **[Backup & Restore Recovery Lab](./Recovery/labs/backup-restore/README.md)** | Ransomware Resilience (CI lab) | Append-only backup, simulated destructive event, pre-event restore verified by SHA-256, `restic check --read-data`. |
 | **[Phishing Analysis](../PlayBooks/sop_phishing_analysis.md)** | Malicious Emails | Header analysis, attachment detonation, URL scanning. |
 | **[Unauthorized Access](../PlayBooks/unauth_access.md)** | Compromised Credentials | Investigating brute force and impossible travel alerts. |
 | **[Wireless Intrusion](./network_intrusion.md)** | Rogue APs / Network Breaches | Investigating unauthorized access to local/private networks. |
@@ -316,6 +317,7 @@ We welcome contributions from SOC Analysts, Threat Hunters, and Incident Respond
 ## Related Files
 - [log_agg.md](log_agg.md) - Log aggregation and SIEM feed configuration (the visibility prerequisite for all IR work)
 - [network_intrusion.md](network_intrusion.md) - Wireless intrusion / rogue AP / plant hack IR procedure (Scenario IR-NET-001)
+- [Recovery/labs/backup-restore/README.md](Recovery/labs/backup-restore/README.md) - CI-verified restore test: restic with an append-only rest-server on synthetic files
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark filters for the PCAP analysis referenced in network_intrusion.md
 - [../Documentation/bjorn_pi.md](../Documentation/bjorn_pi.md) - Bjorn Pi is exactly the kind of "plant" device described in IR-NET-001
 - [../Homelab/](../Homelab/) - Homelab lab setup where this IR infrastructure would be deployed and tested

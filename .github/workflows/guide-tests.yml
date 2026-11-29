@@ -10,6 +10,7 @@ on:
       - 'OSINT/Playbook/**'
       - 'IncidentResponse/SIEM/elk_stack.md'
       - 'IncidentResponse/DetectionEngineering/**'
+      - 'IncidentResponse/Recovery/**'
       - 'ContainerSecurity/labs/**'
       - 'Cloud/Identity/**'
       - 'tests/hardening/**'
