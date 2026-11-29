@@ -9,6 +9,7 @@ on:
       - 'Scripts/**'
       - 'OSINT/Playbook/**'
       - 'IncidentResponse/SIEM/elk_stack.md'
+      - 'IncidentResponse/DetectionEngineering/**'
       - 'tests/hardening/**'
       - 'SDR/nanovna/**'
       - 'Data-Engineering/Phase2/**'
