@@ -50,6 +50,8 @@ flowchart TD
 
 For the difference between a USB device connection, charge input and negotiated power, see [USB-C Data, Power & PD](../../HardwareHacking/CircuitDesign/README.md#usb-c-data-power--pd).
 
+For recovery and accessory cables, see [Wiring, Network Connectors & Data Cables](../../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables).
+
 ## Install & Recover The System
 
 1. For a stock standard unit, first try its supplied card. For Lite or a clean installation, use a spare microSD and a reader on a trusted computer. Back up any existing data before writing.
