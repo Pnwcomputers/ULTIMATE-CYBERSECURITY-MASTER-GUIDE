@@ -1,5 +1,7 @@
 # Identity Detections for Entra ID, AWS & Google Cloud
 
+_Last reviewed: 2026-11-28 (44 of 44 cases passed in CI run 46223278498; synthetic events only)_
+
 **Prerequisites:** [Cloud security index](../../README.md) · [Detection Engineering index](../../../IncidentResponse/DetectionEngineering/README.md) · [Rule conversion & field mapping](../../../IncidentResponse/DetectionEngineering/rule-conversion-and-field-mapping.md) · Python 3.12 for a local run.
 
 > [!IMPORTANT]
@@ -71,7 +73,7 @@ Two rules use Sigma placeholders (`|expand`). [`pipelines/identity_placeholders_
 | `manifest.json` | Pins, targets, negative cases and the SHA-256 table |
 | `run_detections.py` | Stdlib runner; `--update-goldens` regenerates goldens and hashes from real tool output |
 | `requirements-identity-detections.txt` | Exact `==` pins |
-| `evidence/ci-run-<id>.json` | Evidence downloaded from a CI run |
+| `evidence/ci-run-<id>.json` | Evidence downloaded from a CI run, named by run ID |
 
 ## Run in CI
 
@@ -102,7 +104,58 @@ A local run writes `evidence_origin: local-observed`. Only CI output (`ci-observ
 
 ## Observed CI Evidence
 
-No CI evidence has been committed yet. This section is filled from the downloaded evidence manifest after a CI run.
+Evidence: [`evidence/ci-run-46223278498.json`](./evidence/ci-run-46223278498.json), downloaded from the `identity-detections-evidence-46223278498` artifact of [CI run 46223278498](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46223278498) (commit `3970677`).
+
+- **Runner:** Python 3.12.16 with SQLite 3.45.1 on `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39`.
+- **Packages:** sigma-cli 4.0.1, pySigma 2.1.2, pysigma-backend-splunk 3.0.1, pySigma-backend-loki 0.16.0 and pySigma-backend-sqlite 2.1.1. The full `pip freeze` list is in the evidence file.
+- **Summary:** 44 of 44 cases passed, with input hashes and package pins matching the manifest.
+
+| Case | Kind | Observed output | Observed |
+| --- | --- | --- | --- |
+| `check-rules` | check | rc 0 | observed pass |
+| `convert-splunk-aws_cloudtrail_assume_role_web_identity_unexpected_subject` | convert | rc 0, equals golden | observed pass |
+| `convert-sqlite-aws_cloudtrail_assume_role_web_identity_unexpected_subject` | convert | rc 0, equals golden | observed pass |
+| `convert-loki-aws_cloudtrail_assume_role_web_identity_unexpected_subject` | convert | rc 0, equals golden | observed pass |
+| `sqlite-eval-aws_cloudtrail_assume_role_web_identity_unexpected_subject` | sqlite-eval | matched `webid-positive-other-repo`, `webid-positive-other-branch` | observed pass |
+| `convert-splunk-aws_cloudtrail_create_access_key_for_other_user` | convert | rc 0, equals golden | observed pass |
+| `convert-sqlite-aws_cloudtrail_create_access_key_for_other_user` | convert | rc 0, equals golden | observed pass |
+| `convert-loki-aws_cloudtrail_create_access_key_for_other_user` | convert | rc 0, equals golden | observed pass |
+| `sqlite-eval-aws_cloudtrail_create_access_key_for_other_user` | sqlite-eval | matched `accesskey-positive-other-user`, `accesskey-positive-role-session` | observed pass |
+| `convert-splunk-aws_cloudtrail_root_console_login` | convert | rc 0, equals golden | observed pass |
+| `convert-sqlite-aws_cloudtrail_root_console_login` | convert | rc 0, equals golden | observed pass |
+| `convert-loki-aws_cloudtrail_root_console_login` | convert | rc 0, equals golden | observed pass |
+| `sqlite-eval-aws_cloudtrail_root_console_login` | sqlite-eval | matched `root-login-positive-success`, `root-login-positive-failure` | observed pass |
+| `convert-splunk-azure_auditlogs_consent_to_application` | convert | rc 0, equals golden | observed pass |
+| `convert-sqlite-azure_auditlogs_consent_to_application` | convert | rc 0, equals golden | observed pass |
+| `convert-loki-azure_auditlogs_consent_to_application` | convert | rc 0, equals golden | observed pass |
+| `sqlite-eval-azure_auditlogs_consent_to_application` | sqlite-eval | matched `consent-positive`, `consent-positive-case-variant` | observed pass |
+| `convert-splunk-azure_auditlogs_privileged_role_member_added` | convert | rc 0, equals golden | observed pass |
+| `convert-sqlite-azure_auditlogs_privileged_role_member_added` | convert | rc 0, equals golden | observed pass |
+| `convert-loki-azure_auditlogs_privileged_role_member_added` | convert | rc 0, equals golden | observed pass |
+| `sqlite-eval-azure_auditlogs_privileged_role_member_added` | sqlite-eval | matched `role-positive-active`, `role-positive-eligible` | observed pass |
+| `convert-splunk-azure_auditlogs_service_principal_credentials_added` | convert | rc 0, equals golden | observed pass |
+| `convert-sqlite-azure_auditlogs_service_principal_credentials_added` | convert | rc 0, equals golden | observed pass |
+| `convert-loki-azure_auditlogs_service_principal_credentials_added` | convert | rc 0, equals golden | observed pass |
+| `sqlite-eval-azure_auditlogs_service_principal_credentials_added` | sqlite-eval | matched `spcred-positive-sp`, `spcred-positive-app-secret` | observed pass |
+| `convert-splunk-azure_signinlogs_emergency_access_account_sign_in` | convert | rc 0, equals golden | observed pass |
+| `convert-sqlite-azure_signinlogs_emergency_access_account_sign_in` | convert | rc 0, equals golden | observed pass |
+| `convert-loki-azure_signinlogs_emergency_access_account_sign_in` | convert | rc 0, equals golden | observed pass |
+| `sqlite-eval-azure_signinlogs_emergency_access_account_sign_in` | sqlite-eval | matched `breakglass-positive`, `breakglass-positive-second` | observed pass |
+| `convert-splunk-gcp_audit_resource_manager_set_iam_policy` | convert | rc 0, equals golden | observed pass |
+| `convert-sqlite-gcp_audit_resource_manager_set_iam_policy` | convert | rc 0, equals golden | observed pass |
+| `convert-loki-gcp_audit_resource_manager_set_iam_policy` | convert | rc 0, equals golden | observed pass |
+| `sqlite-eval-gcp_audit_resource_manager_set_iam_policy` | sqlite-eval | matched `setiam-positive-project`, `setiam-positive-folder` | observed pass |
+| `convert-splunk-gcp_audit_service_account_key_created` | convert | rc 0, equals golden | observed pass |
+| `convert-sqlite-gcp_audit_service_account_key_created` | convert | rc 0, equals golden | observed pass |
+| `convert-loki-gcp_audit_service_account_key_created` | convert | rc 0, equals golden | observed pass |
+| `sqlite-eval-gcp_audit_service_account_key_created` | sqlite-eval | matched `sakey-positive-create`, `sakey-positive-upload` | observed pass |
+| `negative-check-dangling-condition` | negative | rc 1 | observed pass |
+| `negative-check-invalid-attack-tag` | negative | rc 1 | observed pass |
+| `negative-check-unused-selection` | negative | rc 1 | observed pass |
+| `documented-check-default-passes-on-issues` | negative | rc 0 | observed pass |
+| `negative-convert-splunk-without-pipeline` | negative | rc 2 | observed pass |
+| `negative-convert-unhandled-placeholder` | negative | rc 1 | observed pass |
+| `negative-convert-pipeline-wrong-backend` | negative | rc 2 | observed pass |
 
 ## Evidence Interpretation
 
