@@ -186,7 +186,7 @@ chmod 600 certs/localhost.key
 openssl x509 -in certs/localhost.crt -noout -dates -ext subjectAltName
 ```
 
-The certificate-generation switches are documented in [OpenSSL req](https://docs.openssl.org/3.5/man1/openssl-req/).
+The certificate-generation switches are documented in [OpenSSL req](https://docs.openssl.org/3.5/man1/openssl-req/). `-noenc` requires OpenSSL 3.0 or later; on OpenSSL 1.1.1 use the older equivalent `-nodes` (deprecated in 3.0).
 
 In a separate terminal, start a demonstration HTTPS server. It serves OpenSSL diagnostic output, not a log collector; see [OpenSSL s_server](https://docs.openssl.org/3.5/man1/openssl-s_server/):
 

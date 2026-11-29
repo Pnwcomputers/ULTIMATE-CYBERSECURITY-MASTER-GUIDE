@@ -419,7 +419,7 @@ flowchart LR
 | Tool | Role |
 |------|------|
 | [Burp Suite](https://portswigger.net/burp) | Interception proxy, repeater, intruder, scanner |
-| [OWASP ZAP](https://www.zaproxy.org/) | Open-source proxy/scanner alternative |
+| [ZAP](https://www.zaproxy.org/) (formerly OWASP ZAP; "ZAP by Checkmarx" since 2024) | Open-source proxy/scanner alternative |
 | [ffuf](https://github.com/ffuf/ffuf) / [feroxbuster](https://github.com/epi052/feroxbuster) | Content & parameter discovery |
 | [sqlmap](https://sqlmap.org/) | SQL injection confirmation/exploitation |
 | [nuclei](https://github.com/projectdiscovery/nuclei) | Template-based vulnerability scanning |

@@ -143,8 +143,8 @@ parser.add_argument('-m', action='store', type=int, default='3', metavar='min',
                     help='Minimum password length. (default: 3)')
 parser.add_argument('-x', action='store', type=int, default='10', metavar='max',
                     help='Maximum password length. (default: 10)')
-parser.add_argument('-s', action='store', default=''' !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~''',
-                    help='''Symbols allowed in the password.
+parser.add_argument('-s', action='store', default=r''' !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~''',
+                    help=r'''Symbols allowed in the password.
 (default:  !"#$%%&'()*+,-./:;<=>?@[\]^_`{|}~)''',
                     metavar='symbols')
 parser.add_argument('-f', metavar='wordlist',

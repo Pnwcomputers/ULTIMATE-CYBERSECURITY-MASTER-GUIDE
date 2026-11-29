@@ -225,6 +225,10 @@ apt update && apt upgrade -y
 apt dist-upgrade -y
 
 echo "[*] Installing essential tools..."
+# Package names checked against kali-rolling (November 2026). There is no `covenant` package;
+# Kali ships Covenant only as the Kaboxer-based `covenant-kbx` (install separately if needed).
+# CrackMapExec is archived upstream; NetExec (`nxc`) is its maintained successor.
+# Kali's `bloodhound` package is BloodHound CE.
 apt install -y \
     git curl wget \
     python3-pip \
@@ -253,12 +257,11 @@ apt install -y \
     nuclei \
     bloodhound \
     neo4j \
-    crackmapexec \
+    netexec \
     evil-winrm \
     responder \
     impacket-scripts \
     powershell-empire \
-    covenant \
     chisel \
     ligolo-ng
 
@@ -306,14 +309,13 @@ cd ~/tools
 # Install LinPEAS and WinPEAS
 git clone https://github.com/peass-ng/PEASS-ng.git
 
-# Install PowerSploit
+# Install PowerSploit (archived upstream; no longer maintained)
 git clone https://github.com/PowerShellMafia/PowerSploit.git
 
 # Install Nishang
 git clone https://github.com/samratashok/nishang.git
 
-# Install privilege escalation awesome scripts (Now merged into PEASS-ng)
-git clone https://github.com/peass-ng/PEASS-ng.git
+# privilege-escalation-awesome-scripts (linPEAS/winPEAS) is now part of PEASS-ng, cloned above
 
 # Install PayloadsAllTheThings
 git clone https://github.com/swisskyrepo/PayloadsAllTheThings.git
@@ -351,7 +353,7 @@ alias ad='cd ~/engagements/activedirectory'
 ALIASES
 
 echo "[*] Installing Oh My Zsh..."
-sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
 echo "[+] Kali setup complete!"
 echo "[+] Reboot recommended"
@@ -405,7 +407,7 @@ WiFi Pineapple (Hak5)
 
 #### WiFi & Network Devices
 - **Alfa AWUS036ACH** - High-power WiFi adapter
-- **TP-Link TL-WN722N** - Monitor mode WiFi
+- **TP-Link TL-WN722N** - Monitor mode WiFi (hardware v1 / Atheros AR9271 only; v2 and v3 use a Realtek chipset with different driver support)
 - **Panda PAU09** - Budget WiFi adapter
 
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
@@ -424,9 +426,11 @@ WiFi Pineapple (Hak5)
    - No logs policy
 
 ```bash
-# Install Mullvad on Linux
-wget https://mullvad.net/download/app/deb/latest
-sudo apt install ./mullvad-vpn_*_amd64.deb
+# Install Mullvad on Debian/Ubuntu from Mullvad's signed apt repository
+# (see https://mullvad.net/en/download/vpn/linux for the current instructions)
+sudo curl -fsSLo /usr/share/keyrings/mullvad-keyring.asc https://repository.mullvad.net/deb/mullvad-keyring.asc
+echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --print-architecture )] https://repository.mullvad.net/deb/stable stable main" | sudo tee /etc/apt/sources.list.d/mullvad.list
+sudo apt update && sudo apt install mullvad-vpn
 
 # Connect
 mullvad connect
@@ -462,8 +466,10 @@ TORRC
 systemctl start tor
 systemctl enable tor
 
-# Use proxychains with Tor
-echo "socks5 127.0.0.1 9050" >> /etc/proxychains4.conf
+# Use proxychains with Tor. The default /etc/proxychains4.conf already ends with
+# "socks4 127.0.0.1 9050" under strict_chain; appending a second entry would chain
+# through Tor twice. Switch the existing entry to SOCKS5 instead:
+sed -i 's/^socks4[[:space:]]\+127\.0\.0\.1[[:space:]]\+9050/socks5 127.0.0.1 9050/' /etc/proxychains4.conf
 
 # Test
 proxychains4 curl https://check.torproject.org/api/ip
@@ -480,8 +486,9 @@ INTERFACE="wlan0"  # Change to your interface
 # Take interface down
 ip link set dev $INTERFACE down
 
-# Generate random MAC
-NEW_MAC=$(openssl rand -hex 6 | sed 's/\(..\)/\1:/g; s/.$//')
+# Generate random MAC. The first octet is fixed to 02 (locally administered, unicast);
+# a fully random first octet can set the multicast bit, which the kernel rejects.
+NEW_MAC=$(printf '02:%s' "$(openssl rand -hex 5 | sed 's/\(..\)/\1:/g; s/:$//')")
 
 # Set new MAC
 ip link set dev $INTERFACE address $NEW_MAC
@@ -557,7 +564,7 @@ apt install -y \
     git \
     tor \
     torbrowser-launcher \
-    exiftool \
+    libimage-exiftool-perl \
     ffmpeg \
     tesseract-ocr \
     httrack \
@@ -566,18 +573,20 @@ apt install -y \
     curl \
     wget
 
-# Python OSINT tools
+# Python OSINT tools (on Kali/Debian, use pipx or a virtual environment: the system
+# Python is externally managed). theHarvester and PhoneInfoga should NOT be installed from
+# PyPI: `theHarvester` there is a stale 0.0.1 upload from 2019 and `phoneinfoga` is an
+# unrelated project. On Kali use `apt install theharvester`, and install PhoneInfoga
+# (a Go tool) from its GitHub releases.
+# twint is omitted because it no longer works (see GLOSSARY).
 pip3 install \
-    theHarvester \
     sherlock-project \
     holehe \
     h8mail \
-    phoneinfoga \
     toutatis \
     ghunt \
     socialscan \
     maigret \
-    twint \
     instaloader
 
 # Install Maltego Community Edition
@@ -606,8 +615,8 @@ pip3 install -r requirements.txt
 # Install subfinder
 go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
-# Install Amass
-go install github.com/owasp-amass/amass/v4/...@latest
+# Install Amass (v5 module path; Kali also packages it: apt install amass)
+go install -v github.com/owasp-amass/amass/v5/cmd/amass@latest
 
 echo "[+] OSINT VM setup complete!"
 ```
@@ -770,13 +779,12 @@ fi
 
 echo "[*] Searching for username: $USERNAME"
 
-# Sherlock - username search
+# Sherlock - username search (installed via pipx/pip as `sherlock-project`, or `apt install sherlock`)
 echo "[*] Running Sherlock..."
-python3 ~/tools/sherlock/sherlock $USERNAME
+sherlock "$USERNAME"
 
-# WhatsMyName
-echo "[*] Running WhatsMyName..."
-python3 ~/tools/whatsmyname/whatsmyname.py -u $USERNAME
+# WhatsMyName: the upstream project (archived November 2026) is a dataset (wmn-data.json) with no bundled CLI;
+# use a tool or site that consumes that data (listed in the WhatsMyName README).
 
 # Maigret
 echo "[*] Running Maigret..."
@@ -797,20 +805,20 @@ echo "[+] Username OSINT complete!"
 
 ```bash
 # H8mail - email breach search
-h8mail -t target@email.com
+h8mail -t target@example.com
 
 # Holehe - check email on sites
-holehe target@email.com
+holehe target@example.com
 
-# theHarvester - email harvesting
-theHarvester -d domain.com -b google
+# theHarvester - email harvesting (current releases have no `google` source; see `theHarvester -h`)
+theHarvester -d domain.com -b crtsh
 
 # Hunter.io
 # Web-based email finder
 # hunter.io
 
 # EmailRep
-curl https://emailrep.io/target@email.com
+curl https://emailrep.io/target@example.com
 ```
 
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
@@ -2233,7 +2241,7 @@ For setup and fields, use the official [Zeek documentation](https://docs.zeek.or
  
 ```powershell
 # Example only: capture a bounded, authorized diagnostic window.
-pktmon start --capture --file C:\Temp\capture.etl
+pktmon start --capture --file-name C:\Temp\capture.etl
 pktmon stop
 # ETL conversion produces pcapng; preserve the ETL original as well.
 pktmon etl2pcap C:\Temp\capture.etl --out C:\Temp\capture.pcapng

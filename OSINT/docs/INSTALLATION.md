@@ -18,9 +18,9 @@
 ## Quick Install (Debian/Ubuntu/Kali)
 
 ```bash
-git clone https://github.com/PNW-Computers/osint.git
-cd osint
-bash playbook/install_dependencies.sh
+git clone https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE.git
+cd ULTIMATE-CYBERSECURITY-MASTER-GUIDE
+bash OSINT/Playbook/install_dependencies.sh
 ```
 
 Run the installer as your normal user; it refuses to run as root and may request only the specific administrative actions it needs. Review the script before use. It auto-detects supported package managers.
@@ -37,8 +37,11 @@ sudo apt update && sudo apt install -y \
     python3 python3-pip python3-venv \
     golang-go git curl wget \
     nmap masscan whois dnsutils \
-    jq hashdeep ssdeep wkhtmltopdf pandoc sqlite3 \
+    jq hashdeep ssdeep pandoc sqlite3 \
     libffi-dev libssl-dev build-essential
+# Optional: wkhtmltopdf is packaged in Debian 12 but was removed from Debian
+# testing in Feb 2025 (absent from Debian 13 and Kali Rolling).
+sudo apt install -y wkhtmltopdf || echo "wkhtmltopdf not packaged for this release"
 ```
 
 **Fedora / RHEL / CentOS**
@@ -73,7 +76,7 @@ python3 -m venv ~/.venvs/osint-tools
 source ~/.venvs/osint-tools/bin/activate
 python -m pip install --upgrade pip
 python -m pip install \
-    holehe h8mail maigret sherlock \
+    holehe h8mail maigret sherlock-project \
     waybackpy phonenumbers requests \
     beautifulsoup4 python-whois dnspython \
     shodan censys
@@ -112,10 +115,17 @@ then verify the release artifact against its published checksum.
 
 ### Step 5 — theHarvester (from source)
 
+Current upstream source no longer ships `requirements/base.txt` or a top-level
+`theHarvester.py`; its [README](https://github.com/laramies/theHarvester) requires
+Python 3.14 and [uv](https://docs.astral.sh/uv/getting-started/installation/)
+(`uv` can select the pinned Python from `.python-version`). On Kali, the packaged
+`theharvester` apt package is an alternative.
+
 ```bash
 git clone https://github.com/laramies/theHarvester.git ~/.config/osint-investigator/tools/theHarvester
-python -m pip install -r ~/.config/osint-investigator/tools/theHarvester/requirements/base.txt
-sudo ln -sf ~/.config/osint-investigator/tools/theHarvester/theHarvester.py /usr/local/bin/theHarvester
+cd ~/.config/osint-investigator/tools/theHarvester
+uv sync
+uv run theHarvester -h
 ```
 
 ### Step 6 — Optional tools
@@ -128,7 +138,7 @@ python -m pip install -r ~/.config/osint-investigator/tools/spiderfoot/requireme
 
 **Blackbird** (username OSINT)
 ```bash
-git clone https://github.com/p1ngul1n0/blackbird.git ~/.config/osint-investigator/tools/blackbird
+git clone https://github.com/antoniaci/blackbird.git ~/.config/osint-investigator/tools/blackbird
 python -m pip install -r ~/.config/osint-investigator/tools/blackbird/requirements.txt
 ```
 
@@ -148,7 +158,7 @@ private user config at `~/.config/osint-investigator/api_keys.conf` and applies
 restrictive permissions.
 
 ```bash
-./playbook/osint_investigator.sh --config
+./OSINT/Playbook/osint_investigator.sh --config
 ```
 
 Do not store real API keys in the repository or edit a tracked configuration file.
@@ -158,7 +168,7 @@ Do not store real API keys in the repository or edit a tracked configuration fil
 ## Verify Installation
 
 ```bash
-./playbook/osint_investigator.sh --status
+./OSINT/Playbook/osint_investigator.sh --status
 ```
 
 This checks all tools and API key status in one pass.

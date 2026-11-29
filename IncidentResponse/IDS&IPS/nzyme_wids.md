@@ -156,7 +156,7 @@ Use the [existing nzyme→Wazuh integration](./nzyme-wazuh-integration.md), [Kis
    └─> Test monitor mode directly before writing any tap config.
 
 3. Driver Correction (if needed):
-   └─> Confirm which in-kernel driver claimed the device (rtl8xxxu vs rtw88).
+   └─> Confirm which in-kernel driver claimed the device (rtw88_8821au vs rtw88_8812au).
    └─> Install the matching morrownr out-of-tree DKMS driver, reboot, re-verify.
 
 4. Tap Configuration:
@@ -271,12 +271,12 @@ An adapter can report `type monitor` fine and even capture briefly, while the ta
 dmesg | grep -iE "rtw88|call trace"
 ```
 
-Repeated oopses clustered right after tap startup = driver instability under channel hopping, not a config error. The same `0bda:0811` "8812AU/8821AU" USB label can be bound to **either** `rtl8xxxu` (genuine 8812AU) or `rtw88` (8821AU single-stream variant) — confirm which with `readlink`/`dmesg` before picking a fix:
+Repeated oopses clustered right after tap startup = driver instability under channel hopping, not a config error. Adapters sold as "8812AU/8821AU" can contain different chipsets. On kernels that include the in-tree rtw88 USB drivers (added in Linux 6.13; morrownr describes them as good quality as of 6.14), USB ID `0bda:0811` binds `rtw88_8821au` (8811AU/8821AU single-stream) and `0bda:8812` binds `rtw88_8812au` (8812AU); `rtl8xxxu` does not claim these IDs. Older kernels may have no in-tree driver for them. Confirm the USB ID with `lsusb` and the bound driver with `readlink`/`dmesg` before picking a fix:
 
 | Bound driver | Actual chipset | morrownr repo |
 |---|---|---|
-| `rtl8xxxu` | 8812AU | [`8812au-20210820`](https://github.com/morrownr/8812au-20210820) |
-| `rtw88` | 8821AU | [`8821au-20210708`](https://github.com/morrownr/8821au-20210708) |
+| `rtw88_8812au` (`0bda:8812`) | 8812AU | [`8812au-20210820`](https://github.com/morrownr/8812au-20210820) |
+| `rtw88_8821au` (`0bda:0811`) | 8811AU/8821AU | [`8821au-20210708`](https://github.com/morrownr/8821au-20210708) |
 
 Out-of-tree WiFi drivers execute in the kernel. Prefer a supported adapter using an in-kernel driver when practical. If a driver change is needed, review the project's provenance, maintenance, license, install script and DKMS source; select and record the exact tag or commit before running privileged code. Keep a rollback path and expect to repeat compatibility checks after kernel upgrades.
 

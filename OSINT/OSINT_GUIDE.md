@@ -208,7 +208,7 @@ holehe research@example.invalid --only-used
 
 ~~~bash
 # Phone number OSINT
-phoneinfoga scan -n +1234567890
+phoneinfoga scan -n +12025550123
 ~~~
 
 - **Use Case**: Number-format, carrier and external-source leads; scanners require configuration.
@@ -378,7 +378,7 @@ waybackpy --url "https://example.test" --save
 
 #### **Metagoofil**
 
-- **Use Case**: [The maintained opsdisk fork](https://github.com/opsdisk/metagoofil) discovers and optionally downloads public documents. It delegates metadata analysis to other tools; the old `-f results.html` recipe describes a different implementation.
+- **Use Case**: [The opsdisk fork](https://github.com/opsdisk/metagoofil) discovers and optionally downloads public documents. **Status:** upstream archived the repository on November 28, 2026 because Google search-result changes broke its search library; treat it as unmaintained and expect discovery to fail. It delegates metadata analysis to other tools; the old `-f results.html` recipe describes a different implementation.
 
 ~~~bash
 # Analyze already acquired local documents without uploading them.

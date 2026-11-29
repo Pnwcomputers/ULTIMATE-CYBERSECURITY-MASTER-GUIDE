@@ -134,7 +134,7 @@ conf/your-service.yaml    -> /opt/dionaea/etc/dionaea/services-enabled/
 conf/your-ihandler.yaml   -> /opt/dionaea/etc/dionaea/ihandlers-enabled/
 ```
 
-Available image tags: `latest` (most recent stable), `x.y.z` (pinned version), `edge` (built on every push to default branch), `nightly` (built every night).
+Available image tags: `latest` (the latest tagged release), `x.y.z` (pinned version), `edge` (built on every push to default branch), `nightly` (built every night). Check each tag's push date on Docker Hub before choosing: at review time (2026-11) Docker Hub showed the `latest` tag (= `0.11.0`) as last updated in November 2020 and `edge` in February 2021, while only the rolling `nightly` build had recent pushes. The image documentation recommends persisting `/opt/dionaea/etc`, `/opt/dionaea/var/lib` and `/opt/dionaea/var/log`.
 
 ---
 

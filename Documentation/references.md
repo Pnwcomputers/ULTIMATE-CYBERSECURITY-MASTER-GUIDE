@@ -159,8 +159,9 @@ Part of the **ULTIMATE CYBERSECURITY MASTER GUIDE**
 | 50050 | Cobalt Strike | Inbound | Team server |
 | 2222 | Various | Inbound | Alt SSH / shells |
 | 31337 | Back Orifice | Inbound | Classic RAT |
-| 1604 | Havoc C2 | Inbound | Default Havoc listener |
-| 40056 | Sliver C2 | Both | Default Sliver mTLS |
+| 40056 | Havoc C2 | Inbound | Default teamserver port in the sample `havoc.yaotl` profile |
+| 8888 | Sliver C2 | Inbound | Default `mtls` listener port (`DefaultMTLSLPort`) |
+| 31337 | Sliver C2 | Inbound | Default multiplayer (operator) daemon port |
 
 ---
 
@@ -454,7 +455,8 @@ grep "Failed password" /var/log/auth.log | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}
 
 **With `gobuster`:**
 ~~~bash
-gobuster dns -d example.test -w subdomains.txt -t 50
+# gobuster 3.8.x uses --domain/--do for DNS mode; older 3.x releases used -d
+gobuster dns --domain example.test -w subdomains.txt -t 50
 ~~~
 
 **With `ffuf`:**
@@ -469,12 +471,15 @@ amass enum -brute -w subdomains.txt -d example.test
 
 **With `dnsx`:**
 ~~~bash
-dnsx -l subdomains.txt -d example.test -resp
+# -d + -w brute-forces words under the domain; -l is for a list of full hostnames
+dnsx -d example.test -w subdomains.txt -resp
 ~~~
 
 **With `subfinder` (custom resolvers):**
 ~~~bash
-subfinder -d example.test -w subdomains.txt -o results.txt
+# subfinder is passive-source enumeration and has no wordlist option;
+# -rL supplies a resolver list (file), not subdomains.txt
+subfinder -d example.test -rL resolvers.txt -o results.txt
 ~~~
 
 ---

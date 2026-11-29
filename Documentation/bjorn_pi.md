@@ -257,7 +257,7 @@ The hostname and username requirements are not optional; Bjorn's installer and r
 3. Power the Pi via the micro-USB power port. First boot takes 1-2 minutes.
 4. From your workstation, find the Pi's IP. Either:
    - Check your router's DHCP leases for hostname `bjorn`, or
-   - Run the companion tool: `git clone https://github.com/infinition/bjorn-detector && cd bjorn-detector && python3 bjorn_detector.py`; this scans the local subnet for the Bjorn signature.
+   - Run the companion tool: `git clone https://github.com/infinition/bjorn-detector && cd bjorn-detector`, install `requirements.txt` in a venv, then `python bjorn-detector.py` (script name per upstream README); this scans the local subnet for the Bjorn signature.
 5. SSH in: `ssh bjorn@<pi-ip>` and authenticate with the password you set in the imager.
 
 ### 5.3 Step 3; Run the installer
@@ -605,7 +605,7 @@ The headline mitigations, in priority order, are:
 
 ## 10. Troubleshooting
 
-**Pi boots but e-Paper HAT shows nothing.** SPI not enabled. Run `sudo raspi-config`, navigate to Interface Options, enable SPI, reboot. Then check `/boot/config.txt` for `dtparam=spi=on`.
+**Pi boots but e-Paper HAT shows nothing.** SPI not enabled. Run `sudo raspi-config`, navigate to Interface Options, enable SPI, reboot. Then check `/boot/firmware/config.txt` (Raspberry Pi OS Bookworm and later; `/boot/config.txt` on Bullseye and earlier) for `dtparam=spi=on`.
 
 **E-Paper shows garbled output or wrong refresh.** HAT version mismatch. The Bjorn installer defaults to v2; if you have a v4, edit `display.py` to load the v4 driver. The `TROUBLESHOOTING.md` in the repo has current guidance.
 

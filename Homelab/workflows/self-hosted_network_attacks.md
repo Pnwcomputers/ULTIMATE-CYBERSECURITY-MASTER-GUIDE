@@ -139,7 +139,7 @@ flowchart LR
 * **Action:**
     * **Purple Hash Monster:** Capture PMKID.
     * **Bjorn:** Aggressive de-authentication to force 4-way handshakes.
-* **Logging:** Export `.pcap` or `.hccapx` files for Hashcat.
+* **Logging:** Export `.pcap`/`.pcapng` captures and convert them with `hcxpcapngtool` to Hashcat mode 22000 (`.hc22000`); the legacy `.hccapx` format (mode 2500) is deprecated in current Hashcat.
 
 ### 3. Signal Replay (RF)
 * **Tool:** Evil Crow RF V2
@@ -515,7 +515,7 @@ CA:FE:BA:BE:00:00,172.16.42.1,WiFi-Pineapple,Hak5,Rogue_AP,Attacker,Management I
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `Home_Secure` | Yes | WPA3-SAE | AES | Required | Disabled | 5GHz/6GHz | ✅ PASS |
 | `Home_IoT` | Yes | WPA2-PSK | AES/TKIP | Optional | **Enabled** | 2.4GHz | ❌ FAIL (WPS) |
-| `Guest_WiFi` | No | Open | OWE | Disabled | Disabled | 2.4/5GHz | ⚠️ WARN (Open) |
+| `Guest_WiFi` | No | Open (Enhanced Open) | OWE | Required (OWE mandates PMF) | Disabled | 2.4/5GHz | ⚠️ WARN (unauthenticated) |
 
 ## Rogue AP Resilience (Evil Twin Test)
 | Client Device | Auto-Join Enabled? | Connects to Pineapple? | Notes |

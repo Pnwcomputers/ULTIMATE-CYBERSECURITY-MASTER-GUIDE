@@ -232,7 +232,7 @@ Detailed documentation, reference links, and step-by-step usage tutorials for sp
 
 | Device Guide | Description |
 |--------------|-------------|
-| **[BusPirate.md](./BusPirate.md)** | Open-source hacker multi-tool for interfacing with I2C, SPI, UART, and JTAG. |
+| **[BusPirate.md](./BusPirate.md)** | Open-source multi-protocol tool for I2C, SPI, UART and other model-specific modes; JTAG capability differs by hardware revision and firmware, so verify it in the current documentation before treating it as a JTAG debugger. |
 | **[GreatFETone.md](./GreatFETone.md)** | Extensible open-source hardware tool for logic analysis, I2C/SPI manipulation, and USB RE. |
 | **[JTAGulator.md](./JTAGulator.md)** | Identify candidate debug signals on supported, owner-approved boards; possible results depend on target design and enabled interfaces. |
 | **[BitPirate.md](./BitPirate.md)** | Serial interface bridge for embedded systems recon, fuzzing, and debugging. |

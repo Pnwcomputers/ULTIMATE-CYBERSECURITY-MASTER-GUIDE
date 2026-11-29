@@ -145,11 +145,15 @@ install_system_packages() {
                 whois dnsutils \
                 jq \
                 hashdeep ssdeep \
-                wkhtmltopdf \
                 pandoc \
                 sqlite3 \
                 libffi-dev libssl-dev \
                 build-essential
+
+            # Optional: wkhtmltopdf was removed from Debian testing in Feb 2025 and is
+            # absent from Debian 13 and Kali Rolling; keep it out of the required list
+            # so one missing package does not abort the whole apt transaction.
+            "${SUDO[@]}" apt install -y wkhtmltopdf 2>/dev/null || warn "wkhtmltopdf not available (PDF export can use pandoc with another engine)"
 
             # Optional: screenshot tools
             "${SUDO[@]}" apt install -y cutycapt 2>/dev/null || warn "cutycapt not available"
@@ -367,8 +371,15 @@ install_asn_tool() {
 
 install_theharvester() {
     info "Installing theHarvester..."
-    python_app_from_git theHarvester https://github.com/laramies/theHarvester.git \
-        requirements/base.txt theHarvester.py theHarvester
+    if command -v theHarvester &>/dev/null; then
+        ok "  theHarvester already installed"
+        return 0
+    fi
+    # Current upstream (including the pinned git:theHarvester commit) has no
+    # requirements/base.txt or top-level theHarvester.py; it is a uv project that
+    # requires Python 3.14 (see its README). Use the distribution package (Kali:
+    # theharvester) or follow upstream's `uv sync` / `uv run theHarvester` steps.
+    MANUAL_TOOLS+=("theHarvester (apt install theharvester on Kali, or clone https://github.com/laramies/theHarvester and run: uv sync && uv run theHarvester -h)")
 }
 
 install_spiderfoot() {
@@ -379,7 +390,7 @@ install_spiderfoot() {
 
 install_blackbird() {
     info "Installing Blackbird..."
-    python_app_from_git blackbird https://github.com/p1ngul1n0/blackbird.git \
+    python_app_from_git blackbird https://github.com/antoniaci/blackbird.git \
         requirements.txt blackbird.py blackbird
 }
 

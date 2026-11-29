@@ -177,7 +177,7 @@ Event Tracing for Windows is a kernel-level logging infrastructure. ETW provider
 
 ### Evasion Approach: Patching EtwEventWrite
 
-`EtwEventWrite` in `ntdll.dll` is the user-mode function that submits events to ETW. Patching it with a `RET` instruction causes all ETW events from that process to silently disappear - the function returns immediately without writing anything.
+`EtwEventWrite` in `ntdll.dll` is the user-mode function that submits events to ETW. Patching it with a `RET` instruction suppresses the user-mode ETW events that process writes through `EtwEventWrite` - the function returns immediately without writing anything. Kernel-mode providers (for example, Microsoft-Windows-Threat-Intelligence) are not affected.
 
 **What defenders see:**
 - `VirtualProtect` + memory write to `ntdll.dll`'s `EtwEventWrite` address in the process
@@ -202,6 +202,9 @@ Event Tracing for Windows is a kernel-level logging infrastructure. ETW provider
 
 ```yaml
 title: Possible EtwEventWrite Patch - ETW Tampering
+# NOTE: illustrative only - in Sysmon EID 10, TargetImage is a process image (never ntdll.dll)
+# and GrantedAccess is a hex mask, so this selection cannot match as written.
+# In-process patching is not visible to Sysmon; use EDR memory-integrity telemetry.
 logsource:
     category: process_access
     product: windows
@@ -259,8 +262,7 @@ logsource:
     product: windows
 detection:
     selection:
-        FileName|endswith: '\ntdll.dll'
-        AccessMask|contains: 'READ_DATA'
+        TargetFilename|endswith: '\ntdll.dll'   # Sigma file_access field (requires an EDR/ETW source; Sysmon does not log file reads)
     filter:
         Image|startswith:
             - 'C:\Windows\System32\'
@@ -342,7 +344,7 @@ A DLL containing its own loader function (`ReflectiveLoader`). When called, it m
 
 **Sysmon Event IDs:**
 - **Event 8:** `CreateRemoteThread` - injecting a thread into another process
-- **Event 10:** `ProcessAccess` - one process reading/writing another's memory
+- **Event 10:** `ProcessAccess` - one process opening a handle to another (`GrantedAccess` shows the requested rights, e.g., memory read/write)
 - **Event 25:** `ProcessTampering` - process hollowing indicator
 
 ```yaml
@@ -452,6 +454,8 @@ A sleeping thread's call stack can be inspected by EDRs. If the top frame traces
 
 ```yaml
 title: Suspicious RX to RW Memory Protection Change
+# NOTE: illustrative only - Sysmon EID 10 records process-handle access, not VirtualProtect
+# calls; protection changes need EDR or ETW (e.g., Threat-Intelligence provider) telemetry.
 logsource:
     product: windows
     category: process_access
@@ -548,7 +552,7 @@ logsource:
 detection:
     selection:
         EventID: 4104
-        ScriptBlockText|re: '(\+\s*["\']){4,}'
+        ScriptBlockText|re: '(\+\s*["'']){4,}'   # '' is an escaped quote in YAML single-quoted strings
     condition: selection
 level: low
 ```
@@ -614,7 +618,7 @@ Ask vendors specifically: *How does your product detect direct syscalls? How doe
 # 1. Credential Guard - VBS-protected LSA, prevents most LSASS dumping
 # Enable via GPO: Computer Config → Admin Templates → System → Device Guard
 
-# 2. LSASS Protected Process Light (PPL) - requires Secure Boot
+# 2. LSASS Protected Process Light (PPL) - 1 = enabled with UEFI lock when Secure Boot is on; 2 = enabled without UEFI lock (Windows 11 22H2+)
 Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa" -Name "RunAsPPL" -Value 1
 
 # 3. Disable WDigest - prevents cleartext credentials in LSASS
@@ -622,6 +626,8 @@ Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDige
     -Name "UseLogonCredential" -Value 0
 
 # 4. Disable PowerShell v2 - removes AMSI downgrade path
+#    (PowerShell 2.0 is removed from Windows 11 24H2 and Windows Server 2025 starting with the
+#    August/September 2025 updates - KB5065506; this step still matters on older releases)
 Disable-WindowsOptionalFeature -Online -FeatureName "MicrosoftWindowsPowerShellV2Root" -NoRestart
 
 # 5. Enable PowerShell Script Block Logging
@@ -637,8 +643,8 @@ Set-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Syste
 # 7. Attack Surface Reduction rules
 $asr = @(
     "d4f940ab-401b-4efc-aadc-ad5f3c50688a",  # Block Office child processes
-    "3b576869-a4ec-4529-8536-b80a7769e899",  # Block JS/VBS from downloaded content
-    "75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84",  # Block Office macro injections
+    "3b576869-a4ec-4529-8536-b80a7769e899",  # Block Office apps from creating executable content
+    "75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84",  # Block Office apps from injecting code into other processes
     "d1e49aac-8f56-4280-b9ba-993a6d77406c"   # Block PSExec/WMI process creation
 )
 foreach ($id in $asr) {
@@ -807,8 +813,8 @@ Get-Process | ForEach-Object {
     .\pe-sieve64.exe /pid $_.Id /quiet
 }
 
-# Scan with dump (saves detected artifacts to disk for further analysis)
-.\pe-sieve64.exe /pid 4892 /dump 3
+# Select the dump mode for saved artifacts (/dmode 3 = realigned raw; there is no /dump switch)
+.\pe-sieve64.exe /pid 4892 /dmode 3
 
 # Output interpretation:
 # [*] Found: 1 modified module(s)
@@ -822,13 +828,12 @@ Get-Process | ForEach-Object {
 ```powershell
 # Download from https://github.com/forrest-orr/moneta
 .\Moneta64.exe -m ioc -p 4892     # Scan specific PID
-.\Moneta64.exe -m ioc             # Scan all processes
-.\Moneta64.exe -m ioc -e          # Extended scan with entropy analysis
+.\Moneta64.exe -m ioc -p *          # Scan all processes (-p is required)
+.\Moneta64.exe -m ioc -p 4892 -d   # Dump selected memory to disk after the scan
 
 # What it flags:
 # MEM_PRIVATE executable regions not backed by a file
 # PE headers in unexpected locations
-# Regions with abnormally high entropy (encrypted payloads)
 # Threads with start addresses in anomalous memory
 ```
 
@@ -885,8 +890,9 @@ Enable-WindowsOptionalFeature -FeatureName "Containers-DisposableClientVM" -Onli
 **REMnux** - The Linux counterpart to FLARE VM. A Ubuntu-based distro packed with malware analysis tools. Use alongside FLARE VM for cross-platform analysis pipelines.
 
 ```bash
-# Install REMnux on Ubuntu (converts existing install)
+# Install REMnux on Ubuntu 24.04 (converts existing install)
 curl -O https://REMnux.org/remnux
+sha256sum remnux   # compare with the hash published at docs.remnux.org before running
 chmod +x remnux && sudo mv remnux /usr/local/bin
 sudo remnux install
 
@@ -933,7 +939,7 @@ python3 vol.py -f memory.dmp windows.pstree      # Process tree with parent-chil
 python3 vol.py -f memory.dmp windows.psscan      # Scan memory for EPROCESS blocks (finds hidden)
 
 # Review suspicious virtual address descriptors (VADs); results need context.
-python3 vol.py -f memory.dmp windows.malfind     # Heuristic findings; not proof of injection
+python3 vol.py -f memory.dmp windows.malware.malfind   # Heuristic findings; not proof of injection (older releases: windows.malfind)
 
 # Network connections
 python3 vol.py -f memory.dmp windows.netstat     # Active connections at time of capture
@@ -952,9 +958,10 @@ python3 vol.py -f memory.dmp windows.dumpfiles --pid 4892
 # Detect process hollowing
 python3 vol.py -f memory.dmp windows.malware.hollowprocesses
 
-# Volatility 3 does not provide the Volatility 2 windows.lsadump plugin.
-# Use approved, version-supported analysis tools and protect any sensitive
-# memory artifacts under your incident-response evidence policy.
+# Volatility 3 does ship LSA-secret/hash plugins: windows.registry.lsadump and
+# windows.registry.hashdump (the old windows.lsadump / windows.hashdump names are deprecated
+# aliases slated for removal after 2026-09-25; confirm with `vol.py -h`). Their output is highly sensitive -
+# protect it under your incident-response evidence policy.
 
 # Volatility malfind output interpretation:
 # Process: svchost.exe  PID: 4892  Address: 0x1F4000000
@@ -977,8 +984,8 @@ python3 vol.py -f /tmp/memory.lime linux.pslist
 **Cutter / rizin** (Linux/Windows/macOS) - Open-source GUI reverse engineering platform, Rizin-based:
 
 ```bash
-# Install on Linux
-sudo snap install cutter
+# Install on Linux (no official snap; use the release AppImage or Flathub re.rizin.cutter)
+flatpak install flathub re.rizin.cutter
 
 # Install rizin CLI
 git clone https://github.com/rizinorg/rizin
@@ -1013,7 +1020,7 @@ gdb ./suspicious_binary
 # https://github.com/kevoreilly/CAPEv2
 
 # Key capability: automatically extracts C2 configs from unpacked malware
-# Recognizes 500+ malware families and extracts IOCs automatically
+# Config-extractor coverage depends on the parsers shipped with your CAPE release
 ```
 
 ---
@@ -1029,9 +1036,9 @@ These run natively on both Windows and Linux:
 | **CyberChef** | Browser / Electron | Browser / Node | Encoding/decoding Swiss army knife |
 | **YARA** | `yara64.exe` | `apt install yara` | Pattern matching |
 | **Volatility 3** | `python vol.py` | `python3 vol.py` | Memory forensics |
-| **Sigma** | `sigmac` (Python) | `sigmac` (Python) | Detection rule format |
+| **Sigma** | `sigma-cli` (pySigma; `pipx install sigma-cli`) | `sigma-cli` (pySigma) | Detection rule format (legacy `sigmac` is deprecated) |
 | **Atomic Red Team** | PowerShell module | Bash executor | Purple team testing |
-| **CrackMapExec** | `pip install cme` | `apt install crackmapexec` | SMB/AD lateral movement testing |
+| **NetExec (`nxc`)** | `pipx install git+https://github.com/Pennyw0rth/NetExec` | `apt install netexec` | SMB/AD lateral movement testing (maintained successor to the archived CrackMapExec) |
 | **Impacket** | `pip install impacket` | `pip3 install impacket` | Windows protocol toolkit |
 | **Hashcat** | `hashcat.exe` | `hashcat` | Password/hash cracking |
 | **VECTR** | Docker (Windows) | Docker Compose | Purple team tracking |

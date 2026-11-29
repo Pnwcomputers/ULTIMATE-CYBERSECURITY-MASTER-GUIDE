@@ -122,7 +122,7 @@ usage() {
     echo ""
     echo "Examples:"
     echo "  $0 -d example-scam-domain.tld"
-    echo "  $0 -d example-scam-domain.tld -e scammer@domain.com"
+    echo "  $0 -d example-scam-domain.tld -e scammer@example.invalid"
     echo "  $0 -i 192.0.2.1,198.51.100.1"
     echo "  $0 -d example-scam-domain.tld -p    # Parallel scanning"
     echo "  $0 -d example-scam-domain.tld -q    # Quick mode"
@@ -302,6 +302,28 @@ private_query_form() {
     printf '%s' "$http_code"
 }
 
+# POST a JSON body with optional headers; credentials stay in the private curl config.
+private_query_json() {
+    local output="$1" label="$2" url="$3" json_body="$4"; shift 4
+    local config http_code rc=0 header
+    config="$(mktemp)" || { log "${YELLOW}    [!] Could not create private curl config for ${label}${NC}"; return 1; }
+    chmod 600 "$config" || { rm -f "$config"; return 1; }
+    {
+        printf 'silent\nshow-error\nmax-time = 25\noutput = "%s"\nwrite-out = "%%{http_code}"\nurl = "%s"\ndata = "%s"\nheader = "Content-Type: application/json"\n' \
+            "$(curl_config_escape "$output")" "$(curl_config_escape "$url")" "$(curl_config_escape "$json_body")"
+        for header in "$@"; do
+            printf 'header = "%s"\n' "$(curl_config_escape "$header")"
+        done
+    } > "$config"
+    http_code="$(curl --config "$config" 2>"${output}.err")" || rc=$?
+    rm -f "$config"
+    if (( rc != 0 )); then
+        log "${YELLOW}    [!] ${label} lookup FAILED (curl exit ${rc}), UNVERIFIED; see ${output}.err${NC}"
+        return 1
+    fi
+    printf '%s' "$http_code"
+}
+
 # Start
 print_banner
 check_dependencies
@@ -427,7 +449,7 @@ query_netlas() {
     local OUTPUT="$2"
     log "${GREEN}    [*] Querying Netlas...${NC}"
     local HTTP_CODE
-    HTTP_CODE=$(private_query_api "$OUTPUT" Netlas "https://app.netlas.io/api/hosts/$IP/" "X-API-Key: $NETLAS_KEY") || return
+    HTTP_CODE=$(private_query_api "$OUTPUT" Netlas "https://app.netlas.io/api/host/$IP/" "Authorization: Bearer $NETLAS_KEY") || return
     [[ "$HTTP_CODE" == 2* ]] || { log "${YELLOW}    [!] Netlas API returned HTTP $HTTP_CODE; result is UNVERIFIED${NC}"; return 1; }
     log "${GREEN}    [+] Netlas complete${NC}"
 }
@@ -509,7 +531,7 @@ query_dnsdumpster() {
     log "${GREEN}    [*] Querying DNSDumpster...${NC}"
     local HTTP_CODE
     HTTP_CODE=$(private_query_api "$OUTPUT" DNSDumpster "https://api.dnsdumpster.com/domain/${DOMAIN}" \
-        "Authorization: Bearer $DNSDUMPSTER_KEY") || return
+        "X-API-Key: $DNSDUMPSTER_KEY") || return
     [[ "$HTTP_CODE" == 2* ]] || { log "${YELLOW}    [!] DNSDumpster API returned HTTP $HTTP_CODE; result is UNVERIFIED${NC}"; return 1; }
     log "${GREEN}    [+] DNSDumpster complete${NC}"
 }
@@ -527,18 +549,21 @@ query_zoomeye() {
 
     local QUERY
     case "$TYPE" in
-        ip)     QUERY="ip:${TARGET}" ;;
-        domain) QUERY="hostname:${TARGET}" ;;
+        ip)     QUERY="ip=\"${TARGET}\"" ;;
+        domain) QUERY="domain=\"${TARGET}\"" ;;
         *)      QUERY="${TARGET}" ;;
     esac
 
+    # ZoomEye API v2 (https://www.zoomeye.ai/doc): POST /v2/search with a JSON body
+    # whose qbase64 field is the base64-encoded query. The legacy
+    # api.zoomeye.org/host/search GET endpoint is not part of the current API.
     log "${GREEN}    [*] Querying ZoomEye...${NC}"
-    local ENCODED_QUERY
-    ENCODED_QUERY=$(OSINT_QUERY="${QUERY}" python3 -c "import os,urllib.parse; print(urllib.parse.quote(os.environ['OSINT_QUERY']))" 2>/dev/null || printf '%s' "$QUERY" | sed 's/:/%3A/g;s/ /+/g')
+    local QBASE64
+    QBASE64=$(printf '%s' "$QUERY" | base64 | tr -d '\n') || return
 
     local HTTP_CODE
-    HTTP_CODE=$(private_query_api "$OUTPUT" ZoomEye "https://api.zoomeye.org/host/search?query=${ENCODED_QUERY}&page=1" \
-        "API-KEY: $ZOOMEYE_KEY") || return
+    HTTP_CODE=$(private_query_json "$OUTPUT" ZoomEye "https://api.zoomeye.ai/v2/search" \
+        "{\"qbase64\":\"${QBASE64}\",\"page\":1}" "API-KEY: $ZOOMEYE_KEY") || return
     [[ "$HTTP_CODE" == 2* ]] || { log "${YELLOW}    [!] ZoomEye API returned HTTP $HTTP_CODE; result is UNVERIFIED${NC}"; return 1; }
     log "${GREEN}    [+] ZoomEye complete${NC}"
 }

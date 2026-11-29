@@ -812,7 +812,7 @@ In GNU Radio: `AGC` block for single-channel, `AGC2` for faster attack/slower de
 | **BPSK** | Phase | 1 | GPS, satellite links |
 | **QPSK** | Phase | 2 | Satellite, some LTE |
 | **QAM-16** | Amp+Phase | 4 | Wi-Fi, LTE downlink |
-| **QAM-64** | Amp+Phase | 6 | Wi-Fi (802.11ac+), cable TV |
+| **QAM-64** | Amp+Phase | 6 | Wi-Fi (802.11a/g and later), cable TV |
 | **OFDM** | Multi-carrier | Variable | Wi-Fi, LTE, DVB-T |
 
 #### Building a BPSK Demodulator
@@ -953,7 +953,7 @@ Trunked radio systems dynamically assign radio channels from a pool rather than 
 
 | System | Protocol | Frequencies | Notes |
 |--------|---------|------------|-------|
-| **Motorola Type II** | Proprietary | VHF/UHF | Most common public safety in US |
+| **Motorola Type II** | Proprietary | VHF/UHF/800 MHz | Legacy Motorola trunking (SmartNet/SmartZone); check current local system type rather than assuming it is the most common |
 | **P25 Phase 1 (IMBE)** | APCO-25 | VHF/UHF/700/800 MHz | US public safety digital standard |
 | **P25 Phase 2 (AMBE+2)** | APCO-25 | Same | Two-slot TDMA; more efficient |
 | **DMR Tier III** | ETSI DMR | UHF/700 MHz | Commercial trunking; some public safety |

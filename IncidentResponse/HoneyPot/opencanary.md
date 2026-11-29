@@ -72,7 +72,7 @@ Three honeypots were actually attempted on a Pi 3B, in this order:
 | Attempt | Result |
 |---|---|
 | **HoneyPi** | Installer script ran and exited cleanly, but never created a running service or log file — nothing to show for it, no clear error to debug either |
-| **Cowrie** | `git clone` repeatedly produced an incomplete repository — missing the `bin/cowrie` executable script needed to even start the install process |
+| **Cowrie** | `git clone` appeared to produce an incomplete repository — missing the `bin/cowrie` script an older install guide expected. Current Cowrie (3.x) no longer ships `bin/cowrie`; it installs a `cowrie` console command via pip (see [Cowrie](./cowrie.md)) |
 | **OpenCanary** | Installed successfully after resolving a chain of Python dependency issues (see [Installation](#-installation)) — this is the one that actually worked |
 
 **The takeaway:** Cowrie is usually cited as the "best balance" honeypot for a Pi, and on a healthy environment it likely is. But if you hit a silently-broken installer or a mysteriously incomplete git clone, don't burn hours re-trying the same tool — **OpenCanary is a legitimate, lighter-weight fallback**, not a downgrade. It's pure Python, has fewer moving parts, and emulates more services out of the box (SSH, FTP, HTTP, HTTPS, Telnet, MySQL, MSSQL, SMB, RDP, TFTP, NTP, SNMP, and more) than an SSH/Telnet-only honeypot like Cowrie.
@@ -128,8 +128,10 @@ sudo python3 -m venv /opt/opencanary-venv
 sudo /opt/opencanary-venv/bin/python -m pip install --upgrade pip
 sudo /opt/opencanary-venv/bin/python -m pip install opencanary
 sudo /opt/opencanary-venv/bin/python -m pip check
-sudo /opt/opencanary-venv/bin/opencanaryd --copyconfig
+sudo env PATH=/opt/opencanary-venv/bin:/usr/sbin:/usr/bin:/sbin:/bin /opt/opencanary-venv/bin/opencanaryd --copyconfig
 ```
+
+The `opencanaryd` launcher calls whichever `python3` is first on `PATH` for `--copyconfig` and `--version`, so the venv's `bin` directory is placed first above; otherwise the system interpreter cannot import the venv's `opencanary` package. `--copyconfig` refuses to overwrite an existing `/etc/opencanaryd/opencanary.conf`.
 
 Resolve installation failures inside this environment. Do not use `--no-deps`
 or override system Python protections to bypass a dependency conflict. For an
@@ -171,7 +173,7 @@ Only once that's confirmed working should OpenCanary be configured to bind port 
 Generate the default config, then edit it:
 
 ```bash
-sudo /opt/opencanary-venv/bin/opencanaryd --copyconfig
+sudo env PATH=/opt/opencanary-venv/bin:/usr/sbin:/usr/bin:/sbin:/bin /opt/opencanary-venv/bin/opencanaryd --copyconfig
 sudo nano /etc/opencanaryd/opencanary.conf
 ```
 
@@ -246,11 +248,12 @@ Enable only the services that make sense for what you're trying to attract — a
 ## ▶️ Running It
 
 ```bash
-sudo /opt/opencanary-venv/bin/opencanaryd --start
-sudo /opt/opencanary-venv/bin/opencanaryd --status
+sudo /opt/opencanary-venv/bin/opencanaryd --start --uid=nobody --gid=nogroup
+# There is no --status option; confirm the enabled listeners instead:
+sudo ss -ltnup
 ```
 
-Expect a startup warning like this — it's normal, not an error, since binding to low ports (22, 80, 21) requires root:
+Binding low ports (22, 80, 21) requires starting as root; with `--uid`/`--gid`, OpenCanary drops to that low-privilege user/group after binding, as the upstream README recommends. If either flag is omitted, it prints this warning and keeps running as root:
 
 ```
 WARNING: OpenCanary will not drop root user or group privileges after launching.
@@ -270,7 +273,8 @@ After=network.target
 
 [Service]
 Type=forking
-ExecStart=/opt/opencanary-venv/bin/opencanaryd --start
+PIDFile=/var/run/opencanaryd.pid
+ExecStart=/opt/opencanary-venv/bin/opencanaryd --start --uid=nobody --gid=nogroup
 ExecStop=/opt/opencanary-venv/bin/opencanaryd --stop
 Restart=on-failure
 

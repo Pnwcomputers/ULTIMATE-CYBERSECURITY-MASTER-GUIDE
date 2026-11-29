@@ -119,7 +119,7 @@ Use four synthetic runbooks (two versions of the same Wazuh procedure, one unrel
 
 [Context Engineering](context-engineering-and-memory.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Evaluations](ai-evaluation-and-regression-testing.md) · [Structured Outputs](structured-outputs-and-data-contracts.md)
 
-References: [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) · [NIST Generative AI Profile (AI 600-1)](https://doi.org/10.6028/NIST.AI.600-1) · [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) · [OpenTelemetry GenAI Conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md). The GenAI conventions are evolving; check the current schema status and pin the convention version before making it a production contract.
+References: [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) · [NIST Generative AI Profile (AI 600-1)](https://doi.org/10.6028/NIST.AI.600-1) · [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) (2025 and earlier: [archive](https://genai.owasp.org/llm-top-10/)) · [OpenTelemetry GenAI Conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md). The GenAI conventions are evolving; check the current schema status and pin the convention version before making it a production contract.
 
 ---
 

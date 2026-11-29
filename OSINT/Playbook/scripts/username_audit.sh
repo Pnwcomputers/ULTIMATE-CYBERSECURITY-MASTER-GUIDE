@@ -196,7 +196,11 @@ run_maigret() {
     command -v maigret &>/dev/null || { warn "maigret not found, skipping Maigret for ${username}"; return; }
 
     log "${BLUE}[MAIGRET]${NC} Scanning: ${username}"
-    maigret --timeout 10 -a --no-progressbar -J "$outjson" "$username" >> "$LOG_FILE" 2>&1
+    # -J/--json takes a report TYPE (simple|ndjson), not a path; Maigret writes
+    # <folderoutput>/report_<username>_simple.json, which is renamed for the parser.
+    maigret --timeout 10 -a --no-progressbar -J simple -fo "$output_dir" "$username" >> "$LOG_FILE" 2>&1
+    [[ -f "${output_dir}/report_${username//\//_}_simple.json" ]] \
+        && mv -f "${output_dir}/report_${username//\//_}_simple.json" "$outjson"
     log "${GREEN}[MAIGRET]${NC} Output: ${outjson}"
 }
 
@@ -217,7 +221,13 @@ run_blackbird() {
     command -v python3 &>/dev/null || { warn "python3 not found, skipping Blackbird"; return; }
 
     log "${BLUE}[BLACKBIRD]${NC} Scanning: ${username}"
-    python3 "$blackbird_script" --username "$username" --json "$outjson" >> "$LOG_FILE" 2>&1
+    # Current Blackbird (antoniaci/blackbird) treats --json as a flag and writes
+    # results/<user>_<MM_DD_YYYY>_blackbird/<same>.json inside its own checkout.
+    local bb_stamp; bb_stamp="$(date +%m_%d_%Y)"
+    local bb_name="${username}_${bb_stamp}_blackbird"
+    python3 "$blackbird_script" --username "$username" --json >> "$LOG_FILE" 2>&1
+    [[ -f "${TOOLS_DIR}/blackbird/results/${bb_name}/${bb_name}.json" ]] \
+        && cp -f "${TOOLS_DIR}/blackbird/results/${bb_name}/${bb_name}.json" "$outjson"
     log "${GREEN}[BLACKBIRD]${NC} Output: ${outjson}"
 }
 
@@ -257,7 +267,8 @@ for site_name, info in sites.items():
         continue
     status = info.get("status", {})
     if isinstance(status, dict):
-        status_id = status.get("id", "")
+        # Maigret's simple JSON report stores the check result as status["status"].
+        status_id = status.get("id", status.get("status", ""))
     else:
         status_id = str(status)
     if status_id in ("found", "claimed", "Claimed"):

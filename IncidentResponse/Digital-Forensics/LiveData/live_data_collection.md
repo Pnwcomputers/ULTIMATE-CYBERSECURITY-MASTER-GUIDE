@@ -98,6 +98,9 @@ E:\IR_Toolkit\
 
 ### Method 1: Manual Collection Script
 
+> [!WARNING]
+> The `wmic` lines below fail on Windows 11 version 24H2 and later: Microsoft lists WMIC as **removed** (no longer available as a Feature on Demand) on those versions ([Microsoft Learn: removed features](https://learn.microsoft.com/en-us/windows/whats-new/removed-features)). Use the PowerShell (CIM/WMI cmdlet) collection in Method 2 on current builds and record which commands failed.
+
 Create `WindowsLiveResponse.bat`:
 
 ```batch
@@ -270,7 +273,7 @@ echo [*] Collecting File System Information...
 echo --- Drives --- > "%OUTPUT_DIR%\FileSystem\drives.txt"
 wmic logicaldisk get caption,description,drivetype,filesystem,freespace,size,volumename >> "%OUTPUT_DIR%\FileSystem\drives.txt" 2>&1
 
-echo --- Recently Modified Files (24h) --- > "%OUTPUT_DIR%\FileSystem\recent_modified.txt"
+echo --- Files Modified Today (forfiles /D +0 = on or after today's date, not a rolling 24h) --- > "%OUTPUT_DIR%\FileSystem\recent_modified.txt"
 forfiles /P C:\ /S /D +0 /C "cmd /c echo @path @fdate @ftime" >> "%OUTPUT_DIR%\FileSystem\recent_modified.txt" 2>&1
 
 echo --- Temp Directory --- > "%OUTPUT_DIR%\FileSystem\temp_files.txt"

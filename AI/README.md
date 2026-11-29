@@ -272,7 +272,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 - Deploy the Rex (pentester) and Oliver (OSINT) agent personas
 - Use the multi-agent pentest workflow in `agent_skill_config.md` for end-to-end engagement support
 - Reference `use_cases.md` red team section for methodology, reporting, and tool reference
-- Use local Ollama models (`@ollama`) for sensitive engagement data
+- Use local Ollama models for sensitive engagement data (select them by the provider/model reference configured on your Gateway; aliases such as `@ollama` exist only if you configured them)
 
 ### For Sensitive / Air-gapped Environments
 - Follow `offline-llm.md` for fully offline deployment

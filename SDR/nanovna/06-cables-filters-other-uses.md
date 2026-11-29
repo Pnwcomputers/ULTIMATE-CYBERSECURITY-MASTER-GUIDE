@@ -252,7 +252,9 @@ Requires access to both ends.
 | RG-8X | 1.0 | 3.4 | 6.3 | 9.5 |
 | RG-213 | 0.6 | 2.2 | 4.2 | 6.5 |
 | RG-6 (foam) | 0.6 | 2.2 | 4.0 | 5.9 |
-| LMR-400 | 0.3 | 1.3 | 2.4 | 3.5 |
+| LMR-400 | 0.3 | 1.5 | 2.7 | 3.9 |
+
+LMR-400 150/450/900 MHz values follow the Times Microwave typical-attenuation figures ([LMR-400 datasheet](https://timesmicrowave.com/wp-content/uploads/2022/06/lmr-400-datasheet.pdf)); other rows are approximate — use the exact cable's datasheet.
 
 **A cable measuring more than about 1 dB worse than spec is degraded** — water
 ingress, oxidized shield, or damaged dielectric. Replace it.

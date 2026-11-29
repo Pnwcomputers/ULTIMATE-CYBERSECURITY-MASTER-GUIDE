@@ -94,7 +94,7 @@ site:instagram.com "targethandle"
 site:instagram.com "@targethandle"           # posts mentioning the target, not the target's own
 site:tiktok.com "targethandle"
 site:x.com "targethandle" "instagram.com/p"   # cross-links to their other accounts
-site:threads.net OR site:bsky.app OR site:mastodon.social "targethandle"
+site:threads.com OR site:bsky.app OR site:mastodon.social "targethandle"   # Threads moved from threads.net to threads.com in April 2025
 ```
 
 Repeat across Google, Bing, and Yandex - index coverage differs, and each surfaces content the others miss. Quoting a comment string or bio phrase, rather than a handle, catches mentions the target doesn't control.

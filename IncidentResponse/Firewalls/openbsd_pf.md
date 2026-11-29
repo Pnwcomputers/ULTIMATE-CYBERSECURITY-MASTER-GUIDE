@@ -68,7 +68,7 @@ PF has had breaking syntax changes; configs from old blog posts frequently won't
 | **OpenBSD 5.5** (2014) | New `queue` / `prio` shaper introduced | ALTQ deprecated (still usable that release via `oldqueue`) |
 | **OpenBSD 5.6** (2014) | **ALTQ removed entirely** | Only the new queueing system remains on OpenBSD |
 | **OpenBSD 6.3** (2018) | `set syncookies` added | Adaptive SYN-flood protection |
-| **FreeBSD PF** | Fork of older OpenBSD PF | Keeps **ALTQ**, adds **Dummynet**, no `match … scrub`, differing keywords |
+| **FreeBSD PF** | Fork of older OpenBSD PF | Keeps **ALTQ**, adds **Dummynet**; `match … scrub` only from FreeBSD 14.0, `nat-to`/`rdr-to` only from FreeBSD 15.0; differing keywords |
 
 > **Golden rule:** the authoritative reference for *your* box is the man pages on *your* box; `man pf.conf`, `man pf`, `man pfctl`, `man carp`, `man authpf`, `man spamd`, `man relayd.conf`, `man pflow`. `man` beats any blog (including this one).
 
@@ -168,7 +168,7 @@ Scrub reassembles fragments and sanitizes packets. On modern OpenBSD it's a `mat
 match in all scrub (no-df random-id max-mss 1440)
 ```
 
-> **⚙️ FreeBSD difference:** FreeBSD PF does **not** understand `match … scrub`. Use the standalone form: `scrub in all no-df random-id max-mss 1440`
+> **⚙️ FreeBSD difference:** FreeBSD 14.0 and later also accept OpenBSD-style `match … scrub` (per the FreeBSD 14.0 release notes); FreeBSD 13.x and earlier need the standalone form: `scrub in all no-df random-id max-mss 1440`
 
 `antispoof` auto-generates rules dropping packets that claim a network on the wrong interface:
 
@@ -256,7 +256,7 @@ pass in  on $int_if inet from $int_net to any     # let the LAN out
 - `nat-to (egress:0)` uses the egress interface's current primary address; parentheses re-evaluate it if the IP changes (DHCP WAN), and `:0` avoids alias addresses.
 - NAT is part of the ruleset, so order matters: `match … nat-to` applies translation, then a later `pass` must still allow the packet.
 
-> **⚙️ FreeBSD:** same `nat-to` syntax. Very old docs show the legacy `nat on $ext_if … -> ($ext_if)` form.
+> **⚙️ FreeBSD:** `nat-to`/`rdr-to` are documented in pf.conf(5) only from FreeBSD 15.0. FreeBSD 14.x and earlier use the legacy translation rules (15.0 still accepts them), e.g. `nat on $ext_if from $int_net to any -> ($ext_if)` and `rdr on $ext_if … -> host`.
 
 ### ↪️ Port Forwarding / Inbound Redirection (rdr-to)
 
@@ -419,10 +419,10 @@ No single firewall should be a single point of failure, and connections should s
 
 ```sh
 # OpenBSD /etc/hostname.carp1 on the MASTER
-#   inet 10.0.0.1 255.255.255.0 vhid 1 carpdev em1 advskew 0 pass sharedsecret
+#   inet 10.0.0.1 255.255.255.0 NONE vhid 1 carpdev em1 advskew 0 pass sharedsecret
 #
 # On the BACKUP, same line but higher advskew (advertises "less eager"):
-#   inet 10.0.0.1 255.255.255.0 vhid 1 carpdev em1 advskew 100 pass sharedsecret
+#   inet 10.0.0.1 255.255.255.0 NONE vhid 1 carpdev em1 advskew 100 pass sharedsecret
 ```
 
 ```sh

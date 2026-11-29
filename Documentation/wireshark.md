@@ -403,7 +403,7 @@ smp
 btatt
 
 # HCI layer (host controller interface)
-hci_cmd || hci_evt
+bthci_cmd || bthci_evt
 ```
 
 ---

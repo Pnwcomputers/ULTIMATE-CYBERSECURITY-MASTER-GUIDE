@@ -29,7 +29,7 @@ Get Cowrie capturing full attacker sessions reliably, understanding what makes i
 - You want to see *what an attacker actually does* after a successful-looking login, not just that they tried
 - Building a dataset of real-world SSH brute-force credentials and post-auth behavior
 - An earlier attempt at Cowrie failed via `git clone` producing an incomplete repository — the pip path below sidesteps that entirely
-- Forensic/research use where session replay (`bin/playlog`) matters
+- Forensic/research use where session replay (`playlog`) matters
 
 ---
 
@@ -78,7 +78,7 @@ Get Cowrie capturing full attacker sessions reliably, understanding what makes i
    └─> Confirm session logs in ./var/log/cowrie/.
 
 6. Analyze:
-   └─> Replay sessions with bin/playlog.
+   └─> Replay sessions with the `playlog` command from the Cowrie venv.
    └─> Inspect downloaded/uploaded artifacts under var/lib/cowrie/downloads/.
 ```
 
@@ -226,7 +226,7 @@ For forwarding Cowrie's output elsewhere, the project ships ready-made integrati
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `git clone` produces an incomplete repo, missing expected files | Network/clone interruption, or attempting the source-checkout path when the simpler pip path would have worked | Use the pip-install path above unless you specifically need to modify Cowrie's source |
+| `git clone` produces an incomplete repo, missing expected files | Network/clone interruption, or following an older guide: current Cowrie no longer ships `bin/cowrie` or `bin/playlog` (they are installed as the `cowrie` and `playlog` console commands) | Use the pip-install path above unless you specifically need to modify Cowrie's source |
 | `ERROR: cowrie is not initialized in this directory` | Running `cowrie start` from the wrong directory, or never ran `cowrie init` | `cd` into your actual state directory, or run `cowrie init` there first |
 | `twistd: unknown command: cowrie` with a Python stack trace | A dependency is missing/broken | Reinstall inside the venv; check the trace for the specific missing module |
 | Same error, no stack trace | Wrong virtualenv activated (or none) | Confirm `source cowrie-env/bin/activate` was run in the current shell |

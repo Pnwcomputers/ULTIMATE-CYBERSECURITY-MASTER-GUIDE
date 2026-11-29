@@ -159,12 +159,15 @@ MITRE ATLAS (Adversarial Threat Landscape for AI Systems) maps AI attack techniq
 
 | ATLAS Tactic | Example Techniques |
 |---|---|
-| **ML Attack Staging** | AML.T0000 - Develop Capabilities for AI attacks |
-| **Reconnaissance** | AML.T0002 - Discover ML Model Ontology |
-| **Resource Development** | AML.T0017 - Acquire Public ML Artifacts |
-| **ML Model Access** | AML.T0040 - ML Service Inference API |
-| **Exfiltration** | AML.T0024 - Exfiltration via ML Inference API |
-| **Impact** | AML.T0031 - Erode ML Model Integrity |
+| **AI Attack Staging** (formerly "ML Attack Staging") | AML.T0005 - Create Proxy AI Model |
+| **Reconnaissance** | AML.T0000 - Search Open Technical Databases |
+| **Resource Development** | AML.T0002 - Acquire Public AI Artifacts; AML.T0017 - Develop Capabilities |
+| **Discovery** | AML.T0013 - Discover AI Model Ontology |
+| **AI Model Access** | AML.T0040 - AI Model Inference API Access |
+| **Exfiltration** | AML.T0024 - Exfiltration via AI Inference API |
+| **Impact** | AML.T0031 - Erode AI Model Integrity |
+
+*IDs and names checked against the [mitre-atlas/atlas-data](https://github.com/mitre-atlas/atlas-data) `dist/ATLAS.yaml` (data version 5.6.0, checked November 2026); ATLAS now uses "AI" where older releases said "ML".*
 
 ---
 
@@ -356,7 +359,7 @@ OpenClaw is a self-hosted AI chat platform supporting multiple providers simulta
 ### Deployment: TrueNAS SCALE 25.04
 
 **Prerequisites:**
-- TrueNAS SCALE 25.04 (Electric Eel)
+- TrueNAS 25.04 ("Fangtooth"; 24.10 was "Electric Eel")
 - NPMplus reverse proxy (for HTTPS + external access)
 - Static internal IP
 
@@ -889,11 +892,14 @@ target = cw.target(scope)
 scope.glitch.clk_src = "clkgen"
 scope.glitch.output = "glitch_only"
 scope.glitch.trigger_src = "ext_single"
+scope.io.glitch_lp = True   # enable the low-power crowbar MOSFET (voltage glitching)
 
 # Sweep parameters - find the glitch window
-for offset in range(-50, 50):
+# ext_offset = clock cycles after the trigger (non-negative);
+# offset/width = position/width within the clock cycle (percent on CW-Lite/Pro)
+for ext_offset in range(0, 100):
     for width in range(1, 30):
-        scope.glitch.ext_offset = offset
+        scope.glitch.ext_offset = ext_offset
         scope.glitch.width = width
 
         # Reset target and trigger glitch
@@ -904,7 +910,7 @@ for offset in range(-50, 50):
 
         response = target.read(timeout=100)
         if "authenticated" in response.lower():
-            print(f"SUCCESS: offset={offset}, width={width}")
+            print(f"SUCCESS: ext_offset={ext_offset}, width={width}")
 ```
 
 ### Clock Glitching
@@ -1189,19 +1195,20 @@ def align_traces_sad(traces: np.ndarray,
 # Connect: /dev/ttyUSB0 at 115200
 picocom -b 115200 /dev/ttyUSB0
 
-# In Bus Pirate REPL:
+# In Bus Pirate REPL (Bus Pirate v3.x firmware menu numbering;
+# Bus Pirate 5/6 firmware uses a different mode list):
 m          # Mode select
 1          # HiZ (safe mode)
 m → 5      # SPI mode
-m → 3      # I2C mode
-m → 2      # UART mode (set baud)
+m → 4      # I2C mode
+m → 3      # UART mode (set baud)
 
 # UART passthrough at 115200
-m → 2 → 9 → 1 → 1   # UART, 115200, 8N1, idle HIGH
-(1)                   # Macro: bridge mode
+m → 3 → 9 → ...     # UART, speed option 9 = 115200, then answer the 8N1 / polarity prompts
+(1)                   # Macro: transparent UART bridge (reset the Bus Pirate to exit)
 
 # SPI flash read
-m → 5 → 1 → 1 → 1 → 2 → 2  # SPI 1MHz, CS active low
+m → 5 → 4 → ...      # SPI, speed option 4 = 1 MHz, then answer the polarity/edge/sample/CS/output prompts
 # Use flashrom with Bus Pirate as programmer
 flashrom -p buspirate_spi:dev=/dev/ttyUSB0 -r dump.bin
 ```
@@ -1214,9 +1221,9 @@ flashrom -p buspirate_spi:dev=/dev/ttyUSB0 -r dump.bin
 picocom -b 115200 /dev/ttyUSB0
 
 # In JTAGulator REPL:
-V          # Set target voltage (e.g., 3.3)
-J          # JTAG scan (brute-forces pinout)
-U          # UART scan (finds TX, RX, baud)
+V          # Set target I/O voltage (e.g., 3.3)
+J          # Enter the JTAG submenu, then J (combined scan), I (IDCODE scan) or B (BYPASS scan)
+U          # Enter the UART submenu, then U (identify UART pinout and baud rate)
 ```
 
 ### Software Tools
@@ -1355,9 +1362,9 @@ sudo dmidecode --type memory | grep -E "Size|Speed|Type|Manufacturer"
 sudo memtester 4G 3              # Test 4GB, 3 passes
 sudo memtester $(free -m | awk 'NR==2{print $4}')M 1  # Use all free RAM
 
-# Python script (detailed, client-facing report)
-sudo python3 HardwareTesting/py/standalone_ram_tester.py \
-  --client "Client Name" --memtester-size 8G --passes 3
+# Python script (detailed, client-facing report; v2.0 takes no CLI options
+# and prompts interactively for the client name)
+sudo python3 HardwareTesting/py/standalone_ram_tester.py
 ```
 
 ### Storage Diagnostics
@@ -1373,7 +1380,7 @@ sudo nvme smart-log /dev/nvme0
 
 # Sequential read/write benchmark (fio)
 # Sequential read:
-sudo fio --name=seq_read --filename=/dev/nvme0 --rw=read \
+sudo fio --name=seq_read --filename=/dev/nvme0n1 --rw=read \
   --bs=1M --numjobs=4 --iodepth=8 --size=4G --runtime=60 \
   --time_based --group_reporting
 
@@ -1400,7 +1407,7 @@ python3 HardwareTesting/py/nvidia_gpu_tester.py --client "Client" --gpu-burn
 inxi -G -c0
 vulkaninfo --summary
 glxinfo -B
-vkmark --benchmark             # Vulkan benchmark
+vkmark                         # Vulkan benchmark (default scene set)
 glmark2                        # OpenGL benchmark
 memtest_vulkan                 # VRAM stability (Ctrl+C to stop)
 
@@ -1438,7 +1445,7 @@ The testing scripts live under `HardwareTesting/py/`; start at the [Hardware Tes
 |---|---|---|---|
 | `full_hw_suite.py` | Full sequential diagnostic: system info → CPU → RAM → storage → glmark2 GPU | ✅ | inxi, memtester, fio, smartctl, nvme, glmark2 |
 | `standalone_gpu_tester.py` | Universal GPU first-pass: Vulkan/OpenGL, VRAM test, kernel fault scan | ❌ | vulkaninfo, vkmark, glmark2, memtest_vulkan |
-| `amd_gpu_tester.py` | AMD Radeon deep diagnostic with amdgpu telemetry | ❌ | amd-smi, amdgpu_top, vkmark |
+| `amd_gpu_tester.py` | AMD Radeon deep diagnostic with amdgpu telemetry | ❌ | amdgpu sysfs/hwmon; optional rocm-smi, amdgpu_top; vkmark |
 | `nvidia_gpu_tester.py` | NVIDIA deep diagnostic with nvidia-smi, optional gpu-burn | ❌ | nvidia-smi, gpu-burn, vkmark |
 | `standalone_ram_tester.py` | RAM bandwidth and multi-pass stability | ✅ | memtester, dmidecode |
 | `stress_soak.py` | Burn-in: simultaneous all-subsystem stress + thermal logging | ✅ | stress-ng, fio, memtest_vulkan, sensors |
@@ -1446,9 +1453,7 @@ The testing scripts live under `HardwareTesting/py/`; start at the [Hardware Tes
 ### Common Flags
 
 ```bash
---client "Name"      # Client/asset name in report header
---memtester-size 8G  # RAM to test (standalone_ram_tester)
---passes 3           # Number of memtester passes
+--client "Name"      # Client/asset name in report header (not standalone_ram_tester.py, which prompts)
 --mode standard      # Soak intensity: quick / standard / extended
 --gpu-burn           # Enable CUDA gpu-burn (nvidia_gpu_tester only)
 ```
@@ -1593,10 +1598,14 @@ cgps -s    # Verify GPS data (wait for fix outdoors)
 
 **Phase 6: Configure LoRa / Meshtastic**
 ```bash
-pip3 install meshtastic
+# The meshtastic Python CLI talks to a Meshtastic node (serial, BLE or TCP); it cannot
+# drive an SPI LoRa chip directly. On Linux, an SPI SX1262 is run by the meshtasticd
+# daemon, configured under /etc/meshtasticd/ (config.yaml and config.d/).
+pipx install meshtastic      # or a virtual environment; system Python is externally managed
+sudo systemctl restart meshtasticd
 
-# Test LoRa module
-meshtastic --port /dev/spidev0.0 --info
+# Query the local meshtasticd node over its TCP API (default port 4403)
+meshtastic --host localhost --info
 ```
 
 **Phase 7: Configure SDR**
@@ -1708,7 +1717,7 @@ The repair script detects which CM is installed, identifies configuration mismat
 rtl_power -f 100M:1000M:200k -g 40 -i 10 -e 60 field_scan.csv
 
 # ADS-B aircraft monitoring
-dump1090 --net --net-http-port 8080 --interactive
+dump1090 --net --interactive
 
 # Capture raw IQ for later analysis
 rtl_sdr -f 915M -s 2048000 -g 40 915mhz_capture.iq
@@ -1726,7 +1735,7 @@ sudo aireplay-ng -0 1 -a [AP_MAC] -c [CLIENT_MAC] wlan1
 
 # Passive Bluetooth monitoring
 sudo btmon -w bluetooth_capture.btsnoop
-hcitool scan
+hcitool scan            # deprecated BlueZ tool; current equivalent: bluetoothctl --timeout 15 scan on
 ```
 
 [Return to Table of Contents](#table-of-contents)
@@ -1792,7 +1801,7 @@ Modern space systems consist of three interdependent segments, each with distinc
 | Actor | Documented Capabilities | Notable Incidents |
 |---|---|---|
 | **Russia** | ASAT missiles, EW/jamming, cyber ops | Viasat KA-SAT cyberattack (2022), GPS jamming in Ukraine |
-| **China** | ASAT weapons, co-orbital ASAT, cyber intrusion | SC-19 ASAT test (2007), PLA SSF space operations |
+| **China** | ASAT weapons, co-orbital ASAT, cyber intrusion | SC-19 ASAT test (2007), PLA space operations (Strategic Support Force until its April 2024 dissolution; now the PLA Aerospace Force) |
 | **USA** | Full-spectrum space operations, cyber, ASAT | Classified ASAT programs, GPS control |
 | **Non-state / criminal** | GNSS spoofing, terminal compromise | Spoofing of commercial vessels (Black Sea, 2017+) |
 
@@ -1903,8 +1912,8 @@ Key security controls:
   - Safe mode: satellite falls back to safe config if commands stop arriving
 
 Standards:
-  - CCSDS 352.0-B-1: Space Data Link Security Protocol
-  - CCSDS 355.0-B-2: Space Authentication Codes
+  - CCSDS 355.0-B: Space Data Link Security (SDLS) Protocol
+  - CCSDS 352.0-B-2: CCSDS Cryptographic Algorithms
 ```
 
 [Return to Table of Contents](#table-of-contents)
@@ -2030,8 +2039,8 @@ Use synthetic receiver logs or known recordings to compare expected and observed
 
 | Standard | Organization | Scope |
 |---|---|---|
-| CCSDS 352.0-B-1 | CCSDS | Space Data Link Security Protocol |
-| CCSDS 355.0-B-2 | CCSDS | Space Authentication Codes |
+| CCSDS 355.0-B | CCSDS | Space Data Link Security (SDLS) Protocol |
+| CCSDS 352.0-B-2 | CCSDS | CCSDS Cryptographic Algorithms (AES, HMAC-SHA-2, GCM, etc.) |
 | NIST SP 800-53 | NIST | General security controls (applicable to ground segment) |
 | NIST SP 800-161 | NIST | Supply chain risk management |
 | DoD Space Policy | DoD | US military space system security |
@@ -2082,7 +2091,7 @@ Key parameters:
   Sample rate (S/s): bandwidth of captured spectrum = sample rate
   Center frequency: where you tune the hardware
   Gain: analog amplification before ADC (too high = saturation; too low = noise)
-  Bit depth: ADC resolution (8-bit RTL-SDR, 12-bit HackRF, 16-bit USRP)
+  Bit depth: ADC resolution (8-bit RTL-SDR and HackRF One; 12-bit bladeRF 2.0, LimeSDR and USRP B2xx)
 ```
 
 ```python
@@ -2093,8 +2102,8 @@ def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
     """Load and analyze IQ file from RTL-SDR"""
     # RTL-SDR outputs 8-bit unsigned IQ (interleaved I,Q bytes)
     raw = np.fromfile(filename, dtype=np.uint8)
-    iq = raw.astype(np.float32).view(np.complex64)
-    iq = (iq - 127.5) / 127.5  # Normalize to [-1, 1]
+    # Normalize both I and Q bytes to [-1, 1] BEFORE pairing them as complex values
+    iq = ((raw.astype(np.float32) - 127.5) / 127.5).view(np.complex64)
     
     # FFT for spectrum
     fft = np.fft.fftshift(np.fft.fft(iq[:65536]))
@@ -2119,7 +2128,7 @@ def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
 | AM | Analog | Broadcast, aviation voice | Envelope follows audio |
 | FM | Analog | Broadcast, public safety | Frequency deviation |
 | FSK/MSK | Digital | APRS, data links | Two frequencies alternating |
-| GMSK | Digital | GSM, Bluetooth | Gaussian-filtered FSK |
+| GMSK | Digital | GSM (Bluetooth BR/LE use the related GFSK) | Gaussian-filtered FSK |
 | QAM-16/64/256 | Digital | Cable, VSAT, WiFi | High data density |
 | BPSK/QPSK | Digital | GPS, satellite, 802.11 | Phase shifts visible on constellation |
 | OFDM | Digital | WiFi, LTE, DVB | Wide wideband, many subcarriers |
@@ -2137,9 +2146,9 @@ def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
 |---|---|---|---|---|---|
 | **RTL-SDR V3/V4** | Rx only | 500 kHz–1.74 GHz | 3.2 MHz | 🟢 LOW | Passive monitoring, learning |
 | **HackRF One** | Half-duplex | 1 MHz–6 GHz | 20 MHz | 🔴 HIGH | Replay attacks, wideband |
-| **BladeRF / USRP** | Full-duplex | DC–6 GHz | 56 MHz+ | 🔴 EXTREME | Research, full protocol stack |
+| **BladeRF / USRP** | Full-duplex | bladeRF 2.0 micro: 47 MHz–6 GHz TX / 70 MHz–6 GHz RX; USRP varies by model | 56 MHz+ | 🔴 EXTREME | Research, full protocol stack |
 | **LimeSDR** | Full-duplex | 100 kHz–3.8 GHz | 61.44 MHz | 🔴 EXTREME | Advanced research |
-| **Flipper Zero** | Sub-GHz Tx/Rx | 300–928 MHz | Narrow | 🟡 MEDIUM | IoT replay, access control testing |
+| **Flipper Zero** | Sub-GHz Tx/Rx | 300–348 / 387–464 / 779–928 MHz (CC1101 bands) | Narrow | 🟡 MEDIUM | IoT replay, access control testing |
 | **YardStick One** | Sub-GHz Tx/Rx | 300–928 MHz | Narrow | 🔴 HIGH | Proprietary RF protocol research |
 | **RTL-SDR on uConsole AIO v2** | Rx only (R828D) | 100 kHz–1.74 GHz | 3.2 MHz | 🟢 LOW | Portable field SIGINT |
 
@@ -2217,7 +2226,7 @@ urh &
 ```bash
 # rtl_433 - decode 100+ ISM protocols automatically
 rtl_433 -f 433.92M -s 250k -F json   # JSON output
-rtl_433 -f 433.92M -A                 # Auto-detect mode, verbose
+rtl_433 -f 433.92M -A                 # Pulse analyzer: analyze pulses and attempt a decode
 
 # Common decoded devices:
 # TPMS: tire pressure sensors from vehicles
@@ -2230,20 +2239,22 @@ rtl_433 -f 433.92M -A                 # Auto-detect mode, verbose
 ### ADS-B Aircraft Tracking (1090 MHz)
 
 ```bash
-# dump1090 with web interface
-dump1090 --net --net-http-port 8080 --net-ri-port 30001 --interactive
-# Browse to http://localhost:8080 for map
+# dump1090 with network outputs
+# (FlightAware dump1090-fa ignores --net-http-port; its SkyAware web map is served
+#  by a separate web server such as lighttpd)
+dump1090 --net --net-ri-port 30001 --interactive
 
 # Raw ADS-B output
 dump1090 --raw
 # Each line is a hex-encoded ADS-B message: *8D4840D6202CC371C32CE0576098;
 
-# Decode ADS-B message
+# Decode ADS-B message (pyModeS 3.x API; 2.x used pms.icao() / pms.adsb.callsign())
+# This example frame is an aircraft-identification message, so it has a callsign, not an altitude.
 python3 -c "
-import pyModeS as pms
-msg = '8D4840D6202CC371C32CE0576098'
-print('ICAO:', pms.icao(msg))
-print('Altitude:', pms.adsb.altitude(msg), 'ft')
+from pyModeS import decode
+r = decode('8D4840D6202CC371C32CE0576098')
+print('ICAO:', r['icao'])
+print('Callsign:', r.get('callsign'))
 "
 ```
 
@@ -2266,18 +2277,18 @@ class FMReceiver(gr.top_block):
     def __init__(self, freq=104.3e6):
         gr.top_block.__init__(self)
         
-        # RTL-SDR source
+        # RTL-SDR source (1.92 MS/s -> /5 = 384 kS/s channel -> /8 = 48 kHz audio)
         src = osmosdr.source()
-        src.set_sample_rate(2e6)
+        src.set_sample_rate(1.92e6)
         src.set_center_freq(freq)
         src.set_gain(40)
         
         # Low-pass filter (channel selection)
         lpf = filter.fir_filter_ccf(5,
-            firdes.low_pass(1, 2e6, 100e3, 20e3))
+            firdes.low_pass(1, 1.92e6, 100e3, 20e3))
         
         # FM demodulation
-        fm_demod = analog.fm_demod_cf(channel_rate=400e3, audio_decim=10,
+        fm_demod = analog.fm_demod_cf(channel_rate=384e3, audio_decim=8,
                                        deviation=75e3, audio_pass=15e3,
                                        audio_stop=16e3, tau=75e-6)
         
@@ -2328,7 +2339,7 @@ Rolling codes (KeeLoq, HopCode) synchronize a counter between remote and receive
 3. Attacker now holds unused code₂ - can replay later
 ```
 
-**Requires:** HackRF (simultaneous jam + capture); cannot be done with RTL-SDR alone.
+**Requires:** simultaneous jamming and capture, i.e. separate transmit and receive radios. A half-duplex HackRF One cannot do both at once, and an RTL-SDR is receive-only.
 
 ### TPMS Tracking & Spoofing (Research)
 
@@ -2436,7 +2447,7 @@ ollama list
 
 # AI red team tools
 pip install garak textattack
-pip install adversarial-robustness-toolbox[torch]
+pip install 'adversarial-robustness-toolbox[pytorch]'
 ```
 
 ### Hardware Hacking Tools
@@ -2450,7 +2461,7 @@ sudo pacman -S openocd
 sudo apt install openocd
 
 # Logic analyzer (Sigrok + PulseView)
-sudo pacman -S sigrok sigrok-firmware-fx2lafw pulseview
+sudo pacman -S sigrok-cli sigrok-firmware-fx2lafw pulseview
 
 # pyOCD (ARM debug)
 pip install pyocd
@@ -2480,7 +2491,7 @@ pip install urh
 sudo pacman -S rtl_433
 sudo apt install rtl-433
 
-# dump1090
+# dump1090 (FlightAware dump1090-fa; `make` builds ./dump1090 in the source directory)
 git clone https://github.com/flightaware/dump1090.git
 cd dump1090 && make
 

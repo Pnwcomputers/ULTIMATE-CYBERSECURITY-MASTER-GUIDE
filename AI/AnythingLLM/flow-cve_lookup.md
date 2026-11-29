@@ -429,7 +429,7 @@ Compensating Controls (since patching not possible):
 5. Enhanced logging and monitoring
 6. Consider application containerization for legacy app
 
-Timeline: Implement controls within 48 hours
+Timeline: Owner-set under the applicable vulnerability-management policy after verifying exposure and compensating controls
 ```
 
 ---

@@ -31,7 +31,7 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 | [`standalone_gpu_tester.py`](#standalone_gpu_testerpy-v21) | Universal GPU benchmark (OpenGL/Vulkan validation, memtest, kernel fault scanning) | ❌ |
 | [`amd_gpu_tester.py`](#vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy) | AMD Radeon GPU diagnostic with amdgpu telemetry & Vulkan/OpenGL testing | ❌ |
 | [`nvidia_gpu_tester.py`](#vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy) | NVIDIA GPU diagnostic with nvidia-smi telemetry & Vulkan/OpenGL testing | ❌ |
-| [`standalone_ram_tester.py`](#standalone_ram_testerpy-v21) | RAM-only - bandwidth (sysbench) + stability (memtester) | ✅ |
+| [`standalone_ram_tester.py`](#standalone_ram_testerpy-v20) | RAM-only - bandwidth (sysbench) + stability (memtester) | ✅ |
 | [`stress_soak.py`](#stress_soakpy-v11) | Reliability burn-in - simultaneous CPU+RAM+storage+GPU stress with continuous thermal logging | ✅ |
 
 > **GPU-only scripts run as your normal desktop user - not `sudo`.** Launching the GUI benchmarks (`glmark2`, `vkmark`) under `sudo` can block access to the display server. Their kernel-fault scan needs read access to the kernel journal, so run as a user in the `systemd-journal` group (or as root in a session where the display is reachable); otherwise that one check is reported as **REVIEW** rather than PASS. The full-suite, RAM, and soak scripts do need `sudo` and internally route the GPU workload back to the desktop user.
@@ -162,7 +162,7 @@ python3 standalone_gpu_tester.py --glmark2-run-forever --glmark2-timeout 900 --c
 python3 standalone_gpu_tester.py --no-memtest --no-vkmark --client "Client Name"
 ```
 
-**Output:** `~/GPU_Report_YYYYMMDD_HHMMSS.md`
+**Output:** `GPU_Report_YYYYMMDD_HHMMSS.md` in the current working directory.
 
 ---
 
@@ -170,8 +170,8 @@ python3 standalone_gpu_tester.py --no-memtest --no-vkmark --client "Client Name"
 
 Dedicated, vendor-specific diagnostic paths for deep GPU telemetry.
 
-- **AMD** - `amd_gpu_tester.py` (**v1.0.0**): reads the `amdgpu` kernel driver's sysfs/hwmon interface directly (edge/junction/memory temps, power, clocks, fan, VRAM, PCIe link), with optional `rocm-smi`/`amdgpu_top` for richer product/VBIOS context.
-- **NVIDIA** - `nvidia_gpu_tester.py` (**v2.3.2**): dynamic `nvidia-smi` field probing for per-second telemetry, with the 590-era `clocks_event_reasons.*` throttle-field rename handled, hardened `gpu-burn` result parsing, a kernel-journal access probe, and hybrid/Optimus OpenGL routing.
+- **AMD** - `amd_gpu_tester.py` (**v1.0.0**): reads the `amdgpu` kernel driver's sysfs/hwmon interface directly (edge/junction/memory temps, power, clocks, fan, VRAM, PCIe link), with optional `rocm-smi`/`amdgpu_top` for richer product/VBIOS context. The script calls `rocm-smi`, not `amd-smi`; ROCm SMI is deprecated by AMD in favor of AMD SMI and is no longer part of the standard ROCm build as of ROCm 10.1, but Arch/Manjaro still ship it as `rocm-smi-lib` (the `amdsmi` package installed above provides `amd-smi` only).
+- **NVIDIA** - `nvidia_gpu_tester.py` (**v2.3.2**): dynamic `nvidia-smi` field probing for per-second telemetry, with the `clocks_throttle_reasons.*` → `clocks_event_reasons.*` throttle-field rename (already present in R535-branch drivers) handled, hardened `gpu-burn` result parsing, a kernel-journal access probe, and hybrid/Optimus OpenGL routing.
 
 Run from a desktop session as your normal user (see the sudo note near the top):
 
@@ -199,22 +199,17 @@ python3 amd_gpu_tester.py --list-gpus
 
 ---
 
-## `standalone_ram_tester.py` (V2.1)
+## `standalone_ram_tester.py` (V2.0)
 
 Tests RAM only. Reads hardware topology from `dmidecode`, runs `sysbench` memory bandwidth, then `memtester` for bit-pattern stability. Output streams live so you can watch for `FAILED` lines in real time.
 
 ```bash
-sudo python3 standalone_ram_tester.py --client "Client Name" --memtester-size 4G --passes 3
+sudo python3 standalone_ram_tester.py
 ```
 
-**Output:** `~/RAM_Report_YYYYMMDD_HHMMSS.md` and full memtester log.
+The committed script (v2.0) takes **no command-line options**: it prompts for the client name at the end of the run, and the `memtester` size/pass count come from the `MEMTESTER_SIZE` (default `1G`) and `MEMTESTER_PASSES` (default `1`) constants at the top of the file. Edit those constants (and `MEMTESTER_TIMEOUT`) for a longer run, leaving headroom for the OS.
 
-**Key v2.1 improvements:**
-- Keeps the PNWC banner and adds robust CLI options (`--client`, `--memtester-size`, `--passes`, `--auto-size`).
-- Dynamically checks available memory before launching `memtester` to prevent hard system locks.
-- Saves a complete raw `memtester` log alongside the Markdown report.
-- Watches kernel logs specifically for MCE, EDAC, OOM, and memory faults during the run.
-- Produces a real **PASS / FAIL verdict table**.
+**Output:** `RAM_Report_YYYYMMDD_HHMMSS.md` in the current working directory, with the streamed `memtester` output embedded in the report. The v2.0 script does not check available memory, watch kernel logs, or compute a PASS/FAIL verdict table.
 
 ---
 
@@ -292,8 +287,8 @@ shows how to correlate temperature with clock and workload observations.
 ### Output
 
 ```
-~/Soak_Report_YYYYMMDD_HHMMSS.md   - full report with PASS/FAIL verdict
-~/soak_temps_YYYYMMDD_HHMMSS.csv   - complete thermal log, one row per 5-second sample
+./Soak_Report_YYYYMMDD_HHMMSS.md   - full report with PASS/FAIL verdict (current working directory)
+./soak_temps_YYYYMMDD_HHMMSS.csv   - complete thermal log, one row per 5-second sample
 ```
 
 ### Report Verdict Table

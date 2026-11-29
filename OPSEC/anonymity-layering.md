@@ -209,7 +209,7 @@ In the same user-owned Proxychains-NG configuration, swap the proxy line. Protec
 
 ```conf
 [ProxyList]
-socks5 gateway.provider.com 7777 your-username your-password
+socks5 gateway.provider.example 7777 your-username your-password
 ```
 
 Use only a browser or client that documents support for the selected proxy protocol. Keep identities and credentials within the authorized scope; a proxy and sticky session do not hide a logged-in identity or guarantee a separate browser fingerprint.

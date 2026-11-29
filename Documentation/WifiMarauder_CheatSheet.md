@@ -92,7 +92,7 @@ After capturing the `.pcapng` file on the Marauder's SD card, transfer it to a L
 
 **1. Convert Marauder PCAPNG to Hashcat Format**
 ```bash
-# hcxpcapngtool replaced hcxpcaptool in hcxtools ≥5.3.0
+# hcxpcapngtool replaced hcxpcaptool, which was removed from hcxtools in Sept 2020 (before v6.1.2)
 # Hashcat 22000 is the WPA-PBKDF2-PMKID+EAPOL format for compatible captures,
 # NOT a general password recovery method for WPA3-SAE.
 # -o: output file, -E: create ESSID list for targeted cracking
@@ -107,15 +107,18 @@ hashcat -m 22000 marauder_hash.hc22000 /path/to/wordlist.txt
 # Hybrid attack (Wordlist + 4 digits at the end)
 hashcat -m 22000 marauder_hash.hc22000 wordlist.txt -a 6 ?d?d?d?d
 
-# Resume a previous session
+# Start a named session, then resume it later
 hashcat -m 22000 marauder_hash.hc22000 wordlist.txt --session=last_run --status
+hashcat --session=last_run --restore
 ```
 
 **3. File Analysis & Cleaning**
 ```bash
-# Show info on the captured file (ESSIDs, BSSIDs, packet counts)
-# hcxinfo was replaced by hcxpcapngtool --info=stdout in hcxtools ≥5.3.0
-hcxpcapngtool --info=stdout /path/to/marauder/capture.pcapng
+# Show info on the captured file: hcxpcapngtool prints a summary (frame/EAPOL/PMKID counts)
+# for every input; --csv writes per-AP details. (The old wlanhcxinfo was removed in 2020;
+# --info=stdout is an hcxhashtool option for an existing .hc22000 file, not for pcaps.)
+hcxpcapngtool --csv=aps.csv /path/to/marauder/capture.pcapng
+hcxhashtool -i marauder_hash.hc22000 --info=stdout
 ```
 
 ### Merge multiple capture files before conversion

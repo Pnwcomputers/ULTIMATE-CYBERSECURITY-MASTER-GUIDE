@@ -688,7 +688,7 @@ nikto -h http://example.test
 nikto -h http://example.test -Tuning 1234
 
 # Save output
-nikto -h http://example.test -o results.html -Format html
+nikto -h http://example.test -o results.html -Format htm
 
 # Use proxy
 nikto -h http://example.test -useproxy http://127.0.0.1:8080
@@ -774,8 +774,9 @@ exploit
 
 ### Advanced Session Management
 ```bash
-# Route through compromised host
-run autoroute -s 10.10.10.0/24
+# Route through compromised host (the legacy `run autoroute` Meterpreter script is deprecated;
+# use the post module instead)
+run post/multi/manage/autoroute CMD=add SUBNET=10.10.10.0 NETMASK=255.255.255.0
 
 # Port forwarding
 portfwd add -l 3389 -p 3389 -r 10.10.10.50
@@ -967,7 +968,8 @@ For an authorized disposable lab reset, restore a clean VM snapshot or rebuild t
 
 ### Active Directory Enumeration
 ```bash
-# BloodHound
+# BloodHound collector (bloodhound-python = legacy BloodHound format; for BloodHound CE,
+# which is what Kali's `bloodhound` package now installs, use bloodhound-ce-python with the same flags)
 bloodhound-python -u username -p password -d domain.local -ns 192.168.1.10 -c all
 
 # PowerView
@@ -1064,8 +1066,8 @@ airodump-ng -c 6 --bssid AA:BB:CC:DD:EE:FF -w capture wlan0mon
 # Deauth clients
 aireplay-ng -0 10 -a AA:BB:CC:DD:EE:FF wlan0mon
 
-# Crack WPA2
-aircrack-ng -w rockyou.txt capture.cap
+# Crack WPA2 (airodump-ng -w capture writes capture-01.cap, capture-02.cap, ...)
+aircrack-ng -w rockyou.txt capture-01.cap
 ```
 
 [Return to Table of Contents](#master-table-of-contents)
@@ -1105,7 +1107,8 @@ iptables -A INPUT -s 192.168.1.100 -j DROP
 # Allow SSH
 iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 
-# Save rules
+# Save rules (the /etc/iptables/rules.v4 path is loaded at boot by the iptables-persistent /
+# netfilter-persistent package; on current Debian/Kali, `iptables` is the iptables-nft backend)
 iptables-save > /etc/iptables/rules.v4
 ```
 
@@ -1116,11 +1119,14 @@ iptables-save > /etc/iptables/rules.v4
 ## Intrusion Detection with Snort
 
 ```bash
-# Install Snort
+# Install Snort (Kali's `snort` package is Snort 3.x)
 apt-get install snort
 
-# Run Snort
-snort -A console -q -c /etc/snort/snort.conf -i eth0
+# Run Snort 3 (Lua configuration; alert to stdout in fast format)
+snort -c /etc/snort/snort.lua -i eth0 -A alert_fast
+
+# Legacy Snort 2.x syntax (snort.conf), for older installations only:
+# snort -A console -q -c /etc/snort/snort.conf -i eth0
 ```
 
 [Return to Table of Contents](#master-table-of-contents)
@@ -1129,7 +1135,7 @@ snort -A console -q -c /etc/snort/snort.conf -i eth0
 
 ## Security Monitoring with OSSEC / Wazuh
 
-OSSEC is the original open-source host-based IDS project. **Wazuh is its actively-maintained fork** — same core detection engine (file integrity monitoring, log analysis, rootkit detection), plus a modern web UI, agent management, and compliance dashboards that plain OSSEC no longer receives active development on.
+OSSEC is the original open-source host-based IDS project and still publishes releases (for example, ossec-hids 4.5.0 in November 2026). **Wazuh is a separately developed fork** — same core detection lineage (file integrity monitoring, log analysis, rootkit detection), plus a modern web UI, agent management, and compliance dashboards that plain OSSEC does not provide.
 
 For a full deployment guide (server install, agent enrollment, FIM, active response, compliance modules), see **[IncidentResponse/SIEM/wazuh.md](IncidentResponse/SIEM/wazuh.md)**.
 
@@ -1414,12 +1420,13 @@ sudo remnux install
  
 **Memory Forensics (Volatility 3)**
 ```bash
-pip3 install volatility3
+pip3 install volatility3   # on Kali/Debian, install inside a venv or with pipx (externally managed Python)
  
-python3 vol.py -f memory.dmp windows.pslist        # process list
-python3 vol.py -f memory.dmp windows.malfind       # injected code / hollowing
-python3 vol.py -f memory.dmp windows.netscan       # network connections
-python3 vol.py -f memory.dmp windows.hollowprocesses
+# A pip install provides the `vol` command; from a git checkout use `python3 vol.py` instead
+vol -f memory.dmp windows.pslist        # process list
+vol -f memory.dmp windows.malware.malfind   # injected code (older releases: windows.malfind)
+vol -f memory.dmp windows.netscan       # network connections
+vol -f memory.dmp windows.malware.hollowprocesses   # older releases: windows.hollowprocesses
 ```
  
 **Key Detection Tools**
@@ -1472,8 +1479,8 @@ Invoke-AtomicTest T1071.004   # DNS C2               → network-detection.md
 ### Post-Exploitation Tools
 - Mimikatz - Credential dumping
 - BloodHound - AD analysis
-- PowerSploit - PowerShell toolkit
-- Empire - Post-exploitation framework
+- PowerSploit - PowerShell toolkit (archived upstream; no longer maintained)
+- Empire - Post-exploitation framework (maintained by BC Security; the original project is archived)
 
 ## Common Ports Reference
 ```

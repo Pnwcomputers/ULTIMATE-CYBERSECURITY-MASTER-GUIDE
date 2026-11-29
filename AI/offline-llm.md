@@ -199,6 +199,7 @@ docker run -d \
   -p 127.0.0.1:3001:3001 \
   -v anythingllm_data:/app/server/storage \
   -v anythingllm_models:/app/server/storage/models \
+  -e STORAGE_DIR="/app/server/storage" \
   mintplexlabs/anythingllm
 
 # Local-host access at http://localhost:3001 (loopback-only port publishing)
@@ -211,12 +212,14 @@ docker run -d \
 git clone https://github.com/Mintplex-Labs/anything-llm.git
 cd anything-llm
 
-# Install dependencies and build
-yarn install
-yarn build
+# Install server/collector/frontend dependencies, copy example .env files, and set up Prisma
+yarn setup
 
-# Start the application
-yarn start
+# Development mode: run each in a separate terminal (per the repository's package.json)
+yarn dev:server
+yarn dev:collector
+yarn dev:frontend
+# There is no root `yarn build` / `yarn start`; see the repository's BARE_METAL.md for production steps
 ```
 
 ## Part 4: Configuring AnythingLLM with Ollama
@@ -335,7 +338,7 @@ For document chat, you'll need an embedding model:
 # Install nomic-embed-text (recommended)
 ollama pull nomic-embed-text
 
-# Or use a smaller alternative
+# Or a larger alternative (the Ollama library lists mxbai-embed-large at 335M parameters vs 137M for nomic-embed-text)
 ollama pull mxbai-embed-large
 ```
 
@@ -442,7 +445,7 @@ ollama rm old-model-name
 # macOS: ~/.ollama/models
 # Windows: C:\Users\<username>\.ollama\models
 
-# Create backup
+# Create backup (adjust the path; the Linux systemd service uses /usr/share/ollama/.ollama/models)
 tar -czf ollama-models-backup.tar.gz ~/.ollama/models
 ```
 
@@ -485,8 +488,9 @@ sudo systemctl restart ollama
 # Remove partial download
 ollama rm dolphin-mistral
 
-# Try download again with verbose output
-ollama pull dolphin-mistral --verbose
+# Try the download again (`ollama pull` has no --verbose flag; check server logs instead)
+ollama pull dolphin-mistral
+journalctl -u ollama --since "15 min ago"   # Linux systemd installs
 
 # Check disk space
 df -h
@@ -648,12 +652,14 @@ Convert this technical specification into user-friendly documentation for non-te
 For a host-local setup, Ollama's default loopback binding can be retained. Add a cloud-disable setting to the Ollama service to prevent its cloud features:
 
 ```ini
-# systemd drop-in for ollama.service
+# systemd drop-in for ollama.service (create with: sudo systemctl edit ollama.service)
 [Service]
 Environment="OLLAMA_NO_CLOUD=1"
 Environment="OLLAMA_HOST=127.0.0.1:11434"
+```
 
-# Restart service
+```bash
+# Apply the drop-in
 sudo systemctl daemon-reload
 sudo systemctl restart ollama
 ```
@@ -690,7 +696,7 @@ ollama run dolphin-security
 
 ### Environment Variables
 
-Configure Ollama behavior with environment variables:
+Configure Ollama behavior with environment variables. A shell `export` only affects an `ollama serve` started from that shell; for the Linux systemd service, add each variable as an `Environment=` line with `sudo systemctl edit ollama.service` (see the drop-in example above), then reload and restart.
 
 ```bash
 # Set model storage location

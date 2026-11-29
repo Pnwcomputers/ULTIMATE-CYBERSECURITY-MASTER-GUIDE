@@ -449,9 +449,9 @@ Check the configured Ollama address from the OpenClaw container's network namesp
 
 ### Websocket Disconnected (1006) Through Npmplus
 
-HTTP/2 or HTTP/3 is being negotiated, which breaks WebSocket upgrades.
+Common causes are the upstream WebSocket `Upgrade` not reaching the Gateway (for example, a missing `proxy_http_version 1.1` / `Upgrade` / `Connection` config) or by DNS hairpinning. Browser-facing HTTP/2 or HTTP/3 does not by itself break the HTTP/1.1 upstream upgrade (see Part 7.1).
 
-**Fix:** Ensure `proxy_http_version 1.1` is in the NPMplus advanced config, and that HTTP/2 and HTTP/3 are disabled in the TLS tab. Also ensure your Unbound DNS override is resolving the domain to your local TrueNAS IP - if the domain resolves to your WAN IP, traffic hairpins through NAT and the connection fails.
+**Fix:** Ensure `proxy_http_version 1.1` and the `Upgrade`/`Connection` headers are in the NPMplus advanced config. If the error persists, temporarily disabling HTTP/2 and HTTP/3 in the TLS tab is a diagnostic step, not a required setting. Also ensure your Unbound DNS override is resolving the domain to your local TrueNAS IP - if the domain resolves to your WAN IP, traffic hairpins through NAT and the connection fails.
 
 ### Certificate Request Fails With Internal Error In Npmplus
 
@@ -552,7 +552,7 @@ The OpenClaw guides contain historical, environment-specific commands. **Inspect
   sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs onboard --auth-choice telegram
   ```
 - **Install the TrueNAS skill** from ClawHub to manage your homelab via OpenClaw
-- **Rotate your API keys** - Groq and Gemini keys were visible in shell history during initial setup
+- **Rotate your API keys** if any key was ever pasted into a shell command, terminal output, or screenshot during setup
 - **Run periodic health checks:**
   ```bash
   sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs security audit

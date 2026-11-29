@@ -197,9 +197,12 @@ JOIN user_groups ug ON u.uid = ug.uid
 JOIN groups g ON ug.gid = g.gid
 WHERE g.groupname IN ('sudo', 'wheel', 'admin');
 
--- Windows local admins
-SELECT * FROM user_groups 
-WHERE groupname = 'Administrators';
+-- Windows local admins (user_groups holds only uid/gid; join groups for the name)
+SELECT u.username, g.groupname
+FROM users u
+JOIN user_groups ug ON u.uid = ug.uid
+JOIN groups g ON ug.gid = g.gid
+WHERE g.groupname = 'Administrators';
 
 -- User accounts above a locally chosen UID baseline (UID is not an account-creation timestamp)
 SELECT uid, gid, username, description, directory, shell
@@ -242,14 +245,14 @@ FROM autoexec;
 
 ```sql
 -- SUID binaries (Linux - potential privilege escalation)
-SELECT path, mode, uid, gid 
+SELECT path, username, groupname, permissions
 FROM suid_bin;
 
--- Entries in /etc whose POSIX permission string marks other-write (Linux; review file and directory types)
+-- Entries in /etc whose octal mode (e.g. '0644') grants other-write (Linux; review file and directory types)
 SELECT path, mode
 FROM file
 WHERE path LIKE '/etc/%'
-  AND substr(mode, 9, 1) = 'w';
+  AND substr(mode, 4, 1) IN ('2', '3', '6', '7');
 
 -- Recently modified files
 SELECT path, mtime, size 
@@ -417,7 +420,7 @@ Create `/etc/osquery/packs/security.conf`. This is an illustrative starting poin
     },
 
     "suid_bin_changes": {
-      "query": "SELECT path, mode, uid, gid FROM suid_bin;",
+      "query": "SELECT path, username, groupname, permissions FROM suid_bin;",
       "interval": 3600,
       "description": "SUID binaries",
       "platform": "posix"
@@ -427,7 +430,7 @@ Create `/etc/osquery/packs/security.conf`. This is an illustrative starting poin
       "query": "SELECT name, size, used_by, status FROM kernel_modules;",
       "interval": 3600,
       "description": "Loaded kernel modules",
-      "platform": "posix"
+      "platform": "linux"
     },
 
     "windows_services_change": {
@@ -440,7 +443,8 @@ Create `/etc/osquery/packs/security.conf`. This is an illustrative starting poin
     "usb_devices": {
       "query": "SELECT * FROM usb_devices;",
       "interval": 300,
-      "description": "Connected USB devices"
+      "description": "Connected USB devices",
+      "platform": "posix"
     },
 
     "browser_extensions": {
@@ -473,7 +477,8 @@ Create `/etc/osquery/packs/security.conf`. This is an illustrative starting poin
     "dns_resolvers": {
       "query": "SELECT * FROM dns_resolvers;",
       "interval": 3600,
-      "description": "DNS resolver configuration"
+      "description": "DNS resolver configuration",
+      "platform": "posix"
     },
 
     "etc_hosts": {
@@ -734,10 +739,10 @@ ansible-playbook -i inventory.ini deploy_osquery.yml
 ### Detect Persistence
 
 ```sql
--- New scheduled tasks (Windows)
-SELECT name, action, path, enabled, date_created 
-FROM scheduled_tasks 
-WHERE date_created > datetime('now', '-1 day');
+-- Scheduled tasks that ran in the last day (Windows; the table has no creation-time column)
+SELECT name, action, path, enabled, last_run_time
+FROM scheduled_tasks
+WHERE last_run_time > (strftime('%s', 'now') - 86400);
 
 -- Suspicious startup items
 SELECT * FROM startup_items 
@@ -786,9 +791,9 @@ WHERE cmdline LIKE '%sekurlsa%'
 ### Detect Lateral Movement
 
 ```sql
--- RDP connections (Windows)
-SELECT * FROM logged_in_users 
-WHERE type = 'remote';
+-- Sessions with a recorded client host (Windows type values are WTS states such as 'active'/'disconnected', not 'remote')
+SELECT * FROM logged_in_users
+WHERE host != '';
 
 -- SSH connections (Linux)
 SELECT * FROM logged_in_users 
@@ -869,7 +874,7 @@ WHERE (name LIKE '%defender%'
 | `process_events` | Process execution events | Linux; macOS 10.15 and older |
 | `bpf_process_events` | BPF process events | Linux (kernel 4.18+) |
 | `es_process_events` | EndpointSecurity process events | macOS 10.15+ |
-| `process_open_files` | Files opened by processes | All |
+| `process_open_files` | Files opened by processes | Linux/macOS |
 | `process_open_sockets` | Network sockets | All |
 | `process_memory_map` | Process memory regions | All |
 
@@ -883,7 +888,7 @@ WHERE (name LIKE '%defender%'
 | `interface_addresses` | Network interface IPs | All |
 | `routes` | Routing table | All |
 | `arp_cache` | ARP cache | All |
-| `dns_resolvers` | DNS configuration | All |
+| `dns_resolvers` | DNS configuration | Linux/macOS |
 
 ### User Tables
 
@@ -924,7 +929,7 @@ WHERE (name LIKE '%defender%'
 |-------|-------------|----------|
 | `system_info` | System information | All |
 | `os_version` | OS version details | All |
-| `kernel_info` | Kernel information | Linux |
+| `kernel_info` | Kernel information | All |
 | `kernel_modules` | Loaded kernel modules | Linux |
 | `drivers` | Loaded drivers | Windows |
 | `uptime` | System uptime | All |

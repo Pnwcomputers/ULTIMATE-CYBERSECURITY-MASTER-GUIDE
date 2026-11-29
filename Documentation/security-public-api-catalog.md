@@ -40,7 +40,7 @@ Related: [OSINT toolkit](../OSINT/OSINT_TOOLS_CATALOG.md) · [Threat intelligenc
 | Censys | Hosts, certificates and exposed services | Check Platform access and organization credentials | [Censys Platform SDK documentation](https://github.com/censys/censys-sdk-python) |
 | BinaryEdge | Supplemental attack surface and host context | Existing catalog; key / plan | [API v2](https://docs.dev.binaryedge.io/api-v2/) |
 | SecurityTrails | Current/historical DNS and domain relationships | Existing catalog; key / plan | [Documentation](https://securitytrails.com/corp/apidocs) |
-| EmailRep | Email reputation context (not identity proof) | Existing catalog; check current quota/access | [Documentation](https://docs.emailrep.io/) |
+| EmailRep | Email reputation context (not identity proof) | Existing catalog; check current quota/access (operated by Sublime Security) | [Documentation](https://docs.sublimesecurity.com/reference/emailrep-introduction) |
 | Have I Been Pwned | Breach-awareness and authorized domain exposure auditing | Existing catalog; key/eligibility by endpoint | [API v3](https://haveibeenpwned.com/API/v3) |
 | IPinfo | ASN, network owner, approximate location | Reference; public/paid endpoints vary | [Developer docs](https://ipinfo.io/developers) |
 | Cloudflare DNS over HTTPS | DNS record lookups through read-only DoH resolver | Official companion; no key for resolver | [DoH guide](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/) |

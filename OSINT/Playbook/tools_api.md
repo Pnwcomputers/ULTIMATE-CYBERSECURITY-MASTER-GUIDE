@@ -40,7 +40,7 @@ The diagram describes the checker’s reporting limits: a missing key, error, or
 * [**VirusTotal**](https://www.virustotal.com/): Malware and URL Intelligence
 * [**Censys**](https://censys.io/): Host & Certificate Intelligence
 * [**SecurityTrails**](https://securitytrails.com/): DNS & Domain History
-* [**ZoomEye**](https://www.zoomeye.org/): Cyberspace Search Engine
+* [**ZoomEye**](https://www.zoomeye.ai/): Cyberspace Search Engine
 * [**Criminal IP**](https://www.criminalip.io/): CTI & IP Scoring
 
 ## 2. SCANNING & ASSET DISCOVERY

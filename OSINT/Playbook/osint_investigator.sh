@@ -728,7 +728,7 @@ investigate_username() {
     if check_tool maigret; then
         info "Running Maigret..."
         run_step "$report" "maigret" "${output_dir}/${stem}.maigret" -- \
-            maigret "$username" -o "${output_dir}/${stem}.maigret-out" --pdf
+            maigret "$username" -fo "${output_dir}/${stem}.maigret-out" --pdf
     elif check_tool sherlock; then
         info "Running Sherlock..."
         run_step "$report" "sherlock" "${output_dir}/${stem}.sherlock" -- \

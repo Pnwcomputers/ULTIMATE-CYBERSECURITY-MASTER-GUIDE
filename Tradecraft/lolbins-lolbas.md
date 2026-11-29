@@ -233,7 +233,7 @@ Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\Scr
 # and verify the effect in your managed environment before enforcement.
 # See the PowerShell language-modes documentation.
 
-# Disable PowerShell v2 (removes AMSI bypass vector)
+# Disable PowerShell v2 (removes AMSI bypass vector; v2 is removed from Windows 11 24H2+ starting with the Aug 2025 non-security update and from Server 2025 starting Sep 2025 - KB5065506)
 Disable-WindowsOptionalFeature -Online -FeatureName "MicrosoftWindowsPowerShellV2Root" -NoRestart
 ```
 
@@ -260,7 +260,7 @@ Add-MpPreference -AttackSurfaceReductionRules_Ids "d1e49aac-8f56-4280-b9ba-993a6
 
 - [LOLBAS Project](https://lolbas-project.github.io/)
 - [LOLDrivers](https://www.loldrivers.io/)
-- [MITRE ATT&CK: Signed Binary Proxy Execution (T1218)](https://attack.mitre.org/techniques/T1218/)
+- [MITRE ATT&CK: System Binary Proxy Execution (T1218)](https://attack.mitre.org/techniques/T1218/)
 - [Sigma Rules Repository](https://github.com/SigmaHQ/sigma)
 - [PowerShell language modes — Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_language_modes)
 - [Attack surface reduction rules — Microsoft Learn](https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-overview)

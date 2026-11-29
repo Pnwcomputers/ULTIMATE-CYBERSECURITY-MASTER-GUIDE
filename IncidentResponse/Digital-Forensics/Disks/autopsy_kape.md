@@ -90,7 +90,7 @@ Expand-Archive -Path "kape.zip" -DestinationPath "C:\Tools\KAPE"
 
 ### Step 3: Update Targets and Modules
 
-KAPE uses community-maintained targets and modules:
+KAPE uses community-maintained targets and modules. The built-in way to refresh them is `kape.exe --sync` (or **Sync with GitHub** in gkape), which updates Target and Module configurations from the KapeFiles repository ([KAPE docs: Getting started](https://github.com/EricZimmerman/KapeDocs/blob/master/Pages/2.-Getting-started.md)). Manual alternative:
 
 ```powershell
 # Clone KapeFiles repository for latest targets/modules
@@ -103,15 +103,18 @@ Copy-Item -Path "KapeFiles\Modules\*" -Destination "C:\Tools\KAPE\Modules" -Recu
 
 ### Step 4: Download Module Binaries
 
-Many modules require external tools (Eric Zimmerman tools, etc.):
+Many modules require external tools (Eric Zimmerman tools, etc.). `--sync` updates configurations only; KAPE does **not** automatically download module binaries. Place them in `.\Modules\bin` yourself:
 
 ```powershell
-# Run KAPE's module binary sync
 cd C:\Tools\KAPE
-.\kape.exe --sync
+# Show modules whose executables are missing
+.\kape.exe --mlist . --mdetail
+
+# Optionally refresh bundled EZ tools that support self-update via the !!ToolSync module
+.\kape.exe --msource C:\ --mdest C:\temp\null --module !!ToolSync --debug
 ```
 
-Or manually download Eric Zimmerman tools:
+Download Eric Zimmerman tools:
 - [EZ Tools Download](https://ericzimmerman.github.io/#!index.md)
 
 ---
@@ -159,11 +162,11 @@ Targets:
 ### View Available Targets
 
 ```powershell
-# List all targets
-.\kape.exe --tlist
+# List targets (argument: . = the Targets directory, or the name of a subfolder under Targets)
+.\kape.exe --tlist .
 
 # Search for specific targets
-.\kape.exe --tlist | Select-String "Registry"
+.\kape.exe --tlist . | Select-String "Registry"
 ```
 
 ---
@@ -270,11 +273,11 @@ Processors:
 ### View Available Modules
 
 ```powershell
-# List all modules
-.\kape.exe --mlist
+# List modules (argument: . = the Modules directory, or the name of a subfolder under Modules)
+.\kape.exe --mlist .
 
 # Search for specific modules
-.\kape.exe --mlist | Select-String "Registry"
+.\kape.exe --mlist . | Select-String "Registry"
 ```
 
 ---
@@ -704,12 +707,14 @@ Autopsy supports Python plugins for custom analysis:
 
 ```python
 # Example: Custom file analyzer
+# (Jython file ingest module; a full plugin also needs an IngestModuleFactory)
+from org.sleuthkit.autopsy.ingest import FileIngestModule
 from org.sleuthkit.autopsy.ingest import IngestModule
 
-class CustomAnalyzer(IngestModule):
+class CustomAnalyzer(FileIngestModule):
     def process(self, file):
         # Custom analysis logic
-        pass
+        return IngestModule.ProcessResult.OK
 ```
 
 ### Central Repository
@@ -778,8 +783,9 @@ For multi-case correlation:
 # Check Java version
 java -version
 
-# Clear cache (Windows)
-Remove-Item -Recurse "$env:USERPROFILE\.autopsy"
+# Reset the per-user Autopsy configuration (Windows). This folder also holds
+# settings and python_modules; back it up first.
+Rename-Item "$env:APPDATA\autopsy" "autopsy.bak"
 ```
 
 ### Slow Performance
@@ -833,9 +839,9 @@ Remove-Item -Recurse "$env:USERPROFILE\.autopsy"
 
 | Command | Purpose |
 |---------|---------|
-| `kape.exe --tlist` | List targets |
-| `kape.exe --mlist` | List modules |
-| `kape.exe --sync` | Download module binaries |
+| `kape.exe --tlist .` | List targets |
+| `kape.exe --mlist .` | List modules |
+| `kape.exe --sync` | Update Target/Module configs from KapeFiles (not binaries) |
 | `kape.exe --tsource C: --tdest E:\Out --target !SANS_Triage` | Collect triage |
 | `kape.exe --msource E:\Out --mdest E:\Parsed --module !EZParser` | Process artifacts |
 

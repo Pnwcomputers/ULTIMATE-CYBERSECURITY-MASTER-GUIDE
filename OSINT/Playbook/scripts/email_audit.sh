@@ -93,7 +93,7 @@ usage() {
     echo ""
     echo "Examples:"
     echo "  $0 -e scammer@example.com"
-    echo "  $0 -e email1@test.com,email2@test.com"
+    echo "  $0 -e email1@example.test,email2@example.test"
     echo "  $0 -f email_list.txt"
     echo "  $0 -e scammer@example.com -q"
     exit 1

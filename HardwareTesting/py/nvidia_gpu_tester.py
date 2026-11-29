@@ -22,7 +22,8 @@ What this script DOES:
 Changes in v2.3.2:
   • gpu-burn result parsing no longer false-fails on the literal word
     "errors" (e.g. "errors: 0"); it now keys on FAULTY / nonzero counts.
-  • Throttle telemetry understands the 590-era field rename
+  • Throttle telemetry understands the nvidia-smi field rename (present by
+    the R535 branch)
     (clocks_throttle_reasons.* -> clocks_event_reasons.*). When neither set
     is supported, the Thermal Throttling check reports REVIEW instead of a
     silent PASS, and verdicts are now tri-state (PASS / FAIL / REVIEW).
@@ -117,7 +118,7 @@ KERNEL_PATTERNS = [
     r"nvidia.*timeout",
 ]
 
-# Throttle-reason suffixes. As of the 590 driver branch nvidia-smi renamed the
+# Throttle-reason suffixes. By the R535 driver branch nvidia-smi had renamed the
 # field family from clocks_throttle_reasons.* to clocks_event_reasons.*; both
 # variants are probed and whichever the driver supports is used.
 THROTTLE_REASON_SUFFIXES = [
@@ -153,7 +154,7 @@ SMI_FIELDS_DESIRED = [
     "clocks_throttle_reasons.sw_thermal_slowdown",
     "clocks_throttle_reasons.hw_power_brake_slowdown",
     "clocks_throttle_reasons.sw_power_cap",
-    # 590-era rename fallback; unsupported variants are dropped by the probe.
+    # Newer (R535+) field-name fallback; unsupported variants are dropped by the probe.
     "clocks_event_reasons.active",
     "clocks_event_reasons.hw_thermal_slowdown",
     "clocks_event_reasons.sw_thermal_slowdown",
@@ -496,7 +497,7 @@ class NvidiaMonitor:
     def _tr(d: dict, suffix: str) -> str:
         """Read a throttle reason from whichever field family the driver used.
 
-        Prefers clocks_throttle_reasons.* and falls back to the 590-era
+        Prefers clocks_throttle_reasons.* and falls back to the newer (R535+)
         clocks_event_reasons.* so values are counted exactly once even if a
         driver happens to alias both.
         """

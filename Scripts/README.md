@@ -247,12 +247,12 @@ MUST be compiled and tested in isolated environments before use.
 |--------|-------------|------------|
 | **conficker.py** | RETIRED AND INERT — former SMB exploitation automation | ⚫ RETIRED |
 | **dll_Inject.py** | RETIRED AND INERT — former process DLL injection | ⚫ RETIRED |
-| **find_ddos.py** | DDoS detection/analysis | 🟡 MEDIUM |
+| **find_ddos.py** | Offline PCAP analysis for LOIC downloads, HIVEMIND IRC commands and high-volume sources | 🟡 MEDIUM |
 
 #### Web & Application Security
 | Script | Description | Risk Level |
 |--------|-------------|------------|
-| **webshell_check.py** | Webshell detection tool | 🟡 MEDIUM |
+| **webshell_check.py** | RETIRED AND INERT — former local-command web-shell checker | ⚫ RETIRED |
 | **link_parser.py** | Link extraction tool | 🟢 LOW |
 | **print_cookies.py** | RETIRED AND INERT — former web-cookie collector | ⚫ RETIRED |
 
@@ -260,7 +260,7 @@ MUST be compiled and tested in isolated environments before use.
 | Script | Description | Risk Level |
 |--------|-------------|------------|
 | **google_earth_pcap.py** | PCAP to Google Earth | 🟡 MEDIUM |
-| **google_json.py** | Google JSON parser | 🟢 LOW |
+| **google_json.py** | HISTORICAL — queries the discontinued Google (AJAX) Web Search API; no longer returns results | 🟢 LOW |
 | **google_sniff.py** | RETIRED AND INERT — former cleartext search-query capture | ⚫ RETIRED |
 
 #### Mobile Device
@@ -273,9 +273,9 @@ MUST be compiled and tested in isolated environments before use.
 | Script | Description | Risk Level |
 |--------|-------------|------------|
 | **hotel_sniff.py** | RETIRED AND INERT — former guest-identity data sniffer | ⚫ RETIRED |
-| **kitten_test.py** | Testing utility | 🟢 LOW |
-| **dup.py** | Duplicate file finder | 🟢 LOW |
-| **print_direction.py** | Direction printing utility | 🟢 LOW |
+| **kitten_test.py** | Fetches one public site through `AnonBrowser` and prints received cookies | 🟢 LOW |
+| **dup.py** | Scapy helpers that copy 802.11 RadioTap/Dot11/SNAP/LLC/IP/UDP header fields (imported by `uav_sniff.py`); not a file tool | 🟡 MEDIUM |
+| **print_direction.py** | Prints source → destination IPv4 pairs from `geotest.pcap` | 🟢 LOW |
 
 #### Supporting Files
 | File | Description |
@@ -529,7 +529,7 @@ We welcome contributions from security professionals, but all scripts must meet 
 - **CFAA Text**: 18 U.S.C. § 1030
 - **DOJ Computer Crime Manual**: https://www.justice.gov/criminal-ccips
 - **EFF Cybersecurity**: https://www.eff.org/
-- **SANS Acceptable Use Policy**: https://www.sans.org/information-security-policy/
+- **SANS Cybersecurity Policy Templates**: https://www.sans.org/information-security-policy/
 
 ### Professional Development
 
@@ -538,12 +538,12 @@ We welcome contributions from security professionals, but all scripts must meet 
 - **CEH**: Certified Ethical Hacker
 - **GPEN**: GIAC Penetration Tester
 - **GWAPT**: GIAC Web Application Penetration Tester
-- **eWPT**: eLearnSecurity Web Penetration Tester
+- **eWPT**: INE Security (formerly eLearnSecurity) Web Application Penetration Tester
 
 **Training Resources:**
 - **Offensive Security**: https://www.offsec.com/
 - **SANS Institute**: https://www.sans.org/
-- **eLearnSecurity**: https://ine.com/security
+- **INE Security** (formerly eLearnSecurity): https://ine.com/security
 - **Cybrary**: https://www.cybrary.it/
 - **Pluralsight**: Security training paths
 

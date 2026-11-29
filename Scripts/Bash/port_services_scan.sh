@@ -12,6 +12,8 @@ if [[ ${#TARGETS[@]} -eq 0 ]]; then
   exit 1
 fi
 
+# The "Connected to" match expects Nmap's ncat installed as nc. netcat-traditional
+# (Kali's default nc) and netcat-openbsd print different messages, so no port is reported.
 for target in "${TARGETS[@]}"; do 
   while read -r port; do
     if timeout 1 nc -i 1 "${target}" -v "${port}" 2>&1 | grep -q "Connected to"; then

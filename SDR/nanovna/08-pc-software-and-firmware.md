@@ -126,7 +126,7 @@ import cmath
 def read_s1p(path):
     """Yield (freq_hz, gamma_complex) from a Touchstone 1-port file."""
     scale = 1e9          # default GHz
-    fmt   = "RI"
+    fmt   = "MA"       # Touchstone default when the option line omits a format
     z0    = 50.0
     with open(path) as f:
         for line in f:
@@ -174,7 +174,7 @@ if __name__ == "__main__":
     f_hz, vswr, rl, z = best
     print(f"Resonance : {f_hz/1e6:.3f} MHz")
     print(f"VSWR      : {vswr:.3f}:1")
-    print(f"Return loss: {-rl:.2f} dB")
+    print(f"Return loss: {rl:.2f} dB")
     print(f"Impedance : {z.real:.1f} {'+' if z.imag >= 0 else '-'} j{abs(z.imag):.1f} ohm")
 ```
 

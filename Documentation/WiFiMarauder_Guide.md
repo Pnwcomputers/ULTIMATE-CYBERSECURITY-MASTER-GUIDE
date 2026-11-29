@@ -186,7 +186,7 @@ These are **not Marauder installation sources**: never cross-flash a binary with
 
 ### Prerequisites
 
-- Python 3.7+ (`esptool`, `pyserial`), USB drivers (CH340/CP210x), and `git`.
+- Python 3.10+ for current `esptool` 5.x (`pyserial` is pulled in as a dependency), USB drivers (CH340/CP210x), and `git`.
 
 ### Getting the Firmware
 

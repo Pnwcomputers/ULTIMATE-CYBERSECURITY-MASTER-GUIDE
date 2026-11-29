@@ -124,17 +124,17 @@ usage() {
     echo ""
     echo "Options:"
     echo "  -p    Target phone number(s), comma-separated"
-    echo "        Format: Include country code (e.g., +19835551234 or 19835551234)"
+    echo "        Format: Include country code (e.g., +12025550123 or 12025550123)"
     echo "  -f    File containing phone numbers (one per line)"
     echo "  -q    Quick mode (skip slow lookups)"
     echo "  -P    Parallel mode (investigate multiple numbers simultaneously)"
     echo "  -h    Show this help message"
     echo ""
     echo "Examples:"
-    echo "  $0 -p +19835551234"
-    echo "  $0 -p 19835551234,19835555678"
+    echo "  $0 -p +12025550123"
+    echo "  $0 -p 12025550123,12025550199"
     echo "  $0 -f phone_list.txt"
-    echo "  $0 -p +19835551234 -q"
+    echo "  $0 -p +12025550123 -q"
     exit 1
 }
 
@@ -355,8 +355,11 @@ query_veriphone() {
         return
     fi
     if [ -z "$VERIPHONE_KEY" ]; then
-        # Veriphone has a free tier without key (limited)
-        private_curl_url "https://api.veriphone.io/v2/verify?phone=$NORMALIZED" "$OUTPUT"
+        # Veriphone's v2 docs (https://veriphone.io/docs/v2) define 401 for a missing
+        # key; its free plan still requires a registered key, so skip rather than query.
+        log "${YELLOW}    [!] Veriphone API key not configured${NC}"
+        echo '{"error": "API key not configured"}' > "$OUTPUT"
+        return
     else
         if [[ ! "$VERIPHONE_KEY" =~ ^[A-Za-z0-9._-]+$ ]]; then
             log "${YELLOW}[!] Veriphone key contains unsupported characters; request skipped.${NC}"
@@ -506,7 +509,7 @@ detect_phone_type() {
             fi
         done
         
-        for prefix in 900 976; do
+        for prefix in 900; do
             if [ "$AREA_CODE" = "$prefix" ]; then
                 PHONE_TYPE="Premium-Rate NPA"
                 PHONE_NOTES="North American premium-rate area code; verify current carrier/provider details."
@@ -555,7 +558,7 @@ lookup_area_code() {
     # Fallback: use static lookup for common codes
     
     case "$AREA_CODE" in
-        983) LOCATION="Eastern North Carolina (area-code lookup only; not a line-type signal)" ;;
+        983) LOCATION="Denver area, CO (overlay of 303/720; area-code lookup only, not a line-type signal)" ;;
         212) LOCATION="New York City, NY" ;;
         213) LOCATION="Los Angeles, CA" ;;
         312) LOCATION="Chicago, IL" ;;
@@ -566,7 +569,7 @@ lookup_area_code() {
         713) LOCATION="Houston, TX" ;;
         972) LOCATION="Dallas, TX" ;;
         800|833|844|855|866|877|888) LOCATION="Toll-Free (Nationwide)" ;;
-        900|976) LOCATION="Premium Rate" ;;
+        900) LOCATION="Premium Rate" ;;
         *) LOCATION="Unknown - check carrier lookup" ;;
     esac
     

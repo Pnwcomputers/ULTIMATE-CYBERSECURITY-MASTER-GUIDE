@@ -122,21 +122,17 @@ Do this regularly - it pulls the latest tool versions and security patches into 
 
 For managing the chroot itself (not just packages), use the **NetHunter Chroot Manager** inside the app. It can download/reinstall the chroot, back it up, restore it, or remove it entirely - useful if an update ever breaks something and you need to roll back.
 
-Back up your chroot periodically:
+Back up your chroot periodically with the Chroot Manager's backup function (stop any running NetHunter sessions first).
 
-```
-tar -cJf kali-arm64.tar.xz kali-arm64 && mv kali-arm64.tar.xz storage/downloads
-```
-
-(Stop any running NetHunter sessions first.)
+> Note: the command `tar -cJf kali-arm64.tar.xz kali-arm64 && mv kali-arm64.tar.xz storage/downloads` that circulates in guides comes from Kali's [NetHunter Rootless](https://www.kali.org/docs/nethunter/nethunter-rootless/) tips and is meant to be run from the Termux home directory. It does not apply as-is to this rooted install, whose chroot lives under the NetHunter system path rather than Termux's home.
 
 ### 4.2 Apps and tool packages to install
 
 **Kali metapackages** (installed via `apt install <name>` inside the chroot, or via the Chroot Manager's metapackage option):
 
-- `kali-nethunter` - already included by default; contains everything needed to run NetHunter. Don't add extra metapackages unless you actually need them, especially if storage is tight.
+- NetHunter rootfs metapackages - Kali's Chroot Manager docs refer to a "kali-nethunter" metapackage that contains everything needed to run NetHunter; in the current Kali archive the packages are `kali-nethunter-core`, `kali-nethunter-nano`, and `kali-nethunter-full` (rootfs variants). Don't add extra metapackages unless you actually need them, especially if storage is tight.
 - `kali-linux-default` - the broader default toolset from Kali's standard desktop images, if you want the full "normal Kali" tool selection.
-- `kali-linux-nethunter` - mobile-pentest-specific tools if not already pulled in.
+- `kali-linux-nethunter` - now a transitional package that simply depends on `kali-nethunter-full`.
 
 **NetHunter Store apps** worth grabbing (install via the NetHunter App Store - `store.nethunter.com` - either through the store app or by sideloading APKs):
 

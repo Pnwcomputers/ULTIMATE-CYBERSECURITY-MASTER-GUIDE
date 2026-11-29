@@ -121,7 +121,7 @@ Before calling work complete, verify the actual output, source grounding, author
 
 [Prompting](ai_prompts.md) · [Project & Agent Lanes](agent-project-workflows.md) · [Milestones & Acceptance Criteria](milestones-and-acceptance-criteria.md) · [Notes & Hooks](notes-hooks-and-automation.md) · [Fact-Checking & AI Audits](verification-and-ai-audits.md) · [Workspaces & Notebooks](ai-workspaces-notebooks-and-assistants.md)
 
-References: [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) · [NIST Generative AI Profile (AI 600-1)](https://doi.org/10.6028/NIST.AI.600-1) · [OWASP Top 10 for LLM Applications (2025)](https://genai.owasp.org/llm-top-10/)
+References: [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) · [NIST Generative AI Profile (AI 600-1)](https://doi.org/10.6028/NIST.AI.600-1) · [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) (earlier editions, including 2025: [archive](https://genai.owasp.org/llm-top-10/))
 
 ---
 

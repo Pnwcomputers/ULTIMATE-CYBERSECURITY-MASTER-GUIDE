@@ -100,7 +100,7 @@ See the [Wireshark filters](./Documentation/wireshark.md) and [deauthentication 
 ## Frameworks & Standards
 
 - **MITRE ATT&CK:** A knowledge base of adversary TTPs, referenced throughout the checklists. <https://attack.mitre.org>
-- **NIST CSF — Cybersecurity Framework:** A risk-management framework (Identify, Protect, Detect, Respond, Recover). <https://www.nist.gov/cyberframework>
+- **NIST CSF — Cybersecurity Framework:** A risk-management framework; CSF 2.0 (February 2024) has six functions: Govern, Identify, Protect, Detect, Respond, Recover. <https://www.nist.gov/cyberframework>
 - **OWASP:** The Open Worldwide Application Security Project; publisher of the Top 10 web risks. <https://owasp.org>
 - **CISA:** The U.S. Cybersecurity and Infrastructure Security Agency. <https://www.cisa.gov>
 

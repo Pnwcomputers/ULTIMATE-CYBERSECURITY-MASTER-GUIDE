@@ -31,7 +31,8 @@ The official and fastest way to bootstrap the BlackArch repository.
 # Download and verify the strap script
 curl -O https://blackarch.org/strap.sh
 
-# Verify SHA1 sum matches https://blackarch.org/strap.sh before running
+# Verify against the SHA1 currently published at https://blackarch.org/downloads.html
+# (official form: echo <published-sha1> strap.sh | sha1sum -c)
 sha1sum strap.sh
 
 # Run as root
@@ -47,7 +48,7 @@ If you prefer not to run strap.sh, add the repo manually.
 ```bash
 # Add to /etc/pacman.conf
 [blackarch]
-Server = https://www.blackarch.org/blackarch/$arch
+Server = https://www.blackarch.org/blackarch/$repo/os/$arch
 ```
 
 Then import the BlackArch signing key:
@@ -124,7 +125,7 @@ sudo reflector --country US --age 12 --protocol https --sort rate --save /etc/pa
 To use a specific regional BlackArch mirror, edit or replace the server line in `/etc/pacman.conf`:
 
 ```
-Server = https://www.blackarch.org/blackarch/$arch
+Server = https://www.blackarch.org/blackarch/$repo/os/$arch
 ```
 
 A full mirror list is at: https://blackarch.org/downloads.html#mirror-list
@@ -311,18 +312,20 @@ arch=('x86_64')
 url="https://example.com"
 license=('MIT')
 depends=('python')
-makedepends=('git')
+makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 source=("$pkgname-$pkgver.tar.gz::https://example.com/releases/v$pkgver.tar.gz")
 sha256sums=('SKIP')     # Replace with actual checksum
 
+# Direct `setup.py build/install` is deprecated; current Arch Python package
+# guidelines build a wheel and install it with python-installer.
 build() {
     cd "$pkgname-$pkgver"
-    python setup.py build
+    python -m build --wheel --no-isolation
 }
 
 package() {
     cd "$pkgname-$pkgver"
-    python setup.py install --root="$pkgdir" --optimize=1
+    python -m installer --destdir="$pkgdir" dist/*.whl
 }
 ```
 
@@ -405,7 +408,7 @@ Include = /etc/pacman.d/mirrorlist
 
 # Add BlackArch repo
 [blackarch]
-Server = https://www.blackarch.org/blackarch/$arch
+Server = https://www.blackarch.org/blackarch/$repo/os/$arch
 
 # Enable colored output
 Color

@@ -171,7 +171,7 @@ Never reuse a patched image from another device or another phone of the "same mo
 - Rebooting into recovery shows TWRP, not Lineage Recovery.
 - The bootloader screen explicitly reports **unlocked**. `fastboot flashing get_unlock_ability` reports whether unlocking is allowed; it does not report the device's current lock state.
 
-That's the exact state the NetHunter install guide assumes - you're ready to move on to flashing the `kali-nethunter-2026.2-oneplus6-los-fifteen-full.zip` image.
+That's the exact state the NetHunter install guide assumes - you're ready to move on to flashing the current OnePlus 6 LineageOS/Android 15 (`oneplus6-los-fifteen`) NetHunter image (at the time of review: `kali-nethunter-2026.3-oneplus6-los-fifteen-full.zip`; the release number changes, so take the filename and checksum from the [current download index](https://kali.download/nethunter-images/current/)).
 
 ---
 
