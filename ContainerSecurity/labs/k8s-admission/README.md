@@ -1,6 +1,6 @@
 # Kubernetes Admission, RBAC & NetworkPolicy Lab
 
-_Last reviewed: 2026-11-28 (no CI evidence committed yet; synthetic workloads on a disposable kind cluster only)_
+_Last reviewed: 2026-11-28 (24 of 24 cases passed in CI run 46226561778; synthetic workloads on a disposable kind cluster only)_
 
 **Prerequisites:** [Kubernetes security](../../kubernetes.md) · [Container security index](../../README.md) · Docker, plus the pinned kind and kubectl binaries, for a local run.
 
@@ -113,10 +113,43 @@ A local run writes `evidence_origin: local-observed`. Only CI output (`ci-observ
 
 ## Observed CI Evidence
 
-No CI evidence has been committed yet.
+Evidence: [`evidence/ci-run-46226561778.json`](./evidence/ci-run-46226561778.json), downloaded from the `k8s-admission-evidence-46226561778` artifact of [CI run 46226561778](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46226561778) (commit `25a96e0`).
+
+- **Runner:** Python 3.12.16 on `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39` (`ubuntu-24.04`).
+- **Tools:** kind v0.33.0 and kubectl v1.37.3, both SHA-256 verified. The server reported v1.37.0.
+- **Node:** kubelet v1.37.0, containerd 2.3.4, Debian GNU/Linux 13 (trixie) node image. The kube-system DaemonSets were `kindnet` (`docker.io/kindest/kindnetd:v20260820-69b56db7`) and `kube-proxy`.
+- **Summary:** 24 of 24 cases passed. Input hashes and tool pins matched the manifest. No case needed more polling than its confirmation count: every NetworkPolicy case saw the expected state on its first attempt.
+
+| Case | Kind | Observed output | Observed |
+| --- | --- | --- | --- |
+| `psa-enforce-rejects-privileged-pod` | psa | rc 1; `privileged (...)` reported first, then the four other restricted failures | observed pass |
+| `psa-enforce-rejects-unhardened-pod` | psa | rc 1; all four expected reasons listed | observed pass |
+| `psa-enforce-admits-restricted-pod` | psa | rc 0, no warning; Ready, `imageID` `busybox@sha256:a46257e0…5fa4` | observed pass |
+| `psa-warn-admits-with-warning` | psa | rc 0, `pod/psa-default created` plus the `Warning: would violate PodSecurity` line | observed pass |
+| `psa-enforce-blocks-deployment-pods` | psa | Deployment created; `ReplicaFailure`: `pods "psa-privileged-deploy-…" is forbidden: violates PodSecurity`; 0 ready replicas | observed pass |
+| `vap-denies-unlisted-registry` | vap | rc 1, allowlist message only | observed pass |
+| `vap-denies-tag-only-image` | vap | rc 1, digest message only | observed pass |
+| `vap-admits-pinned-allowlisted-pod` | vap | rc 0; Ready on the pinned digest | observed pass |
+| `vap-unbound-namespace-not-enforced` | vap | rc 0, `pod/vap-unbound-control created (server dry run)` | observed pass |
+| `rbac-can-list-pods` | rbac | `yes`, rc 0 | observed pass |
+| `rbac-can-get-pod-logs` | rbac | `yes`, rc 0 | observed pass |
+| `rbac-cannot-get-secrets` | rbac | `no`, rc 1 | observed pass |
+| `rbac-cannot-create-pods` | rbac | `no`, rc 1 | observed pass |
+| `rbac-cannot-create-rolebindings` | rbac | `no`, rc 1 | observed pass |
+| `rbac-cannot-list-pods-other-namespace` | rbac | `no`, rc 1 | observed pass |
+| `rbac-cannot-list-nodes` | rbac | `no`, rc 1, plus `Warning: resource 'nodes' is not namespace scoped` | observed pass |
+| `rbac-token-lists-pods` | rbac | rc 0, `No resources found in k8s-lab-rbac namespace.` | observed pass |
+| `rbac-token-secrets-forbidden` | rbac | rc 1, `Error from server (Forbidden): secrets is forbidden: User "system:serviceaccount:k8s-lab-rbac:lab-reader" cannot list resource "secrets" ...` | observed pass |
+| `netpol-baseline-labelled-client-reaches` | netpol | reachable ×2 | observed pass |
+| `netpol-baseline-unlabelled-client-reaches` | netpol | reachable ×2 | observed pass |
+| `netpol-default-deny-blocks-labelled-client` | netpol | blocked ×3 (`wget: download timed out`, rc 1) | observed pass |
+| `netpol-default-deny-blocks-unlabelled-client` | netpol | blocked ×3 | observed pass |
+| `netpol-allow-restores-labelled-client` | netpol | reachable ×3 | observed pass |
+| `netpol-allow-still-blocks-unlabelled-client` | netpol | blocked ×3 | observed pass |
 
 ## Evidence Interpretation
 
+- The privileged Pod was rejected with every failed restricted check listed in one message, not only `privileged`. Expect several reasons per rejection.
 - A pass means this kind cluster, at the pinned versions, returned the expected exit code and message text, and for admitted Pods reached Ready on the pinned image digest.
 - A NetworkPolicy pass means kindnetd, which has shipped kube-network-policies since kind v0.24.0, enforced the policy for Pod-IP traffic within one namespace on one node.
 - `summary.input_hashes_match` and `summary.tool_pins_match` confirm that the manifests and the kind, kubectl and server versions matched the manifest.
