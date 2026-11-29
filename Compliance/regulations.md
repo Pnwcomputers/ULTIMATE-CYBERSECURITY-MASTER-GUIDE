@@ -6,7 +6,7 @@ _Reviewed: 2026-11-20 against primary legal and agency sources; not legal advice
 > Educational reference, **not** legal advice. Regulatory thresholds, definitions,
 > and penalties change and depend on jurisdiction, industry, and the data involved.
 > Consult qualified legal counsel for your specific situation. See the
-> [section notice](README.md#-important-notice).
+> [section notice](README.md#️-important-notice).
 
 ## 🎯 Purpose
 A practitioner's orientation to the major data-protection regulations - who they

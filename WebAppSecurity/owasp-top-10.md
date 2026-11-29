@@ -30,7 +30,7 @@ how to test for it in an authorized engagement, and what remediation to recommen
 
 ## 📋 Table of Contents
 
-- [Version Note: 2025 Final vs 2021](#-version-note-2025-final-vs-2021)
+- [Version Note: 2025 Final vs 2021](#️-version-note-2025-final-vs-2021)
 - [A01: Broken Access Control](#a01-broken-access-control)
 - [A02: Security Misconfiguration](#a02-security-misconfiguration)
 - [A03: Software Supply Chain Failures](#a03-software-supply-chain-failures)

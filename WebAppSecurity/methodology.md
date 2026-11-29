@@ -41,7 +41,7 @@ OWASP/CWE with reproducible evidence and actionable remediation.
 - [Phase 7: Business Logic Testing](#phase-7-business-logic-testing)
 - [Phase 8: API & GraphQL Testing](#phase-8-api--graphql-testing)
 - [Phase 9: Reporting](#phase-9-reporting)
-- [Tooling Reference](#-tooling-reference)
+- [Tooling Reference](#️-tooling-reference)
 - [Resources](#-resources)
 
 ---

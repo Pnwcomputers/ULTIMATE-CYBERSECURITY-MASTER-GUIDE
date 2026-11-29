@@ -6,7 +6,7 @@ _Last reviewed: 2026-11-20 (targeted version and scope review against primary so
 > Educational reference, **not** compliance advice. Framework versions change -
 > verify against the authoritative source and engage a qualified assessor before
 > relying on this for an audit or certification. See the
-> [section notice](README.md#-important-notice).
+> [section notice](README.md#️-important-notice).
 
 ## 🎯 Purpose
 A working reference to the major security control frameworks - what each is, when

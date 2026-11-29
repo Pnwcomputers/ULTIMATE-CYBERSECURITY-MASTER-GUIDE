@@ -43,7 +43,7 @@ Restore the image's intended desktop and display configuration without guessing 
 
 - [Findings](#-findings)
 - [Collect evidence](#-collect-evidence)
-- [Recovery decisions](#-recovery-decisions)
+- [Recovery decisions](#️-recovery-decisions)
 - [Revised installer](#-revised-installer)
 - [Device validation](#-device-validation)
 - [Reply for affected users](#-reply-for-affected-users)

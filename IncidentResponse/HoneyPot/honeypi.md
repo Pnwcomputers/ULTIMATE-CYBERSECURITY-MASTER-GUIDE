@@ -53,7 +53,7 @@ Get a working internal-network tripwire running, while being upfront that this i
 - [Why This Honeypot Exists](#-why-this-honeypot-exists)
 - [Deployment Workflow](#-deployment-workflow)
 - [Installation](#-installation)
-- [The Interactive Installer](#-the-interactive-installer)
+- [The Interactive Installer](#️-the-interactive-installer)
 - [Common Gotchas](#-common-gotchas)
 - [If It Doesn't Cooperate](#-if-it-doesnt-cooperate)
 - [⚠️ Security Notes](#️-security-notes)

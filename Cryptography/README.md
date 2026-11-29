@@ -56,7 +56,7 @@ choices and recognizing the recurring mistakes - grounded in NIST guidance.
 - [Post-Quantum Cryptography](#-post-quantum-cryptography)
 - [Folder Contents](#-folder-contents)
 - [Hardware keys and encrypted storage](#-hardware-keys-and-encrypted-storage)
-- [Important Notice](#-important-notice)
+- [Important Notice](#️-important-notice)
 - [Resources](#-resources)
 
 ---
