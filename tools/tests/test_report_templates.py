@@ -178,6 +178,10 @@ class Mutations(unittest.TestCase):
         self.edit("examples/vulnerability-finding-example.md", "(`cvss_v4_rating`) | Critical |", "(`cvss_v4_rating`) | High |")
         self.assert_problem("score 9.3 is rated Critical")
 
+    def test_score_out_of_range_is_reported_not_crash(self):
+        self.edit("examples/vulnerability-finding-example.md", "(`cvss_v4_score`) | 9.3 |", "(`cvss_v4_score`) | 10.5 |")
+        self.assert_problem("score 10.5 is outside the CVSS range 0.0-10.0")
+
     def test_invalid_vector_in_field(self):
         self.edit("examples/vulnerability-finding-example.md", "/SC:N/SI:N/SA:N`", "/SC:N/SI:N`")
         self.assert_problem("missing mandatory Base metric(s) SA")

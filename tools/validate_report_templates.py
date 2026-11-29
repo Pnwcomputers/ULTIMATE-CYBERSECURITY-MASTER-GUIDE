@@ -354,6 +354,9 @@ def cross_checks(spec: dict, fields: dict[str, str], tables: dict[str, list[dict
         elif kind == "rating":
             score, rating = fields.get(check["score"], ""), fields.get(check["rating"], "")
             if re.fullmatch(r"\d{1,2}\.\d", score):
+                if not 0.0 <= float(score) <= 10.0:
+                    errors.append(f"score {score} is outside the CVSS range 0.0-10.0")
+                    continue
                 expected = rating_for(float(score))
                 if rating != expected:
                     errors.append(f"score {score} is rated {expected} on the CVSS scale, not {rating}")
