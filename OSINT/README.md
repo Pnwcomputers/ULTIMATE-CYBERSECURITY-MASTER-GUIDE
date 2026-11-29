@@ -131,8 +131,8 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 | **[Email_OSINT.md](./scripts/Email_OSINT.md)** | Email enumeration and analysis | ✅ Complete |
 | **[Domain_IP_Recon.md](./scripts/Domain_IP_Recon.md)** | Domain and infrastructure reconnaissance | ✅ Complete |
 | **[Phone_OSINT.md](./scripts/Phone_OSINT.md)** | Phone number investigation methods | ✅ Complete |
-| **Geolocation_OSINT.md** | Image analysis and geolocation | 🔨 Planned |
-| **People_Search.md** | Person investigation methodologies | 🔨 Planned |
+| **[Geolocation & Imagery](./OSINT_GUIDE.md#geolocation--imagery)** | Image metadata (ExifTool, triage script), reverse image search, IP geolocation databases and mapping, covered in the OSINT Guide; a standalone Geolocation_OSINT.md is still planned | ✅ In OSINT Guide |
+| **[People Search](./OSINT_GUIDE.md#people-search--background-sites)** | People-search sites with FCRA and terms-of-service limits, plus the [person workflow](./OSINT_GUIDE.md#workflow-1-person-investigation); a standalone People_Search.md is still planned | ✅ In OSINT Guide |
 | **[argus_osint.md](./argus_osint.md)** | How-to for installing the Argus OSINT Python Utility | ✅ Complete |
 | **[Tsurugi Linux OSINT Guide](./TSURUGI_LINUX_OSINT_GUIDE.md)** | Verified Tsurugi LAB setup, OSINT profile, native tools, case and evidence workflows | ✅ Complete |
 
@@ -181,7 +181,7 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 ### For Beginners
 
 1. **Start Here**: Read the [OSINT_GUIDE.md](./OSINT_GUIDE.md) introduction
-2. **Learn the Methodology**: Understand the OSINT intelligence cycle
+2. **Learn the Methodology**: Understand the [OSINT intelligence cycle](./OSINT_GUIDE.md#the-osint-cycle) and its [activities checklist](./OSINT_GUIDE.md#cycle-activities-checklist)
 3. **Set Up Your Environment**: Follow the VM setup guide; for Tsurugi LAB use the [Tsurugi Linux OSINT Guide](./TSURUGI_LINUX_OSINT_GUIDE.md)
 4. **Practice**: Try the investigation workflows on authorized targets
 5. **Stay Legal**: Review the legal and ethical considerations section
@@ -209,7 +209,7 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 10. PhoneInfoga - Phone number intelligence
 ```
 
-See [OSINT_GUIDE.md - VM Setup](./OSINT_GUIDE.md#osint-vm-setup) for complete installation instructions.
+See [OSINT_GUIDE.md - VM Setup](./OSINT_GUIDE.md#osint-vm-setup) for complete installation instructions. On Kali, most of these are distribution packages (see [Install Core OSINT Tools](./OSINT_GUIDE.md#install-core-osint-tools)). Do not install theHarvester or PhoneInfoga from PyPI: the PyPI `theHarvester` is a stale 2019 upload and PyPI `phoneinfoga` is an unrelated project.
 
 ---
 

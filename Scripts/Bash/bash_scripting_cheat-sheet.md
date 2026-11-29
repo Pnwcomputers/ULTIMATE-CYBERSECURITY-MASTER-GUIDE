@@ -90,6 +90,18 @@ for i in {1..10}; do
     echo "$i"
 done
 
+# Port-number range (prints only; no network traffic)
+for port in {1..100}; do
+    echo "Port ${port}"
+done
+
+# Brace expansion happens before variable expansion, so {1..${MAX}} does not work.
+# Use an arithmetic loop when the bound is a variable:
+MAX=100
+for (( port = 1; port <= MAX; port++ )); do
+    echo "Port ${port}"
+done
+
 # Array iteration
 for item in "${array[@]}"; do
     echo "$item"
@@ -131,6 +143,13 @@ read -rp "Host [localhost]: " host
 host=${host:-localhost}
 ```
 
+### Prompt for a Value
+```bash
+read -rp "Enter target IP: " target   # -p shows a prompt; -r keeps backslashes literal
+```
+
+Prefer `read -r`: without `-r`, a backslash escapes the next character and is removed from the input, and a trailing backslash joins the next line.
+
 ---
 
 ## Variables
@@ -141,6 +160,26 @@ VAR="value"
 VAR="${1}"                           # From argument
 VAR=$(command)                       # Command output
 VAR="$(<file.txt)"                   # File content
+```
+
+### Command Substitution Examples
+```bash
+CURRENT_DATE="$(date +%Y-%m-%d)"                     # e.g. 2026-11-28 (same as date +%F)
+IP_ADDRESS="$(hostname -I | awk '{print $1}')"     # First address reported by hostname -I
+```
+
+`hostname -I` is a Linux `hostname` option (for example on Debian/Ubuntu); it is not available on macOS/BSD, and its man page warns not to assume any order of the listed addresses. For a specific interface, read it explicitly, e.g. `ip -4 -o addr show dev eth0`.
+
+### Positional Arguments and Usage Message
+```bash
+#!/usr/bin/env bash
+TARGET="${1:-}"
+PORT="${2:-}"
+
+if [[ -z "${TARGET}" || -z "${PORT}" ]]; then
+    printf 'Usage: %s <target> <port>\n' "$0" >&2
+    exit 1
+fi
 ```
 
 ### Local vs Global
@@ -171,7 +210,7 @@ These are Bash expansions, **not** commands to type on their own:
 | `$#` | Count of positional arguments |
 | `"$@"` | Positional arguments, each preserved as its own word |
 | `$?` | Exit status of the immediately preceding command |
-| `$` | PID of the current shell process |
+| `$$` | PID of the current shell process (in a subshell, still the invoking shell's PID) |
 | `$!` | PID of the most recently started asynchronous command, when applicable |
 
 
@@ -210,6 +249,17 @@ if [[ -x "${FILE}" ]]; then               # Executable
 if [[ -s "${FILE}" ]]; then               # File not empty
 if [[ -L "${FILE}" ]]; then               # Symbolic link
 ```
+
+### Privilege Check
+```bash
+if [[ "${EUID}" -eq 0 ]]; then
+    echo "Running as root"
+else
+    echo "Not root"
+fi
+```
+
+Use `EUID` (set by Bash to the effective user ID) rather than comparing `$USER` to `root`: `USER` is an ordinary environment variable that the caller can change, and it may be unset in cron or minimal environments.
 
 ---
 
@@ -260,6 +310,15 @@ done < <(find "${SOURCE_DIR}" -type f -readable -print0)
 tar -czf "${ARCHIVE}" -C "${STAGING_DIR}" .
 printf 'Archive created: %s\n' "${ARCHIVE}"
 ```
+
+### Read a File Line by Line
+```bash
+while IFS= read -r line || [[ -n "${line}" ]]; do
+    printf 'Processing: %s\n' "${line}"
+done < wordlist.txt
+```
+
+`IFS=` keeps leading and trailing whitespace, `-r` keeps backslashes, and the `|| [[ -n "${line}" ]]` test still processes a final line that has no trailing newline. To load the whole file into an array instead, see `mapfile -t` under [Arrays](#arrays).
 
 ### File Operations
 ```bash
@@ -369,7 +428,7 @@ to a listener.
 ```bash
 # Local lab: open a listener in one terminal, then connect from another.
 nc -l 127.0.0.1 4444
-printf 'test\\n' | nc 127.0.0.1 4444
+printf 'test\n' | nc 127.0.0.1 4444
 ```
 
 ### Network Info
@@ -455,6 +514,40 @@ A successful connection only establishes that a TCP service responded; it does n
 identify the service or establish that it is secure. For broader assessment,
 define written scope, rate limits, test windows, data-handling rules, and stop
 conditions first.
+
+### ICMP Ping Sweep (authorized /24 only)
+
+Run this only against a range that is listed in your written scope. The example
+uses the documentation range `192.0.2.0/24` (TEST-NET-1) as its placeholder.
+
+```bash
+#!/usr/bin/env bash
+set -u
+
+prefix="${1:-192.0.2}"   # First three octets of an authorized /24
+
+if [[ ! "${prefix}" =~ ^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})$ ]]; then
+    printf 'Usage: %s <a.b.c>  (first three octets of an authorized /24)\n' "$0" >&2
+    exit 2
+fi
+for octet in "${BASH_REMATCH[@]:1}"; do
+    if (( 10#${octet} > 255 )); then
+        printf 'Invalid octet: %s\n' "${octet}" >&2
+        exit 2
+    fi
+done
+
+for host in {1..254}; do
+    ip="${prefix}.${host}"
+    if ping -c 1 -W 1 "${ip}" >/dev/null 2>&1; then
+        printf '%s replied\n' "${ip}"
+    fi
+done
+```
+
+- On Linux (iputils `ping`), `-c 1` sends one echo request and `-W 1` waits up to one second for a reply. On macOS/BSD `ping`, `-W` is in **milliseconds**, so the same flags behave differently.
+- The loop is sequential, so an unresponsive /24 can take about four minutes.
+- No reply does **not** prove a host is down: firewalls commonly drop ICMP echo. Treat results as "replied" versus "no reply", not "up" versus "down".
 
 ---
 
@@ -670,7 +763,13 @@ authorization warning does not make every tool or technique appropriate: define 
 targets, rate limits, timing, data handling, and stop conditions before testing. Use
 purpose-built defensive tooling and a controlled lab for security education.
 
+> [!NOTE]
+> **Safety reference:** for authorized validation boundaries and response practices, see
+> [Safe Validation Workflow](../../advanced_techniques_supplement.md#safe-validation-workflow).
+
 ## Related Files
 - [../README.md](../README.md) - Scripts section index
 - [BashBunny/README.md](BashBunny/README.md) - Bash Bunny payloads written in bash
 - [../../Documentation/LinuxCheatSheet.md](../../Documentation/LinuxCheatSheet.md) - Linux commands context
+- [../../ultimate_cybersecurity_master_guide.md#python-for-security-professionals](../../ultimate_cybersecurity_master_guide.md#python-for-security-professionals) - Beginner Python path for security scripting
+- [../../Documentation/python.md](../../Documentation/python.md) - Python pen testing cheat sheet (ctypes, debuggers, fuzzing, IDAPython)

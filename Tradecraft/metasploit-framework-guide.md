@@ -9,7 +9,11 @@ _Official documentation reviewed: 2026-11-21. No modules were executed._
 
 [Metasploit Framework](https://github.com/rapid7/metasploit-framework) is a modular security-testing platform. It includes auxiliary scanners, exploit modules, payloads, post-exploitation tools and reporting/database functionality. Module availability and behavior vary with project updates and dependencies.
 
-This **standalone operator reference** complements the repository's existing [Metasploit Framework Mastery section](../ultimate_cybersecurity_master_guide.md#metasploit-framework-mastery) and [advanced techniques supplement](../advanced_techniques_supplement.md); those older chapters are **not** duplicated here.
+This is the repository's **canonical Metasploit reference**; make major Metasploit updates here. Related coverage elsewhere is intentionally scoped and not duplicated in this guide:
+
+- [Metasploit Framework Mastery](../ultimate_cybersecurity_master_guide.md#metasploit-framework-mastery) in the master guide keeps a short beginner lab walkthrough (start the console, search, select a module, set options, run, and basic session routing).
+- [Metasploit and Remote Administration Tools](../advanced_techniques_supplement.md#metasploit-and-remote-administration-tools) is the defender monitoring and cleanup checklist.
+- [Exploitation Frameworks: Defensive Use](../cybersecurity_cliff_notes.md#exploitation-frameworks-defensive-use) gives framework-neutral safety rules and a patch-validation lifecycle.
 
 ## Module Architecture
 
@@ -80,7 +84,8 @@ Check console/database version, workspace boundaries, module metadata, Ruby depe
 
 ## Related Guides & Official Sources
 
-- [Master Guide: Metasploit Framework Mastery](../ultimate_cybersecurity_master_guide.md#metasploit-framework-mastery)
+- [Master Guide: Metasploit Framework Mastery](../ultimate_cybersecurity_master_guide.md#metasploit-framework-mastery) (beginner lab walkthrough)
+- [Defender checklist: Metasploit and Remote Administration Tools](../advanced_techniques_supplement.md#metasploit-and-remote-administration-tools)
 - [Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) & [Purple Team Validation](../PlayBooks/purple-team-detection-validation.md)
 - [Metasploit Framework Source](https://github.com/rapid7/metasploit-framework)
 - [Rapid7 Metasploit Documentation](https://docs.metasploit.com/) & [Using Metasploit](https://docs.metasploit.com/docs/using-metasploit/basics/using-metasploit.html)

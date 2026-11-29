@@ -35,10 +35,11 @@
 **[OSINT MASTERY](#osint-mastery)**
 
 > [!NOTE]
-> **Canonical reference:** the dedicated, maintained OSINT section is
+> **Canonical reference:** OSINT technique and tooling are maintained in
+> [OSINT/OSINT_GUIDE.md](OSINT/OSINT_GUIDE.md), indexed by
 > [OSINT/](OSINT/README.md) (tools catalog, cheat sheet, per-platform guides,
-> investigator playbook). Keep major OSINT updates there; this is an embedded
-> summary.
+> investigator playbook). Keep major OSINT updates there; the OSINT chapters
+> in this guide are summaries.
 
 5. [Comprehensive OSINT Resources](#comprehensive-osint-resources)
 6. [OSINT Virtual Machines](#osint-vm-setup)
@@ -110,14 +111,14 @@ The chapters below preserve the original PNWC operational knowledge. The live re
 | Engagement stage | Maintained guides and checkpoints |
 | --- | --- |
 | Portable Cyberdeck field platform | [PNWC Cyberdeck reference](Cyberdeck/README.md) → [GL.iNet/MikroTik architecture](Cyberdeck/docs/ARCHITECTURE.md) → [assessment workflow](Cyberdeck/docs/ASSESSMENT_WORKFLOW.md) → [evidence guidance](Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md). No production automation is claimed. |
-| 1. Authorization and preflight | Start with the [network and wireless audit playbook](PlayBooks/NetworkAuditPlayBook.md), [security assessment checklists](Checklists/README.md), and [legal-use terms](LEGAL.md). Record customer written permission, assets, dates, excluded systems, stop conditions, contacts, and reporting obligations **before** active testing. |
+| 1. Authorization and preflight | Start with the [network and wireless audit playbook](PlayBooks/NetworkAuditPlayBook.md), [security assessment checklists](Checklists/README.md), and [legal-use terms](LEGAL.md). Record customer written permission, assets, dates, excluded systems, stop conditions, contacts, and reporting obligations **before** active testing. For the phase-by-phase methodology summary, see [Penetration Testing Methodology](ultimate_cybersecurity_master_guide.md#penetration-testing-methodology); the playbook's [engagement phases at a glance](PlayBooks/NetworkAuditPlayBook.md#engagement-phases-at-a-glance) maps each phase to its procedure, and the [staged assessment integration map](PlayBooks/assessment-service-integration-map.md) is a process map that links each assessment stage to its main guide and sources. |
 | 2. Workstation and operator safety | Select an environment via [OPSEC](OPSEC/README.md), [Tails](OPSEC/tails-usb-setup-guide.md), [Whonix/Kicksecure](OPSEC/whonix-kicksecure-usb-guide.md), and [portable uConsole setup](uConsole/README.md). Keep customer data and credentials separated by engagement. |
 | 3. OSINT and initial exposure review | Follow the [OSINT investigator playbook](OSINT/Playbook/README.md), [Tsurugi OSINT](OSINT/TSURUGI_LINUX_OSINT_GUIDE.md), and [domain/IP reconnaissance reference](OSINT/scripts/Domain_IP_Recon.md). Preserve provenance and account for permissible collection. |
 | 4. Field network and wireless survey | Use the [wardriving index](Wardriving/README.md), [SigRoam and Scout Lite](Wardriving/sigroam-scout-lite.md), [ESP32 Marauder](Wardriving/esp32-marauder.md), [Kismet survey reference](Wardriving/kismet.md), and [collection/retention rules](Wardriving/data-handling.md). Surveys must remain within agreed boundaries. |
 | 5. Packet analysis and intrusion telemetry | Begin with [Wireshark validated filters](Documentation/wireshark-master-filters.md), [IDS/IPS comparison](IncidentResponse/IDS%26IPS/readme.md), [Kismet + Wazuh deauthentication lab](IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md), [nzyme + Wazuh](IncidentResponse/IDS%26IPS/nzyme-wazuh-integration.md), and [Wazuh SIEM](IncidentResponse/SIEM/wazuh.md). Validate sensor visibility and alert false positives. |
 | 6. Lab deception and detection exercises | Deploy only in an isolated, authorized test segment: [honeypot overview](IncidentResponse/HoneyPot/readme.md), [Raspberry Pi lab](IncidentResponse/HoneyPot/raspberry-pi-honeypot-lab.md), [ESP32-S3 option](IncidentResponse/HoneyPot/esp32-s3-honeypots.md), [Proxmox honeynet](IncidentResponse/HoneyPot/proxmox-vm-honeynet.md), and [Wazuh integration](IncidentResponse/HoneyPot/wazuh-honeypot-integration.md). |
 | 7. Incident response and forensics | Correlate logs with the [incident response index](IncidentResponse/README.md) and [forensic handling guide](IncidentResponse/Digital-Forensics/README.md); use [Tsurugi Bento portable DFIR](IncidentResponse/Digital-Forensics/tsurugi-bento-portable-dfir-guide.md), [REMnux malware analysis](ReverseEngineering/remnux-malware-analysis-guide.md), and [Volatility memory reference](IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md) as applicable. |
-| 8. Findings, remediation, and delivery | Tie evidence to business impact with [team playbooks](PlayBooks/README.md), [hardening checklists](Checklists/README.md), [compliance frameworks](Compliance/README.md), and [data-pipeline observability](Data-Engineering/Phase3/pipeline_observability.md). Verify each finding before reporting and include clear retest criteria. |
+| 8. Findings, remediation, and delivery | Tie evidence to business impact with [team playbooks](PlayBooks/README.md), [hardening checklists](Checklists/README.md), [compliance frameworks](Compliance/README.md), and [data-pipeline observability](Data-Engineering/Phase3/pipeline_observability.md). Verify each finding before reporting and include clear retest criteria. Use the playbook's [severity classification](PlayBooks/NetworkAuditPlayBook.md#71-vulnerability-classification) and [report structure](PlayBooks/NetworkAuditPlayBook.md#73-report-structure), and track each finding through retest and closure with the [findings lifecycle](PlayBooks/assessment-findings-lifecycle.md#end-to-end-case-process). |
 
 ### Privacy, Authentication and Retention During Client Work
 
@@ -404,12 +405,24 @@ WiFi Pineapple (Hak5)
 - **Rubber Ducky** - Keystroke injection
 - **Bash Bunny** - Multi-function attack tool
 - **O.MG Cable** - Malicious USB cable
-- **USB Killer** - Hardware destruction device
+- **USB Killer** - Hardware destruction device (destructive surge tester; owner-approved sacrificial hardware only, see the [hardware safety warning](HardwareHacking/README.md#-safety-warning))
 
 #### WiFi & Network Devices
 - **Alfa AWUS036ACH** - High-power WiFi adapter
 - **TP-Link TL-WN722N** - Monitor mode WiFi (hardware v1 / Atheros AR9271 only; v2 and v3 use a Realtek chipset with different driver support)
 - **Panda PAU09** - Budget WiFi adapter
+
+> [!NOTE]
+> This is a device catalog, not a procedure. Maintained detail lives in:
+> [Wi-Fi & Bluetooth adapter selection](Wardriving/README.md#wi-fi--bluetooth-adapter-selection)
+> (adapter chipset and revision caveats) and the
+> [adapter comparison matrix](Documentation/wifi-adapter-selection-guide.md#adapter-comparison-matrix);
+> [SDR & RF devices](SDR/README.md#sdr--rf-devices); the
+> [Hak5 payload ecosystem](HardwareHacking/README.md#hak5-payload-ecosystem-official--side-loaded-code)
+> and [WiFi Pineapple sections](Wardriving/README.md#wifi-pineapple-mark-vii--authorized-wireless-security-assessment);
+> the [Flipper Zero field guide](Documentation/flipper_zero_guide.md);
+> [LAN TAPs & packet visibility](Documentation/network-taps-and-packet-visibility.md);
+> and [HardwareHacking/](HardwareHacking/README.md) for hardware concepts, safety and setup.
 
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 
@@ -506,514 +519,71 @@ echo "[+] MAC address changed to: $NEW_MAC"
 
 # OSINT MASTERY
 
+The OSINT chapters below are short summaries. Procedures, commands, scripts and caveats are maintained in [OSINT/OSINT_GUIDE.md](OSINT/OSINT_GUIDE.md), with [OSINT/README.md](OSINT/README.md) as the section index and [Tradecraft/osint-threat-intel.md](Tradecraft/osint-threat-intel.md) for threat-intelligence platforms, IOC handling and investigator OPSEC architecture.
+
 ## Comprehensive OSINT Resources
 
 ### OSINT Methodology (From Your Notion)
 
-```
-Phase 1: Requirement Definition
-└── What information do we need?
-    ├── Person identification
-    ├── Infrastructure mapping
-    ├── Organizational structure
-    └── Digital footprint
+An investigation moves through requirements (which person, infrastructure, organization or footprint question is in scope), collection (search engines, social media, public records, domain/IP intelligence), processing (timelines, relationship mapping, validation, pattern identification), analysis (link, geospatial, network and behavioral analysis) and dissemination (executive summary, detailed report, diagrams such as a Maltego graph). The canonical guide maps these five phases onto its seven-step cycle, which adds source identification and feedback, and lists the activities for each step.
 
-Phase 2: Collection
-└── Passive information gathering
-    ├── Search engines
-    ├── Social media
-    ├── Public records
-    └── Domain/IP intelligence
-
-Phase 3: Processing
-└── Organize and structure data
-    ├── Timeline creation
-    ├── Relationship mapping
-    ├── Data validation
-    └── Pattern identification
-
-Phase 4: Analysis
-└── Extract meaningful intelligence
-    ├── Link analysis
-    ├── Geospatial analysis
-    ├── Network analysis
-    └── Behavioral patterns
-
-Phase 5: Dissemination
-└── Present findings
-    ├── Executive summary
-    ├── Detailed report
-    ├── Visual diagrams (Maltego)
-    └── Actionable intelligence
-```
-
-[Return to Table of Contents](#table-of-contents---enhanced-edition)
+**Canonical reference:** [OSINT Methodology & Framework](OSINT/OSINT_GUIDE.md#osint-methodology--framework) — this section is a summary.
 
 ---
 
 ## OSINT VM Setup
 
-```bash
-#!/bin/bash
-# Automated OSINT VM Setup
-# Run as root (e.g. sudo bash setup.sh); apt commands below assume root.
+Build an investigation VM on a supported OS and install each tool through its publisher package, `pipx` or a dedicated virtual environment; system-wide `pip` installs conflict with externally managed Python on Kali and Debian (PEP 668). On Kali, Maltego, SpiderFoot, Recon-ng, Photon, theHarvester, Sherlock and Amass are packaged. Do not install theHarvester or PhoneInfoga from PyPI: those package names hold a stale 2019 upload and an unrelated project. OSRFramework is unmaintained, and Twint is omitted because it no longer works. The canonical guide gives the install table, the Go install commands for Amass and Subfinder, and the base utility packages with what each one is for.
 
-echo "[*] Installing OSINT tools..."
-
-# Base tools
-apt install -y \
-    python3-pip \
-    git \
-    tor \
-    torbrowser-launcher \
-    libimage-exiftool-perl \
-    ffmpeg \
-    tesseract-ocr \
-    httrack \
-    whois \
-    dnsutils \
-    curl \
-    wget
-
-# Python OSINT tools (on Kali/Debian, use pipx or a virtual environment: the system
-# Python is externally managed). theHarvester and PhoneInfoga should NOT be installed from
-# PyPI: `theHarvester` there is a stale 0.0.1 upload from 2019 and `phoneinfoga` is an
-# unrelated project. On Kali use `apt install theharvester`, and install PhoneInfoga
-# (a Go tool) from its GitHub releases.
-# twint is omitted because it no longer works (see GLOSSARY).
-pip3 install \
-    sherlock-project \
-    holehe \
-    h8mail \
-    toutatis \
-    ghunt \
-    socialscan \
-    maigret \
-    instaloader
-
-# Maltego, SpiderFoot, Recon-ng and Photon are packaged in Kali; prefer the packages
-# there. On other distributions, download Maltego from https://www.maltego.com/downloads/
-# and install the others from source inside a virtual environment (PEP 668).
-apt install -y maltego spiderfoot recon-ng photon
-
-# Source install example (non-Kali), isolated in a venv:
-# git clone https://github.com/smicallef/spiderfoot.git && cd spiderfoot
-# python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-
-# OSRFramework: last PyPI release 0.20.5 (2021) and its GitHub repository is no
-# longer available; treat it as unmaintained. Kali still packages it (osrframework).
-
-# Install subfinder
-go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
-
-# Install Amass (v5 module path; Kali also packages it: apt install amass)
-go install -v github.com/owasp-amass/amass/v5/cmd/amass@latest
-
-echo "[+] OSINT VM setup complete!"
-```
-
-[Return to Table of Contents](#table-of-contents---enhanced-edition)
+**Canonical reference:** [OSINT VM Setup](OSINT/OSINT_GUIDE.md#osint-vm-setup) — this section is a summary.
 
 ---
 
 ## PART 3: OSINT Tools & Software
 
-### Essential OSINT Tools
+The core toolset covers search-engine dorking, Shodan and Censys (whose results are the provider's past observations, not your own scan), WHOIS/RDAP and per-type DNS queries, subdomain enumeration with Subfinder and Amass, and username tools such as Sherlock, Maigret and Instaloader. Query DNS record types one at a time, because `dig ANY` is unreliable under RFC 8482. Label each tool by collection type before use: a zone-transfer attempt or a live probe is direct interaction with the target, not passive collection.
 
-#### Search Engines & Aggregators
-```bash
-# Google Dorking
-site:example.test filetype:pdf
-site:example.test intitle:"index of"
-site:example.test inurl:admin
-
-# Shodan
-shodan search "org:Company Name"
-shodan search "hostname:domain.com"
-
-# Censys
-# Search via censys.io web interface
-```
-
-#### Domain & IP Intelligence
-```bash
-# Whois lookup
-whois domain.com
-
-# DNS enumeration
-dig domain.com ANY
-host -t mx domain.com
-nslookup domain.com
-
-# Subdomain enumeration
-subfinder -d domain.com
-amass enum -d domain.com
-```
-
-#### Social Media Intelligence
-```bash
-# Sherlock - username search across platforms
-sherlock username
-
-# Maigret - enhanced username search
-maigret username
-
-# Twint - Twitter OSINT (NOTE: archived/non-functional since X's 2023 API lockdown)
-twint -u username --timeline
-
-# Instagram loader
-instaloader profile username
-```
----
-> 📁 **Extended Reference:** [OSINT & Threat Intelligence Tradecraft](Tradecraft/osint-threat-intel.md)
->
-> Covers the full OSINT methodology cycle, Maltego/SpiderFoot/Recon-ng on Windows and Linux,
-> Shodan/Censys CLI, amass, trufflehog, dnstwist, MISP/OpenCTI threat intel platforms,
-> IOC lifecycle and STIX/TAXII, dark web monitoring, and investigator OPSEC architecture.
-> Includes platform-by-platform install commands for every major tool.
- 
----
-
-[Return to Table of Contents](#table-of-contents---enhanced-edition)
+**Canonical reference:** [Core OSINT Tools](OSINT/OSINT_GUIDE.md#core-osint-tools) — this section is a summary.
 
 ---
 
 ## People Search & Identity Tracing
 
-### Primary Resources (From Your Notion):
+Commercial people-search sites (TruePeopleSearch, FastPeopleSearch, Whitepages, Spokeo, BeenVerified, Intelius; Pipl is an enterprise service) aggregate data-broker records that are often stale or mix up people with similar names, so treat each entry as an unverified lead. In the US these sites are generally not consumer reporting agencies, so their data may not be used for FCRA-covered decisions. Search them manually or through a licensed API, because automated scraping usually breaks their terms.
 
-```python
-#!/usr/bin/env python3
-# people_search.py - Automated people search
-
-import requests
-from bs4 import BeautifulSoup
-import json
-
-SEARCH_ENGINES = {
-    'pipl': 'https://pipl.com',
-    'spokeo': 'https://www.spokeo.com',
-    'truepeoplesearch': 'https://www.truepeoplesearch.com',
-    'whitepages': 'https://www.whitepages.com',
-    'fastpeoplesearch': 'https://www.fastpeoplesearch.com',
-}
-
-def search_person(name, location=None):
-    """Search for person across multiple databases"""
-    results = {}
-    
-    for engine, url in SEARCH_ENGINES.items():
-        print(f"[*] Searching {engine}...")
-        try:
-            # Implement search logic per site
-            # Note: Many sites require manual access or paid APIs
-            results[engine] = search_engine(engine, name, location)
-        except Exception as e:
-            print(f"[-] Error with {engine}: {e}")
-    
-    return results
-
-def generate_report(results, output_file='person_report.html'):
-    """Generate HTML report of findings"""
-    html = f"""
-    <html>
-    <head><title>Person Search Report</title></head>
-    <body>
-    <h1>Person Search Results</h1>
-    <h2>Target: {results['name']}</h2>
-    """
-    
-    for engine, data in results['searches'].items():
-        html += f"<h3>{engine}</h3>"
-        html += f"<pre>{json.dumps(data, indent=2)}</pre>"
-    
-    html += "</body></html>"
-    
-    with open(output_file, 'w') as f:
-        f.write(html)
-    
-    print(f"[+] Report saved to {output_file}")
-
-# Example usage
-if __name__ == "__main__":
-    target_name = "John Doe"
-    target_location = "New York, NY"
-    
-    results = search_person(target_name, target_location)
-    generate_report(results)
-```
-
-### People Search Websites
-- **TruePeopleSearch** - Free people search
-- **FastPeopleSearch** - Address and phone lookup
-- **Spokeo** - Comprehensive people search
-- **Whitepages** - Classic directory service
-- **BeenVerified** - Background checks
-- **Intelius** - Public records search
-
-[Return to Table of Contents](#table-of-contents---enhanced-edition)
+**Canonical reference:** [People Search & Background Sites](OSINT/OSINT_GUIDE.md#people-search--background-sites) — this section is a summary.
 
 ---
 
 ## Username OSINT
 
-```bash
-#!/bin/bash
-# username_osint.sh - Search username across platforms
+Username enumeration (Maigret, Sherlock, Blackbird, browser services such as Namechk) returns candidate profiles that must be verified manually. WhatsMyName is a dataset with no bundled CLI, and its upstream project was archived in November 2026. For email addresses, Holehe checks account registration, h8mail searches breach sources, theHarvester collects from sources such as `crtsh`, and EmailRep returns a reputation lookup that discloses the queried address to the provider.
 
-USERNAME=$1
-
-if [ -z "$USERNAME" ]; then
-    echo "Usage: $0 <username>"
-    exit 1
-fi
-
-echo "[*] Searching for username: $USERNAME"
-
-# Sherlock - username search (installed via pipx/pip as `sherlock-project`, or `apt install sherlock`)
-echo "[*] Running Sherlock..."
-sherlock "$USERNAME"
-
-# WhatsMyName: the upstream project (archived November 2026) is a dataset (wmn-data.json) with no bundled CLI;
-# use a tool or site that consumes that data (listed in the WhatsMyName README).
-
-# Maigret
-echo "[*] Running Maigret..."
-maigret $USERNAME
-
-# Social Searcher
-echo "[*] Checking Social Searcher..."
-curl "https://www.social-searcher.com/search-users/?q=$USERNAME"
-
-# Namechk
-echo "[*] Checking Namechk..."
-curl "https://namechk.com/$USERNAME"
-
-echo "[+] Username OSINT complete!"
-```
-
-### Email OSINT Tools
-
-```bash
-# H8mail - email breach search
-h8mail -t target@example.com
-
-# Holehe - check email on sites
-holehe target@example.com
-
-# theHarvester - email harvesting (current releases have no `google` source; see `theHarvester -h`)
-theHarvester -d domain.com -b crtsh
-
-# Hunter.io
-# Web-based email finder
-# hunter.io
-
-# EmailRep
-curl https://emailrep.io/target@example.com
-```
-
-[Return to Table of Contents](#table-of-contents---enhanced-edition)
+**Canonical reference:** [Username Investigation Procedure](OSINT/OSINT_GUIDE.md#username-investigation-procedure) and [Email Investigation Procedure](OSINT/OSINT_GUIDE.md#email-investigation-procedure) — this section is a summary.
 
 ---
 
 ## Phone Number Investigation
 
-### Phone Number OSINT Tools
+The `phonenumbers` library checks whether a number is possible and valid and reports its region, original carrier allocation, time zones and number type. It reads numbering-plan metadata, so it cannot confirm that a number is assigned or reachable, and the carrier may be wrong after porting. PhoneInfoga is unmaintained. Truecaller and reverse-lookup sites such as free-lookup.net are manual checks whose results need corroboration.
 
-```bash
-# PhoneInfoga
-phoneinfoga scan -n +12345678900
-
-# Truecaller (web-based)
-# truecaller.com
-
-# Manual carrier lookup
-curl "https://free-lookup.net/phone-number/+12345678900"
-```
-
-### Phone Number Validators
-```python
-#!/usr/bin/env python3
-# phone_validator.py
-
-import phonenumbers
-from phonenumbers import geocoder, carrier, timezone
-
-def validate_phone(number):
-    """Validate and get information about phone number"""
-    try:
-        parsed = phonenumbers.parse(number, None)
-        
-        print(f"Valid: {phonenumbers.is_valid_number(parsed)}")
-        print(f"Possible: {phonenumbers.is_possible_number(parsed)}")
-        print(f"Country: {geocoder.description_for_number(parsed, 'en')}")
-        print(f"Carrier: {carrier.name_for_number(parsed, 'en')}")
-        print(f"Timezone: {timezone.time_zones_for_number(parsed)}")
-        print(f"Number Type: {phonenumbers.number_type(parsed)}")
-        
-    except phonenumbers.phonenumberutil.NumberParseException:
-        print("Invalid phone number format")
-
-# Example
-validate_phone("+12345678900")
-```
-
-[Return to Table of Contents](#table-of-contents---enhanced-edition)
+**Canonical reference:** [Phone Number Investigation Procedure](OSINT/OSINT_GUIDE.md#phone-number-investigation-procedure) — this section is a summary.
 
 ---
 
 ## Geolocation & Mapping
 
-### Geolocation Tools
+IP geolocation estimates a network's area, not a person's or device's location. MaxMind GeoLite2 (`.mmdb`, read with `mmdblookup`) needs an account, a license key and EULA compliance. `geoiplookup` reads only the legacy `.dat` format, which on Debian and Kali now holds country-level data. Address mapping with folium and the public Nominatim geocoder must follow the Nominatim usage policy: an identifying User-Agent and at most one request per second.
 
-```bash
-# IP geolocation
-curl "https://ipinfo.io/8.8.8.8"
-
-# GeoIP lookup
-geoiplookup 8.8.8.8
-
-# MaxMind GeoIP
-# Download database from maxmind.com
-```
-
-### Mapping & Visualization
-```python
-#!/usr/bin/env python3
-# geomap.py - Create map visualization
-
-import folium
-from geopy.geocoders import Nominatim
-
-def create_map(locations, output_file='map.html'):
-    """Create interactive map with markers"""
-    
-    # Initialize map
-    m = folium.Map(location=[0, 0], zoom_start=2)
-    
-    geolocator = Nominatim(user_agent="osint_tool")
-    
-    for loc in locations:
-        try:
-            location = geolocator.geocode(loc['address'])
-            if location:
-                folium.Marker(
-                    [location.latitude, location.longitude],
-                    popup=loc['name'],
-                    tooltip=loc['address']
-                ).add_to(m)
-        except:
-            print(f"Could not geocode: {loc['address']}")
-    
-    m.save(output_file)
-    print(f"[+] Map saved to {output_file}")
-
-# Example usage
-locations = [
-    {'name': 'Target 1', 'address': 'New York, NY'},
-    {'name': 'Target 2', 'address': 'Los Angeles, CA'},
-]
-
-create_map(locations)
-```
-
-[Return to Table of Contents](#table-of-contents---enhanced-edition)
+**Canonical reference:** [Geolocation & Imagery](OSINT/OSINT_GUIDE.md#geolocation--imagery) — this section is a summary.
 
 ---
 
 ## Image & Metadata Analysis
 
-### Exif Data Extraction
+Work on a hashed working copy. ExifTool extracts all metadata or only the GPS tags, works recursively across a folder, and strips metadata only from files you are about to release. A Pillow script records hashes, format and EXIF, including the Exif and GPS sub-IFDs. Reverse image search needs an uploaded file or a public image URL, gives the image to the provider, and returns leads rather than proof. The triage script does not detect steganography or editing.
 
-```bash
-# Extract EXIF data
-exiftool image.jpg
-
-# Extract GPS coordinates
-exiftool -GPS* image.jpg
-
-# Remove all metadata
-exiftool -all= image.jpg
-
-# Batch processing
-exiftool -r -GPS* /path/to/images/
-```
-
-### Reverse Image Search
-
-```bash
-#!/bin/bash
-# reverse_image_search.sh
-
-IMAGE=$1
-
-if [ -z "$IMAGE" ]; then
-    echo "Usage: $0 <image_file>"
-    exit 1
-fi
-
-echo "[*] Performing reverse image search..."
-
-# Google Images
-echo "[*] Google Images:"
-echo "https://www.google.com/searchbyimage?image_url=$IMAGE"
-
-# TinEye
-echo "[*] TinEye:"
-echo "https://tineye.com/search?url=$IMAGE"
-
-# Yandex
-echo "[*] Yandex:"
-echo "https://yandex.com/images/search?rpt=imageview&url=$IMAGE"
-
-# Bing
-echo "[*] Bing:"
-echo "https://www.bing.com/images/search?view=detailv2&iss=sbi&form=SBIIDP&q=imgurl:$IMAGE"
-```
-
-### Image Forensics
-
-```python
-#!/usr/bin/env python3
-# image_forensics.py
-
-from PIL import Image
-from PIL.ExifTags import TAGS
-import hashlib
-
-def analyze_image(image_path):
-    """Extract forensic data from image"""
-    
-    img = Image.open(image_path)
-    
-    print(f"[*] Image: {image_path}")
-    print(f"Format: {img.format}")
-    print(f"Size: {img.size}")
-    print(f"Mode: {img.mode}")
-    
-    # Calculate hashes
-    with open(image_path, 'rb') as f:
-        data = f.read()
-        print(f"MD5: {hashlib.md5(data).hexdigest()}")
-        print(f"SHA256: {hashlib.sha256(data).hexdigest()}")
-    
-    # Extract EXIF
-    exif = img._getexif()
-    if exif:
-        print("\n[*] EXIF Data:")
-        for tag_id, value in exif.items():
-            tag = TAGS.get(tag_id, tag_id)
-            print(f"{tag}: {value}")
-    
-    # Check for steganography indicators
-    print("\n[*] Checking for anomalies...")
-    # Add steganography detection logic here
-
-# Example
-analyze_image("suspicious_image.jpg")
-```
-
-[Return to Table of Contents](#table-of-contents---enhanced-edition)
+**Canonical reference:** [Image Metadata (ExifTool)](OSINT/OSINT_GUIDE.md#image-metadata-exiftool) — this section is a summary.
 
 ---
 

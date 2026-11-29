@@ -92,6 +92,19 @@ Plan scoped research, select sources, distinguish leads from verified findings a
    └─> Refine approach based on results
 ~~~
 
+### Cycle Activities Checklist
+
+The same cycle is sometimes taught as five phases (requirements, collection, processing, analysis, dissemination). The activities below belong to the matching steps above; they are prompts, not a mandatory sequence.
+
+| Cycle step | Typical activities |
+|------------|--------------------|
+| **1. Requirements Definition** | State which question is in scope: person identification, infrastructure mapping, organizational structure or digital footprint. Record authority, purpose and exclusions. |
+| **2–3. Source Identification & Collection** | Search engines, social media, public records, domain/IP intelligence. Classify each source as a third-party record lookup, a DNS request or direct target interaction before using it (see Figure 2). |
+| **4. Processing** | Timeline creation, relationship mapping, data validation (source, date, independent corroboration), de-duplication and pattern identification. |
+| **5. Analysis** | Link analysis, geospatial analysis, network analysis and behavioral patterns (posting times, language, reuse). Record alternative explanations next to each inference. |
+| **6. Dissemination** | Executive summary for decision makers, detailed report with sources and confidence, visual diagrams (for example a Maltego graph) and actionable, scoped recommendations. |
+| **7. Feedback** | Note gaps, failed sources and new questions; return to step 1 rather than widening scope silently. |
+
 ### OSINT Framework Structure
 
 The OSINT Framework categorizes investigations by:
@@ -127,6 +140,7 @@ theHarvester -d example.test -l 50 -b crtsh,certspotter
 
 - **Use Case**: Domain-related leads from provider datasets. DNS and direct actions require separate scope.
 - **Version note**: [Current upstream](https://github.com/laramies/theHarvester) uses Python 3.14 and `uv`; packaged versions can differ. Old hard-coded `google`, LinkedIn and Twitter source assumptions are unreliable. Use the installed catalog and source outcome records.
+- **Install warning**: Do not `pip install theHarvester`; the [PyPI package](https://pypi.org/project/theHarvester/) is a stale 0.0.1 upload from February 2019. Use the upstream source or the Kali package (`sudo apt install theharvester`).
 - **Limit**: A source error, partial result and successful zero-result query are different outcomes.
 
 #### **Sherlock**
@@ -202,6 +216,27 @@ holehe research@example.invalid --only-used
 - **Use Case**: Possible registration inferred from service responses, not authoritative ownership. This directly interacts with services; review scope and request effects.
 - **GitHub**: https://github.com/megadose/holehe
 
+#### **EmailRep**
+
+~~~bash
+# Reputation lookup; the queried address is disclosed to the provider.
+curl -s "https://emailrep.io/research@example.invalid" | jq
+~~~
+
+- **Use Case**: Reputation signals for an address (domain age, breach/credential-leak presence, deliverability, profile presence). Signals are provider claims, not proof of ownership or intent.
+- **Access**: The [publisher README](https://github.com/sublime-security/emailrep.io#detailed-usage) shows this unauthenticated form. Unauthenticated requests can be rejected with HTTP 429 (observed 2026-11-28); the site offers a free API key for higher limits. Keep any key out of shell history.
+
+#### **socialscan**
+
+~~~bash
+# Availability check for usernames and/or email addresses on supported platforms
+socialscan research@example.invalid target_username
+~~~
+
+- **Use Case**: Reports whether an identifier is available, taken or invalid by querying platform registration endpoints directly. This is direct interaction with each platform; "taken" does not identify the account holder.
+- **Install**: `pipx install socialscan` (upstream documents `pip install socialscan`; use pipx or a venv on externally managed systems).
+- **GitHub**: https://github.com/iojw/socialscan
+
 ### Phone Number Intelligence
 
 #### **PhoneInfoga**
@@ -213,6 +248,7 @@ phoneinfoga scan -n +12025550123
 
 - **Use Case**: Number-format, carrier and external-source leads; scanners require configuration.
 - **Status**: [Upstream](https://github.com/sundowndev/phoneinfoga) declares the project stable but unmaintained. Provider compatibility is unverified.
+- **Install**: PhoneInfoga is a Go tool; use its GitHub releases or documented build. Do not `pip install phoneinfoga`: the PyPI package of that name is an [unrelated project](https://pypi.org/project/phoneinfoga/) by a different author.
 - **Limit**: No precise device location or guaranteed owner/social-account identification.
 - **GitHub**: https://github.com/sundowndev/phoneinfoga
 
@@ -413,7 +449,10 @@ site:example.test inurl:admin
 site:example.test intitle:"index of"
 "@example.test" site:pastebin.com
 site:*.example.test -www
+site:example.test ext:sql | ext:txt
 ~~~
+
+Operator support (`ext:`, `|` for OR) is decided by the search engine and changes; an empty result is not proof that no file exists.
 
 #### **Specialized Search Engines**
 
@@ -422,6 +461,14 @@ site:*.example.test -www
 - **GreyNoise** (https://greynoise.io) - Internet background noise intelligence
 - **Hunter.io** (https://hunter.io) - Email finder and verification
 - **Have I Been Pwned** (https://haveibeenpwned.com) - Breach notification service
+
+~~~bash
+# Shodan CLI: requires `shodan init` with your API key; filter use and query credits depend on the account plan.
+shodan search 'org:"Example Organization"'
+shodan search 'hostname:example.test'
+~~~
+
+Shodan records are its own past observations of hosts, not a live scan by you; verify dates before relying on them.
 
 #### **Additional Intelligence Platforms**
 
@@ -450,6 +497,12 @@ curl -s "https://crt.sh/?q=%25.example.test&output=json" | jq '.[].name_value' |
 - **X/social-platform interfaces** - Verify current official search/export/API access; old TweetDeck/TweetBeaver workflows are not a verified current collection path.
 - **Instagram OSINT** tools (various)
 - **LinkedIn** - Review permitted access and automation limits; do not assume scraping is allowed.
+- **Instaloader** ([GitHub](https://github.com/instaloader/instaloader)) - Downloads public Instagram profile media and metadata. The target is a positional argument (`instaloader target_username`); upstream's `instaloader profile [profile ...]` uses `profile` as a placeholder, not a keyword. Logging in stores session cookies in a local file; protect it and respect platform terms and rate limits.
+- **Toutatis** ([GitHub](https://github.com/megadose/toutatis)) - Instagram account-detail lookup (`toutatis -u target_username -s <sessionid>`). It requires an Instagram session ID from a logged-in account, so it is authenticated collection: use a dedicated research account, keep the session ID out of shell history and confirm platform terms first.
+- **GHunt** ([GitHub](https://github.com/mxrch/GHunt)) - Google account OSINT (`ghunt login`, then `ghunt email research@example.invalid`). Upstream documents `pipx install ghunt`. Login stores Google session material locally; treat it as a credential.
+- **Username check services** - [Social Searcher](https://www.social-searcher.com/) (its user-search URL currently redirects to the Google social search page) and Namechk (https://namechk.com) check a name across sites in the browser. The site, not you, decides which platforms are queried; results are availability hints, not identity matches.
+- **WhatsMyName** - The project is a dataset (`wmn-data.json`) with no bundled CLI; consumer tools and sites read that data. The upstream project was archived on November 9, 2026, so its site definitions may be stale (see the [tools catalog](OSINT_TOOLS_CATALOG.md)).
+- **Twint** - Omitted on purpose: the [repository](https://github.com/twintproject/twint) is archived (last push February 2023) and the tool stopped working against X/Twitter in 2023 (see [GLOSSARY](../GLOSSARY.md)). Do not rely on old Twint commands.
 
 #### **Techniques**
 
@@ -477,6 +530,125 @@ curl -s "https://crt.sh/?q=%25.example.test&output=json" | jq '.[].name_value' |
 - Landmark identification
 - EXIF GPS coordinate extraction
 - Cross-referencing multiple map sources
+
+#### **Image Metadata (ExifTool)**
+
+Work on a hashed working copy, never the only original. Metadata can be absent, stripped by the platform that served the image, or edited; GPS tags are a lead to corroborate, not a location fix.
+
+~~~bash
+# Full metadata dump of a working copy
+exiftool image.jpg
+
+# GPS tags only
+exiftool -GPS* image.jpg
+
+# Recursive GPS extraction across an approved evidence folder
+exiftool -r -GPS* ./approved-images/
+
+# Strip all writable metadata before *sharing* your own file.
+# ExifTool keeps the original as image.jpg_original unless -overwrite_original is given.
+exiftool -all= image.jpg
+~~~
+
+Stripping is for releasing your own material (reports, decoy uploads), not for evidence; record the original hash first.
+
+#### **Image Triage Script**
+
+Local, read-only record of hashes, format and EXIF for a working copy. It uses Pillow's public `Image.getexif()` (not the private `_getexif()`), and reads the Exif and GPS sub-IFDs, which hold tags such as `DateTimeOriginal` and `GPSLatitude`.
+
+~~~python
+#!/usr/bin/env python3
+"""image_triage.py - hashes, format and EXIF of a local working copy (read-only)."""
+import hashlib
+import sys
+
+from PIL import ExifTags, Image
+
+
+def analyze_image(path):
+    with open(path, "rb") as f:
+        data = f.read()
+    print(f"File: {path}")
+    print(f"MD5: {hashlib.md5(data).hexdigest()}")
+    print(f"SHA256: {hashlib.sha256(data).hexdigest()}")
+    with Image.open(path) as img:
+        print(f"Format: {img.format}  Size: {img.size}  Mode: {img.mode}")
+        exif = img.getexif()  # public API; IFD0 tags such as Make/Model
+        for tag_id, value in exif.items():
+            print(f"{ExifTags.TAGS.get(tag_id, tag_id)}: {value}")
+        for tag_id, value in exif.get_ifd(ExifTags.IFD.Exif).items():
+            print(f"{ExifTags.TAGS.get(tag_id, tag_id)}: {value}")
+        for tag_id, value in exif.get_ifd(ExifTags.IFD.GPSInfo).items():
+            print(f"GPS {ExifTags.GPSTAGS.get(tag_id, tag_id)}: {value}")
+
+
+if __name__ == "__main__":
+    for image_path in sys.argv[1:]:
+        analyze_image(image_path)
+~~~
+
+Run it as `python3 image_triage.py ./approved-images/copy.jpg` (tested 2026-11-28 with Pillow 12.3 on a synthetic image). MD5 is listed only for matching older case records; use SHA-256 as the evidence hash. The script does not detect steganography or editing; use a dedicated forensic tool and analyst review for that.
+
+#### **Reverse Image Search**
+
+- **Engines**: Google (search by image now returns Google Lens results), Yandex Images, Bing Visual Search and TinEye. Coverage differs, so run more than one and record which engine returned what.
+- **Input**: Each engine takes an uploaded file or a publicly reachable image URL through its own search box. A local file path is not a URL; it must be uploaded. Old convenience links such as Google's `searchbyimage?image_url=` are undocumented and now redirect into Lens, so do not build workflows on them.
+- **Disclosure**: Uploading or submitting a URL gives the image to the provider. Do not submit private, victim or case-sensitive images without approval.
+- **Results**: A visual match is a lead (earlier posting, stock source, crop of a larger image), not proof of who took or owns the picture.
+
+#### **IP Geolocation Databases**
+
+IP geolocation is an estimate of a network's area, not a device or person location (see [IP Address Investigation Procedure](#ip-address-investigation-procedure)).
+
+- **MaxMind GeoLite2** ([publisher page](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/)) - Free `.mmdb`/CSV databases. They need a MaxMind account and license key, the EULA requires deleting old copies within 30 days of a new release, and MaxMind states that GeoLite data should not be used to identify an address or household.
+- **Lookup**: `mmdblookup --file GeoLite2-City.mmdb --ip 8.8.8.8 country names en` (Debian/Kali package `mmdb-bin`).
+- **`geoiplookup` is legacy**: `geoiplookup 8.8.8.8` (package `geoip-bin`) reads only the old GeoIP Legacy `.dat` format. MaxMind discontinued the free GeoLite Legacy databases on January 2, 2019 and retired the legacy downloads in 2022. Debian and Kali's `geoip-database` package now builds that file from DB-IP's free country-level data, so expect a country estimate only and check the data date with `apt-cache policy geoip-database`. For city-level estimates use `mmdblookup` or a provider API.
+
+#### **Mapping Leads (folium + Nominatim)**
+
+Plotting addresses on an interactive map helps spot clusters and travel patterns. The public Nominatim geocoder has a [usage policy](https://operations.osmfoundation.org/policies/nominatim/): at most 1 request per second, an identifying User-Agent (library defaults are not accepted), no large bulk jobs and client-side caching of results. Every address you geocode is sent to the service, so do not geocode sensitive addresses through a public instance; use a self-hosted Nominatim for case data.
+
+~~~python
+#!/usr/bin/env python3
+"""geomap.py - plot approved, already-collected addresses on an HTML map."""
+import folium
+from geopy.exc import GeopyError
+from geopy.extra.rate_limiter import RateLimiter
+from geopy.geocoders import Nominatim
+
+# Identify your application and a contact, as the Nominatim policy requires.
+geolocator = Nominatim(user_agent="example-osint-case-0001 (contact: analyst@example.invalid)")
+geocode = RateLimiter(geolocator.geocode, min_delay_seconds=1)  # policy: max 1 request/second
+
+
+def create_map(locations, output_file="map.html"):
+    m = folium.Map(location=[0, 0], zoom_start=2)
+    for loc in locations:
+        try:
+            result = geocode(loc["address"])
+        except GeopyError as exc:
+            print(f"[-] Geocoding failed for {loc['address']}: {exc}")
+            continue
+        if result is None:
+            print(f"[-] No result (unverified, not 'does not exist'): {loc['address']}")
+            continue
+        folium.Marker(
+            [result.latitude, result.longitude],
+            popup=loc["name"],
+            tooltip=loc["address"],
+        ).add_to(m)
+    m.save(output_file)
+    print(f"[+] Map saved to {output_file}")
+
+
+if __name__ == "__main__":
+    create_map([
+        {"name": "Lead 1", "address": "Seattle, WA"},
+        {"name": "Lead 2", "address": "Portland, OR"},
+    ])
+~~~
+
+A geocoded point is the geocoder's interpretation of the text, not a verified location. Record the query string, the returned display name and the retrieval date. Map tiles and data are OpenStreetMap (ODbL); keep the attribution that folium adds.
 
 ### Dark Web & Deep Web OSINT
 
@@ -512,6 +684,24 @@ curl -s "https://crt.sh/?q=%25.example.test&output=json" | jq '.[].name_value' |
 - **Property records** - County assessor databases
 - **Corporate registrations** - Secretary of State databases
 - **Professional licenses** - State licensing boards
+
+### People Search & Background Sites
+
+Commercial people-search sites aggregate public records, data-broker and marketing data. They are mainly US-focused, often out of date, and they mix up people with similar names. Treat every entry as an unverified lead.
+
+| Site | Notes |
+|------|-------|
+| **TruePeopleSearch** | Free US people search (names, addresses, phone numbers, possible relatives). |
+| **FastPeopleSearch** | Free US address and phone lookup. |
+| **Whitepages** | Long-running directory; basic results free, reports paid. |
+| **Spokeo** | Aggregated people search; most detail is paid. |
+| **BeenVerified** | Paid background-report service. |
+| **Intelius** | Paid public-records search. |
+| **Pipl** | Enterprise identity-resolution and fraud-intelligence service sold to businesses, not a free consumer search. |
+
+- **FCRA limits (US)**: These sites generally state that they are not consumer reporting agencies. Their data may not be used for employment, tenant, credit or insurance decisions; that needs an FCRA-compliant screening provider. Read each site's terms before use.
+- **Access**: Automated scraping usually breaks the terms of service and triggers bot blocking. Search manually, or use a provider's licensed API where your purpose qualifies.
+- **Records**: Save the query, date and result page, and confirm key facts against a primary record (court, property or business registry) before reporting them.
 
 ### Breach Data & Leaked Information
 
@@ -551,6 +741,7 @@ curl -s "https://crt.sh/?q=%25.example.test&output=json" | jq '.[].name_value' |
 - **Status**: Historical distribution; do not rely on unsupported images for current live work.
 - **Use Case**: General OSINT investigations
 - **Download**: Buscador was discontinued by IntelTechniques; no longer available. Consider Trace Labs OSINT VM or Tsurugi Linux as alternatives.
+- **Successor guide**: IntelTechniques' [books page](https://inteltechniques.com/books.html) lists its digital guide *OSINT Techniques: The Ultimate Virtual Machine* among guides discontinued in 2024 (checked 2026-11-28). An old Buscador image or VM build is not a secure current workstation; verify provenance and rebuild on a supported OS with only the tools the investigation needs.
 
 #### **Trace Labs OSINT VM**
 
@@ -558,6 +749,7 @@ curl -s "https://crt.sh/?q=%25.example.test&output=json" | jq '.[].name_value' |
 - **Tools**: Curated set for finding missing persons
 - **Community**: Active Trace Labs community
 - **Publisher source**: [Trace Labs VM project](https://github.com/tracelabs/tlosint-vm). Verify the age and checksums of any image before using it.
+- **Downloads**: Use the project's [GitHub Releases](https://github.com/tracelabs/tlosint-vm/releases) (latest checked: 2026.10, October 2026). Recent releases link OVA images with SHA256 checksums (in the asset list, inline or in a linked `SHA256SUMS` file depending on the release); compare the checksum before importing.
 
 #### **CSI Linux**
 
@@ -600,7 +792,27 @@ Install one selected tool at a time using a publisher package, dedicated venv, `
 | SpiderFoot | [Source instructions](https://github.com/smicallef/spiderfoot); separate its environment and inspect modules. |
 | Amass | [Current documentation](https://owasp-amass.github.io/docs/) must match the major version. |
 | Photon, Maigret, h8mail, Holehe | Follow the source links above and record dependencies/provider configuration. |
-| PhoneInfoga | [Unmaintained project](https://github.com/sundowndev/phoneinfoga); current compatibility is unverified. |
+| PhoneInfoga | [Unmaintained project](https://github.com/sundowndev/phoneinfoga); current compatibility is unverified. Install the Go release, not the unrelated PyPI `phoneinfoga` package. |
+| Amass (Go) | Module path `github.com/owasp-amass/amass/v5`: `go install -v github.com/owasp-amass/amass/v5/cmd/amass@latest` (needs the Go version named in upstream `go.mod`). Kali also packages it (`sudo apt install amass`, 5.1.3 in kali-rolling at last check). |
+| Subfinder (Go) | `go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest` |
+| GHunt, socialscan, Instaloader | `pipx install ghunt`, `pipx install socialscan`, `pipx install instaloader` (each in its own isolated environment). |
+| Toutatis | `pipx install toutatis`; needs an Instagram session ID (see [Social Media OSINT](#social-media-osint)). Last upstream push December 2024. |
+| OSRFramework | Treat as unmaintained: last PyPI release 0.20.5 (November 2021) and its GitHub repository (`i3visio/osrframework`) no longer exists. Kali still packages it as `osrframework` (0.20.5). |
+
+**Kali packages**: Kali packages many of these tools, which is usually simpler than a source install there. Package names checked in kali-rolling on 2026-11-28:
+
+~~~bash
+sudo apt install theharvester sherlock maltego spiderfoot recon-ng photon amass
+~~~
+
+On other distributions, download Maltego from the [publisher](https://www.maltego.com/downloads/) and install the rest from source inside a venv, for example:
+
+~~~bash
+git clone https://github.com/smicallef/spiderfoot.git && cd spiderfoot
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+~~~
+
+**Do not install from PyPI**: `theHarvester` on PyPI is a stale 0.0.1 upload (2019) and `phoneinfoga` on PyPI is an unrelated project. Twint is deliberately not listed because it no longer works.
 
 Record version/revision, environment and installation results. Directly invoking a venv interpreter makes activation optional. A venv separates packages; it does not sandbox untrusted code.
 
@@ -610,7 +822,13 @@ Follow [Monolith](https://github.com/Y2Z/monolith), [CutyCapt](https://cutycapt.
 
 #### **Additional Utilities**
 
-Select DNS/RDAP clients, `curl`, `jq`, ExifTool, media tools and hash utilities according to the plan. Verify distribution package names. Port scanners, high-speed network scanners and recursive crawlers are active tools, not requirements for reading public records.
+Select DNS/RDAP clients, `curl`, `jq`, ExifTool, media tools and hash utilities according to the plan. Verify distribution package names. Common Debian/Kali packages for an investigation VM:
+
+~~~bash
+sudo apt install whois dnsutils curl wget jq libimage-exiftool-perl ffmpeg tesseract-ocr httrack tor torbrowser-launcher
+~~~
+
+`libimage-exiftool-perl` provides `exiftool`, `tesseract-ocr` gives OCR for screenshots and scanned documents, `ffmpeg` extracts video frames for review, and `httrack` mirrors a website for offline review (a recursive crawler, so it is active collection against that site). `torbrowser-launcher` downloads and verifies the official Tor Browser. Port scanners, high-speed network scanners and recursive crawlers are active tools, not requirements for reading public records.
 
 ### Automation Script
 
@@ -731,13 +949,37 @@ dig +short example.test A
 dig +short example.test MX
 dig +short example.test TXT
 dig +short example.test NS
+
+# Equivalent forms with other standard clients
+host -t mx example.test
+host -t ns example.test
+host -t txt example.test
+nslookup example.test
 ~~~
+
+Query record types one at a time. `dig example.test ANY` is not a reliable "all records" request: under [RFC 8482](https://www.rfc-editor.org/rfc/rfc8482) many servers answer ANY with a minimal or synthesized response.
 
 #### Step 3: Subdomain Enumeration + Live Probe
 
 ~~~bash
 subfinder -d example.test -silent -o subs.txt
 cat subs.txt | httpx -td -server -title -asn
+~~~
+
+`httpx` probing contacts each host, so it is direct interaction. Other subdomain tools, with their collection type:
+
+~~~bash
+# Sublist3r: search-engine and passive-source enumeration (older project; last upstream push 2024).
+# Adding -b enables brute force, which sends many DNS queries.
+sublist3r -d example.test
+
+# Fierce: DNS reconnaissance that tries a zone transfer against each name server, then
+# wordlist brute force. Active collection: needs explicit scope.
+fierce --domain example.test
+
+# Manual zone-transfer (AXFR) attempt against an in-scope name server. ACTIVE, not passive:
+# it asks the target's server for its full zone. Most servers refuse it correctly.
+dig axfr @ns1.example.test example.test
 ~~~
 
 #### Step 4: Historical Analysis
@@ -750,11 +992,15 @@ echo example.test | waybackurls > historical_urls.txt
 curl -s "https://crt.sh/?q=%25.example.test&output=json" | jq
 ~~~
 
+For page-level history, browse captures in the Internet Archive's [Wayback Machine](https://web.archive.org/) (archive.org); captures are partial and dated by the archive, not by the site.
+
 #### Step 5: Tech Stack & Content Discovery
 
 ~~~bash
 whatweb https://example.test
 ~~~
+
+`whatweb` fetches the site (direct interaction). Third-party technology profilers such as BuiltWith (https://builtwith.com) report what their own crawlers saw earlier, without you contacting the site; treat both as dated fingerprints, not confirmed versions.
 
 ---
 
@@ -836,12 +1082,22 @@ The [local library](https://github.com/daviddrysdale/python-phonenumbers) parses
 
 ~~~python
 import phonenumbers
-from phonenumbers import carrier, geocoder
+from phonenumbers import carrier, geocoder, timezone
 
-pn = phonenumbers.parse("+12025550123")
-print(carrier.name_for_number(pn, 'en'))
-print(geocoder.description_for_number(pn, 'en'))
+try:
+    pn = phonenumbers.parse("+12025550123")
+except phonenumbers.NumberParseException as exc:
+    raise SystemExit(f"Invalid phone number format: {exc}")
+
+print("Possible:", phonenumbers.is_possible_number(pn))   # length check only
+print("Valid:", phonenumbers.is_valid_number(pn))         # matches numbering-plan ranges
+print("Region:", geocoder.description_for_number(pn, 'en'))
+print("Carrier (original allocation):", carrier.name_for_number(pn, 'en'))
+print("Time zones:", timezone.time_zones_for_number(pn))
+print("Number type:", phonenumbers.number_type(pn))       # PhoneNumberType value, e.g. 2 = FIXED_LINE_OR_MOBILE
 ~~~
+
+"Possible" and "valid" describe the number's format and range, not whether it is assigned or reachable. The carrier is the original range holder and may be wrong after porting; time zones are those of the numbering region.
 
 #### Step 3: VoIP Detection
 
@@ -851,7 +1107,7 @@ Line-type/carrier labels may be stale or incomplete, particularly after number p
 
 - Search the number on major social platforms (some allow phone search)
 - Truecaller (manual web check)
-- Reverse phone lookup services
+- Reverse phone lookup services, for example free-lookup.net (manual web lookup; enter the number in international format). Free lookup sites are ad-supported aggregators; corroborate before reporting.
 
 ---
 
