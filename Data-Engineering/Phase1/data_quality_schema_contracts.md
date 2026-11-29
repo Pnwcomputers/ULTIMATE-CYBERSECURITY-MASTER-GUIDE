@@ -1,5 +1,7 @@
 # ✅ Data Quality & Schema Contracts
 
+**Section index:** [Phase 1: Data Engineering Foundations](README.md)
+
 <div align="center">
 
 **Validation, nulls, duplicates, schema evolution, compatibility gates, quarantine, and producer/consumer expectations**

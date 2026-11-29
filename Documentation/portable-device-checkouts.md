@@ -1,5 +1,7 @@
 # Portable Security Device Field Checkouts
 
+**Section index:** [Technical Documentation](README.md)
+
 [Main README](../README.md) · [Cyberdeck](../Cyberdeck/README.md) · [Firmware Catalog](device-firmware-list.md) · [SD Card Reference](portable-device-sd-data.md) · [Counter-Surveillance](counter-surveillance-wireless-threats.md)
 
 Use these procedures to qualify hardware, confirm its observation limits and generate repeatable evidence with known lab fixtures. Keep the device revision, firmware tag, storage destination and a known-good baseline together in the bench record.

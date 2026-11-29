@@ -1,5 +1,7 @@
 # Email Account Exposure Review
 
+**Section index:** [AnythingLLM Agentflow Documentation](README.md)
+
 ## Purpose
 
 This flow supports an account owner or an authorized security team reviewing whether an email address appears in HIBP breach metadata. It is not a people-profiling or credential-discovery workflow.

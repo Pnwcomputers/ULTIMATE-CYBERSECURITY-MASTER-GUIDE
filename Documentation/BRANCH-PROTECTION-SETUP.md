@@ -1,5 +1,7 @@
 # Protected Main Ruleset: Admin Setup & Verification
 
+**Section index:** [Technical Documentation](README.md)
+
 _Configuration review: November 11, 2026 · Repository: `Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE` · [Existing ruleset](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/rules/10087669)._
 
 ## Verified Gap

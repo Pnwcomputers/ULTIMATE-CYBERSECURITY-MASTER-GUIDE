@@ -1,5 +1,7 @@
 # 🧱 Data Engineering Fundamentals
 
+**Section index:** [Phase 1: Data Engineering Foundations](README.md)
+
 <div align="center">
 
 **Lifecycle, requirements, latency decisions, and source-to-destination design**

@@ -1,4 +1,6 @@
 # Microsoft Exchange
+
+**Related reading:** [Identity response and containment](../Cloud/Identity/identity-incident-response.md)
 _Historical Exchange attack-path references for defensive review. The linked PentestLab posts date from 2019 and do not describe every current deployment or replace vendor security guidance._
 
 **Purpose:** Review on-premises Exchange authentication, server exposure, mailbox access, and the Active Directory permissions that an Exchange compromise might affect. The path depends on Exchange version, installation/permission model, group membership and effective ACLs; product presence alone does not establish domain-level access.

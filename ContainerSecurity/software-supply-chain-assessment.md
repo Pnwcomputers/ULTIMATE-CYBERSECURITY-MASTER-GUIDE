@@ -1,5 +1,7 @@
 # Software Supply-Chain Assessment and SBOM Workflow
 
+**Related reading:** [Kubernetes admission, RBAC and network policy](kubernetes-admission-rbac-and-network-policy.md)
+
 _Last reviewed: 2026-11-28 (cross-links to the canonical guides and the CI lab added; this page scans no artifacts)_
 
 **Related algorithmic trust models:** [Cryptographic Hashes, Certificate Chains, Merkle Trees & Signed Artifacts](../Algorithms/cryptography-parallels.md) explains how graph connectivity, signature verification, digest integrity and provenance solve distinct problems.

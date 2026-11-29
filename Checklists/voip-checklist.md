@@ -1,5 +1,7 @@
 # VoIP Checklist
 
+**Related reading:** [Voice network segmentation and monitoring placement](../Documentation/network-segmentation-dmz-acl-vlan.md)
+
 ![VoIP communication architecture separating SIP registration/call signaling through a PBX or proxy from separately negotiated RTP or SRTP media, with security checks on both paths](../assets/diagrams/voip-sip-signaling-vs-rtp-media-security.svg)
 
 *Conceptual VoIP topology.* [Asterisk's secure calling reference](https://docs.asterisk.org/Deployment/Secure-Calling/Secure-Calling-Tutorial/) distinguishes SIP signaling protected with TLS from audio media protected with SRTP. The actual RTP route can involve a PBX/SBC/media relay or a negotiated direct connection, and TLS for SIP does **not** automatically encrypt media. Validate voice-VLAN, call-routing, dial-plan and access-control policies separately.

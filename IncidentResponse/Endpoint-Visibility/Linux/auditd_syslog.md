@@ -1,6 +1,8 @@
 
 # 🐧 Linux Auditd & Syslog Hardening Guide
 
+**Section index:** [Endpoint Visibility (Edr / Telemetry)](../README.md)
+
 ## 🎯 Purpose
 Linux Auditd and Syslog hardening and configuration guide - covering kernel-level auditing rules, syslog aggregation, and log forwarding for Linux endpoint visibility in a SOC or IR context.
 

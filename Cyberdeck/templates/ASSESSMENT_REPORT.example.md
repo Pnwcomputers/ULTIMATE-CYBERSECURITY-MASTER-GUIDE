@@ -1,5 +1,9 @@
 # Cyberdeck Assessment Report — Fictional Training Template
 
+**Related reading:** [Evidence handling and report redaction](../docs/EVIDENCE_AND_PRIVACY.md)
+
+**Section index:** [Field/OTG CybSec Audit Cyberdeck: Reference Edition](../README.md)
+
 **Synthetic example only. No assessment was performed and no finding is asserted.** Populate a private copy with reviewed evidence; do not commit a client report.
 
 ## Engagement Summary

@@ -1,5 +1,7 @@
 # 🔥 OpenBSD PF Firewall: The Practical Guide
 
+**Section index:** [Incident Response & Log Aggregation](../README.md)
+
 <div align="center">
 
 **Rulesets, NAT, DMZs, bridges, wireless, high availability, adaptive defense, traffic shaping, and NetFlow monitoring — end to end**
