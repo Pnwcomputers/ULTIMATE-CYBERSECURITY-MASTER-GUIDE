@@ -47,7 +47,7 @@ Windows provides several logging sources. Sysmon can add configurable endpoint e
 | Component | Requirement |
 |-----------|-------------|
 | OS | Standalone Sysinternals package: Windows 11+ client and Windows Server 2019+ per current download page. Built-in optional feature: Windows 11 and Windows Server 2025; confirm exact OS build/support in Microsoft documentation. |
-| Architecture | x86 or x64 (use appropriate binary) |
+| Architecture | x64 (`Sysmon64.exe`) or ARM64 (`Sysmon64a.exe`). The download also contains a 32-bit `Sysmon.exe`, but the supported OS versions listed above are 64-bit only. |
 | Privileges | Local Administrator |
 | Disk Space | ~5 MB (plus log storage) |
 
@@ -183,11 +183,11 @@ Open an **Administrator Command Prompt** or **PowerShell**:
 ```cmd
 cd C:\Tools\Sysmon
 
-# Install with configuration (64-bit)
+REM Install with configuration (64-bit)
 sysmon64.exe -accepteula -i sysmonconfig.xml
 
-# For 32-bit systems
-sysmon.exe -accepteula -i sysmonconfig.xml
+REM For ARM64 systems
+Sysmon64a.exe -accepteula -i sysmonconfig.xml
 ```
 
 ### Common Command-Line Options
@@ -211,8 +211,9 @@ Get-Service Sysmon64
 # View current configuration
 sysmon64.exe -c
 
-# Check driver is loaded
-sc query Sysmon64
+# Check the Sysmon service (the driver is a separate service, SysmonDrv by default)
+sc.exe query Sysmon64
+sc.exe query SysmonDrv
 ```
 
 ---
@@ -229,7 +230,7 @@ New-Item -ItemType Directory -Path "C:\Deploy\Sysmon" -Force
 New-SmbShare -Name "Sysmon$" -Path "C:\Deploy\Sysmon" -ReadAccess "Domain Computers"
 ```
 
-Copy `sysmon64.exe`, `sysmon.exe`, and `sysmonconfig.xml` to this share.
+Copy `Sysmon64.exe` (and `Sysmon64a.exe` if you have ARM64 hosts) and `sysmonconfig.xml` to this share.
 
 #### Step 4.2: Create the Installation Script
 
@@ -401,8 +402,8 @@ Examples below are synthetic placeholders, not threat indicators.
 ```
 Event ID: 22
 ProcessId: 4532
-QueryName: data.evil-domain.com
-QueryResults: 192.168.1.50
+QueryName: data.example.invalid
+QueryResults: 192.0.2.50
 Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 ```
 
@@ -463,7 +464,7 @@ Atomic Red Team tests can alter system state, require dependencies, trigger secu
 ### Update Configuration on Running System
 
 ```cmd
-# Update config without reinstalling
+REM Update config without reinstalling
 sysmon64.exe -c sysmonconfig-new.xml
 ```
 
@@ -556,8 +557,8 @@ wevtutil sl Microsoft-Windows-Sysmon/Operational /ms:1073741824
 ```
 
 Via Group Policy:
-- Navigate to: **Computer Configuration → Administrative Templates → Windows Components → Event Log Service → Sysmon**
-- Set **Maximum Log Size** to desired value
+- The built-in **Administrative Templates → Windows Components → Event Log Service** policies cover only the Application, Security, Setup and System logs; there is no built-in Sysmon node.
+- Apply the `wevtutil sl` command above through a startup script or another managed configuration method, then confirm the size with `wevtutil gl Microsoft-Windows-Sysmon/Operational`.
 
 ### Log Rotation and Archival
 
@@ -636,10 +637,10 @@ Use a narrowly scoped, tested exclusion only when you can explain why the activi
 ### Uninstalling Sysmon
 
 ```cmd
-# Uninstall and remove driver
+REM Uninstall and remove driver
 sysmon64.exe -u
 
-# Force uninstall if standard fails
+REM Force uninstall if standard fails
 sysmon64.exe -u force
 ```
 

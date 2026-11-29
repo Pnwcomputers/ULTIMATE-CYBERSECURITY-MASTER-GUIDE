@@ -22,7 +22,7 @@ Run one command against a suspected scammer's email address and get back breach 
 - `HIBP_KEY` - [haveibeenpwned.com/API/Key](https://haveibeenpwned.com/API/Key) ($3.50/month)
 - `HUNTER_KEY` - [hunter.io](https://hunter.io/) (free tier available)
 - `LEAKLOOKUP_KEY` - [leak-lookup.com](https://leak-lookup.com/)
-- `INTELX_KEY` - [intelx.io](https://intelx.io/)
+- `INTELX_KEY` - [intelx.io](https://intelx.io/). Optional `INTELX_API_HOST` selects the API host for your account tier: `2.intelx.io` (paid, the default), `free.intelx.io` (free account) or `public.intelx.io` (no account), per [help.intelx.io/api](https://help.intelx.io/api/).
 
 > **Archived script excerpt.** The block below records an older template with known Bash syntax errors. Use it for historical reference. The linked guide explains the current investigation and evidence process.
 
@@ -144,7 +144,7 @@ check_dependencies() {
     MISSING=()
     command -v curl &> /dev/null || MISSING+=("curl")
     command -v jq &> /dev/null || MISSING+=("jq")
-    command -v md5sum &> /dev/null || MISSING+=("coreutils")
+    command -v sha256sum &> /dev/null || MISSING+=("coreutils")
     
     if [ ${#MISSING[@]} -gt 0 ]; then
         echo -e "${RED}[!] Missing required: ${MISSING[*]}${NC}"
@@ -229,7 +229,7 @@ private_intelx_search() {
     payload=$(jq -cn --arg term "$term" --argjson target "$target" \
         '{term:$term,maxresults:100,media:0,target:$target}') || return 2
     {
-        printf 'url = "%s"\n' "https://2.intelx.io/phonebook/search"
+        printf 'url = "%s"\n' "https://${INTELX_API_HOST:-2.intelx.io}/phonebook/search"
         printf 'header = "x-key: %s"\n' "$INTELX_KEY"
     } | curl --config - --silent --show-error --fail --max-time 20 \
         --header "Content-Type: application/json" --data-binary "$payload"
@@ -238,7 +238,7 @@ private_intelx_result() {
     local search_id="$1" output="$2"
     [[ "$INTELX_KEY" =~ ^[A-Za-z0-9._-]+$ && "$search_id" =~ ^[A-Za-z0-9-]+$ ]] || return 2
     {
-        printf 'url = "%s"\n' "https://2.intelx.io/phonebook/search/result?id=$search_id"
+        printf 'url = "%s"\n' "https://${INTELX_API_HOST:-2.intelx.io}/phonebook/search/result?id=$search_id"
         printf 'header = "x-key: %s"\n' "$INTELX_KEY"
     } | curl --config - --silent --show-error --fail --max-time 20 |
         pretty_json > "$output" 2>&1
@@ -524,7 +524,7 @@ query_gravatar() {
     log "${GREEN}    [*] Checking Gravatar...${NC}"
     
     EMAIL_LOWER=$(echo -n "$EMAIL" | tr '[:upper:]' '[:lower:]')
-    HASH=$(echo -n "$EMAIL_LOWER" | md5sum | cut -d' ' -f1)
+    HASH=$(echo -n "$EMAIL_LOWER" | sha256sum | cut -d' ' -f1)
     
     GRAVATAR_URL="https://www.gravatar.com/avatar/$HASH?d=404"
     PROFILE_URL="https://www.gravatar.com/$HASH.json"

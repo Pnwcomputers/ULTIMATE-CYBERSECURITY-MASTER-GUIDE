@@ -101,7 +101,7 @@ sudo auditctl -l
 | `/etc/audit/auditd.conf` | Daemon configuration (log size, rotation) |
 | `/etc/audit/rules.d/*.rules` | Audit rules (what to monitor) |
 | `/etc/audit/audit.rules` | Compiled rules (auto-generated) |
-| `/etc/audit/plugins.d/` | Dispatcher plugins - auditd 3.x (Ubuntu 20.04+, RHEL 8+) |
+| `/etc/audit/plugins.d/` | Dispatcher plugins - auditd 3.x and later (Ubuntu 22.04+, RHEL 8+); auditd 2.x (Ubuntu 18.04/20.04, RHEL 7) uses `/etc/audisp/plugins.d/` |
 
 ---
 
@@ -190,8 +190,9 @@ Create `/etc/audit/rules.d/99-security.rules`:
 -a always,exit -F path=/usr/bin/su -F perm=x -k su_execution
 
 ## Monitor privilege changes
--a always,exit -F arch=b64 -S seteuid -S setfsuid -k privilege_modification
--a always,exit -F arch=b32 -S seteuid -S setfsuid -k privilege_modification
+## (seteuid is a libc wrapper, not a kernel syscall; audit the underlying syscalls)
+-a always,exit -F arch=b64 -S setresuid -S setresgid -S setfsuid -S setfsgid -k privilege_modification
+-a always,exit -F arch=b32 -S setresuid -S setresgid -S setfsuid -S setfsgid -k privilege_modification
 
 ## ============================================
 ## Process Execution
@@ -429,8 +430,9 @@ tcp_max_per_addr = 1
 ### Step 3.2: Restart Auditd
 
 ```bash
-# Restart to apply changes
-sudo systemctl restart auditd
+# Restart to apply changes. Where the auditd unit sets RefuseManualStop=yes
+# (e.g., RHEL-family), systemctl restart is refused; use the service wrapper:
+sudo service auditd restart
 
 # Verify configuration
 sudo auditctl -s
@@ -442,7 +444,7 @@ sudo auditctl -s
 
 ### Option 1: Audisp Syslog Plugin
 
-Edit `/etc/audit/plugins.d/syslog.conf` (auditd 3.x: Ubuntu 20.04+, RHEL 8+) or `/etc/audisp/plugins.d/syslog.conf` (auditd 2.x: Ubuntu 18.04, RHEL 7):
+Edit `/etc/audit/plugins.d/syslog.conf` (auditd 3.x and later: Ubuntu 22.04+, RHEL 8+) or `/etc/audisp/plugins.d/syslog.conf` (auditd 2.x: Ubuntu 18.04/20.04, RHEL 7). The example below is the 3.x form; auditd 2.x uses `path = builtin_syslog` and `type = builtin` instead of the external binary:
 
 ```ini
 active = yes
@@ -469,7 +471,7 @@ type = always
 format = string
 ```
 
-Configure `/etc/audisp/audisp-remote.conf`:
+Configure `/etc/audit/audisp-remote.conf` (auditd 3.x and later) or `/etc/audisp/audisp-remote.conf` (auditd 2.x):
 
 ```ini
 remote_server = <SIEM-IP>
@@ -500,7 +502,7 @@ See the [Elastic Filebeat auditd module documentation](https://www.elastic.co/do
 
 ### Option 4: Wazuh Agent
 
-Wazuh automatically collects audit logs. Verify in `/var/ossec/etc/ossec.conf`:
+If the audit package was installed before the Wazuh agent, the agent's default configuration already includes the audit log; otherwise add it. Verify in `/var/ossec/etc/ossec.conf`:
 
 ```xml
 <localfile>
@@ -778,10 +780,12 @@ type=SYSCALL msg=audit(1641234567.123:456): arch=c000003e syscall=59 success=yes
 |----------|---------|--------------|
 | `/var/log/auth.log` | Authentication events | Debian/Ubuntu |
 | `/var/log/secure` | Authentication events | RHEL/CentOS |
-| `/var/log/faillog` | Failed login attempts | All |
-| `/var/log/lastlog` | Last login info | All |
-| `/var/log/wtmp` | Login records (binary) | All |
-| `/var/log/btmp` | Failed login records (binary) | All |
+| `/var/log/faillog` | Failed login attempts | Legacy; not present on all current distributions |
+| `/var/log/lastlog` | Last login info | Legacy; varies (see note) |
+| `/var/log/wtmp` | Login records (binary) | Most; varies (see note) |
+| `/var/log/btmp` | Failed login records (binary) | Most; varies (see note) |
+
+> **Note:** These legacy binary files are being replaced on some distributions. For example, the [Debian 13 release notes](https://www.debian.org/releases/trixie/release-notes/issues.en.html) state that `login` no longer provides `lastlog` and that `last` and `lastlog` can be replaced by `wtmpdb` and `lastlog2`, because the old files will not be usable after 2038. Check your distribution's documentation for which login-record files it writes.
 
 ### System Logs
 
@@ -927,8 +931,8 @@ sudo journalctl --vacuum-time=7d
 | Action | Command |
 |--------|---------|
 | Start Auditd | `systemctl start auditd` |
-| Stop Auditd | `systemctl stop auditd` |
-| Restart Auditd | `systemctl restart auditd` |
+| Stop Auditd | `service auditd stop` (`systemctl stop` is refused where the unit sets `RefuseManualStop=yes`) |
+| Restart Auditd | `service auditd restart` (`systemctl restart` is refused where the unit sets `RefuseManualStop=yes`) |
 | Start Rsyslog | `systemctl start rsyslog` |
 | Restart Rsyslog | `systemctl restart rsyslog` |
 

@@ -93,7 +93,7 @@ usage() {
     echo ""
     echo "Examples:"
     echo "  $0 -e scammer@example.com"
-    echo "  $0 -e email1@test.com,email2@test.com"
+    echo "  $0 -e email1@example.test,email2@example.test"
     echo "  $0 -f email_list.txt"
     echo "  $0 -e scammer@example.com -q"
     exit 1
@@ -106,7 +106,7 @@ check_dependencies() {
     MISSING=()
     command -v curl &> /dev/null || MISSING+=("curl")
     command -v jq &> /dev/null || MISSING+=("jq")
-    command -v md5sum &> /dev/null || MISSING+=("coreutils")
+    command -v sha256sum &> /dev/null || MISSING+=("coreutils")
     
     if [ ${#MISSING[@]} -gt 0 ]; then
         echo -e "${RED}[!] Missing required: ${MISSING[*]}${NC}"
@@ -211,8 +211,12 @@ private_intelx_search() {
     [[ "$INTELX_KEY" =~ ^[A-Za-z0-9._-]+$ && "$target" =~ ^[12]$ ]] || return 2
     payload=$(jq -cn --arg term "$term" --argjson target "$target" \
         '{term:$term,maxresults:100,media:0,target:$target}') || return 2
+    local intelx_host="${INTELX_API_HOST:-2.intelx.io}"
+    # IntelX serves each account tier from its own host (help.intelx.io/api):
+    # 2.intelx.io = paid, free.intelx.io = free, public.intelx.io = no account.
+    case "$intelx_host" in 2.intelx.io|free.intelx.io|public.intelx.io) ;; *) return 2 ;; esac
     {
-        printf 'url = "%s"\n' "https://2.intelx.io/phonebook/search"
+        printf 'url = "%s"\n' "https://${intelx_host}/phonebook/search"
         printf 'header = "x-key: %s"\n' "$INTELX_KEY"
     } | curl --config - --silent --show-error --fail --max-time 20 \
         --header "Content-Type: application/json" --data-binary "$payload"
@@ -220,8 +224,12 @@ private_intelx_search() {
 private_intelx_result() {
     local search_id="$1" output="$2"
     [[ "$INTELX_KEY" =~ ^[A-Za-z0-9._-]+$ && "$search_id" =~ ^[A-Za-z0-9-]+$ ]] || return 2
+    local intelx_host="${INTELX_API_HOST:-2.intelx.io}"
+    # IntelX serves each account tier from its own host (help.intelx.io/api):
+    # 2.intelx.io = paid, free.intelx.io = free, public.intelx.io = no account.
+    case "$intelx_host" in 2.intelx.io|free.intelx.io|public.intelx.io) ;; *) return 2 ;; esac
     {
-        printf 'url = "%s"\n' "https://2.intelx.io/phonebook/search/result?id=$search_id"
+        printf 'url = "%s"\n' "https://${intelx_host}/phonebook/search/result?id=$search_id"
         printf 'header = "x-key: %s"\n' "$INTELX_KEY"
     } | curl --config - --silent --show-error --fail --max-time 20 |
         pretty_json > "$output" 2>&1
@@ -529,9 +537,10 @@ query_gravatar() {
     local OUTPUT_DIR="$2"
     log "${GREEN}    [*] Checking Gravatar...${NC}"
     
-    # MD5 hash of lowercase email
+    # SHA256 hash of the lowercased email (Gravatar's documented hash:
+    # https://docs.gravatar.com/general/hash/)
     EMAIL_LOWER=$(echo -n "$EMAIL" | tr '[:upper:]' '[:lower:]')
-    HASH=$(echo -n "$EMAIL_LOWER" | md5sum | cut -d' ' -f1)
+    HASH=$(echo -n "$EMAIL_LOWER" | sha256sum | cut -d' ' -f1)
     
     GRAVATAR_URL="https://www.gravatar.com/avatar/$HASH?d=404"
     PROFILE_URL="https://www.gravatar.com/$HASH.json"

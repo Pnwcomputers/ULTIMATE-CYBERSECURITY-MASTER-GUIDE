@@ -8,7 +8,8 @@ case $OS in
   "FreeBSD")
     OS="FreeBSD"
     ;;
-  "WindowsNT")
+  # Cygwin, MSYS2 and Git Bash (MinGW) report CYGWIN_NT-*, MSYS_NT-* and MINGW*_NT-*.
+  "WindowsNT"|CYGWIN_NT*|MSYS_NT*|MINGW*_NT*)
     OS="Windows"
     ;;
   "Darwin") 

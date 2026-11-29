@@ -79,7 +79,8 @@ Get a small team or individual practitioner running a first purple team exercise
 ✅ Run manual or automated attack:
 
 ```powershell
-Invoke-AtomicTest T1110
+# Atomic Red Team has no parent-level T1110 atomic; atomics exist per sub-technique (e.g., T1110.001)
+Invoke-AtomicTest T1110.001 -ShowDetailsBrief   # review the tests and lockout impact before running any
 ```
 
 OR
@@ -130,7 +131,7 @@ Record:
 |------|---------|
 | TTP | T1110 - Brute Force |
 | Goal | Confirm SIEM detects repeated login failures |
-| Method | Atomic Red Team `Invoke-AtomicTest T1110` |
+| Method | Atomic Red Team `Invoke-AtomicTest T1110.001` (sub-technique atomic) |
 | Logs | Auth logs, Windows Event 4625 |
 | SIEM Rule | Failed Login Attempts > 5 |
 | Expected | Alert in SIEM dashboard |
@@ -179,8 +180,8 @@ Record:
 
 | TTP | Status | Next Test Date | Notes |
 |-----|--------|----------------|-------|
-| T1003 - Credential Dumping | Not Tested | July 2025 | Needs lab config |
-| T1547 - Persistence | Tested | Quarterly | Verify detection resilience |
+| T1003 - OS Credential Dumping | Not Tested | July 2025 | Needs lab config |
+| T1547 - Boot or Logon Autostart Execution | Tested | Quarterly | Verify detection resilience |
 
 ---
 

@@ -163,11 +163,11 @@ is_manual_platform() {
 }
 
 # ---------------------------------------------------------------------------
-# MD5 of a string (for Gravatar)
+# SHA256 of a string (Gravatar's documented hash: https://docs.gravatar.com/general/hash/)
 # ---------------------------------------------------------------------------
-md5_string() {
+sha256_string() {
     local input="$1"
-    echo -n "$input" | md5sum | awk '{print $1}'
+    echo -n "$input" | sha256sum | awk '{print $1}'
 }
 
 # ---------------------------------------------------------------------------
@@ -196,7 +196,11 @@ run_maigret() {
     command -v maigret &>/dev/null || { warn "maigret not found, skipping Maigret for ${username}"; return; }
 
     log "${BLUE}[MAIGRET]${NC} Scanning: ${username}"
-    maigret --timeout 10 -a --no-progressbar -J "$outjson" "$username" >> "$LOG_FILE" 2>&1
+    # -J/--json takes a report TYPE (simple|ndjson), not a path; Maigret writes
+    # <folderoutput>/report_<username>_simple.json, which is renamed for the parser.
+    maigret --timeout 10 -a --no-progressbar -J simple -fo "$output_dir" "$username" >> "$LOG_FILE" 2>&1
+    [[ -f "${output_dir}/report_${username//\//_}_simple.json" ]] \
+        && mv -f "${output_dir}/report_${username//\//_}_simple.json" "$outjson"
     log "${GREEN}[MAIGRET]${NC} Output: ${outjson}"
 }
 
@@ -217,7 +221,13 @@ run_blackbird() {
     command -v python3 &>/dev/null || { warn "python3 not found, skipping Blackbird"; return; }
 
     log "${BLUE}[BLACKBIRD]${NC} Scanning: ${username}"
-    python3 "$blackbird_script" --username "$username" --json "$outjson" >> "$LOG_FILE" 2>&1
+    # Current Blackbird (antoniaci/blackbird) treats --json as a flag and writes
+    # results/<user>_<MM_DD_YYYY>_blackbird/<same>.json inside its own checkout.
+    local bb_stamp; bb_stamp="$(date +%m_%d_%Y)"
+    local bb_name="${username}_${bb_stamp}_blackbird"
+    python3 "$blackbird_script" --username "$username" --json >> "$LOG_FILE" 2>&1
+    [[ -f "${TOOLS_DIR}/blackbird/results/${bb_name}/${bb_name}.json" ]] \
+        && cp -f "${TOOLS_DIR}/blackbird/results/${bb_name}/${bb_name}.json" "$outjson"
     log "${GREEN}[BLACKBIRD]${NC} Output: ${outjson}"
 }
 
@@ -257,7 +267,8 @@ for site_name, info in sites.items():
         continue
     status = info.get("status", {})
     if isinstance(status, dict):
-        status_id = status.get("id", "")
+        # Maigret's simple JSON report stores the check result as status["status"].
+        status_id = status.get("id", status.get("status", ""))
     else:
         status_id = str(status)
     if status_id in ("found", "claimed", "Claimed"):
@@ -370,7 +381,7 @@ check_gravatar() {
     command -v curl &>/dev/null || { warn "curl not found, skipping Gravatar"; return; }
 
     local hash
-    hash="$(md5_string "$(echo "$email" | tr '[:upper:]' '[:lower:]' | xargs)")"
+    hash="$(sha256_string "$(echo "$email" | tr '[:upper:]' '[:lower:]' | xargs)")"
     local gravatar_url="https://www.gravatar.com/${hash}"
     local http_code
     http_code="$(curl -sS -o /dev/null -w "%{http_code}" --max-time 10 "https://www.gravatar.com/avatar/${hash}?d=404" 2>>"${output_dir}/api_errors.txt")" || http_code=""
@@ -535,7 +546,7 @@ ${YELLOW}EXAMPLES:${NC}
   $SCRIPT_NAME -u johndoe -u jdoe -o /evidence/case42/
 
 ${YELLOW}TOOLS REQUIRED:${NC}
-  sherlock, maigret, python3 (for blackbird and JSON parsing), curl, md5sum
+  sherlock, maigret, python3 (for blackbird and JSON parsing), curl, sha256sum
 
 ${YELLOW}OUTPUT:${NC}
   <output_dir>/

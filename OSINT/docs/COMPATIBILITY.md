@@ -26,14 +26,14 @@ These entries are compatibility **targets**, not evidence that the complete tool
 | holehe | ✅ pip | ✅ pip | ✅ pip | ✅ pip |
 | maigret | ✅ pip | ✅ pip | ✅ pip | ✅ pip |
 | h8mail | ✅ pip | ✅ pip | ✅ pip | ✅ pip |
-| sherlock | ✅ pip | ✅ pip | ✅ pip | ✅ pip |
+| sherlock (`sherlock-project`) | ✅ apt/pip | ✅ pip | ✅ pip | ✅ pip |
 | subfinder | ✅ go | ✅ go | ✅ go | ✅ go |
 | httpx | ✅ go | ✅ go | ✅ go | ✅ go |
 | nuclei | ✅ go | ✅ go | ✅ go | ✅ go |
 | theHarvester | ✅ apt/git | ✅ git | ✅ git | ⚠️ git |
 | phoneinfoga | ✅ binary | ✅ binary | ✅ binary | ⚠️ binary |
 | whois | ✅ apt | ✅ apt | ✅ pacman | ✅ brew |
-| wkhtmltopdf | ✅ apt | ✅ apt | ✅ pacman | ⚠️ brew |
+| wkhtmltopdf | ⚠️ not in Kali Rolling | ⚠️ apt on Debian 12 and Ubuntu 22.04/24.04 (universe); not in Debian 13 | ⚠️ AUR only | ⚠️ brew |
 
 ---
 
@@ -61,7 +61,7 @@ go version
 ## Known Issues
 
 - **masscan** requires root (`sudo`) for raw packet sending — wrap with `sudo masscan` or run the investigator script as root
-- **wkhtmltopdf** on Debian 12+ may require the Qt patch version from the official release page rather than the apt package
+- **wkhtmltopdf** was removed from Debian testing on 2025-02-05 and is not packaged for Debian 13 or Kali Rolling (Debian 12 still has 0.12.6); the upstream project is archived, so prefer another pandoc PDF engine where possible ([Debian tracker](https://tracker.debian.org/pkg/wkhtmltopdf))
 - **holehe** may show false negatives on some platforms due to anti-bot measures — results are best-effort
 - **theHarvester** from apt on Kali may lag behind the GitHub version; install from source for the latest data sources
 - **PhoneInfoga** OSINT scanners (NumVerify, etc.) require API keys; the binary itself installs fine on all platforms

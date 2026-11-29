@@ -935,7 +935,7 @@ Wide flat    Noise-like      Constant       DSSS (GPS, 802.11b, etc.)
 | LoRaWAN | Regional channel plan | Uses supported LoRa PHY settings | Version-dependent | Compatible gateway and network server |
 | Common 2.4 GHz Zigbee PHY | 2.405–2.480 GHz | O-QPSK / DSSS | 250 kbit/s data; 62.5 ksymbol/s | Supported 802.15.4 interface |
 | 433 ISM OOK | 433.92 MHz | OOK | 1–10 kbps | rtl_433, URH |
-| KeeLoq | 315/433 MHz | OOK | ~5 kbps | URH + custom |
+| KeeLoq | 315/433 MHz | OOK (PWM-coded) | HCS301 typ. ~0.83–3.3 kbit/s, set by TE ([data sheet](https://ww1.microchip.com/downloads/en/devicedoc/21143c.pdf)); other encoders vary | URH + custom |
 | nRF24 family | Part- and region-dependent 2.4 GHz channels | GFSK | Exact-part dependent | Version-matched packet tooling |
 | CC1101 configuration | Supported disjoint sub-GHz bands | Supported FSK/ASK/OOK families | Configuration-dependent | Compatible frontend tooling |
 
@@ -963,7 +963,7 @@ Wide flat    Noise-like      Constant       DSSS (GPS, 802.11b, etc.)
 - Vuagnoux & Pasini (2009) - *Compromising Electromagnetic Emanations of Wired and Wireless Keyboards* (Usenix Security)
 - Marinov, M. - TempestSDR GitHub repository (practical Van Eck implementation)
 - Ronen et al. - *IoT Goes Nuclear: Creating a ZigBee Chain Reaction* (IEEE S&P 2017)
-- Yang et al. - *LoRaWAN Replay Attack and Session Key Extraction*
+- Yang, Karampatzakis, Doerr & Kuipers (2018) - *Security Vulnerabilities in LoRaWAN* (IEEE/ACM IoTDI 2018; [DOI 10.1109/IoTDI.2018.00022](https://doi.org/10.1109/IoTDI.2018.00022))
 - Robyns et al. - *Physical-Layer Fingerprinting of LoRa devices* (WiSec 2017)
 
 **Tools referenced:**

@@ -18,14 +18,23 @@ Function port-scan-tcp {
       $t = new-Object system.Net.Sockets.TcpClient
       $c = $t.BeginConnect($h,$p,$null,$null)
       $w = $c.AsyncWaitHandle.WaitOne(1000,$false)
-      $r = "Closed"
+      # No answer within 1 s is reported as Filtered; a refused connection as Closed.
+      $r = "Filtered"
       if ($w) {
         $null = $t.EndConnect($c)
         $r = "Open"
       }
       $t.Close();
     } catch {
-      $r = "Error"
+      $e = $_.Exception
+      if ($e.InnerException) { $e = $e.InnerException }
+      if ($e -is [System.Net.Sockets.SocketException] -and
+          $e.SocketErrorCode -eq [System.Net.Sockets.SocketError]::ConnectionRefused) {
+        $r = "Closed"
+      } else {
+        $r = "Error"
+      }
+      if ($t) { $t.Close() }
     }
     $msg += $r
     Write-Host "$msg"

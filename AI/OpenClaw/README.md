@@ -158,9 +158,8 @@ In the **Additional Environment Variables** section, add all provider API keys b
 | `GROQ_API_KEY` | `gsk_...` |
 | `GEMINI_API_KEY` | `AIza...` |
 | `OLLAMA_API_KEY` | `ollama-local` |
-| `OLLAMA_BASE_URL` | `http://YOUR_OLLAMA_IP:11434` |
 
-> **Note:** Use `OLLAMA_BASE_URL` - not `OLLAMA_HOST`. The `OLLAMA_HOST` variable is ignored by this version of OpenClaw.
+> **Note:** For a local Ollama server, OpenClaw's Ollama provider only needs `OLLAMA_API_KEY` to be set (any value works). OpenClaw 2026.4.15 does not read the Ollama address from `OLLAMA_BASE_URL` or `OLLAMA_HOST`; you enter the base URL during Ollama onboarding (Part 2.4) and it is stored as `models.providers.ollama.baseUrl` (see the [OpenClaw Ollama provider guide](https://docs.openclaw.ai/providers/ollama)).
 
 Click **Install** and wait for the app to show as Running (green) in Apps → Installed.
 
@@ -168,11 +167,17 @@ Click **Install** and wait for the app to show as Running (green) in Apps → In
 
 ## Part 2: Run The Setup Wizard
 
+`ix-openclaw-openclaw-1` is the container name TrueNAS assigned in the tested snapshot. Confirm yours first with `sudo docker ps --format '{{.Names}}' | grep openclaw` and substitute it in every command below. The image places the CLI at `/app/openclaw.mjs`.
+
+`--auth-choice` values are provider-specific IDs, not plain provider names. Run `node /app/openclaw.mjs onboard --help` in the container to see the IDs your release accepts, or omit `--auth-choice` to pick from the interactive list.
+
 ### 2.1 Anthropic
 
 ```bash
-sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs onboard --auth-choice anthropic
+sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs onboard --auth-choice apiKey
 ```
+
+`apiKey` is the Anthropic API-key choice (see [OpenClaw CLI automation](https://docs.openclaw.ai/start/wizard-cli-automation)). In 2026.4.15, `--auth-choice anthropic` falls back to the Anthropic provider's first auth method, which is "reuse a local Claude CLI login", not the `ANTHROPIC_API_KEY` set in Part 1.4.
 
 At each prompt:
 - Security disclaimer → **Yes**
@@ -183,7 +188,7 @@ At each prompt:
 ### 2.2 Google Gemini
 
 ```bash
-sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs onboard --auth-choice google
+sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs onboard --auth-choice gemini-api-key
 ```
 
 At each prompt:
@@ -196,17 +201,7 @@ At each prompt:
 
 ### 2.3 Groq
 
-```bash
-sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs onboard --auth-choice groq
-```
-
-At each prompt:
-- Security disclaimer → **Yes**
-- Setup mode → **QuickStart**
-- Config handling → **Use existing values**
-- Channel setup → **Skip for now**
-
-> **Note:** The Groq wizard often completes without actually registering Groq models. If `models list` doesn't show Groq afterward, the manual fix in Part 3 is required.
+There is no Groq onboarding choice in 2026.4.15. The bundled `groq` plugin in that release registers only a media-understanding (audio transcription) provider, so `onboard --auth-choice groq` matches no provider setup flow and finishes without registering Groq models. OpenClaw's current [Groq provider guide](https://docs.openclaw.ai/providers/groq) installs a separate `@openclaw/groq-provider` plugin (which registers a chat provider as well as audio) and then uses the `GROQ_API_KEY` variable from Part 1.4 plus a `groq/...` model reference; check whether that plugin exists for your release. Check what your install recognizes with the commands in Part 3.1.
 
 ### 2.4 Ollama
 
@@ -290,7 +285,8 @@ sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs security audi
 Fix the flagged issues:
 
 ```bash
-# Add rate limiting against brute force attacks
+# Add rate limiting against brute force attacks (10 attempts / 60 s window / 5 min lockout are also
+# the built-in code defaults in 2026.4.15; setting them explicitly records the policy in the config)
 sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs config set gateway.auth.rateLimit '{"maxAttempts":10,"windowMs":60000,"lockoutMs":300000}'
 
 # Lock down allowed origins to your HTTPS domain and local IP
@@ -423,7 +419,7 @@ Inspect the app's lifecycle logs and current TrueNAS chart/OpenClaw release note
 
 The config file has invalid JSON or failed schema validation.
 
-**Fix:** Restore from the automatic backup OpenClaw creates before every edit:
+**Fix:** Restore from the automatic backup. OpenClaw copies the current file to `openclaw.json.bak` before each config write it makes itself (for example `config set` or onboarding), and keeps older copies as `.bak.1` to `.bak.4`. It does not back up edits you make with a text editor, so `.bak` holds the state before OpenClaw's last write. Check its timestamp before restoring:
 
 ```bash
 # Find the config file
@@ -449,9 +445,9 @@ Check the configured Ollama address from the OpenClaw container's network namesp
 
 ### Websocket Disconnected (1006) Through Npmplus
 
-HTTP/2 or HTTP/3 is being negotiated, which breaks WebSocket upgrades.
+Common causes are the upstream WebSocket `Upgrade` not reaching the Gateway (for example, a missing `proxy_http_version 1.1` / `Upgrade` / `Connection` config) or by DNS hairpinning. Browser-facing HTTP/2 or HTTP/3 does not by itself break the HTTP/1.1 upstream upgrade (see Part 7.1).
 
-**Fix:** Ensure `proxy_http_version 1.1` is in the NPMplus advanced config, and that HTTP/2 and HTTP/3 are disabled in the TLS tab. Also ensure your Unbound DNS override is resolving the domain to your local TrueNAS IP - if the domain resolves to your WAN IP, traffic hairpins through NAT and the connection fails.
+**Fix:** Ensure `proxy_http_version 1.1` and the `Upgrade`/`Connection` headers are in the NPMplus advanced config. If the error persists, temporarily disabling HTTP/2 and HTTP/3 in the TLS tab is a diagnostic step, not a required setting. Also ensure your Unbound DNS override is resolving the domain to your local TrueNAS IP - if the domain resolves to your WAN IP, traffic hairpins through NAT and the connection fails.
 
 ### Certificate Request Fails With Internal Error In Npmplus
 
@@ -547,12 +543,12 @@ The OpenClaw guides contain historical, environment-specific commands. **Inspect
 
 ## Next Steps
 
-- **Set up Telegram** for mobile access from anywhere:
+- **Set up Telegram** for mobile access from anywhere. Telegram is a channel, not an auth choice. Follow the [OpenClaw Telegram channel guide](https://docs.openclaw.ai/channels/telegram); the interactive channel wizard keeps the bot token out of shell history:
   ```bash
-  sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs onboard --auth-choice telegram
+  sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs channels add
   ```
 - **Install the TrueNAS skill** from ClawHub to manage your homelab via OpenClaw
-- **Rotate your API keys** - Groq and Gemini keys were visible in shell history during initial setup
+- **Rotate your API keys** if any key was ever pasted into a shell command, terminal output, or screenshot during setup
 - **Run periodic health checks:**
   ```bash
   sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs security audit

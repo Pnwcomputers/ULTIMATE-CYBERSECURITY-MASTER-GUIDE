@@ -6,7 +6,7 @@ import threading
 def port_scan(tgt_host, tgt_ports):
     try:
         tgt_ip = socket.gethostbyname(tgt_host)
-    except socket.herror:
+    except (socket.gaierror, socket.herror):  # gethostbyname raises gaierror
         print(f'[-] Cannot resolve {tgt_host}: Unknown host')
         return
 

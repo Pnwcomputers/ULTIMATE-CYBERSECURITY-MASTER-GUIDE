@@ -125,7 +125,7 @@ The repository already has [Promptfoo LLM Security Evaluations](llm-security-eva
 ```bash
 # Example commands; inspect generated config and provider endpoints first.
 npx promptfoo --version
-npx promptfoo validate -c promptfooconfig.yaml
+npx promptfoo validate config -c promptfooconfig.yaml
 npx promptfoo eval -c promptfooconfig.yaml -o results.json --no-cache
 ```
 

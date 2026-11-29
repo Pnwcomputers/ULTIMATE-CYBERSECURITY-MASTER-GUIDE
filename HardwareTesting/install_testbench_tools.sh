@@ -260,6 +260,14 @@ else
       else
         sudo install -m 755 gpu_burn /usr/local/bin/gpu-burn
         sudo ln -sf /usr/local/bin/gpu-burn /usr/local/bin/gpu_burn
+        # gpu_burn loads compare.fatbin from its working directory by default
+        # (upstream: #define COMPARE_KERNEL "compare.fatbin"; -c FILE overrides).
+        # nvidia_gpu_tester.py runs gpu-burn from this directory.
+        if [ -f compare.fatbin ]; then
+          sudo install -D -m 644 compare.fatbin /usr/local/share/gpu-burn/compare.fatbin
+        else
+          echo "WARN: compare.fatbin was not created; gpu-burn cannot run outside the build directory."
+        fi
 
         echo "gpu-burn installed:"
         command -v gpu-burn || true

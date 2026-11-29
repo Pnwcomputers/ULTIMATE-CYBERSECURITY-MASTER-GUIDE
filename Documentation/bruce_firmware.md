@@ -259,16 +259,16 @@ For Cardputer, StickC, Core, etc., M5Burner works the same as for Evil-M5:
 3. **Verify the listing is uploaded by "owner" and has photos** - third-party uploads exist and should be avoided.
 4. Click Download → Burn → select port → confirm.
 
-### 5.3 Path C - esptool.py (any supported device, any OS)
+### 5.3 Path C - esptool (any supported device, any OS)
 
 The most flexible path. Useful when scripting, when working with custom boards, or when you want a known-state install:
 
-1. Install `esptool.py`: `pip install esptool` (Python 3 required).
-2. Download the binary matching your device from the Releases page at `https://github.com/BruceDevices/firmware/releases`. Filenames follow the pattern `Bruce-<device>_<version>.bin`.
+1. Install `esptool`: `pipx install esptool` (or `pip install esptool` in a venv; esptool 5.x needs Python 3.10+). Since v5 the command is `esptool` and `esptool.py` is a deprecated alias.
+2. Download the binary matching your device from the Releases page at `https://github.com/BruceDevices/firmware/releases`. Filenames follow the pattern `Bruce-<board>.bin` (e.g. `Bruce-m5stack-cardputer.bin` in release 1.17); the version is the release tag, not part of the filename.
 3. Put the device into download mode (Cardputer: hold G0 while plugging in USB).
 4. Flash:
    ```bash
-   esptool.py --port /dev/ttyACM0 write_flash 0x00000 Bruce-Cardputer_<version>.bin
+   esptool --port /dev/ttyACM0 write-flash 0x00000 Bruce-m5stack-cardputer.bin
    ```
    Adjust port and filename as needed. On Windows, the port looks like `COM3`.
 5. Disconnect and reconnect; the device boots into Bruce.

@@ -180,7 +180,7 @@ References: [Android Network Security Configuration](https://developer.android.c
 
 3. Dynamic Analysis (rooted device or emulator)
    - adb install target.apk
-   - objection -g com.target.app explore
+   - objection -n com.target.app start   # objection 1.12.x: -g/--gadget and `explore` are deprecated aliases; use -n/--name and `start`
    - Review target SDK and Network Security Configuration; use an approved test/debug build for trust-policy testing rather than assuming a user CA will be accepted.
    - objection > android hooking list classes
 
@@ -209,7 +209,7 @@ References: [Android Network Security Configuration](https://developer.android.c
    - Check Info.plist: NSAppTransportSecurity, permissions
 
 3. Dynamic Analysis (jailbroken device)
-   - objection -g com.target.app explore
+   - objection -n com.target.app start
    - Review the app's trust behavior in an authorized test build; instrumentation and network capture results vary by iOS and app implementation.
    - objection > ios hooking list classes
 
@@ -293,8 +293,8 @@ To contribute to the Mobile section:
 ## Related Files
 - [../Checklists/Android-Applications-Checklist.md](../Checklists/Android-Applications-Checklist.md) - Android APK triage checklist
 - [../Checklists/README.md](../Checklists/README.md) - Checklists section index
-- [../Scripts/Python/iphone_messages.py](../Scripts/Python/iphone_messages.py) - iOS backup message extractor
-- [../Scripts/Python/iphone_finder.py](../Scripts/Python/iphone_finder.py) - iPhone WiFi/Bluetooth detection script
+- [../Scripts/Python/iphone_messages.py](../Scripts/Python/iphone_messages.py) - retired, inert tombstone (no backup extraction)
+- [../Scripts/Python/iphone_finder.py](../Scripts/Python/iphone_finder.py) - retired, inert tombstone (no radio scan or device tracking)
 - [../OPSEC/OPSEC_guide.md](../OPSEC/OPSEC_guide.md) - OPSEC practices relevant to mobile usage
 - [../OPSEC/press-freedom/device-network-protection.md](../OPSEC/press-freedom/device-network-protection.md) - protective mobile and laptop settings for journalists and confidential sources
 - [../OPSEC/press-freedom/duress-seizure-response.md](../OPSEC/press-freedom/duress-seizure-response.md) - safe preparation for detention, device seizure and loss

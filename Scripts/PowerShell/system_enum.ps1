@@ -1,5 +1,9 @@
 # PowerShell System Enumeration Script
 # WARNING: For educational purposes only. Use only in authorized testing environments.
+# Windows only. Written for 64-bit Windows PowerShell 5.1: Microsoft documents the
+# LocalAccounts cmdlets (Get-LocalUser, Get-LocalGroupMember) only for 5.1, and that module
+# is unavailable in 32-bit PowerShell on 64-bit Windows. "Administrators" below is the
+# English group name; non-English systems use a localized name.
 
 Write-Host "=== System Enumeration Script ===" -ForegroundColor Cyan
 Write-Host ""

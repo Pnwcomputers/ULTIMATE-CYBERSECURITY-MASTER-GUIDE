@@ -163,8 +163,8 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 
 | Year | Incident | Impact |
 |------|---------|--------|
-| 2007–2008 | NASA/USGS satellite interference (China alleged) | Multiple TT&C intrusions on ground systems |
-| 2018 | Turla (Snake) APT: satellite internet C2 | Covert exfiltration via hijacked satellite links |
+| 2007–2008 | Landsat-7 and Terra command-link interference ([USCC 2011](https://www.uscc.gov/sites/default/files/annual_reports/annual_report_full_11.pdf); described as consistent with cyber activity, not conclusively attributed) | Short interference events; for Terra, USCC said the responsible party achieved the steps required to command the satellite but issued no commands |
+| 2015 (disclosed) | Turla (Snake) APT: satellite internet C2 ([Kaspersky](https://www.kaspersky.com/blog/satellite-turla/15098/)) | C2 concealment by hijacking downstream-only satellite internet links; spacecraft were not reported compromised |
 | 2022 | Viasat KA-SAT cyberattack (attributed by the EU to Russia) | Tens of thousands of end devices lost connectivity; see [CERT Polska's analysis](https://cert.pl/en/uploads/docs/Report_CP_2022.pdf) |
 | Since 2022 | GNSS jamming/spoofing reports in regions near conflict zones | Aviation authorities continue to track changing outages and alterations; impacts vary by region and event ([EASA update, July 2026](https://www.easa.europa.eu/en/newsroom-and-events/news/easa-updates-safety-information-bulletin-gnss-interference)) |
 
@@ -192,7 +192,7 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 |------|---------|-------|
 | [**Wireshark**](https://www.wireshark.org/) | Ground network traffic analysis | Custom CCSDS dissectors available |
 | [**COSMOS**](https://github.com/OpenC3/cosmos) | Open-source mission control framework | FSW testing and simulation |
-| [**Shodan**](https://www.shodan.io/) / [**Censys**](https://search.censys.io/) | Internet-exposed ground system discovery | Search for exposed MCS interfaces |
+| [**Shodan**](https://www.shodan.io/) / [**Censys**](https://platform.censys.io/) | Internet-exposed ground system discovery | Search for exposed MCS interfaces |
 | [**boofuzz**](https://github.com/jtpereyda/boofuzz) | Protocol fuzzing | Target CCSDS parsers and ground APIs |
 
 ### GNSS Research

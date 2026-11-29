@@ -1,9 +1,10 @@
 #!/bin/bash
 GTFOBINS_PATH="https://raw.githubusercontent.com/GTFOBins/GTFOBins.github.io/master/_gtfobins"
+# Upstream entries in _gtfobins/ have no file extension (the former <name>.md files were renamed).
 
 while read -r binary; do
   echo "Searching for ${binary}..."
-  result=$(curl --fail -s -X GET "${GTFOBINS_PATH}/${binary}.md")
+  result=$(curl --fail -s -X GET "${GTFOBINS_PATH}/${binary}")
   
   if echo "${result}" | grep -q "functions:"; then
     echo "OK: Binary information was found for ${binary}:"

@@ -38,7 +38,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | **Need Quick Commands** | Use [Cliff Notes](cybersecurity_cliff_notes.md) for security concepts or the [CLI Field Cheat Sheet](Documentation/devhints-cli-field-reference.md) for everyday Linux, transfer, GPG, Git and Docker commands |
 | **Researching source projects for this guide** | [Verified upstream source register](Documentation/upstream-security-projects-register.md) with license and integration status. |
 | **Looking for authoritative software or API documentation** | [Curated Technical Docs](Documentation/curated-technical-docs.md) → [Writing conventions](STYLE_GUIDE.md). |
-| **Preparing for OSCP** | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md) + [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md) + [Advanced Techniques Part 2](advanced_techniques_part2.md) (Buffer Overflows; CRITICAL) + [Playbooks](PlayBooks/cybersecurity_playbooks.md) |
+| **Preparing for OSCP** | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md) + [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md) + [Advanced Techniques Part 2](advanced_techniques_part2.md) (memory-safety concepts; OffSec moved the Buffer Overflow modules out of PEN-200 in its 2023 update) + [Playbooks](PlayBooks/cybersecurity_playbooks.md) |
 | **Professional Pentester** | [Pentoo Linux workstation and assessment workflow](Tradecraft/pentoo-linux-guide.md) + [Network Audit Playbook](PlayBooks/NetworkAuditPlayBook.md) + the other master guides as reference |
 | **OSINT Investigator** | [OSINT Guide](OSINT/OSINT_GUIDE.md) + [Tradecraft/OSINT Threat Intel](Tradecraft/osint-threat-intel.md) |
 | **Red Team Operator** | [Tradecraft](Tradecraft/README.md) + [Advanced Techniques](advanced_techniques_supplement.md) + [Scripts](Scripts/README.md) |
@@ -155,8 +155,8 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 
 | Guide | Description |
 |-------|-------------|
-| **[Advanced Cybersecurity Techniques - Part 1](advanced_techniques_supplement.md)** | Advanced Metasploit, cloud pentesting, lateral movement, pivoting |
-| **[Advanced Cybersecurity Techniques - Part 2](advanced_techniques_part2.md)** | Exploit development, buffer overflows, shellcode, custom payloads |
+| **[Advanced Cybersecurity Techniques - Part 1](advanced_techniques_supplement.md)** | Defensive supplement: detection and controls for remote-administration tools, pivoting, cloud identity, containers, and AD abuse |
+| **[Advanced Cybersecurity Techniques - Part 2](advanced_techniques_part2.md)** | Defensive concepts: memory safety and secure builds, mobile apps, identity, endpoint monitoring, web application design |
 
 ---
 
@@ -219,7 +219,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 |---|---|
 | 1 | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md); Foundations |
 | 2 | [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md); Reconnaissance |
-| 3 | [Advanced Techniques; Part 2](advanced_techniques_part2.md); **Buffer Overflows (CRITICAL)** |
+| 3 | [Advanced Techniques; Part 2](advanced_techniques_part2.md); memory-safety concepts (Buffer Overflow modules left PEN-200 in the 2023 update) |
 | 4 | [Operational Playbooks](PlayBooks/cybersecurity_playbooks.md); Methodology |
 | 5 | [Practice with PWK Labs](https://www.offsec.com/blog/pwk-labs-success/) |
 
@@ -227,7 +227,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 
 | Step | Guide / Activity |
 |---|---|
-| 1 | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md); Part VI (Network Defense) |
+| 1 | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md); Part VII (Defensive Security) |
 | 2 | [Incident Response](IncidentResponse/README.md); Detection, triage, response procedures |
 | 3 | [Incident Response/SIEM](IncidentResponse/SIEM/README.md); ELK, Wazuh, Splunk, Graylog setup |
 | 4 | [Blue Team Playbooks](PlayBooks/README.md); Incident response, phishing analysis, unauthorized access |
@@ -256,7 +256,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 
 | Step | Guide / Activity |
 |---|---|
-| 1 | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md); Part V (IoT & Hardware) |
+| 1 | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md); Part VI (Advanced Topics), IoT & Hardware Hacking section |
 | 2 | [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md); Hardware arsenal & firmware |
 | 3 | [Firmware & Hardware Compatibility](firmware-hardware-compatibility.md) |
 | 4 | Get hardware tools (Flipper Zero, WiFi Pineapple, HackRF, etc.) |

@@ -191,6 +191,10 @@ jq_or_grep() {
 
 # ---------------------------------------------------------------------------
 # Scam DB check (all chains)
+# The /v1/check/:search route is defined in CryptoScamDB's API source
+# (github.com/CryptoScamDB/api.cryptoscamdb.org, last updated 2020). Current
+# availability of the hosted API is not guaranteed; a non-200 response is
+# reported below and must not be read as "not a scam".
 # ---------------------------------------------------------------------------
 check_cryptoscamdb() {
     local addr="$1"
@@ -215,7 +219,7 @@ check_cryptoscamdb() {
             warn "ADDRESS FLAGGED AS SCAM by CryptoScamDB: $addr"
         fi
     else
-        warn "CryptoScamDB: HTTP $http_code"
+        warn "CryptoScamDB: HTTP $http_code (lookup UNVERIFIED; check https://cryptoscamdb.org/search manually)"
     fi
 }
 

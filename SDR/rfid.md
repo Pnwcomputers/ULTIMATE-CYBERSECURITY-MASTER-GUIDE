@@ -315,7 +315,7 @@ The table below serves as a laboratory lookup guide to identify an unknown crede
 | **Transit (Asia)** | Sony FeliCa | 13.56 MHz (HF) | JIS X 6319-4 - FeliCa protocol |
 | **NFC Tags / Smart Posters** | NTAG213/215/216 | 13.56 MHz (HF) | ISO 14443A - NDEF, no auth |
 | **Contactless Payment** | EMV Credit/Debit Card | 13.56 MHz (HF) | ISO 14443 - EMV, cryptographic |
-| **Asset / Inventory** | UHF Warehouse Tag | 860–960 MHz (UHF) | EPC Gen2 / ISO 18000-6C (out of LF/HF scope) |
+| **Asset / Inventory** | UHF Warehouse Tag | 860–960 MHz (UHF) | EPC Gen2 / ISO/IEC 18000-63, formerly 18000-6C (out of LF/HF scope); per-country channel plans are narrower |
 | **Animal / Pet Microchip** | ISO Pet Chip | 134.2 kHz (LF) | ISO 11784/11785 - Read-Only Fixed ID |
 | **Passport / eID** | ePassport (ICAO) | 13.56 MHz (HF) | ISO 14443 - BAC/PACE protected |
 

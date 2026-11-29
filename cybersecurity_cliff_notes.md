@@ -227,7 +227,7 @@ setoolkit
 # Gophish
 gophish
 
-# King Phisher
+# King Phisher (no longer packaged in Kali)
 king-phisher
 ```
 
@@ -294,9 +294,11 @@ king-phisher
 
 ### Digital Signatures
 ```
-Message → Hash → Encrypt with Private Key → Digital Signature
-Verify → Decrypt with Public Key → Compare Hashes
+Message → Hash → Sign hash with Private Key → Digital Signature
+Verify → Check signature against hash with Public Key → Valid / Invalid
 ```
+"Encrypt with the private key" describes only textbook RSA; real schemes (RSA-PSS,
+ECDSA, Ed25519) use dedicated sign/verify operations, and ECDSA/EdDSA are not encryption.
 
 ### SSL/TLS
 - **SSL**: Secure Sockets Layer (deprecated)
@@ -319,7 +321,7 @@ nmap --script ssl-enum-ciphers example.test
 
 ### Steganography
 - Hiding data within other data
-- **Tools**: steghide, OpenStego, SteganoShark
+- **Tools**: steghide, OpenStego, Stegosuite
 
 ```bash
 # Hide data
@@ -363,7 +365,7 @@ steghide extract -sf image.jpg
 ```bash
 # Create forensic image
 dd if=/dev/sda of=image.dd bs=4M
-dcfldd if=/dev/sda of=image.dd hash=md5 hashlog=hash.txt
+dcfldd if=/dev/sda of=image.dd hash=sha256 hashlog=hash.txt
 
 # Verify integrity
 md5sum image.dd
@@ -381,10 +383,15 @@ sha256sum image.dd
 autopsy
 sleuthkit
 
-# Memory analysis
-volatility -f memory.dump imageinfo
-volatility -f memory.dump --profile=Win10x64 pslist
-volatility -f memory.dump --profile=Win10x64 netscan
+# Memory analysis - Volatility 3 (current; no profiles, uses symbol tables)
+vol -f memory.dump windows.info
+vol -f memory.dump windows.pslist
+vol -f memory.dump windows.netscan
+
+# Legacy Volatility 2 (final release 2.6.1; Python 2; repo archived) equivalents:
+# volatility -f memory.dump imageinfo
+# volatility -f memory.dump --profile=Win10x64 pslist
+# volatility -f memory.dump --profile=Win10x64 netscan
 
 # Log analysis
 grep -r "pattern" /var/log/
@@ -410,7 +417,7 @@ dd, dcfldd, FTK Imager
 Autopsy, EnCase, FTK, X-Ways
 
 # Memory forensics
-Volatility, Rekall
+Volatility 3, Rekall (archived/discontinued)
 
 # Network forensics
 Wireshark, NetworkMiner, tcpdump
@@ -467,7 +474,7 @@ Cellebrite, Oxygen Forensics
 ```bash
 # Automated scanners
 nessus
-openvas
+openvas      # OpenVAS scanner, now part of Greenbone Community Edition (Kali package: gvm; gvm-setup / gvm-start)
 nexpose
 
 # Manual testing

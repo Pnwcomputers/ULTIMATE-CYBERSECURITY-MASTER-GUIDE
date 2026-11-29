@@ -5,7 +5,10 @@
 # =============================================================================
 #  Supports: Debian · Ubuntu · Kali · Parrot · BackBox (apt)
 #            Arch · BlackArch · Manjaro  (pacman / blackarch repo)
-#            Fedora · RHEL · CentOS · Rocky (dnf/yum)
+#            Fedora · RHEL · CentOS · Rocky (dnf)
+#  Many pacman security-tool names exist only in the BlackArch repo, not Arch's
+#  official repos. dnf names are not all verified against current Fedora/RHEL/EPEL
+#  repos. A package the package manager cannot find is skipped and listed in the summary.
 # =============================================================================
 #  Usage:
 #    chmod +x pnwc_install_tools.sh
@@ -257,11 +260,19 @@ install_dev() {
         apt)
             pkg_install \
                 build-essential git curl wget python3 python3-pip python3-venv \
-                python3-dev libssl-dev libffi-dev ruby ruby-dev gem golang \
-                nodejs npm cargo rustup libpcap-dev libnet1-dev libnl-3-dev \
+                python3-dev libssl-dev libffi-dev ruby ruby-dev golang \
+                nodejs npm cargo libpcap-dev libnet1-dev libnl-3-dev \
                 libnl-genl-3-dev cmake automake autoconf libtool pkg-config \
                 swig zlib1g-dev libusb-dev libusb-1.0-0-dev libbluetooth-dev \
-                default-jre default-jdk docker.io docker-compose jq vim tmux screen
+                default-jre default-jdk jq vim tmux screen
+            # Debian's docker.io declares Conflicts: docker-ce, and docker-compose declares
+            # Conflicts: docker-compose-plugin; apt-get -y would remove Docker's own packages.
+            if dpkg-query -W -f='${Status}' docker-ce docker-compose-plugin 2>/dev/null | grep -q "install ok installed"; then
+                warn "  docker-ce/docker-compose-plugin present — not installing docker.io/docker-compose"
+                SKIPPED_TOOLS+=("docker.io docker-compose (Docker CE packages already installed)")
+            else
+                pkg_install docker.io docker-compose
+            fi
             ;;
         pacman)
             pkg_install \
@@ -311,7 +322,7 @@ install_recon() {
     # Package manager
     case "$PKG_MGR" in
         apt)    pkg_install nmap masscan dnsutils whois traceroute netdiscover \
-                            recon-ng theharvester amass spiderfoot ;;
+                            recon-ng theharvester amass spiderfoot metagoofil ;;
         pacman) pkg_install nmap masscan bind whois traceroute netdiscover \
                             recon-ng theharvester amass ;;
         dnf)    pkg_install nmap masscan bind-utils whois traceroute netdiscover ;;
@@ -322,11 +333,11 @@ install_recon() {
     pip_install shodan censys holehe h8mail
     pipx_install maigret osrframework
 
-    # theHarvester — PyPI package is a stub; git clone for distros without a system package
+    # theHarvester — the pinned upstream commit has no requirements/base.txt or
+    # top-level theHarvester.py; it is a uv/pyproject project requiring Python >= 3.14.
+    # Use the distro package (installed above where available) or upstream's uv steps.
     if ! command -v theHarvester &>/dev/null; then
-        git_clone_tool "theHarvester" "https://github.com/laramies/theHarvester.git"
-        "$INSTALL_DIR/venv/bin/python" -m pip install -q -r "$INSTALL_DIR/theHarvester/requirements/base.txt" >> "$LOGFILE" 2>&1 || warn "theHarvester requirements install failed"
-        make_symlink "theHarvester" "$INSTALL_DIR/theHarvester/theHarvester.py"
+        MANUAL_TOOLS+=("theHarvester (apt install theharvester on Kali, or clone https://github.com/laramies/theHarvester and run: uv sync && uv run theHarvester -h)")
     fi
 
     # Photon — no setup.py/pyproject.toml; must be run directly
@@ -334,13 +345,22 @@ install_recon() {
     "$INSTALL_DIR/venv/bin/python" -m pip install -q -r "$INSTALL_DIR/Photon/requirements.txt" >> "$LOGFILE" 2>&1 || warn "Photon requirements install failed"
     make_symlink "photon" "$INSTALL_DIR/Photon/photon.py"
 
-    # Metagoofil — standalone Python script, no requirements.txt; clone and symlink only
-    git_clone_tool "metagoofil" "https://github.com/laramies/metagoofil.git"
-    make_symlink "metagoofil" "$INSTALL_DIR/metagoofil/metagoofil.py"
+    # Metagoofil — laramies/metagoofil (last commit 2015, the former git:metagoofil
+    # source) is Python 2 code and does not run under Python 3, so it is no longer
+    # cloned. Kali's metagoofil package is built from the Python 3 fork
+    # github.com/opsdisk/metagoofil, which is archived upstream.
+    if ! command -v metagoofil &>/dev/null; then
+        MANUAL_TOOLS+=("metagoofil (Kali: apt install metagoofil; Python 3 source is the archived https://github.com/opsdisk/metagoofil)")
+    fi
 
-    # Sherlock
+    # Sherlock — at the pinned commit the code is the sherlock_project package
+    # (entry point sherlock_project.sherlock:main), so install the checkout into the venv.
     git_clone_tool "sherlock" "https://github.com/sherlock-project/sherlock.git"
-    make_symlink "sherlock" "$INSTALL_DIR/sherlock/sherlock/sherlock.py"
+    if [[ -d "$INSTALL_DIR/sherlock/.git" ]]; then
+        "$INSTALL_DIR/venv/bin/python" -m pip install -q "$INSTALL_DIR/sherlock" >> "$LOGFILE" 2>&1 \
+            && ln -sf "$INSTALL_DIR/venv/bin/sherlock" /usr/local/bin/sherlock \
+            || { warn "Sherlock install failed"; FAILED_TOOLS+=("sherlock"); }
+    fi
 
     # SpiderFoot (if not in packages)
     if ! command -v spiderfoot &>/dev/null; then
@@ -360,7 +380,7 @@ install_recon() {
     fi
 
     # Amass (Go)
-    go_install "github.com/owasp-amass/amass/v4/cmd/amass"
+    go_install "github.com/owasp-amass/amass/v5/cmd/amass"
 
     # Subfinder (Go — ProjectDiscovery)
     go_install "github.com/projectdiscovery/subfinder/v2/cmd/subfinder"
@@ -397,7 +417,7 @@ install_network() {
             ;;
         pacman)
             pkg_install \
-                wireshark-qt tshark tcpdump openbsd-netcat ncat socat \
+                wireshark-qt wireshark-cli tcpdump openbsd-netcat nmap socat \
                 bettercap arpwatch net-tools iproute2 iputils \
                 p0f ettercap dsniff hping macchanger \
                 proxychains-ng sshuttle openvpn wireguard-tools tor
@@ -418,19 +438,23 @@ install_network() {
     git_clone_tool "Responder" "https://github.com/lgandx/Responder.git"
     make_symlink "responder" "$INSTALL_DIR/Responder/Responder.py"
 
-    # NetExec — Kali apt has 'netexec'; PyPI venv fallback for other distros
+    # NetExec — Kali apt has 'netexec'. NetExec is not published on PyPI; upstream
+    # installs from git (pipx install git+https://github.com/Pennyw0rth/NetExec). The venv
+    # fallback installs that git source at the reviewed git:NetExec commit only; with no
+    # valid commit pin it is a MANUAL entry (--allow-unpinned does not enable a branch-head install).
     if ! command -v nxc &>/dev/null; then
         if [[ "$PKG_MGR" == "apt" ]] && apt-get install -y -qq netexec >> "$LOGFILE" 2>&1; then
             ok "NetExec installed via apt"
         elif [[ ! -x /opt/netexec-env/bin/nxc ]]; then
-            if resolve_pip netexec; then
+            local nxc_commit
+            if nxc_commit=$(pin_get "git:NetExec") && safe_is_commit "$nxc_commit"; then
                 python3 -m venv --clear /opt/netexec-env >> "$LOGFILE" 2>&1 \
-                    && /opt/netexec-env/bin/pip install -q "$PIP_SPEC" >> "$LOGFILE" 2>&1 \
+                    && /opt/netexec-env/bin/pip install -q "git+https://github.com/Pennyw0rth/NetExec@${nxc_commit}" >> "$LOGFILE" 2>&1 \
                     && ln -sf /opt/netexec-env/bin/nxc /usr/local/bin/nxc \
                     && ln -sf /opt/netexec-env/bin/netexec /usr/local/bin/netexec \
-                    && ok "NetExec installed via pip" || { warn "NetExec install failed"; FAILED_TOOLS+=("NetExec"); }
+                    && ok "NetExec installed from pinned git source" || { warn "NetExec install failed"; FAILED_TOOLS+=("NetExec"); }
             else
-                MANUAL_TOOLS+=("NetExec (no pinned PyPI release; see https://github.com/Pennyw0rth/NetExec)")
+                MANUAL_TOOLS+=("NetExec (no valid git:NetExec commit pin; see https://github.com/Pennyw0rth/NetExec)")
             fi
         fi
     fi
@@ -580,7 +604,7 @@ install_exploit() {
     case "$PKG_MGR" in
         apt)    pkg_install bloodhound ;;
         pacman) pkg_install bloodhound ;;
-        *) warn "BloodHound not auto-installed on this distro — download from https://github.com/BloodHoundAD/BloodHound/releases" ;;
+        *) warn "BloodHound not auto-installed on this distro — see https://github.com/SpecterOps/BloodHound (BloodHound CE)" ;;
     esac
 
     # Empire — requires Docker; clone repo for reference, manual setup required
@@ -588,7 +612,7 @@ install_exploit() {
     info "Empire cloned → start with: cd $INSTALL_DIR/Empire && docker compose up -d"
     MANUAL_TOOLS+=("Empire (Docker: cd $INSTALL_DIR/Empire && docker compose up -d)")
 
-    # PowerSploit (reference)
+    # PowerSploit (reference; upstream repository is archived, last push 2020)
     git_clone_tool "PowerSploit" "https://github.com/PowerShellMafia/PowerSploit.git"
 
     # Nishang (reference)
@@ -684,7 +708,7 @@ install_wireless() {
     # gr-osmosdr (SDR GNU Radio)
     case "$PKG_MGR" in
         apt)    pkg_install gr-osmosdr ;;
-        pacman) pkg_install gr-osmosdr ;;
+        pacman) pkg_install gnuradio-osmosdr ;;
         *) ;;
     esac
 
@@ -706,7 +730,7 @@ install_forensics() {
         pacman)
             pkg_install autopsy sleuthkit volatility3 binwalk foremost \
                         binutils perl-image-exiftool testdisk radare2 gdb ltrace strace \
-                        pwndbg ghidra apktool yara
+                        pwndbg ghidra android-apktool yara
             ;;
         dnf)
             pkg_install sleuthkit binwalk foremost file exiftool \
@@ -853,7 +877,7 @@ install_defense() {
             ;;
     esac
 
-    # Zeek — try pkg mgr inline (not via pkg_install) so SKIPPED only fires on genuine failure
+    # Zeek — not installed by this script; listed for manual setup if absent
     if ! command -v zeek &>/dev/null; then
         MANUAL_TOOLS+=("zeek (see https://zeek.org/get-zeek/)")
     fi
@@ -923,7 +947,8 @@ install_hardware() {
             ;;
     esac
 
-    # ChipWhisperer — requires numpy<=1.26.4 which conflicts with system numpy; use dedicated venv
+    # ChipWhisperer — dedicated venv keeps its dependencies (numpy>=2.0.0 at the pinned
+    # commit's pyproject.toml) separate from the shared tool venv
     git_clone_tool "chipwhisperer" "https://github.com/newaetech/chipwhisperer.git"
     if [[ -d "$INSTALL_DIR/chipwhisperer/.git" ]]; then
         python3 -m venv /opt/chipwhisperer-env >> "$LOGFILE" 2>&1 \

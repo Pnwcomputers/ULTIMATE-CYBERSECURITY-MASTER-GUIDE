@@ -1,3 +1,5 @@
+# HISTORICAL: the search.twitter.com/search.json (Twitter API v1) endpoint used here was
+# retired in June 2013, so this example no longer returns results.
 import json
 import urllib.error
 import urllib.parse

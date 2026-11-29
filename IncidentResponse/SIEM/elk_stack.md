@@ -16,7 +16,7 @@
 ELK Stack SIEM deployment guide - covering Elasticsearch, Logstash, and Kibana installation, Beats configuration, index templates, dashboards, and detection rule setup for a self-hosted security operations platform.
 
 ## ⚙️ Function
-Covers: Elasticsearch cluster setup, Kibana configuration, Logstash pipelines, Filebeat/Winlogbeat/Auditbeat deployment, index lifecycle management, Kibana Lens dashboards, Elasticsearch SIEM detection rules, and performance tuning for security data volumes.
+Covers: single-node Elasticsearch setup with Docker Compose, Kibana configuration, Logstash pipelines, Filebeat/Winlogbeat deployment, Kibana data views and prebuilt dashboards, Elastic Security detection rules, useful KQL queries, index lifecycle management, TLS/user hardening, and troubleshooting.
 
 ## 🏆 Goal
 Deploy a fully functional self-hosted SIEM on the ELK Stack that ingests Sysmon, auditd, network, and application logs and surfaces security-relevant events through dashboards and detection rules.
@@ -27,7 +27,7 @@ Deploy a fully functional self-hosted SIEM on the ELK Stack that ingests Sysmon,
 - Learning SIEM operations for professional development
 - Centralizing security logs from multiple endpoints and network devices
 
-**The ELK Stack** (, Logstash, Kibana) is a powerful open-source platform for log aggregation, search, and visualization. Combined with Beats agents, it forms a complete SIEM solution capable of ingesting data from endpoints, network devices, and applications.
+**The ELK Stack** (Elasticsearch, Logstash, Kibana) is a powerful open-source platform for log aggregation, search, and visualization. Combined with Beats agents, it forms a complete SIEM solution capable of ingesting data from endpoints, network devices, and applications.
 
 This guide provides an isolated-lab ELK example for learning deployment and telemetry workflows. It is not a validated production deployment.
 
@@ -135,7 +135,7 @@ sudo sysctl -p
 ### Step 1.4: Create Directory Structure
 
 ```bash
-mkdir -p ~/elk-stack/{,logstash,kibana,filebeat}
+mkdir -p ~/elk-stack/{elasticsearch,logstash,kibana,filebeat}
 mkdir -p ~/elk-stack/logstash/{config,pipeline}
 mkdir -p ~/elk-stack/elasticsearch/data
 cd ~/elk-stack
@@ -152,8 +152,6 @@ cd ~/elk-stack
 Create `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
@@ -164,7 +162,6 @@ services:
       - discovery.type=single-node
       - bootstrap.memory_lock=true
       - xpack.security.enabled=true
-      - xpack.security.enrollment.enabled=true
       - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:?Set ELASTIC_PASSWORD in .env (see Step 2.2)}
       - "ES_JAVA_OPTS=-Xms4g -Xmx4g"
     ulimits:
@@ -217,7 +214,8 @@ services:
       - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
       - ELASTICSEARCH_USERNAME=kibana_system
       - ELASTICSEARCH_PASSWORD=${KIBANA_PASSWORD:?Set KIBANA_PASSWORD in .env (see Step 2.2)}
-      - xpack.security.enabled=true
+      # Kibana 8.0 removed the kibana.yml xpack.security.enabled setting; security is
+      # controlled by Elasticsearch.
       - xpack.encryptedSavedObjects.encryptionKey=${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env (see Step 2.2)}
     ports:
       - "127.0.0.1:5601:5601"
@@ -235,6 +233,8 @@ networks:
   elk-network:
     driver: bridge
 ```
+
+> **HTTP vs HTTPS:** Because `xpack.security.enabled` is set explicitly, Elasticsearch skips [security auto-configuration](https://www.elastic.co/guide/en/elasticsearch/reference/8.12/configuring-stack-security.html), so no HTTP TLS certificates are generated and port 9200 serves plaintext HTTP with authentication - which is why the healthcheck, Logstash and Kibana use `http://`. The ports are bound to `127.0.0.1` for that reason. Enable `xpack.security.http.ssl.*` (Part 9) and switch these URLs to `https://` before exposing Elasticsearch beyond the host. (`xpack.security.enrollment.enabled` is omitted because enrollment applies only to auto-configured nodes.)
 
 ### Step 2.2: Generate the Environment File
 
@@ -287,7 +287,8 @@ input {
   # Beats input (Filebeat, Winlogbeat, etc.)
   beats {
     port => 5044
-    ssl => false
+    # `ssl` was deprecated in logstash-input-beats 6.6.0; `ssl_enabled` replaces it.
+    ssl_enabled => false
   }
 
   # Syslog input (TCP)
@@ -525,8 +526,15 @@ Edit `C:\Program Files\Winlogbeat\winlogbeat.yml`:
 winlogbeat.event_logs:
   # Windows Security Events
   - name: Security
-    event_id: 4624, 4625, 4634, 4648, 4672, 4688, 4697, 4698, 4699, 4700, 4701, 4702, 4719, 4720, 4722, 4723, 4724, 4725, 4726, 4728, 4732, 4735, 4738, 4740, 4756, 4767, 4768, 4769, 4771, 4776, 4778, 4779, 4798, 4799, 5140, 5145
     ignore_older: 72h
+    # Elastic docs: more than 22 event_id query conditions can stop some Windows
+    # versions from reading the log, so filter this longer list client-side.
+    processors:
+      - drop_event:
+          when:
+            not:
+              regexp:
+                winlog.event_id: "^(4624|4625|4634|4648|4672|4688|4697|4698|4699|4700|4701|4702|4719|4720|4722|4723|4724|4725|4726|4728|4732|4735|4738|4740|4756|4767|4768|4769|4771|4776|4778|4779|4798|4799|5140|5145)$"
 
   # Windows System Events
   - name: System
@@ -618,7 +626,7 @@ Filebeat ships log files from Linux systems.
 wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo gpg --dearmor -o /usr/share/keyrings/elasticsearch-keyring.gpg
 
 # Add repository
-echo "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/stable/apt stable main" | sudo tee /etc/apt/sources.list.d/elastic-8.x.list
+echo "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/8.x/apt stable main" | sudo tee /etc/apt/sources.list.d/elastic-8.x.list
 
 # Install Filebeat
 sudo apt update
@@ -635,7 +643,7 @@ sudo rpm --import https://artifacts.elastic.co/GPG-KEY-elasticsearch
 cat << EOF | sudo tee /etc/yum.repos.d/elastic.repo
 [elastic-8.x]
 name=Elastic repository for 8.x packages
-baseurl=https://artifacts.elastic.co/packages/stable/yum
+baseurl=https://artifacts.elastic.co/packages/8.x/yum
 gpgcheck=1
 gpgkey=https://artifacts.elastic.co/GPG-KEY-elasticsearch
 enabled=1
@@ -654,6 +662,8 @@ Edit `/etc/filebeat/filebeat.yml`:
 ```yaml
 # ==================== Filebeat Configuration ====================
 
+# Note: the `log` input type is deprecated (since 7.16) in favor of `filestream`;
+# check the Filebeat input docs for your version before reusing this example.
 filebeat.inputs:
   # System logs
   - type: log
@@ -814,6 +824,8 @@ Navigate to **Security → Rules → Create new rule**
 
 ## 🔍 Part 7: Useful Kibana Queries (KQL)
 
+Each block below lists several independent queries. The `#` lines are labels for readers, not KQL syntax - paste one query line at a time into the Kibana search bar.
+
 ### Process Analysis
 
 ```kql
@@ -853,7 +865,7 @@ winlog.event_id:4624 and winlog.event_data.LogonType:10
 winlog.event_id:3
 
 # Connections to external IPs
-winlog.event_id:3 and not destination.ip:10.* and not destination.ip:192.168.* and not destination.ip:172.16.*
+winlog.event_id:3 and not destination.ip:"10.0.0.0/8" and not destination.ip:"192.168.0.0/16" and not destination.ip:"172.16.0.0/12"
 
 # Connections on suspicious ports
 destination.port:(4444 or 5555 or 6666 or 8080 or 8443)
@@ -973,7 +985,7 @@ curl -X POST "localhost:9200/_security/user/analyst" \
   --user elastic \
   -d '{
     "password": "<generate-a-unique-password>",
-    "roles": ["viewer", "kibana_admin"],
+    "roles": ["viewer"],
     "full_name": "Security Analyst"
   }'
 ```
@@ -1046,10 +1058,10 @@ nc -zv <ELK-IP> 5044
 **Check beat logs:**
 ```bash
 # Filebeat
-tail -f /var/log/filebeat/filebeat
+tail -f /var/log/filebeat/filebeat*   # file suffix/rotation naming varies by version
 
 # Winlogbeat
-Get-Content "C:\ProgramData\winlogbeat\logs\winlogbeat" -Tail 50
+Get-ChildItem "C:\ProgramData\winlogbeat\logs\winlogbeat*" | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content -Tail 50
 ```
 
 ### Kibana Shows "No Results Found"

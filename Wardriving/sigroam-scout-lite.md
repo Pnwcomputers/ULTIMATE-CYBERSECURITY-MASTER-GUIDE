@@ -76,7 +76,7 @@ The ESP32-C5 has one Wi-Fi radio; 2.4 GHz and 5 GHz observations are not simulta
 7. On Flipper Zero set **Settings → System → Log Device → Off** to release GPIO serial pins 13/14.
 8. Open **Apps → GPIO → SigRoam Wardriving**.
 
-**Version note (verify at installation):** The SigRoam browser installer documented v0.7 with distinct builds for Momentum/Official 1.4.3 (API 87.1) and Official 1.5.1/Unleashed/RogueMaster (API 88.2). Release compatibility may change. Never ignore an API mismatch warning.
+**Version note (verify at installation):** On 2026-11-28 the SigRoam browser installer offered v0.9.1, with distinct builds for Momentum/Official 1.4.3 (API 87.1) and Official 1.5.1/Unleashed/RogueMaster (API 88.2). Release compatibility may change. Never ignore an API mismatch warning.
 
 ## 6. Flash dedicated SigRoam firmware to Scout Lite (Mode A)
 

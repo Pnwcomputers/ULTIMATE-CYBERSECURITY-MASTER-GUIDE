@@ -186,7 +186,7 @@ chmod 600 certs/localhost.key
 openssl x509 -in certs/localhost.crt -noout -dates -ext subjectAltName
 ```
 
-The certificate-generation switches are documented in [OpenSSL req](https://docs.openssl.org/3.5/man1/openssl-req/).
+The certificate-generation switches are documented in [OpenSSL req](https://docs.openssl.org/3.5/man1/openssl-req/). `-noenc` requires OpenSSL 3.0 or later; on OpenSSL 1.1.1 use the older equivalent `-nodes` (deprecated in 3.0).
 
 In a separate terminal, start a demonstration HTTPS server. It serves OpenSSL diagnostic output, not a log collector; see [OpenSSL s_server](https://docs.openssl.org/3.5/man1/openssl-s_server/):
 
@@ -792,7 +792,7 @@ ssl.endpoint.identification.algorithm=https
 
 This assumes mTLS and prepared PKCS12 stores; it does not create those stores or secure the broker. Protect the file and never commit actual passwords. The `https` value selects hostname verification behavior; Kafka traffic does not become HTTP.
 
-Use `--producer.config client.properties` for the console producer, `--consumer.config` for the console consumer, and `--command-config` for administrative tools that support it. Python and other client libraries have different property names and certificate formats.
+Use `--producer.config client.properties` for the console producer, `--consumer.config` for the console consumer, and `--command-config` for administrative tools that support it. These are the Kafka 4.1.2 flag names used by this lab; from Kafka 4.2.0 the console producer and consumer also accept `--command-config` and mark `--producer.config` / `--consumer.config` as deprecated (KIP-1147), so recheck the flags if you move the image pin. Python and other client libraries have different property names and certificate formats.
 
 On the broker side, configure TLS listeners, reachable `advertised.listeners`, client authentication, authorizer policy, and separate producer/consumer/admin permissions. Secure inter-broker and controller traffic as well. A successful TLS handshake is not evidence of topic authorization. Listener and authentication settings must be checked against [Kafka broker configuration](https://kafka.apache.org/41/configuration/broker-configs/). See [Kafka security overview](https://kafka.apache.org/41/security/security-overview/).
 

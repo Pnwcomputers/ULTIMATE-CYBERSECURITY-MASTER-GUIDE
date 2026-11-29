@@ -349,6 +349,12 @@ HackerGadgets lists removing `console=serial0,115200` from `cmdline.txt` as a **
 grep -o 'console=[^ ]*' /boot/firmware/cmdline.txt
 ```
 
+Raspberry Pi's [UART documentation](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/configuration/interfaces.adoc)
+notes that on Pi 5/CM5, setting `enable_uart=1` with no cable on the debug header routes kernel console
+output to GPIO 14/15 (the GPS UART). Do not add `enable_uart=1` for GPS on CM5; if GPS output is
+interleaved with kernel messages, check `config.txt` for `enable_uart=1`. This behavior has not been
+tested on a uConsole CM5 image.
+
 ### Power the Rail and Test
 ```bash
 sudo usermod -a -G dialout "$USER"   # log out/in afterward

@@ -153,7 +153,7 @@ sudo make dkms_install
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
-| `sudo apt install -y usbmount` | **Auto-Mount USB** | Installs utility to automatically mount USB drives upon insertion. |
+| `udisksctl mount -b /dev/sdXN` | **Mount USB (udisks2)** | Mounts a removable drive as the logged-in user via `udisks2`. The old `usbmount` package was removed from Debian and is not in current Debian/Kali repositories. |
 | `sudo apt install -y samba samba-common-bin` | **Install Samba** | Installs the core components for Windows/Linux file sharing. |
 | `sudo tail -f /var/log/samba/log.smbd` | **Monitor Samba Log** | Displays the log file and follows it (`-f`) for real-time troubleshooting. |
 | `smbclient -L //hostname -U user` | **List Shares** | Lists available SMB shares on a remote host. |
@@ -351,8 +351,8 @@ psmisc moreutils figlet lolcat screenfetch
 ### 12.5 Hardware Hacking & Programming Add-On (WSL)
 
 This is the bare-metal hardware add-on from Section 11.2, **adjusted for WSL**:
-- `usbip` replaced with `linux-tools-generic` (the userspace client now ships there)
-- `rfcat` and `kalibrate-hackrf` moved to pipx/source builds (not in apt)
+- `usbip` replaced with `linux-tools-generic` (the userspace client ships there on **Ubuntu**; on Debian/Kali WSL keep the `usbip` package instead - `linux-tools-generic` does not exist there)
+- `rfcat` and `kalibrate-hackrf` moved to pipx/source builds: `rfcat` has an apt package only in Kali's own repository (`rfcat` 1:3.0.0-0kali1, checked with `apt-cache policy rfcat` on 2026-11-28), not in Debian or Ubuntu; `kalibrate-hackrf` has no apt package on Kali, Debian or Ubuntu
 
 ```bash
 sudo apt update && \
@@ -442,7 +442,7 @@ Quick descriptions of what each tool does, organized by category.
 | :--- | :--- |
 | `platformio` | All-in-one toolchain: ESP32, ESP8266, AVR, STM32, RP2040, nRF, etc. Integrates with VSCode. |
 | `arduino-cli` | Official Arduino CLI - sketches, libraries, board management. |
-| `esptool.py` | ESP32 / ESP8266 flashing, fuse reading, security operations. |
+| `esptool` | ESP32 / ESP8266 flashing, fuse reading, security operations. esptool v5+ installs the command as `esptool`; `esptool.py` is a deprecated alias. |
 | `avrdude` | AVR / ATmega / ATtiny flashing with USBasp, AVRISP, Arduino-as-ISP. |
 | `dfu-util` | USB DFU mode flashing (STM32, many bootloaders). |
 | `stm32flash` | STM32 UART/I2C bootloader flashing. |
@@ -492,7 +492,7 @@ Quick descriptions of what each tool does, organized by category.
 | Tool | Purpose |
 | :--- | :--- |
 | `ubertooth` | Ubertooth One BT classic / BLE sniffing (`ubertooth-rx`, `ubertooth-btle`). |
-| `bluez` / `bluez-tools` | Linux Bluetooth stack - `bluetoothctl`, `hcitool`, `gatttool`. |
+| `bluez` / `bluez-tools` | Linux Bluetooth stack - `bluetoothctl`, `btmgmt`. Legacy `hcitool`/`hciconfig` are deprecated upstream; current Debian/Kali `bluez` (5.88) no longer ships `gatttool`. |
 
 ### 13.7 Mesh Networking (LoRa / Reticulum)
 
@@ -553,7 +553,7 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 | `maigret`        | `maigret <username>`                     | Advanced username enum with extra data extraction. |
 | `holehe`         | `holehe <email>`                         | Checks which services an email is registered on.   |
 | `h8mail`         | `h8mail -t <email>`                      | Breach hunting - finds passwords linked to email.  |
-| `theHarvester`   | `theHarvester -d <domain> -b google`     | Scrapes emails, names, subdomains from search engines. |
+| `theHarvester`   | `theHarvester -d <domain> -b crtsh,duckduckgo` | Collects emails, names, subdomains from public sources (`google` is no longer a valid source; run `theHarvester -h` for the current list). |
 
 ---
 
@@ -563,8 +563,8 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 
 | Tool          | Command                            | Purpose                                                   |
 | ------------- | ---------------------------------- | --------------------------------------------------------- |
-| `amass`       | `amass enum -d <domain>`           | Deep DNS enumeration and subdomain mapping.               |
-| `amass`       | `amass enum -passive -d <domain>`  | Passive-only mode (no active probing).                    |
+| `amass`       | `amass enum -d <domain>`           | DNS enumeration and subdomain mapping. Passive is the default in Amass v5. |
+| `amass`       | `amass enum -active -d <domain>`   | Adds zone-transfer attempts and certificate name grabs (active; in-scope targets only). `-passive` is deprecated in v5. |
 | `subfinder`   | `subfinder -d <domain>`            | Fast subdomain discovery from passive sources.            |
 | `photon`      | `python photon.py -u <url> -l 3`   | Crawls for endpoints, keys, emails, JS files.             |
 | `whatweb`     | `whatweb <target>`                 | Fingerprint web technologies and CMS.                     |
@@ -646,8 +646,9 @@ mkdir -p ~/osint-tools && cd ~/osint-tools
 
 git clone https://github.com/laramies/theHarvester
 cd theHarvester
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+# Current upstream is a uv project (no requirements.txt); uv fetches the pinned Python
+uv sync
+uv run theHarvester -h
 cd ..
 
 git clone https://github.com/smicallef/spiderfoot
@@ -665,7 +666,7 @@ cd ..
 
 **Go-based installs:**
 ```bash
-go install -v github.com/owasp-amass/amass/v4/...@latest
+go install -v github.com/owasp-amass/amass/v5/cmd/amass@latest
 go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 ```
 

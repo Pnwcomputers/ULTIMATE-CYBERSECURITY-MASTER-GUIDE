@@ -98,6 +98,9 @@ E:\IR_Toolkit\
 
 ### Method 1: Manual Collection Script
 
+> [!WARNING]
+> The `wmic` lines below fail on Windows 11 version 24H2 and later: Microsoft lists WMIC as **removed** (no longer available as a Feature on Demand) on those versions ([Microsoft Learn: removed features](https://learn.microsoft.com/en-us/windows/whats-new/removed-features)). Use the PowerShell (CIM/WMI cmdlet) collection in Method 2 on current builds and record which commands failed.
+
 Create `WindowsLiveResponse.bat`:
 
 ```batch
@@ -270,7 +273,7 @@ echo [*] Collecting File System Information...
 echo --- Drives --- > "%OUTPUT_DIR%\FileSystem\drives.txt"
 wmic logicaldisk get caption,description,drivetype,filesystem,freespace,size,volumename >> "%OUTPUT_DIR%\FileSystem\drives.txt" 2>&1
 
-echo --- Recently Modified Files (24h) --- > "%OUTPUT_DIR%\FileSystem\recent_modified.txt"
+echo --- Files Modified Today (forfiles /D +0 = on or after today's date, not a rolling 24h) --- > "%OUTPUT_DIR%\FileSystem\recent_modified.txt"
 forfiles /P C:\ /S /D +0 /C "cmd /c echo @path @fdate @ftime" >> "%OUTPUT_DIR%\FileSystem\recent_modified.txt" 2>&1
 
 echo --- Temp Directory --- > "%OUTPUT_DIR%\FileSystem\temp_files.txt"
@@ -297,7 +300,9 @@ echo --- Audit Policy --- > "%OUTPUT_DIR%\Security\auditpol.txt"
 auditpol /get /category:* >> "%OUTPUT_DIR%\Security\auditpol.txt" 2>&1
 
 echo --- Windows Defender Status --- > "%OUTPUT_DIR%\Security\defender.txt"
-"%ProgramFiles%\Windows Defender\MpCmdRun.exe" -GetFiles >> "%OUTPUT_DIR%\Security\defender.txt" 2>&1
+REM Do not use "MpCmdRun.exe -GetFiles" here: it is not a status query. It builds a support
+REM CAB at C:\ProgramData\Microsoft\Windows Defender\Support\MpSupportFiles.cab on the target
+REM disk (Microsoft Learn: MpCmdRun command-line arguments). Run it only if you need that CAB.
 powershell -command "Get-MpComputerStatus" >> "%OUTPUT_DIR%\Security\defender.txt" 2>&1
 
 echo --- Antivirus Products --- > "%OUTPUT_DIR%\Security\antivirus.txt"
@@ -319,6 +324,8 @@ endlocal
 ### Method 2: PowerShell Collection Script
 
 Create `WindowsLiveResponse.ps1`:
+
+> Run this script in Windows PowerShell 5.1 (`powershell.exe`). It uses `Get-WmiObject`, which was removed from PowerShell 6 and later ([Differences between Windows PowerShell 5.1 and PowerShell 7.x](https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell)); under PowerShell 7, replace those calls with `Get-CimInstance`.
 
 ```powershell
 #Requires -RunAsAdministrator
@@ -744,7 +751,9 @@ cat /etc/sudoers.d/* > "$OUTPUT_DIR/users/sudoers_d.txt" 2>/dev/null
 who > "$OUTPUT_DIR/users/who.txt"
 w > "$OUTPUT_DIR/users/w.txt"
 last -a > "$OUTPUT_DIR/users/last.txt"
-lastlog > "$OUTPUT_DIR/users/lastlog.txt"
+# lastlog is no longer installed on some current distributions (Debian's shadow package
+# stopped shipping it in 1:4.13+dfsg1-5); lastlog2 is the util-linux replacement where packaged.
+lastlog > "$OUTPUT_DIR/users/lastlog.txt" 2>/dev/null || lastlog2 > "$OUTPUT_DIR/users/lastlog.txt" 2>/dev/null
 lastb > "$OUTPUT_DIR/users/lastb.txt" 2>/dev/null
 
 # User home directories
@@ -911,8 +920,8 @@ Use the exact command syntax for the selected WinPmem build. The upstream [Mini 
 #### DumpIt
 
 ```powershell
-# Simply run DumpIt.exe
-# It creates a raw memory dump in current directory
+# Magnet DumpIt for Windows (originally Comae); Magnet describes the output as a
+# full memory crash dump (WinDbg-compatible). Check the build's help for output options.
 .\DumpIt.exe
 ```
 
@@ -955,8 +964,10 @@ git clone https://github.com/504ensicsLabs/LiME.git
 cd LiME/src
 make
 
-# Load and capture
-sudo insmod lime-$(uname -r).ko "path=/tmp/memory.lime format=lime"
+# Load and capture. Write to external evidence media (example mount point shown),
+# not the target's own disk: /tmp is often on that disk, so a dump there overwrites
+# unallocated space. LiME can also stream over the network with "path=tcp:<port>".
+sudo insmod lime-$(uname -r).ko "path=/media/ir-usb/memory.lime format=lime"
 ```
 
 ---

@@ -48,14 +48,14 @@ These are **display filters**, not capture BPF expressions. A match is a startin
 
 | Scenario | Display Filter | Validation |
 |---|---|---|
-| Wi-Fi deauthentication | \`wlan.fc.type_subtype == 0x0c\` | Correlate rate, channel, AP state, PMF and logs |
-| Disassociation | \`wlan.fc.type_subtype == 0x0a\` | Could reflect routine roaming |
-| AP beacons | \`wlan.fc.type_subtype == 0x08\` | Compare security information with known AP inventory |
-| ARP traffic | \`arp\` | Check gateway-to-MAC consistency on owned LAN |
-| DHCP traffic | \`dhcp || bootp\` | Compare server identity/options with authorized DHCP |
-| DNS transactions | \`dns\` | Compare resolver address, question/answer and trusted logs |
-| IPv6 router advertisements | \`icmpv6.type == 134\` | Compare legitimate router link-layer identity |
-| VLAN tags | \`vlan\` | Tags may be removed by capture NIC, switch or driver |
+| Wi-Fi deauthentication | `wlan.fc.type_subtype == 0x0c` | Correlate rate, channel, AP state, PMF and logs |
+| Disassociation | `wlan.fc.type_subtype == 0x0a` | Could reflect routine roaming |
+| AP beacons | `wlan.fc.type_subtype == 0x08` | Compare security information with known AP inventory |
+| ARP traffic | `arp` | Check gateway-to-MAC consistency on owned LAN |
+| DHCP traffic | `dhcp \|\| bootp` | Compare server identity/options with authorized DHCP |
+| DNS transactions | `dns` | Compare resolver address, question/answer and trusted logs |
+| IPv6 router advertisements | `icmpv6.type == 134` | Compare legitimate router link-layer identity |
+| VLAN tags | `vlan` | Tags may be removed by capture NIC, switch or driver |
 
 For repeatable filter syntax, use the [Wireshark Master Filters](./wireshark-master-filters.md), [Field Cheat Sheet](./wireshark-cheatsheet.md) and [Advanced Capture Guide](./wireshark.md). Source references: [Wireshark WLAN fields](https://www.wireshark.org/docs/dfref/w/wlan.html), [ARP fields](https://www.wireshark.org/docs/dfref/a/arp.html) and [802.1Q fields](https://www.wireshark.org/docs/dfref/v/vlan.html).
 

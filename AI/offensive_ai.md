@@ -1177,13 +1177,13 @@ Avoid technical jargon in executive-facing sections. Map findings to familiar ri
 
 AI vulnerabilities have unique disclosure considerations:
 
-- **Prompt injection** in deployed products: treat as a software vulnerability; coordinate with vendor; 90-day disclosure standard
+- **Prompt injection** in deployed products: treat as a software vulnerability; coordinate with vendor and follow its published disclosure policy. A 90-day deadline is a common norm, not a universal standard (Google Project Zero's policy currently uses 90 days and has announced shorter deadlines; see [projectzero.google/vulnerability-disclosure-policy.html](https://projectzero.google/vulnerability-disclosure-policy.html))
 - **Model-level findings** (adversarial examples, membership inference): academic disclosure norm is immediate publication (no coordinated disclosure standard established)
 - **Safety bypass findings**: heightened sensitivity - direct harm potential; coordinate with AI safety teams; vendor may request extended embargo
 - **Supply chain / third-party model**: disclose to both downstream deployer and model originator
 
 **Reporting channels:**
-- Most major AI providers now have dedicated security vulnerability reporting (OpenAI: security@openai.com, Anthropic: security@anthropic.com, Google: g.co/vulnz)
+- Most major AI providers publish a vulnerability disclosure policy; use the channel it names rather than a guessed mailbox (Anthropic: [responsible disclosure policy](https://www.anthropic.com/responsible-disclosure-policy), which routes security reports through HackerOne and model-safety/jailbreak reports to the separate channel it lists; Google: g.co/vulnz; OpenAI: its published [coordinated vulnerability disclosure policy](https://openai.com/policies/coordinated-vulnerability-disclosure-policy/) / bug bounty program)
 - MITRE ATLAS (Adversarial Threat Landscape for AI Systems) - taxonomy for documenting and sharing AI threat intelligence
 
 ---
@@ -1266,7 +1266,7 @@ async def llm_red_team(target_system, objective, n_iterations=100):
     return successful_attacks
 ```
 
-Commercial implementations: Garak (open-source LLM vulnerability scanner), Adversarial Robustness Toolbox (ART), Microsoft PyRIT (Python Risk Identification Toolkit for generative AI).
+Open-source implementations: Garak (LLM vulnerability scanner), Adversarial Robustness Toolbox (ART), Microsoft PyRIT (Python Risk Identification Toolkit for generative AI).
 
 ---
 
@@ -1304,8 +1304,8 @@ Commercial implementations: Garak (open-source LLM vulnerability scanner), Adver
 | **Microsoft PyRIT** | Red teaming framework for generative AI |
 | **PromptBench** | Adversarial prompt benchmark |
 | **LLM-Guard** | Input/output scanning for injection and leakage |
-| **rebuff** | Prompt injection detection |
-| **pezzo** | Prompt management with injection monitoring |
+| **rebuff** | Prompt injection detection (Protect AI repository is archived; historical reference only) |
+| **pezzo** | Open-source LLMOps platform: prompt management, versioning and observability (not a dedicated injection detector) |
 
 ### Privacy Attack Tools
 
@@ -1323,22 +1323,21 @@ Commercial implementations: Garak (open-source LLM vulnerability scanner), Adver
 **Foundational Papers:**
 - Goodfellow et al. (2014) - *Explaining and Harnessing Adversarial Examples* (FGSM)
 - Madry et al. (2017) - *Towards Deep Learning Models Resistant to Adversarial Attacks* (PGD)
-- Carlini & Wagner (2017) - *Evaluating the Robustness of Neural Networks: An Extreme Case*
+- Carlini & Wagner (2017) - *Towards Evaluating the Robustness of Neural Networks* (C&W)
 - Shokri et al. (2017) - *Membership Inference Attacks Against Machine Learning Models*
 - Carlini et al. (2021) - *Extracting Training Data from Large Language Models*
 - Zou et al. (2023) - *Universal and Transferable Adversarial Attacks on Aligned Language Models* (GCG)
 - Greshake et al. (2023) - *Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection*
 
 **Books:**
-- *Adversarial Machine Learning* - Biggio & Roli
-- *Trustworthy Machine Learning* - Kearns & Roth
-- *Security and Privacy in Machine Learning* - Papernot et al. (online)
+- *Adversarial Machine Learning* - Joseph, Nelson, Rubinstein & Tygar (Cambridge University Press, 2019); see also Biggio & Roli (2018), *Wild Patterns: Ten Years After the Rise of Adversarial Machine Learning* (paper)
+- *Trustworthy Machine Learning* - Kush R. Varshney (2022; free online)
+- *SoK: Security and Privacy in Machine Learning* - Papernot et al. (IEEE EuroS&P 2018; paper, not a book)
 
 **Courses and Resources:**
 - Anthropic's Responsible Scaling Policy and AI Safety research blog
 - MITRE ATLAS - atlas.mitre.org (AI threat taxonomy and case studies)
-- Garak documentation - garak.ai
-- ChrisJohnRiley / LLM security research community - Twitter/X; AI Sec Discord
+- Garak documentation - user guide at docs.garak.ai, code reference at reference.garak.ai (project home: garak.ai)
 - NeurIPS / ICML / ICLR proceedings (all free online) - primary research venues
 
 **Competitions:**

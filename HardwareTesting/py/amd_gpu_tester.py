@@ -38,8 +38,8 @@ Install baseline (Arch/Manjaro):
                           vulkan-radeon clpeak
 
 Optional:
-  sudo pacman -S --needed rocm-smi-lib   # rocm-smi
-  pamac install amdgpu_top               # AUR (live throttle/static context)
+  sudo pacman -S --needed rocm-smi-lib   # rocm-smi (deprecated by AMD in favor of amd-smi)
+  sudo pacman -S --needed amdgpu_top     # official extra repo (live throttle/static context)
   # memtest_vulkan: install/build from trusted package source or upstream
   # gpu-burn: build the HIP/ROCm fork if CUDA-style compute stress is desired
   pamac build gputest libpng12           # FurMark, legacy/opt-in

@@ -277,7 +277,7 @@ cat dns.log | zeek-cut query | awk 'length($0) > 50' | sort | uniq
 # HTTP: find non-browser user agents
 cat http.log | zeek-cut id.orig_h user_agent uri | grep -v "Mozilla" | head -20
 
-# TLS: extract JA3 fingerprints
+# TLS: extract JA3 fingerprints (ja3/ja3s fields require the optional JA3 Zeek package; not in default ssl.log)
 cat ssl.log | zeek-cut id.orig_h id.resp_h server_name ja3 ja3s | head -20
 
 # Files: find executables downloaded
@@ -288,10 +288,13 @@ cat files.log | zeek-cut mime_type sha256 filename tx_hosts \
 ### Zeek Detection Scripts
 
 ```zeek
+# Custom notice types must be declared before use (Notice::Weird is not a notice type)
+redef enum Notice::Type += { Possible_C2_Beacon, External_DNS };
+
 # Detect long-duration, low-data connections (C2 beacon indicator)
 event connection_state_remove(c: connection) {
     if (c$duration > 5 min && c$orig$size < 10000 && c$resp$size < 10000) {
-        NOTICE([$note=Notice::Weird,
+        NOTICE([$note=Possible_C2_Beacon,
                 $msg=fmt("Possible C2 beacon: %s -> %s:%s duration=%s",
                     c$id$orig_h, c$id$resp_h, c$id$resp_p, c$duration),
                 $conn=c]);
@@ -303,7 +306,7 @@ event connection_state_remove(c: connection) {
 event new_connection(c: connection) {
     if (c$id$resp_p == 53/tcp || c$id$resp_p == 53/udp) {
         if (c$id$resp_h !in Site::local_nets) {
-            NOTICE([$note=Notice::Weird,
+            NOTICE([$note=External_DNS,
                     $msg=fmt("DNS to external server: %s", c$id$resp_h),
                     $conn=c]);
         }
@@ -323,13 +326,14 @@ ja3 -a capture.pcap
 # https://sslbl.abuse.ch/ja3-fingerprints/
 # https://github.com/salesforce/ja3
 
-# Common malicious JA3 hashes:
-# 51c64c77e60f3980eea90869b68c58a8 - Metasploit/Meterpreter
-# 6734f37431670b3ab4292b8f60f29984 - CobaltStrike default
-# a0e9f5d64349fb13191bc781f81f42e1 - Emotet
+# Example from the abuse.ch SSLBL JA3 list (ja3_fingerprints.csv, last updated 2021-08-03):
+# 51c64c77e60f3980eea90869b68c58a8 - listed as Dridex
+# JA3 values depend on the client OS and TLS library, collide with benign software,
+# and that list has not been updated since 2021. Validate any hash against current
+# threat intel before treating a match as a malware-family attribution.
 
 # Search in Zeek ssl.log
-cat ssl.log | zeek-cut ja3 id.orig_h server_name | grep "6734f37431670b3ab4292b8f60f29984"
+cat ssl.log | zeek-cut ja3 id.orig_h server_name | grep "51c64c77e60f3980eea90869b68c58a8"
 ```
 
 ---
@@ -392,13 +396,13 @@ suricata-update list-sources
 # Enable specific sources
 suricata-update enable-source et/open        # Emerging Threats (free)
 suricata-update enable-source et/pro         # Emerging Threats Pro
-suricata-update enable-source abuse.ch/sslbl # SSL Blacklist
+suricata-update enable-source abuse.ch/sslbl-blacklist # abuse.ch SSL Blacklist
 
 # Test rules against PCAP
 suricata -r capture.pcap -l /tmp/logs/ -c /etc/suricata/suricata.yaml
 
-# Test rule syntax
-suricata --engine-analysis -c /etc/suricata/suricata.yaml
+# Test configuration and rule syntax (--engine-analysis reports rule/engine analysis, it is not the syntax test)
+suricata -T -c /etc/suricata/suricata.yaml
 ```
 
 ### Performance Tuning
@@ -412,13 +416,15 @@ vars:
     HOME_NET: "[10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16]"
 
 # Threading
+# Suricata 8 uses a dictionary format for cpu-affinity; the older list format
+# (- management-cpu-set:) is still accepted (see the Suricata 8 upgrade notes)
 threading:
   set-cpu-affinity: yes
   cpu-affinity:
-    - management-cpu-set:
-        cpu: [0]
-    - worker-cpu-set:
-        cpu: ["all"]
+    management-cpu-set:
+      cpu: [0]
+    worker-cpu-set:
+      cpu: ["all"]
 
 # AF-Packet (high-performance capture)
 af-packet:
@@ -445,13 +451,13 @@ cat http.log | zeek-cut user_agent | sort | uniq -c | sort -rn
 cat http.log | zeek-cut method request_body_len id.orig_h uri \
   | awk '$1 == "POST" && $2 > 1000000 {print}'
 
-# HTTP to non-80/443 ports
+# HTTP on ports other than 80/8080
 cat conn.log | zeek-cut service id.resp_p id.orig_h id.resp_h \
   | awk '$1 == "http" && $2 != 80 && $2 != 8080 {print}'
 
 # Beacon-like regular intervals
 # Analyze conn.log with Python to detect low standard deviation in intervals
-python3 analyze_beacon.py --log conn.log --threshold 0.1
+python3 analyze_beacon.py   # script below reads ./conn.log; edit its jitter threshold (0.15) in code
 ```
 
 ### SMB Anomalies
@@ -462,7 +468,7 @@ python3 analyze_beacon.py --log conn.log --threshold 0.1
 cat smb_files.log | zeek-cut id.orig_h id.resp_h name action \
   | grep -i "\.exe\|\.dll\|\.ps1\|\.bat"
 
-# SMB login attempts (password spray)
+# SMB tree connects (share mappings) per source - a spray/enumeration lead, not login results
 cat smb_mapping.log | zeek-cut id.orig_h id.resp_h path \
   | sort | uniq -c | sort -rn
 
@@ -511,7 +517,7 @@ with open('conn.log') as f:
         if line.startswith('#'):
             continue
         fields = line.strip().split('\t')
-        if len(fields) < 5:
+        if len(fields) < 6:
             continue
         ts, src, dst, dport = float(fields[0]), fields[2], fields[4], fields[5]
         key = (src, dst, dport)
@@ -713,11 +719,12 @@ Even without decryption, encrypted traffic metadata reveals a lot.
 
 ```bash
 # Certificate validity - self-signed or very short validity (C2 indicator)
-cat x509.log | zeek-cut id certificate.subject certificate.issuer certificate.not_valid_after \
-  | awk '$2 == $3 {print "[SELF-SIGNED]", $1, $2}'
+# Current Zeek x509.log uses "fingerprint" (older releases logged "id"); fields are tab-separated
+cat x509.log | zeek-cut fingerprint certificate.subject certificate.issuer certificate.not_valid_after \
+  | awk -F'\t' '$2 == $3 {print "[SELF-SIGNED]", $1, $2}'
 
 # Certificates issued minutes/hours ago (fresh C2 infra)
-cat x509.log | zeek-cut certificate.not_valid_before id \
+cat x509.log | zeek-cut certificate.not_valid_before fingerprint \
   | sort | tail -n 20
 
 # Look for C2-typical certificate patterns
@@ -725,6 +732,7 @@ cat x509.log | zeek-cut certificate.not_valid_before id \
 #   - Generic CN (mail.microsoft.com, update.windows.com - lookalikes)
 #   - Issued by Let's Encrypt to newly registered domain
 #   - Short validity (90 day LE certs are normal, but combined with other IOCs...)
+# ssl.log omits issuer unless SSL::log_include_server_certificate_subject_issuer=T is set
 cat ssl.log | zeek-cut id.resp_h server_name issuer \
   | grep "Let's Encrypt" | head -20
 ```
@@ -753,10 +761,10 @@ tshark -r capture.pcap -T fields -e ip.src -e ip.dst -e tcp.dstport -e frame.len
 tcpdump -i eth0 host SUSPECT_IP -w /evidence/suspect_$(date +%Y%m%d_%H%M%S).pcap
 
 # Capture all traffic (ring buffer - last 10GB retained)
-tcpdump -i eth0 -C 1000 -W 10 -w /evidence/ring_capture_%Y%m%d_%H%M%S.pcap
+tcpdump -i eth0 -C 1000 -W 10 -w /evidence/ring_capture.pcap   # strftime names apply only with -G
 
 # Extract all files from HTTP traffic
-tcpflow -r capture.pcap -o /evidence/extracted/ -e httpbody
+tcpflow -r capture.pcap -o /evidence/extracted/ -e http   # scanner name is "http"
 
 # Reconstruct TCP sessions
 tcpflow -r capture.pcap -o /evidence/sessions/ 'host SUSPECT_IP'
@@ -802,13 +810,13 @@ tcpflow -r capture.pcap -o /evidence/sessions/ 'host SUSPECT_IP'
 # Search queries in Arkime UI:
 ip.src == 192.168.1.100
 http.uri == "/malicious/path"
-tls.ja3 == "6734f37431670b3ab4292b8f60f29984"
+tls.ja3 == "51c64c77e60f3980eea90869b68c58a8"
 dns.query == "evil.domain.com"
 port.dst == 4444
 
 # Export PCAP from Arkime for specific session
-# Via API
-curl "http://arkime:8005/api/session/SESSIONID/pcap" -o session.pcap
+# Via API (Arkime's viewer API uses HTTP digest auth; see https://arkime.com/api)
+curl --digest -u USER "http://arkime:8005/api/sessions/pcap/session.pcap?date=-1&ids=SESSIONID" -o session.pcap
 ```
 
 ---
@@ -890,7 +898,7 @@ netsh trace stop
 etl2pcapng.exe capture.etl capture.pcapng
 
 # Method 2: pktmon (Windows 10 2004+ built-in)
-pktmon start --capture --file C:\Temp\pktmon.etl
+pktmon start --capture --file-name C:\Temp\pktmon.etl
 pktmon stop
 pktmon etl2pcap C:\Temp\pktmon.etl --out C:\Temp\capture.pcapng
 ```
@@ -1041,7 +1049,7 @@ Beyond what EDRs collect, you can subscribe to ETW providers directly for custom
 
 ```powershell
 # List all available ETW providers
-logman query providers | Select-String "Network\|DNS\|Firewall\|TCP"
+logman query providers | Select-String "Network|DNS|Firewall|TCP"   # .NET regex alternation is | not \|
 
 # Key providers for network detection:
 # Microsoft-Windows-TCPIP                    - TCP/IP stack events

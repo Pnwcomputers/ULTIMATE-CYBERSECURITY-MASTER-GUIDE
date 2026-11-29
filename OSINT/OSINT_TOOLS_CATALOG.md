@@ -61,13 +61,13 @@ The catalog lists the following tools for manual selection and review. Their pre
 | [**waybackpy**](https://github.com/akamhy/waybackpy) / [gau](https://github.com/lc/gau) | Recovery | Historical and deleted content recovery via web archives. |
 | [**memory.lo**l](https://github.com/travisbrown/memory.lol) | Recovery | X/Twitter handle-history and numeric-ID correlation. |
 | [**ExifTool**](https://exiftool.org/) | Metadata | Metadata extraction from downloaded media. |
-| [**Argus**](https://github.com/jasonxtn/argus) | Recon | A python-based toolkit for Information Gathering & Reconnaissance |
+| [**Argus**](https://github.com/divinelabio/Argus) | Recon | A python-based toolkit for Information Gathering & Reconnaissance |
 
 ---
 
 # 🔑 Configuration & APIs
 
-**Additional provider references:** [Security API Catalog and Integration Cookbook](../Documentation/security-public-api-catalog.md) maps documented services to authorized OSINT, incident response and vulnerability workflows. The upstream directory's free-tier tags may be stale; verify official access and rate limits. In particular, [URLhaus now documents Auth-Key requirements](https://urlhaus.abuse.ch/api/) even though the existing threat-feed script uses an unauthenticated request.
+**Additional provider references:** [Security API Catalog and Integration Cookbook](../Documentation/security-public-api-catalog.md) maps documented services to authorized OSINT, incident response and vulnerability workflows. The upstream directory's free-tier tags may be stale; verify official access and rate limits. In particular, [URLhaus documents Auth-Key requirements](https://urlhaus-api.abuse.ch/); the threat-feed script sends `URLHAUS_AUTH_KEY` as the `Auth-Key` header and skips the feed when it is unset.
 The framework leverages several high-authority databases. Ensure your API keys are configured in `${HOME}/.config/osint-investigator/api_keys.conf`:
 
 ## API-Key Providers — _Free Only_
@@ -113,7 +113,7 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**Fraudguard**](https://fraudguard.io/): Obtain threat information from Fraudguard.io. *(Free tier · key)*
 * [**MalwarePatrol**](https://www.malwarepatrol.net/): Searches malwarepatrol.net's database of malicious URLs/IPs. *(Free tier · key)*
 * [**MetaDefender**](https://metadefender.opswat.com/): Search MetaDefender API for IP address and domain IP reputation. *(Free tier · key)*
-* [**Threat Jammer**](https://threatjammer.com): Check if an IP address is malicious according to ThreatJammer.com. *(Free tier · key)*
+* **Threat Jammer**: IP reputation service. *(As of 2026-11-28 the threatjammer.com domain no longer serves the Threat Jammer service; do not use it until a current official source is confirmed.)*
 * [**Hybrid Analysis**](https://www.hybrid-analysis.com): Search Hybrid Analysis for domains and URLs related to the target. *(Free · key)*
 * [**Koodous**](https://koodous.com/apks/): Search Koodous for mobile apps. *(Free tier · key)*
 * [**Project Honey Pot**](https://www.projecthoneypot.org/): Query the Project Honey Pot database for IP addresses. *(Free · key)*
@@ -135,14 +135,14 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 ### 5. EMAIL, BREACH & CREDENTIAL INTELLIGENCE
 * [**Leak-Lookup**](https://leak-lookup.com/): Searches Leak-Lookup.com's database of breaches. *(Free · key)*
 * [**IntelligenceX**](https://intelx.io/): Obtain information from IntelligenceX about identified IP addresses, domains, e-mail addresses and phone numbers. *(Free tier · key)*
-* [**PasteBin**](https://pastebin.com/): PasteBin search (via Google Search API) to identify related content. *(Free tier · key)*
-* [**Trashpanda**](https://got-hacked.wtf): Queries Trashpanda to gather intelligence about mentions of target in pastesites. *(Free tier · key)*
+* [**PasteBin**](https://pastebin.com/): PasteBin search (via Google Search API) to identify related content. *(Depends on the Google Custom Search JSON API, which is closed to new customers and ends January 1, 2027.)*
+* [**Trashpanda**](https://got-hacked.wtf): Queries Trashpanda to gather intelligence about mentions of target in pastesites. *(Check the project site for current API access and terms.)*
 * [**Grayhat Warfare**](https://buckets.grayhatwarfare.com/): Find bucket names matching the keyword extracted from a domain from Grayhat API. *(Free tier · key)*
 * [**Hunter.io**](https://hunter.io/): Check for e-mail addresses and names on hunter.io. *(Free tier · key)*
 * [**EmailRep**](https://github.com/sublime-security/emailrep.io#detailed-usage): Publisher documentation for email address reputation lookups. Verify current access requirements before use.
-* [**EmailCrawlr**](https://emailcrawlr.com/): Search EmailCrawlr for email addresses and phone numbers associated with a domain. *(Free tier · key)*
+* [**EmailCrawlr**](https://emailcrawlr.com/): Search EmailCrawlr for email addresses and phone numbers associated with a domain. *(Check the vendor site for current availability and pricing.)*
 * [**Snov**](https://snov.io/): Gather available email IDs from identified domains. *(Free tier · key)*
-* [**Clearbit**](https://clearbit.com/): Check for names, addresses, domains and more based on lookups of e-mail addresses on clearbit.com. *(Free tier · key)*
+* [**Clearbit**](https://clearbit.com/): Check for names, addresses, domains and more based on lookups of e-mail addresses on clearbit.com. *(Clearbit has joined HubSpot; its free tools were discontinued on April 30, 2025 per the [Clearbit changelog](https://clearbit.com/changelog/2025-02-13). Check HubSpot for current paid access.)*
 * [**FullContact**](https://www.fullcontact.com): Gather domain and e-mail information from FullContact.com API. *(Free tier · key)*
 * [**NameAPI**](https://www.nameapi.org/): Check whether an email is disposable. *(Free tier · key)*
 * [**HaveIBeenPwned**](https://haveibeenpwned.com/API/Key): Data Breach Intelligence
@@ -152,9 +152,9 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 ### 6. WEB TECH, COMPANY & SEARCH
 * [**BuiltWith**](https://builtwith.com/): Query BuiltWith.com's Domain API for information about your target's web technology stack, e-mail addresses and more. *(Free tier · key)*
 * [**WhatCMS**](https://whatcms.org/): Check web technology using WhatCMS.org API. *(Free tier · key)*
-* [**Bing**](https://www.bing.com/): Obtain information from bing to identify sub-domains and links. *(Free tier · key)*
-* [**Bing (Shared IPs)**](https://www.bing.com/): Search Bing for hosts sharing the same IP. *(Free tier · key)*
-* [**Google**](https://developers.google.com/custom-search): Obtain information from the Google Custom Search API to identify sub-domains and links. *(Free tier · key)*
+* [**Bing**](https://www.bing.com/): Obtain information from bing to identify sub-domains and links. *(Retired: Microsoft [retired the public Bing Search APIs on August 11, 2025](https://learn.microsoft.com/en-us/lifecycle/announcements/bing-search-api-retirement); this module no longer has a supported key source.)*
+* [**Bing (Shared IPs)**](https://www.bing.com/): Search Bing for hosts sharing the same IP. *(Retired with the Bing Search APIs on August 11, 2025.)*
+* [**Google**](https://developers.google.com/custom-search): Obtain information from the Google Custom Search API to identify sub-domains and links. *(Existing keys only: Google's [Custom Search JSON API overview](https://developers.google.com/custom-search/v1/overview) states it is closed to new customers and will be discontinued on January 1, 2027.)*
 * [**OpenCorporates**](https://opencorporates.com): Look up company information from OpenCorporates. *(Free · key optional)*
 * [**StackOverflow**](https://www.stackexchange.com): Search StackOverflow for any mentions of a target domain. Returns potentially related information. *(Free · key optional)*
 * [**Ahmia**](https://ahmia.fi/): Search the Tor network for onion services mentioning the target. *(Replaces the defunct Onion.link / "Onion City" Tor2web gateway — most Tor2web services shut down after the Tor Project deprecated Tor2web in 2019.)* *(Free)*
@@ -168,13 +168,13 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**Veriphone**](https://veriphone.io/): Global Phone Lookup
 
 ### 8. SOCIAL MEDIA & IDENTITY
-* [**Social Media Profile Finder**](https://developers.google.com/custom-search): Tries to discover the social media profiles for human names identified. *(Free tier · key)*
+* [**Social Media Profile Finder**](https://developers.google.com/custom-search): Tries to discover the social media profiles for human names identified. *(Depends on the Google Custom Search JSON API, which is closed to new customers and ends January 1, 2027.)*
 
 * [**Blackbird**](https://github.com/antoniaci/blackbird): Public username/email association research; verify every identity match manually and respect site terms. *(Open source)*
 
 ### 9. CRYPTOCURRENCY & BLOCKCHAIN
 * [**Etherscan**](https://etherscan.io): Queries etherscan.io to find the balance of identified ethereum wallet addresses. *(Free · key optional)*
-* [**BitcoinAbuse**](https://www.bitcoinabuse.com/): Check Bitcoin addresses against the bitcoinabuse.com database of suspect/malicious addresses. *(Free · key)*
+* [**BitcoinAbuse**](https://www.bitcoinabuse.com/): Legacy Bitcoin abuse-report database. [TRM Labs acquired it in October 2023](https://www.globenewswire.com/news-release/2023/10/11/2758400/0/en/TRM-Labs-Acquires-Bitcoinabuse-com.html) to fold its reports into [Chainabuse](https://www.chainabuse.com/); use Chainabuse for current reports.
 * [**Bitcoin Who's Who**](https://bitcoinwhoswho.com/): Check for Bitcoin addresses against the Bitcoin Who's Who database of suspect/malicious addresses. *(Free tier · key)*
 * [**BlockCypher**](https://www.blockcypher.com/): Multi-chain Crypto Data
 

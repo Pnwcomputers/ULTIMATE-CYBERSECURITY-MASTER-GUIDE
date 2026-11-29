@@ -181,8 +181,8 @@ FROM logs-*
 ```kql
 SigninLogs
 | where TimeGenerated > ago(24h)
-| where ResultType == "50126"
-| summarize FailureCount=count(), 
+| where ResultType in ("50126", "0")
+| summarize FailureCount=countif(ResultType == "50126"),
             SuccessCount=countif(ResultType == "0"),
             IPAddresses=make_set(IPAddress)
             by UserPrincipalName
@@ -225,14 +225,14 @@ For each attacking IP, investigate:
 
 ```bash
 # Using command line
-curl -s "https://ipinfo.io/185.234.72.19" | jq
+curl -s "https://ipinfo.io/203.0.113.19" | jq
 
 # Check AbuseIPDB
-curl -s "https://api.abuseipdb.com/api/v2/check?ipAddress=185.234.72.19" \
+curl -s "https://api.abuseipdb.com/api/v2/check?ipAddress=203.0.113.19" \
   -H "Key: YOUR_API_KEY" | jq
 
 # Check VirusTotal
-curl -s "https://www.virustotal.com/api/v3/ip_addresses/185.234.72.19" \
+curl -s "https://www.virustotal.com/api/v3/ip_addresses/203.0.113.19" \
   -H "x-apikey: YOUR_API_KEY" | jq
 ```
 
@@ -263,7 +263,7 @@ Fill this table from actual time-stamped, source-attributed lookups. Write **Not
 Has this IP accessed anything else?
 
 ```spl
-index=* src_ip="185.234.72.19" OR dest_ip="185.234.72.19"
+index=* src_ip="203.0.113.19" OR dest_ip="203.0.113.19"
 | stats count by index, sourcetype, action
 ```
 
@@ -289,7 +289,7 @@ Get-MgUser -UserId jsmith@example.com | Format-List
 > `Revoke-MgUserSignInSession -UserId $userId` for revoking a user's sign-in
 > sessions). Confirm the required Graph permissions and current behavior in
 > [Microsoft's cmdlet reference](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users.actions/revoke-mgusersigninsession?view=graph-powershell-1.0).
-> The legacy names below are retained only as indicators for older environments;
+> The legacy names above are retained only as indicators for older environments.
 
 **Document:**
 - Account type (standard, admin, service)
@@ -306,7 +306,7 @@ Get-MgUser -UserId jsmith@example.com | Format-List
 ```spl
 # Windows - Success after failures from same IP
 index=windows sourcetype="WinEventLog:Security" EventCode=4624 
-  Account_Name="jsmith" Source_Network_Address="185.234.72.19"
+  Account_Name="jsmith" Source_Network_Address="203.0.113.19"
 | table _time, Account_Name, Logon_Type, Source_Network_Address
 ```
 
@@ -471,8 +471,8 @@ Create a timeline of all authentications:
 | Time (UTC) | Location | IP Address | Application | Device | Result |
 |------------|----------|------------|-------------|--------|--------|
 | 10:00:00 | New York, US | 203.0.113.50 | O365 | Windows/Chrome | Success |
-| 10:30:00 | Moscow, RU | 185.234.72.19 | O365 | Unknown | Success |
-| 10:32:00 | Moscow, RU | 185.234.72.19 | SharePoint | Unknown | Success |
+| 10:30:00 | Moscow, RU | 203.0.113.19 | O365 | Unknown | Success |
+| 10:32:00 | Moscow, RU | 203.0.113.19 | SharePoint | Unknown | Success |
 
 #### Step 2: Calculate Travel Feasibility
 
@@ -582,7 +582,7 @@ Set-ADUser -Identity jsmith -ChangePasswordAtLogon $true
 **Azure AD:**
 
 ```powershell
-# Block sign-in (Microsoft Graph PowerShell - AzureAD module retired March 2024)
+# Block sign-in (Microsoft Graph PowerShell - AzureAD module deprecated March 30, 2024; retirement after July 1, 2025)
 Update-MgUser -UserId jsmith@example.com -AccountEnabled $false
 
 # Revoke all refresh tokens
@@ -629,10 +629,10 @@ logoff.exe $affectedSessionId /server:SERVER01
 
 ```bash
 # iptables
-sudo iptables -A INPUT -s 185.234.72.19 -j DROP
+sudo iptables -A INPUT -s 203.0.113.19 -j DROP
 
 # Windows Firewall
-New-NetFirewallRule -DisplayName "Block Attacker" -Direction Inbound -Action Block -RemoteAddress 185.234.72.19
+New-NetFirewallRule -DisplayName "Block Attacker" -Direction Inbound -Action Block -RemoteAddress 203.0.113.19
 ```
 
 **Azure AD Conditional Access:**
@@ -691,7 +691,7 @@ Get-MailboxFolderPermission -Identity jsmith@example.com:\Calendar
 
 ```powershell
 # Check MFA status
-Get-MgUser -UserId jsmith@example.com -Property DisplayName,UserPrincipalName | Select-Object DisplayName  # MSOnline retired April 2024; use Get-MgUserAuthenticationMethod below for MFA details
+Get-MgUser -UserId jsmith@example.com -Property DisplayName,UserPrincipalName | Select-Object DisplayName  # MSOnline deprecated March 30, 2024 and retired April-May 2025; use Get-MgUserAuthenticationMethod below for MFA details
 
 # Check authentication methods (Microsoft Graph)
 Get-MgUserAuthenticationMethod -UserId jsmith@example.com
@@ -888,7 +888,7 @@ index=windows sourcetype="WinEventLog:Security" EventCode=4625
 | bucket _time span=5m
 | stats count by Account_Name, Source_Network_Address, _time
 | where count > 10
-| alert
+# Save this search as a scheduled alert; SPL has no "alert" search command
 ```
 
 **Microsoft Sentinel Analytics Rule:**

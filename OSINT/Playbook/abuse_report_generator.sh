@@ -342,16 +342,18 @@ generate_email_provider_report() {
     local abuse_email=""
     case "$domain" in
         gmail.com|googlemail.com)
-            abuse_email="abuse@google.com"
+            # Google documents a web form for Gmail account abuse, not a mailbox
+            abuse_email="N/A - Use web form: https://support.google.com/mail/contact/abuse"
             ;;
         outlook.com|hotmail.com|live.com|msn.com)
             abuse_email="abuse@outlook.com"
             ;;
         yahoo.com|ymail.com)
-            abuse_email="abuse@yahoo.com"
+            # Yahoo documents a web form (help.yahoo.com/kb/SLN26401.html), not a mailbox
+            abuse_email="N/A - Use web form linked from https://help.yahoo.com/kb/SLN26401.html"
             ;;
         protonmail.com|proton.me)
-            abuse_email="abuse@protonmail.com"
+            abuse_email="abuse@proton.me"
             ;;
         icloud.com|me.com|mac.com)
             abuse_email="abuse@icloud.com"
@@ -679,23 +681,23 @@ generate_social_media_report() {
     
     case "$platform" in
         facebook|fb)
-            report_url="https://www.facebook.com/help/contact/274459462613911"
-            abuse_email="abuse@fb.com"
+            report_url="https://www.facebook.com/help/contact/485974059259751"
+            abuse_email="N/A - Use web form or the in-app Report link"
             ;;
         instagram|ig)
-            report_url="https://help.instagram.com/contact/383679321740945"
+            report_url="https://help.instagram.com/ (use the in-app Report option or the Help Center's reporting forms)"
             abuse_email="N/A - Use web form"
             ;;
         twitter|x)
-            report_url="https://help.twitter.com/forms/abusiveuser"
+            report_url="https://help.x.com/en/safety-and-security/report-abusive-behavior"
             abuse_email="N/A - Use web form"
             ;;
         linkedin)
-            report_url="https://www.linkedin.com/help/linkedin/ask/TS-RFA"
-            abuse_email="abuse@linkedin.com"
+            report_url="https://www.linkedin.com/help/linkedin/answer/61664"
+            abuse_email="N/A - Use the profile's More > Report/Block option"
             ;;
         tiktok)
-            report_url="https://www.tiktok.com/legal/report/feedback"
+            report_url="https://www.tiktok.com/support (or in-app: Settings and privacy > Report a problem)"
             abuse_email="N/A - Use web form"
             ;;
         telegram)
@@ -704,7 +706,7 @@ generate_social_media_report() {
             ;;
         whatsapp)
             report_url="https://www.whatsapp.com/contact/noclient/"
-            abuse_email="support@whatsapp.com"
+            abuse_email="N/A - Use web form or the in-app Report option"
             ;;
         *)
             report_url="[Look up platform's abuse reporting page]"

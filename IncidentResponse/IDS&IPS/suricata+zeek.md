@@ -232,8 +232,8 @@ suricata-update enable-source abuse.ch/sslbl-blacklist  # current SSLBL source I
 # Test rules against a pcap before trusting them live
 suricata -r capture.pcap -l /tmp/logs/ -c /etc/suricata/suricata.yaml
 
-# Validate config/rule syntax
-suricata --engine-analysis -c /etc/suricata/suricata.yaml
+# Validate config/rule syntax (-T = test configuration and exit)
+suricata -T -c /etc/suricata/suricata.yaml
 ```
 
 For writing custom rules, tuning performance (CPU affinity, `af-packet` ring sizing), and a working set of example detection rules (C2 stagers, DNS tunneling, download cradles), see the full reference: **[Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md)** — this guide intentionally doesn't duplicate that material.

@@ -13,9 +13,9 @@ The original `Scripts/tool_pins.conf` was unintentionally absent from GitHub (se
 The replacement pins were **rebuilt**, not claimed to be a recovery of the original, from these independently checked sources:
 
 - `git:*`: full 40-character commit SHA values returned by the official GitHub repository commits API. PEASS-ng migrated to the `peass-ng` GitHub organization and the pin uses that canonical repository's commit.
-- `go:*`: exact versioned release tags from the upstream projects' GitHub Releases; the older Amass v4 module intentionally uses **v4.2.0** rather than the incompatible v5 series. The untagged assetfinder source uses a standard Go pseudo-version constructed from its verified commit timestamp and short hash. **Availability on Go's module proxy and runtime compatibility must still be tested.**
+- `go:*`: exact versioned release tags from the upstream projects' GitHub Releases; Amass was originally pinned to the v4 module path at **v4.2.0** because a v5 tag cannot be used with the `/v4/` import path (Go major-version module paths); on 2026-11-28 the installer moved to `github.com/owasp-amass/amass/v5/cmd/amass` at **v5.1.3** (latest v5 tag on proxy.golang.org and GitHub Releases, matching Kali's `amass` 5.1.3), after a checksum-verified `go install` of that pin built successfully with Go 1.27. The v5 CLI differs from v4, so use the v5 documentation. The untagged assetfinder source uses a standard Go pseudo-version constructed from its verified commit timestamp and short hash. **Availability on Go's module proxy and runtime compatibility must still be tested.**
 - `pip:*`: release versions checked on the matching PyPI project pages, including the required Python bootstrap tools and the packages listed by installer regression tests. A top-level version is not a full dependency lock.
-- `dl:*`: artifact SHA-256 bytes from the GitHub Release API's **asset.digest** field, for **feroxbuster (amd64/arm64)**, **jadx**, **apktool** and the existing 12.1.4 **Ghidra** release. The hashes match the *specific filenames* requested by the installer, not similarly named assets.
+- `dl:*`: artifact SHA-256 bytes from the GitHub Release API's **asset.digest** field, for **feroxbuster (amd64/arm64)**, **jadx**, **apktool** and the **Ghidra 12.2** release (`ghidra_12.2_PUBLIC_20261016.zip`). The hashes match the *specific filenames* requested by the installer, not similarly named assets.
 
 **Not yet hash-verified:** phoneinfoga Linux archives, dex2jar, the raw asn and Metasploit installer scripts, rockyou wordlist and Wazuh package signing key. Upstream release metadata for some of these assets lacks a SHA-256 digest. Their version/commit strings alone **do not authorize a download**: `fetch_pinned` rejects an absent hash, records a skipped tool and never executes the content. We will add those SHA-256 pins only after independently checking the exact downloaded bytes or authentic upstream checksums. No placeholder or all-zero hashes have been used.
 
@@ -25,7 +25,7 @@ This fix restores a safely tracked manifest and testable supply-chain controls; 
 
 | Key | Value | Used for |
 |---|---|---|
-| `pip:<package>` | exact version | Python tools (isolated venv per tool) |
+| `pip:<package>` | exact version | Python tools (OSINT installer: one venv per tool; `pnwc_install_tools.sh`: shared `/opt/pnwc-tools/venv`, with pipx or a dedicated venv for some tools) |
 | `gem:<name>` | exact version | Ruby gems |
 | `go:<module/path>` | exact version | `go install` (checksum database enforced) |
 | `cargo:<crate>` | exact version | `cargo install --locked` |
@@ -67,10 +67,11 @@ This fix restores a safely tracked manifest and testable supply-chain controls; 
 ## Known limits
 
 * **Current tracked pins were reconstructed October 31, 2026**, as documented above. Earlier notes referring to a fully resolved October 12 manifest describe historical work that did **not** make it into Git; do not interpret them as verification of today's complete installer inventory.
+* `git:theHarvester` and `git:metagoofil` were removed on 2026-11-28 because no installer clones them any more (both are distro-package/MANUAL entries); `tool_pins.conf` records their former commits in a comment.
 * Deliberately unpinned (skipped and reported): `gem:evil-winrm`, unavailable artifact hashes listed above, `exploitdb` (GitLab source, use distro package) and the documentation clone of this repository (a pin would go stale on each merge). `pip` apps not yet individually verified also skip.
 * Go versions come from git tags; availability on the Go proxy is checked when
   `go install` runs, and the checksum database verifies the content.
-* Ghidra is pinned at 12.1.4 (the exact currently hardcoded installer artifact); bump it
+* Ghidra is pinned at 12.2 (the exact currently hardcoded installer artifact; it requires a 64-bit JDK 25); bump it
   deliberately when a newer release comes out — the installer's folder-name
   check (`ghidra_${GHIDRA_VER}_PUBLIC`) needs updating along with the pin.
 * Pinning a top-level Python package does not hash-lock its dependencies.

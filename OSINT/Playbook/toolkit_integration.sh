@@ -184,9 +184,11 @@ detect_existing_scripts() {
     if command -v theHarvester &>/dev/null; then
         THEHARVESTER_PATH=$(command -v theHarvester)
         success "Found theHarvester: ${THEHARVESTER_PATH}"
-    elif [[ -f "${HOME}/.config/osint-investigator/tools/theHarvester/theHarvester.py" ]]; then
-        THEHARVESTER_PATH="${HOME}/.config/osint-investigator/tools/theHarvester/theHarvester.py"
-        success "Found theHarvester: ${THEHARVESTER_PATH}"
+    elif [[ -f "${HOME}/.config/osint-investigator/tools/theHarvester/pyproject.toml" ]] && command -v uv &>/dev/null; then
+        # Current upstream is a uv project (no top-level theHarvester.py); a
+        # checkout directory is run with: uv run --project <dir> theHarvester
+        THEHARVESTER_PATH="${HOME}/.config/osint-investigator/tools/theHarvester"
+        success "Found theHarvester checkout (uv project): ${THEHARVESTER_PATH}"
     fi
     
     # Summary
@@ -471,7 +473,13 @@ run_theharvester() {
     local output_base; output_base="${output_dir}/harvester_$(echo "$domain" | tr '.' '_')_$(date +%Y%m%d_%H%M%S)"
 
     local rc=0
-    if [[ "$THEHARVESTER_PATH" == *.py ]]; then
+    if [[ -d "$THEHARVESTER_PATH" ]]; then
+        if ! command -v uv &>/dev/null; then
+            error "theHarvester checkout found but uv is not installed"
+            return 1
+        fi
+        uv run --project "$THEHARVESTER_PATH" theHarvester -d "$domain" -l "$limit" -b all -f "$output_base" 2>&1 || rc=$?
+    elif [[ "$THEHARVESTER_PATH" == *.py ]]; then
         python3 "$THEHARVESTER_PATH" -d "$domain" -l "$limit" -b all -f "$output_base" 2>&1 || rc=$?
     else
         "$THEHARVESTER_PATH" -d "$domain" -l "$limit" -b all -f "$output_base" 2>&1 || rc=$?

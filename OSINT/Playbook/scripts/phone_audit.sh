@@ -91,17 +91,17 @@ usage() {
     echo ""
     echo "Options:"
     echo "  -p    Target phone number(s), comma-separated"
-    echo "        Format: Include country code (e.g., +19835551234 or 19835551234)"
+    echo "        Format: Include country code (e.g., +12025550123 or 12025550123)"
     echo "  -f    File containing phone numbers (one per line)"
     echo "  -q    Quick mode (skip slow lookups)"
     echo "  -P    Parallel mode (investigate multiple numbers simultaneously)"
     echo "  -h    Show this help message"
     echo ""
     echo "Examples:"
-    echo "  $0 -p +19835551234"
-    echo "  $0 -p 19835551234,19835555678"
+    echo "  $0 -p +12025550123"
+    echo "  $0 -p 12025550123,12025550199"
     echo "  $0 -f phone_list.txt"
-    echo "  $0 -p +19835551234 -q"
+    echo "  $0 -p +12025550123 -q"
     exit 1
 }
 
@@ -249,8 +249,12 @@ private_intelx_search() {
     [[ "$INTELX_KEY" =~ ^[A-Za-z0-9._-]+$ && "$target" =~ ^[12]$ ]] || return 2
     payload=$(jq -cn --arg term "$term" --argjson target "$target" \
         '{term:$term,maxresults:100,media:0,target:$target}') || return 2
+    local intelx_host="${INTELX_API_HOST:-2.intelx.io}"
+    # IntelX serves each account tier from its own host (help.intelx.io/api):
+    # 2.intelx.io = paid, free.intelx.io = free, public.intelx.io = no account.
+    case "$intelx_host" in 2.intelx.io|free.intelx.io|public.intelx.io) ;; *) return 2 ;; esac
     {
-        printf 'url = "%s"\n' "https://2.intelx.io/phonebook/search"
+        printf 'url = "%s"\n' "https://${intelx_host}/phonebook/search"
         printf 'header = "x-key: %s"\n' "$INTELX_KEY"
     } | curl --config - --silent --show-error --fail --max-time 20 \
         --header "Content-Type: application/json" --data-binary "$payload"
@@ -358,8 +362,11 @@ query_veriphone() {
     log "${GREEN}    [*] Checking Veriphone...${NC}"
     
     if [ -z "$VERIPHONE_KEY" ]; then
-        # Veriphone has a free tier without key (limited)
-        query_api "$OUTPUT" Veriphone "https://api.veriphone.io/v2/verify?phone=$NORMALIZED" || return
+        # Veriphone's v2 docs (https://veriphone.io/docs/v2) define 401 for a missing
+        # key; its free plan still requires a registered key, so skip rather than query.
+        log "${YELLOW}    [!] Veriphone API key not configured${NC}"
+        echo '{"error": "API key not configured"}' > "$OUTPUT"
+        return
     else
         query_api "$OUTPUT" Veriphone "https://api.veriphone.io/v2/verify?phone=$NORMALIZED&key=$VERIPHONE_KEY" || return
     fi
@@ -431,7 +438,9 @@ query_intelx() {
 
     if [ -n "$SEARCH_ID" ]; then
         sleep 2
-        query_api "$OUTPUT" "IntelX result" "https://2.intelx.io/phonebook/search/result?id=$SEARCH_ID" -H "x-key: $INTELX_KEY" || return
+        local intelx_host="${INTELX_API_HOST:-2.intelx.io}"
+        case "$intelx_host" in 2.intelx.io|free.intelx.io|public.intelx.io) ;; *) log "${YELLOW}    [!] INTELX_API_HOST must be 2.intelx.io, free.intelx.io or public.intelx.io${NC}"; return ;; esac
+        query_api "$OUTPUT" "IntelX result" "https://${intelx_host}/phonebook/search/result?id=$SEARCH_ID" -H "x-key: $INTELX_KEY" || return
 
         if [ -s "$OUTPUT" ]; then
             RESULT_COUNT=$(jq -r '.selectors | length // 0' "$OUTPUT" 2>/dev/null)
@@ -482,14 +491,15 @@ detect_phone_type() {
     local AREA_CODE="${NATIONAL:0:3}"
     local EXCHANGE="${NATIONAL:3:3}"
     
-    # Known VoIP/Virtual prefixes (incomplete list)
+    # Non-geographic NANP service codes: 456 (inbound international) and the 5XX
+    # personal-communications-service codes. Not a VoIP list (incomplete; see nanpa.com).
     VOIP_PREFIXES=("456" "500" "521" "522" "523" "524" "525" "526" "527" "528" "529" "533" "544" "566" "577" "588")
     
     # Toll-free prefixes
     TOLLFREE_PREFIXES=("800" "833" "844" "855" "866" "877" "888")
     
     # Premium rate
-    PREMIUM_PREFIXES=("900" "976")
+    PREMIUM_PREFIXES=("900")  # 976 is a premium *exchange* (NXX), not an area code
     
     PHONE_TYPE="Unknown"
     PHONE_NOTES=""
@@ -515,17 +525,14 @@ detect_phone_type() {
     # Check VoIP indicators
     for prefix in "${VOIP_PREFIXES[@]}"; do
         if [ "$AREA_CODE" = "$prefix" ]; then
-            PHONE_TYPE="Likely VoIP/Virtual"
-            PHONE_NOTES="VoIP numbers are easy to obtain anonymously"
+            PHONE_TYPE="Non-geographic service code"
+            PHONE_NOTES="Non-geographic NANP code (456/5XX); line type must be confirmed with carrier data"
             break
         fi
     done
     
-    # 983 area code (mentioned in scam case)
-    if [ "$AREA_CODE" = "983" ]; then
-        PHONE_TYPE="VoIP/Virtual Number"
-        PHONE_NOTES="983 is a newer area code often associated with VoIP services. Common in scam operations."
-    fi
+    # 983 is a geographic overlay of 303/720 (Denver, CO; in service since 2022),
+    # not a VoIP-specific code, so no special classification is applied here.
     
     # Output findings
     cat << EOF > "$OUTPUT"
@@ -563,7 +570,7 @@ lookup_area_code() {
     # Fallback: use static lookup for common codes
     
     case "$AREA_CODE" in
-        983) LOCATION="Eastern North Carolina (VoIP overlay)" ;;
+        983) LOCATION="Denver area, CO (overlay of 303/720)" ;;
         212) LOCATION="New York City, NY" ;;
         213) LOCATION="Los Angeles, CA" ;;
         312) LOCATION="Chicago, IL" ;;
@@ -574,7 +581,7 @@ lookup_area_code() {
         713) LOCATION="Houston, TX" ;;
         972) LOCATION="Dallas, TX" ;;
         800|833|844|855|866|877|888) LOCATION="Toll-Free (Nationwide)" ;;
-        900|976) LOCATION="Premium Rate" ;;
+        900) LOCATION="Premium Rate" ;;
         *) LOCATION="Unknown - check carrier lookup" ;;
     esac
     
@@ -936,7 +943,7 @@ PHONE TYPE INDICATORS
 ═══════════════════════════════════════════════════════════════════════════
 - VoIP/Virtual: Often anonymous, easy to obtain, common in scams
 - Toll-Free (800, etc.): Business numbers, but also used by scammers
-- Premium (900, 976): WARNING - Charges apply, often scams
+- Premium (900 area code; 976 exchanges): WARNING - Charges apply, often scams
 - Mobile: Standard cell phone
 - Landline: Traditional phone line
 

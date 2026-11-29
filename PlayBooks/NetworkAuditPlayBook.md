@@ -210,7 +210,8 @@ for that protocol; do not infer WPA3 password recoverability from a WPA2 capture
 
 - Verify handshake validity:
   ```bash
-  # aircrack-ng -J output captured.cap
+  # aircrack-ng captured.cap   # lists each BSSID with its captured handshake count
+  # (-J/-j only export legacy HCCAP/HCCAPX files; current hashcat uses hcxpcapngtool -> mode 22000)
   ```
 - Attempt dictionary attack (with pre-approved wordlist):
   ```bash
@@ -341,7 +342,8 @@ NSE vulnerability checks can probe services and may create load or trigger fragi
 Using Responder only on an isolated, explicitly approved test segment:
 - Responder can answer/poison name-resolution requests and capture challenge-response material; it is not a passive listener. Confirm the interface and VLAN are the dedicated test environment before starting it. Use a passive capture for observation-only work.
   ```bash
-  # responder -I eth0 -rdwv
+  # responder -I eth0 -v
+  # Responder 3.2.x has no -r option and -d now enables DHCP poisoning; add -w only if rogue WPAD is in scope
   ```
 - Use dedicated test accounts and synthetic credentials only; do not capture or crack employee credentials.
 - Validate the relevant name-resolution protections and alerting using the approved test scenario.

@@ -231,17 +231,20 @@ High-quality machining means tighter tolerances between plug and shell. Tighter 
 
 #### Lock Grading Systems
 
-**ANSI/BHMA (US residential):**
+**ANSI/BHMA (US):**
 
-| Grade | Use | Cycle rating | Security |
+Grades are defined per product standard, and cycle-test requirements differ between standards and editions. The figures below are for bored locks (ANSI/BHMA A156.2) as listed in [Allegion's "Understanding BHMA Grading & Testing" (2013)](https://dev-cs-schlage-commercial.allegion.com/content/dam/allegion-us-2/web-files/allegion/information-documents/Understanding_BHMA_Grading_and_Testing_009968.pdf); check the current edition of the relevant standard for exact requirements.
+
+| Grade | Use | Cycle test (A156.2 bored locks) | Level |
 |-------|-----|-------------|---------|
-| Grade 1 | Commercial | 250,000 cycles | Highest residential |
-| Grade 2 | Heavy residential | 150,000 cycles | Mid |
-| Grade 3 | Residential | 100,000 cycles | Minimum |
+| Grade 1 | Heavy-duty, mostly commercial | 1,000,000 cycles | Highest |
+| Grade 2 | Intermediate | 400,000 cycles | Intermediate |
+| Grade 3 | Basic | 200,000 cycles | Basic |
 
-**European EN 1303 / EN 12209:**
-- Classes 1–6 for cylinders; Classes A–E for attack resistance
-- Higher class = tested against progressively sophisticated attacks
+**European EN 1303 (cylinders) / EN 12209 (locks):**
+- EN 1303:2015 uses an 8-digit code: key-related security grades 1–6 (digit 7) and attack (intrusion) resistance grades 0, A–D (digit 8)
+- Higher grade = more key differs and tumblers, or longer resistance to drilling and pulling attacks
+- EN 12209 classifies mechanical locks separately; check the current editions of both standards
 
 **Sold Secure (UK):**
 - Bronze / Silver / Gold / Diamond ratings

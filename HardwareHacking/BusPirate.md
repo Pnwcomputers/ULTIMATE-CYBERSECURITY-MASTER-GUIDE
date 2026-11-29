@@ -48,9 +48,9 @@ This example is for a compatible SPI flash chip in an isolated, authorized setup
 - Install and use a serial terminal supported by your operating system. Locate the Bus Pirate’s command-line serial port and use the baud rate documented for the device/firmware. On Debian-based Linux, one terminal option is:
   ```bash
   sudo apt-get install screen
-  sudo screen /dev/ttyUSB0 115200
+  sudo screen /dev/ttyACM0 115200
   ```
-  Replace the example port and settings with the values for your system.
+  Replace the example port and settings with the values for your system. Bus Pirate 5/6 firmware exposes two USB CDC serial ports (user terminal and binary interface) plus a mass-storage device, so on Linux they normally appear as `/dev/ttyACM*`; the lower-numbered port is usually the terminal ([Quick Setup](https://docs.buspirate.com/docs/tutorial-basics/quick-setup/)). An FTDI-based legacy Bus Pirate v3 instead appears as `/dev/ttyUSB*` and uses the older v3 command set, not the `flash` commands shown below.
 
 ### 2. Connect signals
 With power off and the target isolated as appropriate, connect common ground and the model-specific SPI signals:

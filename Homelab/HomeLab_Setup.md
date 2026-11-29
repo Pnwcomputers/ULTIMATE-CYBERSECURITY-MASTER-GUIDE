@@ -460,7 +460,7 @@ qm set 100 --net4 virtio,bridge=vmbr1,tag=99
 qm set 200 --net0 virtio,bridge=vmbr1,tag=20
 
 # Metasploitable on Target VLAN
-qm set 320 --net0 virtio,bridge=vmbr1,tag=30
+qm set 320 --net0 e1000,bridge=vmbr1,tag=30   # legacy Ubuntu 8.04 guest: emulated e1000 NIC
 
 # Security Onion on Blue Team VLAN
 qm set 410 --net0 virtio,bridge=vmbr1,tag=40
@@ -526,8 +526,12 @@ pvesm add nfs truenas-nfs --server <truenas-ip> --export /mnt/tank/proxmox --con
 
 **High Availability** (Optional for lab):
 ```bash
-# Create HA group for critical VMs (OPNsense, monitoring)
-ha-manager add <vmid> --group <groupname> --max_restart 3
+# Proxmox VE 8.x and earlier: HA group assignment for critical VMs (OPNsense, monitoring)
+ha-manager add vm:<vmid> --group <groupname> --max_restart 3
+
+# Proxmox VE 9.0+: HA groups are deprecated and migrated to HA node-affinity rules
+ha-manager add vm:<vmid> --max_restart 3
+ha-manager rules add node-affinity ha-rule-<vmid> --resources vm:<vmid> --nodes <node1>,<node2>
 ```
 
 #### Network Configuration in Proxmox
@@ -752,7 +756,8 @@ qm create 300 --name dc01-target --memory 16384 --cores 4 \
     --net0 virtio,bridge=vmbr1,tag=30 \
     --cdrom "local:iso/$WIN_SERVER_ISO" \
     --scsi0 local-lvm:80 --scsihw virtio-scsi-pci \
-    --ostype win10
+    --ostype win11
+# Proxmox ostype: win11 = Windows 11/2022/2025; use win10 only for 2016/2019.
 
 qm start 300
 ```
@@ -832,11 +837,15 @@ cd /var/lib/vz/template/iso/
 wget https://sourceforge.net/projects/metasploitable/files/Metasploitable2/metasploitable-linux-2.0.0.zip
 unzip metasploitable-linux-2.0.0.zip
 
+# Metasploitable 2 is an Ubuntu 8.04 guest. Emulated e1000 NIC and IDE disk
+# are the conservative choice for such an old kernel; virtio/SCSI may or may
+# not work and has not been tested here.
 qm create 320 --name metasploitable2 --memory 2048 --cores 1 \
-    --net0 virtio,bridge=vmbr1,tag=30
-qm importdisk 320 Metasploitable.vmdk local-lvm
-qm set 320 --scsi0 local-lvm:vm-320-disk-0
-qm set 320 --boot order=scsi0
+    --net0 e1000,bridge=vmbr1,tag=30
+# The zip extracts into a Metasploitable2-Linux/ directory.
+qm importdisk 320 Metasploitable2-Linux/Metasploitable.vmdk local-lvm
+qm set 320 --ide0 local-lvm:vm-320-disk-0
+qm set 320 --boot order=ide0
 
 # Configure static IP: 10.30.30.70
 # Credentials: msfadmin / msfadmin
@@ -872,14 +881,16 @@ qm create 322 --name dvwa-ubuntu --memory 4096 --cores 2 \
 # external adapter or default route.
 OWASP_BWA_OVA='REPLACE-WITH-VERIFIED-LOCAL-FILENAME.ova'
 test -f "$OWASP_BWA_OVA" || { echo "Set the verified local OVA filename"; exit 1; }
-qm importovf 323 "$OWASP_BWA_OVA" local-lvm
+# qm importovf reads an .ovf manifest, not the .ova archive; extract it first.
+tar -xf "$OWASP_BWA_OVA"
+qm importovf 323 REPLACE-WITH-EXTRACTED-MANIFEST.ovf local-lvm
 qm set 323 --name owasp-bwa --net0 virtio,bridge=vmbr1,tag=30
 # IP: 10.30.30.73
 ```
 
 #### HackTheBox-Style Custom Targets
 
-**Option 1**: Download retired HTB machines (with VIP subscription)
+**Option 1**: Play retired HTB machines online over HTB's VPN (VIP subscription); HTB hosts them and does not provide images for local import
 **Option 2**: Build custom vulnerable VMs based on CTF writeups
 **Option 3**: Use VulnHub VMs
 
@@ -888,8 +899,10 @@ qm set 323 --name owasp-bwa --net0 virtio,bridge=vmbr1,tag=30
 cd /var/lib/vz/template/iso/
 wget https://download.vulnhub.com/mrrobot/mrRobot.ova
 
-qm importovf 330 mrRobot.ova local-lvm
-qm set 330 --name htb-mrrobot --net0 virtio,bridge=vmbr1,tag=30
+# Extract the OVA; qm importovf takes the .ovf manifest inside it.
+tar -xf mrRobot.ova
+qm importovf 330 REPLACE-WITH-EXTRACTED-MANIFEST.ovf local-lvm
+qm set 330 --name vulnhub-mrrobot --net0 virtio,bridge=vmbr1,tag=30
 # IPs: 10.30.30.80-90 for custom targets
 ```
 
@@ -1021,9 +1034,9 @@ daily-use or production host.
 # Import custom extensions
 ```
 
-**OWASP ZAP**:
+**ZAP (formerly OWASP ZAP; "ZAP by Checkmarx" since 2024)**:
 ```bash
-# Already on Kali
+# Kali package: zaproxy
 # Launch with API enabled for automation
 # Enable the API only when required. Set a random key in protected local
 # configuration, restrict allowed clients to the lab, and bind to a lab-only
@@ -1104,6 +1117,12 @@ terraform {
   }
 }
 
+# The resource blocks below follow the schema in the provider's upstream
+# docs/resources/vm_qemu.md for recent 3.0.x releases (e.g. v3.0.1-rc10 and
+# v3.0.2-rc*: cpu {} block, disk slot/type, required network id). Earlier
+# 3.0.1 release candidates (top-level cores) and 2.x releases use a different
+# schema; check the docs for the exact version you pin before plan/apply.
+
 variable "pm_api_url" { type = string }
 variable "pm_user" { type = string }
 variable "pm_api_token_id" { type = string }
@@ -1124,19 +1143,32 @@ resource "proxmox_vm_qemu" "kali" {
   name        = "kali-primary"
   target_node = "pve-node1"
   clone       = "kali-template"
-  cores       = 6
   memory      = 16384
   
+  cpu {
+    cores = 6
+  }
+  
   network {
+    id     = 0
     bridge = "vmbr1"
     model  = "virtio"
     tag    = 20
   }
   
   disk {
+    slot    = "scsi0"
+    type    = "disk"
     storage = "local-lvm"
     size    = "40G"
-    type    = "scsi"
+  }
+  
+  # ipconfig0 is a Proxmox cloud-init setting: it only takes effect when the
+  # VM has a cloud-init drive and the template's guest runs cloud-init.
+  disk {
+    slot    = "ide2"
+    type    = "cloudinit"
+    storage = "local-lvm"
   }
   
   ipconfig0 = "ip=10.20.20.10/24"
@@ -1147,22 +1179,30 @@ resource "proxmox_vm_qemu" "metasploitable2" {
   name        = "metasploitable2"
   target_node = "pve-node1"
   clone       = "metasploitable2-template"
-  cores       = 1
   memory      = 2048
   
+  cpu {
+    cores = 1
+  }
+  
+  # Legacy Ubuntu 8.04 guest: emulated e1000/IDE devices are the conservative
+  # choice (see the manual import notes above).
   network {
+    id     = 0
     bridge = "vmbr1"
-    model  = "virtio"
+    model  = "e1000"
     tag    = 30
   }
   
   disk {
+    slot    = "ide0"
+    type    = "disk"
     storage = "local-lvm"
     size    = "10G"
-    type    = "scsi"
   }
   
-  ipconfig0 = "ip=10.30.30.70/24"
+  # Metasploitable 2 has no cloud-init, so ipconfig0 would not apply.
+  # Set the static IP (10.30.30.70/24) inside the guest instead.
 }
 
 # Repeat for all VMs...
@@ -1356,9 +1396,9 @@ Configure SPAN on the managed switch or place a network TAP between the monitore
 ```
 
 **Alert-rule workflow**:
-Configure NIDS rules through Security Onion's Detections interface and follow the installed 2.4 release's documented rule workflow. Security Onion includes ET Open and provides a test utility for rules; test a candidate against a known capture on a sensor/import node before applying it. Do not edit a file path or restart a system service copied from another Suricata deployment: Security Onion manages its services and rule state. A rule match is not reliable proof of a specific tool, payload, or successful attack. Review alerts with packet context and expected false positives. See the [Security Onion Suricata documentation](https://docs.securityonion.net/en/2.4/suricata.html) and [NIDS ruleset documentation](https://docs.securityonion.net/en/2.4/nids.html).
+Configure NIDS rules through Security Onion's Detections interface and follow the installed release's documented rule workflow (Security Onion 2.4 reached end of life on October 1, 2026; use Security Onion 3 and its documentation). Security Onion includes ET Open and provides a test utility for rules; test a candidate against a known capture on a sensor/import node before applying it. Do not edit a file path or restart a system service copied from another Suricata deployment: Security Onion manages its services and rule state. A rule match is not reliable proof of a specific tool, payload, or successful attack. Review alerts with packet context and expected false positives. See the [Security Onion Suricata documentation](https://docs.securityonion.net/en/3/main/suricata/), [NIDS ruleset documentation](https://docs.securityonion.net/en/3/main/nids/) and [end-of-life notice](https://docs.securityonion.net/en/3/main/eol/).
 
-**Kibana Dashboard Access**: https://10.40.40.10
+**Security Onion Console (SOC) Access**: https://10.40.40.10 (Kibana is reached from the SOC sidebar link with the same SOC credentials)
 
 ### Splunk Free Deployment
 
@@ -1377,6 +1417,8 @@ test -f "$SPLUNK_DEB" || { echo "Set SPLUNK_DEB to the verified package"; exit 1
 sudo dpkg -i "$SPLUNK_DEB"
 sudo /opt/splunk/bin/splunk start --accept-license
 sudo /opt/splunk/bin/splunk enable boot-start
+# Enable receiving so forwarders can send to 9997 (prompts for admin credentials).
+sudo /opt/splunk/bin/splunk enable listen 9997
 ```
 
 **Configure Log Forwarding**:
@@ -1387,11 +1429,11 @@ On Windows targets:
 # Download and install from Splunk website
 # Configure outputs.conf to send to 10.40.40.11:9997
 
-# Forward Windows Event Logs
-Add-WindowsFeature -Name RSAT-AD-PowerShell
-Install-WindowsFeature -Name Windows-EventCollector
-
-# Configure Windows Event Forwarding to Splunk
+# Forward Windows Event Logs: the Universal Forwarder reads them directly via
+# [WinEventLog://Security] (and similar) stanzas in inputs.conf.
+# Optional Windows Event Forwarding (WEF) instead: the Event Collector service is
+# built in (not an installable feature); on the collector run, elevated:
+wecutil qc
 ```
 
 On Linux targets:
@@ -1795,7 +1837,7 @@ Use the phases below as a planning framework, not a timeline or a claim that ski
 - DEF CON (Las Vegas, August)
 - Black Hat USA (Las Vegas, July/August)
 - BSides (local chapters worldwide)
-- ShmooCon (Washington DC)
+- ShmooCon (Washington DC; the January 2025 event was the final edition, as organizers announced in 2024)
 
 ---
 
@@ -1908,7 +1950,7 @@ qm delsnapshot <vmid> <snapshot-name>
 
 **IDS Alerts Location**:
 - OPNsense: /var/log/suricata/eve.json
-- Security Onion: Kibana dashboard
+- Security Onion: SOC Alerts page (Kibana linked from SOC)
 - Splunk: Search interface
 - Wazuh: Web UI alerts
 

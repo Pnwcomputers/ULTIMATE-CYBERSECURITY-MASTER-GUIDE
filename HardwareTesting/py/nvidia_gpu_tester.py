@@ -22,7 +22,8 @@ What this script DOES:
 Changes in v2.3.2:
   • gpu-burn result parsing no longer false-fails on the literal word
     "errors" (e.g. "errors: 0"); it now keys on FAULTY / nonzero counts.
-  • Throttle telemetry understands the 590-era field rename
+  • Throttle telemetry understands the nvidia-smi field rename (present by
+    the R535 branch)
     (clocks_throttle_reasons.* -> clocks_event_reasons.*). When neither set
     is supported, the Thermal Throttling check reports REVIEW instead of a
     silent PASS, and verdicts are now tri-state (PASS / FAIL / REVIEW).
@@ -45,7 +46,10 @@ Install baseline:
 
 Optional:
   # memtest_vulkan: install/build from trusted package source or upstream
-  # gpu-burn: build from upstream if CUDA stress is desired
+  # gpu-burn: build from upstream if CUDA stress is desired. gpu-burn loads
+  #   compare.fatbin from its working directory; this script runs it from
+  #   /usr/local/share/gpu-burn (where install_testbench_tools.sh copies it),
+  #   the resolved gpu-burn binary's directory, or ~/src/gpu-burn.
   pamac build gputest libpng12
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """
@@ -117,7 +121,7 @@ KERNEL_PATTERNS = [
     r"nvidia.*timeout",
 ]
 
-# Throttle-reason suffixes. As of the 590 driver branch nvidia-smi renamed the
+# Throttle-reason suffixes. By the R535 driver branch nvidia-smi had renamed the
 # field family from clocks_throttle_reasons.* to clocks_event_reasons.*; both
 # variants are probed and whichever the driver supports is used.
 THROTTLE_REASON_SUFFIXES = [
@@ -153,7 +157,7 @@ SMI_FIELDS_DESIRED = [
     "clocks_throttle_reasons.sw_thermal_slowdown",
     "clocks_throttle_reasons.hw_power_brake_slowdown",
     "clocks_throttle_reasons.sw_power_cap",
-    # 590-era rename fallback; unsupported variants are dropped by the probe.
+    # Newer (R535+) field-name fallback; unsupported variants are dropped by the probe.
     "clocks_event_reasons.active",
     "clocks_event_reasons.hw_thermal_slowdown",
     "clocks_event_reasons.sw_thermal_slowdown",
@@ -496,7 +500,7 @@ class NvidiaMonitor:
     def _tr(d: dict, suffix: str) -> str:
         """Read a throttle reason from whichever field family the driver used.
 
-        Prefers clocks_throttle_reasons.* and falls back to the 590-era
+        Prefers clocks_throttle_reasons.* and falls back to the newer (R535+)
         clocks_event_reasons.* so values are counted exactly once even if a
         driver happens to alias both.
         """
@@ -988,13 +992,47 @@ class NvidiaGPUTester:
                 self.data["errors"].append(f"glmark2 returned rc={rc}.")
         self.data["tests"]["glmark2"] = f"Command: {' '.join(cmd)}\nResult: {result}"
 
+    @staticmethod
+    def _gpu_burn_kernel_candidates() -> list:
+        """Directories that may hold gpu-burn's compare.fatbin, in search order."""
+        candidates = [Path("/usr/local/share/gpu-burn")]
+        burn = shutil.which("gpu-burn")
+        if burn:
+            candidates.append(Path(os.path.realpath(burn)).parent)
+        candidates.append(Path.home() / "src" / "gpu-burn")
+        seen, ordered = set(), []
+        for d in candidates:
+            if d not in seen:
+                seen.add(d)
+                ordered.append(d)
+        return ordered
+
+    def _gpu_burn_kernel_dir(self) -> Optional[Path]:
+        return next((d for d in self._gpu_burn_kernel_candidates() if (d / "compare.fatbin").is_file()), None)
+
     def run_gpu_burn(self, duration: int):
         print("\n[5/6] NVIDIA CUDA compute stress (gpu-burn)...")
         if not self._which("gpu-burn"):
             self.data["tests"]["gpu_burn"] = "SKIPPED - gpu-burn not installed."
             self.data["warnings"].append("gpu-burn not installed; CUDA compute stress skipped.")
             return
-        lines, timed_out, rc = self.runner.run_streaming(["gpu-burn", str(duration)], timeout=duration + 60, label="gpu-burn")
+        kernel_dir = self._gpu_burn_kernel_dir()
+        if kernel_dir is None:
+            self.data["tests"]["gpu_burn"] = (
+                "SKIPPED - gpu-burn compare kernel (compare.fatbin) not found.\n"
+                "Searched: " + ", ".join(str(d) for d in self._gpu_burn_kernel_candidates())
+            )
+            self.data["warnings"].append(
+                "gpu-burn is installed but compare.fatbin was not found; gpu-burn loads it from its "
+                "working directory. Re-run install_testbench_tools.sh or copy compare.fatbin from the "
+                "gpu-burn build directory to /usr/local/share/gpu-burn/."
+            )
+            return
+        # gpu-burn opens its default compare kernel ("compare.fatbin") relative to
+        # the current working directory, so run it from the directory that holds it.
+        lines, timed_out, rc = self.runner.run_streaming(
+            ["gpu-burn", str(duration)], timeout=duration + 60, cwd=str(kernel_dir), label="gpu-burn"
+        )
         text = "\n".join(lines)
         is_fault, fault_lines = self._classify_gpu_burn_lines(lines)
         if is_fault:

@@ -234,14 +234,14 @@ Compose refuses to start if either required value is missing. **This local examp
 Create `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   splunk:
     image: splunk/splunk:${SPLUNK_TAG:?Set vetted SPLUNK_TAG in .env}
     container_name: splunk
     environment:
       - SPLUNK_START_ARGS=--accept-license
+      # Required by 10.x splunk/splunk images (per the Docker Hub image page)
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
       - SPLUNK_PASSWORD=${SPLUNK_PASSWORD:?Set SPLUNK_PASSWORD in .env}
       - SPLUNK_LICENSE_URI=Free
     ports:
@@ -327,6 +327,8 @@ sudo -u splunk /opt/splunk/bin/splunk enable listen 9997
 6. Click **Next** → **Review** → **Submit**
 
 **Via inputs.conf:**
+
+> **Privileged port note:** Splunk installed above runs as the non-root `splunk` user, and Linux does not let an unprivileged process bind ports below 1024 (such as 514) without extra capability. Use a port of 1024 or higher, or a dedicated syslog receiver (for example rsyslog or Splunk Connect for Syslog) that writes files for Splunk to monitor.
 
 Create `/opt/splunk/etc/system/local/inputs.conf`:
 
@@ -479,7 +481,8 @@ sourcetype = WinEventLog:Application
 [WinEventLog://Microsoft-Windows-Sysmon/Operational]
 disabled = 0
 index = sysmon
-sourcetype = XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+sourcetype = XmlWinEventLog
+source = XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
 renderXml = true
 
 # ==================== PowerShell Logging ====================
@@ -501,6 +504,8 @@ disabled = 0
 index = windows
 sourcetype = WinEventLog:Defender
 ```
+
+> **Sourcetype note:** Splunk Add-on for Windows 5.0.0+ uses the generic `WinEventLog`/`XmlWinEventLog` sourcetypes and renames legacy `WinEventLog:Security`-style sourcetypes at search time; the channel stays in `source` (for example `source="WinEventLog:Security"`). The searches below therefore filter on `source`. See [Sourcetypes for the Splunk Add-on for Windows](https://docs.splunk.com/Documentation/WindowsAddOn/latest/User/SourcetypesandCIMdatamodelinfo).
 
 ### Step 6.4: Configure Outputs
 
@@ -616,7 +621,12 @@ server = <SPLUNK-SERVER-IP>:9997
 ### Step 7.4: Enable Boot Start
 
 ```bash
-sudo /opt/splunkforwarder/bin/splunk enable boot-start -user splunk
+# Current UF Linux packages create a least-privileged `splunkfwd` user (shown in
+# Splunk's 9.1+ UF docs); the `splunk` account from Step 1.3 exists only on the server.
+# Stop the forwarder started as root in Step 7.2 before changing ownership/boot-start
+sudo /opt/splunkforwarder/bin/splunk stop
+sudo chown -R splunkfwd:splunkfwd /opt/splunkforwarder
+sudo /opt/splunkforwarder/bin/splunk enable boot-start -systemd-managed 1 -user splunkfwd -group splunkfwd
 sudo systemctl start SplunkForwarder
 sudo systemctl status SplunkForwarder
 ```
@@ -682,7 +692,7 @@ earliest=01/01/2024:00:00:00 latest=01/31/2024:23:59:59
 #### Failed Windows Logins
 
 ```spl
-index=windows sourcetype="WinEventLog:Security" EventCode=4625
+index=windows source="WinEventLog:Security" EventCode=4625
 | stats count by Account_Name, Source_Network_Address
 | sort -count
 | head 20
@@ -691,7 +701,7 @@ index=windows sourcetype="WinEventLog:Security" EventCode=4625
 #### Successful Logins from Unusual Locations
 
 ```spl
-index=windows sourcetype="WinEventLog:Security" EventCode=4624 Logon_Type=10
+index=windows source="WinEventLog:Security" EventCode=4624 Logon_Type=10
 | stats count by Account_Name, Source_Network_Address
 | sort -count
 ```
@@ -731,7 +741,7 @@ index=sysmon EventCode=10 TargetImage="*lsass.exe"
 #### New Service Installation
 
 ```spl
-index=windows sourcetype="WinEventLog:System" EventCode=7045
+index=windows source="WinEventLog:System" EventCode=7045
 | table _time, ComputerName, Service_Name, Service_File_Name, Service_Type
 ```
 
@@ -763,7 +773,7 @@ index=windows earliest=-7d
 #### Authentication Summary
 
 ```spl
-index=windows sourcetype="WinEventLog:Security" (EventCode=4624 OR EventCode=4625)
+index=windows source="WinEventLog:Security" (EventCode=4624 OR EventCode=4625)
 | eval Status=if(EventCode=4624, "Success", "Failure")
 | stats count by Status, Account_Name
 | sort -count
@@ -788,7 +798,7 @@ index=windows sourcetype="WinEventLog:Security" (EventCode=4624 OR EventCode=462
 
 **Search:**
 ```spl
-index=windows sourcetype="WinEventLog:Security" EventCode=4625
+index=windows source="WinEventLog:Security" EventCode=4625
 | stats count by Account_Name, Source_Network_Address
 | where count > 10
 ```
@@ -825,21 +835,24 @@ coldPath = $SPLUNK_DB/windows/colddb
 thawedPath = $SPLUNK_DB/windows/thaweddb
 maxDataSize = auto_high_volume
 maxTotalDataSizeMB = 50000
-frozenTimePeriodInSecs = 2592000  # 30 days
+# 30 days (Splunk .conf files do not support inline comments)
+frozenTimePeriodInSecs = 2592000
 
 [linux]
 homePath = $SPLUNK_DB/linux/db
 coldPath = $SPLUNK_DB/linux/colddb
 thawedPath = $SPLUNK_DB/linux/thaweddb
 maxTotalDataSizeMB = 20000
-frozenTimePeriodInSecs = 2592000  # 30 days
+# 30 days
+frozenTimePeriodInSecs = 2592000
 
 [sysmon]
 homePath = $SPLUNK_DB/sysmon/db
 coldPath = $SPLUNK_DB/sysmon/colddb
 thawedPath = $SPLUNK_DB/sysmon/thaweddb
 maxTotalDataSizeMB = 100000
-frozenTimePeriodInSecs = 7776000  # 90 days
+# 90 days
+frozenTimePeriodInSecs = 7776000
 ```
 
 ### Monitor Index Usage
@@ -908,8 +921,9 @@ Get-Content "C:\Program Files\SplunkUniversalForwarder\var\log\splunk\splunkd.lo
 
 ### License Exceeded (Free Tier)
 
+Check daily indexing volume (SPL does not treat `#` as a comment; use triple-backtick comments inside SPL if needed):
+
 ```spl
-# Check daily indexing volume
 index=_internal source=*license_usage.log type=Usage
 | timechart span=1d sum(b) as bytes
 | eval GB=round(bytes/1024/1024/1024, 2)
@@ -1000,8 +1014,7 @@ and [audit.conf reference](https://help.splunk.com/en/splunk-enterprise/administ
 ### Community & Training
 
 - [Splunk Community](https://community.splunk.com/)
-- [Splunk Education](https://www.splunk.com/en_us/training.html)
-- [Splunk Fundamentals 1](https://www.splunk.com/en_us/training/courses/splunk-fundamentals-1.html) (Free)
+- [Splunk Education](https://www.splunk.com/en_us/training.html) (the former Splunk Fundamentals courses are retired; browse the current free courses here)
 - [Boss of the SOC (BOTS)](https://www.splunk.com/en_us/blog/tag/boss-of-the-soc.html) (Practice datasets)
 
 ### Detection Content

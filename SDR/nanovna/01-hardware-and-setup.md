@@ -100,21 +100,29 @@ generator for anything meaningful.
 |---|---|---|
 | Display | 2.8" resistive touch, 320×240 | 4.0" resistive touch, 480×320 |
 | MCU | STM32F072 | STM32F303 (more RAM/flash) |
-| Sweep points | 101 | 101 / 201 / 301 / 401 selectable |
-| Calibration slots | 5 (0–4) | 7 (0–6) |
-| Battery | ~400–450 mAh (~2 h) | ~1900–2000 mAh (~4–5 h) |
+| Sweep points | 101 max (NanoVNA-D offers 51 / 101) | 401 max (NanoVNA-D offers 51 / 101 / 201 / 301 / 401) |
+| Calibration slots | 5 (0–4) in NanoVNA-D F072 builds | 7 (0–6) in NanoVNA-D F303 builds |
+| Battery | Varies by batch — read the cell label | Varies by batch — read the cell label |
 | microSD slot | No | Yes (on most units — screenshots, S1P/S2P) |
-| Frequency range | 9 kHz – 1.5 GHz | 9 kHz – 1.5 GHz |
+| Frequency range | Rated up to 1.5 GHz (rev 3.4+); lower limit firmware-dependent | Rated up to 1.5 GHz; lower limit firmware-dependent |
 | Connectors | 2× SMA female (CH0, CH1) | 2× SMA female (CH0, CH1) |
 | USB | Micro-USB or USB-C depending on batch | Usually USB-C |
 | Size / pocketability | Genuinely pocketable | Bag-sized |
+
+Sources: [nanovna.com](https://nanovna.com/) gives up to 1.5 GHz (with reduced
+dynamic range and more uncertainty above that) for NanoVNA-H rev 3.4+ and H4,
+but no lower limit. Slot and point counts come from DiSlord NanoVNA-D source
+(`SAVEAREA_MAX` in [hardware.h](https://github.com/DiSlord/NanoVNA-D/blob/master/hardware.h),
+`SWEEP_POINTS_MAX`/`POINTS_SET` in [nanovna.h](https://github.com/DiSlord/NanoVNA-D/blob/master/nanovna.h)).
+NanoVNA-D lets you enter frequencies outside the rated range; that does not mean
+measurements there meet any accuracy spec. Other firmware can differ.
 
 **Which to grab for what:**
 
 - **H (3.7)** — the field unit. Goes in a jacket pocket, runs a quick VSWR check
   at the top of a ladder, gets tossed in a truck bin. 101 points is plenty when
   you're sweeping a narrow band.
-- **H4** — the bench/site unit. 401 points means you can sweep 9 kHz – 1.5 GHz
+- **H4** — the bench/site unit. 401 points means you can sweep the full rated range
   in one shot with meaningful resolution, the bigger screen makes the Smith
   chart actually readable, and the SD card means you can log S1P files at a
   customer site without a laptop.

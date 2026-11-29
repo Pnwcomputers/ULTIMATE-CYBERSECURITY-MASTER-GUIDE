@@ -5,7 +5,7 @@
 **Deception sensor integration:** [OpenCanary/Cowrie/DIY → Wazuh](../HoneyPot/wazuh-honeypot-integration.md) supplies native JSON log sources, custom severity rules and dashboard guidance. Includes [Pi](../HoneyPot/raspberry-pi-honeypot-lab.md), [Proxmox](../HoneyPot/proxmox-vm-honeynet.md), and [ESP32-S3](../HoneyPot/esp32-s3-honeypots.md) deployment options. Correlate with wireless Kismet/nzyme using independent AP/client evidence.
 
 ## 🎯 Purpose
-Wazuh SIEM and XDR deployment guide - covering Wazuh manager installation, agent deployment across Windows/Linux, built-in detection rules, vulnerability assessment, compliance modules, and integration with ELK/OpenSearch.
+Wazuh SIEM and XDR deployment guide - covering the Wazuh Docker stack, agent deployment across Windows/Linux, verification, and hardening. Vulnerability detection, active response, and compliance modules are Wazuh features this guide does not configure; see the [Wazuh documentation](https://documentation.wazuh.com/current/).
 
 ## ⚙️ Function
 Covers the Wazuh 4.14 Docker stack, agent enrollment, log collection and file integrity monitoring (FIM) checks, troubleshooting, and deployment hardening.
@@ -221,7 +221,7 @@ On Linux, [Docker's published-port rules](https://docs.docker.com/engine/network
 ### Method 1: Dashboard-Generated Command (Recommended)
 
 1. Log into the Wazuh Dashboard
-2. Navigate to **Agents → Deploy new agent**
+2. Open the menu (☰), expand **Agents management**, select **Summary**, then click **Deploy new agent**
 3. Select **Windows** as the operating system
 4. Enter your Wazuh Manager IP address
 5. Optionally assign an agent name and group
@@ -353,9 +353,9 @@ Use the [Wazuh 4.14 Docker password rotation procedure](https://documentation.wa
 
 Groups allow you to apply specific configurations to sets of agents:
 
-1. Navigate to **Management → Groups**
+1. Navigate to **Agents management → Groups**
 2. Click **Add new group**
-3. Name the group (e.g., `windows-servers`, `linux-workstations`)
+3. Name the group (e.g., `windows-servers`, `linux-workstations`) and click **Save new group**
 4. Assign agents to groups during deployment or via the dashboard
 
 ### Modifying Agent Configuration

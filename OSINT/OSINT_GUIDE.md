@@ -208,7 +208,7 @@ holehe research@example.invalid --only-used
 
 ~~~bash
 # Phone number OSINT
-phoneinfoga scan -n +1234567890
+phoneinfoga scan -n +12025550123
 ~~~
 
 - **Use Case**: Number-format, carrier and external-source leads; scanners require configuration.
@@ -342,7 +342,7 @@ monolith https://example.test -o evidence_$(date -u +%Y%m%dT%H%M%SZ).html
 monolith -j https://example.test -o archived.html
 ~~~
 
-- **Use Case**: Single-file capture with omissions/transformations to document. [Monolith](https://github.com/Y2Z/monolith) has no built-in JavaScript engine; current source offers optional browser-assisted `-B`, which is version-specific and can make additional requests. Capture is not automatically complete or authenticated.
+- **Use Case**: Single-file capture with omissions/transformations to document. [Monolith](https://github.com/Y2Z/monolith) has no built-in JavaScript engine. The meaning of `-B` is version-specific: in the v2.12.0 release it treats the `-d` domains as a blacklist, while unreleased master source repurposes `-B` to let an installed browser render the page first (which can make additional requests). Check `monolith -h` for the installed version. Capture is not automatically complete or authenticated.
 - **GitHub**: https://github.com/Y2Z/monolith
 
 #### **CutyCapt**
@@ -378,7 +378,7 @@ waybackpy --url "https://example.test" --save
 
 #### **Metagoofil**
 
-- **Use Case**: [The maintained opsdisk fork](https://github.com/opsdisk/metagoofil) discovers and optionally downloads public documents. It delegates metadata analysis to other tools; the old `-f results.html` recipe describes a different implementation.
+- **Use Case**: [The opsdisk fork](https://github.com/opsdisk/metagoofil) discovers and optionally downloads public documents. **Status:** upstream archived the repository on November 28, 2026 because Google search-result changes broke its search library; treat it as unmaintained and expect discovery to fail. It delegates metadata analysis to other tools; the old `-f results.html` recipe describes a different implementation.
 
 ~~~bash
 # Analyze already acquired local documents without uploading them.

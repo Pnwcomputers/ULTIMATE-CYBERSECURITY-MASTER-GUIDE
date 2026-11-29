@@ -308,7 +308,7 @@ When building custom lab sniffers or low-power embedded modules, these physical 
 ### 📡 nRF24L01+ (The 2.4 GHz Protocol Specialist)
 
 - **Proprietary 2.4 GHz Auditing:** Operates strictly in the 2.4 GHz ISM band. Used heavily to intercept and map packets from cheap commercial drones, RC toys, and custom micro-controller mesh systems.
-- **Mousejacking Analysis:** Many early non-Bluetooth wireless peripherals route data over unencrypted nRF24-compatible structures. Custom lab builds using software like *Logitacker* force the nRF24 module into a quasi-promiscuous mode to evaluate peripheral data vulnerabilities.
+- **Mousejacking Analysis:** Many early non-Bluetooth wireless peripherals route data over unencrypted nRF24-compatible structures. Research tooling uses an nRF24-family pseudo-promiscuous receive technique to evaluate peripheral data vulnerabilities (for example, Bastille's [MouseJack research firmware](https://github.com/BastilleResearch/mousejack) for nRF24LU1+-based dongles). *[LOGITacker](https://github.com/RoganDawes/LOGITacker)* is a separate Logitech-focused tool that runs on an **nRF52840** dongle, not on an nRF24L01+ module.
 
 ### Hardware Transceiver Matrix
 

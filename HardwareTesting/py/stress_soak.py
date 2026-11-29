@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-stress_soak.py — PNWC Hardware Stress & Reliability Soak Tester v1.0
+stress_soak.py — PNWC Hardware Stress & Reliability Soak Tester v1.1
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 What this does that the diagnostic scripts do NOT:
   • Hammers CPU + RAM + storage + GPU simultaneously (not sequentially)
@@ -1071,7 +1071,7 @@ Full CSV: `{csv_path}`*
 
 def main():
     parser = argparse.ArgumentParser(
-        description="PNWC Hardware Stress & Reliability Soak Tester v1.0"
+        description="PNWC Hardware Stress & Reliability Soak Tester v1.1"
     )
     parser.add_argument(
         "--mode", choices=list(MODES.keys()), default="standard",
@@ -1094,7 +1094,7 @@ def main():
     mode_cfg = MODES[args.mode]
 
     print("=" * 60)
-    print(f"  PNWC Stress & Reliability Soak Tester v1.0")
+    print(f"  PNWC Stress & Reliability Soak Tester v1.1")
     print(f"  Mode    : {mode_cfg['label']}")
     print(f"  memtest : {mode_cfg['mt_gb']}G × {mode_cfg['mt_passes']} pass(es)")
     print(f"  Stress  : {_fmt_s(mode_cfg['stress_s'])} combined load")

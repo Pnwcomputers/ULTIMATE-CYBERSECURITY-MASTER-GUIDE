@@ -159,12 +159,15 @@ MITRE ATLAS (Adversarial Threat Landscape for AI Systems) maps AI attack techniq
 
 | ATLAS Tactic | Example Techniques |
 |---|---|
-| **ML Attack Staging** | AML.T0000 - Develop Capabilities for AI attacks |
-| **Reconnaissance** | AML.T0002 - Discover ML Model Ontology |
-| **Resource Development** | AML.T0017 - Acquire Public ML Artifacts |
-| **ML Model Access** | AML.T0040 - ML Service Inference API |
-| **Exfiltration** | AML.T0024 - Exfiltration via ML Inference API |
-| **Impact** | AML.T0031 - Erode ML Model Integrity |
+| **AI Attack Staging** (formerly "ML Attack Staging") | AML.T0005 - Create Proxy AI Model |
+| **Reconnaissance** | AML.T0000 - Search Open Technical Databases |
+| **Resource Development** | AML.T0002 - Acquire Public AI Artifacts; AML.T0017 - Develop Capabilities |
+| **Discovery** | AML.T0013 - Discover AI Model Ontology |
+| **AI Model Access** | AML.T0040 - AI Model Inference API Access |
+| **Exfiltration** | AML.T0024 - Exfiltration via AI Inference API |
+| **Impact** | AML.T0031 - Erode AI Model Integrity |
+
+*IDs and names checked against the [mitre-atlas/atlas-data](https://github.com/mitre-atlas/atlas-data) `dist/ATLAS.yaml` (data version 5.6.0, checked November 2026); ATLAS now uses "AI" where older releases said "ML".*
 
 ---
 
@@ -285,7 +288,7 @@ curl http://localhost:11434/api/generate -d '{
 For homelab/NAS-hosted LLMs (see [`AI/offline-llm.md`](AI/offline-llm.md)):
 - Deploy Ollama as a TrueNAS app or via custom Docker compose
 - Bind to LAN IP; restrict via firewall to trusted networks
-- Use `OLLAMA_BASE_URL` env var (NOT `OLLAMA_HOST`) for container deployments
+- `OLLAMA_HOST` is the Ollama **server's** bind address (set on the Ollama service, as above). Client apps that connect to Ollama use their own setting for the server URL (for example a base-URL field or `OLLAMA_BASE_URL` in some apps); check each client's documentation
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -351,50 +354,55 @@ Reporting:
 
 ## 4. OpenClaw Platform Setup
 
-OpenClaw is a self-hosted AI chat platform supporting multiple providers simultaneously (Anthropic, Google, Groq, Ollama). Full deployment guide: [`AI/OpenClaw/README.md`](AI/OpenClaw/README.md).
+OpenClaw is a self-hosted, multi-provider AI agent framework (Anthropic, Google, Groq, Ollama and others) run through a Gateway. Full deployment guide: [`AI/OpenClaw/README.md`](AI/OpenClaw/README.md).
 
-### Deployment: TrueNAS SCALE 25.04
+### Deployment: TrueNAS SCALE 25.04 (Tested Snapshot)
+
+The summary below reflects the repository's tested snapshot (OpenClaw 2026.4.15 on the TrueNAS SCALE 25.04 Community-train app). App forms, config keys and provider setup change between releases; check [current OpenClaw releases](https://github.com/openclaw/openclaw/releases), the [OpenClaw provider docs](https://docs.openclaw.ai/providers) and the TrueNAS app chart before applying it.
 
 **Prerequisites:**
-- TrueNAS SCALE 25.04 (Electric Eel)
+- TrueNAS 25.04 ("Fangtooth"; 24.10 was "Electric Eel")
 - NPMplus reverse proxy (for HTTPS + external access)
 - Static internal IP
 
-**Known Bugs (documented):**
-- Host Path storage causes `config service exit 1` - use **Dataset** storage instead
-- Groq wizard doesn't register models → add manually in provider settings
-- `OLLAMA_HOST` env var not supported; use `OLLAMA_BASE_URL`
+**Issues observed in the tested snapshot:**
+- `config service exit 1` - see the Troubleshooting section of the full guide; choose a storage type the current app chart supports and back up before changing storage
+- The Groq onboarding wizard can finish without registering Groq models → check `models list --provider groq` and follow the current [Groq provider guide](https://docs.openclaw.ai/providers/groq)
+- Ollama: point OpenClaw at the native Ollama URL (`http://<ollama-ip>:11434`, **no** `/v1` suffix - OpenClaw's [Ollama provider docs](https://docs.openclaw.ai/providers/ollama) say the `/v1` URL breaks tool calling). In the tested snapshot (2026.4.15) neither `OLLAMA_BASE_URL` nor `OLLAMA_HOST` is read: set `OLLAMA_API_KEY` (any value for a local server) and enter the base URL during Ollama onboarding, where it is stored as `models.providers.ollama.baseUrl`
 
 ### Install Steps (Summary)
 
 ```
-1. TrueNAS Apps → Discover Apps → "OpenClaw" → Install
-2. Storage: Create Dataset (NOT Host Path)
-3. Wizard: Set admin password, configure providers
-4. Providers to configure:
-   - Anthropic: Settings → Model Providers → API key from console.anthropic.com
+1. TrueNAS Apps → Discover Apps → "OpenClaw" (Community train) → Install
+2. Generate a Gateway token (openssl rand -hex 32); Authentication Mode: shared bearer token
+3. Storage: choose a type the current app chart supports; plan backups
+4. Add provider credentials as app environment variables / secrets:
+   - Anthropic: API key from console.anthropic.com
    - Google Gemini: API key from aistudio.google.com
-   - Groq: API key from console.groq.com (add models manually)
-   - Ollama: OLLAMA_BASE_URL=http://<NAS-IP>:11434
-5. NPMplus: Create proxy host → <truenas-ip>:<openclaw-port> → enable HTTPS
-6. Security hardening (see below)
+   - Groq: API key from console.groq.com (verify models are registered)
+   - Ollama: OLLAMA_API_KEY (any value); enter the native URL
+     http://<ollama-ip>:11434 (no /v1) during Ollama onboarding
+5. Run onboarding per provider inside the container (see full guide)
+6. NPMplus: Create proxy host → <truenas-ip>:<openclaw-port> → enable HTTPS
+7. Security hardening (see below)
 ```
 
 ### Security Hardening
 
 ```bash
-# Restrict network access - only internal LAN
-# In TrueNAS: Apps → OpenClaw → Edit → Network → bind to LAN IP
+# Restrict network access - publish the port only to the trusted LAN / reverse proxy;
+# never forward it directly to the internet
 
-# Strong admin password (minimum 20 chars)
-# Settings → Admin → Change Password
+# Run the built-in security audit and fix what it flags
+sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs security audit
 
-# Disable registration (single-user deployment)
-# Settings → General → Registration: Disabled
+# Lock allowed Control UI origins to your HTTPS domain
+sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs config set gateway.controlUi.allowedOrigins '["https://openclaw.example.com"]'
 
-# API key rotation - rotate provider keys every 90 days
-# Settings → Model Providers → re-enter keys
+# Keep the Gateway token secret and rotate provider API keys on a schedule
 ```
+
+One Gateway is one trust boundary: do not put mutually untrusted users behind the same Gateway (see the [OpenClaw trust model](https://docs.openclaw.ai/gateway/security/trust-model)).
 
 ### Device Pairing (Mobile/Remote)
 
@@ -403,8 +411,9 @@ Local (no HTTPS required):
   http://<NAS-IP>:<port>
 
 Remote (requires HTTPS via NPMplus):
-  https://openclaw.yourdomain.com
+  https://openclaw.example.com
   → NPMplus reverse proxy → TrueNAS OpenClaw container
+  → approve the pairing request (devices list / devices approve)
 ```
 
 ### Use Cases (see [`AI/OpenClaw/use_cases.md`](AI/OpenClaw/use_cases.md))
@@ -751,12 +760,14 @@ HIGHEST-RISK PATHS:
 
 ### Logic Levels Quick Reference
 
-| Family | Logic 0 | Logic 1 | Notes |
+| Family | Logic 0 (input, V<sub>IL</sub> max) | Logic 1 (input, V<sub>IH</sub> min) | Notes |
 |---|---|---|---|
-| 5V TTL | 0–0.8V | 2.0–5.0V | Classic Arduino, older MCUs |
-| 3.3V CMOS | 0–1.0V | 2.3–3.3V | Most modern SoCs, RPi |
-| 1.8V CMOS | 0–0.7V | 1.0–1.8V | Modern mobile SoCs |
-| 1.2V CMOS | 0–0.4V | 0.75–1.2V | High-performance SoCs |
+| 5V TTL | 0–0.8V | 2.0–5.0V | TTL-family logic (e.g. 74LS); 5V AVR boards such as the classic Arduino use CMOS input thresholds, so check the MCU datasheet |
+| 3.3V LVCMOS/LVTTL (JEDEC JESD8C) | 0–0.8V | 2.0–3.3V | Most modern SoCs, RPi |
+| 1.8V LVCMOS (JEDEC JESD8-7A) | 0–0.35×VDD (≈0.63V) | 0.65×VDD (≈1.17V)–1.8V | Modern mobile SoCs |
+| 1.2V LVCMOS (JEDEC JESD8-12A) | 0–0.35×VDD (≈0.42V) | 0.65×VDD (≈0.78V)–1.2V | High-performance SoCs |
+
+These are the JEDEC normal-range input thresholds; individual parts can differ (some I/O buffers are documented as not meeting JEDEC V<sub>IL</sub>), so check the target's datasheet.
 
 **Critical:** Always verify target VCC before connecting. Applying 3.3V signaling to a 1.8V device can permanently damage it. Use a logic analyzer in high-impedance mode first.
 
@@ -863,7 +874,9 @@ Pins: SWDCLK, SWDIO (+ GND + VTREF)
 
 # pyOCD for SWD access
 pip install pyocd
-pyocd gdbserver --target stm32f405rg    # Start GDB server
+pyocd pack install stm32f405rg          # STM32F405 is not a built-in target; install its CMSIS-Pack
+pyocd pack find stm32f405rg             # confirm the exact part name (pyOCD's board table uses stm32f405rgtx)
+pyocd gdbserver --target stm32f405rgtx  # Start GDB server
 # Connect with arm-none-eabi-gdb
 ```
 
@@ -889,11 +902,14 @@ target = cw.target(scope)
 scope.glitch.clk_src = "clkgen"
 scope.glitch.output = "glitch_only"
 scope.glitch.trigger_src = "ext_single"
+scope.io.glitch_lp = True   # enable the low-power crowbar MOSFET (voltage glitching)
 
 # Sweep parameters - find the glitch window
-for offset in range(-50, 50):
+# ext_offset = clock cycles after the trigger (non-negative);
+# offset/width = position/width within the clock cycle (percent on CW-Lite/Pro)
+for ext_offset in range(0, 100):
     for width in range(1, 30):
-        scope.glitch.ext_offset = offset
+        scope.glitch.ext_offset = ext_offset
         scope.glitch.width = width
 
         # Reset target and trigger glitch
@@ -904,7 +920,7 @@ for offset in range(-50, 50):
 
         response = target.read(timeout=100)
         if "authenticated" in response.lower():
-            print(f"SUCCESS: offset={offset}, width={width}")
+            print(f"SUCCESS: ext_offset={ext_offset}, width={width}")
 ```
 
 ### Clock Glitching
@@ -993,8 +1009,8 @@ Shunt resistor method (most common):
   - Sample rate: ≥2× signal bandwidth (Nyquist); 200 MS/s is typical
 
 Equipment:
-  - Oscilloscope: Rigol DS1054Z (~$400) - adequate for learning
-  - ChipWhisperer Lite (~$250) - integrated target + power measurement
+  - Oscilloscope: Rigol DS1054Z (street price varies, roughly $350–$400) - adequate for learning
+  - ChipWhisperer-Lite (NewAE list US$360–$470 by version, Nov 2026) - integrated target + power measurement
   - Shunt resistor: 10–100Ω, 0.1W
 ```
 
@@ -1176,12 +1192,14 @@ def align_traces_sad(traces: np.ndarray,
 
 | Equipment | Purpose | Cost |
 |---|---|---|
-| ChipWhisperer Lite | Integrated glitching + power analysis | ~$250 |
-| ChipWhisperer Pro | Higher performance; more glitch modes | ~$1,500 |
-| ChipSHOUTER | EMFI pulse injector | ~$1,000 |
+| ChipWhisperer-Lite | Integrated glitching + power analysis | US$360–$470 (NewAE list, by version) |
+| ChipWhisperer-Husky / HuskyPlus | Higher-performance capture + glitching (the ChipWhisperer-Pro is not listed in NewAE's store) | US$630 / US$1,100 (NewAE list) |
+| ChipSHOUTER | EMFI pulse injector | US$4,605 (NewAE list, kit) |
 | JTAGulator | JTAG/UART pinout brute-force | ~$150 |
 | Bus Pirate | Multi-protocol interface tool | ~$35 |
 | GreatFET One | USB/logic/interface exploration | ~$100 |
+
+NewAE prices are the vendor's store list prices checked in November 2026; other figures are approximate street prices. Prices and stock change, so check the vendor or distributor before budgeting.
 
 ### Bus Pirate Quick Reference
 
@@ -1189,19 +1207,20 @@ def align_traces_sad(traces: np.ndarray,
 # Connect: /dev/ttyUSB0 at 115200
 picocom -b 115200 /dev/ttyUSB0
 
-# In Bus Pirate REPL:
+# In Bus Pirate REPL (Bus Pirate v3.x firmware menu numbering;
+# Bus Pirate 5/6 firmware uses a different mode list):
 m          # Mode select
 1          # HiZ (safe mode)
 m → 5      # SPI mode
-m → 3      # I2C mode
-m → 2      # UART mode (set baud)
+m → 4      # I2C mode
+m → 3      # UART mode (set baud)
 
 # UART passthrough at 115200
-m → 2 → 9 → 1 → 1   # UART, 115200, 8N1, idle HIGH
-(1)                   # Macro: bridge mode
+m → 3 → 9 → ...     # UART, speed option 9 = 115200, then answer the 8N1 / polarity prompts
+(1)                   # Macro: transparent UART bridge (reset the Bus Pirate to exit)
 
 # SPI flash read
-m → 5 → 1 → 1 → 1 → 2 → 2  # SPI 1MHz, CS active low
+m → 5 → 4 → ...      # SPI, speed option 4 = 1 MHz, then answer the polarity/edge/sample/CS/output prompts
 # Use flashrom with Bus Pirate as programmer
 flashrom -p buspirate_spi:dev=/dev/ttyUSB0 -r dump.bin
 ```
@@ -1214,9 +1233,9 @@ flashrom -p buspirate_spi:dev=/dev/ttyUSB0 -r dump.bin
 picocom -b 115200 /dev/ttyUSB0
 
 # In JTAGulator REPL:
-V          # Set target voltage (e.g., 3.3)
-J          # JTAG scan (brute-forces pinout)
-U          # UART scan (finds TX, RX, baud)
+V          # Set target I/O voltage (e.g., 3.3)
+J          # Enter the JTAG submenu, then J (combined scan), I (IDCODE scan) or B (BYPASS scan)
+U          # Enter the UART submenu, then U (identify UART pinout and baud rate)
 ```
 
 ### Software Tools
@@ -1355,9 +1374,9 @@ sudo dmidecode --type memory | grep -E "Size|Speed|Type|Manufacturer"
 sudo memtester 4G 3              # Test 4GB, 3 passes
 sudo memtester $(free -m | awk 'NR==2{print $4}')M 1  # Use all free RAM
 
-# Python script (detailed, client-facing report)
-sudo python3 HardwareTesting/py/standalone_ram_tester.py \
-  --client "Client Name" --memtester-size 8G --passes 3
+# Python script (detailed, client-facing report; v2.0 takes no CLI options
+# and prompts interactively for the client name)
+sudo python3 HardwareTesting/py/standalone_ram_tester.py
 ```
 
 ### Storage Diagnostics
@@ -1373,7 +1392,7 @@ sudo nvme smart-log /dev/nvme0
 
 # Sequential read/write benchmark (fio)
 # Sequential read:
-sudo fio --name=seq_read --filename=/dev/nvme0 --rw=read \
+sudo fio --name=seq_read --filename=/dev/nvme0n1 --rw=read \
   --bs=1M --numjobs=4 --iodepth=8 --size=4G --runtime=60 \
   --time_based --group_reporting
 
@@ -1400,7 +1419,7 @@ python3 HardwareTesting/py/nvidia_gpu_tester.py --client "Client" --gpu-burn
 inxi -G -c0
 vulkaninfo --summary
 glxinfo -B
-vkmark --benchmark             # Vulkan benchmark
+vkmark                         # Vulkan benchmark (default scene set)
 glmark2                        # OpenGL benchmark
 memtest_vulkan                 # VRAM stability (Ctrl+C to stop)
 
@@ -1438,7 +1457,7 @@ The testing scripts live under `HardwareTesting/py/`; start at the [Hardware Tes
 |---|---|---|---|
 | `full_hw_suite.py` | Full sequential diagnostic: system info → CPU → RAM → storage → glmark2 GPU | ✅ | inxi, memtester, fio, smartctl, nvme, glmark2 |
 | `standalone_gpu_tester.py` | Universal GPU first-pass: Vulkan/OpenGL, VRAM test, kernel fault scan | ❌ | vulkaninfo, vkmark, glmark2, memtest_vulkan |
-| `amd_gpu_tester.py` | AMD Radeon deep diagnostic with amdgpu telemetry | ❌ | amd-smi, amdgpu_top, vkmark |
+| `amd_gpu_tester.py` | AMD Radeon deep diagnostic with amdgpu telemetry | ❌ | amdgpu sysfs/hwmon; optional rocm-smi, amdgpu_top; vkmark |
 | `nvidia_gpu_tester.py` | NVIDIA deep diagnostic with nvidia-smi, optional gpu-burn | ❌ | nvidia-smi, gpu-burn, vkmark |
 | `standalone_ram_tester.py` | RAM bandwidth and multi-pass stability | ✅ | memtester, dmidecode |
 | `stress_soak.py` | Burn-in: simultaneous all-subsystem stress + thermal logging | ✅ | stress-ng, fio, memtest_vulkan, sensors |
@@ -1446,9 +1465,7 @@ The testing scripts live under `HardwareTesting/py/`; start at the [Hardware Tes
 ### Common Flags
 
 ```bash
---client "Name"      # Client/asset name in report header
---memtester-size 8G  # RAM to test (standalone_ram_tester)
---passes 3           # Number of memtester passes
+--client "Name"      # Client/asset name in report header (not standalone_ram_tester.py, which prompts)
 --mode standard      # Soak intensity: quick / standard / extended
 --gpu-burn           # Enable CUDA gpu-burn (nvidia_gpu_tester only)
 ```
@@ -1498,7 +1515,8 @@ The **ClockworkPi uConsole** is a palmtop computer with a keyboard, small displa
 |---|---|---|
 | CPU | Cortex-A72 (4-core) | Cortex-A76 (4-core) - significantly faster |
 | GPIO SDR default | OFF (must enable) | HIGH (SDR on by default) |
-| LoRa SPI bus | `/dev/spidev0.0` | Different SPI path - check CM5 guide |
+| LoRa SPI bus | `/dev/spidev1.0` (`dtparam=spi=on` + `dtoverlay=spi1-1cs`) | `/dev/spidev1.0` (`dtoverlay=spi1-1cs`) |
+| GPS serial port | `/dev/ttyS0` (remove `console=serial0,115200` from `cmdline.txt`) | `/dev/ttyAMA0` (`dtparam=uart0`) |
 | Max RAM | 8 GB | 16 GB |
 | NVMe | Requires adapter | Native PCIe |
 | Setup script | `uconsole-cm4-setup.sh` | `uconsole-cm5-setup.sh` |
@@ -1513,7 +1531,7 @@ The **ClockworkPi uConsole** is a palmtop computer with a keyboard, small displa
 
 ### OS Selection: Kali vs Trixie
 
-**Rex's Kali image:** Full Kali toolchain pre-installed (aircrack-ng, bettercap, responder, impacket, crackmapexec, nmap, Wireshark, Metasploit, Burp). Easiest for immediate pentesting.
+**Rex's Kali image:** Kali userland with Rex's uConsole kernel (the forum thread title tracks the current kernel series and read "Kali 7.1.y for the uConsole and DevTerm" in November 2026). The preinstalled tool set depends on the image build; check the image's [ClockworkPi forum thread](https://forum.clockworkpi.com/t/kali-6-12-y-for-the-uconsole-and-devterm/14463) and `dpkg -l` rather than assuming a particular tool list.
 
 **Rex's Debian Trixie:** Cleaner base, more stable. Install Kali tools manually via Kali APT repository overlay.
 
@@ -1521,7 +1539,7 @@ Both images include:
 - Custom 6.12.y kernel with uConsole hardware patches
 - Auto-expanding root filesystem on first boot
 - `linux-headers` shipped with kernel
-- Rex's APT repo (required for `hackergadgets-uconsole-aio-board` package)
+- APT sources from the image build; confirm that `apt-cache policy hackergadgets-uconsole-aio-board` shows a candidate before installing (see the [HackerGadgets setup guide](https://hackergadgets.com/pages/hackergadgets-uconsole-rtl-sdr-lora-gps-rtc-usb-hub-all-in-one-extension-board-setup-guide))
 
 ### Automated Setup
 
@@ -1552,29 +1570,32 @@ sudo apt autoremove -y
 
 **Phase 3: AIO v2 Board Package**
 ```bash
-# Rex's repo should already be configured in the image
+# Confirm the image's sources provide a candidate first
+apt-cache policy hackergadgets-uconsole-aio-board
 sudo apt install -y hackergadgets-uconsole-aio-board
 
-# Install GPIO control tool
-sudo apt install -y aiov2-ctl
+# GPIO control tool: aiov2_ctl is not an APT package; it is installed from the
+# HackerGadgets repository (review the code/commit before running it as root)
+git clone https://github.com/hackergadgets/aiov2_ctl.git
+cd aiov2_ctl && sudo python3 ./aiov2_ctl.py --install
 ```
 
 **Phase 4: Enable AIO v2 Peripherals**
 ```bash
 # Enable GPS
-aiov2_ctl gps on          # Sets GPIO 27 HIGH
+aiov2_ctl GPS on          # Sets GPIO 27 HIGH
 
 # Enable LoRa
-aiov2_ctl lora on         # Sets GPIO 16 HIGH
+aiov2_ctl LORA on         # Sets GPIO 16 HIGH
 
 # Enable SDR (CM4 defaults OFF)
-aiov2_ctl sdr on          # Sets GPIO 7 HIGH
+aiov2_ctl SDR on          # Sets GPIO 7 HIGH
 
 # Enable internal USB
-aiov2_ctl usb on          # Sets GPIO 23 HIGH
+aiov2_ctl USB on          # Sets GPIO 23 HIGH
 
-# Check all states
-aiov2_ctl status
+# Check all states (GPIO + battery/power)
+aiov2_ctl --status
 ```
 
 **Phase 5: Configure GPS**
@@ -1582,8 +1603,9 @@ aiov2_ctl status
 # Install GPSD
 sudo apt install -y gpsd gpsd-clients
 
-# Edit /etc/default/gpsd:
-DEVICES="/dev/ttyAMA0"
+# CM4: remove console=serial0,115200 from /boot/firmware/cmdline.txt first
+# Edit /etc/default/gpsd (CM4 uses /dev/ttyS0; CM5 uses /dev/ttyAMA0):
+DEVICES="/dev/ttyS0"
 GPSD_OPTIONS="-n"
 START_DAEMON="true"
 
@@ -1593,10 +1615,14 @@ cgps -s    # Verify GPS data (wait for fix outdoors)
 
 **Phase 6: Configure LoRa / Meshtastic**
 ```bash
-pip3 install meshtastic
+# The meshtastic Python CLI talks to a Meshtastic node (serial, BLE or TCP); it cannot
+# drive an SPI LoRa chip directly. On Linux, an SPI SX1262 is run by the meshtasticd
+# daemon, configured under /etc/meshtasticd/ (config.yaml and config.d/).
+pipx install meshtastic      # or a virtual environment; system Python is externally managed
+sudo systemctl restart meshtasticd
 
-# Test LoRa module
-meshtastic --port /dev/spidev0.0 --info
+# Query the local meshtasticd node over its TCP API (default port 4403)
+meshtastic --host localhost --info
 ```
 
 **Phase 7: Configure SDR**
@@ -1639,7 +1665,8 @@ The CM5 setup follows the same phases as CM4 with these key differences:
 
 ```bash
 # CM5: SDR GPIO defaults HIGH at boot (no manual enable needed)
-# CM5: Different SPI bus path for LoRa - verify with:
+# CM5: GPS is on /dev/ttyAMA0 (dtparam=uart0); LoRa stays on /dev/spidev1.0
+# (dtoverlay=spi1-1cs) - verify with:
 ls /dev/spi*
 
 # CM5: PCIe NVMe (native, no adapter needed)
@@ -1659,10 +1686,12 @@ sudo nvme smart-log /dev/nvme0
 If you run the wrong setup script (CM4 script on CM5 or vice versa), use the repair script to fix CM-specific configuration mismatches:
 
 ```bash
-sudo ./uconsole-repair.sh
+sudo ./uconsole-repair.sh            # read-only diagnosis (default)
+sudo ./uconsole-repair.sh --dry-run  # show what would change
+sudo ./uconsole-repair.sh --apply    # repair after backing up config.txt (asks for confirmation)
 ```
 
-The repair script detects which CM is installed, identifies configuration mismatches (wrong GPIO defaults, wrong SPI paths, wrong kernel params), and corrects them automatically.
+The repair script detects which CM is installed from `/proc/device-tree/model`, reports wrong-platform UART/RTC overlay lines in `/boot/firmware/config.txt` and setup state-file mismatches, and changes them only with `--apply`.
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -1689,7 +1718,7 @@ The repair script detects which CM is installed, identifies configuration mismat
 
 ```
 ☐ OS updated and tools installed
-☐ AIO v2 enabled: aiov2_ctl status
+☐ AIO v2 enabled: aiov2_ctl --status
 ☐ GPS lock verified: cgps -s (need clear sky view)
 ☐ Meshtastic configured and paired with team
 ☐ External WiFi adapter in monitor mode
@@ -1708,7 +1737,7 @@ The repair script detects which CM is installed, identifies configuration mismat
 rtl_power -f 100M:1000M:200k -g 40 -i 10 -e 60 field_scan.csv
 
 # ADS-B aircraft monitoring
-dump1090 --net --net-http-port 8080 --interactive
+dump1090 --net --interactive
 
 # Capture raw IQ for later analysis
 rtl_sdr -f 915M -s 2048000 -g 40 915mhz_capture.iq
@@ -1726,7 +1755,7 @@ sudo aireplay-ng -0 1 -a [AP_MAC] -c [CLIENT_MAC] wlan1
 
 # Passive Bluetooth monitoring
 sudo btmon -w bluetooth_capture.btsnoop
-hcitool scan
+hcitool scan            # deprecated BlueZ tool; current equivalent: bluetoothctl --timeout 15 scan on
 ```
 
 [Return to Table of Contents](#table-of-contents)
@@ -1792,7 +1821,7 @@ Modern space systems consist of three interdependent segments, each with distinc
 | Actor | Documented Capabilities | Notable Incidents |
 |---|---|---|
 | **Russia** | ASAT missiles, EW/jamming, cyber ops | Viasat KA-SAT cyberattack (2022), GPS jamming in Ukraine |
-| **China** | ASAT weapons, co-orbital ASAT, cyber intrusion | SC-19 ASAT test (2007), PLA SSF space operations |
+| **China** | ASAT weapons, co-orbital ASAT, cyber intrusion | SC-19 ASAT test (2007), PLA space operations (Strategic Support Force until its April 2024 dissolution; now the PLA Aerospace Force) |
 | **USA** | Full-spectrum space operations, cyber, ASAT | Classified ASAT programs, GPS control |
 | **Non-state / criminal** | GNSS spoofing, terminal compromise | Spoofing of commercial vessels (Black Sea, 2017+) |
 
@@ -1903,8 +1932,8 @@ Key security controls:
   - Safe mode: satellite falls back to safe config if commands stop arriving
 
 Standards:
-  - CCSDS 352.0-B-1: Space Data Link Security Protocol
-  - CCSDS 355.0-B-2: Space Authentication Codes
+  - CCSDS 355.0-B: Space Data Link Security (SDLS) Protocol
+  - CCSDS 352.0-B-2: CCSDS Cryptographic Algorithms
 ```
 
 [Return to Table of Contents](#table-of-contents)
@@ -2006,9 +2035,9 @@ DETECTION METHODS:
 | Protocol | Encryption | Authentication | Vulnerabilities |
 |---|---|---|---|
 | DVB-S/S2 (broadcast) | Optional (BISS) | None | Eavesdropping, injection |
-| Inmarsat BGAN | IPSEC (terminal) | Certificate | Protocol implementation bugs |
+| Inmarsat BGAN | Not publicly detailed; use your own end-to-end VPN | SIM-based subscriber authentication | Terminal firmware vulnerabilities (e.g., IOActive's 2014 SATCOM research) |
 | Iridium SBD | Limited | Limited | Known historical weaknesses |
-| Starlink | AES-128 (user link) | Certificate | Terminal vulnerabilities |
+| Starlink | SpaceX states user data is encrypted; cipher and key management are not publicly specified by SpaceX | Not publicly documented | Terminal vulnerabilities |
 | GPS L1 C/A (civilian) | None | None | Jamming, spoofing |
 | GPS M-Code (military) | Yes | Yes | Classified vulnerabilities |
 
@@ -2030,13 +2059,12 @@ Use synthetic receiver logs or known recordings to compare expected and observed
 
 | Standard | Organization | Scope |
 |---|---|---|
-| CCSDS 352.0-B-1 | CCSDS | Space Data Link Security Protocol |
-| CCSDS 355.0-B-2 | CCSDS | Space Authentication Codes |
+| CCSDS 355.0-B | CCSDS | Space Data Link Security (SDLS) Protocol |
+| CCSDS 352.0-B-2 | CCSDS | CCSDS Cryptographic Algorithms (AES, HMAC-SHA-2, GCM, etc.) |
 | NIST SP 800-53 | NIST | General security controls (applicable to ground segment) |
 | NIST SP 800-161 | NIST | Supply chain risk management |
-| DoD Space Policy | DoD | US military space system security |
+| CNSSP 12 | CNSS | Cybersecurity policy for space systems used to support US national security missions |
 | NASA-STD-1006 | NASA | Space system protection standard |
-| SWF-2020 | Secure World Foundation | Space sustainability guidelines |
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -2082,7 +2110,7 @@ Key parameters:
   Sample rate (S/s): bandwidth of captured spectrum = sample rate
   Center frequency: where you tune the hardware
   Gain: analog amplification before ADC (too high = saturation; too low = noise)
-  Bit depth: ADC resolution (8-bit RTL-SDR, 12-bit HackRF, 16-bit USRP)
+  Bit depth: ADC resolution (8-bit RTL-SDR and HackRF One; 12-bit bladeRF 2.0, LimeSDR and USRP B2xx)
 ```
 
 ```python
@@ -2093,8 +2121,8 @@ def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
     """Load and analyze IQ file from RTL-SDR"""
     # RTL-SDR outputs 8-bit unsigned IQ (interleaved I,Q bytes)
     raw = np.fromfile(filename, dtype=np.uint8)
-    iq = raw.astype(np.float32).view(np.complex64)
-    iq = (iq - 127.5) / 127.5  # Normalize to [-1, 1]
+    # Normalize both I and Q bytes to [-1, 1] BEFORE pairing them as complex values
+    iq = ((raw.astype(np.float32) - 127.5) / 127.5).view(np.complex64)
     
     # FFT for spectrum
     fft = np.fft.fftshift(np.fft.fft(iq[:65536]))
@@ -2119,7 +2147,7 @@ def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
 | AM | Analog | Broadcast, aviation voice | Envelope follows audio |
 | FM | Analog | Broadcast, public safety | Frequency deviation |
 | FSK/MSK | Digital | APRS, data links | Two frequencies alternating |
-| GMSK | Digital | GSM, Bluetooth | Gaussian-filtered FSK |
+| GMSK | Digital | GSM (Bluetooth BR/LE use the related GFSK) | Gaussian-filtered FSK |
 | QAM-16/64/256 | Digital | Cable, VSAT, WiFi | High data density |
 | BPSK/QPSK | Digital | GPS, satellite, 802.11 | Phase shifts visible on constellation |
 | OFDM | Digital | WiFi, LTE, DVB | Wide wideband, many subcarriers |
@@ -2137,9 +2165,9 @@ def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
 |---|---|---|---|---|---|
 | **RTL-SDR V3/V4** | Rx only | 500 kHz–1.74 GHz | 3.2 MHz | 🟢 LOW | Passive monitoring, learning |
 | **HackRF One** | Half-duplex | 1 MHz–6 GHz | 20 MHz | 🔴 HIGH | Replay attacks, wideband |
-| **BladeRF / USRP** | Full-duplex | DC–6 GHz | 56 MHz+ | 🔴 EXTREME | Research, full protocol stack |
+| **BladeRF / USRP** | Full-duplex | bladeRF 2.0 micro: 47 MHz–6 GHz TX / 70 MHz–6 GHz RX; USRP varies by model | 56 MHz+ | 🔴 EXTREME | Research, full protocol stack |
 | **LimeSDR** | Full-duplex | 100 kHz–3.8 GHz | 61.44 MHz | 🔴 EXTREME | Advanced research |
-| **Flipper Zero** | Sub-GHz Tx/Rx | 300–928 MHz | Narrow | 🟡 MEDIUM | IoT replay, access control testing |
+| **Flipper Zero** | Sub-GHz Tx/Rx | 300–348 / 387–464 / 779–928 MHz (CC1101 bands) | Narrow | 🟡 MEDIUM | IoT replay, access control testing |
 | **YardStick One** | Sub-GHz Tx/Rx | 300–928 MHz | Narrow | 🔴 HIGH | Proprietary RF protocol research |
 | **RTL-SDR on uConsole AIO v2** | Rx only (R828D) | 100 kHz–1.74 GHz | 3.2 MHz | 🟢 LOW | Portable field SIGINT |
 
@@ -2155,7 +2183,7 @@ def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
 | **SatDump** | All | Satellite signal decoding suite |
 | **rtl_433** | All | ISM band device decoder (weather, TPMS, alarms) |
 | **dump1090** | All | ADS-B aircraft transponder decoder |
-| **gr-gsm** | Linux | GSM/cellular passive monitoring (research) — ⚠️ unmaintained; won't build on GNU Radio 3.10+ (see [GLOSSARY](GLOSSARY.md#deprecated--renamed-tooling)) |
+| **gr-gsm** | Linux | GSM/cellular passive monitoring (research) — upstream v1.0.0 (Nov 2026) supports GNU Radio 3.10 only; build from source (see [GLOSSARY](GLOSSARY.md#deprecated--renamed-tooling)) |
 | **kalibrate-rtl** | Linux | GSM base station frequency calibration |
 
 [Return to Table of Contents](#table-of-contents)
@@ -2217,7 +2245,7 @@ urh &
 ```bash
 # rtl_433 - decode 100+ ISM protocols automatically
 rtl_433 -f 433.92M -s 250k -F json   # JSON output
-rtl_433 -f 433.92M -A                 # Auto-detect mode, verbose
+rtl_433 -f 433.92M -A                 # Pulse analyzer: analyze pulses and attempt a decode
 
 # Common decoded devices:
 # TPMS: tire pressure sensors from vehicles
@@ -2230,20 +2258,22 @@ rtl_433 -f 433.92M -A                 # Auto-detect mode, verbose
 ### ADS-B Aircraft Tracking (1090 MHz)
 
 ```bash
-# dump1090 with web interface
-dump1090 --net --net-http-port 8080 --net-ri-port 30001 --interactive
-# Browse to http://localhost:8080 for map
+# dump1090 with network outputs
+# (FlightAware dump1090-fa ignores --net-http-port; its SkyAware web map is served
+#  by a separate web server such as lighttpd)
+dump1090 --net --net-ri-port 30001 --interactive
 
 # Raw ADS-B output
 dump1090 --raw
 # Each line is a hex-encoded ADS-B message: *8D4840D6202CC371C32CE0576098;
 
-# Decode ADS-B message
+# Decode ADS-B message (pyModeS 3.x API; 2.x used pms.icao() / pms.adsb.callsign())
+# This example frame is an aircraft-identification message, so it has a callsign, not an altitude.
 python3 -c "
-import pyModeS as pms
-msg = '8D4840D6202CC371C32CE0576098'
-print('ICAO:', pms.icao(msg))
-print('Altitude:', pms.adsb.altitude(msg), 'ft')
+from pyModeS import decode
+r = decode('8D4840D6202CC371C32CE0576098')
+print('ICAO:', r['icao'])
+print('Callsign:', r.get('callsign'))
 "
 ```
 
@@ -2266,18 +2296,18 @@ class FMReceiver(gr.top_block):
     def __init__(self, freq=104.3e6):
         gr.top_block.__init__(self)
         
-        # RTL-SDR source
+        # RTL-SDR source (1.92 MS/s -> /5 = 384 kS/s channel -> /8 = 48 kHz audio)
         src = osmosdr.source()
-        src.set_sample_rate(2e6)
+        src.set_sample_rate(1.92e6)
         src.set_center_freq(freq)
         src.set_gain(40)
         
         # Low-pass filter (channel selection)
         lpf = filter.fir_filter_ccf(5,
-            firdes.low_pass(1, 2e6, 100e3, 20e3))
+            firdes.low_pass(1, 1.92e6, 100e3, 20e3))
         
         # FM demodulation
-        fm_demod = analog.fm_demod_cf(channel_rate=400e3, audio_decim=10,
+        fm_demod = analog.fm_demod_cf(channel_rate=384e3, audio_decim=8,
                                        deviation=75e3, audio_pass=15e3,
                                        audio_stop=16e3, tau=75e-6)
         
@@ -2328,7 +2358,7 @@ Rolling codes (KeeLoq, HopCode) synchronize a counter between remote and receive
 3. Attacker now holds unused code₂ - can replay later
 ```
 
-**Requires:** HackRF (simultaneous jam + capture); cannot be done with RTL-SDR alone.
+**Requires:** simultaneous jamming and capture, i.e. separate transmit and receive radios. A half-duplex HackRF One cannot do both at once, and an RTL-SDR is receive-only.
 
 ### TPMS Tracking & Spoofing (Research)
 
@@ -2436,7 +2466,7 @@ ollama list
 
 # AI red team tools
 pip install garak textattack
-pip install adversarial-robustness-toolbox[torch]
+pip install 'adversarial-robustness-toolbox[pytorch]'
 ```
 
 ### Hardware Hacking Tools
@@ -2450,7 +2480,7 @@ sudo pacman -S openocd
 sudo apt install openocd
 
 # Logic analyzer (Sigrok + PulseView)
-sudo pacman -S sigrok sigrok-firmware-fx2lafw pulseview
+sudo pacman -S sigrok-cli sigrok-firmware-fx2lafw pulseview
 
 # pyOCD (ARM debug)
 pip install pyocd
@@ -2480,7 +2510,7 @@ pip install urh
 sudo pacman -S rtl_433
 sudo apt install rtl-433
 
-# dump1090
+# dump1090 (FlightAware dump1090-fa; `make` builds ./dump1090 in the source directory)
 git clone https://github.com/flightaware/dump1090.git
 cd dump1090 && make
 

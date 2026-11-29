@@ -94,7 +94,7 @@ site:instagram.com "targethandle"
 site:instagram.com "@targethandle"           # posts mentioning the target, not the target's own
 site:tiktok.com "targethandle"
 site:x.com "targethandle" "instagram.com/p"   # cross-links to their other accounts
-site:threads.net OR site:bsky.app OR site:mastodon.social "targethandle"
+site:threads.com OR site:bsky.app OR site:mastodon.social "targethandle"   # Threads moved from threads.net to threads.com in April 2025
 ```
 
 Repeat across Google, Bing, and Yandex - index coverage differs, and each surfaces content the others miss. Quoting a comment string or bio phrase, rather than a handle, catches mentions the target doesn't control.
@@ -106,7 +106,7 @@ Profile photos and avatars are frequently reused across platforms and dating/for
 Deletion on the client is not deletion everywhere.
 - **Wayback Machine** (`web.archive.org/web/*/URL`) - profile snapshots, sometimes including removed posts and, historically, likes/activity pages.
 - **Search-engine caches** - largely degraded now that Google retired its cache button, but other engines retain limited functionality.
-- **Handle-history services** (e.g., `memory.lol` for X) - map current numeric IDs back to prior handles and vice versa.
+- **Handle-history services** (e.g., `memory.lol` for X) - map current numeric IDs back to prior handles and vice versa. The project README states that public access is in most cases limited to facts observed in the past 60 days (full history for a trusted group of researchers, journalists and activists), so check its current access terms.
 - Pull the numeric ID *before* content disappears; it's your anchor for archive lookups afterward.
 
 ### Contact-import enumeration
