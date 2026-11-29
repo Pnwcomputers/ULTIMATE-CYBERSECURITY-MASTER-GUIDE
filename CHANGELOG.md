@@ -1,9 +1,9 @@
-# 🔄 Change Log - November 26, 2026
+# 🔄 Change Log - November 28, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2208
-- **Files Modified**: 4337
-- **New Files**: 1401
+- **Commits Analyzed**: 2209
+- **Files Modified**: 4359
+- **New Files**: 1402
 - **Deleted Files**: 124
 
 ## 📝 Detailed Changes
@@ -607,6 +607,7 @@
 - Initial commit (`29ba5d2`)
 
 ### 🐛 Fixes
+- fix: correct audited cybersecurity guidance (`76e8eb6`)
 - docs: correct C2 detection examples (#794) (`dd4d1d2`)
 - docs: correct network detection examples (#793) (`f661232`)
 - Fix formatting in README.md for Operational Sections (`15209cf`)
@@ -2232,26 +2233,44 @@
 <details>
 <summary>Click to view full file list</summary>
 
+- `AI/AnythingLLM/anything_llm_agentflows.md`
+- `Documentation/ArchLinux_CheatSheet.md`
+- `Documentation/HTTP-LINKS-CLASSIFICATION.md`
+- `Documentation/LinuxCheatSheet.md`
+- `Documentation/references.md`
+- `ENHANCED_MASTER_GUIDE.md`
+- `HardwareTesting/py/README.md`
+- `IncidentResponse/Endpoint-Visibility/Linux/osquery.md`
+- `IncidentResponse/SIEM/wazuh.md`
+- `Mobile/OnePlus_A6003/Kali_NetHunter.md`
+- `Mobile/OnePlus_A6003/Rooting.md`
+- `OSINT/OSINT_CHEATSHEET.md`
+- `OSINT/Playbook/scripts/README.md`
+- `OSINT/docs/COMPATIBILITY.md`
+- `PlayBooks/cybersecurity_playbooks.md`
+- `PlayBooks/unauth_access.md`
+- `SPECIALIZED_TOPICS_GUIDE.md`
+- `Tradecraft/av-edr-evasion.md`
+- `Tradecraft/osint-threat-intel.md`
+- `cybersecurity_cliff_notes.md`
+- `tools/tests/test_documentation_accuracy.py`
+- `ultimate_cybersecurity_master_guide.md`
+- `CHANGELOG.md`
 - `Tradecraft/c2-frameworks.md`
 - `Tradecraft/network-detection.md`
-- `ENHANCED_MASTER_GUIDE.md`
 - `Documentation/awesome-hacking-collections-integration.md`
 - `assets/README.md`
 - `assets/diagrams/curated-security-collection-evaluation.svg`
 - `README.md`
-- `CHANGELOG.md`
 - `Documentation/bruce_firmware.md`
 - `REVIEW_2026-11-19.md`
 - `assets/diagrams/bruce-radio-authorization-check.svg`
 - `IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md`
 - `IncidentResponse/Digital-Forensics/LiveData/live_data_collection.md`
 - `HardwareTesting/Manjaro_Intel_TestBench.md`
-- `HardwareTesting/py/README.md`
 - `HardwareTesting/py/stress_soak.py`
-- `SPECIALIZED_TOPICS_GUIDE.md`
 - `assets/diagrams/uconsole-radio-compliance-preflight.svg`
 - `uConsole/README.md`
-- `Mobile/OnePlus_A6003/Kali_NetHunter.md`
 - `assets/diagrams/nethunter-android-vs-pro-install-model.svg`
 - `Scripts/Bash/nuclei_web_scanner.sh`
 - `Scripts/Python/port_scanner.py`
@@ -2266,11 +2285,9 @@
 - `Documentation/rainbow-tables-guide.md`
 - `assets/diagrams/rainbow-chain-time-memory-tradeoff.svg`
 - `assets/diagrams/authorized-assessment-lifecycle.svg`
-- `cybersecurity_cliff_notes.md`
 - `Documentation/Locksport.md`
 - `Documentation/nmap-guide.md`
 - `assets/diagrams/nmap-bounded-validation-workflow.svg`
-- `ultimate_cybersecurity_master_guide.md`
 - `Documentation/wireshark.md`
 - `Documentation/Aircrack-ng_Commands.md`
 - `Documentation/WiFiMarauder_Guide.md`
@@ -2290,7 +2307,6 @@
 - `SpaceSecurity/PartIV.md`
 - `PlayBooks/HackRFAuditPlayBook.md`
 - `assets/diagrams/hackrf-audit-evidence-workflow.svg`
-- `Tradecraft/av-edr-evasion.md`
 - `Wardriving/biscuit.md`
 - `Wardriving/sigroam-scout-lite.md`
 - `assets/diagrams/biscuit-hardware-and-data-roles.svg`
@@ -2335,7 +2351,6 @@
 - `IncidentResponse/SIEM/graylog.md`
 - `IncidentResponse/network_intrusion.md`
 - `IncidentResponse/log_agg.md`
-- `IncidentResponse/Endpoint-Visibility/Linux/osquery.md`
 - `IncidentResponse/Endpoint-Visibility/Linux/auditd_syslog.md`
 - `IncidentResponse/Endpoint-Visibility/Windows/sysmon.md`
 - `IncidentResponse/IDS&IPS/readme.md`
@@ -2361,7 +2376,6 @@
 - `AI/AnythingLLM/README.md`
 - `AI/AnythingLLM/flow-threat_intel.md`
 - `assets/diagrams/threat-intelligence-evidence-review.svg`
-- `AI/AnythingLLM/anything_llm_agentflows.md`
 - `assets/diagrams/anythingllm-analyst-gated-handoffs.svg`
 - `AI/AnythingLLM/flow-cve_lookup.md`
 - `AI/OpenClaw/README.md`
@@ -2374,8 +2388,6 @@
 - `Documentation/device-firmware-list.md`
 - `Documentation/esp32-security-firmware-catalog.md`
 - `Documentation/firmware-web-flashers.md`
-- `Documentation/ArchLinux_CheatSheet.md`
-- `Documentation/LinuxCheatSheet.md`
 - `ReverseEngineering/ghidra-guide-index.md`
 - `Scripts/pnwc_install_tools.sh`
 - `Scripts/tool_pins.conf`
@@ -2458,14 +2470,12 @@
 - `tools/tests/test_build_wiki.py`
 - `IncidentResponse/SIEM/README.md`
 - `OSINT/OSINT_GUIDE.md`
-- `Tradecraft/osint-threat-intel.md`
 - `IncidentResponse/HoneyPot/esp32-diy-honeypots.md`
 - `IncidentResponse/HoneyPot/lab/esp32_serial_bridge.py`
 - `IncidentResponse/HoneyPot/lab/test_honeypot.py`
 - `IncidentResponse/IDS&IPS/kismet-wazuh/correlate_offline.py`
 - `IncidentResponse/IDS&IPS/kismet-wazuh/test_detection.py`
 - `Documentation/virtualmachines.md`
-- `OSINT/OSINT_CHEATSHEET.md`
 - `SDR/subghz.md`
 - `SDR/nanovna/tools/README.md`
 - `SDR/nanovna/tools/s1pdiff.py`
@@ -2492,7 +2502,6 @@
 - `OSINT/Playbook/tools_api.md`
 - `CAD/OpenSCAD/06-keyboard-shortcuts.md`
 - `SDR/nanovna/11-worksheet-and-exercises.md`
-- `Documentation/HTTP-LINKS-CLASSIFICATION.md`
 - `Documentation/bluemaho-guide.md`
 - `Documentation/spooftooph-guide.md`
 - `OSINT/Playbook/README.md`
@@ -2502,11 +2511,8 @@
 - `Mobile/README.md`
 - `SpaceSecurity/PartI.md`
 - `Documentation/blackarch.md`
-- `Documentation/references.md`
 - `OSINT/scripts/Domain_IP_Recon.md`
 - `OSINT/scripts/Email_OSINT.md`
-- `PlayBooks/cybersecurity_playbooks.md`
-- `PlayBooks/unauth_access.md`
 - `Data-Engineering/Phase1/data_engineering_fundamentals.md`
 - `Data-Engineering/Phase1/data_quality_schema_contracts.md`
 - `Homelab/HomeLab_Setup.md`
@@ -2519,7 +2525,6 @@
 - `SDR/nanovna/03-calibration.md`
 - `SDR/nanovna/05-antenna-tuning.md`
 - `tools/run_data_labs.py`
-- `IncidentResponse/SIEM/wazuh.md`
 - `Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md`
 - `Documentation/bluetooth-passive-scanning-sniffing.md`
 - `assets/diagrams/ble-passive-and-active-scan-evidence.svg`
@@ -2709,15 +2714,12 @@
 - `HardwareTesting/install_testbench_tools.sh`
 - `Checklists/AppLocker.md`
 - `Checklists/microsoft-exchange.md`
-- `Mobile/OnePlus_A6003/Rooting.md`
 - `OSINT/Playbook/api_keys.conf`
 - `OSINT/Playbook/osint_investigator.sh`
-- `OSINT/Playbook/scripts/README.md`
 - `OSINT/Playbook/scripts/email_audit.sh`
 - `OSINT/Playbook/scripts/phone_audit.sh`
 - `OSINT/Playbook/scripts/scammer_audit.sh`
 - `OSINT/Playbook/scripts/threat_feed_check.sh`
-- `OSINT/docs/COMPATIBILITY.md`
 - `OSINT/docs/FAQ.md`
 - `OSINT/docs/INSTALLATION.md`
 - `OSINT/scripts/Phone_OSINT.md`
