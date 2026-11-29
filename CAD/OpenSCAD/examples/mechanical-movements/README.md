@@ -1,0 +1,66 @@
+# ⚙️ Example: Mechanical Movements for Security Hardware
+
+_Last reviewed: 2026-11-29_
+
+*Part of the [OpenSCAD Design & Prototyping Guide](../../README.md) · [CAD & 3D Printing](../../../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
+
+Source files for **[07 · Mechanical Movements](../../07-mechanical-movements.md)**. Eight small, original parametric models of classic mechanisms, each tied to a movement in Henry T. Brown's *Five Hundred and Seven Mechanical Movements* (1868, public domain in the US; cited by movement number from the [Internet Archive 1868 scan](https://archive.org/details/fivehundredands01browgoog)) and to a piece of security or test hardware. No plate or text from the book is reproduced beyond short quotations.
+
+> [!WARNING]
+> Verified in software, not physically printed. The checks prove that the models render, export, keep their clearances at the listed phases and agree with idealized textbook formulas. They do not test strength, wear, friction or how a printer reproduces small teeth. Print a part and record the result before relying on it.
+
+## Files
+
+| File | Mechanism (Brown no.) | Security / Lab Application |
+|---|---|---|
+| [`rack_pinion_shutter.scad`](./rack_pinion_shutter.scad) | Rack and pinion (no. 113) | Webcam privacy shutter |
+| [`ratchet_seal.scad`](./ratchet_seal.scad) | Ratchet and pawl (no. 225) | One-way spool for a tamper-evident wire seal (teaching model) |
+| [`geneva_carousel.scad`](./geneva_carousel.scad) | Intermittent wheel with locking (no. 68; stop-work variant after no. 212) | Media or key-token indexing carousel |
+| [`cam_latch.scad`](./cam_latch.scad) | Plate cam and follower (heart cam, no. 96) | Enclosure cam latch |
+| [`worm_positioner.scad`](./worm_positioner.scad) | Worm and worm-wheel (no. 31) | Hand-set SDR antenna positioner axis |
+| [`button_rig.scad`](./button_rig.scad) | Crank motion (no. 92) and slotted yoke (no. 93) | Repeat-press test rig for buttons and switches |
+| [`toggle_clamp.scad`](./toggle_clamp.scad) | Toggle joint (no. 140) and knee-lever (no. 164) | Pogo-pin test-fixture clamp |
+| [`mangle_shuttle.scad`](./mangle_shuttle.scad) | Mangle rack (no. 197) | Reciprocating card shuttle for a reader test bench (kinematic model) |
+| `*.json` | — | Saved parameter sets, one file per demo that has presets |
+| [`check.sh`](./check.sh) | — | Design checks, STL export and clash sweeps for every demo |
+| [`lib/gears.scad`](./lib/gears.scad) | — | `spur_gear_2d()`, `rack_2d()` and the ISO 53 / KHK gear math |
+| [`lib/ratchet.scad`](./lib/ratchet.scad) | — | `ratchet_wheel_2d()`, `ratchet_pawl_2d()`, the pawl moment test |
+| [`lib/geneva.scad`](./lib/geneva.scad) | — | `geneva_wheel_2d()`, `geneva_driver_2d()`, `geneva_wheel_angle()` |
+| [`lib/cams.scad`](./lib/cams.scad) | — | `plate_cam_2d()`, motion laws, pressure angle |
+| [`lib/worm.scad`](./lib/worm.scad) | — | Approximate `worm()` and `worm_wheel()`, lead angle and self-locking rule |
+| [`lib/linkages.scad`](./lib/linkages.scad) | — | Crank-slider, Scotch yoke and toggle math, `link_2d()` |
+| [`lib/mangle.scad`](./lib/mangle.scad) | — | Mangle-rack kinematics and teaching geometry |
+| [`lib/report.scad`](./lib/report.scad) | — | `mm_echo()` report lines and the animation phase |
+
+## Parts
+
+Every demo has the same selector pattern: `preview` (animated by `$t`, or the `phase` slider), one branch per printable part already in print orientation, `mockups`, `clash` (must be empty) and `clash_view` (overlaps in red). Mockups never appear in a printable branch.
+
+| Demo | Printable Parts | Clash Sweep Phases | Presets |
+|---|---|---|---|
+| `rack_pinion_shutter` | `housing`, `shutter`, `pinion` | 0, 0.25, 0.5, 0.75, 1 | `fine-module` |
+| `ratchet_seal` | `housing`, `wheel`, `pawl` | 0 (rest position) | — |
+| `geneva_carousel` | `housing`, `wheel`, `driver` | 0, 0.05, 0.1, 0.16, 0.25, 0.5, 0.84, 0.9, 0.95 | `four-slot`, `eight-slot` |
+| `cam_latch` | `housing`, `cam`, `bolt` | 0, 0.1 ... 0.7, 0.85 | `uniform-heart`, `parabolic` |
+| `worm_positioner` | `housing`, `worm`, `wheel` | 0, 0.5 (housing only, not the mesh) | `two-start`, `khk-table-4-23` |
+| `button_rig` | `housing`, `crank`, `slider`, `rod` | 0, 0.125 ... 0.875 | `scotch-yoke` |
+| `toggle_clamp` | `housing`, `plate`, `upper_link`, `lower_link` | 0, 0.25, 0.5, 0.75, 1 | `short-links` |
+| `mangle_shuttle` | `frame`, `pinion` | none (tooth contact not modeled) | — |
+
+## Run the Checks
+
+```bash
+./check.sh                       # every demo: design checks, presets, STLs, clash sweeps
+./check.sh geneva_carousel       # one demo
+xvfb-run -a ./check.sh --png     # also preview PNGs on a headless machine
+python3 -B ../../../../tools/check_mechanisms_math.py --echo-dir out --summary out/summary.tsv
+```
+
+`check.sh` fails on any `ERROR:` or `WARNING:` line (OpenSCAD 2021.01 can log a failed `assert()` and still exit 0), on an empty STL, and on any clash facet. The Python checker then recomputes every reported value from the parameters with separately written textbook formulas and fails on a mismatch. The [`cad-mechanisms` workflow](../../../../.github/workflows/cad-mechanisms.yml) runs both on Ubuntu 24.04 with the archive's `openscad` package pinned to `2021.01-6build4`.
+
+## Verification
+
+Evidence: no CI evidence is committed yet for this example.
+
+---
+[⬅️ Back to Master Index](../../../../README.md) | [🎯 Role Navigation](../../../../START_HERE.md) | [Legal Notice](../../../../LEGAL.md)

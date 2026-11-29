@@ -46,12 +46,14 @@ A practical path from "I need a bracket for this radio" to a part that fits the 
 | **[04 · Tutorial: GPS Cradle](./04-tutorial-gps-cradle.md)** | 17-step (0–16) build of the example: sleeve, port window, pod, SMA hole, cable notch, PCB latches, snap lid, inlay, cable routing, checks, export |
 | **[05 · Design for Printing](./05-design-for-printing.md)** | Tolerances, line/layer math, holes, orientation & strength, overhangs, snap-fit strain, multi-color inlays, materials, troubleshooting |
 | **[06 · Keyboard & Mouse Cheat Sheet](./06-keyboard-shortcuts.md)** | Printable one-page sheet (SVG/PNG) plus tables of the most-used shortcuts, verified against the OpenSCAD source |
+| **[07 · Mechanical Movements](./07-mechanical-movements.md)** | Gears, racks, ratchets, Geneva indexing, cams, worms, crank-sliders, toggles and a mangle rack, after Brown's *507 Mechanical Movements* (1868), with design math, assertions and clash sweeps |
 
 ## Example Projects
 
 | Project | Files | Highlights |
 |---|---|---|
 | [T-Embed CC1101 + GT-U7 GPS Cradle](./examples/gps-cradle/README.md) | `gps_cradle.scad`, `tutorial_steps.scad`, `lib/`, `check.sh` | Offset-ladder enclosure, hardware mockups, D-flat SMA hole, PCB side latches, snap lid, two-color inlay, clash test, gauges |
+| [Mechanical Movements](./examples/mechanical-movements/README.md) | Eight demo `.scad` files, presets, `lib/`, `check.sh`, [`check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) | Webcam shutter, one-way seal spool, token carousel, cam latch, antenna worm axis, button-press rig, pogo-pin clamp, card shuttle; animated previews and phase-swept clash tests |
 
 ## Learning Routes
 
@@ -62,6 +64,7 @@ A practical path from "I need a bracket for this radio" to a part that fits the 
 | **Add a connector, antenna or cable exit** | Tutorial Steps [6](./04-tutorial-gps-cradle.md#step-6-cut-the-port-window--cable-groove), [8](./04-tutorial-gps-cradle.md#step-8-sma-bulkhead-hole-with-a-d-flat), [9](./04-tutorial-gps-cradle.md#step-9-cable-entry-notch) and [13](./04-tutorial-gps-cradle.md#step-13-route-the-cables) |
 | **Hold a PCB or lid without screws** | [Snap Fits](./05-design-for-printing.md#snap-fits) → Tutorial Steps [10–11](./04-tutorial-gps-cradle.md#step-10-pcb-ledges--snap-latches) |
 | **Automate exports / checks** | [Command-Line Export](./02-project-structure.md#command-line-export--automation) → [`check.sh`](./examples/gps-cradle/check.sh) |
+| **Make something that moves** | [Mechanical Movements](./07-mechanical-movements.md) → [How the Examples Are Built](./07-mechanical-movements.md#how-the-examples-are-built) → [Printing Moving Parts](./07-mechanical-movements.md#printing-moving-parts) |
 
 ---
 
@@ -110,7 +113,7 @@ cd CAD/OpenSCAD/examples/gps-cradle
 | Verification | Each example ships a `check.sh`; a doc's "Last reviewed" date means its examples were re-rendered and its links re-checked, **not** that a physical print was tested |
 
 > [!NOTE]
-> **Physical testing status:** the GPS cradle example is verified in software (renders, exports, passes its clash test and assertions). Dimensions marked "measure yours" are vendor or estimated values. Print the gauge coupons and record your results before relying on a fit.
+> **Physical testing status:** the GPS cradle and mechanical-movements examples are verified in software (renders, exports, passes its clash test and assertions). Dimensions marked "measure yours" are vendor or estimated values. Print the gauge coupons and record your results before relying on a fit.
 
 ---
 
@@ -126,6 +129,7 @@ cd CAD/OpenSCAD/examples/gps-cradle
 | Customizer rules | [OpenSCAD User Manual: Customizer](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/Customizer) | Main-file literals only; description from the line above |
 | Hardware facts (T-Embed, GT-U7, SMA, Qwiic) | Vendor wiki, retail and data sheets, connector vendors, SparkFun Qwiic pages (linked in each page) | Starting points; measure your parts |
 | Snap-fit strain limits | Bayer/BASF cantilever equation; filament data sheets (elongation at yield) | Conservative starting points |
+| Mechanical-movements examples | [`cad-mechanisms` workflow](../../.github/workflows/cad-mechanisms.yml): `check.sh` on Ubuntu 24.04 with `openscad` 2021.01-6build4, plus [`check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) (see [07 · Verification Record](./07-mechanical-movements.md#verification-record), 2026-11-29) | Recorded in the example's committed CI evidence |
 | Physical prints | **Not yet performed** | Record printer, material and result here after test printing |
 
 ---

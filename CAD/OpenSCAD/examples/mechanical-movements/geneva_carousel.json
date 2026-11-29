@@ -1,0 +1,12 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "four-slot": {
+            "slots": "4",
+            "pocket_d": "0"
+        },
+        "eight-slot": {
+            "slots": "8"
+        }
+    }
+}

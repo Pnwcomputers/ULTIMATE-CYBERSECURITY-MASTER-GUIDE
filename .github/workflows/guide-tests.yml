@@ -20,6 +20,7 @@ on:
       - 'Algorithms/labs/**'
       - 'WebAppSecurity/labs/**'
       - 'Templates/**'
+      - 'CAD/OpenSCAD/examples/mechanical-movements/**'
       - 'tools/**'
       - '.github/workflows/guide-tests.yml'
   pull_request:

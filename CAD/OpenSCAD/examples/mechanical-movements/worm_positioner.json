@@ -1,0 +1,16 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "two-start": {
+            "worm_starts": "2",
+            "claims_self_locking": "false"
+        },
+        "khk-table-4-23": {
+            "axial_module": "3",
+            "worm_starts": "2",
+            "worm_d": "44",
+            "wheel_teeth": "30",
+            "claims_self_locking": "false"
+        }
+    }
+}

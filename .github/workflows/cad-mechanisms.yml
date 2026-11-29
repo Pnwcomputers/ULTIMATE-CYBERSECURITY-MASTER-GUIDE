@@ -1,0 +1,99 @@
+name: CAD mechanisms (OpenSCAD render, export and clash checks)
+
+on:
+  pull_request:
+    paths:
+      - 'CAD/OpenSCAD/examples/mechanical-movements/**'
+      - 'tools/check_mechanisms_math.py'
+      - 'tools/tests/test_mechanical_movements.py'
+      - '.github/workflows/cad-mechanisms.yml'
+  # No branch filter (as in guide-tests.yml), so feature branches get a run
+  # before a pull request exists.
+  push:
+    paths:
+      - 'CAD/OpenSCAD/examples/mechanical-movements/**'
+      - 'tools/check_mechanisms_math.py'
+      - 'tools/tests/test_mechanical_movements.py'
+      - '.github/workflows/cad-mechanisms.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  EXAMPLE_DIR: CAD/OpenSCAD/examples/mechanical-movements
+  OPENSCAD_DEB_VERSION: 2021.01-6build4
+
+jobs:
+  mechanisms:
+    name: Design checks, STL export, clash sweeps and independent math check
+    # ubuntu-latest now resolves to 26.04; the example is pinned to 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Offline contract tests
+        run: PNWC_MECHANISMS_PRODUCING_EVIDENCE=1 python3 -B -m unittest discover -s tools/tests -p 'test_mechanical_movements.py' -v
+      - name: Install OpenSCAD from the Ubuntu archive (version pinned and checked)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends "openscad=${OPENSCAD_DEB_VERSION}"
+          installed="$(dpkg-query -W -f='${Version}' openscad)"
+          echo "installed openscad package: $installed"
+          test "$installed" = "$OPENSCAD_DEB_VERSION"
+      - name: Record tool versions
+        run: |
+          openscad --version 2>&1 | tee "$RUNNER_TEMP/openscad-version.txt"
+          if xvfb-run -a openscad --info > "$RUNNER_TEMP/openscad-info.txt" 2>&1; then
+            echo "offscreen OpenGL: available"; info=available
+          else
+            echo "offscreen OpenGL: unavailable"; info=unavailable
+          fi
+          python3 - "$RUNNER_TEMP" "$info" <<'EOF'
+          import json, subprocess, sys
+          tmp, info = sys.argv[1], sys.argv[2]
+          version = open(f"{tmp}/openscad-version.txt").read().strip()
+          deb = subprocess.run(["dpkg-query", "-W", "-f=${Version}", "openscad"],
+                               capture_output=True, text=True, check=True).stdout
+          json.dump({"openscad_version": version, "openscad_deb": deb, "offscreen_gl": info,
+                     "shellcheck": subprocess.run(["shellcheck", "--version"], capture_output=True,
+                                                  text=True).stdout.splitlines()[1:2]},
+                    open(f"{tmp}/versions.json", "w"), indent=2)
+          EOF
+          cat "$RUNNER_TEMP/versions.json"
+      - name: ShellCheck check.sh
+        run: shellcheck -S warning "$EXAMPLE_DIR/check.sh" CAD/OpenSCAD/examples/gps-cradle/check.sh
+      - name: Run check.sh (design checks, exports, clash sweeps, preview PNGs)
+        run: xvfb-run -a "$EXAMPLE_DIR/check.sh" --png
+      - name: Existing GPS cradle example still passes
+        run: CAD/OpenSCAD/examples/gps-cradle/check.sh
+      - name: Independent math check and evidence manifest
+        run: |
+          python3 -B tools/check_mechanisms_math.py --require-complete \
+            --echo-dir "$EXAMPLE_DIR/out" --summary "$EXAMPLE_DIR/out/summary.tsv" \
+            --png-dir "$EXAMPLE_DIR/out/png" --versions "$RUNNER_TEMP/versions.json" \
+            --evidence-out "$RUNNER_TEMP/mechanisms-evidence.json"
+      - name: Evidence summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/mechanisms-evidence.json" ]; then
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("| demo | preset | status |"); print("|---|---|---|"); [print("| %s | %s | %s |" % (r["demo"], r["preset"], r["status"])) for r in d["results"]]; print(); print("summary: %s" % d["summary"])' \
+              "$RUNNER_TEMP/mechanisms-evidence.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload evidence, echoes, STLs and previews
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mechanisms-evidence-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mechanisms-evidence.json
+            ${{ runner.temp }}/versions.json
+            ${{ runner.temp }}/openscad-info.txt
+            CAD/OpenSCAD/examples/mechanical-movements/out/
+          if-no-files-found: warn
+          retention-days: 30

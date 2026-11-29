@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**518 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**520 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -12,7 +12,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | .github | 7 | [Open section](#github) |
 | AI | 36 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
-| CAD | 9 | [Open section](#cad) |
+| CAD | 11 | [Open section](#cad) |
 | CaseStudies | 7 | [Open section](#casestudies) |
 | Checklists | 18 | [Open section](#checklists) |
 | Cloud | 14 | [Open section](#cloud) |
@@ -144,8 +144,10 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [OpenSCAD/04-tutorial-gps-cradle.md](./CAD/OpenSCAD/04-tutorial-gps-cradle.md) | `CAD/OpenSCAD/04-tutorial-gps-cradle.md` |
 | [OpenSCAD/05-design-for-printing.md](./CAD/OpenSCAD/05-design-for-printing.md) | `CAD/OpenSCAD/05-design-for-printing.md` |
 | [OpenSCAD/06-keyboard-shortcuts.md](./CAD/OpenSCAD/06-keyboard-shortcuts.md) | `CAD/OpenSCAD/06-keyboard-shortcuts.md` |
+| [OpenSCAD/07-mechanical-movements.md](./CAD/OpenSCAD/07-mechanical-movements.md) | `CAD/OpenSCAD/07-mechanical-movements.md` |
 | [README — CAD/OpenSCAD](./CAD/OpenSCAD/README.md) | `CAD/OpenSCAD/README.md` |
 | [README — CAD/OpenSCAD/examples/gps-cradle](./CAD/OpenSCAD/examples/gps-cradle/README.md) | `CAD/OpenSCAD/examples/gps-cradle/README.md` |
+| [README — CAD/OpenSCAD/examples/mechanical-movements](./CAD/OpenSCAD/examples/mechanical-movements/README.md) | `CAD/OpenSCAD/examples/mechanical-movements/README.md` |
 | [README — CAD](./CAD/README.md) | `CAD/README.md` |
 
 ## CaseStudies

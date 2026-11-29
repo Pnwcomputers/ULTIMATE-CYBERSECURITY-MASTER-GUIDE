@@ -1,0 +1,11 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "fine-module": {
+            "gear_module": "0.8",
+            "pinion_teeth": "20",
+            "rack_teeth": "18",
+            "knob_turn": "150"
+        }
+    }
+}

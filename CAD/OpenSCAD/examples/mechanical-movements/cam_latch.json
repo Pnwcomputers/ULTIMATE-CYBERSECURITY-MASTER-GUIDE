@@ -1,0 +1,11 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "uniform-heart": {
+            "motion_law": "uniform"
+        },
+        "parabolic": {
+            "motion_law": "parabolic"
+        }
+    }
+}
