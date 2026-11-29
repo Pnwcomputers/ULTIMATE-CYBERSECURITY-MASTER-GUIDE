@@ -234,8 +234,6 @@ Compose refuses to start if either required value is missing. **This local examp
 Create `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   splunk:
     image: splunk/splunk:${SPLUNK_TAG:?Set vetted SPLUNK_TAG in .env}
@@ -483,7 +481,8 @@ sourcetype = WinEventLog:Application
 [WinEventLog://Microsoft-Windows-Sysmon/Operational]
 disabled = 0
 index = sysmon
-sourcetype = XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
+sourcetype = XmlWinEventLog
+source = XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
 renderXml = true
 
 # ==================== PowerShell Logging ====================
@@ -1015,8 +1014,7 @@ and [audit.conf reference](https://help.splunk.com/en/splunk-enterprise/administ
 ### Community & Training
 
 - [Splunk Community](https://community.splunk.com/)
-- [Splunk Education](https://www.splunk.com/en_us/training.html)
-- [Splunk Fundamentals 1](https://www.splunk.com/en_us/training/courses/splunk-fundamentals-1.html) (Free)
+- [Splunk Education](https://www.splunk.com/en_us/training.html) (the former Splunk Fundamentals courses are retired; browse the current free courses here)
 - [Boss of the SOC (BOTS)](https://www.splunk.com/en_us/blog/tag/boss-of-the-soc.html) (Practice datasets)
 
 ### Detection Content

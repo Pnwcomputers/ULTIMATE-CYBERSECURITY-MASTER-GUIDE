@@ -133,7 +133,9 @@ Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -Us
 
 # Mailbox rule changes
 # -StartDate/-EndDate are mandatory for Search-UnifiedAuditLog
-Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds user@domain.com -Operations New-InboxRule,Set-InboxRule
+Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds user@example.com -Operations New-InboxRule,Set-InboxRule,UpdateInboxRules
+# Per Microsoft Purview audit activities: New-/Set-InboxRule = rules created/modified in Outlook on the web;
+# UpdateInboxRules = rules created, modified, or removed from the Outlook client
 ```
 
 #### Linux Systems
@@ -1050,7 +1052,10 @@ mimikatz # kerberos::golden /user:Administrator /domain:domain.com /sid:S-1-5-21
 #### Port Scanning Detection
 ```text
 # Snort rule
-# Snort 2.9 deprecates the rule-level "threshold" keyword; detection_filter works in Snort 2.9 and Snort 3
+# Snort 3 removed the rule-level "threshold" option (replaced by event_filter); detection_filter works in Snort 2.9 and Snort 3
+# detection_filter requires 20 hits from a source within 60s before the rule is allowed to fire; unlike
+# "threshold type threshold" it does not by itself limit later alerts, so add an event_filter to cap volume.
+# Snort 3 also ships a dedicated port_scan inspector.
 alert tcp any any -> $HOME_NET any (msg:"Possible Port Scan"; flags:S; detection_filter: track by_src, count 20, seconds 60; sid:1000001; rev:2;)
 
 # Investigation

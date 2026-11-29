@@ -288,7 +288,7 @@ curl http://localhost:11434/api/generate -d '{
 For homelab/NAS-hosted LLMs (see [`AI/offline-llm.md`](AI/offline-llm.md)):
 - Deploy Ollama as a TrueNAS app or via custom Docker compose
 - Bind to LAN IP; restrict via firewall to trusted networks
-- Use `OLLAMA_BASE_URL` env var (NOT `OLLAMA_HOST`) for container deployments
+- `OLLAMA_HOST` is the Ollama **server's** bind address (set on the Ollama service, as above). Client apps that connect to Ollama use their own setting for the server URL (for example a base-URL field or `OLLAMA_BASE_URL` in some apps); check each client's documentation
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -354,50 +354,55 @@ Reporting:
 
 ## 4. OpenClaw Platform Setup
 
-OpenClaw is a self-hosted AI chat platform supporting multiple providers simultaneously (Anthropic, Google, Groq, Ollama). Full deployment guide: [`AI/OpenClaw/README.md`](AI/OpenClaw/README.md).
+OpenClaw is a self-hosted, multi-provider AI agent framework (Anthropic, Google, Groq, Ollama and others) run through a Gateway. Full deployment guide: [`AI/OpenClaw/README.md`](AI/OpenClaw/README.md).
 
-### Deployment: TrueNAS SCALE 25.04
+### Deployment: TrueNAS SCALE 25.04 (Tested Snapshot)
+
+The summary below reflects the repository's tested snapshot (OpenClaw 2026.4.15 on the TrueNAS SCALE 25.04 Community-train app). App forms, config keys and provider setup change between releases; check [current OpenClaw releases](https://github.com/openclaw/openclaw/releases), the [OpenClaw provider docs](https://docs.openclaw.ai/providers) and the TrueNAS app chart before applying it.
 
 **Prerequisites:**
 - TrueNAS 25.04 ("Fangtooth"; 24.10 was "Electric Eel")
 - NPMplus reverse proxy (for HTTPS + external access)
 - Static internal IP
 
-**Known Bugs (documented):**
-- Host Path storage causes `config service exit 1` - use **Dataset** storage instead
-- Groq wizard doesn't register models → add manually in provider settings
-- `OLLAMA_HOST` env var not supported; use `OLLAMA_BASE_URL`
+**Issues observed in the tested snapshot:**
+- `config service exit 1` - see the Troubleshooting section of the full guide; choose a storage type the current app chart supports and back up before changing storage
+- The Groq onboarding wizard can finish without registering Groq models → check `models list --provider groq` and follow the current [Groq provider guide](https://docs.openclaw.ai/providers/groq)
+- Ollama: point OpenClaw at the native Ollama URL (`http://<ollama-ip>:11434`, **no** `/v1` suffix - OpenClaw's [Ollama provider docs](https://docs.openclaw.ai/providers/ollama) say the `/v1` URL breaks tool calling). In the tested snapshot (2026.4.15) neither `OLLAMA_BASE_URL` nor `OLLAMA_HOST` is read: set `OLLAMA_API_KEY` (any value for a local server) and enter the base URL during Ollama onboarding, where it is stored as `models.providers.ollama.baseUrl`
 
 ### Install Steps (Summary)
 
 ```
-1. TrueNAS Apps → Discover Apps → "OpenClaw" → Install
-2. Storage: Create Dataset (NOT Host Path)
-3. Wizard: Set admin password, configure providers
-4. Providers to configure:
-   - Anthropic: Settings → Model Providers → API key from console.anthropic.com
+1. TrueNAS Apps → Discover Apps → "OpenClaw" (Community train) → Install
+2. Generate a Gateway token (openssl rand -hex 32); Authentication Mode: shared bearer token
+3. Storage: choose a type the current app chart supports; plan backups
+4. Add provider credentials as app environment variables / secrets:
+   - Anthropic: API key from console.anthropic.com
    - Google Gemini: API key from aistudio.google.com
-   - Groq: API key from console.groq.com (add models manually)
-   - Ollama: OLLAMA_BASE_URL=http://<NAS-IP>:11434
-5. NPMplus: Create proxy host → <truenas-ip>:<openclaw-port> → enable HTTPS
-6. Security hardening (see below)
+   - Groq: API key from console.groq.com (verify models are registered)
+   - Ollama: OLLAMA_API_KEY (any value); enter the native URL
+     http://<ollama-ip>:11434 (no /v1) during Ollama onboarding
+5. Run onboarding per provider inside the container (see full guide)
+6. NPMplus: Create proxy host → <truenas-ip>:<openclaw-port> → enable HTTPS
+7. Security hardening (see below)
 ```
 
 ### Security Hardening
 
 ```bash
-# Restrict network access - only internal LAN
-# In TrueNAS: Apps → OpenClaw → Edit → Network → bind to LAN IP
+# Restrict network access - publish the port only to the trusted LAN / reverse proxy;
+# never forward it directly to the internet
 
-# Strong admin password (minimum 20 chars)
-# Settings → Admin → Change Password
+# Run the built-in security audit and fix what it flags
+sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs security audit
 
-# Disable registration (single-user deployment)
-# Settings → General → Registration: Disabled
+# Lock allowed Control UI origins to your HTTPS domain
+sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs config set gateway.controlUi.allowedOrigins '["https://openclaw.example.com"]'
 
-# API key rotation - rotate provider keys every 90 days
-# Settings → Model Providers → re-enter keys
+# Keep the Gateway token secret and rotate provider API keys on a schedule
 ```
+
+One Gateway is one trust boundary: do not put mutually untrusted users behind the same Gateway (see the [OpenClaw trust model](https://docs.openclaw.ai/gateway/security/trust-model)).
 
 ### Device Pairing (Mobile/Remote)
 
@@ -406,8 +411,9 @@ Local (no HTTPS required):
   http://<NAS-IP>:<port>
 
 Remote (requires HTTPS via NPMplus):
-  https://openclaw.yourdomain.com
+  https://openclaw.example.com
   → NPMplus reverse proxy → TrueNAS OpenClaw container
+  → approve the pairing request (devices list / devices approve)
 ```
 
 ### Use Cases (see [`AI/OpenClaw/use_cases.md`](AI/OpenClaw/use_cases.md))
@@ -754,12 +760,14 @@ HIGHEST-RISK PATHS:
 
 ### Logic Levels Quick Reference
 
-| Family | Logic 0 | Logic 1 | Notes |
+| Family | Logic 0 (input, V<sub>IL</sub> max) | Logic 1 (input, V<sub>IH</sub> min) | Notes |
 |---|---|---|---|
-| 5V TTL | 0–0.8V | 2.0–5.0V | Classic Arduino, older MCUs |
-| 3.3V CMOS | 0–1.0V | 2.3–3.3V | Most modern SoCs, RPi |
-| 1.8V CMOS | 0–0.7V | 1.0–1.8V | Modern mobile SoCs |
-| 1.2V CMOS | 0–0.4V | 0.75–1.2V | High-performance SoCs |
+| 5V TTL | 0–0.8V | 2.0–5.0V | TTL-family logic (e.g. 74LS); 5V AVR boards such as the classic Arduino use CMOS input thresholds, so check the MCU datasheet |
+| 3.3V LVCMOS/LVTTL (JEDEC JESD8C) | 0–0.8V | 2.0–3.3V | Most modern SoCs, RPi |
+| 1.8V LVCMOS (JEDEC JESD8-7A) | 0–0.35×VDD (≈0.63V) | 0.65×VDD (≈1.17V)–1.8V | Modern mobile SoCs |
+| 1.2V LVCMOS (JEDEC JESD8-12A) | 0–0.35×VDD (≈0.42V) | 0.65×VDD (≈0.78V)–1.2V | High-performance SoCs |
+
+These are the JEDEC normal-range input thresholds; individual parts can differ (some I/O buffers are documented as not meeting JEDEC V<sub>IL</sub>), so check the target's datasheet.
 
 **Critical:** Always verify target VCC before connecting. Applying 3.3V signaling to a 1.8V device can permanently damage it. Use a logic analyzer in high-impedance mode first.
 
@@ -866,7 +874,9 @@ Pins: SWDCLK, SWDIO (+ GND + VTREF)
 
 # pyOCD for SWD access
 pip install pyocd
-pyocd gdbserver --target stm32f405rg    # Start GDB server
+pyocd pack install stm32f405rg          # STM32F405 is not a built-in target; install its CMSIS-Pack
+pyocd pack find stm32f405rg             # confirm the exact part name (pyOCD's board table uses stm32f405rgtx)
+pyocd gdbserver --target stm32f405rgtx  # Start GDB server
 # Connect with arm-none-eabi-gdb
 ```
 
@@ -999,8 +1009,8 @@ Shunt resistor method (most common):
   - Sample rate: ≥2× signal bandwidth (Nyquist); 200 MS/s is typical
 
 Equipment:
-  - Oscilloscope: Rigol DS1054Z (~$400) - adequate for learning
-  - ChipWhisperer Lite (~$250) - integrated target + power measurement
+  - Oscilloscope: Rigol DS1054Z (street price varies, roughly $350–$400) - adequate for learning
+  - ChipWhisperer-Lite (NewAE list US$360–$470 by version, Nov 2026) - integrated target + power measurement
   - Shunt resistor: 10–100Ω, 0.1W
 ```
 
@@ -1182,12 +1192,14 @@ def align_traces_sad(traces: np.ndarray,
 
 | Equipment | Purpose | Cost |
 |---|---|---|
-| ChipWhisperer Lite | Integrated glitching + power analysis | ~$250 |
-| ChipWhisperer Pro | Higher performance; more glitch modes | ~$1,500 |
-| ChipSHOUTER | EMFI pulse injector | ~$1,000 |
+| ChipWhisperer-Lite | Integrated glitching + power analysis | US$360–$470 (NewAE list, by version) |
+| ChipWhisperer-Husky / HuskyPlus | Higher-performance capture + glitching (the ChipWhisperer-Pro is not listed in NewAE's store) | US$630 / US$1,100 (NewAE list) |
+| ChipSHOUTER | EMFI pulse injector | US$4,605 (NewAE list, kit) |
 | JTAGulator | JTAG/UART pinout brute-force | ~$150 |
 | Bus Pirate | Multi-protocol interface tool | ~$35 |
 | GreatFET One | USB/logic/interface exploration | ~$100 |
+
+NewAE prices are the vendor's store list prices checked in November 2026; other figures are approximate street prices. Prices and stock change, so check the vendor or distributor before budgeting.
 
 ### Bus Pirate Quick Reference
 
@@ -1503,7 +1515,8 @@ The **ClockworkPi uConsole** is a palmtop computer with a keyboard, small displa
 |---|---|---|
 | CPU | Cortex-A72 (4-core) | Cortex-A76 (4-core) - significantly faster |
 | GPIO SDR default | OFF (must enable) | HIGH (SDR on by default) |
-| LoRa SPI bus | `/dev/spidev0.0` | Different SPI path - check CM5 guide |
+| LoRa SPI bus | `/dev/spidev1.0` (`dtparam=spi=on` + `dtoverlay=spi1-1cs`) | `/dev/spidev1.0` (`dtoverlay=spi1-1cs`) |
+| GPS serial port | `/dev/ttyS0` (remove `console=serial0,115200` from `cmdline.txt`) | `/dev/ttyAMA0` (`dtparam=uart0`) |
 | Max RAM | 8 GB | 16 GB |
 | NVMe | Requires adapter | Native PCIe |
 | Setup script | `uconsole-cm4-setup.sh` | `uconsole-cm5-setup.sh` |
@@ -1518,7 +1531,7 @@ The **ClockworkPi uConsole** is a palmtop computer with a keyboard, small displa
 
 ### OS Selection: Kali vs Trixie
 
-**Rex's Kali image:** Full Kali toolchain pre-installed (aircrack-ng, bettercap, responder, impacket, crackmapexec, nmap, Wireshark, Metasploit, Burp). Easiest for immediate pentesting.
+**Rex's Kali image:** Kali userland with Rex's uConsole kernel (the forum thread title tracks the current kernel series and read "Kali 7.1.y for the uConsole and DevTerm" in November 2026). The preinstalled tool set depends on the image build; check the image's [ClockworkPi forum thread](https://forum.clockworkpi.com/t/kali-6-12-y-for-the-uconsole-and-devterm/14463) and `dpkg -l` rather than assuming a particular tool list.
 
 **Rex's Debian Trixie:** Cleaner base, more stable. Install Kali tools manually via Kali APT repository overlay.
 
@@ -1526,7 +1539,7 @@ Both images include:
 - Custom 6.12.y kernel with uConsole hardware patches
 - Auto-expanding root filesystem on first boot
 - `linux-headers` shipped with kernel
-- Rex's APT repo (required for `hackergadgets-uconsole-aio-board` package)
+- APT sources from the image build; confirm that `apt-cache policy hackergadgets-uconsole-aio-board` shows a candidate before installing (see the [HackerGadgets setup guide](https://hackergadgets.com/pages/hackergadgets-uconsole-rtl-sdr-lora-gps-rtc-usb-hub-all-in-one-extension-board-setup-guide))
 
 ### Automated Setup
 
@@ -1557,29 +1570,32 @@ sudo apt autoremove -y
 
 **Phase 3: AIO v2 Board Package**
 ```bash
-# Rex's repo should already be configured in the image
+# Confirm the image's sources provide a candidate first
+apt-cache policy hackergadgets-uconsole-aio-board
 sudo apt install -y hackergadgets-uconsole-aio-board
 
-# Install GPIO control tool
-sudo apt install -y aiov2-ctl
+# GPIO control tool: aiov2_ctl is not an APT package; it is installed from the
+# HackerGadgets repository (review the code/commit before running it as root)
+git clone https://github.com/hackergadgets/aiov2_ctl.git
+cd aiov2_ctl && sudo python3 ./aiov2_ctl.py --install
 ```
 
 **Phase 4: Enable AIO v2 Peripherals**
 ```bash
 # Enable GPS
-aiov2_ctl gps on          # Sets GPIO 27 HIGH
+aiov2_ctl GPS on          # Sets GPIO 27 HIGH
 
 # Enable LoRa
-aiov2_ctl lora on         # Sets GPIO 16 HIGH
+aiov2_ctl LORA on         # Sets GPIO 16 HIGH
 
 # Enable SDR (CM4 defaults OFF)
-aiov2_ctl sdr on          # Sets GPIO 7 HIGH
+aiov2_ctl SDR on          # Sets GPIO 7 HIGH
 
 # Enable internal USB
-aiov2_ctl usb on          # Sets GPIO 23 HIGH
+aiov2_ctl USB on          # Sets GPIO 23 HIGH
 
-# Check all states
-aiov2_ctl status
+# Check all states (GPIO + battery/power)
+aiov2_ctl --status
 ```
 
 **Phase 5: Configure GPS**
@@ -1587,8 +1603,9 @@ aiov2_ctl status
 # Install GPSD
 sudo apt install -y gpsd gpsd-clients
 
-# Edit /etc/default/gpsd:
-DEVICES="/dev/ttyAMA0"
+# CM4: remove console=serial0,115200 from /boot/firmware/cmdline.txt first
+# Edit /etc/default/gpsd (CM4 uses /dev/ttyS0; CM5 uses /dev/ttyAMA0):
+DEVICES="/dev/ttyS0"
 GPSD_OPTIONS="-n"
 START_DAEMON="true"
 
@@ -1648,7 +1665,8 @@ The CM5 setup follows the same phases as CM4 with these key differences:
 
 ```bash
 # CM5: SDR GPIO defaults HIGH at boot (no manual enable needed)
-# CM5: Different SPI bus path for LoRa - verify with:
+# CM5: GPS is on /dev/ttyAMA0 (dtparam=uart0); LoRa stays on /dev/spidev1.0
+# (dtoverlay=spi1-1cs) - verify with:
 ls /dev/spi*
 
 # CM5: PCIe NVMe (native, no adapter needed)
@@ -1668,10 +1686,12 @@ sudo nvme smart-log /dev/nvme0
 If you run the wrong setup script (CM4 script on CM5 or vice versa), use the repair script to fix CM-specific configuration mismatches:
 
 ```bash
-sudo ./uconsole-repair.sh
+sudo ./uconsole-repair.sh            # read-only diagnosis (default)
+sudo ./uconsole-repair.sh --dry-run  # show what would change
+sudo ./uconsole-repair.sh --apply    # repair after backing up config.txt (asks for confirmation)
 ```
 
-The repair script detects which CM is installed, identifies configuration mismatches (wrong GPIO defaults, wrong SPI paths, wrong kernel params), and corrects them automatically.
+The repair script detects which CM is installed from `/proc/device-tree/model`, reports wrong-platform UART/RTC overlay lines in `/boot/firmware/config.txt` and setup state-file mismatches, and changes them only with `--apply`.
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -1698,7 +1718,7 @@ The repair script detects which CM is installed, identifies configuration mismat
 
 ```
 ☐ OS updated and tools installed
-☐ AIO v2 enabled: aiov2_ctl status
+☐ AIO v2 enabled: aiov2_ctl --status
 ☐ GPS lock verified: cgps -s (need clear sky view)
 ☐ Meshtastic configured and paired with team
 ☐ External WiFi adapter in monitor mode
@@ -2015,9 +2035,9 @@ DETECTION METHODS:
 | Protocol | Encryption | Authentication | Vulnerabilities |
 |---|---|---|---|
 | DVB-S/S2 (broadcast) | Optional (BISS) | None | Eavesdropping, injection |
-| Inmarsat BGAN | IPSEC (terminal) | Certificate | Protocol implementation bugs |
+| Inmarsat BGAN | Not publicly detailed; use your own end-to-end VPN | SIM-based subscriber authentication | Terminal firmware vulnerabilities (e.g., IOActive's 2014 SATCOM research) |
 | Iridium SBD | Limited | Limited | Known historical weaknesses |
-| Starlink | AES-128 (user link) | Certificate | Terminal vulnerabilities |
+| Starlink | SpaceX states user data is encrypted; cipher and key management are not publicly specified by SpaceX | Not publicly documented | Terminal vulnerabilities |
 | GPS L1 C/A (civilian) | None | None | Jamming, spoofing |
 | GPS M-Code (military) | Yes | Yes | Classified vulnerabilities |
 
@@ -2043,9 +2063,8 @@ Use synthetic receiver logs or known recordings to compare expected and observed
 | CCSDS 352.0-B-2 | CCSDS | CCSDS Cryptographic Algorithms (AES, HMAC-SHA-2, GCM, etc.) |
 | NIST SP 800-53 | NIST | General security controls (applicable to ground segment) |
 | NIST SP 800-161 | NIST | Supply chain risk management |
-| DoD Space Policy | DoD | US military space system security |
+| CNSSP 12 | CNSS | Cybersecurity policy for space systems used to support US national security missions |
 | NASA-STD-1006 | NASA | Space system protection standard |
-| SWF-2020 | Secure World Foundation | Space sustainability guidelines |
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -2164,7 +2183,7 @@ def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
 | **SatDump** | All | Satellite signal decoding suite |
 | **rtl_433** | All | ISM band device decoder (weather, TPMS, alarms) |
 | **dump1090** | All | ADS-B aircraft transponder decoder |
-| **gr-gsm** | Linux | GSM/cellular passive monitoring (research) — ⚠️ unmaintained; won't build on GNU Radio 3.10+ (see [GLOSSARY](GLOSSARY.md#deprecated--renamed-tooling)) |
+| **gr-gsm** | Linux | GSM/cellular passive monitoring (research) — upstream v1.0.0 (Nov 2026) supports GNU Radio 3.10 only; build from source (see [GLOSSARY](GLOSSARY.md#deprecated--renamed-tooling)) |
 | **kalibrate-rtl** | Linux | GSM base station frequency calibration |
 
 [Return to Table of Contents](#table-of-contents)

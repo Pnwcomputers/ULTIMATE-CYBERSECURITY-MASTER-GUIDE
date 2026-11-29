@@ -249,8 +249,12 @@ private_intelx_search() {
     [[ "$INTELX_KEY" =~ ^[A-Za-z0-9._-]+$ && "$target" =~ ^[12]$ ]] || return 2
     payload=$(jq -cn --arg term "$term" --argjson target "$target" \
         '{term:$term,maxresults:100,media:0,target:$target}') || return 2
+    local intelx_host="${INTELX_API_HOST:-2.intelx.io}"
+    # IntelX serves each account tier from its own host (help.intelx.io/api):
+    # 2.intelx.io = paid, free.intelx.io = free, public.intelx.io = no account.
+    case "$intelx_host" in 2.intelx.io|free.intelx.io|public.intelx.io) ;; *) return 2 ;; esac
     {
-        printf 'url = "%s"\n' "https://2.intelx.io/phonebook/search"
+        printf 'url = "%s"\n' "https://${intelx_host}/phonebook/search"
         printf 'header = "x-key: %s"\n' "$INTELX_KEY"
     } | curl --config - --silent --show-error --fail --max-time 20 \
         --header "Content-Type: application/json" --data-binary "$payload"
@@ -434,7 +438,9 @@ query_intelx() {
 
     if [ -n "$SEARCH_ID" ]; then
         sleep 2
-        query_api "$OUTPUT" "IntelX result" "https://2.intelx.io/phonebook/search/result?id=$SEARCH_ID" -H "x-key: $INTELX_KEY" || return
+        local intelx_host="${INTELX_API_HOST:-2.intelx.io}"
+        case "$intelx_host" in 2.intelx.io|free.intelx.io|public.intelx.io) ;; *) log "${YELLOW}    [!] INTELX_API_HOST must be 2.intelx.io, free.intelx.io or public.intelx.io${NC}"; return ;; esac
+        query_api "$OUTPUT" "IntelX result" "https://${intelx_host}/phonebook/search/result?id=$SEARCH_ID" -H "x-key: $INTELX_KEY" || return
 
         if [ -s "$OUTPUT" ]; then
             RESULT_COUNT=$(jq -r '.selectors | length // 0' "$OUTPUT" 2>/dev/null)

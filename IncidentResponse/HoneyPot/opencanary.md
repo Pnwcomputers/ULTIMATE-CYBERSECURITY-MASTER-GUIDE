@@ -75,7 +75,7 @@ Three honeypots were actually attempted on a Pi 3B, in this order:
 | **Cowrie** | `git clone` appeared to produce an incomplete repository — missing the `bin/cowrie` script an older install guide expected. Current Cowrie (3.x) no longer ships `bin/cowrie`; it installs a `cowrie` console command via pip (see [Cowrie](./cowrie.md)) |
 | **OpenCanary** | Installed successfully after resolving a chain of Python dependency issues (see [Installation](#-installation)) — this is the one that actually worked |
 
-**The takeaway:** Cowrie is usually cited as the "best balance" honeypot for a Pi, and on a healthy environment it likely is. But if you hit a silently-broken installer or a mysteriously incomplete git clone, don't burn hours re-trying the same tool — **OpenCanary is a legitimate, lighter-weight fallback**, not a downgrade. It's pure Python, has fewer moving parts, and emulates more services out of the box (SSH, FTP, HTTP, HTTPS, Telnet, MySQL, MSSQL, SMB, RDP, TFTP, NTP, SNMP, and more) than an SSH/Telnet-only honeypot like Cowrie.
+**The takeaway:** Cowrie is usually cited as the "best balance" honeypot for a Pi, and on a healthy environment it likely is. But if you hit a silently-broken installer or a mysteriously incomplete git clone, don't burn hours re-trying the same tool — **OpenCanary is a legitimate, lighter-weight fallback**, not a downgrade. It's pure Python, has fewer moving parts, and emulates more services out of the box (SSH, FTP, HTTP, HTTPS, Telnet, MySQL, MSSQL, RDP, TFTP, NTP, SNMP, and more) than an SSH/Telnet-only honeypot like Cowrie. The SMB (Windows File Share) module is different: it does not emulate SMB itself but watches the audit log of a real Samba installation you set up (Linux only; see the upstream README's Samba Setup section).
 
 ---
 
@@ -109,7 +109,8 @@ Three honeypots were actually attempted on a Pi 3B, in this order:
    └─> Add a systemd unit so it survives reboots.
 
 7. Monitor:
-   └─> Review logs regularly; every hit is signal, not noise.
+   └─> Review logs regularly; treat unexpected hits as signal and
+       document expected sources (inventory, monitoring, authorized scans).
 ```
 
 ---
@@ -396,10 +397,11 @@ For centralizing these logs into a SIEM alongside your other detection sources, 
   patched and don't assume "it's just a honeypot" means it's safe
   to neglect.
 
-► EVERY HIT IS A REAL EVENT. There's no legitimate reason for
-  anything to touch a honeypot. Don't let alerts pile up unread —
-  the signal-to-noise ratio here is better than almost any other
-  detection source in this repo.
+► EVERY HIT DESERVES REVIEW. Nothing should need to touch a
+  decoy in normal use, but inventory, monitoring, authorized
+  scans and misconfigurations can still trigger it (see the note
+  at the top). Document the expected sources, then treat
+  anything else as suspicious. Don't let alerts pile up unread.
 
 ═══════════════════════════════════════════════════════════════
 ```
@@ -428,7 +430,7 @@ For centralizing these logs into a SIEM alongside your other detection sources, 
 
 **🛡️ Use These Resources Responsibly**
 
-*Every hit is real. There's no legitimate reason to touch a honeypot.*
+*Every hit deserves review: document expected sources and treat the rest as suspicious.*
 
 **Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
 

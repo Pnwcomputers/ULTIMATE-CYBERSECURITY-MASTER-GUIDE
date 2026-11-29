@@ -36,16 +36,18 @@ This guide covers deploying Graylog using Docker and configuring it to receive l
 
 ### Graylog Editions
 
-| Feature | Open (Free) | Operations | Security |
+| Feature | Open (Free) | Enterprise | Security |
 |---------|-------------|------------|----------|
 | Log Collection | ✅ | ✅ | ✅ |
 | Alerting | ✅ | ✅ | ✅ |
 | Dashboards | ✅ | ✅ | ✅ |
-| LDAP/AD Auth | ✅ | ✅ | ✅ |
-| Archiving | ❌ | ✅ | ✅ |
-| Anomaly Detection | ❌ | ✅ | ✅ |
+| Role-based access | Internal | AD/LDAP | AD/LDAP |
+| Data tiering (hot/warm/archive) | ❌ | ✅ | ✅ |
+| UEBA and anomaly detection (ML) | ❌ | ❌ | ✅ |
 | SIEM Features | ❌ | ❌ | ✅ |
-| Audit Logging | ❌ | ✅ | ✅ |
+| User audit logs | ❌ | ✅ | ✅ |
+
+*Source: Graylog's [Spring 2026 feature list](https://graylog.org/wp-content/uploads/2026/05/Graylog_Feature_List_Spring2026.pdf) (the former "Operations" edition is now Graylog Enterprise). Editions and features change; check Graylog's current feature list and pricing before choosing.*
 
 > **For homelab/learning:** Graylog Open is excellent and free.
 
@@ -160,13 +162,11 @@ Save both values for the next step.
 
 ### Step 2.2: Create Docker Compose File
 
-> **Note:** This guide pins `graylog/graylog:5.2` and `opensearchproject/opensearch:2.12.0` for a known-good config. Graylog does **not** support OpenSearch 3.0+ (it will break your instance) - check the [Graylog compatibility matrix](https://go2docs.graylog.org/current/downloading_and_installing_graylog/compatibility_matrix.htm) before bumping either version.
+> **Note:** This guide pins `graylog/graylog:5.2` and `opensearchproject/opensearch:2.12.0` for a known-good config. Per Graylog's compatibility matrix, Graylog 6.0-7.1 support at most OpenSearch 2.x; OpenSearch 3.x support starts with Graylog 7.2.x (and only when no indices were created before OpenSearch 2.0). Do not pair this guide's Graylog 5.2 example with OpenSearch 3.x - check the [Graylog compatibility matrix](https://go2docs.graylog.org/current/downloading_and_installing_graylog/compatibility_matrix.htm) before bumping either version.
 
 Create `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   # MongoDB for Graylog configuration storage
   mongodb:
@@ -451,14 +451,16 @@ end
 
 #### Example: GeoIP Enrichment
 
+Graylog has no built-in `geoip_lookup()` pipeline function. First create a lookup table backed by the [GeoIP - MaxMind data adapter](https://go2docs.graylog.org/current/making_sense_of_your_log_data/geoip_data_adapter.htm) with a MaxMind City database (named `geoip-lookup` here), then call it with `lookup()`:
+
 ```
 rule "GeoIP Lookup"
 when
     has_field("src_ip") AND NOT cidr_match("10.0.0.0/8", to_ip($message.src_ip))
 then
-    let geo = geoip_lookup(to_string($message.src_ip));
-    set_field("src_geo_country", geo["country"]["iso_code"]);
-    set_field("src_geo_city", geo["city"]["name"]);
+    let geo = lookup("geoip-lookup", to_string($message.src_ip));
+    set_field("src_geo_country", geo["country"].iso_code);
+    set_field("src_geo_city", geo["city"].names.en);
 end
 ```
 
@@ -562,6 +564,8 @@ sudo dpkg -i filebeat-8.12.0-amd64.deb
 Configure `/etc/filebeat/filebeat.yml`:
 
 ```yaml
+# Note: the `log` input type is deprecated (since 7.16) in favor of `filestream`
+# and disabled in Filebeat 9.0; it still works with the 8.12.0 package above.
 filebeat.inputs:
   - type: log
     enabled: true

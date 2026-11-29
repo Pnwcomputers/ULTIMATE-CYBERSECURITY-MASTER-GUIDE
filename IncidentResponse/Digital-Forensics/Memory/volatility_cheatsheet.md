@@ -156,14 +156,14 @@ Before analysis, you need a memory dump. Several tools can capture RAM from live
 
 #### DumpIt (Recommended for Simplicity)
 
-Free, portable, and simple:
+Free (form registration and EULA) from [Magnet Forensics](https://www.magnetforensics.com/resources/magnet-dumpit-for-windows), which acquired it from Comae in 2022; portable and simple:
 
 ```cmd
 :: Run as Administrator
 DumpIt.exe
 ```
 
-Output: Creates a raw memory dump in the current directory.
+Output: Magnet describes the output as a full memory crash dump (WinDbg-compatible), not a raw image. Check the build's help for output options.
 
 #### WinPMEM (Velocidex; formerly Rekall)
 
@@ -202,8 +202,9 @@ git clone https://github.com/504ensicsLabs/LiME.git
 cd LiME/src
 make
 
-# Capture memory (as root)
-sudo insmod lime-$(uname -r).ko "path=/tmp/memory.lime format=lime"
+# Capture memory (as root) to external evidence media (example mount point), not the
+# target's own disk; LiME also supports "path=tcp:<port>" for network acquisition
+sudo insmod lime-$(uname -r).ko "path=/media/ir-usb/memory.lime format=lime"
 ```
 
 #### AVML (Microsoft)
@@ -226,7 +227,7 @@ sudo ./avml acquire memory.lime
 |------------|--------|
 | VMware | Suspend VM → `.vmem` file in VM directory |
 | VirtualBox | `VBoxManage debugvm <VM> dumpvmcore --filename=dump.elf` (VM must be running) |
-| Hyper-V | Saved state/checkpoint: `.vmrs` (Windows Server 2016/Windows 10 and later) or `.bin`/`.vsv` (older); convert before analysis |
+| Hyper-V | Saved state/checkpoint: a `.vmrs` file (newer VM configuration versions, Windows Server 2016/Windows 10 era) or a `.bin`/`.vsv` pair (older); a VM has one or the other ([Microsoft `LocateSavedStateFiles`](https://learn.microsoft.com/en-us/virtualization/api/vm-dump-provider/reference/locatesavedstatefiles)). Convert to a raw or crash-dump image before analysis, and check that your conversion tool supports the file type you have |
 | KVM/QEMU | `virsh dump <domain> memory.dump --memory-only` |
 
 ### Memory Dump Formats
@@ -468,7 +469,7 @@ These plugins help identify malicious code injection and suspicious memory regio
 ### windows.malware.malfind
 
 > [!NOTE]
-> Current Volatility 3 releases (verified in 2.28.2 source) place `malfind`, `ldrmodules` and `hollowprocesses` under `windows.malware.*` and `hashdump`, `lsadump` and `cachedump` under `windows.registry.*`. The older `windows.malfind`, `windows.ldrmodules`, `windows.hollowprocesses`, `windows.hashdump`, `windows.lsadump` and `windows.cachedump` names are deprecated aliases marked for removal; older releases accept only the old names. Check `vol --help` for your version.
+> Current Volatility 3 releases (verified in 2.28.2 source) place `malfind`, `ldrmodules` and `hollowprocesses` under `windows.malware.*` and `hashdump`, `lsadump` and `cachedump` under `windows.registry.*`. The older `windows.malfind`, `windows.ldrmodules`, `windows.hollowprocesses`, `windows.hashdump`, `windows.lsadump` and `windows.cachedump` names are deprecated aliases marked for removal; older releases accept only the old names. Among published releases, `windows.registry.*` first appears in 2.26.0 and `windows.malware.*` in 2.26.2 (2.11.0 has neither). The aliases' recorded removal dates (2026-06-07 for the malware plugins, 2026-09-25 for the registry plugins) have passed, but 2.28.2 still ships them; check the [release notes](https://github.com/volatilityfoundation/volatility3/releases) and `vol --help` for your version.
 
 Scans process memory for signs of code injection:
 
@@ -755,11 +756,11 @@ Creates a timeline of system events:
 python3 vol.py -f memory.dmp timeliner.Timeliner
 ```
 
-**Output includes:**
-- Process creation/exit times
-- Network connection times
-- File access times
-- Registry modification times
+**Output includes** (only from plugins that support timeliner; in 2.28.2 these include `pslist`/`psscan`, `thrdscan`, `dlllist`, `netscan`/`netstat`, `mftscan`, `sessions`, `symlinkscan`, `shimcachemem`, `unloadedmodules` and the registry `userassist`/`amcache`/`scheduled_tasks` plugins; use `timeliner.Timeliner --plugin-filter` to narrow):
+- Process and thread creation/exit times
+- Network connection creation times
+- MFT file timestamps (from `mftscan`)
+- Registry-derived times (UserAssist, Amcache, scheduled tasks), not every registry key modification
 
 ### Creating Investigation Timeline
 

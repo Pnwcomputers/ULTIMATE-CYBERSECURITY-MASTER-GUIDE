@@ -147,7 +147,7 @@ Key pins for common use:
 |---|---|---|---|---|---|
 | **Official (OFW)** | ★★★★★ | Low | ❌ | ❌ | Warranty / compliance |
 | **Unleashed** | ★★★★☆ | High | ✅ | Partial | Daily IT + pentesting |
-| **Momentum** | ★★★★☆ | Highest | ✅ | ✅ | Feature-rich builds |
+| **Momentum** | ★★★★☆ | Highest | ✅ (opt-in setting) | ✅ | Feature-rich builds |
 | **RogueMaster** | ★★★☆☆ | Highest | ✅ | ✅ | Max features, less stable |
 
 ## [Awesome-Flipper.com Firmware Comparison Guide](https://awesome-flipper.com/firmware/)
@@ -156,6 +156,7 @@ Key pins for common use:
 - **Source**: flipper.net / qFlipper auto-update
 - Stock feature set, regionally restricted Sub-GHz
 - Vendor-supported baseline for support/troubleshooting
+- Flipper's [warranty policy](https://flipper.net/pages/warranty-policy) excludes defects or damage arising from unauthorized hardware or firmware modifications
 - App Catalog access via lab.flipper.net
 
 ### [Unleashed Firmware](https://github.com/DarkFlippers/unleashed-firmware)
@@ -461,7 +462,7 @@ HID iClass is a 13.56 MHz standard common in corporate environments. Not support
 
 **Deliverable talking points for clients:**
 - Mifare Classic 1K is cryptographically broken (CRYPTO1 cipher, 2008)
-- Full key recovery takes ~30 seconds with commodity hardware
+- Sector keys can be recovered from captured reader nonces with Flipper's own MFKey app (Flipper's docs note it takes several minutes on-device), or via the Flipper mobile app / Flipper Lab
 - Upgrade path: Mifare DESFire EV2/EV3 or SEOS
 
 ---
@@ -590,13 +591,13 @@ iButton (1-Wire / Dallas keys) are contact-based keys used in some intercom syst
 
 **Main Menu → iButton → Read**
 
-Contact the iButton key to the Flipper's iButton connector (bottom of device, next to USB). Reads and saves the key ID.
+Touch the iButton key to the Flipper's iButton pad (its data and ground pins; see the placement images in the [Flipper iButton docs](https://docs.flipper.net/zero/ibutton/read)). Reads and saves the key ID.
 
 ### Emulating iButton
 
 **iButton → Saved → [key] → Emulate**
 
-Flipper presents the key credential via the iButton connector. Hold Flipper to the reader contact point.
+Flipper presents the key credential via the iButton pad. Hold Flipper to the reader contact: edge (data) pin to the reader's center, middle (ground) pin to its rim.
 
 ### Writing iButton
 
@@ -628,7 +629,7 @@ SPACE        Space
 BACKSPACE    Backspace
 DELETE       Delete
 UP/DOWN/LEFT/RIGHT  Arrow keys
-F1-F12       Function keys
+F1-F24       Function keys
 CAPSLOCK     Caps Lock toggle
 HOME / END   Navigation
 PAGEUP/PAGEDOWN  Page navigation
@@ -739,7 +740,7 @@ Serial settings: 9600/115200 baud, 8N1 (varies by device)
 
 **Apps → GPIO → Logic Analyzer**
 
-Captures digital signal states on GPIO pins. 4-channel capture, useful for:
+Captures digital signal states on GPIO pins. 8-channel capture (C0, C1, C3, B2, B3, A4, A6, A7) exposed as an Openbench Logic Sniffer (OLS) device for PulseView, useful for:
 - Analyzing SPI/I2C/UART traffic on unknown devices
 - Timing analysis of digital signals
 - Identifying communication protocols on circuit boards
@@ -1057,11 +1058,9 @@ Hosts a fake WiFi login page:
 4. Connecting clients are redirected to captive portal
 5. Credentials captured to SD card log
 
-**Included portal templates:**
-- Generic WiFi login
-- Hotel portal
-- Coffee shop portal
-- Custom HTML (place in SD card)
+**Portal HTML:**
+- Upstream Marauder (checked against v1.21.0 `EvilPortal.cpp`) ships no built-in portal templates
+- It serves an HTML file from the SD card (chosen via `WiFi → General → Select EP HTML File`) or HTML sent over the serial CLI
 
 #### Beacon Spam
 Broadcasts hundreds of fake SSIDs simultaneously:
@@ -1233,7 +1232,7 @@ hashcat -m 22000 pmkid.hc22000 rockyou.txt -a 0
 | App | Source | Description |
 |---|---|---|
 | **UART Terminal** | Flipper Lab | Serial console via GPIO pins |
-| **Logic Analyzer** | Flipper Lab | 4-channel digital signal capture |
+| **Logic Analyzer** | Flipper Lab | 8-channel digital signal capture (PulseView/OLS) |
 | **I2C Scanner** | Flipper Lab | Scan I2C bus for device addresses |
 | **SPI Tools** | Flipper Lab | SPI device communication |
 | **Tone Generator** | Flipper Lab | Square wave output on GPIO |
@@ -1322,14 +1321,14 @@ Before any physical pentest engagement:
 - Identify card format used by employees (proximity, smart card, iClass)
 
 **Step 2: Card Capture**
-- LF (HID Prox / EM4100): `125kHz RFID → Read` - works through wallets/purses at ~5cm
+- LF (HID Prox / EM4100): `125kHz RFID → Read` - hold the card near the Flipper's back; read range is short and Flipper's docs give no fixed distance
 - HF Mifare Classic: `NFC → Read` - brief contact needed
 - HF iClass: `Apps → Picopass → Read`
 
 **Step 3: Reader Nonce Capture (Mifare Classic)**
-- `NFC → Detect Reader` - hold Flipper near reader
-- Captures crypto nonces → `Apps → NFC → MFKey → Run`
-- Recovers sector keys in ~30 seconds
+- `NFC → Extract MF Keys` (older firmware: `Detect Reader`) - tap Flipper to the reader until the nonce pairs are collected, then save
+- Recover keys from the nonces: `Apps → NFC → MFKey` on-device, or the mobile app (Tools → Mfkey32) / Flipper Lab
+- On-device recovery takes several minutes (per the [Flipper MFKey docs](https://docs.flipper.net/zero/nfc/mfkey32))
 
 **Step 4: Full Card Read**
 - Re-read target card with recovered keys
@@ -1664,9 +1663,10 @@ D3F7D3F7D3F7  (NFC Forum)
 Special: ENTER, BACKSPACE, TAB, SPACE, CAPSLOCK, DELETE
 Navigation: HOME, END, INSERT, PAGEUP, PAGEDOWN
 Arrows: UP, DOWN, LEFT, RIGHT
-Function: F1-F12
+Function: F1-F24
 Modifiers: CTRL, SHIFT, ALT, GUI (Windows key)
-Numpad: NUMLOCK, KP_0 through KP_9
+Other: ESC, PRINTSCREEN, SCROLLLOCK, NUMLOCK, PAUSE/BREAK, MENU/APP
+# Official firmware's key table has no KP_* numpad key names
 ```
 
 ### Marauder Serial Commands

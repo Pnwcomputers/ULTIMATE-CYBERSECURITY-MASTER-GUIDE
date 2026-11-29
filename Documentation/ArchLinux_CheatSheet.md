@@ -391,7 +391,7 @@ The Arch User Repository contains user-submitted build scripts. These are not of
 | Search | `yay -Ss <kw>` | `paru -Ss <kw>` | `pamac search <kw>` |
 | Remove cleanly | `yay -Rns <pkg>` | `paru -Rns <pkg>` | `pamac remove <pkg>` |
 | Build from AUR | `yay -S <pkg>` | `paru -S <pkg>` | `pamac build <pkg>` |
-| List AUR packages | `yay -Qm` | `paru -Qm` | `pamac list -f` |
+| List AUR packages | `yay -Qm` | `paru -Qm` | `pamac list -m` |
 | Update git-tracked AUR | `yay --devel -Syu` | `paru --devel -Syu` | — |
 
 ### 12.2 Manual AUR Build (makepkg)

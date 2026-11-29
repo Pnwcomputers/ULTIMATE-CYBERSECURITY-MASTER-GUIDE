@@ -125,6 +125,8 @@ At this point you're running LineageOS 22.2, one of the bases currently listed f
 
 TWRP's official [OnePlus 6 install guide](https://twrp.me/oneplus/oneplus6.html) documents this procedure for enchilada:
 
+> **Compatibility check (at time of review, November 2026):** the newest official enchilada image on [dl.twrp.me](https://dl.twrp.me/enchilada/) is `twrp-3.7.0_11-0-enchilada.img` (2022-10-04), an Android 11-based build, and its listed support thread is the Android 11 thread. Neither page states support for Android 15 / LineageOS 22.2 or for decrypting its `/data`. This guide has not confirmed it. Check the maintainer's support thread first. If TWRP cannot boot or decrypt on your build, skip this phase, keep Lineage Recovery, and use NetHunter's Magisk-module install method (which does not need TWRP).
+
 1. Download the current TWRP image for `enchilada` from https://dl.twrp.me/enchilada/ (rename to `twrp.img` and place it next to your platform-tools, and also copy it to the phone's storage).
 2. Reboot to bootloader:
    ```

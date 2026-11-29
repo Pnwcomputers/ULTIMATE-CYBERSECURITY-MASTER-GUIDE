@@ -326,13 +326,14 @@ ja3 -a capture.pcap
 # https://sslbl.abuse.ch/ja3-fingerprints/
 # https://github.com/salesforce/ja3
 
-# Common malicious JA3 hashes:
-# 51c64c77e60f3980eea90869b68c58a8 - Metasploit/Meterpreter
-# 6734f37431670b3ab4292b8f60f29984 - CobaltStrike default
-# a0e9f5d64349fb13191bc781f81f42e1 - Emotet
+# Example from the abuse.ch SSLBL JA3 list (ja3_fingerprints.csv, last updated 2021-08-03):
+# 51c64c77e60f3980eea90869b68c58a8 - listed as Dridex
+# JA3 values depend on the client OS and TLS library, collide with benign software,
+# and that list has not been updated since 2021. Validate any hash against current
+# threat intel before treating a match as a malware-family attribution.
 
 # Search in Zeek ssl.log
-cat ssl.log | zeek-cut ja3 id.orig_h server_name | grep "6734f37431670b3ab4292b8f60f29984"
+cat ssl.log | zeek-cut ja3 id.orig_h server_name | grep "51c64c77e60f3980eea90869b68c58a8"
 ```
 
 ---
@@ -415,13 +416,15 @@ vars:
     HOME_NET: "[10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16]"
 
 # Threading
+# Suricata 8 uses a dictionary format for cpu-affinity; the older list format
+# (- management-cpu-set:) is still accepted (see the Suricata 8 upgrade notes)
 threading:
   set-cpu-affinity: yes
   cpu-affinity:
-    - management-cpu-set:
-        cpu: [0]
-    - worker-cpu-set:
-        cpu: ["all"]
+    management-cpu-set:
+      cpu: [0]
+    worker-cpu-set:
+      cpu: ["all"]
 
 # AF-Packet (high-performance capture)
 af-packet:
@@ -807,13 +810,13 @@ tcpflow -r capture.pcap -o /evidence/sessions/ 'host SUSPECT_IP'
 # Search queries in Arkime UI:
 ip.src == 192.168.1.100
 http.uri == "/malicious/path"
-tls.ja3 == "6734f37431670b3ab4292b8f60f29984"
+tls.ja3 == "51c64c77e60f3980eea90869b68c58a8"
 dns.query == "evil.domain.com"
 port.dst == 4444
 
 # Export PCAP from Arkime for specific session
-# Via API
-curl "http://arkime:8005/api/session/SESSIONID/pcap" -o session.pcap
+# Via API (Arkime's viewer API uses HTTP digest auth; see https://arkime.com/api)
+curl --digest -u USER "http://arkime:8005/api/sessions/pcap/session.pcap?date=-1&ids=SESSIONID" -o session.pcap
 ```
 
 ---

@@ -1404,8 +1404,10 @@ defensive hardening guidance.
 # follow the official project setup steps, then restore the policy as part of VM cleanup.
 # Do not apply this setting on a personal or production workstation.
 .\install.ps1
-# Installs: x64dbg, Ghidra, PE-bear, CFF Explorer, Procmon, Process Hacker,
-#           Regshot, FakeNet-NG, CyberChef, dnSpy, de4dot, Wireshark
+# Default config.xml includes (among many others): x64dbg, Ghidra, PE-bear,
+#   Explorer Suite (CFF Explorer), Sysinternals (Procmon), System Informer
+#   (successor to Process Hacker), Regshot, FakeNet-NG, CyberChef, dnSpyEx,
+#   de4dot-cex, Wireshark. The package list changes; check config.xml upstream.
 ```
  
 **Linux (REMnux)**

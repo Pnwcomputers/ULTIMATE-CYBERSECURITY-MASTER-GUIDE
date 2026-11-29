@@ -100,7 +100,6 @@ docker run --rm -it \
 Or persist config and data with `docker-compose`:
 
 ```yaml
-version: '3.8'
 services:
   dionaea:
     image: dinotools/dionaea
@@ -160,6 +159,8 @@ make
 sudo make install
 ```
 
+This package list is the one in upstream's installation guide, which targets **Ubuntu 18.04 / Debian 10**. Upstream notes that libemu was dropped from the Ubuntu 20.04 / Debian 11 repositories, and on current Debian-based releases (checked on Kali Rolling 2026.3) neither `libemu-dev` nor `libloudmouth1-dev` has an install candidate, so the `apt-get install` line above fails as written. The emu (shellcode emulation) module is enabled by default and CMake stops with a fatal error if libemu is missing; `-DWITH_MODULE_EMU=OFF` builds without it, at the cost of that feature. This is another reason to prefer the Docker image (built on Ubuntu 18.04).
+
 The installed honeypot lands in `/opt/dionaea`. There is no current official Debian/Ubuntu package — third-party packages exist but the project explicitly cannot vouch for their freshness or vet them; verify you're getting a current version if you go that route.
 
 ---
@@ -171,7 +172,9 @@ Dionaea's default footprint spans a wide range of commonly-attacked services:
 | Service | Port(s) |
 |---|---|
 | FTP | 21 |
-| SMB | 42, 135, 445 |
+| Mirror (echoes the connection back to the source host) | 42 |
+| EPMAP (DCE/RPC endpoint mapper) | 135 |
+| SMB | 445 |
 | TFTP | 69/udp |
 | HTTP/HTTPS | 80, 443 |
 | MSSQL | 1433 |
@@ -260,7 +263,7 @@ The configured [incident handlers](https://dionaea.readthedocs.io/en/latest/ihan
 
 **🛡️ Use These Resources Responsibly**
 
-*Every hit is real — there's no legitimate reason to touch a honeypot.*
+*Every hit deserves review: document expected sources and treat the rest as suspicious.*
 
 **Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
 

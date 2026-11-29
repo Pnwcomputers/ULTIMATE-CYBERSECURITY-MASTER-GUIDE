@@ -139,16 +139,16 @@ shodan domain example.test
  
 ```text
 # Search certificates
-parsed.names: example.test
+names: example.test
  
 # Search services by org
-autonomous_system.organization: "AUTHORIZED_ORG_NAME"
+autonomous_system.name: "AUTHORIZED_ORG_NAME"
  
 # Find specific software
 services.software.product: "Microsoft Exchange"
  
 # Censys CLI
-censys search "parsed.names: example.test" --index-type certificates
+censys search "names: example.test" --index-type certificates
 censys view <IP>
 ```
  
@@ -479,10 +479,10 @@ exiftool image.jpg | grep -i "GPS\|Location\|Latitude\|Longitude"
 curl "https://haveibeenpwned.com/api/v3/breachedaccount/user@example.test" \
   -H "hibp-api-key: YOUR_KEY"
  
-# DeHashed (credential search)
-curl -H 'Accept: application/json' \
-  -u "email:api_key" \
-  "https://api.dehashed.com/search?query=domain%3Aexample.test&size=100"
+# DeHashed (credential search; paid API key required)
+# DeHashed has changed its API version, endpoint and authentication scheme over time;
+# build requests from DeHashed's current official API documentation (linked from
+# dehashed.com) rather than from older examples.
  
 # IntelX (intelligence X)
 # https://intelx.io/ - search pastes, dark web, file sharing
@@ -726,7 +726,11 @@ curl -s -H "Authorization: KEY" -H "Accept: application/json" -H "Content-Type: 
  
 # Block at DNS (Pi-hole / OPNsense Unbound)
 # Use threat feeds: Abuse.ch URLHaus, Emerging Threats
-curl -s https://urlhaus.abuse.ch/downloads/hostfile/ | grep -v "^#" >> /etc/pihole/custom.list
+# Pi-hole: subscribe to the feed as a blocklist (stored in the gravity.db adlist table),
+# then rebuild gravity. Do not append feeds to custom.list: that file is for local DNS
+# records, and Pi-hole v6 keeps those as dns.hosts in /etc/pihole/pihole.toml.
+#   List URL: https://urlhaus.abuse.ch/downloads/hostfile/
+pihole -g
 ```
  
 ### Proactive Brand Monitoring
@@ -793,7 +797,7 @@ Maltego is one of the few OSINT tools that runs better on Windows than Linux - i
 # Available for Windows (installer), Linux (AppImage/deb), macOS
  
 # Free tier: Maltego CE (Community Edition)
-# - 12 results per transform (enough for recon work)
+# - Up to 24 results per transform (current Maltego CE docs; older releases capped at 12)
 # - Requires free account registration
  
 # Install transforms (data source connectors):
@@ -803,7 +807,8 @@ Maltego is one of the few OSINT tools that runs better on Windows than Linux - i
 #   HaveIBeenPwned   ← breach data lookups
 #   FullContact      ← person/email enrichment
 #   WhoisXML         ← domain registration data
-#   PassiveTotal     ← passive DNS, certificate data
+#   Passive DNS / certificate data (RiskIQ PassiveTotal was folded into Microsoft
+#   Defender Threat Intelligence; check the Transform Hub for what is currently offered)
 #   GitHub           ← find repos linked to targets
  
 # Core Maltego workflow:
@@ -926,19 +931,19 @@ pip install censys
 censys config    # prompts for API ID and secret
  
 # Search hosts
-censys search "autonomous_system.organization: AUTHORIZED_ORG_NAME" --index hosts
+censys search "autonomous_system.name: AUTHORIZED_ORG_NAME" --index-type hosts
  
 # Search certificates
-censys search "parsed.names: example.test" --index certificates
+censys search "names: example.test" --index-type certificates
  
 # View specific host
-censys view 1.2.3.4 --index hosts
+censys view 1.2.3.4 --index-type hosts
  
 # Python API (for scripting)
 python3 << 'EOF'
 from censys.search import CensysHosts
 h = CensysHosts()
-results = h.search("autonomous_system.organization: AUTHORIZED_ORG_NAME", per_page=100)
+results = h.search("autonomous_system.name: AUTHORIZED_ORG_NAME", per_page=100)
 for host in results:
     print(host['ip'], host.get('services', []))
 EOF
@@ -956,8 +961,7 @@ go install -v github.com/owasp-amass/amass/v5/cmd/amass@latest   # current major
  
 # Linux install
 sudo apt install amass
-# or snap:
-snap install amass
+# Avoid the snap: its stable channel is Amass v3.19.2 (released 2022), so the v5 syntax below will not work with it
  
 # Passive enumeration (no direct contact with target)
 amass enum -d example.test                          # passive is the default in Amass v5; -passive is deprecated
@@ -987,13 +991,13 @@ Scans git repositories and other sources for leaked credentials and secrets.
 # Install a pinned official release after verifying provenance and its published checksum/signature.
  
 # Scan a GitHub org for leaked secrets
-trufflehog github --org=AUTHORIZED_ORG_SLUG --only-verified
+trufflehog github --org=AUTHORIZED_ORG_SLUG --results=verified
  
 # Scan a specific repo
-trufflehog git https://github.com/AUTHORIZED_ORG_SLUG/repo --only-verified
+trufflehog git https://github.com/AUTHORIZED_ORG_SLUG/repo --results=verified
  
 # Scan local directory
-trufflehog filesystem /path/to/cloned/repos --only-verified
+trufflehog filesystem /path/to/cloned/repos --results=verified
  
 # Scan S3 bucket
 trufflehog s3 --bucket=target-bucket
@@ -1049,21 +1053,21 @@ Searches breach databases for email addresses associated with a target domain.
 # Install on Windows or Linux
 pip install h8mail
  
-# Search for emails from a domain in known breaches
-h8mail -t example.test
- 
 # Search specific email
 h8mail -t employee@example.test
  
 # Use with API keys for more sources (HaveIBeenPwned, Hunter.io, etc.)
-# Configure in h8mail.ini:
-# [hibp]
-# api_key = YOUR_KEY
+# Generate a template config (writes h8mail_config.ini in the current directory):
+h8mail -g
+# Then uncomment and fill keys under its [h8mail] section, e.g.:
+# hibp = YOUR_KEY
  
-h8mail -t example.test -c h8mail.ini
+# Domain search: -t expects email targets unless a custom query type is given;
+# -q domain is supported by premium APIs configured in the config file
+h8mail -t example.test -q domain -c h8mail_config.ini
  
-# Output to file
-h8mail -t example.test --output results.csv
+# Output to file (CSV)
+h8mail -t employee@example.test -c h8mail_config.ini --output results.csv
 ```
  
 ### OSINT VM Setup (Trace Labs / Kali)

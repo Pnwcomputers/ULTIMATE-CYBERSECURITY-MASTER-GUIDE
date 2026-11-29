@@ -1177,7 +1177,7 @@ Avoid technical jargon in executive-facing sections. Map findings to familiar ri
 
 AI vulnerabilities have unique disclosure considerations:
 
-- **Prompt injection** in deployed products: treat as a software vulnerability; coordinate with vendor; 90-day disclosure standard
+- **Prompt injection** in deployed products: treat as a software vulnerability; coordinate with vendor and follow its published disclosure policy. A 90-day deadline is a common norm, not a universal standard (Google Project Zero's policy currently uses 90 days and has announced shorter deadlines; see [projectzero.google/vulnerability-disclosure-policy.html](https://projectzero.google/vulnerability-disclosure-policy.html))
 - **Model-level findings** (adversarial examples, membership inference): academic disclosure norm is immediate publication (no coordinated disclosure standard established)
 - **Safety bypass findings**: heightened sensitivity - direct harm potential; coordinate with AI safety teams; vendor may request extended embargo
 - **Supply chain / third-party model**: disclose to both downstream deployer and model originator
@@ -1304,8 +1304,8 @@ Open-source implementations: Garak (LLM vulnerability scanner), Adversarial Robu
 | **Microsoft PyRIT** | Red teaming framework for generative AI |
 | **PromptBench** | Adversarial prompt benchmark |
 | **LLM-Guard** | Input/output scanning for injection and leakage |
-| **rebuff** | Prompt injection detection |
-| **pezzo** | Prompt management with injection monitoring |
+| **rebuff** | Prompt injection detection (Protect AI repository is archived; historical reference only) |
+| **pezzo** | Open-source LLMOps platform: prompt management, versioning and observability (not a dedicated injection detector) |
 
 ### Privacy Attack Tools
 
@@ -1337,8 +1337,7 @@ Open-source implementations: Garak (LLM vulnerability scanner), Adversarial Robu
 **Courses and Resources:**
 - Anthropic's Responsible Scaling Policy and AI Safety research blog
 - MITRE ATLAS - atlas.mitre.org (AI threat taxonomy and case studies)
-- Garak documentation - garak.ai
-- ChrisJohnRiley / LLM security research community - Twitter/X; AI Sec Discord
+- Garak documentation - user guide at docs.garak.ai, code reference at reference.garak.ai (project home: garak.ai)
 - NeurIPS / ICML / ICLR proceedings (all free online) - primary research venues
 
 **Competitions:**

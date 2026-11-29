@@ -16,7 +16,7 @@
 ELK Stack SIEM deployment guide - covering Elasticsearch, Logstash, and Kibana installation, Beats configuration, index templates, dashboards, and detection rule setup for a self-hosted security operations platform.
 
 ## ⚙️ Function
-Covers: Elasticsearch cluster setup, Kibana configuration, Logstash pipelines, Filebeat/Winlogbeat/Auditbeat deployment, index lifecycle management, Kibana Lens dashboards, Elasticsearch SIEM detection rules, and performance tuning for security data volumes.
+Covers: single-node Elasticsearch setup with Docker Compose, Kibana configuration, Logstash pipelines, Filebeat/Winlogbeat deployment, Kibana data views and prebuilt dashboards, Elastic Security detection rules, useful KQL queries, index lifecycle management, TLS/user hardening, and troubleshooting.
 
 ## 🏆 Goal
 Deploy a fully functional self-hosted SIEM on the ELK Stack that ingests Sysmon, auditd, network, and application logs and surfaces security-relevant events through dashboards and detection rules.
@@ -152,8 +152,6 @@ cd ~/elk-stack
 Create `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
@@ -164,7 +162,6 @@ services:
       - discovery.type=single-node
       - bootstrap.memory_lock=true
       - xpack.security.enabled=true
-      - xpack.security.enrollment.enabled=true
       - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:?Set ELASTIC_PASSWORD in .env (see Step 2.2)}
       - "ES_JAVA_OPTS=-Xms4g -Xmx4g"
     ulimits:
@@ -237,6 +234,8 @@ networks:
     driver: bridge
 ```
 
+> **HTTP vs HTTPS:** Because `xpack.security.enabled` is set explicitly, Elasticsearch skips [security auto-configuration](https://www.elastic.co/guide/en/elasticsearch/reference/8.12/configuring-stack-security.html), so no HTTP TLS certificates are generated and port 9200 serves plaintext HTTP with authentication - which is why the healthcheck, Logstash and Kibana use `http://`. The ports are bound to `127.0.0.1` for that reason. Enable `xpack.security.http.ssl.*` (Part 9) and switch these URLs to `https://` before exposing Elasticsearch beyond the host. (`xpack.security.enrollment.enabled` is omitted because enrollment applies only to auto-configured nodes.)
+
 ### Step 2.2: Generate the Environment File
 
 Do not reuse sample values. Generate unique random secrets on the Docker host.
@@ -288,7 +287,8 @@ input {
   # Beats input (Filebeat, Winlogbeat, etc.)
   beats {
     port => 5044
-    ssl => false
+    # `ssl` was deprecated in logstash-input-beats 6.6.0; `ssl_enabled` replaces it.
+    ssl_enabled => false
   }
 
   # Syslog input (TCP)
@@ -823,6 +823,8 @@ Navigate to **Security → Rules → Create new rule**
 ---
 
 ## 🔍 Part 7: Useful Kibana Queries (KQL)
+
+Each block below lists several independent queries. The `#` lines are labels for readers, not KQL syntax - paste one query line at a time into the Kibana search bar.
 
 ### Process Analysis
 

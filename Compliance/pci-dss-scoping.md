@@ -106,7 +106,7 @@ For webpages and payment-page protection, separately evaluate **6.4.3** (payment
 
 ## Service Providers, Remote IT & Shared Responsibility
 
-The PCI SSC's **10 November 2026** [Understanding PCI DSS Service Providers guidance](https://blog.pcisecuritystandards.org/pci-ssc-publishes-new-guidance-on-understanding-pci-dss-third-party-service-providers) explains the difference between payment processors, administrative/security-impacting TPSPs, multi-tenant providers, nested providers and services that generally do not impact payment security. It also clarifies customer/TPSP evidence-sharing expectations.
+The PCI SSC's **10 November 2026** [Understanding PCI DSS Service Providers guidance](https://blog.pcisecuritystandards.org/pci-ssc-publishes-new-guidance-on-understanding-pci-dss-third-party-service-providers) covers TPSPs whose services can impact the security of customer environments (for example managed network services, remote administration, hosting or backup), multi-tenant providers and nested providers, with examples of services that can and generally do not impact security. It also clarifies customer/TPSP evidence-sharing expectations alongside Requirements 12.8 and 12.9.
 
 ![PCI DSS provider evidence flow from the actual service and responsibility matrix through an applicable attestation or a request for requirement-level evidence](../assets/diagrams/pci-dss-provider-evidence-decision.svg)
 

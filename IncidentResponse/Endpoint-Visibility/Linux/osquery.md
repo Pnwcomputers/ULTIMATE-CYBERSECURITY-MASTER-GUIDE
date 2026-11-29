@@ -17,7 +17,7 @@ Deploy osquery as a host-based security monitoring tool that enables SQL-based q
 - Triage: querying a suspected compromised host for IOCs
 - Building a scheduled query pack for continuous compliance monitoring
 
-**Osquery** is an open-source tool developed by Facebook that exposes operating system information as a relational database. Using SQL queries, you can interrogate endpoints to gather security-relevant data about processes, users, network connections, file changes, and more. A local osquery instance exposes supported endpoint tables; fleet-wide query scheduling and collection require their own configured management infrastructure.
+**Osquery** is an open-source tool originally developed at Facebook, now hosted by the Linux Foundation, that exposes operating system information as a relational database. Using SQL queries, you can interrogate endpoints to gather security-relevant data about processes, users, network connections, file changes, and more. A local osquery instance exposes supported endpoint tables; fleet-wide query scheduling and collection require their own configured management infrastructure.
 
 This guide covers osquery on Windows and Linux. Package availability and table support vary by release and platform; validate each query against the installed build before scheduling it.
 
@@ -586,16 +586,19 @@ tail /var/log/osquery/osqueryd.results.log
 
 ### Option 1: Filebeat
 
-Install Filebeat and configure `/etc/filebeat/filebeat.yml`:
+Install Filebeat and configure `/etc/filebeat/filebeat.yml`. This uses the `filestream` input; the older `log` input is deprecated since Filebeat 7.16 and disabled in 9.0 (see the [Elastic log input documentation](https://www.elastic.co/docs/reference/beats/filebeat/filebeat-input-log)):
 
 ```yaml
 filebeat.inputs:
-  - type: log
+  - type: filestream
+    id: osquery-results
     enabled: true
     paths:
       - /var/log/osquery/osqueryd.results.log
-    json.keys_under_root: true
-    json.add_error_key: true
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
     fields:
       log_type: osquery
     fields_under_root: true
@@ -684,9 +687,23 @@ Create `deploy_osquery.yml`:
   become: yes
   
   tasks:
+    - name: Create apt keyring directory (Debian)
+      file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: '0755'
+      when: ansible_os_family == "Debian"
+
+    - name: Download osquery repository signing key (Debian)
+      get_url:
+        url: https://pkg.osquery.io/deb/pubkey.gpg
+        dest: /etc/apt/keyrings/osquery.asc
+        mode: '0644'
+      when: ansible_os_family == "Debian"
+
     - name: Add osquery repository (Debian)
       apt_repository:
-        repo: 'deb [arch=amd64] https://pkg.osquery.io/deb deb main'
+        repo: 'deb [arch=amd64 signed-by=/etc/apt/keyrings/osquery.asc] https://pkg.osquery.io/deb deb main'
         state: present
       when: ansible_os_family == "Debian"
 
@@ -953,8 +970,9 @@ sudo journalctl -u osqueryd -f
 
 ### High Resource Usage
 
+Reduce query frequency in `osquery.conf`:
+
 ```json
-// Reduce query frequency in osquery.conf
 {
   "options": {
     "worker_threads": "1",

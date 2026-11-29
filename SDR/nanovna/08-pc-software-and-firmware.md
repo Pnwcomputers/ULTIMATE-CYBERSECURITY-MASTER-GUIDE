@@ -325,8 +325,13 @@ firmware on a current SEESII H4 is already reasonably capable.
    dfu-util -a 0 -s 0x08000000:leave -D nanovna-h4-firmware.bin
    ```
 6. Power cycle.
-7. **Re-do touch calibration and all SOLT calibrations.** Firmware updates
-   invalidate stored calibration data.
+7. **Check, and normally re-do, touch calibration and all SOLT calibrations.**
+   Whether stored data survives depends on the firmware and flashing tool.
+   NanoVNA-D checks a magic value and a checksum before it loads config or a
+   calibration slot ([data_storage.c](https://github.com/DiSlord/NanoVNA-D/blob/master/data_storage.c)),
+   so it rejects slots written in a layout it no longer matches. A slot that
+   still loads was taken with the old firmware, so re-verify it against your
+   standards before you trust it.
 
 ### Recovery from a bad flash
 

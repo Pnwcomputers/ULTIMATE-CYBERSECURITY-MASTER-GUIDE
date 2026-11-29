@@ -47,7 +47,7 @@ Windows provides several logging sources. Sysmon can add configurable endpoint e
 | Component | Requirement |
 |-----------|-------------|
 | OS | Standalone Sysinternals package: Windows 11+ client and Windows Server 2019+ per current download page. Built-in optional feature: Windows 11 and Windows Server 2025; confirm exact OS build/support in Microsoft documentation. |
-| Architecture | x86 or x64 (use appropriate binary) |
+| Architecture | x64 (`Sysmon64.exe`) or ARM64 (`Sysmon64a.exe`). The download also contains a 32-bit `Sysmon.exe`, but the supported OS versions listed above are 64-bit only. |
 | Privileges | Local Administrator |
 | Disk Space | ~5 MB (plus log storage) |
 
@@ -186,8 +186,8 @@ cd C:\Tools\Sysmon
 REM Install with configuration (64-bit)
 sysmon64.exe -accepteula -i sysmonconfig.xml
 
-REM For 32-bit systems
-sysmon.exe -accepteula -i sysmonconfig.xml
+REM For ARM64 systems
+Sysmon64a.exe -accepteula -i sysmonconfig.xml
 ```
 
 ### Common Command-Line Options
@@ -230,7 +230,7 @@ New-Item -ItemType Directory -Path "C:\Deploy\Sysmon" -Force
 New-SmbShare -Name "Sysmon$" -Path "C:\Deploy\Sysmon" -ReadAccess "Domain Computers"
 ```
 
-Copy `sysmon64.exe`, `sysmon.exe`, and `sysmonconfig.xml` to this share.
+Copy `Sysmon64.exe` (and `Sysmon64a.exe` if you have ARM64 hosts) and `sysmonconfig.xml` to this share.
 
 #### Step 4.2: Create the Installation Script
 

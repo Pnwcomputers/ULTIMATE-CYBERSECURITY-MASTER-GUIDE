@@ -141,14 +141,18 @@ def section_entropy(data: bytes) -> float:
 **YARA - hunt for high-entropy PE sections:**
 
 ```yara
+import "pe"
 import "math"
 
 rule HighEntropyPESection {
     meta:
-        description = "PE with high-entropy section - possible packing or encryption"
+        description = "PE with a high-entropy section - possible packing or encryption"
     condition:
         uint16(0) == 0x5A4D and
-        math.entropy(0, filesize) > 7.2
+        for any section in pe.sections : (
+            section.raw_data_size > 0 and
+            math.entropy(section.raw_data_offset, section.raw_data_size) > 7.2
+        )
 }
 ```
 
@@ -198,28 +202,7 @@ Event Tracing for Windows is a kernel-level logging infrastructure. ETW provider
 
 **Detect via telemetry gap analysis:** A process that is active but generating zero ETW events (especially PowerShell with no Script Block logs) is itself anomalous.
 
-**Sigma - memory write to ntdll.dll ETW function:**
-
-```yaml
-title: Possible EtwEventWrite Patch - ETW Tampering
-# NOTE: illustrative only - in Sysmon EID 10, TargetImage is a process image (never ntdll.dll)
-# and GrantedAccess is a hex mask, so this selection cannot match as written.
-# In-process patching is not visible to Sysmon; use EDR memory-integrity telemetry.
-logsource:
-    category: process_access
-    product: windows
-detection:
-    selection:
-        EventID: 10
-        TargetImage|endswith: '\ntdll.dll'
-        GrantedAccess|contains: 'WRITE'
-    filter:
-        SourceImage|startswith:
-            - 'C:\Windows\System32\'
-            - 'C:\Windows\SysWOW64\'
-    condition: selection and not filter
-level: high
-```
+**Detecting ETW patching:** In-process patches to `EtwEventWrite` are not visible to Sysmon (Event ID 10 records handle opens to other processes, never writes to `ntdll.dll`), so a Sysmon-based Sigma rule cannot catch them. Use EDR memory-integrity telemetry or the Microsoft-Windows-Threat-Intelligence ETW provider (available to PPL-protected anti-malware services), and check the maintained [SigmaHQ rules](https://github.com/SigmaHQ/sigma) for current ETW-tampering detections, such as registry or environment-variable based ETW disabling.
 
 ---
 
@@ -375,7 +358,10 @@ logsource:
 detection:
     selection:
         EventID: 10
-        GrantedAccess|contains: '0x1F0FFF'
+        # PROCESS_ALL_ACCESS: 0x1FFFFF on Vista and later (0x1F0FFF is the pre-Vista value)
+        GrantedAccess:
+            - '0x1FFFFF'
+            - '0x1F0FFF'
     filter:
         SourceImage|contains:
             - '\MsMpEng.exe'
@@ -452,24 +438,7 @@ A sleeping thread's call stack can be inspected by EDRs. If the top frame traces
 
 **Thread call stack analysis at random intervals:** Catching the implant's thread in its active (decrypted) state rather than only during the protected sleep.
 
-```yaml
-title: Suspicious RX to RW Memory Protection Change
-# NOTE: illustrative only - Sysmon EID 10 records process-handle access, not VirtualProtect
-# calls; protection changes need EDR or ETW (e.g., Threat-Intelligence provider) telemetry.
-logsource:
-    product: windows
-    category: process_access
-detection:
-    selection:
-        EventID: 10
-        CallTrace|contains: 'VirtualProtect'
-    filter:
-        SourceImage|startswith:
-            - 'C:\Windows\System32\'
-            - 'C:\Windows\SysWOW64\'
-    condition: selection and not filter
-level: medium
-```
+Sysmon cannot see these protection changes: Event ID 10 records process-handle access, not `VirtualProtect` calls. Hunting for RX → RW → RX transitions needs EDR or ETW telemetry, such as the Microsoft-Windows-Threat-Intelligence provider's protect-virtual-memory events, or memory scanners such as Moneta and PE-sieve (see the Windows Analysis Environment section below).
 
 ---
 
@@ -756,23 +725,23 @@ Remove-Item -LiteralPath $policyRecord -Force
 
 Review the pinned script and the current [official FLARE-VM requirements](https://github.com/mandiant/flare-vm) before use. When intentionally updating the pin, obtain the new commit and SHA-256 independently and re-review the changed installer before replacing these values.
 
-Key tools installed by FLARE VM:
+Key tools in FLARE-VM's default `config.xml` package list (the list changes over time; check the current `config.xml` in the official repo):
 
 | Tool | Purpose |
 |---|---|
 | x64dbg / x32dbg | Windows debugger - step through malware execution |
 | IDA Free / Ghidra | Disassembly and decompilation |
 | PE-bear | PE file editor and viewer |
-| CFF Explorer | PE structure inspection |
+| CFF Explorer (Explorer Suite) | PE structure inspection |
 | PEiD / Detect-It-Easy | Packer/compiler detection |
 | Procmon | Real-time process/file/registry monitoring |
-| Process Hacker | Advanced process and memory viewer |
+| System Informer (successor to Process Hacker) | Advanced process and memory viewer |
 | Regshot | Registry snapshot diff - before/after malware run |
 | Wireshark | Packet capture and analysis |
 | FakeNet-NG | Simulated network for malware C2 interception |
 | CyberChef | Data decoding - base64, XOR, gzip, hex, any combination |
-| dnSpy | .NET assembly decompiler and debugger |
-| de4dot | .NET deobfuscator |
+| dnSpyEx (maintained dnSpy fork) | .NET assembly decompiler and debugger |
+| de4dot-cex | .NET deobfuscator (de4dot fork) |
 
 **Sysinternals Suite** - Microsoft's essential Windows analysis toolkit. Available at `https://live.sysinternals.com` or installable via winget.
 

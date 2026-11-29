@@ -22,7 +22,11 @@ Function port-scan-tcp {
     }
     $t.Close();
     $r = "Filtered"
-    if ($c.isFaulted -and $c.Exception -match "actively refused") {
+    # Match the SocketError code, not the localized/platform-specific message text
+    # ("actively refused" on Windows, "Connection refused" on Linux).
+    $se = if ($c.isFaulted) { $c.Exception.InnerException } else { $null }
+    if ($se -is [System.Net.Sockets.SocketException] -and
+        $se.SocketErrorCode -eq [System.Net.Sockets.SocketError]::ConnectionRefused) {
       $r = "Closed"
     } elseif ($c.Status -eq "RanToCompletion") {
       $r = "Open"

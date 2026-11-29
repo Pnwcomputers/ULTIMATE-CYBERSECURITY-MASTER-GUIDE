@@ -50,8 +50,8 @@ This section details every piece of hardware in your arsenal, its specific role,
 ## 2. WiFi Attacks & Handshake Capture
 | Device | Role | Use Instructions / Config |
 | :--- | :--- | :--- |
-| **Hak5 WiFi Pineapple** | **Rogue AP / MITM**<br>The "Evil Twin" platform. | **Boot:** Power on.<br>**Access:** Web UI at `172.16.42.1:1471`.<br>**Action:** Module > PineAP > Enable. Use **Pineapple Pager** to vibrate on client connect. |
-| **Pineapple Pager** | **Physical Alerting**<br>Haptic feedback for Pineapple events. | **Setup:** Connects wirelessly to Pineapple.<br>**Use:** Clip to belt. Vibrates when a victim connects to your Rogue AP. |
+| **Hak5 WiFi Pineapple** | **Rogue AP / MITM**<br>The "Evil Twin" platform. | **Boot:** Power on.<br>**Access:** Web UI at `172.16.42.1:1471`.<br>**Action:** Module > PineAP > Enable. |
+| **WiFi Pineapple Pager** | **Handheld WiFi Pineapple**<br>Hak5's standalone, payload-powered Pineapple (not an accessory for another Pineapple). | **Setup:** Follow Hak5's [WiFi Pineapple Pager documentation](https://docs.hak5.org/wifi-pineapple-pager/wifi-pineapple-pager-by-hak5).<br>**Use:** PineAP, recon (2.4/5/6 GHz, Bluetooth, BLE) and DuckyScript payloads; alert payloads can signal live WiFi activity with ringtones, vibration and visuals. See the [hak5/wifipineapplepager](https://github.com/hak5/wifipineapplepager) README. |
 | **Pwnagotchi** <br>*(Pi Zero + E-ink)* | **AI Handshake Hunter**<br>Passive/Active learning capture. | **Boot:** Plug into battery. Watch screen.<br>**Status:** Face = Happy (Capturing).<br>**Retrieve:** The upstream default capture directory is `/root/handshakes`; image and local configuration can change it. Confirm the configured path and use the installed image's documented, authenticated transfer method from an authorized management connection. Do not assume a USB mass-storage mode exposes `/handshakes`. |
 | **Bjorn** <br>*(Pi Zero + E-ink)* | **Aggressive Scanner**<br>Network vulnerability scanner/deauther. | **Boot:** Plug into battery.<br>**Action:** Automatically scans/attacks based on `config.yaml`. <br>**Display:** Shows current target and capture status. |
 | **M5Stack Fire** <br>*(Purple Hash Monster)* | **PMKID Capture**<br>Captures RSN PMKIDs (WPA2). | **Boot:** Press Red button.<br>**Usage:** Device auto-scans 2.4G. Screen lists captured hashes.<br>**Log:** Hashes saved to SD card. |
@@ -60,7 +60,7 @@ This section details every piece of hardware in your arsenal, its specific role,
 ## 3. Bluetooth (BLE) & Sub-GHz RF
 | Device | Role | Use Instructions / Config |
 | :--- | :--- | :--- |
-| **M5Stick Pro 2** <br>*(Nemo Firmware)* | **Portable BLE/WiFi Scanner**<br>Handheld recon. | **Boot:** Side button.<br>**Menu:** Select `BLE` to see nearby beacons/tags. Select `WiFi` for deauth list.<br>**Note:** Great for checking "Apple Bleed" (spamming iOS popups). |
+| **M5StickC-series** <br>*(Nemo Firmware; confirm your exact model, e.g. StickC Plus2, against the [NEMO README](https://github.com/n0xa/m5stick-nemo))* | **Portable BLE/WiFi Scanner**<br>Handheld recon. | **Boot:** Side button.<br>**Menu:** `BLE` features; `WiFi` for WiFi spam and the **Deauth Hunter**, which detects deauthentication attacks (NEMO has no deauth attack).<br>**Note:** NEMO's "AppleJuice" feature spams iOS Bluetooth pairing pop-ups; it can affect any nearby iOS device, so use it only in an isolated, authorized lab. |
 | **GeeekPi nRF52840** | **Deep BLE Sniffing**<br>Raw packet analysis. | **Connect:** Plug into PC/Mac.<br>**Software:** Wireshark + Nordic Sniffer Plugin.<br>**Action:** Select "nRF Sniffer" interface in Wireshark to see raw BLE frames. |
 | **T-Embed CC1101 #1** <br>*(Bruce Firmware)* | **Multi-Protocol RF**<br>Sub-GHz & WiFi analysis. | **Boot:** Scroll wheel to select.<br>**Menu:** `SubGhz` > `Read`. Captures 433/915MHz signals. |
 | **T-Embed CC1101 #2** <br>*(Ghost ESP)* | **ESP-NOW / Beacon Spam**<br>WiFi frame manipulation. | **Boot:** Auto-runs Ghost.<br>**Use:** Generates "Ghost" SSIDs or tests ESP-NOW triggers. |
@@ -113,7 +113,7 @@ flowchart LR
 *Goal: Probe the environment to identify specific vulnerabilities.*
 
 ### 1. Bluetooth/BLE Enumeration
-* **Tool:** M5Stick Pro 2 (Nemo) & GeeekPi nRF52840 Sniffer
+* **Tool:** M5StickC-series (Nemo) & GeeekPi nRF52840 Sniffer
 * **Action:**
     * **Nemo:** Scan for BLE beacons.
     * **nRF52840:** Sniff raw BLE packets into Wireshark.
@@ -130,7 +130,7 @@ flowchart LR
 *Goal: Gain access to the network or devices.*
 
 ### 1. The "Evil Twin" / Rogue AP
-* **Tool:** Hak5 WiFi Pineapple + Pineapple Pager
+* **Tool:** Hak5 WiFi Pineapple or WiFi Pineapple Pager
 * **Action:** Launch **PineAP**. Mimic known SSIDs to trick devices into connecting.
 * **Logging:** Enable `PineAP Log`. Use `tcpdump` to capture victim traffic.
 

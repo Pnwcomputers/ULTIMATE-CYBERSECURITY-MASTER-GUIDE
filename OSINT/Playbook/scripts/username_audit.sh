@@ -163,11 +163,11 @@ is_manual_platform() {
 }
 
 # ---------------------------------------------------------------------------
-# MD5 of a string (for Gravatar)
+# SHA256 of a string (Gravatar's documented hash: https://docs.gravatar.com/general/hash/)
 # ---------------------------------------------------------------------------
-md5_string() {
+sha256_string() {
     local input="$1"
-    echo -n "$input" | md5sum | awk '{print $1}'
+    echo -n "$input" | sha256sum | awk '{print $1}'
 }
 
 # ---------------------------------------------------------------------------
@@ -381,7 +381,7 @@ check_gravatar() {
     command -v curl &>/dev/null || { warn "curl not found, skipping Gravatar"; return; }
 
     local hash
-    hash="$(md5_string "$(echo "$email" | tr '[:upper:]' '[:lower:]' | xargs)")"
+    hash="$(sha256_string "$(echo "$email" | tr '[:upper:]' '[:lower:]' | xargs)")"
     local gravatar_url="https://www.gravatar.com/${hash}"
     local http_code
     http_code="$(curl -sS -o /dev/null -w "%{http_code}" --max-time 10 "https://www.gravatar.com/avatar/${hash}?d=404" 2>>"${output_dir}/api_errors.txt")" || http_code=""
@@ -546,7 +546,7 @@ ${YELLOW}EXAMPLES:${NC}
   $SCRIPT_NAME -u johndoe -u jdoe -o /evidence/case42/
 
 ${YELLOW}TOOLS REQUIRED:${NC}
-  sherlock, maigret, python3 (for blackbird and JSON parsing), curl, md5sum
+  sherlock, maigret, python3 (for blackbird and JSON parsing), curl, sha256sum
 
 ${YELLOW}OUTPUT:${NC}
   <output_dir>/

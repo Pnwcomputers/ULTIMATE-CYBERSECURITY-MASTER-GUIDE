@@ -2,10 +2,12 @@
 
 # sends a notification upon new host discovery
 KNOWN_HOSTS="172-16-10-hosts.txt"
+# Lab defaults: set NETWORK/INTERFACE to a network you own or are authorized to scan,
+# and the addresses below to your own mailboxes (example.com is a reserved name).
 NETWORK="172.16.10.0/24"
 INTERFACE="br_public"
-FROM_ADDR="kali@blackhatbash.com"
-TO_ADDR="security@blackhatbash.com"
+FROM_ADDR="kali@example.com"
+TO_ADDR="security@example.com"
 
 while true; do 
   echo "Performing an ARP scan against ${NETWORK}..."

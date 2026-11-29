@@ -502,7 +502,7 @@ See the [Elastic Filebeat auditd module documentation](https://www.elastic.co/do
 
 ### Option 4: Wazuh Agent
 
-Wazuh automatically collects audit logs. Verify in `/var/ossec/etc/ossec.conf`:
+If the audit package was installed before the Wazuh agent, the agent's default configuration already includes the audit log; otherwise add it. Verify in `/var/ossec/etc/ossec.conf`:
 
 ```xml
 <localfile>
@@ -780,10 +780,12 @@ type=SYSCALL msg=audit(1641234567.123:456): arch=c000003e syscall=59 success=yes
 |----------|---------|--------------|
 | `/var/log/auth.log` | Authentication events | Debian/Ubuntu |
 | `/var/log/secure` | Authentication events | RHEL/CentOS |
-| `/var/log/faillog` | Failed login attempts | All |
-| `/var/log/lastlog` | Last login info | All |
-| `/var/log/wtmp` | Login records (binary) | All |
-| `/var/log/btmp` | Failed login records (binary) | All |
+| `/var/log/faillog` | Failed login attempts | Legacy; not present on all current distributions |
+| `/var/log/lastlog` | Last login info | Legacy; varies (see note) |
+| `/var/log/wtmp` | Login records (binary) | Most; varies (see note) |
+| `/var/log/btmp` | Failed login records (binary) | Most; varies (see note) |
+
+> **Note:** These legacy binary files are being replaced on some distributions. For example, the [Debian 13 release notes](https://www.debian.org/releases/trixie/release-notes/issues.en.html) state that `login` no longer provides `lastlog` and that `last` and `lastlog` can be replaced by `wtmpdb` and `lastlog2`, because the old files will not be usable after 2038. Check your distribution's documentation for which login-record files it writes.
 
 ### System Logs
 

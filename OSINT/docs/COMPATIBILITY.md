@@ -33,7 +33,7 @@ These entries are compatibility **targets**, not evidence that the complete tool
 | theHarvester | ✅ apt/git | ✅ git | ✅ git | ⚠️ git |
 | phoneinfoga | ✅ binary | ✅ binary | ✅ binary | ⚠️ binary |
 | whois | ✅ apt | ✅ apt | ✅ pacman | ✅ brew |
-| wkhtmltopdf | ⚠️ not in Kali Rolling | ⚠️ apt on Debian 12 and Ubuntu 22.04/24.04 (universe); not in Debian 13 | ⚠️ verify repo/AUR | ⚠️ brew |
+| wkhtmltopdf | ⚠️ not in Kali Rolling | ⚠️ apt on Debian 12 and Ubuntu 22.04/24.04 (universe); not in Debian 13 | ⚠️ AUR only | ⚠️ brew |
 
 ---
 

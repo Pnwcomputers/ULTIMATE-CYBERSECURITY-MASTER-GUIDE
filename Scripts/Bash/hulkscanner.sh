@@ -34,5 +34,7 @@ tmp_output="$(mktemp)"
 trap 'rm -f -- "$tmp_output"' EXIT
 
 echo "Scanning TCP ports 1-1024 on authorized lab host $target (1-second per-port timeout)."
+# Needs a netcat that accepts -z and a lo-hi port range (netcat-traditional or
+# OpenBSD netcat). Nmap's ncat takes a single port (ncat [options] [hostname] [port]).
 nc -nvz -w 1 "$target" 1-1024 >"$tmp_output" 2>&1 || true
 cat -- "$tmp_output"

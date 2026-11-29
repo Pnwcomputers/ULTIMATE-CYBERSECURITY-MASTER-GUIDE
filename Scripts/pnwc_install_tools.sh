@@ -5,7 +5,10 @@
 # =============================================================================
 #  Supports: Debian · Ubuntu · Kali · Parrot · BackBox (apt)
 #            Arch · BlackArch · Manjaro  (pacman / blackarch repo)
-#            Fedora · RHEL · CentOS · Rocky (dnf/yum)
+#            Fedora · RHEL · CentOS · Rocky (dnf)
+#  Many pacman security-tool names exist only in the BlackArch repo, not Arch's
+#  official repos. dnf names are not all verified against current Fedora/RHEL/EPEL
+#  repos. A package the package manager cannot find is skipped and listed in the summary.
 # =============================================================================
 #  Usage:
 #    chmod +x pnwc_install_tools.sh
@@ -261,7 +264,15 @@ install_dev() {
                 nodejs npm cargo libpcap-dev libnet1-dev libnl-3-dev \
                 libnl-genl-3-dev cmake automake autoconf libtool pkg-config \
                 swig zlib1g-dev libusb-dev libusb-1.0-0-dev libbluetooth-dev \
-                default-jre default-jdk docker.io docker-compose jq vim tmux screen
+                default-jre default-jdk jq vim tmux screen
+            # Debian's docker.io declares Conflicts: docker-ce, and docker-compose declares
+            # Conflicts: docker-compose-plugin; apt-get -y would remove Docker's own packages.
+            if dpkg-query -W -f='${Status}' docker-ce docker-compose-plugin 2>/dev/null | grep -q "install ok installed"; then
+                warn "  docker-ce/docker-compose-plugin present — not installing docker.io/docker-compose"
+                SKIPPED_TOOLS+=("docker.io docker-compose (Docker CE packages already installed)")
+            else
+                pkg_install docker.io docker-compose
+            fi
             ;;
         pacman)
             pkg_install \
@@ -369,7 +380,7 @@ install_recon() {
     fi
 
     # Amass (Go)
-    go_install "github.com/owasp-amass/amass/v4/cmd/amass"
+    go_install "github.com/owasp-amass/amass/v5/cmd/amass"
 
     # Subfinder (Go — ProjectDiscovery)
     go_install "github.com/projectdiscovery/subfinder/v2/cmd/subfinder"
@@ -429,19 +440,21 @@ install_network() {
 
     # NetExec — Kali apt has 'netexec'. NetExec is not published on PyPI; upstream
     # installs from git (pipx install git+https://github.com/Pennyw0rth/NetExec). The venv
-    # fallback below runs pip install netexec[==<pin>] against PyPI, so it cannot succeed.
+    # fallback installs that git source at the reviewed git:NetExec commit only; with no
+    # valid commit pin it is a MANUAL entry (--allow-unpinned does not enable a branch-head install).
     if ! command -v nxc &>/dev/null; then
         if [[ "$PKG_MGR" == "apt" ]] && apt-get install -y -qq netexec >> "$LOGFILE" 2>&1; then
             ok "NetExec installed via apt"
         elif [[ ! -x /opt/netexec-env/bin/nxc ]]; then
-            if resolve_pip netexec; then
+            local nxc_commit
+            if nxc_commit=$(pin_get "git:NetExec") && safe_is_commit "$nxc_commit"; then
                 python3 -m venv --clear /opt/netexec-env >> "$LOGFILE" 2>&1 \
-                    && /opt/netexec-env/bin/pip install -q "$PIP_SPEC" >> "$LOGFILE" 2>&1 \
+                    && /opt/netexec-env/bin/pip install -q "git+https://github.com/Pennyw0rth/NetExec@${nxc_commit}" >> "$LOGFILE" 2>&1 \
                     && ln -sf /opt/netexec-env/bin/nxc /usr/local/bin/nxc \
                     && ln -sf /opt/netexec-env/bin/netexec /usr/local/bin/netexec \
-                    && ok "NetExec installed via pip" || { warn "NetExec install failed"; FAILED_TOOLS+=("NetExec"); }
+                    && ok "NetExec installed from pinned git source" || { warn "NetExec install failed"; FAILED_TOOLS+=("NetExec"); }
             else
-                MANUAL_TOOLS+=("NetExec (no pinned PyPI release; see https://github.com/Pennyw0rth/NetExec)")
+                MANUAL_TOOLS+=("NetExec (no valid git:NetExec commit pin; see https://github.com/Pennyw0rth/NetExec)")
             fi
         fi
     fi
@@ -717,7 +730,7 @@ install_forensics() {
         pacman)
             pkg_install autopsy sleuthkit volatility3 binwalk foremost \
                         binutils perl-image-exiftool testdisk radare2 gdb ltrace strace \
-                        pwndbg ghidra apktool yara
+                        pwndbg ghidra android-apktool yara
             ;;
         dnf)
             pkg_install sleuthkit binwalk foremost file exiftool \

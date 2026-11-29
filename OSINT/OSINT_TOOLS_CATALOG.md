@@ -113,7 +113,7 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**Fraudguard**](https://fraudguard.io/): Obtain threat information from Fraudguard.io. *(Free tier · key)*
 * [**MalwarePatrol**](https://www.malwarepatrol.net/): Searches malwarepatrol.net's database of malicious URLs/IPs. *(Free tier · key)*
 * [**MetaDefender**](https://metadefender.opswat.com/): Search MetaDefender API for IP address and domain IP reputation. *(Free tier · key)*
-* [**Threat Jammer**](https://threatjammer.com): Check if an IP address is malicious according to ThreatJammer.com. *(Free tier · key)*
+* **Threat Jammer**: IP reputation service. *(As of 2026-11-28 the threatjammer.com domain no longer serves the Threat Jammer service; do not use it until a current official source is confirmed.)*
 * [**Hybrid Analysis**](https://www.hybrid-analysis.com): Search Hybrid Analysis for domains and URLs related to the target. *(Free · key)*
 * [**Koodous**](https://koodous.com/apks/): Search Koodous for mobile apps. *(Free tier · key)*
 * [**Project Honey Pot**](https://www.projecthoneypot.org/): Query the Project Honey Pot database for IP addresses. *(Free · key)*
@@ -136,13 +136,13 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**Leak-Lookup**](https://leak-lookup.com/): Searches Leak-Lookup.com's database of breaches. *(Free · key)*
 * [**IntelligenceX**](https://intelx.io/): Obtain information from IntelligenceX about identified IP addresses, domains, e-mail addresses and phone numbers. *(Free tier · key)*
 * [**PasteBin**](https://pastebin.com/): PasteBin search (via Google Search API) to identify related content. *(Depends on the Google Custom Search JSON API, which is closed to new customers and ends January 1, 2027.)*
-* [**Trashpanda**](https://got-hacked.wtf): Queries Trashpanda to gather intelligence about mentions of target in pastesites. *(Free tier · key)*
+* [**Trashpanda**](https://got-hacked.wtf): Queries Trashpanda to gather intelligence about mentions of target in pastesites. *(Check the project site for current API access and terms.)*
 * [**Grayhat Warfare**](https://buckets.grayhatwarfare.com/): Find bucket names matching the keyword extracted from a domain from Grayhat API. *(Free tier · key)*
 * [**Hunter.io**](https://hunter.io/): Check for e-mail addresses and names on hunter.io. *(Free tier · key)*
 * [**EmailRep**](https://github.com/sublime-security/emailrep.io#detailed-usage): Publisher documentation for email address reputation lookups. Verify current access requirements before use.
-* [**EmailCrawlr**](https://emailcrawlr.com/): Search EmailCrawlr for email addresses and phone numbers associated with a domain. *(Free tier · key)*
+* [**EmailCrawlr**](https://emailcrawlr.com/): Search EmailCrawlr for email addresses and phone numbers associated with a domain. *(Check the vendor site for current availability and pricing.)*
 * [**Snov**](https://snov.io/): Gather available email IDs from identified domains. *(Free tier · key)*
-* [**Clearbit**](https://clearbit.com/): Check for names, addresses, domains and more based on lookups of e-mail addresses on clearbit.com. *(Free tier · key)*
+* [**Clearbit**](https://clearbit.com/): Check for names, addresses, domains and more based on lookups of e-mail addresses on clearbit.com. *(Clearbit has joined HubSpot; its free tools were discontinued on April 30, 2025 per the [Clearbit changelog](https://clearbit.com/changelog/2025-02-13). Check HubSpot for current paid access.)*
 * [**FullContact**](https://www.fullcontact.com): Gather domain and e-mail information from FullContact.com API. *(Free tier · key)*
 * [**NameAPI**](https://www.nameapi.org/): Check whether an email is disposable. *(Free tier · key)*
 * [**HaveIBeenPwned**](https://haveibeenpwned.com/API/Key): Data Breach Intelligence

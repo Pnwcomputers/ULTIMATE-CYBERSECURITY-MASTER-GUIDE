@@ -97,7 +97,7 @@ Transfer the zip to your phone's internal storage.
 2. Flash the NetHunter zip like any other TWRP zip.
 3. Reboot to system.
 
-Either method is fine on your setup since you already have both TWRP and Magisk; the Magisk module route is what Kali currently calls out as "the new and recommended method."
+Either method is fine on your setup since you already have both TWRP and Magisk; the Magisk module route is what Kali currently calls out as "the new and recommended method." Method B also depends on TWRP working on LineageOS 22.2 (Android 15). The latest official enchilada TWRP build is Android 11-based, and that compatibility is unconfirmed (see [Rooting.md Phase 4](Rooting.md#phase-4---install-twrp-replacing-lineage-recovery)), so prefer Method A.
 
 ### 3.4 First boot
 

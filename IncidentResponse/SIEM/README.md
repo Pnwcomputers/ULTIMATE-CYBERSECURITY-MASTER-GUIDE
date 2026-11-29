@@ -97,13 +97,13 @@ This sub-section provides **hands-on, self-hosted build guides** for the four pl
 ## 📚 Deployment Guides
 
 ### 🦁 [Wazuh](./wazuh.md)
-Unified **SIEM/XDR** on a single open-source platform. Covers all-in-one install, agent enrollment (Windows/Linux), built-in detection rules, **File Integrity Monitoring (FIM)**, vulnerability detection, active response, and compliance dashboards (PCI-DSS, GDPR, HIPAA, CIS), plus OpenSearch/Elasticsearch integration. The most feature-complete single-package option.
+Unified **SIEM/XDR** on a single open-source platform. Covers the Wazuh 4.14 Docker stack, agent enrollment (Windows/Linux), log collection and **File Integrity Monitoring (FIM)** smoke tests, agent groups, troubleshooting, and deployment hardening. Wazuh also offers vulnerability detection, active response, and compliance modules; the guide does not walk through them, so see the [Wazuh documentation](https://documentation.wazuh.com/current/) for those.
 
 ### 🔷 [Splunk](./splunk.md)
 Deploys **Splunk Free (500 MB/day)** or Enterprise trial. Covers indexer/search-head install, **Universal Forwarder** setup for Windows/Linux, index and sourcetype design, **SPL** query writing (`stats`, `eval`, `transaction`, `lookup`), Splunk Security Essentials, saved searches/alerts, and BOSS of the SOC (BOTS) training data. Lowest barrier to a first working search.
 
 ### 🦌 [ELK Stack](./elk_stack.md)
-The classic **Elasticsearch + Logstash + Kibana** stack via Docker Compose. Covers cluster setup, **Beats** deployment (Filebeat/Winlogbeat/Auditbeat), Logstash pipelines, index lifecycle management, Kibana Lens dashboards, Elastic SIEM detection rules, and performance tuning. Most flexible, most assembly required.
+The classic **Elasticsearch + Logstash + Kibana** stack via Docker Compose. Covers single-node setup, **Beats** deployment (Filebeat/Winlogbeat), Logstash pipelines, Kibana data views and prebuilt dashboards, Elastic Security detection rules, KQL queries, index lifecycle management, and TLS/user hardening. Most flexible, most assembly required.
 
 ### 🟢 [Graylog](./graylog.md)
 A lighter-weight log-management platform (**Graylog + MongoDB + OpenSearch**). Covers server setup, GELF/Syslog/Beats **inputs**, **streams and processing pipelines** for routing security logs away from operational noise, alert conditions/notifications, dashboards, and index rotation/retention.

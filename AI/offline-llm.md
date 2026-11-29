@@ -198,12 +198,17 @@ docker run -d \
   --name anythingllm \
   -p 127.0.0.1:3001:3001 \
   -v anythingllm_data:/app/server/storage \
-  -v anythingllm_models:/app/server/storage/models \
   -e STORAGE_DIR="/app/server/storage" \
   mintplexlabs/anythingllm
 
 # Local-host access at http://localhost:3001 (loopback-only port publishing)
 ```
+
+Notes on this command versus the official Mintplex-Labs examples ([docker/HOW_TO_USE_DOCKER.md](https://github.com/Mintplex-Labs/anything-llm/blob/master/docker/HOW_TO_USE_DOCKER.md), [docs.anythingllm.com Docker install](https://docs.anythingllm.com/installation-docker/local-docker)):
+
+- **Models and data:** the official examples use a single storage mount at `/app/server/storage`; built-in models are stored inside it (for example `<storage>/models/...`), so no separate models volume is needed.
+- **Optional `--cap-add SYS_ADMIN`:** the official commands include this flag. Mintplex-Labs states it is **required if you want AnythingLLM to scrape webpages** ([AnythingLLM cloud Docker docs](https://docs.anythingllm.com/installation-docker/cloud-docker)): the built-in PuppeteerJS scraper launches a sandboxed Chromium, and `SYS_ADMIN` lets that sandbox run inside the container. It is deliberately omitted above. **Security trade-off:** `CAP_SYS_ADMIN` is one of the broadest Linux capabilities (mount operations, namespace administration and more), so a compromise of the container gains far more kernel attack surface. Add it only if you need web scraping, keep the port bound to loopback, and do not combine it with other privilege-raising flags. The upstream `docker/.env.example` also documents an alternative, `ANYTHINGLLM_CHROMIUM_ARGS="--no-sandbox,--disable-setuid-sandbox"`, for Linux Docker users who do not want `SYS_ADMIN`; that disables Chromium's own sandbox instead, which is a different trade-off (scraped pages run in an unsandboxed browser), not a free win.
+- **Settings file:** the official examples also bind-mount a host `.env` file to `/app/server/.env` so that settings persist when the container is recreated; follow the official page if you need that.
 
 #### Method 3: From Source (Developers)
 
@@ -432,8 +437,8 @@ ollama list
 # Remove unused models
 ollama rm old-model-name
 
-# Clear conversation history (in AnythingLLM)
-# Settings → Privacy → Clear Chat History
+# Clear conversation history (in AnythingLLM, admin/manager role)
+# Settings → Admin → Workspace Chats → "Clear Chats" (irreversible; export first if needed)
 ```
 
 ### Backup Your Setup

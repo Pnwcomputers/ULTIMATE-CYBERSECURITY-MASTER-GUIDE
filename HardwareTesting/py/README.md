@@ -171,7 +171,7 @@ python3 standalone_gpu_tester.py --no-memtest --no-vkmark --client "Client Name"
 Dedicated, vendor-specific diagnostic paths for deep GPU telemetry.
 
 - **AMD** - `amd_gpu_tester.py` (**v1.0.0**): reads the `amdgpu` kernel driver's sysfs/hwmon interface directly (edge/junction/memory temps, power, clocks, fan, VRAM, PCIe link), with optional `rocm-smi`/`amdgpu_top` for richer product/VBIOS context. The script calls `rocm-smi`, not `amd-smi`; ROCm SMI is deprecated by AMD in favor of AMD SMI and is no longer part of the standard ROCm build as of ROCm 10.1, but Arch/Manjaro still ship it as `rocm-smi-lib` (the `amdsmi` package installed above provides `amd-smi` only).
-- **NVIDIA** - `nvidia_gpu_tester.py` (**v2.3.2**): dynamic `nvidia-smi` field probing for per-second telemetry, with the `clocks_throttle_reasons.*` → `clocks_event_reasons.*` throttle-field rename (already present in R535-branch drivers) handled, hardened `gpu-burn` result parsing, a kernel-journal access probe, and hybrid/Optimus OpenGL routing.
+- **NVIDIA** - `nvidia_gpu_tester.py` (**v2.3.2**): dynamic `nvidia-smi` field probing for per-second telemetry, with the `clocks_throttle_reasons.*` → `clocks_event_reasons.*` throttle-field rename (already present in R535-branch drivers) handled, hardened `gpu-burn` result parsing (`gpu-burn` is run from a directory containing its `compare.fatbin` kernel, e.g. `/usr/local/share/gpu-burn` as installed by `install_testbench_tools.sh`), a kernel-journal access probe, and hybrid/Optimus OpenGL routing.
 
 Run from a desktop session as your normal user (see the sudo note near the top):
 
@@ -270,7 +270,7 @@ Runs first with dedicated RAM. Any `FAILED` line is flagged immediately. If `mem
 - `stress-ng --cpu N --cpu-method all` - cycles every stressor method across all threads.
 - `stress-ng --vm 2 --vm-bytes 60%` - two RAM workers running bit-flip patterns simultaneously.
 - `fio` - 4K random read/write on storage, running alongside CPU/RAM stress.
-- `glmark2 --run-forever` - continuous GPU render loop. **(v1.1: GPU execution is properly routed under the original desktop user to bypass root display-server blocks.)**
+- `glmark2 --run-forever` - continuous GPU render loop. It is launched by the same (root) process and inherits its `DISPLAY`/`WAYLAND_DISPLAY`; it is skipped when no display variable is set or with `--skip-gpu`.
 - **v1.1:** The report requires both bounded workloads to exit with code 0; a process that only launched, failed, or was stopped early does not pass. The report includes separate `stress-ng` and `fio` results.
 
 **Phase 3 - Cooldown monitoring**
@@ -280,9 +280,9 @@ cooler contact. The [thermal evidence timeline](../Manjaro_Intel_TestBench.md#3-
 shows how to correlate temperature with clock and workload observations.
 
 **Continuous throughout all phases:**
-- `SensorPoller` - polls `sensors` (now with better CPU package sensor detection in v1.1) every 5 seconds, writing every reading to a timestamped CSV.
+- `SensorPoller` - polls `sensors` every 5 seconds (auto-detecting the CPU package sensor label), writing every reading to a timestamped CSV.
 - `KernelWatcher` - polls `journalctl -k` every 30 seconds for tighter kernel fault patterns (throttle events, MCE, GPU hangs).
-- **v1.1:** Improved GPU FPS degradation logic to catch thermal throttling.
+- GPU FPS degradation check (first vs. last glmark2 scenes) to catch thermal throttling.
 
 ### Output
 
@@ -307,7 +307,7 @@ The report opens with a verdict table - one row per check. A single ❌ flags th
 
 ### Interrupt Handling
 
-`Ctrl+C` at any point terminates all stress child processes cleanly (v1.1 adds better process cleanup), stops monitoring threads, and writes a partial report marked `⚠️ INCOMPLETE`. Thermal CSV data collected up to the interrupt point is preserved.
+`Ctrl+C` at any point terminates all stress child processes, stops monitoring threads, and writes a partial report marked `⚠️ INCOMPLETE`. Thermal CSV data collected up to the interrupt point is preserved.
 
 ---
 

@@ -197,9 +197,12 @@ level: critical
 
 ```kusto
 // Hunt for LSASS access by non-standard processes
+// (OpenProcessApiCall is the MDE ActionType used by Microsoft's published LSASS hunting
+// queries in Azure/Azure-Sentinel; FileName is the target process)
 DeviceEvents
-| where ActionType == "LsassProcessAccess"
-| where InitiatingProcessFileName !in ("MsMpEng.exe", "svchost.exe", "taskmgr.exe", "lsass.exe")
+| where ActionType == "OpenProcessApiCall"
+| where FileName =~ "lsass.exe"
+| where InitiatingProcessFileName !in~ ("MsMpEng.exe", "svchost.exe", "taskmgr.exe", "lsass.exe")
 | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine
 
 // Hunt for LOLBin download activity

@@ -294,9 +294,11 @@ king-phisher
 
 ### Digital Signatures
 ```
-Message → Hash → Encrypt with Private Key → Digital Signature
-Verify → Decrypt with Public Key → Compare Hashes
+Message → Hash → Sign hash with Private Key → Digital Signature
+Verify → Check signature against hash with Public Key → Valid / Invalid
 ```
+"Encrypt with the private key" describes only textbook RSA; real schemes (RSA-PSS,
+ECDSA, Ed25519) use dedicated sign/verify operations, and ECDSA/EdDSA are not encryption.
 
 ### SSL/TLS
 - **SSL**: Secure Sockets Layer (deprecated)

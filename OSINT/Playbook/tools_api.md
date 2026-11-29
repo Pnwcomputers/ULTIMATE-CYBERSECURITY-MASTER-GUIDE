@@ -38,7 +38,7 @@ The diagram describes the checker’s reporting limits: a missing key, error, or
 ## 1. PRIMARY INTELLIGENCE & THREAT RECON
 * [**Shodan**](https://www.shodan.io/): IoT and Device Search
 * [**VirusTotal**](https://www.virustotal.com/): Malware and URL Intelligence
-* [**Censys**](https://censys.io/): Host & Certificate Intelligence
+* [**Censys**](https://censys.com/): Host & Certificate Intelligence (use the Censys Platform at platform.censys.io; Censys announced that Legacy Search would be deprecated in September 2026)
 * [**SecurityTrails**](https://securitytrails.com/): DNS & Domain History
 * [**ZoomEye**](https://www.zoomeye.ai/): Cyberspace Search Engine
 * [**Criminal IP**](https://www.criminalip.io/): CTI & IP Scoring

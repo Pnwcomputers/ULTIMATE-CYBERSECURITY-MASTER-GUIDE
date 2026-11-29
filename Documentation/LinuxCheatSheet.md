@@ -352,7 +352,7 @@ psmisc moreutils figlet lolcat screenfetch
 
 This is the bare-metal hardware add-on from Section 11.2, **adjusted for WSL**:
 - `usbip` replaced with `linux-tools-generic` (the userspace client ships there on **Ubuntu**; on Debian/Kali WSL keep the `usbip` package instead - `linux-tools-generic` does not exist there)
-- `rfcat` and `kalibrate-hackrf` moved to pipx/source builds (not in apt)
+- `rfcat` and `kalibrate-hackrf` moved to pipx/source builds: `rfcat` has an apt package only in Kali's own repository (`rfcat` 1:3.0.0-0kali1, checked with `apt-cache policy rfcat` on 2026-11-28), not in Debian or Ubuntu; `kalibrate-hackrf` has no apt package on Kali, Debian or Ubuntu
 
 ```bash
 sudo apt update && \

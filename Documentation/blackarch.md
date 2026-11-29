@@ -269,7 +269,7 @@ cd paru && makepkg -si
 | Install | `yay -S <pkg>` | `paru -S <pkg>` | `pamac install <pkg>` |
 | Search | `yay -Ss <kw>` | `paru -Ss <kw>` | `pamac search <kw>` |
 | Remove cleanly | `yay -Rns <pkg>` | `paru -Rns <pkg>` | `pamac remove <pkg>` |
-| List AUR packages | `yay -Qm` | `paru -Qm` | `pamac list -f` |
+| List AUR packages | `yay -Qm` | `paru -Qm` | `pamac list -m` |
 | Update git-tracked AUR | `yay --devel -Syu` | `paru --devel -Syu` | — |
 | Open PKGBUILD before build | — | `paru --fm nvim -S <pkg>` | — |
 

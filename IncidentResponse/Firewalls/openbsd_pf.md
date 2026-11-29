@@ -63,7 +63,7 @@ PF has had breaking syntax changes; configs from old blog posts frequently won't
 
 | Release | Change | Impact |
 |---------|--------|--------|
-| **OpenBSD 4.6** | `scrub` became a `match` action | `match in all scrub (...)`; standalone `scrub` rules removed |
+| **OpenBSD 4.6** (2009) | `scrub` became a `match` action | `match in all scrub (...)`; standalone `scrub` rules removed |
 | **OpenBSD 4.7** (2010) | NAT folded into the main ruleset | `nat-to` / `rdr-to` / `binat-to` replace separate `nat`/`rdr`/`binat` sections |
 | **OpenBSD 5.5** (2014) | New `queue` / `prio` shaper introduced | ALTQ deprecated (still usable that release via `oldqueue`) |
 | **OpenBSD 5.6** (2014) | **ALTQ removed entirely** | Only the new queueing system remains on OpenBSD |
@@ -491,6 +491,8 @@ relay "tlsproxy" {
     forward to 127.0.0.1 port 8080
 }
 ```
+
+> **TLS certificate required:** this relay names no keypair, so relayd.conf(5) loads one named after each listen IP address: `/etc/ssl/private/<address>:443.key` and `/etc/ssl/<address>:443.crt`, falling back to `/etc/ssl/private/<address>.key` and `/etc/ssl/<address>.crt`. `egress` can resolve to several local addresses (one listener each), so check the files for every address it covers. To use a named certificate instead, define a protocol containing `tls keypair <name>` and reference it from the relay with `protocol`.
 
 ```sh
 relayd -n                                    # check config

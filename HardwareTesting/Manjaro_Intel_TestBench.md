@@ -246,6 +246,7 @@ if command -v nvcc >/dev/null 2>&1; then
 
   sudo install -m 755 gpu_burn /usr/local/bin/gpu-burn
   sudo ln -sf /usr/local/bin/gpu-burn /usr/local/bin/gpu_burn
+  sudo install -D -m 644 compare.fatbin /usr/local/share/gpu-burn/compare.fatbin
 else
   echo "nvcc was not found. Skipping gpu-burn build."
   echo "Install/repair CUDA first if this bench needs NVIDIA gpu-burn testing."
@@ -260,7 +261,7 @@ gpu-burn -l
 gpu-burn 60
 ```
 
-> `gpu_burn` loads its CUDA kernel from `compare.fatbin` in the **current working directory** by default (override with `-c /path/to/compare.fatbin`). Installing only the binary into `/usr/local/bin` is not enough: run it from the build directory or pass `-c`.
+> `gpu_burn` loads its CUDA kernel from `compare.fatbin` in the **current working directory** by default (override with `-c /path/to/compare.fatbin`). Installing only the binary into `/usr/local/bin` is not enough: run it from the build directory or pass `-c`. `nvidia_gpu_tester.py --gpu-burn` runs `gpu-burn` from the first of `/usr/local/share/gpu-burn`, the resolved `gpu-burn` binary's directory, or `~/src/gpu-burn` that contains `compare.fatbin`, and skips the test with a warning if none does.
 
 ---
 

@@ -122,8 +122,8 @@ Baseline `[DEFAULT]` section in `jail.local`:
 ```ini
 [DEFAULT]
 # Never ban these — include only management addresses you trust
-ignoreip = 127.0.0.1/8 ::1 192.168.1.0/24
-# Replace the example subnet with your actual management IPs/subnets.
+ignoreip = 127.0.0.1/8 ::1 192.0.2.0/24
+# 192.0.2.0/24 is a documentation range (RFC 5737); replace it with your actual management IPs/subnets.
 
 # How long a ban lasts (seconds)
 bantime = 3600

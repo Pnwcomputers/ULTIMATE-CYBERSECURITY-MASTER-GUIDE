@@ -22,7 +22,7 @@ Run authorized provider lookups and organize their returned metadata for human r
 - `NUMVERIFY_KEY` - [APILayer Number Verification API](https://marketplace.apilayer.com/number_verification-api)
 - `VERIPHONE_KEY` - [veriphone.io](https://veriphone.io/)
 - `ABSTRACTAPI_KEY` - [abstractapi.com](https://www.abstractapi.com/api/phone-validation-api)
-- `INTELX_KEY` - [intelx.io](https://intelx.io/)
+- `INTELX_KEY` - [intelx.io](https://intelx.io/). Optional `INTELX_API_HOST` selects the API host for your account tier: `2.intelx.io` (paid, the default), `free.intelx.io` (free account) or `public.intelx.io` (no account), per [help.intelx.io/api](https://help.intelx.io/api/).
 - `LEAKLOOKUP_KEY` - [leak-lookup.com](https://leak-lookup.com/)
 
 ```bash
@@ -432,7 +432,7 @@ query_intelx() {
     local NORMALIZED=$(normalize_phone "$PHONE")
     
     # Start search
-    SEARCH_RESPONSE=$(curl -s "https://2.intelx.io/phonebook/search" \
+    SEARCH_RESPONSE=$(curl -s "https://${INTELX_API_HOST:-2.intelx.io}/phonebook/search" \
         -H "x-key: $INTELX_KEY" \
         -H "Content-Type: application/json" \
         -d "{\"term\":\"$NORMALIZED\",\"maxresults\":100,\"media\":0,\"target\":2}")
@@ -441,7 +441,7 @@ query_intelx() {
     
     if [ -n "$SEARCH_ID" ]; then
         sleep 2
-        curl -s "https://2.intelx.io/phonebook/search/result?id=$SEARCH_ID" \
+        curl -s "https://${INTELX_API_HOST:-2.intelx.io}/phonebook/search/result?id=$SEARCH_ID" \
             -H "x-key: $INTELX_KEY" | pretty_json > "$OUTPUT" 2>&1
         
         if [ -s "$OUTPUT" ]; then

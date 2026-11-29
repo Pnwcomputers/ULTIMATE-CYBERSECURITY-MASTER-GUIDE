@@ -1,3 +1,6 @@
+# Requires PyBluez (`import bluetooth`). Upstream marks PyBluez "not under development";
+# its last PyPI release is 0.23 (2019-12-28). On Debian/Kali use the distro package
+# python3-bluez. Use only against Bluetooth devices you own or are authorized to test.
 from bluetooth import *
 
 

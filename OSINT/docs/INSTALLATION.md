@@ -59,8 +59,10 @@ sudo dnf install -y \
 sudo pacman -Syu \
     python python-pip go \
     git curl wget nmap masscan \
-    whois bind jq hashdeep ssdeep \
-    wkhtmltopdf pandoc sqlite
+    whois bind jq ssdeep \
+    pandoc sqlite
+# hashdeep and wkhtmltopdf (optional) are AUR-only on Arch; install them with
+# your AUR helper if needed.
 ```
 
 ### Step 2 — Python OSINT tools

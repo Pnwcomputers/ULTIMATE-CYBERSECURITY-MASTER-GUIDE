@@ -417,8 +417,8 @@ cannot be patched due to legacy application dependencies
 
 **Output Highlights:**
 ```
-CVSS Score: 8.1 HIGH
-Attack Vector: Network, no authentication
+CVSS Score: 8.8 HIGH (NVD CVSS v3.1: AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+Attack Vector: Network (NVD v3.1 scores PR:L; v2 vector lists Au:N)
 Exploitability: HIGH - EternalBlue, WannaCry, NotPetya
 
 Compensating Controls (since patching not possible):
@@ -525,10 +525,11 @@ Timeline: Owner-set under the applicable vulnerability-management policy after v
 
 ### If NVD is unavailable:
 
-**VulnDB (requires subscription):**
+**VulnDB (Flashpoint; requires subscription):**
 ```
-URL: https://vulndb.cyberriskanalytics.com/vulnerabilities/${cve_id}
+Portal: https://vulndb.flashpoint.io/ (the former vulndb.cyberriskanalytics.com domain redirects here)
 ```
+VulnDB access is authenticated; check Flashpoint's current VulnDB API documentation for how to query by CVE ID and authenticate before wiring it into a flow.
 
 **CVE.org:**
 ```

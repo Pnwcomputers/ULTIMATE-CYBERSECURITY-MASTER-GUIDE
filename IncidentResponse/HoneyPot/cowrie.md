@@ -288,7 +288,7 @@ For forwarding Cowrie's output elsewhere, the project ships ready-made integrati
 
 **🛡️ Use These Resources Responsibly**
 
-*Every hit is real — there's no legitimate reason to touch a honeypot.*
+*Every hit deserves review: document expected sources and treat the rest as suspicious.*
 
 **Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
 

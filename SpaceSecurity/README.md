@@ -192,7 +192,7 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 |------|---------|-------|
 | [**Wireshark**](https://www.wireshark.org/) | Ground network traffic analysis | Custom CCSDS dissectors available |
 | [**COSMOS**](https://github.com/OpenC3/cosmos) | Open-source mission control framework | FSW testing and simulation |
-| [**Shodan**](https://www.shodan.io/) / [**Censys**](https://search.censys.io/) | Internet-exposed ground system discovery | Search for exposed MCS interfaces |
+| [**Shodan**](https://www.shodan.io/) / [**Censys**](https://platform.censys.io/) | Internet-exposed ground system discovery | Search for exposed MCS interfaces |
 | [**boofuzz**](https://github.com/jtpereyda/boofuzz) | Protocol fuzzing | Target CCSDS parsers and ground APIs |
 
 ### GNSS Research

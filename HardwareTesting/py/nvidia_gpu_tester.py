@@ -46,7 +46,10 @@ Install baseline:
 
 Optional:
   # memtest_vulkan: install/build from trusted package source or upstream
-  # gpu-burn: build from upstream if CUDA stress is desired
+  # gpu-burn: build from upstream if CUDA stress is desired. gpu-burn loads
+  #   compare.fatbin from its working directory; this script runs it from
+  #   /usr/local/share/gpu-burn (where install_testbench_tools.sh copies it),
+  #   the resolved gpu-burn binary's directory, or ~/src/gpu-burn.
   pamac build gputest libpng12
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """
@@ -989,13 +992,47 @@ class NvidiaGPUTester:
                 self.data["errors"].append(f"glmark2 returned rc={rc}.")
         self.data["tests"]["glmark2"] = f"Command: {' '.join(cmd)}\nResult: {result}"
 
+    @staticmethod
+    def _gpu_burn_kernel_candidates() -> list:
+        """Directories that may hold gpu-burn's compare.fatbin, in search order."""
+        candidates = [Path("/usr/local/share/gpu-burn")]
+        burn = shutil.which("gpu-burn")
+        if burn:
+            candidates.append(Path(os.path.realpath(burn)).parent)
+        candidates.append(Path.home() / "src" / "gpu-burn")
+        seen, ordered = set(), []
+        for d in candidates:
+            if d not in seen:
+                seen.add(d)
+                ordered.append(d)
+        return ordered
+
+    def _gpu_burn_kernel_dir(self) -> Optional[Path]:
+        return next((d for d in self._gpu_burn_kernel_candidates() if (d / "compare.fatbin").is_file()), None)
+
     def run_gpu_burn(self, duration: int):
         print("\n[5/6] NVIDIA CUDA compute stress (gpu-burn)...")
         if not self._which("gpu-burn"):
             self.data["tests"]["gpu_burn"] = "SKIPPED - gpu-burn not installed."
             self.data["warnings"].append("gpu-burn not installed; CUDA compute stress skipped.")
             return
-        lines, timed_out, rc = self.runner.run_streaming(["gpu-burn", str(duration)], timeout=duration + 60, label="gpu-burn")
+        kernel_dir = self._gpu_burn_kernel_dir()
+        if kernel_dir is None:
+            self.data["tests"]["gpu_burn"] = (
+                "SKIPPED - gpu-burn compare kernel (compare.fatbin) not found.\n"
+                "Searched: " + ", ".join(str(d) for d in self._gpu_burn_kernel_candidates())
+            )
+            self.data["warnings"].append(
+                "gpu-burn is installed but compare.fatbin was not found; gpu-burn loads it from its "
+                "working directory. Re-run install_testbench_tools.sh or copy compare.fatbin from the "
+                "gpu-burn build directory to /usr/local/share/gpu-burn/."
+            )
+            return
+        # gpu-burn opens its default compare kernel ("compare.fatbin") relative to
+        # the current working directory, so run it from the directory that holds it.
+        lines, timed_out, rc = self.runner.run_streaming(
+            ["gpu-burn", str(duration)], timeout=duration + 60, cwd=str(kernel_dir), label="gpu-burn"
+        )
         text = "\n".join(lines)
         is_fault, fault_lines = self._classify_gpu_burn_lines(lines)
         if is_fault:

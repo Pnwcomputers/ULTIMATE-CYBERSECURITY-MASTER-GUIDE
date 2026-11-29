@@ -83,8 +83,11 @@ still shows the old command, treat it per the note below.
 - **CrackMapExec (CME) → NetExec (`nxc`):** NetExec is an actively maintained successor/fork with broadly similar workflows, **not guaranteed to be a command-for-command drop-in**. Validate flags and protocol syntax with `nxc --help` and [upstream docs](https://www.netexec.wiki/) before migrating scripts.
 - **twint — broken:** stopped working after X/Twitter's 2023 API lockdown. Use
   `snscrape` (non-Twitter modules) or official APIs instead.
-- **gr-gsm — unmaintained:** does not build on GNU Radio 3.10+. For cellular
-  research prefer `srsRAN` (srsLTE) or a maintained fork.
+- **gr-gsm — ported to GNU Radio 3.10:** upstream [ptrkrysik/gr-gsm](https://github.com/ptrkrysik/gr-gsm)
+  released v1.0.0 (November 2026) for GNU Radio 3.10; GNU Radio 3.9 and 3.11 are not
+  supported, and the old SWIG code for 3.7/3.8 is on an unmaintained legacy branch.
+  Distribution packages may lag the port (Kali showed no installable `gr-gsm` candidate
+  in November 2026), so build it from source per the upstream README. For LTE/5G research use `srsRAN` (formerly srsLTE).
 
 ## Modern Networking & Detection Terms
 

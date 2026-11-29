@@ -183,10 +183,13 @@ install_system_packages() {
                 nmap masscan \
                 whois bind \
                 jq \
-                hashdeep ssdeep \
-                wkhtmltopdf \
+                ssdeep \
                 pandoc \
                 sqlite
+            # hashdeep and wkhtmltopdf are not in the official Arch repositories
+            # (AUR only), so a pacman transaction that names them fails.
+            warn "Arch/Manjaro: hashdeep and wkhtmltopdf are AUR-only; install them with your AUR helper if needed."
+            MANUAL_TOOLS+=("hashdeep (AUR)" "wkhtmltopdf (AUR, optional)")
             ;;
         *)
             warn "Unknown distribution. Please install packages manually."

@@ -460,7 +460,7 @@ qm set 100 --net4 virtio,bridge=vmbr1,tag=99
 qm set 200 --net0 virtio,bridge=vmbr1,tag=20
 
 # Metasploitable on Target VLAN
-qm set 320 --net0 virtio,bridge=vmbr1,tag=30
+qm set 320 --net0 e1000,bridge=vmbr1,tag=30   # legacy Ubuntu 8.04 guest: emulated e1000 NIC
 
 # Security Onion on Blue Team VLAN
 qm set 410 --net0 virtio,bridge=vmbr1,tag=40
@@ -837,12 +837,15 @@ cd /var/lib/vz/template/iso/
 wget https://sourceforge.net/projects/metasploitable/files/Metasploitable2/metasploitable-linux-2.0.0.zip
 unzip metasploitable-linux-2.0.0.zip
 
+# Metasploitable 2 is an Ubuntu 8.04 guest. Emulated e1000 NIC and IDE disk
+# are the conservative choice for such an old kernel; virtio/SCSI may or may
+# not work and has not been tested here.
 qm create 320 --name metasploitable2 --memory 2048 --cores 1 \
-    --net0 virtio,bridge=vmbr1,tag=30
+    --net0 e1000,bridge=vmbr1,tag=30
 # The zip extracts into a Metasploitable2-Linux/ directory.
 qm importdisk 320 Metasploitable2-Linux/Metasploitable.vmdk local-lvm
-qm set 320 --scsi0 local-lvm:vm-320-disk-0
-qm set 320 --boot order=scsi0
+qm set 320 --ide0 local-lvm:vm-320-disk-0
+qm set 320 --boot order=ide0
 
 # Configure static IP: 10.30.30.70
 # Credentials: msfadmin / msfadmin
@@ -1114,6 +1117,12 @@ terraform {
   }
 }
 
+# The resource blocks below follow the schema in the provider's upstream
+# docs/resources/vm_qemu.md for recent 3.0.x releases (e.g. v3.0.1-rc10 and
+# v3.0.2-rc*: cpu {} block, disk slot/type, required network id). Earlier
+# 3.0.1 release candidates (top-level cores) and 2.x releases use a different
+# schema; check the docs for the exact version you pin before plan/apply.
+
 variable "pm_api_url" { type = string }
 variable "pm_user" { type = string }
 variable "pm_api_token_id" { type = string }
@@ -1134,19 +1143,32 @@ resource "proxmox_vm_qemu" "kali" {
   name        = "kali-primary"
   target_node = "pve-node1"
   clone       = "kali-template"
-  cores       = 6
   memory      = 16384
   
+  cpu {
+    cores = 6
+  }
+  
   network {
+    id     = 0
     bridge = "vmbr1"
     model  = "virtio"
     tag    = 20
   }
   
   disk {
+    slot    = "scsi0"
+    type    = "disk"
     storage = "local-lvm"
     size    = "40G"
-    type    = "scsi"
+  }
+  
+  # ipconfig0 is a Proxmox cloud-init setting: it only takes effect when the
+  # VM has a cloud-init drive and the template's guest runs cloud-init.
+  disk {
+    slot    = "ide2"
+    type    = "cloudinit"
+    storage = "local-lvm"
   }
   
   ipconfig0 = "ip=10.20.20.10/24"
@@ -1157,22 +1179,30 @@ resource "proxmox_vm_qemu" "metasploitable2" {
   name        = "metasploitable2"
   target_node = "pve-node1"
   clone       = "metasploitable2-template"
-  cores       = 1
   memory      = 2048
   
+  cpu {
+    cores = 1
+  }
+  
+  # Legacy Ubuntu 8.04 guest: emulated e1000/IDE devices are the conservative
+  # choice (see the manual import notes above).
   network {
+    id     = 0
     bridge = "vmbr1"
-    model  = "virtio"
+    model  = "e1000"
     tag    = 30
   }
   
   disk {
+    slot    = "ide0"
+    type    = "disk"
     storage = "local-lvm"
     size    = "10G"
-    type    = "scsi"
   }
   
-  ipconfig0 = "ip=10.30.30.70/24"
+  # Metasploitable 2 has no cloud-init, so ipconfig0 would not apply.
+  # Set the static IP (10.30.30.70/24) inside the guest instead.
 }
 
 # Repeat for all VMs...
@@ -1366,7 +1396,7 @@ Configure SPAN on the managed switch or place a network TAP between the monitore
 ```
 
 **Alert-rule workflow**:
-Configure NIDS rules through Security Onion's Detections interface and follow the installed 2.4 release's documented rule workflow. Security Onion includes ET Open and provides a test utility for rules; test a candidate against a known capture on a sensor/import node before applying it. Do not edit a file path or restart a system service copied from another Suricata deployment: Security Onion manages its services and rule state. A rule match is not reliable proof of a specific tool, payload, or successful attack. Review alerts with packet context and expected false positives. See the [Security Onion Suricata documentation](https://docs.securityonion.net/en/2.4/suricata.html) and [NIDS ruleset documentation](https://docs.securityonion.net/en/2.4/nids.html).
+Configure NIDS rules through Security Onion's Detections interface and follow the installed release's documented rule workflow (Security Onion 2.4 reached end of life on October 1, 2026; use Security Onion 3 and its documentation). Security Onion includes ET Open and provides a test utility for rules; test a candidate against a known capture on a sensor/import node before applying it. Do not edit a file path or restart a system service copied from another Suricata deployment: Security Onion manages its services and rule state. A rule match is not reliable proof of a specific tool, payload, or successful attack. Review alerts with packet context and expected false positives. See the [Security Onion Suricata documentation](https://docs.securityonion.net/en/3/main/suricata/), [NIDS ruleset documentation](https://docs.securityonion.net/en/3/main/nids/) and [end-of-life notice](https://docs.securityonion.net/en/3/main/eol/).
 
 **Security Onion Console (SOC) Access**: https://10.40.40.10 (Kibana is reached from the SOC sidebar link with the same SOC credentials)
 

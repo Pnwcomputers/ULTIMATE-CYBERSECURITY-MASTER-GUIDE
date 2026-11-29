@@ -67,7 +67,7 @@ Part of the **ULTIMATE CYBERSECURITY MASTER GUIDE**
 | 8443 | TCP | HTTPS Alt | Common alt TLS port |
 | 8888 | TCP | HTTP Alt | Jupyter, dev servers |
 | 3000 | TCP | HTTP Dev | Node.js, Grafana default |
-| 4443 | TCP | HTTPS Alt | Cobalt Strike default listener |
+| 4443 | TCP | HTTPS Alt | Alternate TLS port; sometimes chosen for C2 listeners (operator-configured) |
 | 9090 | TCP | HTTP | Prometheus, Cockpit |
 | 10000 | TCP | Webmin | Web-based sysadmin |
 
@@ -154,8 +154,7 @@ Part of the **ULTIMATE CYBERSECURITY MASTER GUIDE**
 | 5555 | Metasploit | Inbound | Alt Meterpreter |
 | 6666 | Various RATs | Inbound | Common RAT listener |
 | 1337 | Various | Both | Common "leet" port |
-| 4443 | Cobalt Strike | Inbound | Default HTTPS listener |
-| 8080 | Cobalt Strike | Inbound | Default HTTP listener |
+| Operator-set | Cobalt Strike | Inbound | HTTP/HTTPS Beacon listener ports are set per listener by the operator (the `HTTP Port (C2)` / `HTTP Port (Bind)` fields); do not assume a fixed port. See the vendor's current Cobalt Strike user guide |
 | 50050 | Cobalt Strike | Inbound | Team server |
 | 2222 | Various | Inbound | Alt SSH / shells |
 | 31337 | Back Orifice | Inbound | Classic RAT |

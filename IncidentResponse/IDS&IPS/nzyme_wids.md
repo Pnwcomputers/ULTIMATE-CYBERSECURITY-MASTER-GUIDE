@@ -87,11 +87,11 @@ A spare board (e.g. a Pi 5) could be used as an Ethernet tap off a mirror/SPAN p
 
 | Status | Adapters |
 |---|---|
-| ✅ Known good | Alfa AWUS036NH, AWUS051NH v2, AWUS036NEH, AWUS036ACM, AWUS036AXML · Panda PAU05/06/07/09/0D · Intel AX210/AX211/AX411 (onboard; WiFi 6 currently broken by a driver region bug) |
+| ✅ Known good | Alfa AWUS036NH, AWUS051NH v2, AWUS036NEH, AWUS036ACM, AWUS036AXML · Panda PAU05/06/07/09/0D · Intel AX210/AX211/AX411 (usually onboard; per nzyme's requirements page, WiFi 6 is currently unsupported because of how the driver determines its region; 2.4/5 GHz work) |
 | 🟡 Community-confirmed | Alfa AWUS036ACS · CSL USB 2.0 300 Mbit |
 | ❌ Known bad | Nineplus AX1800 (rtl8832au) · EDUP AX5400M (rtw8852cu) — neither enters monitor mode |
 
-The adapter list reflects the guide author's reported tests and current upstream compatibility notes; support depends on the exact chipset, kernel, driver, regulatory domain and nzyme-tap version. The MediaTek **AWUS036ACM** (`mt76` driver) is a reported plug-and-play option in this setup. Realtek 8812AU/8821AU adapters may need a driver change; see [Tap Driver & Config](#-tap-driver--config).
+The adapter list matches the [nzyme requirements page](https://docs.nzyme.org/getting-started/requirements/) (officially tested, community-reported and known-problem adapters, checked 2026-11-28); re-check it for your release, since support depends on the exact chipset, kernel, driver, regulatory domain and nzyme-tap version. The MediaTek **AWUS036ACM** (`mt76` driver) is a reported plug-and-play option in this setup. Realtek 8812AU/8821AU adapters may need a driver change; see [Tap Driver & Config](#-tap-driver--config).
 
 ---
 
@@ -157,7 +157,9 @@ Use the [existing nzyme→Wazuh integration](./nzyme-wazuh-integration.md), [Kis
 
 3. Driver Correction (if needed):
    └─> Confirm which in-kernel driver claimed the device (rtw88_8821au vs rtw88_8812au).
-   └─> Install the matching morrownr out-of-tree DKMS driver, reboot, re-verify.
+   └─> Kernel 6.14+: prefer the in-kernel rtw88 driver (see the maintenance note below).
+   └─> Older kernels: the lwfinger/rtw88 backport or the matching morrownr
+       out-of-tree DKMS driver; reboot, re-verify.
 
 4. Tap Configuration:
    └─> Create the tap in the node UI, copy the leader secret.
@@ -277,6 +279,8 @@ Repeated oopses clustered right after tap startup = driver instability under cha
 |---|---|---|
 | `rtw88_8812au` (`0bda:8812`) | 8812AU | [`8812au-20210820`](https://github.com/morrownr/8812au-20210820) |
 | `rtw88_8821au` (`0bda:0811`) | 8811AU/8821AU | [`8821au-20210708`](https://github.com/morrownr/8821au-20210708) |
+
+> **Maintenance status (checked 2026-11-28):** both morrownr repos are not archived, but each README now opens with a notice from the maintainer that the in-kernel rtw88 driver for these chipsets is of good quality as of kernel 6.14, so there should be no need to install the out-of-tree driver on 6.14 or later (the 8821au notice adds that the repo will get no further API updates beyond 6.14 unless a user provides them). For kernels older than 6.14, the 8821au notice points to the [lwfinger/rtw88](https://github.com/lwfinger/rtw88) backport (the 8812au notice links the same repo as the place to report in-kernel driver bugs). If you switch to the in-kernel driver, run the repo's `remove-driver.sh` first. Check `uname -r` on the tap before choosing the DKMS path below.
 
 Out-of-tree WiFi drivers execute in the kernel. Prefer a supported adapter using an in-kernel driver when practical. If a driver change is needed, review the project's provenance, maintenance, license, install script and DKMS source; select and record the exact tag or commit before running privileged code. Keep a rollback path and expect to repeat compatibility checks after kernel upgrades.
 

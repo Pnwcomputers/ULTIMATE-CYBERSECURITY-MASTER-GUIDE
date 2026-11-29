@@ -956,9 +956,9 @@ Trunked radio systems dynamically assign radio channels from a pool rather than 
 | **Motorola Type II** | Proprietary | VHF/UHF/800 MHz | Legacy Motorola trunking (SmartNet/SmartZone); check current local system type rather than assuming it is the most common |
 | **P25 Phase 1 (IMBE)** | APCO-25 | VHF/UHF/700/800 MHz | US public safety digital standard |
 | **P25 Phase 2 (AMBE+2)** | APCO-25 | Same | Two-slot TDMA; more efficient |
-| **DMR Tier III** | ETSI DMR | UHF/700 MHz | Commercial trunking; some public safety |
-| **TETRA** | ETSI TETRA | 380–400 MHz (EU) | European public safety; encrypted |
-| **NXDN** | Kenwood/Icom | UHF | Commercial; some public safety |
+| **DMR Tier III** | ETSI DMR | Part of 30 MHz–1 GHz per ETSI TS 102 361-1; commonly VHF/UHF | Commercial trunking; some public safety; check the local licence/system |
+| **TETRA** | ETSI TETRA | 380–400 MHz (EU) | European public safety; air-interface encryption depends on security class (class 1 has none, classes 2/3 require it per ETSI EN 300 392-7) |
+| **NXDN** | Kenwood/Icom | Commonly VHF/UHF; check equipment and licence | Commercial; some public safety |
 
 #### SDR-Trunk
 
@@ -1397,7 +1397,7 @@ General-purpose CPUs process data sequentially. FPGAs implement parallel logic -
 
 | Platform | FPGA | ADC | Software | Notes |
 |----------|------|-----|---------|-------|
-| **Red Pitaya** | Xilinx ZYNQ 7010 | 125 MSa/s / 14-bit | Open-source | $350; web-based DSP |
+| **Red Pitaya** | Xilinx ZYNQ 7010 | 125 MSa/s / 14-bit | Open-source | Web-based DSP; Z7020 variants also exist; check current vendor pricing |
 | **LimeSDR** | Altera Cyclone IV | 12-bit | Custom | Open-source hardware |
 | **Pluto SDR** | Xilinx Zynq 7010 | 61.44 MSa/s / 12-bit | libiio + custom | Hackable; good value |
 | **USRP X310** | Kintex-7 | 14-bit | UHD + RFNoC | Professional |
@@ -1610,7 +1610,6 @@ against the installed package rather than assuming a group change is always need
 - RadioReference.com (frequency database + forums)
 - Sigidwiki.com (signal identification wiki)
 - Sdr-radio.com (SDR Console + community)
-- groups.io/g/HRDRX (HRD/digital modes)
 - Discord: SDR++ server; GNU Radio server
 
 **Hardware Sources:**
