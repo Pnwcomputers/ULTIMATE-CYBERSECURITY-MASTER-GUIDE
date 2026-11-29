@@ -112,7 +112,7 @@ In this conceptual circuit, a 4.2 V battery gives a nominal 2.1 V at the ADC. Th
 
 | Tool or source | Use |
 |---|---|
-| [KiCad](https://www.kicad.org/) & [official libraries](https://www.kicad.org/libraries/) · [KiCad tutorials](#kicad-tutorials--from-circuit-to-pcb) · [Subsystem tutorials](#kicad-subsystem-tutorials--power-interfaces--connectivity) | Open-source schematic capture, PCB layout, ERC/DRC, 3D fit checks and manufacturing exports. |
+| [KiCad](https://www.kicad.org/) & [official libraries](https://www.kicad.org/libraries/) · [KiCad tutorials](#kicad-tutorials--from-circuit-to-pcb) · [Subsystem tutorials](#kicad-subsystem-tutorials--power-interfaces--connectivity) · [Parts & fabrication](#parts-sourcing-fabrication--assembly) | Open-source schematic capture, PCB layout, ERC/DRC, 3D fit checks and manufacturing exports. |
 | [EasyEDA](https://easyeda.com/) | Schematic and layout with supplier-linked libraries. Check exact stock part, package and assembly availability independently. |
 | [Altium Designer](https://www.altium.com/altium-designer) | Commercial PCB design with managed libraries and team workflows. |
 | [LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html) & [ngspice](https://ngspice.sourceforge.io/) | Simulate filters, regulator transients and circuit behavior with appropriate models. Validate assumptions on hardware. |
@@ -267,6 +267,49 @@ Build this in stages. Verify USB power and a minimal firmware image first, add t
 4. **Prepare release files.** Run ERC and DRC, inspect Gerbers and drills in a separate viewer, compare BOM and placement files to the board, and check enclosure fit before ordering. Version the schematic, layout, BOM, firmware pin map and assembly notes together.
 5. **Power incrementally.** Inspect for shorts and solder defects with power off. Apply a current-limited supply with the cell disconnected. Measure each rail, reset and idle current before attaching peripherals. Flash a small test image, then bring up USB, sensors, display and card one at a time.
 6. **Test combined loads and faults.** Scope the 3.3 V rail at the MCU and card while logging and refreshing the display. Try both USB plug orientations, repeated boots, SD removal with disposable media and reset with every peripheral connected. Test charging and enclosure temperature as an independent step on the battery revision.
+
+## Parts Sourcing, Fabrication & Assembly
+
+Design around parts you can buy in the required quantity. Decide which parts the assembler will place and which you will fit by hand, especially connectors, switches, displays, batteries and programmed modules. Keep the exact manufacturer part number (MPN) separate from distributor and assembler stock codes.
+
+```mermaid
+flowchart TD
+  Need["Define electrical and package requirements"] --> Select["Select stocked MPN and verify footprint"]
+  Select --> Schematic["Record part and supplier fields in KiCad"]
+  Schematic --> Export["Export fabrication and assembly files"]
+  Export --> Review{"Quote and placement preview correct?"}
+  Review -->|"Revise"| Select
+  Review -->|"Approve"| Order["Order prototype and inspect incoming boards"]
+```
+
+### Choose Parts Before Committing the Layout
+
+1. **Write the minimum specifications.** For a regulator, record the input range, rail tolerance, load, peak current, package and temperature. Do the same for the inductor, power capacitors and protection parts. For connectors, include pitch, mounting style, pin numbering and mating part.
+2. **Search by manufacturer part number.** Compare the manufacturer datasheet with listings from authorized distributors such as [DigiKey](https://www.digikey.com/), [Mouser](https://www.mouser.com/) and [LCSC](https://www.lcsc.com/), plus the assembler's catalog if ordering assembly. Verify the full suffix, stock for the build quantity, lot size, lead time and packaging. Ask the assembler whether a part can be sourced, reserved or supplied by you before committing to a layout.
+3. **Check the complete part, not just its name.** For the battery-sense coupon, choose a stocked 47 kΩ 0805 resistor with the required tolerance and a 100 nF 0805 capacitor with suitable voltage rating and dielectric. Assign footprints for the exact connectors you can order. For the logger's regulator, an alternate with a different pinout or exposed pad requires a circuit and layout review. Approve substitutes only after comparing electrical limits, pad mapping, height and assembly constraints.
+4. **Record the fields in KiCad.** In the schematic, add fields such as `Manufacturer`, `MPN`, `Supplier`, `Supplier SKU` and `Assembly Part ID`. Keep the verified symbol and footprint in project libraries where needed. Mark intentionally unpopulated positions as DNP and align the BOM, placement file and assembly drawing for each build variant. For hand-fitted parts, document what to order and whether the placement export should exclude them.
+
+| Sample reference | What to verify before ordering | Where it belongs |
+|---|---|---|
+| R1, R2 | 47 kΩ, tolerance, 0805 package and stocking identifier | BOM and placement file if assembled |
+| C1 | 100 nF, voltage rating, dielectric and footprint | BOM and placement file if assembled |
+| J1, J2 | Connector pitch, pad pattern, orientation and mating plug | BOM and assembly notes, plus placement if assembled |
+| Test pads | Footprint and accessibility | PCB fabrication files |
+
+### Send the Correct Files for the Service
+
+| File | Bare PCB | Turnkey or consigned assembly |
+|---|---|---|
+| Gerber layers, outline and plated/non-plated drill data | Upload and verify the layer set and dimensions | Same fabrication package |
+| BOM | Keep for your own purchasing and build | Match MPN or accepted parts ID to every populated reference designator |
+| Placement file, also called CPL, centroid or pick-and-place | Keep if useful for future assembly | Match designators, X/Y units and origin, rotation, and top/bottom side |
+| Assembly drawing and notes | Optional fab notes as needed | Include pin 1, polarity, special processes, DNP and hand-fitted parts |
+
+**JLCPCB with KiCad.** Export Gerber and drill files from the PCB Editor and inspect them in a Gerber viewer. For assembly, export the BOM and component positions following [JLCPCB's KiCad BOM and placement guide](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad). Map each populated line to the intended maker part and vendor identifier in [JLCPCB's parts catalog](https://jlcpcb.com/parts). Review sourcing, placement side, bottom-side orientation, pin 1 and polarity in the order preview. If using EasyEDA instead, its supplier-linked library helps with sourcing, but verify the MPN, footprint and placement preview the same way.
+
+**PCBWay with KiCad.** Use KiCad's native outputs or the [PCBWay Fabrication Toolkit](https://www.pcbway.com/blog/3/PCBWay_Fabrication_Toolkit_for_Kicad_23c41e77.html), which can package fabrication data and assembly exports. Check toolkit compatibility with your installed KiCad version. Upload the Gerbers for fabrication and provide the BOM and placement data for assembly. Specify which parts are turnkey, consigned or hand-fitted, and confirm proposed substitutions and any engineering questions before approving production.
+
+**Release a small build first.** Confirm the quote against the real stackup, thickness, copper, finish, silkscreen, panelization and assembly sides. Use the vendor's supported impedance stackup where needed and revisit the USB routing if it changes. Keep one dated release package per board with matching schematic, BOM, placement files and assembly notes. For the two-board logger, label both board revisions and the compatible cable in the package. On arrival, verify dimensions and polarity, check for shorts with power off and bring up one assembly on a current-limited supply before building the rest.
 
 ## Community Projects as Design References
 
