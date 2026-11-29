@@ -4,6 +4,13 @@
 
 Design a low-voltage embedded device from a block diagram through PCB bring-up. The running example is a handheld environmental and GNSS logger with USB-C, an ESP32-S3 module, an I²C sensor, a small SPI display and microSD. A first revision can run from USB. Add battery power once the basic board works.
 
+## In This Guide
+
+- [Circuit fundamentals](#power-supplies-charging--protection) and the [battery-sense schematic](#worked-example--measure-a-1s-battery-with-an-adc)
+- [KiCad tutorials](#kicad-tutorials--from-circuit-to-pcb) for a test coupon, one PCB with multiple circuits, and two connected boards
+- [Subsystem design and bench tests](#kicad-subsystem-tutorials--power-interfaces--connectivity) for charging, user controls, sensors, Ethernet, Wi-Fi and BLE
+- [Parts sourcing, fabrication and assembly](#parts-sourcing-fabrication--assembly)
+
 ## Requirements & Architecture
 
 Write down the available input power, run time, peak current, USB role, display resolution, logging rate, connector positions and firmware recovery method. Draw a pin map with GPIO number, net name, voltage, direction, reset state and peripheral assignment. Reserve boot straps, flash/PSRAM pins and the programming interface before assigning the display and storage.
@@ -187,7 +194,7 @@ These exercises expand the single-board logger. Build and validate each circuit 
 ### 1. USB Input & Regulated Power
 
 1. **Draw the input sheet.** On a fixed 5 V USB-C sink, use the CC terminations in [USB-C Data, Power & PD](#usb-c-data-power--pd). Separate raw `VBUS` from `5V_IN` with a current-limited input stage appropriate for your USB source and startup load. Select VBUS transient protection for the operating voltage and required clamp. Put connector ESD parts near the receptacle. Connect the data lines and VBUS sense using the module's USB reference design.
-2. **Draw the regulator sheet.** For a 5 V bench-powered 3.3 V board, choose a buck regulator with suitable input range and enough load margin for the radio, display and card. Copy the chosen IC's application circuit and recommended layout. In KiCad, keep the input capacitor against VIN and its power return, the switch-node copper compact, and the feedback connection away from the switch node. Keep an uninterrupted reference plane for the USB pair. Check the enable and soft-start states.
+2. **Draw the regulator sheet.** For a 5 V bench-powered 3.3 V board, choose a buck regulator with suitable input range and enough load margin for the radio, display and card. Start from the chosen IC’s application circuit and recommended layout. Recalculate component values for your input range and load. In KiCad, keep the input capacitor against VIN and its power return, the switch-node copper compact, and the feedback connection away from the switch node. Keep an uninterrupted reference plane for the USB pair. Check the enable and soft-start states.
 3. **Verify on the bench.** With the battery absent, test continuity, then power the designated input with a current-limited supply. Confirm idle input current and 3.3 V at the MCU and card. Add a controlled load, then test USB enumeration in both plug orientations. Scope the rail at the loads during startup and a combined card write and display refresh.
 
 ### 2. Step Down, Step Up & Maintain a Rail as the Battery Falls
@@ -212,6 +219,10 @@ flowchart TD
 ```
 
 1. **Battery and charger.** Choose a protected pack and a charger that matches its allowed charge voltage, current and temperature range. Use the connector polarity specified by the pack vendor. Follow the charger's reference design for the battery thermistor, limits, status pins and thermal pad. The [TI BQ24074](https://www.ti.com/product/BQ24074) is a concrete example of a 4.2 V single-cell charger with a separate system output.
+   ![Charge-while-running measurement points at protected VBUS, charger OUT, the battery terminal and the regulated 3.3 V rail](../../assets/diagrams/logger-power-path-probe-points.svg)
+
+   With the bench supply current-limited, use one verified circuit ground as the voltage reference. Observe points 2 and 4 together during USB removal. Stable charger OUT with a dip at point 4 directs attention to the regulator or its load. A dip at both points directs attention upstream to the power path or pack. Use the battery manufacturer’s and charger’s limits when setting test conditions.
+
 2. **Charge while operating.** Connect the regulator to charger `SYS` or `OUT`, according to the datasheet. The system load and charge current must share the input budget. Set input and charge limits from the actual USB entitlement, pack and thermal design. Check when the charger reduces charge current or allows the pack to supplement the load. Verify the system output's full range, including battery-only operation. Use a controller and power stage rated for the application if adding PD voltages.
 3. **Measure the modes.** With the board loaded and USB connected, observe input current, charger status and charge termination. Confirm rail stability during USB removal and reconnection. Check operation without a cell only if the charger supports it. Use a suitable battery simulator or the specified pack and the manufacturer's test procedure. Test enclosure temperature and low-battery shutdown under simultaneous screen, storage and network activity.
 
@@ -253,7 +264,7 @@ The ESP32-S3 shares 2.4 GHz radio time between Wi-Fi and Bluetooth LE. Record la
 | Test | Record | Pass when |
 |---|---|---|
 | USB insertion and removal while logging | Input voltage, system rail, reset reason and SD write status | Rail remains within device limits, or reset and pending writes recover as designed. |
-| Full backlight, touch and RF activity | Rail minimum, enclosure temperature, touch events and sensor contrast with idle | No unexpected reset, false touches or unexplained measurement drift. |
+| Full backlight, touch and RF activity | Rail minimum, enclosure temperature, touch events and sensor readings compared with idle | No unexpected reset, false touches or unexplained measurement drift. |
 | Ethernet loss with Wi-Fi available | Interface change, queued records and recovery time | The device reaches its configured destination again within the design target and accounts for every queued record. |
 | Boot with all cables and peripherals attached | GPIO reset levels, module boot status and recovery access | The board starts normally and intended boot recovery remains available. |
 
@@ -298,6 +309,10 @@ flowchart TD
 
 ### Send the Correct Files for the Service
 
+![Gerber and drill files describe the board, the BOM identifies parts, and placement data provides coordinates, side and rotation](../../assets/diagrams/kicad-assembly-file-handoff.svg)
+
+For example, if the placement preview shows D1 rotated, compare the rendered cathode, the manufacturer's package drawing, the KiCad footprint and the assembly legend. Confirm the correction for the intended side of the board before approving the order.
+
 | File | Bare PCB | Turnkey or consigned assembly |
 |---|---|---|
 | Gerber layers, outline and plated/non-plated drill data | Upload and verify the layer set and dimensions | Same fabrication package |
@@ -310,6 +325,15 @@ flowchart TD
 **PCBWay with KiCad.** Use KiCad's native outputs or the [PCBWay Fabrication Toolkit](https://www.pcbway.com/blog/3/PCBWay_Fabrication_Toolkit_for_Kicad_23c41e77.html), which can package fabrication data and assembly exports. Check toolkit compatibility with your installed KiCad version. Upload the Gerbers for fabrication and provide the BOM and placement data for assembly. Specify which parts are turnkey, consigned or hand-fitted, and confirm proposed substitutions and any engineering questions before approving production.
 
 **Release a small build first.** Confirm the quote against the real stackup, thickness, copper, finish, silkscreen, panelization and assembly sides. Use the vendor's supported impedance stackup where needed and revisit the USB routing if it changes. Keep one dated release package per board with matching schematic, BOM, placement files and assembly notes. For the two-board logger, label both board revisions and the compatible cable in the package. On arrival, verify dimensions and polarity, check for shorts with power off and bring up one assembly on a current-limited supply before building the rest.
+
+## Troubleshoot the First Board
+
+| Symptom | Measure or inspect first | Next decision |
+|---|---|---|
+| Input current limit trips immediately | Power off and check resistance to ground before isolating optional loads. | Verify polarized parts and shorts. If steady-state resistance looks reasonable, measure startup inrush with current limiting in place. |
+| MCU resets during SD write, network activity or backlight startup | Scope 3.3 V at the MCU and storage socket and read the firmware reset reason. | Check regulator margin, wiring drop and load sequencing before increasing capacitance within the regulator’s supported range. |
+| Touch or I²C sensor fails only with the panel connected | Check panel rail, bus idle voltages, pull-ups, address conflicts and rise times at the far end. | Isolate devices one at a time and compare the short test cable to the installed cable. |
+| PCB passes DRC but the assembly preview flips a polarized part | Compare the vendor drawing, footprint and side-specific placement preview. | Resolve the orientation in the manufacturing data before ordering. |
 
 ## Community Projects as Design References
 
