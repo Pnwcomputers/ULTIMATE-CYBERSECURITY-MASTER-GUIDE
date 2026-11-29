@@ -20,6 +20,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 
 | Diagram | Embedded guide & purpose |
 |---|---|
+| [Two-board logger placement](./diagrams/kicad-logger-board-partition.svg) | [KiCad two-board tutorial](../HardwareHacking/CircuitDesign/README.md#tutorial-3--split-the-logger-into-a-baseboard--a-front-panel) illustrates functional placement and a keyed interconnect. |
 | [Battery sense divider & ADC filter](./diagrams/adc-battery-sense.svg) | [Circuit Design](../HardwareHacking/CircuitDesign/README.md) shows voltage scaling, input filtering and ADC settling. |
 
 ## Algorithms & Cryptography Visual Guides
