@@ -12,8 +12,12 @@
 // the base circle to the root circle).
 //
 // backlash_gap: every flank is thinned by this amount, measured along the
-// pitch circle. A pinion and rack (or two gears) that both use it have a
-// circular backlash of 2 x backlash_gap.
+// pitch circle (pitch line on the rack), so each tooth is 2 x backlash_gap
+// thinner than the standard PI m / 2 (gear_pitch_tooth_thickness()). KHK
+// Technical Data section 6.3 gives the circular backlash of a pair whose tooth
+// thicknesses are reduced by ds1 and ds2 as jt = ds1 + ds2, so a pinion and rack
+// (or two gears) that both use it have jt = 4 x backlash_gap at the standard
+// center distance, and normal backlash jn = jt cos(alpha) (KHK Table 6.1).
 // =============================================================================
 
 // ------------------------------------------------------------------ math ---
@@ -33,10 +37,14 @@ function _polar(r, a) = [r * cos(a), r * sin(a)];
 // Half tooth angle (degrees) at radius r for circular thickness s at the pitch circle.
 function _half_angle(r, rp, rb, s, pa) =
     (s / (2 * rp) + involute(pa) - involute(acos(min(1, rb / r)))) * 180 / PI;
+// Circular tooth thickness at the pitch circle (or rack pitch line) after both
+// flanks are thinned by backlash_gap. spur_gear_2d() and rack_2d() build their
+// teeth from this value.
+function gear_pitch_tooth_thickness(m, backlash_gap = 0.1) = PI * m / 2 - 2 * backlash_gap;
 // Half tooth angle at the tip circle; it must stay positive (no pointed teeth).
 function gear_tip_half_angle(m, z, pa = 20, backlash_gap = 0.1) =
     _half_angle(z * m / 2 + m, z * m / 2, z * m / 2 * cos(pa),
-                PI * m / 2 - 2 * backlash_gap, pa);
+                gear_pitch_tooth_thickness(m, backlash_gap), pa);
 
 // ------------------------------------------------------------- geometry ---
 // spur_gear_2d(): Local frame: gear axis at the origin, tooth 0 centered on +X,
@@ -47,7 +55,7 @@ module spur_gear_2d(m = 1, z = 18, pa = 20, backlash_gap = 0.1, clearance = 0.25
     rb = rp * cos(pa);
     ra = rp + m;
     rf = rp - (1 + clearance) * m;
-    s  = PI * m / 2 - 2 * backlash_gap;
+    s  = gear_pitch_tooth_thickness(m, backlash_gap);
     r0 = max(rb, rf);
     rr = rf - 0.5 * m;                 // tooth polygon dips below the root circle
     flank = [for (i = [0 : steps]) r0 + (ra - r0) * i / steps];
@@ -66,7 +74,7 @@ module spur_gear_2d(m = 1, z = 18, pa = 20, backlash_gap = 0.1, clearance = 0.25
 // `back` thick, measured from the root line y = -(1 + clearance) m.
 module rack_2d(m = 1, n = 10, pa = 20, backlash_gap = 0.1, clearance = 0.25, back = 3) {
     p  = PI * m;
-    s  = p / 2 - 2 * backlash_gap;
+    s  = gear_pitch_tooth_thickness(m, backlash_gap);
     yt = m;
     yb = -(1 + clearance) * m;
     function w(y) = s / 2 - y * tan(pa);

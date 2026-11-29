@@ -93,7 +93,11 @@ mm_echo(demo, "base_d", gear_base_d(m, pinion_teeth, pressure_angle));
 mm_echo(demo, "undercut_limit", gear_undercut_limit(pressure_angle));
 mm_echo(demo, "travel_per_rev", rack_travel_per_rev(m, pinion_teeth));
 mm_echo(demo, "shutter_travel", travel);
-mm_echo(demo, "circular_backlash", 2 * backlash_gap);
+// Circular backlash at the pitch line as built: rack tooth space (p - rack
+// tooth thickness) minus pinion tooth thickness, both from the same value
+// spur_gear_2d() and rack_2d() use.
+mm_echo(demo, "circular_backlash",
+        p - gear_pitch_tooth_thickness(m, backlash_gap) - gear_pitch_tooth_thickness(m, backlash_gap));
 
 // -------------------------------------------------------------- parts ---
 module pinion() {

@@ -132,13 +132,41 @@ d2r = math.radians
 r2d = math.degrees
 
 
-def lee_cho_wheel(theta_d: float, n: int) -> float:
-    """Lee & Cho (2002) App. 1: theta_w = beta0 - asin(E sin(theta_d - phi0) / A), radians."""
+def lee_cho_eq14(theta_d: float, n: int) -> float:
+    """Lee & Cho (2002) App. 1, eq. (14), radians:
+    theta_w = beta0 + asin(E sin(theta_d - phi0) / A), A = sqrt(1 + E^2 - 2 E cos(theta_d - phi0)),
+    E = sin(pi / n), beta0 = pi / n, phi0 = pi / 2 - pi / n. Both angles are measured from the
+    start of engagement: theta_w(0) = 0 and theta_w(2 phi0) = 2 beta0."""
     beta0 = math.pi / n
     phi0 = math.pi / 2 - math.pi / n
     e = math.sin(math.pi / n)
     a = math.sqrt(1 + e * e - 2 * e * math.cos(theta_d - phi0))
-    return beta0 - math.asin(e * math.sin(theta_d - phi0) / a)
+    return beta0 + math.asin(e * math.sin(theta_d - phi0) / a)
+
+
+def lee_cho_wheel(theta_d: float, n: int) -> float:
+    """Mirrored convention used by this checker: 2 beta0 - theta_w(eq. 14), i.e. the wheel
+    angle measured back from the end of engagement (beta0 - asin(...)); 2 pi / n at
+    theta_d = 0 and 0 at theta_d = 2 phi0. Not the paper's own sign convention."""
+    return 2 * math.pi / n - lee_cho_eq14(theta_d, n)
+
+
+def circular_backlash(m: float, flank_gap_pinion: float, flank_gap_rack: float) -> float:
+    """Circular backlash jt at the pitch line of a pinion and rack at the standard mounting.
+
+    KHK Technical Data, sec. 6.3 "Tooth Thickness and Backlash": reducing the tooth
+    thickness of the two members by ds1 and ds2 gives jt = ds1 + ds2 along the pitch
+    circle. Here each member's standard thickness is p / 2 = pi m / 2 (ISO 53 basic rack)
+    and `backlash_gap` thins each of its two flanks, so ds = 2 * gap per member.
+    Written as tooth space minus tooth thickness so it does not reuse the OpenSCAD form.
+    """
+    pitch = math.pi * m
+    s_pinion = pitch / 2 - (flank_gap_pinion + flank_gap_pinion)   # two thinned flanks
+    s_rack = pitch / 2 - (flank_gap_rack + flank_gap_rack)
+    ds1, ds2 = pitch / 2 - s_pinion, pitch / 2 - s_rack
+    jt = ds1 + ds2                                                 # KHK 6.3: jt = ds1 + ds2
+    assert math.isclose(jt, (pitch - s_rack) - s_pinion, abs_tol=1e-12)
+    return jt
 
 
 def cam_law(u: float, law: str) -> float:
@@ -218,7 +246,7 @@ def expected(demo: str, p: dict) -> dict:
         e["undercut_limit"] = 2 / math.sin(d2r(pa)) ** 2
         e["travel_per_rev"] = math.pi * z * m                  # one reference circumference
         e["shutter_travel"] = math.pi * z * m * p["knob_turn"] / 360
-        e["circular_backlash"] = 2 * p["backlash_gap"]
+        e["circular_backlash"] = circular_backlash(m, p["backlash_gap"], p["backlash_gap"])
     elif demo == "ratchet_seal":
         yp = p["tip_r"] + p["pivot_rise"]
         contacts = [p["tip_r"] - p["pawl_tip_h"], p["tip_r"]]
@@ -410,6 +438,13 @@ def selftest() -> list[str]:
     check("undercut limit at 20 deg", 2 / math.sin(d2r(20)) ** 2, 17.097, 5e-4)
     check("Geneva n=4 motion fraction", 0.5 - 1 / 4, 0.25)
     check("Geneva n=6 motion fraction", 0.5 - 1 / 6, 1 / 3)
+    check("Lee & Cho eq. 14 start of engagement n=6", lee_cho_eq14(0, 6), 0, 1e-12)
+    check("Lee & Cho eq. 14 end of engagement n=6", lee_cho_eq14(2 * (math.pi / 2 - math.pi / 6), 6),
+          2 * math.pi / 6, 1e-12)
+    # KHK Technical Data 6.3 worked example: ds1 = ds2 = 0.1 mm gives jt = 0.2 and
+    # jn = jt cos 20 deg = 0.1879. A 0.05 mm flank gap thins each tooth by 0.1 mm.
+    check("KHK 6.3 jt", circular_backlash(1.0, 0.05, 0.05), 0.2, 1e-12)
+    check("KHK 6.3 jn", circular_backlash(1.0, 0.05, 0.05) * math.cos(d2r(20)), 0.1879, 5e-5)
     check("Lee & Cho end of engagement n=6", lee_cho_wheel(0, 6), 2 * math.pi / 6, 1e-12)
     check("Lee & Cho start of engagement n=6", lee_cho_wheel(2 * (math.pi / 2 - math.pi / 6), 6), 0, 1e-12)
     # Karvelis (2000): lead 5 deg, mu 0.13 locks; mu 0.08 can back-drive.
@@ -452,6 +487,14 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def clash_summary(clash: list[dict]) -> dict:
+    """Count only clash tests that ran ('empty' or 'clash'); report 'not-modeled' rows apart."""
+    ran = [c for c in clash if c["result"] in ("empty", "clash")]
+    return {"clash_checks": len(ran),
+            "clash_empty": sum(c["result"] == "empty" for c in ran),
+            "clash_not_modeled": sum(c["result"] == "not-modeled" for c in clash)}
+
+
 def build_evidence(results, summary_rows, png_dir: Path | None, versions: dict) -> dict:
     exports = [{"demo": r[1], "part": r[2], "facets": int(r[3])} for r in summary_rows if r[0] == "export"]
     clash = [{"demo": r[1], "phase": r[2], "result": r[3]} for r in summary_rows if r[0] == "clash"]
@@ -488,9 +531,10 @@ def build_evidence(results, summary_rows, png_dir: Path | None, versions: dict) 
         "clash": clash,
         "negative_controls": negative,
         "images": images,
-        "summary": {"overall": "pass" if complete else "fail", "complete": complete,
-                    "configurations": len(results), "exports": len(exports), "clash_checks": len(clash),
-                    "negative_controls": len(negative)},
+        "summary": clash_summary(clash) | {
+            "overall": "pass" if complete else "fail", "complete": complete,
+            "configurations": len(results), "exports": len(exports),
+            "negative_controls": len(negative)},
     }
 
 

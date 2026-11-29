@@ -155,6 +155,15 @@ class MathTests(unittest.TestCase):
         self.assertAlmostEqual(exp["motion_fraction"], 0.25)
         self.assertAlmostEqual(exp["peak_speed_ratio"], math.sqrt(2) / (2 - math.sqrt(2)), places=6)
 
+    def test_geneva_eq14_sign_and_mirrored_convention(self):
+        for n in range(3, 13):
+            phi0, beta0 = math.pi / 2 - math.pi / n, math.pi / n
+            self.assertAlmostEqual(CHECKER.lee_cho_eq14(0, n), 0, places=12)
+            self.assertAlmostEqual(CHECKER.lee_cho_eq14(2 * phi0, n), 2 * beta0, places=12)
+            for f in (0.1, 0.5, 1.3):
+                self.assertAlmostEqual(CHECKER.lee_cho_wheel(f * phi0, n),
+                                       2 * beta0 - CHECKER.lee_cho_eq14(f * phi0, n), places=12)
+
     def test_toggle_and_worm_rules(self):
         p = CHECKER.scad_params("toggle_clamp")
         exp = CHECKER.expected("toggle_clamp", p)
@@ -177,6 +186,75 @@ class MathTests(unittest.TestCase):
         self.assertEqual(CHECKER.compare("rack_pinion_shutter", p, good)["mismatches"], [])
         bad = dict(good, pitch_d="19")
         self.assertTrue(CHECKER.compare("rack_pinion_shutter", p, bad)["mismatches"])
+
+
+def scad_function(path: Path, name: str):
+    """Translate a one-line arithmetic OpenSCAD function into a Python callable."""
+    text = path.read_text(encoding="utf-8")
+    m = re.search(rf"^function {name}\(([^)]*)\)\s*=\s*([^;]+);", text, re.M)
+    if m is None:
+        raise AssertionError(f"{name} not found in {path.name}")
+    return eval(f"lambda {m.group(1)}: {m.group(2).replace('PI', 'math.pi')}", {"math": math})
+
+
+class BacklashTests(unittest.TestCase):
+    """The echoed backlash must be what the gear geometry builds, derived independently."""
+
+    GEARS = EXAMPLE / "lib/gears.scad"
+    SHUTTER = EXAMPLE / "rack_pinion_shutter.scad"
+
+    def echo_expression(self) -> str:
+        text = self.SHUTTER.read_text(encoding="utf-8")
+        m = re.search(r'mm_echo\(demo, "circular_backlash",\s*(.+?)\);', text, re.S)
+        self.assertIsNotNone(m)
+        self.assertRegex(text, r"(?m)^m  = gear_module;$")
+        self.assertRegex(text, r"(?m)^p  = PI \* m;$")
+        return " ".join(m.group(1).split())
+
+    def scad_echo_value(self, params: dict) -> float:
+        thickness = scad_function(self.GEARS, "gear_pitch_tooth_thickness")
+        m = params["gear_module"]
+        env = {"math": math, "m": m, "p": math.pi * m, "backlash_gap": params["backlash_gap"],
+               "gear_pitch_tooth_thickness": thickness}
+        return eval(self.echo_expression().replace("PI", "math.pi"), env)
+
+    def test_gear_and_rack_teeth_use_the_echoed_thickness(self):
+        text = self.GEARS.read_text(encoding="utf-8")
+        for module in ("spur_gear_2d", "rack_2d"):
+            body = text.split(f"module {module}(", 1)[1].split("\n}\n", 1)[0]
+            self.assertIn("s  = gear_pitch_tooth_thickness(m, backlash_gap);", body, module)
+        # rack_2d: w(y) = s / 2 - y tan(pa), so the tooth is s thick on the pitch line y = 0.
+        self.assertIn("function w(y) = s / 2 - y * tan(pa);", text)
+        self.assertIn("translate([rack_x0, -rp]) rack_2d(", self.SHUTTER.read_text(encoding="utf-8"))
+
+    def test_echo_matches_independent_khk_derivation(self):
+        for demo, preset, params in CHECKER.configurations():
+            if demo != "rack_pinion_shutter":
+                continue
+            echoed = self.scad_echo_value(params)
+            independent = CHECKER.expected(demo, params)["circular_backlash"]
+            self.assertAlmostEqual(echoed, independent, places=9, msg=preset)
+            self.assertAlmostEqual(independent, 4 * params["backlash_gap"], places=9, msg=preset)
+
+    def test_a_per_tooth_echo_would_be_caught(self):
+        p = CHECKER.scad_params("rack_pinion_shutter")
+        wrong = 2 * p["backlash_gap"]           # one member's reduction only
+        self.assertFalse(CHECKER.same(CHECKER.expected("rack_pinion_shutter", p)["circular_backlash"],
+                                      str(wrong)))
+
+    def test_khk_worked_example(self):
+        self.assertAlmostEqual(CHECKER.circular_backlash(1.0, 0.05, 0.05), 0.2, places=12)
+
+
+class ClashSummaryTests(unittest.TestCase):
+    def test_not_modeled_rows_are_not_counted_as_checks(self):
+        rows = [["clash", "a", "0", "empty"], ["clash", "a", "0.5", "empty"],
+                ["clash", "mangle_shuttle", "none", "not-modeled"]]
+        ev = CHECKER.build_evidence([], rows, None, {})
+        self.assertEqual(ev["summary"]["clash_checks"], 2)
+        self.assertEqual(ev["summary"]["clash_empty"], 2)
+        self.assertEqual(ev["summary"]["clash_not_modeled"], 1)
+        self.assertEqual(len(ev["clash"]), 3)
 
 
 class WorkflowTests(unittest.TestCase):

@@ -11,8 +11,12 @@
 //   pin travel along the slot = b - (c - r)
 //   moving fraction of one crank turn = 1/2 - 1/n
 //   wheel angle while engaged: w = -atan2(r sin(l), c - r cos(l)), where l is the
-//   crank angle from the line of centers (the same curve as Lee & Cho's
-//   theta_w = beta0 - asin(E sin(theta_d - phi0) / A), shifted by beta0)
+//   crank angle from the line of centers. Lee & Cho's eq. (14) is
+//   theta_w = beta0 + asin(E sin(theta_d - phi0) / A), with theta_w and theta_d
+//   measured from the start of engagement (theta_w = 0 at theta_d = 0 and
+//   2 beta0 at theta_d = 2 phi0). With theta_d = l + phi0, w = theta_w - beta0
+//   up to sign: the model turns the wheel clockwise (negative), so
+//   w = beta0 - theta_w, i.e. the same curve mirrored and shifted by beta0.
 //   locking disc radius, its relief and the slot-bottom allowance are design
 //   choices (lock_inset, relief_gap, slot_gap), checked by the clash sweep.
 // =============================================================================
