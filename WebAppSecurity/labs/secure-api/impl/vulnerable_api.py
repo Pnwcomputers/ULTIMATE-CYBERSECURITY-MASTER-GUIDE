@@ -35,12 +35,24 @@ VARIANT = "vulnerable"
 
 
 class App:
+    # ---- content-length-negative / content-length-non-numeric /
+    # transfer-encoding-rejected / conflicting-content-length -------------
+    # labcore frames this app's requests with lax_body_length: Transfer-
+    # Encoding is ignored, the first Content-Length wins, "-1" is accepted
+    # (so the body is read to EOF past every size cap), and a value int()
+    # cannot parse becomes 0, leaving the body to be parsed as a request.
+    STRICT_FRAMING = False
+
     def __init__(self, env: labcore.LabEnv):
         self.env = env
         self.sessions: dict[str, dict] = {}
         self.oauth_tx: dict[str, dict] = {}
         self.refresh_tokens: dict[str, int] = {}
         env.auth_server_policy = self.redirect_uri_allowed
+        # ---- oauth-code-reuse-revokes-tokens ------------------------------
+        # The authorization server refuses a reused code but leaves the
+        # tokens it already issued from that code active.
+        env.auth_server_revokes_on_code_reuse = False
         r = self.router = labcore.Router()
         r.add("GET", r"/api/invoices/(?P<iid>\d+)", self.get_invoice)
         r.add("PUT", r"/api/invoices/(?P<iid>\d+)", self.put_invoice)

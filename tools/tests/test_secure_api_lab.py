@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import struct
+import zipfile
 import importlib.util
 import io
 import ipaddress
@@ -31,8 +33,10 @@ RESERVED_NETS = [ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0
                                                    "127.0.0.0/8")]
 SHA_PIN = re.compile(r"^\s*-?\s*uses:\s*([\w.-]+/[\w.-]+)@([0-9a-f]{40}) # v\d+\.\d+\.\d+$")
 # Cases whose implementations need only the standard library.
-STDLIB_CASES = ("bola-read-other-user-record", "session-rotation-on-login", "webhook-replay",
-                "archive-zip-slip", "error-problem-details-no-stacktrace")
+STDLIB_CASES = ("bola-read-other-user-record", "session-rotation-on-login", "content-length-negative",
+                "content-length-non-numeric", "transfer-encoding-rejected", "conflicting-content-length",
+                "archive-zip-slip", "archive-decompression-bomb", "webhook-timestamp-non-ascii-digits",
+                "webhook-replay", "error-problem-details-no-stacktrace")
 
 
 def load(name: str):
@@ -233,6 +237,23 @@ class RunnerTests(unittest.TestCase):
             self.assertTrue(all(probe["observed"]["non_loopback_bind_refused"].values()))
             self.assertEqual(probe["observed"]["egress"], "not attempted: no network namespace")
             self.assertEqual(probe["status"], "fail")
+            # Framing cases: the lax parser answered the smuggled request or
+            # served the invalid one; strict framing gave one 400 and closed.
+            for case in ("content-length-negative", "content-length-non-numeric", "transfer-encoding-rejected",
+                         "conflicting-content-length"):
+                fixed = status[case]["observed"]["fixed"]["details"]
+                self.assertEqual(fixed["statuses"], [400], case)
+                self.assertTrue(fixed["connection_close"], case)
+            vuln = {c: status[c]["observed"]["vulnerable"]["details"] for c in status if c.startswith(("content-", "transfer-", "conflicting-"))}
+            self.assertTrue(vuln["content-length-negative"]["invalid_request_served"])
+            for case in ("content-length-non-numeric", "transfer-encoding-rejected", "conflicting-content-length"):
+                self.assertTrue(vuln[case]["smuggled_request_answered"], case)
+            for case in ("archive-zip-slip", "archive-decompression-bomb"):
+                self.assertEqual(status[case]["observed"]["fixed"]["details"]["files_left_by_refused_import"], [],
+                                 case)
+            webhook = status["webhook-timestamp-non-ascii-digits"]["observed"]
+            self.assertEqual(webhook["fixed"]["details"]["status"], 401)
+            self.assertEqual(webhook["vulnerable"]["details"]["status"], 200)
             self.assertTrue(all(r["status"] == "not-run" for r in ev["results"]
                                 if r["id"] not in STDLIB_CASES and r["id"] != "isolation-probe"))
 
@@ -250,12 +271,171 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(row["status"], "fail")
             self.assertIn("vulnerable: flaw_detected=True, expected False", row["problems"])
 
+    def test_isolation_probe_is_not_sent_unless_isolation_is_verified(self):
+        # The variable alone must not unlock the egress probe: here it is set
+        # on the host network namespace (same inode as "the parent").
+        own = self.lab.netns_inode()
+        env = {self.lab.NETNS_ENV: "1", self.lab.PARENT_NETNS_ENV: str(own if own is not None else 0)}
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict(os.environ, env), \
+                unittest.mock.patch.object(self.lab, "egress_probe", side_effect=AssertionError("probe sent")) as probe, \
+                unittest.mock.patch.object(self.lab, "bring_up_loopback", side_effect=AssertionError("lo touched")):
+            out = Path(tmp) / "e.json"
+            rc = self.quiet_main(["--evidence", str(out), "--cases", "isolation-probe"])
+            self.assertEqual(rc, 1)
+            probe.assert_not_called()
+            ev = json.loads(out.read_text())
+            row = ev["results"][0]
+            self.assertEqual(row["status"], "error")
+            self.assertEqual(row["observed"]["egress"], "not attempted: network namespace isolation not verified")
+            self.assertEqual(ev["runner"]["isolation"], "claimed, not verified")
+
+    def test_verify_isolation_needs_only_lo_and_a_new_namespace(self):
+        lab = self.lab
+        with unittest.mock.patch.dict(os.environ, {lab.PARENT_NETNS_ENV: "111"}), \
+                unittest.mock.patch.object(lab, "netns_inode", return_value=222):
+            with unittest.mock.patch.object(lab.socket, "if_nameindex", return_value=[(1, "lo")]):
+                self.assertTrue(lab.verify_isolation()[0])
+            with unittest.mock.patch.object(lab.socket, "if_nameindex", return_value=[(1, "lo"), (2, "eth0")]):
+                self.assertFalse(lab.verify_isolation()[0])
+        with unittest.mock.patch.dict(os.environ, {lab.PARENT_NETNS_ENV: "222"}), \
+                unittest.mock.patch.object(lab, "netns_inode", return_value=222), \
+                unittest.mock.patch.object(lab.socket, "if_nameindex", return_value=[(1, "lo")]):
+            self.assertFalse(lab.verify_isolation()[0])
+        env = {k: v for k, v in os.environ.items() if k != lab.PARENT_NETNS_ENV}
+        with unittest.mock.patch.dict(os.environ, env, clear=True), \
+                unittest.mock.patch.object(lab, "netns_inode", return_value=222), \
+                unittest.mock.patch.object(lab.socket, "if_nameindex", return_value=[(1, "lo")]):
+            self.assertFalse(lab.verify_isolation()[0])
+
     def test_pkce_vector_from_rfc7636_appendix_b(self):
         spec = importlib.util.spec_from_file_location("labcore_pkce", LAB / "impl/labcore.py")
         core = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(core)
         self.assertEqual(core.pkce_s256("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"),
                          "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+
+
+def lying_zip() -> bytes:
+    """a.txt, then b.bin whose headers declare 100 bytes for 1 MiB of data."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("a.txt", b"x" * 1000)
+        zf.writestr("b.bin", bytes(1 << 20))
+    data = bytearray(buf.getvalue())
+    for sig, size_at, name_len_at, name_at in ((b"PK\x01\x02", 24, 28, 46), (b"PK\x03\x04", 22, 26, 30)):
+        pos = data.find(sig)
+        while pos != -1:
+            n = struct.unpack("<H", data[pos + name_len_at:pos + name_len_at + 2])[0]
+            if data[pos + name_at:pos + name_at + n] == b"b.bin":
+                data[pos + size_at:pos + size_at + 4] = struct.pack("<I", 100)
+            pos = data.find(sig, pos + 4)
+    return bytes(data)
+
+
+class FixedImplementationTests(unittest.TestCase):
+    """Standard-library parts of fixed_api.py and labcore.py, called in process."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lab = load("secure_api_fixed_unit")
+        cls.fixed = cls.lab.load_variant("fixed")
+        cls.core = cls.lab.load_core()
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.env = self.core.LabEnv(Path(self.tmp.name))
+        self.app = self.fixed.create_app(self.env)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def call(self, method, target, headers=None, body=b""):
+        headers = {k.lower(): v for k, v in (headers or {}).items()}
+        return self.app.handle(self.core.Request(method, target, headers, io.BytesIO(body), len(body)))
+
+    def test_every_401_has_a_www_authenticate_challenge(self):
+        src = (LAB / "impl/fixed_api.py").read_text(encoding="utf-8")
+        self.assertEqual(src.count("problem(401"), 1, "401s must go through unauthorized()")
+        bad = {"Authorization": "Bearer not-a-real-token"}
+        requests = [("GET", "/api/invoices/101", {}), ("PUT", "/api/invoices/101", bad),
+                    ("GET", "/api/admin/users", {}), ("POST", "/api/admin/users/2/disable", bad),
+                    ("PATCH", "/api/users/me", {}), ("GET", "/api/users/2", bad),
+                    ("POST", "/api/token/issue", {}), ("GET", "/api/search?q=x", bad),
+                    ("GET", "/api/reports/7", {}), ("GET", "/me", {}),
+                    ("POST", "/webhooks/events", {"webhook-id": "m", "webhook-timestamp": "1"})]
+        for method, path, headers in requests:
+            resp = self.call(method, path, headers)
+            self.assertEqual(resp.status, 401, path)
+            challenge = dict(resp.headers).get("WWW-Authenticate", "")
+            self.assertIn('realm="secure-api-lab"', challenge, path)
+            if path.startswith("/api/"):
+                self.assertTrue(challenge.startswith("Bearer "), path)
+                # RFC 6750 section 3.1: no error code without credentials.
+                self.assertEqual('error="invalid_token"' in challenge, bool(headers), path)
+        login = self.call("POST", "/login", {"Content-Type": "application/json"},
+                          json.dumps({"username": "alice", "password": "wrong"}).encode())
+        self.assertEqual(login.status, 401)
+        self.assertIn("WWW-Authenticate", dict(login.headers))
+
+    def test_bearer_scheme_is_case_insensitive(self):
+        token = self.env.token_for("alice")
+        for scheme in ("Bearer", "bearer", "BEARER", "bEaReR"):
+            resp = self.call("GET", "/api/invoices/101", {"Authorization": f"{scheme} {token}"})
+            self.assertEqual(resp.status, 200, scheme)
+        for value in (f"Basic {token}", "Bearer", "Bearer ", token):
+            self.assertEqual(self.call("GET", "/api/invoices/101", {"Authorization": value}).status, 401, value)
+
+    def test_unknown_user_costs_one_pbkdf2_run_too(self):
+        with unittest.mock.patch.object(self.core, "hash_password", wraps=self.core.hash_password) as spy:
+            self.assertIsNone(self.env.check_password("nobody", "x"))
+            self.assertEqual(spy.call_count, 1)
+            self.assertIsNone(self.env.check_password("alice", "x"))
+            self.assertEqual(spy.call_count, 2)
+            self.assertIsNotNone(self.env.check_password("alice", "alice-lab-password"))
+
+    def test_failed_import_leaves_nothing_extracted(self):
+        imports = self.env.sandbox / "imports"
+        resp = self.call("POST", "/api/import/zip", body=lying_zip())
+        self.assertEqual(resp.status, 400)  # zipfile stops at the declared size, then the CRC fails
+        self.assertEqual([p for p in imports.rglob("*") if p.is_file()] if imports.exists() else [], [])
+        self.assertEqual(list(imports.iterdir()) if imports.exists() else [], [])
+        def hit_the_cap(zf, infos, dest):  # writes a partial file, then reports the inflate cap
+            (dest / "partial.bin").write_bytes(b"\0" * 1024)
+            return None
+        with unittest.mock.patch.object(self.fixed.App, "_extract", side_effect=hit_the_cap) as extract:
+            capped = self.call("POST", "/api/import/zip", body=lying_zip())
+        extract.assert_called_once()
+        self.assertEqual(capped.status, 413)
+        self.assertEqual(list(imports.iterdir()) if imports.exists() else [], [])
+
+    def test_webhook_timestamp_must_be_ascii_digits(self):
+        for stamp in ("1\u00b2", "\u0661\u0662\u0663", "+1", " 1", "1e3", ""):
+            resp = self.call("POST", "/webhooks/events", {"webhook-id": "m", "webhook-timestamp": stamp})
+            self.assertEqual(resp.status, 401, repr(stamp))
+        self.assertEqual(self.env.log, [])
+
+    def test_strict_framing_rules(self):
+        import email.message
+        def msg(*pairs):
+            m = email.message.Message()
+            for k, v in pairs:
+                m[k] = v
+            return m
+        strict = self.core.strict_body_length
+        self.assertEqual(strict(msg()), (0, 0, ""))
+        self.assertEqual(strict(msg(("Content-Length", "12")))[0], 12)
+        for pairs in ((("Content-Length", "-1"),), (("Content-Length", "4x"),), (("Content-Length", "+5"),),
+                      (("Content-Length", "1\u00b2"),), (("Content-Length", "5, 5"),),
+                      (("Content-Length", "5"), ("Content-Length", "5")),
+                      (("Content-Length", "0"), ("Content-Length", "52")),
+                      (("Transfer-Encoding", "chunked"),),
+                      (("Transfer-Encoding", "chunked"), ("Content-Length", "4"))):
+            length, status, reason = strict(msg(*pairs))
+            self.assertIsNone(length, pairs)
+            self.assertEqual(status, 400, pairs)
+            self.assertTrue(reason)
+        self.assertEqual(strict(msg(("Content-Length", str(self.core.MAX_DECLARED_LENGTH + 1))))[1], 413)
+        self.assertEqual(self.core.lax_body_length(msg(("Content-Length", "-1"))), -1)
 
 
 class WorkflowTests(unittest.TestCase):

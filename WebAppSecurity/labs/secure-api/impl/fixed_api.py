@@ -13,7 +13,9 @@ import base64
 import hashlib
 import hmac
 import io
+import re
 import secrets
+import shutil
 import stat
 import urllib.parse
 import uuid
@@ -46,10 +48,30 @@ GRAPHQL_MAX_DEPTH = 5
 GRAPHQL_MAX_ALIASES = 10
 GRAPHQL_MAX_TOKENS = 1000
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+REALM = 'realm="secure-api-lab"'
+# RFC 9110 section 15.5.2: every 401 carries a WWW-Authenticate challenge.
+# Bearer (RFC 6750) protects the token routes. The cookie-session and webhook
+# routes have no registered HTTP authentication scheme, so the lab names its
+# own ("Session", "Webhook-Signature"); they are not IANA-registered schemes.
+SESSION_CHALLENGE = f"Session {REALM}"
+WEBHOOK_CHALLENGE = f"Webhook-Signature {REALM}"
 
 
 def cookie(name: str, value: str) -> tuple[str, str]:
     return ("Set-Cookie", f"{name}={value}; {COOKIE_ATTRS}")
+
+
+def unauthorized(req, detail: str | None = None, challenge: str | None = None):
+    """401 with a WWW-Authenticate challenge (RFC 9110 section 15.5.2).
+
+    For Bearer routes, error="invalid_token" is added only when the request
+    carried a bearer token; a request with no authentication information gets
+    no error code (RFC 6750 section 3.1)."""
+    if challenge is None:
+        challenge = f"Bearer {REALM}"
+        if req.bearer() is not None:
+            challenge += ', error="invalid_token"'
+    return problem(401, "Unauthorized", detail, headers=[("WWW-Authenticate", challenge)])
 
 
 class App:
@@ -62,6 +84,7 @@ class App:
         self.rate: dict[str, list[float]] = {}
         self.seen_webhooks: dict[str, float] = {}
         env.auth_server_policy = self.redirect_uri_allowed
+        env.auth_server_revokes_on_code_reuse = True  # oauth-code-reuse-revokes-tokens
         r = self.router = labcore.Router()
         r.add("GET", r"/api/invoices/(?P<iid>\d+)", self.get_invoice)
         r.add("PUT", r"/api/invoices/(?P<iid>\d+)", self.put_invoice)
@@ -109,7 +132,7 @@ class App:
     def _owned_invoice(self, req, iid):
         user = self.caller(req)
         if user is None:
-            return None, problem(401, "Unauthorized", headers=[("WWW-Authenticate", 'Bearer realm="lab"')])
+            return None, unauthorized(req)
         invoice = self.env.invoices.get(int(iid))
         if invoice is None or (invoice["owner_id"] != user["id"] and user["role"] != "admin"):
             return None, problem(404, "Not Found")
@@ -130,7 +153,7 @@ class App:
     def _require_admin(self, req):
         user = self.caller(req)
         if user is None:
-            return problem(401, "Unauthorized", headers=[("WWW-Authenticate", 'Bearer realm="lab"')])
+            return unauthorized(req)
         if user["role"] != "admin":
             return problem(403, "Forbidden")
         return None
@@ -152,7 +175,7 @@ class App:
     def patch_me(self, req):
         user = self.caller(req)
         if user is None:
-            return problem(401, "Unauthorized")
+            return unauthorized(req)
         body = parse_json_object(req)
         if body is None:
             return problem(400, "Bad Request", "body must be a JSON object")
@@ -166,7 +189,7 @@ class App:
     # The response is built from an explicit list of public fields.
     def get_user(self, req, uid):
         if self.caller(req) is None:
-            return problem(401, "Unauthorized")
+            return unauthorized(req)
         user = self.env.users.get(int(uid))
         if user is None:
             return problem(404, "Not Found")
@@ -210,7 +233,7 @@ class App:
         try:
             claims = self.validate_id_token(tokens["id_token"], expected_nonce=tx["nonce"])
         except ValueError as exc:
-            return problem(401, "Unauthorized", str(exc))
+            return unauthorized(req, str(exc), SESSION_CHALLENGE)
         user = self.env.users[int(claims["sub"])]
         sid = self._new_session(user["id"])
         return json_response(200, {"user": user["username"]}, [cookie(SESSION_COOKIE, sid)])
@@ -265,7 +288,7 @@ class App:
         body = parse_json_object(req) or {}
         user = self.env.check_password(str(body.get("username", "")), str(body.get("password", "")))
         if user is None:
-            return problem(401, "Unauthorized", "bad credentials")
+            return unauthorized(req, "bad credentials", SESSION_CHALLENGE)
         self.sessions.pop(req.cookies.get(SESSION_COOKIE, ""), None)
         sid = self._new_session(user["id"])
         return json_response(200, {"user": user["username"]}, [cookie(SESSION_COOKIE, sid)])
@@ -273,7 +296,7 @@ class App:
     def me(self, req):
         session = self._session(req)
         if not session or session["user_id"] is None:
-            return problem(401, "Unauthorized")
+            return unauthorized(req, challenge=SESSION_CHALLENGE)
         return json_response(200, {"user": self.env.users[session["user_id"]]["username"]})
 
     # session-logout-server-side: the server forgets the session.
@@ -293,7 +316,7 @@ class App:
     def token_issue(self, req):
         user = self.caller(req)
         if user is None:
-            return problem(401, "Unauthorized")
+            return unauthorized(req)
         return json_response(200, {"refresh_token": self._issue_refresh(user["id"], secrets.token_hex(8))})
 
     def token_refresh(self, req):
@@ -309,11 +332,12 @@ class App:
                                    "refresh_token": self._issue_refresh(record["user_id"], record["family"])})
 
     # ---- rate-limit-429-retry-after --------------------------------------
-    # Fixed window per access token; RFC 6585 429 with RFC 9110 Retry-After.
+    # Sliding-window log per access token (the timestamps of the requests in
+    # the last RATE_WINDOW seconds); RFC 6585 429 with RFC 9110 Retry-After.
     def search(self, req):
         user = self.caller(req)
         if user is None:
-            return problem(401, "Unauthorized")
+            return unauthorized(req)
         now = self.env.clock.now()
         window = [t for t in self.rate.get(req.bearer(), []) if now - t < RATE_WINDOW]
         if len(window) >= RATE_LIMIT:
@@ -389,19 +413,37 @@ class App:
                 if info.compress_size and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
                     return problem(413, "Content Too Large", "compression ratio over the limit")
             dest.mkdir(parents=True)
-            written = 0
-            for info in infos:
-                if info.is_dir():
-                    continue
-                target = (dest / info.filename).resolve()
-                target.parent.mkdir(parents=True, exist_ok=True)
-                with zf.open(info) as src, open(target, "wb") as out:
-                    while chunk := src.read(65536):
-                        written += len(chunk)
-                        if written > MAX_UNCOMPRESSED_BYTES:
-                            return problem(413, "Content Too Large", "inflated size over the limit")
-                        out.write(chunk)
+            # All or nothing: on any refusal or error while inflating, every
+            # file written for this request is removed again.
+            try:
+                written = self._extract(zf, infos, dest)
+            except zipfile.BadZipFile:
+                shutil.rmtree(dest, ignore_errors=True)
+                return problem(400, "Bad Request", "archive member is corrupt")
+            except BaseException:
+                shutil.rmtree(dest, ignore_errors=True)
+                raise
+            if written is None:
+                shutil.rmtree(dest, ignore_errors=True)
+                return problem(413, "Content Too Large", "inflated size over the limit")
         return json_response(201, {"extracted_bytes": written, "files": len(infos)})
+
+    @staticmethod
+    def _extract(zf, infos, dest):
+        """Inflate every member under ``dest``; None if the byte cap is hit."""
+        written = 0
+        for info in infos:
+            if info.is_dir():
+                continue
+            target = (dest / info.filename).resolve()
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with zf.open(info) as src, open(target, "wb") as out:
+                while chunk := src.read(65536):
+                    written += len(chunk)
+                    if written > MAX_UNCOMPRESSED_BYTES:
+                        return None
+                    out.write(chunk)
+        return written
 
     # ---- xml-external-entity ---------------------------------------------
     # defusedxml with forbid_dtd=True: no DTD, so no entity of any kind.
@@ -426,14 +468,17 @@ class App:
         msg_id = req.headers.get("webhook-id", "")
         timestamp = req.headers.get("webhook-timestamp", "")
         now = self.env.clock.now()
-        if not msg_id or not timestamp.isdigit() or abs(now - int(timestamp)) > WEBHOOK_TOLERANCE:
-            return problem(401, "Unauthorized", "missing id or timestamp outside tolerance")
+        # ASCII digits only: str.isdigit() is also true for "²" and other
+        # Unicode digits, and int() then raises or reads a non-ASCII number.
+        if (not msg_id or not re.fullmatch(r"[0-9]{1,12}", timestamp)
+                or abs(now - int(timestamp)) > WEBHOOK_TOLERANCE):
+            return unauthorized(req, "missing id or timestamp outside tolerance", WEBHOOK_CHALLENGE)
         key = base64.b64decode(self.env.webhook_secret.split("_", 1)[1])
         signed = f"{msg_id}.{timestamp}.".encode() + req.body()
         expected = "v1," + base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
         if not any(hmac.compare_digest(c.encode(), expected.encode())
                    for c in req.headers.get("webhook-signature", "").split(" ") if c):
-            return problem(401, "Unauthorized", "bad signature")
+            return unauthorized(req, "bad signature", WEBHOOK_CHALLENGE)
         self.seen_webhooks = {k: v for k, v in self.seen_webhooks.items() if v > now}
         if msg_id in self.seen_webhooks:
             return json_response(200, {"duplicate": msg_id})  # acknowledged, not processed again
@@ -471,7 +516,7 @@ class App:
     def get_report(self, req, rid):
         user = self.caller(req)
         if user is None:
-            return problem(401, "Unauthorized")
+            return unauthorized(req)
         report = self.env.reports.get(int(rid))
         if report is None:
             return problem(404, "Not Found")

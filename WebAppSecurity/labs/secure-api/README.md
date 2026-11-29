@@ -16,14 +16,14 @@ Show each API control twice, with a check that tells the two apart, so the guida
 
 - Object, function and property-level authorization (OWASP API Security Top 10 2023: API1, API5, API3).
 - An OAuth 2.0 authorization-code client and OpenID Connect ID token validation (RFC 9700, RFC 7636, RFC 8725, OpenID Connect Core 1.0).
-- Session and refresh-token lifecycle, request and response size limits, rate limiting, file uploads, archives and XML parsing.
+- Session and refresh-token lifecycle, request and response size limits, rate limiting, HTTP/1.1 request framing, file uploads, archives and XML parsing.
 - Webhook signature verification, GraphQL limits, failing closed, and RFC 9457 error bodies.
 
 For every case the expected outcome is the same: the check **detects the flaw in the vulnerable implementation** and **does not detect it in the fixed one**, and a legitimate request (the sanity check) works in both.
 
 ## Function
 
-[`run_lab.py`](./run_lab.py) reads [`manifest.json`](./manifest.json). For each case it starts a fresh copy of each implementation on `127.0.0.1` and runs the case's check against it. Most checks are real HTTP requests; the six `oidc-*` checks call the implementation's ID token validator directly with forged tokens. Each check returns `flaw_detected` and `sanity_ok`. A case passes only when the vulnerable side reports `flaw_detected: true`, the fixed side `false`, and both sanity checks hold.
+[`run_lab.py`](./run_lab.py) reads [`manifest.json`](./manifest.json). For each case it starts a fresh copy of each implementation on `127.0.0.1` and runs the case's check against it. Most checks are real HTTP requests; the six `oidc-*` checks call the implementation's ID token validator directly with forged tokens, `oauth-code-reuse-revokes-tokens` calls the in-process authorization server directly, and the four framing checks write raw bytes to one socket because `http.client` refuses to send malformed framing. Each check returns `flaw_detected` and `sanity_ok`. A case passes only when the vulnerable side reports `flaw_detected: true`, the fixed side `false`, and both sanity checks hold.
 
 The runner then writes an evidence manifest. It records the Python, Expat and platform versions, the isolation used, the addresses the servers bound, the installed dependency versions, the SHA-256 of every input, and the expected and observed result of each case. It exits non-zero on any failed or crashed case, an input hash mismatch, or a dependency version that differs from the pin. With `--require-complete`, a case that did not run also fails.
 
@@ -35,7 +35,7 @@ The runner then writes an evidence manifest. It records the Python, Expat and pl
 | `impl/vulnerable_api.py` | **Intentionally vulnerable** routes, each comment naming the case that detects its flaw |
 | `impl/fixed_api.py` | The same routes with the control in place |
 | `run_lab.py` | Stdlib runner and checks; it also builds the PNG, zip and XML fixtures in memory |
-| `manifest.json` | Dependency pins, 34 cases with references, and the SHA-256 table of `impl/*.py`, `run_lab.py` and the requirements file |
+| `manifest.json` | Dependency pins, 40 cases with references, and the SHA-256 table of `impl/*.py`, `run_lab.py` and the requirements file |
 | `requirements-secure-api.txt` | Hash-locked pins for `pip --require-hashes --only-binary=:all:` |
 | `evidence/ci-run-<id>.json` | Evidence downloaded from a CI run, named by run ID |
 
@@ -88,6 +88,7 @@ The references are the requirement or section each check is built from: [OWASP A
 | `oauth-redirect-uri-exact-match` | Prefix match sends a code to `app.example.test.attacker.example.test` | Exact string match | RFC 9700 §2.1, §4.1.3; ASVS 10.4.1 |
 | `oauth-state-csrf` | No `state`: the victim is logged in as mallory | `state` bound to a `__Host-` cookie; 400 | RFC 9700 §2.1, §4.7.1 |
 | `oauth-pkce-code-injection` | No PKCE: a stolen code logs the attacker in as Bob | S256 challenge; the AS refuses the attacker's verifier | RFC 9700 §2.1.1, §4.5; RFC 7636 §4.2, §4.6; ASVS 10.4.6 |
+| `oauth-code-reuse-revokes-tokens` | AS policy: a reused code is refused, but the access token from the first redemption stays active | AS policy: the reuse is refused and that access token is revoked | RFC 6749 §4.1.2; RFC 9700 §4.2.4; ASVS 10.4.2 |
 | `oidc-id-token-alg-none` | `alg: none` accepted | `algorithms=["RS256"]` | RFC 8725 §2.1, §3.1; ASVS 9.1.1, 9.1.2 |
 | `oidc-id-token-alg-confusion` | HS256 MACed with the RSA public key PEM accepted | Same allowlist | RFC 8725 §3.1; ASVS 9.1.2 |
 | `oidc-id-token-wrong-issuer` | Other `iss` accepted | `issuer=` | OIDC Core §3.1.3.7 step 2; RFC 8725 §3.8 |
@@ -102,12 +103,17 @@ The references are the requirement or section each check is built from: [OWASP A
 | `rate-limit-429-retry-after` | 8 of 8 searches served | 429 with `Retry-After` after 5 | API4:2023; RFC 6585 §4; RFC 9110 §10.2.3 |
 | `max-page-size` | `limit=100000` returns all 500 items | Page capped at 50 | API4:2023 |
 | `max-body-size` | 1 MiB JSON body read and stored | 413 from `Content-Length` before reading | API4:2023; RFC 9110 §15.5.14 |
-| `upload-type-by-content` | HTML named `avatar.png` stored under that name | PNG signature + IHDR check, generated name | ASVS 5.2.1, 5.2.2; OWASP File Upload CS |
-| `archive-zip-slip` | `../zip-slip-escaped.txt` written outside the destination | Every member resolved inside the destination first | ASVS 5.3.3; Snyk Zip Slip |
-| `archive-decompression-bomb` | 16 MiB of zeros from a ~16 KiB zip extracted | Size, count and ratio checked before extracting | ASVS 5.2.3; Python `zipfile` decompression pitfalls |
+| `content-length-negative` | `Content-Length: -1`: the body is read to EOF past the 16 KiB cap and stored | 400, connection closed | RFC 9112 §6.3; RFC 9110 §8.6; ASVS 4.2.1 |
+| `content-length-non-numeric` | `Content-Length: 4x` is read as 0, so the body is answered as a second (smuggled) request | 400, connection closed | RFC 9112 §6.3; RFC 9110 §8.6; ASVS 4.2.1 |
+| `transfer-encoding-rejected` | `Transfer-Encoding: chunked` ignored; the request inside the chunk is answered | 400, connection closed | RFC 9112 §6.1, §6.3; ASVS 4.2.1 |
+| `conflicting-content-length` | Two `Content-Length` fields (0 and 52): the first wins and the body is answered as a request | 400, connection closed | RFC 9112 §6.3; ASVS 4.2.1 |
+| `upload-type-by-content` | HTML named `avatar.png` stored under that name | PNG signature + IHDR check, generated name | ASVS 5.2.2; OWASP File Upload CS |
+| `archive-zip-slip` | `../zip-slip-escaped.txt` written outside the destination | Every member resolved inside the destination first; a refused archive leaves no file behind | ASVS 5.3.3; Snyk Zip Slip |
+| `archive-decompression-bomb` | 16 MiB of zeros from a ~16 KiB zip extracted | Size, count and ratio checked before extracting; a refused archive leaves no file behind | ASVS 5.2.3; Python `zipfile` decompression pitfalls |
 | `xml-external-entity` | SAX with external entities on returns a sandbox file | `defusedxml` with `forbid_dtd=True` | OWASP XXE Prevention CS |
 | `webhook-constant-time-compare` | Signature compared with `==` | `hmac.compare_digest` | Python `hmac` docs; Standard Webhooks |
 | `webhook-stale-timestamp` | One-hour-old signed delivery processed | 5-minute tolerance | Standard Webhooks; Stripe webhook docs |
+| `webhook-timestamp-non-ascii-digits` | Signed delivery with `webhook-timestamp` ending in `²` (U+00B2) processed | ASCII digits only (`[0-9]{1,12}`); 401, not a 500 | Standard Webhooks; Python `str.isdigit` docs |
 | `webhook-replay` | Same delivery processed twice | `webhook-id` remembered | Standard Webhooks |
 | `graphql-depth-limit` | Depth-8 query executes | Validation rule, depth 5 | ASVS 4.3.1; OWASP GraphQL CS |
 | `graphql-alias-limit` | 30 aliases execute | Validation rule, 10 aliases | ASVS 4.3.1; OWASP GraphQL CS |
@@ -172,7 +178,9 @@ Evidence: [`evidence/ci-run-46231509292.json`](./evidence/ci-run-46231509292.jso
 
 - **One process, in-memory state.** Sessions, rate-limit windows, refresh-token families and the webhook replay cache are Python dictionaries. A real deployment needs shared storage, and a rate limiter or replay cache per process is easy to bypass.
 - **No TLS.** The servers speak plain HTTP on loopback. The `Secure` cookie attribute and the `__Host-` prefix are checked in the `Set-Cookie` header, not by a browser.
-- **Mock authorization server.** It is honest apart from the pluggable redirect URI policy, and it enforces PKCE whenever a challenge was sent. DPoP (RFC 9449), mTLS-bound tokens (RFC 8705), the `iss` authorization response parameter (RFC 9207) and token introspection or revocation are not exercised.
+- **Mock authorization server.** It is honest apart from two pluggable policies set by each twin: the redirect URI comparison and whether a reused authorization code also revokes the access tokens issued from it. Codes are single use in both. It enforces PKCE whenever a challenge was sent. Its `introspect` is an in-process lookup in the shape of RFC 7662, not an HTTP endpoint, and the ID token issued at the first redemption is a signed JWT that revocation cannot recall. DPoP (RFC 9449), mTLS-bound tokens (RFC 8705), the `iss` authorization response parameter (RFC 9207) and RFC 7009 revocation are not exercised.
+- **Request framing.** `labcore` frames requests itself on top of `http.server`. The fixed twin uses strict framing: `Content-Length` only as one field of ASCII digits up to 64 MiB, and any `Transfer-Encoding` refused with 400 (RFC 9112 §6.1 also allows 501 for a coding the server does not implement); the server then half-closes and discards what the client already sent. The vulnerable twin uses `lax_body_length`, labelled as its planted flaw. There is no proxy in front, so the framing cases show a parser accepting what a front end could disagree with, not a full front-end/back-end desync.
+- **401 challenges.** Every 401 from the fixed twin carries `WWW-Authenticate` (RFC 9110 §15.5.2): `Bearer realm="secure-api-lab"` on token routes, with `error="invalid_token"` only when a token was sent (RFC 6750 §3.1). The cookie-session and webhook routes have no registered scheme, so they use the lab's own `Session` and `Webhook-Signature` names. Login answers for unknown and known usernames both cost one PBKDF2 run (ASVS 6.3.8); that is checked by a unit test, not timed.
 - **Fixed limits are lab values.** The 50-item page, 16 KiB note, 1 MiB upload, 4 MiB uncompressed archive, 5 requests per 60 seconds, 15-minute idle timeout and GraphQL depth 5 and 10 aliases were chosen for the lab, not taken from a standard.
 - **gRPC is not covered.** The lab has no gRPC service.
 

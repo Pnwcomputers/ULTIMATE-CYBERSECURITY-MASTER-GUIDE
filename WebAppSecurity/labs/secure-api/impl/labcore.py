@@ -27,6 +27,7 @@ import ipaddress
 import json
 import re
 import secrets
+import socket
 import threading
 import time
 import urllib.parse
@@ -40,6 +41,10 @@ REDIRECT_URI = "https://app.example.test/oauth/callback"
 # How much of an unread request body the server discards after answering, so
 # that an early 413 does not reset the connection. Discarded, never buffered.
 DRAIN_LIMIT = 4 * 1024 * 1024
+# Request framing (RFC 9112 section 6.3, RFC 9110 section 8.6). Strict framing
+# accepts Content-Length only as 1*DIGIT (ASCII) up to this value.
+MAX_DECLARED_LENGTH = 64 * 1024 * 1024
+CONTENT_LENGTH_RE = re.compile(r"[0-9]{1,20}")
 
 
 def b64url(data: bytes) -> str:
@@ -92,8 +97,12 @@ class Request:
         return json.loads(self.body() or b"null")
 
     def bearer(self) -> str | None:
-        auth = self.headers.get("authorization", "")
-        return auth[7:] if auth.startswith("Bearer ") else None
+        """RFC 6750 section 2.1 credentials. The auth-scheme is a
+        case-insensitive token (RFC 9110 section 11.1), so "bearer" and
+        "BEARER" are the same scheme; the token itself is case-sensitive."""
+        scheme, _, token = self.headers.get("authorization", "").partition(" ")
+        token = token.strip(" ")
+        return token if scheme.lower() == "bearer" and token else None
 
 
 class Response:
@@ -142,16 +151,87 @@ def parse_json_object(req: Request) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
+def strict_body_length(message) -> tuple[int | None, int, str]:
+    """Message body length of a request under RFC 9112 section 6.3, for a
+    server that implements no transfer coding.
+
+    Returns (length, 0, "") or (None, status, reason). Any Transfer-Encoding
+    is refused, because this server cannot decode it and a request with both
+    Transfer-Encoding and Content-Length "ought to be handled as an error"
+    (6.3 item 3). More than one Content-Length field, or a value that is not
+    1*DIGIT (RFC 9110 section 8.6), is invalid framing (6.3 item 5). The
+    server answers and then closes the connection, so nothing after the bad
+    header block is ever parsed as a request.
+    """
+    if message.get_all("transfer-encoding"):
+        return None, 400, "Transfer-Encoding is not supported by this server"
+    values = message.get_all("content-length") or []
+    if not values:
+        return 0, 0, ""
+    if len(values) > 1:
+        return None, 400, "more than one Content-Length field"
+    value = values[0].strip(" \t")
+    if not CONTENT_LENGTH_RE.fullmatch(value):
+        return None, 400, "Content-Length is not a non-negative decimal integer"
+    length = int(value)
+    if length > MAX_DECLARED_LENGTH:
+        return None, 413, f"Content-Length over {MAX_DECLARED_LENGTH} bytes"
+    return length, 0, ""
+
+
+def lax_body_length(message) -> int:
+    """INTENTIONALLY LAX framing, used only by vulnerable_api.py (cases
+    content-length-negative, content-length-non-numeric,
+    transfer-encoding-rejected, conflicting-content-length): Transfer-Encoding
+    is ignored, the first Content-Length wins, int() accepts "-1", and a value
+    int() cannot parse becomes 0, leaving the body in the stream."""
+    try:
+        return int(message.get("content-length", "0") or 0)
+    except ValueError:
+        return 0
+
+
 def _handler_for(app):
+    strict = getattr(app, "STRICT_FRAMING", True)
+
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
+        def _refuse_framing(self, status: int, reason: str):
+            """Answer, then close: half-close our side and discard what the
+            client already sent (bounded), so the response is not lost to a
+            TCP reset and no byte of it is parsed as another request."""
+            resp = problem(status, "Bad Request" if status == 400 else "Content Too Large", reason)
+            self.close_connection = True
+            self.send_response(resp.status)
+            for name, value in resp.headers:
+                self.send_header(name, value)
+            self.send_header("Content-Length", str(len(resp.body)))
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.wfile.write(resp.body)
+            try:
+                self.wfile.flush()
+                self.connection.shutdown(socket.SHUT_WR)
+                self.connection.settimeout(1.0)
+                budget = DRAIN_LIMIT
+                while budget > 0:
+                    chunk = self.rfile.read1(65536)
+                    if not chunk:
+                        break
+                    budget -= len(chunk)
+            except OSError:
+                pass
+
         def _dispatch(self):
             headers = {k.lower(): v for k, v in self.headers.items()}
-            try:
-                length = int(headers.get("content-length", "0") or 0)
-            except ValueError:
-                length = 0
+            if strict:
+                length, status, reason = strict_body_length(self.headers)
+                if length is None:
+                    self._refuse_framing(status, reason)
+                    return
+            else:
+                length = lax_body_length(self.headers)
             req = Request(self.command, self.path, headers, self.rfile, length)
             resp = app.handle(req)
             if not req.body_read and length:
@@ -257,6 +337,9 @@ class LabEnv:
                 "mfa_secret": b64url(secrets.token_bytes(10)),
             }
         self.tokens = {secrets.token_urlsafe(24): uid for uid in self.users}
+        # Compared against for unknown usernames, so that a login for a name
+        # that does not exist costs the same PBKDF2 work as one that does.
+        self._dummy_hash = hash_password(secrets.token_urlsafe(16), self.salt)
         self.invoices = {101: {"id": 101, "owner_id": 1, "amount": 120, "memo": "alice invoice"},
                          102: {"id": 102, "owner_id": 2, "amount": 990, "memo": "bob invoice"}}
         self.reports = {7: {"id": 7, "owner_id": 3, "title": "carol quarterly report"}}
@@ -264,6 +347,7 @@ class LabEnv:
         self.webhook_secret = "whsec_" + base64.b64encode(secrets.token_bytes(32)).decode()
         self.events: list[str] = []
         self.auth_server_policy = None  # set by the implementation under test
+        self.auth_server_revokes_on_code_reuse = True  # likewise
         self._auth_server = None
 
     def token_for(self, username: str) -> str:
@@ -274,11 +358,13 @@ class LabEnv:
         return self.users.get(uid) if uid else None
 
     def check_password(self, username: str, password: str) -> dict | None:
+        """One PBKDF2 run and one constant-time comparison whether or not the
+        user exists (OWASP Authentication Cheat Sheet, "Authentication
+        Responses"; ASVS 5.0.0 6.3.8)."""
         user = next((u for u in self.users.values() if u["username"] == username), None)
-        if user is None:
-            return None
-        ok = hmac.compare_digest(hash_password(password, self.salt), user["password_hash"])
-        return user if ok else None
+        stored = user["password_hash"] if user is not None else self._dummy_hash
+        ok = hmac.compare_digest(hash_password(password, self.salt), stored)
+        return user if ok and user is not None else None
 
     @property
     def auth_server(self) -> "MockAuthorizationServer":
@@ -286,6 +372,7 @@ class LabEnv:
             self._auth_server = MockAuthorizationServer(self)
             if self.auth_server_policy is not None:
                 self._auth_server.redirect_uri_allowed = self.auth_server_policy
+            self._auth_server.revoke_on_code_reuse = self.auth_server_revokes_on_code_reuse
         return self._auth_server
 
 
@@ -294,11 +381,18 @@ class LabEnv:
 # --------------------------------------------------------------------------
 
 class MockAuthorizationServer:
-    """An honest authorization server, apart from one pluggable policy.
+    """An honest authorization server, apart from two pluggable policies.
 
     * ``redirect_uri_allowed`` is set by each implementation, so the redirect
-      URI comparison is the only thing that differs (RFC 9700 section 4.1.3).
-    * Authorization codes are single use and live 60 seconds.
+      URI comparison differs (RFC 9700 section 4.1.3).
+    * ``revoke_on_code_reuse`` is set by each implementation. Authorization
+      codes are always single use and live 60 seconds; when it is true (the
+      default, and the fixed twin), presenting a used code also revokes the
+      access tokens issued from it (RFC 6749 section 4.1.2 SHOULD, RFC 9700
+      section 4.2.4, ASVS 5.0.0 10.4.2). The ID token already issued is a
+      signed JWT and cannot be recalled.
+    * ``introspect`` answers ``{"active": ...}`` for access tokens it issued,
+      in the shape of RFC 7662, in process.
     * PKCE (RFC 7636 section 4.6): if the authorization request carried a
       ``code_challenge``, the token request must carry a matching S256
       ``code_verifier``; a ``code_verifier`` with no stored challenge is
@@ -315,7 +409,9 @@ class MockAuthorizationServer:
         self.issuer = ISSUER
         self.clients = {CLIENT_ID: {"redirect_uris": [REDIRECT_URI]}}
         self.redirect_uri_allowed = lambda registered, presented: presented in registered
+        self.revoke_on_code_reuse = True
         self.codes: dict[str, dict] = {}
+        self.access_tokens: dict[str, dict] = {}
         self._key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         self.private_key_pem = self._key.private_bytes(
             serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
@@ -340,7 +436,7 @@ class MockAuthorizationServer:
         self.codes[code] = {"client_id": params["client_id"], "redirect_uri": redirect_uri,
                             "user_id": user["id"], "nonce": params.get("nonce"),
                             "code_challenge": params.get("code_challenge"),
-                            "expires": self.env.clock.now() + 60, "used": False}
+                            "expires": self.env.clock.now() + 60, "used": False, "issued": []}
         query = {"code": code}
         if "state" in params:
             query["state"] = params["state"]
@@ -348,7 +444,12 @@ class MockAuthorizationServer:
 
     def token(self, params: dict[str, str]) -> tuple[int, dict]:
         record = self.codes.get(params.get("code", ""))
-        if (record is None or record["used"] or record["expires"] < self.env.clock.now()
+        if record is not None and record["used"]:
+            if self.revoke_on_code_reuse:
+                for token in record["issued"]:
+                    self.access_tokens[token]["active"] = False
+            return 400, {"error": "invalid_grant", "error_description": "authorization code already used"}
+        if (record is None or record["expires"] < self.env.clock.now()
                 or params.get("grant_type") != "authorization_code"
                 or params.get("client_id") != record["client_id"]
                 or params.get("redirect_uri") != record["redirect_uri"]):
@@ -366,8 +467,16 @@ class MockAuthorizationServer:
                   "iat": now, "exp": now + 300, "preferred_username": user["username"]}
         if record["nonce"]:
             claims["nonce"] = record["nonce"]
-        return 200, {"access_token": secrets.token_urlsafe(24), "token_type": "Bearer",
+        access_token = secrets.token_urlsafe(24)
+        self.access_tokens[access_token] = {"active": True, "sub": str(user["id"]),
+                                            "client_id": record["client_id"]}
+        record["issued"].append(access_token)
+        return 200, {"access_token": access_token, "token_type": "Bearer",
                      "expires_in": 300, "id_token": self.sign(claims)}
+
+    def introspect(self, token: str) -> dict:
+        record = self.access_tokens.get(token)
+        return {"active": bool(record and record["active"])}
 
     def sign(self, claims: dict, headers: dict | None = None) -> str:
         import jwt

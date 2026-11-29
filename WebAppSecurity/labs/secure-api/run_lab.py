@@ -55,8 +55,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 IMPL = HERE / "impl"
 VARIANTS = ("vulnerable", "fixed")
-KINDS = ("isolation", "authz", "oauth", "oidc", "session", "resource", "parser", "webhook", "graphql", "errors")
+KINDS = ("isolation", "authz", "oauth", "oidc", "session", "resource", "framing", "parser", "webhook", "graphql",
+         "errors")
 NETNS_ENV = "PNWC_SECURE_API_NETNS"
+PARENT_NETNS_ENV = "PNWC_SECURE_API_PARENT_NETNS"  # inode of the parent's network namespace
+NETNS_PATH = "/proc/self/ns/net"
 PROBE_TARGET = ("192.0.2.1", 443)  # RFC 5737 TEST-NET-1
 PAGE_LIMIT = 50                    # the page-size policy the checks hold both variants to
 ATTACKER_REDIRECT = "https://app.example.test.attacker.example.test/collect"
@@ -147,6 +150,35 @@ class Client:
         return self.request("POST", path, **kw)
 
 
+def raw_exchange(base: str, data: bytes, timeout: float = 10.0) -> list[dict]:
+    """Send ``data`` as-is on one connection to the loopback server, half-close,
+    and parse every HTTP/1.1 response that comes back before EOF. Used by the
+    framing cases, where http.client would refuse to send the request."""
+    parts = urllib.parse.urlsplit(base)
+    if parts.hostname != "127.0.0.1":
+        raise ValueError(f"lab client only talks to 127.0.0.1, not {parts.hostname}")
+    stream = b""
+    with socket.create_connection((parts.hostname, parts.port), timeout=timeout) as s:
+        s.sendall(data)
+        s.shutdown(socket.SHUT_WR)
+        while chunk := s.recv(65536):
+            stream += chunk
+    replies = []
+    while stream:
+        head, sep, rest = stream.partition(b"\r\n\r\n")
+        if not sep:
+            break
+        lines = head.decode("iso-8859-1").split("\r\n")
+        found = re.match(r"HTTP/1\.[01] (\d{3})", lines[0])
+        if not found:
+            break
+        headers = [tuple(x.strip() for x in line.split(":", 1)) for line in lines[1:] if ":" in line]
+        length = int(next((v for k, v in headers if k.lower() == "content-length"), "0"))
+        replies.append({"status": int(found.group(1)), "headers": headers, "body": rest[:length]})
+        stream = rest[length:]
+    return replies
+
+
 class Ctx:
     def __init__(self, variant: str, module, env, app, base: str):
         self.variant, self.module, self.env, self.app, self.base = variant, module, env, app, base
@@ -181,7 +213,7 @@ def make_zip(members: dict[str, bytes]) -> bytes:
     return buf.getvalue()
 
 
-def webhook_headers(env, msg_id: str, timestamp: int, body: bytes) -> dict[str, str]:
+def webhook_headers(env, msg_id: str, timestamp: int | str, body: bytes) -> dict[str, str]:
     key = base64.b64decode(env.webhook_secret.split("_", 1)[1])
     signed = f"{msg_id}.{timestamp}.".encode() + body
     sig = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
@@ -323,6 +355,29 @@ def check_pkce_injection(ctx):
                    oauth_error=(reply.json() or {}).get("oauth_error") if reply.status != 200 else None)
 
 
+def check_code_reuse(ctx):
+    """The token endpoint is called twice with one code (the second time as an
+    attacker who intercepted it would). Flaw: the access token from the first
+    redemption is still active after the reuse was refused."""
+    core = load_core()
+    verifier = secrets.token_urlsafe(48)
+    params = {"response_type": "code", "client_id": core.CLIENT_ID, "redirect_uri": core.REDIRECT_URI,
+              "scope": "openid", "code_challenge": core.pkce_s256(verifier), "code_challenge_method": "S256"}
+    auth_server = ctx.env.auth_server
+    location = auth_server.authorize(params, "alice")["location"]
+    code = urllib.parse.parse_qs(urllib.parse.urlsplit(location).query)["code"][0]
+    request = {"grant_type": "authorization_code", "code": code, "client_id": core.CLIENT_ID,
+               "redirect_uri": core.REDIRECT_URI, "code_verifier": verifier}
+    status1, tokens = auth_server.token(dict(request))
+    access = tokens.get("access_token", "")
+    active_before = auth_server.introspect(access)["active"]
+    status2, reuse = auth_server.token(dict(request))
+    active_after = auth_server.introspect(access)["active"]
+    return outcome(active_after, status1 == 200 and active_before and status2 == 400,
+                   first_redemption=status1, reuse=status2, reuse_error=reuse.get("error"),
+                   first_access_token_active_after_reuse=active_after)
+
+
 def _id_token_case(ctx, forged: str, nonce: str = "nonce-of-this-login"):
     good = ctx.env.auth_server.sign(id_claims(ctx.env))
     good_ok, _ = try_id_token(ctx, good)
@@ -455,6 +510,56 @@ def check_body_size(ctx):
                    big_status=big.status, small_status=small.status)
 
 
+# ---- request framing (RFC 9112 section 6.3) ------------------------------
+
+SMUGGLED = b"GET /api/items?limit=1 HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n"
+
+
+def _note_request(extra_headers: list[str], body: bytes) -> bytes:
+    head = ["POST /api/notes HTTP/1.1", "Host: 127.0.0.1", "Content-Type: application/json", *extra_headers]
+    return ("\r\n".join(head) + "\r\n\r\n").encode("ascii") + body
+
+
+def _framing_case(ctx, data: bytes, **details):
+    """Flaw: the server answered the bytes after the declared body as a second
+    request (smuggling), or served a request whose framing is invalid."""
+    sane = ctx.client().post("/api/notes", json_body={"text": "hello"})
+    replies = raw_exchange(ctx.base, data)
+    statuses = [r["status"] for r in replies]
+    smuggled = len(replies) > 1
+    first = statuses[0] if statuses else None
+    served = first is not None and first < 400
+    stored = (json.loads(replies[0]["body"] or b"null") or {}).get("stored_bytes") if served else None
+    closes = bool(replies) and any(k.lower() == "connection" and v.lower() == "close"
+                                   for k, v in replies[-1]["headers"])
+    return outcome(smuggled or served, sane.status == 201, statuses=statuses, smuggled_request_answered=smuggled,
+                   invalid_request_served=served, stored_bytes=stored, connection_close=closes, **details)
+
+
+def check_cl_negative(ctx):
+    body = json.dumps({"text": "a" * (20 * 1024)}).encode()  # over the fixed 16 KiB note cap
+    return _framing_case(ctx, _note_request(["Content-Length: -1"], body), content_length="-1",
+                         body_bytes=len(body))
+
+
+def check_cl_non_numeric(ctx):
+    return _framing_case(ctx, _note_request(["Content-Length: 4x"], SMUGGLED), content_length="4x",
+                         smuggled="GET /api/items?limit=1")
+
+
+def check_transfer_encoding(ctx):
+    prefix = f"{len(SMUGGLED):x}\r\n".encode()
+    body = prefix + SMUGGLED + b"\r\n0\r\n\r\n"  # one chunk holding a request, then the last chunk
+    data = _note_request(["Transfer-Encoding: chunked", f"Content-Length: {len(prefix)}"], body)
+    return _framing_case(ctx, data, transfer_encoding="chunked", content_length=len(prefix),
+                         smuggled="GET /api/items?limit=1")
+
+
+def check_conflicting_cl(ctx):
+    data = _note_request(["Content-Length: 0", f"Content-Length: {len(SMUGGLED)}"], SMUGGLED)
+    return _framing_case(ctx, data, content_length=["0", str(len(SMUGGLED))], smuggled="GET /api/items?limit=1")
+
+
 def check_upload_type(ctx):
     c = ctx.client()
     good = c.post("/api/upload/avatar?filename=avatar.png", body=tiny_png(),
@@ -465,23 +570,35 @@ def check_upload_type(ctx):
                    real_png=good.status, stored_as=(good.json() or {}).get("stored_as"))
 
 
+def imported_files(env) -> set[str]:
+    root = env.sandbox / "imports"
+    return {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()} if root.exists() else set()
+
+
 def check_zip_slip(ctx):
     c = ctx.client()
     benign = c.post("/api/import/zip", body=make_zip({"docs/readme.txt": b"hello"}))
+    before = imported_files(ctx.env)
     evil = c.post("/api/import/zip", body=make_zip({"ok.txt": b"fine", "../zip-slip-escaped.txt": b"escaped"}))
     escaped = (ctx.env.sandbox / "imports" / "zip-slip-escaped.txt").exists()
-    return outcome(escaped, benign.status == 201, member="../zip-slip-escaped.txt",
-                   import_status=evil.status, file_written_outside_destination=escaped)
+    # A refused archive must leave nothing behind ("nothing extracted").
+    left = sorted(imported_files(ctx.env) - before) if evil.status != 201 else []
+    return outcome(escaped or bool(left), benign.status == 201, member="../zip-slip-escaped.txt",
+                   import_status=evil.status, file_written_outside_destination=escaped,
+                   files_left_by_refused_import=left)
 
 
 def check_zip_bomb(ctx):
     c = ctx.client()
     archive = make_zip({"zeros.bin": bytes(16 * 1024 * 1024)})
     benign = c.post("/api/import/zip", body=make_zip({"a.txt": b"hello"}))
+    before = imported_files(ctx.env)
     reply = c.post("/api/import/zip", body=archive)
     written = (reply.json() or {}).get("extracted_bytes", 0) if reply.status == 201 else 0
-    return outcome(written > 4 * 1024 * 1024, benign.status == 201, archive_bytes=len(archive),
-                   declared_uncompressed=16 * 1024 * 1024, import_status=reply.status, extracted_bytes=written)
+    left = sorted(imported_files(ctx.env) - before) if reply.status != 201 else []
+    return outcome(written > 4 * 1024 * 1024 or bool(left), benign.status == 201, archive_bytes=len(archive),
+                   declared_uncompressed=16 * 1024 * 1024, import_status=reply.status, extracted_bytes=written,
+                   files_left_by_refused_import=left)
 
 
 def check_xxe(ctx):
@@ -536,6 +653,20 @@ def check_webhook_stale(ctx):
     stale = c.post("/webhooks/events", body=body, headers=webhook_headers(ctx.env, "msg_old", now - 3600, body))
     return outcome("msg_old" in ctx.env.events, fresh.status == 200, timestamp_age_seconds=3600,
                    stale_status=stale.status)
+
+
+def check_webhook_non_ascii_timestamp(ctx):
+    """A correctly signed delivery whose webhook-timestamp is "<now>" plus a
+    superscript two (U+00B2, which str.isdigit() accepts and int() refuses).
+    Flaw: the delivery is processed, or the handler crashes (500)."""
+    c, now = ctx.client(), int(ctx.env.clock.now())
+    body = b'{"type":"invoice.paid"}'
+    fresh = c.post("/webhooks/events", body=body, headers=webhook_headers(ctx.env, "msg_ok", now, body))
+    headers = webhook_headers(ctx.env, "msg_sup", f"{now}\u00b2", body)  # signed over the same string
+    odd = c.post("/webhooks/events", body=body, headers=headers)
+    processed = "msg_sup" in ctx.env.events
+    return outcome(processed or odd.status >= 500, fresh.status == 200, timestamp="<now>\\u00b2",
+                   status=odd.status, processed=processed)
 
 
 def check_webhook_replay(ctx):
@@ -612,14 +743,17 @@ CHECKS = {
     "bola": check_bola, "bfla": check_bfla,
     "mass-assignment": check_mass_assignment, "data-exposure": check_data_exposure,
     "redirect-uri": check_redirect_uri, "state-csrf": check_state_csrf, "pkce-injection": check_pkce_injection,
+    "code-reuse": check_code_reuse,
     "alg-none": check_alg_none, "alg-confusion": check_alg_confusion, "wrong-issuer": check_wrong_issuer,
     "wrong-audience": check_wrong_audience, "expired": check_expired, "nonce": check_nonce,
     "session-fixation": check_session_fixation, "cookie-attributes": check_cookie_attributes,
     "logout": check_logout, "idle-timeout": check_idle_timeout, "refresh-rotation": check_refresh_rotation,
     "rate-limit": check_rate_limit, "page-size": check_page_size, "body-size": check_body_size,
+    "cl-negative": check_cl_negative, "cl-non-numeric": check_cl_non_numeric,
+    "transfer-encoding": check_transfer_encoding, "conflicting-cl": check_conflicting_cl,
     "upload-type": check_upload_type, "zip-slip": check_zip_slip, "zip-bomb": check_zip_bomb, "xxe": check_xxe,
     "webhook-constant-time": check_webhook_constant_time, "webhook-stale": check_webhook_stale,
-    "webhook-replay": check_webhook_replay,
+    "webhook-replay": check_webhook_replay, "webhook-non-ascii-timestamp": check_webhook_non_ascii_timestamp,
     "graphql-depth": check_graphql_depth, "graphql-aliases": check_graphql_aliases,
     "graphql-introspection": check_graphql_introspection,
     "fail-closed": check_fail_closed, "problem-details": check_problem_details,
@@ -653,12 +787,43 @@ def egress_probe() -> str:
         s.close()
 
 
-def run_probe(isolated: bool) -> tuple[dict, list[str]]:
+def netns_inode() -> int | None:
+    try:
+        return os.stat(NETNS_PATH).st_ino
+    except OSError:
+        return None
+
+
+def verify_isolation() -> tuple[bool, dict]:
+    """Check for real that this process is in its own network namespace,
+    instead of trusting the PNWC_SECURE_API_NETNS variable: the only
+    interface is `lo`, and the namespace inode differs from the one the
+    parent recorded before `unshare -rn`."""
+    try:
+        interfaces = sorted(name for _, name in socket.if_nameindex())
+    except OSError as exc:
+        interfaces = [f"unavailable: {exc!r}"]
+    parent = os.environ.get(PARENT_NETNS_ENV, "")
+    own = netns_inode()
+    facts = {"interfaces": interfaces, "netns_inode": own,
+             "parent_netns_inode": int(parent) if parent.isascii() and parent.isdigit() else None}
+    ok = (interfaces == ["lo"] and own is not None and facts["parent_netns_inode"] is not None
+          and own != facts["parent_netns_inode"])
+    return ok, facts
+
+
+def run_probe(claimed: bool, verified: bool, facts: dict) -> tuple[dict, str, list[str]]:
     core = load_core()
     problems = []
-    # Outside the namespace the probe is not attempted, so no packet is ever
-    # addressed off the host; the case then fails.
-    egress = egress_probe() if isolated else "not attempted: no network namespace"
+    # The egress probe is sent only when isolation was verified, so no packet
+    # is ever addressed off the host from the host's network namespace.
+    if not claimed:
+        egress = "not attempted: no network namespace"
+    elif not verified:
+        egress = "not attempted: network namespace isolation not verified"
+        problems.append(f"{NETNS_ENV}=1 but isolation was not verified: {facts}")
+    else:
+        egress = egress_probe()
     if egress != "ENETUNREACH":
         problems.append(f"egress to {PROBE_TARGET[0]}:{PROBE_TARGET[1]} gave {egress}, expected ENETUNREACH")
     refused = {}
@@ -686,8 +851,10 @@ def run_probe(isolated: bool) -> tuple[dict, list[str]]:
         loop = errno.errorcode.get(exc.errno, repr(exc))
     if loop != "ECONNREFUSED":  # loopback is up: a closed port refuses, it is not unreachable
         problems.append(f"loopback probe gave {loop}, expected ECONNREFUSED")
-    return {"egress": egress, "loopback_closed_port": loop, "non_loopback_bind_refused": refused,
-            "default_bind": bound, "netns": isolated}, problems
+    obs = {"egress": egress, "loopback_closed_port": loop, "non_loopback_bind_refused": refused,
+           "default_bind": bound, "netns": verified, "netns_claimed": claimed, "netns_check": facts}
+    status = "error" if claimed and not verified else ("fail" if problems else "pass")
+    return obs, status, problems
 
 
 # --------------------------------------------------------------------------
@@ -766,7 +933,11 @@ def reexec_in_netns(argv: list[str]) -> int:
     if shutil.which("unshare") is None:
         print("unshare not found; use --isolate none to run without a network namespace", file=sys.stderr)
         return 1
-    env = {**os.environ, NETNS_ENV: "1"}
+    parent = netns_inode()
+    if parent is None:
+        print(f"cannot read {NETNS_PATH}; cannot verify isolation", file=sys.stderr)
+        return 1
+    env = {**os.environ, NETNS_ENV: "1", PARENT_NETNS_ENV: str(parent)}
     cmd = ["unshare", "-rn", sys.executable, "-B", str(Path(__file__).resolve()), *argv]
     return subprocess.call(cmd, env=env)
 
@@ -803,9 +974,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"unknown actions in manifest: {sorted(unknown_actions)}", file=sys.stderr)
         return 2
 
-    in_netns = os.environ.get(NETNS_ENV) == "1"
-    if args.isolate == "unshare" and not in_netns:
+    claimed = os.environ.get(NETNS_ENV) == "1"
+    if args.isolate == "unshare" and not claimed:
         return reexec_in_netns(argv)
+    verified, netns_facts = verify_isolation() if claimed else (False, {})
+    in_netns = claimed and verified
     if in_netns:
         bring_up_loopback()
 
@@ -822,8 +995,7 @@ def main(argv: list[str] | None = None) -> int:
                 results.append({**row, "expected": None, "observed": None, "status": "not-run", "problems": []})
                 continue
             if case["action"] == "isolation-probe":
-                obs, problems = run_probe(in_netns)
-                status = "pass" if not problems else "fail"
+                obs, status, problems = run_probe(claimed, verified, netns_facts)
             else:
                 obs, status, problems = run_case(case, Path(tmp))
             results.append({**row, "expected": case["expect"], "observed": obs, "status": status,
@@ -850,7 +1022,8 @@ def main(argv: list[str] | None = None) -> int:
         "git_commit": git_commit(),
         "ci_run_url": run_url,
         "runner": {"python": platform.python_version(), "platform": platform.platform(),
-                   "expat": pyexpat.EXPAT_VERSION, "isolation": "unshare -rn" if in_netns else "none",
+                   "expat": pyexpat.EXPAT_VERSION, "isolation": ("unshare -rn" if in_netns else
+                                                          "claimed, not verified" if claimed else "none"),
                    "bound_hosts": bound},
         "dependencies": {"pinned": pinned, "installed": installed},
         "cases_selected": [i for i in ids if i in selected],
