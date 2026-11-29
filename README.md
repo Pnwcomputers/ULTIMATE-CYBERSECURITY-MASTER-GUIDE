@@ -139,11 +139,11 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | 🥷 [Navigating the DarkWeb](https://navigating-the-darkweb.readthedocs.io/en/latest/) | A Comprehensive Guide to Darknets, Tools, and Intelligence in an online book written by [Sébastien Damaye](https://github.com/sebastiendamaye) |
 | 🔬 [Network Audit Playbook](./PlayBooks/NetworkAuditPlayBook.md) | Field-ready professional network security audit procedure |
 | 📋 [Operational Playbooks](./PlayBooks/cybersecurity_playbooks.md) | Full index of playbooks covering network audits, Wi-Fi assessments, incident response, phishing, and unauthorized-access investigations |
-| 📰 [Press Freedom, Source Protection & Digital Safety](./OPSEC/press-freedom/README.md) | Journalist computer, cellphone, network and confidential-source security; lawful retention and disposal; duress and device seizure preparation |
 | 🔴 [OPSEC](./OPSEC/README.md) | Operational security practices covering anonymity workflows, isolated virtual machines, identity separation, and personal rules for professionals |
 | 🔍 [OSINT Guide, Tools & Techniques](./OSINT/OSINT_GUIDE.md) | Comprehensive OSINT methodology with 400+ categorized tools, investigation workflows, and automated VM setup |
 | 📄 [PDF Resources](./PDF/README.md) | Curated PDF references and guides |
 | 📚 [Playbooks Collection](./PlayBooks/README.md) | Simple, detailed, and multi-script Purple Team, Blue Team, Red Team, and incident-response exercises and procedures |
+| 📰 [Press Freedom, Source Protection & Digital Safety](./OPSEC/press-freedom/README.md) | Journalist computer, cellphone, network and confidential-source security; lawful retention and disposal; duress and device seizure preparation |
 | 🔬 [Reverse Engineering](./ReverseEngineering/README.md) | Ghidra installation, binary analysis, scripting, headless workflows, version comparison, and safe malware sourcing via vx-underground |
 | 💻 [Scripts](./Scripts/README.md) | Security automation scripts, exploitation tools, reconnaissance utilities, payloads, and general-purpose programs |
 | 📻 [SDR](./SDR/README.md) | Software Defined Radio theory, security assessment techniques, practical workflows and applications; RF, NFC/RFID, SubGhz |
@@ -166,25 +166,25 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | AI | [OpenClaw](./AI/OpenClaw/README.md) | Self-hosted agent setup on TrueNAS SCALE |
 | Data Engineering | [Secure Data Pipelines](./Data-Engineering/data_pipelines.md) | Secure transport, parsing, enrichment, streaming, and deployment labs |
 | Hardware Testing | [Python Diagnostic Suite](./HardwareTesting/py/README.md) | Automated hardware tests and result reporting |
-| Incident Response | [Endpoint Visibility](./IncidentResponse/Endpoint-Visibility/README.md) | Sysmon, Linux audit/syslog, and Osquery telemetry |
-| Incident Response | [SIEM](./IncidentResponse/SIEM/README.md) | Centralized search and security monitoring guides |
 | Incident Response | [Detection Engineering](./IncidentResponse/DetectionEngineering/README.md) | One CI engine-verified canary lab on synthetic fixtures: Suricata PCAP replay, Wazuh logtest, Sigma validation and conversion, YARA-X |
-| Incident Response | [IDS & IPS](./IncidentResponse/IDS%26IPS/readme.md) | Wireless and wired intrusion detection guides |
-| Incident Response | [Honeypots](./IncidentResponse/HoneyPot/readme.md) | Raspberry Pi, Proxmox VM, ESP32-S3, OpenCanary, Cowrie and Wazuh reporting, with direct project guides |
 | Incident Response | [Digital Forensics](./IncidentResponse/Digital-Forensics/README.md) | Memory, disk, and live-response references |
-| Incident Response | [Tsurugi Bento Portable DFIR](./IncidentResponse/Digital-Forensics/tsurugi-bento-portable-dfir-guide.md) | Windows field-response toolkit, live triage, Sysinternals, evidence export, RAM/disk acquisition decisions and integrity verification |
+| Incident Response | [Endpoint Visibility](./IncidentResponse/Endpoint-Visibility/README.md) | Sysmon, Linux audit/syslog, and Osquery telemetry |
+| Incident Response | [Honeypots](./IncidentResponse/HoneyPot/readme.md) | Raspberry Pi, Proxmox VM, ESP32-S3, OpenCanary, Cowrie and Wazuh reporting, with direct project guides |
+| Incident Response | [IDS & IPS](./IncidentResponse/IDS%26IPS/readme.md) | Wireless and wired intrusion detection guides |
 | Incident Response | [OpenBSD PF Firewall](./IncidentResponse/Firewalls/openbsd_pf.md) | Rulesets, network-edge deployment, monitoring, and lab validation |
-| Reverse Engineering | [REMnux Malware Analysis](./ReverseEngineering/remnux-malware-analysis-guide.md) | Isolated malware-analysis workstation, Proxmox installation, offline triage, PE/PDF and network evidence workflows |
-| Tradecraft | [Pentoo Linux](./Tradecraft/pentoo-linux-guide.md) | Gentoo-based penetration-testing platform, scoped assessments and wireless tool workflows |
-| Reverse Engineering | [Ghidra Master Guide](./ReverseEngineering/ghidra-guide-index.md) | Five parts and 23 chapters; start with the section index |
-| Reverse Engineering | [vx-underground](./ReverseEngineering/vx-underground.md) | Malware samples, source, APT reports, and a lab-only intake workflow |
-| OPSEC | [Whonix + Kicksecure USB](./OPSEC/whonix-kicksecure-usb-guide.md) · [Tails USB](./OPSEC/tails-usb-setup-guide.md) | Distinct host/guest, persistence, installation, and validation workflows |
-| SDR | [NanoVNA Field Guide](./SDR/nanovna/README.md) · [HackRF Audit Playbook](./PlayBooks/HackRFAuditPlayBook.md) | Antenna/RF measurements and spectrum-survey engagement procedures |
+| Incident Response | [SIEM](./IncidentResponse/SIEM/README.md) | Centralized search and security monitoring guides |
+| Incident Response | [Tsurugi Bento Portable DFIR](./IncidentResponse/Digital-Forensics/tsurugi-bento-portable-dfir-guide.md) | Windows field-response toolkit, live triage, Sysinternals, evidence export, RAM/disk acquisition decisions and integrity verification |
 | Mobile | [UserLAnd](./Mobile/UserLAnd/readme.md) | Linux userspace on Android, with distribution-specific material |
+| OPSEC | [Whonix + Kicksecure USB](./OPSEC/whonix-kicksecure-usb-guide.md) · [Tails USB](./OPSEC/tails-usb-setup-guide.md) | Distinct host/guest, persistence, installation, and validation workflows |
 | OSINT | [Investigator Playbook](./OSINT/Playbook/README.md) | Investigation workflow entry point |
+| Reverse Engineering | [Ghidra Master Guide](./ReverseEngineering/ghidra-guide-index.md) | Five parts and 23 chapters; start with the section index |
+| Reverse Engineering | [REMnux Malware Analysis](./ReverseEngineering/remnux-malware-analysis-guide.md) | Isolated malware-analysis workstation, Proxmox installation, offline triage, PE/PDF and network evidence workflows |
+| Reverse Engineering | [vx-underground](./ReverseEngineering/vx-underground.md) | Malware samples, source, APT reports, and a lab-only intake workflow |
 | Scripts | [Bash Bunny](./Scripts/Bash/BashBunny/README.md) | Payload setup, USB device-control validation & five authorized labs |
-| Scripts | [USB Rubber Ducky](./Scripts/Ducky/README.md) | DuckyScript compilation & six authorized HID assessment labs |
 | Scripts | [Retired Shell and Stager Sources](./Scripts/GO/shells/README.md) | Inert historical filenames; defensive references only |
+| Scripts | [USB Rubber Ducky](./Scripts/Ducky/README.md) | DuckyScript compilation & six authorized HID assessment labs |
+| SDR | [NanoVNA Field Guide](./SDR/nanovna/README.md) · [HackRF Audit Playbook](./PlayBooks/HackRFAuditPlayBook.md) | Antenna/RF measurements and spectrum-survey engagement procedures |
+| Tradecraft | [Pentoo Linux](./Tradecraft/pentoo-linux-guide.md) | Gentoo-based penetration-testing platform, scoped assessments and wireless tool workflows |
 | uConsole | [CM4 / CM5 Setup Scripts](./uConsole/scripts/README.md) · [CM4 Safety Review](./uConsole/CM4-SAFETY-REVIEW.md) | Conservative CM4 preflight, CM5/Parrot setup and display recovery; explicit hardware validation required |
 | Wardriving | [Field Workflow](./Wardriving/field-workflow.md) · [Data Handling](./Wardriving/data-handling.md) · [Wi-Fi Deauthentication Detection](./Documentation/wifi-deauthentication-detection.md) | Authorization, GPS-quality tests, archived results, WiGLE disclosure decisions |
 
@@ -206,14 +206,14 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 
 | Tool Guide | Focus |
 |---|---|
-| [Nmap](./Documentation/nmap-guide.md) | Scoped network inventory, TCP/UDP scanning, NSE & evidence |
-| [THC Hydra](./Tradecraft/hydra-guide.md) | Controlled credential audits, lockout safety & telemetry |
-| [sqlmap](./WebAppSecurity/sqlmap-guide.md) | Local SQLi detection, remediation & verification |
-| [Sherlock](./OSINT/sherlock-guide.md) | Username OSINT, corroboration & privacy |
-| [Zphisher](./Tradecraft/zphisher-threat-analysis.md) | Credential-phishing threat analysis & safe training |
-| [Seeker](./Tradecraft/seeker-geolocation-threat-analysis.md) | Browser geolocation abuse, consent & defense |
-| [RouterSploit](./Tradecraft/routersploit-guide.md) | Embedded-device research & safe labs |
 | [Metasploit Framework](./Tradecraft/metasploit-framework-guide.md) | Canonical Metasploit reference: module research, controlled labs & detection |
+| [Nmap](./Documentation/nmap-guide.md) | Scoped network inventory, TCP/UDP scanning, NSE & evidence |
+| [RouterSploit](./Tradecraft/routersploit-guide.md) | Embedded-device research & safe labs |
+| [Seeker](./Tradecraft/seeker-geolocation-threat-analysis.md) | Browser geolocation abuse, consent & defense |
+| [Sherlock](./OSINT/sherlock-guide.md) | Username OSINT, corroboration & privacy |
+| [sqlmap](./WebAppSecurity/sqlmap-guide.md) | Local SQLi detection, remediation & verification |
+| [THC Hydra](./Tradecraft/hydra-guide.md) | Controlled credential audits, lockout safety & telemetry |
+| [Zphisher](./Tradecraft/zphisher-threat-analysis.md) | Credential-phishing threat analysis & safe training |
 
 ### Wireless, Bluetooth & Password-Auditing Reference
 
@@ -279,9 +279,9 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 
 | Resource | Description |
 |---|---|
-| [Cypherpunk Historical Toolkit Review](./Documentation/cypherpunk-pentesting-toolkit-review.md) | Historical tools and their modern relevance |
 | [Awesome OSINT List](./OSINT/awesome-osint-list-curated.md) | Curated OSINT discovery and research resources |
 | [Awesome-Hacking / h4cker / Training Ecosystems](./Documentation/awesome-hacking-collections-integration.md) | [Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) and [h4cker](https://github.com/The-Art-of-Hacking/h4cker), plus topic-specific routing and review caveats |
+| [Cypherpunk Historical Toolkit Review](./Documentation/cypherpunk-pentesting-toolkit-review.md) | Historical tools and their modern relevance |
 | [Ethical CTF Pathways](./PlayBooks/security-training-lab-pathways.md) | Controlled lab and training progression |
 
 ### DIY Hardware & Firmware References: *(ESP32, RaspberryPi, etc)*
@@ -426,19 +426,19 @@ Browse the [historical case study references](./CaseStudies/README.md#attack-cas
 
 | Device | Reference |
 |---|---|
-| Flipper Zero & Expansion Boards | [Flipper Zero Field Guide](./Documentation/flipper_zero_guide.md) · [CC1101 / nRF24 / AWOK / BW16 / Poltergeist Labs](./Documentation/flipper_zero_guide.md#flipper-zero-expansion-boards-selection-setup--field-assessment-labs) · [Project](https://flipper.net/) |
-| WiFi Pineapple Mark VII | [Authorized Wireless Assessment Guide](./Wardriving/README.md#wifi-pineapple-mark-vii--authorized-wireless-security-assessment) · [Product](https://shop.hak5.org/products/wifi-pineapple) |
-| Proxmark3 | [Project](https://proxmark.com/) |
-| Bus Pirate | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/BusPirate.md) |
-| GreatFET One | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/GreatFETone.md) |
-| JTAGulator | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/JTAGulator.md) |
 | Bit Pirate | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/BitPirate.md) |
+| Bus Pirate | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/BusPirate.md) |
 | ESP32 Bit Pirate | [Lab Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/esp32-bit-pirate.md) |
-| Innomaker LA1010 Logic Analyzer | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/LA1010.md) |
+| Flipper Zero & Expansion Boards | [Flipper Zero Field Guide](./Documentation/flipper_zero_guide.md) · [CC1101 / nRF24 / AWOK / BW16 / Poltergeist Labs](./Documentation/flipper_zero_guide.md#flipper-zero-expansion-boards-selection-setup--field-assessment-labs) · [Project](https://flipper.net/) |
+| GreatFET One | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/GreatFETone.md) |
 | HiLetgo USB Logic Analyzer | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/HiLetgo.md) |
-| T48 / TL866-3G IC Programmer | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/T48_TL866-3G.md) |
+| Innomaker LA1010 Logic Analyzer | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/LA1010.md) |
+| JTAGulator | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/JTAGulator.md) |
 | M5StickC Plus2 | [HackStarterPack Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/m5stickc-plus2-hackstarterpack.md) |
+| Proxmark3 | [Project](https://proxmark.com/) |
 | Raspberry Pi Pico / Pico-Ducky | [Lab Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/pico-ducky-lab.md) |
+| T48 / TL866-3G IC Programmer | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/T48_TL866-3G.md) |
+| WiFi Pineapple Mark VII | [Authorized Wireless Assessment Guide](./Wardriving/README.md#wifi-pineapple-mark-vii--authorized-wireless-security-assessment) · [Product](https://shop.hak5.org/products/wifi-pineapple) |
 
 ### 📟 uConsole & Portable Operations:
 
@@ -691,10 +691,10 @@ release, file license and legal scope before operational reuse.
 
 | Distribution | Reference |
 |---|---|
-| Kali Linux | [Official Site](https://www.kali.org/) |
-| BlackArch | [Official Site](https://blackarch.org/) |
-| Parrot Security OS | [Official Site](https://www.parrotsec.org/) |
 | BackBox | [Official Site](https://www.backbox.org/) |
+| BlackArch | [Official Site](https://blackarch.org/) |
+| Kali Linux | [Official Site](https://www.kali.org/) |
+| Parrot Security OS | [Official Site](https://www.parrotsec.org/) |
 | Tails | [Official Site](https://tails.net/) |
 | Whonix | [Official Site](https://www.whonix.org/) |
 
@@ -702,40 +702,40 @@ release, file license and legal scope before operational reuse.
 
 | Resource | Type / Notes |
 |---|---|
-| [MITRE ATT&CK](https://attack.mitre.org/) | Adversary tactics and techniques |
-| [OWASP](https://owasp.org/) | Application security |
-| [NIST NVD](https://nvd.nist.gov/) | Vulnerability records |
-| [CVE](https://www.cve.org/) | Vulnerability identifier program |
 | [CISA](https://www.cisa.gov/) | Cybersecurity advisories and guidance |
-| [SANS](https://www.sans.org/) | Security training and research |
+| [CVE](https://www.cve.org/) | Vulnerability identifier program |
 | [Hack The Box](https://www.hackthebox.com/) | Practical security training |
-| [TryHackMe](https://tryhackme.com/) | Guided security labs |
-| [VulnHub](https://www.vulnhub.com/) | Practice machines |
+| [MITRE ATT&CK](https://attack.mitre.org/) | Adversary tactics and techniques |
+| [NIST NVD](https://nvd.nist.gov/) | Vulnerability records |
 | [OverTheWire](https://overthewire.org/) | Interactive security exercises |
+| [OWASP](https://owasp.org/) | Application security |
 | [PentesterLab](https://pentesterlab.com/) | Web security training |
+| [SANS](https://www.sans.org/) | Security training and research |
+| [TryHackMe](https://tryhackme.com/) | Guided security labs |
 | [TryHackMe FREE Roadmap](https://github.com/uttambodara/TryHackMeRoadmap) | Community-curated learning roadmap, by [Uttambodara](https://github.com/uttambodara); availability and room counts may change |
+| [VulnHub](https://www.vulnhub.com/) | Practice machines |
 
 ### 🔐 Privacy & Anonymity Tools
 
 | Resource | Type |
 |---|---|
-| [Tor Project](https://www.torproject.org/) | Anonymity network |
-| [Mullvad VPN](https://mullvad.net/) | VPN service |
-| [ProtonVPN](https://protonvpn.com/) | VPN service |
 | [IVPN](https://www.ivpn.net/) | VPN service |
-| [VeraCrypt](https://veracrypt.io/) | Encrypted storage |
+| [Mullvad VPN](https://mullvad.net/) | VPN service |
 | [Proton Mail](https://proton.me/mail) | Email service |
+| [ProtonVPN](https://protonvpn.com/) | VPN service |
 | [Signal](https://signal.org/) | Encrypted messaging |
+| [Tor Project](https://www.torproject.org/) | Anonymity network |
+| [VeraCrypt](https://veracrypt.io/) | Encrypted storage |
 
 ### 🎓 Certification Bodies
 
 | Organization | Training / Certification Examples |
 |---|---|
-| [OffSec](https://www.offsec.com/) | Security training and certifications |
+| [CompTIA](https://www.comptia.org/) | Security+, PenTest+, CySA+ |
 | [EC-Council](https://www.eccouncil.org/) | CEH, CHFI |
 | [GIAC](https://www.giac.org/) | GPEN, GWAPT, GCIH |
-| [CompTIA](https://www.comptia.org/) | Security+, PenTest+, CySA+ |
 | [(ISC)²](https://www.isc2.org/) | CISSP |
+| [OffSec](https://www.offsec.com/) | Security training and certifications |
 
 ### 👥 Notable Security Researchers
 
@@ -934,14 +934,14 @@ Want to help the community?
 
 | Guide | Description |
 |---|---|
-| [Data Engineering](./Data-Engineering/README.md) | Data infrastructure and learning roadmap |
-| [Secure Data Pipelines](./Data-Engineering/data_pipelines.md) | TLS, SSH, Git, parsing, enrichment, Kafka, and Ansible |
-| [START_HERE.md](./START_HERE.md) | Quick navigation guide to all sections |
-| [Complete Documentation Index](./DOCUMENTATION_INDEX.md) | Grouped, linked catalog of every Markdown document in this repository |
-| [ENHANCED_MASTER_GUIDE.md](./ENHANCED_MASTER_GUIDE.md) | Enhanced deep-dive guide |
-| [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | Third guide in the series |
-| [Press Freedom and Source Protection](./OPSEC/press-freedom/README.md) | Journalist device, source confidentiality and retention / duress planning |
-| [LEGAL.md](./LEGAL.md) | Legal and responsible-use notice |
-| [Diagram and Image Asset Index](./assets/README.md) | Catalog of topic diagrams, owner-provided images, and visual references across security and technology sections |
-| [Visual Coverage Review](./assets/VISUAL-AUDIT-2026-11-02.md) | Repository-wide image inventory, integration results, verification limits and future needs |
 | [CHANGELOG.md](./CHANGELOG.md) | Repository change history |
+| [Complete Documentation Index](./DOCUMENTATION_INDEX.md) | Grouped, linked catalog of every Markdown document in this repository |
+| [Data Engineering](./Data-Engineering/README.md) | Data infrastructure and learning roadmap |
+| [Diagram and Image Asset Index](./assets/README.md) | Catalog of topic diagrams, owner-provided images, and visual references across security and technology sections |
+| [ENHANCED_MASTER_GUIDE.md](./ENHANCED_MASTER_GUIDE.md) | Enhanced deep-dive guide |
+| [LEGAL.md](./LEGAL.md) | Legal and responsible-use notice |
+| [Press Freedom and Source Protection](./OPSEC/press-freedom/README.md) | Journalist device, source confidentiality and retention / duress planning |
+| [Secure Data Pipelines](./Data-Engineering/data_pipelines.md) | TLS, SSH, Git, parsing, enrichment, Kafka, and Ansible |
+| [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | Third guide in the series |
+| [START_HERE.md](./START_HERE.md) | Quick navigation guide to all sections |
+| [Visual Coverage Review](./assets/VISUAL-AUDIT-2026-11-02.md) | Repository-wide image inventory, integration results, verification limits and future needs |
