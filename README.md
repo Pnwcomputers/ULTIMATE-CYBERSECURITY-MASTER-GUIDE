@@ -904,6 +904,13 @@ This is a personal operational knowledge base, but the security community thrive
 - **Email:** jon@pnwcomputers.com
 - **GitHub:** [github.com/Pnwcomputers](https://github.com/Pnwcomputers)
 
+<p align="center">
+  <a href="https://www.jonpienkowski.com">
+    <img src="./assets/jon-pienkowski.webp" alt="Jon Pienkowski · Pacific Northwest Computers · Mindwedgie" width="360"/>
+  </a><br/>
+  <a href="https://www.jonpienkowski.com">www.jonpienkowski.com</a>
+</p>
+
 Want to help the community?
 - Contribute to the open-source tools referenced here
 - Write and publish your own security research
