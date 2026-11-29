@@ -43,24 +43,50 @@ Every demo has the same selector pattern: `preview` (animated by `$t`, or the `p
 | `geneva_carousel` | `housing`, `wheel`, `driver` | 0, 0.05, 0.1, 0.16, 0.25, 0.5, 0.84, 0.9, 0.95 | `four-slot`, `eight-slot` |
 | `cam_latch` | `housing`, `cam`, `bolt` | 0, 0.1 ... 0.7, 0.85 | `uniform-heart`, `parabolic` |
 | `worm_positioner` | `housing`, `worm`, `wheel` | 0, 0.5 (housing only, not the mesh) | `two-start`, `khk-table-4-23` |
-| `button_rig` | `housing`, `crank`, `slider`, `rod` | 0, 0.125 ... 0.875 | `scotch-yoke` |
+| `button_rig` | `housing`, `crank`, `slider`, `rod` (`rod` only with `drive = "crank_slider"`) | 0, 0.125 ... 0.875 | `scotch-yoke` |
 | `toggle_clamp` | `housing`, `plate`, `upper_link`, `lower_link` | 0, 0.25, 0.5, 0.75, 1 | `short-links` |
 | `mangle_shuttle` | `frame`, `pinion` | none (tooth contact not modeled) | — |
+
+## Use the Part Selector & Presets
+
+In the OpenSCAD GUI, open a demo, pick `part` and a preset in the Customizer, and press F5 for a preview or F6 then F7 to render and export an STL. **View → Animate** with a nonzero step count drives `$t`, which overrides the `phase` slider. The same choices work on the command line:
+
+```bash
+mkdir -p out
+# one printable part, already in print orientation
+openscad -o out/geneva_wheel.stl --export-format asciistl -D 'part="wheel"' geneva_carousel.scad
+
+# a saved preset from the demo's .json file
+openscad -o out/geneva_four.echo -p geneva_carousel.json -P four-slot geneva_carousel.scad
+
+# the clash test at one phase: the result must be empty
+openscad -o out/clash.stl --export-format asciistl -D 'part="clash"' -D 'phase=0.25' geneva_carousel.scad
+```
+
+Use `part="clash_view"` in the GUI to see any overlap in red. An empty clash result can make OpenSCAD 2021.01 print `Current top level object is empty.` and exit non-zero; `check.sh` accepts exactly that case.
 
 ## Run the Checks
 
 ```bash
 ./check.sh                       # every demo: design checks, presets, STLs, clash sweeps
-./check.sh geneva_carousel       # one demo
-xvfb-run -a ./check.sh --png     # also preview PNGs on a headless machine
+./check.sh geneva_carousel       # one or more named demos
+xvfb-run -a ./check.sh --png     # also preview PNGs on a headless machine (--png comes first)
 python3 -B ../../../../tools/check_mechanisms_math.py --echo-dir out --summary out/summary.tsv
+python3 -B ../../../../tools/check_mechanisms_math.py   # no OpenSCAD: print the expected values and self-test
 ```
 
-`check.sh` fails on any `ERROR:` or `WARNING:` line (OpenSCAD 2021.01 can log a failed `assert()` and still exit 0), on an empty STL, and on any clash facet. The Python checker then recomputes every reported value from the parameters with separately written textbook formulas and fails on a mismatch. The [`cad-mechanisms` workflow](../../../../.github/workflows/cad-mechanisms.yml) runs both on Ubuntu 24.04 with the archive's `openscad` package pinned to `2021.01-6build4`.
+`check.sh` needs `openscad` on `PATH` (tested with 2021.01) and `python3`. For each demo it:
+
+1. evaluates the defaults and every preset with `--hardwarnings` and fails on any `ERROR:` or `WARNING:` line (OpenSCAD 2021.01 can log a failed `assert()` and still exit 0);
+2. exports every part named in the demo's `printable_parts` report line as ASCII STL and fails if one is empty;
+3. runs `part="clash"` at every phase in the `clash_phases` report line and fails on any facet;
+4. runs the negative controls (rack, Geneva and cam demos), which hold one part out of step and **must** report a clash, so a silently insensitive sweep fails the run.
+
+Results go to `out/` (ignored by git); `out/summary.tsv` feeds the Python checker. The Python checker recomputes every reported value from the parameters with separately written textbook formulas and fails on a mismatch. The [`cad-mechanisms` workflow](../../../../.github/workflows/cad-mechanisms.yml) runs both on Ubuntu 24.04 with the archive's `openscad` package pinned to `2021.01-6build4`.
 
 ## Verification
 
-Evidence: [`evidence/ci-run-46308091471.json`](./evidence/ci-run-46308091471.json) from [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (Ubuntu 24.04, `openscad` 2021.01-6build4). All 17 configurations passed their design checks and matched the independent formulas, 25 printable parts exported, 40 of 40 clash checks were empty and 3 of 3 negative controls detected their deliberate interference. The idealized formulas, the worm's self-locking rule in particular, are not a brake or a strength rating. See the [Verification Record](../../07-mechanical-movements.md#verification-record) for the echoed values. Preview images in [`../../images/mechanisms/`](../../images/mechanisms/) were rendered in that run.
+Evidence: [`evidence/ci-run-46308091471.json`](./evidence/ci-run-46308091471.json) from [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (Ubuntu 24.04, `openscad` 2021.01-6build4). All 17 configurations passed their design checks and matched the independent formulas, 25 printable parts exported, 39 of 39 clash checks across the seven swept demos were empty (the mangle shuttle has none; its evidence row reads `not-modeled`) and 3 of 3 negative controls detected their deliberate interference. The idealized formulas, the worm's self-locking rule in particular, are not a brake or a strength rating. See the [Verification Record](../../07-mechanical-movements.md#verification-record) for the echoed values. Preview images in [`../../images/mechanisms/`](../../images/mechanisms/) were rendered in that run.
 
 ---
 [⬅️ Back to Master Index](../../../../README.md) | [🎯 Role Navigation](../../../../START_HERE.md) | [Legal Notice](../../../../LEGAL.md)

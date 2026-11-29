@@ -113,7 +113,7 @@ cd CAD/OpenSCAD/examples/gps-cradle
 | Verification | Each example ships a `check.sh`; a doc's "Last reviewed" date means its examples were re-rendered and its links re-checked, **not** that a physical print was tested |
 
 > [!NOTE]
-> **Physical testing status:** the GPS cradle and mechanical-movements examples are verified in software (renders, exports, passes its clash test and assertions). Dimensions marked "measure yours" are vendor or estimated values. Print the gauge coupons and record your results before relying on a fit.
+> **Physical testing status:** the GPS cradle and mechanical-movements examples are verified in software (they render, export and pass their clash tests and assertions), not physically printed. Dimensions marked "measure yours" are vendor or estimated values. Print the gauge coupons and record your results before relying on a fit.
 
 ---
 
@@ -129,7 +129,7 @@ cd CAD/OpenSCAD/examples/gps-cradle
 | Customizer rules | [OpenSCAD User Manual: Customizer](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/Customizer) | Main-file literals only; description from the line above |
 | Hardware facts (T-Embed, GT-U7, SMA, Qwiic) | Vendor wiki, retail and data sheets, connector vendors, SparkFun Qwiic pages (linked in each page) | Starting points; measure your parts |
 | Snap-fit strain limits | Bayer/BASF cantilever equation; filament data sheets (elongation at yield) | Conservative starting points |
-| Mechanical-movements examples | [`cad-mechanisms` workflow](../../.github/workflows/cad-mechanisms.yml): `check.sh` on Ubuntu 24.04 with `openscad` 2021.01-6build4, plus [`check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) (see [07 · Verification Record](./07-mechanical-movements.md#verification-record), 2026-11-29) | Pass in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471): 17 configurations, 25 exports, 40 empty clash checks, 3 negative controls detected |
+| Mechanical-movements examples | [`cad-mechanisms` workflow](../../.github/workflows/cad-mechanisms.yml): `check.sh` on Ubuntu 24.04 with `openscad` 2021.01-6build4, plus [`check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) (see [07 · Verification Record](./07-mechanical-movements.md#verification-record), 2026-11-29) | Pass in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471): 17 configurations, 25 exports, 39 of 39 clash checks empty (the mangle shuttle has no clash test), 3 negative controls detected |
 | Physical prints | **Not yet performed** | Record printer, material and result here after test printing |
 
 ---

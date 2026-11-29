@@ -2,7 +2,7 @@
 
 _Last reviewed: 2026-11-29_
 
-*Part of the [OpenSCAD Design & Prototyping Guide](./README.md) in [CAD & 3D Printing](../README.md)*
+*Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 **Navigate:** [OpenSCAD Hub](./README.md) · [Fundamentals](./01-fundamentals.md) · [Project Structure](./02-project-structure.md) · [Mockups & Fit Checks](./03-mockups-and-fit-checks.md) · [GPS Cradle Tutorial](./04-tutorial-gps-cradle.md) · [Design for Printing](./05-design-for-printing.md) · [Shortcuts](./06-keyboard-shortcuts.md) · **Mechanical Movements**
 
@@ -21,6 +21,7 @@ Every model is **original**. The movements are identified by their numbers in He
 
 - [Brown's Mechanical Movements as a Design Catalog](#browns-mechanical-movements-as-a-design-catalog)
 - [How the Examples Are Built](#how-the-examples-are-built)
+- [Library Modules & Parameters](#library-modules--parameters)
 - [Rack & Pinion: Webcam Privacy Shutter](#rack--pinion-webcam-privacy-shutter)
 - [Ratchet & Pawl: One-Way Seal Spool](#ratchet--pawl-one-way-seal-spool)
 - [Intermittent Indexing: Geneva-Style Carousel](#intermittent-indexing-geneva-style-carousel)
@@ -42,12 +43,13 @@ Brown's book is a catalog: one page of small engravings faces one page of one- o
 | Item | Detail |
 |---|---|
 | Edition cited | Henry T. Brown, *Five Hundred and Seven Mechanical Movements*, New York: Brown, Coombs & Co., 1868 ("ENTERED according to Act of Congress, in the year 1868, by HENRY T. BROWN") |
-| Scans used | Internet Archive [`fivehundredands01browgoog`](https://archive.org/details/fivehundredands01browgoog) (1868, marked not in copyright) and [`bwb_C0-ALY-605`](https://archive.org/details/bwb_C0-ALY-605) (1868, cleaner OCR and a complete index); wording cross-checked against the 1908 edition [`fivehundredseven00browiala`](https://archive.org/details/fivehundredseven00browiala) |
+| Scans used | Internet Archive [`fivehundredands01browgoog`](https://archive.org/details/fivehundredands01browgoog) (1868, marked not in copyright) and [`bwb_C0-ALY-605`](https://archive.org/details/bwb_C0-ALY-605) (catalogued as 1868, but the scan is a 1970 limited-edition facsimile whose reproduced title page is dated 1869 and carries the 1868 entry notice; cleaner OCR and the only scan here whose OCR includes the full index); wording cross-checked against the 1908 edition [`fivehundredseven00browiala`](https://archive.org/details/fivehundredseven00browiala) |
+| Copyright status | Published in 1868, so public domain in the United States. Status elsewhere depends on local law (often the author's death date); this page relies only on movement numbers, short quotations and original models |
 | How it is cited | By movement number ("Brown no. 113"); page numbers are not reliable in the OCR |
 | What is reused | Movement numbers and short quotations of the descriptions |
 | What is not reused | No plates, engravings, scans, modern reprint covers or third-party animations. Every model and figure here is new |
 
-Index entries worth knowing (quoted from the 1868 index): "Ratchets and pawls, 49, 75, 76, 78, 79, 80, 82, 206, 225, 236, 271"; "Racks and pinions, 81, 113, 114, 115, 118, 119, 127, 139, 197, 198, 199, 269, 283"; "Cams, 95, 96, 97, 117, 130, 138, 149, 150, 165, 217, 272, 276"; "Intermittent movements, 63, 64, 65, 66, 67, 68, 69, 70, 71, 73, 74, 75, 76, 88, 211, 235, 241, 364, 398"; "Toggle-joint, 140".
+Index entries worth knowing (quoted from the index of the `bwb_C0-ALY-605` facsimile; the 1908 edition has the same numbers): "Ratchets and pawls, 49, 75, 76, 78, 79, 80, 82, 206, 225, 236, 271"; "Racks and pinions, 81, 113, 114, 115, 118, 119, 127, 139, 197, 198, 199, 269, 283"; "Cams, 95, 96, 97, 117, 130, 138, 149, 150, 165, 217, 272, 276"; "Intermittent movements, 63, 64, 65, 66, 67, 68, 69, 70, 71, 73, 74, 75, 76, 88, 211, 235, 241, 364, 398"; "Toggle-joint, 140".
 
 > [!NOTE]
 > **"Geneva" in Brown means something narrower than it does today.** Brown no. 212 reads: "What is called the 'Geneva-stop,' used in Swiss watches to limit the number of revolutions in winding-up". That is stop-work that **limits** turns. The continuously indexing drive that is now usually called a Geneva drive is closest to Brown no. 68. The carousel below is modeled "after Brown no. 68", with a `stop_slot` option for the no. 212 stop-work variant.
@@ -66,16 +68,20 @@ Three additions make moving parts checkable:
 | Report lines | `mm_echo(demo, key, value)` prints `ECHO: "MM|<demo>|<key>|<value>"` for every derived value (pitch diameter, travel, Geneva angles, lead angle, toggle advantage). `printable_parts` and `clash_phases` lines tell `check.sh` what to export and sweep |
 | Clash sweep | `part="clash"` intersects each pair of parts at one phase. `check.sh` runs it at every listed phase and fails on any facet |
 
+Abridged from `rack_pinion_shutter.scad`:
+
 ```openscad
 use <lib/report.scad>
 use <lib/gears.scad>
 
-phase = 0.35;                                  // [0:0.01:1]
-theta = knob_turn * mm_phase(phase);           // animation or slider
+phase = 0.35;                                  // [0:0.01:1] 0 = open, 1 = closed
+ph = mm_phase(phase);                          // animation or slider
+theta = knob_turn * ph;                        // knob angle, degrees
 mm_echo(demo, "travel_per_rev", rack_travel_per_rev(m, pinion_teeth));
 if (part == "clash") {                         // must render EMPTY
     intersection() { pinion(); shutter(); }
     intersection() { shutter(); housing(); }
+    intersection() { pinion(); housing(); }
 }
 ```
 
@@ -85,7 +91,26 @@ cd CAD/OpenSCAD/examples/mechanical-movements
 python3 -B ../../../../tools/check_mechanisms_math.py --echo-dir out --summary out/summary.tsv
 ```
 
-[`tools/check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) reads each demo's literal parameters and presets, recomputes every reported value with separately written formulas (for example the Geneva angle from Lee & Cho's `asin` form while the model uses an `atan2` form), and fails on any mismatch. It also self-tests against published worked values such as KHK's worm example.
+[`tools/check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) reads each demo's literal parameters and presets, recomputes every reported value with separately written formulas (for example the Geneva angle from an `asin` form after Lee & Cho's eq. (14), with the wheel angle measured back from the end of engagement, while the model uses an `atan2` form), and fails on any mismatch. It also self-tests against published worked values such as KHK's worm example.
+
+---
+
+## Library Modules & Parameters
+
+Each library draws its profile flat in a documented local frame (for example `lib/ratchet.scad`: wheel axis at the origin, one radial locking face on +Y) and takes every dimension as an argument with a default. Nothing reads a global. The demo file owns the Customizer parameters, places the profiles, and adds `linear_extrude`, housings and mockups. Paired math functions return the same quantities the geometry uses, so the demo can assert and echo them.
+
+| Library | Geometry Modules (Signature Excerpt) | Math Functions | Demo Parameters That Drive It |
+|---|---|---|---|
+| `lib/gears.scad` | `spur_gear_2d(m, z, pa, backlash_gap, clearance, steps)`, `rack_2d(m, n, pa, backlash_gap, clearance, back)` | `gear_pitch_d`, `gear_tip_d`, `gear_root_d`, `gear_base_d`, `gear_center_distance`, `rack_travel_per_rev`, `gear_undercut_limit` | `gear_module`, `pinion_teeth`, `pressure_angle` (14.5, 17.5 or 20), `backlash_gap`, `rack_teeth`, `knob_turn`, `lens_d`, `cover_margin` |
+| `lib/ratchet.scad` | `ratchet_wheel_2d(n, tip_r, root_r)`, `ratchet_pawl_2d(tip_r, tip_h, gap, pawl_len, hub_r, pivot_rise, ...)` | `ratchet_pawl_pivot`, `pawl_moment`, `pawl_pulls_in`, `pawl_normal_offset` | `teeth`, `tip_r`, `root_r`, `pawl_tip_h`, `pawl_gap`, `pawl_len`, `pivot_rise`, `normal_margin_min`, `anchor` |
+| `lib/geneva.scad` | `geneva_wheel_2d(n, c, pin_d, slot_gap, lock_inset, lock_gap, skip_slot)`, `geneva_driver_2d(n, c, pin_d, lock_inset, relief_gap)` | `geneva_crank_r`, `geneva_wheel_r`, `geneva_pin_travel`, `geneva_motion_fraction`, `geneva_wheel_angle`, `geneva_peak_speed_ratio` | `slots`, `center_c`, `pin_d`, `slot_gap`, `lock_inset`, `lock_gap`, `relief_gap`, `stop_slot` |
+| `lib/cams.scad` | `plate_cam_2d(base_r, roller_r, h, rise, dwell_hi, ret, law, follower_gap, bore_d)` | `cam_lift`, `cam_lift_rate`, `cam_pressure_angle`, `cam_max_pressure_angle` | `motion_law`, `base_r`, `lift`, `rise`, `dwell_hi`, `ret`, `roller_r`, `follower_gap`, `max_pressure_angle` |
+| `lib/worm.scad` | `worm(mx, z1, d1, len, pa, backlash_gap, bore_d, slices_per_turn)`, `worm_wheel(mx, z2, face_w, lead_angle, pa, backlash_gap, bore_d)` | `worm_lead`, `worm_lead_angle`, `worm_wheel_d`, `worm_center_distance`, `friction_angle`, `worm_self_locking` | `axial_module`, `worm_starts`, `worm_d`, `wheel_teeth`, `friction_mu`, `claims_self_locking` |
+| `lib/linkages.scad` | `link_2d(len, w, hole_d, pin_gap)` | `crank_slider_x`, `scotch_yoke_x`, `crank_slider_harmonic_error`, `rod_max_angle`, `toggle_advantage`, `toggle_span`, `toggle_knee_offset` | Button rig: `drive`, `crank_r`, `rod_l`, `min_rod_ratio`, `button_travel`, `press_depth`. Toggle clamp: `link_l`, `alpha_open`, `alpha_closed`, `load_clearance`, `pogo_count`, `pogo_force` |
+| `lib/mangle.scad` | `mangle_frame_2d(pitch, row_pins, loop_r, pin_d, rim)`, `mangle_pinion_2d(pitch, z, pin_d, bore_d)` | `mangle_stroke`, `mangle_pinion_rp`, `mangle_cycle_rad`, `mangle_center` | `pin_pitch`, `row_pins`, `pinion_lobes`, `loop_r`, `pin_d` |
+| `lib/report.scad` | none | `mm_echo` (module), `mm_join`, `mm_phase` | `phase` |
+
+Apart from the kinematic `mangle_shuttle`, every demo also has `axial_gap` between moving layers, `pivot_gap` or `pin_gap` at its pivots, `slide_gap` wherever something slides, and `plate_t` or `base_t` for the housing. The [example README](./examples/mechanical-movements/README.md#parts) lists each demo's `part` values and presets.
 
 ---
 
@@ -110,7 +135,7 @@ python3 -B ../../../../tools/check_mechanisms_math.py --echo-dir out --summary o
 
 With the defaults (m = 1, z = 18, `knob_turn = 120`): pitch diameter 18 mm, travel per turn 56.549 mm, shutter travel 18.850 mm for a 10 mm requirement (`lens_d + cover_margin`).
 
-`lib/gears.scad` draws true involute flanks from the base circle to the tip, a radial flank below the base circle and no root fillet. `backlash_gap` thins every flank along the pitch circle, so a pinion and rack that both use it have 2 × `backlash_gap` circular backlash. The assertions require z ≥ 17 at 20°, positive tip thickness, a rack long enough to stay engaged over the whole travel, and enough travel to clear the window.
+`lib/gears.scad` draws true involute flanks from the base circle to the tip, a radial flank below the base circle and no root fillet. `backlash_gap` thins every flank along the pitch circle, so each tooth is 2 × `backlash_gap` thinner and a pinion and rack that both use it have 4 × `backlash_gap` circular backlash (0.4 mm at the default 0.10 mm). The assertions require z ≥ 17 at 20°, positive tip thickness, a rack long enough to stay engaged over the whole travel, and enough travel to clear the window.
 
 > [!TIP]
 > Small modules print poorly on FDM. Start at m = 1 with a 0.4 mm nozzle, print the pinion and a short rack first, and adjust `backlash_gap` before printing the housing.
@@ -125,7 +150,7 @@ With the defaults (m = 1, z = 18, `knob_turn = 120`): pitch diameter 18 mm, trav
 
 **Brown no. 225:** "Intermittent circular motion of the ratchet-wheel from vibratory motion of the arm carrying a pawl." Related: no. 75 (pawl on a vibrating bar), no. 206 and no. 236 (two pawls for nearly continuous motion), no. 240 ("varieties of stops for a ratchet-wheel"), and no. 121, no. 155 and no. 415 for reversible clicks.
 
-**Application:** a spool that winds a seal wire and cannot be backed off without forcing the pawl. It is a teaching model of a one-way mechanism, **not a certified security seal**: any printed ratchet can be forced, so tamper evidence must come from a witness mark or frangible cover that you add and inspect.
+**Application:** a spool that winds a seal wire and cannot be backed off without forcing the pawl. It is a teaching model of a one-way mechanism, **not a certified security seal**: any printed ratchet can be forced, so tamper evidence must come from a witness mark or frangible cover that you add and inspect. An elastic band from the pawl arm to the `anchor` post (a mockup in the preview) holds the pawl against the teeth.
 
 **Pawl geometry rule.** Schwamb & Merrill (1904) §135: "the common normal to the acting surfaces of the click and tooth, or pawl and tooth, must pass inside of the axis of a pushing click or pawl ... and outside the axis of the pulling click or pawl ... the pawl would be more securely held if the normal is located according to the above rule". They add that "it will generally be sufficient to consider only the extreme positions of the pawl".
 
@@ -148,14 +173,14 @@ S&M §136 also describes a symmetric **reversible click** that "can occupy eithe
 
 *Rendered by OpenSCAD 2021.01 in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (OpenCSG preview with mockups). Not a photograph of a print.*
 
-**Brown no. 68:** "The single tooth, A, of the driving-wheel, B, acts in the notches of the wheel, C, and turns the latter the distance of one notch in every revolution of C [sic; B is meant]. No stop is necessary in this movement, as the driving-wheel, B, serves as a lock by fitting into the hollows cut in the circumference of the wheel, C, between its notches." Both 1868 scans read "revolution of C". Related: no. 241 (wheel with one tooth) and no. 212, the watch "Geneva-stop" (see the note above).
+**Brown no. 68:** "The single tooth, A, of the driving-wheel, B, acts in the notches of the wheel, C, and turns the latter the distance of one notch in every revolution of C [sic; B is meant]. No stop is necessary in this movement, as the driving-wheel, B, serves as a lock by fitting into the hollows cut in the circumference of the wheel, C, between its notches." Both scans cited above and the 1908 edition read "revolution of C". Related: no. 241 (wheel with one tooth) and no. 212, the watch "Geneva-stop" (see the note above).
 
 **Application:** a six-pocket carousel for media cards or key tokens that steps exactly one pocket per knob turn and is locked between steps.
 
 | Quantity | Relationship | Source |
 |---|---|---|
 | Crank radius | r = c sin(π / n) ("E = r/R = sin(π/n)") | Lee & Cho 2002, Appendix 1; Walsh 2001 via EngineersEdge |
-| Wheel angle while engaged | θw = β0 − sin⁻¹[E sin(θd − φ0) / A], A = [1 + E² − 2E cos(θd − φ0)]^½, β0 = π / n, φ0 = π/2 − π/n | Lee & Cho 2002 |
+| Wheel angle while engaged | θw = β0 + sin⁻¹[E sin(θd − φ0) / A], A = [1 + E² − 2E cos(θd − φ0)]^½, β0 = π / n, φ0 = π/2 − π/n (θw and θd measured from the start of engagement) | Lee & Cho 2002, eq. (14) |
 | Wheel radius (zero-size pin) | b = c cos(π / n) | Derived from the tangential-entry right triangle |
 | Pin travel along the slot | b − (c − r) | Derived |
 | Moving fraction of a crank turn | 1/2 − 1/n (n = 4: 0.25; n = 6: 0.333) | Derived from Lee & Cho's φ0 |
@@ -164,7 +189,7 @@ S&M §136 also describes a symmetric **reversible click** that "can occupy eithe
 
 Schwamb & Merrill describe the same drive: "the wheel A makes one-sixth of a revolution for one turn of the driver ac, the pin b working in the slots b' causing the motion of A; while the circular portion c of the driver, coming in contact with the corresponding circular hollows ef, retains A in position when the tooth b is out of action."
 
-Defaults (n = 6, c = 50 mm, pin 5 mm): crank radius 25 mm, wheel radius 43.301 mm, pin travel 18.301 mm, index 60°, moving fraction 0.333, peak speed ratio 1.0. The clash sweep covers mid-engagement, entry and exit (phases 0.16 and 0.84 sit just inside the ±60° engagement) and the dwell. With `stop_slot = true` one slot stays uncut; the clash test then reports the stop, which is the point of stop-work.
+Defaults (n = 6, c = 50 mm, pin 5 mm): crank radius 25 mm, wheel radius 43.301 mm, pin travel 18.301 mm, index 60°, moving fraction 0.333, peak speed ratio 1.0. The clash sweep covers mid-engagement, entry and exit (phases 0.16 and 0.84 sit just inside the ±60° engagement) and the dwell. With `stop_slot = true` one slot stays uncut, so the pin should strike the stop, which is the point of stop-work. That variant is not a preset and was not run in CI, so the clash sweep has not been shown to report it; run `part="clash"` at the engagement phases yourself to see the stop.
 
 ---
 
@@ -211,7 +236,7 @@ Pressure angle (derived for an in-line follower): φ = atan((ds/dθ) / (R0 + s))
 Defaults: mx = 1, single start, d1 = 16 mm, z2 = 30: lead 3.142 mm, lead angle 3.576°, center distance 23 mm, ratio 30. With the **illustrative** `friction_mu = 0.10` (friction angle 5.711°) the idealized rule says the axis holds, and the single-start ≤ 4° rule of thumb in KHK's catalog is also met. The design asserts this only because `claims_self_locking = true`; the `two-start` preset (7.125°) drops the claim. The rule is not a brake: vibration, lubrication and wear lower friction, so add a clamp for anything that must not move.
 
 > [!WARNING]
-> The worm is a straight-flank helicoid made with a twisted `linear_extrude`, and the wheel is a helical spur gear, not an enveloping (throated) wheel. They show the arrangement and print as approximate parts; the clash test covers the housing only, not the mesh. For a positioner that must hold a real antenna, buy a matched metal worm set and use these files for the housing.
+> The worm is a straight-flank helicoid made with a twisted `linear_extrude`, and the wheel is a helical spur gear, not an enveloping (throated) wheel; the library notes that the wheel's helix hand is not matched to the worm. They show the arrangement and print as approximate parts; the clash test covers the housing only, not the mesh. For a positioner that must hold a real antenna, buy a matched metal worm set and use these files for the housing.
 
 ---
 
@@ -277,14 +302,24 @@ Kinematics (derived, `lib/mangle.scad`): along each pin row the frame moves rp p
 
 | Clearance | Meaning | Default |
 |---|---|---|
-| `backlash_gap` | Flank thinning along the pitch circle; circular backlash is twice this per pair | 0.10 mm |
+| `backlash_gap` | Flank thinning along the pitch circle; circular backlash is four times this per pair (both flanks of both teeth) | 0.10 mm |
 | `pivot_gap` | Bore over a pin or post, per side | 0.20 mm |
 | `pin_gap` | Pin in a link hole or yoke slot, per side | 0.20 mm |
 | `slide_gap` | Slider, bolt or blade to its guide, per side | 0.25 mm |
 | `axial_gap` | Moving layer to the plate or to the next layer | 0.30 mm |
 | `slot_gap`, `lock_gap`, `relief_gap`, `follower_gap`, `pawl_gap` | Mechanism-specific running clearances | 0.25–0.6 mm |
 
-These are starting points for a tuned FDM printer, not material data. Print the smallest moving pair first (a pinion and a short rack, a pawl and two teeth), then adjust; see [Tolerances & Fits](./05-design-for-printing.md#tolerances--fits). Print links and plates flat so the pin holes are round and the layers are not loaded in peel. Pins printed as posts are weak across layers; a steel dowel or a screw through a printed hole lasts much longer.
+These are starting points for a tuned FDM printer, not material data or measured results. Print the smallest moving pair first (a pinion and a short rack, a pawl and two teeth), then adjust; see [Tolerances & Fits](./05-design-for-printing.md#tolerances--fits) and [Test Coupons](./03-mockups-and-fit-checks.md#test-coupons-gauges).
+
+| Topic | Guidance | Limit to State Honestly |
+|---|---|---|
+| Printed involute teeth | Lay gears and racks flat so each tooth profile is drawn within a layer. Keep the module large compared with the nozzle. The defaults use m = 1; the `fine-module` preset (m = 0.8) is smaller still, so print a test pair before you rely on it | An FDM tooth in PLA or PETG is an **approximation** of the involute: the slicer turns the curve into extrusion lines and rounds the corners. Allow for less even motion and more backlash than the model shows. The library has no undercut model and no root fillet, so it is not a substitute for an ISO-toleranced gear |
+| Backlash | `backlash_gap` gives 4 × `backlash_gap` circular backlash per mesh when both parts use it. Raise it if the pair binds; lower it only after a test print turns freely | Backlash adds up through a train and sets how precisely a shutter or carousel stops. The Geneva wheel avoids the problem between steps because the locking disc holds it |
+| Pawl springs | The ratchet pawl is pulled into the teeth by an elastic band from the pawl arm to the `anchor` post (shown as a mockup). A printed flexure would also work but is a separate design with its own strain check ([Snap Fits](./05-design-for-printing.md#snap-fits)) | Bands relax and perish; inspect and replace them. Schwamb & Merrill: "The total stroke of the arm should exceed the effective stroke by an amount sufficient to allow the click to fall freely into place" |
+| Return springs | The cam latch bolt needs a spring for its return (S&M: "a spring or the weight would have to be relied upon"); the spring is a mockup, not a printed part | Choose a real compression spring and recheck the guide length |
+| Wear | Watch the small sliding contacts first: pawl tips, the Geneva pin, the cam nose and the toggle pins. Where a pin carries load, use a steel dowel or screw through a printed hole | Nothing here measured wear life or friction. The worm's `friction_mu = 0.10` is illustrative, and wear or lubrication change the real value |
+| Orientation and pins | Print links, plates and wheels flat so pin holes come out round and layers are not loaded in peel ([Orientation & Strength](./05-design-for-printing.md#orientation--strength)). Pins printed as vertical posts are weak across layers | A post that is fine in a clash test can snap at the first load |
+| Material | PLA is stiff and accurate for desk prototypes; PETG is tougher. See [Materials for Field Gear](./05-design-for-printing.md#materials-for-field-gear) | Neither was tested here. Check heat, creep and load for anything left clamped or under spring force |
 
 ---
 
@@ -296,7 +331,7 @@ Verified in software, not physically printed. Evidence: [`ci-run-46308091471.jso
 |---|---|---|
 | Design checks | `check.sh`: every demo evaluated with `--hardwarnings`, default parameters and all 9 presets (17 configurations) | Pass: no `ERROR:` or `WARNING:` line |
 | Printable parts | ASCII STL export of every part named in `printable_parts` | 25 parts exported, none empty |
-| Clash sweeps | `part="clash"` at every phase in `clash_phases` | 40 of 40 empty (mangle shuttle not modeled) |
+| Clash sweeps | `part="clash"` at every phase in `clash_phases` | 39 of 39 empty across 7 demos; the mangle shuttle has no clash test (its 40th evidence row reads `not-modeled`) |
 | Negative controls | Clash test with one part held out of step (`theta=0`, `w_angle=0`, `s_now=0`) | 3 of 3 detected the interference |
 | Formulas | [`check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) recomputed every echoed value | 17 of 17 configurations match |
 | Physical prints | **Not yet performed** | Record printer, material and result here after test printing |
@@ -326,7 +361,7 @@ The cam checker also reports a **note** for the `uniform-heart` preset: its pitc
 - KHK Gear Technical Reference: [involute profile](https://khkgears.net/new/gear_knowledge/gear_technical_reference/involute_gear_profile.html) and [calculation of gear dimensions](https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html); [KHK worm gears catalog (self-locking)](https://khkgears.us/media/dzccwecq/catalog-2025-worm-gears.pdf)
 - J.-J. Lee and C.-C. Cho, "Improving kinematic and structural performance of Geneva mechanisms using the optimal control method", *Proc. IMechE Part C* 216 (2002), Appendix 1 ([open copy](https://scholars.lib.ntu.edu.tw/bitstreams/18cd2169-5b95-4cfc-81a4-0e2a3d272349/download))
 - R. A. Walsh, *Handbook of Machining and Metal Working Calculations* (2001), as cited by [EngineersEdge: Geneva mechanism design equations](https://www.engineersedge.com/mechanics_machines/geneva_mechanism_design_equations__14919.htm)
-- F. Karvelis, "Self-locking worm gears: fact or fiction", [*Machine Design*, 1 March 2000](https://machinedesign.com/motors-drives/article/21834661/selflocking-worm-gears-fact-or-fiction)
+- A. V. Karvelis, "Self-locking worm gears: fact or fiction?", [*Machine Design*, 1 March 2000](https://machinedesign.com/motors-drives/article/21834661/selflocking-worm-gears-fact-or-fiction)
 - [Engineering ToolBox: toggle joint](https://www.engineeringtoolbox.com/toggle-joint-d_2077.html)
 
 ---
