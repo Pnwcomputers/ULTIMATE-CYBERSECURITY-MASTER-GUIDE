@@ -1,0 +1,83 @@
+name: Supply-chain lab (Syft, Grype, Cosign, zizmor, actionlint)
+
+on:
+  pull_request:
+    paths:
+      - 'ContainerSecurity/labs/supply-chain/**'
+      - 'tools/tests/test_supply_chain_lab.py'
+      - '.github/workflows/supply-chain-lab.yml'
+  # No branch filter (as in guide-tests.yml and identity-detections.yml), so
+  # feature branches get a run before a pull request exists.
+  push:
+    paths:
+      - 'ContainerSecurity/labs/supply-chain/**'
+      - 'tools/tests/test_supply_chain_lab.py'
+      - '.github/workflows/supply-chain-lab.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LAB_DIR: ContainerSecurity/labs/supply-chain
+
+jobs:
+  lab:
+    name: SBOM, vulnerability match, keyed signing, attestation and workflow lint
+    # ubuntu-latest now resolves to 26.04; the lab is pinned to 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Offline contract tests
+        run: PNWC_SUPPLY_CHAIN_PRODUCING_EVIDENCE=1 python3 -B -m unittest discover -s tools/tests -p 'test_supply_chain_lab.py' -v
+      - name: Install pinned release binaries (SHA-256 checked before unpacking)
+        run: python3 -B "$LAB_DIR/install_tools.py" --dest "$RUNNER_TEMP/supply-chain-bin"
+      - name: Install hash-pinned zizmor
+        run: |
+          python3 -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: \
+            -r "$LAB_DIR/requirements-supply-chain.txt"
+          python3 -m pip freeze
+          zizmor --version
+      - name: Allow unprivileged network namespaces for the tool sandbox
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor;
+        # the runner uses `unshare -rn` so tools run with no network at all.
+        run: |
+          if ! unshare -rn true; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          unshare -rn true
+      - name: Download the Grype vulnerability database (the only data fetch)
+        env:
+          GRYPE_DB_CACHE_DIR: ${{ runner.temp }}/grype-db
+          GRYPE_CHECK_FOR_APP_UPDATE: 'false'
+        run: |
+          "$RUNNER_TEMP/supply-chain-bin/grype" db update
+          "$RUNNER_TEMP/supply-chain-bin/grype" db status
+      - name: Run lab and write evidence manifest
+        run: |
+          python3 -B "$LAB_DIR/run_lab.py" --require-complete \
+            --bin-dir "$RUNNER_TEMP/supply-chain-bin" \
+            --zizmor "$(command -v zizmor)" \
+            --grype-db-dir "$RUNNER_TEMP/grype-db" \
+            --evidence "$RUNNER_TEMP/supply-chain-evidence.json"
+      - name: Evidence summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/supply-chain-evidence.json" ]; then
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("| case | kind | status |"); print("|---|---|---|"); [print("| %s | %s | %s |" % (r["id"], r["kind"], r["status"])) for r in d["results"]]; print(); print("summary: %s" % d["summary"])' \
+              "$RUNNER_TEMP/supply-chain-evidence.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload evidence manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: supply-chain-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/supply-chain-evidence.json
+          if-no-files-found: warn
+          retention-days: 30

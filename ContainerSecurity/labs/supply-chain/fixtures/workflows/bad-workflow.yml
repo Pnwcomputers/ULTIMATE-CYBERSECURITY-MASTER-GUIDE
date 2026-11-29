@@ -1,0 +1,16 @@
+# DELIBERATELY UNSAFE SAMPLE for the zizmor/actionlint lab. Never copy it into
+# .github/workflows. Problems: pull_request_target with a checkout of the PR
+# head, job-level write-all, a tag-pinned action and an untrusted expression
+# inside run:.
+name: bad-sample
+on:
+  pull_request_target:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions: write-all
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: echo "Title ${{ github.event.pull_request.title }}"
