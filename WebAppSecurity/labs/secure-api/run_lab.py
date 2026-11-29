@@ -47,6 +47,8 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import urllib.parse
 import zipfile
 import zlib
@@ -155,19 +157,31 @@ class Client:
         return self.request("POST", path, **kw)
 
 
+def loopback_connect(base: str, timeout: float) -> socket.socket:
+    """A raw TCP connection to the lab server; loopback base URLs only."""
+    parts = urllib.parse.urlsplit(base)
+    if parts.hostname != "127.0.0.1":
+        raise ValueError(f"lab client only talks to 127.0.0.1, not {parts.hostname}")
+    return socket.create_connection((parts.hostname, parts.port), timeout=timeout)
+
+
 def raw_exchange(base: str, data: bytes, timeout: float = 10.0) -> list[dict]:
     """Send ``data`` as-is on one connection to the loopback server, half-close,
     and parse every HTTP/1.1 response that comes back before EOF. Used by the
     framing cases, where http.client would refuse to send the request."""
-    parts = urllib.parse.urlsplit(base)
-    if parts.hostname != "127.0.0.1":
-        raise ValueError(f"lab client only talks to 127.0.0.1, not {parts.hostname}")
     stream = b""
-    with socket.create_connection((parts.hostname, parts.port), timeout=timeout) as s:
+    with loopback_connect(base, timeout) as s:
         s.sendall(data)
         s.shutdown(socket.SHUT_WR)
-        while chunk := s.recv(65536):
-            stream += chunk
+        try:
+            while chunk := s.recv(65536):
+                stream += chunk
+        except ConnectionResetError:
+            pass  # keep what arrived before the reset
+    return parse_replies(stream)
+
+
+def parse_replies(stream: bytes) -> list[dict]:
     replies = []
     while stream:
         head, sep, rest = stream.partition(b"\r\n\r\n")
@@ -762,10 +776,20 @@ def check_field_value_bare_cr(ctx):
     """RFC 9112 section 2.2 and RFC 9110 section 5.5: a bare CR inside a field
     line is invalid. A recipient that replaces it with SP sees one field
     "X-Pad: a Content-Length: N" and no body; the lax parser splits the line
-    at the CR and reads N bytes as the body (here a JSON note)."""
+    at the CR and reads N bytes as the body (here a JSON note).
+
+    Second variant (review round 2): the empty line that ends the header
+    section is a lone LF. A CRLF-strict front end would not see the header
+    section end there; the lax parser does, and answers the note and then
+    the request after it."""
     body = json.dumps({"text": "consumed as a body only by a parser that splits at the bare CR"}).encode()
-    data = _note_request([f"X-Pad: a\rContent-Length: {len(body)}"], body)
-    return _framing_case(ctx, data, field_line="X-Pad: a<CR>Content-Length: " + str(len(body)))
+    cr = _framing_case(ctx, _note_request([f"X-Pad: a\rContent-Length: {len(body)}"], body),
+                       field_line="X-Pad: a<CR>Content-Length: " + str(len(body)))
+    head = "POST /api/notes HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\nContent-Length: 2\r\n\n"
+    lf = _framing_case(ctx, head.encode("ascii") + b"{}" + SMUGGLED, end_of_header_section="<LF>",
+                       smuggled="GET /api/items?limit=1")
+    return outcome(cr["flaw_detected"] or lf["flaw_detected"], cr["sanity_ok"] and lf["sanity_ok"],
+                   bare_cr_in_field_line=cr["details"], bare_lf_ending_header_section=lf["details"])
 
 
 def check_disabled_user(ctx):
@@ -871,7 +895,6 @@ def check_graphql_fragment_fanout(ctx):
     """Flaw: the fan-out query executes (depth 9 through fragments), or the
     server takes more than 5 seconds to answer it. Sanity: a query that uses
     one fragment twice still works."""
-    import time
     query = fragment_fanout_query()
     benign = gql(ctx, "{ a: user(id: 1) { ...N } b: user(id: 2) { ...N } } fragment N on User { name friends { name } }")
     started = time.monotonic()
@@ -890,6 +913,325 @@ def check_graphql_aliases_through_fragments(ctx):
              "fragment B on User { b1: friends { ...C } b2: friends { ...C } b3: friends { ...C } } "
              "fragment C on User { c1: friends { id } c2: friends { id } c3: friends { id } }")
     return _gql_case(ctx, query, aliases_written=10, aliases_executed=52)
+
+
+# ---- regression cases added after review round 2 --------------------------
+
+def content_type(reply) -> str:
+    return (reply.header("Content-Type") or "").split(";")[0].strip()
+
+
+def _zip_with(name: str, data: bytes, method=zipfile.ZIP_DEFLATED) -> bytearray:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr(zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0)), data, method)
+    return bytearray(buf.getvalue())
+
+
+def archive_content_probes() -> dict[str, bytes]:
+    """One-member archives whose names pass every name check but whose
+    contents zipfile cannot extract, plus one name that is short in
+    characters but long in bytes. Offsets are those of the local file header
+    (signature at 0) and the central directory header (APPNOTE 4.3.7, 4.3.12)."""
+    probes = {}
+    corrupt = _zip_with("a.txt", b"hello world " * 20)
+    start = 30 + len("a.txt")  # first byte of the deflate stream
+    corrupt[start:start + 2] = b"\xff\xff"  # block type 3 is reserved: zlib.error
+    probes["corrupt deflate stream"] = bytes(corrupt)
+    encrypted = _zip_with("b.txt", b"x" * 50)
+    encrypted[6] |= 0x01
+    encrypted[encrypted.find(b"PK\x01\x02") + 8] |= 0x01
+    probes["encrypted flag set"] = bytes(encrypted)
+    deflate64 = _zip_with("c.txt", b"y" * 50)
+    struct.pack_into("<H", deflate64, 8, 9)
+    struct.pack_into("<H", deflate64, deflate64.find(b"PK\x01\x02") + 10, 9)
+    probes["compression method 9 (deflate64)"] = bytes(deflate64)
+    bad_name = _zip_with("dd.txt", b"z")
+    for pos, flags_at, name_at in ((0, 6, 30), (bad_name.find(b"PK\x01\x02"), 8, 46)):
+        flags = struct.unpack_from("<H", bad_name, pos + flags_at)[0]
+        struct.pack_into("<H", bad_name, pos + flags_at, flags | 0x800)  # "name is UTF-8"
+        bad_name[pos + name_at] = 0xFF  # ... but it is not
+    probes["UTF-8 flag with name bytes ff 64 2e 74 78 74"] = bytes(bad_name)
+    long_name = "/".join(["\U0001F600" * 63] * 16)  # 1023 characters, 4047 bytes, 252-byte segments
+    probes["1023-character, 4047-byte member path"] = bytes(_zip_with(long_name, b"q"))
+    return probes
+
+
+def check_archive_contents_errors(ctx):
+    """Flaw: any of these archives gets a 5xx (or no answer), or leaves a
+    file behind."""
+    c = ctx.client()
+    before = imported_files(ctx.env)
+    results = {}
+    for label, data in archive_content_probes().items():
+        reply = c.post("/api/import/zip", body=data)
+        results[label] = {"status": reply.status, "content_type": content_type(reply)}
+    left = sorted(imported_files(ctx.env) - before)
+    benign = c.post("/api/import/zip", body=make_zip({"docs/readme.txt": b"hello"}))
+    bad = [k for k, v in results.items() if v["status"] >= 500]
+    return outcome(bool(bad) or bool(left), benign.status == 201, results=results, server_errors=bad,
+                   files_left=len(left))
+
+
+def check_xml_encoding_errors(ctx):
+    """XML declarations naming an encoding Expat cannot use. Flaw: a 5xx."""
+    c = ctx.client()
+    results = {}
+    for enc in ("shift_jis", "utf-32", "x-bogus"):
+        doc = f'<?xml version="1.0" encoding="{enc}"?><a>hi</a>'.encode("ascii")
+        reply = c.post("/api/xml", body=doc, headers={"Content-Type": "application/xml"})
+        results[enc] = {"status": reply.status, "content_type": content_type(reply)}
+    plain = c.post("/api/xml", body=b'<?xml version="1.0" encoding="utf-8"?><note>hello</note>',
+                   headers={"Content-Type": "application/xml"})
+    bad = [k for k, v in results.items() if v["status"] >= 500]
+    return outcome(bool(bad), (plain.json() or {}).get("text") == "hello", results=results, server_errors=bad)
+
+
+def check_numeric_id_overflow(ctx):
+    """A 5000-digit id (over Python's 4300-digit int() limit) on every route
+    with a numeric path parameter. Flaw: a 5xx."""
+    c, alice, carol = ctx.client(), ctx.env.token_for("alice"), ctx.env.token_for("carol")
+    big = "1" * 5000
+    replies = {"GET /api/invoices/<5000 digits>": c.get(f"/api/invoices/{big}", token=alice),
+               "GET /api/users/<5000 digits>": c.get(f"/api/users/{big}", token=alice),
+               "GET /api/reports/<5000 digits>": c.get(f"/api/reports/{big}", token=alice),
+               "POST /api/admin/users/<5000 digits>/disable": c.post(f"/api/admin/users/{big}/disable",
+                                                                      token=carol)}
+    results = {k: {"status": r.status, "content_type": content_type(r)} for k, r in replies.items()}
+    own = c.get("/api/invoices/101", token=alice)
+    bad = [k for k, v in results.items() if v["status"] >= 500]
+    return outcome(bool(bad), own.status == 200, results=results, server_errors=bad)
+
+
+def _burst(n: int, func) -> list:
+    """Run func(i) for i in range(n) in n threads released together."""
+    barrier, out = threading.Barrier(n), [None] * n
+
+    def run(i):
+        barrier.wait()
+        try:
+            out[i] = func(i)
+        except OSError as exc:
+            out[i] = repr(exc)[:80]
+
+    threads = [threading.Thread(target=run, args=(i,)) for i in range(n)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(60)
+    return out
+
+
+def check_login_burst(ctx):
+    """30 wrong passwords for alice sent at once from one client (each on
+    its own connection, released by a barrier), then the right password.
+    The password checks are counted by wrapping env.check_password.
+    Flaw: more than 5 checks for one account and client, or the right
+    password is accepted from that client straight after the burst.
+    Sanity: alice logs in from 127.0.0.2."""
+    lock, calls, real = threading.Lock(), [0], ctx.env.check_password
+
+    def counting(username, password):
+        with lock:
+            calls[0] += 1
+        return real(username, password)
+
+    ctx.env.check_password = counting
+    try:
+        statuses = _burst(30, lambda i: ctx.client().post(
+            "/login", json_body={"username": "alice", "password": f"burst-{i}"}).status)
+        checked = calls[0]
+        right = ctx.client().post("/login", json_body=CREDS).status
+    finally:
+        ctx.env.check_password = real
+    other = ctx.client(source="127.0.0.2").post("/login", json_body=CREDS).status
+    tally = {str(s): statuses.count(s) for s in sorted(set(statuses), key=str)}
+    return outcome(checked > 5 or right == 200, other == 200, concurrent_attempts=30,
+                   password_checks_during_burst=checked, statuses=tally, right_password_same_client=right,
+                   right_password_other_client=other)
+
+
+def _status_and_type(replies: list[dict]) -> dict:
+    if not replies:
+        return {"status": None, "content_type": "no response"}
+    ctype = next((v for k, v in replies[0]["headers"] if k.lower() == "content-type"), "")
+    close = any(k.lower() == "connection" and v.lower() == "close" for k, v in replies[-1]["headers"])
+    return {"status": replies[0]["status"], "content_type": ctype.split(";")[0].strip(),
+            "responses": len(replies), "connection_close": close}
+
+
+def check_host_header(ctx):
+    """RFC 9112 section 3.2: a server MUST answer 400 to an HTTP/1.1 request
+    with no Host, more than one Host, or an invalid Host. Flaw: any of the
+    three is served."""
+    req = "GET /api/items?limit=1 HTTP/1.1\r\n{}Connection: close\r\n\r\n"
+    probes = {"no Host": "", "two Host fields": "Host: 127.0.0.1\r\nHost: app.example.test\r\n",
+              "Host: a b@c": "Host: a b@c\r\n"}
+    results = {k: _status_and_type(raw_exchange(ctx.base, req.format(v).encode("ascii")))
+               for k, v in probes.items()}
+    sane = ctx.client().get("/api/items?limit=1")
+    served = [k for k, v in results.items() if v["status"] is None or v["status"] < 400]
+    return outcome(bool(served), sane.status == 200, results=results, served=served)
+
+
+def check_duplicate_singleton_fields(ctx):
+    """Two Authorization fields (alice's token, then bob's) on a read of
+    bob's invoice 102, and two Content-Type fields on a note. Flaw: either
+    request is served, so the application picked one of the values (Python's
+    dict of headers keeps the last) where a proxy might have used the first."""
+    alice, bob = ctx.env.token_for("alice"), ctx.env.token_for("bob")
+    auth = (f"GET /api/invoices/102 HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer {alice}\r\n"
+            f"Authorization: Bearer {bob}\r\nConnection: close\r\n\r\n").encode("ascii")
+    ctypes = (b"POST /api/notes HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\n"
+              b"Content-Type: text/plain\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}")
+    results = {"two Authorization fields": _status_and_type(raw_exchange(ctx.base, auth)),
+               "two Content-Type fields": _status_and_type(raw_exchange(ctx.base, ctypes))}
+    sane = ctx.client().get("/api/invoices/102", token=bob)
+    served = [k for k, v in results.items() if v["status"] is None or v["status"] < 400]
+    return outcome(bool(served), sane.status == 200, results=results, served=served)
+
+
+def check_server_errors_problem_json(ctx):
+    """Requests that http.server itself refuses, before the application
+    runs, plus one empty line before a valid request (RFC 9112 section 2.2:
+    a server SHOULD ignore at least one). Flaw: no answer, an answer that is
+    not application/problem+json, or one that echoes the client's method or
+    version; for the leading empty line, anything but a normal 200."""
+    fields = "".join(f"X-F{i}: v\r\n" for i in range(101))
+    probes = {"GET /api/items HTTP/1.1 extra": (b"GET /api/items HTTP/1.1 extra\r\nHost: 127.0.0.1\r\n\r\n", b"extra"),
+              "GET / HTTP/2.0": (b"GET / HTTP/2.0\r\nHost: 127.0.0.1\r\n\r\n", b"2.0"),
+              "FOO / HTTP/1.1": (b"FOO / HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", b"FOO"),
+              "101 header fields": (f"GET / HTTP/1.1\r\nHost: 127.0.0.1\r\n{fields}\r\n".encode("ascii"), None)}
+    results, bad = {}, []
+    for label, (data, echo) in probes.items():
+        replies = raw_exchange(ctx.base, data)
+        result = _status_and_type(replies)
+        result["echoes_input"] = bool(replies) and echo is not None and echo in replies[0]["body"]
+        results[label] = result
+        if result["status"] is None or result["content_type"] != "application/problem+json" or result["echoes_input"]:
+            bad.append(label)
+    lead = _status_and_type(raw_exchange(
+        ctx.base, b"\r\nGET /api/items?limit=1 HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"))
+    results["empty line, then GET /api/items?limit=1"] = lead
+    if lead["status"] != 200:
+        bad.append("empty line, then GET /api/items?limit=1")
+    sane = ctx.client().get("/api/items?limit=1")
+    return outcome(bool(bad), sane.status == 200, results=results, failed=bad)
+
+
+def check_header_section_cap(ctx):
+    """40 field lines of 1000 bytes (about 40 KB of header, under
+    http.client's own limits of 100 lines of 64 KiB). Flaw: it is served.
+    Sanity: 10 such lines (about 10 KB) are."""
+    def request(n):
+        pad = "".join(f"X-Pad-{i}: {'a' * 990}\r\n" for i in range(n))
+        return f"GET /api/items?limit=1 HTTP/1.1\r\nHost: 127.0.0.1\r\n{pad}Connection: close\r\n\r\n".encode("ascii")
+    big = _status_and_type(raw_exchange(ctx.base, request(40)))
+    small = _status_and_type(raw_exchange(ctx.base, request(10)))
+    return outcome(big["status"] is not None and big["status"] < 400, small["status"] == 200,
+                   header_bytes=len(request(40)), big=big, small=small)
+
+
+def _wait_for_close(sock, seconds: float) -> tuple[bool, bytes]:
+    """Read until the server closes the connection or ``seconds`` pass."""
+    sock.settimeout(0.25)
+    deadline, got = time.monotonic() + seconds, b""
+    while time.monotonic() < deadline:
+        try:
+            chunk = sock.recv(65536)
+        except TimeoutError:
+            continue
+        except ConnectionResetError:
+            return True, got
+        if not chunk:
+            return True, got
+        got += chunk
+    return False, got
+
+
+def check_slow_client(ctx):
+    """(1) A client sends a request line and stops. Flaw: the server still
+    holds the connection 8 seconds later (the fixed twin's socket timeout is
+    5 seconds). (2) POST /nope declares a 1000-byte body that never comes.
+    Flaw: no response within 3 seconds, because the server waits to drain
+    the body before answering."""
+    started = time.monotonic()
+    with loopback_connect(ctx.base, 10) as stalled:
+        stalled.sendall(b"GET /api/items?limit=1 HTTP/1.1\r\n")
+        closed, _ = _wait_for_close(stalled, 8.0)
+    held = round(time.monotonic() - started, 1)
+    with loopback_connect(ctx.base, 10) as unread:
+        unread.sendall(b"POST /nope HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 1000\r\n\r\n")
+        _, got = _wait_for_close(unread, 3.0)
+    replies = parse_replies(got)
+    sane = ctx.client().get("/api/items?limit=1")
+    answered = replies[0]["status"] if replies else None
+    return outcome(not closed or answered is None, sane.status == 200,
+                   stalled_connection_closed_by_server=closed, seconds_until_closed_or_gave_up=held,
+                   unsent_body_route_status=answered)
+
+
+def _expect_continue(ctx, path: str, body: bytes, declared: int) -> list[int]:
+    """Send the head with Expect: 100-continue, send the body only if 100
+    arrives, and return every status code the server sent."""
+    head = (f"POST {path} HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\n"
+            f"Expect: 100-continue\r\nContent-Length: {declared}\r\nConnection: close\r\n\r\n").encode("ascii")
+    with loopback_connect(ctx.base, 10) as s:
+        s.sendall(head)
+        s.settimeout(2.0)
+        try:
+            first = s.recv(65536)
+        except TimeoutError:
+            first = b""
+        if first.startswith(b"HTTP/1.1 100"):
+            s.sendall(body)
+        _, rest = _wait_for_close(s, 3.0)
+    return [int(code) for code in re.findall(rb"HTTP/1\.[01] (\d{3})", first + rest)]
+
+
+def check_expect_100(ctx):
+    """POST /login with Expect: 100-continue and Content-Length: 1000000
+    (over the 16 KiB route limit). Flaw: 100 (Continue) is sent, inviting
+    the body. Sanity: the same with a small, correct body ends in 200."""
+    big = _expect_continue(ctx, "/login", b"", 1_000_000)
+    body = json.dumps(CREDS).encode()
+    small = _expect_continue(ctx, "/login", body, len(body))
+    return outcome(100 in big, small[-1:] == [200], oversized_statuses=big, small_statuses=small)
+
+
+def check_unauthenticated_state(ctx):
+    """600 POST /session, 600 GET /oauth/login and 40 failed logins with new
+    user names, all unauthenticated from one client. Flaw: more than 256
+    sessions or login transactions are kept, or more than 64 login-failure
+    keys. Sanity: alice still logs in (from 127.0.0.2)."""
+    c = ctx.client()
+    for _ in range(600):
+        c.cookies.clear()
+        c.post("/session")
+    for _ in range(600):
+        c.cookies.clear()
+        c.get("/oauth/login")
+    for i in range(40):
+        c.post("/login", json_body={"username": f"spray-{i}", "password": "x"})
+    sizes = {"sessions": len(getattr(ctx.app, "sessions", {})), "oauth_tx": len(getattr(ctx.app, "oauth_tx", {})),
+             "login_failure_keys": len(getattr(ctx.app, "login_failures", {}))}
+    login = ctx.client(source="127.0.0.2").post("/login", json_body=CREDS).status
+    return outcome(sizes["sessions"] > 256 or sizes["oauth_tx"] > 256 or sizes["login_failure_keys"] > 64,
+                   login == 200, sizes=sizes, requests={"POST /session": 600, "GET /oauth/login": 600,
+                                                       "POST /login": 40}, login_after=login)
+
+
+def check_graphql_operation_selection(ctx):
+    """Two named operations and no operationName. Flaw: not a 400, or the
+    same document with operationName "B" does not run operation B."""
+    doc = "query A { users { id } } query B { user(id: 1) { name } }"
+    attack = ctx.client().post("/graphql", json_body={"query": doc})
+    named = ctx.client().post("/graphql", json_body={"query": doc, "operationName": "B"})
+    benign = gql(ctx, "{ user(id: 1) { name } }")
+    picked = gql_ok(named) and ((named.json() or {}).get("data") or {}).get("user") is not None
+    errors = [e.get("message", "")[:120] for e in (attack.json() or {}).get("errors", [])]
+    return outcome(attack.status != 400 or not picked, gql_ok(benign), attack_status=attack.status,
+                   errors=errors[:2], operation_name_b=named.status, operation_b_ran=picked)
 
 
 CHECKS = {
@@ -916,6 +1258,13 @@ CHECKS = {
     "login-throttling": check_login_throttling, "client-input-errors": check_client_input_errors,
     "graphql-fragment-fanout": check_graphql_fragment_fanout,
     "graphql-aliases-through-fragments": check_graphql_aliases_through_fragments,
+    "archive-contents-errors": check_archive_contents_errors, "xml-encoding-errors": check_xml_encoding_errors,
+    "numeric-id-overflow": check_numeric_id_overflow, "login-burst": check_login_burst,
+    "host-header": check_host_header, "duplicate-singleton-fields": check_duplicate_singleton_fields,
+    "server-errors-problem-json": check_server_errors_problem_json, "header-section-cap": check_header_section_cap,
+    "slow-client": check_slow_client, "expect-100": check_expect_100,
+    "unauthenticated-state": check_unauthenticated_state,
+    "graphql-operation-selection": check_graphql_operation_selection,
 }
 
 

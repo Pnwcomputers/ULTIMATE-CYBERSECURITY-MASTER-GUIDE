@@ -17,9 +17,11 @@ import re
 import secrets
 import shutil
 import stat
+import threading
 import urllib.parse
 import uuid
 import zipfile
+import zlib
 from pathlib import Path
 
 import labcore  # registered by run_lab.py from this folder
@@ -52,6 +54,20 @@ GRAPHQL_MAX_FIELDS = 500        # fields after expanding every fragment spread
 # is listed in BODY_LIMITS; the 64 MiB framing cap in labcore is only the
 # ceiling for a declared length, not a per-route budget.
 DEFAULT_MAX_BODY = 16 * 1024
+# unauthenticated-state-bounded: what an unauthenticated client can make the
+# server store is capped. Expired sessions and login transactions older than
+# OAUTH_TX_TTL are evicted on write, then the oldest anonymous session or
+# transaction goes once a cap is reached; empty login-failure windows are
+# deleted, not kept.
+MAX_ANON_SESSIONS = 256
+MAX_OAUTH_TX = 256
+OAUTH_TX_TTL = 600
+MAX_LOGIN_FAILURE_KEYS = 1024
+# archive-contents-errors-not-5xx: only these member compression methods are
+# extracted, and a member path is limited in bytes, not only characters.
+ZIP_METHODS = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}
+MAX_MEMBER_NAME_BYTES = 1024
+MAX_TARGET_PATH_BYTES = 4000    # under Linux PATH_MAX (4096) with the sandbox prefix
 # login-throttling: failed logins in a sliding window, counted per account and
 # client pair, per client, and per account (OWASP Authentication Cheat Sheet,
 # "Account Lockout": the counter belongs to the account, and lockout must not
@@ -59,6 +75,9 @@ DEFAULT_MAX_BODY = 16 * 1024
 # never a permanent lock, and a throttled attempt is not checked or counted.
 LOGIN_WINDOW = 15 * 60
 LOGIN_LIMITS = {"account+client": 5, "client": 20, "account": 50}
+# login-throttling-concurrent-burst: the window is read and the attempt is
+# reserved under one lock, before the password check, so concurrent requests
+# cannot all see the same "4 failures so far".
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 REALM = 'realm="secure-api-lab"'
 # RFC 9110 section 15.5.2: every 401 carries a WWW-Authenticate challenge.
@@ -96,17 +115,21 @@ class App:
         self.rate: dict[str, list[float]] = {}
         self.seen_webhooks: dict[str, float] = {}
         self.login_failures: dict[tuple[str, ...], list[float]] = {}
+        self._login_lock = threading.Lock()
         self.body_limits = {self.upload_avatar: MAX_UPLOAD_BYTES, self.import_zip: MAX_ARCHIVE_BYTES,
                             self.webhook: MAX_WEBHOOK_BYTES}
         env.auth_server_policy = self.redirect_uri_allowed
         env.auth_server_revokes_on_code_reuse = True  # oauth-code-reuse-revokes-tokens
+        # numeric-path-id-overflow-not-5xx: ids are 1 to 9 ASCII digits, so
+        # an oversized id is a 404 from the router, not a ValueError from
+        # int() (int_max_str_digits, 4300 digits by default).
         r = self.router = labcore.Router()
-        r.add("GET", r"/api/invoices/(?P<iid>\d+)", self.get_invoice)
-        r.add("PUT", r"/api/invoices/(?P<iid>\d+)", self.put_invoice)
+        r.add("GET", r"/api/invoices/(?P<iid>[0-9]{1,9})", self.get_invoice)
+        r.add("PUT", r"/api/invoices/(?P<iid>[0-9]{1,9})", self.put_invoice)
         r.add("GET", r"/api/admin/users", self.admin_list_users)
-        r.add("POST", r"/api/admin/users/(?P<uid>\d+)/disable", self.admin_disable_user)
+        r.add("POST", r"/api/admin/users/(?P<uid>[0-9]{1,9})/disable", self.admin_disable_user)
         r.add("PATCH", r"/api/users/me", self.patch_me)
-        r.add("GET", r"/api/users/(?P<uid>\d+)", self.get_user)
+        r.add("GET", r"/api/users/(?P<uid>[0-9]{1,9})", self.get_user)
         r.add("GET", r"/oauth/login", self.oauth_login)
         r.add("GET", r"/oauth/callback", self.oauth_callback)
         r.add("POST", r"/session", self.session_start)
@@ -123,7 +146,7 @@ class App:
         r.add("POST", r"/api/xml", self.parse_xml)
         r.add("POST", r"/webhooks/events", self.webhook)
         r.add("POST", r"/graphql", self.graphql)
-        r.add("GET", r"/api/reports/(?P<rid>\d+)", self.get_report)
+        r.add("GET", r"/api/reports/(?P<rid>[0-9]{1,9})", self.get_report)
         r.add("GET", r"/api/stats/average", self.stats_average)
 
     # error-problem-details-no-stacktrace: one last-resort handler. Details go
@@ -142,6 +165,13 @@ class App:
         except Exception as exc:
             self.env.log.append(f"{req.method} {req.path}: {exc!r}")
             return problem(500, "Internal Server Error")
+
+    # expect-100-continue-respects-body-cap: labcore asks before it sends
+    # 100 (Continue); an unknown route or a body over the route's limit gets
+    # its final status instead.
+    def continue_allowed(self, method, path, length):
+        func, _ = self.router.lookup(method, path)
+        return func is not None and length <= self.body_limits.get(func, DEFAULT_MAX_BODY)
 
     # disabled-user-loses-access: a disabled account is refused on every
     # authentication path (bearer token, session, password, refresh, OAuth).
@@ -237,6 +267,11 @@ class App:
     # state, PKCE S256 and nonce are created per login transaction and bound
     # to the user agent through a __Host- cookie.
     def oauth_login(self, req):
+        now = self.env.clock.now()
+        for old in [k for k, v in self.oauth_tx.items() if now - v["created"] > OAUTH_TX_TTL]:
+            del self.oauth_tx[old]
+        while len(self.oauth_tx) >= MAX_OAUTH_TX:  # unauthenticated-state-bounded
+            del self.oauth_tx[next(iter(self.oauth_tx))]
         tx_id = secrets.token_urlsafe(24)
         verifier = secrets.token_urlsafe(48)  # 64 unreserved characters (RFC 7636 4.1: 43-128)
         tx = {"state": secrets.token_urlsafe(24), "nonce": secrets.token_urlsafe(24),
@@ -254,7 +289,7 @@ class App:
         state = req.arg("state", "")
         if tx is None or not hmac.compare_digest(state.encode(), tx["state"].encode()):
             return problem(400, "Bad Request", "state does not match this browser's login")
-        if self.env.clock.now() - tx["created"] > 600:
+        if self.env.clock.now() - tx["created"] > OAUTH_TX_TTL:
             return problem(400, "Bad Request", "login transaction expired")
         status, tokens = self.env.auth_server.token({
             "grant_type": "authorization_code", "code": req.arg("code", ""),
@@ -298,8 +333,20 @@ class App:
     def _new_session(self, user_id):
         sid = secrets.token_urlsafe(32)  # 256 bits from the CSPRNG
         now = self.env.clock.now()
+        # unauthenticated-state-bounded: drop expired sessions, and keep at
+        # most MAX_ANON_SESSIONS anonymous ones (the oldest goes first).
+        for old in [k for k, v in self.sessions.items() if self._expired(v, now)]:
+            del self.sessions[old]
+        if user_id is None:
+            anonymous = [k for k, v in self.sessions.items() if v["user_id"] is None]
+            for old in anonymous[:max(0, len(anonymous) - MAX_ANON_SESSIONS + 1)]:
+                del self.sessions[old]
         self.sessions[sid] = {"user_id": user_id, "created": now, "last_seen": now}
         return sid
+
+    @staticmethod
+    def _expired(session, now):
+        return now - session["last_seen"] > IDLE_TIMEOUT or now - session["created"] > ABSOLUTE_TIMEOUT
 
     def _session(self, req):
         sid = req.cookies.get(SESSION_COOKIE, "")
@@ -307,7 +354,7 @@ class App:
         if session is None:
             return None
         now = self.env.clock.now()
-        expired = now - session["last_seen"] > IDLE_TIMEOUT or now - session["created"] > ABSOLUTE_TIMEOUT
+        expired = self._expired(session, now)
         disabled = session["user_id"] is not None and self.env.users[session["user_id"]]["disabled"]
         if expired or disabled:
             del self.sessions[sid]
@@ -328,20 +375,37 @@ class App:
                 "account": ("account", account)}
         now = self.env.clock.now()
         retry = 0
-        for kind, key in keys.items():
-            window = [t for t in self.login_failures.get(key, []) if now - t < LOGIN_WINDOW]
-            self.login_failures[key] = window
-            if len(window) >= LOGIN_LIMITS[kind]:
-                retry = max(retry, int(LOGIN_WINDOW - (now - window[0])) + 1)
+        with self._login_lock:  # check and reserve atomically
+            if len(self.login_failures) > MAX_LOGIN_FAILURE_KEYS:
+                self.login_failures = {k: w for k, w in self.login_failures.items()
+                                       if w and now - w[-1] < LOGIN_WINDOW}
+            for kind, key in keys.items():
+                window = [t for t in self.login_failures.get(key, ()) if now - t < LOGIN_WINDOW]
+                if window:
+                    self.login_failures[key] = window
+                else:
+                    self.login_failures.pop(key, None)  # no empty windows are kept
+                if len(window) >= LOGIN_LIMITS[kind]:
+                    retry = max(retry, int(LOGIN_WINDOW - (now - window[0])) + 1)
+            if not retry:
+                # Counted as a failure now, before the password check; a
+                # successful login takes the reservation back below.
+                for key in keys.values():
+                    self.login_failures.setdefault(key, []).append(now)
         if retry:  # refused before the password is checked, and not counted
             return problem(429, "Too Many Requests", "too many failed logins; try again later",
                            headers=[("Retry-After", str(retry)), ("Cache-Control", "no-store")])
         user = self.env.check_password(username, str(body.get("password", "")))
         if user is None or user["disabled"]:  # same answer for a disabled account
-            for key in keys.values():
-                self.login_failures.setdefault(key, []).append(now)
             return unauthorized(req, "bad credentials", SESSION_CHALLENGE)
-        self.login_failures.pop(keys["account+client"], None)
+        with self._login_lock:
+            self.login_failures.pop(keys["account+client"], None)
+            for key in (keys["client"], keys["account"]):
+                window = self.login_failures.get(key)
+                if window and now in window:
+                    window.remove(now)
+                    if not window:
+                        del self.login_failures[key]
         self.sessions.pop(req.cookies.get(SESSION_COOKIE, ""), None)
         sid = self._new_session(user["id"])
         return json_response(200, {"user": user["username"]}, [cookie(SESSION_COOKIE, sid)])
@@ -450,8 +514,10 @@ class App:
         dest = (self.env.sandbox / "imports" / secrets.token_hex(8)).resolve()
         try:
             zf = zipfile.ZipFile(io.BytesIO(req.body()))
-        except zipfile.BadZipFile:
-            return problem(400, "Bad Request", "not a zip archive")
+        # archive-contents-errors-not-5xx: ZipFile() itself raises
+        # UnicodeDecodeError for a member name flagged UTF-8 that is not.
+        except (zipfile.BadZipFile, UnicodeDecodeError, ValueError, OSError, EOFError, NotImplementedError):
+            return problem(400, "Bad Request", "not a readable zip archive")
         with zf:
             infos = zf.infolist()
             if len(infos) > MAX_ARCHIVE_FILES:
@@ -469,14 +535,25 @@ class App:
                     return problem(400, "Bad Request", "symlinks are not accepted")
                 if info.compress_size and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO:
                     return problem(413, "Content Too Large", "compression ratio over the limit")
+                # archive-contents-errors-not-5xx: refused before extracting.
+                if info.flag_bits & 0x1:
+                    return problem(400, "Bad Request", "encrypted archive members are not accepted")
+                if info.compress_type not in ZIP_METHODS:
+                    return problem(400, "Bad Request", "archive member compression method is not supported")
+                if len(str(target).encode("utf-8")) > MAX_TARGET_PATH_BYTES:
+                    return problem(400, "Bad Request", "archive member path is too long to store")
             dest.mkdir(parents=True)
             # All or nothing: on any refusal or error while inflating, every
             # file written for this request is removed again.
             try:
                 written = self._extract(zf, infos, dest)
-            except zipfile.BadZipFile:
+            # archive-contents-errors-not-5xx: a member that cannot be
+            # inflated (zlib.error, EOFError), needs a password (RuntimeError),
+            # uses a method zipfile lacks (NotImplementedError) or cannot be
+            # stored (OSError) is a client error, and nothing is kept.
+            except (zipfile.BadZipFile, zlib.error, EOFError, NotImplementedError, RuntimeError, OSError):
                 shutil.rmtree(dest, ignore_errors=True)
-                return problem(400, "Bad Request", "archive member is corrupt")
+                return problem(400, "Bad Request", "archive member is corrupt, unsupported or cannot be stored")
             except BaseException:
                 shutil.rmtree(dest, ignore_errors=True)
                 raise
@@ -511,7 +588,10 @@ class App:
             return problem(413, "Content Too Large")
         try:
             root = fromstring(req.body(), forbid_dtd=True)
-        except (DefusedXmlException, ParseError) as exc:
+        # xml-encoding-errors-not-5xx: Expat raises ValueError for a
+        # multi-byte encoding declaration (shift_jis, utf-32) and LookupError
+        # for an unknown one.
+        except (DefusedXmlException, ParseError, ValueError, LookupError) as exc:
             return problem(400, "Bad Request", f"XML refused: {type(exc).__name__}")
         return json_response(200, {"root": root.tag, "text": "".join(root.itertext())})
 
@@ -551,11 +631,14 @@ class App:
     # "Did you mean" suggestions.
     def graphql(self, req):
         from graphql import (GraphQLError, NoSchemaIntrospectionCustomRule, execute_sync,
-                             parse, specified_rules, validate)
+                             get_operation_ast, parse, specified_rules, validate)
         if req.content_length > MAX_NOTE_BYTES:
             return problem(413, "Content Too Large")
         schema, root = labcore.graphql_schema_and_root(self.env)
         body = parse_json_object(req) or {}
+        operation_name = body.get("operationName")
+        if operation_name is not None and not isinstance(operation_name, str):
+            return json_response(400, {"errors": [{"message": "operationName must be a string"}]})
         try:
             document = parse(str(body.get("query", "")), max_tokens=GRAPHQL_MAX_TOKENS)
         except GraphQLError as exc:
@@ -566,7 +649,13 @@ class App:
                               hide_suggestions=True)
         if errors:
             return json_response(400, {"errors": [{"message": e.message} for e in errors]})
-        result = execute_sync(schema, document, root_value=root)
+        # graphql-operation-selection: choosing the operation is a request
+        # error (400 with its message), not an "internal error" with 200.
+        if get_operation_ast(document, operation_name) is None:
+            message = ("operationName is required when the document has more than one operation"
+                       if operation_name is None else "operationName does not name an operation in the document")
+            return json_response(400, {"errors": [{"message": message}]})
+        result = execute_sync(schema, document, root_value=root, operation_name=operation_name)
         out = {"data": result.data}
         if result.errors:
             out["errors"] = [{"message": "internal error"} for _ in result.errors]
@@ -601,12 +690,14 @@ def _member_names_problem(infos):
     with 400 before anything is written, instead of failing with an OSError
     half-way through: an empty name or path segment, ".", "..", a backslash,
     NUL or other control character, a segment over 255 bytes (NAME_MAX on
-    Linux), a name over 1024 characters, a duplicate, or a name used both
-    as a file and as a directory."""
+    Linux), a name over 1024 bytes of UTF-8 (archive-contents-errors-not-5xx:
+    a 1023-character name of 4-byte emoji is 4047 bytes), a duplicate, or a name
+    used both as a file and as a directory."""
     files, dirs = set(), set()
     for info in infos:
         name = info.filename
-        if not name or len(name) > 1024 or "\\" in name or any(ord(ch) < 0x20 or ord(ch) == 0x7f for ch in name):
+        if (not name or len(name.encode("utf-8")) > MAX_MEMBER_NAME_BYTES or "\\" in name
+                or any(ord(ch) < 0x20 or ord(ch) == 0x7f for ch in name)):
             return "archive member name is empty, too long or contains a control character or backslash"
         parts = (name[:-1] if info.is_dir() else name).split("/")
         if any(part in ("", ".", "..") for part in parts):

@@ -39,7 +39,10 @@ STDLIB_CASES = ("bola-read-other-user-record", "session-rotation-on-login", "con
                 "archive-zip-slip", "archive-decompression-bomb", "webhook-timestamp-non-ascii-digits",
                 "webhook-replay", "error-problem-details-no-stacktrace", "field-name-whitespace-before-colon",
                 "field-value-bare-cr", "disabled-user-loses-access", "default-body-cap-json-routes",
-                "login-throttling", "client-input-errors-not-5xx")
+                "login-throttling", "client-input-errors-not-5xx", "archive-contents-errors-not-5xx",
+                "numeric-path-id-overflow-not-5xx", "login-throttling-concurrent-burst", "host-header-required-single",
+                "duplicate-singleton-fields", "server-errors-are-problem-json", "header-section-size-cap",
+                "expect-100-continue-respects-body-cap", "unauthenticated-state-bounded")
 
 
 def load(name: str):
@@ -243,20 +246,48 @@ class RunnerTests(unittest.TestCase):
             # Framing cases: the lax parser answered the smuggled request or
             # served the invalid one; strict framing gave one 400 and closed.
             for case in ("content-length-negative", "content-length-non-numeric", "transfer-encoding-rejected",
-                         "conflicting-content-length", "field-value-bare-cr"):
+                         "conflicting-content-length"):
                 fixed = status[case]["observed"]["fixed"]["details"]
                 self.assertEqual(fixed["statuses"], [400], case)
                 self.assertTrue(fixed["connection_close"], case)
+            bare = status["field-value-bare-cr"]["observed"]
+            for variant in ("bare_cr_in_field_line", "bare_lf_ending_header_section"):
+                self.assertEqual(bare["fixed"]["details"][variant]["statuses"], [400], variant)
+                self.assertTrue(bare["fixed"]["details"][variant]["connection_close"], variant)
+                self.assertTrue(bare["vulnerable"]["details"][variant]["invalid_request_served"], variant)
+            self.assertTrue(bare["vulnerable"]["details"]["bare_lf_ending_header_section"]["smuggled_request_answered"])
             ws = status["field-name-whitespace-before-colon"]["observed"]
             for variant in ("content_length_variant", "transfer_encoding_variant"):
                 self.assertEqual(ws["fixed"]["details"][variant]["statuses"], [400], variant)
                 self.assertTrue(ws["fixed"]["details"][variant]["connection_close"], variant)
                 self.assertTrue(ws["vulnerable"]["details"][variant]["smuggled_request_answered"], variant)
-            self.assertTrue(status["field-value-bare-cr"]["observed"]["vulnerable"]["details"]["invalid_request_served"])
-            errors = status["client-input-errors-not-5xx"]["observed"]
-            for label, result in errors["fixed"]["details"]["results"].items():
-                self.assertIn(result["status"], (400, 404), label)
-                self.assertEqual(result["content_type"], "application/problem+json", label)
+            for case in ("client-input-errors-not-5xx", "archive-contents-errors-not-5xx",
+                         "numeric-path-id-overflow-not-5xx"):
+                for label, result in status[case]["observed"]["fixed"]["details"]["results"].items():
+                    self.assertIn(result["status"], (400, 404), f"{case}: {label}")
+                    self.assertEqual(result["content_type"], "application/problem+json", f"{case}: {label}")
+                for label, result in status[case]["observed"]["vulnerable"]["details"]["results"].items():
+                    self.assertTrue(result["status"] is None or result["status"] >= 500, f"{case}: {label}")
+            burst = status["login-throttling-concurrent-burst"]["observed"]
+            self.assertLessEqual(burst["fixed"]["details"]["password_checks_during_burst"], 5)
+            self.assertEqual(burst["fixed"]["details"]["right_password_same_client"], 429)
+            self.assertEqual(burst["vulnerable"]["details"]["password_checks_during_burst"], 30)
+            for case in ("host-header-required-single", "duplicate-singleton-fields"):
+                for label, result in status[case]["observed"]["fixed"]["details"]["results"].items():
+                    self.assertEqual((result["status"], result["connection_close"]), (400, True), f"{case}: {label}")
+            for label, result in status["server-errors-are-problem-json"]["observed"]["fixed"]["details"]["results"].items():
+                if label.startswith("empty line"):
+                    self.assertEqual(result["status"], 200)
+                else:
+                    self.assertEqual(result["content_type"], "application/problem+json", label)
+                    self.assertFalse(result["echoes_input"], label)
+            self.assertEqual(status["header-section-size-cap"]["observed"]["fixed"]["details"]["big"]["status"], 431)
+            self.assertEqual(status["expect-100-continue-respects-body-cap"]["observed"]["fixed"]["details"]
+                             ["oversized_statuses"], [413])
+            sizes = status["unauthenticated-state-bounded"]["observed"]["fixed"]["details"]["sizes"]
+            self.assertLessEqual(sizes["sessions"], 256)
+            self.assertLessEqual(sizes["oauth_tx"], 256)
+            self.assertLessEqual(sizes["login_failure_keys"], 64)
             throttle = status["login-throttling"]["observed"]["fixed"]["details"]
             self.assertEqual(throttle["first_429_at_attempt"], 6)
             self.assertEqual(throttle["right_password_same_client"], 429)
@@ -461,7 +492,8 @@ class FixedImplementationTests(unittest.TestCase):
         self.assertIsNone(check([start, *good, b"\r\n"]))
         bad = {b"Content-Length : 5\r\n": "whitespace", b"Transfer-Encoding\t: chunked\r\n": "whitespace",
                b"X-Pad: a\rContent-Length: 5\r\n": "bare CR", b"X-Pad: a\r\r\n": "bare CR",
-               b"X-Pad: a\n": "bare CR or LF", b" folded\r\n": "folding", b"\tfolded\r\n": "folding",
+               b"X-Pad: a\n": "bare CR or LF", b"\n": "bare LF ending the header section",
+               b" folded\r\n": "folding", b"\tfolded\r\n": "folding",
                b"X-Nul: a\x00b\r\n": "invalid field line", b"X-Vt: a\x0bb\r\n": "invalid field line",
                b"X-Del: a\x7f\r\n": "invalid field line", b"Bad(Name): x\r\n": "invalid field line",
                b": novalue\r\n": "invalid field line", b"NoColon\r\n": "invalid field line"}
@@ -472,6 +504,91 @@ class FixedImplementationTests(unittest.TestCase):
         for request_line in (b"GET /x\rHTTP/1.1\r\n", b"GET /x HTTP/1.1\n", b"GET  /x HTTP/1.1\r\n",
                              b"GET /\x00 HTTP/1.1\r\n"):
             self.assertIn("request line", check([request_line, b"\r\n"]), request_line)
+
+    def test_host_and_singleton_field_rules(self):
+        import email.message
+        def msg(*pairs):
+            m = email.message.Message()
+            for k, v in pairs:
+                m[k] = v
+            return m
+        check = self.core.strict_field_problem
+        for host in ("127.0.0.1:8080", "app.example.test", "[::1]:443", "a"):
+            self.assertIsNone(check(msg(("Host", host)), "HTTP/1.1"), host)
+        self.assertIn("Host", check(msg(), "HTTP/1.1"))
+        self.assertIsNone(check(msg(), "HTTP/1.0"))
+        for host in ("a b@c", "a@b", "", "x/y"):
+            self.assertIn("invalid Host", check(msg(("Host", host)), "HTTP/1.1"), host)
+        for name in self.core.SINGLETON_FIELDS:
+            self.assertIn(f"more than one {name}", check(msg(("Host", "a"), (name, "1"), (name, "2")), "HTTP/1.1")
+                          if name != "host" else check(msg(("Host", "a"), ("Host", "b")), "HTTP/1.1"), name)
+
+    def test_concurrent_login_failures_check_the_password_at_most_five_times(self):
+        import threading
+        calls, lock, real = [0], threading.Lock(), self.env.check_password
+        def slow(username, password):
+            with lock:
+                calls[0] += 1
+            return real(username, password)
+        self.env.check_password = slow
+        barrier, statuses = threading.Barrier(20), []
+        def attempt(i):
+            barrier.wait()
+            body = json.dumps({"username": "bob", "password": f"w{i}"}).encode()
+            statuses.append(self.app.handle(self.core.Request("POST", "/login", {}, io.BytesIO(body), len(body))).status)
+        threads = [threading.Thread(target=attempt, args=(i,)) for i in range(20)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(calls[0], 5)
+        self.assertEqual(sorted(statuses), [401] * 5 + [429] * 15)
+        self.assertEqual(len(self.app.login_failures[("account+client", "bob", "127.0.0.1")]), 5)
+
+    def test_successful_login_takes_its_reservation_back(self):
+        body = json.dumps({"username": "alice", "password": "alice-lab-password"}).encode()
+        self.assertEqual(self.call("POST", "/login", body=body).status, 200)
+        self.assertEqual(self.app.login_failures, {})
+
+    def test_oversized_numeric_ids_are_404(self):
+        alice, carol = self.env.token_for("alice"), self.env.token_for("carol")
+        big = "1" * 5000
+        for method, path, token in (("GET", f"/api/invoices/{big}", alice), ("PUT", f"/api/invoices/{big}", alice),
+                                    ("GET", f"/api/users/{big}", alice), ("GET", f"/api/reports/{big}", alice),
+                                    ("POST", f"/api/admin/users/{big}/disable", carol),
+                                    ("GET", "/api/invoices/\u0661\u0660\u0661", alice)):
+            self.assertEqual(self.call(method, path, {"Authorization": f"Bearer {token}"}).status, 404, path[:30])
+        self.assertEqual(self.env.log, [])
+
+    def test_archive_contents_that_cannot_be_extracted_are_400(self):
+        imports = self.env.sandbox / "imports"
+        for label, data in self.lab.archive_content_probes().items():
+            resp = self.call("POST", "/api/import/zip", body=data)
+            self.assertEqual(resp.status, 400, label)
+            self.assertEqual(dict(resp.headers)["Content-Type"], "application/problem+json", label)
+        self.assertEqual([p for p in imports.rglob("*") if p.is_file()] if imports.exists() else [], [])
+        self.assertEqual(self.env.log, [])
+
+    def test_anonymous_state_is_bounded(self):
+        for _ in range(self.fixed.MAX_ANON_SESSIONS + 50):
+            self.call("POST", "/session")
+            self.call("GET", "/oauth/login")
+        self.assertEqual(len(self.app.sessions), self.fixed.MAX_ANON_SESSIONS)
+        self.assertEqual(len(self.app.oauth_tx), self.fixed.MAX_OAUTH_TX)
+        login = self.call("POST", "/login", body=json.dumps({"username": "alice",
+                                                             "password": "alice-lab-password"}).encode())
+        self.assertEqual(login.status, 200)  # an authenticated session is added, not evicted
+        self.assertEqual(len(self.app.sessions), self.fixed.MAX_ANON_SESSIONS + 1)
+        self.env.clock.advance(self.fixed.OAUTH_TX_TTL + 1)
+        self.call("GET", "/oauth/login")
+        self.assertEqual(len(self.app.oauth_tx), 1)
+
+    def test_continue_is_offered_only_within_the_route_limit(self):
+        allowed = self.app.continue_allowed
+        self.assertTrue(allowed("POST", "/login", 100))
+        self.assertFalse(allowed("POST", "/login", 16 * 1024 + 1))
+        self.assertTrue(allowed("POST", "/api/import/zip", 1024 * 1024))
+        self.assertFalse(allowed("POST", "/nope", 1))
 
     def test_unparseable_target_is_a_400_not_a_dropped_connection(self):
         server, base = self.core.serve(self.app)

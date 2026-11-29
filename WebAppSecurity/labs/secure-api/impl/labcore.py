@@ -23,11 +23,13 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import http.client
 import ipaddress
 import json
 import re
 import secrets
 import socket
+import sys
 import threading
 import time
 import urllib.parse
@@ -52,6 +54,20 @@ CONTENT_LENGTH_RE = re.compile(r"[0-9]{1,20}")
 # line folding (RFC 9112 section 5.2), which fails the token rule and is refused.
 FIELD_LINE_RE = re.compile(rb"[!#$%&'*+\-.^_`|~0-9A-Za-z]+:[\t\x20-\x7e\x80-\xff]*\r\n\Z")
 REQUEST_LINE_RE = re.compile(rb"[A-Za-z]+ [\x21-\x7e]+ HTTP/[0-9]\.[0-9]\r\n\Z")
+# Strict framing also bounds the whole field section (http.client alone allows
+# 100 lines of 64 KiB each), times out a client that stops sending, and lets
+# the listen queue hold a burst of connections instead of resetting them.
+MAX_FIELD_SECTION = 16 * 1024
+STRICT_SOCKET_TIMEOUT = 5.0
+LISTEN_BACKLOG = 128
+# RFC 9112 section 3.2 and RFC 9110 section 7.2: Host = uri-host [ ":" port ].
+# The lab accepts a reg-name, an IPv4 address or a bracketed IPv6 literal.
+HOST_RE = re.compile(r"(?:[A-Za-z0-9._~!$&'()*+,;=%-]+|\[[0-9A-Fa-f:.]+\])(?::[0-9]{0,5})?")
+# Fields whose value is a single item: more than one field line for any of
+# them is refused, so a proxy that reads the first and an application that
+# reads the last cannot disagree about which value applies.
+SINGLETON_FIELDS = ("host", "authorization", "content-type", "cookie", "expect",
+                    "webhook-id", "webhook-timestamp", "webhook-signature")
 
 
 def b64url(data: bytes) -> str:
@@ -145,9 +161,12 @@ class Router:
         self.routes.append((method, re.compile(pattern + r"\Z"), func))
 
     def match(self, req: Request):
-        for method, regex, func in self.routes:
-            found = regex.match(req.path)
-            if found and method == req.method:
+        return self.lookup(req.method, req.path)
+
+    def lookup(self, method: str, path: str):
+        for route_method, regex, func in self.routes:
+            found = regex.match(path)
+            if found and route_method == method:
                 return func, found.groupdict()
         return None, {}
 
@@ -215,8 +234,10 @@ def strict_line_problem(lines: list[bytes]) -> str | None:
     if not lines or not REQUEST_LINE_RE.match(lines[0]):
         return "invalid request line (RFC 9112 section 3)"
     for line in lines[1:]:
-        if line in (b"\r\n", b"\n"):
+        if line == b"\r\n":
             break
+        if line == b"\n":  # a lone LF ending the header section
+            return "bare LF ending the header section (RFC 9112 section 2.2)"
         if FIELD_LINE_RE.match(line):
             continue
         if line[:1] in (b" ", b"\t"):
@@ -230,16 +251,44 @@ def strict_line_problem(lines: list[bytes]) -> str | None:
     return None
 
 
+def strict_field_problem(message, request_version: str) -> str | None:
+    """Field checks that need the parsed header block (strict framing only):
+    exactly one valid Host field in an HTTP/1.1 request (RFC 9112 section
+    3.2: a server MUST answer 400 otherwise), and at most one field line for
+    each name in SINGLETON_FIELDS."""
+    for name in SINGLETON_FIELDS:
+        if len(message.get_all(name) or []) > 1:
+            return f"more than one {name} field"
+    hosts = message.get_all("host") or []
+    if request_version == "HTTP/1.1":
+        if not hosts:
+            return "an HTTP/1.1 request must carry a Host field (RFC 9112 section 3.2)"
+        if not HOST_RE.fullmatch(hosts[0].strip(" \t")):
+            return "invalid Host field value (RFC 9112 section 3.2)"
+    return None
+
+
 class _LineRecorder:
     """Wraps the handler's rfile and keeps a copy of every line read with
-    readline() while ``on`` is set, so the raw request head can be checked."""
+    readline() while ``on`` is set, so the raw request head can be checked.
 
-    def __init__(self, raw):
-        self.raw, self.lines, self.on = raw, [], False
+    With ``limit`` set (strict framing), the field lines after the request
+    line may add up to at most ``limit`` bytes; past that, readline raises
+    http.client.LineTooLong, which http.server answers with 431."""
+
+    def __init__(self, raw, limit: int | None = None):
+        self.raw, self.lines, self.on, self.limit, self.used = raw, [], False, limit, 0
+
+    def reset(self):
+        self.lines, self.used = [], 0
 
     def readline(self, size=-1):
         line = self.raw.readline(size)
         if self.on:
+            if self.limit is not None and self.lines:
+                self.used += len(line)
+                if self.used > self.limit:
+                    raise http.client.LineTooLong(f"header section over {self.limit} bytes")
             self.lines.append(line)
         return line
 
@@ -252,17 +301,69 @@ def _handler_for(app):
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
+        # StreamRequestHandler applies this as the socket timeout, so a
+        # client that stalls mid-request is dropped (strict framing only).
+        timeout = STRICT_SOCKET_TIMEOUT if strict else None
+        if strict:
+            # Errors that http.server raises itself, before _dispatch runs
+            # (bad request line or version, too many or too long field
+            # lines, unknown method), use HTTP/1.1 status lines too.
+            default_request_version = "HTTP/1.1"
 
         def setup(self):
             super().setup()
-            self.rfile = _LineRecorder(self.rfile)
+            self.rfile = _LineRecorder(self.rfile, MAX_FIELD_SECTION if strict else None)
 
         def handle_one_request(self):
-            self.rfile.lines, self.rfile.on = [], True
+            self.rfile.reset()
+            self.rfile.on = True
             try:
                 super().handle_one_request()
             finally:
                 self.rfile.on = False
+
+        if strict:
+            def parse_request(self):
+                # RFC 9112 section 2.2: a server SHOULD ignore at least one
+                # empty line received before the request-line.
+                if self.raw_requestline == b"\r\n" and self.rfile.lines == [b"\r\n"]:
+                    self.rfile.reset()
+                    self.raw_requestline = self.rfile.readline(65537)
+                    if len(self.raw_requestline) > 65536:
+                        self.requestline, self.request_version, self.command = "", "HTTP/1.1", None
+                        self.send_error(414)
+                        return False
+                    if not self.raw_requestline:
+                        self.close_connection = True
+                        return False
+                if not self.raw_requestline.strip():
+                    self.requestline, self.command = "", None
+                    self.send_error(400)
+                    return False
+                return super().parse_request()
+
+            def send_error(self, code, message=None, explain=None):
+                """RFC 9457 problem details for the errors http.server
+                produces itself. The title is the standard reason phrase; the
+                client's method, target or version is never echoed. Then
+                close, discarding what the client still sends."""
+                self._finish_unread(problem(code, self.responses.get(code, ("Error",))[0]))
+
+            def handle_expect_100(self):
+                """RFC 9110 section 10.1.1: a server may answer with a final
+                status instead of 100 (Continue). The route's body limit is
+                checked first, so an oversized body is never invited."""
+                length, _, _ = strict_body_length(self.headers)
+                allowed = getattr(app, "continue_allowed", None)
+                try:
+                    target = urllib.parse.urlsplit(self.path).path
+                except ValueError:
+                    target = None
+                if (length is None or target is None or strict_line_problem(self.rfile.lines)
+                        or strict_field_problem(self.headers, self.request_version)
+                        or (allowed is not None and not allowed(self.command, target, length))):
+                    return True  # no 100; _dispatch answers (4xx) and closes
+                return super().handle_expect_100()
 
         def _send(self, resp):
             self.send_response(resp.status)
@@ -276,33 +377,14 @@ def _handler_for(app):
             """Answer, then close: half-close our side and discard what the
             client already sent (bounded), so the response is not lost to a
             TCP reset and no byte of it is parsed as another request."""
-            resp = problem(status, "Bad Request" if status == 400 else "Content Too Large", reason)
-            self.close_connection = True
-            self.send_response(resp.status)
-            for name, value in resp.headers:
-                self.send_header(name, value)
-            self.send_header("Content-Length", str(len(resp.body)))
-            self.send_header("Connection", "close")
-            self.end_headers()
-            self.wfile.write(resp.body)
-            try:
-                self.wfile.flush()
-                self.connection.shutdown(socket.SHUT_WR)
-                self.connection.settimeout(1.0)
-                budget = DRAIN_LIMIT
-                while budget > 0:
-                    chunk = self.rfile.read1(65536)
-                    if not chunk:
-                        break
-                    budget -= len(chunk)
-            except OSError:
-                pass
+            self._finish_unread(problem(status, "Bad Request" if status == 400 else "Content Too Large", reason))
 
         def _dispatch(self):
             self.rfile.on = False
             headers = {k.lower(): v for k, v in self.headers.items()}
             if strict:
-                reason = strict_line_problem(self.rfile.lines)
+                reason = strict_line_problem(self.rfile.lines) or strict_field_problem(
+                    self.headers, self.request_version)
                 if reason:
                     self._refuse_framing(400, reason)
                     return
@@ -328,8 +410,21 @@ def _handler_for(app):
                     resp = app.handle(req)
                 except Exception:  # never drop the connection without an answer
                     resp = problem(500, "Internal Server Error")
-            else:
-                resp = app.handle(req)
+                if not req.body_read and length:
+                    # Answer first, then close: a client that never sends the
+                    # declared body (or waits for a 100 that was not sent)
+                    # still gets its response, and the unread bytes are
+                    # discarded, bounded, after the answer.
+                    self._finish_unread(resp)
+                    return
+                self._send(resp)
+                return
+            resp = app.handle(req)
+            # INTENTIONALLY LAX (vulnerable_api.py, case
+            # slow-client-and-unread-body): the unread body is drained before
+            # the response is sent, with no socket timeout, so a client that
+            # declares a body and never sends it holds the thread and gets
+            # no answer.
             if not req.body_read and length:
                 remaining = min(length, DRAIN_LIMIT)
                 while remaining > 0:
@@ -341,12 +436,48 @@ def _handler_for(app):
                     self.close_connection = True
             self._send(resp)
 
+        def _finish_unread(self, resp):
+            """Send ``resp`` with Connection: close, half-close our side and
+            discard (bounded, with a short timeout) whatever the client
+            still sends, so the answer is not lost to a TCP reset."""
+            self.close_connection = True
+            self.send_response(resp.status)
+            for name, value in resp.headers:
+                self.send_header(name, value)
+            self.send_header("Content-Length", str(len(resp.body)))
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.wfile.write(resp.body)
+            try:
+                self.wfile.flush()
+                self.connection.shutdown(socket.SHUT_WR)
+                self.connection.settimeout(1.0)
+                budget = DRAIN_LIMIT
+                while budget > 0:
+                    chunk = self.rfile.read1(65536)
+                    if not chunk:
+                        break
+                    budget -= len(chunk)
+            except OSError:
+                pass
+
         do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = _dispatch
 
         def log_message(self, *args):  # keep CI output to the case table
             pass
 
     return Handler
+
+
+class _LoopbackHTTPServer(ThreadingHTTPServer):
+    daemon_threads = True
+    request_queue_size = LISTEN_BACKLOG  # socketserver's default is 5
+
+    def handle_error(self, request, client_address):
+        # A client that hangs up mid-exchange (the slow-client cases do on
+        # purpose) is not worth a traceback on stderr; anything else is.
+        if not isinstance(sys.exc_info()[1], OSError):
+            super().handle_error(request, client_address)
 
 
 def serve(app, host: str = LOOPBACK):
@@ -361,8 +492,7 @@ def serve(app, host: str = LOOPBACK):
         raise ValueError(f"refusing to bind {host!r}: give a literal loopback address") from None
     if not addr.is_loopback:
         raise ValueError(f"refusing to bind non-loopback address {host}")
-    server = ThreadingHTTPServer((host, 0), _handler_for(app))
-    server.daemon_threads = True
+    server = _LoopbackHTTPServer((host, 0), _handler_for(app))
     bound = server.server_address[0]
     if not ipaddress.ip_address(bound).is_loopback:  # belt and braces
         server.server_close()

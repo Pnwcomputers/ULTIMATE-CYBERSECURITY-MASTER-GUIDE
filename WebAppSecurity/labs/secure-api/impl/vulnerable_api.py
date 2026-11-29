@@ -45,7 +45,17 @@ class App:
     # The raw field lines are not checked, so "Content-Length : 52" ends the
     # header block and a bare CR splits one field line into two. An
     # unparseable request-target drops the connection with no answer
-    # (client-input-errors-not-5xx).
+    # (client-input-errors-not-5xx). Lax framing also means: a lone LF may
+    # end the header section (field-value-bare-cr), Host may be missing,
+    # repeated or invalid (host-header-required-single), Authorization and
+    # other single-value fields may repeat and the last one wins
+    # (duplicate-singleton-fields), http.server's own errors are text/html
+    # pages and a leading empty line drops the connection
+    # (server-errors-are-problem-json), the header section is bounded only by
+    # the standard library's 100 lines of 64 KiB (header-section-size-cap), there is
+    # no connection timeout and an unread body is drained before the answer
+    # (slow-client-and-unread-body), and 100 (Continue) is sent before the
+    # route is known (expect-100-continue-respects-body-cap).
     STRICT_FRAMING = False
 
     def __init__(self, env: labcore.LabEnv):
@@ -58,6 +68,8 @@ class App:
         # The authorization server refuses a reused code but leaves the
         # tokens it already issued from that code active.
         env.auth_server_revokes_on_code_reuse = False
+        # numeric-path-id-overflow-not-5xx: \d+ has no length bound, so int()
+        # raises ValueError past 4300 digits and the handler answers 500.
         r = self.router = labcore.Router()
         r.add("GET", r"/api/invoices/(?P<iid>\d+)", self.get_invoice)
         r.add("PUT", r"/api/invoices/(?P<iid>\d+)", self.put_invoice)
@@ -214,13 +226,16 @@ class App:
         return json.loads(labcore.b64url_decode(payload_b64))
 
     # ---- session-* --------------------------------------------------------
+    # unauthenticated-state-bounded: every POST /session stores a session
+    # that is never evicted.
     def session_start(self, req):
         sid = secrets.token_urlsafe(24)
         self.sessions[sid] = {"user_id": None}
         return json_response(200, {"anonymous": True}, [("Set-Cookie", f"sid={sid}; Path=/")])
 
     # session-rotation-on-login: an existing session ID is reused after login.
-    # login-throttling: no limit on failed logins.
+    # login-throttling / login-throttling-concurrent-burst: no limit on
+    # failed logins, sequential or concurrent.
     # session-cookie-attributes: no Secure, HttpOnly, SameSite or __Host-.
     def login(self, req):
         body = parse_json_object(req) or {}
@@ -295,7 +310,9 @@ class App:
     # ---- archive-zip-slip / archive-decompression-bomb -------------------
     # Member names are joined to the destination unchecked, and members are
     # inflated with no size limit. (zipfile.extract() would strip "..";
-    # this hand-rolled loop is the bug.)
+    # this hand-rolled loop is the bug.) archive-contents-errors-not-5xx: a
+    # corrupt, encrypted, deflate64 or badly encoded member, or a path over
+    # PATH_MAX, raises from zipfile or open() and is answered with a 500.
     def import_zip(self, req):
         dest = self.env.sandbox / "imports" / secrets.token_hex(8)
         dest.mkdir(parents=True)
@@ -312,6 +329,8 @@ class App:
 
     # ---- xml-external-entity ---------------------------------------------
     # SAX parser with external general entities switched on.
+    # xml-encoding-errors-not-5xx: an encoding declaration Expat cannot
+    # handle raises, and the handler answers 500 with a traceback.
     def parse_xml(self, req):
         chunks: list[str] = []
         root: list[str] = []
@@ -347,6 +366,8 @@ class App:
     # ---- graphql-* --------------------------------------------------------
     # Default validation only: no depth, alias or introspection limits, so
     # graphql-fragment-fanout and graphql-aliases-through-fragments execute.
+    # graphql-operation-selection: operationName is ignored, and a document
+    # with two operations is answered 200 with an error.
     def graphql(self, req):
         from graphql import graphql_sync
         schema, root = labcore.graphql_schema_and_root(self.env)
