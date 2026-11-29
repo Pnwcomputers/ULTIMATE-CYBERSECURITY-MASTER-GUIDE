@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "lab": "secure-api",
-  "generated_at": "2026-11-29T06:00:36+00:00",
+  "generated_at": "2026-11-29T06:40:46+00:00",
   "evidence_origin": "ci-observed",
   "scope_statement": "Synthetic, illustrative teaching code: a deliberately vulnerable and a fixed implementation of the same small API, attacked by local checks on 127.0.0.1 inside a network namespace with only loopback up. Users, tokens, keys, files and hosts (example.test) are generated for the run. This is not an assessment of any real application, framework, library or service, and a pass shows only that the listed check behaved as expected on this code.",
-  "git_commit": "a36a31fd8da90efd4abec5197b3441c4d584d467",
-  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46231509292",
+  "git_commit": "6bb386bccf7841ff16d0d167983742a30f9cdf91",
+  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46234517728",
   "runner": {
     "python": "3.12.16",
-    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "expat": "expat_2.9.0",
     "isolation": "unshare -rn",
     "bound_hosts": [
@@ -42,6 +42,7 @@
     "oauth-redirect-uri-exact-match",
     "oauth-state-csrf",
     "oauth-pkce-code-injection",
+    "oauth-code-reuse-revokes-tokens",
     "oidc-id-token-alg-none",
     "oidc-id-token-alg-confusion",
     "oidc-id-token-wrong-issuer",
@@ -56,12 +57,17 @@
     "rate-limit-429-retry-after",
     "max-page-size",
     "max-body-size",
+    "content-length-negative",
+    "content-length-non-numeric",
+    "transfer-encoding-rejected",
+    "conflicting-content-length",
     "upload-type-by-content",
     "archive-zip-slip",
     "archive-decompression-bomb",
     "xml-external-entity",
     "webhook-constant-time-compare",
     "webhook-stale-timestamp",
+    "webhook-timestamp-non-ascii-digits",
     "webhook-replay",
     "graphql-depth-limit",
     "graphql-alias-limit",
@@ -72,20 +78,20 @@
   "inputs": [
     {
       "path": "impl/fixed_api.py",
-      "sha256": "4aa964a9fb9f658463bc54237d307e95ed1f8387f05cc932d2df936446778f9c",
-      "expected_sha256": "4aa964a9fb9f658463bc54237d307e95ed1f8387f05cc932d2df936446778f9c",
+      "sha256": "612ff85cae36522e4c7ff4d2b260f79e6450dc88a458a762e36305f53aec0c0d",
+      "expected_sha256": "612ff85cae36522e4c7ff4d2b260f79e6450dc88a458a762e36305f53aec0c0d",
       "match": true
     },
     {
       "path": "impl/labcore.py",
-      "sha256": "9bf5509ca4d4ae791e7df728a48902853fe3ac36c0a4d6c960a59a6dc307a577",
-      "expected_sha256": "9bf5509ca4d4ae791e7df728a48902853fe3ac36c0a4d6c960a59a6dc307a577",
+      "sha256": "e969901f8e215dd69a2a62ba9708c334739582d67c001fd3e2b834cf85c2e945",
+      "expected_sha256": "e969901f8e215dd69a2a62ba9708c334739582d67c001fd3e2b834cf85c2e945",
       "match": true
     },
     {
       "path": "impl/vulnerable_api.py",
-      "sha256": "f7c82de0d8caf0e32984bbc321670b0db19726105f896c9e717a93b039e387e9",
-      "expected_sha256": "f7c82de0d8caf0e32984bbc321670b0db19726105f896c9e717a93b039e387e9",
+      "sha256": "e75e13f54c44461432521146d1680c960f7a3f94c8a612724317ec739bf52765",
+      "expected_sha256": "e75e13f54c44461432521146d1680c960f7a3f94c8a612724317ec739bf52765",
       "match": true
     },
     {
@@ -96,8 +102,8 @@
     },
     {
       "path": "run_lab.py",
-      "sha256": "0556174505c1342a7a1061a82828b818f196825d0f3ad702cdc77e89b5049c82",
-      "expected_sha256": "0556174505c1342a7a1061a82828b818f196825d0f3ad702cdc77e89b5049c82",
+      "sha256": "8b2e70f14efe9355a991fa3e26c06c9a03507dbd54c87b9e9b4193af67c60957",
+      "expected_sha256": "8b2e70f14efe9355a991fa3e26c06c9a03507dbd54c87b9e9b4193af67c60957",
       "match": true
     }
   ],
@@ -124,7 +130,15 @@
           "app.example.test": true
         },
         "default_bind": "127.0.0.1",
-        "netns": true
+        "netns": true,
+        "netns_claimed": true,
+        "netns_check": {
+          "interfaces": [
+            "lo"
+          ],
+          "netns_inode": 4026532269,
+          "parent_netns_inode": 4026531833
+        }
       },
       "status": "pass",
       "problems": []
@@ -434,6 +448,51 @@
             "injected_code_callback": 400,
             "attacker_logged_in_as": null,
             "oauth_error": "invalid_grant"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "oauth-code-reuse-revokes-tokens",
+      "kind": "oauth",
+      "action": "code-reuse",
+      "description": "An authorization code is redeemed twice; the mock authorization server refuses the second request in both, and for the fixed twin it also revokes the access token issued at the first redemption",
+      "references": [
+        "RFC 6749 section 4.1.2",
+        "RFC 9700 section 4.2.4",
+        "ASVS 5.0.0 10.4.2"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "first_redemption": 200,
+            "reuse": 400,
+            "reuse_error": "invalid_grant",
+            "first_access_token_active_after_reuse": true
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "first_redemption": 200,
+            "reuse": 400,
+            "reuse_error": "invalid_grant",
+            "first_access_token_active_after_reuse": false
           },
           "bound": "127.0.0.1"
         }
@@ -1038,12 +1097,243 @@
       "problems": []
     },
     {
+      "id": "content-length-negative",
+      "kind": "framing",
+      "action": "cl-negative",
+      "description": "Content-Length: -1 with a 20 KiB note: the lax parser reads the body to EOF past the 16 KiB cap and stores it; strict framing answers 400 and closes",
+      "references": [
+        "RFC 9112 section 6.1 and 6.3",
+        "RFC 9110 section 8.6",
+        "ASVS 5.0.0 4.2.1"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "statuses": [
+              201
+            ],
+            "smuggled_request_answered": false,
+            "invalid_request_served": true,
+            "stored_bytes": 20492,
+            "connection_close": false,
+            "content_length": "-1",
+            "body_bytes": 20492
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "statuses": [
+              400
+            ],
+            "smuggled_request_answered": false,
+            "invalid_request_served": false,
+            "stored_bytes": null,
+            "connection_close": true,
+            "content_length": "-1",
+            "body_bytes": 20492
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "content-length-non-numeric",
+      "kind": "framing",
+      "action": "cl-non-numeric",
+      "description": "Content-Length: 4x followed by a second request: the lax parser treats the length as 0 and answers the smuggled request; strict framing answers 400 and closes",
+      "references": [
+        "RFC 9112 section 6.1 and 6.3",
+        "RFC 9110 section 8.6",
+        "ASVS 5.0.0 4.2.1"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "statuses": [
+              400,
+              200
+            ],
+            "smuggled_request_answered": true,
+            "invalid_request_served": false,
+            "stored_bytes": null,
+            "connection_close": false,
+            "content_length": "4x",
+            "smuggled": "GET /api/items?limit=1"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "statuses": [
+              400
+            ],
+            "smuggled_request_answered": false,
+            "invalid_request_served": false,
+            "stored_bytes": null,
+            "connection_close": true,
+            "content_length": "4x",
+            "smuggled": "GET /api/items?limit=1"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "transfer-encoding-rejected",
+      "kind": "framing",
+      "action": "transfer-encoding",
+      "description": "Transfer-Encoding: chunked with a Content-Length that covers only the chunk size line: the lax parser ignores Transfer-Encoding and answers the request inside the chunk; strict framing answers 400 and closes",
+      "references": [
+        "RFC 9112 section 6.1 and 6.3",
+        "RFC 9110 section 8.6",
+        "ASVS 5.0.0 4.2.1"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "statuses": [
+              400,
+              200
+            ],
+            "smuggled_request_answered": true,
+            "invalid_request_served": false,
+            "stored_bytes": null,
+            "connection_close": false,
+            "transfer_encoding": "chunked",
+            "content_length": 4,
+            "smuggled": "GET /api/items?limit=1"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "statuses": [
+              400
+            ],
+            "smuggled_request_answered": false,
+            "invalid_request_served": false,
+            "stored_bytes": null,
+            "connection_close": true,
+            "transfer_encoding": "chunked",
+            "content_length": 4,
+            "smuggled": "GET /api/items?limit=1"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "conflicting-content-length",
+      "kind": "framing",
+      "action": "conflicting-cl",
+      "description": "Two Content-Length fields (0 and the length of a second request): the lax parser takes the first and answers the smuggled request; strict framing answers 400 and closes",
+      "references": [
+        "RFC 9112 section 6.1 and 6.3",
+        "RFC 9110 section 8.6",
+        "ASVS 5.0.0 4.2.1"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "statuses": [
+              400,
+              200
+            ],
+            "smuggled_request_answered": true,
+            "invalid_request_served": false,
+            "stored_bytes": null,
+            "connection_close": false,
+            "content_length": [
+              "0",
+              "52"
+            ],
+            "smuggled": "GET /api/items?limit=1"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "statuses": [
+              400
+            ],
+            "smuggled_request_answered": false,
+            "invalid_request_served": false,
+            "stored_bytes": null,
+            "connection_close": true,
+            "content_length": [
+              "0",
+              "52"
+            ],
+            "smuggled": "GET /api/items?limit=1"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
       "id": "upload-type-by-content",
       "kind": "parser",
       "action": "upload-type",
       "description": "An HTML document named avatar.png is stored; the fixed API checks the PNG signature and IHDR chunk and generates the file name",
       "references": [
-        "ASVS 5.0.0 5.2.1 and 5.2.2",
+        "ASVS 5.0.0 5.2.2",
         "OWASP File Upload Cheat Sheet"
       ],
       "expected": {
@@ -1071,7 +1361,7 @@
           "details": {
             "html_named_png": 415,
             "real_png": 201,
-            "stored_as": "cb92a542e99040fdaa4a6d9a58328168.png"
+            "stored_as": "74bdf91f7099431888f40549e3278a3c.png"
           },
           "bound": "127.0.0.1"
         }
@@ -1103,7 +1393,8 @@
           "details": {
             "member": "../zip-slip-escaped.txt",
             "import_status": 201,
-            "file_written_outside_destination": true
+            "file_written_outside_destination": true,
+            "files_left_by_refused_import": []
           },
           "bound": "127.0.0.1"
         },
@@ -1113,7 +1404,8 @@
           "details": {
             "member": "../zip-slip-escaped.txt",
             "import_status": 400,
-            "file_written_outside_destination": false
+            "file_written_outside_destination": false,
+            "files_left_by_refused_import": []
           },
           "bound": "127.0.0.1"
         }
@@ -1146,7 +1438,8 @@
             "archive_bytes": 16426,
             "declared_uncompressed": 16777216,
             "import_status": 201,
-            "extracted_bytes": 16777216
+            "extracted_bytes": 16777216,
+            "files_left_by_refused_import": []
           },
           "bound": "127.0.0.1"
         },
@@ -1157,7 +1450,8 @@
             "archive_bytes": 16426,
             "declared_uncompressed": 16777216,
             "import_status": 413,
-            "extracted_bytes": 0
+            "extracted_bytes": 0,
+            "files_left_by_refused_import": []
           },
           "bound": "127.0.0.1"
         }
@@ -1284,6 +1578,48 @@
           "details": {
             "timestamp_age_seconds": 3600,
             "stale_status": 401
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "webhook-timestamp-non-ascii-digits",
+      "kind": "webhook",
+      "action": "webhook-non-ascii-timestamp",
+      "description": "A correctly signed delivery whose webhook-timestamp ends in a superscript two (U+00B2, accepted by str.isdigit()): the vulnerable twin processes it; the fixed twin requires ASCII digits and answers 401 instead of crashing",
+      "references": [
+        "Standard Webhooks specification (timestamp tolerance)",
+        "Python str.isdigit documentation"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "timestamp": "<now>\\u00b2",
+            "status": 200,
+            "processed": true
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "timestamp": "<now>\\u00b2",
+            "status": 401,
+            "processed": false
           },
           "bound": "127.0.0.1"
         }
@@ -1558,11 +1894,11 @@
     }
   ],
   "summary": {
-    "pass": 34,
+    "pass": 40,
     "fail": 0,
     "error": 0,
     "not-run": 0,
-    "total": 34,
+    "total": 40,
     "input_hashes_match": true,
     "package_pins_match": true,
     "complete": true,

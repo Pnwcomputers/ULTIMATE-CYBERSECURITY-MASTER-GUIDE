@@ -1,6 +1,6 @@
 # Secure API Lab: Vulnerable vs Fixed
 
-_Last reviewed: 2026-11-28 (34 of 34 cases passed in CI run 46231509292; synthetic, illustrative teaching code only)_
+_Last reviewed: 2026-11-28 (40 of 40 cases passed in CI run 46234517728; synthetic, illustrative teaching code only)_
 
 **Prerequisites:** [Web application testing methodology](../../methodology.md) · [OWASP Top 10 overview](../../owasp-top-10.md) · [Web application security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
 
@@ -123,11 +123,11 @@ The references are the requirement or section each check is built from: [OWASP A
 
 ## Observed CI Evidence
 
-Evidence: [`evidence/ci-run-46231509292.json`](./evidence/ci-run-46231509292.json), downloaded from the `secure-api-evidence-46231509292` artifact of [CI run 46231509292](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46231509292) (commit `a36a31f`).
+Evidence: [`evidence/ci-run-46234517728.json`](./evidence/ci-run-46234517728.json), downloaded from the `secure-api-evidence-46234517728` artifact of [CI run 46234517728](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46234517728) (commit `6bb386b`).
 
-- **Runner:** Python 3.12.16 on `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`, `expat_2.9.0`, isolation `unshare -rn`; every server bound `127.0.0.1`.
+- **Runner:** Python 3.12.16 on `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39`, `expat_2.9.0`, isolation `unshare -rn` (verified: the only interface was `lo` and the namespace inode differed from the parent's); every server bound `127.0.0.1`.
 - **Dependencies:** PyJWT 2.15.1, cryptography 50.0.2, cffi 2.1.1, pycparser 3.12, defusedxml 0.7.1, graphql-core 3.3.2, all matching the pins.
-- **Summary:** 34 of 34 cases passed, with input hashes and dependency versions matching the manifest. In every non-probe case the vulnerable side reported `flaw_detected: true`, the fixed side `false`, and both sanity checks held.
+- **Summary:** 40 of 40 cases passed, with input hashes and dependency versions matching the manifest. In every non-probe case the vulnerable side reported `flaw_detected: true`, the fixed side `false`, and both sanity checks held.
 
 | Case | Kind | Vulnerable (flaw detected) | Fixed (no flaw) | Observed |
 | --- | --- | --- | --- | --- |
@@ -139,6 +139,7 @@ Evidence: [`evidence/ci-run-46231509292.json`](./evidence/ci-run-46231509292.jso
 | `oauth-redirect-uri-exact-match` | oauth | code sent to the attacker URI | `invalid_request` | observed pass |
 | `oauth-state-csrf` | oauth | callback 200, logged in as `mallory` | callback 400, not logged in | observed pass |
 | `oauth-pkce-code-injection` | oauth | no PKCE, callback 200, logged in as `bob` | method `S256`, callback 400, not logged in, `invalid_grant` | observed pass |
+| `oauth-code-reuse-revokes-tokens` | oauth | first redemption 200, reuse 400 `invalid_grant`, first access token still active | first redemption 200, reuse 400 `invalid_grant`, first access token revoked | observed pass |
 | `oidc-id-token-alg-none` | oidc | accepted | `InvalidAlgorithmError` | observed pass |
 | `oidc-id-token-alg-confusion` | oidc | accepted | `InvalidAlgorithmError` | observed pass |
 | `oidc-id-token-wrong-issuer` | oidc | accepted | `InvalidIssuerError` | observed pass |
@@ -153,12 +154,17 @@ Evidence: [`evidence/ci-run-46231509292.json`](./evidence/ci-run-46231509292.jso
 | `rate-limit-429-retry-after` | resource | 0 of 8 got 429 | 3 of 8 got 429, `Retry-After: 60` | observed pass |
 | `max-page-size` | resource | 500 items | 50 items | observed pass |
 | `max-body-size` | resource | 1 MiB body: 201 | 1 MiB body: 413 | observed pass |
+| `content-length-negative` | framing | 201, 20492 bytes stored (cap 16 KiB) | 400, `Connection: close` | observed pass |
+| `content-length-non-numeric` | framing | responses 400 then 200: smuggled request answered | one 400, `Connection: close` | observed pass |
+| `transfer-encoding-rejected` | framing | responses 400 then 200: smuggled request answered | one 400, `Connection: close` | observed pass |
+| `conflicting-content-length` | framing | responses 400 then 200: smuggled request answered | one 400, `Connection: close` | observed pass |
 | `upload-type-by-content` | parser | HTML as PNG: 201 | HTML as PNG: 415 | observed pass |
-| `archive-zip-slip` | parser | 201, written outside: true | 400, written outside: false | observed pass |
-| `archive-decompression-bomb` | parser | 201, 16777216 bytes extracted | 413, 0 bytes extracted | observed pass |
+| `archive-zip-slip` | parser | 201, written outside: true | 400, written outside: false, files left: none | observed pass |
+| `archive-decompression-bomb` | parser | 201, 16777216 bytes extracted | 413, 0 bytes extracted, files left: none | observed pass |
 | `xml-external-entity` | parser | 200, secret in response: true | 400, secret in response: false | observed pass |
 | `webhook-constant-time-compare` | webhook | `compare_digest` calls: 0 | `compare_digest` calls: 1 | observed pass |
 | `webhook-stale-timestamp` | webhook | 1-hour-old delivery: 200 | 1-hour-old delivery: 401 | observed pass |
+| `webhook-timestamp-non-ascii-digits` | webhook | 200, processed | 401, not processed | observed pass |
 | `webhook-replay` | webhook | processed 2 time(s) | processed 1 time(s) | observed pass |
 | `graphql-depth-limit` | graphql | 200 | 400, "query depth 8 exceeds the limit of 5" | observed pass |
 | `graphql-alias-limit` | graphql | 200 | 400, "30 aliases exceed the limit of 10" | observed pass |
