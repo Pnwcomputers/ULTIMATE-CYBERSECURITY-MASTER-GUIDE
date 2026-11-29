@@ -1,6 +1,6 @@
 # Backup & Restore Recovery Lab
 
-_Last reviewed: 2026-11-29 (18 of 18 cases passed in CI run 46240939395; synthetic, illustrative files only)_
+_Last reviewed: 2026-11-29 (18 of 18 cases passed in CI run 46244151474; synthetic, illustrative files only)_
 
 **Prerequisites:** [Incident Response index](../../../README.md) · [Cybersecurity playbooks: ransomware incident](../../../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · Linux with `unshare` and Python 3.12 for a local run.
 
@@ -107,7 +107,7 @@ The first command downloads from GitHub. A local run writes `evidence_origin: lo
 
 ## 📊 Observed CI Evidence
 
-Evidence: [`evidence/ci-run-46240939395.json`](./evidence/ci-run-46240939395.json), downloaded from the `recovery-evidence-46240939395` artifact of [CI run 46240939395](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240939395) (commit `7142e39`). The run before it, [46240815742](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240815742) on commit `eea3225`, also passed 18 of 18 with the looser expectations of that commit; its messages are what the current expectations pin.
+Evidence: [`evidence/ci-run-46244151474.json`](./evidence/ci-run-46244151474.json), downloaded from the `recovery-evidence-46244151474` artifact of [CI run 46244151474](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46244151474) (commit `fc03734`). Earlier runs gave the same 18 of 18 result: [46240939395](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240939395) on commit `7142e39`, before the simulator docstring correction, and [46240815742](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240815742) on commit `eea3225`, with the looser expectations of that commit; its messages are what the current expectations pin.
 
 - **Runner:** Python 3.12.16 on `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`, whole run inside `unshare -rn` with only loopback up.
 - **Tools:** restic 0.20.0 and rest-server 0.15.0, both matching the pins. `install_tools.py` found the rest-server binary at `rest-server_0.15.0_linux_amd64/rest-server` inside the tarball.
@@ -132,7 +132,7 @@ Evidence: [`evidence/ci-run-46240939395.json`](./evidence/ci-run-46240939395.jso
 | `contrast-forget-allowed-without-append-only` | append-only | rc 0, one of two snapshots removed | observed pass |
 | `negative-corrupted-pack-detected` | integrity | rc 1, `ciphertext verification failed` in the flipped 4.0 MiB pack, then `restic repair packs <id>` advice and `Fatal: repository contains errors` | observed pass |
 | `documented-check-without-read-data` | integrity | rc 0, `no errors were found` on the same corrupted repository | observed pass |
-| `measure-restore-and-data-age` | measure | restore 0.717 s; data age at event 1.577 s; event to restored 5.823 s; 10 files recovered; lost `late/written-after-baseline.txt` (lab-only) | observed pass |
+| `measure-restore-and-data-age` | measure | restore 0.671 s; data age at event 1.404 s; event to restored 5.503 s; 10 files recovered; lost `late/written-after-baseline.txt` (lab-only) | observed pass |
 
 ## 🔍 Evidence Interpretation
 

@@ -1,6 +1,6 @@
 # 🧱 Backup Isolation & Restore Testing
 
-_Last reviewed: 2026-11-29 (standards and vendor documentation checked; the restic and rest-server behaviour below was observed in [CI run 46240939395](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240939395); S3 Object Lock and offline media were not exercised)_
+_Last reviewed: 2026-11-29 (standards and vendor documentation checked; the restic and rest-server behaviour below was observed in [CI run 46244151474](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46244151474); S3 Object Lock and offline media were not exercised)_
 
 **Prerequisites:** [Recovery index](./README.md) · [Backup & restore recovery lab](./labs/backup-restore/README.md)
 

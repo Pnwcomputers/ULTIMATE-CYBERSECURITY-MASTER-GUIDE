@@ -1,6 +1,6 @@
 # ⏱️ RPO & RTO Validation
 
-_Last reviewed: 2026-11-29 (definitions from the NIST glossary and SP 800-209; the worked example is the lab's [CI run 46240939395](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240939395) on synthetic data and is not an RPO or RTO for any real system)_
+_Last reviewed: 2026-11-29 (definitions from the NIST glossary and SP 800-209; the worked example is the lab's [CI run 46244151474](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46244151474) on synthetic data and is not an RPO or RTO for any real system)_
 
 **Prerequisites:** [Recovery index](./README.md) · [Recovery dependency mapping](./recovery-dependency-mapping.md) · [Backup & restore recovery lab](./labs/backup-restore/README.md)
 
@@ -54,16 +54,16 @@ Two cautions:
 
 ## 🧪 Worked Example From The Lab
 
-The [backup & restore lab](./labs/backup-restore/README.md) records these values in its `measure-restore-and-data-age` case. From the committed evidence [`ci-run-46240939395.json`](./labs/backup-restore/evidence/ci-run-46240939395.json):
+The [backup & restore lab](./labs/backup-restore/README.md) records these values in its `measure-restore-and-data-age` case. From the committed evidence [`ci-run-46244151474.json`](./labs/backup-restore/evidence/ci-run-46244151474.json):
 
 | Field | Observed value |
 | --- | --- |
-| `baseline_snapshot_time` | 2026-11-29T08:05:49.551560843Z |
-| `event_time` | 2026-11-29T08:05:51.128269+00:00 |
-| `restore_finished` | 2026-11-29T08:05:56.951571+00:00 |
-| `data_age_at_event_seconds` | 1.577 |
-| `restore_duration_seconds` | 0.717 |
-| `outage_to_restored_seconds` | 5.823 |
+| `baseline_snapshot_time` | 2026-11-29T08:46:28.581903813Z |
+| `event_time` | 2026-11-29T08:46:29.985775+00:00 |
+| `restore_finished` | 2026-11-29T08:46:35.488507+00:00 |
+| `data_age_at_event_seconds` | 1.404 |
+| `restore_duration_seconds` | 0.671 |
+| `outage_to_restored_seconds` | 5.503 |
 | `recovered_files` | 10 |
 | `lost_files` | `late/written-after-baseline.txt` |
 
