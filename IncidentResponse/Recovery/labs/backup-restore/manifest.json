@@ -181,9 +181,13 @@
         "forget",
         "@BASELINE@"
       ],
-      "description": "restic forget <baseline> through the append-only server exits 3 (could not remove snapshots); the baseline is still listed",
+      "description": "restic forget <baseline> through the append-only server exits 3 with 'failed to remove one or more snapshots'; the baseline is still listed",
       "expect": {
         "returncode": 3,
+        "output_contains": [
+          "unable to remove snapshot/",
+          "failed to remove one or more snapshots"
+        ],
         "fields": {
           "baseline_still_listed": true,
           "snapshot_count": 2
@@ -204,6 +208,10 @@
       "description": "restic forget --keep-last 1 --prune exits 3 and the baseline is still listed",
       "expect": {
         "returncode": 3,
+        "output_contains": [
+          "unable to remove snapshot/",
+          "failed to remove one or more snapshots"
+        ],
         "fields": {
           "baseline_still_listed": true,
           "snapshot_count": 2
@@ -298,10 +306,12 @@
         "check",
         "--read-data"
       ],
-      "description": "After one byte in the largest pack file of the second repository is flipped, restic check --read-data exits 1 with 'repository contains errors'",
+      "description": "After one byte in the largest pack file of the second repository is flipped, restic check --read-data exits 1, reports 'ciphertext verification failed' for the pack and ends with 'repository contains errors'",
       "expect": {
         "returncode": 1,
         "output_contains": [
+          "ciphertext verification failed",
+          "The repository contains damaged pack files",
           "repository contains errors"
         ]
       }
@@ -315,7 +325,7 @@
       "restic_args": [
         "check"
       ],
-      "description": "Plain restic check (no --read-data) on the same corrupted repository: records whether a structure-only check notices a flipped byte inside a pack",
+      "description": "Plain restic check (no --read-data) on the same corrupted repository: exits 0 with 'no errors were found': a structure-only check does not read pack contents",
       "expect": {
         "returncode": 0,
         "output_contains": [

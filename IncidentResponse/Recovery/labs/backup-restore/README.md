@@ -72,15 +72,15 @@ These are the expectations in `manifest.json`, not observations.
 | `simulated-destructive-event` | event | The benign simulator overwrites and renames all 11 sandbox files; none of the original hashes remain |
 | `negative-simulator-refuses-outside-sandbox` | event | The simulator exits 2 and changes nothing when `--data` is outside the sandbox or the sandbox has no marker |
 | `backup-post-event` | backup | A scheduled-style backup after the event succeeds, so the damaged state becomes the latest snapshot (2 snapshots) |
-| `append-only-forget-refused` | append-only | `restic forget <baseline>` exits 3 ("error removing one or more snapshots" in restic's help text); the baseline is still listed |
-| `append-only-forget-prune-refused` | append-only | `restic forget --keep-last 1 --prune` exits 3; the baseline is still listed |
+| `append-only-forget-refused` | append-only | `restic forget <baseline>` exits 3 (restic's help text: "error removing one or more snapshots") with "unable to remove snapshot/..." and "failed to remove one or more snapshots"; the baseline is still listed |
+| `append-only-forget-prune-refused` | append-only | `restic forget --keep-last 1 --prune` exits 3 with the same messages; the baseline is still listed |
 | `append-only-http-delete-refused` | append-only | Raw `DELETE /snapshots/<baseline>` and `DELETE /config` return 403; the listing still holds the baseline |
 | `negative-restore-latest-is-damaged` | restore | Restoring the latest snapshot succeeds but gives 0 verified files and 11 damaged ones |
 | `restore-pre-event-snapshot` | restore | Restoring the baseline snapshot into a new target gives all 10 files with matching SHA-256, none missing or extra |
 | `check-read-data` | integrity | `restic check --read-data` on the append-only repository prints "no errors were found" |
 | `contrast-forget-allowed-without-append-only` | append-only | On the server without `--append-only`, `restic forget` of one of two snapshots exits 0 and removes it |
-| `negative-corrupted-pack-detected` | integrity | After one byte in the largest pack of the second repository is flipped, `restic check --read-data` exits 1 with "repository contains errors" |
-| `documented-check-without-read-data` | integrity | Records whether a plain `restic check` on the same corrupted repository notices the flipped byte (expected: it does not, exit 0) |
+| `negative-corrupted-pack-detected` | integrity | After one byte in the largest pack of the second repository is flipped, `restic check --read-data` exits 1, reports "ciphertext verification failed" and "The repository contains damaged pack files", and ends with "repository contains errors" |
+| `documented-check-without-read-data` | integrity | A plain `restic check` on the same corrupted repository exits 0 with "no errors were found": it does not read pack contents |
 | `measure-restore-and-data-age` | measure | Records restore duration, data age at the event and the lost file (`late/written-after-baseline.txt`); lab-only numbers |
 
 ## ▶️ Run In CI
