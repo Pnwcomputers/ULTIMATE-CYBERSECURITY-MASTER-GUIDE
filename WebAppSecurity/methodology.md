@@ -193,6 +193,9 @@ flowchart LR
   the [OWASP Secure Headers Project](https://owasp.org/www-project-secure-headers/)
   and [CORS testing guidance](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/11-Client-side_Testing/07-Testing_Cross_Origin_Resource_Sharing/).
 
+**Canonical reference:** cookie attributes, prefixes and `SameSite` are covered in
+[Session & token lifecycle](session-and-token-lifecycle.md); error-page and stack-trace exposure in [Secure error handling](secure-error-handling.md).
+
 ---
 
 ## Phase 4: Authentication & Session Testing
@@ -230,6 +233,11 @@ flowchart LR
   [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
   and [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
 
+**Canonical reference:** OAuth 2.0 flows, PKCE, redirect URI matching and ID token
+or JWT validation are in [OAuth 2.0 & OIDC implementation](oauth-oidc-implementation.md); session rotation, timeouts, logout and
+refresh-token rotation are in [Session & token lifecycle](session-and-token-lifecycle.md). Both are exercised in the
+[secure API lab](labs/secure-api/README.md).
+
 ---
 
 ## Phase 5: Authorization Testing
@@ -256,6 +264,9 @@ written scope. Use known test fixtures rather than broad identifier enumeration.
   expected policy, observed result, and coverage gaps. Burp *Autorize* or
   *Auth Analyzer* can help replay requests, but automated results require manual
   verification.
+
+**Canonical reference:** [API authorization](api-authorization.md) covers object, function and property-level
+authorization (OWASP API1, API5 and API3:2023) for APIs.
 
 ---
 
@@ -296,6 +307,9 @@ flowchart LR
   [SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html),
   and [XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
 
+**Canonical reference:** uploads, archive extraction and XML parsing are covered in
+[File upload & parser boundaries](file-upload-and-parser-boundaries.md).
+
 ---
 
 ## Phase 7: Business Logic Testing
@@ -334,6 +348,9 @@ them.
   effects, and residual risk. See the [OWASP WSTG business-logic testing
   guidance](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/01-Test_Business_Logic_Data_Validation/).
 
+**Canonical reference:** [API threat modeling](api-threat-modeling.md) turns intended rules into abuse cases;
+[Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md) covers automated abuse of sensitive business flows (API6:2023).
+
 ---
 
 ## Phase 8: API & GraphQL Testing
@@ -370,6 +387,11 @@ flowchart LR
   actual outcome, and resulting state. Confirm automated findings manually.
   Map coverage to the [OWASP API Security Top 10:2023](https://api-security.owasp.org/editions/2023/en/0x11-t10/)
   and [GraphQL security guidance](https://graphql.org/learn/security/).
+
+**Canonical reference:** [API authorization](api-authorization.md) (REST authorization and mass assignment),
+[Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md) (rate, size and pagination limits),
+[Webhooks, GraphQL & gRPC](webhooks-graphql-and-grpc.md) (GraphQL limits, gRPC, inbound webhooks) and
+[Secure error handling](secure-error-handling.md) (Problem Details error bodies) — this phase is a test summary.
 
 ---
 
@@ -440,6 +462,15 @@ flowchart LR
 ## Related Files
 - [README.md](README.md) - Web Application Security section index
 - [owasp-top-10.md](owasp-top-10.md) - the risk classes this methodology tests for
+- [labs/secure-api/README.md](labs/secure-api/README.md) - vulnerable vs fixed API lab with CI evidence
+- [api-threat-modeling.md](api-threat-modeling.md) - API threat modeling
+- [api-authorization.md](api-authorization.md) - API authorization
+- [oauth-oidc-implementation.md](oauth-oidc-implementation.md) - OAuth 2.0 & OIDC implementation
+- [session-and-token-lifecycle.md](session-and-token-lifecycle.md) - Session & token lifecycle
+- [rate-limiting-and-resource-exhaustion.md](rate-limiting-and-resource-exhaustion.md) - Rate limiting & resource exhaustion
+- [file-upload-and-parser-boundaries.md](file-upload-and-parser-boundaries.md) - File upload & parser boundaries
+- [secure-error-handling.md](secure-error-handling.md) - Secure error handling
+- [webhooks-graphql-and-grpc.md](webhooks-graphql-and-grpc.md) - Webhooks, GraphQL & gRPC
 - [../OSINT/scripts/Domain_IP_Recon.md](../OSINT/scripts/Domain_IP_Recon.md) - recon that feeds Phase 1
 - [../IncidentResponse/SIEM/README.md](../IncidentResponse/SIEM/README.md) - the defensive/detection side
 

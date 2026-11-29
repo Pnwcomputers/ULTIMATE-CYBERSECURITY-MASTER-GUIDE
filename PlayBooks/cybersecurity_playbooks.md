@@ -802,6 +802,8 @@ hydra -l admin -P passwords.txt example.test https-post-form "/login:username=^U
 # Test for concurrent sessions
 ```
 
+**Canonical reference:** [Session & token lifecycle](../WebAppSecurity/session-and-token-lifecycle.md) covers cookie attributes, rotation, timeouts and logout.
+
 ### Phase 3: Authorization Testing
 Use synthetic identities and known test objects. Record the expected access decision, observed response and whether application state changed. Follow the [authorization test plan](../WebAppSecurity/methodology.md).
 

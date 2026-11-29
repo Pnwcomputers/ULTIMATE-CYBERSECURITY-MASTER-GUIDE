@@ -72,6 +72,7 @@ Hydra results depend on protocol implementation, redirects, response interpretat
 
 - [Credential Access Checklist](../Checklists/Credential-Access.md) — awareness & controls
 - [Web Application Assessment Methodology](../WebAppSecurity/methodology.md) — session & login controls
+- [Rate limiting & resource exhaustion](../WebAppSecurity/rate-limiting-and-resource-exhaustion.md) — server-side login throttling and `429` responses
 - [Purple Team Detection Validation](../PlayBooks/purple-team-detection-validation.md) — log/alert evidence
 - [Official THC Hydra Repository](https://github.com/vanhauser-thc/thc-hydra) & [Manual Page Source](https://github.com/vanhauser-thc/thc-hydra/blob/master/hydra.1)
 

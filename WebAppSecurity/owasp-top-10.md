@@ -119,6 +119,9 @@ request and each protected object or action.*
   weaknesses, including SSRF and path traversal. **Reference:** [OWASP A01:2025](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/)
   and the [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html).
 
+**Canonical reference:** for APIs, object, function and property-level checks are
+detailed in [API authorization](api-authorization.md).
+
 ---
 
 ## A02: Security Misconfiguration
@@ -173,6 +176,9 @@ defaults or a template that may be overridden.*
   listing); the OWASP category maps to additional weaknesses. **References:**
   [OWASP A02:2025](https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/)
   and the [OWASP Secure Headers Project](https://owasp.org/www-project-secure-headers/).
+
+**Canonical reference:** XML parser hardening against external entities (CWE-611)
+is covered in [File upload & parser boundaries](file-upload-and-parser-boundaries.md).
 
 ---
 
@@ -405,6 +411,9 @@ verification evidence; choose a level of detail that fits the system and change.
   complete mapping. **References:** [OWASP A06:2025](https://top10.owasp.org/2025/A06_2025-Insecure_Design/)
   and the [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).
 
+**Canonical reference:** [API threat modeling](api-threat-modeling.md) applies this to APIs; abuse of sensitive
+business flows and resource limits are covered in [Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md).
+
 ---
 
 ## A07: Authentication Failures
@@ -464,6 +473,9 @@ not just the primary login screen.*
   weaknesses. **References:** [OWASP A07:2025](https://top10.owasp.org/2025/A07_2025-Authentication_Failures/),
   [Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html),
   and [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
+**Canonical reference:** protocol-level OAuth 2.0, OIDC and JWT checks are in
+[OAuth 2.0 & OIDC implementation](oauth-oidc-implementation.md); cookie, session and refresh-token lifecycle in [Session & token lifecycle](session-and-token-lifecycle.md).
 
 ---
 
@@ -528,6 +540,9 @@ For signature, attestation and provenance verification procedures, see
   **References:** [OWASP A08:2025](https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/),
   [Deserialization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html),
   and [Subresource Integrity](https://www.w3.org/TR/SRI/).
+
+**Canonical reference:** inbound webhook signature, timestamp and replay checks are
+covered in [Webhooks, GraphQL & gRPC](webhooks-graphql-and-grpc.md).
 
 ---
 
@@ -642,6 +657,9 @@ safe-degradation behavior for availability where appropriate.*
   [OWASP A10:2025](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/)
   and the [OWASP Error Handling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html).
 
+**Canonical reference:** generic error bodies, RFC 9457 Problem Details and failing
+closed are covered in [Secure error handling](secure-error-handling.md).
+
 ---
 
 ## 2021 to 2025 Mapping
@@ -675,4 +693,13 @@ safe-degradation behavior for availability where appropriate.*
 ## Related Files
 - [README.md](README.md) - Web Application Security section index
 - [methodology.md](methodology.md) - the assessment workflow that applies these categories
+- [labs/secure-api/README.md](labs/secure-api/README.md) - vulnerable vs fixed API lab with CI evidence
+- [api-threat-modeling.md](api-threat-modeling.md) - API threat modeling
+- [api-authorization.md](api-authorization.md) - API authorization
+- [oauth-oidc-implementation.md](oauth-oidc-implementation.md) - OAuth 2.0 & OIDC implementation
+- [session-and-token-lifecycle.md](session-and-token-lifecycle.md) - Session & token lifecycle
+- [rate-limiting-and-resource-exhaustion.md](rate-limiting-and-resource-exhaustion.md) - Rate limiting & resource exhaustion
+- [file-upload-and-parser-boundaries.md](file-upload-and-parser-boundaries.md) - File upload & parser boundaries
+- [secure-error-handling.md](secure-error-handling.md) - Secure error handling
+- [webhooks-graphql-and-grpc.md](webhooks-graphql-and-grpc.md) - Webhooks, GraphQL & gRPC
 - [../GLOSSARY.md](../GLOSSARY.md) - Acronyms (OWASP, CWE, SSRF, XSS, SSTI…)

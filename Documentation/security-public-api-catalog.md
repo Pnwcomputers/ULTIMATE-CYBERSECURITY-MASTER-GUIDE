@@ -76,7 +76,7 @@ Related: [Incident response](../IncidentResponse/README.md) · [Cloud](../Cloud/
 
 A published OpenAPI specification is **not** permission to test the provider's service. Do not submit sensitive requests to public echo endpoints. Separate report-management APIs from scanning tools.
 
-Related: [Web app methodology](../WebAppSecurity/methodology.md) · [Cloud](../Cloud/README.md) · [Data Engineering](../Data-Engineering/Phase2/api_file_ingestion.md).
+Related: [Web app methodology](../WebAppSecurity/methodology.md) · [API authorization](../WebAppSecurity/api-authorization.md) · [Cloud](../Cloud/README.md) · [Data Engineering](../Data-Engineering/Phase2/api_file_ingestion.md).
 
 ## Read-only command cookbook
 

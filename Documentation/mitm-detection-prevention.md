@@ -18,7 +18,7 @@ A man-in-the-middle (MITM) attack places an unauthorized intermediary in a commu
 | Transparent/explicit proxy | Unapproved system proxy, PAC/WPAD, newly trusted CA | Managed proxy and root stores, disable unsafe auto-discovery, endpoint integrity |
 | Switch/router compromise | Unauthorized route/ACL config, new SPAN or forwarding policy | Management isolation, MFA, config audit, change control |
 | TLS interception | Certificate subject/issuer/root differs from expected, client errors | Correct hostname/certificate validation, pinning where applicable, inspect root CA policy |
-| Session theft / cookie exposure | Suspicious authenticated requests, unusual endpoint or replay | HTTPS everywhere, Secure/HttpOnly/SameSite cookies, short sessions, MFA |
+| Session theft / cookie exposure | Suspicious authenticated requests, unusual endpoint or replay | HTTPS everywhere, Secure/HttpOnly/SameSite cookies, short sessions, MFA; see [Session & token lifecycle](../WebAppSecurity/session-and-token-lifecycle.md) |
 | LAN port aggregation/tap misuse | Unauthorized inline device or mirror destination | Physical security, managed port inventory and change logs |
 
 ## Data Integrity & Encryption Boundaries

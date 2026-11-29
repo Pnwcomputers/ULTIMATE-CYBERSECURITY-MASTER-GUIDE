@@ -2,7 +2,7 @@
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](./Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
-_Last reviewed: 2026-11-28 (supply-chain and Kubernetes terms added from primary sources)_
+_Last reviewed: 2026-11-28 (supply-chain, Kubernetes and web/API terms added from primary sources)_
 
 A quick reference for acronyms and terms used across this repository. Terms are grouped by domain; within each group they are alphabetical. Link to a term with an anchor, e.g. `[C2](GLOSSARY.md#c2--command-and-control)`.
 
@@ -113,6 +113,14 @@ See the [Wireshark filters](./Documentation/wireshark.md) and [deauthentication 
 - **SBOM — Software Bill of Materials:** CISA describes an SBOM as "a nested inventory, a list of ingredients that make up software components". Common formats are SPDX and CycloneDX. An SBOM is an inventory, not proof of integrity. <https://www.cisa.gov/sbom> · See [ContainerSecurity/sbom-and-dependency-analysis.md](ContainerSecurity/sbom-and-dependency-analysis.md).
 - **SLSA — Supply-chain Levels for Software Artifacts:** Pronounced "salsa"; a set of incrementally adoptable guidelines for supply chain security, established by industry consensus. Version 1.2 is the current specification; its build provenance uses the predicate type `https://slsa.dev/provenance/v1`. Having provenance does not by itself mean a build meets a given SLSA level. <https://slsa.dev/spec/v1.2/about> · See [ContainerSecurity/signing-and-provenance.md](ContainerSecurity/signing-and-provenance.md).
 - **VEX — Vulnerability Exploitability eXchange:** A statement that ties a product, a vulnerability and an impact status. OpenVEX defines the statuses `not_affected`, `affected`, `fixed` and `under_investigation`, and a `not_affected` statement must carry a justification or an impact statement. Grype accepts VEX documents through `--vex`. <https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md> · See [ContainerSecurity/sbom-and-dependency-analysis.md](ContainerSecurity/sbom-and-dependency-analysis.md).
+
+## Web & API Security
+
+- **BFLA — Broken Function Level Authorization:** OWASP API5:2023. Complex access-control policies and an unclear separation between administrative and regular functions lead to authorization flaws that let an attacker reach other users' resources or administrative functions. <https://api-security.owasp.org/editions/2023/en/0x11-t10/> · See [WebAppSecurity/api-authorization.md](WebAppSecurity/api-authorization.md).
+- **BOLA — Broken Object Level Authorization:** OWASP API1:2023. APIs expose endpoints that handle object identifiers, so an object-level authorization check is needed in every function that accesses a data source using an ID from the user. <https://api-security.owasp.org/editions/2023/en/0x11-t10/> · See [WebAppSecurity/api-authorization.md](WebAppSecurity/api-authorization.md).
+- **DPoP — Demonstrating Proof of Possession:** RFC 9449 (September 2023) mechanism for sender-constraining OAuth 2.0 access and refresh tokens at the application level, so a replayed token can be detected. The client sends a `DPoP` header holding a proof JWT with `typ` `dpop+jwt`, signed by a key whose public part is in the JWT header. <https://www.rfc-editor.org/rfc/rfc9449> · See [WebAppSecurity/oauth-oidc-implementation.md](WebAppSecurity/oauth-oidc-implementation.md).
+- **PKCE — Proof Key for Code Exchange:** RFC 7636 (pronounced "pixy") mitigation for authorization code interception. The client sends `code_challenge` = BASE64URL(SHA256(`code_verifier`)) with method `S256` and proves possession of the verifier when redeeming the code. RFC 9700 (BCP 240) says "Public clients MUST use PKCE". <https://www.rfc-editor.org/rfc/rfc7636> · See [WebAppSecurity/oauth-oidc-implementation.md](WebAppSecurity/oauth-oidc-implementation.md).
+- **Problem Details:** RFC 9457 (July 2023, obsoletes RFC 7807) format for machine-readable error details in HTTP API responses, served as `application/problem+json` with the members `type`, `status`, `title`, `detail` and `instance`. <https://www.rfc-editor.org/rfc/rfc9457> · See [WebAppSecurity/secure-error-handling.md](WebAppSecurity/secure-error-handling.md).
 
 ## Frameworks & Standards
 

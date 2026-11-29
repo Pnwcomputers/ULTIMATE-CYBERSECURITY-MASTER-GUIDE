@@ -679,10 +679,12 @@ sqlmap -u "http://example.test/page?id=1" -D database --tables
 - Remote Code Execution (RCE)
 - Local File Inclusion (LFI)
 - Remote File Inclusion (RFI)
-- Server-Side Request Forgery (SSRF)
-- XML External Entity (XXE)
+- Server-Side Request Forgery (SSRF) - folded into [A01:2025](WebAppSecurity/owasp-top-10.md#a01-broken-access-control)
+- XML External Entity (XXE) - see [File upload & parser boundaries](WebAppSecurity/file-upload-and-parser-boundaries.md)
 - Insecure Deserialization
 - Security Misconfiguration
+
+**Canonical reference:** [Web Application Security](WebAppSecurity/README.md) — this section is a summary.
 
 [Return to Table of Contents](#master-table-of-contents)
 

@@ -213,6 +213,8 @@ Use the strongest practical option for the application and its threat model:
 - Protect cookie-based sessions with `Secure`, `HttpOnly`, appropriate `SameSite`
   and scope settings, session renewal, and application-specific CSRF controls.
 
+**Canonical reference:** [Session & token lifecycle](../WebAppSecurity/session-and-token-lifecycle.md) for web session cookies, rotation and expiry.
+
 ### TOTP Secret Handling
 
 Unlike passwords, a server normally needs access to the original TOTP secret to
