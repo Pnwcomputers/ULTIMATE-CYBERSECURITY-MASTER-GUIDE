@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "example": "pnwc-cad-mechanical-movements",
-  "generated_at": "2026-11-29T20:45:42+00:00",
+  "generated_at": "2026-11-29T21:23:52+00:00",
   "evidence_origin": "ci-observed",
   "scope_statement": "Software checks of original parametric OpenSCAD teaching models: design assertions, STL export of printable parts, clash sweeps at listed phases, and an independent recomputation of idealized textbook formulas. Verified in software, not physically printed; no material, friction, strength or fatigue behavior is tested.",
-  "git_commit": "fe064c68cc2bf3494ed1348c962a01f6e8c1bde9",
-  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471",
+  "git_commit": "1e1d01c52cfa0b85ed0b4c7c0d2a911575a19c3f",
+  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46311702157",
   "runner": {
     "python": "3.12.16",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
@@ -53,11 +53,11 @@
     },
     {
       "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/gears.scad",
-      "sha256": "6e6c1809b9420abdf9c010aeb142bfbca51c72684d3752cb87802267a428d495"
+      "sha256": "021a296d7a2ae9d1065231dfcc7101e8e21b44b59e49833e33fdb2b95f8fa57d"
     },
     {
       "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/geneva.scad",
-      "sha256": "44bb0abfa7684c2ad764cbfe34bf3a3389454715e2d7c0005cd46d730ad8082e"
+      "sha256": "513a6c1afba8b341e850ab6b76a81ed777a393ce1f70c6242aa96958975b4ba2"
     },
     {
       "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/linkages.scad",
@@ -89,7 +89,7 @@
     },
     {
       "path": "CAD/OpenSCAD/examples/mechanical-movements/rack_pinion_shutter.scad",
-      "sha256": "cc6f72d93a50fa75e89565ea468f148a8ba768dd5285eb146d29aef141de9085"
+      "sha256": "fa32cef900a0e89e841c2e28bc55e915b8f51e72aba84b9b784b349ca4651a9c"
     },
     {
       "path": "CAD/OpenSCAD/examples/mechanical-movements/ratchet_seal.scad",
@@ -113,7 +113,7 @@
     },
     {
       "path": "tools/check_mechanisms_math.py",
-      "sha256": "aff6e88dfa457c478434d0a77d9515202ac338a9cb681cebb25293088f542da2"
+      "sha256": "88fb8063fb254e0611f06d377260758f5fe80aa3f448f22c12198c6fd5c76cda"
     }
   ],
   "results": [
@@ -128,7 +128,7 @@
         "undercut_limit": "17.0973",
         "travel_per_rev": "56.5487",
         "shutter_travel": "18.8496",
-        "circular_backlash": "0.2"
+        "circular_backlash": "0.4"
       },
       "mismatches": [],
       "problems": [],
@@ -146,7 +146,7 @@
         "undercut_limit": "17.0973",
         "travel_per_rev": "50.2655",
         "shutter_travel": "20.944",
-        "circular_backlash": "0.2"
+        "circular_backlash": "0.4"
       },
       "mismatches": [],
       "problems": [],
@@ -228,7 +228,7 @@
       "extra_checks": [
         {
           "name": "geneva_atan2_matches_lee_cho",
-          "value": 5.551115123125783e-16,
+          "value": 6.661338147750939e-16,
           "status": "pass"
         }
       ]
@@ -260,7 +260,7 @@
       "extra_checks": [
         {
           "name": "geneva_atan2_matches_lee_cho",
-          "value": 1.6653345369377348e-16,
+          "value": 2.220446049250313e-16,
           "status": "pass"
         }
       ]
@@ -1017,11 +1017,13 @@
     }
   ],
   "summary": {
+    "clash_checks": 39,
+    "clash_empty": 39,
+    "clash_not_modeled": 1,
     "overall": "pass",
     "complete": true,
     "configurations": 17,
     "exports": 25,
-    "clash_checks": 40,
     "negative_controls": 3
   }
 }
