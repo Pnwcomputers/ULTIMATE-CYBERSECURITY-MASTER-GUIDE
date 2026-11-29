@@ -59,7 +59,7 @@ being scattered across the master guides.
 - [Overview](#-overview)
 - [Folder Contents](#-folder-contents)
 - [Testing Approach](#-testing-approach)
-- [Security & Legal Disclaimer](#-security--legal-disclaimer)
+- [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Related Sections](#-related-sections)
 - [Resources](#-resources)
 

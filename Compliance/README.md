@@ -54,11 +54,11 @@ and [PCI SSC FAQ 1220](https://www.pcisecuritystandards.org/faqs/1220/).
 ## 📋 Table Of Contents
 
 - [Overview](#-overview)
-- [What GRC Is](#-what-grc-is)
+- [What GRC Is](#️-what-grc-is)
 - [Choosing a Framework](#-choosing-a-framework)
 - [Control Mapping (Do It Once, Satisfy Many)](#-control-mapping-do-it-once-satisfy-many)
 - [Folder Contents](#-folder-contents)
-- [Important Notice](#-important-notice)
+- [Important Notice](#️-important-notice)
 - [Resources](#-resources)
 
 ---

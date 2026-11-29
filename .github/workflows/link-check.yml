@@ -39,6 +39,10 @@ jobs:
           # (github-slugger). lychee's slugifier agrees with GitHub - including
           # the leading '-' emoji headings produce and the triple '-' from a
           # literal ' - ' in a heading - so this now guards against regressions.
+          # Caveat: GitHub keeps an emoji's U+FE0F variation selector in the
+          # anchor (e.g. '## ⚠️ Notice' -> '#️-notice'), but lychee also accepted
+          # '#-notice', so 35 such TOC links passed here while broken on GitHub
+          # (fixed 2026-11-28 against GitHub-rendered ids). Check those by hand.
 
   external-links:
     # Full online sweep. Informational only (external hosts rate-limit / block

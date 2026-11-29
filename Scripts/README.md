@@ -67,7 +67,7 @@ Inspect provenance and source before running downloaded scripts.
 - [Script Categories](#️-script-categories)
 - [Directory Structure](#-directory-structure)
 - [How to Use These Scripts](#-how-to-use-these-scripts)
-- [⚠️ CRITICAL Security & Legal Warning](#️-critical-security--legal-warning)
+- [⚠️ Security, Authorization & Operational Risk](#️-security-authorization--operational-risk)
 - [Contributing](#-contributing)
 - [Resources](#-resources)
 
