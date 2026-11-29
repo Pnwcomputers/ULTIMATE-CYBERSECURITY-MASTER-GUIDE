@@ -492,6 +492,8 @@ For current behavior and prerequisites, consult Microsoft's [Credential Guard](h
 
 [GraphSpy](https://github.com/RedByte1337/GraphSpy) is a Microsoft Graph-oriented platform for **Microsoft Entra ID / Microsoft 365** assessments. It is relevant to a hybrid identity engagement, but **not** a drop-in replacement for on-premises Active Directory tools in this chapter. Evaluate tenant-specific consent, Graph permissions and audit visibility separately; keep tokens and customer data out of logs and public issues, and obtain explicit scope authorization.
 
+**See also:** [Cloud Identity Security](../Cloud/Identity/README.md) for Entra ID, AWS and Google Cloud identity hardening, log sources and incident response.
+
 ## Related Files
 - [README.md](README.md) - Tradecraft section index
 - [c2-frameworks.md](c2-frameworks.md) - C2 that executes AD post-exploitation

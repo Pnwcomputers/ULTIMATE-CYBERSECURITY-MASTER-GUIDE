@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**462 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**470 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -15,7 +15,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | CAD | 9 | [Open section](#cad) |
 | CaseStudies | 7 | [Open section](#casestudies) |
 | Checklists | 18 | [Open section](#checklists) |
-| Cloud | 6 | [Open section](#cloud) |
+| Cloud | 14 | [Open section](#cloud) |
 | Compliance | 5 | [Open section](#compliance) |
 | ContainerSecurity | 5 | [Open section](#containersecurity) |
 | Cryptography | 16 | [Open section](#cryptography) |
@@ -186,7 +186,15 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 | Document | Repository Path |
 | --- | --- |
+| [README — Cloud/Identity](./Cloud/Identity/README.md) | `Cloud/Identity/README.md` |
+| [Identity/conditional-access-and-workload-identities.md](./Cloud/Identity/conditional-access-and-workload-identities.md) | `Cloud/Identity/conditional-access-and-workload-identities.md` |
 | [README — Cloud/Identity/detections](./Cloud/Identity/detections/README.md) | `Cloud/Identity/detections/README.md` |
+| [Identity/identity-incident-response.md](./Cloud/Identity/identity-incident-response.md) | `Cloud/Identity/identity-incident-response.md` |
+| [Identity/identity-lifecycle-and-privileged-access.md](./Cloud/Identity/identity-lifecycle-and-privileged-access.md) | `Cloud/Identity/identity-lifecycle-and-privileged-access.md` |
+| [Identity/identity-log-sources.md](./Cloud/Identity/identity-log-sources.md) | `Cloud/Identity/identity-log-sources.md` |
+| [Identity/oauth-consent-and-app-investigation.md](./Cloud/Identity/oauth-consent-and-app-investigation.md) | `Cloud/Identity/oauth-consent-and-app-investigation.md` |
+| [Identity/phishing-resistant-authentication.md](./Cloud/Identity/phishing-resistant-authentication.md) | `Cloud/Identity/phishing-resistant-authentication.md` |
+| [Identity/token-theft-and-session-revocation.md](./Cloud/Identity/token-theft-and-session-revocation.md) | `Cloud/Identity/token-theft-and-session-revocation.md` |
 | [README — Cloud](./Cloud/README.md) | `Cloud/README.md` |
 | [aws.md](./Cloud/aws.md) | `Cloud/aws.md` |
 | [azure.md](./Cloud/azure.md) | `Cloud/azure.md` |

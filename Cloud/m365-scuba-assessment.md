@@ -9,6 +9,7 @@ _Last reviewed: 2026-11-20 (upstream documentation and visual review; no tenant 
 > disable tenant controls or remediate automatically without change approval.
 
 **Prerequisites:** [Azure/Entra security](azure.md) · [Cloud index](README.md) ·
+[Cloud identity security](Identity/README.md) ·
 [Client findings workflow](../PlayBooks/assessment-findings-lifecycle.md).
 
 ## What CISA's project contributes
@@ -38,7 +39,11 @@ products and current permissions.
 - Output storage location: configuration reports can disclose tenant
   architecture, policies, users and authentication settings.
 - An exception list for intentional deviations and legacy operational
-  constraints, including conditional access and break-glass accounts.
+  constraints, including conditional access and break-glass accounts. Emergency
+  access account design is covered in
+  [Identity lifecycle and privileged access](Identity/identity-lifecycle-and-privileged-access.md);
+  Conditional Access policy design in
+  [Conditional Access and workload identities](Identity/conditional-access-and-workload-identities.md).
 
 ## Controlled assessment sequence
 
@@ -97,7 +102,7 @@ Keep the client's data-handling requirements and authorization with the report.
 - [CISA ScubaGear](https://github.com/cisagov/ScubaGear) (CC0-1.0).
 - [CISA SCuBA project](https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba-project).
 - [Microsoft Entra documentation](https://learn.microsoft.com/en-us/entra/).
-- [Azure/Entra guide](azure.md) · [Compliance](../Compliance/README.md).
+- [Azure/Entra guide](azure.md) · [Cloud identity security](Identity/README.md) · [Compliance](../Compliance/README.md).
 
 No tenant connection, assessment, remediation or licensing verification was
 performed by this documentation change.
