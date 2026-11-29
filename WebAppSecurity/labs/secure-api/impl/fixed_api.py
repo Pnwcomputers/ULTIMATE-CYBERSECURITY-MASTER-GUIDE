@@ -47,6 +47,18 @@ WEBHOOK_TOLERANCE = 5 * 60      # the Stripe libraries' default tolerance is 5 m
 GRAPHQL_MAX_DEPTH = 5
 GRAPHQL_MAX_ALIASES = 10
 GRAPHQL_MAX_TOKENS = 1000
+GRAPHQL_MAX_FIELDS = 500        # fields after expanding every fragment spread
+# default-body-cap-json-routes: every route reads at most this much unless it
+# is listed in BODY_LIMITS; the 64 MiB framing cap in labcore is only the
+# ceiling for a declared length, not a per-route budget.
+DEFAULT_MAX_BODY = 16 * 1024
+# login-throttling: failed logins in a sliding window, counted per account and
+# client pair, per client, and per account (OWASP Authentication Cheat Sheet,
+# "Account Lockout": the counter belongs to the account, and lockout must not
+# become a denial of service). The throttle is temporary (429 + Retry-After),
+# never a permanent lock, and a throttled attempt is not checked or counted.
+LOGIN_WINDOW = 15 * 60
+LOGIN_LIMITS = {"account+client": 5, "client": 20, "account": 50}
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 REALM = 'realm="secure-api-lab"'
 # RFC 9110 section 15.5.2: every 401 carries a WWW-Authenticate challenge.
@@ -83,6 +95,9 @@ class App:
         self.revoked_families: set[str] = set()
         self.rate: dict[str, list[float]] = {}
         self.seen_webhooks: dict[str, float] = {}
+        self.login_failures: dict[tuple[str, ...], list[float]] = {}
+        self.body_limits = {self.upload_avatar: MAX_UPLOAD_BYTES, self.import_zip: MAX_ARCHIVE_BYTES,
+                            self.webhook: MAX_WEBHOOK_BYTES}
         env.auth_server_policy = self.redirect_uri_allowed
         env.auth_server_revokes_on_code_reuse = True  # oauth-code-reuse-revokes-tokens
         r = self.router = labcore.Router()
@@ -117,14 +132,22 @@ class App:
         func, kwargs = self.router.match(req)
         if func is None:
             return problem(404, "Not Found")
+        # default-body-cap-json-routes: checked from Content-Length before the
+        # handler runs, so before authentication and before any byte is read.
+        limit = self.body_limits.get(func, DEFAULT_MAX_BODY)
+        if req.content_length > limit:
+            return problem(413, "Content Too Large", f"limit for this route is {limit} bytes")
         try:
             return func(req, **kwargs)
         except Exception as exc:
             self.env.log.append(f"{req.method} {req.path}: {exc!r}")
             return problem(500, "Internal Server Error")
 
+    # disabled-user-loses-access: a disabled account is refused on every
+    # authentication path (bearer token, session, password, refresh, OAuth).
     def caller(self, req):
-        return self.env.user_for_token(req.bearer())
+        user = self.env.user_for_token(req.bearer())
+        return user if user is not None and not user["disabled"] else None
 
     # ---- bola-read-other-user-record ------------------------------------
     # Ownership is checked on every object access. A record the caller may
@@ -167,8 +190,17 @@ class App:
         error = self._require_admin(req)
         if error:
             return error
-        self.env.users[int(uid)]["disabled"] = True
-        return json_response(200, {"disabled": int(uid)})
+        user = self.env.users.get(int(uid))
+        if user is None:
+            return problem(404, "Not Found")  # client-input-errors-not-5xx
+        user["disabled"] = True
+        # disabled-user-loses-access: end its sessions and refresh-token
+        # families now, not when they would expire.
+        for sid in [s for s, rec in self.sessions.items() if rec["user_id"] == user["id"]]:
+            del self.sessions[sid]
+        self.revoked_families |= {rec["family"] for rec in self.refresh_tokens.values()
+                                  if rec["user_id"] == user["id"]}
+        return json_response(200, {"disabled": user["id"]})
 
     # ---- bopla-mass-assignment ------------------------------------------
     # An allowlist of writable properties; anything else is refused.
@@ -235,6 +267,8 @@ class App:
         except ValueError as exc:
             return unauthorized(req, str(exc), SESSION_CHALLENGE)
         user = self.env.users[int(claims["sub"])]
+        if user["disabled"]:
+            return unauthorized(req, "login refused", SESSION_CHALLENGE)
         sid = self._new_session(user["id"])
         return json_response(200, {"user": user["username"]}, [cookie(SESSION_COOKIE, sid)])
 
@@ -273,7 +307,9 @@ class App:
         if session is None:
             return None
         now = self.env.clock.now()
-        if now - session["last_seen"] > IDLE_TIMEOUT or now - session["created"] > ABSOLUTE_TIMEOUT:
+        expired = now - session["last_seen"] > IDLE_TIMEOUT or now - session["created"] > ABSOLUTE_TIMEOUT
+        disabled = session["user_id"] is not None and self.env.users[session["user_id"]]["disabled"]
+        if expired or disabled:
             del self.sessions[sid]
             return None
         session["last_seen"] = now
@@ -286,9 +322,26 @@ class App:
     # session-rotation-on-login: a new ID on every login; the old one is gone.
     def login(self, req):
         body = parse_json_object(req) or {}
-        user = self.env.check_password(str(body.get("username", "")), str(body.get("password", "")))
-        if user is None:
+        username = str(body.get("username", ""))
+        account = username.lower()[:64]
+        keys = {"account+client": ("account+client", account, req.client), "client": ("client", req.client),
+                "account": ("account", account)}
+        now = self.env.clock.now()
+        retry = 0
+        for kind, key in keys.items():
+            window = [t for t in self.login_failures.get(key, []) if now - t < LOGIN_WINDOW]
+            self.login_failures[key] = window
+            if len(window) >= LOGIN_LIMITS[kind]:
+                retry = max(retry, int(LOGIN_WINDOW - (now - window[0])) + 1)
+        if retry:  # refused before the password is checked, and not counted
+            return problem(429, "Too Many Requests", "too many failed logins; try again later",
+                           headers=[("Retry-After", str(retry)), ("Cache-Control", "no-store")])
+        user = self.env.check_password(username, str(body.get("password", "")))
+        if user is None or user["disabled"]:  # same answer for a disabled account
+            for key in keys.values():
+                self.login_failures.setdefault(key, []).append(now)
             return unauthorized(req, "bad credentials", SESSION_CHALLENGE)
+        self.login_failures.pop(keys["account+client"], None)
         self.sessions.pop(req.cookies.get(SESSION_COOKIE, ""), None)
         sid = self._new_session(user["id"])
         return json_response(200, {"user": user["username"]}, [cookie(SESSION_COOKIE, sid)])
@@ -322,7 +375,8 @@ class App:
     def token_refresh(self, req):
         token = str((parse_json_object(req) or {}).get("refresh_token", ""))
         record = self.refresh_tokens.get(token)
-        if record is None or record["family"] in self.revoked_families:
+        if (record is None or record["family"] in self.revoked_families
+                or self.env.users[record["user_id"]]["disabled"]):
             return json_response(400, {"error": "invalid_grant"})
         if record["used"]:
             self.revoked_families.add(record["family"])
@@ -404,6 +458,9 @@ class App:
                 return problem(413, "Content Too Large", "too many files")
             if sum(i.file_size for i in infos) > MAX_UNCOMPRESSED_BYTES:
                 return problem(413, "Content Too Large", "uncompressed size over the limit")
+            reason = _member_names_problem(infos)  # client-input-errors-not-5xx
+            if reason:
+                return problem(400, "Bad Request", reason)
             for info in infos:
                 target = (dest / info.filename).resolve()
                 if info.filename.startswith(("/", "\\")) or not target.is_relative_to(dest):
@@ -487,8 +544,11 @@ class App:
         return json_response(200, {"accepted": msg_id})
 
     # ---- graphql-* --------------------------------------------------------
-    # Token limit at parse time; depth and alias limits and no introspection
-    # at validation time; no "Did you mean" suggestions.
+    # Token limit at parse time. Then two validation passes: first the
+    # depth, alias and expanded-field limits, computed in one memoized walk
+    # (each fragment is measured once, however often it is spread), and only
+    # if they pass, graphql-core's specified rules and no introspection. No
+    # "Did you mean" suggestions.
     def graphql(self, req):
         from graphql import (GraphQLError, NoSchemaIntrospectionCustomRule, execute_sync,
                              parse, specified_rules, validate)
@@ -500,9 +560,10 @@ class App:
             document = parse(str(body.get("query", "")), max_tokens=GRAPHQL_MAX_TOKENS)
         except GraphQLError as exc:
             return json_response(400, {"errors": [{"message": exc.message}]})
-        max_depth_rule, max_aliases_rule = _graphql_rules()
-        rules = [*specified_rules, NoSchemaIntrospectionCustomRule, max_depth_rule, max_aliases_rule]
-        errors = validate(schema, document, rules, hide_suggestions=True)
+        errors = validate(schema, document, [_graphql_limits_rule()], hide_suggestions=True)
+        if not errors:
+            errors = validate(schema, document, [*specified_rules, NoSchemaIntrospectionCustomRule],
+                              hide_suggestions=True)
         if errors:
             return json_response(400, {"errors": [{"message": e.message} for e in errors]})
         result = execute_sync(schema, document, root_value=root)
@@ -535,54 +596,96 @@ class App:
         return json_response(200, {"average": total / count})
 
 
-def _graphql_rules():
+def _member_names_problem(infos):
+    """client-input-errors-not-5xx: names that cannot be stored are refused
+    with 400 before anything is written, instead of failing with an OSError
+    half-way through: an empty name or path segment, ".", "..", a backslash,
+    NUL or other control character, a segment over 255 bytes (NAME_MAX on
+    Linux), a name over 1024 characters, a duplicate, or a name used both
+    as a file and as a directory."""
+    files, dirs = set(), set()
+    for info in infos:
+        name = info.filename
+        if not name or len(name) > 1024 or "\\" in name or any(ord(ch) < 0x20 or ord(ch) == 0x7f for ch in name):
+            return "archive member name is empty, too long or contains a control character or backslash"
+        parts = (name[:-1] if info.is_dir() else name).split("/")
+        if any(part in ("", ".", "..") for part in parts):
+            return "archive member name has an empty, '.' or '..' segment"
+        if any(len(part.encode("utf-8")) > 255 for part in parts):
+            return "archive member name has a segment over 255 bytes"
+        key = "/".join(parts)
+        if info.is_dir():
+            dirs.add(key)
+        elif key in files:
+            return "archive has two members with the same name"
+        else:
+            files.add(key)
+        dirs.update("/".join(parts[:i]) for i in range(1, len(parts)))
+    if files & dirs:
+        return "archive uses one name for both a file and a directory"
+    return None
+
+
+def graphql_cost(document):
+    """Depth, aliases and fields of the operations in ``document``, counted
+    as executed: a fragment spread twice counts twice. Each fragment's own
+    totals are computed once and reused (memoized), so the walk is linear in
+    the size of the document even when the expanded query is exponential.
+    A fragment cycle counts as empty here; NoFragmentCyclesRule refuses it in
+    the second validation pass."""
+    from graphql.language import (FieldNode, FragmentDefinitionNode, FragmentSpreadNode,
+                                  InlineFragmentNode, OperationDefinitionNode)
+
+    fragments = {d.name.value: d for d in document.definitions if isinstance(d, FragmentDefinitionNode)}
+    memo: dict[str, tuple[int, int, int]] = {}
+    active: set[str] = set()
+
+    def fragment(name):
+        if name in memo:
+            return memo[name]
+        if name in active or name not in fragments:
+            return 0, 0, 0
+        active.add(name)
+        memo[name] = walk(fragments[name].selection_set)
+        active.discard(name)
+        return memo[name]
+
+    def walk(selection_set):
+        depth = aliases = fields = 0
+        for sel in selection_set.selections if selection_set else ():
+            if isinstance(sel, FieldNode):
+                d, a, f = walk(sel.selection_set)
+                depth, aliases, fields = max(depth, d + 1), aliases + a + (sel.alias is not None), fields + f + 1
+            elif isinstance(sel, (InlineFragmentNode, FragmentSpreadNode)):
+                d, a, f = walk(sel.selection_set) if isinstance(sel, InlineFragmentNode) else fragment(sel.name.value)
+                depth, aliases, fields = max(depth, d), aliases + a, fields + f
+        return depth, aliases, fields
+
+    totals = [walk(d.selection_set) for d in document.definitions if isinstance(d, OperationDefinitionNode)]
+    return (max((t[0] for t in totals), default=0), sum(t[1] for t in totals), sum(t[2] for t in totals))
+
+
+def _graphql_limits_rule():
     from graphql import GraphQLError, ValidationRule
-    from graphql.language import FieldNode, FragmentSpreadNode, InlineFragmentNode
 
-    class MaxDepthRule(ValidationRule):
-        """Reject operations nested deeper than GRAPHQL_MAX_DEPTH fields,
-        following fragment spreads (each fragment once per path)."""
+    class QueryLimitsRule(ValidationRule):
+        """graphql-depth-limit, graphql-alias-limit,
+        graphql-fragment-fanout and graphql-aliases-through-fragments: the
+        limits apply to the query as it would execute, through fragments."""
 
-        def enter_operation_definition(self, node, *_args):
-            depth = self._depth(node.selection_set, 0, frozenset())
+        def enter_document(self, node, *_args):
+            depth, aliases, fields = graphql_cost(node)
             if depth > GRAPHQL_MAX_DEPTH:
+                self.report_error(GraphQLError(f"query depth {depth} exceeds the limit of {GRAPHQL_MAX_DEPTH}", node))
+            if aliases > GRAPHQL_MAX_ALIASES:
+                shown = aliases if aliases < 10**6 else "over a million"
+                self.report_error(GraphQLError(f"{shown} aliases exceed the limit of {GRAPHQL_MAX_ALIASES}", node))
+            if fields > GRAPHQL_MAX_FIELDS:
+                shown = fields if fields < 10**6 else "over a million"
                 self.report_error(GraphQLError(
-                    f"query depth {depth} exceeds the limit of {GRAPHQL_MAX_DEPTH}", node))
+                    f"{shown} fields after expanding fragments exceed the limit of {GRAPHQL_MAX_FIELDS}", node))
 
-        def _depth(self, selection_set, level, seen):
-            if selection_set is None:
-                return level
-            deepest = level
-            for sel in selection_set.selections:
-                if isinstance(sel, FieldNode):
-                    deepest = max(deepest, self._depth(sel.selection_set, level + 1, seen))
-                elif isinstance(sel, InlineFragmentNode):
-                    deepest = max(deepest, self._depth(sel.selection_set, level, seen))
-                elif isinstance(sel, FragmentSpreadNode) and sel.name.value not in seen:
-                    fragment = self.context.get_fragment(sel.name.value)
-                    if fragment is not None:
-                        deepest = max(deepest, self._depth(fragment.selection_set, level,
-                                                           seen | {sel.name.value}))
-            return deepest
-
-    class MaxAliasesRule(ValidationRule):
-        """Reject documents with more than GRAPHQL_MAX_ALIASES aliased fields
-        (alias batching: many copies of one field in a single request)."""
-
-        def __init__(self, context):
-            super().__init__(context)
-            self.aliases = 0
-
-        def enter_field(self, node, *_args):
-            if node.alias is not None:
-                self.aliases += 1
-
-        def leave_document(self, node, *_args):
-            if self.aliases > GRAPHQL_MAX_ALIASES:
-                self.report_error(GraphQLError(
-                    f"{self.aliases} aliases exceed the limit of {GRAPHQL_MAX_ALIASES}", node))
-
-    return MaxDepthRule, MaxAliasesRule
+    return QueryLimitsRule
 
 
 def create_app(env):

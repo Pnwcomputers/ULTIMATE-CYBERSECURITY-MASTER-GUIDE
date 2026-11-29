@@ -22,6 +22,7 @@ import re
 import tempfile
 import unittest
 import unittest.mock
+import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,7 +37,9 @@ SHA_PIN = re.compile(r"^\s*-?\s*uses:\s*([\w.-]+/[\w.-]+)@([0-9a-f]{40}) # v\d+\
 STDLIB_CASES = ("bola-read-other-user-record", "session-rotation-on-login", "content-length-negative",
                 "content-length-non-numeric", "transfer-encoding-rejected", "conflicting-content-length",
                 "archive-zip-slip", "archive-decompression-bomb", "webhook-timestamp-non-ascii-digits",
-                "webhook-replay", "error-problem-details-no-stacktrace")
+                "webhook-replay", "error-problem-details-no-stacktrace", "field-name-whitespace-before-colon",
+                "field-value-bare-cr", "disabled-user-loses-access", "default-body-cap-json-routes",
+                "login-throttling", "client-input-errors-not-5xx")
 
 
 def load(name: str):
@@ -240,10 +243,24 @@ class RunnerTests(unittest.TestCase):
             # Framing cases: the lax parser answered the smuggled request or
             # served the invalid one; strict framing gave one 400 and closed.
             for case in ("content-length-negative", "content-length-non-numeric", "transfer-encoding-rejected",
-                         "conflicting-content-length"):
+                         "conflicting-content-length", "field-value-bare-cr"):
                 fixed = status[case]["observed"]["fixed"]["details"]
                 self.assertEqual(fixed["statuses"], [400], case)
                 self.assertTrue(fixed["connection_close"], case)
+            ws = status["field-name-whitespace-before-colon"]["observed"]
+            for variant in ("content_length_variant", "transfer_encoding_variant"):
+                self.assertEqual(ws["fixed"]["details"][variant]["statuses"], [400], variant)
+                self.assertTrue(ws["fixed"]["details"][variant]["connection_close"], variant)
+                self.assertTrue(ws["vulnerable"]["details"][variant]["smuggled_request_answered"], variant)
+            self.assertTrue(status["field-value-bare-cr"]["observed"]["vulnerable"]["details"]["invalid_request_served"])
+            errors = status["client-input-errors-not-5xx"]["observed"]
+            for label, result in errors["fixed"]["details"]["results"].items():
+                self.assertIn(result["status"], (400, 404), label)
+                self.assertEqual(result["content_type"], "application/problem+json", label)
+            throttle = status["login-throttling"]["observed"]["fixed"]["details"]
+            self.assertEqual(throttle["first_429_at_attempt"], 6)
+            self.assertEqual(throttle["right_password_same_client"], 429)
+            self.assertRegex(throttle["retry_after"], r"^\d+$")
             vuln = {c: status[c]["observed"]["vulnerable"]["details"] for c in status if c.startswith(("content-", "transfer-", "conflicting-"))}
             self.assertTrue(vuln["content-length-negative"]["invalid_request_served"])
             for case in ("content-length-non-numeric", "transfer-encoding-rejected", "conflicting-content-length"):
@@ -436,6 +453,96 @@ class FixedImplementationTests(unittest.TestCase):
             self.assertTrue(reason)
         self.assertEqual(strict(msg(("Content-Length", str(self.core.MAX_DECLARED_LENGTH + 1))))[1], 413)
         self.assertEqual(self.core.lax_body_length(msg(("Content-Length", "-1"))), -1)
+
+    def test_strict_field_line_rules(self):
+        check = self.core.strict_line_problem
+        start = b"POST /api/notes HTTP/1.1\r\n"
+        good = [b"Host: 127.0.0.1\r\n", b"X-Tab:\tvalue\r\n", b"X-Obs: caf\xe9\r\n", b"Empty:\r\n"]
+        self.assertIsNone(check([start, *good, b"\r\n"]))
+        bad = {b"Content-Length : 5\r\n": "whitespace", b"Transfer-Encoding\t: chunked\r\n": "whitespace",
+               b"X-Pad: a\rContent-Length: 5\r\n": "bare CR", b"X-Pad: a\r\r\n": "bare CR",
+               b"X-Pad: a\n": "bare CR or LF", b" folded\r\n": "folding", b"\tfolded\r\n": "folding",
+               b"X-Nul: a\x00b\r\n": "invalid field line", b"X-Vt: a\x0bb\r\n": "invalid field line",
+               b"X-Del: a\x7f\r\n": "invalid field line", b"Bad(Name): x\r\n": "invalid field line",
+               b": novalue\r\n": "invalid field line", b"NoColon\r\n": "invalid field line"}
+        for line, word in bad.items():
+            reason = check([start, b"Host: 127.0.0.1\r\n", line, b"\r\n"])
+            self.assertIsNotNone(reason, line)
+            self.assertIn(word, reason, line)
+        for request_line in (b"GET /x\rHTTP/1.1\r\n", b"GET /x HTTP/1.1\n", b"GET  /x HTTP/1.1\r\n",
+                             b"GET /\x00 HTTP/1.1\r\n"):
+            self.assertIn("request line", check([request_line, b"\r\n"]), request_line)
+
+    def test_unparseable_target_is_a_400_not_a_dropped_connection(self):
+        server, base = self.core.serve(self.app)
+        try:
+            replies = self.lab.raw_exchange(base, b"GET http://[::1/x HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n")
+        finally:
+            server.shutdown()
+            server.server_close()
+        self.assertEqual([r["status"] for r in replies], [400])
+
+    def test_default_body_cap_applies_before_authentication(self):
+        big = b"{" + b" " * (16 * 1024) + b"}"
+        for method, path in (("POST", "/login"), ("POST", "/api/token/refresh"), ("PATCH", "/api/users/me"),
+                             ("PUT", "/api/invoices/101"), ("POST", "/session"), ("POST", "/api/admin/users/2/disable")):
+            self.assertEqual(self.call(method, path, body=big).status, 413, path)
+        self.assertEqual(self.call("POST", "/login", body=b"{}").status, 401)
+
+    def test_disabling_a_user_ends_every_credential(self):
+        carol, bob = self.env.token_for("carol"), self.env.token_for("bob")
+        login = self.call("POST", "/login", body=json.dumps({"username": "bob", "password": "bob-lab-password"}).encode())
+        sid = dict(login.headers)["Set-Cookie"].split(";")[0]
+        refresh = json.loads(self.call("POST", "/api/token/issue", {"Authorization": f"Bearer {bob}"}).body)
+        self.assertEqual(self.call("POST", "/api/admin/users/2/disable", {"Authorization": f"Bearer {carol}"}).status, 200)
+        self.assertEqual(self.call("GET", "/api/invoices/102", {"Authorization": f"Bearer {bob}"}).status, 401)
+        self.assertEqual(self.call("GET", "/me", {"Cookie": sid}).status, 401)
+        self.assertNotIn(sid.split("=", 1)[1], self.app.sessions)
+        self.assertEqual(self.call("POST", "/api/token/refresh", body=json.dumps(refresh).encode()).status, 400)
+        self.assertEqual(self.call("POST", "/login", body=json.dumps(
+            {"username": "bob", "password": "bob-lab-password"}).encode()).status, 401)
+        self.assertEqual(self.call("POST", "/api/admin/users/99/disable", {"Authorization": f"Bearer {carol}"}).status,
+                         404)
+        self.assertEqual(self.env.log, [])
+
+    def test_login_throttle_keys_and_window(self):
+        def login(password, client="127.0.0.1", user="alice"):
+            body = json.dumps({"username": user, "password": password}).encode()
+            req = self.core.Request("POST", "/login", {}, io.BytesIO(body), len(body), client)
+            return self.app.handle(req)
+        with unittest.mock.patch.object(self.core, "hash_password", wraps=self.core.hash_password) as spy:
+            self.assertEqual([login("x").status for _ in range(5)], [401] * 5)
+            calls = spy.call_count
+            throttled = login("alice-lab-password")
+            self.assertEqual(spy.call_count, calls, "a throttled attempt must not check the password")
+        self.assertEqual(throttled.status, 429)
+        self.assertRegex(dict(throttled.headers)["Retry-After"], r"^\d+$")
+        self.assertEqual(login("alice-lab-password", client="127.0.0.2").status, 200)
+        self.assertEqual(login("bob-lab-password", user="bob").status, 200)  # another account, same client
+        for i in range(15):  # per-client limit across accounts (20 failures)
+            login("x", user=f"nobody{i}")
+        self.assertEqual(login("bob-lab-password", user="bob").status, 429)
+        self.env.clock.advance(15 * 60 + 1)
+        self.assertEqual(login("alice-lab-password").status, 200)
+
+    def test_archive_names_that_cannot_be_stored_are_400(self):
+        def zipped(*names):
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w") as zf:
+                for name in names:
+                    zf.writestr(zipfile.ZipInfo(name), b"x")
+            return buf.getvalue()
+        for names in (("",), ("a", "a/b.txt"), ("a/b.txt", "a"), ("n" * 300,), ("d/" + "n" * 256,),
+                      ("a//b",), ("./a",), ("a/./b",), ("dup", "dup"), ("x\\y",), ("ctl\x01",),
+                      ("dir/", "dir")):
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", UserWarning)  # zipfile warns about the duplicate on purpose
+                data = zipped(*names)
+            resp = self.call("POST", "/api/import/zip", body=data)
+            self.assertEqual(resp.status, 400, names)
+            self.assertEqual(dict(resp.headers)["Content-Type"], "application/problem+json", names)
+        self.assertEqual(self.call("POST", "/api/import/zip", body=zipped("dir/", "dir/a.txt", "n" * 255)).status, 201)
+        self.assertEqual(self.env.log, [])
 
 
 class WorkflowTests(unittest.TestCase):

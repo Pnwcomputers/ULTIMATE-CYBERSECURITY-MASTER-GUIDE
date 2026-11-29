@@ -11,11 +11,11 @@
     "graphql-core": "3.3.2"
   },
   "sha256": {
-    "impl/fixed_api.py": "612ff85cae36522e4c7ff4d2b260f79e6450dc88a458a762e36305f53aec0c0d",
-    "impl/labcore.py": "e969901f8e215dd69a2a62ba9708c334739582d67c001fd3e2b834cf85c2e945",
-    "impl/vulnerable_api.py": "e75e13f54c44461432521146d1680c960f7a3f94c8a612724317ec739bf52765",
+    "impl/fixed_api.py": "fc4ed42553012d82e12ca689900d49bd1052ac52e98da0ded404aa34f274bb7e",
+    "impl/labcore.py": "191f3c249c92b75a0124a753dd36a288084e70cc101b9b0e68c227664e38c337",
+    "impl/vulnerable_api.py": "2d48b7fc0774ee20790feefc59cccf9a453fad6ba3f2c42de112e99d49399cb7",
     "requirements-secure-api.txt": "a5aeeb7ce12e0eb23a1b742fbcd37d5a173b10772df5b10203ce524da3ca95c3",
-    "run_lab.py": "8b2e70f14efe9355a991fa3e26c06c9a03507dbd54c87b9e9b4193af67c60957"
+    "run_lab.py": "6b6bf8586569b19de089c5e7786779aa205a260589ef2d9c9fe60a7575158e27"
   },
   "cases": [
     {
@@ -501,6 +501,44 @@
       }
     },
     {
+      "id": "field-name-whitespace-before-colon",
+      "kind": "framing",
+      "action": "field-name-whitespace",
+      "description": "'Content-Length : 52' and 'Transfer-Encoding : chunked' (whitespace before the colon) end the header block in Python's email parser, so the body is answered as a second request; the fixed server checks every raw field line first and answers 400 with Connection: close",
+      "references": [
+        "RFC 9112 section 5.1",
+        "RFC 9110 section 5.1",
+        "ASVS 5.0.0 4.2.1"
+      ],
+      "expect": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      }
+    },
+    {
+      "id": "field-value-bare-cr",
+      "kind": "framing",
+      "action": "field-value-bare-cr",
+      "description": "A bare CR inside 'X-Pad: a<CR>Content-Length: N' splits the line, so N bytes are read as a body that a CR-to-SP recipient would treat as the next request; the fixed server refuses CR, NUL and other CTLs except HTAB in field lines with 400",
+      "references": [
+        "RFC 9112 section 2.2",
+        "RFC 9110 section 5.5",
+        "ASVS 5.0.0 4.2.1"
+      ],
+      "expect": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      }
+    },
+    {
       "id": "upload-type-by-content",
       "kind": "parser",
       "action": "upload-type",
@@ -699,6 +737,43 @@
       }
     },
     {
+      "id": "graphql-fragment-fanout",
+      "kind": "graphql",
+      "action": "graphql-fragment-fanout",
+      "description": "About 1 KB: 25 fragments each spreading the next twice, ending in a field nested 8 deep, expands to 2^24 copies; the vulnerable API executes it (no limits), and the fixed API measures each fragment once (memoized) and refuses depth, aliases and expanded fields over the limits before graphql-core's own rules run",
+      "references": [
+        "ASVS 5.0.0 4.3.1",
+        "OWASP GraphQL Cheat Sheet",
+        "OWASP API4:2023 Unrestricted Resource Consumption"
+      ],
+      "expect": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      }
+    },
+    {
+      "id": "graphql-aliases-through-fragments",
+      "kind": "graphql",
+      "action": "graphql-aliases-through-fragments",
+      "description": "10 aliases as written (4, 3 and 3 in three fragments) execute as 52 through fragment spreads; the fixed alias limit counts aliases as executed",
+      "references": [
+        "ASVS 5.0.0 4.3.1",
+        "OWASP GraphQL Cheat Sheet (batching attacks)"
+      ],
+      "expect": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      }
+    },
+    {
       "id": "fail-closed-authz-exception",
       "kind": "errors",
       "action": "fail-closed",
@@ -724,6 +799,84 @@
       "references": [
         "RFC 9457 section 3 and 5",
         "ASVS 5.0.0 16.5.1 and 16.5.4"
+      ],
+      "expect": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      }
+    },
+    {
+      "id": "disabled-user-loses-access",
+      "kind": "session",
+      "action": "disabled-user",
+      "description": "After an admin disables bob, his bearer token, a session opened before, password login and an earlier refresh token all still work; the fixed API checks 'disabled' on every authentication path and ends his sessions and refresh-token families",
+      "references": [
+        "ASVS 5.0.0 7.4.2",
+        "OWASP API2:2023 Broken Authentication"
+      ],
+      "expect": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      }
+    },
+    {
+      "id": "default-body-cap-json-routes",
+      "kind": "resource",
+      "action": "default-body-cap",
+      "description": "1 MiB JSON bodies to /login, /api/token/refresh (both unauthenticated), PATCH /api/users/me and PUT /api/invoices/101 are read and parsed; the fixed API caps every route at 16 KiB unless the route has its own limit, checked from Content-Length before authentication",
+      "references": [
+        "OWASP API4:2023 Unrestricted Resource Consumption",
+        "ASVS 5.0.0 5.2.1",
+        "RFC 9110 section 15.5.14"
+      ],
+      "expect": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      }
+    },
+    {
+      "id": "login-throttling",
+      "kind": "session",
+      "action": "login-throttling",
+      "description": "60 wrong passwords for alice, then the right one, are all answered at once; the fixed API answers 429 with Retry-After after 5 failures per account and client (20 per client, 50 per account in 15 minutes) without checking the password, while alice can still log in from another loopback client",
+      "references": [
+        "ASVS 5.0.0 6.1.1",
+        "ASVS 5.0.0 6.3.1",
+        "OWASP Authentication Cheat Sheet (Account Lockout)",
+        "OWASP API2:2023 Broken Authentication",
+        "RFC 6585 section 4"
+      ],
+      "expect": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      }
+    },
+    {
+      "id": "client-input-errors-not-5xx",
+      "kind": "errors",
+      "action": "client-input-errors",
+      "description": "An empty zip member name, a file and a directory with one name, a 300-character member name and disabling user 99 give 500 with a traceback, and the request-target 'http://[::1/x' drops the connection; the fixed API answers 400 or 404 with application/problem+json",
+      "references": [
+        "ASVS 5.0.0 16.5.1",
+        "ASVS 5.0.0 16.5.4",
+        "ASVS 5.0.0 5.3.2",
+        "RFC 9457 section 3"
       ],
       "expect": {
         "vulnerable": {

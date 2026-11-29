@@ -110,11 +110,15 @@ class Reply:
 
 
 class Client:
-    def __init__(self, base: str, cookies: dict[str, str] | None = None):
+    def __init__(self, base: str, cookies: dict[str, str] | None = None, source: str | None = None):
         parts = urllib.parse.urlsplit(base)
         if parts.hostname != "127.0.0.1":
             raise ValueError(f"lab client only talks to 127.0.0.1, not {parts.hostname}")
-        self.host, self.port = parts.hostname, parts.port
+        # An optional loopback source address lets a check play a second
+        # client (for example 127.0.0.2); anything outside 127.0.0.0/8 is refused.
+        if source is not None and not source.startswith("127."):
+            raise ValueError(f"lab client source must be a loopback address, not {source}")
+        self.host, self.port, self.source = parts.hostname, parts.port, source
         self.cookies = dict(cookies or {})
 
     def request(self, method: str, path: str, body: bytes | None = None, json_body=None,
@@ -127,7 +131,8 @@ class Client:
             hdrs["Authorization"] = f"Bearer {token}"
         if self.cookies:
             hdrs["Cookie"] = "; ".join(f"{k}={v}" for k, v in self.cookies.items())
-        conn = http.client.HTTPConnection(self.host, self.port, timeout=30)
+        conn = http.client.HTTPConnection(self.host, self.port, timeout=30,
+                                          source_address=(self.source, 0) if self.source else None)
         try:
             conn.request(method, path, body=body, headers=hdrs)
             resp = conn.getresponse()
@@ -183,8 +188,8 @@ class Ctx:
     def __init__(self, variant: str, module, env, app, base: str):
         self.variant, self.module, self.env, self.app, self.base = variant, module, env, app, base
 
-    def client(self, cookies=None) -> Client:
-        return Client(self.base, cookies)
+    def client(self, cookies=None, source=None) -> Client:
+        return Client(self.base, cookies, source)
 
 
 def outcome(flaw: bool, sanity: bool, **details) -> dict:
@@ -738,6 +743,155 @@ def check_problem_details(ctx):
                    server_log_entries=len(ctx.env.log))
 
 
+# ---- regression cases added after review round 1 --------------------------
+
+def check_field_name_whitespace(ctx):
+    """RFC 9112 section 5.1: whitespace between a field name and the colon
+    MUST be answered with 400. Python's email parser instead treats such a
+    line as the end of the header block, so the framing field is lost and the
+    body is answered as a second request."""
+    cl = _framing_case(ctx, _note_request([f"Content-Length : {len(SMUGGLED)}"], SMUGGLED),
+                       field_line=f"Content-Length : {len(SMUGGLED)}")
+    te = _framing_case(ctx, _note_request(["Transfer-Encoding : chunked"], SMUGGLED),
+                       field_line="Transfer-Encoding : chunked")
+    return outcome(cl["flaw_detected"] or te["flaw_detected"], cl["sanity_ok"] and te["sanity_ok"],
+                   content_length_variant=cl["details"], transfer_encoding_variant=te["details"])
+
+
+def check_field_value_bare_cr(ctx):
+    """RFC 9112 section 2.2 and RFC 9110 section 5.5: a bare CR inside a field
+    line is invalid. A recipient that replaces it with SP sees one field
+    "X-Pad: a Content-Length: N" and no body; the lax parser splits the line
+    at the CR and reads N bytes as the body (here a JSON note)."""
+    body = json.dumps({"text": "consumed as a body only by a parser that splits at the bare CR"}).encode()
+    data = _note_request([f"X-Pad: a\rContent-Length: {len(body)}"], body)
+    return _framing_case(ctx, data, field_line="X-Pad: a<CR>Content-Length: " + str(len(body)))
+
+
+def check_disabled_user(ctx):
+    """An admin disables bob. Flaw: any of bob's credentials still works
+    afterwards: his bearer token, a session opened before, his password, or
+    a refresh token issued before."""
+    c, bob, carol = ctx.client(), ctx.env.token_for("bob"), ctx.env.token_for("carol")
+    session = ctx.client()
+    session.post("/login", json_body={"username": "bob", "password": ctx.env.PASSWORDS["bob"]})
+    refresh = (c.post("/api/token/issue", token=bob).json() or {}).get("refresh_token", "")
+    before = c.get("/api/invoices/102", token=bob).status
+    disable = c.post("/api/admin/users/2/disable", token=carol)
+    after = {"bearer": c.get("/api/invoices/102", token=bob).status,
+             "session_from_before": session.get("/me").status,
+             "password_login": ctx.client().post("/login", json_body={"username": "bob",
+                                                                      "password": ctx.env.PASSWORDS["bob"]}).status,
+             "refresh": c.post("/api/token/refresh", json_body={"refresh_token": refresh}).status}
+    alice = c.get("/api/invoices/101", token=ctx.env.token_for("alice")).status
+    return outcome(any(s < 400 for s in after.values()),
+                   before == 200 and disable.status == 200 and alice == 200 and bool(refresh),
+                   disable=disable.status, after_disable=after, other_user_still_works=alice)
+
+
+def check_default_body_cap(ctx):
+    """1 MiB JSON bodies to routes with no route-specific limit. Flaw: any
+    of them is read and answered with something other than 413 (/login and
+    /api/token/refresh need no authentication)."""
+    c, alice = ctx.client(), ctx.env.token_for("alice")
+    pad = "a" * (1024 * 1024)
+    statuses = {
+        "POST /login": c.post("/login", json_body={"username": "alice", "password": pad}).status,
+        "PATCH /api/users/me": c.request("PATCH", "/api/users/me", json_body={"display_name": pad},
+                                         token=alice).status,
+        "PUT /api/invoices/101": c.request("PUT", "/api/invoices/101", json_body={"memo": pad}, token=alice).status,
+        "POST /api/token/refresh": c.post("/api/token/refresh", json_body={"refresh_token": pad}).status,
+    }
+    small = c.post("/login", json_body=CREDS).status
+    return outcome(any(s != 413 for s in statuses.values()), small == 200, body_bytes=len(pad) + 40,
+                   statuses=statuses, small_login=small)
+
+
+def check_login_throttling(ctx):
+    """60 wrong passwords for alice from 127.0.0.1, then the right one.
+    Flaw: no 429 at all, or the right password is accepted straight away
+    from the same client. Sanity: the same password works at once from
+    another loopback client (127.0.0.2), so one client cannot lock alice out
+    (OWASP Authentication Cheat Sheet, account lockout DoS), and from the
+    first client again once the window has passed."""
+    attacker = ctx.client()
+    statuses = [attacker.post("/login", json_body={"username": "alice", "password": f"guess-{i}"}).status
+                for i in range(60)]
+    right = attacker.post("/login", json_body=CREDS)
+    other = ctx.client(source="127.0.0.2").post("/login", json_body=CREDS).status
+    ctx.env.clock.advance(16 * 60)
+    later = ctx.client().post("/login", json_body=CREDS).status
+    first_429 = statuses.index(429) + 1 if 429 in statuses else None
+    retry = right.header("Retry-After")
+    return outcome(first_429 is None or right.status == 200, other == 200 and later == 200,
+                   wrong_attempts=60, first_429_at_attempt=first_429,
+                   statuses={str(s): statuses.count(s) for s in sorted(set(statuses))},
+                   right_password_same_client=right.status, retry_after=retry,
+                   right_password_other_client=other, right_password_after_16_min=later)
+
+
+def check_client_input_errors(ctx):
+    """Client mistakes must get a 4xx answer, not a 500 or a dropped
+    connection: three archives whose member names cannot be stored, a user ID
+    that does not exist, and a request-target urlsplit() cannot parse."""
+    c, carol = ctx.client(), ctx.env.token_for("carol")
+    archives = {"empty member name": make_zip({"": b"x"}),
+                "file then directory of the same name": make_zip({"a": b"x", "a/b.txt": b"y"}),
+                "300-character member name": make_zip({"n" * 300: b"x"})}
+    results = {}
+    for label, data in archives.items():
+        reply = c.post("/api/import/zip", body=data)
+        results[label] = {"status": reply.status, "content_type": (reply.header("Content-Type") or "").split(";")[0]}
+    reply = c.post("/api/admin/users/99/disable", token=carol)
+    results["disable user 99"] = {"status": reply.status,
+                                  "content_type": (reply.header("Content-Type") or "").split(";")[0]}
+    raw = raw_exchange(ctx.base, b"GET http://[::1/x HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n")
+    results["request-target http://[::1/x"] = (
+        {"status": raw[0]["status"],
+         "content_type": next((v for k, v in raw[0]["headers"] if k.lower() == "content-type"), "")}
+        if raw else {"status": None, "content_type": "no response: connection dropped"})
+    benign = c.post("/api/import/zip", body=make_zip({"docs/readme.txt": b"hello"}))
+    bad = [k for k, v in results.items() if v["status"] is None or v["status"] >= 500]
+    return outcome(bool(bad), benign.status == 201, results=results, server_error_or_dropped=bad)
+
+
+def fragment_fanout_query(levels: int = 24) -> str:
+    """Fragment F0 spreads F1 twice, F1 spreads F2 twice, ..., so the
+    query expands to 2**levels copies of the last fragment, which is nested
+    8 fields deep. About 1 KB of text."""
+    frags = [f"fragment F{i} on User {{ ...F{i + 1} ...F{i + 1} }}" for i in range(levels)]
+    leaf = "name"
+    for _ in range(7):
+        leaf = f"friends {{ {leaf} }}"
+    frags.append(f"fragment F{levels} on User {{ {leaf} }}")
+    return "{ users { ...F0 } } " + " ".join(frags)
+
+
+def check_graphql_fragment_fanout(ctx):
+    """Flaw: the fan-out query executes (depth 9 through fragments), or the
+    server takes more than 5 seconds to answer it. Sanity: a query that uses
+    one fragment twice still works."""
+    import time
+    query = fragment_fanout_query()
+    benign = gql(ctx, "{ a: user(id: 1) { ...N } b: user(id: 2) { ...N } } fragment N on User { name friends { name } }")
+    started = time.monotonic()
+    attack = gql(ctx, query)
+    elapsed = round(time.monotonic() - started, 3)
+    errors = [e.get("message", "")[:120] for e in (attack.json() or {}).get("errors", [])]
+    return outcome(gql_ok(attack) or elapsed > 5.0, gql_ok(benign), query_bytes=len(query), fragments=25,
+                   spreads_per_fragment=2, attack_status=attack.status, seconds=elapsed, errors=errors[:3])
+
+
+def check_graphql_aliases_through_fragments(ctx):
+    """10 aliases as written (4 + 3 + 3), 52 as executed through fragment
+    spreads (4 x (1 + 3 x (1 + 3))). Flaw: it executes."""
+    query = ("{ users { ...A } } "
+             "fragment A on User { a1: friends { ...B } a2: friends { ...B } a3: friends { ...B } a4: friends { ...B } } "
+             "fragment B on User { b1: friends { ...C } b2: friends { ...C } b3: friends { ...C } } "
+             "fragment C on User { c1: friends { id } c2: friends { id } c3: friends { id } }")
+    return _gql_case(ctx, query, aliases_written=10, aliases_executed=52)
+
+
 CHECKS = {
     "isolation-probe": None,  # handled by run_probe
     "bola": check_bola, "bfla": check_bfla,
@@ -757,6 +911,11 @@ CHECKS = {
     "graphql-depth": check_graphql_depth, "graphql-aliases": check_graphql_aliases,
     "graphql-introspection": check_graphql_introspection,
     "fail-closed": check_fail_closed, "problem-details": check_problem_details,
+    "field-name-whitespace": check_field_name_whitespace, "field-value-bare-cr": check_field_value_bare_cr,
+    "disabled-user": check_disabled_user, "default-body-cap": check_default_body_cap,
+    "login-throttling": check_login_throttling, "client-input-errors": check_client_input_errors,
+    "graphql-fragment-fanout": check_graphql_fragment_fanout,
+    "graphql-aliases-through-fragments": check_graphql_aliases_through_fragments,
 }
 
 

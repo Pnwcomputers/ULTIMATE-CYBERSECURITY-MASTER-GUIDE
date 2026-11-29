@@ -45,6 +45,13 @@ DRAIN_LIMIT = 4 * 1024 * 1024
 # accepts Content-Length only as 1*DIGIT (ASCII) up to this value.
 MAX_DECLARED_LENGTH = 64 * 1024 * 1024
 CONTENT_LENGTH_RE = re.compile(r"[0-9]{1,20}")
+# Strict field-line grammar (RFC 9112 section 5.1, RFC 9110 sections 5.1 and
+# 5.5): field-name is a token, followed directly by ":" (no whitespace before
+# the colon), then a value of HTAB, SP, VCHAR and obs-text only (no CR, LF, NUL
+# or other CTL), ended by CRLF. A line that starts with SP or HTAB is obsolete
+# line folding (RFC 9112 section 5.2), which fails the token rule and is refused.
+FIELD_LINE_RE = re.compile(rb"[!#$%&'*+\-.^_`|~0-9A-Za-z]+:[\t\x20-\x7e\x80-\xff]*\r\n\Z")
+REQUEST_LINE_RE = re.compile(rb"[A-Za-z]+ [\x21-\x7e]+ HTTP/[0-9]\.[0-9]\r\n\Z")
 
 
 def b64url(data: bytes) -> str:
@@ -65,9 +72,11 @@ def pkce_s256(verifier: str) -> str:
 # --------------------------------------------------------------------------
 
 class Request:
-    def __init__(self, method: str, target: str, headers: dict[str, str], reader, length: int):
-        parts = urllib.parse.urlsplit(target)
+    def __init__(self, method: str, target: str, headers: dict[str, str], reader, length: int,
+                 client: str = LOOPBACK):
+        parts = urllib.parse.urlsplit(target)  # ValueError for a target such as "http://[::1/x"
         self.method = method
+        self.client = client  # the peer address, used by the login throttle
         self.path = parts.path
         self.query = urllib.parse.parse_qs(parts.query)
         self.headers = headers  # lower-cased names
@@ -182,13 +191,60 @@ def strict_body_length(message) -> tuple[int | None, int, str]:
 def lax_body_length(message) -> int:
     """INTENTIONALLY LAX framing, used only by vulnerable_api.py (cases
     content-length-negative, content-length-non-numeric,
-    transfer-encoding-rejected, conflicting-content-length): Transfer-Encoding
+    transfer-encoding-rejected, conflicting-content-length,
+    field-name-whitespace-before-colon, field-value-bare-cr): Transfer-Encoding
     is ignored, the first Content-Length wins, int() accepts "-1", and a value
-    int() cannot parse becomes 0, leaving the body in the stream."""
+    int() cannot parse becomes 0, leaving the body in the stream. The raw
+    field lines are not checked either, so whatever ``email`` makes of
+    "Content-Length : 5" (the start of the body) or of a bare CR (a line
+    break) frames the request."""
     try:
         return int(message.get("content-length", "0") or 0)
     except ValueError:
         return 0
+
+
+def strict_line_problem(lines: list[bytes]) -> str | None:
+    """Check the raw request line and field lines, exactly as received,
+    before ``email`` parses them (it would silently treat "Content-Length : 5"
+    as the start of the body, and split a field line at a bare CR).
+
+    ``lines`` is the request line, the field lines, then the empty line.
+    Returns a reason for a 400, or None.
+    """
+    if not lines or not REQUEST_LINE_RE.match(lines[0]):
+        return "invalid request line (RFC 9112 section 3)"
+    for line in lines[1:]:
+        if line in (b"\r\n", b"\n"):
+            break
+        if FIELD_LINE_RE.match(line):
+            continue
+        if line[:1] in (b" ", b"\t"):
+            return "obsolete line folding is not accepted (RFC 9112 section 5.2)"
+        name = line.split(b":", 1)[0]
+        if b":" in line and name.rstrip(b" \t") != name:
+            return "whitespace between a field name and the colon (RFC 9112 section 5.1)"
+        if b"\r" in line[:-2] or not line.endswith(b"\r\n"):
+            return "bare CR or LF in a field line (RFC 9112 section 2.2)"
+        return "invalid field line: field-name must be a token followed by a value without CTLs (RFC 9110 section 5)"
+    return None
+
+
+class _LineRecorder:
+    """Wraps the handler's rfile and keeps a copy of every line read with
+    readline() while ``on`` is set, so the raw request head can be checked."""
+
+    def __init__(self, raw):
+        self.raw, self.lines, self.on = raw, [], False
+
+    def readline(self, size=-1):
+        line = self.raw.readline(size)
+        if self.on:
+            self.lines.append(line)
+        return line
+
+    def __getattr__(self, name):
+        return getattr(self.raw, name)
 
 
 def _handler_for(app):
@@ -196,6 +252,25 @@ def _handler_for(app):
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
+
+        def setup(self):
+            super().setup()
+            self.rfile = _LineRecorder(self.rfile)
+
+        def handle_one_request(self):
+            self.rfile.lines, self.rfile.on = [], True
+            try:
+                super().handle_one_request()
+            finally:
+                self.rfile.on = False
+
+        def _send(self, resp):
+            self.send_response(resp.status)
+            for name, value in resp.headers:
+                self.send_header(name, value)
+            self.send_header("Content-Length", str(len(resp.body)))
+            self.end_headers()
+            self.wfile.write(resp.body)
 
         def _refuse_framing(self, status: int, reason: str):
             """Answer, then close: half-close our side and discard what the
@@ -224,16 +299,37 @@ def _handler_for(app):
                 pass
 
         def _dispatch(self):
+            self.rfile.on = False
             headers = {k.lower(): v for k, v in self.headers.items()}
             if strict:
+                reason = strict_line_problem(self.rfile.lines)
+                if reason:
+                    self._refuse_framing(400, reason)
+                    return
                 length, status, reason = strict_body_length(self.headers)
                 if length is None:
                     self._refuse_framing(status, reason)
                     return
             else:
                 length = lax_body_length(self.headers)
-            req = Request(self.command, self.path, headers, self.rfile, length)
-            resp = app.handle(req)
+            try:
+                req = Request(self.command, self.path, headers, self.rfile, length, self.client_address[0])
+            except ValueError:
+                if not strict:
+                    # INTENTIONALLY LAX (vulnerable_api.py, case
+                    # client-input-errors-not-5xx): an unparseable request-
+                    # target drops the connection with no response at all.
+                    self.close_connection = True
+                    return
+                self._refuse_framing(400, "request-target cannot be parsed")
+                return
+            if strict:
+                try:
+                    resp = app.handle(req)
+                except Exception:  # never drop the connection without an answer
+                    resp = problem(500, "Internal Server Error")
+            else:
+                resp = app.handle(req)
             if not req.body_read and length:
                 remaining = min(length, DRAIN_LIMIT)
                 while remaining > 0:
@@ -243,12 +339,7 @@ def _handler_for(app):
                     remaining -= len(chunk)
                 if length > DRAIN_LIMIT:
                     self.close_connection = True
-            self.send_response(resp.status)
-            for name, value in resp.headers:
-                self.send_header(name, value)
-            self.send_header("Content-Length", str(len(resp.body)))
-            self.end_headers()
-            self.wfile.write(resp.body)
+            self._send(resp)
 
         do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = _dispatch
 

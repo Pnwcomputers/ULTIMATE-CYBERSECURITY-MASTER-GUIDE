@@ -36,11 +36,16 @@ VARIANT = "vulnerable"
 
 class App:
     # ---- content-length-negative / content-length-non-numeric /
-    # transfer-encoding-rejected / conflicting-content-length -------------
+    # transfer-encoding-rejected / conflicting-content-length /
+    # field-name-whitespace-before-colon / field-value-bare-cr ------------
     # labcore frames this app's requests with lax_body_length: Transfer-
     # Encoding is ignored, the first Content-Length wins, "-1" is accepted
     # (so the body is read to EOF past every size cap), and a value int()
     # cannot parse becomes 0, leaving the body to be parsed as a request.
+    # The raw field lines are not checked, so "Content-Length : 52" ends the
+    # header block and a bare CR splits one field line into two. An
+    # unparseable request-target drops the connection with no answer
+    # (client-input-errors-not-5xx).
     STRICT_FRAMING = False
 
     def __init__(self, env: labcore.LabEnv):
@@ -81,6 +86,11 @@ class App:
 
     # error-problem-details-no-stacktrace: unhandled errors return the
     # Python traceback to the client ("debug mode left on").
+    # client-input-errors-not-5xx: so do client errors that the handlers
+    # never map to a 4xx (an unknown user ID, an archive member name that
+    # cannot be stored).
+    # default-body-cap-json-routes: there is no per-route body limit; every
+    # route reads whatever Content-Length declares.
     def handle(self, req):
         func, kwargs = self.router.match(req)
         if func is None:
@@ -119,6 +129,9 @@ class App:
         return json_response(200, [{"id": u["id"], "username": u["username"], "role": u["role"]}
                                    for u in self.env.users.values()])
 
+    # disabled-user-loses-access: "disabled" is stored and never read, so a
+    # disabled user keeps its bearer token, sessions, password login and
+    # refresh tokens.
     def admin_disable_user(self, req, uid):
         if self.caller(req) is None:
             return json_response(401, {"error": "unauthenticated"})
@@ -207,6 +220,7 @@ class App:
         return json_response(200, {"anonymous": True}, [("Set-Cookie", f"sid={sid}; Path=/")])
 
     # session-rotation-on-login: an existing session ID is reused after login.
+    # login-throttling: no limit on failed logins.
     # session-cookie-attributes: no Secure, HttpOnly, SameSite or __Host-.
     def login(self, req):
         body = parse_json_object(req) or {}
@@ -331,7 +345,8 @@ class App:
         return json_response(401, {"error": "bad signature"})
 
     # ---- graphql-* --------------------------------------------------------
-    # Default validation only: no depth, alias or introspection limits.
+    # Default validation only: no depth, alias or introspection limits, so
+    # graphql-fragment-fanout and graphql-aliases-through-fragments execute.
     def graphql(self, req):
         from graphql import graphql_sync
         schema, root = labcore.graphql_schema_and_root(self.env)
