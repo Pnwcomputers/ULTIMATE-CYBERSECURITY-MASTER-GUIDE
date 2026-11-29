@@ -39,6 +39,13 @@ Use [START_HERE.md](./START_HERE.md) to navigate by role or goal.
 
 The three [primary master guides](#primary-master-guides) contain technical material; this page helps you find it.
 
+<p align="center">
+  <a href="https://www.jonpienkowski.com">
+    <img src="./assets/jon-pienkowski.webp" alt="Jon Pienkowski · Pacific Northwest Computers · Mindwedgie" width="360"/>
+  </a><br/>
+  <a href="https://www.jonpienkowski.com">www.jonpienkowski.com</a>
+</p>
+
 <h1 align="center"><strong>THANK YOU FOR CHECKING THIS OUT!</strong></h1>
 
 ---
