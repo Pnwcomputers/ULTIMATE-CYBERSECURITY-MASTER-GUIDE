@@ -1,0 +1,42 @@
+# Deny Pods in bound namespaces unless every container and init container
+# image comes from the lab's allowlisted repository and is pinned by digest.
+# Ephemeral containers are added through the pods/ephemeralcontainers
+# subresource, which this policy does not match.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: image-allowlist.example.test
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  variables:
+    - name: images
+      expression: >-
+        object.spec.containers.map(c, c.image) +
+        (has(object.spec.initContainers) ? object.spec.initContainers.map(c, c.image) : [])
+    - name: allowedPrefixes
+      expression: "['docker.io/library/busybox:', 'docker.io/library/busybox@']"
+  validations:
+    - expression: "variables.images.all(i, variables.allowedPrefixes.exists(p, i.startsWith(p)))"
+      message: "every container image must come from docker.io/library/busybox (lab allowlist)"
+      reason: Forbidden
+    - expression: "variables.images.all(i, i.contains('@sha256:'))"
+      message: "every container image must be pinned by @sha256 digest"
+      reason: Forbidden
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: image-allowlist-binding.example.test
+spec:
+  policyName: image-allowlist.example.test
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        lab.example.test/image-policy: enforced
