@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "lab": "secure-api",
-  "generated_at": "2026-11-29T07:34:57+00:00",
+  "generated_at": "2026-11-29T08:10:49+00:00",
   "evidence_origin": "ci-observed",
   "scope_statement": "Synthetic, illustrative teaching code: a deliberately vulnerable and a fixed implementation of the same small API, attacked by local checks on 127.0.0.1 inside a network namespace with only loopback up. Users, tokens, keys, files and hosts (example.test) are generated for the run. This is not an assessment of any real application, framework, library or service, and a pass shows only that the listed check behaved as expected on this code.",
-  "git_commit": "ad052d03f685b982d032c35dfde37ca376469cf3",
-  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46238557412",
+  "git_commit": "d0131508a72db7b7c9644e57d9991f9471a2abda",
+  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46241150192",
   "runner": {
     "python": "3.12.16",
-    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "expat": "expat_2.9.0",
     "isolation": "unshare -rn",
     "bound_hosts": [
@@ -93,25 +93,32 @@
     "slow-client-and-unread-body",
     "expect-100-continue-respects-body-cap",
     "unauthenticated-state-bounded",
-    "graphql-operation-selection"
+    "graphql-operation-selection",
+    "concurrent-connections-capped",
+    "webhook-replay-concurrent",
+    "http-version-refused",
+    "body-stall-is-408",
+    "incomplete-body-refused",
+    "unauthenticated-storage-refused",
+    "graphql-variables"
   ],
   "inputs": [
     {
       "path": "impl/fixed_api.py",
-      "sha256": "5bfbb6c0f491c34be72ca00b98289efac6a553303ed006129a3075bad65aafc8",
-      "expected_sha256": "5bfbb6c0f491c34be72ca00b98289efac6a553303ed006129a3075bad65aafc8",
+      "sha256": "8322c60e4915fc391d1a586cf763b6dfab3e76702d28fa624f933ddc598e5da6",
+      "expected_sha256": "8322c60e4915fc391d1a586cf763b6dfab3e76702d28fa624f933ddc598e5da6",
       "match": true
     },
     {
       "path": "impl/labcore.py",
-      "sha256": "f13c6d1271517f7479760a5042b0e209bb229f2da0c05e51edb445919d6e8461",
-      "expected_sha256": "f13c6d1271517f7479760a5042b0e209bb229f2da0c05e51edb445919d6e8461",
+      "sha256": "d481046089bbe2471e7540e226d32f81aadcd9a4d17f8c13d21cb732bd4bc4d3",
+      "expected_sha256": "d481046089bbe2471e7540e226d32f81aadcd9a4d17f8c13d21cb732bd4bc4d3",
       "match": true
     },
     {
       "path": "impl/vulnerable_api.py",
-      "sha256": "748c207c81437233908cb77ab0bc96ff75dacd44abad7df9110098a6e518b2d2",
-      "expected_sha256": "748c207c81437233908cb77ab0bc96ff75dacd44abad7df9110098a6e518b2d2",
+      "sha256": "a4c1b97fd6d78cc8799521c9c4e51364785b0b6daa99d1e7df93f20ec4f6643c",
+      "expected_sha256": "a4c1b97fd6d78cc8799521c9c4e51364785b0b6daa99d1e7df93f20ec4f6643c",
       "match": true
     },
     {
@@ -122,8 +129,8 @@
     },
     {
       "path": "run_lab.py",
-      "sha256": "f395aa607debf302edc6385052be37d54bec6be1ba0c86ce77c432b7284844ad",
-      "expected_sha256": "f395aa607debf302edc6385052be37d54bec6be1ba0c86ce77c432b7284844ad",
+      "sha256": "98631c2fe7b9584fd5f201574d939716f7d26e4cc8aa55efb4648eb90f7a5a0f",
+      "expected_sha256": "98631c2fe7b9584fd5f201574d939716f7d26e4cc8aa55efb4648eb90f7a5a0f",
       "match": true
     }
   ],
@@ -156,7 +163,7 @@
           "interfaces": [
             "lo"
           ],
-          "netns_inode": 4026532752,
+          "netns_inode": 4026532270,
           "parent_netns_inode": 4026531833
         }
       },
@@ -1540,7 +1547,7 @@
           "details": {
             "html_named_png": 415,
             "real_png": 201,
-            "stored_as": "f5538bda9cfb4402b700dcf0b37622eb.png"
+            "stored_as": "fcc88e4f63b34f7ab1955ca8bb26033b.png"
           },
           "bound": "127.0.0.1"
         }
@@ -2008,7 +2015,7 @@
             "fragments": 25,
             "spreads_per_fragment": 2,
             "attack_status": 200,
-            "seconds": 0.083,
+            "seconds": 0.143,
             "errors": []
           },
           "bound": "127.0.0.1"
@@ -2021,7 +2028,7 @@
             "fragments": 25,
             "spreads_per_fragment": 2,
             "attack_status": 400,
-            "seconds": 0.003,
+            "seconds": 0.004,
             "errors": [
               "query depth 9 exceeds the limit of 5",
               "over a million fields after expanding fragments exceed the limit of 500"
@@ -2426,7 +2433,7 @@
       "id": "archive-contents-errors-not-5xx",
       "kind": "errors",
       "action": "archive-contents-errors",
-      "description": "One-member zips with a corrupt deflate stream, the encrypted flag, compression method 9 (deflate64), the UTF-8 flag on a name that is not UTF-8, and a 1023-character but 4047-byte path give 500 with a traceback; the fixed API refuses encrypted members, methods other than stored and deflated, and names over 1024 bytes before extracting, maps zipfile, zlib and OS errors to 400, and leaves no file behind",
+      "description": "One-member zips with a corrupt deflate stream, the encrypted flag, compression method 9 (deflate64), the UTF-8 flag on a name that is not UTF-8, and a 1023-character but 4047-byte path, plus two-member zips whose valid central directory disagrees with the local header (UTF-8 flag set on a non-UTF-8 local name only) or whose end-of-central-directory offset points 1000 bytes too far, give 500 with a traceback; the fixed API refuses encrypted members, methods other than stored and deflated, and names over 1024 bytes before extracting, maps zipfile, zlib, OS and value errors to 400, and leaves no file behind",
       "references": [
         "ASVS 5.0.0 16.5.1",
         "ASVS 5.0.0 5.2.3",
@@ -2466,6 +2473,14 @@
               "1023-character, 4047-byte member path": {
                 "status": 500,
                 "content_type": "text/plain"
+              },
+              "UTF-8 flag in the local header only, name bytes ff 2e 74 78 74": {
+                "status": 500,
+                "content_type": "text/plain"
+              },
+              "end-of-central-directory offset 1000 bytes past the real one": {
+                "status": 500,
+                "content_type": "text/plain"
               }
             },
             "server_errors": [
@@ -2473,7 +2488,9 @@
               "encrypted flag set",
               "compression method 9 (deflate64)",
               "UTF-8 flag with name bytes ff 64 2e 74 78 74",
-              "1023-character, 4047-byte member path"
+              "1023-character, 4047-byte member path",
+              "UTF-8 flag in the local header only, name bytes ff 2e 74 78 74",
+              "end-of-central-directory offset 1000 bytes past the real one"
             ],
             "files_left": 1
           },
@@ -2501,6 +2518,14 @@
                 "content_type": "application/problem+json"
               },
               "1023-character, 4047-byte member path": {
+                "status": 400,
+                "content_type": "application/problem+json"
+              },
+              "UTF-8 flag in the local header only, name bytes ff 2e 74 78 74": {
+                "status": 400,
+                "content_type": "application/problem+json"
+              },
+              "end-of-central-directory offset 1000 bytes past the real one": {
                 "status": 400,
                 "content_type": "application/problem+json"
               }
@@ -2720,7 +2745,7 @@
       "id": "host-header-required-single",
       "kind": "framing",
       "action": "host-header",
-      "description": "HTTP/1.1 requests with no Host, two Host fields, or 'Host: a b@c' are served; the fixed API answers 400 and closes",
+      "description": "HTTP/1.1 requests with no Host, two Host fields, 'Host: a b@c' or a port over 65535 ('Host: a:99999') are served; the fixed API answers 400 and closes",
       "references": [
         "RFC 9112 section 3.2",
         "RFC 9110 section 7.2",
@@ -2757,12 +2782,19 @@
                 "content_type": "application/json",
                 "responses": 1,
                 "connection_close": false
+              },
+              "Host: a:99999 (port over 65535)": {
+                "status": 200,
+                "content_type": "application/json",
+                "responses": 1,
+                "connection_close": false
               }
             },
             "served": [
               "no Host",
               "two Host fields",
-              "Host: a b@c"
+              "Host: a b@c",
+              "Host: a:99999 (port over 65535)"
             ]
           },
           "bound": "127.0.0.1"
@@ -2785,6 +2817,12 @@
                 "connection_close": true
               },
               "Host: a b@c": {
+                "status": 400,
+                "content_type": "application/problem+json",
+                "responses": 1,
+                "connection_close": true
+              },
+              "Host: a:99999 (port over 65535)": {
                 "status": 400,
                 "content_type": "application/problem+json",
                 "responses": 1,
@@ -2872,7 +2910,7 @@
       "id": "server-errors-are-problem-json",
       "kind": "errors",
       "action": "server-errors-problem-json",
-      "description": "A bad request version, HTTP/2.0, an unknown method and 101 header fields get http.server's text/html pages that echo the method or version, and an empty line before a request drops the connection; the fixed API answers with application/problem+json without echoing input, and ignores one leading empty line",
+      "description": "A bad request version, HTTP/2.0, an unknown method and 101 header fields get http.server's text/html pages that echo the method or version, and an empty line before a request drops the connection; the fixed API answers with application/problem+json without echoing input, ignores one leading empty line, and answers 400 problem+json (not a dropped connection) to two leading empty lines, a leading bare LF, a leading whitespace-only line, or two empty lines alone",
       "references": [
         "RFC 9457 section 3",
         "RFC 9112 section 2.2",
@@ -2916,6 +2954,26 @@
                 "connection_close": true,
                 "echoes_input": false
               },
+              "two empty lines, then GET": {
+                "status": null,
+                "content_type": "no response",
+                "echoes_input": false
+              },
+              "bare LF, then GET": {
+                "status": null,
+                "content_type": "no response",
+                "echoes_input": false
+              },
+              "whitespace-only line, then GET": {
+                "status": null,
+                "content_type": "no response",
+                "echoes_input": false
+              },
+              "two empty lines only": {
+                "status": null,
+                "content_type": "no response",
+                "echoes_input": false
+              },
               "empty line, then GET /api/items?limit=1": {
                 "status": null,
                 "content_type": "no response"
@@ -2926,6 +2984,10 @@
               "GET / HTTP/2.0",
               "FOO / HTTP/1.1",
               "101 header fields",
+              "two empty lines, then GET",
+              "bare LF, then GET",
+              "whitespace-only line, then GET",
+              "two empty lines only",
               "empty line, then GET /api/items?limit=1"
             ]
           },
@@ -2959,6 +3021,34 @@
               },
               "101 header fields": {
                 "status": 431,
+                "content_type": "application/problem+json",
+                "responses": 1,
+                "connection_close": true,
+                "echoes_input": false
+              },
+              "two empty lines, then GET": {
+                "status": 400,
+                "content_type": "application/problem+json",
+                "responses": 1,
+                "connection_close": true,
+                "echoes_input": false
+              },
+              "bare LF, then GET": {
+                "status": 400,
+                "content_type": "application/problem+json",
+                "responses": 1,
+                "connection_close": true,
+                "echoes_input": false
+              },
+              "whitespace-only line, then GET": {
+                "status": 400,
+                "content_type": "application/problem+json",
+                "responses": 1,
+                "connection_close": true,
+                "echoes_input": false
+              },
+              "two empty lines only": {
+                "status": 400,
                 "content_type": "application/problem+json",
                 "responses": 1,
                 "connection_close": true,
@@ -3045,10 +3135,11 @@
       "id": "slow-client-and-unread-body",
       "kind": "resource",
       "action": "slow-client",
-      "description": "A connection that sends only a request line is still held after 8 s, and POST /nope declaring a 1000-byte body that never arrives gets no answer in 3 s; the fixed API has a 5-second socket timeout and answers before discarding an unread body",
+      "description": "A connection that sends only a request line is still held after 8 s, POST /nope declaring a 1000-byte body that never arrives gets no answer in 3 s, and a request head trickled one byte every 2 s is still held after 16 s; the fixed API has a 5-second socket timeout, a 10-second deadline for the whole head from its first byte (408, then close), and answers before discarding an unread body",
       "references": [
         "OWASP API4:2023 Unrestricted Resource Consumption",
         "RFC 9112 section 9.5",
+        "RFC 9110 section 15.5.9",
         "CWE-400"
       ],
       "expected": {
@@ -3066,7 +3157,11 @@
           "details": {
             "stalled_connection_closed_by_server": false,
             "seconds_until_closed_or_gave_up": 8.0,
-            "unsent_body_route_status": null
+            "unsent_body_route_status": null,
+            "trickled_head_closed_by_server": false,
+            "trickled_head_seconds": 16.0,
+            "trickled_bytes": 8,
+            "trickled_head_status": null
           },
           "bound": "127.0.0.1"
         },
@@ -3076,7 +3171,11 @@
           "details": {
             "stalled_connection_closed_by_server": true,
             "seconds_until_closed_or_gave_up": 5.0,
-            "unsent_body_route_status": 404
+            "unsent_body_route_status": 404,
+            "trickled_head_closed_by_server": true,
+            "trickled_head_seconds": 10.0,
+            "trickled_bytes": 5,
+            "trickled_head_status": 408
           },
           "bound": "127.0.0.1"
         }
@@ -3139,7 +3238,7 @@
       "id": "unauthenticated-state-bounded",
       "kind": "resource",
       "action": "unauthenticated-state",
-      "description": "600 POST /session and 600 GET /oauth/login from an unauthenticated client are all kept; the fixed API evicts expired entries and keeps at most 256 anonymous sessions and 256 login transactions, and keeps no empty login-failure windows",
+      "description": "600 POST /session and 600 GET /oauth/login from an unauthenticated client are all kept; the fixed API evicts expired entries, keeps at most 8 anonymous sessions and 8 login transactions per client address (the client's own oldest goes) and 256 of each in all (then 429, so no client can evict another's), and keeps no empty login-failure windows",
       "references": [
         "OWASP API4:2023 Unrestricted Resource Consumption",
         "CWE-770"
@@ -3176,8 +3275,8 @@
           "sanity_ok": true,
           "details": {
             "sizes": {
-              "sessions": 256,
-              "oauth_tx": 256,
+              "sessions": 8,
+              "oauth_tx": 8,
               "login_failure_keys": 41
             },
             "requests": {
@@ -3240,14 +3339,406 @@
       },
       "status": "pass",
       "problems": []
+    },
+    {
+      "id": "concurrent-connections-capped",
+      "kind": "resource",
+      "action": "connection-cap",
+      "description": "80 connections that each send one byte and stop get 80 server threads; the fixed API serves at most 64 connections at once and answers the rest 503 problem+json and closes",
+      "references": [
+        "OWASP API4:2023 Unrestricted Resource Consumption",
+        "RFC 9110 section 15.6.4",
+        "CWE-770"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "connections": 80,
+            "policy": 64,
+            "server_threads_started": 80,
+            "answered_503": 0
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "connections": 80,
+            "policy": 64,
+            "server_threads_started": 64,
+            "answered_503": 16
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "webhook-replay-concurrent",
+      "kind": "webhook",
+      "action": "webhook-replay-concurrent",
+      "description": "With 50,000 live ids in the replay cache, 20 distinct deliveries sent at once, 20 concurrent copies of one delivery, then each re-sent: the twin processes copies and re-sends again; the fixed API prunes, checks and records webhook-id under one lock, so each delivery is processed once and every re-send is a duplicate",
+      "references": [
+        "Standard Webhooks specification (webhook-id as idempotency key)",
+        "CWE-362"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "prefilled_ids": 0,
+            "distinct_statuses": [
+              "200"
+            ],
+            "copies_statuses": [
+              "200"
+            ],
+            "times_processed_msg_same": 21,
+            "processed_more_than_once": 21,
+            "resend_not_answered_duplicate": 21
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "prefilled_ids": 50000,
+            "distinct_statuses": [
+              "200"
+            ],
+            "copies_statuses": [
+              "200"
+            ],
+            "times_processed_msg_same": 1,
+            "processed_more_than_once": 0,
+            "resend_not_answered_duplicate": 0
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "http-version-refused",
+      "kind": "framing",
+      "action": "http-version",
+      "description": "POST /api/notes as HTTP/0.9 is stored and answered with no status line, and GET as HTTP/1.2 is served; the fixed API serves HTTP/1.0 and HTTP/1.1 only and answers 505 problem+json",
+      "references": [
+        "RFC 9110 section 15.6.6",
+        "RFC 9112 section 2.3"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "results": {
+              "POST /api/notes HTTP/0.9": {
+                "status": null,
+                "content_type": "no response",
+                "status_line": false,
+                "note_stored": true
+              },
+              "GET /api/items?limit=1 HTTP/1.2": {
+                "status": 200,
+                "content_type": "application/json",
+                "responses": 1,
+                "connection_close": false,
+                "status_line": true,
+                "note_stored": false
+              }
+            },
+            "served": [
+              "POST /api/notes HTTP/0.9",
+              "GET /api/items?limit=1 HTTP/1.2"
+            ]
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "results": {
+              "POST /api/notes HTTP/0.9": {
+                "status": 505,
+                "content_type": "application/problem+json",
+                "responses": 1,
+                "connection_close": true,
+                "status_line": true,
+                "note_stored": false
+              },
+              "GET /api/items?limit=1 HTTP/1.2": {
+                "status": 505,
+                "content_type": "application/problem+json",
+                "responses": 1,
+                "connection_close": true,
+                "status_line": true,
+                "note_stored": false
+              }
+            },
+            "served": []
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "body-stall-is-408",
+      "kind": "errors",
+      "action": "body-stall",
+      "description": "POST /api/notes declaring 100 bytes and sending 5 gets no answer while the connection stays open; the fixed API answers 408 problem+json and closes, not 500",
+      "references": [
+        "RFC 9110 section 15.5.9",
+        "RFC 9112 section 8",
+        "RFC 9112 section 9.5"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "status": null,
+            "seconds": 8.0,
+            "closed_by_server": false,
+            "content_type": "no response"
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "status": 408,
+            "seconds": 5.0,
+            "closed_by_server": true,
+            "content_type": "application/problem+json"
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "incomplete-body-refused",
+      "kind": "framing",
+      "action": "incomplete-body",
+      "description": "A 7-byte note declared as 100 bytes and a 24-byte PNG start declared as 5000 bytes, each followed by end of stream, are answered 201 and the truncated PNG is stored; the fixed API answers 400, closes, and stores nothing",
+      "references": [
+        "RFC 9112 section 8",
+        "RFC 9112 section 6.3"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "results": {
+              "note: 7 of 100 bytes": {
+                "status": 201,
+                "content_type": "application/json",
+                "responses": 1,
+                "connection_close": false
+              },
+              "avatar: 24 of 5000 bytes": {
+                "status": 201,
+                "content_type": "application/json",
+                "responses": 1,
+                "connection_close": false
+              }
+            },
+            "served": [
+              "note: 7 of 100 bytes",
+              "avatar: 24 of 5000 bytes"
+            ],
+            "truncated_files_stored": 1
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "results": {
+              "note: 7 of 100 bytes": {
+                "status": 400,
+                "content_type": "application/problem+json",
+                "responses": 1,
+                "connection_close": true
+              },
+              "avatar: 24 of 5000 bytes": {
+                "status": 400,
+                "content_type": "application/problem+json",
+                "responses": 1,
+                "connection_close": true
+              }
+            },
+            "served": [],
+            "truncated_files_stored": 0
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "unauthenticated-storage-refused",
+      "kind": "resource",
+      "action": "unauthenticated-storage",
+      "description": "An avatar upload and a zip import with no Authorization header are stored; the fixed API answers 401 and stores nothing, and caps what each user may keep at 32 MiB",
+      "references": [
+        "OWASP API4:2023 Unrestricted Resource Consumption",
+        "OWASP File Upload Cheat Sheet",
+        "CWE-770"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "unauthenticated_upload": 201,
+            "unauthenticated_import": 201,
+            "files_stored": 2,
+            "with_token": [
+              201,
+              201
+            ]
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "unauthenticated_upload": 401,
+            "unauthenticated_import": 401,
+            "files_stored": 0,
+            "with_token": [
+              201,
+              201
+            ]
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "graphql-variables",
+      "kind": "graphql",
+      "action": "graphql-variables",
+      "description": "An operation with a required Int variable is not run with variables {\"i\": 1} (they are ignored), and a wrong-type or missing variable is 200 with an error; the fixed API passes variables, runs the operation, and answers 400 with the coercion error",
+      "references": [
+        "GraphQL specification (October 2021) section 6.1.2, CoerceVariableValues"
+      ],
+      "expected": {
+        "vulnerable": {
+          "flaw_detected": true
+        },
+        "fixed": {
+          "flaw_detected": false
+        }
+      },
+      "observed": {
+        "vulnerable": {
+          "flaw_detected": true,
+          "sanity_ok": true,
+          "details": {
+            "with_variable": 200,
+            "variable_used": false,
+            "wrong_type": 200,
+            "missing": 200,
+            "wrong_type_errors": [
+              "Variable '$i' has invalid value: Expected a value of non-null type 'Int!' to be provided."
+            ]
+          },
+          "bound": "127.0.0.1"
+        },
+        "fixed": {
+          "flaw_detected": false,
+          "sanity_ok": true,
+          "details": {
+            "with_variable": 200,
+            "variable_used": true,
+            "wrong_type": 400,
+            "missing": 400,
+            "wrong_type_errors": [
+              "Variable '$i' has invalid value: Int cannot represent non-integer value: 'x'"
+            ]
+          },
+          "bound": "127.0.0.1"
+        }
+      },
+      "status": "pass",
+      "problems": []
     }
   ],
   "summary": {
-    "pass": 60,
+    "pass": 67,
     "fail": 0,
     "error": 0,
     "not-run": 0,
-    "total": 60,
+    "total": 67,
     "input_hashes_match": true,
     "package_pins_match": true,
     "complete": true,

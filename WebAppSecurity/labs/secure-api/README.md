@@ -1,6 +1,6 @@
 # Secure API Lab: Vulnerable vs Fixed
 
-_Last reviewed: 2026-11-28 (60 of 60 cases passed in CI run 46238557412; synthetic, illustrative teaching code only)_
+_Last reviewed: 2026-11-28 (67 of 67 cases passed in CI run 46241150192; synthetic, illustrative teaching code only)_
 
 **Prerequisites:** [Web application testing methodology](../../methodology.md) · [OWASP Top 10 overview](../../owasp-top-10.md) · [Web application security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
 
@@ -150,11 +150,11 @@ The references are the requirement or section each check is built from: [OWASP A
 
 ## Observed CI Evidence
 
-Evidence: [`evidence/ci-run-46238557412.json`](./evidence/ci-run-46238557412.json), downloaded from the `secure-api-evidence-46238557412` artifact of [CI run 46238557412](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46238557412) (commit `ad052d0`).
+Evidence: [`evidence/ci-run-46241150192.json`](./evidence/ci-run-46241150192.json), downloaded from the `secure-api-evidence-46241150192` artifact of [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46241150192) (commit `d013150`).
 
-- **Runner:** Python 3.12.16 on `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`, `expat_2.9.0`, isolation `unshare -rn` (verified: the only interface was `lo` and the namespace inode differed from the parent's); every server bound `127.0.0.1`.
+- **Runner:** Python 3.12.16 on `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39`, `expat_2.9.0`, isolation `unshare -rn` (verified: the only interface was `lo` and the namespace inode differed from the parent's); every server bound `127.0.0.1`.
 - **Dependencies:** PyJWT 2.15.1, cryptography 50.0.2, cffi 2.1.1, pycparser 3.12, defusedxml 0.7.1, graphql-core 3.3.2, all matching the pins.
-- **Summary:** 60 of 60 cases passed, with input hashes and dependency versions matching the manifest. In every non-probe case the vulnerable side reported `flaw_detected: true`, the fixed side `false`, and both sanity checks held.
+- **Summary:** 67 of 67 cases passed, with input hashes and dependency versions matching the manifest. In every non-probe case the vulnerable side reported `flaw_detected: true`, the fixed side `false`, and both sanity checks held.
 
 | Case | Kind | Vulnerable (flaw detected) | Fixed (no flaw) | Observed |
 | --- | --- | --- | --- | --- |
@@ -198,7 +198,7 @@ Evidence: [`evidence/ci-run-46238557412.json`](./evidence/ci-run-46238557412.jso
 | `graphql-depth-limit` | graphql | 200 | 400, "query depth 8 exceeds the limit of 5" | observed pass |
 | `graphql-alias-limit` | graphql | 200 | 400, "30 aliases exceed the limit of 10" | observed pass |
 | `graphql-introspection-disabled` | graphql | 200, schema returned | 400, introspection disabled error | observed pass |
-| `graphql-fragment-fanout` | graphql | 1041-byte query: 200 in 0.083 s | 400 in 0.003 s, "query depth 9 exceeds the limit of 5" and "over a million fields after expanding fragments exceed the limit of 500" | observed pass |
+| `graphql-fragment-fanout` | graphql | 1041-byte query: 200 in 0.143 s | 400 in 0.004 s, "query depth 9 exceeds the limit of 5" and "over a million fields after expanding fragments exceed the limit of 500" | observed pass |
 | `graphql-aliases-through-fragments` | graphql | 200 (10 aliases written, 52 executed) | 400, "52 aliases exceed the limit of 10" | observed pass |
 | `fail-closed-authz-exception` | errors | policy down: 200 | policy down: 503 | observed pass |
 | `error-problem-details-no-stacktrace` | errors | 500 `text/plain`, traceback: true | 500 `application/problem+json`, traceback: false | observed pass |
@@ -206,18 +206,25 @@ Evidence: [`evidence/ci-run-46238557412.json`](./evidence/ci-run-46238557412.jso
 | `default-body-cap-json-routes` | resource | 1 MiB bodies: `/login` 401, `PATCH /api/users/me` 200, `PUT /api/invoices/101` 200, `/api/token/refresh` 400 | 413 on all four | observed pass |
 | `login-throttling` | session | 60 of 60 wrong passwords 401, then the right one 200 | 5 x 401, then 55 x 429; right password 429 with `Retry-After: 900`; from `127.0.0.2` 200; after 16 minutes 200 | observed pass |
 | `client-input-errors-not-5xx` | errors | three archives 500 `text/plain`, user 99 500, `http://[::1/x` connection dropped | three archives 400, user 99 404, `http://[::1/x` 400, all `application/problem+json` | observed pass |
-| `archive-contents-errors-not-5xx` | errors | all five archives 500 `text/plain`; 1 file left | all five 400 `application/problem+json`; no file left | observed pass |
+| `archive-contents-errors-not-5xx` | errors | all seven archives 500 `text/plain`; 1 file left | all seven 400 `application/problem+json` (including the local-header UTF-8 flag and the misplaced end-of-central-directory offset); no file left | observed pass |
 | `xml-encoding-errors-not-5xx` | errors | `shift_jis`, `utf-32`, `x-bogus`: 500 `text/plain` | 400 `application/problem+json` each | observed pass |
 | `numeric-path-id-overflow-not-5xx` | errors | 5000-digit id: 500 `text/plain` on all four routes | 404 `application/problem+json` on all four | observed pass |
 | `login-throttling-concurrent-burst` | session | 30 concurrent wrong passwords: 30 password checks, 30 x 401; right password then 200 | 5 password checks: 5 x 401, 25 x 429; right password then 429; from `127.0.0.2` 200 | observed pass |
-| `host-header-required-single` | framing | no `Host`, two `Host`, `Host: a b@c`: 200 each | 400 each, `Connection: close` | observed pass |
+| `host-header-required-single` | framing | no `Host`, two `Host`, `Host: a b@c`, `Host: a:99999`: 200 each | 400 each, `Connection: close` | observed pass |
 | `duplicate-singleton-fields` | framing | two `Authorization`: 200 (bob's invoice); two `Content-Type`: 201 | 400 each, `Connection: close` | observed pass |
-| `server-errors-are-problem-json` | errors | bad version and `HTTP/2.0`: no response; `FOO`: 501 `text/html` echoing the method; 101 fields: 431 `text/html`; leading empty line: no response | 400, 505, 501, 431, all `application/problem+json`, no echo; leading empty line ignored: 200 | observed pass |
+| `server-errors-are-problem-json` | errors | bad version and `HTTP/2.0`: no response; `FOO`: 501 `text/html` echoing the method; 101 fields: 431 `text/html`; leading empty line and the four leading-garbage inputs: no response | 400, 505, 501, 431, all `application/problem+json`, no echo; leading empty line ignored: 200; two empty lines, bare LF, whitespace-only line, two empty lines alone: 400 `application/problem+json` each | observed pass |
 | `header-section-size-cap` | resource | 40141-byte request head: 200 | 431 `application/problem+json`; a 10-field head still 200 | observed pass |
-| `slow-client-and-unread-body` | resource | stalled connection still open after 8.0 s; unsent body: no response in 3 s | stalled connection closed after 5.0 s; unsent body: 404 at once | observed pass |
+| `slow-client-and-unread-body` | resource | stalled connection still open after 8.0 s; unsent body: no response in 3 s; trickled head (8 bytes sent) still open after 16.0 s | stalled connection closed after 5.0 s; unsent body: 404 at once; trickled head answered 408 and closed after 10.0 s | observed pass |
 | `expect-100-continue-respects-body-cap` | resource | 1000000-byte declared body: 100 | 413 without 100; small body: 100 then 200 | observed pass |
-| `unauthenticated-state-bounded` | resource | 600 sessions kept (the twin keeps no login transactions or failure windows) | 256 sessions, 256 login transactions, 41 login-failure keys | observed pass |
+| `unauthenticated-state-bounded` | resource | 600 sessions kept (the twin keeps no login transactions or failure windows) | 8 sessions, 8 login transactions (the per-client caps), 41 login-failure keys | observed pass |
 | `graphql-operation-selection` | graphql | two operations: 200 with "Must provide operation name..."; `operationName: B` did not run B | 400, "operationName is required when the document has more than one operation"; `operationName: B` ran B | observed pass |
+| `concurrent-connections-capped` | resource | 80 server threads for 80 one-byte connections | 64 threads; the other 16 answered 503 | observed pass |
+| `webhook-replay-concurrent` | webhook | no replay cache: 20 concurrent copies plus one re-send processed 21 times; all 21 re-sends processed again | 50,000 ids prefilled: the copied delivery processed once; 0 processed twice; every re-send a duplicate | observed pass |
+| `http-version-refused` | framing | HTTP/0.9 note stored, answered with no status line; HTTP/1.2: 200 | 505 `application/problem+json` each; nothing stored | observed pass |
+| `body-stall-is-408` | errors | no answer in 8.0 s | 408 `application/problem+json` after 5.0 s, connection closed | observed pass |
+| `incomplete-body-refused` | framing | 7 of 100 bytes: 201; 24 of 5000 bytes: 201, truncated PNG stored | 400 each, `Connection: close`; nothing stored | observed pass |
+| `unauthenticated-storage-refused` | resource | upload 201, import 201, 2 files stored | upload 401, import 401, nothing stored; with alice's token 201 each | observed pass |
+| `graphql-variables` | graphql | `{"i": 1}` ignored (operation not run); wrong type and missing: 200 with an error | `{"i": 1}` ran the operation; wrong type and missing: 400, "Variable '$i' has invalid value: Int cannot represent non-integer value: 'x'" | observed pass |
 
 ## Evidence Interpretation
 
