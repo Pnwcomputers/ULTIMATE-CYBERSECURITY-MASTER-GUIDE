@@ -1,5 +1,9 @@
 # AWOK Dynamics Dual C5: Biscuit and Independent Firmware Roles
 
+[Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
+
+See [Circuit Design & Device Engineering](../HardwareHacking/CircuitDesign/README.md#community-projects-as-design-references) for the hardware design decisions behind community handhelds and a worked logger architecture.
+
 _Last reviewed: 2026-10-22_
 
 > [!CAUTION]
