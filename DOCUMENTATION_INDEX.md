@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**479 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**498 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -35,6 +35,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | SDR | 23 | [Open section](#sdr) |
 | Scripts | 8 | [Open section](#scripts) |
 | SpaceSecurity | 6 | [Open section](#spacesecurity) |
+| Templates | 19 | [Open section](#templates) |
 | Tradecraft | 14 | [Open section](#tradecraft) |
 | Wardriving | 12 | [Open section](#wardriving) |
 | WebAppSecurity | 5 | [Open section](#webappsecurity) |
@@ -613,6 +614,30 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [PartIII.md](./SpaceSecurity/PartIII.md) | `SpaceSecurity/PartIII.md` |
 | [PartIV.md](./SpaceSecurity/PartIV.md) | `SpaceSecurity/PartIV.md` |
 | [README — SpaceSecurity](./SpaceSecurity/README.md) | `SpaceSecurity/README.md` |
+
+## Templates
+
+| Document | Repository Path |
+| --- | --- |
+| [README — Templates](./Templates/README.md) | `Templates/README.md` |
+| [cloud-configuration-assessment.md](./Templates/cloud-configuration-assessment.md) | `Templates/cloud-configuration-assessment.md` |
+| [detection-validation-report.md](./Templates/detection-validation-report.md) | `Templates/detection-validation-report.md` |
+| [evidence-and-chain-of-custody.md](./Templates/evidence-and-chain-of-custody.md) | `Templates/evidence-and-chain-of-custody.md` |
+| [examples/cloud-configuration-assessment-example.md](./Templates/examples/cloud-configuration-assessment-example.md) | `Templates/examples/cloud-configuration-assessment-example.md` |
+| [examples/detection-validation-report-example.md](./Templates/examples/detection-validation-report-example.md) | `Templates/examples/detection-validation-report-example.md` |
+| [examples/evidence-and-chain-of-custody-example.md](./Templates/examples/evidence-and-chain-of-custody-example.md) | `Templates/examples/evidence-and-chain-of-custody-example.md` |
+| [examples/executive-summary-example.md](./Templates/examples/executive-summary-example.md) | `Templates/examples/executive-summary-example.md` |
+| [examples/incident-timeline-example.md](./Templates/examples/incident-timeline-example.md) | `Templates/examples/incident-timeline-example.md` |
+| [examples/remediation-tracker-example.md](./Templates/examples/remediation-tracker-example.md) | `Templates/examples/remediation-tracker-example.md` |
+| [examples/retest-and-closure-report-example.md](./Templates/examples/retest-and-closure-report-example.md) | `Templates/examples/retest-and-closure-report-example.md` |
+| [examples/security-assessment-report-example.md](./Templates/examples/security-assessment-report-example.md) | `Templates/examples/security-assessment-report-example.md` |
+| [examples/vulnerability-finding-example.md](./Templates/examples/vulnerability-finding-example.md) | `Templates/examples/vulnerability-finding-example.md` |
+| [executive-summary.md](./Templates/executive-summary.md) | `Templates/executive-summary.md` |
+| [incident-timeline.md](./Templates/incident-timeline.md) | `Templates/incident-timeline.md` |
+| [remediation-tracker.md](./Templates/remediation-tracker.md) | `Templates/remediation-tracker.md` |
+| [retest-and-closure-report.md](./Templates/retest-and-closure-report.md) | `Templates/retest-and-closure-report.md` |
+| [security-assessment-report.md](./Templates/security-assessment-report.md) | `Templates/security-assessment-report.md` |
+| [vulnerability-finding.md](./Templates/vulnerability-finding.md) | `Templates/vulnerability-finding.md` |
 
 ## Tradecraft
 

@@ -91,6 +91,10 @@ products and current permissions.
 | Exception | Justification, approval, compensating control, review date |
 | Validation | Tool run timestamp, evidence reference and retest outcome |
 
+The [cloud configuration assessment template](../Templates/cloud-configuration-assessment.md) expands these fields into a fill-in report that keeps ScubaGear's Control ID, Requirement, Result and Criticality values and its ActionPlan.csv columns; its [example](../Templates/examples/cloud-configuration-assessment-example.md) uses real baseline controls with labelled, invented results.
+
+**Canonical reference:** [Cloud Configuration Assessment Template](../Templates/cloud-configuration-assessment.md) — this section is a summary.
+
 Link issues to [DefectDojo/finding workflow](../PlayBooks/assessment-findings-lifecycle.md)
 using only approved storage and processing arrangements for tenant-wide exports.
 Keep the client's data-handling requirements and authorization with the report.

@@ -17,6 +17,7 @@ on:
       - 'Data-Engineering/Phase2/**'
       - 'Data-Engineering/Phase3/**'
       - 'Algorithms/labs/**'
+      - 'Templates/**'
       - 'tools/**'
       - '.github/workflows/guide-tests.yml'
   pull_request:
@@ -58,6 +59,8 @@ jobs:
         run: python3 -B -m unittest discover -s tests/hardening -v
       - name: Local failure regressions
         run: python3 -B -m unittest discover -s tools/tests -v
+      - name: Report templates (structure and CVSS grammar)
+        run: python3 -B tools/validate_report_templates.py
       - name: NanoVNA fixtures
         run: bash SDR/nanovna/testdata/run_tests.sh
       - name: Data-engineering labs
