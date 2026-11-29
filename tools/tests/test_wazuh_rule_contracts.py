@@ -17,7 +17,13 @@ FILES = (
     ROOT / "IncidentResponse/IDS&IPS/kismet-wazuh/kismet_wids_rules.xml",
     ROOT / "IncidentResponse/IDS&IPS/nzyme-wazuh/nzyme_wids_rules.xml",
     ROOT / "IncidentResponse/HoneyPot/lab/honeypot_rules.xml",
+    ROOT / "IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/wazuh/pnwc_detection_lab_rules.xml",
 )
+# Built-in Wazuh parents that lab rules may reference. Each entry names the
+# upstream file it was verified in; nothing else outside FILES is accepted.
+BUILTIN_PARENTS = {
+    86601: "wazuh/wazuh v4.14.11 ruleset/rules/0475-suricata_rules.xml",
+}
 
 
 def read_rules(path: Path):
@@ -92,7 +98,8 @@ class WazuhContractTests(unittest.TestCase):
                 if parent:
                     for part in re.split(r"[, ]+", parent.strip()):
                         if part:
-                            self.assertIn(int(part), seen, f"Missing parent {part} in {path}")
+                            self.assertTrue(int(part) in seen or int(part) in BUILTIN_PARENTS,
+                                            f"Missing parent {part} in {path}")
 
     def test_example_positive_negative_events_are_separated(self):
         kismet = FILES[0]

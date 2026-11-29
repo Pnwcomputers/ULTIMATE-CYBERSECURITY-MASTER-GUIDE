@@ -1,0 +1,6 @@
+# PNWC detection lab: benign canary signatures for synthetic PCAPs only.
+# SIDs 1007001-1007002 sit in the 1000000-1999999 "Reserved for Local Use"
+# range recorded at https://sidallocation.org/ (referenced by the Suricata
+# 8.0.8 sid documentation). Load exclusively with: suricata -S <this file>.
+alert http any any -> any any (msg:"PNWC LAB canary HTTP URI request"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"/lab-canary-7f3a"; startswith; endswith; http.host; content:"example.test"; startswith; endswith; threshold: type limit, track by_src, count 1, seconds 3600; classtype:misc-activity; sid:1007001; rev:1;)
+alert dns any any -> any any (msg:"PNWC LAB canary DNS query"; dns.query; content:"canary-7f3a.example.test"; nocase; startswith; endswith; classtype:misc-activity; sid:1007002; rev:1;)

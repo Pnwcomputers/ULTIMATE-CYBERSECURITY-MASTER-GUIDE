@@ -50,6 +50,7 @@ Capture scope and evidence interpretation are separate from Wazuh detection rule
 | [PNWC WinPE Recovery & Triage](./Digital-Forensics/pnwc-winpe-recovery-triage.md) | Offline Windows recovery after the live-evidence decision; source disks are not automatically write-protected |
 | [Sigma/Elastic/Wazuh Validation](SIEM/detection-content-validation.md) | Verify detection rules and event mappings |
 | [Atomic Red Team Lab Verification](../PlayBooks/purple-team-detection-validation.md) | Confirm detections with controlled simulations |
+| [Detection Engineering Labs](./DetectionEngineering/README.md) | Engine-verified Suricata, Wazuh logtest, Sigma and YARA-X canary fixtures with CI evidence manifests |
 
 Scope collection and simulations before using any client environment.
 

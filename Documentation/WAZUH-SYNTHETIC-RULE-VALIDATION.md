@@ -2,6 +2,8 @@
 
 _Reviewed: November 11, 2026. **Expected values below are not observed Wazuh results.**_
 
+**Canonical reference:** [Detection Engineering Labs](../IncidentResponse/DetectionEngineering/README.md) — its [Wazuh & Suricata canary lab](../IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md) runs a real `wazuh/wazuh-manager:4.14.11` logtest in CI, but only for the lab rules 100601–100603. This page remains the manual procedure for the Kismet, nzyme and honeypot rules below, which have still not been evaluated on a manager.
+
 ## Purpose
 
 The November 2026 source review identified malformed Wazuh rule XML: rule `100340` (Kismet correlation) was embedded inside a `<group>` label of rule `100300`, and rule `100402` (ESP32 honeypot) inside the label of rule `100400`. Both have been moved to direct child rules, with text-only group labels.

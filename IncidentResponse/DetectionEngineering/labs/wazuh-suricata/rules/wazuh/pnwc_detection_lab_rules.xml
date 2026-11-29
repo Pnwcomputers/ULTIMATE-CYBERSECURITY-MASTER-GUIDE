@@ -1,0 +1,30 @@
+<!--
+  PNWC detection lab rules (synthetic canaries only).
+  Children of the built-in Wazuh 4.14.11 Suricata rule 86601
+  (ruleset/rules/0475-suricata_rules.xml: 86601 is if_sid 86600 + event_type ^alert$;
+  the parent 86600 is decoded_as json).
+  IDs 100600-100609 are reserved for this lab.
+-->
+<group name="pnwc_detection_lab,suricata,">
+
+  <rule id="100601" level="10">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^1007001$</field>
+    <description>PNWC lab: Suricata HTTP canary signature 1007001 observed</description>
+    <group>pnwc_canary,</group>
+  </rule>
+
+  <rule id="100602" level="10">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^1007002$</field>
+    <description>PNWC lab: Suricata DNS canary signature 1007002 observed</description>
+    <group>pnwc_canary,</group>
+  </rule>
+
+  <rule id="100603" level="12" frequency="2" timeframe="300">
+    <if_matched_sid>100601</if_matched_sid>
+    <description>PNWC lab: HTTP canary signature 1007001 repeated within 300 seconds</description>
+    <group>pnwc_canary,pnwc_repeat,</group>
+  </rule>
+
+</group>

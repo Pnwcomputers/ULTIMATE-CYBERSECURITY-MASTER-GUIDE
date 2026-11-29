@@ -1,0 +1,7 @@
+# Exact engine pins for the detection lab runner (versions verified on PyPI 2026-11-28).
+sigma-cli==4.0.1
+pySigma==2.1.2
+pysigma-backend-splunk==3.0.1
+pysigma-pipeline-sysmon==3.0.0
+pysigma-pipeline-windows==3.0.0
+yara-x==1.25.0
