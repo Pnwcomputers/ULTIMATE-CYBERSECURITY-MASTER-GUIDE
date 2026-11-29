@@ -50,7 +50,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | Goal | Recommended Route |
 |---|---|
 | **Explore the PNWC Cyberdeck field assessment project** | [Cyberdeck Project Index](Cyberdeck/README.md) → [Architecture](Cyberdeck/docs/ARCHITECTURE.md) → [Wireless Device Operations: Flipper/Pineapple/Marauder/Bruce](Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md) → [Staged Workflow](Cyberdeck/docs/ASSESSMENT_WORKFLOW.md) → [Evidence & Privacy](Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md). |
-| **Building a repeatable client assessment** | [Staged security assessment blueprint](PlayBooks/assessment-service-integration-map.md) → [OWASP verification](WebAppSecurity/owasp-assessment-and-nuclei.md) → [CISA SCuBA](Cloud/m365-scuba-assessment.md) → [Findings and retests](PlayBooks/assessment-findings-lifecycle.md). |
+| **Building a repeatable client assessment** | [Staged security assessment blueprint](PlayBooks/assessment-service-integration-map.md) → [OWASP verification](WebAppSecurity/owasp-assessment-and-nuclei.md) → [CISA SCuBA](Cloud/m365-scuba-assessment.md) → [Findings and retests](PlayBooks/assessment-findings-lifecycle.md) → [Report templates](Templates/README.md). |
 | **Password Hashes, Wordlists & Rainbow Tables** | [Hashcat](Documentation/hashcat-guide.md) → [Wordlists & Candidate Generation](Documentation/wordlists-password-auditing.md) → [Rainbow Tables](Documentation/rainbow-tables-guide.md) for authorized offline auditing. |
 | **Network Enumeration & Nmap** | [Nmap Field Guide](Documentation/nmap-guide.md) → [Network Audit Playbook](PlayBooks/NetworkAuditPlayBook.md) → [Network Detection](Tradecraft/network-detection.md). |
 | **Authentication & Web-Input Validation** | [Hydra Credential Auditing](Tradecraft/hydra-guide.md) + [sqlmap SQLi Testing](WebAppSecurity/sqlmap-guide.md), using synthetic accounts & lab apps. |
@@ -167,6 +167,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | 📍 **[Wardriving](Wardriving/README.md)** | Authorized wireless mapping, GPS inventory, firmware compatibility, phone-based and Kismet collection |
 | 📋 **[Operational Playbooks](PlayBooks/cybersecurity_playbooks.md)** | Field-ready playbooks for professional network & WiFi security audits and pentests |
 | 🔍 **[OSINT Guide, Tools & Techniques](OSINT/OSINT_GUIDE.md)** | OSINT methodology, categorized discovery tools and investigation workflows |
+| 🗂️ **[Report Templates](Templates/README.md)** | Assessment, finding, executive summary, remediation, retest, incident timeline, custody, detection validation and cloud assessment templates with filled examples |
 | 🕵️ **[Tradecraft](Tradecraft/README.md)** | Offensive tradecraft; AD attacks, C2 frameworks, AV/EDR evasion, LOLBins, network detection evasion, threat intel |
 | 🕸️ **[Web Application Security](WebAppSecurity/README.md)** | OWASP Top 10 deep-dive and web app pentest methodology (Burp workflow, injection/access-control/API testing) |
 | ☁️ **[Cloud Security](Cloud/README.md)** | AWS, Azure/Entra ID, and GCP - shared responsibility, misconfigurations, attack surface, and hardening; [Cloud Identity](Cloud/Identity/README.md) for cross-provider identity security |

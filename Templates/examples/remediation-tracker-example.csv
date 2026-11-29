@@ -1,0 +1,3 @@
+finding_id,asset,task,owner,resources,milestone,scheduled_completion,poam_status,retest_result,ssvc_decision,notes
+F-001,fixtures/python-vulnerable/requirements.txt,Pin PyYAML 5.4 or later and keep the grype gate,Developer B,One developer hour; normal change window,Patched pin merged,2026-12-04,accomplished,fixed,Not assessed,Retest used lab case vuln-negative-pyyaml-5.4.1
+F-002,fixtures/workflows/bad-workflow.yml,Pass the pull request title through an environment variable; pin actions by commit; reduce permissions,Developer B,Two developer hours; pipeline owner review,Hardened workflow merged,2026-12-11,accomplished,fixed,Not assessed,Retest used the hardened sample good-workflow.yml

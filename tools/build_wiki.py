@@ -23,7 +23,7 @@ AREAS = {
     "🛡️ Defense & Investigations": ["IncidentResponse", "OSINT", "ReverseEngineering", "OPSEC", "Compliance"],
     "☁️ Platforms & Infrastructure": ["Cloud", "ContainerSecurity", "WebAppSecurity", "Mobile", "AI", "Data-Engineering"],
     "📡 Hardware, Wireless & Field Projects": ["Cyberdeck", "HardwareTesting", "HardwareHacking", "SDR", "Wardriving", "uConsole", "SpaceSecurity"],
-    "🧰 Assessment & Field Reference": ["Tradecraft", "PlayBooks", "Checklists", "Documentation", "Scripts"],
+    "🧰 Assessment & Field Reference": ["Tradecraft", "PlayBooks", "Checklists", "Templates", "Documentation", "Scripts"],
     "📦 Downloads & Project Resources": ["PDF", "assets"],
 }
 EXTRA_AREA = "🗂️ Additional Topics"
@@ -32,7 +32,7 @@ TOPIC_TITLES = {
     "AI": "Artificial Intelligence", "OSINT": "Open Source Intelligence (OSINT)",
     "OPSEC": "Operations Security (OPSEC)", "SDR": "Software-Defined Radio",
     "assets": "Illustrations & Visual Resources", "PDF": "PDF Reference Library",
-    "PlayBooks": "Playbooks", "uConsole": "uConsole", "Cyberdeck": "PNWC Cyberdeck",
+    "PlayBooks": "Playbooks", "Templates": "Report Templates", "uConsole": "uConsole", "Cyberdeck": "PNWC Cyberdeck",
 }
 # Repository-maintenance records stay in the repo; the wiki is for readers.
 MAINTENANCE = re.compile(

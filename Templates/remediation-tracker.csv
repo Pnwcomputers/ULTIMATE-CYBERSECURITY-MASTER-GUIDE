@@ -1,0 +1,2 @@
+finding_id,asset,task,owner,resources,milestone,scheduled_completion,poam_status,retest_result,ssvc_decision,notes
+{{item_finding_id}},{{item_asset}},{{item_task}},{{item_owner}},{{item_resources}},{{item_milestone}},{{item_scheduled_completion}},{{item_poam_status}},{{item_retest_result}},{{item_ssvc_decision}},{{item_notes}}
