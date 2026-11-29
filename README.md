@@ -168,6 +168,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | Incident Response | [Endpoint Visibility](./IncidentResponse/Endpoint-Visibility/README.md) | Sysmon, Linux audit/syslog, and Osquery telemetry |
 | Incident Response | [SIEM](./IncidentResponse/SIEM/README.md) | Centralized search and security monitoring guides |
 | Incident Response | [Detection Engineering](./IncidentResponse/DetectionEngineering/README.md) | One CI engine-verified canary lab on synthetic fixtures: Suricata PCAP replay, Wazuh logtest, Sigma validation and conversion, YARA-X |
+| Incident Response | [Backup & Restore Recovery Lab](./IncidentResponse/Recovery/labs/backup-restore/README.md) | CI-verified restore test on synthetic files: restic with an append-only rest-server, a benign simulated destructive event, pre-event restore verified by SHA-256 and `restic check --read-data` |
 | Incident Response | [IDS & IPS](./IncidentResponse/IDS%26IPS/readme.md) | Wireless and wired intrusion detection guides |
 | Incident Response | [Honeypots](./IncidentResponse/HoneyPot/readme.md) | Raspberry Pi, Proxmox VM, ESP32-S3, OpenCanary, Cowrie and Wazuh reporting, with direct project guides |
 | Incident Response | [Digital Forensics](./IncidentResponse/Digital-Forensics/README.md) | Memory, disk, and live-response references |

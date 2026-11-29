@@ -939,6 +939,8 @@ Use these exercises to practice detection, response, and remediation. Keep every
 - Verify backup integrity and recovery time using disposable test files.
 - Review whether endpoint and file-server alerts reach the monitoring system.
 
+Plan the exercise with [NIST SP 800-84](https://doi.org/10.6028/NIST.SP.800-84) (Section 4 covers tabletop exercises; Appendix A has sample tabletop documentation) and the [CISA Tabletop Exercise Packages](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages), whose [scenario list](https://www.cisa.gov/resources-tools/resources/cybersecurity-scenarios) includes a Ransomware CTEP Situation Manual (September 2023). For the restore step, the [Backup & Restore Recovery Lab](../IncidentResponse/Recovery/labs/backup-restore/README.md) shows a scripted restore test on synthetic files with observed CI results.
+
 ### Scenario 4: IoT and Embedded Device Segmentation
 
 **Objective:** Review inventory and containment controls.
