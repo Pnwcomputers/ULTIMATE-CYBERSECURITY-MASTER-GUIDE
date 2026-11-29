@@ -1,6 +1,6 @@
 # Secure API Lab: Vulnerable vs Fixed
 
-_Last reviewed: 2026-11-28 (40 of 40 cases passed in CI run 46234517728; synthetic, illustrative teaching code only)_
+_Last reviewed: 2026-11-28 (48 of 48 cases passed in CI run 46236282007; synthetic, illustrative teaching code only)_
 
 **Prerequisites:** [Web application testing methodology](../../methodology.md) · [OWASP Top 10 overview](../../owasp-top-10.md) · [Web application security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
 
@@ -131,11 +131,11 @@ The references are the requirement or section each check is built from: [OWASP A
 
 ## Observed CI Evidence
 
-Evidence: [`evidence/ci-run-46234517728.json`](./evidence/ci-run-46234517728.json), downloaded from the `secure-api-evidence-46234517728` artifact of [CI run 46234517728](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46234517728) (commit `6bb386b`).
+Evidence: [`evidence/ci-run-46236282007.json`](./evidence/ci-run-46236282007.json), downloaded from the `secure-api-evidence-46236282007` artifact of [CI run 46236282007](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46236282007) (commit `a86f9d4`).
 
-- **Runner:** Python 3.12.16 on `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39`, `expat_2.9.0`, isolation `unshare -rn` (verified: the only interface was `lo` and the namespace inode differed from the parent's); every server bound `127.0.0.1`.
+- **Runner:** Python 3.12.16 on `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`, `expat_2.9.0`, isolation `unshare -rn` (verified: the only interface was `lo` and the namespace inode differed from the parent's); every server bound `127.0.0.1`.
 - **Dependencies:** PyJWT 2.15.1, cryptography 50.0.2, cffi 2.1.1, pycparser 3.12, defusedxml 0.7.1, graphql-core 3.3.2, all matching the pins.
-- **Summary:** 40 of 40 cases passed, with input hashes and dependency versions matching the manifest. In every non-probe case the vulnerable side reported `flaw_detected: true`, the fixed side `false`, and both sanity checks held.
+- **Summary:** 48 of 48 cases passed, with input hashes and dependency versions matching the manifest. In every non-probe case the vulnerable side reported `flaw_detected: true`, the fixed side `false`, and both sanity checks held.
 
 | Case | Kind | Vulnerable (flaw detected) | Fixed (no flaw) | Observed |
 | --- | --- | --- | --- | --- |
@@ -166,6 +166,8 @@ Evidence: [`evidence/ci-run-46234517728.json`](./evidence/ci-run-46234517728.jso
 | `content-length-non-numeric` | framing | responses 400 then 200: smuggled request answered | one 400, `Connection: close` | observed pass |
 | `transfer-encoding-rejected` | framing | responses 400 then 200: smuggled request answered | one 400, `Connection: close` | observed pass |
 | `conflicting-content-length` | framing | responses 400 then 200: smuggled request answered | one 400, `Connection: close` | observed pass |
+| `field-name-whitespace-before-colon` | framing | `Content-Length : 52` and `Transfer-Encoding : chunked`: responses 400 then 200 each, smuggled request answered | one 400 each, `Connection: close` | observed pass |
+| `field-value-bare-cr` | framing | 201, 74 bytes read as the body after the bare CR | 400, `Connection: close` | observed pass |
 | `upload-type-by-content` | parser | HTML as PNG: 201 | HTML as PNG: 415 | observed pass |
 | `archive-zip-slip` | parser | 201, written outside: true | 400, written outside: false, files left: none | observed pass |
 | `archive-decompression-bomb` | parser | 201, 16777216 bytes extracted | 413, 0 bytes extracted, files left: none | observed pass |
@@ -177,8 +179,14 @@ Evidence: [`evidence/ci-run-46234517728.json`](./evidence/ci-run-46234517728.jso
 | `graphql-depth-limit` | graphql | 200 | 400, "query depth 8 exceeds the limit of 5" | observed pass |
 | `graphql-alias-limit` | graphql | 200 | 400, "30 aliases exceed the limit of 10" | observed pass |
 | `graphql-introspection-disabled` | graphql | 200, schema returned | 400, introspection disabled error | observed pass |
+| `graphql-fragment-fanout` | graphql | 1041-byte query: 200 in 0.093 s | 400 in 0.003 s, "query depth 9 exceeds the limit of 5" and "over a million fields after expanding fragments exceed the limit of 500" | observed pass |
+| `graphql-aliases-through-fragments` | graphql | 200 (10 aliases written, 52 executed) | 400, "52 aliases exceed the limit of 10" | observed pass |
 | `fail-closed-authz-exception` | errors | policy down: 200 | policy down: 503 | observed pass |
 | `error-problem-details-no-stacktrace` | errors | 500 `text/plain`, traceback: true | 500 `application/problem+json`, traceback: false | observed pass |
+| `disabled-user-loses-access` | session | after disable: bearer 200, earlier session 200, password login 200, refresh 200 | after disable: bearer 401, earlier session 401, password login 401, refresh 400 | observed pass |
+| `default-body-cap-json-routes` | resource | 1 MiB bodies: `/login` 401, `PATCH /api/users/me` 200, `PUT /api/invoices/101` 200, `/api/token/refresh` 400 | 413 on all four | observed pass |
+| `login-throttling` | session | 60 of 60 wrong passwords 401, then the right one 200 | 5 x 401, then 55 x 429; right password 429 with `Retry-After: 900`; from `127.0.0.2` 200; after 16 minutes 200 | observed pass |
+| `client-input-errors-not-5xx` | errors | three archives 500 `text/plain`, user 99 500, `http://[::1/x` connection dropped | three archives 400, user 99 404, `http://[::1/x` 400, all `application/problem+json` | observed pass |
 
 ## Evidence Interpretation
 
@@ -186,6 +194,7 @@ Evidence: [`evidence/ci-run-46234517728.json`](./evidence/ci-run-46234517728.jso
 - `oidc-*` cases call the validator directly. OpenID Connect Core §3.1.3.7 allows a client to rely on TLS server validation instead of the signature for an ID token it receives directly from the token endpoint. The fixed client checks the signature anyway, as ASVS 9.1.1 asks for self-contained tokens, and the same validator also covers ID tokens that do not arrive that way.
 - `webhook-constant-time-compare` is an **instrumented** check: it swaps the implementation's `hmac` module for a wrapper that counts `compare_digest` calls. Measuring a timing difference over loopback would be noisy and is not attempted.
 - `xml-external-entity` depends on the parser configuration, not on the Expat version: the vulnerable side switches on `feature_external_ges` on purpose. The Expat version is recorded in the evidence. Entity expansion ("billion laughs") is not a case: Python's XML security documentation says only Expat versions before 2.7.2 may be vulnerable, and a current Expat refuses the expansion even in the standard library parser, so the vulnerable side would not show a flaw.
+- `graphql-fragment-fanout` also flags a reply slower than 5 seconds. The times in the table are one CI run's wall clock, not a benchmark. Locally (not CI), the fixed twin before this case existed, whose depth rule re-walked every fragment spread, did not answer the same query within the client's 30-second timeout. In the same local run against the previous fixed twin, seven of the eight cases added after the first review (the two `field-*` framing cases, `graphql-aliases-through-fragments`, `disabled-user-loses-access`, `default-body-cap-json-routes`, `login-throttling` and `client-input-errors-not-5xx`) failed on the fixed side, and `graphql-fragment-fanout` errored with that timeout.
 - The upload check covers one content check (the PNG signature and IHDR chunk). It does not re-encode the image, strip metadata or scan for malware, which the OWASP File Upload Cheat Sheet also recommends.
 
 ## Limitations
