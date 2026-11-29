@@ -20,6 +20,8 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 
 | Diagram | Embedded guide & purpose |
 |---|---|
+| [Charge-while-running probe points](./diagrams/logger-power-path-probe-points.svg) | [Circuit Design](../HardwareHacking/CircuitDesign/README.md) shows where to read input, charger, battery and regulator voltages. |
+| [KiCad assembly file handoff](./diagrams/kicad-assembly-file-handoff.svg) | [Parts sourcing and assembly](../HardwareHacking/CircuitDesign/README.md#parts-sourcing-fabrication--assembly) connects fabrication and assembly exports with the placement preview. |
 | [Two-board logger placement](./diagrams/kicad-logger-board-partition.svg) | [KiCad two-board tutorial](../HardwareHacking/CircuitDesign/README.md#tutorial-3--split-the-logger-into-a-baseboard--a-front-panel) illustrates functional placement and a keyed interconnect. |
 | [Battery sense divider & ADC filter](./diagrams/adc-battery-sense.svg) | [Circuit Design](../HardwareHacking/CircuitDesign/README.md) shows voltage scaling, input filtering and ADC settling. |
 
