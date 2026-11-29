@@ -1,6 +1,6 @@
 # Secure API Lab: Vulnerable vs Fixed
 
-_Last reviewed: 2026-11-28 (48 of 48 cases passed in CI run 46236282007; synthetic, illustrative teaching code only)_
+_Last reviewed: 2026-11-28 (60 of 60 cases passed in CI run 46238557412; synthetic, illustrative teaching code only)_
 
 **Prerequisites:** [Web application testing methodology](../../methodology.md) · [OWASP Top 10 overview](../../owasp-top-10.md) · [Web application security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
 
@@ -143,11 +143,11 @@ The references are the requirement or section each check is built from: [OWASP A
 
 ## Observed CI Evidence
 
-Evidence: [`evidence/ci-run-46236282007.json`](./evidence/ci-run-46236282007.json), downloaded from the `secure-api-evidence-46236282007` artifact of [CI run 46236282007](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46236282007) (commit `a86f9d4`).
+Evidence: [`evidence/ci-run-46238557412.json`](./evidence/ci-run-46238557412.json), downloaded from the `secure-api-evidence-46238557412` artifact of [CI run 46238557412](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46238557412) (commit `ad052d0`).
 
 - **Runner:** Python 3.12.16 on `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`, `expat_2.9.0`, isolation `unshare -rn` (verified: the only interface was `lo` and the namespace inode differed from the parent's); every server bound `127.0.0.1`.
 - **Dependencies:** PyJWT 2.15.1, cryptography 50.0.2, cffi 2.1.1, pycparser 3.12, defusedxml 0.7.1, graphql-core 3.3.2, all matching the pins.
-- **Summary:** 48 of 48 cases passed, with input hashes and dependency versions matching the manifest. In every non-probe case the vulnerable side reported `flaw_detected: true`, the fixed side `false`, and both sanity checks held.
+- **Summary:** 60 of 60 cases passed, with input hashes and dependency versions matching the manifest. In every non-probe case the vulnerable side reported `flaw_detected: true`, the fixed side `false`, and both sanity checks held.
 
 | Case | Kind | Vulnerable (flaw detected) | Fixed (no flaw) | Observed |
 | --- | --- | --- | --- | --- |
@@ -179,7 +179,7 @@ Evidence: [`evidence/ci-run-46236282007.json`](./evidence/ci-run-46236282007.jso
 | `transfer-encoding-rejected` | framing | responses 400 then 200: smuggled request answered | one 400, `Connection: close` | observed pass |
 | `conflicting-content-length` | framing | responses 400 then 200: smuggled request answered | one 400, `Connection: close` | observed pass |
 | `field-name-whitespace-before-colon` | framing | `Content-Length : 52` and `Transfer-Encoding : chunked`: responses 400 then 200 each, smuggled request answered | one 400 each, `Connection: close` | observed pass |
-| `field-value-bare-cr` | framing | 201, 74 bytes read as the body after the bare CR | 400, `Connection: close` | observed pass |
+| `field-value-bare-cr` | framing | bare CR: 201, 74 bytes read as the body; lone LF ending the header section: responses 201 then 200, pipelined request answered | one 400 each, `Connection: close` | observed pass |
 | `upload-type-by-content` | parser | HTML as PNG: 201 | HTML as PNG: 415 | observed pass |
 | `archive-zip-slip` | parser | 201, written outside: true | 400, written outside: false, files left: none | observed pass |
 | `archive-decompression-bomb` | parser | 201, 16777216 bytes extracted | 413, 0 bytes extracted, files left: none | observed pass |
@@ -191,7 +191,7 @@ Evidence: [`evidence/ci-run-46236282007.json`](./evidence/ci-run-46236282007.jso
 | `graphql-depth-limit` | graphql | 200 | 400, "query depth 8 exceeds the limit of 5" | observed pass |
 | `graphql-alias-limit` | graphql | 200 | 400, "30 aliases exceed the limit of 10" | observed pass |
 | `graphql-introspection-disabled` | graphql | 200, schema returned | 400, introspection disabled error | observed pass |
-| `graphql-fragment-fanout` | graphql | 1041-byte query: 200 in 0.093 s | 400 in 0.003 s, "query depth 9 exceeds the limit of 5" and "over a million fields after expanding fragments exceed the limit of 500" | observed pass |
+| `graphql-fragment-fanout` | graphql | 1041-byte query: 200 in 0.083 s | 400 in 0.003 s, "query depth 9 exceeds the limit of 5" and "over a million fields after expanding fragments exceed the limit of 500" | observed pass |
 | `graphql-aliases-through-fragments` | graphql | 200 (10 aliases written, 52 executed) | 400, "52 aliases exceed the limit of 10" | observed pass |
 | `fail-closed-authz-exception` | errors | policy down: 200 | policy down: 503 | observed pass |
 | `error-problem-details-no-stacktrace` | errors | 500 `text/plain`, traceback: true | 500 `application/problem+json`, traceback: false | observed pass |
@@ -199,6 +199,18 @@ Evidence: [`evidence/ci-run-46236282007.json`](./evidence/ci-run-46236282007.jso
 | `default-body-cap-json-routes` | resource | 1 MiB bodies: `/login` 401, `PATCH /api/users/me` 200, `PUT /api/invoices/101` 200, `/api/token/refresh` 400 | 413 on all four | observed pass |
 | `login-throttling` | session | 60 of 60 wrong passwords 401, then the right one 200 | 5 x 401, then 55 x 429; right password 429 with `Retry-After: 900`; from `127.0.0.2` 200; after 16 minutes 200 | observed pass |
 | `client-input-errors-not-5xx` | errors | three archives 500 `text/plain`, user 99 500, `http://[::1/x` connection dropped | three archives 400, user 99 404, `http://[::1/x` 400, all `application/problem+json` | observed pass |
+| `archive-contents-errors-not-5xx` | errors | all five archives 500 `text/plain`; 1 file left | all five 400 `application/problem+json`; no file left | observed pass |
+| `xml-encoding-errors-not-5xx` | errors | `shift_jis`, `utf-32`, `x-bogus`: 500 `text/plain` | 400 `application/problem+json` each | observed pass |
+| `numeric-path-id-overflow-not-5xx` | errors | 5000-digit id: 500 `text/plain` on all four routes | 404 `application/problem+json` on all four | observed pass |
+| `login-throttling-concurrent-burst` | session | 30 concurrent wrong passwords: 30 password checks, 30 x 401; right password then 200 | 5 password checks: 5 x 401, 25 x 429; right password then 429; from `127.0.0.2` 200 | observed pass |
+| `host-header-required-single` | framing | no `Host`, two `Host`, `Host: a b@c`: 200 each | 400 each, `Connection: close` | observed pass |
+| `duplicate-singleton-fields` | framing | two `Authorization`: 200 (bob's invoice); two `Content-Type`: 201 | 400 each, `Connection: close` | observed pass |
+| `server-errors-are-problem-json` | errors | bad version and `HTTP/2.0`: no response; `FOO`: 501 `text/html` echoing the method; 101 fields: 431 `text/html`; leading empty line: no response | 400, 505, 501, 431, all `application/problem+json`, no echo; leading empty line ignored: 200 | observed pass |
+| `header-section-size-cap` | resource | 40141-byte request head: 200 | 431 `application/problem+json`; a 10-field head still 200 | observed pass |
+| `slow-client-and-unread-body` | resource | stalled connection still open after 8.0 s; unsent body: no response in 3 s | stalled connection closed after 5.0 s; unsent body: 404 at once | observed pass |
+| `expect-100-continue-respects-body-cap` | resource | 1000000-byte declared body: 100 | 413 without 100; small body: 100 then 200 | observed pass |
+| `unauthenticated-state-bounded` | resource | 600 sessions kept (the twin keeps no login transactions or failure windows) | 256 sessions, 256 login transactions, 41 login-failure keys | observed pass |
+| `graphql-operation-selection` | graphql | two operations: 200 with "Must provide operation name..."; `operationName: B` did not run B | 400, "operationName is required when the document has more than one operation"; `operationName: B` ran B | observed pass |
 
 ## Evidence Interpretation
 
