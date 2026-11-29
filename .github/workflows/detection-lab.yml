@@ -61,7 +61,7 @@ jobs:
           python3 -m pip freeze | grep -i -E '^(sigma-cli|pysigma|yara-x)' || true
       - name: Run lab and write evidence manifest
         run: |
-          python3 -B "$LAB_DIR/run_lab.py" --require-complete \
+          python3 -B "$LAB_DIR/run_lab.py" --require-complete --suricata-sudo \
             --wazuh-container pnwc-wazuh-lab \
             --evidence "$RUNNER_TEMP/detection-lab-evidence.json"
       - name: Evidence summary

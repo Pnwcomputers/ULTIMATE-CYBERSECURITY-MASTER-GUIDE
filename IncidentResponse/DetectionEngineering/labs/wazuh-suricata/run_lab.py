@@ -160,14 +160,19 @@ class Lab:
         self.workdir = Path(tempfile.mkdtemp(prefix="pnwc-detection-lab-"))
 
     # ---- Suricata ----
+    def suricata_cmd(self) -> list[str]:
+        # The Ubuntu/PPA package can leave /etc/suricata unreadable for normal
+        # users; --suricata-sudo runs the engine through non-interactive sudo.
+        return (["sudo", "-n"] if self.args.suricata_sudo else []) + [self.args.suricata_bin]
+
     def suricata_versions(self) -> dict:
         binary = shutil.which(self.args.suricata_bin) or self.args.suricata_bin
         version = run([binary, "-V"])
         match = re.search(r"version\s+(\S+)", version.stdout + version.stderr)
-        test = run([binary, "-T", "-c", self.args.suricata_config, "-S",
+        test = run([*self.suricata_cmd(), "-T", "-c", self.args.suricata_config, "-S",
                     str(HERE / self.manifest["rule_files"]["suricata"]),
                     "-l", str(self.workdir)])
-        return {"binary": binary, "version_output": (version.stdout or version.stderr).strip(),
+        return {"binary": binary, "via_sudo": self.args.suricata_sudo, "version_output": (version.stdout or version.stderr).strip(),
                 "version": match.group(1) if match else None,
                 "config": self.args.suricata_config,
                 "config_test_returncode": test.returncode,
@@ -176,11 +181,13 @@ class Lab:
     def run_suricata(self, fixture: dict) -> dict:
         outdir = self.workdir / fixture["id"]
         outdir.mkdir(parents=True, exist_ok=True)
-        cmd = [self.args.suricata_bin, "-r", str(HERE / fixture["input"]),
+        cmd = [*self.suricata_cmd(), "-r", str(HERE / fixture["input"]),
                "-c", self.args.suricata_config,
                "-S", str(HERE / self.manifest["rule_files"]["suricata"]),
                "-l", str(outdir), "-k", "all", "--runmode", "single"]
         proc = run(cmd)
+        if self.args.suricata_sudo:  # make root-written logs readable for parsing
+            run(["sudo", "-n", "chmod", "-R", "a+rX", str(outdir)])
         eve = outdir / "eve.json"
         alerts, alert_lines, event_types = [], [], {}
         if eve.is_file():
@@ -346,6 +353,8 @@ def main(argv: list[str] | None = None) -> int:
                         help=f"comma list from {','.join(ENGINES)}")
     parser.add_argument("--suricata-bin", default="suricata")
     parser.add_argument("--suricata-config", default="/etc/suricata/suricata.yaml")
+    parser.add_argument("--suricata-sudo", action="store_true",
+                        help="run suricata via 'sudo -n' (CI: packaged config is root-only)")
     parser.add_argument("--wazuh-container", default="pnwc-wazuh-lab")
     parser.add_argument("--wazuh-timeout", type=int, default=600)
     parser.add_argument("--require-complete", action="store_true",
