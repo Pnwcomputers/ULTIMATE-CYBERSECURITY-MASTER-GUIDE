@@ -43,6 +43,12 @@ For a rechargeable handheld, start with a documented protected single-cell pack 
 
 [TI BQ24074 power-path charger & datasheet](https://www.ti.com/product/BQ24074)
 
+### Turn Power Calculations Into Bench Checks
+
+- **Power budget.** A 180 mA logic load on a 3.3 V rail uses 594 mW. At 85% conversion efficiency and 3.7 V input, the converter draws about 189 mA before accounting for separate loads. Repeat at minimum input voltage and peak simultaneous load, then measure the rail under load.
+- **Capacitor response.** For an ideal capacitor, a 100 mA load step lasting 20 µs discharges 47 µF by about 43 mV. Add the immediate ESR drop and account for effective capacitance, wiring inductance and regulator response. Scope at the load rather than only at the regulator output.
+- **Transistor as a switch.** For a low-side MOSFET driving a backlight or buzzer, pick a part with on-resistance specified at your actual gate drive voltage. Add a gate bias that keeps it off during reset. Use an appropriate flyback path for inductive loads.
+
 ## USB-C Data, Power & PD
 
 | Port role | Schematic decisions | Bench checks |
@@ -85,6 +91,12 @@ A 320 × 240 RGB565 framebuffer uses 153,600 bytes before alignment or double bu
 For I²C, estimate the upper pull-up resistance as allowed rise time divided by 0.8473 × bus capacitance. Estimate the lower bound as (pull-up voltage − maximum low-level voltage) divided by the permitted sink current of the least capable device. Select within both bounds and measure on the assembled board. A logic analyzer can decode transactions, while a scope can show slow edges and ringing.
 
 [NXP UM10204 I²C specification](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
+
+### Worked Example — Measure a 1S Battery With an ADC
+
+![Schematic of a battery voltage divider with two 47 kΩ resistors and a 100 nF capacitor from the sense node to ground](../../assets/diagrams/adc-battery-sense.svg)
+
+In this conceptual circuit, a 4.2 V battery gives a nominal 2.1 V at the ADC. The divider draws about 45 µA and presents 23.5 kΩ to the ADC. With 100 nF, the RC time constant is about 2.35 ms. Budget roughly 12 ms for five time constants after a step before taking a baseline reading. Check that 2.1 V is within the selected ADC range and that the ADC can settle at that source impedance. Compare readings against a DMM at several voltages and account for resistor tolerance, ADC calibration and leakage. If the battery stays connected while the MCU is off, verify the ADC pin's unpowered limits or isolate the sense path. This circuit measures voltage and the pack still needs its independent protection.
 
 ## Device Programming & Firmware Recovery
 
@@ -129,3 +141,7 @@ Save verified symbols and footprints with the project. For every imported part, 
 [AWOK Dual C5 Mini product page](https://awokdynamics.com/products/dual-c5-mini) · [Marauder Supported Hardware wiki](https://github.com/justcallmekoko/ESP32Marauder/wiki/Supported-Hardware) · [Biscuit DIY wiki](https://codehedge.github.io/Biscuit-Wiki/devices/diy.html)
 
 When adapting community hardware, look for a schematic, layout, BOM and hardware license separately. A firmware repository or public pinout may be sufficient to plan an interface. Verify design-file availability and reuse rights before adapting a board.
+
+## Recommended Reading
+
+Paul Scherz and Simon Monk, *Practical Electronics for Inventors*, 4th ed., McGraw Hill, 2016, ISBN 9781259587542. Use its component and circuit theory for the regulator, divider and transistor examples here. Its treatment of sensors, digital electronics and microcontrollers complements the signal-chain and prototyping sections. Use the USB-IF specifications, datasheets and MCU design guides above for part- and protocol-specific limits. The schematic and calculations in this guide are original worked examples. [Publisher reference](https://www.mheducation.com/highered/mhp/product/practical-electronics-inventors-fourth-edition.html)
