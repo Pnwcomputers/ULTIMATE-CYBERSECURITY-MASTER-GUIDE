@@ -126,10 +126,10 @@ Give a security operations team a single field guide covering the most common da
 #### Microsoft 365 / Microsoft Entra ID
 ```powershell
 # Recent sign-ins
-Get-MgAuditLogSignIn -Filter "userPrincipalName eq 'user@domain.com'" | Select-Object CreatedDateTime, UserPrincipalName, IPAddress, Location, Status
+Get-MgAuditLogSignIn -Filter "userPrincipalName eq 'user@example.test'" | Select-Object CreatedDateTime, UserPrincipalName, IPAddress, Location, Status
 
 # Recent activities
-Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds user@domain.com
+Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds user@example.test
 
 # Mailbox rule changes
 # -StartDate/-EndDate are mandatory for Search-UnifiedAuditLog

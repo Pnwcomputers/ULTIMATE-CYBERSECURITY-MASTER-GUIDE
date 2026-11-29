@@ -1,0 +1,7 @@
+# Exact pins for the identity detection runner (versions verified on PyPI 2026-11-28;
+# each declares pySigma >=2.0.1,<3 and requires_python >=3.11).
+sigma-cli==4.0.1
+pySigma==2.1.2
+pysigma-backend-splunk==3.0.1
+pySigma-backend-loki==0.16.0
+pySigma-backend-sqlite==2.1.1

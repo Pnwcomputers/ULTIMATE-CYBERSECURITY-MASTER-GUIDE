@@ -1,0 +1,16 @@
+title: PNWC Malformed Identity Rule - Invalid ATT&CK Tag
+id: 4083e91c-7c63-438c-9b92-fdff3746dbbd
+status: experimental
+description: Intentionally broken fixture. It carries an ATT&CK technique tag that does not exist.
+author: PNWC identity detections
+date: 2026-11-28
+tags:
+    - attack.t9999
+logsource:
+    product: azure
+    service: auditlogs
+detection:
+    selection:
+        ActivityDisplayName: Consent to application
+    condition: selection
+level: low

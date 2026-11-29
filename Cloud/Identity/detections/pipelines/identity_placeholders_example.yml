@@ -1,0 +1,19 @@
+# Example placeholder values for the identity rules. Replace every value with
+# your own before deploying; these are reserved or obviously fake examples.
+name: PNWC identity detections - example placeholder values
+priority: 10
+vars:
+  # Object IDs (UserId) of the Entra ID emergency access accounts.
+  entra_emergency_access_user_ids:
+    - 00000000-0000-0000-0000-0000000000b1
+    - 00000000-0000-0000-0000-0000000000b2
+  # GitHub Actions OIDC subjects allowed to assume AWS roles.
+  aws_github_oidc_allowed_subjects:
+    - repo:example-org/example-repo:ref:refs/heads/main
+    - repo:example-org/example-repo:environment:production
+transformations:
+  - id: identity_value_placeholders
+    type: value_placeholders
+    include:
+      - entra_emergency_access_user_ids
+      - aws_github_oidc_allowed_subjects

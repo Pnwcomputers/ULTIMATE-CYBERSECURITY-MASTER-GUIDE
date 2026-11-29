@@ -1,0 +1,29 @@
+title: Entra ID Consent to Application
+id: 9c463994-84f9-4be6-9df7-12381619ddc8
+status: experimental
+description: |
+    Detects the Microsoft Entra ID audit activity "Consent to application" in the
+    ApplicationManagement category. An illicit consent grant gives an application
+    delegated or application permissions to tenant data without a password, so each
+    grant should be reviewed for consent type, permissions requested and publisher.
+references:
+    - https://learn.microsoft.com/entra/identity/monitoring-health/reference-audit-activities
+    - https://learn.microsoft.com/azure/azure-monitor/reference/tables/auditlogs
+    - https://learn.microsoft.com/security/zero-trust/security-operations-playbook-app-consent
+    - https://attack.mitre.org/techniques/T1528/
+author: PNWC identity detections
+date: 2026-11-28
+tags:
+    - attack.credential-access
+    - attack.t1528
+logsource:
+    product: azure
+    service: auditlogs
+detection:
+    selection:
+        Category: ApplicationManagement
+        ActivityDisplayName: Consent to application
+    condition: selection
+falsepositives:
+    - Users or administrators consenting to approved applications. Tune with an allowlist of application IDs from TargetResources after review.
+level: medium

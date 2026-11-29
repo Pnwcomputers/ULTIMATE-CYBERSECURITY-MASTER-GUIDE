@@ -40,6 +40,7 @@ Every detection claim in a guide or report should name its evidence tier and poi
 | Lab | Engines | What it proves |
 | --- | --- | --- |
 | [Wazuh + Suricata canary lab](./labs/wazuh-suricata/README.md) | Suricata 8.0.8, Wazuh manager 4.14.11 (`wazuh-logtest` socket), sigma-cli 4.0.1, YARA-X 1.25.0 | The engines fire, or stay silent, as expected on synthetic positive, near-miss negative, malformed and duplicate fixtures |
+| [Cloud identity detections](../../Cloud/Identity/detections/README.md) | sigma-cli 4.0.1 with the splunk, sqlite and loki backends; Python `sqlite3` | Nine Entra ID, CloudTrail and GCP audit rules pass `sigma check`, convert to committed goldens, and the sqlite queries select exactly the synthetic `match` events |
 
 Each lab ships its detection content, synthetic fixtures, an expectation manifest, a runner and a CI workflow that runs the real engines and keeps an evidence manifest.
 
@@ -84,6 +85,7 @@ The canary validator's levels map onto these tiers: `fixture` is synthetic, `imp
 | [YARA-X rule lab](../../ReverseEngineering/yara-x-rule-lab.md) | YARA-X rule design and fixture prediction | Static |
 | [Purple team detection validation](../../PlayBooks/purple-team-detection-validation.md) | Atomic Red Team safety and the emulation loop | Live-lab procedure; no recorded result |
 | [Wazuh + Suricata canary lab](./labs/wazuh-suricata/README.md) | Engine-verified fixtures for four engines | Engine-verified in CI |
+| [Cloud identity detections](../../Cloud/Identity/detections/README.md) | Identity Sigma rules, goldens and synthetic events for Entra ID, AWS and GCP | Engine-verified in CI for Sigma check, conversion and sqlite3 evaluation only; no SIEM or tenant |
 
 ## 🚧 Evidence Boundary
 

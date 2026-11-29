@@ -1,0 +1,1 @@
+{job="logstash"} | json | Category=~`(?i)^RoleManagement$` and (ActivityDisplayName=~`(?i)^Add\ member\ to\ role$` or ActivityDisplayName=~`(?i)^Add\ eligible\ member\ to\ role$`)

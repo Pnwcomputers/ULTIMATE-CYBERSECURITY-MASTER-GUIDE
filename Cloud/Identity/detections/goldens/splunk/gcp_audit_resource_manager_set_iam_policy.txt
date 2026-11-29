@@ -1,0 +1,1 @@
+index="example_gcp_audit" protoPayload.serviceName="cloudresourcemanager.googleapis.com" protoPayload.methodName="*setIamPolicy"

@@ -59,6 +59,8 @@ Common IAM problems: over-broad policies, long-lived access keys, no MFA,
 unused privileged roles, and policies that allow a principal to **escalate** (edit
 policies, create keys, or pass a privileged role).
 
+**See also:** human identity, root-user protection, IAM Identity Center and emergency access are covered in [Identity lifecycle and privileged access](Identity/identity-lifecycle-and-privileged-access.md); GitHub OIDC trust policies and `AssumeRoleWithWebIdentity` in [Conditional Access and workload identities](Identity/conditional-access-and-workload-identities.md). This section stays canonical for policy evaluation and resource IAM.
+
 ---
 
 ## S3 Storage Exposure
@@ -159,7 +161,11 @@ as `GetObject` and `PutObject` are data events. [AWS Event history limits](https
   long-lived keys where they are not needed. Use [**IAM Access Analyzer**](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings.html)
   for external-access findings; use [policy validation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html)
   and a separate unused-access analyzer for those distinct review tasks. Use **SCPs** as organization-level
-  permission guardrails; an SCP does not grant permissions.
+  permission guardrails; an SCP does not grant permissions. For MFA device types,
+  role-session revocation (`AWSRevokeOlderSessions`) and CloudTrail sign-in events,
+  see [Phishing-resistant authentication](Identity/phishing-resistant-authentication.md),
+  [Token theft and session revocation](Identity/token-theft-and-session-revocation.md) and
+  [Identity log sources](Identity/identity-log-sources.md).
 - **Data:** verify encryption choice and key policy (SSE-S3 and SSE-KMS differ), public-access controls and recovery/versioning requirements; encryption does not replace authorization.
 - **Network:** restrict management access to approved administrative paths and
   source ranges; avoid exposing management ports to `0.0.0.0/0` or `::/0`.
@@ -183,3 +189,4 @@ as `GetObject` and `PutObject` are data events. [AWS Event history limits](https
 - [README.md](README.md) - Cloud Security section index
 - [azure.md](azure.md) - Azure & Entra ID security
 - [gcp.md](gcp.md) - Google Cloud Platform security
+- [Identity/README.md](Identity/README.md) - Cloud identity security (AWS IAM, Identity Center and STS identity topics)

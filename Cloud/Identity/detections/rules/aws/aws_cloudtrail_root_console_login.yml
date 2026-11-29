@@ -1,0 +1,32 @@
+title: AWS Root User Console Sign-in
+id: 2ae4a96a-a5c4-4f6c-adad-1d39a69df6a7
+status: experimental
+description: |
+    Detects a CloudTrail ConsoleLogin event from signin.amazonaws.com whose
+    userIdentity.type is Root, successful or failed. AWS recommends using the root
+    user only for tasks that require it. Root ConsoleLogin is recorded in us-east-1,
+    us-east-2 or us-west-2, so the trail must cover those Regions.
+references:
+    - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html
+    - https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html
+    - https://attack.mitre.org/techniques/T1078/004/
+author: PNWC identity detections
+date: 2026-11-28
+tags:
+    - attack.initial-access
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.stealth
+    - attack.t1078.004
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: signin.amazonaws.com
+        eventName: ConsoleLogin
+        userIdentity.type: Root
+    condition: selection
+falsepositives:
+    - Documented tasks that require root user credentials, performed under a declared change.
+level: high

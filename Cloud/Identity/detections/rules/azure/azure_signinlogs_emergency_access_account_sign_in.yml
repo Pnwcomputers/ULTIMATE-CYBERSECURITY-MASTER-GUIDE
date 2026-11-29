@@ -1,0 +1,31 @@
+title: Entra ID Emergency Access Account Sign-in
+id: 7dc835cd-afea-484c-a712-a1b4096177f2
+status: experimental
+description: |
+    Detects any interactive sign-in record for a designated Microsoft Entra ID
+    emergency access (break-glass) account, identified by UserId. Microsoft
+    recommends alerting on every sign-in by these accounts. The account object IDs
+    come from the placeholder entra_emergency_access_user_ids, which a processing
+    pipeline must fill with your own values.
+references:
+    - https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access
+    - https://learn.microsoft.com/azure/azure-monitor/reference/tables/signinlogs
+    - https://attack.mitre.org/techniques/T1078/004/
+author: PNWC identity detections
+date: 2026-11-28
+tags:
+    - attack.initial-access
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.stealth
+    - attack.t1078.004
+logsource:
+    product: azure
+    service: signinlogs
+detection:
+    selection:
+        UserId|expand: '%entra_emergency_access_user_ids%'
+    condition: selection
+falsepositives:
+    - Scheduled validation of the emergency access procedure. Confirm against the documented test window.
+level: high

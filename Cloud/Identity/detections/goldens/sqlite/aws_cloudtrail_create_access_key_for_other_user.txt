@@ -1,0 +1,1 @@
+SELECT * FROM logs WHERE (eventSource='iam.amazonaws.com' COLLATE NOCASE AND eventName='CreateAccessKey' COLLATE NOCASE) AND (NOT COALESCE((`userIdentity.userName`=`requestParameters.userName` COLLATE NOCASE), 0))

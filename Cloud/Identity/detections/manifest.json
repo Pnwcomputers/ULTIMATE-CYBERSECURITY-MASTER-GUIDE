@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "lab": "pnwc-identity-detections",
+  "scope_statement": "Sigma syntax and validator results, deterministic conversion output from pinned pySigma backends, and a stdlib sqlite3 evaluation of the converted sqlite queries against synthetic, illustrative events. No tenant, account or SIEM was queried; this is not evidence that a provider emits these events or that a production SIEM alerts on them.",
+  "packages": {
+    "sigma-cli": "4.0.1",
+    "pySigma": "2.1.2",
+    "pysigma-backend-splunk": "3.0.1",
+    "pySigma-backend-loki": "0.16.0",
+    "pySigma-backend-sqlite": "2.1.1"
+  },
+  "logsources": [
+    {
+      "product": "aws",
+      "service": "cloudtrail"
+    },
+    {
+      "product": "azure",
+      "service": "auditlogs"
+    },
+    {
+      "product": "azure",
+      "service": "signinlogs"
+    },
+    {
+      "product": "gcp",
+      "service": "gcp.audit"
+    }
+  ],
+  "pipelines": [
+    "pipelines/identity_placeholders_example.yml",
+    "pipelines/splunk_identity_index_example.yml"
+  ],
+  "targets": {
+    "splunk": {
+      "args": [
+        "-t",
+        "splunk",
+        "-p",
+        "pipelines/identity_placeholders_example.yml",
+        "-p",
+        "pipelines/splunk_identity_index_example.yml"
+      ]
+    },
+    "sqlite": {
+      "args": [
+        "-t",
+        "sqlite",
+        "-p",
+        "pipelines/identity_placeholders_example.yml",
+        "-O",
+        "collate_nocase=true"
+      ]
+    },
+    "loki": {
+      "args": [
+        "-t",
+        "loki",
+        "-p",
+        "pipelines/identity_placeholders_example.yml"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "path": "rules/aws/aws_cloudtrail_assume_role_web_identity_unexpected_subject.yml",
+      "events": "events/aws_cloudtrail_assume_role_web_identity_unexpected_subject.jsonl"
+    },
+    {
+      "path": "rules/aws/aws_cloudtrail_create_access_key_for_other_user.yml",
+      "events": "events/aws_cloudtrail_create_access_key_for_other_user.jsonl"
+    },
+    {
+      "path": "rules/aws/aws_cloudtrail_root_console_login.yml",
+      "events": "events/aws_cloudtrail_root_console_login.jsonl"
+    },
+    {
+      "path": "rules/azure/azure_auditlogs_consent_to_application.yml",
+      "events": "events/azure_auditlogs_consent_to_application.jsonl"
+    },
+    {
+      "path": "rules/azure/azure_auditlogs_privileged_role_member_added.yml",
+      "events": "events/azure_auditlogs_privileged_role_member_added.jsonl"
+    },
+    {
+      "path": "rules/azure/azure_auditlogs_service_principal_credentials_added.yml",
+      "events": "events/azure_auditlogs_service_principal_credentials_added.jsonl"
+    },
+    {
+      "path": "rules/azure/azure_signinlogs_emergency_access_account_sign_in.yml",
+      "events": "events/azure_signinlogs_emergency_access_account_sign_in.jsonl"
+    },
+    {
+      "path": "rules/gcp/gcp_audit_resource_manager_set_iam_policy.yml",
+      "events": "events/gcp_audit_resource_manager_set_iam_policy.jsonl"
+    },
+    {
+      "path": "rules/gcp/gcp_audit_service_account_key_created.yml",
+      "events": "events/gcp_audit_service_account_key_created.jsonl"
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "negative-check-dangling-condition",
+      "inputs": [
+        "fixtures/malformed/malformed_dangling_condition.yml"
+      ],
+      "args": [
+        "check",
+        "--fail-on-error",
+        "--fail-on-issues"
+      ],
+      "description": "Condition names an undefined detection; check must fail",
+      "expect": {
+        "returncode": 1,
+        "output_contains": [
+          "1 condition errors",
+          "missing_identity_filter"
+        ]
+      }
+    },
+    {
+      "id": "negative-check-invalid-attack-tag",
+      "inputs": [
+        "fixtures/malformed/malformed_invalid_attack_tag.yml"
+      ],
+      "args": [
+        "check",
+        "--fail-on-error",
+        "--fail-on-issues"
+      ],
+      "description": "Non-existent ATT&CK technique tag; check must fail",
+      "expect": {
+        "returncode": 1,
+        "output_contains": [
+          "InvalidATTACKTagIssue",
+          "attack.t9999"
+        ]
+      }
+    },
+    {
+      "id": "negative-check-unused-selection",
+      "inputs": [
+        "fixtures/malformed/malformed_unused_selection.yml"
+      ],
+      "args": [
+        "check",
+        "--fail-on-error",
+        "--fail-on-issues"
+      ],
+      "description": "Detection item never referenced from the condition; check must fail",
+      "expect": {
+        "returncode": 1,
+        "output_contains": [
+          "DanglingDetectionIssue",
+          "filter_never_used"
+        ]
+      }
+    },
+    {
+      "id": "documented-check-default-passes-on-issues",
+      "inputs": [
+        "fixtures/malformed/malformed_invalid_attack_tag.yml"
+      ],
+      "args": [
+        "check"
+      ],
+      "description": "Without --fail-on-issues, sigma check reports the issue but exits 0 (why CI passes the flags)",
+      "expect": {
+        "returncode": 0,
+        "output_contains": [
+          "InvalidATTACKTagIssue"
+        ]
+      }
+    },
+    {
+      "id": "negative-convert-splunk-without-pipeline",
+      "inputs": [
+        "rules/aws/aws_cloudtrail_root_console_login.yml"
+      ],
+      "args": [
+        "convert",
+        "-t",
+        "splunk"
+      ],
+      "description": "The splunk backend requires a processing pipeline; conversion must be refused",
+      "expect": {
+        "returncode": 2,
+        "output_contains": [
+          "Processing pipeline required by backend!"
+        ]
+      }
+    },
+    {
+      "id": "negative-convert-unhandled-placeholder",
+      "inputs": [
+        "rules/azure/azure_signinlogs_emergency_access_account_sign_in.yml"
+      ],
+      "args": [
+        "convert",
+        "-t",
+        "sqlite"
+      ],
+      "description": "A placeholder rule converted without the placeholder pipeline must fail",
+      "expect": {
+        "returncode": 1,
+        "output_contains": [
+          "unhandled placeholder 'entra_emergency_access_user_ids'"
+        ]
+      }
+    },
+    {
+      "id": "negative-convert-pipeline-wrong-backend",
+      "inputs": [
+        "rules/aws/aws_cloudtrail_root_console_login.yml"
+      ],
+      "args": [
+        "convert",
+        "-t",
+        "sqlite",
+        "-p",
+        "pipelines/splunk_identity_index_example.yml"
+      ],
+      "description": "The Splunk-only index pipeline declares allowed_backends; using it with sqlite must be refused",
+      "expect": {
+        "returncode": 2,
+        "output_contains": [
+          "is not intended to be used with the target sqlite"
+        ]
+      }
+    }
+  ],
+  "sha256": {
+    "events/aws_cloudtrail_assume_role_web_identity_unexpected_subject.jsonl": "de1b316603bfc124356cbe6c661e575d5f28b8dfca07e7933b6c4b408935e9df",
+    "events/aws_cloudtrail_create_access_key_for_other_user.jsonl": "5d1e873a9528ef3787c50763279ff2a6526ec43659b4953b6387fcada430db0a",
+    "events/aws_cloudtrail_root_console_login.jsonl": "896e0086908516602a8d5a50cebedd961ba1706a013df511217b8a37c86d7e2a",
+    "events/azure_auditlogs_consent_to_application.jsonl": "d65f6f98e5bb5bb52e4c9fc472b4afcc5126b9b96bd5f40722e4dcd9f20c7261",
+    "events/azure_auditlogs_privileged_role_member_added.jsonl": "d57aedfedb92f8bc3c1eb94ecbfe7d05e096713dc5fdd244221f0e2b64b17cde",
+    "events/azure_auditlogs_service_principal_credentials_added.jsonl": "a8b27b7637a763d23dc08c1743c6585e1632c9e5782f48b0808fbe69b89166e4",
+    "events/azure_signinlogs_emergency_access_account_sign_in.jsonl": "ed7e370ed5d17964360e978f33ec85e48ae6b96f8d03e46a7c589b6c80cd2bdc",
+    "events/gcp_audit_resource_manager_set_iam_policy.jsonl": "2ca92eca2279a5bf03f699df37363152deaefa215062175c33c92452899f465a",
+    "events/gcp_audit_service_account_key_created.jsonl": "fdcd6cee3c676d6198116e08c8148e01d0b3216760d378ec6744bfa5e67cd845",
+    "fixtures/malformed/malformed_dangling_condition.yml": "a7b2a6fd3cfcb5e425439c994a2b092ee00287c96a6ad88d690c51827e0f60cc",
+    "fixtures/malformed/malformed_invalid_attack_tag.yml": "26b1e6cfa6522d25aa405ec5000edcfb94fae8b351052f39927885dce1a8e492",
+    "fixtures/malformed/malformed_unused_selection.yml": "0d3ddb4563d9288280f7de0f7c54c18ff963bcbd63f0b491b8d0eff087d81014",
+    "goldens/loki/aws_cloudtrail_assume_role_web_identity_unexpected_subject.txt": "6a11909af4745390815cb716191d253e9d90cc43d912b9197cf1471a60529a97",
+    "goldens/loki/aws_cloudtrail_create_access_key_for_other_user.txt": "6c8a102fc7d07ec21658adf5b40498c8db48df06a7819a71752875859d34f7e7",
+    "goldens/loki/aws_cloudtrail_root_console_login.txt": "8eed79a9d6b4e079d1ae9a6468a7ea017062c7275a118394d8da5037c832bb5c",
+    "goldens/loki/azure_auditlogs_consent_to_application.txt": "63d9347195f0ba3823371d4c341963870de1f90bd7028d043576c293dc14c382",
+    "goldens/loki/azure_auditlogs_privileged_role_member_added.txt": "254b8a0d0592abbaff56f3012d767956ff6d22ef6bd3979ed3e312fde02dd943",
+    "goldens/loki/azure_auditlogs_service_principal_credentials_added.txt": "91d59e2a1c60be088485c609d5e4e7ef68089d38440c387c9aadd47cd2926600",
+    "goldens/loki/azure_signinlogs_emergency_access_account_sign_in.txt": "a57644e3540cc600daef577f3021c4b0b855b1b5bade28378fed53db40512474",
+    "goldens/loki/gcp_audit_resource_manager_set_iam_policy.txt": "ce00f22a35949b06482f507e4de5a31fd1cbe66740d655c67db2a73107adfb5e",
+    "goldens/loki/gcp_audit_service_account_key_created.txt": "465841be6a3d4388760eb422f5b920cd314ad250afeccc92b14b18e1d3ec977d",
+    "goldens/splunk/aws_cloudtrail_assume_role_web_identity_unexpected_subject.txt": "68e4b8e7582583216bf178a4c10de15ee248322705f42e8694ee8234e46311b8",
+    "goldens/splunk/aws_cloudtrail_create_access_key_for_other_user.txt": "33abb666dd743e26ad24dee29e2425bb12c3d86188d68a7c64d39ab4220db44e",
+    "goldens/splunk/aws_cloudtrail_root_console_login.txt": "947e7c9ee6645737942c006bc4238d521c135df04819852f57cf0ff9d9554756",
+    "goldens/splunk/azure_auditlogs_consent_to_application.txt": "d30cc269ffb579bfa57f62cff19636b859eb8e4d4ee0849bf01d723d98095137",
+    "goldens/splunk/azure_auditlogs_privileged_role_member_added.txt": "426eac1056af5b00006f54ace1fa1d9bbce32fda204c01ba57a9107d24630e87",
+    "goldens/splunk/azure_auditlogs_service_principal_credentials_added.txt": "547d67a5226c1772d2417a5ae0c1486594d35c8d07bb73b2faa9a919fe97178d",
+    "goldens/splunk/azure_signinlogs_emergency_access_account_sign_in.txt": "ab1b503268f87bb74550e46dc02ac5b7cd30b0634db797bb4e9411325069b561",
+    "goldens/splunk/gcp_audit_resource_manager_set_iam_policy.txt": "1b0f46664519e219e8c5cca97158f8fcfad8290f791c96d088037f36250434d3",
+    "goldens/splunk/gcp_audit_service_account_key_created.txt": "026444ebe4924cbcfb76c98452c6b4b695a65525e7d03ad2bad21465f26a17cb",
+    "goldens/sqlite/aws_cloudtrail_assume_role_web_identity_unexpected_subject.txt": "34b8810194893c62c0af446f5c4bb017cace8da4f51fb01af444662d21373446",
+    "goldens/sqlite/aws_cloudtrail_create_access_key_for_other_user.txt": "a906cc32cce8e860386e9c56e605ed70fb3f8a5833a550caf9fdb3d222061d53",
+    "goldens/sqlite/aws_cloudtrail_root_console_login.txt": "ed859ef6767dfe9804beacc956bdf5a16550ba0d3466ce072021c511c8bfd64d",
+    "goldens/sqlite/azure_auditlogs_consent_to_application.txt": "60418bec004bc42e96fc99edb877506a8670be1956db749dbc4408429dcb0822",
+    "goldens/sqlite/azure_auditlogs_privileged_role_member_added.txt": "a9809672573d7b4cee44a78e64dd8750aad49b24c8b564ede89540af99ebbb35",
+    "goldens/sqlite/azure_auditlogs_service_principal_credentials_added.txt": "37c4da68db1e252ca7a52bfac509eb829375e50ed1a47858070af6c3660eca8b",
+    "goldens/sqlite/azure_signinlogs_emergency_access_account_sign_in.txt": "6a2a0c5b71617fb00d75118e3fbce91fa4f460624f4f29b1012f53431828eaed",
+    "goldens/sqlite/gcp_audit_resource_manager_set_iam_policy.txt": "fcd613e042fe7c614493b3e81a8d5d06b568715290502ed194202f0c3cdc48be",
+    "goldens/sqlite/gcp_audit_service_account_key_created.txt": "09ddd318412fee52c939ec74d86a3833712d1ae1e810dd48a02c8dec687262da",
+    "pipelines/identity_placeholders_example.yml": "645d6de75cfadd9d8080449c12e34c6bc5e39fb16853c7ba26f3fedc8ec3404f",
+    "pipelines/splunk_identity_index_example.yml": "a0a12111c57b7187a1ffff3519dc4b1ed5cff933df3a528b0f592ea39a3e5dcc",
+    "requirements-identity-detections.txt": "8d1d09d0d8b9abc912ff3bfe6ffcd4034325c86cb483ba942543f1595adb0874",
+    "rules/aws/aws_cloudtrail_assume_role_web_identity_unexpected_subject.yml": "35d1469785d38e5509f68b5255e3f7ff6fdb60d5875a3d2f28fd6de437361cec",
+    "rules/aws/aws_cloudtrail_create_access_key_for_other_user.yml": "4b3a98d8119696e75f056a356c349a0a9eca81e536ed185361eb7ff2353e3017",
+    "rules/aws/aws_cloudtrail_root_console_login.yml": "5041633f122f034e302f5e8ff652eee332e21a6d179eaf62e7b78e750ec9b142",
+    "rules/azure/azure_auditlogs_consent_to_application.yml": "8df7f9d3ee80437fb2bab57283ea76026ace68a2eab8d9eb12aa0ebfc95e087f",
+    "rules/azure/azure_auditlogs_privileged_role_member_added.yml": "72ea249b03417d1eef8e2946420b883d23c217907d0367518d401a10ad102d8d",
+    "rules/azure/azure_auditlogs_service_principal_credentials_added.yml": "85d42ba08586111c709d21fa3145f28160d3fc9b357b40e93a47353661eca2ab",
+    "rules/azure/azure_signinlogs_emergency_access_account_sign_in.yml": "3f6b4c409ddcfb5ab0a21c48b53fda87c286861e1db7402ba315605a0e4c09bf",
+    "rules/gcp/gcp_audit_resource_manager_set_iam_policy.yml": "bdbcf44760242a10cda01d2c3ea14aa9548298bbe96d83a031c73d5bec0ae578",
+    "rules/gcp/gcp_audit_service_account_key_created.yml": "ceba09b21c8875945ee23183594c10d9a3f0d691fe966abad35fe43371c03e26"
+  }
+}

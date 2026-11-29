@@ -42,6 +42,13 @@ A quick reference for acronyms and terms used across this repository. Terms are 
 - **Sigma:** A generic, vendor-neutral signature format for SIEM detection rules.
 - **YARA:** A pattern-matching language for identifying/classifying malware samples.
 
+## Identity & Access
+
+- **CAE — Continuous Access Evaluation:** Microsoft Entra mechanism, based on the OpenID Continuous Access Evaluation Profile (CAEP), that lets a token issuer tell a CAE-capable relying party to stop honoring a user's tokens after critical events such as account disablement, password change or administrator token revocation. Microsoft documents a goal of near real time with up to 15 minutes of propagation latency. <https://learn.microsoft.com/entra/identity/conditional-access/concept-continuous-access-evaluation>
+- **FIDO2:** The FIDO Alliance authentication standards made up of W3C WebAuthn (browser and relying-party API) and CTAP (communication with the authenticator). <https://learn.microsoft.com/entra/identity/authentication/concept-authentication-passkeys-fido2> · See [Cryptography/security-keys-passkeys.md](Cryptography/security-keys-passkeys.md).
+- **Passkey:** A FIDO credential used in place of a password. Synced passkeys are synced between a user's devices through a cloud service; device-bound passkeys never leave a single device, such as a FIDO security key. FIDO states that phishing resistance holds either way. <https://fidoalliance.org/passkeys/>
+- **Workload Identity Federation:** Trust configuration that lets an external workload (for example a CI job with an OIDC token) exchange its token for cloud credentials without a stored secret or key; a Microsoft Entra federated identity credential must match the token's issuer, subject and audience case-sensitively (flexible credentials, in preview, allow patterns), and Google Cloud requires an attribute condition for shared issuers such as GitHub. See [Cloud/Identity/conditional-access-and-workload-identities.md](Cloud/Identity/conditional-access-and-workload-identities.md).
+
 ## OSINT & Threat Intel
 
 - **OSINT — Open-Source Intelligence:** Intelligence gathered from publicly available sources. See [OSINT/OSINT_GUIDE.md](OSINT/OSINT_GUIDE.md).

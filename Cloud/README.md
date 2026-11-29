@@ -137,7 +137,8 @@ The same issues appear across all three providers:
   in scope.
 - **Weak network exposure** - management ports open to the internet, permissive
   security groups / NSGs / firewall rules.
-- **Identity gaps** - no MFA, long-lived access keys, stale accounts.
+- **Identity gaps** - no MFA, long-lived access keys, stale accounts. See
+  [Cloud Identity Security](Identity/README.md) for the cross-provider identity guides.
 
 ### Logging defaults and coverage
 
@@ -222,6 +223,9 @@ Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/g
 | **[aws.md](./aws.md)** | AWS security - IAM, S3, IMDS/SSRF credential theft, enumeration & privesc, hardening, logging | ✅ Complete |
 | **[azure.md](./azure.md)** | Azure & Entra ID - roles, consent/illicit-grant attacks, ROADtools/AzureHound, hardening | ✅ Complete |
 | **[gcp.md](./gcp.md)** | GCP - IAM, service accounts, privilege escalation, assessment, hardening | ✅ Complete |
+| **[m365-scuba-assessment.md](./m365-scuba-assessment.md)** | Microsoft 365/Entra configuration-baseline assessment with CISA ScubaGear | ✅ Complete |
+| **[Identity/](./Identity/README.md)** | Canonical cross-provider identity section - Entra ID, AWS IAM/Identity Center, Google Cloud/Workspace: lifecycle, phishing-resistant authentication, Conditional Access and workload identities, OAuth consent, token revocation, log sources and incident response | 🧪 New |
+| **[Identity/detections/](./Identity/detections/README.md)** | Identity Sigma rules for Entra ID, CloudTrail and Cloud Audit Logs, with CI-checked conversions and synthetic sqlite evaluation | 🧪 Experimental |
 
 ---
 
@@ -263,6 +267,9 @@ Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/g
 - [aws.md](aws.md) - Amazon Web Services security
 - [azure.md](azure.md) - Microsoft Azure & Entra ID security
 - [gcp.md](gcp.md) - Google Cloud Platform security
+- [m365-scuba-assessment.md](m365-scuba-assessment.md) - Microsoft 365/Entra ScubaGear assessment
+- [Identity/README.md](Identity/README.md) - Cloud identity security section index
+- [Identity/detections/README.md](Identity/detections/README.md) - Identity detection rules and CI evidence
 - [../WebAppSecurity/README.md](../WebAppSecurity/README.md) - Web app security (cloud-hosted apps)
 - [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms
 

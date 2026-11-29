@@ -600,6 +600,8 @@ Revoke-MgUserSignInSession -UserId jsmith@example.com
 
 #### Revoke Active Sessions
 
+**Canonical reference:** [Token theft and session revocation](../Cloud/Identity/token-theft-and-session-revocation.md) covers revocation semantics and delay, CAE, and the AWS and Google Cloud equivalents; this playbook keeps the incident procedure.
+
 **Azure AD:**
 
 ```powershell
@@ -688,6 +690,8 @@ Get-MailboxFolderPermission -Identity jsmith@example.com:\Calendar
 2. Review and revoke suspicious app consents
 
 #### MFA Verification
+
+**See also:** [Phishing-resistant authentication](../Cloud/Identity/phishing-resistant-authentication.md) for authentication strengths and passkey policy, and [Identity incident response](../Cloud/Identity/identity-incident-response.md) for cross-provider identity response.
 
 ```powershell
 # Check MFA status
@@ -1084,10 +1088,10 @@ Disable-ADAccount -Identity username
 Set-ADAccountPassword -Identity username -Reset
 
 # Disable Azure AD account
-Update-MgUser -UserId user@domain.com -AccountEnabled:$false
+Update-MgUser -UserId user@example.test -AccountEnabled:$false
 
 # Revoke Azure AD sessions
-Revoke-MgUserSignInSession -UserId user@domain.com
+Revoke-MgUserSignInSession -UserId user@example.test
 ```
 
 ### Investigation Queries

@@ -1,0 +1,62 @@
+name: Identity detections (Sigma check, conversion, sqlite)
+
+on:
+  pull_request:
+    paths:
+      - 'Cloud/Identity/detections/**'
+      - 'tools/tests/test_identity_detections.py'
+      - '.github/workflows/identity-detections.yml'
+  # No branch filter (as in guide-tests.yml), so feature branches get a run
+  # before a pull request exists.
+  push:
+    paths:
+      - 'Cloud/Identity/detections/**'
+      - 'tools/tests/test_identity_detections.py'
+      - '.github/workflows/identity-detections.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DET_DIR: Cloud/Identity/detections
+
+jobs:
+  sigma:
+    name: sigma check/convert goldens and sqlite evaluation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Offline contract tests
+        run: PNWC_IDENTITY_PRODUCING_EVIDENCE=1 python3 -B -m unittest discover -s tools/tests -p 'test_identity_detections.py' -v
+      - name: Install pinned sigma-cli, pySigma and backends
+        run: |
+          python3 -m pip install --disable-pip-version-check -r "$DET_DIR/requirements-identity-detections.txt"
+          python3 -m pip freeze
+          sigma version
+          sigma list targets
+      - name: Run detections and write evidence manifest
+        run: |
+          python3 -B "$DET_DIR/run_detections.py" --require-complete \
+            --evidence "$RUNNER_TEMP/identity-detections-evidence.json"
+      - name: Evidence summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/identity-detections-evidence.json" ]; then
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("| case | kind | status |"); print("|---|---|---|"); [print("| %s | %s | %s |" % (r["id"], r["kind"], r["status"])) for r in d["results"]]; print(); print("summary: %s" % d["summary"])' \
+              "$RUNNER_TEMP/identity-detections-evidence.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload evidence manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: identity-detections-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/identity-detections-evidence.json
+          if-no-files-found: warn
+          retention-days: 30

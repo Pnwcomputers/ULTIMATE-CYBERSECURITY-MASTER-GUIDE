@@ -1,0 +1,15 @@
+title: PNWC Malformed Identity Rule - Dangling Condition
+id: acbe3462-b6e7-47e7-ad4d-d6a42561c23f
+status: experimental
+description: Intentionally broken fixture. The condition references a detection identifier that does not exist.
+author: PNWC identity detections
+date: 2026-11-28
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: signin.amazonaws.com
+        eventName: ConsoleLogin
+    condition: selection and missing_identity_filter
+level: low

@@ -84,6 +84,8 @@ access path. [Role definitions](https://learn.microsoft.com/en-us/azure/role-bas
 - **Legacy authentication:** These clients do not support modern MFA/device signals; Conditional Access can block them. They do not universally bypass Conditional Access. [Blocking legacy clients](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication).
 - **Device/session compromise:** Evaluate token protection, device trust and recovery separately. A PRT is device-bound; do not assume simple transferable bearer-token replay in every scenario. [Microsoft PRT model](https://learn.microsoft.com/en-us/entra/identity/devices/concept-primary-refresh-token).
 
+**Canonical reference:** [Cloud Identity Security](Identity/README.md) — this section is a summary. Consent and app investigation: [OAuth consent and app investigation](Identity/oauth-consent-and-app-investigation.md); Conditional Access and legacy authentication: [Conditional Access and workload identities](Identity/conditional-access-and-workload-identities.md); role abuse and PIM: [Identity lifecycle and privileged access](Identity/identity-lifecycle-and-privileged-access.md); session and token compromise: [Token theft and session revocation](Identity/token-theft-and-session-revocation.md).
+
 ---
 
 ## Enumeration & Assessment
@@ -120,6 +122,9 @@ engagement's access, retention, and deletion rules to raw exports and reports.
 - **Identity:** Prefer phishing-resistant authentication where supported. Scope and test Conditional Access before enforcing it; feature/licensing requirements vary. Review exclusions and emergency-access procedures. [Conditional Access overview](https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview).
 - **Privilege:** Use least privilege and appropriate PIM activation controls. Review both directory and resource roles; user MFA does not substitute for workload-identity credential controls.
 - **Applications:** Review user/admin consent, app permissions, credentials and owners; revoke grants and rotate credentials through an approved response plan.
+
+**Canonical reference:** The Identity, Privilege and Applications items above are summaries of [Phishing-resistant authentication](Identity/phishing-resistant-authentication.md), [Conditional Access and workload identities](Identity/conditional-access-and-workload-identities.md), [Identity lifecycle and privileged access](Identity/identity-lifecycle-and-privileged-access.md) (including emergency-access accounts) and [OAuth consent and app investigation](Identity/oauth-consent-and-app-investigation.md). The items below stay canonical here for Azure resources.
+
 - **Resources:** Review Azure RBAC at the narrowest practical scope and inspect control/data permissions and inherited authority.
 - **Posture and threats:** Defender for Cloud capabilities depend on enabled plans, resource coverage and configuration. A score is a prioritization input, not evidence that all threats are prevented.
 - **Benchmarking:** Use the applicable [CIS Azure benchmark](https://www.cisecurity.org/benchmark/azure) version and record exceptions, evidence and retest criteria.
@@ -145,6 +150,8 @@ and [Azure Monitor diagnostic settings](https://learn.microsoft.com/en-us/azure/
 Log viewing, export configuration and workspace querying can require different
 privileges. Never infer working collection merely from a visible dashboard.
 
+Entra sign-in and audit table names, fields, activity names and retention by license are collected in [Identity log sources](Identity/identity-log-sources.md); tested Sigma rules for these sources are in [Identity detections](Identity/detections/README.md).
+
 ---
 
 ## 📚 Resources
@@ -161,5 +168,7 @@ privileges. Never infer working collection merely from a visible dashboard.
 - [README.md](README.md) - Cloud Security section index
 - [aws.md](aws.md) - Amazon Web Services security
 - [gcp.md](gcp.md) - Google Cloud Platform security
+- [Identity/README.md](Identity/README.md) - Cloud identity security (canonical for Entra identity topics)
+- [Identity/identity-incident-response.md](Identity/identity-incident-response.md) - Identity incident response
 - [../Tradecraft/active-directory.md](../Tradecraft/active-directory.md) - on-prem AD (hybrid identity context)
 
