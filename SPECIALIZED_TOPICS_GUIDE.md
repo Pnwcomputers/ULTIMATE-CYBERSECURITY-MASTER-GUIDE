@@ -75,7 +75,7 @@
 The third guide in the master series - covers domains the other two guides only mention in passing: AI/LLM security, hardware hacking (fault injection, side-channel), hardware benchmarking, the uConsole cyberdeck, space security, and SDR/RF. Each Part is a condensed overview with "Deeper reference" pointers into the dedicated folders ([AI/](AI/README.md), [HardwareHacking/](HardwareHacking/README.md), [HardwareTesting/](HardwareTesting/README.md), [uConsole/](uConsole/README.md), [SpaceSecurity/](SpaceSecurity/README.md), [SDR/](SDR/README.md)) where the full technical depth lives.
 
 ## ⚙️ Function
-6 parts (31 numbered sections) each opening with a "Deeper reference" callout linking to the corresponding folder's files, then summarizing that domain's core concepts inline. Differs from [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) and [ENHANCED_MASTER_GUIDE.md](ENHANCED_MASTER_GUIDE.md), which cover the core pentest lifecycle - this file exists specifically because those domains (AI security, hardware fault injection, satellite security, RF exploitation) don't fit that lifecycle framing and needed their own guide.
+6 parts (31 numbered sections) each opening with a "Deeper reference" callout linking to the corresponding folder's files, then summarizing that domain's core concepts inline. Part VI (SDR & RF) is a summary map: each of its sections ends with a **Canonical reference** link to the maintained [SDR/](SDR/README.md) page that holds the commands, tables, and legal checklists. Differs from [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) and [ENHANCED_MASTER_GUIDE.md](ENHANCED_MASTER_GUIDE.md), which cover the core pentest lifecycle - this file exists specifically because those domains (AI security, hardware fault injection, satellite security, RF exploitation) don't fit that lifecycle framing and needed their own guide.
 
 ## 🏆 Goal
 A reader gets oriented in an emerging/specialized domain quickly, then knows exactly which folder to open for hands-on implementation detail.
@@ -687,6 +687,8 @@ DATA POISONING DEFENSES:
 
 ## 8. Hardware Threat Modeling
 
+> **Concepts, safety & scope:** [HardwareHacking/Chapter1.md](HardwareHacking/Chapter1.md) (attacker profiles, assets, countermeasures, threat model template). This section keeps the condensed tables.
+
 ### Attacker Profiles
 
 | Profile | Access | Capabilities | Example |
@@ -758,6 +760,8 @@ HIGHEST-RISK PATHS:
 
 ## 9. Electrical Fundamentals & Debug Interfaces
 
+> **Concepts, safety & scope:** [HardwareHacking/Chapter2.md](HardwareHacking/Chapter2.md) (logic levels, UART/SPI/I²C/JTAG/SWD, measurement equipment, [firmware dump triage](HardwareHacking/Chapter2.md#firmware-dump-triage-binwalk--strings)). This section keeps the runnable command blocks.
+
 ### Logic Levels Quick Reference
 
 | Family | Logic 0 (input, V<sub>IL</sub> max) | Logic 1 (input, V<sub>IH</sub> min) | Notes |
@@ -773,7 +777,7 @@ These are the JEDEC normal-range input thresholds; individual parts can differ (
 
 ### UART (Universal Asynchronous Receiver/Transmitter)
 
-The easiest interface to find and exploit - often gives a root shell or boot log.
+Often the easiest debug interface to locate. It may expose boot logs or a console, but privilege and bootloader access are device-specific, and UART pins alone do not imply a shell (see [Chapter 2](HardwareHacking/Chapter2.md)).
 
 ```
 Wiring: TX (target) → RX (adapter) | RX (target) → TX (adapter) | GND → GND
@@ -886,6 +890,8 @@ pyocd gdbserver --target stm32f405rgtx  # Start GDB server
 
 ## 10. Fault Injection Attacks
 
+> **Concepts, safety & scope:** [HardwareHacking/Chapter3.md](HardwareHacking/Chapter3.md) (injection methods, temporal/spatial targeting, practical tips). This section keeps the ChipWhisperer sweep example and methodology.
+
 Fault injection introduces controlled transient errors to bypass security checks, skip instructions, or corrupt comparisons.
 
 ### Voltage Glitching
@@ -985,6 +991,8 @@ Phase 4: IMPACT ASSESSMENT
 
 ## 11. Side-Channel Analysis
 
+> **Concepts, safety & scope:** [HardwareHacking/Chapter4.md](HardwareHacking/Chapter4.md) (timing, SPA, DPA/CPA, [trace counts and evidence](HardwareHacking/Chapter4.md#trace-counts-and-evidence)). This section keeps the timing-attack code.
+
 Extract secrets by observing physical emissions - power consumption, timing, EM - during normal operation.
 
 ### Technique Comparison
@@ -998,6 +1006,8 @@ Extract secrets by observing physical emissions - power consumption, timing, EM 
 | **SEMA** (Simple EM Analysis) | EM emissions | 1–100 | Same as SPA but contactless |
 | **DEMA/CMA** | EM (statistical) | 1,000–100,000 | Same as DPA/CPA but contactless |
 | **Template Attack** | Power (profiled) | 1–10 | Any - requires clone device for profiling |
+
+Trace counts above are illustrative orders of magnitude, not universal thresholds; requirements depend on the device, implementation, noise, and countermeasures ([Chapter 4: Trace Counts and Evidence](HardwareHacking/Chapter4.md#trace-counts-and-evidence)).
 
 ### Measurement Setup
 
@@ -1060,6 +1070,8 @@ def safe_compare(a: bytes, b: bytes) -> bool:
 ---
 
 ## 12. Power Analysis Practicals
+
+> **Concepts, safety & scope:** [HardwareHacking/Chapter5.md](HardwareHacking/Chapter5.md) (measurement setup, acquisition practice, filtering, CPA, TVLA). This section keeps the ChipWhisperer capture and CPA code.
 
 ### Trace Acquisition with ChipWhisperer
 
@@ -1176,6 +1188,8 @@ def align_traces_sad(traces: np.ndarray,
 
 ## 13. Hardware Hacking Tools & Bench Setup
 
+> **Equipment selection & device setup:** [HardwareHacking/README.md bench equipment](HardwareHacking/README.md#-bench-equipment-reference), [hardware tools](HardwareHacking/README.md#hardware-tools), [software tools](HardwareHacking/README.md#software-tools), and the device guides ([Bus Pirate](HardwareHacking/BusPirate.md), [JTAGulator](HardwareHacking/JTAGulator.md)). This section keeps the quick-reference command walkthroughs.
+
 ### Essential Bench Equipment
 
 | Equipment | Recommended Model | Budget | Purpose |
@@ -1245,7 +1259,7 @@ U          # Enter the UART submenu, then U (identify UART pinout and baud rate)
 | **OpenOCD** | JTAG/SWD debug server - supports 200+ targets |
 | **flashrom** | SPI/parallel flash read/write - 500+ chips |
 | **Ghidra** | Firmware reverse engineering (NSA, free) |
-| **Binwalk** | Firmware extraction and file system carving |
+| **Binwalk** | Firmware extraction and file system carving ([triage commands](HardwareHacking/Chapter2.md#firmware-dump-triage-binwalk--strings)) |
 | **Sigrok / PulseView** | Logic analyzer frontend (supports 50+ hardware) |
 | **ChipWhisperer Software** | Jupyter-based SCA/FI tutorials and framework |
 | **pyOCD** | Python JTAG/SWD debug for ARM Cortex-M |
@@ -1732,6 +1746,8 @@ The repair script detects which CM is installed from `/proc/device-tree/model`, 
 
 ### SDR / RF in the Field
 
+> **See also:** [§29](#29-signal-capture-analysis--protocol-reversing) and [SDR/sdr.md](SDR/sdr.md#command-line-capture-with-rtl-sdr-tools) for the flag explanations and output-format notes behind these receive-only commands; check the [SDR legal boundaries](SDR/README.md#security-and-legal-boundaries) before any transmit work.
+
 ```bash
 # Scan for signals in area (100 MHz - 1 GHz)
 rtl_power -f 100M:1000M:200k -g 40 -i 10 -e 60 field_scan.csv
@@ -2078,80 +2094,11 @@ Use synthetic receiver logs or known recordings to compare expected and observed
 
 ## 27. SDR Fundamentals
 
-### What is SDR?
+A software-defined radio digitizes the signal as early in the receive chain as practical (antenna → front end/LNA → mixer and ADC → USB/PCIe) and does tuning, filtering, demodulation, and decoding in software, so one radio can serve many modes. The hardware delivers complex **IQ samples**, s(t) = I(t) + j·Q(t): the magnitude √(I² + Q²) is amplitude, atan2(Q, I) is phase, and the rate of phase change is the frequency offset from the tuned center. For complex IQ, the nominal visible span equals the sample rate; filters, transition bands, and dropped samples reduce the usable part. Too much gain overloads the receiver; too little leaves the signal in the noise. Converter resolution is 8-bit on RTL-SDR and HackRF One and 12-bit on bladeRF 2.0, LimeSDR, and USRP B2xx.
 
-Traditional radio: hardware components perform frequency selection, mixing, and demodulation. Changing frequency band or modulation requires different hardware.
+Common modulations range from OOK/ASK (ISM remotes, TPMS) and FSK/GFSK/GMSK (APRS, Bluetooth, GSM) to BPSK/QPSK (GPS, satellite), QAM, and OFDM (Wi-Fi, LTE, DVB). The canonical guide holds the [modulation tables](SDR/sdr.md#digital-modulations), first-pass [visual identification cues](SDR/sdr.md#visual-identification-cues), and tested [IQ file loading](SDR/sdr.md#reading-and-processing-iq-files) and [spectrum](SDR/sdr.md#spectrum-analysis) code.
 
-**SDR flips this model:** Move the ADC as close to the antenna as possible; do everything else (tuning, filtering, demodulation, decoding) in software on a general-purpose computer.
-
-```
-Traditional Radio:
-  Antenna → [Tuned Circuit] → [Mixer] → [IF Filter] → [Detector] → Speaker
-  (Hardware per function; one radio = one purpose)
-
-SDR:
-  Antenna → [LNA] → [ADC] → USB/PCIe → [Software: everything else]
-  (Hardware only to digitization; one radio = unlimited software modes)
-```
-
-### IQ Sampling & Complex Signal Model
-
-SDR hardware outputs **IQ (In-phase/Quadrature) samples** - a complex representation of the RF signal at baseband.
-
-```
-IQ signal: s(t) = I(t) + j·Q(t)
-  I(t): in-phase component (real)
-  Q(t): quadrature component (imaginary, 90° phase-shifted)
-
-Instantaneous frequency: f(t) = (1/2π) · d/dt(arctan(Q/I))
-Instantaneous amplitude: A(t) = sqrt(I² + Q²)
-
-Key parameters:
-  Sample rate (S/s): bandwidth of captured spectrum = sample rate
-  Center frequency: where you tune the hardware
-  Gain: analog amplification before ADC (too high = saturation; too low = noise)
-  Bit depth: ADC resolution (8-bit RTL-SDR and HackRF One; 12-bit bladeRF 2.0, LimeSDR and USRP B2xx)
-```
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
-    """Load and analyze IQ file from RTL-SDR"""
-    # RTL-SDR outputs 8-bit unsigned IQ (interleaved I,Q bytes)
-    raw = np.fromfile(filename, dtype=np.uint8)
-    # Normalize both I and Q bytes to [-1, 1] BEFORE pairing them as complex values
-    iq = ((raw.astype(np.float32) - 127.5) / 127.5).view(np.complex64)
-    
-    # FFT for spectrum
-    fft = np.fft.fftshift(np.fft.fft(iq[:65536]))
-    freqs = np.fft.fftshift(np.fft.fftfreq(65536, d=1/sample_rate)) + center_freq
-    power_db = 20 * np.log10(np.abs(fft) + 1e-12)
-    
-    plt.figure(figsize=(12, 4))
-    plt.plot(freqs/1e6, power_db)
-    plt.xlabel("Frequency (MHz)")
-    plt.ylabel("Power (dBFS)")
-    plt.title(f"Spectrum - center {center_freq/1e6:.1f} MHz")
-    plt.grid(True)
-    plt.show()
-    
-    return iq, freqs, power_db
-```
-
-### Modulation Reference
-
-| Modulation | Type | Common Uses | Detection Signature |
-|---|---|---|---|
-| AM | Analog | Broadcast, aviation voice | Envelope follows audio |
-| FM | Analog | Broadcast, public safety | Frequency deviation |
-| FSK/MSK | Digital | APRS, data links | Two frequencies alternating |
-| GMSK | Digital | GSM (Bluetooth BR/LE use the related GFSK) | Gaussian-filtered FSK |
-| QAM-16/64/256 | Digital | Cable, VSAT, WiFi | High data density |
-| BPSK/QPSK | Digital | GPS, satellite, 802.11 | Phase shifts visible on constellation |
-| OFDM | Digital | WiFi, LTE, DVB | Wide wideband, many subcarriers |
-| OOK | Digital | ISM devices, TPMS, garage doors | On/off keying; simple pattern |
+**Canonical reference:** [SDR foundations (what SDR is, IQ sampling, sample rate vs. bandwidth)](SDR/sdr.md#part-i-foundations) — this section is a summary.
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -2159,32 +2106,11 @@ def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
 
 ## 28. SDR Hardware Ecosystem
 
-### Device Comparison
+Receive-only RTL-SDR dongles (V3/V4) are the passive-learning entry point. HackRF One is a half-duplex 1 MHz–6 GHz transceiver with up to 20 MS/s of 8-bit IQ. bladeRF 2.0 micro, LimeSDR, and USRP B2xx are higher-bandwidth research platforms whose TX/RX, duplex, and MIMO capabilities depend on the model. CC1101-based sub-GHz tools such as Flipper Zero and YARD Stick One tune separate bands, not a continuous 300–928 MHz range. Tuning range is not decoding capability, and any transmit-capable device needs the [legal checks in §31](#31-rf-legal-licensing--safety).
 
-| Device | Tx/Rx | Frequency | Bandwidth | Risk Level | Best For |
-|---|---|---|---|---|---|
-| **RTL-SDR V3/V4** | Rx only | 500 kHz–1.74 GHz | 3.2 MHz | 🟢 LOW | Passive monitoring, learning |
-| **HackRF One** | Half-duplex | 1 MHz–6 GHz | 20 MHz | 🔴 HIGH | Replay attacks, wideband |
-| **BladeRF / USRP** | Full-duplex | bladeRF 2.0 micro: 47 MHz–6 GHz TX / 70 MHz–6 GHz RX; USRP varies by model | 56 MHz+ | 🔴 EXTREME | Research, full protocol stack |
-| **LimeSDR** | Full-duplex | 100 kHz–3.8 GHz | 61.44 MHz | 🔴 EXTREME | Advanced research |
-| **Flipper Zero** | Sub-GHz Tx/Rx | 300–348 / 387–464 / 779–928 MHz (CC1101 bands) | Narrow | 🟡 MEDIUM | IoT replay, access control testing |
-| **YardStick One** | Sub-GHz Tx/Rx | 300–928 MHz | Narrow | 🔴 HIGH | Proprietary RF protocol research |
-| **RTL-SDR on uConsole AIO v2** | Rx only (R828D) | 100 kHz–1.74 GHz | 3.2 MHz | 🟢 LOW | Portable field SIGINT |
+The usual software stack is Gqrx or SDR# for monitoring, GNU Radio Companion for custom DSP, Universal Radio Hacker and inspectrum for protocol and pulse analysis, SatDump for weather-satellite products, rtl_433 for ISM sensors, dump1090-fa for ADS-B, kalibrate-rtl for frequency-error estimation, and gr-gsm for GSM research. Upstream gr-gsm v1.0.x (v1.0.0 and v1.0.1) targets GNU Radio 3.10 only, so build it from source (see the [GLOSSARY](GLOSSARY.md#deprecated--renamed-tooling)). See also the [SDR & RF device table](SDR/README.md#sdr-and-rf-devices), the [recommended software stack](SDR/sdr.md#appendix-b-recommended-software-stack), and the [Sub-GHz hardware overview](SDR/subghz.md#hardware-capability-overview).
 
-### Software Stack
-
-| Software | Platform | Purpose |
-|---|---|---|
-| **GQRX** | Linux/macOS | General spectrum monitoring, audio demodulation |
-| **SDR# (SDRSharp)** | Windows | Full-featured SDR receiver with plugins |
-| **GNU Radio Companion** | All | Visual DSP programming, custom receivers/transmitters |
-| **Universal Radio Hacker (URH)** | All | Protocol investigation, bit extraction, modulation analysis |
-| **Inspectrum** | Linux/macOS | Visual IQ file analysis, time-frequency view |
-| **SatDump** | All | Satellite signal decoding suite |
-| **rtl_433** | All | ISM band device decoder (weather, TPMS, alarms) |
-| **dump1090** | All | ADS-B aircraft transponder decoder |
-| **gr-gsm** | Linux | GSM/cellular passive monitoring (research) — upstream v1.0.0 (Nov 2026) supports GNU Radio 3.10 only; build from source (see [GLOSSARY](GLOSSARY.md#deprecated--renamed-tooling)) |
-| **kalibrate-rtl** | Linux | GSM base station frequency calibration |
+**Canonical reference:** [Published SDR specifications](SDR/sdr.md#published-specifications-quick-reference) — this section is a summary.
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -2192,135 +2118,16 @@ def analyze_iq_file(filename: str, sample_rate: float, center_freq: float):
 
 ## 29. Signal Capture, Analysis & Protocol Reversing
 
-### Signal Capture Workflows
+These workflows are receive-only unless noted, and their canonical pages check them against upstream help:
 
-```bash
-# Record IQ to file (RTL-SDR)
-rtl_sdr -f 433.92M -s 2048000 -g 40 -n 20480000 ism_433.iq
-# Parameters: -f center freq, -s sample rate, -g gain, -n number of samples
+- **Raw capture and sweeps:** `rtl_sdr` writes interleaved unsigned 8-bit IQ. `rtl_fm` demodulates, for example NOAA Weather Radio at 162.400 MHz, to raw PCM. `rtl_power` sweeps a range sequentially and reports uncalibrated levels. A pyrtlsdr script writes little-endian complex64 without overwriting an existing file. See [command-line capture with rtl-sdr tools](SDR/sdr.md#command-line-capture-with-rtl-sdr-tools).
+- **Protocol reversing:** Universal Radio Hacker imports, demodulates, and interprets captures. Its Generator and Simulator tabs can transmit, so keep their output file-only unless a contained test is approved. The upstream repository is archived; install with `pipx`, a distribution package, or another upstream option rather than a global `pip`. See [the URH pipeline](SDR/subghz.md#pipeline-1-universal-radio-hacker-reverse-engineering-raw-sub-ghz).
+- **ISM sensors:** `rtl_433` decodes supported TPMS, weather, utility-meter, and door/window sensors to JSON, and `-A` runs the pulse analyzer. See [ISM band analysis](SDR/sdr.md#ism-band-433-mhz-868-mhz-915-mhz-analysis).
+- **ADS-B (1090 MHz):** `dump1090-fa` provides an interactive table, network ports, and raw hex frames, and pyModeS 3.x decodes frames offline with a single `decode()`. See [ADS-B](SDR/sdr.md#ads-b-aircraft-transponders).
+- **APRS:** In North America APRS uses 144.390 MHz; Europe uses 144.800 MHz. Pipe `rtl_fm` into Dire Wolf to decode it. See [receiving APRS](SDR/sdr.md#receiving-aprs).
+- **GNU Radio in Python:** A receive-only WBFM receiver takes 1.92 MS/s down to a 384 kS/s channel and then 48 kHz audio. See [the WBFM Python receiver](SDR/sdr.md#wbfm-receiver-in-python-rtl-sdr-receive-only).
 
-# Record via command line with rtl_fm (demodulate FM)
-rtl_fm -f 162.400M -M fm -s 48k -r 48k output_noaa.raw
-
-# Scan spectrum and log to CSV (rtl_power)
-rtl_power -f 100M:1000M:1M -g 50 -i 10 -e 3600 spectrum_scan.csv
-
-```
-
-For a supported receiver on an authorized lab signal, this Python example writes little-endian complex64 samples to a new file. Record the sample rate and center frequency beside the file so the next tool can interpret the raw bytes.
-
-```python
-import numpy as np
-from rtlsdr import RtlSdr
-
-sdr = RtlSdr()
-try:
-    sdr.sample_rate = 2.048e6
-    sdr.center_freq = 433.92e6
-    sdr.gain = 40
-    samples = sdr.read_samples(1024 * 1024)
-    with open("capture.cf32", "xb") as output:
-        np.asarray(samples, dtype="<c8").tofile(output)
-finally:
-    sdr.close()
-```
-
-### Protocol Analysis with Universal Radio Hacker (URH)
-
-```bash
-# Install
-pip install urh
-urh &
-
-# Workflow:
-# 1. File → Open → select .iq file
-# 2. Analysis tab → auto-detect modulation
-# 3. Interpretation tab → decode bits
-# 4. Protocol tab → visualize messages, find fields
-# 5. Fuzzing tab → generate modified signals for replay testing
-```
-
-### Common ISM Band Protocols
-
-```bash
-# rtl_433 - decode 100+ ISM protocols automatically
-rtl_433 -f 433.92M -s 250k -F json   # JSON output
-rtl_433 -f 433.92M -A                 # Pulse analyzer: analyze pulses and attempt a decode
-
-# Common decoded devices:
-# TPMS: tire pressure sensors from vehicles
-# Weather stations: temperature, humidity, wind
-# Power meters: electricity consumption
-# Door/window sensors: 433 MHz open/close
-# Keyfobs: garage door remotes, some car keys (rolling code protected)
-```
-
-### ADS-B Aircraft Tracking (1090 MHz)
-
-```bash
-# dump1090 with network outputs
-# (FlightAware dump1090-fa ignores --net-http-port; its SkyAware web map is served
-#  by a separate web server such as lighttpd)
-dump1090 --net --net-ri-port 30001 --interactive
-
-# Raw ADS-B output
-dump1090 --raw
-# Each line is a hex-encoded ADS-B message: *8D4840D6202CC371C32CE0576098;
-
-# Decode ADS-B message (pyModeS 3.x API; 2.x used pms.icao() / pms.adsb.callsign())
-# This example frame is an aircraft-identification message, so it has a callsign, not an altitude.
-python3 -c "
-from pyModeS import decode
-r = decode('8D4840D6202CC371C32CE0576098')
-print('ICAO:', r['icao'])
-print('Callsign:', r.get('callsign'))
-"
-```
-
-### APRS Decoding (144.390 MHz - North America)
-
-```bash
-# direwolf + rtl-fm: full APRS decode pipeline
-rtl_fm -f 144.39M -o 4 - | direwolf -c /etc/direwolf.conf -r 24000 -D 1 -
-```
-
-### GNU Radio - Building Custom Receivers
-
-```python
-# Example: Simple FM receiver flowgraph in Python (GRC equivalent)
-from gnuradio import gr, blocks, analog, audio, filter
-from gnuradio.filter import firdes
-import osmosdr  # RTL-SDR source
-
-class FMReceiver(gr.top_block):
-    def __init__(self, freq=104.3e6):
-        gr.top_block.__init__(self)
-        
-        # RTL-SDR source (1.92 MS/s -> /5 = 384 kS/s channel -> /8 = 48 kHz audio)
-        src = osmosdr.source()
-        src.set_sample_rate(1.92e6)
-        src.set_center_freq(freq)
-        src.set_gain(40)
-        
-        # Low-pass filter (channel selection)
-        lpf = filter.fir_filter_ccf(5,
-            firdes.low_pass(1, 1.92e6, 100e3, 20e3))
-        
-        # FM demodulation
-        fm_demod = analog.fm_demod_cf(channel_rate=384e3, audio_decim=8,
-                                       deviation=75e3, audio_pass=15e3,
-                                       audio_stop=16e3, tau=75e-6)
-        
-        # Audio output
-        audio_sink = audio.sink(48000)
-        
-        self.connect(src, lpf, fm_demod, audio_sink)
-
-tb = FMReceiver(freq=104.3e6)
-tb.start()
-input("Press Enter to stop...")
-tb.stop()
-```
+**Canonical reference:** [Signal capture with rtl-sdr tools](SDR/sdr.md#command-line-capture-with-rtl-sdr-tools) — this section is a summary.
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -2330,60 +2137,11 @@ tb.stop()
 
 > ⚠️ **All techniques in this section require explicit written authorization from the owner of target devices/infrastructure and compliance with all applicable FCC/local regulations. Use only in authorized test environments.**
 
-### Sub-GHz Replay Attacks (ISM Band)
+- **Fixed vs. rolling codes:** A fixed-code sub-GHz remote repeats the same frame, so a capture can be replayed. Code-hopping (rolling-code) systems such as Microchip KeeLoq synchronize a counter between remote and receiver. The [RollJam case study](https://samy.pl/rolljam/) jams and captures at the same time, so it needs separate transmit and receive radios. A half-duplex HackRF One cannot do both at once, and an RTL-SDR is receive-only. The repository gives no jamming or replay sequence. The earlier `rtl_sdr` → `hackrf_transfer` replay recipe was removed for two reasons: it used a HackRF rate below the 8 MS/s minimum the [HackRF sampling guidance](https://hackrf.readthedocs.io/en/latest/sampling_rate.html) recommends (see [SDR/hackrf.md](SDR/hackrf.md)), and it skipped the conversion from unsigned to signed 8-bit samples. Flipper Zero's Sub-GHz frequency-analysis, read, and send workflow is in [SDR/subghz.md](SDR/subghz.md#-flipper-zero-standalone-portability).
+- **TPMS privacy:** Tire-pressure sensors commonly transmit near 315 MHz (North America) or 433.92 MHz (Europe). Research on deployed sensors (USENIX Security 2010) found unencrypted, unauthenticated messages carrying a fixed sensor ID that can identify a vehicle again. Transmit intervals vary by sensor and driving state. See [TPMS identifiers and privacy](SDR/rtl433-passive-telemetry-lab.md#tpms-identifiers-and-privacy).
+- **GNSS spoofing research:** GPS-SDR-SIM only generates IQ files. Radiating them requires a TX-capable SDR, an approved simulator or a properly designed cabled/contained setup, and written authorization. An RF enclosure reduces emissions but does not authorize transmission. See [signal injection and spoofing](SDR/sdr_hacking.md#signal-injection-and-spoofing).
 
-```bash
-# Capture with rtl_sdr
-rtl_sdr -f 315M -s 2048000 -g 40 -n 10000000 keyfob_capture.iq
-
-# Analyze in URH to extract preamble + payload
-# Replay with HackRF
-hackrf_transfer -t replay_signal.bin -f 315000000 -s 2000000 -a 1 -x 20
-
-# Or with Flipper Zero:
-# Sub-GHz → Frequency Analyzer → detect frequency
-# Sub-GHz → Read → capture signal
-# Sub-GHz → Send → replay
-```
-
-### Rolling Code Bypass - RollJam (Research Context Only)
-
-Rolling codes (KeeLoq, HopCode) synchronize a counter between remote and receiver - each press uses a new code. RollJam exploits this by:
-
-```
-1. Jam the receiver while capturing the first button press
-   (receiver never sees code₁; remote user presses again)
-2. Jam again while capturing the second button press (code₂)
-   Replay code₁ to unlock immediately
-3. Attacker now holds unused code₂ - can replay later
-```
-
-**Requires:** simultaneous jamming and capture, i.e. separate transmit and receive radios. A half-duplex HackRF One cannot do both at once, and an RTL-SDR is receive-only.
-
-### TPMS Tracking & Spoofing (Research)
-
-Tire Pressure Monitoring Systems transmit vehicle-unique IDs at 315/433 MHz unencrypted, every ~60 seconds.
-
-```bash
-# Passive tracking - each vehicle broadcasts a unique ID
-rtl_433 -f 315M -F csv | grep "TPMS"
-
-# Log: timestamp, ID, pressure, temperature per tire
-```
-
-### GPS Spoofing (Authorized Lab Only)
-
-```
-Required:
-  - GPS-SDR-SIM software (github.com/osqzss/gps-sdr-sim)
-  - HackRF One
-  - Approved RF simulator or properly designed containment (reduces emissions; does not itself authorize transmission)
-  - Written authorization from target owner
-
-Legal: Transmitting simulated GNSS signals may violate spectrum, aviation-safety, or
-       other rules depending on the jurisdiction and circumstances. An RF enclosure
-       can reduce emissions but does not by itself establish authorization or compliance.
-```
+**Canonical reference:** [Fixed code vs. rolling code](SDR/sdr_hacking.md#fixed-code-vs-rolling-code) — this section is a summary.
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -2391,57 +2149,18 @@ Legal: Transmitting simulated GNSS signals may violate spectrum, aviation-safety
 
 ## 31. RF Legal, Licensing & Safety
 
-### US Regulatory Framework
+The US baseline:
 
-```
-Radio rules depend on the service, band, device, power, location, and activity.
-In the United States, some equipment may operate under [FCC Part 15](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15)
-subject to technical conditions; Part 15 operation is not a general permission to
-jam or interfere. Amateur, satellite, cellular, aviation, and other services have
-their own requirements. Check the applicable rules before transmitting.
+- **Radio rules:** Requirements depend on the service, band, device, power, location, and activity. [FCC Part 15](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15) operation is conditional and does not permit jamming or interference.
+- **Jamming:** Unauthorized jamming is prohibited ([47 U.S.C. § 333](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title47-section333&num=0&edition=prelim), FCC jammer guidance).
+- **Do not:** Do not radiate simulated GNSS signals over the air without specific regulatory authorization. Do not operate cell-site simulators ("IMSI catchers") outside an authorized, isolated test network. Receiving, decoding, storing, and sharing traffic are separate activities with their own legal considerations.
+- **Containment:** A Faraday enclosure or dummy load reduces emissions but does not replace authorization.
+- **Before any transmission:** Prefer receive-only or file-based testing. Confirm written authorization and the regulatory basis. Stay off aviation (121.5 MHz, 1090 MHz), COSPAS-SARSAT 406 MHz, GPS L1/L2, cellular, public-safety, and marine-distress frequencies. Keep power within the limit, keep transmissions short and stop on interference, and log time, frequency, power, duration, and purpose.
+- **Amateur licenses:** A US amateur license covers only amateur frequencies within its class privileges and Part 97. Technician is a 35-question exam, General another 35, and Amateur Extra another 50. If your SDR work includes transmitting, get at least a Technician license and keep that transmitting within amateur privileges.
 
-The FCC generally prohibits unauthorized jamming; see [47 U.S.C. § 333](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title47-section333&num=0&edition=prelim)
-and the [FCC jamming guidance](https://www.fcc.gov/general/jammer-enforcement). Do not
-conduct over-the-air GNSS spoofing, cellular interception, or interference testing.
-A Faraday enclosure or dummy load can reduce emissions but is not a substitute for
-regulatory authorization, safe test design, or verification that RF is contained.
-Consult qualified counsel and the relevant regulator for jurisdiction-specific advice.
-```
+The canonical sections hold the [pre-transmission checklist](SDR/README.md#before-any-transmission-or-active-device-test), the [do-not-transmit frequency list](SDR/README.md#frequencies-never-used-for-test-transmissions), and the [amateur licensing table and study resources](SDR/README.md#amateur-radio-licensing). They are not legal advice.
 
-### Transmission Safety Checklist
-
-```
-BEFORE ANY TRANSMISSION:
-☐ Test is receive-only, or any transmission has specific regulatory authority and a verified test setup
-☐ Target device is owned by me or I have written authorization
-☐ Not transmitting on aviation bands (1090 MHz, 121.5 MHz, 406 MHz, GPS L1/L2)
-☐ Not transmitting on cellular bands (700/850/1900/2100 MHz) without extreme isolation
-☐ Not transmitting on emergency services (public safety, marine distress)
-☐ Power level within legal limits for frequency (or fully contained)
-☐ Transmission duration minimized; stop immediately if interference observed
-☐ Activity logged (time, frequency, power, duration, purpose)
-
-NEVER:
-✗ Jam or interfere with communications; U.S. rules generally prohibit unauthorized jamming
-✗ Transmit on aircraft frequencies (extreme legal exposure)
-✗ Transmit simulated GNSS signals over the air without specific regulatory authorization
-✗ Use IMSI catchers/Stingray without law enforcement authority
-✗ Intercept or decrypt communications without confirming the applicable authorization and consent rules
-```
-
-### Amateur Radio (HAM) Licensing - Recommended
-
-A HAM license enables legal transmission on many useful research frequencies:
-
-| License | Test | Privileges |
-|---|---|---|
-| **Technician** | 35-question exam | VHF/UHF bands (144 MHz, 440 MHz); some HF |
-| **General** | + 35 questions | Most HF bands; all VHF/UHF |
-| **Amateur Extra** | + 50 questions | All amateur frequencies |
-
-**Recommended:** Get at minimum a Technician license before transmitting with SDR hardware.
-
-Study resources: [ARRL.org](https://www.arrl.org/getting-licensed) · HamStudy.org · Ham Radio Prep app
+**Canonical reference:** [SDR security & legal boundaries](SDR/README.md#security-and-legal-boundaries) — this section is a summary.
 
 [Return to Table of Contents](#table-of-contents)
 
@@ -2490,6 +2209,9 @@ pip install chipwhisperer
 ```
 
 ### SDR Tools
+
+> **See also:** [SDR/sdr.md installation references](SDR/sdr.md#installation-script-ubuntudebian) (version-matched upstream guidance) and the [URH install options](SDR/subghz.md#pipeline-1-universal-radio-hacker-reverse-engineering-raw-sub-ghz).
+
 ```bash
 # RTL-SDR tools
 sudo pacman -S rtl-sdr
@@ -2503,8 +2225,8 @@ sudo apt install gqrx-sdr
 sudo pacman -S gnuradio gnuradio-companion
 sudo apt install gnuradio
 
-# Universal Radio Hacker
-pip install urh
+# Universal Radio Hacker (upstream documents pipx, distro packages, Homebrew, Windows installer, Docker)
+pipx install urh
 
 # rtl_433
 sudo pacman -S rtl_433
@@ -2514,7 +2236,7 @@ sudo apt install rtl-433
 git clone https://github.com/flightaware/dump1090.git
 cd dump1090 && make
 
-# Python SDR
+# Python SDR (inside a virtual environment; pyModeS 3.x needs Python 3.11+)
 pip install pyrtlsdr pyModeS
 ```
 
@@ -2543,7 +2265,9 @@ pip install pyrtlsdr pyModeS
 | Ground segment | [§23](#23-ground-segment-security) | [`SpaceSecurity/PartII.md`](SpaceSecurity/PartII.md) |
 | SDR fundamentals | [§27](#27-sdr-fundamentals) | [`SDR/sdr.md`](SDR/sdr.md) |
 | SDR hardware | [§28](#28-sdr-hardware-ecosystem) | [`SDR/README.md`](SDR/README.md) |
+| Signal capture & protocol reversing | [§29](#29-signal-capture-analysis--protocol-reversing) | [`SDR/sdr.md`](SDR/sdr.md#command-line-capture-with-rtl-sdr-tools) |
 | RF exploitation | [§30](#30-rf-exploitation-techniques) | [`SDR/sdr_hacking.md`](SDR/sdr_hacking.md) |
+| RF legal & licensing | [§31](#31-rf-legal-licensing--safety) | [`SDR/README.md`](SDR/README.md#security-and-legal-boundaries) |
 
 ---
 

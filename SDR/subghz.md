@@ -376,6 +376,9 @@ Choose processing from the actual data representation. IQ samples, demodulated p
 2. **Isolate:** Adjust the visual sliders to select a single, strong pulse burst. Trim out silent background noise.
 3. **Demodulate:** Set the modulation type parameter (`ASK` or `FSK`). Adjust the bit length threshold until the waveform blocks map cleanly into uniform digital pulses.
 4. **Interpret:** In the *Analysis* window, look for patterns across sequential captures. Group aligned frames to find repeated and changing regions. Treat identifier, command, counter, and checksum meanings as hypotheses until independently tested.
+5. **Generate (transmit-capable):** URH's Generator and Simulator tabs build modified messages, including fuzzing of labeled fields for stateless protocols. Their output can be sent through a TX-capable SDR, so keep generated signals file-only unless a separately scoped, contained acceptance test is approved.
+
+**Installation:** Upstream lists `pipx install urh` on Linux, distribution packages (Arch Linux, Gentoo, Fedora, openSUSE, NixOS), Homebrew (`brew install urh`), a Windows installer, and a Docker image. Prefer one of these to a global `pip` install.
 
 ### Pipeline 2: Wireshark (Network Data Processing)
 

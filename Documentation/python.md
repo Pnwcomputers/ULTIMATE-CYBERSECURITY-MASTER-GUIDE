@@ -9,19 +9,21 @@
 
 *Conceptual review process.* See [Python ctypes](https://docs.python.org/3/library/ctypes.html), the [subprocess reference](https://docs.python.org/3/library/subprocess.html) and [Hex-Rays IDAPython reference](https://python.docs.hex-rays.com/). Examples marked historical are **not** certified to work on current Windows, Python 3, IDA or the named tooling.
 
+> [!TIP]
+> **New to Python?** This page assumes Python fundamentals and starts at ctypes and debuggers. Begin with the beginner path in the master guide: [Python for Security Professionals](../ultimate_cybersecurity_master_guide.md#python-for-security-professionals) (data types, string formatting, file I/O, JSON, TCP client/server and a port-check example) and [Python Automation Scripts](../ultimate_cybersecurity_master_guide.md#python-automation-scripts) (file-system automation). For shell automation, see the [Bash Scripting Cheat Sheet](../Scripts/Bash/bash_scripting_cheat-sheet.md).
+
 ## 🎯 Purpose
-Quick-reference for Python scripting in security contexts - covering socket programming, packet crafting with Scapy, web automation, subprocess use for tool integration, ctypes/WinAPI bindings, and reverse engineering automation.
+Quick-reference for Python scripting in security contexts - covering ctypes/WinAPI bindings, manual and PyDbg/Immunity debugging, fuzzing (including legacy Sulley), IDAPython and PyEMU reverse engineering automation, plus short socket, HTTP and subprocess patterns.
 
 ## ⚙️ Function
-Organized by security use case: basic execution and environment setup, network sockets (TCP/UDP), raw packet crafting (Scapy), HTTP requests and web scraping, subprocess for tool orchestration, ctypes for low-level system access and WinAPI calls, and debugging/fuzzing patterns for malware analysis.
+Organized by security use case: basic execution, ctypes for low-level system access and WinAPI calls, debugger event handling and breakpoints, file and driver (IOCTL) fuzzing, IDAPython and PyEMU analysis, and brief common patterns (TCP socket, HTTP request, subprocess).
 
 ## 🏆 Goal
-Enable security professionals to write or adapt Python scripts for pen testing automation, exploit development, packet analysis, and Windows API interaction without needing to look up basic patterns.
+Enable security professionals to review or adapt Python snippets for pen testing automation, debugger-driven analysis, fuzzing and Windows API interaction in an owned lab, without needing to look up basic patterns. This page does not teach exploit development or packet crafting.
 
 ## 📋 When to Use
 - Writing custom network scanners, listeners, or protocol fuzzers
 - Automating pen testing tool chains (subprocess + output parsing)
-- Crafting and analyzing raw packets with Scapy
 - Windows exploitation and post-exploitation (ctypes/WinAPI)
 - Malware analysis automation with PyDbg or IDAPython
 

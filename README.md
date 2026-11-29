@@ -209,7 +209,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | [Zphisher](./Tradecraft/zphisher-threat-analysis.md) | Credential-phishing threat analysis & safe training |
 | [Seeker](./Tradecraft/seeker-geolocation-threat-analysis.md) | Browser geolocation abuse, consent & defense |
 | [RouterSploit](./Tradecraft/routersploit-guide.md) | Embedded-device research & safe labs |
-| [Metasploit Framework](./Tradecraft/metasploit-framework-guide.md) | Module research, controlled labs & detection |
+| [Metasploit Framework](./Tradecraft/metasploit-framework-guide.md) | Canonical Metasploit reference: module research, controlled labs & detection |
 
 ### Wireless, Bluetooth & Password-Auditing Reference
 
@@ -330,7 +330,7 @@ These are source-attributed references, not claims that every upstream tool is i
 | **[CLI Field Cheat Sheet (Devhints-informed)](./Documentation/devhints-cli-field-reference.md)** | Original command examples for shell, logs, curl/TLS, rsync, GnuPG, Git, Docker and session management |
 | [Cybersecurity Cliff Notes](./cybersecurity_cliff_notes.md) | Quick command reference; the essentials at a glance |
 | [Advanced Techniques - Part 1](./advanced_techniques_supplement.md) | Defensive supplement: detection and controls for remote-administration tools, pivoting, cloud identity, containers, and AD abuse |
-| [Advanced Techniques - Part 2](./advanced_techniques_part2.md) | Defensive concepts: memory safety and secure builds, mobile apps, identity, endpoint monitoring, web application design |
+| [Advanced Techniques - Part 2](./advanced_techniques_part2.md) | Defensive concepts: memory safety and secure builds, identity, endpoint monitoring, web application design, plus a mobile app design summary (canonical checklist in [Mobile/](./Mobile/README.md#-secure-mobile-app-design-defender-checklist)); no exploit development |
 | [DIY Hardware & Firmware References](./firmware-hardware-compatibility.md) | Device-first links to current firmware sources; exact board support must be checked upstream |
 | [Debian Linux Command Cheat Sheet](./Documentation/LinuxCheatSheet.md) | Linux CLI commands for Debian/Ubuntu/Kali/Parrot |
 | [Arch Linux Command Cheat Sheet](./Documentation/ArchLinux_CheatSheet.md) | Linux CLI commands for Arch |
@@ -485,7 +485,7 @@ Original compilation figures such as the number of internal PNWC documents are p
 - ✅ Execute incident response procedures
 - ✅ Study and adapt security automation scripts
 - ✅ Assess IoT and embedded device security
-- ✅ Develop and analyze exploits
+- ✅ Study exploitation workflows and the memory-safety defenses that counter them
 - ✅ Build and operate a security homelab
 - ✅ Learn secure data pipelines, structured telemetry, streaming, and repeatable deployments
 - ✅ Analyze real-world attack campaigns

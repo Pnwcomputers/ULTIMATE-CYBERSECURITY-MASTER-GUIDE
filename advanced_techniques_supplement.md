@@ -94,6 +94,13 @@ Defenders should:
 Avoid interpreting an alert solely by a tool name. Confirm the process lineage,
 user, parent process, destination, and corresponding authorization record.
 
+This section is the defender checklist. Module architecture, installation and
+version checks, the lab assessment sequence, evidence handling, and official
+Rapid7 sources are maintained in the canonical
+[Metasploit Framework guide](Tradecraft/metasploit-framework-guide.md); the
+master guide's [Metasploit Framework Mastery](ultimate_cybersecurity_master_guide.md#metasploit-framework-mastery)
+section is the beginner lab walkthrough.
+
 ## Cloud Identity and Storage
 
 Cloud security review should focus on effective permissions and exposure rather
@@ -196,7 +203,8 @@ For web applications:
 ## Related Files
 
 - [README.md](README.md) — repository index
-- [advanced_techniques_part2.md](advanced_techniques_part2.md) — exploit-development concepts; use isolated training environments
+- [advanced_techniques_part2.md](advanced_techniques_part2.md) — defensive concepts: memory safety and secure builds, identity, endpoint monitoring, web application design (no exploit development)
+- [Tradecraft/metasploit-framework-guide.md](Tradecraft/metasploit-framework-guide.md) — canonical Metasploit reference
 - [Tradecraft/active-directory.md](Tradecraft/active-directory.md) — Active Directory security
 - [Tradecraft/c2-frameworks.md](Tradecraft/c2-frameworks.md) — command-and-control detection and defense
 - [LEGAL.md](LEGAL.md) — legal and responsible-use notice

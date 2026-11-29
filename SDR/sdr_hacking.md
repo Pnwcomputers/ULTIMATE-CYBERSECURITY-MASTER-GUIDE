@@ -504,6 +504,11 @@ A controlled study should report product revision, observed message behavior,
 receiver acceptance and recovery conditions separately. This guide does not provide
 a jamming/replay sequence or claim a reproduced bypass.
 
+**Hardware prerequisite of the RollJam case study:** the [published research](https://samy.pl/rolljam/)
+depends on jamming and capturing at the same time, so it needs separate transmit
+and receive radios. A half-duplex HackRF One cannot do both at once, and an
+RTL-SDR is receive-only.
+
 ### Chapter 7: Attacking Receivers
 
 Receiver-side processing can expose weaknesses in parsing, state handling and
@@ -524,6 +529,15 @@ A captured frame, a well-formed packet and an accepted command are different
 findings. Test parser correctness offline first. RF acceptance testing needs a
 separate authorized setup with verified containment and recovery. Modulation and
 checksum reproduction do not automatically reproduce sender authentication.
+
+**GNSS spoofing research (authorized lab only).** [GPS-SDR-SIM](https://github.com/osqzss/gps-sdr-sim)
+generates GPS simulation IQ files; generating a file is separate from radiating it.
+A receiver test additionally needs a TX-capable SDR such as HackRF One, an approved
+RF simulator or a properly designed cabled/contained setup, and written
+authorization from the receiver's owner. Transmitting simulated GNSS signals may
+violate spectrum, aviation-safety, or other rules depending on jurisdiction and
+circumstances. An RF enclosure reduces emissions but does not by itself establish
+authorization or compliance. See [Security & Legal Boundaries](README.md#security-and-legal-boundaries).
 
 ### Chapter 8: Reversing Custom Signals
 

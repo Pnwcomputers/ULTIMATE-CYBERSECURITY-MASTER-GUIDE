@@ -337,7 +337,7 @@ Select instruments by target voltage, signal bandwidth, probe loading, isolation
 | [**flashrom**](https://www.flashrom.org/) | Supported flash-device operations | Verify exact chip, programmer and operation before write access |
 | [**Ghidra**](../ReverseEngineering/README.md) | Firmware reverse engineering; [local guide](../ReverseEngineering/ghidra-guide-index.md) and [upstream project](https://github.com/NationalSecurityAgency/ghidra) | Check current release and license |
 | [**IDA Pro**](https://hex-rays.com/ida-pro) | Firmware reverse engineering | Check current license and supported formats |
-| [**Binwalk**](https://github.com/ReFirmLabs/binwalk) | Firmware extraction and analysis | Verify maintained source, release and license |
+| [**Binwalk**](https://github.com/ReFirmLabs/binwalk) | Firmware extraction and analysis; see [firmware dump triage](./Chapter2.md#firmware-dump-triage-binwalk--strings) | Verify maintained source, release and license |
 | [**Sigrok / PulseView**](https://sigrok.org/) | Logic-analyzer frontend | Verify supported hardware and release |
 | [**ChipWhisperer Software**](https://chipwhisperer.readthedocs.io/) | Side-channel and fault-injection tutorials | Follow current compatibility documentation |
 
@@ -431,6 +431,8 @@ ALWAYS:
    ✓ Follow the equipment manufacturer's electrical-safety requirements
    ✓ Arrange a qualified observer or emergency plan where required by the hazard or site policy
 ```
+
+**Destructive USB surge devices (e.g. "USB Killer"):** these devices charge internal capacitors from the USB port's power and then discharge a high-voltage pulse (published figures are roughly −200 V) back into the host's USB data lines, repeating while connected. They are sold as surge-protection test tools; they are designed to physically damage unprotected hardware and do not demonstrate a data-security weakness. Treat them as destructive test equipment outside normal assessment scope. Use one only against owner-supplied, sacrificial hardware under explicit written approval, never on client or shared equipment. ([Background](https://en.wikipedia.org/wiki/USB_killer))
 
 ---
 

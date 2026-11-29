@@ -9,7 +9,7 @@ contains the audit's planning deliverables: **A** Executive Summary, **E**
 Cross-Linking Plan, **F** Proposed Information Architecture, **G** Content
 Expansion Plan, and **I** Implementation Roadmap.*
 
-**Last updated:** 2026-08-03
+**Last updated:** 2026-11-28 (section E canonical-source table implemented); planning content otherwise dated 2026-08-03
 **Nature of this document:** proposals and plans, not applied changes. Anything
 that moves or splits files is **owner-gated** — see the roadmap. The register
 (deliverables C/D) tracks concrete defects; this document tracks direction.
@@ -86,16 +86,51 @@ copies at a **canonical source** for each topic.
 
 ### Designated canonical sources
 
-| Topic | Canonical source | Docs that should link to it (summary + "See also") |
-|-------|------------------|----------------------------------------------------|
-| Pentest methodology / lifecycle | `ultimate_cybersecurity_master_guide.md` | `cybersecurity_cliff_notes.md`, `ENHANCED_MASTER_GUIDE.md` |
-| Metasploit | `advanced_techniques_supplement.md` (deepest treatment) | `ultimate_cybersecurity_master_guide.md`, `cybersecurity_cliff_notes.md` |
-| Buffer overflow / exploit dev | `advanced_techniques_part2.md` | `ultimate_cybersecurity_master_guide.md` |
-| OSINT | `OSINT/` section | `ENHANCED_MASTER_GUIDE.md` (OSINT Mastery → summary + link) |
-| Mobile | `Mobile/` section | `ultimate_cybersecurity_master_guide.md`, `advanced_techniques_part2.md` |
-| Bash / Python for security | `advanced_techniques_supplement.md` | `ultimate_cybersecurity_master_guide.md` |
-| SDR / RF | `SDR/` section | `SPECIALIZED_TOPICS_GUIDE.md` (Part VI → summary + link) |
-| Hardware hacking | `HardwareHacking/` + `SPECIALIZED_TOPICS_GUIDE.md` | cross-link the two explicitly |
+> **Status: implemented 2026-11-28.** The table below records the owner-approved
+> canonical sources as applied on 2026-11-28. Unique, accurate content from each
+> reduced copy was migrated into its canonical source first; content found to be
+> inaccurate or unverifiable was dropped instead of migrated. Reduced sections
+> keep their original heading text (so anchors and TOC links still resolve) and
+> end with a **Canonical reference** link. The August 2026 proposal named
+> different canonicals for four topics; those changes and the reasons are listed
+> under [Changes from the August 2026 proposal](#changes-from-the-august-2026-proposal).
+
+| Topic | Canonical source | Docs that link to it (summary + "See also") |
+|-------|------------------|---------------------------------------------|
+| Pentest methodology / lifecycle | `ultimate_cybersecurity_master_guide.md` "Penetration Testing Methodology" as the summary hub; `PlayBooks/NetworkAuditPlayBook.md`, `PlayBooks/assessment-findings-lifecycle.md` and `PlayBooks/assessment-service-integration-map.md` as the canonical operational procedure (severity: the playbook's CVSS-band classification) | `cybersecurity_cliff_notes.md` (methodology → summary + link; its authorization-first lifecycle stays, with a link), `ENHANCED_MASTER_GUIDE.md` |
+| Metasploit | `Tradecraft/metasploit-framework-guide.md` | `ultimate_cybersecurity_master_guide.md` (beginner lab walkthrough kept; links added), `advanced_techniques_supplement.md` (defender checklist kept; links added), `cybersecurity_cliff_notes.md` (framework-neutral safety rules) |
+| Buffer overflow / exploit dev | No canonical: the repository does not teach exploit development. `advanced_techniques_part2.md#memory-safety-and-secure-builds` is canonical for defensive memory-safety and secure-build guidance only | `ultimate_cybersecurity_master_guide.md` (six-step outline kept, not reduced); descriptions in `START_HERE.md`, `README.md` and `advanced_techniques_supplement.md` corrected |
+| OSINT | `OSINT/OSINT_GUIDE.md` (technique and tooling), with `OSINT/README.md` as the section index; threat intelligence → `Tradecraft/osint-threat-intel.md` | `ENHANCED_MASTER_GUIDE.md` (OSINT Mastery sections → summary + link), `START_HERE.md` (routing) |
+| Mobile | `Mobile/README.md` (toolchain, testing methodology, and the new Secure Mobile App Design defender checklist) | `ultimate_cybersecurity_master_guide.md` (summary + link), `advanced_techniques_part2.md` (Mobile Application Security → summary + link) |
+| Bash / Python for security | Bash: `Scripts/Bash/bash_scripting_cheat-sheet.md`. Python: the master guide's "Python for Security Professionals" stays the beginner path; `Documentation/python.md` covers advanced tooling | `ultimate_cybersecurity_master_guide.md` (Bash Scripting for Red Teams → summary + link; Python section kept with links added) |
+| SDR / RF | `SDR/` section, by subtopic (`SDR/sdr.md`, `SDR/README.md`, `SDR/sdr_hacking.md`, `SDR/subghz.md`, `SDR/rtl433-passive-telemetry-lab.md`) | `SPECIALIZED_TOPICS_GUIDE.md` (Part VI §27–31 → summary + link) |
+| Hardware hacking | `HardwareHacking/` for concepts, safety and setup; `SPECIALIZED_TOPICS_GUIDE.md` Part II for technique depth and code | `ultimate_cybersecurity_master_guide.md` (IoT & Hardware Hacking → summary + link); `ENHANCED_MASTER_GUIDE.md` device arsenal (kept, linked); `START_HERE.md` (routing) |
+
+#### Changes from the August 2026 proposal
+
+- **Pentest methodology:** the master guide section was the thinnest treatment,
+  so it now serves as a summary hub. The operational depth (ROE/SOW and
+  authorization documents, stop conditions, CVSS guidance, report structure,
+  retest and close lifecycle) already lived in `PlayBooks/`, which is now named
+  as the canonical procedure. The cliff notes' severity definitions conflated
+  exploit difficulty with severity, so the playbook's CVSS-band wording was
+  used instead.
+- **Metasploit:** `advanced_techniques_supplement.md` is a defensive document
+  with no command walkthrough, so it could not be the "deepest treatment". The
+  dedicated `Tradecraft/metasploit-framework-guide.md` is now canonical. The
+  earlier circular note (the master guide sent major updates to the supplement
+  while the Tradecraft guide deferred to the older chapters) is resolved by
+  pointing both at the Tradecraft guide; the supplement keeps its defender
+  checklist.
+- **Buffer overflow / exploit dev:** `advanced_techniques_part2.md` contains
+  only defensive memory-safety guidance, and no file in the repository holds an
+  in-depth exploit-development treatment. No section was reduced; descriptions
+  that claimed the repository teaches exploit development were corrected.
+- **Bash / Python:** `advanced_techniques_supplement.md` has no Bash or Python
+  content. Bash is canonical in the existing reviewed cheat sheet. The master guide
+  keeps its Python section because it is the only beginner Python path.
+- **OSINT, Mobile, SDR / RF, Hardware hacking:** the August choices were kept
+  but made specific (exact files and roles) and implemented.
 
 ### Additional linking recommendations
 
@@ -227,6 +262,8 @@ Phased so each step is independently reviewable and low-risk. Effort is relative
    apply it to the offensive docs that lack a prominent one (F-09).
 2. Implement the **canonical-source cross-links** (E): convert duplicated
    sections to summary + "canonical reference" links. One PR per topic.
+   *Status (2026-11-28):* canonical sources applied as recorded in
+   [E](#designated-canonical-sources), after migrating unique content.
 
 ### Phase 2 — Navigation layer (low risk)
 

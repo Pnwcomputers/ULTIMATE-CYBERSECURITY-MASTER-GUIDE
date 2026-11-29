@@ -270,6 +270,21 @@ USRP, LimeSDR, Pluto and RFSoC platforms have model-specific clocks, frontends,
 converter rates and transport limits. Consult their vendor manuals rather than
 equating converter rate with RF bandwidth or host transfer rate.
 
+#### Published Specifications Quick Reference
+
+Manufacturer-published figures for orientation only; confirm the exact model and
+revision. Nominal converter resolution does not establish sensitivity or
+overload performance (see the Chapter 3 introduction).
+
+| Device | TX/RX | Published tuning range | Instantaneous bandwidth / rate | Converter resolution |
+|---|---|---|---|---|
+| **[RTL-SDR Blog V3](https://www.rtl-sdr.com/rtl-sdr-blog-v-3-dongles-user-guide/)** | RX only | About 24 MHz–1.766 GHz through the tuner, plus approximately 500 kHz–28.8 MHz in HF direct-sampling mode | [2.56 MS/s without dropped samples; up to 3.2 MS/s with drops](https://www.rtl-sdr.com/about-rtl-sdr/) | 8-bit (RTL2832U) |
+| **[RTL-SDR Blog V4](https://www.rtl-sdr.com/v4/)** | RX only | 500 kHz–1.766 GHz (R828D tuner; HF without enabling direct sampling) | 2.56 MHz stable; up to 3.2 MHz with drops | 8-bit (RTL2832U) |
+| **[HackRF One](https://hackrf.readthedocs.io/en/latest/hackrf_one.html)** | Half-duplex | 1 MHz–6 GHz | Up to 20 MS/s complex IQ | 8-bit |
+| **[bladeRF 2.0 micro](https://www.nuand.com/bladerf-2-0-micro/)** | 2×2 MIMO TX/RX | RX 70 MHz–6 GHz; TX 47 MHz–6 GHz | 56 MHz filtered bandwidth; up to 61.44 MS/s | 12-bit |
+| **[LimeSDR](https://limemicro.com/boards/limesdr/)** | 2×2 MIMO TX/RX | 100 kHz–3.8 GHz | 61.44 MHz | 12-bit (LMS7002M) |
+| **[USRP B200/B210](https://www.ettus.com/all-products/ub210-kit/)** | TX/RX (B210: 2×2) | 70 MHz–6 GHz | Up to 56 MHz | 12-bit (AD936x) |
+
 #### SDR Hardware Comparison Matrix
 
 | Decision | Evidence To Check |
@@ -629,6 +644,47 @@ GNU Radio 3.10.12's [WBFM Receive](https://github.com/gnuradio/gnuradio/blob/v3.
 - Quadrature Rate: 480000 (must equal input sample rate)
 - Audio Decimation: 10 (480000/10 = 48000 output)
 
+#### WBFM Receiver in Python (RTL-SDR, Receive-Only)
+
+A Python equivalent of the WBFM flowgraph at different, explicitly chained
+rates: 1.92 MS/s → channel filter and decimate by 5 → 384 kS/s →
+[`analog.fm_demod_cf`](https://github.com/gnuradio/gnuradio/blob/main/gr-analog/python/analog/fm_demod.py)
+with `audio_decim=8` → 48 kHz audio. It requires GNU Radio and `gr-osmosdr`
+and only receives. Use a 50 µs `tau` where that is the local broadcast standard.
+
+```python
+from gnuradio import gr, analog, audio, filter
+from gnuradio.filter import firdes
+import osmosdr  # RTL-SDR source (gr-osmosdr)
+
+class FMReceiver(gr.top_block):
+    def __init__(self, freq=104.3e6):
+        gr.top_block.__init__(self)
+
+        # RTL-SDR source (1.92 MS/s -> /5 = 384 kS/s channel -> /8 = 48 kHz audio)
+        src = osmosdr.source()
+        src.set_sample_rate(1.92e6)
+        src.set_center_freq(freq)
+        src.set_gain(40)
+
+        # Low-pass filter (channel selection) and decimation by 5
+        lpf = filter.fir_filter_ccf(5,
+            firdes.low_pass(1, 1.92e6, 100e3, 20e3))
+
+        # FM demodulation with 75 us de-emphasis
+        fm_demod = analog.fm_demod_cf(channel_rate=384e3, audio_decim=8,
+                                      deviation=75e3, audio_pass=15e3,
+                                      audio_stop=16e3, tau=75e-6)
+
+        audio_sink = audio.sink(48000)
+        self.connect(src, lpf, fm_demod, audio_sink)
+
+tb = FMReceiver(freq=104.3e6)
+tb.start()
+input("Press Enter to stop...")
+tb.stop()
+```
+
 #### NBFM (Voice/Public Safety) Receiver Flowgraph
 
 ```
@@ -809,11 +865,28 @@ In GNU Radio: `AGC` block for single-channel, `AGC2` for faster attack/slower de
 | **ASK** | Amplitude | 1+ | RFID, simple data links |
 | **FSK** | Frequency | 1 | APRS, POCSAG, AX.25 |
 | **GFSK** | Frequency | 1 for binary GFSK | Bluetooth and selected proprietary links; 2.4 GHz IEEE 802.15.4 uses a different PHY |
+| **GMSK** | Frequency | 1 | GSM (Gaussian-filtered MSK; Bluetooth uses the related GFSK) |
 | **BPSK** | Phase | 1 | GPS, satellite links |
 | **QPSK** | Phase | 2 | Satellite, some LTE |
 | **QAM-16** | Amp+Phase | 4 | Wi-Fi, LTE downlink |
 | **QAM-64** | Amp+Phase | 6 | Wi-Fi (802.11a/g and later), cable TV |
 | **OFDM** | Multi-carrier | Variable | Wi-Fi, LTE, DVB-T |
+
+#### Visual Identification Cues
+
+First-pass cues for the spectrum, waterfall, and constellation views. They suggest
+a candidate modulation; confirm with measurement and demodulation (see
+[Chapter 16](#signal-identification-workflow)).
+
+| Modulation | What to look for |
+|---|---|
+| **AM** | Carrier with sidebands; the envelope follows the audio |
+| **FM** | Frequency deviation around the carrier |
+| **OOK** | Carrier bursts switching on and off in a simple pattern |
+| **FSK / MSK / GFSK** | Two (or more) discrete frequencies alternating in the waterfall |
+| **BPSK / QPSK** | Discrete phase states visible on the constellation after carrier and timing recovery |
+| **QAM** | Grid of amplitude-and-phase points on a recovered constellation |
+| **OFDM** | Wide, flat-topped block made of many closely spaced subcarriers |
 
 #### Building a BPSK Demodulator
 
@@ -848,6 +921,54 @@ BPSK uses two phases (0° and 180°) to encode binary data. A complete BPSK demo
 ### Chapter 11: Digital Signal Processing in Python
 
 Working outside GNU Radio - Python with NumPy, SciPy, and PySDR enables flexible offline analysis of captured IQ files.
+
+#### Command-Line Capture with rtl-sdr Tools
+
+Receive-only examples checked against the [osmocom rtl-sdr](https://github.com/osmocom/rtl-sdr)
+source usage text. Option sets differ between forks and packages, so confirm with
+the installed tool's `-h` output. Frequency and rate arguments accept `k`/`M`/`G`
+suffixes; `-g` is tuner gain in dB (the nearest supported step is used).
+
+~~~bash
+# Record raw IQ (interleaved unsigned 8-bit I/Q) from an authorized 433.92 MHz lab source
+# -f center frequency, -s sample rate, -g gain, -n number of I/Q samples (20480000 = 10 s at 2.048 MS/s)
+rtl_sdr -f 433.92M -s 2048000 -g 40 -n 20480000 ism_433.cu8
+
+# Demodulate NOAA Weather Radio (162.400 MHz NBFM) to raw signed 16-bit mono PCM
+# (no WAV header; play or convert with sox/aplay at 48 kHz)
+rtl_fm -f 162.400M -M fm -s 48k -r 48k output_noaa.raw
+
+# Sequential power sweep, 100 MHz-1 GHz in 1 MHz bins, 10 s integration, stop after 1 hour
+rtl_power -f 100M:1000M:1M -g 50 -i 10 -e 3600 spectrum_scan.csv
+~~~
+
+`rtl_power` retunes across the range, so it does not capture the span
+simultaneously. Its CSV columns are labelled `dbm`, but the values are
+uncalibrated relative levels, not measured channel power.
+
+The same capture from Python with [pyrtlsdr](https://github.com/pyrtlsdr/pyrtlsdr)
+writes little-endian complex64 samples to a new file. The `"xb"` mode refuses to
+overwrite an existing capture. Record the sample rate and center frequency beside
+the file so the next tool can interpret the raw bytes.
+
+```python
+import numpy as np
+from rtlsdr import RtlSdr
+
+sdr = RtlSdr()
+try:
+    sdr.sample_rate = 2.048e6
+    sdr.center_freq = 433.92e6
+    sdr.gain = 40
+    samples = sdr.read_samples(1024 * 1024)
+    with open("capture.cf32", "xb") as output:
+        np.asarray(samples, dtype="<c8").tofile(output)
+finally:
+    sdr.close()
+```
+
+Load the `.cu8` file with `load_rtlsdr_iq()` below, and the `.cf32` file with
+`load_gnuradio_iq()`.
 
 #### Reading and Processing IQ Files
 
@@ -998,6 +1119,18 @@ file and stdin workflows. Match mono PCM rate/type and configuration to the
 installed version; an SDR application's filename or pipe does not by itself
 supply WAV framing.
 
+The documented receive-only pipeline feeds `rtl_fm`'s raw signed 16-bit audio
+(default 24 kHz in FM mode) to Dire Wolf on stdin. The final `-` tells Dire Wolf
+to read stdin, `-r` gives the audio sample rate, and `-c` names the configuration
+file ([direwolf(1)](https://manpages.debian.org/testing/direwolf/direwolf.1)):
+
+~~~bash
+# North American APRS (144.390 MHz); use 144.800M in Europe
+rtl_fm -f 144.39M - | direwolf -c sdr.conf -r 24000 -D 1 -
+~~~
+
+For receive-only use, keep the configuration's transmit/IGate settings disabled.
+
 #### APRS Data Types
 
 APRS includes position, status, message, weather and telemetry formats.
@@ -1057,7 +1190,14 @@ rtl_433 -V
 rtl_433 -R help
 # For an already authorized 433.92 MHz lab source:
 rtl_433 -f 433.92M -s 250000 -F json:lab-events.json
+# Pulse analyzer for an unrecognized lab signal: print pulse analysis and attempt a decode
+rtl_433 -f 433.92M -A
 ~~~
+
+Typical decoder families include tire-pressure (TPMS) sensors, weather stations,
+utility/power meters, door and window sensors, and some remotes. Support is
+per-protocol and per-region; rolling-code remotes decode only as observed frames.
+TPMS privacy considerations are in the [passive telemetry lab](rtl433-passive-telemetry-lab.md#tpms-identifiers-and-privacy).
 
 This is a compiled project; the previous `pip install rtl-433`, `-o` JSON
 output option and `-R list` examples were not the documented invocation.
@@ -1077,7 +1217,9 @@ active base-station operation are different activities.
 GSM deployments and bands vary by region. Historical `gr-gsm` examples are
 not a current compatibility guarantee. Check [upstream](https://github.com/ptrkrysik/gr-gsm)
 and the chosen distribution's package build rather than assuming every package
-works with every GNU Radio release. Use provided recordings or an authorized
+works with every GNU Radio release. Upstream v1.0.x (v1.0.0 and v1.0.1) targets GNU Radio 3.10 only,
+and packages may lag, so build from source per the upstream README (see the
+[GLOSSARY status note](../GLOSSARY.md#deprecated--renamed-tooling)). Use provided recordings or an authorized
 test network; no subscriber collection workflow is established here.
 
 #### LTE / 4G (Modern)
@@ -1100,6 +1242,34 @@ For offline parsing, select the message's actual type before requesting fields.
 A single example message need not contain both callsign and altitude. Treat
 reported position/identity as received claims, not authenticated truth. Do not
 enable remote feed sharing without explicit authorization.
+
+Options below are from dump1090-fa's built-in help. The FlightAware package
+installs the binary as `dump1090-fa`; a source build produces `dump1090`.
+
+~~~bash
+# Interactive aircraft table plus local network services on default ports
+# (raw input 30001, raw output 30002, BaseStation 30003, Beast output 30005)
+dump1090-fa --net --net-ri-port 30001 --interactive
+
+# Print only the raw hex of each message
+dump1090-fa --raw
+# Each line is one hex-encoded message, e.g. *8D4840D6202CC371C32CE0576098;
+~~~
+
+For offline decoding, [pyModeS](https://pypi.org/project/pyModeS/) 3.x
+(Python 3.11+) replaced the 2.x function-per-field API (`pms.icao()`,
+`pms.adsb.callsign()`) with a single `decode()` that returns a dict. The example
+frame is an aircraft-identification message (type code 4), so it carries a
+callsign but no altitude. Install it in a virtual environment.
+
+~~~bash
+python3 -c "
+from pyModeS import decode
+r = decode('8D4840D6202CC371C32CE0576098')
+print('ICAO:', r['icao'])
+print('Callsign:', r.get('callsign'))
+"
+~~~
 
 ---
 

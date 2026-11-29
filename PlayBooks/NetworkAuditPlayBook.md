@@ -46,7 +46,8 @@ Ensure every network/wireless penetration test produces (1) legally defensible e
 For every active technique, confirm the exact assets, allowed methods, time window, rate or attempt limits, impact tolerance, emergency contact, and stop condition in the signed scope. A general authorization to assess the network does not automatically authorize credential collection, service disruption, persistence, or testing third-party systems. Use dedicated test accounts and synthetic data; stop if activity affects an out-of-scope user or service.
 
 
-- [ ] Obtain signed authorization letter with specific scope
+- [ ] Define and record the engagement objectives (what is being tested, and what question the client needs answered)
+- [ ] Obtain signed authorization letter with specific scope (IP ranges, domains, and systems explicitly in and out of scope)
 - [ ] Verify emergency contact information (client POC, technical lead)
 - [ ] Confirm testing windows and blackout periods
 - [ ] Document all MAC addresses and serial numbers of testing devices
@@ -64,6 +65,31 @@ For every active technique, confirm the exact assets, allowed methods, time wind
 - Authorization to Test letter on company letterhead
 - NDA and liability waiver
 - Emergency stop procedures documented
+
+The ROE should state at least the testing windows, client contacts, permitted methods and constraints, and stop conditions. A prior approval does not automatically authorize new targets, new methods, or retesting; obtain renewed written approval for each.
+
+### Threat Modeling Before Active Testing:
+
+Before any active technique, build a short threat model from the scope and reconnaissance results so testing effort follows business risk rather than tool output:
+
+- **Identify assets:** systems, data, and services the client most needs to protect
+- **Determine threats:** realistic threat actors and their likely objectives against those assets
+- **Assess vulnerabilities:** known or suspected weaknesses that could expose those assets
+- **Prioritize risks:** rank combinations by likely impact and plausibility, and plan test order and depth accordingly
+
+### Engagement Phases at a Glance:
+
+| Phase | Key activities | Where it is covered in this playbook |
+|---|---|---|
+| Planning & scoping | Objectives, scope, ROE, legal documents | Section 1 |
+| Information gathering | Passive reconnaissance first, then approved active reconnaissance; OSINT, DNS enumeration, subdomain discovery; social media profiling only when explicitly in scope | Sections 2.1, 3.1, 4.1 |
+| Threat modeling | Assets, threats, vulnerabilities, risk priority | Section 1 (above) |
+| Vulnerability analysis | Automated scanning plus manual checks and configuration review | Sections 3.2, 4.2 |
+| Exploitation | Verify vulnerabilities, gain approved initial access, avoid damage, document every attempt | Section 3.3 |
+| Post-exploitation | Privilege escalation, lateral movement, simulated (never real) data exfiltration, persistence only if explicitly authorized | Section 3.3 |
+| Reporting & retest | Severity, findings, report, remediation, approved retest and closure | Section 7 and [findings lifecycle](assessment-findings-lifecycle.md) |
+
+The planning-to-reporting structure follows [NIST SP 800-115, *Technical Guide to Information Security Testing and Assessment*](https://csrc.nist.gov/pubs/sp/800/115/final), which covers planning and conducting technical tests, analyzing findings, and developing mitigation strategies. Tool output is evidence to validate, not a verdict by itself.
 
 ---
 
@@ -327,6 +353,8 @@ NSE vulnerability checks can probe services and may create load or trigger fragi
   - Weak SSL/TLS configurations
   - Default credentials
   - Unpatched services
+- Where a full vulnerability scanner is in scope, typical choices are OpenVAS, now part of Greenbone Community Edition (Kali package `gvm`: run `gvm-setup` once, verify with `gvm-check-setup`, then `gvm-start`), or commercial scanners such as Tenable Nessus or Rapid7 Nexpose. Apply the same target, rate and timing limits as for NSE scripts.
+- Follow automated results with manual testing: targeted checks for specific findings and a configuration review of in-scope systems.
 
 **STEP 2: Web Application Identification**
 
@@ -353,7 +381,16 @@ Using Responder only on an isolated, explicitly approved test segment:
 
 **Objective:** Test ability to escalate privileges and move laterally.
 
-**Tools:** Metasploit, P4wnP1, various post-exploitation tools
+**Tools:** Metasploit (see the [Metasploit Framework guide](../Tradecraft/metasploit-framework-guide.md)), P4wnP1, various post-exploitation tools
+
+**Exploitation and post-exploitation rules:**
+
+- Verify each vulnerability (version, configuration, prerequisites) before attempting exploitation.
+- Exploit carefully: choose the least disruptive approved method and stop if availability is affected.
+- Document every exploit or module attempt, including failures, with time, source, target and result.
+- Simulate data exfiltration with synthetic marker data only; never remove real client data.
+- Establish persistence only when explicitly authorized, and remove it and verify cleanup before close.
+- Never cover tracks. Record what an attacker could clear or alter, and leave all logs intact.
 
 #### Procedure:
 
@@ -755,27 +792,36 @@ References:
 
 ### 7.3 REPORT STRUCTURE
 
+#### Recommended Section Order:
+1. **Introduction:** scope, methodology, and testing limitations
+2. **Executive Summary:** high-level findings for leadership
+3. **Technical Findings:** detailed, verified vulnerabilities
+4. **Risk Assessment:** severity ratings and business context
+5. **Recommendations:** prioritized remediation steps
+6. **Conclusion:** summary and next steps, including any approved retest
+
 #### Executive Summary (2-3 pages):
 - Engagement overview
 - Scope and methodology
-- Key findings summary
-- Overall risk posture assessment
+- Key findings summary and business impact
+- Overall risk posture assessment and risk ratings
 - Strategic recommendations
 
 #### Technical Findings (Detailed):
 - Organized by severity
-- Each finding with full documentation as per template above
+- Each finding with full documentation as per template above (exploitation or reproduction steps, screenshots/evidence, CVSS score and vector where applicable)
 - Clear remediation guidance
 
 #### Methodology Section:
 - Tools used (with versions)
 - Testing procedures followed
 - Timeline of activities
+- Limitations (excluded systems, time constraints, untested methods)
 
 #### Appendices:
-- Detailed scan results
+- Detailed findings and scan results
 - Network diagrams
-- Tool output samples (sanitized)
+- Tool output samples and raw data (sanitized)
 - Glossary of terms
 
 ---
@@ -850,6 +896,7 @@ Before delivery, review redactions, attachments, timestamps, scope and finding o
 - Exploitation framework
 - Use only with explicit authorization
 - Document all modules used
+- Canonical reference: [Metasploit Framework guide](../Tradecraft/metasploit-framework-guide.md)
 
 #### Other Key Tools:
 - **Responder:** LLMNR/NBT-NS poisoning
@@ -917,6 +964,10 @@ This playbook should be reviewed at least quarterly and updated to reflect:
 For questions or suggestions, contact: [Your Contact Information]
 ## Related Files
 - [README.md](README.md) - PlayBooks section index
+- [Penetration Testing Methodology summary](../ultimate_cybersecurity_master_guide.md#penetration-testing-methodology) - Master guide summary hub that points to this playbook as the operational procedure
+- [assessment-findings-lifecycle.md](assessment-findings-lifecycle.md) - Findings tracking, remediation, retest and closure
+- [assessment-service-integration-map.md](assessment-service-integration-map.md) - Staged client audit blueprint
+- [../Tradecraft/metasploit-framework-guide.md](../Tradecraft/metasploit-framework-guide.md) - Metasploit module research, lab workflow and defensive validation
 - [../Mobile/mobile_pentest_sop.md](../Mobile/mobile_pentest_sop.md) - Mobile platform variant of this SOP (NetHunter as primary attack platform)
 - [../Mobile/OnePlus_A6003/Nethunter_SOP.md](../Mobile/OnePlus_A6003/Nethunter_SOP.md) - Per-module NetHunter field procedures
 

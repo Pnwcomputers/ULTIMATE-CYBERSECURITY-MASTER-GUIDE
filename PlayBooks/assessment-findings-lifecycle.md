@@ -4,6 +4,8 @@ _Last reviewed: 2026-11-02 (documentation review; no issue tracker installed)_
 
 **Prerequisites:** [Network audit](NetworkAuditPlayBook.md) · [WebApp testing](../WebAppSecurity/owasp-assessment-and-nuclei.md) · [Cloud/SCuBA assessment](../Cloud/m365-scuba-assessment.md).
 
+**Methodology context:** [Penetration Testing Methodology summary](../ultimate_cybersecurity_master_guide.md#penetration-testing-methodology) · [Severity bands and report structure](NetworkAuditPlayBook.md#section-7-post-testing-analysis--reporting).
+
 ## Fit for PNWC
 
 [DefectDojo](https://github.com/DefectDojo/django-DefectDojo) is a vulnerability and findings-management platform for organizing scan results, manual observations, duplicates, verification and follow-up. Its [docs](https://docs.defectdojo.com/) explain supported deployment and integrations. It is a potential backend for staged client assessments, not a substitute for authorization or a customer-ready report.
