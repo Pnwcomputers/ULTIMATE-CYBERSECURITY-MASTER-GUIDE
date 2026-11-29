@@ -289,6 +289,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | [Security Firmware Master Catalog](./Documentation/esp32-security-firmware-catalog.md) | Browse upstream projects by Wi-Fi, BLE, HID, RF/SDR, RFID, LoRa and related Pi software |
 | [Firmware Web Flashers](./Documentation/firmware-web-flashers.md) | Dedicated project installers and multi-device/multi-firmware tools, including ESP Terminator |
 | [Hardware Hacking Guides](./HardwareHacking/README.md) | Board setup, electronics, protocol interfaces and device-specific labs |
+| [Circuit Design & Device Engineering](./HardwareHacking/CircuitDesign/README.md) | Power and charging, USB-C and PD, storage, displays, signal buses, firmware programming and PCB bring-up |
 | [CAD & 3D Printing: OpenSCAD](./CAD/OpenSCAD/README.md) | Design printable cases, adapters and replacement parts; mock up devices, connectors and cables to prove fit before printing |
 | [WiFi Pineapple Mark VII Campaigns](./Wardriving/README.md#optimized-mark-vii-setup--campaign-configuration) | Recommended setup plus five scoped, reproducible wireless assessment campaigns |
 | [WiFi Pineapple Pager Payloads](./Wardriving/README.md#wifi-pineapple-pager--payloads-sideloading--defensive-labs) | User/Recon/Alert, payload.sh side-loading, review, monitoring and recovery |
