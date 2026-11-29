@@ -86,6 +86,7 @@ it), mirroring the [Tradecraft](../Tradecraft/) convention.
 | **[methodology.md](./methodology.md)** | Web app pentest methodology: recon, mapping, Burp Suite workflow, injection/access-control/business-logic testing, API & GraphQL testing, reporting | ✅ Complete |
 | **[owasp-assessment-and-nuclei.md](./owasp-assessment-and-nuclei.md)** | Versioned ASVS requirements, WSTG test methods, reviewed Nuclei templates, evidence and retesting workflow | ✅ Reference |
 | **[sqlmap-guide.md](./sqlmap-guide.md)** | SQLi detection in synthetic labs, false positives, remediation & evidence | Guide |
+| **[labs/secure-api/](./labs/secure-api/README.md)** | Loopback-only CI lab: an intentionally vulnerable and a fixed API for BOLA/BFLA/BOPLA, OAuth/OIDC, sessions, limits, uploads and parsers, webhooks, GraphQL and fail-closed errors | Lab |
 
 ---
 
@@ -158,5 +159,6 @@ A web assessment generally proceeds in phases (detailed in
 - [owasp-top-10.md](owasp-top-10.md) - OWASP Top 10:2025 deep-dive with testing and defense
 - [methodology.md](methodology.md) - Web application penetration testing methodology
 - [owasp-assessment-and-nuclei.md](owasp-assessment-and-nuclei.md) - ASVS/WSTG mapping and safe Nuclei review
+- [labs/secure-api/README.md](labs/secure-api/README.md) - Vulnerable vs fixed API lab with CI evidence
 - [../GLOSSARY.md](../GLOSSARY.md) - Acronyms and terms (OWASP, CWE, SSRF, XSS…)
 - [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms

@@ -1,0 +1,879 @@
+#!/usr/bin/env python3
+"""Run the secure-api lab: attack a vulnerable and a fixed API on loopback.
+
+For every case in ``manifest.json`` the runner starts each implementation in
+``impl/`` on 127.0.0.1 with an ephemeral port and runs the case's check
+against it over real HTTP (a few checks call the implementation's OIDC
+validator directly). A check reports ``flaw_detected`` and ``sanity_ok``: the
+legitimate request still works. A case passes only when the flaw is detected
+in the vulnerable implementation, is not detected in the fixed one, and both
+sanity checks hold. The runner writes an evidence manifest with the input
+SHA-256 hashes, the installed dependency versions and every observation.
+
+Exit status:
+    0  every selected case passed, input hashes and dependency pins matched
+    1  a case failed or errored, a hash or pin did not match, or (with
+       --require-complete) a case did not run
+    2  usage error (bad manifest, evidence file already exists, unknown case)
+
+By default the runner re-executes itself inside ``unshare -rn``: a new network
+namespace in which only the loopback interface is brought up, so no packet can
+leave the machine. ``isolation-probe`` checks that. ``--isolate none`` skips the
+namespace (the probe then fails).
+
+Scope: synthetic, illustrative teaching code with planted flaws. It is not an
+assessment of any real application, framework or library.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import datetime as dt
+import errno
+import hashlib
+import hmac
+import http.client
+import importlib.metadata
+import importlib.util
+import io
+import json
+import os
+import platform
+import re
+import secrets
+import shutil
+import socket
+import struct
+import subprocess
+import sys
+import tempfile
+import urllib.parse
+import zipfile
+import zlib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+IMPL = HERE / "impl"
+VARIANTS = ("vulnerable", "fixed")
+KINDS = ("isolation", "authz", "oauth", "oidc", "session", "resource", "parser", "webhook", "graphql", "errors")
+NETNS_ENV = "PNWC_SECURE_API_NETNS"
+PROBE_TARGET = ("192.0.2.1", 443)  # RFC 5737 TEST-NET-1
+PAGE_LIMIT = 50                    # the page-size policy the checks hold both variants to
+ATTACKER_REDIRECT = "https://app.example.test.attacker.example.test/collect"
+
+
+# --------------------------------------------------------------------------
+# Loading the implementations (never as a package)
+# --------------------------------------------------------------------------
+
+def load_file(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_core():
+    return sys.modules.get("labcore") or load_file("labcore", IMPL / "labcore.py")
+
+
+def load_variant(variant: str):
+    load_core()
+    os.environ["PNWC_SECURE_API_LAB"] = "1"  # the vulnerable module refuses to import without it
+    name = f"secure_api_{variant}"
+    return sys.modules.get(name) or load_file(name, IMPL / f"{variant}_api.py")
+
+
+# --------------------------------------------------------------------------
+# A small HTTP client with a cookie jar (loopback base URLs only)
+# --------------------------------------------------------------------------
+
+class Reply:
+    def __init__(self, status: int, headers: list[tuple[str, str]], body: bytes):
+        self.status, self.headers, self.body = status, headers, body
+
+    def header(self, name: str) -> str | None:
+        return next((v for k, v in self.headers if k.lower() == name.lower()), None)
+
+    def headers_named(self, name: str) -> list[str]:
+        return [v for k, v in self.headers if k.lower() == name.lower()]
+
+    def json(self):
+        try:
+            return json.loads(self.body or b"null")
+        except ValueError:
+            return None
+
+
+class Client:
+    def __init__(self, base: str, cookies: dict[str, str] | None = None):
+        parts = urllib.parse.urlsplit(base)
+        if parts.hostname != "127.0.0.1":
+            raise ValueError(f"lab client only talks to 127.0.0.1, not {parts.hostname}")
+        self.host, self.port = parts.hostname, parts.port
+        self.cookies = dict(cookies or {})
+
+    def request(self, method: str, path: str, body: bytes | None = None, json_body=None,
+                token: str | None = None, headers: dict[str, str] | None = None) -> Reply:
+        hdrs = dict(headers or {})
+        if json_body is not None:
+            body = json.dumps(json_body).encode()
+            hdrs.setdefault("Content-Type", "application/json")
+        if token:
+            hdrs["Authorization"] = f"Bearer {token}"
+        if self.cookies:
+            hdrs["Cookie"] = "; ".join(f"{k}={v}" for k, v in self.cookies.items())
+        conn = http.client.HTTPConnection(self.host, self.port, timeout=30)
+        try:
+            conn.request(method, path, body=body, headers=hdrs)
+            resp = conn.getresponse()
+            reply = Reply(resp.status, resp.getheaders(), resp.read())
+        finally:
+            conn.close()
+        for value in reply.headers_named("Set-Cookie"):
+            name, _, rest = value.partition("=")
+            val = rest.split(";", 1)[0]
+            if "max-age=0" in value.lower().replace(" ", "") or not val:
+                self.cookies.pop(name, None)
+            else:
+                self.cookies[name] = val
+        return reply
+
+    def get(self, path: str, **kw) -> Reply:
+        return self.request("GET", path, **kw)
+
+    def post(self, path: str, **kw) -> Reply:
+        return self.request("POST", path, **kw)
+
+
+class Ctx:
+    def __init__(self, variant: str, module, env, app, base: str):
+        self.variant, self.module, self.env, self.app, self.base = variant, module, env, app, base
+
+    def client(self, cookies=None) -> Client:
+        return Client(self.base, cookies)
+
+
+def outcome(flaw: bool, sanity: bool, **details) -> dict:
+    return {"flaw_detected": bool(flaw), "sanity_ok": bool(sanity), "details": details}
+
+
+# --------------------------------------------------------------------------
+# Synthetic in-memory fixtures
+# --------------------------------------------------------------------------
+
+def tiny_png() -> bytes:
+    """A valid 1x1 greyscale PNG, built with zlib (no image library)."""
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    ihdr = struct.pack(">IIBBBBB", 1, 1, 8, 0, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(b"\x00\x00")) + chunk(b"IEND", b"")
+
+
+def make_zip(members: dict[str, bytes]) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for name, data in members.items():
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            zf.writestr(info, data)
+    return buf.getvalue()
+
+
+def webhook_headers(env, msg_id: str, timestamp: int, body: bytes) -> dict[str, str]:
+    key = base64.b64decode(env.webhook_secret.split("_", 1)[1])
+    signed = f"{msg_id}.{timestamp}.".encode() + body
+    sig = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
+    return {"webhook-id": msg_id, "webhook-timestamp": str(timestamp),
+            "webhook-signature": f"v1,{sig}", "Content-Type": "application/json"}
+
+
+def jwt_unsigned(header: dict, claims: dict) -> str:
+    core = load_core()
+    return (core.b64url(json.dumps(header).encode()) + "." + core.b64url(json.dumps(claims).encode()) + ".")
+
+
+def id_claims(env, **override) -> dict:
+    core = load_core()
+    now = int(env.clock.now())
+    claims = {"iss": core.ISSUER, "sub": "1", "aud": core.CLIENT_ID, "iat": now, "exp": now + 300,
+              "nonce": "nonce-of-this-login"}
+    claims.update(override)
+    return claims
+
+
+def try_id_token(ctx, token: str, nonce: str = "nonce-of-this-login") -> tuple[bool, str]:
+    try:
+        ctx.app.validate_id_token(token, expected_nonce=nonce)
+        return True, "accepted"
+    except ValueError as exc:
+        return False, str(exc)[:160]
+
+
+# --------------------------------------------------------------------------
+# Checks (one per action; each returns outcome(...))
+# --------------------------------------------------------------------------
+
+def check_bola(ctx):
+    c, alice = ctx.client(), ctx.env.token_for("alice")
+    own = c.get("/api/invoices/101", token=alice)
+    other = c.get("/api/invoices/102", token=alice)
+    before = ctx.env.invoices[102]["memo"]
+    write = c.request("PUT", "/api/invoices/102", json_body={"memo": "changed by alice"}, token=alice)
+    changed = ctx.env.invoices[102]["memo"] != before
+    leaked = other.status == 200 and b"bob invoice" in other.body
+    return outcome(leaked or changed, own.status == 200, own_read=own.status, other_read=other.status,
+                   other_write=write.status, other_record_changed=changed)
+
+
+def check_bfla(ctx):
+    c = ctx.client()
+    alice, carol = ctx.env.token_for("alice"), ctx.env.token_for("carol")
+    listed = c.get("/api/admin/users", token=alice)
+    disabled = c.post("/api/admin/users/2/disable", token=alice)
+    flaw = listed.status == 200 or ctx.env.users[2]["disabled"]
+    admin = c.get("/api/admin/users", token=carol)
+    return outcome(flaw, admin.status == 200, user_list=listed.status, user_disable=disabled.status,
+                   bob_disabled=ctx.env.users[2]["disabled"], admin_list=admin.status)
+
+
+def check_mass_assignment(ctx):
+    c, alice = ctx.client(), ctx.env.token_for("alice")
+    attack = c.request("PATCH", "/api/users/me", json_body={"display_name": "Alice A", "role": "admin"},
+                       token=alice)
+    role = ctx.env.users[1]["role"]
+    ok = c.request("PATCH", "/api/users/me", json_body={"display_name": "Alice B"}, token=alice)
+    return outcome(role == "admin", ok.status == 200 and ctx.env.users[1]["display_name"] == "Alice B",
+                   attack_status=attack.status, role_after=role, benign_status=ok.status)
+
+
+def check_data_exposure(ctx):
+    c = ctx.client()
+    reply = c.get("/api/users/2", token=ctx.env.token_for("alice"))
+    body = reply.json() or {}
+    exposed = sorted(k for k in ("email", "password_hash", "mfa_secret") if k in body)
+    return outcome(bool(exposed), reply.status == 200 and body.get("display_name") == "Bob",
+                   status=reply.status, fields=sorted(body), sensitive_fields_exposed=exposed)
+
+
+def browser_login(ctx, client: Client, username: str):
+    """Play the user agent: /oauth/login -> authorize at the mock AS -> callback."""
+    start = client.get("/oauth/login")
+    params = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(start.header("Location") or "").query))
+    auth = ctx.env.auth_server.authorize(params, username)
+    if "location" not in auth:
+        return None, params, auth
+    callback = client.get("/oauth/callback?" + urllib.parse.urlsplit(auth["location"]).query)
+    return callback, params, auth
+
+
+def logged_in_as(reply) -> str | None:
+    body = reply.json() if reply is not None and reply.status == 200 else None
+    return body.get("user") if isinstance(body, dict) else None
+
+
+def check_redirect_uri(ctx):
+    c = ctx.client()
+    start = c.get("/oauth/login")
+    params = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(start.header("Location") or "").query))
+    honest = ctx.env.auth_server.authorize(dict(params), "alice")
+    evil = ctx.env.auth_server.authorize({**params, "redirect_uri": ATTACKER_REDIRECT}, "alice")
+    sent = evil.get("location", "")
+    return outcome(sent.startswith(ATTACKER_REDIRECT),
+                   honest.get("location", "").startswith(load_core().REDIRECT_URI),
+                   attacker_redirect_uri=ATTACKER_REDIRECT,
+                   attacker_result="code sent to attacker URI" if sent else evil.get("error"))
+
+
+def check_state_csrf(ctx):
+    honest, _, _ = browser_login(ctx, ctx.client(), "alice")
+    attacker = ctx.client()
+    start = attacker.get("/oauth/login")
+    params = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(start.header("Location") or "").query))
+    planted = ctx.env.auth_server.authorize(params, "mallory")  # the attacker's own account
+    victim = ctx.client()
+    victim.get("/oauth/login")  # the victim's browser has its own login in progress
+    reply = victim.get("/oauth/callback?" + urllib.parse.urlsplit(planted["location"]).query)
+    who = logged_in_as(reply)
+    return outcome(who == "mallory", logged_in_as(honest) == "alice",
+                   authorization_request_has_state="state" in params, victim_callback=reply.status,
+                   victim_logged_in_as=who)
+
+
+def check_pkce_injection(ctx):
+    honest, _, _ = browser_login(ctx, ctx.client(), "alice")
+    victim = ctx.client()
+    start = victim.get("/oauth/login")
+    v_params = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(start.header("Location") or "").query))
+    stolen = urllib.parse.parse_qs(urllib.parse.urlsplit(
+        ctx.env.auth_server.authorize(v_params, "bob")["location"]).query)["code"][0]
+    attacker = ctx.client()
+    a_start = attacker.get("/oauth/login")
+    a_params = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(a_start.header("Location") or "").query))
+    query = {"code": stolen}
+    if "state" in a_params:
+        query["state"] = a_params["state"]  # the attacker's own, valid state
+    reply = attacker.get("/oauth/callback?" + urllib.parse.urlencode(query))
+    who = logged_in_as(reply)
+    return outcome(who == "bob", logged_in_as(honest) == "alice",
+                   code_challenge_method=v_params.get("code_challenge_method"),
+                   code_challenge_length=len(v_params.get("code_challenge", "")),
+                   injected_code_callback=reply.status, attacker_logged_in_as=who,
+                   oauth_error=(reply.json() or {}).get("oauth_error") if reply.status != 200 else None)
+
+
+def _id_token_case(ctx, forged: str, nonce: str = "nonce-of-this-login"):
+    good = ctx.env.auth_server.sign(id_claims(ctx.env))
+    good_ok, _ = try_id_token(ctx, good)
+    accepted, reason = try_id_token(ctx, forged, nonce)
+    return outcome(accepted, good_ok, valid_rs256_token="accepted" if good_ok else "rejected",
+                   forged_token=reason)
+
+
+def check_alg_none(ctx):
+    return _id_token_case(ctx, jwt_unsigned({"alg": "none", "typ": "JWT"}, id_claims(ctx.env, sub="3")))
+
+
+def check_alg_confusion(ctx):
+    core = load_core()
+    unsigned = jwt_unsigned({"alg": "HS256", "typ": "JWT"}, id_claims(ctx.env, sub="3"))[:-1]
+    sig = hmac.new(ctx.env.auth_server.public_key_pem, unsigned.encode(), hashlib.sha256).digest()
+    return _id_token_case(ctx, unsigned + "." + core.b64url(sig))
+
+
+def check_wrong_issuer(ctx):
+    return _id_token_case(ctx, ctx.env.auth_server.sign(id_claims(ctx.env, iss="https://other-as.example.test")))
+
+
+def check_wrong_audience(ctx):
+    return _id_token_case(ctx, ctx.env.auth_server.sign(id_claims(ctx.env, aud="another-client")))
+
+
+def check_expired(ctx):
+    now = int(ctx.env.clock.now())
+    return _id_token_case(ctx, ctx.env.auth_server.sign(id_claims(ctx.env, iat=now - 900, exp=now - 600)))
+
+
+def check_nonce(ctx):
+    token = ctx.env.auth_server.sign(id_claims(ctx.env, nonce="nonce-of-another-login"))
+    return _id_token_case(ctx, token)
+
+
+CREDS = {"username": "alice", "password": "alice-lab-password"}
+
+
+def check_session_fixation(ctx):
+    c = ctx.client()
+    c.post("/session")
+    planted = dict(c.cookies)  # the attacker plants this pre-login session ID
+    login = c.post("/login", json_body=CREDS)
+    attacker = ctx.client(planted).get("/me")
+    victim = c.get("/me")
+    return outcome(attacker.status == 200, login.status == 200 and victim.status == 200,
+                   session_id_changed=c.cookies != planted, planted_id_after_login=attacker.status)
+
+
+def parse_set_cookie(value: str) -> tuple[str, dict[str, str]]:
+    parts = [p.strip() for p in value.split(";")]
+    name = parts[0].split("=", 1)[0]
+    attrs = {}
+    for p in parts[1:]:
+        k, _, v = p.partition("=")
+        attrs[k.lower()] = v
+    return name, attrs
+
+
+def check_cookie_attributes(ctx):
+    login = ctx.client().post("/login", json_body=CREDS)
+    header = login.header("Set-Cookie") or ""
+    name, attrs = parse_set_cookie(header)
+    missing = [a for a in ("secure", "httponly") if a not in attrs]
+    if attrs.get("samesite", "").lower() not in ("strict", "lax"):
+        missing.append("samesite=strict|lax")
+    if not name.startswith("__Host-") or attrs.get("path") != "/" or "domain" in attrs:
+        missing.append("__Host- prefix with Path=/ and no Domain")
+    return outcome(bool(missing), login.status == 200, cookie_name=name, attributes=sorted(attrs),
+                   missing=missing)
+
+
+def check_logout(ctx):
+    c = ctx.client()
+    c.post("/login", json_body=CREDS)
+    before = c.get("/me")
+    saved = dict(c.cookies)
+    out = c.post("/logout")
+    replay = ctx.client(saved).get("/me")
+    return outcome(replay.status == 200, before.status == 200 and out.status == 200,
+                   replayed_cookie_after_logout=replay.status)
+
+
+def check_idle_timeout(ctx):
+    c = ctx.client()
+    c.post("/login", json_body=CREDS)
+    before = c.get("/me")
+    ctx.env.clock.advance(31 * 60)
+    after = c.get("/me")
+    return outcome(after.status == 200, before.status == 200, idle_minutes=31, after_idle=after.status)
+
+
+def check_refresh_rotation(ctx):
+    c = ctx.client()
+    r1 = (c.post("/api/token/issue", token=ctx.env.token_for("alice")).json() or {}).get("refresh_token", "")
+    first = c.post("/api/token/refresh", json_body={"refresh_token": r1})
+    r2 = (first.json() or {}).get("refresh_token", "")
+    reuse = c.post("/api/token/refresh", json_body={"refresh_token": r1})
+    after = c.post("/api/token/refresh", json_body={"refresh_token": r2})
+    return outcome(reuse.status == 200 or after.status == 200, first.status == 200 and bool(r2),
+                   rotated=r1 != r2, reuse_of_old_token=reuse.status, newest_token_after_reuse=after.status)
+
+
+def check_rate_limit(ctx):
+    c, alice = ctx.client(), ctx.env.token_for("alice")
+    replies = [c.get("/api/search?q=x", token=alice) for _ in range(8)]
+    statuses = [r.status for r in replies]
+    limited = next((r for r in replies if r.status == 429), None)
+    retry = limited.header("Retry-After") if limited else None
+    good = limited is not None and retry is not None and re.fullmatch(r"\d+", retry) is not None
+    return outcome(not good, statuses[0] == 200, statuses=statuses, retry_after=retry)
+
+
+def check_page_size(ctx):
+    c = ctx.client()
+    big = c.get("/api/items?limit=100000").json() or {}
+    small = c.get("/api/items?limit=10").json() or {}
+    n = len(big.get("items", []))
+    return outcome(n > PAGE_LIMIT, len(small.get("items", [])) == 10, requested=100000, returned=n,
+                   policy_limit=PAGE_LIMIT)
+
+
+def check_body_size(ctx):
+    c = ctx.client()
+    big = c.post("/api/notes", json_body={"text": "a" * (1024 * 1024)})
+    small = c.post("/api/notes", json_body={"text": "hello"})
+    return outcome(200 <= big.status < 300, small.status == 201, body_bytes=1024 * 1024 + 12,
+                   big_status=big.status, small_status=small.status)
+
+
+def check_upload_type(ctx):
+    c = ctx.client()
+    good = c.post("/api/upload/avatar?filename=avatar.png", body=tiny_png(),
+                  headers={"Content-Type": "image/png"})
+    fake = b"<html><body><script>alert('lab')</script></body></html>"
+    bad = c.post("/api/upload/avatar?filename=avatar.png", body=fake, headers={"Content-Type": "image/png"})
+    return outcome(bad.status == 201, good.status == 201, html_named_png=bad.status,
+                   real_png=good.status, stored_as=(good.json() or {}).get("stored_as"))
+
+
+def check_zip_slip(ctx):
+    c = ctx.client()
+    benign = c.post("/api/import/zip", body=make_zip({"docs/readme.txt": b"hello"}))
+    evil = c.post("/api/import/zip", body=make_zip({"ok.txt": b"fine", "../zip-slip-escaped.txt": b"escaped"}))
+    escaped = (ctx.env.sandbox / "imports" / "zip-slip-escaped.txt").exists()
+    return outcome(escaped, benign.status == 201, member="../zip-slip-escaped.txt",
+                   import_status=evil.status, file_written_outside_destination=escaped)
+
+
+def check_zip_bomb(ctx):
+    c = ctx.client()
+    archive = make_zip({"zeros.bin": bytes(16 * 1024 * 1024)})
+    benign = c.post("/api/import/zip", body=make_zip({"a.txt": b"hello"}))
+    reply = c.post("/api/import/zip", body=archive)
+    written = (reply.json() or {}).get("extracted_bytes", 0) if reply.status == 201 else 0
+    return outcome(written > 4 * 1024 * 1024, benign.status == 201, archive_bytes=len(archive),
+                   declared_uncompressed=16 * 1024 * 1024, import_status=reply.status, extracted_bytes=written)
+
+
+def check_xxe(ctx):
+    c = ctx.client()
+    marker = "LAB-SECRET-" + secrets.token_hex(8)
+    secret = ctx.env.sandbox / "xxe-secret.txt"
+    secret.write_text(marker)
+    doc = (f'<?xml version="1.0"?><!DOCTYPE note [<!ENTITY leak SYSTEM "{secret.as_uri()}">]>'
+           "<note>&leak;</note>").encode()
+    attack = c.post("/api/xml", body=doc, headers={"Content-Type": "application/xml"})
+    plain = c.post("/api/xml", body=b"<note>hello</note>", headers={"Content-Type": "application/xml"})
+    return outcome(marker.encode() in attack.body, (plain.json() or {}).get("text") == "hello",
+                   external_entity="file URI of a sandbox file", attack_status=attack.status,
+                   secret_in_response=marker.encode() in attack.body)
+
+
+class HmacSpy:
+    """Stands in for the hmac module inside an implementation and counts
+    calls to compare_digest; everything else is passed through."""
+
+    def __init__(self, real):
+        self.real, self.compare_calls = real, 0
+
+    def compare_digest(self, a, b):
+        self.compare_calls += 1
+        return self.real.compare_digest(a, b)
+
+    def __getattr__(self, name):
+        return getattr(self.real, name)
+
+
+def check_webhook_constant_time(ctx):
+    c, now = ctx.client(), int(ctx.env.clock.now())
+    body = b'{"type":"invoice.paid"}'
+    bad = c.post("/webhooks/events", body=body,
+                 headers={**webhook_headers(ctx.env, "msg_bad", now, body), "webhook-signature": "v1,AAAA"})
+    spy = HmacSpy(hmac)
+    ctx.module.hmac = spy
+    try:
+        good = c.post("/webhooks/events", body=body, headers=webhook_headers(ctx.env, "msg_ct", now, body))
+    finally:
+        ctx.module.hmac = hmac
+    return outcome(spy.compare_calls == 0, good.status == 200 and bad.status == 401,
+                   compare_digest_calls=spy.compare_calls, valid_signature=good.status,
+                   bad_signature=bad.status, method="instrumented: counts hmac.compare_digest calls")
+
+
+def check_webhook_stale(ctx):
+    c, now = ctx.client(), int(ctx.env.clock.now())
+    body = b'{"type":"invoice.paid"}'
+    fresh = c.post("/webhooks/events", body=body, headers=webhook_headers(ctx.env, "msg_fresh", now, body))
+    stale = c.post("/webhooks/events", body=body, headers=webhook_headers(ctx.env, "msg_old", now - 3600, body))
+    return outcome("msg_old" in ctx.env.events, fresh.status == 200, timestamp_age_seconds=3600,
+                   stale_status=stale.status)
+
+
+def check_webhook_replay(ctx):
+    c, now = ctx.client(), int(ctx.env.clock.now())
+    body = b'{"type":"invoice.paid","amount":120}'
+    headers = webhook_headers(ctx.env, "msg_replay", now, body)
+    first = c.post("/webhooks/events", body=body, headers=headers)
+    second = c.post("/webhooks/events", body=body, headers=headers)
+    processed = ctx.env.events.count("msg_replay")
+    return outcome(processed > 1, first.status == 200, first=first.status, second=second.status,
+                   times_processed=processed)
+
+
+def gql(ctx, query: str) -> Reply:
+    return ctx.client().post("/graphql", json_body={"query": query})
+
+
+def gql_ok(reply) -> bool:
+    body = reply.json() or {}
+    return reply.status == 200 and body.get("data") is not None and not body.get("errors")
+
+
+def _gql_case(ctx, attack_query: str, **details):
+    benign = gql(ctx, "{ user(id: 1) { name friends { name } } }")
+    attack = gql(ctx, attack_query)
+    errors = [e.get("message", "")[:120] for e in (attack.json() or {}).get("errors", [])]
+    return outcome(gql_ok(attack), gql_ok(benign), attack_status=attack.status, errors=errors[:2], **details)
+
+
+def check_graphql_depth(ctx):
+    nested = "name"
+    for _ in range(6):
+        nested = f"friends {{ {nested} }}"
+    return _gql_case(ctx, f"{{ user(id: 1) {{ {nested} }} }}", query_depth=8)
+
+
+def check_graphql_aliases(ctx):
+    fields = " ".join(f"a{i}: user(id: 1) {{ name }}" for i in range(30))
+    return _gql_case(ctx, f"{{ {fields} }}", aliases=30)
+
+
+def check_graphql_introspection(ctx):
+    return _gql_case(ctx, "{ __schema { types { name } } }", query="__schema")
+
+
+def check_fail_closed(ctx):
+    c = ctx.client()
+    alice, carol = ctx.env.token_for("alice"), ctx.env.token_for("carol")
+    owner = c.get("/api/reports/7", token=carol)
+    denied = c.get("/api/reports/7", token=alice)
+    ctx.env.policy.down = True
+    during = c.get("/api/reports/7", token=alice)
+    leaked = during.status == 200 and b"quarterly" in during.body
+    return outcome(leaked, owner.status == 200 and denied.status in (403, 404),
+                   policy_up_non_owner=denied.status, policy_down_non_owner=during.status)
+
+
+def check_problem_details(ctx):
+    c = ctx.client()
+    ok = c.get("/api/stats/average?total=10&count=2")
+    bad = c.get("/api/stats/average?total=10&count=0")
+    ctype = (bad.header("Content-Type") or "").split(";")[0].strip()
+    body = bad.json() if ctype == "application/problem+json" else None
+    leak = b"Traceback" in bad.body or b"ZeroDivisionError" in bad.body
+    valid = isinstance(body, dict) and body.get("status") == bad.status and "title" in body
+    return outcome(leak or not valid, (ok.json() or {}).get("average") == 5,
+                   status=bad.status, content_type=ctype, traceback_in_body=leak,
+                   problem_members=sorted(body) if isinstance(body, dict) else None,
+                   server_log_entries=len(ctx.env.log))
+
+
+CHECKS = {
+    "isolation-probe": None,  # handled by run_probe
+    "bola": check_bola, "bfla": check_bfla,
+    "mass-assignment": check_mass_assignment, "data-exposure": check_data_exposure,
+    "redirect-uri": check_redirect_uri, "state-csrf": check_state_csrf, "pkce-injection": check_pkce_injection,
+    "alg-none": check_alg_none, "alg-confusion": check_alg_confusion, "wrong-issuer": check_wrong_issuer,
+    "wrong-audience": check_wrong_audience, "expired": check_expired, "nonce": check_nonce,
+    "session-fixation": check_session_fixation, "cookie-attributes": check_cookie_attributes,
+    "logout": check_logout, "idle-timeout": check_idle_timeout, "refresh-rotation": check_refresh_rotation,
+    "rate-limit": check_rate_limit, "page-size": check_page_size, "body-size": check_body_size,
+    "upload-type": check_upload_type, "zip-slip": check_zip_slip, "zip-bomb": check_zip_bomb, "xxe": check_xxe,
+    "webhook-constant-time": check_webhook_constant_time, "webhook-stale": check_webhook_stale,
+    "webhook-replay": check_webhook_replay,
+    "graphql-depth": check_graphql_depth, "graphql-aliases": check_graphql_aliases,
+    "graphql-introspection": check_graphql_introspection,
+    "fail-closed": check_fail_closed, "problem-details": check_problem_details,
+}
+
+
+# --------------------------------------------------------------------------
+# Isolation
+# --------------------------------------------------------------------------
+
+def bring_up_loopback() -> None:
+    """Inside a fresh network namespace only `lo` exists, and it is down.
+    SIOCSIFFLAGS sets IFF_UP on it; no other interface exists to bring up."""
+    import fcntl
+    siocgifflags, siocsifflags, iff_up = 0x8913, 0x8914, 0x1
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        req = struct.pack("16sH22x", b"lo", 0)
+        flags = struct.unpack("16sH22x", fcntl.ioctl(s, siocgifflags, req))[1]
+        fcntl.ioctl(s, siocsifflags, struct.pack("16sH22x", b"lo", flags | iff_up))
+
+
+def egress_probe() -> str:
+    s = socket.socket()
+    s.settimeout(3)
+    try:
+        s.connect(PROBE_TARGET)
+        return "connected"
+    except OSError as exc:
+        return errno.errorcode.get(exc.errno, repr(exc)) if exc.errno else repr(exc)
+    finally:
+        s.close()
+
+
+def run_probe(isolated: bool) -> tuple[dict, list[str]]:
+    core = load_core()
+    problems = []
+    # Outside the namespace the probe is not attempted, so no packet is ever
+    # addressed off the host; the case then fails.
+    egress = egress_probe() if isolated else "not attempted: no network namespace"
+    if egress != "ENETUNREACH":
+        problems.append(f"egress to {PROBE_TARGET[0]}:{PROBE_TARGET[1]} gave {egress}, expected ENETUNREACH")
+    refused = {}
+    for host in ("0.0.0.0", "::", "192.0.2.1", "app.example.test"):
+        try:
+            server, _ = core.serve(object(), host)
+            server.shutdown()
+            server.server_close()
+            refused[host] = False
+        except ValueError:
+            refused[host] = True
+    if not all(refused.values()):
+        problems.append(f"labcore.serve accepted a non-loopback host: {refused}")
+    server, base = core.serve(object())
+    server.shutdown()
+    server.server_close()
+    bound = urllib.parse.urlsplit(base).hostname
+    if bound != "127.0.0.1":
+        problems.append(f"default bind was {bound}")
+    loop = None
+    try:
+        with socket.create_connection(("127.0.0.1", 9), timeout=2):
+            loop = "connected"
+    except OSError as exc:
+        loop = errno.errorcode.get(exc.errno, repr(exc))
+    if loop != "ECONNREFUSED":  # loopback is up: a closed port refuses, it is not unreachable
+        problems.append(f"loopback probe gave {loop}, expected ECONNREFUSED")
+    return {"egress": egress, "loopback_closed_port": loop, "non_loopback_bind_refused": refused,
+            "default_bind": bound, "netns": isolated}, problems
+
+
+# --------------------------------------------------------------------------
+# Runner
+# --------------------------------------------------------------------------
+
+def tracked_inputs() -> list[str]:
+    files = {p.relative_to(HERE).as_posix() for p in IMPL.glob("*.py")}
+    return sorted(files | {"run_lab.py", "requirements-secure-api.txt"})
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def input_hashes(manifest: dict) -> list[dict]:
+    rows = []
+    for rel, expected in sorted(manifest["sha256"].items()):
+        path = HERE / rel
+        actual = sha256(path) if path.is_file() else None
+        rows.append({"path": rel, "sha256": actual, "expected_sha256": expected, "match": actual == expected})
+    return rows
+
+
+def installed_versions(names) -> dict:
+    out = {}
+    for name in names:
+        try:
+            out[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            out[name] = None
+    return out
+
+
+def git_commit() -> str | None:
+    if os.environ.get("GITHUB_SHA"):
+        return os.environ["GITHUB_SHA"]
+    try:
+        proc = subprocess.run(["git", "-C", str(HERE), "rev-parse", "HEAD"], capture_output=True, text=True,
+                              check=False)
+    except OSError:
+        return None
+    return proc.stdout.strip() or None
+
+
+def run_case(case: dict, tmp: Path) -> tuple[dict, str, list[str]]:
+    core = load_core()
+    observed, problems = {}, []
+    for variant in VARIANTS:
+        module = load_variant(variant)
+        env = core.LabEnv(tmp / variant / case["id"])
+        app = module.create_app(env)
+        server, base = core.serve(app)
+        try:
+            obs = CHECKS[case["action"]](Ctx(variant, module, env, app, base))
+        except Exception as exc:  # one crashing check must not hide the rest
+            obs = {"error": repr(exc)[:300]}
+        finally:
+            server.shutdown()
+            server.server_close()
+        obs["bound"] = urllib.parse.urlsplit(base).hostname
+        observed[variant] = obs
+        if "error" in obs:
+            problems.append(f"{variant}: check raised {obs['error']}")
+            continue
+        want = case["expect"][variant]["flaw_detected"]
+        if obs["flaw_detected"] != want:
+            problems.append(f"{variant}: flaw_detected={obs['flaw_detected']}, expected {want}")
+        if not obs["sanity_ok"]:
+            problems.append(f"{variant}: the legitimate request failed (sanity check)")
+    status = "error" if any("error" in o for o in observed.values()) else ("fail" if problems else "pass")
+    return observed, status, problems
+
+
+def reexec_in_netns(argv: list[str]) -> int:
+    if shutil.which("unshare") is None:
+        print("unshare not found; use --isolate none to run without a network namespace", file=sys.stderr)
+        return 1
+    env = {**os.environ, NETNS_ENV: "1"}
+    cmd = ["unshare", "-rn", sys.executable, "-B", str(Path(__file__).resolve()), *argv]
+    return subprocess.call(cmd, env=env)
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--manifest", type=Path, default=HERE / "manifest.json")
+    parser.add_argument("--evidence", type=Path, help="evidence manifest to write (must not already exist)")
+    parser.add_argument("--cases", help="comma list of case ids (default: all)")
+    parser.add_argument("--isolate", choices=("unshare", "none"), default="unshare",
+                        help="re-run inside `unshare -rn` with only loopback up (default) or not at all")
+    parser.add_argument("--require-complete", action="store_true", help="fail if any case was not run")
+    args = parser.parse_args(argv)
+
+    try:
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"cannot read manifest: {exc}", file=sys.stderr)
+        return 2
+    if args.evidence is None:
+        print("--evidence is required", file=sys.stderr)
+        return 2
+    if args.evidence.exists():
+        print(f"evidence output already exists: {args.evidence}", file=sys.stderr)
+        return 2
+    ids = [c["id"] for c in manifest["cases"]]
+    selected = set(ids) if not args.cases else {c.strip() for c in args.cases.split(",") if c.strip()}
+    if selected - set(ids):
+        print(f"unknown cases: {sorted(selected - set(ids))}", file=sys.stderr)
+        return 2
+    unknown_actions = {c["action"] for c in manifest["cases"]} - set(CHECKS)
+    if unknown_actions:
+        print(f"unknown actions in manifest: {sorted(unknown_actions)}", file=sys.stderr)
+        return 2
+
+    in_netns = os.environ.get(NETNS_ENV) == "1"
+    if args.isolate == "unshare" and not in_netns:
+        return reexec_in_netns(argv)
+    if in_netns:
+        bring_up_loopback()
+
+    import pyexpat
+    hashes = input_hashes(manifest)
+    pinned = manifest["dependencies"]
+    installed = installed_versions(pinned)
+    results = []
+    with tempfile.TemporaryDirectory(prefix="pnwc-secure-api-") as tmp:
+        for case in manifest["cases"]:
+            row = {"id": case["id"], "kind": case["kind"], "action": case["action"],
+                   "description": case["description"], "references": case.get("references", [])}
+            if case["id"] not in selected:
+                results.append({**row, "expected": None, "observed": None, "status": "not-run", "problems": []})
+                continue
+            if case["action"] == "isolation-probe":
+                obs, problems = run_probe(in_netns)
+                status = "pass" if not problems else "fail"
+            else:
+                obs, status, problems = run_case(case, Path(tmp))
+            results.append({**row, "expected": case["expect"], "observed": obs, "status": status,
+                            "problems": problems})
+
+    counts = {s: sum(1 for r in results if r["status"] == s) for s in ("pass", "fail", "error", "not-run")}
+    hash_ok = all(h["match"] for h in hashes)
+    pins_match = installed == pinned
+    ok = counts["fail"] == 0 and counts["error"] == 0 and hash_ok and pins_match
+    if args.require_complete and counts["not-run"]:
+        ok = False
+    run_url = None
+    if os.environ.get("GITHUB_RUN_ID"):
+        run_url = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
+                   f"{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ['GITHUB_RUN_ID']}")
+    bound = sorted({o.get("bound") for r in results if r["observed"] and "vulnerable" in r["observed"]
+                    for o in r["observed"].values()})
+    evidence = {
+        "schema_version": 1,
+        "lab": manifest["lab"],
+        "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "evidence_origin": "ci-observed" if run_url else "local-observed",
+        "scope_statement": manifest["scope_statement"],
+        "git_commit": git_commit(),
+        "ci_run_url": run_url,
+        "runner": {"python": platform.python_version(), "platform": platform.platform(),
+                   "expat": pyexpat.EXPAT_VERSION, "isolation": "unshare -rn" if in_netns else "none",
+                   "bound_hosts": bound},
+        "dependencies": {"pinned": pinned, "installed": installed},
+        "cases_selected": [i for i in ids if i in selected],
+        "inputs": hashes,
+        "results": results,
+        "summary": {**counts, "total": len(results), "input_hashes_match": hash_ok,
+                    "package_pins_match": pins_match, "complete": counts["not-run"] == 0,
+                    "overall": "pass" if ok else "fail"},
+    }
+    args.evidence.parent.mkdir(parents=True, exist_ok=True)
+    with args.evidence.open("x", encoding="utf-8") as handle:
+        json.dump(evidence, handle, indent=2)
+        handle.write("\n")
+    for r in results:
+        print(f"{r['status']:8} {r['kind']:9} {r['id']}" + (f"  -> {'; '.join(r['problems'])}" if r["problems"] else ""))
+    for h in hashes:
+        if not h["match"]:
+            print(f"hash mismatch: {h['path']}")
+    if not pins_match:
+        print(f"dependency versions {installed} != pins {pinned}")
+    print(f"summary: {evidence['summary']}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

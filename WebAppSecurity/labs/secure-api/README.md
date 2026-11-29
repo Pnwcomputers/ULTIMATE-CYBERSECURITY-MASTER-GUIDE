@@ -1,0 +1,147 @@
+# Secure API Lab: Vulnerable vs Fixed
+
+_Last reviewed: 2026-11-28 (no CI evidence committed yet; synthetic, illustrative teaching code only)_
+
+**Prerequisites:** [Web application testing methodology](../../methodology.md) · [OWASP Top 10 overview](../../owasp-top-10.md) · [Web application security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
+
+> [!CAUTION]
+> **Local teaching code only.** [`impl/vulnerable_api.py`](./impl/vulnerable_api.py) is **intentionally vulnerable**: every route has a planted flaw. Do not copy it, deploy it or expose it. It refuses to import unless the runner sets `PNWC_SECURE_API_LAB=1`, `impl/` has no `__init__.py` (it is not a package), and both implementations are only served through `labcore.serve`, which refuses any address that is not loopback. The checks send requests only to `127.0.0.1`. Run the techniques shown here only against systems you are authorized to test.
+
+> [!IMPORTANT]
+> **Scope & safety:** two implementations of the same small API, one with planted flaws and one with the control in place, are attacked by local checks over HTTP on `127.0.0.1` with an ephemeral port. By default the runner re-runs itself inside `unshare -rn`, a new network namespace in which only the loopback interface is brought up, and the first case checks that a connection to the RFC 5737 address `192.0.2.1` fails there. Users, passwords, bearer tokens, the RSA key, the webhook secret and every file are generated for the run in a temporary directory. Host names use `example.test`. The OAuth authorization server is an in-process object that never opens a socket. Nothing here is an assessment of a real application, framework or library.
+
+## Purpose
+
+Show each API control twice, with a check that tells the two apart, so the guidance in the [methodology](../../methodology.md) can point at observed behaviour:
+
+- Object, function and property-level authorization (OWASP API Security Top 10 2023: API1, API5, API3).
+- An OAuth 2.0 authorization-code client and OpenID Connect ID token validation (RFC 9700, RFC 7636, RFC 8725, OpenID Connect Core 1.0).
+- Session and refresh-token lifecycle, request and response size limits, rate limiting, file uploads, archives and XML parsing.
+- Webhook signature verification, GraphQL limits, failing closed, and RFC 9457 error bodies.
+
+For every case the expected outcome is the same: the check **detects the flaw in the vulnerable implementation** and **does not detect it in the fixed one**, and a legitimate request (the sanity check) works in both.
+
+## Function
+
+[`run_lab.py`](./run_lab.py) reads [`manifest.json`](./manifest.json). For each case it starts a fresh copy of each implementation on `127.0.0.1` and runs the case's check against it. Most checks are real HTTP requests; the six `oidc-*` checks call the implementation's ID token validator directly with forged tokens. Each check returns `flaw_detected` and `sanity_ok`. A case passes only when the vulnerable side reports `flaw_detected: true`, the fixed side `false`, and both sanity checks hold.
+
+The runner then writes an evidence manifest. It records the Python, Expat and platform versions, the isolation used, the addresses the servers bound, the installed dependency versions, the SHA-256 of every input, and the expected and observed result of each case. It exits non-zero on any failed or crashed case, an input hash mismatch, or a dependency version that differs from the pin. With `--require-complete`, a case that did not run also fails.
+
+## Layout
+
+| Path | Content |
+| --- | --- |
+| `impl/labcore.py` | Shared plumbing: the loopback-only HTTP layer, the synthetic users and records, a fake clock, a stub policy service that can be switched off, the in-process OAuth/OIDC authorization server, and the GraphQL schema |
+| `impl/vulnerable_api.py` | **Intentionally vulnerable** routes, each comment naming the case that detects its flaw |
+| `impl/fixed_api.py` | The same routes with the control in place |
+| `run_lab.py` | Stdlib runner and checks; it also builds the PNG, zip and XML fixtures in memory |
+| `manifest.json` | Dependency pins, 34 cases with references, and the SHA-256 table of `impl/*.py`, `run_lab.py` and the requirements file |
+| `requirements-secure-api.txt` | Hash-locked pins for `pip --require-hashes --only-binary=:all:` |
+| `evidence/ci-run-<id>.json` | Evidence downloaded from a CI run, named by run ID |
+
+### Dependencies
+
+| Package | Version | Used for |
+| --- | --- | --- |
+| PyJWT (with the `crypto` extra) | 2.15.1 | The fixed ID token validator, and signing RS256 ID tokens at the mock authorization server |
+| cryptography | 50.0.2 | RSA key generation and RS256; pulls in cffi 2.1.1 and pycparser 3.12 |
+| defusedxml | 0.7.1 | The fixed XML parser (`defusedxml.ElementTree.fromstring(..., forbid_dtd=True)`) |
+| graphql-core | 3.3.2 | Both GraphQL endpoints; the fixed one adds `NoSchemaIntrospectionCustomRule` and two custom validation rules |
+
+Versions and release dates were read from the PyPI JSON API on 2026-11-28; every pin is more than two weeks old. The vulnerable ID token verifier is hand-written on purpose. PyJWT 2.15.1 refuses to decode without an `algorithms` list, and it refuses an RSA public key as an HMAC secret, so the algorithm-confusion flaw cannot be shown with it.
+
+## Run in CI
+
+[`.github/workflows/secure-api-lab.yml`](../../../.github/workflows/secure-api-lab.yml) runs on pull requests and pushes that touch this folder, the test module or the workflow, and on `workflow_dispatch`. Its push trigger has no branch filter, like `guide-tests.yml`. It has `permissions: contents: read`, uses no secrets and requests no `id-token`. On `ubuntu-24.04` with Python 3.12 it does the following:
+
+1. Run [`tools/tests/test_secure_api_lab.py`](../../../tools/tests/test_secure_api_lab.py) with `PNWC_SECURE_API_PRODUCING_EVIDENCE=1`, which skips only the stale-evidence check.
+2. Install the pinned dependencies with `pip --require-hashes --only-binary=:all:`.
+3. Allow unprivileged user namespaces (Ubuntu 24.04 restricts them through AppArmor) and check that `unshare -rn true` works.
+4. Run `run_lab.py --require-complete`, then upload `secure-api-evidence.json` as the artifact `secure-api-evidence-<run id>`.
+
+`guide-tests.yml` runs the same test module without the skip, on every pull request and on pushes that touch `WebAppSecurity/labs/**` or `tools/**`, so committed evidence that no longer matches the inputs fails there.
+
+## Run Locally
+
+```bash
+python3 -m venv /tmp/secure-api-venv
+/tmp/secure-api-venv/bin/pip install --require-hashes --only-binary=:all: \
+  -r WebAppSecurity/labs/secure-api/requirements-secure-api.txt
+/tmp/secure-api-venv/bin/python -B WebAppSecurity/labs/secure-api/run_lab.py \
+  --require-complete --evidence /tmp/secure-api-evidence.json
+python3 -B -m unittest tools/tests/test_secure_api_lab.py -v
+```
+
+The default `--isolate unshare` needs unprivileged user namespaces. `--isolate none` runs without the namespace; the servers still bind `127.0.0.1` only, but `isolation-probe` then fails, as it should. `--cases id1,id2` runs a subset. A local run writes `evidence_origin: local-observed`; only CI output (`ci-observed`) is committed.
+
+## Cases
+
+The references are the requirement or section each check is built from: [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/), [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0) (tag `v5.0.0_release`), [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700), [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636), [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725), [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html), [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585), [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110), [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), the [Standard Webhooks specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md) and the [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/). A case passing means the check behaved as expected on this code, not that the requirement is met in general.
+
+| Case | Vulnerable implementation | Fixed implementation | References |
+| --- | --- | --- | --- |
+| `isolation-probe` | - | - | Egress to `192.0.2.1:443` gives `ENETUNREACH`, a closed loopback port gives `ECONNREFUSED`, and `labcore.serve` refuses `0.0.0.0`, `::`, `192.0.2.1` and host names |
+| `bola-read-other-user-record` | Alice reads and rewrites Bob's invoice by ID | Ownership check; 404 and the record is unchanged | API1:2023 |
+| `bfla-admin-route` | Any logged-in user lists users and disables Bob | Role check; 403 | API5:2023 |
+| `bopla-mass-assignment` | `role: admin` in a profile update is stored | Writable-property allowlist; 400 | API3:2023 |
+| `bopla-excessive-data-exposure` | Profile returns `email`, `password_hash`, `mfa_secret` | Explicit public fields | API3:2023 |
+| `oauth-redirect-uri-exact-match` | Prefix match sends a code to `app.example.test.attacker.example.test` | Exact string match | RFC 9700 §2.1, §4.1.3; ASVS 10.4.1 |
+| `oauth-state-csrf` | No `state`: the victim is logged in as mallory | `state` bound to a `__Host-` cookie; 400 | RFC 9700 §2.1, §4.7.1 |
+| `oauth-pkce-code-injection` | No PKCE: a stolen code logs the attacker in as Bob | S256 challenge; the AS refuses the attacker's verifier | RFC 9700 §2.1.1, §4.5; RFC 7636 §4.2, §4.6; ASVS 10.4.6 |
+| `oidc-id-token-alg-none` | `alg: none` accepted | `algorithms=["RS256"]` | RFC 8725 §2.1, §3.1; ASVS 9.1.1, 9.1.2 |
+| `oidc-id-token-alg-confusion` | HS256 MACed with the RSA public key PEM accepted | Same allowlist | RFC 8725 §3.1; ASVS 9.1.2 |
+| `oidc-id-token-wrong-issuer` | Other `iss` accepted | `issuer=` | OIDC Core §3.1.3.7 step 2; RFC 8725 §3.8 |
+| `oidc-id-token-wrong-audience` | Other `aud` accepted | `audience=` and no extra audiences | OIDC Core §3.1.3.7 step 3; RFC 8725 §3.9; ASVS 9.2.3, 10.5.4 |
+| `oidc-id-token-expired` | Expired token accepted | `exp` checked | OIDC Core §3.1.3.7 step 9; ASVS 9.2.1 |
+| `oidc-id-token-nonce-mismatch` | Another login's `nonce` accepted | Nonce of this login transaction | OIDC Core §3.1.3.7 step 11; ASVS 10.5.1 |
+| `session-rotation-on-login` | Planted pre-login session ID is authenticated after login | New ID on login, old one deleted | OWASP Session Management CS; ASVS 7.2.4 |
+| `session-cookie-attributes` | `sid=...; Path=/` | `__Host-sid=...; Path=/; Secure; HttpOnly; SameSite=Strict` | ASVS 3.3.1-3.3.4 |
+| `session-logout-server-side` | Cookie saved before logout still works | Session deleted server-side | ASVS 7.4.1 |
+| `session-idle-timeout` | Valid after 31 idle minutes | 15-minute idle, 8-hour absolute timeout | ASVS 7.3.1; OWASP Session Management CS |
+| `refresh-token-rotation-reuse` | Same refresh token returned and reusable | Rotation; reuse revokes the family | RFC 9700 §4.14.2; ASVS 10.4.5 |
+| `rate-limit-429-retry-after` | 8 of 8 searches served | 429 with `Retry-After` after 5 | API4:2023; RFC 6585 §4; RFC 9110 §10.2.3 |
+| `max-page-size` | `limit=100000` returns all 500 items | Page capped at 50 | API4:2023 |
+| `max-body-size` | 1 MiB JSON body read and stored | 413 from `Content-Length` before reading | API4:2023; RFC 9110 §15.5.14 |
+| `upload-type-by-content` | HTML named `avatar.png` stored under that name | PNG signature + IHDR check, generated name | ASVS 5.2.1, 5.2.2; OWASP File Upload CS |
+| `archive-zip-slip` | `../zip-slip-escaped.txt` written outside the destination | Every member resolved inside the destination first | ASVS 5.3.3; Snyk Zip Slip |
+| `archive-decompression-bomb` | 16 MiB of zeros from a ~16 KiB zip extracted | Size, count and ratio checked before extracting | ASVS 5.2.3; Python `zipfile` decompression pitfalls |
+| `xml-external-entity` | SAX with external entities on returns a sandbox file | `defusedxml` with `forbid_dtd=True` | OWASP XXE Prevention CS |
+| `webhook-constant-time-compare` | Signature compared with `==` | `hmac.compare_digest` | Python `hmac` docs; Standard Webhooks |
+| `webhook-stale-timestamp` | One-hour-old signed delivery processed | 5-minute tolerance | Standard Webhooks; Stripe webhook docs |
+| `webhook-replay` | Same delivery processed twice | `webhook-id` remembered | Standard Webhooks |
+| `graphql-depth-limit` | Depth-8 query executes | Validation rule, depth 5 | ASVS 4.3.1; OWASP GraphQL CS |
+| `graphql-alias-limit` | 30 aliases execute | Validation rule, 10 aliases | ASVS 4.3.1; OWASP GraphQL CS |
+| `graphql-introspection-disabled` | `__schema` answered | `NoSchemaIntrospectionCustomRule` | ASVS 4.3.2; OWASP GraphQL CS |
+| `fail-closed-authz-exception` | Policy outage means allow | Policy outage means 503 | ASVS 16.5.3; OWASP Top 10:2025 A10 (CWE-636) |
+| `error-problem-details-no-stacktrace` | Python traceback as `text/plain` | `application/problem+json`, detail logged server-side | RFC 9457 §3, §5; ASVS 16.5.1, 16.5.4 |
+
+## Observed CI Evidence
+
+No CI evidence is committed yet. This section is filled in only from an `evidence/ci-run-<id>.json` file downloaded from a CI run.
+
+## Evidence Interpretation
+
+- A pass shows that one check told one planted flaw apart from one fix, on this code. It does not show that the fixed implementation is free of other flaws, or that a framework or library is safe to use in another way.
+- `oidc-*` cases call the validator directly. OpenID Connect Core §3.1.3.7 allows a client to rely on TLS server validation instead of the signature for an ID token it receives directly from the token endpoint. The fixed client checks the signature anyway, as ASVS 9.1.1 asks for self-contained tokens, and the same validator also covers ID tokens that do not arrive that way.
+- `webhook-constant-time-compare` is an **instrumented** check: it swaps the implementation's `hmac` module for a wrapper that counts `compare_digest` calls. Measuring a timing difference over loopback would be noisy and is not attempted.
+- `xml-external-entity` depends on the parser configuration, not on the Expat version: the vulnerable side switches on `feature_external_ges` on purpose. The Expat version is recorded in the evidence. Entity expansion ("billion laughs") is not a case: Python's XML security documentation says only Expat versions before 2.7.2 may be vulnerable, and a current Expat refuses the expansion even in the standard library parser, so the vulnerable side would not show a flaw.
+- The upload check covers one content check (the PNG signature and IHDR chunk). It does not re-encode the image, strip metadata or scan for malware, which the OWASP File Upload Cheat Sheet also recommends.
+
+## Limitations
+
+- **One process, in-memory state.** Sessions, rate-limit windows, refresh-token families and the webhook replay cache are Python dictionaries. A real deployment needs shared storage, and a rate limiter or replay cache per process is easy to bypass.
+- **No TLS.** The servers speak plain HTTP on loopback. The `Secure` cookie attribute and the `__Host-` prefix are checked in the `Set-Cookie` header, not by a browser.
+- **Mock authorization server.** It is honest apart from the pluggable redirect URI policy, and it enforces PKCE whenever a challenge was sent. DPoP (RFC 9449), mTLS-bound tokens (RFC 8705), the `iss` authorization response parameter (RFC 9207) and token introspection or revocation are not exercised.
+- **Fixed limits are lab values.** The 50-item page, 16 KiB note, 1 MiB upload, 4 MiB uncompressed archive, 5 requests per 60 seconds, 15-minute idle timeout and GraphQL depth 5 and 10 aliases were chosen for the lab, not taken from a standard.
+- **gRPC is not covered.** The lab has no gRPC service.
+
+## See also
+
+- [Web application testing methodology](../../methodology.md): Phase 4 (authentication and session) and Phase 8 (API and GraphQL)
+- [OWASP ASVS & Nuclei assessment](../../owasp-assessment-and-nuclei.md): how to cite ASVS requirement IDs in a report
+- [OAuth consent investigation](../../../Cloud/Identity/oauth-consent-and-app-investigation.md) and [token theft & session revocation](../../../Cloud/Identity/token-theft-and-session-revocation.md): the identity-provider side
+- [Software supply-chain lab](../../../ContainerSecurity/labs/supply-chain/README.md): the CI evidence layout this lab follows
+
+---
+
+[⬅️ Web Application Security index](../../README.md) | [Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
