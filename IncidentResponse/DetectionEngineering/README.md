@@ -44,6 +44,8 @@ Every detection claim in a guide or report should name its evidence tier and poi
 
 Each lab ships its detection content, synthetic fixtures, an expectation manifest, a runner and a CI workflow that runs the real engines and keeps an evidence manifest.
 
+Two non-detection labs follow the same evidence pattern: the [software supply-chain tooling lab](../../ContainerSecurity/labs/supply-chain/README.md) and the [Kubernetes admission, RBAC & NetworkPolicy lab](../../ContainerSecurity/labs/k8s-admission/README.md).
+
 ## 🧭 How The Pieces Fit
 
 ```mermaid

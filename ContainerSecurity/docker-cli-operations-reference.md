@@ -91,7 +91,8 @@ docker image ls --digests
 - Inventory base-image packages and vulnerabilities with
   [Trivy](https://trivy.dev/latest/docs/target/container_image/), CI scans and vendor advisories.
 - Distinguish tag, repository/manifest digest, platform-specific content and local image ID; do not compare unlike identifiers as if they were the same. Locally built images may not have a repository digest. A digest identifies content, not who authored it. Evaluate signing and
-  attestation with [Sigstore/Cosign](https://docs.sigstore.dev/).
+  attestation with [Sigstore/Cosign](https://docs.sigstore.dev/); see [Signing & provenance](signing-and-provenance.md)
+  and, for SBOMs and vulnerability matching, [SBOM & dependency analysis](sbom-and-dependency-analysis.md).
 - Do **not** use the source cheat sheet's `curl | sh` Docker installer
   as a default runbook. Prefer the
   [official installation instructions](https://docs.docker.com/engine/install/).
@@ -238,6 +239,8 @@ duplicate their full threat-model material.
   [Protect the daemon](https://docs.docker.com/engine/security/protect-access/).
 - Internal:
   [Containers and runtime security](containers.md) ·
+  [SBOM & dependency analysis](sbom-and-dependency-analysis.md) ·
+  [Signing & provenance](signing-and-provenance.md) ·
   [Homelab](../Homelab/README.md) ·
   [Docker/pen-test PDF](../PDF/docker-pen-test.pdf) (static reference; not
   re-audited for correctness or current security posture).

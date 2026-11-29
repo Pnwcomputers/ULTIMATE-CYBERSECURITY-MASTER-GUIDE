@@ -412,6 +412,10 @@ commit](https://github.com/actions/checkout/commit/11d5960a326750d5838078e36cf38
 commit](https://github.com/actions/setup-python/commit/a26af69be951a213d495a4c3e4e4022e16d87065). Review
 updates before changing those pins.
 
+These pins are older than the ones this repository's own workflows use (`actions/checkout` v7.0.1 and
+`actions/setup-python` v7.1.0, as of 2026-11-28). For workflow permissions, action pinning and risky triggers, see
+[CI/CD threat model & GitHub Actions](../../ContainerSecurity/ci-cd-threat-model-and-github-actions.md).
+
 The hosted runner image and Python minor-version selector can still change. This example is suitable for
 fixture CI, not a claim of a fully hermetic build. It performs no deployment and receives no explicitly
 configured secrets. Repository rules and production approval gates must be configured separately.

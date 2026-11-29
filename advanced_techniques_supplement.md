@@ -56,7 +56,9 @@ granting control of the daemon. Reduce exposure by:
 
 A container alert should prompt responders to preserve host and daemon logs,
 identify the requesting workload and identity, review mounts and capabilities,
-and investigate host-level changes.
+and investigate host-level changes. For runtime detection tooling, see
+[Container runtime detection](ContainerSecurity/container-runtime-detection.md); for image and runtime
+hardening, see [Container Image & Runtime Security](ContainerSecurity/containers.md).
 
 ## Detection and Response Reference
 

@@ -49,7 +49,7 @@ The sample workflows live here, not in `.github/workflows`, so GitHub never runs
 | actionlint | 1.7.12 | `actionlint_1.7.12_linux_amd64.tar.gz` `8aca8db9…49a3d8` | Release asset, matches `actionlint_1.7.12_checksums.txt` |
 | zizmor | 1.33.1 | `zizmor-1.33.1-py3-none-manylinux_2_28_x86_64.whl` `49eb92a9…e151` | PyPI JSON API |
 
-The checksum files themselves are signed with Sigstore (`*.sigstore.json`). Verifying those signatures needs the public Sigstore TUF repository, so this lab pins the asset hashes instead and does not verify the signatures.
+The Syft, Grype and Cosign releases also publish a Sigstore bundle for their checksums file (`*_checksums.txt.sigstore.json`). The actionlint 1.7.12 release has no such bundle, only `actionlint_1.7.12_checksums.txt`. Verifying the bundles needs the public Sigstore TUF repository, so this lab pins the asset hashes instead and does not verify any signatures.
 
 ## Run in CI
 
@@ -61,7 +61,7 @@ The checksum files themselves are signed with Sigstore (`*.sigstore.json`). Veri
 4. Download the Grype database with `grype db update` into `$RUNNER_TEMP/grype-db`.
 5. Run `run_lab.py --require-complete`, then upload `supply-chain-evidence.json` as the artifact `supply-chain-evidence-<run id>`.
 
-`guide-tests.yml` runs the same test module without the skip, so committed evidence that no longer matches the inputs fails there.
+`guide-tests.yml` runs the same test module without the skip, so committed evidence that no longer matches the inputs fails there. It runs on every pull request, but on push only when `tools/**` changes: a push that touches only this folder does not trigger it, and the stale-evidence check for this lab has not yet run in CI.
 
 ## Run Locally
 

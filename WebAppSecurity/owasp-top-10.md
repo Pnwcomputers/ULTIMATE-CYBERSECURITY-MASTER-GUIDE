@@ -218,6 +218,8 @@ any single control makes a software release trustworthy.
 - **CWE:** CWE-1104, CWE-1357. **Cheat sheet:** [Vulnerable Dependency Management](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html).
 
 For category scope, see [OWASP A03:2025](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/). For broader development practices, see the [NIST Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final).
+
+**Canonical reference:** [SBOM & dependency analysis](../ContainerSecurity/sbom-and-dependency-analysis.md), [Signing & provenance](../ContainerSecurity/signing-and-provenance.md) and [CI/CD threat model & GitHub Actions](../ContainerSecurity/ci-cd-threat-model-and-github-actions.md) — this section is a summary of the OWASP category.
 ---
 
 ## A04: Cryptographic Failures
@@ -486,6 +488,9 @@ flowchart LR
 *Integrity checks establish that content matches an expected source or value; they
 do not by themselves establish that the content is benign, current, or appropriate
 for the receiving context.*
+
+For signature, attestation and provenance verification procedures, see
+[Signing & provenance](../ContainerSecurity/signing-and-provenance.md).
 
 - **How it fails:** an updater installs content without validating a trusted
   signature or equivalent integrity control; a deployment consumes an artifact

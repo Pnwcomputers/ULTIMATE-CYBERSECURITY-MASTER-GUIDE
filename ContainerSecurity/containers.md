@@ -7,6 +7,8 @@
 **Operational CLI companion:** [Docker operations and diagnostics](./docker-cli-operations-reference.md)
 provides inspection examples. **Supply-chain extension:**
 [SBOMs, secret scanning and signatures](software-supply-chain-assessment.md).
+**Canonical topic guides:** [SBOM & dependency analysis](sbom-and-dependency-analysis.md) ·
+[Signing & provenance](signing-and-provenance.md) · [Container runtime detection](container-runtime-detection.md).
 
 ## 🎯 Purpose
 
@@ -68,6 +70,12 @@ in CI, define the finding policy and set `--exit-code` explicitly. See the
 [Trivy image-scanning documentation](https://trivy.dev/latest/docs/target/container_image/)
 and [scanner and exit-code options](https://trivy.dev/docs/latest/guide/configuration/others/).
 
+**Canonical reference:** [SBOM & dependency analysis](sbom-and-dependency-analysis.md) for SBOMs and
+vulnerability matching, and [Signing & provenance](signing-and-provenance.md) for the Provenance
+row above — this section is a summary. The
+[supply-chain tooling lab](labs/supply-chain/README.md) records observed Syft, Grype
+and Cosign results on synthetic inputs.
+
 ## Runtime Misconfigurations
 
 ![Namespaces scope views, cgroups constrain resources, and capability, seccomp and LSM policies restrict operations](../assets/diagrams/container-security-isolation-controls.svg)
@@ -117,7 +125,10 @@ rather than exploitation of a software flaw. Report prerequisites and distinguis
 | Host exposure | Avoid daemon sockets, sensitive host paths and unnecessary namespace sharing. Scope any required exceptions narrowly. |
 | Resource budget | Configure and verify CPU, memory and process limits. They reduce some exhaustion risk; they do not address every denial-of-service path. |
 | Artifact lifecycle | Rebuild and re-evaluate pinned images, dependencies and provenance after relevant changes. |
-| Runtime visibility | Evaluate [Falco](https://github.com/falcosecurity/falco) and [SIEM](../IncidentResponse/SIEM/README.md) integration against expected and unexpected behavior; no detector has universal coverage. |
+| Runtime visibility | Evaluate [Falco](https://github.com/falcosecurity/falco) and [SIEM](../IncidentResponse/SIEM/README.md) integration against expected and unexpected behavior; no detector has universal coverage. See [Container runtime detection](container-runtime-detection.md). |
+
+**Canonical reference:** [Container runtime detection](container-runtime-detection.md) for the Runtime
+visibility row — this section is a summary.
 
 ### Secret Handling Across Build And Runtime
 
@@ -127,7 +138,9 @@ rather than exploitation of a software flaw. Report prerequisites and distinguis
 
 Use scoped build secret mounts or SSH mounts instead of build arguments and
 environment variables for credentials. Review outputs and logs, and configure
-runtime delivery, access and rotation independently.
+runtime delivery, access and rotation independently. For Kubernetes
+ServiceAccount tokens and runtime secret delivery, see
+[Workload identity & secrets](workload-identity-and-secrets.md).
 
 Use [Docker Bench for Security](https://github.com/docker/docker-bench-security)
 with the exact [CIS benchmark](https://www.cisecurity.org/benchmark/docker) version
@@ -144,6 +157,7 @@ every container escape.
 - [OCI overview and specifications](https://opencontainers.org/about/overview/).
 - [Trivy image scanning](https://trivy.dev/latest/docs/target/container_image/).
 - [Sigstore / Cosign](https://www.sigstore.dev/).
+- Internal: [SBOM & dependency analysis](sbom-and-dependency-analysis.md) · [Signing & provenance](signing-and-provenance.md) · [Container runtime detection](container-runtime-detection.md).
 - [MITRE ATT&CK Containers](https://attack.mitre.org/matrices/enterprise/containers/).
 
 ## Related Files

@@ -93,7 +93,7 @@ These are expectations from `manifest.json`, not observations.
 3. Creates the cluster from the pinned node digest and runs `run_lab.py --require-complete`.
 4. Uploads `k8s-admission-evidence.json` as the artifact `k8s-admission-evidence-<run id>`, prints diagnostics on failure, and deletes the cluster.
 
-`guide-tests.yml` runs the same test module without the skip, so committed evidence that no longer matches the inputs fails there.
+`guide-tests.yml` runs the same test module without the skip, so committed evidence that no longer matches the inputs fails there. It runs on every pull request, but on push only when `tools/**` changes, so a push that touches only this folder does not trigger it. The check passed in a manual dispatch, [run 46226975131](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46226975131), at `c55a35c`.
 
 ## Run Locally
 
