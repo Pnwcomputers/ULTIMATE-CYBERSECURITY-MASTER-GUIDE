@@ -40,7 +40,7 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 
 # Negative controls: demo|label|phase|override (the override desynchronizes a part).
 NEGATIVE=(
-    'rack_pinion_shutter|pinion-not-turned|0.5|theta=0'
+    'rack_pinion_shutter|pinion-not-turned|0.55|theta=0'
     'geneva_carousel|wheel-not-driven|0.08|w_angle=0'
     'cam_latch|bolt-not-lifted|0.25|s_now=0'
 )
