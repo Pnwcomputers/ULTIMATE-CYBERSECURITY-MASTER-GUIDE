@@ -7,6 +7,7 @@ Design a low-voltage embedded device from a block diagram through PCB bring-up. 
 ## In This Guide
 
 - [Circuit fundamentals](#power-supplies-charging--protection) and the [battery-sense schematic](#worked-example--measure-a-1s-battery-with-an-adc)
+- [Online simulators](#online-circuit-simulators--interactive-lessons)
 - [KiCad tutorials](#kicad-tutorials--from-circuit-to-pcb) for a test coupon, one PCB with multiple circuits, and two connected boards
 - [Subsystem design and bench tests](#kicad-subsystem-tutorials--power-interfaces--connectivity) for charging, user controls, sensors, Ethernet, Wi-Fi and BLE
 - [Parts sourcing, fabrication and assembly](#parts-sourcing-fabrication--assembly)
@@ -127,6 +128,17 @@ In this conceptual circuit, a 4.2 V battery gives a nominal 2.1 V at the ADC. Th
 | Manufacturer datasheets, evaluation board files & CAD downloads | Verify pinout, package variant, land pattern, exposed-pad connection and actual mechanical dimensions. |
 
 Save verified symbols and footprints with the project. For every imported part, compare pin numbers, pin 1, pad sizes, body outline, polarity and connector orientation against the exact datasheet and mechanical drawing. A correct-looking 3D model says little about pad numbering. Confirm the pick-and-place rotation and the manufacturer part number in the BOM before ordering.
+
+### Online Circuit Simulators & Interactive Lessons
+
+| Tool | Best fit for this guide | Where to verify the result |
+|---|---|---|
+| [Brilliant Circuits](https://brilliant.org/courses/circuits/) | Interactive lessons and practice problems for current, voltage, resistance, power and circuit analysis. Start here if you want practice before drawing your own circuit. | Create and measure your own circuit in a simulator or on a breadboard after completing the lesson. |
+| [Falstad CircuitJS](https://www.falstad.com/circuit/) · [CircuitJS source](https://github.com/sharpie7/circuitjs1) | Draw the battery divider and RC filter in a browser. Inspect node voltages and capacitor charge and discharge curves. | Check the real ADC's acquisition limits, leakage and voltage range separately. |
+| [Wokwi](https://wokwi.com/) · [ESP32 support and peripheral matrix](https://docs.wokwi.com/guides/esp32) | Prototype ESP32-S3 firmware with supported buttons, displays and sensors. Check the peripheral matrix for the chip and feature you need. | Measure regulator behavior, RF performance, and signal integrity on hardware. |
+| [Tinkercad Circuits](https://www.tinkercad.com/circuits) | Lay out a virtual breadboard for the button, LED and series resistor exercise. | Check the real LED's forward voltage, GPIO current rating and behavior at reset. |
+
+**Compare a prediction with a trace.** In CircuitJS, connect two 47 kΩ resistors as a divider and put 100 nF across the lower resistor. Drive the input with a step from 0 V to 4.2 V and start with the capacitor discharged. Plot the midpoint. It should settle near 2.1 V and reach about 1.33 V after one time constant (2.35 ms). Then build the coupon in the KiCad tutorial and compare the scope trace. A DMM can check the final voltage, while the scope shows the transition. Use datasheet models and bench tests for switching regulators, charge termination, USB negotiation and radio performance.
 
 ## KiCad Tutorials — From Circuit to PCB
 
