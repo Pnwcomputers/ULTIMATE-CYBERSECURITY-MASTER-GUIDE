@@ -1,6 +1,6 @@
 # M5Stack CardputerZero Field Guide
 
-[Device Setup & Defensive Checkout](../../Documentation/portable-device-checkouts.md#raspyjack-raspijack) · [SD Card Data & Resources](../../Documentation/portable-device-sd-data.md)
+[Portable Device Checkouts](../../Documentation/portable-device-checkouts.md) · [SD Card Data & Resources](../../Documentation/portable-device-sd-data.md)
 
 [Main Repository](../../README.md) · [Cyberdeck Home](../README.md) · [Device & Firmware Catalog](../../Documentation/device-firmware-list.md) · [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md) · [Wireshark Filters](../../Documentation/wireshark-master-filters.md)
 
