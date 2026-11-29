@@ -1,0 +1,4 @@
+SYNTHETIC LAB DATA - illustrative only, not real records.
+Quarter close checklist for the fictional Example Co.
+1. Reconcile SYN-0001 to SYN-0004 against the bank export.
+2. Flag SYN-0002 for follow-up with ap@example.test.

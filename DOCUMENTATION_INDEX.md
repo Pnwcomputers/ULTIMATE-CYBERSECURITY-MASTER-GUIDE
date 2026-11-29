@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**498 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**508 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -25,7 +25,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | HardwareHacking | 17 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 4 | [Open section](#homelab) |
-| IncidentResponse | 52 | [Open section](#incidentresponse) |
+| IncidentResponse | 62 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
 | OPSEC | 10 | [Open section](#opsec) |
 | OSINT | 21 | [Open section](#osint) |
@@ -463,6 +463,16 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [IDS&IPS/suricata+zeek.md](./IncidentResponse/IDS%26IPS/suricata%2Bzeek.md) | `IncidentResponse/IDS&IPS/suricata+zeek.md` |
 | [IDS&IPS/unified-network-visibility-architecture.md](./IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md) | `IncidentResponse/IDS&IPS/unified-network-visibility-architecture.md` |
 | [README — IncidentResponse](./IncidentResponse/README.md) | `IncidentResponse/README.md` |
+| [README — IncidentResponse/Recovery](./IncidentResponse/Recovery/README.md) | `IncidentResponse/Recovery/README.md` |
+| [Recovery/backup-isolation-and-restore-testing.md](./IncidentResponse/Recovery/backup-isolation-and-restore-testing.md) | `IncidentResponse/Recovery/backup-isolation-and-restore-testing.md` |
+| [Recovery/decision-records-legal-insurance-regulatory.md](./IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md) | `IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md` |
+| [Recovery/destructive-event-evidence-collection.md](./IncidentResponse/Recovery/destructive-event-evidence-collection.md) | `IncidentResponse/Recovery/destructive-event-evidence-collection.md` |
+| [Recovery/exercises-tabletop-and-functional.md](./IncidentResponse/Recovery/exercises-tabletop-and-functional.md) | `IncidentResponse/Recovery/exercises-tabletop-and-functional.md` |
+| [Recovery/identity-and-dns-recovery.md](./IncidentResponse/Recovery/identity-and-dns-recovery.md) | `IncidentResponse/Recovery/identity-and-dns-recovery.md` |
+| [Recovery/known-clean-rebuild.md](./IncidentResponse/Recovery/known-clean-rebuild.md) | `IncidentResponse/Recovery/known-clean-rebuild.md` |
+| [README — IncidentResponse/Recovery/labs/backup-restore](./IncidentResponse/Recovery/labs/backup-restore/README.md) | `IncidentResponse/Recovery/labs/backup-restore/README.md` |
+| [Recovery/recovery-dependency-mapping.md](./IncidentResponse/Recovery/recovery-dependency-mapping.md) | `IncidentResponse/Recovery/recovery-dependency-mapping.md` |
+| [Recovery/rpo-rto-validation.md](./IncidentResponse/Recovery/rpo-rto-validation.md) | `IncidentResponse/Recovery/rpo-rto-validation.md` |
 | [README — IncidentResponse/SIEM](./IncidentResponse/SIEM/README.md) | `IncidentResponse/SIEM/README.md` |
 | [SIEM/detection-content-validation.md](./IncidentResponse/SIEM/detection-content-validation.md) | `IncidentResponse/SIEM/detection-content-validation.md` |
 | [SIEM/elk_stack.md](./IncidentResponse/SIEM/elk_stack.md) | `IncidentResponse/SIEM/elk_stack.md` |

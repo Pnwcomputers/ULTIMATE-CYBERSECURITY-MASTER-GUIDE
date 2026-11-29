@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "lab": "pnwc-recovery-backup-restore",
+  "scope_statement": "Behaviour of pinned restic and rest-server releases on small synthetic, illustrative files in a temporary sandbox: a baseline backup to a loopback rest-server in append-only mode, a benign simulated destructive event (random overwrite and rename of the synthetic files, not ransomware), refused snapshot removal, restore of the pre-event snapshot checked by SHA-256, restic check --read-data, and a corrupted-pack negative control on a second repository. Everything ran inside a network namespace with only loopback up. Timings are lab-only numbers, not a recovery point or recovery time objective for any real system, and this is not an assessment of any backup product or deployment.",
+  "tool_versions": {
+    "restic": "0.20.0",
+    "rest-server": "0.15.0"
+  },
+  "tools": {
+    "restic": {
+      "version": "0.20.0",
+      "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2",
+      "sha256": "0ccd9fa7885074a24603b051e01bf9bd8b5e45d6a1791e9d9887e9e9372107f7",
+      "packaging": "bz2"
+    },
+    "rest-server": {
+      "version": "0.15.0",
+      "url": "https://github.com/restic/rest-server/releases/download/v0.15.0/rest-server_0.15.0_linux_amd64.tar.gz",
+      "sha256": "822e3d7211077305ec358a8c6548ef46307ae53f71bc6a4a6da72ac53e35e007",
+      "packaging": "tar.gz",
+      "member": "rest-server_0.15.0_linux_amd64/rest-server"
+    }
+  },
+  "servers": {
+    "append_only": {
+      "listen": "127.0.0.1:18000",
+      "path": "repo-append-only",
+      "args": [
+        "--append-only",
+        "--no-auth"
+      ]
+    },
+    "read_write": {
+      "listen": "127.0.0.1:18001",
+      "path": "repo-read-write",
+      "args": [
+        "--no-auth"
+      ]
+    }
+  },
+  "dataset": {
+    "fixture_dir": "fixtures/dataset",
+    "generated": {
+      "path": "generated/blob-4mib.bin",
+      "seed": "pnwc-recovery-lab-v1/generated/blob-4mib.bin",
+      "size": 4194304,
+      "sha256": "e9e1835db58db7e51a5d16e15a148a520eed0ad2582aeecdce6855bc42e7f381"
+    },
+    "late_file": {
+      "path": "late/written-after-baseline.txt",
+      "text": "SYNTHETIC LAB DATA - written after the baseline backup and before the simulated event.\n"
+    }
+  },
+  "cases": [
+    {
+      "id": "isolation-probe",
+      "kind": "isolation",
+      "action": "isolation-probe",
+      "description": "Inside `unshare -rn` the runner brings lo up; a TCP connect to 192.0.2.1:443 fails with ENETUNREACH and a loopback connect succeeds",
+      "expect": {
+        "sandbox": "unshare -rn",
+        "loopback_up": true,
+        "external_connect": "ENETUNREACH",
+        "loopback_connect": true
+      }
+    },
+    {
+      "id": "servers-start",
+      "kind": "setup",
+      "action": "start-servers",
+      "description": "rest-server starts twice on 127.0.0.1 (one with --append-only, one without) with --no-auth; GET /healthz returns 204 on both",
+      "expect": {
+        "healthz": {
+          "append_only": 204,
+          "read_write": 204
+        }
+      }
+    },
+    {
+      "id": "repo-init-append-only",
+      "kind": "backup",
+      "action": "restic-init",
+      "server": "append_only",
+      "description": "restic init creates a repository through the append-only server",
+      "expect": {
+        "returncode": 0,
+        "output_contains": [
+          "created restic repository"
+        ]
+      }
+    },
+    {
+      "id": "backup-baseline",
+      "kind": "backup",
+      "action": "backup-baseline",
+      "server": "append_only",
+      "tag": "baseline-pre-event",
+      "inputs": [
+        "fixtures/dataset/archive/2026/q3/meeting-minutes.txt",
+        "fixtures/dataset/archive/README.txt",
+        "fixtures/dataset/config/app.ini",
+        "fixtures/dataset/finance/invoices-2026-q3.csv",
+        "fixtures/dataset/finance/ledger-notes.txt",
+        "fixtures/dataset/ops/dns-runbook.txt",
+        "fixtures/dataset/ops/inventory.json",
+        "fixtures/dataset/projects/design-spec.txt",
+        "fixtures/dataset/projects/schedule.csv"
+      ],
+      "description": "The staged synthetic dataset (9 fixture files plus one generated 4 MiB file) matches the SHA-256 manifest; restic backup --json writes the first snapshot with 10 new files",
+      "expect": {
+        "returncode": 0,
+        "fields": {
+          "snapshot_count": 1,
+          "files_new": 10
+        }
+      }
+    },
+    {
+      "id": "late-write-after-baseline",
+      "kind": "event",
+      "action": "late-write",
+      "description": "One file is written after the baseline backup and before the event, so the restore has a measurable data-loss window",
+      "expect": {
+        "exists": true
+      }
+    },
+    {
+      "id": "simulated-destructive-event",
+      "kind": "event",
+      "action": "destructive-event",
+      "inputs": [
+        "simulate_destructive_event.py"
+      ],
+      "description": "The benign simulator (not ransomware) overwrites all 11 sandbox files with random bytes and renames them *.pnwc-damaged; none of the original hashes remain",
+      "expect": {
+        "returncode": 0,
+        "fields": {
+          "damaged_count": 11,
+          "original_hashes_remaining": 0,
+          "files_with_suffix": 11,
+          "note_written": true
+        }
+      }
+    },
+    {
+      "id": "negative-simulator-refuses-outside-sandbox",
+      "kind": "event",
+      "action": "simulator-refuses",
+      "inputs": [
+        "simulate_destructive_event.py"
+      ],
+      "description": "The simulator exits 2 and changes nothing when --data is outside the sandbox or the sandbox lacks the marker file",
+      "expect": {
+        "returncode": 2,
+        "refusals": [
+          "is not inside the sandbox",
+          "is not a lab sandbox"
+        ]
+      }
+    },
+    {
+      "id": "backup-post-event",
+      "kind": "backup",
+      "action": "backup-post-event",
+      "server": "append_only",
+      "tag": "post-event",
+      "description": "A scheduled-style backup after the event succeeds, so the damaged state becomes the latest snapshot",
+      "expect": {
+        "returncode": 0,
+        "fields": {
+          "snapshot_count": 2
+        }
+      }
+    },
+    {
+      "id": "append-only-forget-refused",
+      "kind": "append-only",
+      "action": "forget-refused",
+      "server": "append_only",
+      "restic_args": [
+        "forget",
+        "@BASELINE@"
+      ],
+      "description": "restic forget <baseline> through the append-only server exits 3 with 'failed to remove one or more snapshots'; the baseline is still listed",
+      "expect": {
+        "returncode": 3,
+        "output_contains": [
+          "unable to remove snapshot/",
+          "failed to remove one or more snapshots"
+        ],
+        "fields": {
+          "baseline_still_listed": true,
+          "snapshot_count": 2
+        }
+      }
+    },
+    {
+      "id": "append-only-forget-prune-refused",
+      "kind": "append-only",
+      "action": "forget-refused",
+      "server": "append_only",
+      "restic_args": [
+        "forget",
+        "--keep-last",
+        "1",
+        "--prune"
+      ],
+      "description": "restic forget --keep-last 1 --prune exits 3 and the baseline is still listed",
+      "expect": {
+        "returncode": 3,
+        "output_contains": [
+          "unable to remove snapshot/",
+          "failed to remove one or more snapshots"
+        ],
+        "fields": {
+          "baseline_still_listed": true,
+          "snapshot_count": 2
+        }
+      }
+    },
+    {
+      "id": "append-only-http-delete-refused",
+      "kind": "append-only",
+      "action": "http-delete-refused",
+      "server": "append_only",
+      "paths": [
+        "/snapshots/@BASELINE@",
+        "/config"
+      ],
+      "description": "Raw HTTP DELETE of the baseline snapshot file and of /config returns 403; the snapshot listing still holds the baseline",
+      "expect": {
+        "delete_status": {
+          "/snapshots/@BASELINE@": 403,
+          "/config": 403
+        },
+        "baseline_still_listed": true
+      }
+    },
+    {
+      "id": "negative-restore-latest-is-damaged",
+      "kind": "restore",
+      "action": "restore-latest",
+      "server": "append_only",
+      "description": "Restoring the latest (post-event) snapshot succeeds but yields 0 verified files and 11 damaged ones: picking the snapshot matters",
+      "expect": {
+        "returncode": 0,
+        "fields": {
+          "verified": 0,
+          "damaged_files": 11
+        }
+      }
+    },
+    {
+      "id": "restore-pre-event-snapshot",
+      "kind": "restore",
+      "action": "restore-baseline",
+      "server": "append_only",
+      "description": "Restoring the baseline snapshot into a new target gives all 10 files with matching SHA-256 and no missing or extra files",
+      "expect": {
+        "returncode": 0,
+        "fields": {
+          "verified": 10,
+          "mismatched": [],
+          "missing": [],
+          "extra": []
+        }
+      }
+    },
+    {
+      "id": "check-read-data",
+      "kind": "integrity",
+      "action": "restic-check",
+      "server": "append_only",
+      "restic_args": [
+        "check",
+        "--read-data"
+      ],
+      "description": "restic check --read-data on the append-only repository reads every pack and reports no errors",
+      "expect": {
+        "returncode": 0,
+        "output_contains": [
+          "no errors were found"
+        ]
+      }
+    },
+    {
+      "id": "contrast-forget-allowed-without-append-only",
+      "kind": "append-only",
+      "action": "forget-allowed",
+      "server": "read_write",
+      "description": "Contrast: on the server without --append-only, restic forget of one of two snapshots exits 0 and removes it",
+      "expect": {
+        "returncode": 0,
+        "fields": {
+          "snapshot_count": 1,
+          "forgotten_still_listed": false
+        }
+      }
+    },
+    {
+      "id": "negative-corrupted-pack-detected",
+      "kind": "integrity",
+      "action": "corrupt-pack",
+      "server": "read_write",
+      "restic_args": [
+        "check",
+        "--read-data"
+      ],
+      "description": "After one byte in the largest pack file of the second repository is flipped, restic check --read-data exits 1, reports 'ciphertext verification failed' for the pack and ends with 'repository contains errors'",
+      "expect": {
+        "returncode": 1,
+        "output_contains": [
+          "ciphertext verification failed",
+          "The repository contains damaged pack files",
+          "repository contains errors"
+        ]
+      }
+    },
+    {
+      "id": "documented-check-without-read-data",
+      "kind": "integrity",
+      "action": "restic-check",
+      "server": "read_write",
+      "needs": "corrupted",
+      "restic_args": [
+        "check"
+      ],
+      "description": "Plain restic check (no --read-data) on the same corrupted repository: exits 0 with 'no errors were found': a structure-only check does not read pack contents",
+      "expect": {
+        "returncode": 0,
+        "output_contains": [
+          "no errors were found"
+        ]
+      }
+    },
+    {
+      "id": "measure-restore-and-data-age",
+      "kind": "measure",
+      "action": "measure",
+      "description": "Records restore duration, data age at the event (snapshot time to event time) and the lost file; lab-only numbers",
+      "expect": {
+        "lost_files": [
+          "late/written-after-baseline.txt"
+        ],
+        "recovered_files": 10,
+        "max_seconds": 600
+      }
+    }
+  ],
+  "sha256": {
+    "fixtures/dataset/archive/2026/q3/meeting-minutes.txt": "eebe3c31abb5b5ddc73ef378e2a46a2bb7ed89b6fba63fb95452913f6b7d3423",
+    "fixtures/dataset/archive/README.txt": "cfb76027c495e9e39dbec1624df30765f74780be8c37366969e9fea4ac013076",
+    "fixtures/dataset/config/app.ini": "d766d0d7b796b633aa7245b36ed5068f7e1ae0cf6e6f9ede65a4ea9134d80cad",
+    "fixtures/dataset/finance/invoices-2026-q3.csv": "57c3d0b725882b4af974e0898c8c8761e9b537cedb7f20f6e0d6a400da46cadb",
+    "fixtures/dataset/finance/ledger-notes.txt": "be5f2f67af9ce76f3765cce952153ad929faeff462d12e85a04aea6786934fda",
+    "fixtures/dataset/ops/dns-runbook.txt": "0f89056c27d8c09cb61cc8e8d693a2aa5200fdef73218e5c063765f38b49550f",
+    "fixtures/dataset/ops/inventory.json": "a343fd8cd83850f1670bf800bbfc5cb88c35b179a28b1feb04b2b6c032369f6b",
+    "fixtures/dataset/projects/design-spec.txt": "2becea921014e7d96776a486b987347f2bfe428665bc242260523c3cd726dfb7",
+    "fixtures/dataset/projects/schedule.csv": "52d9abb5019385379872d1f7d297837f0217d40617b9ef835cc52e388c7e7fcd",
+    "simulate_destructive_event.py": "e845e6fdc866a5617207490cc9d8c5d615a559b5a47926c76d4f45686bd3c1c4"
+  }
+}

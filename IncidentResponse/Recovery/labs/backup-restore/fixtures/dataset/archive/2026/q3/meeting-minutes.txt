@@ -1,0 +1,3 @@
+SYNTHETIC LAB DATA - illustrative only.
+Attendees: alice@example.test, bob@example.test
+Decision: run a restore test every quarter and record the time it took.

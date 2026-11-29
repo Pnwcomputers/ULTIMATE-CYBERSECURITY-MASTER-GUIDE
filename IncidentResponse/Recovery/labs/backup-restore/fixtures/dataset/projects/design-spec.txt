@@ -1,0 +1,3 @@
+SYNTHETIC LAB DATA - illustrative only.
+Project Lantern (fictional): replace the paper intake form with a web form
+hosted at https://intake.example.test. Owner: team@example.test.

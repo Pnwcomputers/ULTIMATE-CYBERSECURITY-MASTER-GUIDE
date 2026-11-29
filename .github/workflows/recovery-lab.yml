@@ -1,0 +1,71 @@
+name: Recovery lab (restic, rest-server append-only)
+
+on:
+  pull_request:
+    paths:
+      - 'IncidentResponse/Recovery/labs/backup-restore/**'
+      - 'tools/tests/test_recovery_lab.py'
+      - '.github/workflows/recovery-lab.yml'
+  # No branch filter (as in guide-tests.yml and supply-chain-lab.yml), so
+  # feature branches get a run before a pull request exists.
+  push:
+    paths:
+      - 'IncidentResponse/Recovery/labs/backup-restore/**'
+      - 'tools/tests/test_recovery_lab.py'
+      - '.github/workflows/recovery-lab.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LAB_DIR: IncidentResponse/Recovery/labs/backup-restore
+
+jobs:
+  lab:
+    name: Backup, simulated destructive event, append-only refusal, restore and integrity checks
+    # ubuntu-latest now resolves to 26.04; the lab is pinned to 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Offline contract tests
+        run: PNWC_RECOVERY_PRODUCING_EVIDENCE=1 python3 -B -m unittest discover -s tools/tests -p 'test_recovery_lab.py' -v
+      - name: Install pinned restic and rest-server (SHA-256 checked before unpacking)
+        run: |
+          python3 -B "$LAB_DIR/install_tools.py" --dest "$RUNNER_TEMP/recovery-bin"
+          "$RUNNER_TEMP/recovery-bin/restic" version
+          "$RUNNER_TEMP/recovery-bin/rest-server" --version
+      - name: Allow unprivileged network namespaces for the lab sandbox
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor;
+        # the runner re-executes itself under `unshare -rn` with only loopback up.
+        run: |
+          if ! unshare -rn true; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          unshare -rn true
+      - name: Run lab and write evidence manifest
+        run: |
+          python3 -B "$LAB_DIR/run_lab.py" --require-complete \
+            --bin-dir "$RUNNER_TEMP/recovery-bin" \
+            --evidence "$RUNNER_TEMP/recovery-evidence.json"
+      - name: Evidence summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/recovery-evidence.json" ]; then
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("| case | kind | status |"); print("|---|---|---|"); [print("| %s | %s | %s |" % (r["id"], r["kind"], r["status"])) for r in d["results"]]; print(); print("measurements (lab-only): %s" % d["measurements"]); print(); print("summary: %s" % d["summary"])' \
+              "$RUNNER_TEMP/recovery-evidence.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload evidence manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: recovery-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/recovery-evidence.json
+          if-no-files-found: warn
+          retention-days: 30

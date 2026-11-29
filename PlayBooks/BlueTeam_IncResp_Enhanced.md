@@ -162,6 +162,8 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
 **Monitoring Enhancement:**
 - Update Splunk correlation searches or Elastic detection rules to cover observed TTPs.
 
+**Canonical reference:** [Backup & Restore Recovery Lab](../IncidentResponse/Recovery/labs/backup-restore/README.md) — this section is a summary; the lab shows a CI-observed restore test (pre-event snapshot verified by SHA-256, `restic check --read-data`) that maps to NIST CSF 2.0 RC.RP-03 and RC.RP-05.
+
 ---
 
 ## 8. Lessons Learned

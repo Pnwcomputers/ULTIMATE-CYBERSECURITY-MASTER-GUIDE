@@ -1,0 +1,5 @@
+invoice_id,customer,contact,amount_usd,status
+SYN-0001,Example Widgets,billing@example.test,1200.00,paid
+SYN-0002,Example Freight,ap@example.test,845.50,open
+SYN-0003,Example Clinic,office@example.test,312.75,paid
+SYN-0004,Example Bakery,owner@example.test,96.00,void

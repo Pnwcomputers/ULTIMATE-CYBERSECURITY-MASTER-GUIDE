@@ -898,6 +898,8 @@ flowchart LR
 
 For a tabletop, use synthetic records only. Discuss detection of unexpected raw-disk access, boot-configuration changes, encryption behavior, and forced restarts. Do not write to physical disks or boot sectors.
 
+**Canonical reference:** [Ransomware incident playbook](PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) and the [Backup & Restore Recovery Lab](IncidentResponse/Recovery/labs/backup-restore/README.md) — this section is a summary; restore-test procedure and observed evidence live there.
+
 ### Detection & Response
 
 - Treat historical file hashes and domains as time-bounded indicators, not a complete detector or a clearance test. Consult current vendor and government advisories for the environment under investigation.
