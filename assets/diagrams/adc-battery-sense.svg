@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="325" viewBox="0 0 760 325" role="img" aria-labelledby="title desc">
+  <title id="title">Battery voltage divider with an ADC input filter</title>
+  <desc id="desc">Battery positive connects through R1 to the sense node. R2 and C1 each connect that node to ground. The ADC reads the node and shares battery ground.</desc>
+  <rect width="760" height="325" rx="18" fill="#f4f8ff"/>
+  <g fill="#152740" font-family="sans-serif" font-size="19">
+    <text x="48" y="48" font-weight="bold" font-size="24">Battery voltage sensing</text>
+    <text x="48" y="111">BAT+</text><text x="178" y="91">R1 · 47 kΩ</text>
+    <text x="356" y="91">SENSE</text><text x="607" y="114">ADC input</text>
+    <text x="177" y="203">R2 · 47 kΩ</text><text x="506" y="203">C1 · 100 nF</text>
+    <text x="360" y="288">GND</text>
+  </g>
+  <g stroke="#1c4975" stroke-width="3" fill="none" stroke-linejoin="round">
+    <path d="M108 106 H166 M284 106 H585 M390 106 V149 H300 V167 M300 222 V258 H480 V211 M480 196 V149 H390 M390 258 V269"/>
+    <rect x="166" y="96" width="118" height="20" rx="1"/>
+    <rect x="290" y="167" width="20" height="55" rx="1"/>
+    <path d="M460 196 H500 M460 211 H500"/>
+    <rect x="585" y="85" width="145" height="43" rx="8"/>
+  </g>
+  <g fill="#1c4975"><circle cx="390" cy="106" r="5"/><circle cx="390" cy="149" r="5"/><circle cx="390" cy="258" r="5"/></g>
+</svg>

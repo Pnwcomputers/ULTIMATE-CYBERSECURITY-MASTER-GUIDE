@@ -16,6 +16,15 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Flipper firmware comparison](../Documentation/flipper-firmware-comparison.md) | [Firmware migration checkpoints](./diagrams/flipper-firmware-migration.svg) | Backup, migration and recovery |
 | [Portable device SD data](../Documentation/portable-device-sd-data.md) | [Portable device data paths](./diagrams/portable-device-data-paths.svg) | Local storage and export destinations |
 
+## Circuit Design Visuals
+
+| Diagram | Embedded guide & purpose |
+|---|---|
+| [Charge-while-running probe points](./diagrams/logger-power-path-probe-points.svg) | [Circuit Design](../HardwareHacking/CircuitDesign/README.md) shows where to read input, charger, battery and regulator voltages. |
+| [KiCad assembly file handoff](./diagrams/kicad-assembly-file-handoff.svg) | [Parts sourcing and assembly](../HardwareHacking/CircuitDesign/README.md#parts-sourcing-fabrication--assembly) connects fabrication and assembly exports with the placement preview. |
+| [Two-board logger placement](./diagrams/kicad-logger-board-partition.svg) | [KiCad two-board tutorial](../HardwareHacking/CircuitDesign/README.md#tutorial-3--split-the-logger-into-a-baseboard--a-front-panel) illustrates functional placement and a keyed interconnect. |
+| [Battery sense divider & ADC filter](./diagrams/adc-battery-sense.svg) | [Circuit Design](../HardwareHacking/CircuitDesign/README.md) shows voltage scaling, input filtering and ADC settling. |
+
 ## Algorithms & Cryptography Visual Guides
 
 These six original SVG diagrams use descriptive alternative text, avoid external fonts/scripts, and distinguish conceptual examples from validated product implementations.

@@ -1,6 +1,6 @@
 # M5Stack CardputerZero Field Guide
 
-[Device Setup & Defensive Checkout](../../Documentation/portable-device-checkouts.md#raspyjack-raspijack) · [SD Card Data & Resources](../../Documentation/portable-device-sd-data.md)
+[Portable Device Checkouts](../../Documentation/portable-device-checkouts.md) · [SD Card Data & Resources](../../Documentation/portable-device-sd-data.md)
 
 [Main Repository](../../README.md) · [Cyberdeck Home](../README.md) · [Device & Firmware Catalog](../../Documentation/device-firmware-list.md) · [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md) · [Wireshark Filters](../../Documentation/wireshark-master-filters.md)
 
@@ -37,6 +37,18 @@ The switch changes where the CM0 USB connection goes. In device mode, expect the
 | USB storage | In host mode, attach a spare drive containing a test text file. Run `lsblk -o NAME,SIZE,TRAN,MOUNTPOINTS` and open the file in Files once mounted. | Expected USB disk and file appear. Unmount before removing. |
 
 [M5Stack usage and interface guide](https://docs.m5stack.com/en/compute/cardputerzero/usage)
+
+```mermaid
+flowchart TD
+  Role{"What are you connecting?"}
+  Role -->|"Peripheral or Ethernet"| Host["Host mode · switch right/down"]
+  Role -->|"Workstation for recovery"| Device["Device mode · switch left/up"]
+  Role -->|"Charger"| Charge["Either mode · USB-C2"]
+  Host --> Hub["USB-A, USB-C1, expansion USB or Ethernet"]
+  Device --> Cable["USB-C2 data cable"]
+```
+
+For the difference between a USB device connection, charge input and negotiated power, see [USB-C Data, Power & PD](../../HardwareHacking/CircuitDesign/README.md#usb-c-data-power--pd).
 
 ## Install & Recover The System
 
