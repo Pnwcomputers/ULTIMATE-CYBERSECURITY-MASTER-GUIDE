@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 385" width="920" height="385" role="img" aria-labelledby="title desc">
+  <title id="title">Logger baseboard and front panel placement</title>
+  <desc id="desc">A conceptual PCB floor plan. The baseboard keeps USB-C, power conversion, MCU, programming pads and microSD local. A keyed cable connects it to a separate board with display, I2C sensor, backlight driver and controls.</desc>
+  <rect width="920" height="385" rx="18" fill="#ecf4fc"/>
+  <g fill="#d7efe5" stroke="#236453" stroke-width="3">
+    <rect x="35" y="70" width="340" height="250" rx="16"/>
+    <rect x="545" y="70" width="340" height="250" rx="16"/>
+  </g>
+  <g fill="#fff" stroke="#35567b" stroke-width="2">
+    <rect x="50" y="104" width="92" height="44" rx="5"/><rect x="162" y="104" width="119" height="44" rx="5"/>
+    <rect x="120" y="171" width="132" height="57" rx="6"/><rect x="55" y="254" width="95" height="43" rx="5"/>
+    <rect x="174" y="254" width="136" height="43" rx="5"/><rect x="561" y="103" width="175" height="103" rx="8"/>
+    <rect x="754" y="104" width="109" height="45" rx="5"/><rect x="754" y="170" width="109" height="45" rx="5"/>
+    <rect x="625" y="250" width="163" height="46" rx="6"/>
+  </g>
+  <path d="M367 196H553" stroke="#b05325" stroke-width="12" stroke-dasharray="15 5"/>
+  <g fill="#152b47" font-family="sans-serif" font-size="16" text-anchor="middle">
+    <text x="205" y="51" font-size="24" font-weight="bold">Baseboard</text><text x="715" y="51" font-size="24" font-weight="bold">Front panel</text>
+    <text x="96" y="132">USB-C</text><text x="221" y="132">Input &amp; buck</text><text x="186" y="205">MCU module</text>
+    <text x="102" y="281">microSD</text><text x="242" y="281">Programming pads</text>
+    <text x="649" y="160">SPI display</text><text x="808" y="132">I²C sensor</text><text x="808" y="198">Backlight</text><text x="706" y="280">Buttons</text>
+    <text x="460" y="168" font-weight="bold">Keyed cable</text><text x="460" y="231" font-size="14">Power, SPI, I²C</text><text x="460" y="252" font-size="14">Controls &amp; ground</text>
+    <text x="460" y="359">Conceptual floor plan · check placement and return paths against the actual board</text>
+  </g>
+</svg>
