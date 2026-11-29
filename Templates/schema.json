@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "description": "Required headings, {{field}} placeholders, tables and value rules for the report templates in Templates/. Read by tools/validate_report_templates.py.",
+  "template_core_headings": ["🎯 Purpose", "⚙️ Function", "🏆 Goal", "📋 When To Use"],
+  "unvalidated_pages": ["Templates/README.md"],
+  "reserved": {
+    "domain_suffixes": [".test", ".example", ".invalid", ".example.com", ".example.net", ".example.org"],
+    "domains": ["example.com", "example.net", "example.org"],
+    "allowed_url_hosts": [
+      "csrc.nist.gov", "nvlpubs.nist.gov", "www.first.org", "first.org",
+      "www.cisa.gov", "cisa.gov", "cwe.mitre.org", "capec.mitre.org",
+      "wstg.owasp.org", "pentest-standard.readthedocs.io", "www.swgde.org",
+      "www.iso.org", "github.com", "www.rfc-editor.org"
+    ]
+  },
+  "suffix_rules": {
+    "_utc": {"pattern": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z"},
+    "_date": {"pattern": "\\d{4}-\\d{2}-\\d{2}"},
+    "_sha256": {"pattern": "`?[0-9a-f]{64}`?"}
+  },
+  "field_rules": {
+    "risk_level": {"enum": ["Critical", "High", "Medium", "Low", "Informational"]},
+    "original_risk_level": {"enum": ["Critical", "High", "Medium", "Low", "Informational"]},
+    "profile_level": {"enum": ["Critical", "High", "Medium", "Low", "Informational"]},
+    "profile_count": {"pattern": "\\d+"},
+    "profile_open": {"pattern": "\\d+"},
+    "profile_closed": {"pattern": "\\d+"},
+    "finding_id": {"pattern": "F-\\d{3}"},
+    "outcome_finding_id": {"pattern": "F-\\d{3}"},
+    "key_finding_id": {"pattern": "F-\\d{3}"},
+    "status": {"enum": ["open", "fixed", "mitigated", "accepted", "still open", "inconclusive"]},
+    "key_finding_status": {"enum": ["open", "fixed", "mitigated", "accepted", "still open", "inconclusive"]},
+    "outcome": {"enum": ["fixed", "mitigated", "accepted", "still open", "inconclusive"]},
+    "item_retest_result": {"enum": ["not retested", "fixed", "mitigated", "accepted", "still open", "inconclusive"]},
+    "item_poam_status": {"enum": ["pending", "partially accomplished", "accomplished"]},
+    "item_scheduled_completion": {"pattern": "\\d{4}-\\d{2}-\\d{2}"},
+    "item_ssvc_decision": {"enum": ["Track", "Track*", "Attend", "Act", "Not assessed"]},
+    "ssvc_decision": {"enum": ["Track", "Track*", "Attend", "Act", "Not assessed"]},
+    "cvss_v4_vector": {"cvss": "4.0", "also": ["Not scored"]},
+    "cvss_v31_vector": {"cvss": "3.1", "also": ["Not applicable"]},
+    "cvss_nomenclature": {"enum": ["CVSS-B", "CVSS-BT", "CVSS-BE", "CVSS-BTE", "Not scored"]},
+    "cvss_v4_score": {"pattern": "(10\\.0|\\d\\.\\d)", "also": ["Not scored"]},
+    "cvss_v4_rating": {"enum": ["None", "Low", "Medium", "High", "Critical", "Not scored"]},
+    "cwe_id": {"pattern": "CWE-\\d+", "also": ["Not applicable / not established"]},
+    "capec_id": {"pattern": "CAPEC-\\d+", "also": ["Not applicable / not established"]},
+    "event_confidence": {"enum": ["observed", "inferred", "reported"]},
+    "verification_result": {"enum": ["match", "mismatch", "not verified"]},
+    "case_kind": {"enum": ["positive", "negative", "malformed", "duplicate"]},
+    "case_result": {"enum": ["pass", "fail", "error", "not-run"]},
+    "dimension": {"enum": ["sensor visibility", "telemetry completeness", "rule trigger", "correlation/context", "latency", "false-positive behavior"]},
+    "dimension_result": {"enum": ["observed", "failed", "not-tested"]},
+    "evidence_origin": {"enum": ["ci-observed", "operator-observed"]},
+    "control_id": {"pattern": "MS\\.[A-Z]+\\.\\d+\\.\\d+v\\d+"},
+    "triage_control_id": {"pattern": "MS\\.[A-Z]+\\.\\d+\\.\\d+v\\d+"},
+    "plan_control_id": {"pattern": "MS\\.[A-Z]+\\.\\d+\\.\\d+v\\d+"},
+    "scuba_result": {"enum": ["Pass", "Fail", "Warning", "N/A", "Omitted", "Incorrect Result", "Error - Test results missing", "Error"]},
+    "criticality": {"enum": ["Shall", "Should", "Shall/3rd Party", "Should/3rd Party", "Shall/Not-implemented", "Should/Not-implemented", "Shall/Not-Implemented", "Should/Not-Implemented"]},
+    "disposition": {"enum": ["verified noncompliance", "approved exception", "not applicable", "inconclusive"]},
+    "remediation_completion_date": {"pattern": "\\d{4}-\\d{2}-\\d{2}", "also": ["Not scheduled"]},
+    "method_parity": {"enum": ["full repeat of original test", "partial repeat", "documentation review only"]},
+    "closure_decision": {"enum": ["closed", "partially closed", "not closed"]},
+    "next_review_date": {"pattern": "\\d{4}-\\d{2}-\\d{2}", "also": ["Not scheduled"]},
+    "disposal_review_date": {"pattern": "\\d{4}-\\d{2}-\\d{2}"},
+    "guide_commit": {"pattern": "`?[0-9a-f]{40}`?"},
+    "legal_hold": {"enum": ["yes", "no"]}
+  },
+  "templates": {
+    "security-assessment-report": {
+      "template": "Templates/security-assessment-report.md",
+      "example": "Templates/examples/security-assessment-report-example.md",
+      "required_headings": ["📄 Document Control", "👥 Team & Contacts", "🎯 Scope & Rules Of Engagement", "⚠️ Limitations & Disclaimer", "🗓️ Timeline", "🧾 Executive Summary", "🧪 Methodology", "📊 Findings Summary", "🔍 Findings Details", "🛠️ Remediation Plan", "📎 Appendices"],
+      "fields": ["report_title", "engagement_id", "client_name", "report_version", "report_date", "classification", "distribution", "authorization_reference", "roe_reference", "in_scope", "out_of_scope", "test_start_utc", "test_end_utc", "permitted_methods", "stop_conditions", "limitations", "disclaimer", "executive_summary_reference", "overall_posture", "methodology_standards", "tools_and_versions", "severity_method", "finding_records", "poam_reference", "evidence_manifest_reference", "retest_plan"],
+      "tables": [
+        {"id": "version_history", "columns": ["Version", "Description", "Date", "Author"], "keys": ["version", "change_description", "change_date", "change_author"]},
+        {"id": "team", "columns": ["Role", "Name", "Contact"], "keys": ["team_role", "team_name", "team_contact"]},
+        {"id": "timeline", "columns": ["Date", "Activity"], "keys": ["activity_date", "activity"]},
+        {"id": "findings_summary", "columns": ["Ref. ID", "Title", "Risk Level"], "keys": ["finding_id", "finding_title", "risk_level"]}
+      ]
+    },
+    "vulnerability-finding": {
+      "template": "Templates/vulnerability-finding.md",
+      "example": "Templates/examples/vulnerability-finding-example.md",
+      "required_headings": ["🏷️ Identification", "📏 Severity & Scoring", "🧬 Weakness & Attack Pattern", "📝 Description & Impact", "🔁 Reproduction & Evidence", "🛠️ Remediation", "✅ Retest Criteria"],
+      "fields": ["finding_id", "finding_title", "status", "affected_assets", "discovered_utc", "tester", "source_provenance", "control_reference", "risk_level", "severity_basis", "cvss_v4_vector", "cvss_nomenclature", "cvss_v4_score", "cvss_v4_rating", "cvss_score_source", "cvss_v31_vector", "ssvc_decision", "ssvc_basis", "cwe_id", "cwe_mapping_note", "capec_id", "external_ids", "description", "impact", "prerequisites", "reproduction_steps", "evidence_reference", "evidence_sha256", "root_cause", "remediation_short_term", "remediation_long_term", "remediation_owner", "retest_procedure", "acceptance_criteria"],
+      "cross_checks": [
+        {"type": "nomenclature", "vector": "cvss_v4_vector", "label": "cvss_nomenclature", "unscored": ["Not scored"]},
+        {"type": "rating", "score": "cvss_v4_score", "rating": "cvss_v4_rating"}
+      ]
+    },
+    "incident-timeline": {
+      "template": "Templates/incident-timeline.md",
+      "example": "Templates/examples/incident-timeline-example.md",
+      "required_headings": ["🗂️ Incident Record", "🕒 Time Basis", "🧭 Event Timeline", "🖥️ Assets Involved", "🔎 Root Cause & Magnitude", "🧾 Response Actions Log", "📘 After-Action Summary"],
+      "fields": ["incident_id", "incident_title", "incident_status", "declared_utc", "incident_lead", "record_location", "time_zone_basis", "clock_sources", "clock_skew_notes", "triage_category", "priority", "root_cause", "magnitude_estimate", "magnitude_validation", "lessons_learned", "improvement_actions", "after_action_owner"],
+      "tables": [
+        {"id": "events", "columns": ["Time (UTC)", "Source", "Event", "Asset", "Confidence", "Evidence Ref"], "keys": ["event_utc", "event_source", "event_description", "event_asset", "event_confidence", "event_evidence_ref"], "min_rows": 3},
+        {"id": "assets", "columns": ["Asset", "Role", "Owner", "Impact"], "keys": ["asset_name", "asset_role", "asset_owner", "asset_impact"]},
+        {"id": "actions", "columns": ["Time (UTC)", "Actor", "Action", "Record"], "keys": ["action_utc", "action_actor", "action_taken", "action_record"]}
+      ]
+    },
+    "evidence-and-chain-of-custody": {
+      "template": "Templates/evidence-and-chain-of-custody.md",
+      "example": "Templates/examples/evidence-and-chain-of-custody-example.md",
+      "required_headings": ["🗂️ Case Record", "📦 Evidence Inventory", "🔁 Custody Transfers", "🔐 Integrity Verification", "🗄️ Storage, Retention & Disposal"],
+      "fields": ["case_id", "authorization_reference", "collection_lead", "collection_start_utc", "collection_end_utc", "collection_notes_reference", "verification_method", "verification_utc", "verification_result", "verifier", "storage_location", "access_control", "retention_basis", "disposal_review_date", "legal_hold"],
+      "tables": [
+        {"id": "inventory", "columns": ["Evidence ID", "Description", "Source", "Collected (UTC)", "Collector", "Tool & Version", "SHA-256"], "keys": ["evidence_id", "evidence_description", "evidence_source", "collected_utc", "collector", "collection_tool", "evidence_sha256"]},
+        {"id": "transfers", "columns": ["Evidence ID", "Date/Time (UTC)", "Released By", "Received By", "Purpose", "Location", "Signatures"], "keys": ["transfer_evidence_id", "transfer_utc", "released_by", "received_by", "transfer_purpose", "transfer_location", "transfer_signatures"]}
+      ],
+      "cross_checks": [
+        {"type": "references", "source": "transfers", "source_key": "transfer_evidence_id", "target": "inventory", "target_key": "evidence_id"}
+      ]
+    },
+    "detection-validation-report": {
+      "template": "Templates/detection-validation-report.md",
+      "example": "Templates/examples/detection-validation-report-example.md",
+      "required_headings": ["🗂️ Test Record", "🧱 Baseline", "🧪 Test Cases", "📐 Dimension Scores", "⚠️ Gaps & Limitations", "✅ Cleanup & Sign-Off"],
+      "fields": ["test_id", "authorization_scope", "guide_commit", "operator", "test_date", "evidence_reference", "evidence_origin", "platform", "engine_versions", "rule_identifiers", "fixture_set", "scope_statement", "gaps", "cleanup", "approval", "next_action"],
+      "tables": [
+        {"id": "cases", "columns": ["Case ID", "Engine", "Kind", "Expected", "Observed", "Result"], "keys": ["case_id", "case_engine", "case_kind", "case_expected", "case_observed", "case_result"]},
+        {"id": "dimensions", "columns": ["Dimension", "Result", "Basis"], "keys": ["dimension", "dimension_result", "dimension_basis"], "min_rows": 6}
+      ],
+      "cross_checks": [
+        {"type": "covers", "table": "dimensions", "key": "dimension", "values": ["sensor visibility", "telemetry completeness", "rule trigger", "correlation/context", "latency", "false-positive behavior"]}
+      ]
+    },
+    "cloud-configuration-assessment": {
+      "template": "Templates/cloud-configuration-assessment.md",
+      "example": "Templates/examples/cloud-configuration-assessment-example.md",
+      "required_headings": ["🗂️ Pre-Assessment Record", "🧰 Tool & Output Record", "📋 Control Results", "🧮 Reviewer Triage", "🛠️ Action Plan"],
+      "fields": ["tenant_reference", "organization", "authorization_reference", "assessment_start_utc", "assessment_end_utc", "baseline_version", "products_assessed", "account_privileges", "output_location", "tool_release", "run_utc", "output_folder", "results_files", "exceptions_file"],
+      "tables": [
+        {"id": "results", "columns": ["Control ID", "Requirement", "Result", "Criticality", "Details"], "keys": ["control_id", "requirement", "scuba_result", "criticality", "details"], "min_rows": 2},
+        {"id": "triage", "columns": ["Control ID", "Disposition", "Reviewer Note", "Evidence Ref"], "keys": ["triage_control_id", "disposition", "reviewer_note", "triage_evidence_ref"]},
+        {"id": "action_plan", "columns": ["Control ID", "Non-Compliance Reason", "Remediation Completion Date", "Justification", "Owner"], "keys": ["plan_control_id", "noncompliance_reason", "remediation_completion_date", "justification", "plan_owner"]}
+      ],
+      "cross_checks": [
+        {"type": "every_row_matching", "table": "results", "key": "control_id", "when_key": "scuba_result", "except_values": ["Pass"], "target": "triage", "target_key": "triage_control_id"},
+        {"type": "references", "source": "triage", "source_key": "triage_control_id", "target": "results", "target_key": "control_id"},
+        {"type": "references", "source": "action_plan", "source_key": "plan_control_id", "target": "results", "target_key": "control_id"}
+      ]
+    },
+    "executive-summary": {
+      "template": "Templates/executive-summary.md",
+      "example": "Templates/examples/executive-summary-example.md",
+      "required_headings": ["🗂️ Engagement Context", "📈 Overall Posture", "📊 Risk Profile", "🔑 Key Findings", "🧭 Recommendation Summary", "🗺️ Strategic Roadmap"],
+      "fields": ["engagement_id", "client_name", "report_date", "audience", "scope_summary", "background", "overall_posture", "posture_basis", "risk_counts_basis", "recommendation_summary", "roadmap_near_term", "roadmap_long_term", "decision_requested"],
+      "tables": [
+        {"id": "risk_profile", "columns": ["Risk Level", "Count", "Open", "Closed"], "keys": ["profile_level", "profile_count", "profile_open", "profile_closed"]},
+        {"id": "key_findings", "columns": ["Ref. ID", "Business Impact", "Status"], "keys": ["key_finding_id", "business_impact", "key_finding_status"]}
+      ],
+      "cross_checks": [
+        {"type": "sum", "table": "risk_profile", "label": "profile_level", "total": "profile_count", "parts": ["profile_open", "profile_closed"]}
+      ]
+    },
+    "remediation-tracker": {
+      "template": "Templates/remediation-tracker.md",
+      "example": "Templates/examples/remediation-tracker-example.md",
+      "required_headings": ["🗂️ Tracker Record", "📋 Remediation Items", "🧾 Change Log"],
+      "fields": ["engagement_id", "tracker_owner", "last_updated_date", "csv_companion"],
+      "tables": [
+        {"id": "items", "columns": ["Finding ID", "Asset", "Task", "Owner", "Resources", "Milestone", "Scheduled Completion", "POA&M Status", "Retest Result", "SSVC Decision", "Notes"], "keys": ["item_finding_id", "item_asset", "item_task", "item_owner", "item_resources", "item_milestone", "item_scheduled_completion", "item_poam_status", "item_retest_result", "item_ssvc_decision", "item_notes"]},
+        {"id": "changelog", "columns": ["Date", "Change", "By"], "keys": ["log_date", "log_change", "log_by"]}
+      ]
+    },
+    "retest-and-closure-report": {
+      "template": "Templates/retest-and-closure-report.md",
+      "example": "Templates/examples/retest-and-closure-report-example.md",
+      "required_headings": ["🗂️ Retest Record", "🔁 Retest Method", "📋 Finding Outcomes", "🔒 Closure Decision"],
+      "fields": ["engagement_id", "original_report_reference", "retest_id", "retest_start_utc", "retest_end_utc", "tester", "authorization_reference", "method_parity", "environment", "tool_versions", "evidence_reference", "closure_decision", "residual_risk", "risk_acceptance_reference", "next_review_date", "approver"],
+      "tables": [
+        {"id": "outcomes", "columns": ["Ref. ID", "Original Risk Level", "Retest Procedure", "Before Evidence", "After Evidence", "Outcome"], "keys": ["outcome_finding_id", "original_risk_level", "retest_procedure", "before_evidence", "after_evidence", "outcome"]}
+      ],
+      "cross_checks": [
+        {"type": "requires_when", "table": "outcomes", "key": "outcome", "values": ["accepted"], "field": "risk_acceptance_reference", "forbidden": ["Not applicable"]}
+      ]
+    }
+  },
+  "csv_companions": {
+    "remediation-tracker": {
+      "template_id": "remediation-tracker",
+      "table_id": "items",
+      "template": "Templates/remediation-tracker.csv",
+      "example": "Templates/examples/remediation-tracker-example.csv",
+      "columns": ["finding_id", "asset", "task", "owner", "resources", "milestone", "scheduled_completion", "poam_status", "retest_result", "ssvc_decision", "notes"]
+    }
+  }
+}

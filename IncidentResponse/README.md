@@ -51,6 +51,9 @@ Capture scope and evidence interpretation are separate from Wazuh detection rule
 | [Sigma/Elastic/Wazuh Validation](SIEM/detection-content-validation.md) | Verify detection rules and event mappings |
 | [Atomic Red Team Lab Verification](../PlayBooks/purple-team-detection-validation.md) | Confirm detections with controlled simulations |
 | [Detection Engineering Labs](./DetectionEngineering/README.md) | Engine-verified Suricata, Wazuh logtest, Sigma and YARA-X canary fixtures with CI evidence manifests |
+| [Incident Timeline Template](../Templates/incident-timeline.md) | UTC event timeline, response actions log, root cause and after-action summary (NIST SP 800-61r3) |
+| [Evidence & Chain-Of-Custody Template](../Templates/evidence-and-chain-of-custody.md) | Evidence inventory, hashes and contemporaneous custody transfers (NIST SP 800-86, SWGDE) |
+| [Detection Validation Report Template](../Templates/detection-validation-report.md) | Six-dimension observed/failed/not-tested scoring for detection tests |
 
 Scope collection and simulations before using any client environment.
 
@@ -316,6 +319,7 @@ We welcome contributions from SOC Analysts, Threat Hunters, and Incident Respond
 <div align="center">
 
 ## Related Files
+- [../Templates/README.md](../Templates/README.md) - Report templates for incident timelines, chain of custody and detection validation, with filled examples
 - [log_agg.md](log_agg.md) - Log aggregation and SIEM feed configuration (the visibility prerequisite for all IR work)
 - [network_intrusion.md](network_intrusion.md) - Wireless intrusion / rogue AP / plant hack IR procedure (Scenario IR-NET-001)
 - [Recovery/README.md](Recovery/README.md) - Incident recovery and ransomware resilience guides (section hub for the recovery phase)
