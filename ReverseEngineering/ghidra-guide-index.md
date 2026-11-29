@@ -491,7 +491,7 @@ Auto-analysis will be wrong. Fixing it is the job.
 
 | Symptom | Typical fix |
 | --- | --- |
-| Data decoded as code | Undefine (`U`), then define as bytes/string/struct |
+| Data decoded as code | Clear Code Bytes (`C`), then define as bytes/string/struct |
 | Code decoded as data | Select bytes → **Disassemble** (`D`) |
 | Function too large | **Create Function** at inner entry; split |
 | Function too small | **Edit Function** body, or undefine and recreate |
@@ -501,14 +501,16 @@ Auto-analysis will be wrong. Fixing it is the job.
 
 ### Key actions
 
-- `C` create function, `F` edit function signature
-- `U` undefine, `D` disassemble, `I` make data / cycle data types
-- `T` set data type
-- `Y` set function return/variable type from decompiler or listing
-- `X` jump to xrefs
+Default bindings per the cheat sheet and source shipped with Ghidra 12.2 (rebindable under **Edit → Tool Options → Key Bindings**):
+
+- `F` create function (on a function header, `F` edits the function)
+- `C` clear code bytes (Ghidra's "undefine"), `D` disassemble
+- `T` choose data type; `B` / `'` / `F` (on data) cycle integer / string / float types
+- `L` rename (listing and decompiler); `Ctrl+L` retype a decompiler variable or return type
+- `Ctrl+Shift+F` find references to the selected item (or double-click the `XREF[n]` header for the stored xrefs)
 - `G` go to address or symbol
-- `;` add comment
-- Bookmarks (`Ctrl+D` depending on key binding) for "come back here"
+- `;` set comment
+- `Ctrl+D` add bookmark for "come back here"
 
 Re-run selected analyzers from **Analysis → Auto Analyze** rather than
 re-importing.
@@ -553,7 +555,7 @@ Commit reusable structs to an archive, not only to one program.
 ### Apply types
 
 - Listing: `T` on a data address
-- Decompiler: `T` or `Y` on a variable
+- Decompiler: `Ctrl+L` (Retype Variable) on a variable
 - **Apply data type** to a memory range
 - Create arrays (`[` in many bindings) when you see counted repetition
 
@@ -603,7 +605,7 @@ A cross-reference (xref) is Ghidra's record that address A uses address B.
 | External | Import thunk / external location |
 | Indirect | Recovered computed target (when analysis succeeded) |
 
-`X` on an address opens incoming xrefs. The listing also shows a compact
+`Ctrl+Shift+F` (Find References To) on an address lists incoming references. The listing also shows a compact
 xref suffix on many rows.
 
 ### How to use them
@@ -1372,11 +1374,11 @@ A mapping, not a value judgment.
 | IDC / IDAPython | Java GhidraScript + PyGhidra (CPython 3) |
 | Hex-Rays | Built-in decompiler pane |
 | `n` rename | `L` rename |
-| `u` undefine | `U` undefine |
+| `u` undefine | `C` clear code bytes |
 | `c` code | `D` disassemble |
-| `x` xrefs | `X` xrefs |
+| `x` xrefs | `Ctrl+Shift+F` find references (or double-click `XREF[n]`) |
 | `g` goto | `G` goto |
-| `y` type | `T` / `Y` types |
+| `y` type | `T` data type / `Ctrl+L` retype variable |
 | Signatures / FLIRT | FID / type archives / BSim (different theory) |
 | Local types | Data Type Manager + `.gdt` archives |
 | IDC batch | `analyzeHeadless` + `-preScript` / `-postScript` |

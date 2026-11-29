@@ -58,6 +58,31 @@ equivalent to authenticating the sender or confirming malicious activity.
    but do not assume shared 802.11 or Ethernet visibility. These sources
    observe different protocols and can produce independent false positives.
 
+<a id="tpms-identifiers-and-privacy"></a>
+## TPMS identifiers and privacy
+
+Tire Pressure Monitoring System sensors commonly transmit near 315 MHz
+(North America) or 433.92 MHz (Europe). Research on deployed systems found
+unencrypted, unauthenticated messages carrying a fixed per-sensor identifier
+(32 bits in the studied sensors) that a roadside receiver could use to
+recognize a vehicle again
+([Rouf et al., USENIX Security 2010](https://www.winlab.rutgers.edu/~gruteser/papers/xu_tpms10.pdf)).
+Transmission intervals vary by sensor and driving state; do not assume a fixed
+period.
+
+rtl_433's TPMS decoders tag their events with `"type": "TPMS"` alongside the
+model, sensor `id`, and pressure/temperature fields. Restrict a lab run to owned
+sensors, write JSON, and select events by that field afterward (for example with
+`jq 'select(.type == "TPMS")'`):
+
+~~~bash
+# Owned-vehicle lab only; the output contains persistent sensor identifiers
+rtl_433 -f 315M -F json:tpms-lab.json
+~~~
+
+Treat sensor IDs as tracking identifiers: do not correlate them with passing
+vehicles, and alias or remove them before sharing logs or reports.
+
 ## Test data shape
 
 ![An unexpected telemetry event is checked against benign behavior, duplicates and parser changes before independent corroboration](../assets/diagrams/rtl433-alert-evidence-limits.svg)

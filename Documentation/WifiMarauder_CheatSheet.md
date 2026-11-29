@@ -25,32 +25,32 @@ Capture WPA2 handshakes and PMKIDs from target networks (authorized testing only
 > [!CAUTION]
 > Deauthentication, beacon spam and other transmission/injection commands are **not passive**. They can disrupt nearby devices and may fail against properly protected management frames (PMF). Do not run on networks outside the written test scope. The [Wi-Fi deauth detection guide](./wifi-deauthentication-detection.md) covers observation and verification without sending disconnects.
 
-The Marauder handles the packet capture and attack functions directly via its menu.
+The Marauder handles the packet capture and attack functions directly via its menu. Menu labels below were checked against the upstream v1.21.0 menu source (`MenuFunctions.cpp` / `lang_var.h`); labels differ on older releases and some boards, so confirm on your device.
 
 **1. Set Target Channel**
 ```text
-Menu: Settings/Device -> WiFi Settings -> Set Channel
+CLI: channel -s <channel>
 ```
-### Set this to match the target AP's channel for best results.
+### v1.21.0 has no on-device "Set Channel" menu item; set the channel over the serial CLI (`channel [-s <channel>]`) to match the target AP's channel.
 
 **2. Scan for Networks (Reconnaissance)**
 ```text
-Menu: WiFi -> Scan / Sniff -> Scan APs
+Menu: WiFi -> Sniffers -> Scan AP/STA
 ```
 ### Find BSSID (AP MAC) and Channel of the target network.
 
 **3. Capture Handshakes & PMKID (Saved to SD Card)**
 ```text
-Menu: WiFi -> Scan / Sniff -> PMKID
+Menu: WiFi -> Sniffers -> EAPOL/PMKID Scan
 ```
 ### Primary capture mode: May collect some WPA2-PSK PMKID/EAPOL evidence, depending on AP, client and firmware. **WPA3-SAE is not equivalent to a WPA2-PSK handshake and cannot simply be cracked as Hashcat 22000.**
 ### Verify actual file naming, storage path and PCAP/PCAPNG format in your firmware build before processing.
 
 **4. Deauth Attack (Force Handshake Capture)**
 ```text
-Menu: WiFi -> Attack -> Deauth -> Deauth All Clients
+Menu: WiFi -> Attacks -> Deauth Flood
 ```
-### Select the target AP (BSSID) from the list.
+### Choose the target AP(s) and target mode (e.g. Broadcast / All Stations / Pick Stations) when prompted.
 ### This forces clients to re-authenticate, which triggers a handshake capture (Step 3).
 
 ---
@@ -59,27 +59,27 @@ Menu: WiFi -> Attack -> Deauth -> Deauth All Clients
 
 **Beacon Spam / Reconnaissance**
 ```text
-Menu: WiFi -> Attack -> Beacon Spam -> Enable/Disable
+Menu: WiFi -> Attacks -> Beacon Spam List / Beacon Spam Random
 ```
 ### Broadcasts many fake APs (used for client probe request collection or DoS).
-### Use 'Funny SSIDs' mode for social engineering tests.
+### `Funny SSID Beacon` (same menu) is the 'Funny SSIDs' mode for social engineering tests.
 
 **AirTag/BLE Tracking Device Detection (Defensive)**
 ```text
-Menu: Bluetooth -> AirTag Monitor
+Menu: Bluetooth -> Sniffers -> FindMy Monitor
 ```
-### Scans for common BLE tracking patterns (AirTags) and reports 'Last-Seen' time.
+### v1.21.0 label (older builds: "AirTag Monitor"). Lists Apple Find My-style advertisements; check the installed build for which fields (e.g. 'Last-Seen' time) it shows.
 
 **Quick Network Triaging**
 ```text
-Menu: WiFi -> Scan / Sniff -> ARP / SSH / Telnet scans
+Menu: WiFi -> Scanners -> ARP Scan / SSH Scan / Telnet Scan
 ```
 ### Quickly probe devices on a known local network to assess active services.
 
 **GPS-Tagged Site Survey (Wardriving)**
 ```text
-Menu: GPS -> Wardrive (Start/Stop)
-Menu: GPS -> Add POI
+Menu: WiFi -> Sniffers -> Wardrive   (shown only when a GPS is attached)
+Menu: GPS -> GPS POI -> Mark POI
 ```
 ### Logs all captured data with GPS coordinates to the SD card for mapping.
 ### POI (Points of Interest) marks specific locations for later review.
@@ -92,7 +92,7 @@ After capturing the `.pcapng` file on the Marauder's SD card, transfer it to a L
 
 **1. Convert Marauder PCAPNG to Hashcat Format**
 ```bash
-# hcxpcapngtool replaced hcxpcaptool in hcxtools ≥5.3.0
+# hcxpcapngtool replaced hcxpcaptool, which was removed from hcxtools in Sept 2020 (before v6.1.2)
 # Hashcat 22000 is the WPA-PBKDF2-PMKID+EAPOL format for compatible captures,
 # NOT a general password recovery method for WPA3-SAE.
 # -o: output file, -E: create ESSID list for targeted cracking
@@ -107,15 +107,18 @@ hashcat -m 22000 marauder_hash.hc22000 /path/to/wordlist.txt
 # Hybrid attack (Wordlist + 4 digits at the end)
 hashcat -m 22000 marauder_hash.hc22000 wordlist.txt -a 6 ?d?d?d?d
 
-# Resume a previous session
+# Start a named session, then resume it later
 hashcat -m 22000 marauder_hash.hc22000 wordlist.txt --session=last_run --status
+hashcat --session=last_run --restore
 ```
 
 **3. File Analysis & Cleaning**
 ```bash
-# Show info on the captured file (ESSIDs, BSSIDs, packet counts)
-# hcxinfo was replaced by hcxpcapngtool --info=stdout in hcxtools ≥5.3.0
-hcxpcapngtool --info=stdout /path/to/marauder/capture.pcapng
+# Show info on the captured file: hcxpcapngtool prints a summary (frame/EAPOL/PMKID counts)
+# for every input; --csv writes per-AP details. (The old wlanhcxinfo was removed in 2020;
+# --info=stdout is an hcxhashtool option for an existing .hc22000 file, not for pcaps.)
+hcxpcapngtool --csv=aps.csv /path/to/marauder/capture.pcapng
+hcxhashtool -i marauder_hash.hc22000 --info=stdout
 ```
 
 ### Merge multiple capture files before conversion

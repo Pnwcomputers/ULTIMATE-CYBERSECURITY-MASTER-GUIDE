@@ -67,7 +67,7 @@ Part of the **ULTIMATE CYBERSECURITY MASTER GUIDE**
 | 8443 | TCP | HTTPS Alt | Common alt TLS port |
 | 8888 | TCP | HTTP Alt | Jupyter, dev servers |
 | 3000 | TCP | HTTP Dev | Node.js, Grafana default |
-| 4443 | TCP | HTTPS Alt | Cobalt Strike default listener |
+| 4443 | TCP | HTTPS Alt | Alternate TLS port; sometimes chosen for C2 listeners (operator-configured) |
 | 9090 | TCP | HTTP | Prometheus, Cockpit |
 | 10000 | TCP | Webmin | Web-based sysadmin |
 
@@ -154,13 +154,13 @@ Part of the **ULTIMATE CYBERSECURITY MASTER GUIDE**
 | 5555 | Metasploit | Inbound | Alt Meterpreter |
 | 6666 | Various RATs | Inbound | Common RAT listener |
 | 1337 | Various | Both | Common "leet" port |
-| 4443 | Cobalt Strike | Inbound | Default HTTPS listener |
-| 8080 | Cobalt Strike | Inbound | Default HTTP listener |
+| Operator-set | Cobalt Strike | Inbound | HTTP/HTTPS Beacon listener ports are set per listener by the operator (the `HTTP Port (C2)` / `HTTP Port (Bind)` fields); do not assume a fixed port. See the vendor's current Cobalt Strike user guide |
 | 50050 | Cobalt Strike | Inbound | Team server |
 | 2222 | Various | Inbound | Alt SSH / shells |
 | 31337 | Back Orifice | Inbound | Classic RAT |
-| 1604 | Havoc C2 | Inbound | Default Havoc listener |
-| 40056 | Sliver C2 | Both | Default Sliver mTLS |
+| 40056 | Havoc C2 | Inbound | Default teamserver port in the sample `havoc.yaotl` profile |
+| 8888 | Sliver C2 | Inbound | Default `mtls` listener port (`DefaultMTLSLPort`) |
+| 31337 | Sliver C2 | Inbound | Default multiplayer (operator) daemon port |
 
 ---
 
@@ -454,27 +454,31 @@ grep "Failed password" /var/log/auth.log | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}
 
 **With `gobuster`:**
 ~~~bash
-gobuster dns -d target.com -w subdomains.txt -t 50
+# gobuster 3.8.x uses --domain/--do for DNS mode; older 3.x releases used -d
+gobuster dns --domain example.test -w subdomains.txt -t 50
 ~~~
 
 **With `ffuf`:**
 ~~~bash
-ffuf -w subdomains.txt -u https://FUZZ.target.com -mc 200,301,302,403
+ffuf -w subdomains.txt -u https://FUZZ.example.test -mc 200,301,302,403
 ~~~
 
 **With `amass`:**
 ~~~bash
-amass enum -brute -w subdomains.txt -d target.com
+amass enum -brute -w subdomains.txt -d example.test
 ~~~
 
 **With `dnsx`:**
 ~~~bash
-dnsx -l subdomains.txt -d target.com -resp
+# -d + -w brute-forces words under the domain; -l is for a list of full hostnames
+dnsx -d example.test -w subdomains.txt -resp
 ~~~
 
 **With `subfinder` (custom resolvers):**
 ~~~bash
-subfinder -d target.com -w subdomains.txt -o results.txt
+# subfinder is passive-source enumeration and has no wordlist option;
+# -rL supplies a resolver list (file), not subdomains.txt
+subfinder -d example.test -rL resolvers.txt -o results.txt
 ~~~
 
 ---

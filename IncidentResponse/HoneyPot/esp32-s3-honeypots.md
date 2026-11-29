@@ -41,7 +41,7 @@ flowchart LR
 
 Source: [Rdx1S/ShadowSentryS3](https://github.com/Rdx1S/ShadowSentryS3); [ESP-IDF for S3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/).
 
-Requirements: ESP32-S3 board with supported flash and a USB data cable; 2.4 GHz Wi-Fi in a dedicated decoy VLAN; maintained ESP-IDF v5.x toolchain. Confirm current upstream README for the specific release before flashing.
+Requirements: ESP32-S3 board with supported flash and a USB data cable; 2.4 GHz Wi-Fi in a dedicated decoy VLAN; maintained ESP-IDF toolchain (the upstream README lists ESP-IDF **v5.2+**). Confirm current upstream README for the specific release before flashing.
 
 ```bash
 git clone https://github.com/Rdx1S/ShadowSentryS3.git

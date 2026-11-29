@@ -11,7 +11,7 @@ This folder contains custom OSINT investigation scripts that integrate with the 
 | `scammer_audit.sh` | Comprehensive domain/IP investigation | `./scammer_audit.sh -d <domain>` or `-i <ip>` or `-e <email>` |
 | `email_audit.sh` | Email address analysis and breach lookup | `./email_audit.sh -e <email>` |
 | `phone_audit.sh` | Phone number lookup and validation | `./phone_audit.sh -p <phone>` |
-| `full_nmap_scan.sh` | Comprehensive nmap reconnaissance | `./full_nmap_scan.sh <IP_ADDRESS>` |
+| `full_nmap_scan.sh` | Comprehensive nmap reconnaissance (**not included in this repository**; `toolkit_integration.sh` only detects an external copy) | `./full_nmap_scan.sh <IP_ADDRESS>` |
 
 ## Integration
 
@@ -32,8 +32,8 @@ Full domain/IP reconnaissance including:
 
 ```bash
 ./scammer_audit.sh -d example.com                    # Domain investigation
-./scammer_audit.sh -i 192.168.1.1                    # IP investigation
-./scammer_audit.sh -d example.com -e scam@test.com  # Combined
+./scammer_audit.sh -i 192.0.2.10                     # IP investigation
+./scammer_audit.sh -d example.com -e scam@example.test  # Combined
 ./scammer_audit.sh -q -d example.com                 # Quick mode
 ```
 
@@ -46,7 +46,7 @@ Email OSINT including:
 
 ```bash
 ./email_audit.sh -e target@example.com               # Single email
-./email_audit.sh -e email1@test.com,email2@test.com # Multiple
+./email_audit.sh -e email1@example.test,email2@example.test # Multiple
 ./email_audit.sh -f emails.txt                       # From file
 ```
 
@@ -58,8 +58,8 @@ Phone number intelligence including:
 - Leak database checks
 
 ```bash
-./phone_audit.sh -p +19835551234                     # Single number
-./phone_audit.sh -p 19835551234,19835555678         # Multiple
+./phone_audit.sh -p +12025550123                     # Single number
+./phone_audit.sh -p 12025550123,12025550199         # Multiple
 ./phone_audit.sh -f phones.txt                       # From file
 ```
 
@@ -72,7 +72,7 @@ Comprehensive nmap reconnaissance:
 - Combined report
 
 ```bash
-./full_nmap_scan.sh 192.168.1.1                      # Full scan
+./full_nmap_scan.sh 192.0.2.10                       # Full scan (external script)
 ```
 
 ## Adding New Scripts

@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**451 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**453 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -8,7 +8,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 | Section | Documents | Open |
 | --- | ---: | --- |
-| Root Guides & Repository Documents | 17 | [Open section](#root-guides--repository-documents) |
+| Root Guides & Repository Documents | 18 | [Open section](#root-guides--repository-documents) |
 | .github | 7 | [Open section](#github) |
 | AI | 36 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
@@ -22,7 +22,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cyberdeck | 14 | [Open section](#cyberdeck) |
 | Data-Engineering | 18 | [Open section](#data-engineering) |
 | Documentation | 78 | [Open section](#documentation) |
-| HardwareHacking | 16 | [Open section](#hardwarehacking) |
+| HardwareHacking | 17 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 4 | [Open section](#homelab) |
 | IncidentResponse | 43 | [Open section](#incidentresponse) |
@@ -53,6 +53,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [LEGAL.md](./LEGAL.md) | `LEGAL.md` |
 | [README.md](./README.md) | `README.md` |
 | [REVIEW_2026-11-19.md](./REVIEW_2026-11-19.md) | `REVIEW_2026-11-19.md` |
+| [REVIEW_2026-11-28.md](./REVIEW_2026-11-28.md) | `REVIEW_2026-11-28.md` |
 | [SECURITY_REMEDIATION_PLAN.md](./SECURITY_REMEDIATION_PLAN.md) | `SECURITY_REMEDIATION_PLAN.md` |
 | [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | `SPECIALIZED_TOPICS_GUIDE.md` |
 | [START_HERE.md](./START_HERE.md) | `START_HERE.md` |
@@ -368,6 +369,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [Chapter3.md](./HardwareHacking/Chapter3.md) | `HardwareHacking/Chapter3.md` |
 | [Chapter4.md](./HardwareHacking/Chapter4.md) | `HardwareHacking/Chapter4.md` |
 | [Chapter5.md](./HardwareHacking/Chapter5.md) | `HardwareHacking/Chapter5.md` |
+| [README — HardwareHacking/CircuitDesign](./HardwareHacking/CircuitDesign/README.md) | `HardwareHacking/CircuitDesign/README.md` |
 | [GreatFETone.md](./HardwareHacking/GreatFETone.md) | `HardwareHacking/GreatFETone.md` |
 | [HiLetgo.md](./HardwareHacking/HiLetgo.md) | `HardwareHacking/HiLetgo.md` |
 | [JTAGulator.md](./HardwareHacking/JTAGulator.md) | `HardwareHacking/JTAGulator.md` |

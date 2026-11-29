@@ -21,6 +21,10 @@
 
 **Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
 
+## Circuit Design & Device Engineering
+
+Start with the [Circuit Design guide](./CircuitDesign/README.md) to build a low-voltage embedded board. It covers power, charging, USB-C data and PD, display and storage interfaces, programming, PCB tools and first-board testing.
+
 ## Expanded Device & Firmware Coverage
 
 | Resource | Description / Boundary |
@@ -234,7 +238,7 @@ Detailed documentation, reference links, and step-by-step usage tutorials for sp
 
 | Device Guide | Description |
 |--------------|-------------|
-| **[BusPirate.md](./BusPirate.md)** | Open-source hacker multi-tool for interfacing with I2C, SPI, UART, and JTAG. |
+| **[BusPirate.md](./BusPirate.md)** | Open-source multi-protocol tool for I2C, SPI, UART and other model-specific modes; JTAG capability differs by hardware revision and firmware, so verify it in the current documentation before treating it as a JTAG debugger. |
 | **[GreatFETone.md](./GreatFETone.md)** | Extensible open-source hardware tool for logic analysis, I2C/SPI manipulation, and USB RE. |
 | **[JTAGulator.md](./JTAGulator.md)** | Identify candidate debug signals on supported, owner-approved boards; possible results depend on target design and enabled interfaces. |
 | **[BitPirate.md](./BitPirate.md)** | Serial interface bridge for embedded systems recon, fuzzing, and debugging. |
@@ -339,7 +343,7 @@ Select instruments by target voltage, signal bandwidth, probe loading, isolation
 | [**flashrom**](https://www.flashrom.org/) | Supported flash-device operations | Verify exact chip, programmer and operation before write access |
 | [**Ghidra**](../ReverseEngineering/README.md) | Firmware reverse engineering; [local guide](../ReverseEngineering/ghidra-guide-index.md) and [upstream project](https://github.com/NationalSecurityAgency/ghidra) | Check current release and license |
 | [**IDA Pro**](https://hex-rays.com/ida-pro) | Firmware reverse engineering | Check current license and supported formats |
-| [**Binwalk**](https://github.com/ReFirmLabs/binwalk) | Firmware extraction and analysis | Verify maintained source, release and license |
+| [**Binwalk**](https://github.com/ReFirmLabs/binwalk) | Firmware extraction and analysis; see [firmware dump triage](./Chapter2.md#firmware-dump-triage-binwalk--strings) | Verify maintained source, release and license |
 | [**Sigrok / PulseView**](https://sigrok.org/) | Logic-analyzer frontend | Verify supported hardware and release |
 | [**ChipWhisperer Software**](https://chipwhisperer.readthedocs.io/) | Side-channel and fault-injection tutorials | Follow current compatibility documentation |
 
@@ -433,6 +437,8 @@ ALWAYS:
    ✓ Follow the equipment manufacturer's electrical-safety requirements
    ✓ Arrange a qualified observer or emergency plan where required by the hazard or site policy
 ```
+
+**Destructive USB surge devices (e.g. "USB Killer"):** these devices charge internal capacitors from the USB port's power and then discharge a high-voltage pulse (published figures are roughly −200 V) back into the host's USB data lines, repeating while connected. They are sold as surge-protection test tools; they are designed to physically damage unprotected hardware and do not demonstrate a data-security weakness. Treat them as destructive test equipment outside normal assessment scope. Use one only against owner-supplied, sacrificial hardware under explicit written approval, never on client or shared equipment. ([Background](https://en.wikipedia.org/wiki/USB_killer))
 
 ---
 

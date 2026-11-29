@@ -46,8 +46,11 @@ products and current permissions.
    [ScubaGear README and current Quick Start](https://github.com/cisagov/ScubaGear)
    in an isolated, patched Windows/PowerShell assessment station. The current
    [execution prerequisites](https://github.com/cisagov/ScubaGear/blob/main/docs/prerequisites/dependencies.md)
-   specify Windows PowerShell 5.1; recheck the dependency page for changes before
-   installing or running a release.
+   note that a required Microsoft library is tied to PowerShell 5, so ScubaGear
+   runs only on Windows; the v2.0.0 module manifest declares
+   `PowerShellVersion = '5.1'` and `CompatiblePSEditions = 'Desktop'` (Windows
+   PowerShell 5.1). Recheck the dependency page for changes before installing or
+   running a release.
 2. Verify the publisher, required modules, installation and release sources.
    Avoid piping unreviewed downloaded scripts directly to a shell.
 3. Confirm admin approval for Microsoft Graph/PowerShell permissions. Prefer

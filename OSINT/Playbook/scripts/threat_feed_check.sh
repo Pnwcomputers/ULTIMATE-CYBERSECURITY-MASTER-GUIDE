@@ -267,13 +267,14 @@ check_urlhaus() {
     fi
 
     info "URLhaus: querying $ioc ..."
-    local post_field encoded_ioc
+    local post_field encoded_ioc endpoint="url"
     case "$IOC_TYPE" in
         url)
             encoded_ioc=$(printf '%s' "$ioc" | jq -sRr @uri) || return
             post_field="url=${encoded_ioc}"
             ;;
         hash)
+            endpoint="payload"
             if [[ ${#ioc} -eq 64 ]]; then
                 post_field="sha256_hash=${ioc}"
             elif [[ ${#ioc} -eq 32 ]]; then
@@ -284,19 +285,22 @@ check_urlhaus() {
                 return
             fi
             ;;
-        domain) post_field="host=${ioc}" ;;
+        domain) endpoint="host"; post_field="host=${ioc}" ;;
         *)      post_field="url=${ioc}" ;;
     esac
 
+    # URLhaus API v1 uses type-specific endpoints: /v1/url/, /v1/host/, /v1/payload/
+    # (https://urlhaus-api.abuse.ch/).
     local http_code
-    http_code=$(private_curl_post_status "$out_file" "https://urlhaus-api.abuse.ch/v1/" \
+    http_code=$(private_curl_post_status "$out_file" "https://urlhaus-api.abuse.ch/v1/${endpoint}/" \
         "$post_field" "Auth-Key: ${URLHAUS_AUTH_KEY}") || return
 
     if [[ "${http_code:-000}" == "200" ]]; then
         local query_status
         query_status=$(grep -o '"query_status":"[^"]*"' "$out_file" | cut -d'"' -f4 || echo "unknown")
         data "URLhaus: query_status=${query_status}"
-        if [[ "$query_status" == "is_available" || "$query_status" == "listed" ]]; then
+        # Documented query_status values: ok (match), no_results, invalid_*, http_post_expected.
+        if [[ "$query_status" == "ok" ]]; then
             echo "FLAGGED:URLhaus:status=${query_status}" > "${RESULTS_DIR}/flags_urlhaus.txt"
         fi
     else

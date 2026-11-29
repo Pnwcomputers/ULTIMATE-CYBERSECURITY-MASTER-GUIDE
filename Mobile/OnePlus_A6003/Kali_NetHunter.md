@@ -38,17 +38,17 @@ There's a second, different product called **NetHunter Pro**: a separate pure Ka
 
 ## 2. Important OnePlus-6-Specific Prerequisite: LineageOS Required
 
-This is the detail most guides gloss over and the one most likely to trip you up: **the current official Kali NetHunter image for the OnePlus 6/6T is built against LineageOS, not stock OxygenOS.**
+This is the detail most guides gloss over and the one most likely to trip you up: **the current official Kali NetHunter image entry for the OnePlus 6/6T targets named LineageOS bases, not stock OxygenOS.**
 
 Per Kali's official pre-built image list, the OnePlus 6/6T entry is:
 
 - Codename: `oneplus6`
-- Base ROM: LineageOS 19.1 or LineageOS 22.2
+- Supported base choices shown in the live index: LineageOS 19.1 or LineageOS 22.2
 - Select the current OnePlus 6/6T image from Kali's [live image index](https://nethunter.kali.org/images.html). Confirm device (`oneplus6`), ROM, Android version, and rootfs match before downloading; the filename changes by release.
 
-If your phone is currently on stock OxygenOS (even rooted/TWRP'd), you need to flash LineageOS 22.2 first - the NetHunter kernel/overlay is built specifically for that base. If you're already running LineageOS on the A6003, you're set.
+If your phone is currently on stock OxygenOS, do not flash an image labeled for LineageOS. Select one exact supported base from the live index and install the matching NetHunter image. This walkthrough uses LineageOS 22.2, but 22.2 is not the only base listed by Kali, and merely running some LineageOS release does not establish compatibility.
 
-Check your current ROM: **Settings → About phone**. If it says OxygenOS, flash LineageOS 22.2 for OnePlus 6 (enchilada) before continuing (standard LineageOS install via TWRP - download the LineageOS build for `enchilada`, flash it, then re-flash Magisk if you want root preserved on top of it).
+Check your current ROM under **Settings → About phone**. If it says OxygenOS and you are following this 22.2 walkthrough, stop and follow [Phase 3 of the companion rooting guide](Rooting.md#phase-3---install-lineageos-222), which uses the release-matched Lineage Recovery and official `enchilada` installation flow. Do not substitute a generic TWRP ROM-flash recipe; then return here only after confirming the installed base and selected NetHunter image match.
 
 ---
 
@@ -71,7 +71,7 @@ _[OnePlus 6 A6003 Rooting Guide:](Rooting.md)_
 - Bootloader unlocked ✅ (already done)
 - TWRP installed ✅ (already done)
 - Magisk root ✅ (already done)
-- Running LineageOS 22.2 (Android 15) on the OnePlus 6 - confirm per Section 2
+- Running LineageOS 22.2 (Android 15) for this walkthrough, with an image whose live index metadata explicitly matches that base
 - Developer Mode + USB Debugging enabled (Settings → About phone → tap Build number 7×, then Developer options → enable Advanced Reboot and Android Debugging)
 - **Image-specific storage requirement:** Kali's current pre-created image index marks the OnePlus 6/6T build with an `Install Disable_Dm-Verity_ForceEncrypt` note. Confirm the exact release's installation instructions before changing device encryption. Disabling force-encryption and formatting data erase user data and weaken at-rest protection; back up first and proceed only if required by that exact build. Do not treat this as a general Android or NetHunter prerequisite.
 - Battery reasonably charged, screen-awake settings adjusted (Android will kill background installs if the screen locks mid-flash)
@@ -97,7 +97,7 @@ Transfer the zip to your phone's internal storage.
 2. Flash the NetHunter zip like any other TWRP zip.
 3. Reboot to system.
 
-Either method is fine on your setup since you already have both TWRP and Magisk; the Magisk module route is what Kali currently calls out as "the new and recommended method."
+Either method is fine on your setup since you already have both TWRP and Magisk; the Magisk module route is what Kali currently calls out as "the new and recommended method." Method B also depends on TWRP working on LineageOS 22.2 (Android 15). The latest official enchilada TWRP build is Android 11-based, and that compatibility is unconfirmed (see [Rooting.md Phase 4](Rooting.md#phase-4---install-twrp-replacing-lineage-recovery)), so prefer Method A.
 
 ### 3.4 First boot
 
@@ -122,21 +122,17 @@ Do this regularly - it pulls the latest tool versions and security patches into 
 
 For managing the chroot itself (not just packages), use the **NetHunter Chroot Manager** inside the app. It can download/reinstall the chroot, back it up, restore it, or remove it entirely - useful if an update ever breaks something and you need to roll back.
 
-Back up your chroot periodically:
+Back up your chroot periodically with the Chroot Manager's backup function (stop any running NetHunter sessions first).
 
-```
-tar -cJf kali-arm64.tar.xz kali-arm64 && mv kali-arm64.tar.xz storage/downloads
-```
-
-(Stop any running NetHunter sessions first.)
+> Note: the command `tar -cJf kali-arm64.tar.xz kali-arm64 && mv kali-arm64.tar.xz storage/downloads` that circulates in guides comes from Kali's [NetHunter Rootless](https://www.kali.org/docs/nethunter/nethunter-rootless/) tips and is meant to be run from the Termux home directory. It does not apply as-is to this rooted install, whose chroot lives under the NetHunter system path rather than Termux's home.
 
 ### 4.2 Apps and tool packages to install
 
 **Kali metapackages** (installed via `apt install <name>` inside the chroot, or via the Chroot Manager's metapackage option):
 
-- `kali-nethunter` - already included by default; contains everything needed to run NetHunter. Don't add extra metapackages unless you actually need them, especially if storage is tight.
+- NetHunter rootfs metapackages - Kali's Chroot Manager docs refer to a "kali-nethunter" metapackage that contains everything needed to run NetHunter; in the current Kali archive the packages are `kali-nethunter-core`, `kali-nethunter-nano`, and `kali-nethunter-full` (rootfs variants). Don't add extra metapackages unless you actually need them, especially if storage is tight.
 - `kali-linux-default` - the broader default toolset from Kali's standard desktop images, if you want the full "normal Kali" tool selection.
-- `kali-linux-nethunter` - mobile-pentest-specific tools if not already pulled in.
+- `kali-linux-nethunter` - now a transitional package that simply depends on `kali-nethunter-full`.
 
 **NetHunter Store apps** worth grabbing (install via the NetHunter App Store - `store.nethunter.com` - either through the store app or by sideloading APKs):
 

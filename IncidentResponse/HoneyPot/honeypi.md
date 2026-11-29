@@ -123,7 +123,7 @@ sudo ./honeyPiInstaller.sh
 `honeyPiInstaller.sh` uses `whiptail` dialogs to walk you through setup:
 
 1. **Name your honeypot** — something that sounds like a legitimate, enticing target (alphanumeric, under 24 characters, no spaces)
-2. **Package installation** — `psad`, `msmtp`, `msmtp-mta`, `python-twisted`, `iptables-persistent`, `libnotify-bin`, `fwsnort`, `raspberrypi-kernel-headers`
+2. **Package installation** — `psad`, `msmtp`, `msmtp-mta`, `python-twisted`, `iptables-persistent`, `libnotify-bin`, `fwsnort`, `raspberrypi-kernel-headers` (all in one `apt-get -y install` line). `python-twisted` is a Python 2 package that is not available in current Debian-based releases (only `python3-twisted` is), so on a current Raspberry Pi OS that single install command is expected to fail; the installer also starts `mattshoneypot.py` with `python`, not `python3`. Review and adapt the script before running it.
 3. **Choose a notification method:**
    - **Email** — configured via `msmtp`; the installer has Gmail defaults pre-filled if you use Gmail
    - **Script** — execute a custom script of your choosing on trigger
@@ -138,7 +138,7 @@ sudo ./honeyPiInstaller.sh
 | Symptom | Cause | Fix |
 |---|---|---|
 | Installer runs cleanly, nothing is actually created | You likely ran the **wrong "HoneyPi"** — the unrelated IoT beehive-monitoring project | Verify you're using `mattymcfatty/HoneyPi` specifically (see the warning at the top) |
-| The bundled Python decoy script (`mattshoneypot.py`) throws syntax errors or encoding issues | The project is unmaintained since 2017 and was written for an older Python — modern Raspberry Pi OS ships Python 3 versions the script wasn't tested against | Inspect the script's shebang/encoding declaration first; patching a few years-old syntax issues is sometimes faster than debugging further, but if it snowballs, treat this as a sign to fall back to a maintained project |
+| The bundled Python decoy script (`mattshoneypot.py`) throws syntax errors or encoding issues | The project was written in 2017 for Python 2 (the installer launches it with `python` and installs `python-twisted`); the last upstream commit is from February 2022, and modern Raspberry Pi OS ships only Python 3 | Inspect the script's shebang/encoding declaration first; patching a few years-old syntax issues is sometimes faster than debugging further, but if it snowballs, treat this as a sign to fall back to a maintained project |
 | PSAD is "tricky to set up" (the original author's own words) | PSAD itself is a mature, capable, but non-trivial tool with its own configuration depth | Read PSAD's own documentation directly if HoneyPi's wrapper doesn't get you where you need — treating PSAD as the real tool and HoneyPi as a thin convenience layer around it sets expectations correctly |
 | `iptables` rules from the installer conflict with existing firewall config | The installer assumes a relatively clean Pi | Run this only on a dedicated, otherwise-unused Pi, exactly as the installer's own warning states |
 
@@ -172,7 +172,7 @@ There's no shame in swapping tools mid-troubleshooting — the real build histor
   author's own warning: don't run this on a Pi doing other
   network-facing work.
 
-► UNMAINTAINED SINCE 2017. Treat this as a project you may need
+► LARGELY UNMAINTAINED (WRITTEN 2017, LAST COMMIT 2022). Treat this as a project you may need
   to patch yourself, not one with active upstream support. Budget
   troubleshooting time accordingly, or use a maintained
   alternative if that time isn't available.
@@ -206,7 +206,7 @@ There's no shame in swapping tools mid-troubleshooting — the real build histor
 
 **🛡️ Use These Resources Responsibly**
 
-*Every hit is real — there's no legitimate reason to touch a honeypot.*
+*Every hit deserves review: document expected sources and treat the rest as suspicious.*
 
 **Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
 

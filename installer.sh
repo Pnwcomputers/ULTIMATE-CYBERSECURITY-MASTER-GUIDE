@@ -66,6 +66,11 @@ EOF
 # Compare against a digest copied from the vendor's release metadata over a
 # separately trusted channel. A checksum downloaded beside the artifact would
 # not provide independent provenance.
+# Digest sources (checked November 2026): from v1.20.0 the vendor attaches
+# AnythingLLMDesktop.AppImage.sha256 and AnythingLLMDesktop-Arm64.AppImage.sha256
+# to the GitHub release (https://github.com/Mintplex-Labs/anything-llm/releases);
+# compare that with the copy on the CDN. No checksum file was found for the
+# Ollama engine archive, so obtain ANYTHINGLLM_OLLAMA_SHA256 from vendor metadata.
 verify_vendor_sha256() {
     expected=$1
     artifact=$2

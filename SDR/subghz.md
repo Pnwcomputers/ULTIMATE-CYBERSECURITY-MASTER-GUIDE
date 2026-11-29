@@ -308,7 +308,7 @@ When building custom lab sniffers or low-power embedded modules, these physical 
 ### 📡 nRF24L01+ (The 2.4 GHz Protocol Specialist)
 
 - **Proprietary 2.4 GHz Auditing:** Operates strictly in the 2.4 GHz ISM band. Used heavily to intercept and map packets from cheap commercial drones, RC toys, and custom micro-controller mesh systems.
-- **Mousejacking Analysis:** Many early non-Bluetooth wireless peripherals route data over unencrypted nRF24-compatible structures. Custom lab builds using software like *Logitacker* force the nRF24 module into a quasi-promiscuous mode to evaluate peripheral data vulnerabilities.
+- **Mousejacking Analysis:** Many early non-Bluetooth wireless peripherals route data over unencrypted nRF24-compatible structures. Research tooling uses an nRF24-family pseudo-promiscuous receive technique to evaluate peripheral data vulnerabilities (for example, Bastille's [MouseJack research firmware](https://github.com/BastilleResearch/mousejack) for nRF24LU1+-based dongles). *[LOGITacker](https://github.com/RoganDawes/LOGITacker)* is a separate Logitech-focused tool that runs on an **nRF52840** dongle, not on an nRF24L01+ module.
 
 ### Hardware Transceiver Matrix
 
@@ -376,6 +376,9 @@ Choose processing from the actual data representation. IQ samples, demodulated p
 2. **Isolate:** Adjust the visual sliders to select a single, strong pulse burst. Trim out silent background noise.
 3. **Demodulate:** Set the modulation type parameter (`ASK` or `FSK`). Adjust the bit length threshold until the waveform blocks map cleanly into uniform digital pulses.
 4. **Interpret:** In the *Analysis* window, look for patterns across sequential captures. Group aligned frames to find repeated and changing regions. Treat identifier, command, counter, and checksum meanings as hypotheses until independently tested.
+5. **Generate (transmit-capable):** URH's Generator and Simulator tabs build modified messages, including fuzzing of labeled fields for stateless protocols. Their output can be sent through a TX-capable SDR, so keep generated signals file-only unless a separately scoped, contained acceptance test is approved.
+
+**Installation:** Upstream lists `pipx install urh` on Linux, distribution packages (Arch Linux, Gentoo, Fedora, openSUSE, NixOS), Homebrew (`brew install urh`), a Windows installer, and a Docker image. Prefer one of these to a global `pip` install.
 
 ### Pipeline 2: Wireshark (Network Data Processing)
 

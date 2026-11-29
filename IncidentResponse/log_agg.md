@@ -534,7 +534,7 @@ Wazuh can accept syslog with a configured remote input. The following is a restr
         <connection>syslog</connection>
         <port>514</port>
         <protocol>udp</protocol>
-        <allowed-ips>192.168.1.0/24</allowed-ips>
+        <allowed-ips>192.0.2.0/24</allowed-ips>
     </remote>
 </ossec_config>
 ```
@@ -755,7 +755,7 @@ sudo timedatectl set-ntp true
 On network devices:
 ```cisco
 ! Cisco IOS
-ntp server 192.168.1.10
+ntp server 192.0.2.10
 clock timezone UTC 0
 service timestamps log datetime msec localtime show-timezone
 ```

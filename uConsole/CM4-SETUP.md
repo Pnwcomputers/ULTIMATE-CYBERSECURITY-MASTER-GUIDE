@@ -536,12 +536,9 @@ sudo responder -I eth0 -wrf
 The HackerGadgets NVMe Battery Board replaces the stock uConsole battery board.
 
 ### NVMe Software Configuration (CM4)
-Add to `/boot/firmware/config.txt`:
+No `config.txt` change is normally needed: on the CM4 (BCM2711) the PCIe interface is enabled by default (`dtparam=pcie`, default `on`). The `dtparam=pciex1` / `dtparam=pciex1_gen` parameters are BCM2712-only (Pi 5 / CM5) and do not apply to a CM4. Check that no existing `dtparam=pcie=off` line is present.
 
-```ini
-dtparam=pciex1=on
-```
-Reboot and verify:
+Verify:
 
 ```bash
 lspci                          # Should show the NVMe controller
@@ -688,10 +685,8 @@ dtoverlay=spi1-1cs
 dtparam=i2c_arm=on
 dtoverlay=i2c-rtc,pcf85063a
 
-# PCIe for NVMe (only if using NVMe Battery Board)
-dtparam=pciex1=on
-# Optional: cap link at Gen 2 for stability with some drives
-# dtparam=pciex1_gen=2
+# PCIe for NVMe: nothing to add on CM4 - PCIe is enabled by default on BCM2711.
+# (dtparam=pciex1 / pciex1_gen are BCM2712 / CM5-only and are ignored on CM4.)
 ```
 And in `/boot/firmware/cmdline.txt`:
 * Remove `console=serial0,115200` to free `/dev/ttyS0` for GPS.

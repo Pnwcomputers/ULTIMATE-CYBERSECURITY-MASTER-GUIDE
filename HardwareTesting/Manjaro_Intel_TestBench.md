@@ -116,7 +116,7 @@ Memory and storage problems can mimic CPU, GPU, or OS instability. Validate RAM 
 
 | Command                                                                                                                                                           | Purpose                | Explanation                                                                                        |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------- | :------------------------------------------------------------------------------------------------- |
-| `sudo python3 py/standalone_ram_tester.py --client "Client Name" --auto-size --passes 3`                                                                         | Automated RAM report   | Chooses a conservative memtester allocation from available memory, then records bandwidth and kernel memory fault evidence. Review the selected size and leave headroom for the OS and active workloads. |
+| `sudo python3 py/standalone_ram_tester.py`                                                                         | Automated RAM report   | Records DMI topology, `sysbench` bandwidth, and a `memtester` run. The committed v2.0 script takes no CLI options: it prompts for the client name and uses the `MEMTESTER_SIZE`/`MEMTESTER_PASSES` constants (default 1G × 1 pass). Edit them for a longer run and leave headroom for the OS and active workloads. |
 | `sudo nvme smart-log /dev/nvme0n1`                                                                                                                                | NVMe health            | Shows NVMe temperature, media errors, percentage used, unsafe shutdowns, and data written/read.    |
 | `sudo smartctl -a /dev/sda`                                                                                                                                       | SATA SMART data        | SMART report for SATA SSDs and HDDs.                                                               |
 | `sudo smartctl -a /dev/nvme0n1`                                                                                                                                   | SMART via smartctl     | Alternate SMART view for NVMe devices through `smartmontools`.                                     |
@@ -246,6 +246,7 @@ if command -v nvcc >/dev/null 2>&1; then
 
   sudo install -m 755 gpu_burn /usr/local/bin/gpu-burn
   sudo ln -sf /usr/local/bin/gpu-burn /usr/local/bin/gpu_burn
+  sudo install -D -m 644 compare.fatbin /usr/local/share/gpu-burn/compare.fatbin
 else
   echo "nvcc was not found. Skipping gpu-burn build."
   echo "Install/repair CUDA first if this bench needs NVIDIA gpu-burn testing."
@@ -255,9 +256,12 @@ fi
 Verify:
 
 ```bash
+cd ~/src/gpu-burn
 gpu-burn -l
 gpu-burn 60
 ```
+
+> `gpu_burn` loads its CUDA kernel from `compare.fatbin` in the **current working directory** by default (override with `-c /path/to/compare.fatbin`). Installing only the binary into `/usr/local/bin` is not enough: run it from the build directory or pass `-c`. `nvidia_gpu_tester.py --gpu-burn` runs `gpu-burn` from the first of `/usr/local/share/gpu-burn`, the resolved `gpu-burn` binary's directory, or `~/src/gpu-burn` that contains `compare.fatbin`, and skips the test with a warning if none does.
 
 ---
 
@@ -268,10 +272,12 @@ Some specialized tools are not always available in the official repositories or 
 ```bash
 pamac build \
   mprime-bin \
-  kdiskmark \
   unigine-superposition \
   phoronix-test-suite \
   gputest
+
+# kdiskmark is in the official Arch/Manjaro "extra" repository (not the AUR):
+sudo pacman -S --needed kdiskmark
 ```
 
 > **Optional FurMark/GpuTest note:** GpuTest/FurMark is retained as a legacy thermal torture path only. The modern GPU validation path should prioritize `memtest_vulkan`, `vkmark`, `glmark2`, vendor telemetry, and kernel fault scanning.
@@ -536,13 +542,13 @@ python3 py/standalone_gpu_tester.py --no-memtest --no-vkmark --client "Client Na
 
 Dedicated diagnostic path for Radeon GPUs.
 
-The AMD script uses amdgpu sysfs as the baseline telemetry path and collects `amd-smi` / `amdgpu_top` snapshots when available. It should not fail a consumer Radeon card just because ROCm/SMI support is incomplete.
+The AMD script uses amdgpu sysfs as the baseline telemetry path and collects `rocm-smi` / `amdgpu_top` snapshots when available (it does not call `amd-smi`; note that AMD has deprecated ROCm SMI in favor of AMD SMI, and on Arch/Manjaro `rocm-smi` comes from the `rocm-smi-lib` package, not `amdsmi`). It should not fail a consumer Radeon card just because ROCm/SMI support is incomplete.
 
 Features include:
 
-* `--card-index` support.
+* `--gpu-index` support (index into detected AMD cards; see `--list-gpus`).
 * PCIe current/max sysfs checks.
-* `amd-smi` and `amdgpu_top` snapshots.
+* `rocm-smi` and `amdgpu_top` snapshots.
 * `memtest_vulkan`, `vkmark`, and `glmark2`.
 * Optional FurMark/GpuTest mode.
 * Kernel GPU/PCIe fault scanning.
@@ -611,19 +617,15 @@ python3 py/nvidia_gpu_tester.py --client "Client Name" --furmark
 
 Tests RAM in isolation.
 
-Reads hardware topology from `dmidecode`, runs `sysbench` memory bandwidth, then runs `memtester` for bit-pattern stability validation. Output streams live and kernel logs are scanned for MCE, EDAC, OOM, and memory faults.
+Reads hardware topology from `dmidecode`, runs `sysbench` memory bandwidth, then runs `memtester` for bit-pattern stability validation. Output streams live.
 
 Requires `sudo`.
 
 ```bash
-sudo python3 py/standalone_ram_tester.py --client "Client Name" --memtester-size 4G --passes 3
+sudo python3 py/standalone_ram_tester.py
 ```
 
-Use `--auto-size` if you want the script to choose a safer allocation based on available memory:
-
-```bash
-sudo python3 py/standalone_ram_tester.py --client "Client Name" --auto-size --passes 3
-```
+The committed v2.0 script takes no command-line options (it prompts for the client name at the end). The `memtester` size and pass count are the `MEMTESTER_SIZE` and `MEMTESTER_PASSES` constants at the top of the script (default `1G`, 1 pass); edit them for a longer run and leave headroom for the OS. It does not auto-size the allocation or scan kernel logs.
 
 ---
 

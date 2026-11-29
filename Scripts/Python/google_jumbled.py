@@ -1,3 +1,5 @@
+# HISTORICAL: the Google (AJAX) Web Search API used here was deprecated on 2010-11-01
+# and has since been switched off, so this example no longer returns results.
 import urllib.error
 import urllib.parse
 import urllib.request

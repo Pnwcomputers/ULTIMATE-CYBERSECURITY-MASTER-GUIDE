@@ -79,7 +79,7 @@ Arch uses a **rolling release** model — packages are always up-to-date rather 
 | `i` | Info |
 | `q` | Quiet output |
 | `t` | List orphans (unrequired deps) |
-| `n` | Remove `.pac*` config backups on remove |
+| `n` | With `-R`: do not save modified config files as `.pacsave` backups (`--nosave`) |
 | `d` | Skip dependency check |
 | `--noconfirm` | Skip confirmation prompts |
 | `--overwrite '*'` | Overwrite conflicting files |
@@ -162,7 +162,7 @@ This covers installing the `rtl88xxau` or `rtl8812au` driver, often needed for h
 sudo pacman -S dkms linux-headers base-devel
 
 # Install the driver from AUR
-yay -S rtl88xxau-dkms-git
+yay -S rtl8812au-aircrack-ng-dkms-git   # aircrack-ng rtl8812au/88XXau fork
 # or
 yay -S rtl8812au-dkms-git
 ```
@@ -205,8 +205,10 @@ sudo make dkms_install
 # Install Samba
 sudo pacman -S samba
 
-# Copy the example config as a starting point
-sudo cp /etc/samba/smb.conf.default /etc/samba/smb.conf
+# The Arch samba package ships no smb.conf; create /etc/samba/smb.conf first,
+# e.g. from the documented smb.conf.default example in the Samba git repository:
+# https://git.samba.org/samba.git/?p=samba.git;a=blob_plain;f=examples/smb.conf.default;hb=HEAD
+sudoedit /etc/samba/smb.conf
 
 # Set a Samba password for your user
 sudo smbpasswd -a $USER
@@ -260,12 +262,12 @@ A comprehensive suite of development, network, and security tools via pacman:
 
 ```bash
 sudo pacman -Syu && sudo pacman -S --needed \
-linux-cpupower screen tmux git git-lfs nano vim python python-pip python-pipx \
-python-requests python-yaml python-tkinter python-psutil \
+cpupower screen tmux git git-lfs nano vim python python-pip python-pipx \
+python-requests python-yaml tk python-psutil \
 wget curl jq unzip zip rsync tree expect base-devel pkg-config cmake \
 bind-tools net-tools arp-scan iftop iotop lm_sensors sysstat smartmontools \
 nmap mtr traceroute whois iperf3 tcpdump openbsd-netcat ethtool \
-aircrack-ng reaver hashcat hydra netdiscover wifite \
+aircrack-ng reaver hashcat hydra wifite \
 samba cifs-utils smbclient nfs-utils sshfs rclone \
 vnstat glances fail2ban logrotate \
 ncdu htop btop lshw lsof parted \
@@ -273,7 +275,7 @@ psmisc figlet lolcat fastfetch \
 avahi nss-mdns
 ```
 
-> **Manjaro note:** Replace `fastfetch` with `neofetch` if not available; on Manjaro most of these are pre-installed.
+> **Package notes:** `cpupower` is Arch's name for Debian's `linux-cpupower`; Python's `tkinter` ships in `python` and needs `tk`. `netdiscover` is AUR-only (`yay -S netdiscover`). `neofetch` is no longer in the official repositories (AUR only, unmaintained upstream); use `fastfetch`. On Manjaro many of these are pre-installed.
 
 ### 11.2 Hardware Hacking & Programming Add-On (Arch)
 
@@ -283,16 +285,16 @@ Adds USB serial tools, microcontroller flashers, SDR utilities, reverse engineer
 sudo pacman -S --needed \
 cmake ninja autoconf automake libtool clang gdb \
 ripgrep fd fzf bat eza zoxide direnv \
-tio minicom picocom usbutils pciutils socat \
-avrdude dfu-util stm32flash openocd flashrom \
+minicom picocom usbutils pciutils socat \
+avrdude dfu-util openocd flashrom \
 hackrf rtl-sdr \
-gnuradio gr-osmosdr gqrx inspectrum multimon-ng \
+gnuradio gnuradio-osmosdr gqrx inspectrum multimon-ng \
 fftw \
 binwalk radare2 squashfs-tools cpio cabextract \
 qemu-user-static \
-sigrok-cli pulseview wireshark-qt tshark \
+sigrok-cli pulseview wireshark-qt wireshark-cli \
 bluez bluez-utils \
-xxd p7zip \
+tinyxxd 7zip \
 github-cli pandoc imagemagick ffmpeg
 ```
 
@@ -300,15 +302,15 @@ github-cli pandoc imagemagick ffmpeg
 ```bash
 yay -S --needed \
 ubertooth \
-platformio-core \
-arduino-cli \
-zoxide \
-bat-extras
+tio \
+stm32flash
+# platformio-core, arduino-cli, zoxide and bat-extras are in the official
+# extra repository: sudo pacman -S --needed platformio-core arduino-cli zoxide bat-extras
 ```
 
 **Add yourself to device groups (one-time, then log out and back in):**
 ```bash
-sudo usermod -aG plugdev,uucp,wireshark,tty $USER
+sudo usermod -aG uucp,wireshark $USER   # Arch has no plugdev group; uucp = serial devices
 ```
 
 ### 11.3 Python Tools via pipx (Arch)
@@ -389,7 +391,7 @@ The Arch User Repository contains user-submitted build scripts. These are not of
 | Search | `yay -Ss <kw>` | `paru -Ss <kw>` | `pamac search <kw>` |
 | Remove cleanly | `yay -Rns <pkg>` | `paru -Rns <pkg>` | `pamac remove <pkg>` |
 | Build from AUR | `yay -S <pkg>` | `paru -S <pkg>` | `pamac build <pkg>` |
-| List AUR packages | `yay -Qm` | `paru -Qm` | `pamac list -f` |
+| List AUR packages | `yay -Qm` | `paru -Qm` | `pamac list -m` |
 | Update git-tracked AUR | `yay --devel -Syu` | `paru --devel -Syu` | — |
 
 ### 12.2 Manual AUR Build (makepkg)
@@ -427,18 +429,20 @@ arch=('x86_64')
 url="https://example.com"
 license=('MIT')
 depends=('python')
-makedepends=('git')
+makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 source=("$pkgname-$pkgver.tar.gz::https://example.com/releases/v$pkgver.tar.gz")
 sha256sums=('SKIP')     # Replace with actual checksum
 
+# Direct `setup.py build/install` is deprecated; current Arch Python package
+# guidelines build a wheel and install it with python-installer.
 build() {
     cd "$pkgname-$pkgver"
-    python setup.py build
+    python -m build --wheel --no-isolation
 }
 
 package() {
     cd "$pkgname-$pkgver"
-    python setup.py install --root="$pkgdir" --optimize=1
+    python -m installer --destdir="$pkgdir" dist/*.whl
 }
 ```
 
@@ -460,7 +464,7 @@ sudo paccache -ruk0
 # Automated weekly cache cleanup
 sudo systemctl enable --now paccache.timer
 
-# Optimize mirrorlist (US, HTTPS, fastest 10)
+# Rank mirrors (US, HTTPS, synced within 12 h, sorted by download rate)
 sudo pacman -S reflector
 sudo reflector --country US --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
 
@@ -537,7 +541,7 @@ Quick descriptions of what each tool does, organized by category.
 | :--- | :--- |
 | `platformio` | All-in-one toolchain: ESP32, ESP8266, AVR, STM32, RP2040, nRF, etc. Integrates with VSCode. |
 | `arduino-cli` | Official Arduino CLI - sketches, libraries, board management. |
-| `esptool.py` | ESP32 / ESP8266 flashing, fuse reading, security operations. |
+| `esptool` | ESP32 / ESP8266 flashing, fuse reading, security operations. esptool v5+ installs the command as `esptool`; `esptool.py` is a deprecated alias. |
 | `avrdude` | AVR / ATmega / ATtiny flashing with USBasp, AVRISP, Arduino-as-ISP. |
 | `dfu-util` | USB DFU mode flashing (STM32, many bootloaders). |
 | `stm32flash` | STM32 UART/I2C bootloader flashing. |
@@ -558,7 +562,7 @@ Quick descriptions of what each tool does, organized by category.
 | `urh` | Universal Radio Hacker - sub-GHz protocol reverse engineering, OOK/FSK decoding. |
 | `rfcat` | Yard Stick One / IM-Me control library. |
 | `multimon-ng` | Decode POCSAG, FLEX, AFSK, DTMF, AX.25 from audio streams. |
-| `kalibrate-hackrf` | GSM-based clock calibration for HackRF (build from source). |
+| `kalibrate-hackrf` | GSM-based clock calibration for HackRF (build from source, or AUR `kalibrate-hackrf-git`). |
 
 ### 13.4 Reverse Engineering & Firmware
 
@@ -567,7 +571,7 @@ Quick descriptions of what each tool does, organized by category.
 | `binwalk` | Firmware signature scanning and extraction. |
 | `unblob` | Modern firmware unpacker - generally faster and more accurate than binwalk. |
 | `radare2` | Reverse engineering framework - disassembly, debugging, patching. |
-| `cutter` | GUI for radare2/rizin. Install: `yay -S cutter-re`. |
+| `cutter` | GUI for rizin. Install: `sudo pacman -S rz-cutter` (official extra repository). |
 | `Ghidra` | NSA's reverse engineering suite. Current public release 12.2 needs a 64-bit JDK 25; confirm requirements in the bundled guide. |
 | `qemu-user-static` | Run foreign-architecture binaries (MIPS/ARM firmware on x86). |
 | `squashfs-tools` | Mount and extract SquashFS filesystems (common in router firmware). |
@@ -587,7 +591,7 @@ Quick descriptions of what each tool does, organized by category.
 | Tool | Purpose |
 | :--- | :--- |
 | `ubertooth` | Ubertooth One BT classic / BLE sniffing (`ubertooth-rx`, `ubertooth-btle`). Install: `yay -S ubertooth`. |
-| `bluez` / `bluez-utils` | Linux Bluetooth stack - `bluetoothctl`, `hcitool`, `gatttool`. |
+| `bluez` / `bluez-utils` | Linux Bluetooth stack - `bluetoothctl`, `btmgmt`. Deprecated `hcitool` (plus `hciconfig`, `rfcomm`, `sdptool`) is in the separate `bluez-deprecated-tools` package; `gatttool` is no longer packaged in the official repos (use the `gatt` menu in `bluetoothctl`). |
 
 ### 13.7 Mesh Networking (LoRa / Reticulum)
 
@@ -676,7 +680,7 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 | `maigret`        | `maigret <username>`                     | Advanced username enum with extra data extraction. |
 | `holehe`         | `holehe <email>`                         | Checks which services an email is registered on.   |
 | `h8mail`         | `h8mail -t <email>`                      | Breach hunting - finds passwords linked to email.  |
-| `theHarvester`   | `theHarvester -d <domain> -b google`     | Scrapes emails, names, subdomains from search engines. |
+| `theHarvester`   | `theHarvester -d <domain> -b crtsh,duckduckgo` | Collects emails, names, subdomains from public sources (`google` is no longer a valid source; run `theHarvester -h` for the current list). |
 
 ---
 
@@ -686,8 +690,8 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 
 | Tool          | Command                            | Purpose                                                   |
 | ------------- | ---------------------------------- | --------------------------------------------------------- |
-| `amass`       | `amass enum -d <domain>`           | Deep DNS enumeration and subdomain mapping.               |
-| `amass`       | `amass enum -passive -d <domain>`  | Passive-only mode (no active probing).                    |
+| `amass`       | `amass enum -d <domain>`           | DNS enumeration and subdomain mapping. Passive is the default in Amass v5. |
+| `amass`       | `amass enum -active -d <domain>`   | Adds zone-transfer attempts and certificate name grabs (active; in-scope targets only). `-passive` is deprecated in v5. |
 | `subfinder`   | `subfinder -d <domain>`            | Fast subdomain discovery from passive sources.            |
 | `photon`      | `python photon.py -u <url> -l 3`   | Crawls for endpoints, keys, emails, JS files.             |
 | `whatweb`     | `whatweb <target>`                 | Fingerprint web technologies and CMS.                     |
@@ -697,11 +701,11 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 
 **Google Dorking Quick Reference:**
 ```bash
-site:target.com filetype:pdf
-site:target.com inurl:admin
-site:target.com intitle:"index of"
-"@target.com" site:pastebin.com
-site:*.target.com -www
+site:example.test filetype:pdf
+site:example.test inurl:admin
+site:example.test intitle:"index of"
+"@example.test" site:pastebin.com
+site:*.example.test -www
 ```
 
 ---
@@ -772,8 +776,9 @@ mkdir -p ~/osint-tools && cd ~/osint-tools
 
 git clone https://github.com/laramies/theHarvester
 cd theHarvester
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+# Current upstream is a uv project (no requirements.txt); uv fetches the pinned Python
+uv sync
+uv run theHarvester -h
 cd ..
 
 git clone https://github.com/smicallef/spiderfoot
@@ -791,9 +796,10 @@ cd ..
 
 **Go-based installs:**
 ```bash
-go install -v github.com/owasp-amass/amass/v4/...@latest
+go install -v github.com/owasp-amass/amass/v5/cmd/amass@latest
 go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
-go install github.com/sundowndev/phoneinfoga/v2/cmd/phoneinfoga@latest
+# PhoneInfoga: install a pinned release binary after verifying its published checksum.
+# https://sundowndev.github.io/phoneinfoga/getting-started/install/
 ```
 
 ---

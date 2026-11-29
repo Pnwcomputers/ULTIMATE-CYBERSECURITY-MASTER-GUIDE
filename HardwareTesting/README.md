@@ -233,7 +233,8 @@ glxinfo -B
 These are useful for manual benchmarking, client demonstrations, or deeper comparative testing. Availability can vary by Manjaro repository/AUR status, so verify with `pamac search` if any package fails.
 
 ```bash
-pamac build mprime-bin kdiskmark unigine-superposition phoronix-test-suite
+pamac build mprime-bin unigine-superposition phoronix-test-suite
+sudo pacman -S --needed kdiskmark   # in the official extra repository, not the AUR
 ```
 
 If `phoronix-test-suite` is available from your configured Manjaro repositories, it may also be installed with:
@@ -347,7 +348,7 @@ sudo python3 py/full_hw_suite.py --client "Client Name"
 ### RAM-only Diagnostic
 
 ```bash
-sudo python3 py/standalone_ram_tester.py --client "Client Name" --memtester-size 4G --passes 3
+sudo python3 py/standalone_ram_tester.py   # v2.0: no CLI options; prompts for client name, size/passes set by constants in the script
 ```
 
 ### Reliability Soak Before Returning Hardware To A Client

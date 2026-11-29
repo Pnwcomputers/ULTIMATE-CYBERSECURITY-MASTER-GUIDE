@@ -122,8 +122,8 @@ Baseline `[DEFAULT]` section in `jail.local`:
 ```ini
 [DEFAULT]
 # Never ban these — include only management addresses you trust
-ignoreip = 127.0.0.1/8 ::1 192.168.1.0/24
-# Replace the example subnet with your actual management IPs/subnets.
+ignoreip = 127.0.0.1/8 ::1 192.0.2.0/24
+# 192.0.2.0/24 is a documentation range (RFC 5737); replace it with your actual management IPs/subnets.
 
 # How long a ban lasts (seconds)
 bantime = 3600
@@ -215,7 +215,7 @@ sudo fail2ban-client status sshd
 sudo fail2ban-client set sshd unbanip "$approved_ip"
 ```
 
-**Dump the fully-resolved effective config** — invaluable when a jail isn't behaving as expected, since it shows the merged result of `jail.conf` → `jail.local` → `jail.d/*.conf`:
+**Dump the fully-resolved effective config** — invaluable when a jail isn't behaving as expected, since it shows the merged result of `jail.conf` → `jail.d/*.conf` → `jail.local` → `jail.d/*.local` (the read order documented in `man jail.conf`; later files win):
 
 ```bash
 sudo fail2ban-client -d

@@ -127,7 +127,7 @@ A web assessment generally proceeds in phases (detailed in
 - [`/OSINT`](../OSINT/) - Reconnaissance that precedes a web assessment
 - [`/Scripts`](../Scripts/) - Automation and payload references
 - [`ultimate_cybersecurity_master_guide.md`](../ultimate_cybersecurity_master_guide.md) - Web Application Reconnaissance / Vulnerabilities (summary sections)
-- [`advanced_techniques_part2.md`](../advanced_techniques_part2.md) - Advanced Web Application Attacks
+- [`advanced_techniques_part2.md`](../advanced_techniques_part2.md#web-application-security) - Defensive web application patterns (template/command execution, XML, database and API inputs)
 
 ---
 

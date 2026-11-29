@@ -143,6 +143,7 @@ flowchart TD
 | **[bladeRF](https://www.nuand.com/), [USRP](https://www.ettus.com/), [LimeSDR](https://github.com/myriadrf/LimeSuite)** | SDR families with model-dependent RX/TX and duplex capabilities | Higher-bandwidth or synchronized research setups; verify the model, RF board, clocking, and host throughput. |
 | **[Flipper Zero](https://docs.flipper.net/zero/sub-ghz)** | Sub-GHz packet functions plus separate LF/NFC features | Supported device and credential triage. It is not a general wideband IQ SDR; region, firmware, and protocol support matter. |
 | **[YARD Stick One](https://greatscottgadgets.com/yardstickone/)** | Half-duplex Sub-GHz packet transceiver | Supported ASK/OOK/FSK/MSK-family work through rfcat. Official bands: 300–348, 391–464, and 782–928 MHz. It is not a general IQ receiver. |
+| **[Ubertooth One](https://github.com/greatscottgadgets/ubertooth)** | 2.4 GHz open-source wireless development platform | Bluetooth experimentation and monitoring within the project's supported firmware/host tools; not a wideband IQ SDR or a guaranteed full-band hopping-connection sniffer. See [Bluetooth analysis](sdr.md#bluetooth-analysis). |
 | **Monitor-mode Wi-Fi / BLE / IEEE 802.15.4 adapters** | Protocol-specific reception | Often the best route to decoded frames. Verify chipset, driver, band, PHY, channel-following, and firmware support. |
 
 **Tuning range is not decoding capability.** Seeing energy at a frequency does not mean the receiver can capture the whole waveform or that software can decode it. HackRF One's 20 MS/s limit represents approximately 20 MHz of nominal instantaneous complex-IQ span, with less useful bandwidth near filter edges. A sweeping survey is not simultaneous recording of the entire sweep range. See the [hardware and capture reference](target_frequencies_protocols.md).
@@ -178,7 +179,7 @@ Tool roles below describe their intended function. They do not guarantee support
 | **[dump1090](https://github.com/flightaware/dump1090)** | 1090 MHz Mode S / ADS-B reception | Does not decode 978 MHz UAT; use a suitable UAT decoder for that link. |
 | **[Kismet](../Wardriving/kismet.md)** | Discovery and monitoring through supported data sources | Wi-Fi, Bluetooth, and SDR-related support depend on source hardware and helpers. |
 | **[Kalibrate-RTL](https://github.com/steve-m/kalibrate-rtl)** | Estimate receiver frequency error using GSM signals | Requires suitable local signals and compatible software; not a general precision calibration guarantee. |
-| **[gr-gsm](https://github.com/ptrkrysik/gr-gsm)** | GSM reception and analysis tools | Verify the chosen branch/package and GNU Radio compatibility. It is not accurately described as a turnkey IMSI catcher. |
+| **[gr-gsm](https://github.com/ptrkrysik/gr-gsm)** | GSM reception and analysis tools | Upstream v1.0.x (v1.0.0 and v1.0.1) targets GNU Radio 3.10 only and distribution packages may lag, so build from source per the upstream README (see the [GLOSSARY status note](../GLOSSARY.md#deprecated--renamed-tooling)). It is not accurately described as a turnkey IMSI catcher. |
 
 <a id="2-waveform-and-protocol-analysis"></a>
 ### 2. Waveform & Protocol Analysis
@@ -270,7 +271,20 @@ No decoded output can mean the wrong channel, unsupported PHY, weak signal, over
 - [ ] For contained RF tests, calculate attenuation and receiver input levels and validate containment at the test frequencies.
 - [ ] Check bias-tee voltage, antenna/filter connections, and stop conditions.
 - [ ] Avoid interference with unrelated systems; do not radiate disruptive test signals into operational networks.
-- [ ] Log test settings, observations, and the restoration of normal operation.
+- [ ] Confirm the transmit power is within the applicable limit for the band and service, or that the RF path is fully cabled and attenuated.
+- [ ] Keep transmissions as short as the test requires, and stop immediately if interference is observed.
+- [ ] Log time, frequency, power, duration, purpose, test settings, observations, and the restoration of normal operation (see the [HackRF activity log template](hackrf.md#101-activity-log-template)).
+
+<a id="frequencies-never-used-for-test-transmissions"></a>
+**Frequencies never used for test transmissions.** Treat these as recognition-only; do not radiate test signals on or near them:
+
+| Service | Examples | Reference |
+|---|---|---|
+| Aviation | 121.5 MHz aeronautical emergency; 1090 MHz Mode S / ADS-B | [Master list](target_frequencies_protocols.md) |
+| Distress beacons | 406.0–406.1 MHz COSPAS-SARSAT emergency beacons | [COSPAS-SARSAT](https://www.cospas-sarsat.int/) |
+| GNSS | GPS L1 1575.42 MHz and L2 1227.60 MHz (and other GNSS signals) | [Master list](target_frequencies_protocols.md) |
+| Cellular | Licensed mobile bands such as 700/850 MHz, 1900 MHz PCS, and AWS 1700/2100 MHz | Carrier licenses; test only on an authorized, isolated test network |
+| Public safety and marine | Public-safety land-mobile systems; marine distress such as VHF channel 16 (156.800 MHz) | [Master list](target_frequencies_protocols.md) |
 
 An ISM band, low transmit power, device ownership, or a Faraday bag does not by itself establish permission or adequate containment. A dummy load reduces radiation from its connected RF port; cables, enclosures, and other paths can still leak.
 
@@ -298,11 +312,27 @@ Read-only memory access can still involve RF transmissions or sensitive informat
 | Receiving, decoding, storing, or sharing traffic | These are separate activities. Unencrypted traffic is not automatically public or unrestricted; applicable exceptions and privacy rules matter. |
 | Jamming or disrupting communications | FCC guidance prohibits jammer use by the public. Ownership of nearby equipment or property does not create a general exemption. |
 | Testing credentials or access systems | Authorization must cover the credential, relevant system, and intended operation. Possession of a card does not necessarily authorize duplication or access-system testing. |
-| Aviation, GNSS, emergency, medical, or other operational systems | Do not introduce disruptive signals. Specialist research requires appropriate authorization and an engineered test environment. |
+| Aviation, GNSS, emergency, medical, or other operational systems | Do not introduce disruptive signals. Specialist research requires appropriate authorization and an engineered test environment. Do not transmit simulated GNSS signals over the air without specific regulatory authorization; an RF enclosure reduces emissions but does not by itself establish authorization or compliance. |
+| Cell-site simulators ("IMSI catchers") | Operating one transmits on licensed cellular spectrum and can capture subscriber identifiers. Do not operate one outside a specifically authorized, isolated test network. |
 
-Sources: [FCC Part 15 rules](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15), [amateur service rules](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97), [FCC jammer guidance](https://www.fcc.gov/enforcement/areas/jammers), and [18 USC § 2511](https://uscode.house.gov/us/usc/119-136/t18/s2511/).
+Sources: [FCC Part 15 rules](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15), [amateur service rules](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97), [FCC jammer guidance](https://www.fcc.gov/enforcement/areas/jammers), [47 U.S.C. § 333](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title47-section333&num=0&edition=prelim) (willful or malicious interference), and [18 USC § 2511](https://uscode.house.gov/us/usc/119-136/t18/s2511/).
 
 This README does not assign blanket criminal classifications, fine amounts, or prison terms to technical activities. Legal consequences depend on the conduct, applicable law, authorization, and other facts. Wi-Fi deauthentication is a protocol-layer action and is not technically identical to RF noise jamming, although either can cause disruption.
+
+<a id="amateur-radio-licensing"></a>
+### Amateur Radio (HAM) Licensing
+
+A US amateur license authorizes transmission only on amateur frequencies, within the license class's privileges and the Part 97 rules. For example, amateur rules generally prohibit messages encoded to obscure their meaning ([47 CFR 97.113](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113)). It does not authorize cellular, aviation, ISM-device, or other non-amateur transmissions.
+
+| License class | Exam | Privileges (summary) |
+|---|---|---|
+| **Technician** | 35 questions | VHF and higher amateur frequencies (for example 2 m / 144 MHz and 70 cm / 440 MHz), plus limited HF privileges. |
+| **General** | Additional 35-question exam | Some operating privileges on all amateur bands and modes, including most HF. |
+| **Amateur Extra** | Additional 50-question exam | All available US amateur privileges on every band and mode. |
+
+**Recommended:** If your SDR work includes transmitting, get at least a Technician license and keep that transmitting within amateur privileges.
+
+Study resources: [ARRL licensing information](https://www.arrl.org/getting-licensed) · [HamStudy.org](https://hamstudy.org/) · [Ham Radio Prep](https://hamradioprep.com/).
 
 <a id="repository-terms-and-warranty-notice"></a>
 ### Repository Terms & Warranty Notice

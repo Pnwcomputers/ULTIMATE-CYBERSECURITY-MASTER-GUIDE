@@ -12,7 +12,7 @@ The [Link Check workflow](../.github/workflows/link-check.yml) verifies relative
 | Private lab HTTP | `http://192.168.1.50:9000` (documentation address) | Mark **lab-only**; do not expose authenticated admin UI or credentials over untrusted LAN/WAN; use TLS or VPN/management controls |
 | Container-internal HTTP | `http://opensearch:9200`, `http://mongodb:27017` | Potentially appropriate inside a segmented container network; not suitable as an internet URL |
 | IMDS link-local HTTP | `http://169.254.169.254/latest` | AWS instance metadata endpoints are special host-local services; use IMDSv2 token flow and host controls; do not “fix” by changing scheme blindly |
-| Test/attack demonstration | `http://target.com`, `http://attacker/...` | Synthetic targets and offensive examples are not a recommendation to use plaintext on actual networks |
+| Test/attack demonstration | `http://example.test`, `http://attacker/...` | Synthetic targets and offensive examples are not a recommendation to use plaintext on actual networks |
 | Historical signature-test endpoint | `testmynids.org` | The current [Suricata verification procedure](../IncidentResponse/IDS%26IPS/suricata+zeek.md#-validation--testing) uses an approved local capture and matching benign controls. |
 | Tor onion service | `http://example.onion` (illustrative only) | Tor-specific destination; must be reviewed for authenticity, v3 address and the site's trust boundary; plain HTTP string alone does not establish public-cleartext routing |
 | External vendor reference | Public `http://` documentation or downloads | Verify canonical HTTPS replacement **and content** from the official publisher; log redirect/status, maintenance date, license and required version |

@@ -99,6 +99,8 @@ unambiguous distance.
 | 450 Ω ladder line | 0.90 – 0.95 |
 | Semi-rigid (PTFE) | 0.70 |
 
+These are typical nominal values. Solid-PE and PTFE figures follow from the dielectric (roughly 0.66 and 0.70), but foam, hardline and branded low-loss cables vary by manufacturer and part number, so take the VF from the exact cable's datasheet when one is available.
+
 Wrong VF = proportionally wrong distance. If you don't know it, measure it
 (§6.2).
 
@@ -252,7 +254,9 @@ Requires access to both ends.
 | RG-8X | 1.0 | 3.4 | 6.3 | 9.5 |
 | RG-213 | 0.6 | 2.2 | 4.2 | 6.5 |
 | RG-6 (foam) | 0.6 | 2.2 | 4.0 | 5.9 |
-| LMR-400 | 0.3 | 1.3 | 2.4 | 3.5 |
+| LMR-400 | — | 1.5 | 2.7 | 3.9 |
+
+LMR-400 150/450/900 MHz values follow the Times Microwave typical-attenuation figures ([LMR-400 datasheet](https://timesmicrowave.com/wp-content/uploads/2022/06/lmr-400-datasheet.pdf)); no 10 MHz value is given here because that datasheet's table does not list one. The RG-type rows are generic approximations: loss varies by manufacturer, construction (solid vs foam dielectric, shield type) and part number, so use the exact cable's datasheet.
 
 **A cable measuring more than about 1 dB worse than spec is degraded** — water
 ingress, oxidized shield, or damaged dielectric. Replace it.

@@ -38,8 +38,8 @@ import sys
 gnmap_re = re.compile('Host: (.*)Ports:')
 version_re = re.compile('# Nmap 6.25 scan initiated')
 host_re = re.compile('Host: (.*) .*Ports:')
-ports_re = re.compile('Ports: (.*)\sIgnored State:')
-os_re = re.compile('OS: (.*)\sSeq Index:')
+ports_re = re.compile(r'Ports: (.*)\sIgnored State:')
+os_re = re.compile(r'OS: (.*)\sSeq Index:')
 
 
 #-----------------------------------------------------------------------------

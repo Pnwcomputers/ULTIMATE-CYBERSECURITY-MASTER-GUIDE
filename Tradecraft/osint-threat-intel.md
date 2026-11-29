@@ -75,32 +75,32 @@ Passive reconnaissance normally uses third-party datasets without directly query
  
 ```
 # Site-specific search
-site:target.com
+site:example.test
  
 # Find exposed files
-site:target.com filetype:pdf OR filetype:xlsx OR filetype:docx
+site:example.test filetype:pdf OR filetype:xlsx OR filetype:docx
  
 # Find login portals
-site:target.com inurl:login OR inurl:portal OR inurl:admin
+site:example.test inurl:login OR inurl:portal OR inurl:admin
  
 # Exposed credentials/config files
-site:target.com filetype:env OR filetype:config OR filetype:cfg
+site:example.test filetype:env OR filetype:config OR filetype:cfg
  
 # Find subdomains
-site:*.target.com -site:www.target.com
+site:*.example.test -site:www.example.test
  
 # For independently archived historical pages, consult a trusted archive's
 # published collections and document capture date and privacy implications.
 # Google's former cache: operator has been discontinued.
  
 # Find specific text on pages
-site:target.com "internal use only" OR "confidential"
+site:example.test "internal use only" OR "confidential"
  
 # Exposed directories
-site:target.com intitle:"index of"
+site:example.test intitle:"index of"
  
 # Find tech stack clues
-site:target.com intext:"powered by" OR intext:"built with"
+site:example.test intext:"powered by" OR intext:"built with"
 ```
  
 Google's [Search Central update log](https://developers.google.com/search/updates) confirms that the former `cache:` operator no longer works. Archive lookup can still disclose the searched URL or material to an archive provider; verify available captures and their actual dates rather than claiming such methods always evade target logging.
@@ -111,16 +111,16 @@ The marked reference blocks mix provider query syntax, interactive prompts and l
  
 ```text
 # Search by organization
-org:"Target Corporation"
+org:"AUTHORIZED_ORG_NAME"
  
 # Search by hostname
-hostname:target.com
+hostname:example.test
  
 # Find specific services
 org:"Target" port:3389           # RDP
 org:"Target" port:22 product:OpenSSH
 org:"Target" http.title:"admin"  # Admin panels
-org:"Target" ssl.cert.subject.cn:"target.com"
+org:"Target" ssl.cert.subject.cn:"example.test"
  
 # Find industrial/IoT
 org:"Target" product:"Schneider Electric"
@@ -132,23 +132,23 @@ vuln:CVE-2021-44228              # Log4Shell exposed
 # Shodan CLI
 shodan search --fields ip_str,port,org,hostnames "org:Target"
 shodan host <IP>
-shodan domain target.com
+shodan domain example.test
 ```
  
 ### Censys
  
 ```text
 # Search certificates
-parsed.names: target.com
+names: example.test
  
 # Search services by org
-autonomous_system.organization: "Target Corp"
+autonomous_system.name: "AUTHORIZED_ORG_NAME"
  
 # Find specific software
 services.software.product: "Microsoft Exchange"
  
 # Censys CLI
-censys search "parsed.names: target.com" --index certificates
+censys search "names: example.test" --index-type certificates
 censys view <IP>
 ```
  
@@ -156,7 +156,7 @@ censys view <IP>
  
 ```text
 # WHOIS lookup
-whois target.com
+whois example.test
 whois <IP>
  
 # Bulk WHOIS
@@ -177,14 +177,14 @@ CT logs record every issued TLS certificate - excellent for subdomain discovery:
  
 ```bash
 # crt.sh
-curl -s "https://crt.sh/?q=%25.target.com&output=json" | jq -r '.[].name_value' | sort -u
+curl -s "https://crt.sh/?q=%25.example.test&output=json" | jq -r '.[].name_value' | sort -u
  
 # Certificate search tools
-amass enum -passive -d target.com
-subfinder -d target.com -silent
+amass enum -passive -d example.test   # Amass v5: -passive is deprecated (passive is the default)
+subfinder -d example.test -silent
  
 # certspotter
-curl -s "https://api.certspotter.com/v1/issuances?domain=target.com&include_subdomains=true&expand=dns_names" | jq -r '.[].dns_names[]'
+curl -s "https://api.certspotter.com/v1/issuances?domain=example.test&include_subdomains=true&expand=dns_names" | jq -r '.[].dns_names[]'
 ```
  
 ---
@@ -195,17 +195,17 @@ curl -s "https://api.certspotter.com/v1/issuances?domain=target.com&include_subd
  
 ```bash
 # Passive (no direct contact with target)
-amass enum -passive -d target.com
-subfinder -d target.com
-assetfinder --subs-only target.com
-findomain -t target.com
+amass enum -d example.test   # passive is the default in Amass v5
+subfinder -d example.test
+assetfinder --subs-only example.test
+findomain -t example.test
  
 # Certificate transparency
-ctfr.py -d target.com
+ctfr.py -d example.test
  
 # DNS brute force (active - makes DNS queries)
-amass enum -brute -d target.com -w /opt/wordlists/subdomains-top1million.txt
-gobuster dns -d target.com -w /opt/SecLists/Discovery/DNS/bitquark-subdomains-top100000.txt
+amass enum -brute -d example.test -w /opt/wordlists/subdomains-top1million.txt
+gobuster dns -d example.test -w /opt/SecLists/Discovery/DNS/bitquark-subdomains-top100000.txt
  
 # Combine and deduplicate
 cat amass.txt subfinder.txt assetfinder.txt | sort -u > all_subdomains.txt
@@ -215,18 +215,18 @@ cat amass.txt subfinder.txt assetfinder.txt | sort -u > all_subdomains.txt
  
 ```text
 # Full DNS enumeration
-dig target.com ANY
-dig target.com MX
-dig target.com TXT        # SPF, DMARC, DKIM, domain verification tokens
-dig target.com NS
-dig target.com SOA
+dig example.test ANY
+dig example.test MX
+dig example.test TXT        # SPF, DMARC, DKIM, domain verification tokens
+dig example.test NS
+dig example.test SOA
  
 # Reverse DNS
 dig -x <IP>
 host <IP>
  
 # Zone transfer attempt (rarely works, worth trying)
-dig axfr target.com @ns1.target.com
+dig axfr example.test @ns1.example.test
  
 # DNS history (passive)
 securitytrails.com
@@ -243,7 +243,7 @@ Microsoft documented August 1, 2026 as the [standalone Defender TI retirement da
  
 # Get IP ranges for an ASN
 whois -h whois.radb.net -- '-i origin AS12345'
-curl -s "https://bgpview.io/asn/12345" | jq '.data.ipv4_prefixes[].prefix'
+curl -s "https://api.bgpview.io/asn/12345/prefixes" | jq '.data.ipv4_prefixes[].prefix'
  
 # Reverse lookup all IPs in a range
 nmap -sL 192.168.1.0/24 | grep "Nmap scan report"
@@ -256,7 +256,7 @@ shodan search "net:192.168.1.0/24"
  
 ```bash
 # Identify email service providers
-dig target.com MX
+dig example.test MX
  
 # Common MX indicators:
 # *.google.com       → Google Workspace
@@ -266,10 +266,10 @@ dig target.com MX
 # *.barracuda.com    → Barracuda
  
 # Find email security posture via TXT
-dig target.com TXT | grep -i "spf\|dmarc\|dkim"
+dig example.test TXT | grep -i "spf\|dmarc\|dkim"
  
 # DMARC
-dig _dmarc.target.com TXT
+dig _dmarc.example.test TXT
  
 # DMARC policy analysis (p= values are DMARC, not SPF)
 # p=none  → monitoring only (no enforcement)
@@ -286,18 +286,18 @@ dig _dmarc.target.com TXT
  
 ```bash
 # whatweb
-whatweb -a 3 https://target.com
+whatweb -a 3 https://example.test
  
-# Wappalyzer CLI
-wappalyzer https://target.com
+# Wappalyzer: the open-source npm CLI is no longer supported (npm "wappalyzer" 7.0.3 marked unsupported);
+# use the official browser extension or Wappalyzer's commercial API instead.
  
-# BuiltWith (web): https://builtwith.com/target.com
+# BuiltWith (web): https://builtwith.com/example.test
  
 # Manual headers inspection
-curl -I https://target.com | grep -i "server\|x-powered-by\|x-aspnet\|via"
+curl -I https://example.test | grep -i "server\|x-powered-by\|x-aspnet\|via"
  
 # Nikto (active scan)
-nikto -h https://target.com -ssl
+nikto -h https://example.test -ssl
 ```
  
 ### Web Archive & Historical Data
@@ -308,13 +308,13 @@ curl --fail --show-error --location --proto '=https' --proto-redir '=https' \
   'https://web.archive.org/cdx/search/cdx?url=example.com&output=json&limit=20'
  
 # Waybackurls - extract all historical URLs
-waybackurls target.com | sort -u > wayback_urls.txt
+waybackurls example.test | sort -u > wayback_urls.txt
  
 # Find old admin panels, exposed files, decommissioned services
 cat wayback_urls.txt | grep -i "admin\|login\|backup\|config\|\.env\|\.git"
  
 # gau - get all URLs from multiple sources
-gau target.com | sort -u
+gau example.test | sort -u
 ```
  
 The [Internet Archive CDX reference](https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md) explains query parameters and JSON output. API responses may be unavailable, incomplete or rate-limited; missing results do not establish that a resource was never archived. Review archived URLs before making any active requests.
@@ -323,21 +323,21 @@ The [Internet Archive CDX reference](https://github.com/internetarchive/wayback/
  
 ```bash
 # Search GitHub for target
-# https://github.com/search?q=target.com&type=code
+# https://github.com/search?q=example.test&type=code
  
 # Trufflehog - scan for secrets in git history
-trufflehog git https://github.com/targetorg/repo
-trufflehog github --org=targetorg
+trufflehog git https://github.com/AUTHORIZED_ORG_SLUG/repo
+trufflehog github --org=AUTHORIZED_ORG_SLUG
  
-# Gitrob - find sensitive files in GitHub repos
-gitrob targetorg
+# Gitrob - find sensitive files in GitHub repos (archived/read-only since Jan 13, 2023)
+gitrob AUTHORIZED_ORG_SLUG
  
 # Search for hardcoded credentials
 # Dorks:
-# site:github.com "target.com" password
-# site:github.com "target.com" api_key
-# site:github.com "target.com" secret
-# site:pastebin.com "target.com"
+# site:github.com "example.test" password
+# site:github.com "example.test" api_key
+# site:github.com "example.test" secret
+# site:pastebin.com "example.test"
 ```
  
 ### Job Postings as Intelligence
@@ -383,7 +383,7 @@ https://www.foia.gov/
  
 ```bash
 # Hunter.io - find email format and addresses
-curl "https://api.hunter.io/v2/domain-search?domain=target.com&api_key=KEY"
+curl "https://api.hunter.io/v2/domain-search?domain=example.test&api_key=KEY"
  
 # Email permutation
 # Common formats: firstname.lastname@, f.lastname@, firstnamel@, firstname@
@@ -392,7 +392,7 @@ curl "https://api.hunter.io/v2/domain-search?domain=target.com&api_key=KEY"
 # Active SMTP recipient enumeration (this contacts the target mail server and may reveal recipient validity).
 # Use only with explicit owner-approved scope and conservative rate limits.
 # Prefer an authorized directory/API or provider test service where available.
-smtp-user-enum -M RCPT -u firstname.lastname -d target.com -D target.com -t mail.target.com
+smtp-user-enum -M RCPT -u firstname.lastname -D example.test -t mail.example.test   # -d is debug output, not domain
 ```
  
 ### Key Personnel Research
@@ -402,10 +402,10 @@ smtp-user-enum -M RCPT -u firstname.lastname -d target.com -D target.com -t mail
 # Search: site:linkedin.com/in "target company" "security engineer"
  
 # Twitter/X: Find employees discussing internal issues
-# site:twitter.com "target company" OR "workingatTarget"
+# site:twitter.com "authorized organization" OR "WorkingAtAuthorizedOrg"
  
 # GitHub: Find employee repos
-# site:github.com "target.com" in:profile
+# site:github.com "example.test" in:profile
  
 # Conference talks: Find presentations by target employees
 # site:youtube.com OR site:slideshare.net "target company" devcon security
@@ -442,15 +442,15 @@ exiftool image.jpg | grep -i "GPS\|Location\|Latitude\|Longitude"
 # Instagram
 # Picuki.com - view without account
 # Imginn.com - view posts and stories
-# Osintgram - pip install osintgram
+# Osintgram - not on PyPI; install from the Datalux/Osintgram GitHub repository
  
 # Facebook
 # Facebook Advanced Search: facebook.com/search/
 # Sowsearch.info - search by phone, email
  
 # LinkedIn
-# Search without login: site:linkedin.com/in "John Smith" "Target Corp"
-# Proxycurl API - scrape LinkedIn profiles
+# Search without login: site:linkedin.com/in "John Smith" "AUTHORIZED_ORG_NAME"
+# Proxycurl API - shut down July 2025 after LinkedIn litigation (no longer available)
 ```
  
 ### Image Reverse Search & Geolocation
@@ -476,13 +476,13 @@ exiftool image.jpg | grep -i "GPS\|Location\|Latitude\|Longitude"
  
 ```bash
 # HaveIBeenPwned API
-curl "https://haveibeenpwned.com/api/v3/breachedaccount/user@target.com" \
+curl "https://haveibeenpwned.com/api/v3/breachedaccount/user@example.test" \
   -H "hibp-api-key: YOUR_KEY"
  
-# DeHashed (credential search)
-curl -H 'Accept: application/json' \
-  -u "email:api_key" \
-  "https://api.dehashed.com/search?query=domain%3Atarget.com&size=100"
+# DeHashed (credential search; paid API key required)
+# DeHashed has changed its API version, endpoint and authentication scheme over time;
+# build requests from DeHashed's current official API documentation (linked from
+# dehashed.com) rather than from older examples.
  
 # IntelX (intelligence X)
 # https://intelx.io/ - search pastes, dark web, file sharing
@@ -504,7 +504,7 @@ curl "https://ahmia.fi/search/?q=target+company"
  
 # Key forums/markets to monitor (for CTI purposes):
 # Exploit.in, XSS.is, BreachForums (frequently seized/relaunched)
-# RaaS sites: LockBit, ALPHV/BlackCat leak sites
+# RaaS sites: LockBit, ALPHV/BlackCat leak sites (ALPHV went offline after its March 2024 exit scam)
  
 # Commercial services:
 # Recorded Future, Flashpoint, Intel 471
@@ -547,15 +547,15 @@ curl "https://ahmia.fi/search/?q=target+company"
 ```text
 # CLI usage
 vt file <hash>
-vt url https://suspicious-url.com
+vt url https://malicious.example
 vt ip 1.2.3.4
-vt domain evil.com
+vt domain malicious.example
  
 # Search for related infrastructure
-vt search "entity:domain name:*.evil.com"
+vt search "entity:domain name:*.malicious.example"
  
 # Find files communicating with C2
-vt search "behaviour_network:evil.com"
+vt search "behaviour_network:malicious.example"
  
 # Hunt for similar malware samples
 vt search "tag:trojan AND size:50kb+ AND type:peexe AND fs:2024-01-01+"
@@ -617,9 +617,10 @@ Collection → Validation → Enrichment → Scoring → Deployment → Expirati
  
 ```bash
 # TAXII - transport protocol for STIX feeds
-# cabby - TAXII client
-cabby discovery --host taxii.example.com --port 443 --use-https
-cabby collection-management --host taxii.example.com --port 443 --use-https
+# cabby - TAXII 1.0/1.1 client only; for STIX 2.x over TAXII 2.1 use OASIS taxii2-client
+# cabby installs taxii-* commands (there is no "cabby" binary); service paths are server-specific
+taxii-discovery --host taxii.example.com --port 443 --https --path /DISCOVERY_SERVICE_PATH
+taxii-collections --host taxii.example.com --port 443 --https --path /COLLECTION_MANAGEMENT_PATH
 ```
  
 ### Threat Actor Profiling
@@ -632,7 +633,7 @@ Suspected origin:
 Motivation: (financial, espionage, hacktivism, disruption)
 Target sectors:
 TTPs (MITRE ATT&CK):
-    Initial Access: T1566.001 (Spearphishing)
+    Initial Access: T1566.001 (Spearphishing Attachment)
     Execution: T1059.001 (PowerShell)
     Persistence: T1053.005 (Scheduled Task)
     ...
@@ -705,10 +706,10 @@ Run the same passive recon against your own organization:
  
 ```bash
 # Map your own attack surface
-amass enum -passive -d yourcompany.com
-subfinder -d yourcompany.com
+amass enum -d example.com   # passive by default in Amass v5
+subfinder -d example.com
 shodan search org:"Your Company"
-certspotter yourcompany.com
+certspotter example.com
 trufflehog github --org=yourcompany   # Find leaked credentials
 ```
  
@@ -716,21 +717,27 @@ trufflehog github --org=yourcompany   # Find leaked credentials
  
 ```bash
 # Convert MISP IOCs to Suricata/Snort rules
-misp2suri --misp-url https://misp.local --misp-key KEY --out /etc/suricata/rules/misp.rules
+# (there is no standard "misp2suri" tool; MISP exports Suricata rules via restSearch returnFormat "suricata")
+curl -s -H "Authorization: KEY" -H "Accept: application/json" -H "Content-Type: application/json" \
+  -d '{"returnFormat":"suricata","to_ids":true}' https://misp.local/events/restSearch -o /etc/suricata/rules/misp.rules
  
 # OpenCTI → ElasticSIEM connector
 # GitHub: OpenCTI-Platform/connectors/elastic-siem
  
 # Block at DNS (Pi-hole / OPNsense Unbound)
 # Use threat feeds: Abuse.ch URLHaus, Emerging Threats
-curl -s https://urlhaus.abuse.ch/downloads/hostfile/ | grep -v "^#" >> /etc/pihole/custom.list
+# Pi-hole: subscribe to the feed as a blocklist (stored in the gravity.db adlist table),
+# then rebuild gravity. Do not append feeds to custom.list: that file is for local DNS
+# records, and Pi-hole v6 keeps those as dns.hosts in /etc/pihole/pihole.toml.
+#   List URL: https://urlhaus.abuse.ch/downloads/hostfile/
+pihole -g
 ```
  
 ### Proactive Brand Monitoring
  
 ```bash
 # Monitor for new domains typosquatting your brand
-dnstwist --registered yourcompany.com
+dnstwist --registered example.com
  
 # Certificate transparency monitoring
 # certstream.calidog.io - real-time CT log stream
@@ -758,19 +765,20 @@ Most OSINT tools are Linux-native but many run on Windows. This section clarifie
 wsl --install -d Ubuntu
  
 # Or use a dedicated Kali/Ubuntu VM in VirtualBox/VMware
-# Kali Linux has most OSINT tools pre-installed under kali-tools-information-gathering
+# Kali Linux packages many OSINT tools in the kali-tools-information-gathering metapackage
  
 # Install Python-based OSINT tools natively on Windows
 pip install shodan           # Shodan CLI
 pip install censys           # Censys CLI
-pip install theHarvester     # theHarvester
+# theHarvester: PyPI "theHarvester" is a stale 2019 0.0.1 upload, not the current tool; use git clone + uv sync
 # TruffleHog v3: install a pinned release from the official release page; inspect the release and verify its published checksum/signature before use.
 # https://github.com/trufflesecurity/trufflehog/releases
 pip install dnstwist         # Domain typosquatting monitor
 pip install h8mail           # Email breach hunter
 pip install holehe            # Email account checker
 pip install maigret           # Username search
-go install github.com/sundowndev/phoneinfoga/v2/cmd/phoneinfoga@latest  # Phone number OSINT (Go binary; not on PyPI)
+# PhoneInfoga: use a pinned release binary and verify its published checksum.
+# https://sundowndev.github.io/phoneinfoga/getting-started/install/
  
 # Install go-based tools (requires Go on Windows)
 # https://go.dev/dl/
@@ -789,7 +797,7 @@ Maltego is one of the few OSINT tools that runs better on Windows than Linux - i
 # Available for Windows (installer), Linux (AppImage/deb), macOS
  
 # Free tier: Maltego CE (Community Edition)
-# - 12 results per transform (enough for recon work)
+# - Up to 24 results per transform (current Maltego CE docs; older releases capped at 12)
 # - Requires free account registration
  
 # Install transforms (data source connectors):
@@ -799,7 +807,8 @@ Maltego is one of the few OSINT tools that runs better on Windows than Linux - i
 #   HaveIBeenPwned   ← breach data lookups
 #   FullContact      ← person/email enrichment
 #   WhoisXML         ← domain registration data
-#   PassiveTotal     ← passive DNS, certificate data
+#   Passive DNS / certificate data (RiskIQ PassiveTotal was folded into Microsoft
+#   Defender Threat Intelligence; check the Transform Hub for what is currently offered)
 #   GitHub           ← find repos linked to targets
  
 # Core Maltego workflow:
@@ -814,17 +823,16 @@ Maltego is one of the few OSINT tools that runs better on Windows than Linux - i
 SpiderFoot automates OSINT collection from 200+ sources. Has both a web UI and CLI.
  
 ```powershell
-# Windows install
-pip install spiderfoot
-spiderfoot -l 127.0.0.1:5001    # Start web UI
+# Install (SpiderFoot is not on PyPI): clone the repo, then
+# pip3 install -r requirements.txt
+python3 ./sf.py -l 127.0.0.1:5001    # Start web UI
 # Open browser: http://127.0.0.1:5001
  
-# Linux install (same)
-pip3 install spiderfoot
-python3 -m spiderfoot -l 127.0.0.1:5001
+# Kali: sudo apt install spiderfoot (provides the spiderfoot command)
+spiderfoot -l 127.0.0.1:5001
  
 # CLI scan (no UI)
-spiderfoot -s target.com -t INTERNET_NAME -o tab > results.txt
+spiderfoot -s example.test -t INTERNET_NAME -o tab > results.txt
  
 # Key module categories:
 # Footprint   - passive recon (DNS, WHOIS, certificates, Shodan)
@@ -837,8 +845,7 @@ spiderfoot -s target.com -t INTERNET_NAME -o tab > results.txt
 A full-featured web reconnaissance framework with a console interface similar to Metasploit.
  
 ```text
-# Windows install
-pip install recon-ng
+# Windows: recon-ng is not on PyPI; clone the repo (below) or use WSL/Kali
 recon-ng
  
 # Linux install
@@ -867,23 +874,22 @@ cd recon-ng && pip3 install -r REQUIREMENTS
 Passive email, subdomain, and name harvesting from public sources.
  
 ```powershell
-# Windows
-pip install theHarvester
-theHarvester -d target.com -b all -l 500 -f results.html
+# Windows (PyPI "theHarvester" is a stale 2019 0.0.1 upload; upstream uses git clone + uv sync)
+# git clone https://github.com/laramies/theHarvester && cd theHarvester && uv sync
+uv run theHarvester -d example.test -b all -l 500 -f results   # -f writes XML and JSON, not HTML
  
 # Linux
 sudo apt install theharvester
-# or pip3 install theHarvester
+# or from source: uv sync && uv run theHarvester -h
  
 # Common usage
-theHarvester -d target.com -b google,bing,yahoo,linkedin,twitter -l 200
-theHarvester -d target.com -b shodan -l 100    # requires Shodan API key
-theHarvester -d target.com -b all -f report    # output HTML + XML report
+theHarvester -d example.test -b crtsh,certspotter,duckduckgo,yahoo -l 200
+theHarvester -d example.test -b shodan -l 100    # requires Shodan API key
+theHarvester -d example.test -b all -f report    # writes report.xml + report.json
  
 # Key sources (-b):
-# google, bing, yahoo          - search engine results
-# linkedin                     - LinkedIn email/name harvest
-# twitter                      - Twitter account harvest
+# duckduckgo, yahoo, brave     - search engine results
+# (google, bing, linkedin and twitter are not sources in current theHarvester releases, e.g. 4.11; run -h for the current list)
 # shodan                       - Shodan infrastructure data
 # certspotter, crtsh            - certificate transparency
 # dnsdumpster                  - DNS records
@@ -900,10 +906,10 @@ pip install shodan
 shodan init YOUR_API_KEY
  
 # Core commands
-shodan search org:"Target Corp"
-shodan search "hostname:target.com"
+shodan search org:"AUTHORIZED_ORG_NAME"
+shodan search "hostname:example.test"
 shodan host 1.2.3.4              # full host report
-shodan domain target.com         # DNS + subdomains + services
+shodan domain example.test         # DNS + subdomains + services
 shodan stats "org:Target"        # aggregate statistics
 shodan scan submit 192.168.1.0/24  # on-demand scan (uses scan credits)
  
@@ -925,19 +931,19 @@ pip install censys
 censys config    # prompts for API ID and secret
  
 # Search hosts
-censys search "autonomous_system.organization: Target Corp" --index hosts
+censys search "autonomous_system.name: AUTHORIZED_ORG_NAME" --index-type hosts
  
 # Search certificates
-censys search "parsed.names: target.com" --index certificates
+censys search "names: example.test" --index-type certificates
  
 # View specific host
-censys view 1.2.3.4 --index hosts
+censys view 1.2.3.4 --index-type hosts
  
 # Python API (for scripting)
 python3 << 'EOF'
 from censys.search import CensysHosts
 h = CensysHosts()
-results = h.search("autonomous_system.organization: Target Corp", per_page=100)
+results = h.search("autonomous_system.name: AUTHORIZED_ORG_NAME", per_page=100)
 for host in results:
     print(host['ip'], host.get('services', []))
 EOF
@@ -951,25 +957,25 @@ The most comprehensive subdomain enumeration tool. Runs on both platforms.
 # Windows install
 # Download binary from https://github.com/owasp-amass/amass/releases
 # Or via Go:
-go install github.com/owasp-amass/amass/v4/...@master
+go install -v github.com/owasp-amass/amass/v5/cmd/amass@latest   # current major version is v5
  
 # Linux install
 sudo apt install amass
-# or snap:
-snap install amass
+# Avoid the snap: its stable channel is Amass v3.19.2 (released 2022), so the v5 syntax below will not work with it
  
 # Passive enumeration (no direct contact with target)
-amass enum -passive -d target.com -o subdomains.txt
+amass enum -d example.test                          # passive is the default in Amass v5; -passive is deprecated
+amass subs -names -d example.test -o subdomains.txt  # v5 enum has no -o flag; read results back with "subs"
  
 # Active enumeration with brute force
-amass enum -active -brute -d target.com -w /usr/share/wordlists/subdomains.txt
+amass enum -active -brute -d example.test -w /usr/share/wordlists/subdomains.txt
  
 # Use API keys for more results (configure in ~/.config/amass/datasources.yaml)
 # Supports: Shodan, Censys, VirusTotal, SecurityTrails, WhoisXML, etc.
  
 # Visualize the attack surface
-amass viz -d3 -d target.com -o viz.html   # Interactive D3 graph
-amass viz -dot -d target.com -o viz.dot   # Graphviz format
+amass viz -d3 -d example.test -o viz_out/   # Interactive D3 graph (-o is an output directory in v5)
+amass viz -dot -d example.test -o viz_out/  # Graphviz format
 ```
  
 ### trufflehog (Windows/Linux)
@@ -985,20 +991,20 @@ Scans git repositories and other sources for leaked credentials and secrets.
 # Install a pinned official release after verifying provenance and its published checksum/signature.
  
 # Scan a GitHub org for leaked secrets
-trufflehog github --org=targetorg --only-verified
+trufflehog github --org=AUTHORIZED_ORG_SLUG --results=verified
  
 # Scan a specific repo
-trufflehog git https://github.com/targetorg/repo --only-verified
+trufflehog git https://github.com/AUTHORIZED_ORG_SLUG/repo --results=verified
  
 # Scan local directory
-trufflehog filesystem /path/to/cloned/repos --only-verified
+trufflehog filesystem /path/to/cloned/repos --results=verified
  
 # Scan S3 bucket
 trufflehog s3 --bucket=target-bucket
  
 # Output formats
-trufflehog github --org=targetorg --json    # machine-readable
-trufflehog github --org=targetorg --csv     # spreadsheet-friendly
+trufflehog github --org=AUTHORIZED_ORG_SLUG --json    # machine-readable
+# (TruffleHog has no --csv option; convert the --json output if a spreadsheet is needed)
 ```
  
 ### dnstwist (Windows/Linux)
@@ -1014,19 +1020,19 @@ pip3 install dnstwist
 # or: sudo apt install dnstwist
  
 # Find registered lookalike domains
-dnstwist --registered target.com
+dnstwist --registered example.test
  
 # Check for MX records (phishing-ready domains)
-dnstwist --registered --mxcheck target.com
+dnstwist --registered --mxcheck example.test
  
-# Check for fuzzy hashing similarity (visual lookalikes)
-dnstwist --registered --ssdeep target.com
+# Fuzzy-hash similarity of page content (--ssdeep is deprecated in favor of --lsh; -p/--phash is the visual check)
+dnstwist --registered --lsh ssdeep example.test
  
 # Output to CSV for reporting
-dnstwist --registered --format csv target.com > lookalikes.csv
+dnstwist --registered --format csv example.test > lookalikes.csv
  
 # JSON output for integration
-dnstwist --registered --format json target.com > lookalikes.json
+dnstwist --registered --format json example.test > lookalikes.json
  
 # Common permutation types found:
 # Homoglyph      - rn vs m, 0 vs o, 1 vs l
@@ -1047,21 +1053,21 @@ Searches breach databases for email addresses associated with a target domain.
 # Install on Windows or Linux
 pip install h8mail
  
-# Search for emails from a domain in known breaches
-h8mail -t target.com
- 
 # Search specific email
-h8mail -t employee@target.com
+h8mail -t employee@example.test
  
 # Use with API keys for more sources (HaveIBeenPwned, Hunter.io, etc.)
-# Configure in h8mail.ini:
-# [hibp]
-# api_key = YOUR_KEY
+# Generate a template config (writes h8mail_config.ini in the current directory):
+h8mail -g
+# Then uncomment and fill keys under its [h8mail] section, e.g.:
+# hibp = YOUR_KEY
  
-h8mail -t target.com -c h8mail.ini
+# Domain search: -t expects email targets unless a custom query type is given;
+# -q domain is supported by premium APIs configured in the config file
+h8mail -t example.test -q domain -c h8mail_config.ini
  
-# Output to file
-h8mail -t target.com --output results.csv
+# Output to file (CSV)
+h8mail -t employee@example.test -c h8mail_config.ini --output results.csv
 ```
  
 ### OSINT VM Setup (Trace Labs / Kali)
@@ -1072,10 +1078,10 @@ For a fully pre-configured Linux OSINT environment:
 # Kali Linux - includes most OSINT tools under information-gathering
 sudo apt install kali-tools-information-gathering
  
-# Key tools installed:
-# maltego, recon-ng, theharvester, amass, spiderfoot,
-# dnsx, subfinder, gobuster, whatweb, nikto, nmap,
-# dmitry, fierce, dnsenum, dnsrecon, enum4linux
+# Key tools installed (per the metapackage dependencies):
+# maltego, recon-ng, theharvester, nmap, masscan, smtp-user-enum,
+# dmitry, fierce, dnsenum, dnsrecon, enum4linux, wafw00f
+# (amass, spiderfoot, subfinder, gobuster, whatweb, nikto are separate packages)
  
 # Trace Labs OSINT VM - specialized for investigations
 # https://www.tracelabs.org/initiatives/osint-vm

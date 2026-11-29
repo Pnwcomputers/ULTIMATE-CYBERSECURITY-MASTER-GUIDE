@@ -413,7 +413,7 @@ query_netlas() {
         return
     fi
     local HTTP_CODE
-    HTTP_CODE=$(private_curl_status_headers "https://app.netlas.io/api/hosts/$IP/" "$OUTPUT" "X-API-Key: $NETLAS_KEY")
+    HTTP_CODE=$(private_curl_status_headers "https://app.netlas.io/api/host/$IP/" "$OUTPUT" "Authorization: Bearer $NETLAS_KEY")
     [ "$HTTP_CODE" = "200" ] || log "${YELLOW}[!] Netlas lookup unverified (HTTP ${HTTP_CODE:-000}).${NC}"
 }
 

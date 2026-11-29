@@ -86,7 +86,7 @@ Identify accounts associated with an email address, discover breach exposure, an
 #### Step 1: Account Discovery with Holehe
 
 ```bash
-holehe target@email.com --only-used
+holehe target@example.invalid --only-used
 ```
 
 **What to look for:**
@@ -185,7 +185,7 @@ Map the complete infrastructure behind a scam domain, identify hosting providers
 #### Step 1: WHOIS Lookup
 
 ```bash
-whois scam-domain.com
+whois scam-domain.example
 ```
 
 **What to look for:**
@@ -201,16 +201,16 @@ whois scam-domain.com
 
 ```bash
 # A Records (IP addresses)
-dig +short scam-domain.com A
+dig +short scam-domain.example A
 
 # MX Records (mail servers)
-dig +short scam-domain.com MX
+dig +short scam-domain.example MX
 
 # TXT Records (SPF, verification)
-dig +short scam-domain.com TXT
+dig +short scam-domain.example TXT
 
 # NS Records (nameservers)
-dig +short scam-domain.com NS
+dig +short scam-domain.example NS
 ```
 
 **Document:** All IP addresses for IP investigation
@@ -218,7 +218,7 @@ dig +short scam-domain.com NS
 #### Step 3: Subdomain Enumeration
 
 ```bash
-subfinder -d scam-domain.com -silent -o subdomains.txt
+subfinder -d scam-domain.example -silent -o subdomains.txt
 ```
 
 **What to look for:**
@@ -243,10 +243,10 @@ cat subdomains.txt | httpx -td -server -title -asn
 
 ```bash
 # Wayback Machine URLs
-echo scam-domain.com | waybackurls > historical_urls.txt
+echo scam-domain.example | waybackurls > historical_urls.txt
 
 # Certificate Transparency
-curl -s "https://crt.sh/?q=%25.scam-domain.com&output=json" | jq
+curl -s "https://crt.sh/?q=%25.scam-domain.example&output=json" | jq
 ```
 
 **What to look for:**
@@ -258,7 +258,7 @@ curl -s "https://crt.sh/?q=%25.scam-domain.com&output=json" | jq
 #### Step 6: theHarvester (Email Discovery)
 
 ```bash
-theHarvester -d scam-domain.com -l 500 -b all
+theHarvester -d scam-domain.example -l 500 -b all
 ```
 
 **What to look for:**
@@ -278,7 +278,7 @@ Identify the hosting provider, abuse contacts, and reputation of IP addresses.
 #### Step 1: ASN and Abuse Contact Lookup
 
 ```bash
-asn 1.2.3.4
+asn 192.0.2.10
 ```
 
 **Possible fields, depending on the installed lookup tool and data source:**
@@ -336,8 +336,8 @@ nmap -F -T2 --open AUTHORIZED_TARGET_IP
 #### Step 5: Reverse DNS
 
 ```bash
-dig -x 1.2.3.4 +short
-host 1.2.3.4
+dig -x 192.0.2.10 +short
+host 192.0.2.10
 ```
 
 **What to look for:**
@@ -357,7 +357,7 @@ Discover all accounts associated with a username across social media and other p
 #### Step 1: Maigret (Comprehensive - 2500+ sites)
 
 ```bash
-maigret scammer_username --pdf --html -o ./username_results/
+maigret scammer_username --pdf --html --folderoutput ./username_results/
 ```
 
 **What to look for:**
@@ -415,12 +415,11 @@ Trace cryptocurrency transactions and identify connections to known scam wallets
 
 - **Bitcoin:** Starts with 1, 3, or bc1
 - **Ethereum:** Starts with 0x (40 hex chars)
-- **Litecoin:** Starts with L, M, or 3
+- **Litecoin:** Starts with L, M, or `ltc1` (legacy `3` P2SH addresses overlap Bitcoin's format)
 
 #### Step 2: Scam Database Check
 
 Manual checks:
-- https://chainabuse.com/address/ADDRESS
 - https://www.chainabuse.com/address/ADDRESS
 - https://cryptoscamdb.org/search
 
@@ -478,13 +477,13 @@ Record:
 
 ```bash
 # 1. Monolith (self-contained HTML)
-monolith https://scam-site.com -o evidence_$(date +%Y%m%d_%H%M%S).html
+monolith https://scam-site.example -o evidence_$(date +%Y%m%d_%H%M%S).html
 
 # 2. Screenshot
-cutycapt --url=https://scam-site.com --out=screenshot_$(date +%Y%m%d_%H%M%S).png
+cutycapt --url=https://scam-site.example --out=screenshot_$(date +%Y%m%d_%H%M%S).png
 
 # 3. Wayback Machine
-waybackpy --url "https://scam-site.com" --save
+waybackpy --url "https://scam-site.example" --save
 
 # 4. Hash the evidence
 sha256sum evidence_*.html screenshot_*.png > evidence_hashes.txt
@@ -585,7 +584,7 @@ Record in case file:
 
 ### Step 5: Follow Up
 
-- Wait 48-72 hours for initial response
+- Follow the recipient's published response expectations; 48–72 hours is not a universal service commitment
 - Follow up if no response
 - Document all communications
 - Escalate if necessary
@@ -600,10 +599,10 @@ For FBI Internet Crime Complaint Center (ic3.gov):
 - [ ] Suspect information (all identifiers)
 - [ ] Financial loss amount
 - [ ] Payment methods used
-- [ ] Communication records
-- [ ] Investigation report (PDF)
-- [ ] Evidence hashes
+- [ ] Communication records (relevant text, e.g. email headers, pasted into the form)
 - [ ] Timeline of events
+
+The [IC3 FAQ](https://www.ic3.gov/Home/FAQ) states that IC3 "does not collect evidence regarding complaints, nor do we accept attachments." Keep the investigation report (PDF), evidence files and hash manifest in secure storage for any agency that later requests them.
 
 Submit at: https://www.ic3.gov/
 

@@ -118,6 +118,21 @@ flashrom -p ch341a_spi -r firmware_dump.bin
 # Common chips: W25Q series (Winbond), MX25L series (Macronix), GD25Q (GigaDevice)
 ```
 
+#### Firmware Dump Triage (binwalk & strings)
+
+Once an authorized dump (for example `firmware_dump.bin` from the flashrom read above, or a vendor update image) has been read at least twice with matching hashes, a first offline triage pass usually follows this order: **dump → signature scan → extraction → string and filesystem review → disassembly in [Ghidra](../ReverseEngineering/ghidra-guide-index.md)**.
+
+```bash
+# Work on a copy in a new, empty directory; extracted content is untrusted
+binwalk firmware.bin                       # signature scan: lists recognised headers, file systems and compressed blobs by offset
+binwalk -e firmware.bin                    # extract known file types (writes extracted files to disk)
+
+# Quick search for plaintext secrets in the dump
+strings firmware.bin | grep -i password
+```
+
+**Interpreting results:** a signature match is a hypothesis, not proof of the file's structure; false positives are common in random-looking data. Compressed or encrypted regions yield few readable strings, so repeat the `strings`/`grep` search across the extracted file system rather than relying on the raw image. Options differ between the Python-based 2.x releases and the Rust rewrite of [Binwalk](https://github.com/ReFirmLabs/binwalk) (v3), so check `binwalk --help` for the installed version. Treat any credential or key found as sensitive evidence: record where it was found, redact it in reports and do not use it outside the authorized scope.
+
 ---
 
 <p align="center">

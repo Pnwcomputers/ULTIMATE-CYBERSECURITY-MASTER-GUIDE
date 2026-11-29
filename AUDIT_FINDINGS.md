@@ -258,7 +258,7 @@ each fix should be visually confirmed in GitHub's preview.*
 
 ## F-08 — Core topics duplicated across "master guide" docs (no canonical source)
 
-- **Priority:** Medium **Category:** Duplication (scope 11) **Confidence:** High **Status:** ✅ Fixed — additive canonical cross-links added under each duplicated section (no content removed)
+- **Priority:** Medium **Category:** Duplication (scope 11) **Confidence:** High **Status:** ✅ Fixed — additive canonical cross-links were added first (no content removed); the 2026-11-28 canonical-source pass then migrated unique, verified content into the canonical sources and reduced duplicated master-guide sections to summary + canonical link (see the corrected table in [AUDIT_REPORT.md § E](./AUDIT_REPORT.md#e-cross-linking-plan))
 - **Issue:** Several core topics are covered in 2–3 root-level guides with no
   designated canonical source, so updates must be repeated or the copies drift.
   Observed overlap (by section headings):

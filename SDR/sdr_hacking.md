@@ -504,6 +504,11 @@ A controlled study should report product revision, observed message behavior,
 receiver acceptance and recovery conditions separately. This guide does not provide
 a jamming/replay sequence or claim a reproduced bypass.
 
+**Hardware prerequisite of the RollJam case study:** the [published research](https://samy.pl/rolljam/)
+depends on jamming and capturing at the same time, so it needs separate transmit
+and receive radios. A half-duplex HackRF One cannot do both at once, and an
+RTL-SDR is receive-only.
+
 ### Chapter 7: Attacking Receivers
 
 Receiver-side processing can expose weaknesses in parsing, state handling and
@@ -524,6 +529,15 @@ A captured frame, a well-formed packet and an accepted command are different
 findings. Test parser correctness offline first. RF acceptance testing needs a
 separate authorized setup with verified containment and recovery. Modulation and
 checksum reproduction do not automatically reproduce sender authentication.
+
+**GNSS spoofing research (authorized lab only).** [GPS-SDR-SIM](https://github.com/osqzss/gps-sdr-sim)
+generates GPS simulation IQ files; generating a file is separate from radiating it.
+A receiver test additionally needs a TX-capable SDR such as HackRF One, an approved
+RF simulator or a properly designed cabled/contained setup, and written
+authorization from the receiver's owner. Transmitting simulated GNSS signals may
+violate spectrum, aviation-safety, or other rules depending on jurisdiction and
+circumstances. An RF enclosure reduces emissions but does not by itself establish
+authorization or compliance. See [Security & Legal Boundaries](README.md#security-and-legal-boundaries).
 
 ### Chapter 8: Reversing Custom Signals
 
@@ -935,7 +949,7 @@ Wide flat    Noise-like      Constant       DSSS (GPS, 802.11b, etc.)
 | LoRaWAN | Regional channel plan | Uses supported LoRa PHY settings | Version-dependent | Compatible gateway and network server |
 | Common 2.4 GHz Zigbee PHY | 2.405–2.480 GHz | O-QPSK / DSSS | 250 kbit/s data; 62.5 ksymbol/s | Supported 802.15.4 interface |
 | 433 ISM OOK | 433.92 MHz | OOK | 1–10 kbps | rtl_433, URH |
-| KeeLoq | 315/433 MHz | OOK | ~5 kbps | URH + custom |
+| KeeLoq | 315/433 MHz | OOK (PWM-coded) | HCS301 typ. ~0.83–3.3 kbit/s, set by TE ([data sheet](https://ww1.microchip.com/downloads/en/devicedoc/21143c.pdf)); other encoders vary | URH + custom |
 | nRF24 family | Part- and region-dependent 2.4 GHz channels | GFSK | Exact-part dependent | Version-matched packet tooling |
 | CC1101 configuration | Supported disjoint sub-GHz bands | Supported FSK/ASK/OOK families | Configuration-dependent | Compatible frontend tooling |
 
@@ -963,7 +977,7 @@ Wide flat    Noise-like      Constant       DSSS (GPS, 802.11b, etc.)
 - Vuagnoux & Pasini (2009) - *Compromising Electromagnetic Emanations of Wired and Wireless Keyboards* (Usenix Security)
 - Marinov, M. - TempestSDR GitHub repository (practical Van Eck implementation)
 - Ronen et al. - *IoT Goes Nuclear: Creating a ZigBee Chain Reaction* (IEEE S&P 2017)
-- Yang et al. - *LoRaWAN Replay Attack and Session Key Extraction*
+- Yang, Karampatzakis, Doerr & Kuipers (2018) - *Security Vulnerabilities in LoRaWAN* (IEEE/ACM IoTDI 2018; [DOI 10.1109/IoTDI.2018.00022](https://doi.org/10.1109/IoTDI.2018.00022))
 - Robyns et al. - *Physical-Layer Fingerprinting of LoRa devices* (WiSec 2017)
 
 **Tools referenced:**

@@ -127,7 +127,8 @@ Covers any incident impacting on-premise or cloud systems-including malware infe
 
 ```splunk
 index=windows EventCode=4625
-| timechart span=5m count by Account_Name
+| bin _time span=5m
+| stats count by _time, Account_Name
 | where count > 50
 ```
 
@@ -139,7 +140,7 @@ GET /_search
   "query": {
     "bool": {
       "must": [
-        { "match": { "dns.question.name": "suspicious-domain.com" } }
+        { "match": { "dns.question.name": "suspicious.example" } }
       ]
     }
   }

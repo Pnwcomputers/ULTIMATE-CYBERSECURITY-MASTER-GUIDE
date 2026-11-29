@@ -38,9 +38,9 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | **Need Quick Commands** | Use [Cliff Notes](cybersecurity_cliff_notes.md) for security concepts or the [CLI Field Cheat Sheet](Documentation/devhints-cli-field-reference.md) for everyday Linux, transfer, GPG, Git and Docker commands |
 | **Researching source projects for this guide** | [Verified upstream source register](Documentation/upstream-security-projects-register.md) with license and integration status. |
 | **Looking for authoritative software or API documentation** | [Curated Technical Docs](Documentation/curated-technical-docs.md) → [Writing conventions](STYLE_GUIDE.md). |
-| **Preparing for OSCP** | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md) + [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md) + [Advanced Techniques Part 2](advanced_techniques_part2.md) (Buffer Overflows; CRITICAL) + [Playbooks](PlayBooks/cybersecurity_playbooks.md) |
+| **Preparing for OSCP** | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md) + [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md) + [Advanced Techniques Part 2](advanced_techniques_part2.md) (defensive memory-safety concepts, not exploit development; OffSec moved the Buffer Overflow modules out of PEN-200 in its 2023 update) + [Playbooks](PlayBooks/cybersecurity_playbooks.md) |
 | **Professional Pentester** | [Pentoo Linux workstation and assessment workflow](Tradecraft/pentoo-linux-guide.md) + [Network Audit Playbook](PlayBooks/NetworkAuditPlayBook.md) + the other master guides as reference |
-| **OSINT Investigator** | [OSINT Guide](OSINT/OSINT_GUIDE.md) + [Tradecraft/OSINT Threat Intel](Tradecraft/osint-threat-intel.md) |
+| **OSINT Investigator** | [OSINT Guide](OSINT/OSINT_GUIDE.md) (canonical technique and tooling) + [OSINT section index](OSINT/README.md) + [Tradecraft/OSINT Threat Intel](Tradecraft/osint-threat-intel.md) (threat intelligence) |
 | **Red Team Operator** | [Tradecraft](Tradecraft/README.md) + [Advanced Techniques](advanced_techniques_supplement.md) + [Scripts](Scripts/README.md) |
 | **Using AI for research, coding or longer projects** | [Practical AI Usage](AI/ai-usage-interaction-guide.md) → [Agent/Project Lanes and Resume](AI/agent-project-workflows.md) → [Independent Verification and AI Audits](AI/verification-and-ai-audits.md) → [Projects, Notebooks and Plugins](AI/ai-workspaces-notebooks-and-assistants.md). |
 | **AI / LLM Security** | [Specialized Topics Guide](SPECIALIZED_TOPICS_GUIDE.md) (Part I) + [AI Resources](AI/README.md) |
@@ -72,7 +72,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | **Need Docker or Compose diagnostics** | [Docker Operations Cheat Sheet](ContainerSecurity/docker-cli-operations-reference.md) → [Container Runtime Security](ContainerSecurity/containers.md) for host/socket risks and hardening. |
 | **Container / Kubernetes Security** | [Container & Kubernetes Security](ContainerSecurity/README.md) ([Containers](ContainerSecurity/containers.md) · [Docker CLI/Compose](ContainerSecurity/docker-cli-operations-reference.md) · [Kubernetes](ContainerSecurity/kubernetes.md)) |
 | **Encrypted USB / Hardware Storage** | [Encrypted Storage](Cryptography/encrypted-storage.md) → [PhantomDrive research](Cryptography/phantomdrive-guide.md) for an experimental hidden-volume example. |
-| **Hardware Hacker** | [Specialized Topics Guide](SPECIALIZED_TOPICS_GUIDE.md) (Parts II–III) + [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md) + [Device-First Firmware References](firmware-hardware-compatibility.md); see [Bruce hardware labs](Documentation/bruce_firmware.md#exercise-b7--repeatable-bruce-board-qualification), [RaspyJack Pi lab](Homelab/workflows/self-hosted_network_attacks.md#raspyjack--raspberry-pi-portable-assessment-workflow), [Evil-M5](Documentation/evil_m5.md#evil-m5-firmware-qualification--authorized-deployment-labs) and [LAB5 C5 Monster/JanOS](Documentation/microcontroller_wifi_testing.md#lab5-c5-monster--projectzero-janos-field-assessment). |
+| **Hardware Hacker** | [Hardware Hacking](HardwareHacking/README.md) (concepts, safety and setup) + [Specialized Topics Guide](SPECIALIZED_TOPICS_GUIDE.md) (Parts II–III; technique depth and code) + [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md) (device arsenal) + [Device-First Firmware References](firmware-hardware-compatibility.md); see [Bruce hardware labs](Documentation/bruce_firmware.md#exercise-b7--repeatable-bruce-board-qualification), [RaspyJack Pi lab](Homelab/workflows/self-hosted_network_attacks.md#raspyjack--raspberry-pi-portable-assessment-workflow), [Evil-M5](Documentation/evil_m5.md#evil-m5-firmware-qualification--authorized-deployment-labs) and [LAB5 C5 Monster/JanOS](Documentation/microcontroller_wifi_testing.md#lab5-c5-monster--projectzero-janos-field-assessment). |
 | **Hak5 WiFi Pineapple & Payload Labs** | [Mark VII setup and five campaigns](Wardriving/README.md#optimized-mark-vii-setup--campaign-configuration) → [Pager User/Recon/Alert & sideloading](Wardriving/README.md#wifi-pineapple-pager--payloads-sideloading--defensive-labs) → [cross-device payload compatibility](HardwareHacking/README.md#hak5-payload-ecosystem-official--side-loaded-code). |
 | **Passive Bluetooth & BLE Packet Sniffing** | [Scanning, Raw Capture & Privacy](Documentation/bluetooth-passive-scanning-sniffing.md) → [Bluetooth Hardware Matrix](Documentation/bluetooth-radio-adapter-guide.md). |
 | **SBCs, Firmware & External Modules** | [SBC & Add-On Compatibility](Documentation/sbc-radio-addon-compatibility.md) → [Device-First Firmware](Documentation/device-firmware-list.md). |
@@ -85,7 +85,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | **Choosing Wi-Fi & Bluetooth Adapters** | [Wi-Fi Adapter Comparison](Documentation/wifi-adapter-selection-guide.md) + [Bluetooth/BLE & RF Hardware](Documentation/bluetooth-radio-adapter-guide.md) → [Wireless Tool Index](Documentation/wireless-toolkit-reference.md). |
 | **Wireless Assessment Tools** | [Aircrack-ng](Documentation/Aircrack-ng_Commands.md), [Kismet](Wardriving/kismet.md), [Fern](Documentation/fern-wifi-cracker-guide.md), [Wifite](Documentation/wifite-guide.md), [Pixiewps](Documentation/pixiewps-guide.md), [Spooftooph](Documentation/spooftooph-guide.md) & [BlueMaho](Documentation/bluemaho-guide.md). |
 | **Wardriving / Wireless Surveys** | [Wardriving](Wardriving/README.md) → [Field Workflow](Wardriving/field-workflow.md) → [Data Handling](Wardriving/data-handling.md); compare [standalone Marauder](Documentation/WiFiMarauder_Guide.md#dedicated-standalone-marauder-deployment-playbook), [Flipper Marauder](Documentation/flipper_zero_guide.md#flipper-marauder-companion-deployment-labs), [Biscuit](Wardriving/biscuit.md#ecosystem-assessment-labs--deployment-examples), [OUI-SPY](Documentation/microcontroller_wifi_testing.md#oui-spy-unified-blue--authorized-detection-labs), SigRoam, AWOK, Wardrive Go and Kismet by their actual hardware role. |
-| **SDR / RF / Space** | [Specialized Topics Guide](SPECIALIZED_TOPICS_GUIDE.md) (Parts V–VI) + [SDR](SDR/README.md) + [SpaceSecurity](SpaceSecurity/README.md) |
+| **SDR / RF / Space** | [SDR](SDR/README.md) (canonical SDR/RF section) + [SpaceSecurity](SpaceSecurity/README.md) + [Specialized Topics Guide](SPECIALIZED_TOPICS_GUIDE.md) (Part V space security; Part VI is an SDR summary that links into SDR/) |
 | **Reverse Engineering / Binary Analysis** | [Reverse Engineering](ReverseEngineering/README.md) + [REMnux Malware Analysis](ReverseEngineering/remnux-malware-analysis-guide.md) + [Ghidra Master Guide](ReverseEngineering/ghidra-guide-index.md) + [vx-underground samples](ReverseEngineering/vx-underground.md) + [Homelab](Homelab/README.md) |
 | **Data Engineering / Pipelines** | [Data Engineering](Data-Engineering/README.md) + its phased learning path and [secure pipeline guide](Data-Engineering/data_pipelines.md) |
 | **Portable Cyberdeck Network & Hardware Design** | [PNWC Cyberdeck Reference](Cyberdeck/README.md) → [Hardware & Feature Status](Cyberdeck/docs/HARDWARE_AND_STATUS.md). Separate from the ClockworkPi uConsole. |
@@ -155,8 +155,8 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 
 | Guide | Description |
 |-------|-------------|
-| **[Advanced Cybersecurity Techniques - Part 1](advanced_techniques_supplement.md)** | Advanced Metasploit, cloud pentesting, lateral movement, pivoting |
-| **[Advanced Cybersecurity Techniques - Part 2](advanced_techniques_part2.md)** | Exploit development, buffer overflows, shellcode, custom payloads |
+| **[Advanced Cybersecurity Techniques - Part 1](advanced_techniques_supplement.md)** | Defensive supplement: detection and controls for remote-administration tools, pivoting, cloud identity, containers, and AD abuse |
+| **[Advanced Cybersecurity Techniques - Part 2](advanced_techniques_part2.md)** | Defensive concepts: memory safety and secure builds, identity, endpoint monitoring, web application design, plus a mobile app design summary (canonical checklist in [Mobile/](Mobile/README.md#-secure-mobile-app-design-defender-checklist)); no exploit development |
 
 ---
 
@@ -197,7 +197,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 |---|---|
 | 1 | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md); Foundations (Parts I–II) |
 | 2 | [Cliff Notes](cybersecurity_cliff_notes.md); Practice commands |
-| 3 | [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md); Reconnaissance & real-world context |
+| 3 | [OSINT Guide](OSINT/OSINT_GUIDE.md); Reconnaissance · [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md); Real-world context |
 | 4 | Setup Kali Linux VM → Join [HackTheBox](https://hackthebox.com) or [TryHackMe](https://tryhackme.com/) |
 
 ### 💼 Professional Pentester Path
@@ -218,8 +218,8 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | Step | Guide / Activity |
 |---|---|
 | 1 | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md); Foundations |
-| 2 | [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md); Reconnaissance |
-| 3 | [Advanced Techniques; Part 2](advanced_techniques_part2.md); **Buffer Overflows (CRITICAL)** |
+| 2 | [OSINT Guide](OSINT/OSINT_GUIDE.md) + [Nmap Field Guide](Documentation/nmap-guide.md); Reconnaissance |
+| 3 | [Advanced Techniques; Part 2](advanced_techniques_part2.md); defensive memory-safety concepts, with the master guide's [Buffer Overflow Exploitation](ultimate_cybersecurity_master_guide.md#buffer-overflow-exploitation) outline for the attack workflow (Buffer Overflow modules left PEN-200 in the 2023 update) |
 | 4 | [Operational Playbooks](PlayBooks/cybersecurity_playbooks.md); Methodology |
 | 5 | [Practice with PWK Labs](https://www.offsec.com/blog/pwk-labs-success/) |
 
@@ -227,7 +227,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 
 | Step | Guide / Activity |
 |---|---|
-| 1 | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md); Part VI (Network Defense) |
+| 1 | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md); Part VII (Defensive Security) |
 | 2 | [Incident Response](IncidentResponse/README.md); Detection, triage, response procedures |
 | 3 | [Incident Response/SIEM](IncidentResponse/SIEM/README.md); ELK, Wazuh, Splunk, Graylog setup |
 | 4 | [Blue Team Playbooks](PlayBooks/README.md); Incident response, phishing analysis, unauthorized access |
@@ -249,15 +249,15 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 |---|---|
 | 1 | [OSINT Guide](OSINT/OSINT_GUIDE.md); Full methodology and a categorized tool catalog |
 | 2 | [Tradecraft/OSINT Threat Intel](Tradecraft/osint-threat-intel.md); IOC operationalization, threat intel platforms |
-| 3 | [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md); OSINT section |
+| 3 | [OSINT Investigator Playbook](OSINT/Playbook/README.md) + [manual investigation guide](OSINT/Playbook/investigation_guide.md); Case management and evidence collection |
 | 4 | [Scripts/Python](Scripts/README.md); OSINT automation |
 
 ### 🔧 Hardware Hacker Path
 
 | Step | Guide / Activity |
 |---|---|
-| 1 | [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md); Part V (IoT & Hardware) |
-| 2 | [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md); Hardware arsenal & firmware |
+| 1 | [Hardware Hacking](HardwareHacking/README.md); Concepts, safety and bench setup → [Chapter 1: Threat Modeling](HardwareHacking/Chapter1.md) → [Chapter 2: Electrical Fundamentals](HardwareHacking/Chapter2.md) (UART, SPI, I²C, JTAG/SWD, firmware dump triage) |
+| 2 | [Specialized Topics Guide](SPECIALIZED_TOPICS_GUIDE.md#part-ii-hardware-hacking); Part II technique depth and code · [Enhanced Master Guide](ENHANCED_MASTER_GUIDE.md#hardware--device-arsenal); Device arsenal |
 | 3 | [Firmware & Hardware Compatibility](firmware-hardware-compatibility.md) |
 | 4 | Get hardware tools (Flipper Zero, WiFi Pineapple, HackRF, etc.) |
 | 5 | Practice: Firmware extraction, programming, reverse engineering |
@@ -270,7 +270,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 ✅ Vulnerability assessment and exploitation  
 ✅ Active Directory attacks and defense  
 ✅ C2 frameworks and AV/EDR evasion  
-✅ Buffer overflow exploit development  
+✅ Memory-safety defenses and a buffer-overflow workflow outline  
 ✅ IoT and hardware hacking (JTAG/SWD)  
 ✅ Mobile device security (Android/iOS)  
 ✅ OSINT investigation workflows  

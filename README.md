@@ -211,7 +211,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | [Zphisher](./Tradecraft/zphisher-threat-analysis.md) | Credential-phishing threat analysis & safe training |
 | [Seeker](./Tradecraft/seeker-geolocation-threat-analysis.md) | Browser geolocation abuse, consent & defense |
 | [RouterSploit](./Tradecraft/routersploit-guide.md) | Embedded-device research & safe labs |
-| [Metasploit Framework](./Tradecraft/metasploit-framework-guide.md) | Module research, controlled labs & detection |
+| [Metasploit Framework](./Tradecraft/metasploit-framework-guide.md) | Canonical Metasploit reference: module research, controlled labs & detection |
 
 ### Wireless, Bluetooth & Password-Auditing Reference
 
@@ -291,6 +291,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | [Security Firmware Master Catalog](./Documentation/esp32-security-firmware-catalog.md) | Browse upstream projects by Wi-Fi, BLE, HID, RF/SDR, RFID, LoRa and related Pi software |
 | [Firmware Web Flashers](./Documentation/firmware-web-flashers.md) | Dedicated project installers and multi-device/multi-firmware tools, including ESP Terminator |
 | [Hardware Hacking Guides](./HardwareHacking/README.md) | Board setup, electronics, protocol interfaces and device-specific labs |
+| [Circuit Design & Device Engineering](./HardwareHacking/CircuitDesign/README.md) | Power and charging, USB-C and PD, storage, displays, signal buses, firmware programming and PCB bring-up |
 | [CAD & 3D Printing: OpenSCAD](./CAD/OpenSCAD/README.md) | Design printable cases, adapters and replacement parts; mock up devices, connectors and cables to prove fit before printing |
 | [WiFi Pineapple Mark VII Campaigns](./Wardriving/README.md#optimized-mark-vii-setup--campaign-configuration) | Recommended setup plus five scoped, reproducible wireless assessment campaigns |
 | [WiFi Pineapple Pager Payloads](./Wardriving/README.md#wifi-pineapple-pager--payloads-sideloading--defensive-labs) | User/Recon/Alert, payload.sh side-loading, review, monitoring and recovery |
@@ -331,8 +332,8 @@ These are source-attributed references, not claims that every upstream tool is i
 | **[Docker Operations & Security Cheat Sheet](./ContainerSecurity/docker-cli-operations-reference.md)** | Inspection-first Docker CLI/Compose commands, daemon/security boundaries, image/volume inventories and destructive-operation cautions |
 | **[CLI Field Cheat Sheet (Devhints-informed)](./Documentation/devhints-cli-field-reference.md)** | Original command examples for shell, logs, curl/TLS, rsync, GnuPG, Git, Docker and session management |
 | [Cybersecurity Cliff Notes](./cybersecurity_cliff_notes.md) | Quick command reference; the essentials at a glance |
-| [Advanced Techniques - Part 1](./advanced_techniques_supplement.md) | Advanced Metasploit, cloud pentesting, lateral movement, pivoting, etc. |
-| [Advanced Techniques - Part 2](./advanced_techniques_part2.md) | Exploit development, buffer overflows, shellcode, custom payloads, etc. |
+| [Advanced Techniques - Part 1](./advanced_techniques_supplement.md) | Defensive supplement: detection and controls for remote-administration tools, pivoting, cloud identity, containers, and AD abuse |
+| [Advanced Techniques - Part 2](./advanced_techniques_part2.md) | Defensive concepts: memory safety and secure builds, identity, endpoint monitoring, web application design, plus a mobile app design summary (canonical checklist in [Mobile/](./Mobile/README.md#-secure-mobile-app-design-defender-checklist)); no exploit development |
 | [DIY Hardware & Firmware References](./firmware-hardware-compatibility.md) | Device-first links to current firmware sources; exact board support must be checked upstream |
 | [Debian Linux Command Cheat Sheet](./Documentation/LinuxCheatSheet.md) | Linux CLI commands for Debian/Ubuntu/Kali/Parrot |
 | [Arch Linux Command Cheat Sheet](./Documentation/ArchLinux_CheatSheet.md) | Linux CLI commands for Arch |
@@ -487,7 +488,7 @@ Original compilation figures such as the number of internal PNWC documents are p
 - ✅ Execute incident response procedures
 - ✅ Study and adapt security automation scripts
 - ✅ Assess IoT and embedded device security
-- ✅ Develop and analyze exploits
+- ✅ Study exploitation workflows and the memory-safety defenses that counter them
 - ✅ Build and operate a security homelab
 - ✅ Learn secure data pipelines, structured telemetry, streaming, and repeatable deployments
 - ✅ Analyze real-world attack campaigns
@@ -595,7 +596,7 @@ release, file license and legal scope before operational reuse.
 | [Nmap](https://nmap.org/) | Network discovery, port scanning and service identification |
 | [Wireshark](https://www.wireshark.org/) | Packet capture and network-protocol analysis |
 | [Burp Suite](https://portswigger.net/burp) | PortSwigger web application security testing platform |
-| [OWASP ZAP](https://www.zaproxy.org/) | Zed Attack Proxy; web application scanning and testing |
+| [ZAP](https://www.zaproxy.org/) | Zed Attack Proxy (formerly OWASP ZAP; left OWASP in 2023, now "ZAP by Checkmarx"); web application scanning and testing |
 | [Nikto](https://github.com/sullo/nikto) | Web server scanner for known issues and configuration weaknesses |
 | [SQLmap](https://sqlmap.org/) | Automated SQL injection detection and database security testing |
 | [Gobuster](https://github.com/OJ/gobuster) | Enumerates web paths, DNS names and virtual hosts |
@@ -623,7 +624,7 @@ release, file license and legal scope before operational reuse.
 |---|---|
 | [Aircrack-ng](https://www.aircrack-ng.org/) | Wi-Fi capture, analysis and security auditing suite |
 | [Kismet](https://www.kismetwireless.net/) | Wireless discovery, packet collection and intrusion detection |
-| [Wifite2](https://github.com/derv82/wifite2) | Automates wireless network security auditing |
+| [Wifite2](https://github.com/derv82/wifite2) | Automates wireless network security auditing (Kali packages the [kimocoder fork](https://github.com/kimocoder/wifite2)) |
 | [Bettercap](https://www.bettercap.org/) | Simone Margaritelli |
 | [ChipWhisperer](https://github.com/newaetech/chipwhisperer) | NewAE Technology |
 | [OpenOCD](https://openocd.org/) | On-chip debugging, programming and boundary-scan support |
@@ -678,7 +679,7 @@ release, file license and legal scope before operational reuse.
 - Justin Seitz - *Black Hat Python*
 - Al Sweigart - *Automate the Boring Stuff with Python*
 
-**Other key works:** Ryan Barnett (*Black Hat Bash*) · Travis Goodspeed (*Microcontroller Exploits*) · Seth Enoka (*Cybersecurity for Small Networks*) · Peter Kim (*The Hacker Playbook 3*) · Ben Clark (*RTFM / BTFM*) · Christopher Hadnagy (*Social Engineering*) · Kevin Mitnick (*The Art of Invisibility*)
+**Other key works:** Nick Aleks & Dolev Farhi (*Black Hat Bash*) · Travis Goodspeed (*Microcontroller Exploits*) · Seth Enoka (*Cybersecurity for Small Networks*) · Peter Kim (*The Hacker Playbook 3*) · Ben Clark (*RTFM / BTFM*) · Christopher Hadnagy (*Social Engineering*) · Kevin Mitnick (*The Art of Invisibility*)
 
 > See the [full 78-entry bibliography](#complete-bibliography) below.
 
@@ -751,7 +752,7 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 5. **Hacking: Computer Hacking Beginners Guide** - Alan T. Norman · Self-published
 6. **The Code Book** - Simon Singh · Anchor Books · 1999 · ISBN 978-0385495325
 7. **Steal This Computer Book 4.0** - Wallace Wang · No Starch Press · 2006 · ISBN 978-1593271053
-8. **Cybersecurity - Attack and Defense Strategies** - Yuri Diogenes, Erdal Ozkaya · Packt · 2018 · ISBN 978-1788837074
+8. **Cybersecurity - Attack and Defense Strategies** - Yuri Diogenes, Erdal Ozkaya · Packt · 2018 · ISBN 978-1788475297
 9. **The NICE Cyber Security Framework** - Izzat Alsmadi · Springer · 2019 · ISBN 978-3030023591
 10. **Ethical Hacking MindMap** - Educational material
 11. **Introduction to Ethical Hacking** - Chinni Diwakar · Educational material
@@ -778,17 +779,17 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 
 ### IV. Operating Systems, Tools & Frameworks
 
-26. **Kali Linux Revealed** - Raphaël Hertzog, Jim O'Gorman, Mati Aharoni · Offsec Press · 2017 · ISBN 978-0-9976402-0-2
-27. **Mastering Kali Linux for Advanced Penetration Testing** - Robert W. Beggs · Packt · 2014 · ISBN 978-1782169735
+26. **Kali Linux Revealed** - Raphaël Hertzog, Jim O'Gorman, Mati Aharoni · Offsec Press · 2017 · ISBN 978-0997615609
+27. **Mastering Kali Linux for Advanced Penetration Testing** - Robert W. Beggs · Packt · 2014 · ISBN 978-1782163121
 28. **Linux Basics for Hackers** - OccupyTheWeb · No Starch Press · 2019 · ISBN 978-1593278557
-29. **Metasploit: The Penetration Tester's Guide (2nd Ed.)** - David Kennedy et al. · No Starch Press · 2023 · ISBN 978-1718501237
+29. **Metasploit: The Penetration Tester's Guide (2nd Ed.)** - David Kennedy et al. · No Starch Press · 2024 · ISBN 978-1718502987
 30. **Metasploit Penetration Testing Cookbook** - Abhinav Singh · Packt · 2012 · ISBN 978-1849517409
 31. **Nmap 6: Network Exploration and Security Auditing Cookbook** - Paulino Calderón Pale · Packt · 2012 · ISBN 978-1849517447
 32. **Reconnaissance: Nmap and NSE Practical Guide** - INVETECK GLOBAL · Educational material
 33. **Hacking Android** - Kotipalli, Imran · Packt · 2016 · ISBN 978-1785883149
 34. **Developing Burp Suite Extensions** - Luca Carettoni · DOYENSEC · Conference presentation
 35. **Linux for Beginners** - Noah Herrmann · Self-published · 2021
-36. **How Linux Works (3rd Ed.)** - Brian Ward · No Starch Press · 2021 · ISBN 978-1718500254
+36. **How Linux Works (3rd Ed.)** - Brian Ward · No Starch Press · 2021 · ISBN 978-1718500402
 37. **Linux Command Line and Shell Scripting Bible (3rd Ed.)** - Blum, Bresnahan · Wiley · 2015 · ISBN 978-1118983843
 38. **Shell Scripting: Expert Recipes** - Steve Parker · Wrox
 39. **Ultimate Linux Projects** - Future PLC (Linux Format) · 2022
@@ -816,7 +817,7 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 ### VII. Reverse Engineering & Exploit Development
 
 54. **Practical Reverse Engineering** - Dang, Gazet, Bachaalany · Wiley · 2014 · ISBN 978-1118787311
-55. **Mastering Reverse Engineering** - Reginald Wong · Packt · 2018 · ISBN 978-1788832918
+55. **Mastering Reverse Engineering** - Reginald Wong · Packt · 2018 · ISBN 978-1788838849
 56. **Reverse Engineering for Beginners** - Dennis Yurichev · Creative Commons · 2016
 57. **Reverse Engineering for Beginners (Lite)** - Dennis Yurichev · Creative Commons
 
@@ -837,7 +838,7 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 
 68. **Social Engineering: The Science of Human Hacking** - Christopher Hadnagy · Wiley · 2018 · ISBN 978-1119433385
 69. **The Art of Invisibility** - Kevin Mitnick · Little, Brown & Company · 2017 · ISBN 978-0316380492
-70. **Digital Forensics Explained (2nd Ed.)** - Greg Gogolin · CRC Press · 2018 · ISBN 978-1138491029
+70. **Digital Forensics Explained (2nd Ed.)** - Greg Gogolin · CRC Press · 2021 · ISBN 978-0367502812
 71. **How to Hide Data in Audio Files (Steganography)** - Ismael Nelson S. · Educational material
 
 ### X. Dark Web & Lab Guides

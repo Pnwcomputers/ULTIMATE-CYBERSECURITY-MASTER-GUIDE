@@ -188,7 +188,7 @@ These are **not Marauder installation sources**: never cross-flash a binary with
 
 ### Prerequisites
 
-- Python 3.7+ (`esptool`, `pyserial`), USB drivers (CH340/CP210x), and `git`.
+- Python 3.10+ for current `esptool` 5.x (`pyserial` is pulled in as a dependency), USB drivers (CH340/CP210x), and `git`.
 
 ### Getting the Firmware
 
@@ -249,11 +249,11 @@ The procedures below describe historical firmware menus; verify current behavior
 
 Before any attack, identify the target's BSSID (AP MAC) and channel.
 
-**Menu:** `WiFi → Scan / Sniff → Scan APs`
+**Menu (v1.21.0 label):** `WiFi → Sniffers → Scan AP/STA` (older builds: `Scan APs`)
 
 - Populates the AP list with BSSID, SSID, channel, RSSI, and encryption type.
-- Set the device to the target channel for best capture results:
-  `Settings/Device → WiFi Settings → Set Channel`
+- Set the device to the target channel for best capture results. v1.21.0 has no on-device "Set Channel" menu item; use the serial CLI:
+  `channel -s <channel>`
 
 ---
 

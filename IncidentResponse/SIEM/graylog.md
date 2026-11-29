@@ -36,16 +36,18 @@ This guide covers deploying Graylog using Docker and configuring it to receive l
 
 ### Graylog Editions
 
-| Feature | Open (Free) | Operations | Security |
+| Feature | Open (Free) | Enterprise | Security |
 |---------|-------------|------------|----------|
 | Log Collection | ✅ | ✅ | ✅ |
 | Alerting | ✅ | ✅ | ✅ |
 | Dashboards | ✅ | ✅ | ✅ |
-| LDAP/AD Auth | ✅ | ✅ | ✅ |
-| Archiving | ❌ | ✅ | ✅ |
-| Anomaly Detection | ❌ | ✅ | ✅ |
+| Role-based access | Internal | AD/LDAP | AD/LDAP |
+| Data tiering (hot/warm/archive) | ❌ | ✅ | ✅ |
+| UEBA and anomaly detection (ML) | ❌ | ❌ | ✅ |
 | SIEM Features | ❌ | ❌ | ✅ |
-| Audit Logging | ❌ | ✅ | ✅ |
+| User audit logs | ❌ | ✅ | ✅ |
+
+*Source: Graylog's [Spring 2026 feature list](https://graylog.org/wp-content/uploads/2026/05/Graylog_Feature_List_Spring2026.pdf) (the former "Operations" edition is now Graylog Enterprise). Editions and features change; check Graylog's current feature list and pricing before choosing.*
 
 > **For homelab/learning:** Graylog Open is excellent and free.
 
@@ -160,13 +162,11 @@ Save both values for the next step.
 
 ### Step 2.2: Create Docker Compose File
 
-> **Note:** This guide pins `graylog/graylog:5.2` and `opensearchproject/opensearch:2.12.0` for a known-good config. Graylog does **not** support OpenSearch 3.0+ (it will break your instance) - check the [Graylog compatibility matrix](https://go2docs.graylog.org/current/downloading_and_installing_graylog/compatibility_matrix.htm) before bumping either version.
+> **Note:** This guide pins `graylog/graylog:5.2` and `opensearchproject/opensearch:2.12.0` for a known-good config. Per Graylog's compatibility matrix, Graylog 6.0-7.1 support at most OpenSearch 2.x; OpenSearch 3.x support starts with Graylog 7.2.x (and only when no indices were created before OpenSearch 2.0). Do not pair this guide's Graylog 5.2 example with OpenSearch 3.x - check the [Graylog compatibility matrix](https://go2docs.graylog.org/current/downloading_and_installing_graylog/compatibility_matrix.htm) before bumping either version.
 
 Create `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   # MongoDB for Graylog configuration storage
   mongodb:
@@ -265,7 +265,7 @@ To move selected variables out of the Compose file, create a private `.env` file
 ```dotenv
 GRAYLOG_PASSWORD_SECRET=
 GRAYLOG_ROOT_PASSWORD_SHA2=
-GRAYLOG_HTTP_EXTERNAL_URI=http://192.168.1.50:9000/
+GRAYLOG_HTTP_EXTERNAL_URI=http://192.0.2.50:9000/
 GRAYLOG_ROOT_TIMEZONE=America/Los_Angeles
 ```
 
@@ -370,7 +370,7 @@ For Winlogbeat/Filebeat:
    - Port: `5044`
 4. Click **Save**
 
-For the Winlogbeat examples below, enable Graylog Beats input's **Do not add Beats type as prefix** option so the fields retain their Winlogbeat names. The examples assume fields such as `agent.type`, `winlog.channel`, `winlog.event_id` and `winlog.event_data.*`. If prefixing or a processing pipeline changes the names, inspect a received message and adapt the searches. See Graylog's [Beats input reference](https://go2docs.graylog.org/current/getting_in_log_data/beats_input.html) and Elastic's [Winlogbeat fields](https://www.elastic.co/docs/reference/beats/winlogbeat/exported-fields-winlog).
+For the Winlogbeat examples below, enable Graylog Beats input's **Do not add Beats type as prefix** option. Graylog's Beats codec flattens nested Beats fields with an underscore separator (`MAP_KEY_SEPARATOR = "_"` in [`Beats2Codec.java`](https://github.com/Graylog2/graylog2-server/blob/master/graylog2-server/src/main/java/org/graylog/plugins/beats/Beats2Codec.java)), so Winlogbeat's `winlog.event_id` arrives as `winlog_event_id` (or `winlogbeat_winlog_event_id` with the prefix enabled). The examples assume fields such as `agent_type`, `winlog_channel`, `winlog_event_id` and `winlog_event_data_*`. Graylog warns that removing the prefix breaks Illuminate parsing. If a processing pipeline changes the names, inspect a received message and adapt the searches. See Graylog's [Beats input reference](https://go2docs.graylog.org/current/getting_in_log_data/beats_input.html) and Elastic's [Winlogbeat fields](https://www.elastic.co/docs/reference/beats/winlogbeat/exported-fields-winlog).
 
 ### Step 4.4: Create GELF Input
 
@@ -407,7 +407,7 @@ Streams route messages based on rules. Think of them as filters that categorize 
 4. Click **Save**
 5. Click **Manage Rules** for the new stream
 6. Add Rule:
-   - Field: `agent.type`
+   - Field: `agent_type`
    - Type: `match exactly`
    - Value: `winlogbeat`
    - Inverted: No
@@ -420,8 +420,8 @@ Streams route messages based on rules. Think of them as filters that categorize 
 |-------------|------------|-----------|------------|
 | Linux Syslog | `facility` | `match exactly` | `local0` through `local7` |
 | Network Devices | `source` | `match regular expression` | `^(switch\|router\|fw).*` |
-| Sysmon Events | `winlog.channel` | `match exactly` | `Microsoft-Windows-Sysmon/Operational` |
-| Authentication | `winlog.event_id` | `match exactly` | `4624` or `4625` |
+| Sysmon Events | `winlog_channel` | `match exactly` | `Microsoft-Windows-Sysmon/Operational` |
+| Authentication | `winlog_event_id` | `match exactly` | `4624` or `4625` |
 
 ### Processing Pipelines
 
@@ -436,9 +436,9 @@ Pipelines process and enrich messages.
 ```
 rule "Extract Windows EventID"
 when
-    has_field("winlog.event_id")
+    has_field("winlog_event_id")
 then
-    let event_id = to_string(get_field("winlog.event_id"));
+    let event_id = to_string(get_field("winlog_event_id"));
     set_field("event_id_string", event_id);
 end
 ```
@@ -451,14 +451,16 @@ end
 
 #### Example: GeoIP Enrichment
 
+Graylog has no built-in `geoip_lookup()` pipeline function. First create a lookup table backed by the [GeoIP - MaxMind data adapter](https://go2docs.graylog.org/current/making_sense_of_your_log_data/geoip_data_adapter.htm) with a MaxMind City database (named `geoip-lookup` here), then call it with `lookup()`:
+
 ```
 rule "GeoIP Lookup"
 when
     has_field("src_ip") AND NOT cidr_match("10.0.0.0/8", to_ip($message.src_ip))
 then
-    let geo = geoip_lookup(to_string($message.src_ip));
-    set_field("src_geo_country", geo["country"]["iso_code"]);
-    set_field("src_geo_city", geo["city"]["name"]);
+    let geo = lookup("geoip-lookup", to_string($message.src_ip));
+    set_field("src_geo_country", geo["country"].iso_code);
+    set_field("src_geo_city", geo["city"].names.en);
 end
 ```
 
@@ -562,6 +564,8 @@ sudo dpkg -i filebeat-8.12.0-amd64.deb
 Configure `/etc/filebeat/filebeat.yml`:
 
 ```yaml
+# Note: the `log` input type is deprecated (since 7.16) in favor of `filestream`
+# and disabled in Filebeat 9.0; it still works with the 8.12.0 package above.
 filebeat.inputs:
   - type: log
     enabled: true
@@ -652,37 +656,37 @@ _exists_:user_id
 #### Failed Logins (Windows)
 
 ```
-winlog.event_id:4625
+winlog_event_id:4625
 ```
 
 #### Successful Logins (Windows)
 
 ```
-winlog.event_id:4624
+winlog_event_id:4624
 ```
 
 #### Sysmon Process Creation
 
 ```
-winlog.event_id:1 AND winlog.channel:"Microsoft-Windows-Sysmon/Operational"
+winlog_event_id:1 AND winlog_channel:"Microsoft-Windows-Sysmon/Operational"
 ```
 
 #### PowerShell Execution
 
 ```
-winlog.event_id:4104 OR (winlog.event_id:1 AND winlog.event_data.Image:*powershell*)
+winlog_event_id:4104 OR (winlog_event_id:1 AND winlog_event_data_Image:*powershell*)
 ```
 
 #### Network Connections (Sysmon)
 
 ```
-winlog.event_id:3 AND NOT winlog.event_data.DestinationIp:10.* AND NOT winlog.event_data.DestinationIp:192.168.*
+winlog_event_id:3 AND NOT winlog_event_data_DestinationIp:10.* AND NOT winlog_event_data_DestinationIp:192.168.*
 ```
 
 #### Suspicious Processes
 
 ```
-winlog.event_id:1 AND (winlog.event_data.Image:*cmd.exe OR winlog.event_data.Image:*powershell.exe) AND winlog.event_data.ParentImage:*WINWORD.EXE
+winlog_event_id:1 AND (winlog_event_data_Image:*cmd.exe OR winlog_event_data_Image:*powershell.exe) AND winlog_event_data_ParentImage:*WINWORD.EXE
 ```
 
 ### Saved Searches
@@ -731,16 +735,16 @@ winlog.event_id:1 AND (winlog.event_data.Image:*cmd.exe OR winlog.event_data.Ima
 
 1. Click **Create**
 2. Configure:
-   - Search Query: `winlog.event_id:(4624 OR 4625)`
+   - Search Query: `winlog_event_id:(4624 OR 4625)`
    - Visualization: **Pie Chart**
-   - Rows: **winlog.event_id** (Terms)
+   - Rows: **winlog_event_id** (Terms)
    - Metrics: **count()**
 
 #### Widget 4: Failed Login Map
 
 1. Click **Create**
 2. Configure:
-   - Search Query: `winlog.event_id:4625 AND _exists_:src_geo_country`
+   - Search Query: `winlog_event_id:4625 AND _exists_:src_geo_country`
    - Visualization: **World Map**
    - Rows: **src_geo_country**
    - Metrics: **count()**
@@ -767,9 +771,9 @@ Graylog Content Packs can provide pre-built dashboards. Check **System → Conte
 
 **Step 2: Condition**
 - Condition Type: **Aggregation**
-- Search Query: `winlog.event_id:4625`
+- Search Query: `winlog_event_id:4625`
 - Streams: (Select your Windows stream)
-- Group by: `winlog.event_data.IpAddress`
+- Group by: `winlog_event_data_IpAddress`
 - Search within: `5 minutes`
 - Execute every: `1 minute`
 - Create alert when: **count() >= 5**
@@ -783,7 +787,7 @@ Add fields to include in the alert.
 ### Example: Suspicious PowerShell
 
 **Condition:**
-- Search Query: `winlog.event_id:1 AND winlog.event_data.Image:*powershell* AND (winlog.event_data.CommandLine:*-enc* OR winlog.event_data.CommandLine:*downloadstring* OR winlog.event_data.CommandLine:*bypass*)`
+- Search Query: `winlog_event_id:1 AND winlog_event_data_Image:*powershell* AND (winlog_event_data_CommandLine:*-enc* OR winlog_event_data_CommandLine:*downloadstring* OR winlog_event_data_CommandLine:*bypass*)`
 - Create alert when: **count() > 0**
 
 ### Notification Channels

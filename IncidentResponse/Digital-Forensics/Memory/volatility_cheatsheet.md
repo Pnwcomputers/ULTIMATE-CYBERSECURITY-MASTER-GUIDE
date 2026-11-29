@@ -9,7 +9,7 @@
 Volatility 3 memory forensics cheat sheet - covering the full analysis workflow for Windows and Linux memory dumps captured during incident response.
 
 ## ⚙️ Function
-Covers: Volatility 3 plugin taxonomy (windows.pslist, windows.cmdline, windows.netscan, windows.malfind, windows.dlllist), process analysis, network connection extraction, injected code detection, registry hive extraction, and artifact recovery from memory.
+Covers: Volatility 3 plugin taxonomy (windows.pslist, windows.cmdline, windows.netscan, windows.malware.malfind, windows.dlllist), process analysis, network connection extraction, injected code detection, registry hive extraction, and artifact recovery from memory.
 
 ## 🏆 Goal
 Enable IR analysts to extract actionable intelligence from memory dumps: running processes, network connections at time of capture, injected shellcode, credential material, and attacker tooling loaded in memory.
@@ -156,28 +156,27 @@ Before analysis, you need a memory dump. Several tools can capture RAM from live
 
 #### DumpIt (Recommended for Simplicity)
 
-Free, portable, and simple:
+Free (form registration and EULA) from [Magnet Forensics](https://www.magnetforensics.com/resources/magnet-dumpit-for-windows), which acquired it from Comae in 2022; portable and simple:
 
 ```cmd
 :: Run as Administrator
 DumpIt.exe
 ```
 
-Output: Creates a raw memory dump in the current directory.
+Output: Magnet describes the output as a full memory crash dump (WinDbg-compatible), not a raw image. Check the build's help for output options.
 
 #### WinPMEM (Velocidex; formerly Rekall)
 
 ```cmd
 :: Capture to raw format
 winpmem_mini_x64.exe output.raw
-
-:: Capture to AFF4 format (compressed)
-winpmem_mini_x64.exe -o output.aff4
 ```
+
+> The current `winpmem_mini` imager writes **RAW only**. The older AFF4-based WinPmem imager has not been updated to the current driver (per the [WinPmem README](https://github.com/Velocidex/WinPmem)); do not expect `-o output.aff4` to work with `winpmem_mini`.
 
 #### FTK Imager
 
-1. Download from AccessData (free)
+1. Download from Exterro (formerly AccessData; free)
 2. File → Capture Memory
 3. Select destination path
 4. Include pagefile (optional)
@@ -203,8 +202,9 @@ git clone https://github.com/504ensicsLabs/LiME.git
 cd LiME/src
 make
 
-# Capture memory (as root)
-sudo insmod lime-$(uname -r).ko "path=/tmp/memory.lime format=lime"
+# Capture memory (as root) to external evidence media (example mount point), not the
+# target's own disk; LiME also supports "path=tcp:<port>" for network acquisition
+sudo insmod lime-$(uname -r).ko "path=/media/ir-usb/memory.lime format=lime"
 ```
 
 #### AVML (Microsoft)
@@ -212,9 +212,13 @@ sudo insmod lime-$(uname -r).ko "path=/tmp/memory.lime format=lime"
 ```bash
 # Download AVML
 wget https://github.com/microsoft/avml/releases/latest/download/avml
+chmod +x avml
 
-# Capture memory
-sudo ./avml memory.lime
+# Capture memory (AVML writes LiME-format output). Current releases (checked v0.20.0
+# and v0.21.0) use the `acquire` subcommand; older releases such as v0.14.0 took the
+# output path directly (`avml memory.lime`).
+# Pin a release and verify its hash as shown in ../LiveData/live_data_collection.md.
+sudo ./avml acquire memory.lime
 ```
 
 ### Virtual Machine Memory
@@ -222,8 +226,8 @@ sudo ./avml memory.lime
 | Hypervisor | Method |
 |------------|--------|
 | VMware | Suspend VM → `.vmem` file in VM directory |
-| VirtualBox | `VBoxManage debugvm <VM> dumpguestcore --filename dump.elf` |
-| Hyper-V | Checkpoint → Export → `.bin` file |
+| VirtualBox | `VBoxManage debugvm <VM> dumpvmcore --filename=dump.elf` (VM must be running) |
+| Hyper-V | Saved state/checkpoint: a `.vmrs` file (newer VM configuration versions, Windows Server 2016/Windows 10 era) or a `.bin`/`.vsv` pair (older); a VM has one or the other ([Microsoft `LocateSavedStateFiles`](https://learn.microsoft.com/en-us/virtualization/api/vm-dump-provider/reference/locatesavedstatefiles)). Convert to a raw or crash-dump image before analysis, and check that your conversion tool supports the file type you have |
 | KVM/QEMU | `virsh dump <domain> memory.dump --memory-only` |
 
 ### Memory Dump Formats
@@ -232,7 +236,7 @@ sudo ./avml memory.lime
 |--------|-----------|-------|-------|
 | Raw | `.raw`, `.mem`, `.bin` | Most tools | Uncompressed, largest |
 | LiME | `.lime` | LiME | Linux format with metadata |
-| AFF4 | `.aff4` | WinPMEM | Compressed, with metadata |
+| AFF4 | `.aff4` | Older AFF4-based WinPmem/pmem imagers | Compressed, with metadata |
 | Crash Dump | `.dmp` | Windows | Kernel/complete dumps |
 | VMware | `.vmem` | VMware | Suspended VM state |
 | ELF Core | `.elf`, `.core` | VirtualBox, QEMU | Standard format |
@@ -261,11 +265,11 @@ python3 vol.py -s /path/to/symbols -f memory.dmp windows.pslist
 | Option | Description |
 |--------|-------------|
 | `-f <file>` | Path to memory dump file |
-| `-r <format>` | Output format: pretty, json, csv |
+| `-r <format>` | Renderer: quick (default), pretty, json, jsonl, csv, mermaid, none |
 | `-o <dir>` | Output directory for dumped files |
 | `-s <path>` | Additional symbol path |
 | `-v` | Verbose output |
-| `-p` | Parallelism (number of threads) |
+| `--parallelism [processes\|threads\|off]` | Parallelism mode (`-p` is plugin directories, not threads) |
 | `--help` | Show help for plugin |
 
 ### Getting Plugin Help
@@ -330,16 +334,18 @@ python3 vol.py -f memory.dmp windows.pstree
 **Normal Windows process tree:**
 ```
 System (4)
-└── smss.exe
-    ├── csrss.exe (Session 0)
-    ├── wininit.exe
-    │   ├── services.exe
-    │   │   └── svchost.exe (multiple)
-    │   └── lsass.exe
-    └── csrss.exe (Session 1)
-        └── winlogon.exe
-            └── explorer.exe
+└── smss.exe (session master)
+csrss.exe (Session 0)      ← parent: exited smss.exe child instance (no live parent)
+wininit.exe                ← parent: exited smss.exe child instance
+├── services.exe
+│   └── svchost.exe (multiple)
+└── lsass.exe
+csrss.exe (Session 1+)     ← parent: exited smss.exe child instance
+winlogon.exe               ← parent: exited smss.exe child instance
+explorer.exe               ← parent: exited userinit.exe (usually no live parent)
 ```
+
+`csrss.exe`, `wininit.exe` and `winlogon.exe` are started by per-session `smss.exe` instances that exit, so `pstree` normally shows them at the top level with a PPID that no longer exists.
 
 ### windows.psscan
 
@@ -446,7 +452,7 @@ python3 vol.py -f memory.dmp windows.netstat
 
 ```bash
 # Find process with suspicious connection
-python3 vol.py -f memory.dmp windows.netscan | grep "192.168.1.100"
+python3 vol.py -f memory.dmp windows.netscan | grep "203.0.113.10"
 
 # Replace the example PID with the one identified in this memory image.
 selected_pid=1234
@@ -460,18 +466,21 @@ python3 vol.py -f memory.dmp windows.cmdline --pid "$selected_pid"
 
 These plugins help identify malicious code injection and suspicious memory regions.
 
-### windows.malfind
+### windows.malware.malfind
+
+> [!NOTE]
+> Current Volatility 3 releases (verified in 2.28.2 source) place `malfind`, `ldrmodules` and `hollowprocesses` under `windows.malware.*` and `hashdump`, `lsadump` and `cachedump` under `windows.registry.*`. The older `windows.malfind`, `windows.ldrmodules`, `windows.hollowprocesses`, `windows.hashdump`, `windows.lsadump` and `windows.cachedump` names are deprecated aliases marked for removal; older releases accept only the old names. Among published releases, `windows.registry.*` first appears in 2.26.0 and `windows.malware.*` in 2.26.2 (2.11.0 has neither). The aliases' recorded removal dates (2026-06-07 for the malware plugins, 2026-09-25 for the registry plugins) have passed, but 2.28.2 still ships them; check the [release notes](https://github.com/volatilityfoundation/volatility3/releases) and `vol --help` for your version.
 
 Scans process memory for signs of code injection:
 
 ```bash
-python3 vol.py -f memory.dmp windows.malfind
+python3 vol.py -f memory.dmp windows.malware.malfind
 ```
 
 **Detection criteria:**
 - Memory regions with `PAGE_EXECUTE_READWRITE` protection
 - Executable code in regions not backed by files
-- Common shellcode patterns (e.g., `MZ` headers)
+- Notable leading bytes (e.g., an `MZ` PE header or common shellcode prologues)
 
 **Output includes:**
 - Process name and PID
@@ -481,7 +490,7 @@ python3 vol.py -f memory.dmp windows.malfind
 
 **Dump injected regions:**
 ```bash
-python3 vol.py -f memory.dmp -o /output/dir windows.malfind --dump
+python3 vol.py -f memory.dmp -o /output/dir windows.malware.malfind --dump
 ```
 
 **Common false positives:**
@@ -505,12 +514,12 @@ python3 vol.py -f memory.dmp windows.vadinfo --pid 1234
 | PAGE_EXECUTE_READ | Normal executable | Usually OK |
 | PAGE_READWRITE | Data section | Normal |
 
-### windows.ldrmodules
+### windows.malware.ldrmodules
 
 Compares loaded modules across three different lists:
 
 ```bash
-python3 vol.py -f memory.dmp windows.ldrmodules --pid 1234
+python3 vol.py -f memory.dmp windows.malware.ldrmodules --pid 1234
 ```
 
 **The three lists:**
@@ -525,12 +534,12 @@ python3 vol.py -f memory.dmp windows.ldrmodules --pid 1234
   - Manually loaded DLLs
   - Injection artifacts
 
-### windows.hollowprocesses
+### windows.malware.hollowprocesses
 
 Detects process hollowing (a technique where legitimate process memory is replaced):
 
 ```bash
-python3 vol.py -f memory.dmp windows.hollowprocesses
+python3 vol.py -f memory.dmp windows.malware.hollowprocesses
 ```
 
 ### windows.callbacks
@@ -594,12 +603,12 @@ python3 vol.py -f memory.dmp -o /output/dir windows.dlllist --pid 1234 --dump
 
 ## 🔑 Part 8: Credential Extraction
 
-### windows.hashdump
+### windows.registry.hashdump
 
 Extracts password hashes from the SAM database:
 
 ```bash
-python3 vol.py -f memory.dmp windows.hashdump
+python3 vol.py -f memory.dmp windows.registry.hashdump
 ```
 
 **Output format:**
@@ -611,12 +620,12 @@ Administrator:500:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c08
 - LM hash (first 32 chars, often empty)
 - NTLM hash (second 32 chars)
 
-### windows.lsadump
+### windows.registry.lsadump
 
 Extracts LSA secrets:
 
 ```bash
-python3 vol.py -f memory.dmp windows.lsadump
+python3 vol.py -f memory.dmp windows.registry.lsadump
 ```
 
 **Contains:**
@@ -624,12 +633,12 @@ python3 vol.py -f memory.dmp windows.lsadump
 - Cached domain credentials
 - VPN/dial-up passwords
 
-### windows.cachedump
+### windows.registry.cachedump
 
 Extracts cached domain credentials:
 
 ```bash
-python3 vol.py -f memory.dmp windows.cachedump
+python3 vol.py -f memory.dmp windows.registry.cachedump
 ```
 
 ### Mimikatz Integration
@@ -643,6 +652,8 @@ python3 vol.py -f memory.dmp windows.pslist | grep lsass
 # Dump LSASS memory
 python3 vol.py -f memory.dmp -o /output/dir windows.memmap --pid <LSASS_PID> --dump
 ```
+
+> `windows.memmap --dump` writes the process's mapped pages as a raw `pid.<PID>.dmp` file, **not** a Windows minidump; Mimikatz `sekurlsa::minidump` expects a minidump, so use a parser that reads Volatility layers or the raw image instead of feeding this file to Mimikatz directly.
 
 ---
 
@@ -745,11 +756,11 @@ Creates a timeline of system events:
 python3 vol.py -f memory.dmp timeliner.Timeliner
 ```
 
-**Output includes:**
-- Process creation/exit times
-- Network connection times
-- File access times
-- Registry modification times
+**Output includes** (only from plugins that support timeliner; in 2.28.2 these include `pslist`/`psscan`, `thrdscan`, `dlllist`, `netscan`/`netstat`, `mftscan`, `sessions`, `symlinkscan`, `shimcachemem`, `unloadedmodules` and the registry `userassist`/`amcache`/`scheduled_tasks` plugins; use `timeliner.Timeliner --plugin-filter` to narrow):
+- Process and thread creation/exit times
+- Network connection creation times
+- MFT file timestamps (from `mftscan`)
+- Registry-derived times (UserAssist, Amcache, scheduled tasks), not every registry key modification
 
 ### Creating Investigation Timeline
 
@@ -787,8 +798,11 @@ python3 vol.py -f memory.dmp -o /output/dir windows.pslist --pid 1234 --dump
 # Get VAD information first
 python3 vol.py -f memory.dmp windows.vadinfo --pid 1234
 
-# Dump specific VAD region
-python3 vol.py -f memory.dmp -o /output/dir windows.vadyarascan --pid 1234 --yara-rules "rule test { strings: $a = \"malware\" condition: $a }"
+# Dump a specific VAD region by its start address
+python3 vol.py -f memory.dmp -o /output/dir windows.vadinfo --pid 1234 --address 0x7ff600000000 --dump
+
+# Quick inline YARA string search (vadyarascan does not dump regions)
+python3 vol.py -f memory.dmp windows.vadyarascan --pid 1234 --yara-string "malware"
 ```
 
 ---
@@ -883,7 +897,7 @@ echo "[*] Step 4: Network connections"
 python3 vol.py -f $DUMP windows.netscan > $OUTPUT/netscan.txt
 
 echo "[*] Step 5: Injection detection"
-python3 vol.py -f $DUMP windows.malfind > $OUTPUT/malfind.txt
+python3 vol.py -f $DUMP windows.malware.malfind > $OUTPUT/malfind.txt
 
 echo "[*] Analysis complete. Review files in $OUTPUT/"
 ```
@@ -895,7 +909,7 @@ echo "[*] Analysis complete. Review files in $OUTPUT/"
 python3 vol.py -f memory.dmp windows.pstree | grep -E "(cmd|powershell|wscript|cscript|mshta|rundll32)"
 
 # 2. Check for code injection
-python3 vol.py -f memory.dmp windows.malfind
+python3 vol.py -f memory.dmp windows.malware.malfind
 
 # 3. Scan with YARA
 python3 vol.py -f memory.dmp windows.vadyarascan --yara-file malware_rules.yar
@@ -917,12 +931,12 @@ python3 vol.py -f memory.dmp windows.handles | grep -i lsass
 python3 vol.py -f memory.dmp windows.cmdline | grep -iE "(mimikatz|procdump|sekurlsa)"
 
 # 3. Extract cached credentials
-python3 vol.py -f memory.dmp windows.hashdump
-python3 vol.py -f memory.dmp windows.cachedump
-python3 vol.py -f memory.dmp windows.lsadump
+python3 vol.py -f memory.dmp windows.registry.hashdump
+python3 vol.py -f memory.dmp windows.registry.cachedump
+python3 vol.py -f memory.dmp windows.registry.lsadump
 
 # 4. Dump LSASS for offline analysis
-LSASS_PID=$(python3 vol.py -f memory.dmp windows.pslist | grep lsass | awk '{print $2}')
+LSASS_PID=$(python3 vol.py -f memory.dmp windows.pslist | grep -i lsass | awk '{print $1}')  # PID is the first column
 python3 vol.py -f memory.dmp -o ./dump windows.memmap --pid $LSASS_PID --dump
 ```
 
@@ -990,7 +1004,7 @@ for dump in /cases/*.dmp; do
     
     python3 vol.py -f $dump windows.pslist > results/$name/pslist.txt
     python3 vol.py -f $dump windows.netscan > results/$name/netscan.txt
-    python3 vol.py -f $dump windows.malfind > results/$name/malfind.txt
+    python3 vol.py -f $dump windows.malware.malfind > results/$name/malfind.txt
 done
 ```
 
@@ -998,9 +1012,9 @@ done
 
 ## ❗ Part 16: Troubleshooting
 
-### "Unable to Validate Profile"
+### "Unsatisfied requirement ... symbol_table_name" (Vol 3) / "Unable to Validate Profile" (Vol 2)
 
-**Problem:** Volatility cannot identify the OS profile.
+**Problem:** Volatility cannot match symbols (Vol 3) or a profile (Vol 2) to the image.
 
 **Solutions:**
 ```bash
@@ -1027,14 +1041,15 @@ python3 vol.py -f memory.dmp windows.pslist
 # Identify dump format
 file memory.dmp
 
-# For hibernation files
-python3 vol.py -f hiberfil.sys windows.pslist
+# For hibernation files: Volatility 3 (checked 2.28.2) has no hiberfil.sys layer;
+# convert hiberfil.sys to raw with a validated conversion tool first, then analyze the raw copy
 
 # For crash dumps
 python3 vol.py -f MEMORY.DMP windows.pslist
 
-# Convert formats if needed
-volatility3 -f input.vmem layerwriter.LayerWriter --output raw
+# Convert formats if needed (writes the highest non-mapped layer as <layer>.raw into -o)
+vol -f input.vmem -o ./converted layerwriter.LayerWriter
+vol -f input.vmem layerwriter.LayerWriter --list   # show layer names for --layers
 ```
 
 ### Slow Performance
@@ -1042,10 +1057,10 @@ volatility3 -f input.vmem layerwriter.LayerWriter --output raw
 **Optimizations:**
 ```bash
 # Use parallel processing
-python3 vol.py -p 4 -f memory.dmp windows.psscan
+python3 vol.py --parallelism processes -f memory.dmp windows.psscan
 
 # Use SSD for output
-python3 vol.py -f memory.dmp -o /fast/ssd/output windows.malfind --dump
+python3 vol.py -f memory.dmp -o /fast/ssd/output windows.malware.malfind --dump
 
 # Filter before dumping
 python3 vol.py -f memory.dmp windows.pslist --pid 1234
@@ -1099,9 +1114,9 @@ python3 vol.py windows.pslist --help
 |----------|---------|
 | Process | `pslist`, `pstree`, `psscan`, `cmdline`, `envars` |
 | Network | `netscan`, `netstat` |
-| Malware | `malfind`, `ldrmodules`, `hollowprocesses` |
+| Malware | `malware.malfind`, `malware.ldrmodules`, `malware.hollowprocesses` |
 | DLLs | `dlllist`, `modules`, `modscan` |
-| Credentials | `hashdump`, `lsadump`, `cachedump` |
+| Credentials | `registry.hashdump`, `registry.lsadump`, `registry.cachedump` |
 | Files | `filescan`, `dumpfiles`, `handles` |
 | Registry | `hivelist`, `printkey`, `userassist` |
 | Memory | `memmap`, `vadinfo`, `vadyarascan` |
@@ -1120,7 +1135,7 @@ python3 vol.py -f memory.dmp windows.dlllist --pid 1234
 python3 vol.py -f memory.dmp windows.handles --pid 1234
 
 # Dumping
-python3 vol.py -f memory.dmp -o /output windows.malfind --dump
+python3 vol.py -f memory.dmp -o /output windows.malware.malfind --dump
 python3 vol.py -f memory.dmp -o /output windows.memmap --pid 1234 --dump
 
 # Scanning

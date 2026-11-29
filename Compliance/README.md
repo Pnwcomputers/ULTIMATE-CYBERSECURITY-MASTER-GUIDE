@@ -106,7 +106,7 @@ Regulatory obligations (GDPR, HIPAA, CCPA) are **not optional** and apply based 
 
 ---
 
-## 🔗 Control Mapping (Do IT Once, Satisfy Many)
+## 🔗 Control Mapping (Do It Once, Satisfy Many)
 
 ![Governance risk controls and evidence verification workflow](../assets/diagrams/grc-controls-evidence.svg)
 

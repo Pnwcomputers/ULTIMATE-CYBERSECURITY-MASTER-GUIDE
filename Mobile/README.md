@@ -45,6 +45,7 @@ Help practitioners prepare an authorized mobile assessment, review platform capa
 - [Mobile Pentesting Toolchain](#️-mobile-pentesting-toolchain)
 - [Mobile HTTPS Proxy Trust Flow](#-mobile-https-proxy-trust-flow)
 - [Testing Methodology Overview](#-testing-methodology-overview)
+- [Secure Mobile App Design (Defender Checklist)](#-secure-mobile-app-design-defender-checklist)
 - [Suggested Future Content](#-suggested-future-content)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Contributing](#-contributing)
@@ -116,6 +117,7 @@ This directory contains **mobile security resources for penetration testers, for
 | [Drozer](https://github.com/WithSecureLabs/drozer) | Android attack surface analyzer | `pip install drozer` |
 | [Burp Suite](https://portswigger.net/burp) | HTTP/HTTPS proxy for authorized testing | The default depends on the app's target SDK and network security configuration. Apps targeting API 24 or later trust system CAs by default. Apps targeting API 23 or earlier also trust user-added CAs by default. Custom trust or pinning may still reject the proxy. |
 | [apksigner](https://developer.android.com/tools/apksigner) | Sign repackaged APKs | Included in Android SDK build-tools |
+| [adb](https://developer.android.com/tools/adb) | Connect to a device or emulator, open a shell, install packages, and copy files | Included in Android SDK Platform-Tools. See [ADB basics](#adb-basics). |
 
 ### MobSF Local Static Analysis
 
@@ -140,6 +142,30 @@ and [Docker port publishing](https://docs.docker.com/engine/network/port-publish
 This command starts a static analysis instance. For dynamic analysis, the
 publisher's instructions require separate, compatible test hardware or a VM
 and release-specific setup.
+
+### ADB Basics
+
+Use these on a controlled test device or emulator with USB debugging enabled
+and the host authorized on the device.
+
+```bash
+adb devices -l          # List connected devices/emulators and their state
+adb shell               # Open an interactive shell on the device
+adb install target.apk  # Install the APK under test
+```
+
+An app's private data under `/data/data/<package>/` is not readable from a
+normal `adb shell` session. Reading it requires root, or `run-as` on a
+**debuggable** build of the app (such as an approved test build):
+
+```bash
+# Works only when com.target.app is debuggable
+adb shell run-as com.target.app ls databases/
+adb exec-out run-as com.target.app cat databases/app.db > app.db
+```
+
+Treat copied databases as assessment evidence: minimize, protect, and delete
+them according to the engagement's data handling rules.
 
 ### iOS
 | Tool | Purpose | Notes |
@@ -180,7 +206,7 @@ References: [Android Network Security Configuration](https://developer.android.c
 
 3. Dynamic Analysis (rooted device or emulator)
    - adb install target.apk
-   - objection -g com.target.app explore
+   - objection -n com.target.app start   # objection 1.12.x: -g/--gadget and `explore` are deprecated aliases; use -n/--name and `start`
    - Review target SDK and Network Security Configuration; use an approved test/debug build for trust-policy testing rather than assuming a user CA will be accepted.
    - objection > android hooking list classes
 
@@ -209,7 +235,7 @@ References: [Android Network Security Configuration](https://developer.android.c
    - Check Info.plist: NSAppTransportSecurity, permissions
 
 3. Dynamic Analysis (jailbroken device)
-   - objection -g com.target.app explore
+   - objection -n com.target.app start
    - Review the app's trust behavior in an authorized test build; instrumentation and network capture results vary by iOS and app implementation.
    - objection > ios hooking list classes
 
@@ -222,6 +248,33 @@ References: [Android Network Security Configuration](https://developer.android.c
 5. Report
    - Map to OWASP MASVS controls
 ```
+
+## 🔐 Secure Mobile App Design (Defender Checklist)
+
+Mobile apps run where local data, network connections, and inter-app
+interfaces need explicit protection. Review the app and its backend together;
+findings from the [testing methodology](#-testing-methodology-overview) map back
+to these design controls.
+
+- **Server-side authorization:** keep authentication and authorization
+  decisions on the server. A client-side flag or hidden screen is not an
+  authorization boundary.
+- **Secure storage:** store tokens and sensitive values in platform-protected
+  storage, limit token lifetime, and do not log secrets or personal data.
+- **Transport security:** rely on platform TLS validation. Certificate pinning
+  can be a supplementary control for defined threat models, but it does not
+  replace correct TLS validation, backend authorization, or incident response.
+- **App boundaries (IPC):** review exported activities, services, receivers,
+  URL handlers, and deep links. Require appropriate permissions and validate
+  all data received across app boundaries.
+- **WebViews:** treat WebView content and JavaScript bridges as a security
+  boundary; load only trusted content and expose the smallest required
+  interface.
+- **Release testing:** test release builds and backend authorization with
+  approved test accounts and synthetic data.
+
+Android's official [security checklist](https://developer.android.com/privacy-and-security/security-tips)
+covers secure platform APIs and application configuration.
 
 ---
 
@@ -293,8 +346,9 @@ To contribute to the Mobile section:
 ## Related Files
 - [../Checklists/Android-Applications-Checklist.md](../Checklists/Android-Applications-Checklist.md) - Android APK triage checklist
 - [../Checklists/README.md](../Checklists/README.md) - Checklists section index
-- [../Scripts/Python/iphone_messages.py](../Scripts/Python/iphone_messages.py) - iOS backup message extractor
-- [../Scripts/Python/iphone_finder.py](../Scripts/Python/iphone_finder.py) - iPhone WiFi/Bluetooth detection script
+- [../ultimate_cybersecurity_master_guide.md#mobile-device-security](../ultimate_cybersecurity_master_guide.md#mobile-device-security) - master guide summary that points to this section
+- [../Scripts/Python/iphone_messages.py](../Scripts/Python/iphone_messages.py) - retired, inert tombstone (no backup extraction)
+- [../Scripts/Python/iphone_finder.py](../Scripts/Python/iphone_finder.py) - retired, inert tombstone (no radio scan or device tracking)
 - [../OPSEC/OPSEC_guide.md](../OPSEC/OPSEC_guide.md) - OPSEC practices relevant to mobile usage
 - [../OPSEC/press-freedom/device-network-protection.md](../OPSEC/press-freedom/device-network-protection.md) - protective mobile and laptop settings for journalists and confidential sources
 - [../OPSEC/press-freedom/duress-seizure-response.md](../OPSEC/press-freedom/duress-seizure-response.md) - safe preparation for detention, device seizure and loss

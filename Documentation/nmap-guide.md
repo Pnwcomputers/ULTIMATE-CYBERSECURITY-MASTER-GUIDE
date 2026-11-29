@@ -57,7 +57,7 @@ nmap -sT -Pn -sV --version-light -p 22,80,443 -oA ./nmap-evidence/lab-tcp 192.0.
 # Small subnet only if every IP falls in the signed test scope.
 nmap -sn 192.0.2.0/29
 # Only after approving a UDP check; a nonresponse can yield open|filtered.
-nmap -sU -p 53,123 --reason 192.0.2.10
+sudo nmap -sU -p 53,123 --reason 192.0.2.10   # UDP scan uses raw packets: root required on Unix
 ```
 
 UDP probing may be slower and ambiguous. Check firewall logs, application logs and local socket state before concluding that a service is present or absent.

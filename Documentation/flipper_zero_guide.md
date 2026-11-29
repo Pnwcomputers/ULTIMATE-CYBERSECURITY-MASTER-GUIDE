@@ -108,37 +108,36 @@ Enable IT professionals and penetration testers to use the Flipper Zero effectiv
 |---|---|
 | MCU | STM32WB55 (ARM Cortex-M4 @ 64MHz + M0+ BLE co-processor) |
 | Display | 1.4" monochrome LCD, 128×64 |
-| Sub-GHz Radio | CC1101 (300–928 MHz) |
-| NFC | ST25R3916 (13.56 MHz, ISO 14443A/B, ISO 15693) |
-| 125kHz RFID | EM4100, HID Prox, Indala, Hitag, etc. |
-| Infrared | TX/RX up to 56kHz carrier |
+| Sub-GHz Radio | CC1101 (300–348, 387–464, 779–928 MHz bands) |
+| NFC | ST25R3916 (13.56 MHz, ISO 14443A/B, FeliCa, ISO 15693, HID iClass via Picopass) |
+| 125kHz RFID | EM4100, HID H10301/Prox, Indala 26, AWID, ioProx, FDX-A/B, Paradox, etc. (no Hitag in official spec list) |
+| Infrared | RX 950 nm, 38 kHz carrier (±5%); TX 940 nm, 0–2 MHz carrier |
 | iButton | 1-Wire protocol (Dallas/Maxim) |
-| Bluetooth | BLE 5.0 via STM32WB55 |
+| Bluetooth | Bluetooth LE 5.4 (current radio stack) via STM32WB55 |
 | USB | USB 2.0 Full-Speed (HID, CDC, DFU) |
-| GPIO | 18 pins (3.3V logic, 5V tolerant inputs) |
+| GPIO | 18 pins (3.3V logic; 5V tolerant only when configured as input) |
 | Storage | MicroSD (up to 256GB) |
-| Battery | 2000mAh Li-Ion |
+| Battery | 2100 mAh LiPo |
 | Charging | USB-C, ~2hr full charge |
 
 ### GPIO Pinout
 
+Single row of 18 pins on the top edge (per [official GPIO docs](https://docs.flipper.net/zero/gpio-and-modules) and firmware `furi_hal_resources.c`):
+
 ```
-     3V3  1 ● ● 2  GND
-     PA7  3 ● ● 4  PB2
-     PA6  5 ● ● 6  PC3
-     PA4  7 ● ● 8  PC1
-     PB3  9 ● ● 10 PC0
-     PB2 11 ● ● 12 GND
-     PC6 13 ● ● 14 PC5 (TX)
-     PC4 15 ● ● 16 PC3 (RX)
-     GND 17 ● ● 18 5V (USB)
+ 1  +5V        7  PC3        13  TX  (PB6, USART1)
+ 2  PA7 (MOSI) 8  GND        14  RX  (PB7, USART1)
+ 3  PA6 (MISO) 9  +3.3V      15  PC1
+ 4  PA4 (CS)  10  SWC (PA14) 16  PC0
+ 5  PB3 (SCK) 11  GND        17  1W  (PB14, iButton)
+ 6  PB2       12  SIO (PA13) 18  GND
 ```
 
 Key pins for common use:
 - **Pin 13/14** - UART TX/RX (serial console work)
-- **Pin 15/16** - SPI MOSI/MISO
-- **Pin 18** - 5V (from USB only, not battery)
-- **Pin 1** - 3.3V regulated output (~20mA max)
+- **Pins 2/3/4/5** - SPI MOSI/MISO/CS/SCK
+- **Pin 1** - +5V: supplied from USB when connected; on battery it is off until enabled via GPIO → 5V on GPIO (max 1.2 A)
+- **Pin 9** - +3.3V output, on by default (max 1.2 A); each I/O pin can source up to 20 mA
 
 ---
 
@@ -150,7 +149,7 @@ Key pins for common use:
 |---|---|---|---|---|---|
 | **Official (OFW)** | ★★★★★ | Low | ❌ | ❌ | Warranty / compliance |
 | **Unleashed** | ★★★★☆ | High | ✅ | Partial | Daily IT + pentesting |
-| **Momentum** | ★★★★☆ | Highest | ✅ | ✅ | Feature-rich builds |
+| **Momentum** | ★★★★☆ | Highest | ✅ (opt-in setting) | ✅ | Feature-rich builds |
 | **RogueMaster** | ★★★☆☆ | Highest | ✅ | ✅ | Max features, less stable |
 
 ## [Awesome-Flipper.com Firmware Comparison Guide](https://awesome-flipper.com/firmware/)
@@ -158,7 +157,8 @@ Key pins for common use:
 ### [Official Firmware](https://github.com/flipperdevices/flipperzero-firmware)
 - **Source**: flipper.net / qFlipper auto-update
 - Stock feature set, regionally restricted Sub-GHz
-- Required for warranty claims
+- Vendor-supported baseline for support/troubleshooting
+- Flipper's [warranty policy](https://flipper.net/pages/warranty-policy) excludes defects or damage arising from unauthorized hardware or firmware modifications
 - App Catalog access via lab.flipper.net
 
 ### [Unleashed Firmware](https://github.com/DarkFlippers/unleashed-firmware)
@@ -170,10 +170,10 @@ Key pins for common use:
 
 ### [Momentum Firmware (Recommended)](https://momentum-fw.dev/)
 - **Source**: github.com/Next-Flip/Momentum-Firmware/releases
-- Fork of Xtreme firmware, actively maintained
+- Successor fork of Xtreme firmware (Xtreme's GitHub repository is archived/discontinued); as checked 2026-11-28, latest Momentum release `mntm-012` (2025-12-31), last commit 2026-08-18
 - Largest bundled app collection
 - Custom themes, UI tweaks, extended settings
-- Extra apps in `*e.tgz` or resources package
+- Apps are bundled in the single `flipper-z-f7-update-mntm-<version>.tgz` update package (no separate `e` variant)
 - Supports custom asset packs
 
 ### [RogueMaster](https://github.com/RogueMaster/flipperzero-firmware-wPlugins)
@@ -190,24 +190,21 @@ Key pins for common use:
 3. Select the downloaded `.tgz` update package
 4. Wait for flash + reboot (~2 minutes)
 
-**Via SD Card (OTA, no PC needed):**
-1. Copy update folder to SD card root
-2. On Flipper: Settings → Power → Update Firmware
-3. Select the update package
+**Via SD Card (offline update, no PC needed):**
+1. Extract the `.tgz` and copy the resulting `f7-update-<version>/` folder into `update/` on the SD card
+2. On Flipper: Main Menu → Archive → Browser → `update/f7-update-<version>/`
+3. Select `update.fuf` and choose **Run in App**, then wait for all update stages
 
-**Via CLI/ufbt:**
+**Via CLI (`ufbt` is the app-development SDK tool, not a device flasher):**
 ```bash
-pip3 install ufbt
-ufbt update --channel=dev   # or release/rc
+pipx install ufbt            # or a venv; avoid system-wide pip3
+ufbt update --channel=dev    # updates the local SDK only (dev/rc/release)
+ufbt flash_usb               # flashes the matching firmware to a USB-connected Flipper
 ```
 
 ### Getting Extra Apps Without Reflashing
 
-Download the resources package from your firmware's releases page:
-```
-momentum-f7-resources-<version>.tgz
-```
-Extract and copy the `apps/` folder to your SD card via qFlipper File Manager.
+Install individual apps from the official [Flipper Lab app catalog](https://lab.flipper.net/apps) (qFlipper/Flipper Mobile App/web) or copy compatible `.fap` files into `SD:/apps/<category>/` with qFlipper File Manager. Apps must match your firmware's API version. Momentum ships no separate resources/extra-apps package; Unleashed offers an `e` (extra apps) update variant.
 
 ---
 
@@ -218,8 +215,8 @@ Extract and copy the `apps/` folder to your SD card via qFlipper File Manager.
 - [ ] Charge to 100% before first use
 - [ ] Insert MicroSD card (FAT32 formatted)
 - [ ] Flash preferred firmware (Momentum recommended)
-- [ ] Set region: Settings → System → Region
-- [ ] Set time/date: Settings → System → Date & Time
+- [ ] Region: official firmware provisions the Sub-GHz TX region automatically when updated via qFlipper or Flipper Mobile App (no on-device Region menu)
+- [ ] Time/date: synced by qFlipper/Flipper Mobile App; see Settings → Clock & Alarm on current official firmware
 - [ ] Enable BLE if needed: Settings → Bluetooth
 - [ ] Pair with mobile app (Flipper Mobile App - iOS/Android)
 
@@ -339,11 +336,9 @@ Iterates through all possible fixed codes for a given protocol and bit length. E
 2. Select bit length (typically 24 or 25 bit)
 3. Start - Flipper transmits codes sequentially
 
-**Time estimates:**
-- 24-bit Princeton: ~45 minutes for full sweep
-- 12-bit: seconds
+**Time estimates:** depend on the app's per-code frame length and repeat count. A 12-bit space is only 4,096 codes; a full 24-bit space is 16,777,216 codes, so an exhaustive 24-bit sweep is not a minutes-long operation. Measure on an owned test receiver rather than quoting fixed times.
 
-> **Pentest note**: Demonstrate to clients that fixed-code systems can be opened by any attacker with $30 of hardware in under an hour.
+> **Pentest note**: Demonstrate to clients that small fixed-code spaces can be exhausted with inexpensive, widely available hardware.
 
 ### Adding Custom Frequencies
 
@@ -414,7 +409,7 @@ Flipper presents itself as the saved card to readers. Works well for:
 
 ### Mifare Classic Key Recovery
 
-Mifare Classic uses 48-bit sector keys (Key A and Key B). Default keys (0xFFFFFFFF, 0xA0A1A2A3A4A5, etc.) are tried automatically. For non-default keys:
+Mifare Classic uses 48-bit sector keys (Key A and Key B). Default keys (FFFFFFFFFFFF, A0A1A2A3A4A5, etc.) are tried automatically. For non-default keys:
 
 **Method 1: MFKey App (requires a real reader)**
 1. Install MFKey from Flipper Lab
@@ -469,7 +464,7 @@ HID iClass is a 13.56 MHz standard common in corporate environments. Not support
 
 **Deliverable talking points for clients:**
 - Mifare Classic 1K is cryptographically broken (CRYPTO1 cipher, 2008)
-- Full key recovery takes ~30 seconds with commodity hardware
+- Sector keys can be recovered from captured reader nonces with Flipper's own MFKey app (Flipper's docs note it takes several minutes on-device), or via the Flipper mobile app / Flipper Lab
 - Upgrade path: Mifare DESFire EV2/EV3 or SEOS
 
 ---
@@ -489,7 +484,7 @@ HID iClass is a 13.56 MHz standard common in corporate environments. Not support
 | AWID | Older US systems |
 | Paradox | Security panels |
 | Keri | Access control |
-| Hitag 1/2/S | More secure, key-protected |
+| Hitag 1/2/S | Not in Flipper's official supported LF protocol list; use dedicated tools (e.g. Proxmark3) |
 | FDX-B | Animal microchips |
 | ioProx | Kantech systems |
 
@@ -543,7 +538,7 @@ Iterates through credential ranges for a given protocol. Useful for:
 
 ### Overview
 
-The Flipper includes an IR transmitter (950nm LED) and receiver, supporting carrier frequencies up to 56kHz. Covers virtually all consumer IR remote protocols.
+The Flipper includes an IR transmitter (940 nm LED, 0–2 MHz carrier) and a receiver (950 nm, 38 kHz carrier ±5%) per the official tech specs. Covers most common consumer IR remote protocols; others can be captured as RAW.
 
 **Supported protocols:** NEC, Samsung, RC5, RC6, SIRC, KASEIKYO, RCA, and raw capture for anything else.
 
@@ -598,13 +593,13 @@ iButton (1-Wire / Dallas keys) are contact-based keys used in some intercom syst
 
 **Main Menu → iButton → Read**
 
-Contact the iButton key to the Flipper's iButton connector (bottom of device, next to USB). Reads and saves the key ID.
+Touch the iButton key to the Flipper's iButton pad (its data and ground pins; see the placement images in the [Flipper iButton docs](https://docs.flipper.net/zero/ibutton/read)). Reads and saves the key ID.
 
 ### Emulating iButton
 
 **iButton → Saved → [key] → Emulate**
 
-Flipper presents the key credential via the iButton connector. Hold Flipper to the reader contact point.
+Flipper presents the key credential via the iButton pad. Hold Flipper to the reader contact: edge (data) pin to the reader's center, middle (ground) pin to its rim.
 
 ### Writing iButton
 
@@ -618,7 +613,7 @@ Writes to blank RW1990 writable keys. Cheap and widely available.
 
 ### Overview
 
-When connected via USB, the Flipper can present itself as a USB HID keyboard and type arbitrary keystrokes at machine speed. Uses DuckyScript 1.0 syntax (compatible with Hak5 Rubber Ducky payloads).
+When connected via USB, the Flipper can present itself as a USB HID keyboard and type arbitrary keystrokes at machine speed. Syntax is compatible with classic DuckyScript 1.0 plus Flipper extensions (e.g. ALT+Numpad input, SysRq), per the official Bad USB docs.
 
 ### DuckyScript 1.0 Syntax Reference
 
@@ -636,7 +631,7 @@ SPACE        Space
 BACKSPACE    Backspace
 DELETE       Delete
 UP/DOWN/LEFT/RIGHT  Arrow keys
-F1-F12       Function keys
+F1-F24       Function keys
 CAPSLOCK     Caps Lock toggle
 HOME / END   Navigation
 PAGEUP/PAGEDOWN  Page navigation
@@ -667,8 +662,8 @@ CTRL-SHIFT ESC  Task Manager
 
 ### Keyboard Layout
 
-Match the payload's keyboard layout to the target system. Set in:
-**Settings → System → USB Keyboard Layout**
+Match the payload's keyboard layout to the target system. Set it inside the app:
+**Main Menu → Bad USB → (select script) → Config → Keyboard Layout** (older firmware: a **Layout** button)
 
 Important for special characters - `@`, `\`, `/` vary by locale. US layout is default.
 
@@ -697,13 +692,13 @@ See the PNWC BadUSB library (separate document) for a complete set of ready-to-d
 The Flipper can act as a FIDO U2F hardware security key for two-factor authentication. Useful as a backup 2FA device or for demonstrating hardware token concepts to clients.
 
 **Setup:**
-1. Settings → U2F → Enable
-2. Connect Flipper via USB
+1. Main Menu → U2F (official app; requires the microSD card and its `u2f/assets` files)
+2. Connect Flipper via USB and confirm **Connected** is displayed
 3. Register as a security key on any FIDO U2F-compatible service (Google, GitHub, Cloudflare, etc.)
 4. During authentication: press the OK button when prompted
 
 **Limitations:**
-- Stores one U2F credential
+- Uses one per-device key/counter stored on the SD card (`SD:/u2f/`); usable with multiple services, but the files cannot be moved to another Flipper
 - Not FIDO2/WebAuthn level - works for U2F only
 - No PIN protection (anyone with physical Flipper can authenticate)
 
@@ -730,10 +725,13 @@ Presents a serial terminal over the Flipper's GPIO pins. Essential for accessing
 - IoT device debug ports
 
 **GPIO → RJ45 Console Cable (make your own):**
+
+> ⚠️ A Cisco-standard RJ45 console port is **RS-232 (EIA/TIA-232) level**, not 3.3 V TTL. Wire it through an RS-232 ↔ 3.3 V TTL level converter (e.g. MAX3232 board); connecting it directly to Flipper GPIO can damage the Flipper.
+
 ```
-Flipper Pin 14 (TX) → RJ45 Pin 3 (RX on Cisco)
-Flipper Pin 16 (RX) → RJ45 Pin 6 (TX on Cisco)
-Flipper Pin 17 (GND) → RJ45 Pin 8 (GND)
+Flipper Pin 13 (TX)  → level converter → RJ45 Pin 6 (RxD on Cisco console port)
+Flipper Pin 14 (RX)  ← level converter ← RJ45 Pin 3 (TxD on Cisco console port)
+Flipper Pin 8/11/18 (GND) → converter GND → RJ45 Pin 4 or 5 (Signal Ground)
 ```
 Serial settings: 9600/115200 baud, 8N1 (varies by device)
 
@@ -744,7 +742,7 @@ Serial settings: 9600/115200 baud, 8N1 (varies by device)
 
 **Apps → GPIO → Logic Analyzer**
 
-Captures digital signal states on GPIO pins. 4-channel capture, useful for:
+Captures digital signal states on GPIO pins. 8-channel capture (C0, C1, C3, B2, B3, A4, A6, A7) exposed as an Openbench Logic Sniffer (OLS) device for PulseView, useful for:
 - Analyzing SPI/I2C/UART traffic on unknown devices
 - Timing analysis of digital signals
 - Identifying communication protocols on circuit boards
@@ -976,7 +974,7 @@ The [Rabbit-Labs Poltergeist](https://rabbit-labs.com/product/rabbit-labs-polter
 
 ### Overview
 
-BLE 5.0 via the STM32WB55 co-processor. Used for:
+Bluetooth LE (5.4 radio stack on current official firmware) via the STM32WB55 radio co-processor. Used for:
 - Flipper mobile app connectivity
 - BLE HID (Bluetooth keyboard/mouse emulation)
 - BLE scanning and advertising
@@ -1040,8 +1038,8 @@ The ESP32-S2-based WiFi Development Board attaches to the Flipper's GPIO header 
 
 #### Deauthentication Attacks
 **802.11 deauthentication frames** - disassociates clients from their AP:
-- `attack -t deauth` - deauth all scanned APs
-- `attack -t deauth -b [BSSID]` - target specific AP
+- `attack -t deauth` - deauth the APs currently selected with `select -a <index>`
+- `attack -t deauth -s <src mac> -d <dst mac>` - manually addressed deauth frames (current Marauder CLI has no `-b` option)
 - Select target from scan results in Marauder UI before running attack
 
 > **Pentest use**: Demonstrate that anyone within radio range can forcibly disconnect clients. Effective for showing client why open/public WiFi is dangerous, and why 802.11w (Management Frame Protection) should be enabled.
@@ -1049,8 +1047,8 @@ The ESP32-S2-based WiFi Development Board attaches to the Flipper's GPIO header 
 #### PMKID / Handshake Capture
 On compatible targets and explicitly approved laboratory networks, certain capture modes may obtain WPA2-Personal authentication material. This is not equivalent to WPA3-SAE credential recovery:
 1. Scan APs → select target
-2. `attack -t pmkid` - attempts PMKID collection where supported by AP/client exchange; **PMKIDs are not simply captured from beacons**
-3. Or: `attack -t wpa` - captures full 4-way handshake (requires client authentication)
+2. `sniffpmkid -c <channel>` - passively sniffs PMKID/EAPOL frames where supported by the AP/client exchange; **PMKIDs are not simply captured from beacons**. (There is no `attack -t pmkid` or `attack -t wpa` in the Marauder CLI.)
+3. Or: `sniffpmkid -c <channel> -d` - adds deauthentication to provoke a client re-authentication/4-way handshake (disruptive; explicit approval only)
 4. Save `.pcap` to SD card
 5. Transfer to Kali → `hashcat -m 22000 capture.hc22000 wordlist.txt`
 
@@ -1062,11 +1060,9 @@ Hosts a fake WiFi login page:
 4. Connecting clients are redirected to captive portal
 5. Credentials captured to SD card log
 
-**Included portal templates:**
-- Generic WiFi login
-- Hotel portal
-- Coffee shop portal
-- Custom HTML (place in SD card)
+**Portal HTML:**
+- Upstream Marauder (checked against v1.21.0 `EvilPortal.cpp`) ships no built-in portal templates
+- It serves an HTML file from the SD card (chosen via `WiFi → General → Select EP HTML File`) or HTML sent over the serial CLI
 
 #### Beacon Spam
 Broadcasts hundreds of fake SSIDs simultaneously:
@@ -1183,8 +1179,9 @@ hashcat -m 22000 hash.hc22000 /usr/share/wordlists/rockyou.txt
 # With rules for better coverage
 hashcat -m 22000 hash.hc22000 rockyou.txt -r /usr/share/hashcat/rules/best64.rule
 
-# PMKID only
-hashcat -m 22000 hash.hc22000 rockyou.txt --attack-mode 0
+# -a 0 (straight/dictionary) is the default; mode 22000 covers both PMKID and EAPOL lines.
+# To crack PMKID lines only, filter first: hcxhashtool -i hash.hc22000 --type=1 -o pmkid.hc22000
+hashcat -m 22000 pmkid.hc22000 rockyou.txt -a 0
 ```
 
 ---
@@ -1209,7 +1206,7 @@ hashcat -m 22000 hash.hc22000 rockyou.txt --attack-mode 0
 | App | Source | Description |
 |---|---|---|
 | **RFID Fuzzer** | Unleashed/Momentum | Brute-force credential ranges |
-| **Seader** | Flipper Lab | Raw Wiegand capture via GPIO (connects to real reader) |
+| **Seader** | Flipper Lab | Reads HID iClass/iClass SE, DESFire EV1/EV2 and Seos credentials using a HID SAM + UART adapter (13.56 MHz, not LF) |
 | **Wiegand** | Flipper Lab | Wiegand protocol analysis and injection |
 
 ### Sub-GHz Apps
@@ -1237,12 +1234,12 @@ hashcat -m 22000 hash.hc22000 rockyou.txt --attack-mode 0
 | App | Source | Description |
 |---|---|---|
 | **UART Terminal** | Flipper Lab | Serial console via GPIO pins |
-| **Logic Analyzer** | Flipper Lab | 4-channel digital signal capture |
+| **Logic Analyzer** | Flipper Lab | 8-channel digital signal capture (PulseView/OLS) |
 | **I2C Scanner** | Flipper Lab | Scan I2C bus for device addresses |
 | **SPI Tools** | Flipper Lab | SPI device communication |
 | **Tone Generator** | Flipper Lab | Square wave output on GPIO |
 | **Wire Tester** | Flipper Lab | Continuity testing |
-| **GPIO Unlocker** | Flipper Lab | Unlock 5V on GPIO pin 18 |
+| **5V on GPIO** | Built-in (GPIO app) | Enables +5V on GPIO **pin 1** when on battery (no separate unlocker app needed) |
 | **Oscilloscope** | Flipper Lab | Basic voltage waveform display |
 | **PWM** | Flipper Lab | PWM signal generation |
 | **Unitemp** | Flipper Lab | Temperature/humidity sensor reading (DHT, DS18B20) |
@@ -1283,7 +1280,7 @@ hashcat -m 22000 hash.hc22000 rockyou.txt --attack-mode 0
 | **Password Manager** | Flipper Lab | Local encrypted credential store |
 | **U2F** | Built-in | FIDO U2F hardware security key |
 | **WiFi Marauder** | ESP32 firmware | Full WiFi attack suite |
-| **Seader** | Flipper Lab | Wiegand reader interface for badge capture |
+| **Seader** | Flipper Lab | HID SAM-based credential reader (iClass/SE, DESFire, Seos); requires SAM adapter hardware |
 
 ### Productivity / Utility Apps
 
@@ -1326,14 +1323,14 @@ Before any physical pentest engagement:
 - Identify card format used by employees (proximity, smart card, iClass)
 
 **Step 2: Card Capture**
-- LF (HID Prox / EM4100): `125kHz RFID → Read` - works through wallets/purses at ~5cm
+- LF (HID Prox / EM4100): `125kHz RFID → Read` - hold the card near the Flipper's back; read range is short and Flipper's docs give no fixed distance
 - HF Mifare Classic: `NFC → Read` - brief contact needed
 - HF iClass: `Apps → Picopass → Read`
 
 **Step 3: Reader Nonce Capture (Mifare Classic)**
-- `NFC → Detect Reader` - hold Flipper near reader
-- Captures crypto nonces → `Apps → NFC → MFKey → Run`
-- Recovers sector keys in ~30 seconds
+- `NFC → Extract MF Keys` (older firmware: `Detect Reader`) - tap Flipper to the reader until the nonce pairs are collected, then save
+- Recover keys from the nonces: `Apps → NFC → MFKey` on-device, or the mobile app (Tools → Mfkey32) / Flipper Lab
+- On-device recovery takes several minutes (per the [Flipper MFKey docs](https://docs.flipper.net/zero/nfc/mfkey32))
 
 **Step 4: Full Card Read**
 - Re-read target card with recovered keys
@@ -1361,7 +1358,7 @@ Before any physical pentest engagement:
 **WiFi Assessment (with ESP32 Dev Board):**
 1. Marauder → Scan APs - enumerate all SSIDs, note encryption types
 2. Identify any open networks or WEP (rare but still exists)
-3. Marauder → PMKID - capture from all WPA2 targets
+3. Marauder → PMKID/EAPOL sniff (`sniffpmkid`) - only against in-scope WPA2-Personal APs
 4. Marauder → Scan Stations - identify client devices
 5. Transfer .pcap to Kali → crack with hashcat
 6. Marauder → Deauth - demonstrate forced disconnection
@@ -1434,7 +1431,7 @@ Always run `win-cleanup.txt` after any engagement to remove:
 3. Pairs with your laptop running Nmap for confirmation
 
 **Console access to networking gear:**
-- Connect GPIO pins 14/16/17 to RJ45 via console cable
+- Connect GPIO pins 13 (TX) / 14 (RX) / GND (8, 11 or 18) to the RJ45 console through an RS-232 ↔ 3.3 V TTL converter
 - `Apps → GPIO → UART Terminal`
 - Set baud rate (9600 for Cisco, 115200 for UniFi)
 - Direct console session without carrying a USB-serial adapter
@@ -1646,9 +1643,9 @@ github.com/UberGuidoZ/Flipper/tree/main/NFC
 | 390.000 MHz | Garage doors | North America |
 | 433.920 MHz | EU remotes, sensors, alarms | Europe/Global |
 | 434.420 MHz | Some EU systems | Europe |
-| 868.350 MHz | Z-Wave EU, alarm sensors | Europe |
-| 915.000 MHz | Z-Wave US, LoRa | North America |
-| 925.000 MHz | ISM band devices | Global |
+| 868.350 MHz | Alarm sensors, EU SRD devices (Z-Wave EU uses 868.42 MHz) | Europe |
+| 915.000 MHz | 902–928 MHz ISM devices, LoRa (Z-Wave US uses 908.42/916 MHz) | North America |
+| 925.000 MHz | 902–928 MHz ISM band devices | Americas (ITU Region 2), not global |
 
 ### Common NFC Sector Keys (Mifare Classic)
 
@@ -1668,24 +1665,28 @@ D3F7D3F7D3F7  (NFC Forum)
 Special: ENTER, BACKSPACE, TAB, SPACE, CAPSLOCK, DELETE
 Navigation: HOME, END, INSERT, PAGEUP, PAGEDOWN
 Arrows: UP, DOWN, LEFT, RIGHT
-Function: F1-F12
+Function: F1-F24
 Modifiers: CTRL, SHIFT, ALT, GUI (Windows key)
-Numpad: NUMLOCK, KP_0 through KP_9
+Other: ESC, PRINTSCREEN, SCROLLLOCK, NUMLOCK, PAUSE/BREAK, MENU/APP
+# Official firmware's key table has no KP_* numpad key names
 ```
 
 ### Marauder Serial Commands
 
+Checked against upstream `CommandLine.h` (Marauder v1.21.0); older builds differ (e.g. `scanap`/`scansta`), so run `help` on your board.
+
 ```
-scanap        Scan access points
-scanst        Scan stations
-stopscan      Stop current scan
-attack -t deauth -b [BSSID]   Deauth specific AP
-attack -t pmkid               PMKID capture all
-stopattack    Stop current attack
-list -a       List scanned APs
-list -s       List scanned stations
-clearlist -a  Clear AP list
-clearlist -s  Clear station list
+scanall              Scan APs and stations (older builds: scanap / scansta)
+stopscan             Stop the current scan or attack
+list -a              List scanned APs
+list -c              List scanned stations (clients)
+list -s              List SSIDs (beacon-spam list)
+select -a <index>    Select AP(s) for an attack
+attack -t deauth     Deauth the selected APs
+sniffpmkid -c <ch>   Sniff PMKID/EAPOL on a channel
+clearlist -a         Clear AP list
+clearlist -c         Clear station list
+clearlist -s         Clear SSID list
 ```
 
 ---

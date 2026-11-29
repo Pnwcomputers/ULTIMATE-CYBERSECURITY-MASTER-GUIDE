@@ -90,7 +90,7 @@ Expand-Archive -Path "kape.zip" -DestinationPath "C:\Tools\KAPE"
 
 ### Step 3: Update Targets and Modules
 
-KAPE uses community-maintained targets and modules:
+KAPE uses community-maintained targets and modules. The built-in way to refresh them is `kape.exe --sync` (or **Sync with GitHub** in gkape), which updates Target and Module configurations from the KapeFiles repository ([KAPE docs: Getting started](https://github.com/EricZimmerman/KapeDocs/blob/master/Pages/2.-Getting-started.md)). Manual alternative:
 
 ```powershell
 # Clone KapeFiles repository for latest targets/modules
@@ -103,15 +103,18 @@ Copy-Item -Path "KapeFiles\Modules\*" -Destination "C:\Tools\KAPE\Modules" -Recu
 
 ### Step 4: Download Module Binaries
 
-Many modules require external tools (Eric Zimmerman tools, etc.):
+Many modules require external tools (Eric Zimmerman tools, etc.). `--sync` updates configurations only; KAPE does **not** automatically download module binaries. Place them in `.\Modules\bin` yourself:
 
 ```powershell
-# Run KAPE's module binary sync
 cd C:\Tools\KAPE
-.\kape.exe --sync
+# Show modules whose executables are missing
+.\kape.exe --mlist . --mdetail
+
+# Optionally refresh bundled EZ tools that support self-update via the !!ToolSync module
+.\kape.exe --msource C:\ --mdest C:\temp\null --module !!ToolSync --debug
 ```
 
-Or manually download Eric Zimmerman tools:
+Download Eric Zimmerman tools:
 - [EZ Tools Download](https://ericzimmerman.github.io/#!index.md)
 
 ---
@@ -144,13 +147,13 @@ Targets:
 | `!SANS_Triage` | Comprehensive IR collection |
 | `KapeTriage` | General triage artifacts |
 | `EventLogs` | Windows Event Logs |
-| `Registry` | Registry hives |
+| `RegistryHives` | Registry hives |
 | `FileSystem` | $MFT, $J, $LogFile |
 | `Antivirus` | AV logs (Defender, etc.) |
 | `WebBrowsers` | All browser artifacts |
-| `CloudStorage` | OneDrive, Dropbox, etc. |
+| `CloudStorage_All` | OneDrive, Dropbox, etc. (contents and metadata; `CloudStorage_Metadata` for metadata only) |
 | `RemoteAdmin` | RDP, TeamViewer, etc. |
-| `PowerShell` | PS history, logs |
+| `PowerShellConsole` | PSReadLine console history (PowerShell event logs come from `EventLogs`) |
 | `Prefetch` | Prefetch files |
 | `Amcache` | Amcache.hve |
 | `SRUM` | System Resource Usage |
@@ -159,11 +162,11 @@ Targets:
 ### View Available Targets
 
 ```powershell
-# List all targets
-.\kape.exe --tlist
+# List targets (argument: . = the Targets directory, or the name of a subfolder under Targets)
+.\kape.exe --tlist .
 
 # Search for specific targets
-.\kape.exe --tlist | Select-String "Registry"
+.\kape.exe --tlist . | Select-String "Registry"
 ```
 
 ---
@@ -270,11 +273,11 @@ Processors:
 ### View Available Modules
 
 ```powershell
-# List all modules
-.\kape.exe --mlist
+# List modules (argument: . = the Modules directory, or the name of a subfolder under Modules)
+.\kape.exe --mlist .
 
 # Search for specific modules
-.\kape.exe --mlist | Select-String "Registry"
+.\kape.exe --mlist . | Select-String "Registry"
 ```
 
 ---
@@ -329,9 +332,8 @@ E:\Cases\Case001\
 │   │   │   └── Prefetch\
 │   │   └── Users\
 │   │       └── <username>\
-│   └── vss\                       # Volume Shadow Copies
-│       ├── vss1\
-│       └── vss2\
+│   ├── VSS1\                      # Files from Volume Shadow Copies (--vss),
+│   └── VSS2\                      # one base folder per copy, beside C\
 │
 └── Parsed\                        # Processed output
     ├── EventLogs\                 # CSV event logs
@@ -339,6 +341,8 @@ E:\Cases\Case001\
     ├── FileSystem\                # $MFT, etc.
     └── ProgramExecution\          # Prefetch, Amcache
 ```
+
+> Collected files sit under a base folder per source (`C`, `VSS1`, `VSS2`, ...) directly under `--tdest`, per the KapeDocs `%sourceDirectoryBase%` description. Module output folders are named after each Module's `Category`, so the `Parsed\` subfolders depend on the Modules you run.
 
 ---
 
@@ -391,9 +395,11 @@ Run the installer with default settings. Autopsy includes:
 
 For large cases, increase Java heap:
 
-1. Navigate to Autopsy installation directory
-2. Edit `etc\autopsy.conf`
-3. Modify: `default_options="-J-Xms4g -J-Xmx16g"`
+1. Open **Tools → Options → Application**
+2. Set **Maximum JVM Memory** (GB)
+3. Restart Autopsy; memory changes take effect only after a restart
+
+> This setting writes `-J-Xmx<N>g` into the `default_options` line of the per-user copy of `autopsy.conf` (under the user directory's `etc\` folder), keeping the other stock options such as `--branding autopsy`. If you edit the file by hand, change only the `-J-Xmx` value; replacing the whole `default_options` line drops the stock launcher options.
 
 ---
 
@@ -504,39 +510,41 @@ Ingest modules automatically analyze data as it's added.
 
 ### Tree View Sections
 
+Autopsy 4.19.0 and later (current release 4.23.1) group the tree as shown below, per the [Tree Viewer documentation](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/tree_viewer_page.html). Releases up to 4.18.0 used `Views` and `Results → Extracted Content` instead. Artifact node names come from The Sleuth Kit artifact types and only appear once ingest has produced them.
+
 ```
-Data Sources
-├── [Disk Image Name]
-│   ├── File Views
-│   │   ├── File Types (by extension)
-│   │   ├── Deleted Files
-│   │   └── File Size
-│   └── Data Artifacts
-│       ├── Web History
-│       ├── Web Downloads
-│       ├── Recent Documents
-│       └── Installed Programs
+├── Persons / Hosts / Data Sources
+│   └── [Disk Image Name]
 │
-├── Views
-│   ├── File Types
-│   └── Deleted Files
+├── File Views
+│   ├── File Types (by extension)
+│   ├── Deleted Files
+│   └── File Size
 │
-├── Results
-│   ├── Extracted Content
-│   │   ├── Web History
-│   │   ├── Web Bookmarks
-│   │   ├── Web Cookies
-│   │   ├── Web Downloads
-│   │   └── Recent Documents
+├── Data Artifacts
+│   ├── Web History
+│   ├── Web Bookmarks
+│   ├── Web Cookies
+│   ├── Web Downloads
+│   ├── Recent Documents
+│   ├── Installed Programs
+│   ├── Operating System Information
+│   └── E-Mail Messages
+│
+├── Analysis Results
 │   ├── Keyword Hits
 │   ├── Hashset Hits
-│   ├── Email Messages
+│   ├── Interesting Files
 │   └── Interesting Items
 │
-└── Tags
-    ├── Follow Up
-    ├── Notable Item
-    └── [Custom Tags]
+├── OS Accounts
+│
+├── Tags
+│   ├── Follow Up
+│   ├── Notable Item
+│   └── [Custom Tags]
+│
+└── Reports
 ```
 
 ---
@@ -546,12 +554,11 @@ Data Sources
 ### File System Analysis
 
 **View All Files:**
-1. Expand **Data Sources → [Image] → File Views**
-2. Browse by file type, size, or path
+1. Expand **Data Sources → [Image]** to browse by path, or **File Views** to browse by file type or size
+2. Select a folder or category to list its files
 
 **Find Deleted Files:**
-1. Navigate to **File Views → Deleted Files**
-2. Or use **Views → Deleted Files**
+1. Navigate to **File Views → Deleted Files** (named **Views → Deleted Files** in 4.18.0 and earlier)
 
 **File Metadata:**
 1. Select a file
@@ -594,15 +601,15 @@ Data Sources
 ### Web Artifact Analysis
 
 **Browser History:**
-1. **Results → Extracted Content → Web History**
+1. **Data Artifacts → Web History**
 2. Review URLs, visit times, visit counts
 
 **Downloads:**
-1. **Results → Extracted Content → Web Downloads**
+1. **Data Artifacts → Web Downloads**
 2. Look for suspicious downloads
 
 **Cookies:**
-1. **Results → Extracted Content → Web Cookies**
+1. **Data Artifacts → Web Cookies**
 2. Identify sites visited, session information
 
 ### Registry Analysis
@@ -625,16 +632,15 @@ Data Sources
 ### Hash Analysis
 
 **View Hash Hits:**
-1. **Results → Hashset Hits**
+1. **Analysis Results → Hashset Hits**
 2. Review files matching known bad hashes
 
 **Calculate Hash:**
 1. Right-click file → **View File in Directory**
 2. Check MD5/SHA1/SHA256 in File Metadata
 
-**Search VirusTotal:**
-1. Right-click file → **Search Online**
-2. Opens VirusTotal search for hash
+**Look up a hash externally:**
+Autopsy has no built-in "Search Online"/VirusTotal context-menu action. Copy the hash from the **File Metadata** tab and look it up in your approved threat-intelligence service; follow your organization's policy before submitting hashes or files to third parties.
 
 ---
 
@@ -704,12 +710,14 @@ Autopsy supports Python plugins for custom analysis:
 
 ```python
 # Example: Custom file analyzer
+# (Jython file ingest module; a full plugin also needs an IngestModuleFactory)
+from org.sleuthkit.autopsy.ingest import FileIngestModule
 from org.sleuthkit.autopsy.ingest import IngestModule
 
-class CustomAnalyzer(IngestModule):
+class CustomAnalyzer(FileIngestModule):
     def process(self, file):
         # Custom analysis logic
-        pass
+        return IngestModule.ProcessResult.OK
 ```
 
 ### Central Repository
@@ -735,9 +743,9 @@ For multi-case correlation:
 ```
 1. Create case, add disk image
 2. Enable ingest modules (especially hash lookup, interesting files)
-3. Check Results → Hashset Hits for known malware
+3. Check Analysis Results → Hashset Hits for known malware
 4. Search keywords: malware names, C2 domains
-5. Review Extracted Content → Web Downloads
+5. Review Data Artifacts → Web Downloads
 6. Check File Views → Deleted Files for removed malware
 7. Timeline analysis around infection time
 8. Export malicious files for further analysis
@@ -778,13 +786,14 @@ For multi-case correlation:
 # Check Java version
 java -version
 
-# Clear cache (Windows)
-Remove-Item -Recurse "$env:USERPROFILE\.autopsy"
+# Reset the per-user Autopsy configuration (Windows). This folder also holds
+# settings and python_modules; back it up first.
+Rename-Item "$env:APPDATA\autopsy" "autopsy.bak"
 ```
 
 ### Slow Performance
 
-1. Increase Java heap in `autopsy.conf`
+1. Increase **Maximum JVM Memory** (Tools → Options → Application)
 2. Disable unnecessary ingest modules
 3. Use SSD for case storage
 4. Process large images overnight
@@ -833,9 +842,9 @@ Remove-Item -Recurse "$env:USERPROFILE\.autopsy"
 
 | Command | Purpose |
 |---------|---------|
-| `kape.exe --tlist` | List targets |
-| `kape.exe --mlist` | List modules |
-| `kape.exe --sync` | Download module binaries |
+| `kape.exe --tlist .` | List targets |
+| `kape.exe --mlist .` | List modules |
+| `kape.exe --sync` | Update Target/Module configs from KapeFiles (not binaries) |
 | `kape.exe --tsource C: --tdest E:\Out --target !SANS_Triage` | Collect triage |
 | `kape.exe --msource E:\Out --mdest E:\Parsed --module !EZParser` | Process artifacts |
 
@@ -852,12 +861,16 @@ Remove-Item -Recurse "$env:USERPROFILE\.autopsy"
 
 ### Autopsy Keyboard Shortcuts
 
+Shortcuts defined in the Autopsy source (`Core/.../core/layer.xml`, `AddBookmarkTagAction.java`, `ExternalViewerShortcutAction.java`) and the [tagging documentation](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/tagging_page.html):
+
 | Shortcut | Action |
 |----------|--------|
-| `Ctrl+F` | Find in current view |
-| `Ctrl+Shift+F` | Keyword search |
-| `Ctrl+T` | Add tag |
-| `Ctrl+G` | Generate report |
+| `Ctrl+N` | New case |
+| `Ctrl+O` | Open case |
+| `Ctrl+B` | Tag selected item with the default "Bookmark" tag |
+| `Ctrl+E` | Open selected file in external viewer |
+
+Other actions (keyword search, tagging with other tags, report generation) are reached through the toolbar, menus or right-click; check your version's menus.
 
 ### Key File Locations (Windows)
 

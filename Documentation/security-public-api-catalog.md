@@ -38,9 +38,9 @@ Related: [OSINT toolkit](../OSINT/OSINT_TOOLS_CATALOG.md) · [Threat intelligenc
 | --- | --- | --- | --- |
 | Shodan | Internet-visible services and in-scope device inventory | Existing catalog; key / plan | [API](https://developer.shodan.io/) |
 | Censys | Hosts, certificates and exposed services | Check Platform access and organization credentials | [Censys Platform SDK documentation](https://github.com/censys/censys-sdk-python) |
-| BinaryEdge | Supplemental attack surface and host context | Existing catalog; key / plan | [API v2](https://docs.dev.binaryedge.io/api-v2/) |
+| BinaryEdge | Discontinued; historical reference only | **Discontinued:** Coalition shut down the standalone BinaryEdge platform and all accounts on 2025-03-31 (successor: Coalition Control) | [BinaryEdge Transition FAQ (archived)](https://web.archive.org/web/20261007045831/https://help.coalitioninc.com/hc/en-us/articles/34383910057371-BinaryEdge-Transition-FAQ) |
 | SecurityTrails | Current/historical DNS and domain relationships | Existing catalog; key / plan | [Documentation](https://securitytrails.com/corp/apidocs) |
-| EmailRep | Email reputation context (not identity proof) | Existing catalog; check current quota/access | [Documentation](https://docs.emailrep.io/) |
+| EmailRep | Email reputation context (not identity proof) | Existing catalog; check current quota/access (operated by Sublime Security) | [Documentation](https://docs.sublimesecurity.com/reference/emailrep-introduction) |
 | Have I Been Pwned | Breach-awareness and authorized domain exposure auditing | Existing catalog; key/eligibility by endpoint | [API v3](https://haveibeenpwned.com/API/v3) |
 | IPinfo | ASN, network owner, approximate location | Reference; public/paid endpoints vary | [Developer docs](https://ipinfo.io/developers) |
 | Cloudflare DNS over HTTPS | DNS record lookups through read-only DoH resolver | Official companion; no key for resolver | [DoH guide](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/) |

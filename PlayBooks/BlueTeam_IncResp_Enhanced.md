@@ -34,7 +34,7 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
 |------|-----------------|
 | **Incident Response Lead** | Coordinates IR per NIST SP 800-61; liaises with C-Suite, Legal, and PR. |
 | **SOC Analyst I** | Monitors Splunk ES / QRadar / Elastic Security; performs initial triage & escalation. |
-| **SOC Analyst II / Threat Hunter** | Deep-dive investigations with MITRE ATT&CK mapping; proactive hunting via Velociraptor / RedELK. |
+| **SOC Analyst II / Threat Hunter** | Deep-dive investigations with MITRE ATT&CK mapping; proactive hunting via Velociraptor (RedELK is red-team infrastructure monitoring, not a blue-team hunting tool). |
 | **Forensic Analyst** | Collects/analyzes artifacts with FTK Imager, Magnet RAM Capture, OSForensics. |
 | **Malware Analyst** | Reverse-engineers binaries using Ghidra, IDA Pro; produces YARA rules & IOCs. |
 | **Remediation Engineer** | Implements containment & remediation with Carbon Black EDR, Microsoft Defender. |
@@ -201,7 +201,7 @@ GET /logs-dns-*/_search
   "query": {
     "bool": {
       "must": [
-        { "term": { "dns.question.name": "suspicious-domain.com" } }
+        { "term": { "dns.question.name": "suspicious.example" } }
       ]
     }
   }

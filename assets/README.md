@@ -7,6 +7,15 @@ Return to [the main guide](../README.md) or [the visual reference notes](./image
 
 This folder stores diagrams as shared assets. Embed them in the **topic guide where they clarify a specific procedure** rather than repeating the same figure across multiple unrelated README pages. Captions should identify a diagram as conceptual when it does not describe a validated PNWC deployment.
 
+## Portable Device & Privacy Diagrams
+
+| Guide | Diagram | Focus |
+|---|---|---|
+| [Portable device checkouts](../Documentation/portable-device-checkouts.md) | [Signal Sleuth & Cerberus data paths](./diagrams/463n7-device-data-paths.svg) | Hardware roles and evidence destinations |
+| [Counter-surveillance](../Documentation/counter-surveillance-wireless-threats.md) | [ALPR privacy review](./diagrams/alpr-privacy-review.svg) | Collection, access, sharing and retention |
+| [Flipper firmware comparison](../Documentation/flipper-firmware-comparison.md) | [Firmware migration checkpoints](./diagrams/flipper-firmware-migration.svg) | Backup, migration and recovery |
+| [Portable device SD data](../Documentation/portable-device-sd-data.md) | [Portable device data paths](./diagrams/portable-device-data-paths.svg) | Local storage and export destinations |
+
 ## Algorithms & Cryptography Visual Guides
 
 These six original SVG diagrams use descriptive alternative text, avoid external fonts/scripts, and distinguish conceptual examples from validated product implementations.

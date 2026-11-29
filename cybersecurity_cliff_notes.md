@@ -36,7 +36,7 @@
 A concise defensive reference. [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) covers broader methodology; this guide highlights safe review, detection, and response practices.
 
 ## ⚙️ Function
-12 topic sections mirroring the master guide's core lifecycle (recon through OSCP prep) but stripped to bullet points and command snippets, plus a dedicated "Quick Reference Commands" section at the end. Differs from [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) and [ENHANCED_MASTER_GUIDE.md](ENHANCED_MASTER_GUIDE.md) by omitting explanation/context in favor of density - no prose walkthroughs, just what to run and when.
+12 topic sections mirroring the master guide's core lifecycle (recon through OSCP prep) but stripped to bullet points and command snippets, plus a [Quick Reference: Defensive Host Checks](#quick-reference-defensive-host-checks) section at the end. The methodology section is a phase summary; the step-by-step engagement procedure lives in the [Network Audit Playbook](PlayBooks/NetworkAuditPlayBook.md). Differs from [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) and [ENHANCED_MASTER_GUIDE.md](ENHANCED_MASTER_GUIDE.md) by omitting explanation/context in favor of density - no prose walkthroughs, just what to run and when.
 
 ## 🏆 Goal
 A command or concept can be located and copy-pasted in seconds without reading surrounding narrative.
@@ -67,6 +67,8 @@ During security reviews, defensive study, or authorized assessments when you nee
 
 *Conceptual workflow: a prior approval does not automatically authorize new targets, methods, or retesting.*
 
+For the full engagement procedure (pre-engagement checklist, legal documents, phase-by-phase testing, and reporting), see the [Network Audit Playbook](PlayBooks/NetworkAuditPlayBook.md#section-1-pre-engagement-checklist) and the [Penetration Testing Methodology](#penetration-testing-methodology) summary below.
+
 ### Key Principles
 - **Confidentiality**: Information accessible only to authorized parties
 - **Integrity**: Data remains unaltered
@@ -93,13 +95,17 @@ During security reviews, defensive study, or authorized assessments when you nee
 - **Recon-ng**: Web reconnaissance framework
 - **SpiderFoot**: Automated OSINT gathering
 
+For tool installation, usage, and step-by-step investigation procedures, see the [OSINT Guide](OSINT/OSINT_GUIDE.md#core-osint-tools).
+
 #### Google Dorking Examples
 ```
-site:target.com filetype:pdf
-site:target.com inurl:admin
-site:target.com intitle:"index of"
-site:target.com ext:sql | ext:txt
+site:example.test filetype:pdf
+site:example.test inurl:admin
+site:example.test intitle:"index of"
+site:example.test ext:sql | ext:txt
 ```
+
+More operators and examples: [OSINT Guide: Google Dorking](OSINT/OSINT_GUIDE.md#google-dorking).
 
 ### Active Reconnaissance
 **Goal**: Direct interaction to gather information
@@ -121,8 +127,8 @@ dnsenum domain.com
 nmap -sn 192.168.1.0/24
 
 # Port scanning
-nmap -sS -p- -T4 target.com
-nmap -sV -O target.com
+nmap -sS -p- -T4 example.test
+nmap -sV -O example.test
 ```
 
 ---
@@ -191,6 +197,8 @@ Before a test, document the exact lab target, approved module and version, expec
 
 Vendor advisory → inventory affected versions → apply mitigation or patch → perform a safe version/configuration check → review logs and residual risk.
 
+For Metasploit specifically (installation, safe console use, lab assessment sequence, evidence handling, and detection), see the [Metasploit Framework guide](Tradecraft/metasploit-framework-guide.md), the canonical Metasploit reference.
+
 
 ---
 
@@ -227,7 +235,7 @@ setoolkit
 # Gophish
 gophish
 
-# King Phisher
+# King Phisher (no longer packaged in Kali)
 king-phisher
 ```
 
@@ -294,9 +302,11 @@ king-phisher
 
 ### Digital Signatures
 ```
-Message → Hash → Encrypt with Private Key → Digital Signature
-Verify → Decrypt with Public Key → Compare Hashes
+Message → Hash → Sign hash with Private Key → Digital Signature
+Verify → Check signature against hash with Public Key → Valid / Invalid
 ```
+"Encrypt with the private key" describes only textbook RSA; real schemes (RSA-PSS,
+ECDSA, Ed25519) use dedicated sign/verify operations, and ECDSA/EdDSA are not encryption.
 
 ### SSL/TLS
 - **SSL**: Secure Sockets Layer (deprecated)
@@ -306,9 +316,9 @@ Verify → Decrypt with Public Key → Compare Hashes
 #### SSL/TLS Testing
 ```bash
 # Test SSL/TLS
-sslscan target.com
-testssl.sh target.com
-nmap --script ssl-enum-ciphers target.com
+sslscan example.test
+testssl.sh example.test
+nmap --script ssl-enum-ciphers example.test
 ```
 
 ### PKI (Public Key Infrastructure)
@@ -319,7 +329,7 @@ nmap --script ssl-enum-ciphers target.com
 
 ### Steganography
 - Hiding data within other data
-- **Tools**: steghide, OpenStego, SteganoShark
+- **Tools**: steghide, OpenStego, Stegosuite
 
 ```bash
 # Hide data
@@ -363,7 +373,7 @@ steghide extract -sf image.jpg
 ```bash
 # Create forensic image
 dd if=/dev/sda of=image.dd bs=4M
-dcfldd if=/dev/sda of=image.dd hash=md5 hashlog=hash.txt
+dcfldd if=/dev/sda of=image.dd hash=sha256 hashlog=hash.txt
 
 # Verify integrity
 md5sum image.dd
@@ -381,10 +391,15 @@ sha256sum image.dd
 autopsy
 sleuthkit
 
-# Memory analysis
-volatility -f memory.dump imageinfo
-volatility -f memory.dump --profile=Win10x64 pslist
-volatility -f memory.dump --profile=Win10x64 netscan
+# Memory analysis - Volatility 3 (current; no profiles, uses symbol tables)
+vol -f memory.dump windows.info
+vol -f memory.dump windows.pslist
+vol -f memory.dump windows.netscan
+
+# Legacy Volatility 2 (final release 2.6.1; Python 2; repo archived) equivalents:
+# volatility -f memory.dump imageinfo
+# volatility -f memory.dump --profile=Win10x64 pslist
+# volatility -f memory.dump --profile=Win10x64 netscan
 
 # Log analysis
 grep -r "pattern" /var/log/
@@ -410,7 +425,7 @@ dd, dcfldd, FTK Imager
 Autopsy, EnCase, FTK, X-Ways
 
 # Memory forensics
-Volatility, Rekall
+Volatility 3, Rekall (archived/discontinued)
 
 # Network forensics
 Wireshark, NetworkMiner, tcpdump
@@ -443,86 +458,19 @@ Cellebrite, Oxygen Forensics
 
 ## Penetration Testing Methodology
 
-### Planning & Scoping
-1. **Define Objectives**: What are we testing?
-2. **Scope**: IP ranges, domains, systems in/out of scope
-3. **Rules of Engagement**: Testing windows, contacts, constraints
-4. **Legal Documentation**: Contracts, authorization letters, NDAs
+An authorized engagement moves through these phases; the scope and rules of engagement bound every one of them:
 
-### Information Gathering (Reconnaissance)
-- Passive reconnaissance
-- Active reconnaissance
-- OSINT gathering
-- Social media profiling
-- DNS enumeration
-- Subdomain discovery
+1. **Planning & scoping**: objectives, in- and out-of-scope assets, rules of engagement (testing windows, contacts, constraints), and signed legal documents.
+2. **Information gathering**: passive reconnaissance first, then approved active reconnaissance (OSINT, DNS and subdomain discovery).
+3. **Threat modeling**: identify assets, determine threats, assess vulnerabilities, and prioritize risks before active testing.
+4. **Vulnerability analysis**: automated scanning (for example OpenVAS/Greenbone Community Edition, Nessus, or Nexpose) followed by manual checks and configuration review.
+5. **Exploitation**: verify each vulnerability, use the least disruptive approved method, and document every attempt.
+6. **Post-exploitation**: privilege escalation and lateral movement within scope; simulated exfiltration with synthetic data only, persistence only when explicitly authorized, and never cover tracks.
+7. **Reporting**: introduction, executive summary, technical findings, risk assessment, recommendations, and conclusion, with severity assigned from CVSS bands rather than ease of exploitation.
 
-### Threat Modeling
-- Identify assets
-- Determine threats
-- Assess vulnerabilities
-- Prioritize risks
+For the methodology overview, see the master guide's [Penetration Testing Methodology](ultimate_cybersecurity_master_guide.md#penetration-testing-methodology) hub; for severity bands, see [Vulnerability Classification](PlayBooks/NetworkAuditPlayBook.md#71-vulnerability-classification); for findings tracking and retest, see the [findings lifecycle](PlayBooks/assessment-findings-lifecycle.md) and the [assessment integration map](PlayBooks/assessment-service-integration-map.md).
 
-### Vulnerability Analysis
-```bash
-# Automated scanners
-nessus
-openvas
-nexpose
-
-# Manual testing
-nmap scripts
-custom checks
-configuration review
-```
-
-### Exploitation
-- Verify vulnerabilities
-- Gain initial access
-- Exploit carefully (avoid damage)
-- Document all exploits
-
-### Post-Exploitation
-- Privilege escalation
-- Lateral movement
-- Data exfiltration simulation
-- Persistence establishment
-- Covering tracks (document, don't actually do)
-
-### Reporting
-#### Executive Summary
-- High-level overview
-- Business impact
-- Key recommendations
-- Risk ratings
-
-#### Technical Details
-- Vulnerability details
-- Exploitation steps
-- Screenshots/evidence
-- Remediation steps
-- CVSS scores
-
-#### Appendices
-- Detailed findings
-- Tool outputs
-- Raw data
-- Methodology
-
-### Report Sections
-1. **Introduction**: Scope, methodology, limitations
-2. **Executive Summary**: High-level findings
-3. **Technical Findings**: Detailed vulnerabilities
-4. **Risk Assessment**: Severity ratings
-5. **Recommendations**: Prioritized remediation steps
-6. **Conclusion**: Summary and next steps
-
-### Severity Ratings
-- **Critical**: Immediate threat, easy to exploit
-- **High**: Significant risk, moderate difficulty
-- **Medium**: Moderate risk, some skill required
-- **Low**: Minimal risk, difficult to exploit
-- **Informational**: No immediate risk, best practices
+**Canonical reference:** [Network Audit Playbook: engagement phases](PlayBooks/NetworkAuditPlayBook.md#engagement-phases-at-a-glance) — this section is a summary.
 
 ---
 
@@ -549,6 +497,8 @@ OffSec's [OSCP+ exam guide](https://help.offsec.com/hc/en-us/articles/3600401656
 #### Buffer Overflow
 
 Review how out-of-bounds writes can corrupt process memory. For defensive validation, trace crash evidence to the vulnerable code, verify bounds checks with safe regression tests, and confirm that the patched build rejects oversized input.
+
+This repository does not teach exploit development. For defensive memory-safety and secure-build guidance (sanitizers, fuzzing, compiler hardening), see [Memory Safety and Secure Builds](advanced_techniques_part2.md#memory-safety-and-secure-builds).
 
 #### Privilege Escalation
 ```bash
@@ -670,6 +620,9 @@ This comprehensive guide covers the essential topics in cybersecurity and penetr
 ## Related Files
 - [README.md](README.md) - Full repo index
 - [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) - Full methodology context
+- [PlayBooks/NetworkAuditPlayBook.md](PlayBooks/NetworkAuditPlayBook.md) - Canonical engagement procedure, severity bands, and report structure
+- [Tradecraft/metasploit-framework-guide.md](Tradecraft/metasploit-framework-guide.md) - Canonical Metasploit reference
+- [OSINT/OSINT_GUIDE.md](OSINT/OSINT_GUIDE.md) - Canonical OSINT tools and procedures
 - [Documentation/LinuxCheatSheet.md](Documentation/LinuxCheatSheet.md) - Linux commands context
 - [Checklists index](Checklists/README.md) - Structured checklists for each phase
 

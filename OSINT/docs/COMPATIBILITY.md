@@ -1,17 +1,19 @@
 # Platform Compatibility
 
-## Supported Operating Systems
+## Compatibility Targets
 
-| Platform | Status | Notes |
-|----------|--------|-------|
-| Tsurugi Linux | ✅ Fully Tested | Recommended — most OSINT tools pre-installed |
-| Kali Linux | ✅ Fully Tested | Excellent apt package coverage |
-| Ubuntu 22.04+ | ✅ Tested | Requires manual tool installation |
-| Debian 12+ | ✅ Tested | Requires manual tool installation |
-| Parrot OS | ✅ Tested | Good tool coverage |
-| Arch / Manjaro | ✅ Tested | Use pacman path in installer |
-| macOS | ⚠️ Partial | Some tools unavailable (nmap works, holehe/maigret work) |
-| Windows (WSL2) | ⚠️ Partial | Run Ubuntu 22.04 WSL2 layer; Docker required for RustScan |
+| Platform | Support target | Notes |
+|----------|----------------|-------|
+| Tsurugi Linux | Intended | Recommended starting point; verify the selected release and installed tool versions |
+| Kali Linux | Intended | Good apt package coverage; package names and versions vary by Kali snapshot |
+| Ubuntu 22.04+ | Intended | Requires manual tool installation and release-specific dependency checks |
+| Debian 12+ | Intended | Requires manual tool installation and release-specific dependency checks |
+| Parrot OS | Intended | Expected to have useful package coverage; not continuously tested here |
+| Arch / Manjaro | Intended | The installer contains a pacman path; rolling-release compatibility is not certified |
+| macOS | Limited target | Some tools or installer paths are unavailable; verify each selected tool upstream |
+| Windows (WSL2) | Limited target | Treat the WSL distribution as a separate Linux environment and verify Docker/tool requirements |
+
+These entries are compatibility **targets**, not evidence that the complete toolkit was run successfully on every listed operating-system release. The repository does not currently publish a cross-platform CI matrix or dated end-to-end test record for these combinations. Record the OS release, architecture, Python and Go versions, exact tool pins, and observed results before describing a platform as tested.
 
 ---
 
@@ -24,20 +26,20 @@
 | holehe | ✅ pip | ✅ pip | ✅ pip | ✅ pip |
 | maigret | ✅ pip | ✅ pip | ✅ pip | ✅ pip |
 | h8mail | ✅ pip | ✅ pip | ✅ pip | ✅ pip |
-| sherlock | ✅ pip | ✅ pip | ✅ pip | ✅ pip |
+| sherlock (`sherlock-project`) | ✅ apt/pip | ✅ pip | ✅ pip | ✅ pip |
 | subfinder | ✅ go | ✅ go | ✅ go | ✅ go |
 | httpx | ✅ go | ✅ go | ✅ go | ✅ go |
 | nuclei | ✅ go | ✅ go | ✅ go | ✅ go |
 | theHarvester | ✅ apt/git | ✅ git | ✅ git | ⚠️ git |
 | phoneinfoga | ✅ binary | ✅ binary | ✅ binary | ⚠️ binary |
 | whois | ✅ apt | ✅ apt | ✅ pacman | ✅ brew |
-| wkhtmltopdf | ✅ apt | ✅ apt | ✅ pacman | ⚠️ brew |
+| wkhtmltopdf | ⚠️ not in Kali Rolling | ⚠️ apt on Debian 12 and Ubuntu 22.04/24.04 (universe); not in Debian 13 | ⚠️ AUR only | ⚠️ brew |
 
 ---
 
 ## Python Version
 
-Requires **Python 3.8+**. Tested on Python 3.10 and 3.11.
+The complete pinned installer currently requires **Python 3.10+**. Although some individual scripts and packages support older Python releases, the exact manifest includes packages whose publisher metadata requires Python 3.9+ and `maigret==0.6.6`, which requires Python 3.10+. Re-check [`Scripts/tool_pins.conf`](../../Scripts/tool_pins.conf) and the corresponding package metadata whenever pins change.
 
 ```bash
 python3 --version
@@ -59,7 +61,7 @@ go version
 ## Known Issues
 
 - **masscan** requires root (`sudo`) for raw packet sending — wrap with `sudo masscan` or run the investigator script as root
-- **wkhtmltopdf** on Debian 12+ may require the Qt patch version from the official release page rather than the apt package
+- **wkhtmltopdf** was removed from Debian testing on 2025-02-05 and is not packaged for Debian 13 or Kali Rolling (Debian 12 still has 0.12.6); the upstream project is archived, so prefer another pandoc PDF engine where possible ([Debian tracker](https://tracker.debian.org/pkg/wkhtmltopdf))
 - **holehe** may show false negatives on some platforms due to anti-bot measures — results are best-effort
 - **theHarvester** from apt on Kali may lag behind the GitHub version; install from source for the latest data sources
 - **PhoneInfoga** OSINT scanners (NumVerify, etc.) require API keys; the binary itself installs fine on all platforms

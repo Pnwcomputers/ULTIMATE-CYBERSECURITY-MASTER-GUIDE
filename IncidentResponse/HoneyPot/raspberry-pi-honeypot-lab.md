@@ -45,7 +45,7 @@ Make a backup of the OS image before enabling sensors. Use a **wired** Ethernet 
 
 ## 2. OpenCanary: practical first option
 
-Follow the [maintained OpenCanary Pi deployment guide](./opencanary.md) for virtual environment setup, choosing services and testing an actual JSON event. The default official config generally uses a home-directory config; this repo's older deployment guide may use /etc/opencanaryd/opencanary.conf, so **verify the config actually loaded by your service** before editing.
+Follow the [maintained OpenCanary Pi deployment guide](./opencanary.md) for virtual environment setup, choosing services and testing an actual JSON event. OpenCanary checks `/etc/opencanaryd/opencanary.conf` first, then `~/.opencanary.conf`, then `./opencanary.conf` in the working directory, and prints `[-] Using config file: ...` at startup; `opencanaryd --copyconfig` writes the `/etc/opencanaryd/` copy. **Verify the config actually loaded by your service** before editing.
 
 Recommended first lab: a decoy HTTP or FTP port **without moving your production SSH daemon**. Expose only the chosen honeypot port to a test client on the decoy VLAN. Do not casually turn on port-scan/SMB modules or low-numbered ports that need special privileges.
 

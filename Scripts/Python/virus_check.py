@@ -1,3 +1,6 @@
+# HISTORICAL: vscan.novirusthanks.org no longer resolves in DNS (the last Wayback Machine
+# capture of its home page is from 2013-11-02), so this example cannot run. Under Python 3 it also mixes
+# str and bytes (multipart body, re.findall on the response) and would raise TypeError.
 import re
 import http.client
 import time

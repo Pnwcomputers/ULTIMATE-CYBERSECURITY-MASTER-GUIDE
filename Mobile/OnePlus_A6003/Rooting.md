@@ -117,13 +117,15 @@ LineageOS's own install process uses its own recovery ("Lineage Recovery") rathe
 8. Reboot into the OS: back arrow → **Reboot system now**. First boot can take up to ~15 minutes.
 9. Complete LineageOS setup.
 
-At this point you're running LineageOS 22.2 - the exact base the NetHunter image for this device expects - but your recovery is currently Lineage Recovery, not TWRP.
+At this point you're running LineageOS 22.2, one of the bases currently listed for the OnePlus 6/6T NetHunter entry. Before installing NetHunter, select an archive whose live image metadata explicitly matches LineageOS 22.2; the index also lists LineageOS 19.1, so a device name alone is not enough. Your recovery is currently Lineage Recovery, not TWRP.
 
 ---
 
 ## Phase 4 - Install TWRP (replacing Lineage Recovery)
 
 TWRP's official [OnePlus 6 install guide](https://twrp.me/oneplus/oneplus6.html) documents this procedure for enchilada:
+
+> **Compatibility check (at time of review, November 2026):** the newest official enchilada image on [dl.twrp.me](https://dl.twrp.me/enchilada/) is `twrp-3.7.0_11-0-enchilada.img` (2022-10-04), an Android 11-based build, and its listed support thread is the Android 11 thread. Neither page states support for Android 15 / LineageOS 22.2 or for decrypting its `/data`. This guide has not confirmed it. Check the maintainer's support thread first. If TWRP cannot boot or decrypt on your build, skip this phase, keep Lineage Recovery, and use NetHunter's Magisk-module install method (which does not need TWRP).
 
 1. Download the current TWRP image for `enchilada` from https://dl.twrp.me/enchilada/ (rename to `twrp.img` and place it next to your platform-tools, and also copy it to the phone's storage).
 2. Reboot to bootloader:
@@ -171,7 +173,7 @@ Never reuse a patched image from another device or another phone of the "same mo
 - Rebooting into recovery shows TWRP, not Lineage Recovery.
 - The bootloader screen explicitly reports **unlocked**. `fastboot flashing get_unlock_ability` reports whether unlocking is allowed; it does not report the device's current lock state.
 
-That's the exact state the NetHunter install guide assumes - you're ready to move on to flashing the `kali-nethunter-2026.2-oneplus6-los-fifteen-full.zip` image.
+That's the exact state the NetHunter install guide assumes - you're ready to move on to flashing the current OnePlus 6 LineageOS/Android 15 (`oneplus6-los-fifteen`) NetHunter image (at the time of review: `kali-nethunter-2026.3-oneplus6-los-fifteen-full.zip`; the release number changes, so take the filename and checksum from the [current download index](https://kali.download/nethunter-images/current/)).
 
 ---
 

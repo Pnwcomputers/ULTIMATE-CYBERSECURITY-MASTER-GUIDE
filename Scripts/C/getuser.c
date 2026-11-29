@@ -6,7 +6,7 @@ int main( void )
     // This has the potential to get hijacked 
     system("whoami");
 
-    // This should not be possible to hijack
+    // Absolute path avoids PATH lookup for whoami; system() still runs /bin/sh
     system("/usr/bin/whoami");
     
     return 0;

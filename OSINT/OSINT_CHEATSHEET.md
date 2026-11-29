@@ -34,7 +34,7 @@ This page is the **quick-command index** for the five investigation phases; deta
 | :--- | :--- |
 | **[Sherlock](https://github.com/sherlock-project/sherlock)** | Searches supported websites for username matches; false positives and website breakage are common. |
 | **[Maigret](https://bellingcat.gitbook.io/toolkit/more/all-tools/maigret)** | Advanced username OSINT (extracts profile data). |
-| **[Blackbird](https://github.com/p1ngul1n0/blackbird)** | Additional username coverage across platforms. |
+| **[Blackbird](https://github.com/antoniaci/blackbird)** | Additional username coverage across platforms. |
 | **[Holehe](https://github.com/megadose/holehe)** | Tries to infer account existence through service responses; may be unreliable, rate-limited or privacy sensitive. |
 | **[h8mail](https://github.com/khast3x/h8mail)** | Queries supported breach-related sources; availability and lawful access vary. Never publish recovered personal data. |
 | **[theHarvester](https://github.com/laramies/theharvester)** | Scrapes emails and names from public search engines. |
@@ -49,7 +49,7 @@ h8mail -t target@example.com               # Breach hunting
 # --- Username Investigation ---
 sherlock username                          # Standard username search
 maigret username                           # Advanced username OSINT
-blackbird -u username                      # Additional coverage search
+python blackbird.py --username username    # Additional coverage (run from the source checkout)
 ```
 
 ---
@@ -72,16 +72,16 @@ blackbird -u username                      # Additional coverage search
 amass enum -d example.com                   # Comprehensive subdomain enumeration
 subfinder -d example.com                    # Fast subdomain discovery
 subfinder -d example.com -silent | httpx -td -server -title -asn # Subfinder → httpx pipeline
-theHarvester -d example.com -b google       # Domain emails & subdomains via Google
+theHarvester -d example.com -b crtsh,certspotter # Subdomains via CT sources (current releases list no `google` source; check `theHarvester -h`)
 
 # Certificate transparency via crt.sh
-curl -s "https://crt.sh/?q=%25.target.com&output=json" | jq '.[].name_value' | sort -u
+curl -s "https://crt.sh/?q=%25.example.test&output=json" | jq '.[].name_value' | sort -u
 
 # --- IP Investigation ---
-asn 1.2.3.4                                # ASN + abuse contact
-curl -s "https://ipinfo.io/1.2.3.4" | jq   # Geolocation lookup
-dig -x 1.2.3.4 +short                      # Reverse DNS lookup
-shodan host 1.2.3.4                        # Service and port identification
+asn 192.0.2.10                             # ASN + abuse contact
+curl -s "https://ipinfo.io/192.0.2.10" | jq # Geolocation estimate (provider data)
+dig -x 192.0.2.10 +short                   # Reverse DNS lookup
+shodan host 192.0.2.10                     # Service and port identification
 ```
 
 ---
@@ -92,9 +92,9 @@ shodan host 1.2.3.4                        # Service and port identification
 ### Tool Overview & Commands
 | Tool | Purpose | Command / Usage |
 | :--- | :--- | :--- |
-| **[Photon](https://github.com/s0md3v/photon)** | Crawls site for secret keys, files, and URLs. | `python photon.py -u https://target.com` |
-| **[waybackurls](https://github.com/tomnomnom/waybackurls)**| Historical URL discovery via Wayback Machine. | `echo target.com \| waybackurls` |
-| **[Wget](https://osintteam.blog/master-real-world-web-app-enumeration-with-curl-wget-and-bash-a-step-by-step-guide-5f74ab34e795)** | Complete website mirroring for offline review. | `wget -r -l 2 -P output/ https://target.com` |
+| **[Photon](https://github.com/s0md3v/photon)** | Crawls site for secret keys, files, and URLs. | `python photon.py -u https://example.test` |
+| **[waybackurls](https://github.com/tomnomnom/waybackurls)**| Historical URL discovery via Wayback Machine. | `echo example.test \| waybackurls` |
+| **[Wget](https://osintteam.blog/master-real-world-web-app-enumeration-with-curl-wget-and-bash-a-step-by-step-guide-5f74ab34e795)** | Complete website mirroring for offline review. | `wget -r -l 2 -P output/ https://example.test` |
 
 ---
 
@@ -128,7 +128,7 @@ marketplace install all                    # Install all modules
 modules search                             # Search available modules
 
 # --- SpiderFoot ---
-spiderfoot -s target.com                   # Auto OSINT execution against a target
+spiderfoot -s example.test -u passive       # Without -m/-t/-u, sf.py enables ALL modules (including active ones)
 ```
 
 ---
@@ -145,13 +145,13 @@ spiderfoot -s target.com                   # Auto OSINT execution against a targ
 ### Preservation Commands
 ```bash
 # Capture a self-contained HTML archive of a webpage
-monolith https://target.com -o evidence_$(date +%Y%m%d_%H%M%S).html
+monolith https://example.test -o evidence_$(date +%Y%m%d_%H%M%S).html
 
 # Capture a full-page screenshot
-cutycapt --url=https://target.com --out=screenshot.png
+cutycapt --url=https://example.test --out=screenshot.png
 
 # Force a target page to be archived in the Wayback Machine
-waybackpy --url "https://target.com" --save
+waybackpy --url "https://example.test" --save
 
 # Generate a Hash Manifest to prove file integrity
 sha256sum evidence_*.html screenshot_*.png > evidence_hashes.txt

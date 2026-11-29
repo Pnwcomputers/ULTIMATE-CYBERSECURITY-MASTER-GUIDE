@@ -119,7 +119,7 @@ The foundational, book-derived technical reference - key takeaways from 70+ prof
 11 parts covering the complete pentest lifecycle: Foundations, Recon/Enumeration, Vulnerability Assessment, Exploitation, Post-Exploitation, Advanced Topics (AD, cloud, mobile, IoT, wireless), Defensive Security, Specialized Skills (malware/forensics/RE/social engineering), Automation/Tooling, Professional Practice, and a Tradecraft Reference part that links out to the dedicated [Tradecraft/](Tradecraft/README.md) folder for the deepest offensive-tradecraft material (C2, evasion, LOLBins, AD attacks - kept in their own folder rather than duplicated here). Differs from [SPECIALIZED_TOPICS_GUIDE.md](SPECIALIZED_TOPICS_GUIDE.md), which covers emerging/niche domains (AI security, hardware hacking, SDR, space security) not covered in this core lifecycle guide.
 
 ## 🏆 Goal
-A reader can execute a complete penetration test - from reconnaissance through reporting - using only the commands and methodology in this single file, escalating to ENHANCED_MASTER_GUIDE.md or Tradecraft/ only when they need PNWC-specific operational context or deep offensive tradecraft.
+A reader can execute a complete penetration test - from reconnaissance through reporting - using this file as the map and following its **Canonical reference** links to the maintained topic guides and playbooks, escalating to ENHANCED_MASTER_GUIDE.md or Tradecraft/ when they need PNWC-specific operational context or deep offensive tradecraft.
 
 ## 📋 When to Use
 As the primary technical reference during an engagement, when studying for OSCP/CEH/GPEN, or as the first stop before consulting the more specialized guides.
@@ -355,6 +355,11 @@ tail -f /var/log/syslog | grep --line-buffered "ERROR"
 > **Safety reference:** for authorized validation boundaries and response practices, see
 > [Safe Validation Workflow](advanced_techniques_supplement.md#safe-validation-workflow).
 
+> [!TIP]
+> This section is the repository's beginner Python path. For advanced security Python (Windows `ctypes`,
+> debuggers, fuzzing, IDAPython, PyEMU, and short socket/HTTP/subprocess patterns), continue with the
+> [Python Pen Testing Cheat Sheet](Documentation/python.md#python-pen-testing-cheat-sheet).
+
 ### Python Basics for Security
 
 #### Essential Python Constructs
@@ -484,68 +489,11 @@ def port_scanner(target, ports):
 > **Safety reference:** for authorized validation boundaries and response practices, see
 > [Safe Validation Workflow](advanced_techniques_supplement.md#safe-validation-workflow).
 
-### Bash Script Fundamentals
+Bash automates the repetitive parts of an engagement: variables and command substitution (for example a date stamp with `date +%Y-%m-%d`, or the first address from the Linux-only `hostname -I`), positional arguments with a usage message, prompts with `read -rp` (`read -sp` for silent input), `[[ ]]` tests on files, strings, and integers, a root check with `EUID` rather than `$USER`, `for` and `while` loops, and reading a wordlist line by line with `while IFS= read -r line`. Quote every expansion. Run loops that send traffic, such as a ping sweep, only against an authorized range: "no reply" does not mean a host is down, and `ping -W` units differ between Linux and macOS/BSD.
 
-#### Variables and Input
-```bash
-#!/bin/bash
+The cheat sheet has tested, quoted versions of each pattern, including [positional arguments](Scripts/Bash/bash_scripting_cheat-sheet.md#positional-arguments-and-usage-message), the [privilege check](Scripts/Bash/bash_scripting_cheat-sheet.md#privilege-check), [line-by-line file reading](Scripts/Bash/bash_scripting_cheat-sheet.md#read-a-file-line-by-line), and an [authorized /24 ping sweep](Scripts/Bash/bash_scripting_cheat-sheet.md#icmp-ping-sweep-authorized-24-only).
 
-# Variables
-TARGET="192.168.1.100"
-PORT=80
-SCAN_TYPE="SYN"
-
-# Command substitution
-CURRENT_DATE=$(date +%Y-%m-%d)
-IP_ADDRESS=$(hostname -I | awk '{print $1}')
-
-# User input
-read -p "Enter target IP: " target
-read -sp "Enter password: " password  # Silent input
-echo
-
-# Command line arguments
-TARGET=$1
-PORT=$2
-
-if [ -z "$TARGET" ]; then
-    echo "Usage: $0 <target> <port>"
-    exit 1
-fi
-```
-
-#### Conditionals and Loops
-```bash
-# If statements
-if [ -f "/etc/passwd" ]; then
-    echo "File exists"
-fi
-
-if [ "$USER" == "root" ]; then
-    echo "Running as root"
-else
-    echo "Not root"
-fi
-
-# Numeric comparison
-if [ $PORT -gt 1024 ]; then
-    echo "High port"
-fi
-
-# For loops
-for port in {1..100}; do
-    echo "Scanning port $port"
-done
-
-for ip in 192.168.1.{1..254}; do
-    ping -c 1 -W 1 $ip > /dev/null 2>&1 && echo "$ip is up"
-done
-
-# While loops
-while read line; do
-    echo "Processing: $line"
-done < wordlist.txt
-```
+**Canonical reference:** [Bash Scripting Cheat Sheet](Scripts/Bash/bash_scripting_cheat-sheet.md#bash-scripting-cheat-sheet) — this section is a summary.
 
 [Return to Table of Contents](#master-table-of-contents)
 
@@ -659,16 +607,16 @@ smbclient //192.168.1.100/share -U username
 ### Directory & File Enumeration
 ```bash
 # Gobuster
-gobuster dir -u http://target.com -w /usr/share/wordlists/dirb/common.txt
-gobuster dir -u http://target.com -w wordlist.txt -x php,html,txt
+gobuster dir -u http://example.test -w /usr/share/wordlists/dirb/common.txt
+gobuster dir -u http://example.test -w wordlist.txt -x php,html,txt
 
 # Dirb
-dirb http://target.com
-dirb http://target.com wordlist.txt -X .php,.html
+dirb http://example.test
+dirb http://example.test wordlist.txt -X .php,.html
 
 # ffuf
-ffuf -u http://target.com/FUZZ -w wordlist.txt
-ffuf -u http://target.com/FUZZ -w wordlist.txt -mc 200,301,302
+ffuf -u http://example.test/FUZZ -w wordlist.txt
+ffuf -u http://example.test/FUZZ -w wordlist.txt -mc 200,301,302
 ```
 
 [Return to Table of Contents](#master-table-of-contents)
@@ -682,16 +630,16 @@ ffuf -u http://target.com/FUZZ -w wordlist.txt -mc 200,301,302
 ### Nikto Web Scanner
 ```bash
 # Basic scan
-nikto -h http://target.com
+nikto -h http://example.test
 
 # Scan with specific tests
-nikto -h http://target.com -Tuning 1234
+nikto -h http://example.test -Tuning 1234
 
 # Save output
-nikto -h http://target.com -o results.html -Format html
+nikto -h http://example.test -o results.html -Format htm
 
 # Use proxy
-nikto -h http://target.com -useproxy http://127.0.0.1:8080
+nikto -h http://example.test -useproxy http://127.0.0.1:8080
 ```
 
 [Return to Table of Contents](#master-table-of-contents)
@@ -708,9 +656,9 @@ nikto -h http://target.com -useproxy http://127.0.0.1:8080
 admin'--
 
 # sqlmap automated testing
-sqlmap -u "http://target.com/page?id=1"
-sqlmap -u "http://target.com/page?id=1" --dbs
-sqlmap -u "http://target.com/page?id=1" -D database --tables
+sqlmap -u "http://example.test/page?id=1"
+sqlmap -u "http://example.test/page?id=1" --dbs
+sqlmap -u "http://example.test/page?id=1" -D database --tables
 ```
 ---
 > 📁 **Deep Dive:** [OSINT & Threat Intelligence](Tradecraft/osint-threat-intel.md)
@@ -745,9 +693,12 @@ sqlmap -u "http://target.com/page?id=1" -D database --tables
 ## Metasploit Framework Mastery
 
 > [!NOTE]
-> **Defensive reference:** for monitoring and response guidance related to remote administration tools, see
+> **Canonical reference:** the [Metasploit Framework guide](Tradecraft/metasploit-framework-guide.md) is the repository's
+> canonical Metasploit reference (module architecture, installation and version check, safe console orientation,
+> [lab assessment sequence](Tradecraft/metasploit-framework-guide.md#lab-assessment-sequence), evidence and false positives,
+> detection and mitigation). Make major Metasploit updates there; this section keeps a short beginner lab walkthrough.
+> For defender monitoring and cleanup, see
 > [Metasploit and Remote Administration Tools](advanced_techniques_supplement.md#metasploit-and-remote-administration-tools).
-> Keep major updates there; this section is a foundational summary.
 
 ### Basic Metasploit Usage
 ```bash
@@ -774,8 +725,9 @@ exploit
 
 ### Advanced Session Management
 ```bash
-# Route through compromised host
-run autoroute -s 10.10.10.0/24
+# Route through compromised host (the legacy `run autoroute` Meterpreter script is deprecated;
+# use the post module instead)
+run post/multi/manage/autoroute CMD=add SUBNET=10.10.10.0 NETMASK=255.255.255.0
 
 # Port forwarding
 portfwd add -l 3389 -p 3389 -r 10.10.10.50
@@ -793,9 +745,10 @@ run -j
 ## Buffer Overflow Exploitation
 
 > [!NOTE]
-> **Canonical reference:** in-depth exploit development lives in
-> [advanced_techniques_part2.md](advanced_techniques_part2.md#memory-safety-and-secure-builds).
-> Keep major updates there; this section is a foundational summary.
+> **Scope:** this repository does not include an in-depth exploit-development guide; this outline is a
+> foundational summary of the classic workflow. Defensive memory-safety and secure-build guidance
+> (bounded APIs, compiler hardening, sanitizers and fuzzing, release mitigation checklist) is in
+> [Memory Safety and Secure Builds](advanced_techniques_part2.md#memory-safety-and-secure-builds).
 
 ### Stack Buffer Overflow Basics
 1. Fuzzing to find crash
@@ -804,6 +757,8 @@ run -j
 4. Finding jump point (JMP ESP)
 5. Generating shellcode
 6. Exploiting the vulnerability
+
+These steps describe the classic 32-bit x86 stack overflow against a lab binary built without modern mitigations (EIP is the 32-bit instruction pointer; x86-64 uses RIP). Stack canaries, non-executable memory (DEP/NX), and ASLR/PIE block or change several of these steps.
 
 [Return to Table of Contents](#master-table-of-contents)
 
@@ -967,7 +922,8 @@ For an authorized disposable lab reset, restore a clean VM snapshot or rebuild t
 
 ### Active Directory Enumeration
 ```bash
-# BloodHound
+# BloodHound collector (bloodhound-python = legacy BloodHound format; for BloodHound CE,
+# which is what Kali's `bloodhound` package now installs, use bloodhound-ce-python with the same flags)
 bloodhound-python -u username -p password -d domain.local -ns 192.168.1.10 -c all
 
 # PowerView
@@ -1013,23 +969,11 @@ aws ec2 describe-instances
 
 ## Mobile Device Security
 
-> [!NOTE]
-> **Canonical reference:** the dedicated mobile section is [Mobile/](Mobile/README.md);
-> deeper mobile pentesting is in
-> [advanced_techniques_part2.md](advanced_techniques_part2.md#mobile-application-security).
-> This section is a foundational summary.
+Mobile app assessment runs on a controlled test device or emulator, in roughly the OWASP MASTG order: reconnaissance of the app package, static analysis (for Android, `apktool` decodes resources and smali and `jadx` decompiles to Java), dynamic analysis with ADB and instrumentation such as objection, and HTTPS proxying within the written scope. `adb devices -l` and `adb shell` work on any authorized device with USB debugging enabled. An app's private data under `/data/data/<package>/` is not readable from a normal shell: it needs root or `run-as` on a debuggable test build.
 
-### Android Security Testing
-```bash
-# ADB commands
-adb devices
-adb shell
-adb pull /data/data/com.app/databases/database.db
+The [Mobile/](Mobile/README.md) section holds the toolchain, [ADB basics](Mobile/README.md#adb-basics), the Android and iOS methodology, and a developer-side [Secure Mobile App Design (Defender Checklist)](Mobile/README.md#-secure-mobile-app-design-defender-checklist).
 
-# Reverse engineering APK
-apktool d app.apk
-jadx app.apk
-```
+**Canonical reference:** [Mobile Security: Testing Methodology Overview](Mobile/README.md#-testing-methodology-overview) — this section is a summary.
 
 [Return to Table of Contents](#master-table-of-contents)
 
@@ -1037,15 +981,11 @@ jadx app.apk
 
 ## IoT & Hardware Hacking
 
-### Firmware Extraction & Analysis
-```bash
-# binwalk for firmware analysis
-binwalk firmware.bin
-binwalk -e firmware.bin
+Firmware analysis starts from an authorized dump, such as an SPI flash read with `flashrom` (read at least twice with matching hashes) or a vendor update image. Offline triage then runs a Binwalk signature scan (`binwalk firmware.bin`), extraction (`binwalk -e firmware.bin`), a string and file-system review (for example `strings firmware.bin | grep -i password`), and disassembly in Ghidra. A signature match is a hypothesis, Binwalk options differ between the 2.x releases and the v3 Rust rewrite, and any credential found is sensitive evidence to redact in reports.
 
-# strings analysis
-strings firmware.bin | grep -i password
-```
+[HardwareHacking/](HardwareHacking/README.md) covers concepts, safety, equipment, and device setup. [SPECIALIZED_TOPICS_GUIDE.md Part II](SPECIALIZED_TOPICS_GUIDE.md#part-ii-hardware-hacking) covers technique depth: threat modeling, debug interfaces, and runnable commands.
+
+**Canonical reference:** [Firmware Dump Triage (binwalk & strings)](HardwareHacking/Chapter2.md#firmware-dump-triage-binwalk--strings) — this section is a summary.
 
 [Return to Table of Contents](#master-table-of-contents)
 
@@ -1064,8 +1004,8 @@ airodump-ng -c 6 --bssid AA:BB:CC:DD:EE:FF -w capture wlan0mon
 # Deauth clients
 aireplay-ng -0 10 -a AA:BB:CC:DD:EE:FF wlan0mon
 
-# Crack WPA2
-aircrack-ng -w rockyou.txt capture.cap
+# Crack WPA2 (airodump-ng -w capture writes capture-01.cap, capture-02.cap, ...)
+aircrack-ng -w rockyou.txt capture-01.cap
 ```
 
 [Return to Table of Contents](#master-table-of-contents)
@@ -1105,7 +1045,8 @@ iptables -A INPUT -s 192.168.1.100 -j DROP
 # Allow SSH
 iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 
-# Save rules
+# Save rules (the /etc/iptables/rules.v4 path is loaded at boot by the iptables-persistent /
+# netfilter-persistent package; on current Debian/Kali, `iptables` is the iptables-nft backend)
 iptables-save > /etc/iptables/rules.v4
 ```
 
@@ -1116,11 +1057,14 @@ iptables-save > /etc/iptables/rules.v4
 ## Intrusion Detection with Snort
 
 ```bash
-# Install Snort
+# Install Snort (Kali's `snort` package is Snort 3.x)
 apt-get install snort
 
-# Run Snort
-snort -A console -q -c /etc/snort/snort.conf -i eth0
+# Run Snort 3 (Lua configuration; alert to stdout in fast format)
+snort -c /etc/snort/snort.lua -i eth0 -A alert_fast
+
+# Legacy Snort 2.x syntax (snort.conf), for older installations only:
+# snort -A console -q -c /etc/snort/snort.conf -i eth0
 ```
 
 [Return to Table of Contents](#master-table-of-contents)
@@ -1129,7 +1073,7 @@ snort -A console -q -c /etc/snort/snort.conf -i eth0
 
 ## Security Monitoring with OSSEC / Wazuh
 
-OSSEC is the original open-source host-based IDS project. **Wazuh is its actively-maintained fork** — same core detection engine (file integrity monitoring, log analysis, rootkit detection), plus a modern web UI, agent management, and compliance dashboards that plain OSSEC no longer receives active development on.
+OSSEC is the original open-source host-based IDS project and still publishes releases (for example, ossec-hids 4.5.0 in November 2026). **Wazuh is a separately developed fork** — same core detection lineage (file integrity monitoring, log analysis, rootkit detection), plus a modern web UI, agent management, and compliance dashboards that plain OSSEC does not provide.
 
 For a full deployment guide (server install, agent enrollment, FIM, active response, compliance modules), see **[IncidentResponse/SIEM/wazuh.md](IncidentResponse/SIEM/wazuh.md)**.
 
@@ -1245,6 +1189,8 @@ flowchart LR
 
 ## Python Automation Scripts
 
+For Python fundamentals see [Python for Security Professionals](#python-for-security-professionals); for advanced security Python see the [Python Pen Testing Cheat Sheet](Documentation/python.md#python-pen-testing-cheat-sheet).
+
 ### File System Automation
 ```python
 import os
@@ -1298,18 +1244,61 @@ def organize_files(directory):
 
 ## Penetration Testing Methodology
 
+> [!NOTE]
+> **Canonical operational procedure:** this section is the repository's methodology summary hub.
+> The step-by-step procedure lives in three playbooks:
+> [Wireless & Network Security Audit Playbook](PlayBooks/NetworkAuditPlayBook.md) (pre-engagement checklist,
+> legal documents, threat modeling, testing procedures, evidence standards, severity and report structure),
+> [Assessment Findings Lifecycle](PlayBooks/assessment-findings-lifecycle.md) (finding tracking, remediation, retest and closure)
+> and [Staged Security Assessment Integration Blueprint](PlayBooks/assessment-service-integration-map.md)
+> (workflow stages and source-backed procedures). The authorization-first lifecycle diagram is in
+> [Ethical Hacking Phases](cybersecurity_cliff_notes.md#ethical-hacking-phases).
+
 ### Pre-Engagement Phase
-1. **Scope Definition** - Define targets and boundaries
-2. **Rules of Engagement** - Establish testing parameters
-3. **Legal Authorization** - Get written permission
-4. **Communication Plan** - Set up contact procedures
+1. **Objectives** - Define what is being tested and what question the client needs answered
+2. **Scope Definition** - Define targets and boundaries: IP ranges, domains, and systems explicitly in and out of scope
+3. **Rules of Engagement** - Establish testing parameters: testing windows and blackout periods, client contacts, permitted methods and constraints, and stop conditions
+4. **Legal Authorization** - Get written permission: a signed Statement of Work (SOW), the Rules of Engagement (ROE) document, an Authorization to Test letter, and an NDA/liability waiver
+5. **Communication Plan** - Set up contact procedures, including emergency contacts and documented emergency stop procedures
+
+A prior approval does not automatically authorize new targets, new methods, or retesting; obtain renewed written approval for each. See [Section 1: Pre-Engagement Checklist](PlayBooks/NetworkAuditPlayBook.md#section-1-pre-engagement-checklist).
 
 ### Testing Phases
-1. **Information Gathering** - OSINT and reconnaissance
-2. **Vulnerability Assessment** - Identify weaknesses
-3. **Exploitation** - Attempt to exploit vulnerabilities
-4. **Post-Exploitation** - Assess access and impact
-5. **Reporting** - Document findings and recommendations
+1. **Information Gathering** - OSINT and reconnaissance: passive collection first, then approved active reconnaissance such as DNS enumeration and subdomain discovery; social media profiling only when explicitly in scope
+2. **Threat Modeling** - Identify the assets that matter most, determine realistic threats, assess known or suspected vulnerabilities, and prioritize risks so test order and depth follow business risk rather than tool output ([threat modeling](PlayBooks/NetworkAuditPlayBook.md#threat-modeling-before-active-testing))
+3. **Vulnerability Assessment** - Identify weaknesses with automated scanners (for example OpenVAS/Greenbone Community Edition or Nessus) plus manual checks and configuration review; tool output is evidence to validate, not a verdict by itself
+4. **Exploitation** - Verify vulnerabilities and gain only approved initial access, avoid damage, and document every attempt
+5. **Post-Exploitation** - Assess access and impact: privilege escalation, lateral movement, simulated (never real) data exfiltration, and persistence only if explicitly authorized and then removed; covering tracks is documented, never performed (do not clear logs)
+6. **Reporting** - Document findings and recommendations, then track remediation and approved retests through [closure](PlayBooks/assessment-findings-lifecycle.md#end-to-end-case-process)
+
+The phase-to-procedure mapping is in [Engagement Phases at a Glance](PlayBooks/NetworkAuditPlayBook.md#engagement-phases-at-a-glance). Its planning-to-reporting structure follows [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final).
+
+### Reporting and Severity
+
+Recommended report section order:
+
+1. **Introduction** - Scope, methodology, and testing limitations
+2. **Executive Summary** - High-level findings, business impact, overall risk ratings, and key recommendations for leadership
+3. **Technical Findings** - Detailed, verified vulnerabilities organized by severity, each with reproduction steps, screenshots/evidence, remediation steps, and a CVSS score and vector where applicable
+4. **Risk Assessment** - Severity ratings and business context
+5. **Recommendations** - Prioritized remediation steps
+6. **Conclusion** - Summary and next steps, including any approved retest
+
+Methodology details (tools with versions, procedures, timeline, limitations) and appendices (detailed findings, sanitized tool output and raw data) complete the report. A fill-in template is in [Report Writing](#report-writing).
+
+Severity bands for software and hardware vulnerabilities follow the CVSS qualitative scale; prefer CVSS v4.0 for new findings and include the vector string:
+
+| Severity | CVSS score | Typical examples |
+| --- | --- | --- |
+| Critical | 9.0-10.0 | Unauthenticated remote code execution, complete system compromise |
+| High | 7.0-8.9 | Authenticated RCE, critical data exposure, weak wireless encryption |
+| Medium | 4.0-6.9 | Information disclosure, missing security controls, outdated software |
+| Low | 0.1-3.9 | Minor misconfigurations |
+| Informational | - | No immediate risk; best-practice recommendations |
+
+Severity is a scored rating, not a measure of how easy a flaw is to exploit. For control gaps that are not vulnerabilities, use a qualitative rating and explain the rationale. Remediation timelines and the finding template are in [7.1 Vulnerability Classification](PlayBooks/NetworkAuditPlayBook.md#71-vulnerability-classification) and [7.3 Report Structure](PlayBooks/NetworkAuditPlayBook.md#73-report-structure).
+
+**Canonical reference:** [Wireless & Network Security Audit Playbook](PlayBooks/NetworkAuditPlayBook.md#section-1-pre-engagement-checklist) — this section is a summary.
 
 [Return to Table of Contents](#master-table-of-contents)
 
@@ -1398,8 +1387,10 @@ defensive hardening guidance.
 # follow the official project setup steps, then restore the policy as part of VM cleanup.
 # Do not apply this setting on a personal or production workstation.
 .\install.ps1
-# Installs: x64dbg, Ghidra, PE-bear, CFF Explorer, Procmon, Process Hacker,
-#           Regshot, FakeNet-NG, CyberChef, dnSpy, de4dot, Wireshark
+# Default config.xml includes (among many others): x64dbg, Ghidra, PE-bear,
+#   Explorer Suite (CFF Explorer), Sysinternals (Procmon), System Informer
+#   (successor to Process Hacker), Regshot, FakeNet-NG, CyberChef, dnSpyEx,
+#   de4dot-cex, Wireshark. The package list changes; check config.xml upstream.
 ```
  
 **Linux (REMnux)**
@@ -1414,12 +1405,13 @@ sudo remnux install
  
 **Memory Forensics (Volatility 3)**
 ```bash
-pip3 install volatility3
+pip3 install volatility3   # on Kali/Debian, install inside a venv or with pipx (externally managed Python)
  
-python3 vol.py -f memory.dmp windows.pslist        # process list
-python3 vol.py -f memory.dmp windows.malfind       # injected code / hollowing
-python3 vol.py -f memory.dmp windows.netscan       # network connections
-python3 vol.py -f memory.dmp windows.hollowprocesses
+# A pip install provides the `vol` command; from a git checkout use `python3 vol.py` instead
+vol -f memory.dmp windows.pslist        # process list
+vol -f memory.dmp windows.malware.malfind   # injected code (older releases: windows.malfind)
+vol -f memory.dmp windows.netscan       # network connections
+vol -f memory.dmp windows.malware.hollowprocesses   # older releases: windows.hollowprocesses
 ```
  
 **Key Detection Tools**
@@ -1472,8 +1464,8 @@ Invoke-AtomicTest T1071.004   # DNS C2               → network-detection.md
 ### Post-Exploitation Tools
 - Mimikatz - Credential dumping
 - BloodHound - AD analysis
-- PowerSploit - PowerShell toolkit
-- Empire - Post-exploitation framework
+- PowerSploit - PowerShell toolkit (archived upstream; no longer maintained)
+- Empire - Post-exploitation framework (maintained by BC Security; the original project is archived)
 
 ## Common Ports Reference
 ```

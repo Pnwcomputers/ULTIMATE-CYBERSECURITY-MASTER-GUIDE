@@ -112,7 +112,7 @@ sudo tail -n 5 /var/log/kismet-wazuh/events.jsonl
 
 No output yet may simply mean there were no recent Kismet alerts. The bridge polls every three seconds, keeps a persisted cursor and event hashes, and retries after transient errors. A crash between appending logs and cursor checkpointing may create a duplicate event; the **wids.event_id** field helps downstream deduplication.
 
-**Backlog limitation:** Kismet's alert memory backlog is often only 50. A lengthy outage/high event rate may lose alerts before the REST poller catches up. Production-grade high-volume streaming should use the documented [ALERT eventbus websocket](https://www.kismetwireless.net/docs/api/eventbus/) plus durable buffering.
+**Backlog limitation:** Kismet keeps only `alertbacklog` alerts in memory; the shipped `kismet_memory.conf` sets `alertbacklog=50`. A lengthy outage/high event rate may lose alerts before the REST poller catches up. Production-grade high-volume streaming should use the documented [ALERT eventbus websocket](https://www.kismetwireless.net/docs/api/eventbus/) plus durable buffering.
 
 ## 4. Collect data in Wazuh
 
@@ -171,6 +171,8 @@ Wazuh levels represent **triage priority**, not probability of compromise. Kisme
 | **7** | BCASTDISCON, DISASSOCTRAFFIC, CRYPTODROP, medium PCAP burst | Investigate unexpected changes |
 | **10** | DEAUTHFLOOD, APSPOOF, high PCAP burst | High-priority triage |
 | **12** | Three DEAUTHFLOOD Kismet alerts for one BSSID within 120 s; critical PCAP burst; matching Kismet/PCAP signals | Urgent verification with independent logs |
+
+The upstream default `kismet_alerts.conf` (checked 2026-11-28 on the master branch) marks DISCONCODEINVALID as deprecated and disables it (`alert=DISCONCODEINVALID,0/min,0/sec`). It fires only if you re-enable it with a non-zero rate in an override file such as `kismet_site.conf`.
 
 Rule **100309** applies Wazuh **frequency/timeframe/same_field** to recurring **Kismet alerts** (not raw packets), so Kismet throttling can prevent it from firing. Avoid universal statements such as “three alerts means an attack.”
 

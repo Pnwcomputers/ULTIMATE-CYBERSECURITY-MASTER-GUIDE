@@ -17,7 +17,7 @@ Deploy osquery as a host-based security monitoring tool that enables SQL-based q
 - Triage: querying a suspected compromised host for IOCs
 - Building a scheduled query pack for continuous compliance monitoring
 
-**Osquery** is an open-source tool developed by Facebook that exposes operating system information as a relational database. Using SQL queries, you can interrogate endpoints to gather security-relevant data about processes, users, network connections, file changes, and more. A local osquery instance exposes supported endpoint tables; fleet-wide query scheduling and collection require their own configured management infrastructure.
+**Osquery** is an open-source tool originally developed at Facebook, now hosted by the Linux Foundation, that exposes operating system information as a relational database. Using SQL queries, you can interrogate endpoints to gather security-relevant data about processes, users, network connections, file changes, and more. A local osquery instance exposes supported endpoint tables; fleet-wide query scheduling and collection require their own configured management infrastructure.
 
 This guide covers osquery on Windows and Linux. Package availability and table support vary by release and platform; validate each query against the installed build before scheduling it.
 
@@ -197,9 +197,12 @@ JOIN user_groups ug ON u.uid = ug.uid
 JOIN groups g ON ug.gid = g.gid
 WHERE g.groupname IN ('sudo', 'wheel', 'admin');
 
--- Windows local admins
-SELECT * FROM user_groups 
-WHERE groupname = 'Administrators';
+-- Windows local admins (user_groups holds only uid/gid; join groups for the name)
+SELECT u.username, g.groupname
+FROM users u
+JOIN user_groups ug ON u.uid = ug.uid
+JOIN groups g ON ug.gid = g.gid
+WHERE g.groupname = 'Administrators';
 
 -- User accounts above a locally chosen UID baseline (UID is not an account-creation timestamp)
 SELECT uid, gid, username, description, directory, shell
@@ -242,14 +245,14 @@ FROM autoexec;
 
 ```sql
 -- SUID binaries (Linux - potential privilege escalation)
-SELECT path, mode, uid, gid 
+SELECT path, username, groupname, permissions
 FROM suid_bin;
 
--- Entries in /etc whose POSIX permission string marks other-write (Linux; review file and directory types)
+-- Entries in /etc whose octal mode (e.g. '0644') grants other-write (Linux; review file and directory types)
 SELECT path, mode
 FROM file
 WHERE path LIKE '/etc/%'
-  AND substr(mode, 9, 1) = 'w';
+  AND substr(mode, 4, 1) IN ('2', '3', '6', '7');
 
 -- Recently modified files
 SELECT path, mtime, size 
@@ -417,7 +420,7 @@ Create `/etc/osquery/packs/security.conf`. This is an illustrative starting poin
     },
 
     "suid_bin_changes": {
-      "query": "SELECT path, mode, uid, gid FROM suid_bin;",
+      "query": "SELECT path, username, groupname, permissions FROM suid_bin;",
       "interval": 3600,
       "description": "SUID binaries",
       "platform": "posix"
@@ -427,7 +430,7 @@ Create `/etc/osquery/packs/security.conf`. This is an illustrative starting poin
       "query": "SELECT name, size, used_by, status FROM kernel_modules;",
       "interval": 3600,
       "description": "Loaded kernel modules",
-      "platform": "posix"
+      "platform": "linux"
     },
 
     "windows_services_change": {
@@ -440,7 +443,8 @@ Create `/etc/osquery/packs/security.conf`. This is an illustrative starting poin
     "usb_devices": {
       "query": "SELECT * FROM usb_devices;",
       "interval": 300,
-      "description": "Connected USB devices"
+      "description": "Connected USB devices",
+      "platform": "posix"
     },
 
     "browser_extensions": {
@@ -473,7 +477,8 @@ Create `/etc/osquery/packs/security.conf`. This is an illustrative starting poin
     "dns_resolvers": {
       "query": "SELECT * FROM dns_resolvers;",
       "interval": 3600,
-      "description": "DNS resolver configuration"
+      "description": "DNS resolver configuration",
+      "platform": "posix"
     },
 
     "etc_hosts": {
@@ -581,16 +586,19 @@ tail /var/log/osquery/osqueryd.results.log
 
 ### Option 1: Filebeat
 
-Install Filebeat and configure `/etc/filebeat/filebeat.yml`:
+Install Filebeat and configure `/etc/filebeat/filebeat.yml`. This uses the `filestream` input; the older `log` input is deprecated since Filebeat 7.16 and disabled in 9.0 (see the [Elastic log input documentation](https://www.elastic.co/docs/reference/beats/filebeat/filebeat-input-log)):
 
 ```yaml
 filebeat.inputs:
-  - type: log
+  - type: filestream
+    id: osquery-results
     enabled: true
     paths:
       - /var/log/osquery/osqueryd.results.log
-    json.keys_under_root: true
-    json.add_error_key: true
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
     fields:
       log_type: osquery
     fields_under_root: true
@@ -679,9 +687,23 @@ Create `deploy_osquery.yml`:
   become: yes
   
   tasks:
+    - name: Create apt keyring directory (Debian)
+      file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: '0755'
+      when: ansible_os_family == "Debian"
+
+    - name: Download osquery repository signing key (Debian)
+      get_url:
+        url: https://pkg.osquery.io/deb/pubkey.gpg
+        dest: /etc/apt/keyrings/osquery.asc
+        mode: '0644'
+      when: ansible_os_family == "Debian"
+
     - name: Add osquery repository (Debian)
       apt_repository:
-        repo: 'deb [arch=amd64] https://pkg.osquery.io/deb deb main'
+        repo: 'deb [arch=amd64 signed-by=/etc/apt/keyrings/osquery.asc] https://pkg.osquery.io/deb deb main'
         state: present
       when: ansible_os_family == "Debian"
 
@@ -734,10 +756,10 @@ ansible-playbook -i inventory.ini deploy_osquery.yml
 ### Detect Persistence
 
 ```sql
--- New scheduled tasks (Windows)
-SELECT name, action, path, enabled, date_created 
-FROM scheduled_tasks 
-WHERE date_created > datetime('now', '-1 day');
+-- Scheduled tasks that ran in the last day (Windows; the table has no creation-time column)
+SELECT name, action, path, enabled, last_run_time
+FROM scheduled_tasks
+WHERE last_run_time > (strftime('%s', 'now') - 86400);
 
 -- Suspicious startup items
 SELECT * FROM startup_items 
@@ -786,9 +808,9 @@ WHERE cmdline LIKE '%sekurlsa%'
 ### Detect Lateral Movement
 
 ```sql
--- RDP connections (Windows)
-SELECT * FROM logged_in_users 
-WHERE type = 'remote';
+-- Sessions with a recorded client host (Windows type values are WTS states such as 'active'/'disconnected', not 'remote')
+SELECT * FROM logged_in_users
+WHERE host != '';
 
 -- SSH connections (Linux)
 SELECT * FROM logged_in_users 
@@ -869,7 +891,7 @@ WHERE (name LIKE '%defender%'
 | `process_events` | Process execution events | Linux; macOS 10.15 and older |
 | `bpf_process_events` | BPF process events | Linux (kernel 4.18+) |
 | `es_process_events` | EndpointSecurity process events | macOS 10.15+ |
-| `process_open_files` | Files opened by processes | All |
+| `process_open_files` | Files opened by processes | Linux/macOS |
 | `process_open_sockets` | Network sockets | All |
 | `process_memory_map` | Process memory regions | All |
 
@@ -883,7 +905,7 @@ WHERE (name LIKE '%defender%'
 | `interface_addresses` | Network interface IPs | All |
 | `routes` | Routing table | All |
 | `arp_cache` | ARP cache | All |
-| `dns_resolvers` | DNS configuration | All |
+| `dns_resolvers` | DNS configuration | Linux/macOS |
 
 ### User Tables
 
@@ -924,7 +946,7 @@ WHERE (name LIKE '%defender%'
 |-------|-------------|----------|
 | `system_info` | System information | All |
 | `os_version` | OS version details | All |
-| `kernel_info` | Kernel information | Linux |
+| `kernel_info` | Kernel information | All |
 | `kernel_modules` | Loaded kernel modules | Linux |
 | `drivers` | Loaded drivers | Windows |
 | `uptime` | System uptime | All |
@@ -948,8 +970,9 @@ sudo journalctl -u osqueryd -f
 
 ### High Resource Usage
 
+Reduce query frequency in `osquery.conf`:
+
 ```json
-// Reduce query frequency in osquery.conf
 {
   "options": {
     "worker_threads": "1",
@@ -1012,7 +1035,7 @@ Store the enrollment secret in a root-readable file and provide the CA certifica
 ```json
 {
   "options": {
-    "tls_hostname": "fleet.company.com",
+    "tls_hostname": "fleet.example.com",
     "tls_server_certs": "/etc/osquery/fleet-ca.pem",
     "enroll_secret_path": "/etc/osquery/enroll_secret",
     "enroll_tls_endpoint": "/api/osquery/enroll",

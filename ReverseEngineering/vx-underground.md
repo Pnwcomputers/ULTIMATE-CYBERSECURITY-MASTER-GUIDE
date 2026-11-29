@@ -67,8 +67,10 @@ binary, start with [Part I of the Ghidra guide](./ghidra-guide-index.md#part-i-g
   often among the first to report ransomware leaks and breach claims.
 
 > [!WARNING]
-> Threat actors have **impersonated vx-underground** (e.g., a ransomware group
-> in 2023 used the name to muddy attribution). Only trust content from the
+> Threat actors have **impersonated vx-underground** (e.g., in November 2023 a
+> Phobos ransomware variant used vx-underground's name, logo and contact details
+> in its ransom notes; see
+> [BleepingComputer, 20 Nov 2023](https://www.bleepingcomputer.com/news/security/vx-underground-malware-collective-framed-by-phobos-ransomware/)). Only trust content from the
 > official domain and the official GitHub org listed below. Treat any "vx-underground"
 > file sent to you directly as hostile.
 
