@@ -19,6 +19,10 @@
 
 **Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
 
+## Circuit Design & Device Engineering
+
+Start with the [Circuit Design guide](./CircuitDesign/README.md) to build a low-voltage embedded board. It covers power, charging, USB-C data and PD, display and storage interfaces, programming, PCB tools and first-board testing.
+
 ## Expanded Device & Firmware Coverage
 
 | Resource | Description / Boundary |
