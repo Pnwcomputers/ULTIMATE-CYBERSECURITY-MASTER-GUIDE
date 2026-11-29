@@ -39,7 +39,7 @@ jobs:
         # *.pcap is git-ignored repo-wide; the generator output is pinned by the
         # SHA-256 values in manifest.json, which run_lab.py re-checks.
         run: |
-          python3 -B -m unittest discover -s tools/tests -p 'test_detection_lab.py' -v
+          PNWC_LAB_PRODUCING_EVIDENCE=1 python3 -B -m unittest discover -s tools/tests -p 'test_detection_lab.py' -v
           python3 -B "$LAB_DIR/tools/gen_pcaps.py"
       - name: Start pinned Wazuh manager (no published ports)
         run: |

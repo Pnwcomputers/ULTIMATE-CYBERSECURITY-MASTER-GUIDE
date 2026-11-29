@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import struct
 import tempfile
@@ -291,6 +292,11 @@ class EvidenceClaimTests(unittest.TestCase):
         self.assertIn(evidence["ci_run_url"] or "", readme)
 
     def test_committed_evidence_matches_current_inputs(self):
+        # The engine workflow sets this so that a rule/fixture change can still
+        # reach the engines and produce fresh evidence; guide-tests CI and
+        # `make tests` keep enforcing it, so stale evidence cannot be merged.
+        if os.environ.get("PNWC_LAB_PRODUCING_EVIDENCE") == "1":
+            self.skipTest("engine run is producing fresh evidence")
         manifest = read_manifest()
         for path in committed_evidence():
             evidence = json.loads(path.read_text(encoding="utf-8"))
