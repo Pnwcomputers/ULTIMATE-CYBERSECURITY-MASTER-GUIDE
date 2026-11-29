@@ -2,7 +2,7 @@
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](./Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
-_Last reviewed: 2026-11-28 (supply-chain, Kubernetes and web/API terms added from primary sources)_
+_Last reviewed: 2026-11-29 (supply-chain, Kubernetes, backup and recovery, and web/API terms added from primary sources)_
 
 A quick reference for acronyms and terms used across this repository. Terms are grouped by domain; within each group they are alphabetical. Link to a term with an anchor, e.g. `[C2](GLOSSARY.md#c2--command-and-control)`.
 
@@ -113,6 +113,14 @@ See the [Wireshark filters](./Documentation/wireshark.md) and [deauthentication 
 - **SBOM — Software Bill of Materials:** CISA describes an SBOM as "a nested inventory, a list of ingredients that make up software components". Common formats are SPDX and CycloneDX. An SBOM is an inventory, not proof of integrity. <https://www.cisa.gov/sbom> · See [ContainerSecurity/sbom-and-dependency-analysis.md](ContainerSecurity/sbom-and-dependency-analysis.md).
 - **SLSA — Supply-chain Levels for Software Artifacts:** Pronounced "salsa"; a set of incrementally adoptable guidelines for supply chain security, established by industry consensus. Version 1.2 is the current specification; its build provenance uses the predicate type `https://slsa.dev/provenance/v1`. Having provenance does not by itself mean a build meets a given SLSA level. <https://slsa.dev/spec/v1.2/about> · See [ContainerSecurity/signing-and-provenance.md](ContainerSecurity/signing-and-provenance.md).
 - **VEX — Vulnerability Exploitability eXchange:** A statement that ties a product, a vulnerability and an impact status. OpenVEX defines the statuses `not_affected`, `affected`, `fixed` and `under_investigation`, and a `not_affected` statement must carry a justification or an impact statement. Grype accepts VEX documents through `--vex`. <https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md> · See [ContainerSecurity/sbom-and-dependency-analysis.md](ContainerSecurity/sbom-and-dependency-analysis.md).
+
+## Backup & Recovery
+
+- **Append-only backup:** A backup target that accepts new data but refuses deletion and modification of existing backups, so a compromised backup client cannot erase history. rest-server's README: "The `--append-only` mode allows creation of new backups but prevents deletion and modification of existing backups." Removing old snapshots then needs a separate, well-secured administrative client. <https://github.com/restic/rest-server> · See the [Backup & Restore Recovery Lab](IncidentResponse/Recovery/labs/backup-restore/README.md).
+- **Immutable backup:** A backup copy that cannot be altered or deleted for a set period. NIST SP 800-209: "Immutability involves the ability to lock data after it has been created, thereby preventing it from alteration or deletion." CISA's #StopRansomware Guide adds that immutable storage should be used "with caution as it does not meet compliance criteria for certain regulations and misconfiguration can impose significant cost." <https://doi.org/10.6028/NIST.SP.800-209>
+- **RPO — Recovery Point Objective:** "The point in time to which data must be recovered after an outage" (NIST glossary, from SP 800-34 Rev. 1); in practice, how much recent data loss is acceptable. <https://csrc.nist.gov/glossary/term/recovery_point_objective>
+- **RTO — Recovery Time Objective:** "The overall length of time an information system's components can be in the recovery phase before negatively impacting the organization's mission or mission/business processes" (NIST glossary, from SP 800-34 Rev. 1). <https://csrc.nist.gov/glossary/term/recovery_time_objective>
+- **WORM — Write Once Read Many:** Storage that lets data be written once and then only read until its retention ends (acronym as expanded in NIST SP 800-209). Amazon S3 Object Lock is one implementation: it requires S3 Versioning, and in compliance mode no user, including the root user, can overwrite or delete a protected object version during its retention period. <https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html>
 
 ## Web & API Security
 

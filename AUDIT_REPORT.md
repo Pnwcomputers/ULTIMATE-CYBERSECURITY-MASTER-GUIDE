@@ -243,7 +243,10 @@ Use + a section README) and carry the standard safety header (F-09).
   `CaseStudies/` section with one file each and a defensive-lessons footer.
 - **Reporting templates** — the repo has playbooks and checklists but no
   pentest/IR **report** templates; a `Templates/` folder would round out the
-  workflow.
+  workflow. **Addressed 2026-11-28:** [`Templates/`](Templates/README.md) adds
+  nine report templates with filled examples, their structure and
+  CVSS vector grammar checked in CI; existing reporting
+  sections now point to them with **Canonical reference** links.
 
 ### Guardrails
 

@@ -470,7 +470,7 @@ An authorized engagement moves through these phases; the scope and rules of enga
 6. **Post-exploitation**: privilege escalation and lateral movement within scope; simulated exfiltration with synthetic data only, persistence only when explicitly authorized, and never cover tracks.
 7. **Reporting**: introduction, executive summary, technical findings, risk assessment, recommendations, and conclusion, with severity assigned from CVSS bands rather than ease of exploitation.
 
-For the methodology overview, see the master guide's [Penetration Testing Methodology](ultimate_cybersecurity_master_guide.md#penetration-testing-methodology) hub; for severity bands, see [Vulnerability Classification](PlayBooks/NetworkAuditPlayBook.md#71-vulnerability-classification); for findings tracking and retest, see the [findings lifecycle](PlayBooks/assessment-findings-lifecycle.md) and the [assessment integration map](PlayBooks/assessment-service-integration-map.md).
+For the methodology overview, see the master guide's [Penetration Testing Methodology](ultimate_cybersecurity_master_guide.md#penetration-testing-methodology) hub; for severity bands, see [Vulnerability Classification](PlayBooks/NetworkAuditPlayBook.md#71-vulnerability-classification); for findings tracking and retest, see the [findings lifecycle](PlayBooks/assessment-findings-lifecycle.md) and the [assessment integration map](PlayBooks/assessment-service-integration-map.md); for fill-in report, finding, executive summary and retest formats, see the [report templates](Templates/README.md).
 
 **Canonical reference:** [Network Audit Playbook: engagement phases](PlayBooks/NetworkAuditPlayBook.md#engagement-phases-at-a-glance) — this section is a summary.
 

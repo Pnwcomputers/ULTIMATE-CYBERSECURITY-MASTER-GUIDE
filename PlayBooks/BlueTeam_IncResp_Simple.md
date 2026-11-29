@@ -108,6 +108,8 @@ Covers any incident impacting on-premise or cloud systems-including malware infe
 - **Functional Testing:** Ensure services start, user logons succeed, and network connectivity is normal.
 - **Monitoring Enhancement:** Tune SIEM correlation rules to detect similar TTPs in future.
 
+**Canonical reference:** [Backup & Restore Recovery Lab](../IncidentResponse/Recovery/labs/backup-restore/README.md) — this section is a summary; the lab shows how to restore the pre-event snapshot and verify it file by file.
+
 ---
 
 ## 8. Lessons Learned

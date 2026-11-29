@@ -1,0 +1,4 @@
+SYNTHETIC LAB DATA - illustrative only.
+If name resolution for example.test fails after a restore:
+- confirm the resolver at 192.0.2.53 answers for files01.example.test
+- compare the zone file with the copy restored from the pre-event snapshot

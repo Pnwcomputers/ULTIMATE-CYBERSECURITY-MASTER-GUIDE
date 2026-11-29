@@ -150,6 +150,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | 📊 [SIEM Deployment Guides](./IncidentResponse/SIEM/README.md) | ELK Stack, Wazuh, Splunk, and Graylog deployment, setup, and configuration guides |
 | 🎣 [SOP: Phishing Analysis Playbook](./PlayBooks/sop_phishing_analysis.md) | Standard operating procedure for phishing-email triage and analysis |
 | 👾 [Space Security](./SpaceSecurity/README.md) | Offensive and defensive security across the space, ground, and communications segments of modern space systems |
+| 🗂️ [Report Templates](./Templates/README.md) | Templates (structure and CVSS vector grammar checked in CI) for assessment reports, findings with CVSS v4.0/SSVC/CWE fields, executive summaries, remediation tracking, retests, incident timelines, chain of custody, detection validation and cloud configuration assessments, each with a filled example |
 | 🗡️ [Tradecraft](./Tradecraft/README.md) | Red Team, Blue Team, and Purple Team tradecraft covering Active Directory, C2 frameworks, AV/EDR evasion, LOLBins, threat intelligence, detection logic, and defensive countermeasures |
 | 📟 [uConsole](./uConsole/README.md) | Configuration, portable pentesting setups, and operational workflows optimized for the [ClockworkPi](https://www.clockworkpi.com/) [uConsole](https://www.clockworkpi.com/uconsole) cyberdeck |
 | 🚷 [Unauthorized Access Investigation Playbook](./PlayBooks/unauth_access.md) | Playbook for investigating suspected or confirmed unauthorized-access incidents |
@@ -165,6 +166,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | AI | [OpenClaw](./AI/OpenClaw/README.md) | Self-hosted agent setup on TrueNAS SCALE |
 | Data Engineering | [Secure Data Pipelines](./Data-Engineering/data_pipelines.md) | Secure transport, parsing, enrichment, streaming, and deployment labs |
 | Hardware Testing | [Python Diagnostic Suite](./HardwareTesting/py/README.md) | Automated hardware tests and result reporting |
+| Incident Response | [Backup & Restore Recovery Lab](./IncidentResponse/Recovery/labs/backup-restore/README.md) | CI-verified restore test on synthetic files: restic with an append-only rest-server, a benign simulated destructive event, pre-event restore verified by SHA-256 and `restic check --read-data` |
 | Incident Response | [Detection Engineering](./IncidentResponse/DetectionEngineering/README.md) | One CI engine-verified canary lab on synthetic fixtures: Suricata PCAP replay, Wazuh logtest, Sigma validation and conversion, YARA-X |
 | Incident Response | [Digital Forensics](./IncidentResponse/Digital-Forensics/README.md) | Memory, disk, and live-response references |
 | Incident Response | [Endpoint Visibility](./IncidentResponse/Endpoint-Visibility/README.md) | Sysmon, Linux audit/syslog, and Osquery telemetry |

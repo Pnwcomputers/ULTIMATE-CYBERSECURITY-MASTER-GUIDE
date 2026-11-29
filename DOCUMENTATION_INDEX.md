@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**488 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**517 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -25,7 +25,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | HardwareHacking | 17 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 4 | [Open section](#homelab) |
-| IncidentResponse | 52 | [Open section](#incidentresponse) |
+| IncidentResponse | 62 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
 | OPSEC | 10 | [Open section](#opsec) |
 | OSINT | 21 | [Open section](#osint) |
@@ -35,6 +35,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | SDR | 23 | [Open section](#sdr) |
 | Scripts | 8 | [Open section](#scripts) |
 | SpaceSecurity | 6 | [Open section](#spacesecurity) |
+| Templates | 19 | [Open section](#templates) |
 | Tradecraft | 14 | [Open section](#tradecraft) |
 | Wardriving | 12 | [Open section](#wardriving) |
 | WebAppSecurity | 14 | [Open section](#webappsecurity) |
@@ -462,6 +463,16 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [IDS&IPS/suricata+zeek.md](./IncidentResponse/IDS%26IPS/suricata%2Bzeek.md) | `IncidentResponse/IDS&IPS/suricata+zeek.md` |
 | [IDS&IPS/unified-network-visibility-architecture.md](./IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md) | `IncidentResponse/IDS&IPS/unified-network-visibility-architecture.md` |
 | [README — IncidentResponse](./IncidentResponse/README.md) | `IncidentResponse/README.md` |
+| [README — IncidentResponse/Recovery](./IncidentResponse/Recovery/README.md) | `IncidentResponse/Recovery/README.md` |
+| [Recovery/backup-isolation-and-restore-testing.md](./IncidentResponse/Recovery/backup-isolation-and-restore-testing.md) | `IncidentResponse/Recovery/backup-isolation-and-restore-testing.md` |
+| [Recovery/decision-records-legal-insurance-regulatory.md](./IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md) | `IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md` |
+| [Recovery/destructive-event-evidence-collection.md](./IncidentResponse/Recovery/destructive-event-evidence-collection.md) | `IncidentResponse/Recovery/destructive-event-evidence-collection.md` |
+| [Recovery/exercises-tabletop-and-functional.md](./IncidentResponse/Recovery/exercises-tabletop-and-functional.md) | `IncidentResponse/Recovery/exercises-tabletop-and-functional.md` |
+| [Recovery/identity-and-dns-recovery.md](./IncidentResponse/Recovery/identity-and-dns-recovery.md) | `IncidentResponse/Recovery/identity-and-dns-recovery.md` |
+| [Recovery/known-clean-rebuild.md](./IncidentResponse/Recovery/known-clean-rebuild.md) | `IncidentResponse/Recovery/known-clean-rebuild.md` |
+| [README — IncidentResponse/Recovery/labs/backup-restore](./IncidentResponse/Recovery/labs/backup-restore/README.md) | `IncidentResponse/Recovery/labs/backup-restore/README.md` |
+| [Recovery/recovery-dependency-mapping.md](./IncidentResponse/Recovery/recovery-dependency-mapping.md) | `IncidentResponse/Recovery/recovery-dependency-mapping.md` |
+| [Recovery/rpo-rto-validation.md](./IncidentResponse/Recovery/rpo-rto-validation.md) | `IncidentResponse/Recovery/rpo-rto-validation.md` |
 | [README — IncidentResponse/SIEM](./IncidentResponse/SIEM/README.md) | `IncidentResponse/SIEM/README.md` |
 | [SIEM/detection-content-validation.md](./IncidentResponse/SIEM/detection-content-validation.md) | `IncidentResponse/SIEM/detection-content-validation.md` |
 | [SIEM/elk_stack.md](./IncidentResponse/SIEM/elk_stack.md) | `IncidentResponse/SIEM/elk_stack.md` |
@@ -613,6 +624,30 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [PartIII.md](./SpaceSecurity/PartIII.md) | `SpaceSecurity/PartIII.md` |
 | [PartIV.md](./SpaceSecurity/PartIV.md) | `SpaceSecurity/PartIV.md` |
 | [README — SpaceSecurity](./SpaceSecurity/README.md) | `SpaceSecurity/README.md` |
+
+## Templates
+
+| Document | Repository Path |
+| --- | --- |
+| [README — Templates](./Templates/README.md) | `Templates/README.md` |
+| [cloud-configuration-assessment.md](./Templates/cloud-configuration-assessment.md) | `Templates/cloud-configuration-assessment.md` |
+| [detection-validation-report.md](./Templates/detection-validation-report.md) | `Templates/detection-validation-report.md` |
+| [evidence-and-chain-of-custody.md](./Templates/evidence-and-chain-of-custody.md) | `Templates/evidence-and-chain-of-custody.md` |
+| [examples/cloud-configuration-assessment-example.md](./Templates/examples/cloud-configuration-assessment-example.md) | `Templates/examples/cloud-configuration-assessment-example.md` |
+| [examples/detection-validation-report-example.md](./Templates/examples/detection-validation-report-example.md) | `Templates/examples/detection-validation-report-example.md` |
+| [examples/evidence-and-chain-of-custody-example.md](./Templates/examples/evidence-and-chain-of-custody-example.md) | `Templates/examples/evidence-and-chain-of-custody-example.md` |
+| [examples/executive-summary-example.md](./Templates/examples/executive-summary-example.md) | `Templates/examples/executive-summary-example.md` |
+| [examples/incident-timeline-example.md](./Templates/examples/incident-timeline-example.md) | `Templates/examples/incident-timeline-example.md` |
+| [examples/remediation-tracker-example.md](./Templates/examples/remediation-tracker-example.md) | `Templates/examples/remediation-tracker-example.md` |
+| [examples/retest-and-closure-report-example.md](./Templates/examples/retest-and-closure-report-example.md) | `Templates/examples/retest-and-closure-report-example.md` |
+| [examples/security-assessment-report-example.md](./Templates/examples/security-assessment-report-example.md) | `Templates/examples/security-assessment-report-example.md` |
+| [examples/vulnerability-finding-example.md](./Templates/examples/vulnerability-finding-example.md) | `Templates/examples/vulnerability-finding-example.md` |
+| [executive-summary.md](./Templates/executive-summary.md) | `Templates/executive-summary.md` |
+| [incident-timeline.md](./Templates/incident-timeline.md) | `Templates/incident-timeline.md` |
+| [remediation-tracker.md](./Templates/remediation-tracker.md) | `Templates/remediation-tracker.md` |
+| [retest-and-closure-report.md](./Templates/retest-and-closure-report.md) | `Templates/retest-and-closure-report.md` |
+| [security-assessment-report.md](./Templates/security-assessment-report.md) | `Templates/security-assessment-report.md` |
+| [vulnerability-finding.md](./Templates/vulnerability-finding.md) | `Templates/vulnerability-finding.md` |
 
 ## Tradecraft
 

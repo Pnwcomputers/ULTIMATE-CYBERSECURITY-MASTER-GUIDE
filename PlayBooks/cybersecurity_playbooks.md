@@ -267,7 +267,7 @@ schtasks /query /fo LIST /v
 ```
 
 #### Phase 6: Recovery
-```bash
+```text
 # Restore from backups
 □ Verify backup integrity
 □ Test restore on isolated system
@@ -277,6 +277,13 @@ schtasks /query /fo LIST /v
 □ Apply security patches
 □ Change all passwords
 ```
+
+NIST CSF 2.0 RC.RP-03 asks that "the integrity of backups and other restoration assets is verified before using them for restoration", and RC.RP-05 that "the integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed" ([NIST CSWP 29](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf)). Restore the snapshot taken **before** the event, not simply the latest one, and check the restored files against known hashes.
+
+**Canonical reference:** [Backup & Restore Recovery Lab](../IncidentResponse/Recovery/labs/backup-restore/README.md) — this section is a summary; the lab records the restore checks (append-only repository, pre-event restore verified by SHA-256, `restic check --read-data`) with observed CI evidence.
+
+> [!WARNING]
+> Run PhotoRec or TestDisk only against a forensic **copy** of the affected disk, after the evidence-preservation decision, and write recovered files to separate media. Running carving tools on the original evidence disk can alter it.
 
 ```bash
 # Check for free decryptors
@@ -315,6 +322,8 @@ testdisk /dev/sda
 □ Application whitelisting
 □ Regular security audits
 ```
+
+The CISA 3-2-1 rule is "3 copies of important files", "2 different types of storage media" and "1 copy stored off-site" ([CISA](https://www.cisa.gov/back-government-data)). The 3-2-1-1-0 variant (one offline or immutable copy, zero restore errors) is an industry convention from backup vendors, not a NIST or CISA standard.
 
 ---
 

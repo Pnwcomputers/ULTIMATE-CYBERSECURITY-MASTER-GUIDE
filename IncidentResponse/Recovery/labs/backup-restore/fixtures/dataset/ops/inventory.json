@@ -1,0 +1,8 @@
+{
+  "note": "Synthetic, illustrative inventory for the PNWC recovery lab",
+  "hosts": [
+    {"name": "files01.example.test", "address": "192.0.2.10", "role": "file share"},
+    {"name": "db01.example.test", "address": "192.0.2.20", "role": "database"},
+    {"name": "backup01.example.test", "address": "198.51.100.5", "role": "rest-server (append-only)"}
+  ]
+}
