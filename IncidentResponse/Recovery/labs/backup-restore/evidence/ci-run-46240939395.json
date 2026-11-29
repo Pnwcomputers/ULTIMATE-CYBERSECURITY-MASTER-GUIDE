@@ -1,0 +1,847 @@
+{
+  "schema_version": 1,
+  "lab": "pnwc-recovery-backup-restore",
+  "generated_at": "2026-11-29T08:06:05+00:00",
+  "evidence_origin": "ci-observed",
+  "scope_statement": "Behaviour of pinned restic and rest-server releases on small synthetic, illustrative files in a temporary sandbox: a baseline backup to a loopback rest-server in append-only mode, a benign simulated destructive event (random overwrite and rename of the synthetic files, not ransomware), refused snapshot removal, restore of the pre-event snapshot checked by SHA-256, restic check --read-data, and a corrupted-pack negative control on a second repository. Everything ran inside a network namespace with only loopback up. Timings are lab-only numbers, not a recovery point or recovery time objective for any real system, and this is not an assessment of any backup product or deployment.",
+  "git_commit": "7142e39a4231fad7932c60330160428fe8beb4ad",
+  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240939395",
+  "runner": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "isolation": "unshare -rn"
+  },
+  "tools": {
+    "pinned": {
+      "restic": "0.20.0",
+      "rest-server": "0.15.0"
+    },
+    "installed": {
+      "restic": "0.20.0",
+      "rest-server": "0.15.0"
+    },
+    "assets": {
+      "restic": {
+        "url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2",
+        "sha256": "0ccd9fa7885074a24603b051e01bf9bd8b5e45d6a1791e9d9887e9e9372107f7"
+      },
+      "rest-server": {
+        "url": "https://github.com/restic/rest-server/releases/download/v0.15.0/rest-server_0.15.0_linux_amd64.tar.gz",
+        "sha256": "822e3d7211077305ec358a8c6548ef46307ae53f71bc6a4a6da72ac53e35e007"
+      }
+    }
+  },
+  "servers": {
+    "append_only": {
+      "returncode": 0,
+      "log_tail": "Data directory: /tmp/pnwc-recovery-rpe_2fqh/repo-append-only\nAuthentication disabled\nAppend only mode enabled\nPrivate repositories disabled\nGroup accessible repos disabled\nProxy headers disabled\nstart server on 127.0.0.1:18000\nCreating repository directories in /tmp/pnwc-recovery-rpe_2fqh/repo-append-only\nshutdown cleanly"
+    },
+    "read_write": {
+      "returncode": 0,
+      "log_tail": "Data directory: /tmp/pnwc-recovery-rpe_2fqh/repo-read-write\nAuthentication disabled\nAppend only mode disabled\nPrivate repositories disabled\nGroup accessible repos disabled\nProxy headers disabled\nstart server on 127.0.0.1:18001\nCreating repository directories in /tmp/pnwc-recovery-rpe_2fqh/repo-read-write\nshutdown cleanly"
+    }
+  },
+  "kinds_selected": [
+    "append-only",
+    "backup",
+    "event",
+    "integrity",
+    "isolation",
+    "measure",
+    "restore",
+    "setup"
+  ],
+  "inputs": [
+    {
+      "path": "fixtures/dataset/archive/2026/q3/meeting-minutes.txt",
+      "sha256": "eebe3c31abb5b5ddc73ef378e2a46a2bb7ed89b6fba63fb95452913f6b7d3423",
+      "expected_sha256": "eebe3c31abb5b5ddc73ef378e2a46a2bb7ed89b6fba63fb95452913f6b7d3423",
+      "match": true
+    },
+    {
+      "path": "fixtures/dataset/archive/README.txt",
+      "sha256": "cfb76027c495e9e39dbec1624df30765f74780be8c37366969e9fea4ac013076",
+      "expected_sha256": "cfb76027c495e9e39dbec1624df30765f74780be8c37366969e9fea4ac013076",
+      "match": true
+    },
+    {
+      "path": "fixtures/dataset/config/app.ini",
+      "sha256": "d766d0d7b796b633aa7245b36ed5068f7e1ae0cf6e6f9ede65a4ea9134d80cad",
+      "expected_sha256": "d766d0d7b796b633aa7245b36ed5068f7e1ae0cf6e6f9ede65a4ea9134d80cad",
+      "match": true
+    },
+    {
+      "path": "fixtures/dataset/finance/invoices-2026-q3.csv",
+      "sha256": "57c3d0b725882b4af974e0898c8c8761e9b537cedb7f20f6e0d6a400da46cadb",
+      "expected_sha256": "57c3d0b725882b4af974e0898c8c8761e9b537cedb7f20f6e0d6a400da46cadb",
+      "match": true
+    },
+    {
+      "path": "fixtures/dataset/finance/ledger-notes.txt",
+      "sha256": "be5f2f67af9ce76f3765cce952153ad929faeff462d12e85a04aea6786934fda",
+      "expected_sha256": "be5f2f67af9ce76f3765cce952153ad929faeff462d12e85a04aea6786934fda",
+      "match": true
+    },
+    {
+      "path": "fixtures/dataset/ops/dns-runbook.txt",
+      "sha256": "0f89056c27d8c09cb61cc8e8d693a2aa5200fdef73218e5c063765f38b49550f",
+      "expected_sha256": "0f89056c27d8c09cb61cc8e8d693a2aa5200fdef73218e5c063765f38b49550f",
+      "match": true
+    },
+    {
+      "path": "fixtures/dataset/ops/inventory.json",
+      "sha256": "a343fd8cd83850f1670bf800bbfc5cb88c35b179a28b1feb04b2b6c032369f6b",
+      "expected_sha256": "a343fd8cd83850f1670bf800bbfc5cb88c35b179a28b1feb04b2b6c032369f6b",
+      "match": true
+    },
+    {
+      "path": "fixtures/dataset/projects/design-spec.txt",
+      "sha256": "2becea921014e7d96776a486b987347f2bfe428665bc242260523c3cd726dfb7",
+      "expected_sha256": "2becea921014e7d96776a486b987347f2bfe428665bc242260523c3cd726dfb7",
+      "match": true
+    },
+    {
+      "path": "fixtures/dataset/projects/schedule.csv",
+      "sha256": "52d9abb5019385379872d1f7d297837f0217d40617b9ef835cc52e388c7e7fcd",
+      "expected_sha256": "52d9abb5019385379872d1f7d297837f0217d40617b9ef835cc52e388c7e7fcd",
+      "match": true
+    },
+    {
+      "path": "simulate_destructive_event.py",
+      "sha256": "5a14baa5a8ce38ada698768f42862f6195af4d37c72cae1ee381afac877c7fae",
+      "expected_sha256": "5a14baa5a8ce38ada698768f42862f6195af4d37c72cae1ee381afac877c7fae",
+      "match": true
+    }
+  ],
+  "results": [
+    {
+      "id": "isolation-probe",
+      "kind": "isolation",
+      "action": "isolation-probe",
+      "description": "Inside `unshare -rn` the runner brings lo up; a TCP connect to 192.0.2.1:443 fails with ENETUNREACH and a loopback connect succeeds",
+      "inputs": [],
+      "expected": {
+        "sandbox": "unshare -rn",
+        "loopback_up": true,
+        "external_connect": "ENETUNREACH",
+        "loopback_connect": true
+      },
+      "observed": {
+        "sandbox": "unshare -rn",
+        "loopback_up": true,
+        "external_connect": "ENETUNREACH",
+        "loopback_connect": true
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "servers-start",
+      "kind": "setup",
+      "action": "start-servers",
+      "description": "rest-server starts twice on 127.0.0.1 (one with --append-only, one without) with --no-auth; GET /healthz returns 204 on both",
+      "inputs": [],
+      "expected": {
+        "healthz": {
+          "append_only": 204,
+          "read_write": 204
+        }
+      },
+      "observed": {
+        "servers": {
+          "append_only": {
+            "command": [
+              "rest-server",
+              "--path",
+              "/tmp/pnwc-recovery-rpe_2fqh/repo-append-only",
+              "--listen",
+              "127.0.0.1:18000",
+              "--append-only",
+              "--no-auth"
+            ],
+            "healthz": 204,
+            "running": true
+          },
+          "read_write": {
+            "command": [
+              "rest-server",
+              "--path",
+              "/tmp/pnwc-recovery-rpe_2fqh/repo-read-write",
+              "--listen",
+              "127.0.0.1:18001",
+              "--no-auth"
+            ],
+            "healthz": 204,
+            "running": true
+          }
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "repo-init-append-only",
+      "kind": "backup",
+      "action": "restic-init",
+      "description": "restic init creates a repository through the append-only server",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "created restic repository"
+        ]
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18000/",
+          "init"
+        ],
+        "returncode": 0,
+        "output_tail": "created restic repository e265180c67 at rest:http://127.0.0.1:18000/\n\nPlease note that knowledge of your password is required to access\nthe repository. Losing your password means that your data is\nirrecoverably lost."
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "backup-baseline",
+      "kind": "backup",
+      "action": "backup-baseline",
+      "description": "The staged synthetic dataset (9 fixture files plus one generated 4 MiB file) matches the SHA-256 manifest; restic backup --json writes the first snapshot with 10 new files",
+      "inputs": [
+        "fixtures/dataset/archive/2026/q3/meeting-minutes.txt",
+        "fixtures/dataset/archive/README.txt",
+        "fixtures/dataset/config/app.ini",
+        "fixtures/dataset/finance/invoices-2026-q3.csv",
+        "fixtures/dataset/finance/ledger-notes.txt",
+        "fixtures/dataset/ops/dns-runbook.txt",
+        "fixtures/dataset/ops/inventory.json",
+        "fixtures/dataset/projects/design-spec.txt",
+        "fixtures/dataset/projects/schedule.csv"
+      ],
+      "expected": {
+        "returncode": 0,
+        "fields": {
+          "snapshot_count": 1,
+          "files_new": 10
+        }
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18000/",
+          "backup",
+          "/tmp/pnwc-recovery-rpe_2fqh/sandbox/data",
+          "--json",
+          "--tag",
+          "baseline-pre-event"
+        ],
+        "returncode": 0,
+        "output_tail": "{\"message_type\":\"summary\",\"files_new\":10,\"files_changed\":0,\"files_unmodified\":0,\"dirs_new\":12,\"dirs_changed\":0,\"dirs_unmodified\":0,\"data_blobs\":10,\"tree_blobs\":13,\"data_added\":4203987,\"data_added_packed\":4201204,\"total_files_processed\":10,\"total_bytes_processed\":4196199,\"total_duration\":0.819467823,\"backup_start\":\"2026-11-29T08:05:49.551560843Z\",\"backup_end\":\"2026-11-29T08:05:50.371028665Z\",\"snapshot_id\":\"a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f\"}",
+        "summary": {
+          "snapshot_id": "a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f",
+          "files_new": 10,
+          "files_changed": 0,
+          "files_unmodified": 0,
+          "total_files_processed": 10
+        },
+        "staged_dataset": {
+          "verified": 10,
+          "expected": 10,
+          "mismatched": [],
+          "missing": [],
+          "extra": []
+        },
+        "snapshots": [
+          {
+            "id": "a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f",
+            "time": "2026-11-29T08:05:49.551560843Z",
+            "tags": [
+              "baseline-pre-event"
+            ]
+          }
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "late-write-after-baseline",
+      "kind": "event",
+      "action": "late-write",
+      "description": "One file is written after the baseline backup and before the event, so the restore has a measurable data-loss window",
+      "inputs": [],
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "path": "late/written-after-baseline.txt",
+        "sha256": "965f735565f750da729941000a1057435faaf1eb7dfd7cdebe2f0bcd136e6c07",
+        "written_at": "2026-11-29T08:05:51.087371+00:00"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "simulated-destructive-event",
+      "kind": "event",
+      "action": "destructive-event",
+      "description": "The benign simulator (not ransomware) overwrites all 11 sandbox files with random bytes and renames them *.pnwc-damaged; none of the original hashes remain",
+      "inputs": [
+        "simulate_destructive_event.py"
+      ],
+      "expected": {
+        "returncode": 0,
+        "fields": {
+          "damaged_count": 11,
+          "original_hashes_remaining": 0,
+          "files_with_suffix": 11,
+          "note_written": true
+        }
+      },
+      "observed": {
+        "command": [
+          "python3",
+          "-I",
+          "-B",
+          "simulate_destructive_event.py",
+          "--sandbox",
+          "sandbox",
+          "--data",
+          "sandbox/data"
+        ],
+        "returncode": 0,
+        "output_tail": "{\"refused\": null, \"damaged\": [{\"from\": \"archive/2026/q3/meeting-minutes.txt\", \"to\": \"archive/2026/q3/meeting-minutes.txt.pnwc-damaged\", \"size_before\": 160}, {\"from\": \"archive/README.txt\", \"to\": \"archive/README.txt.pnwc-damaged\", \"size_before\": 116}, {\"from\": \"config/app.ini\", \"to\": \"config/app.ini.pnwc-damaged\", \"size_before\": 205}, {\"from\": \"finance/invoices-2026-q3.csv\", \"to\": \"finance/invoices-2026-q3.csv.pnwc-damaged\", \"size_before\": 268}, {\"from\": \"finance/ledger-notes.txt\", \"to\": \"finance/ledger-notes.txt.pnwc-damaged\", \"size_before\": 224}, {\"from\": \"generated/blob-4mib.bin\", \"to\": \"generated/blob-4mib.bin.pnwc-damaged\", \"size_before\": 4194304}, {\"from\": \"late/written-after-baseline.txt\", \"to\": \"late/written-after-baseline.txt.pnwc-damaged\", \"size_before\": 87}, {\"from\": \"ops/dns-runbook.txt\", \"to\": \"ops/dns-runbook.txt.pnwc-damaged\", \"size_before\": 244}, {\"from\": \"ops/inventory.json\", \"to\": \"ops/inventory.json.pnwc-damaged\", \"size_before\": 361}, {\"from\": \"projects/design-spec.txt\", \"to\": \"projects/design-spec.txt.pnwc-damaged\", \"size_before\": 180}, {\"from\": \"projects/schedule.csv\", \"to\": \"projects/schedule.csv.pnwc-damaged\", \"size_before\": 137}], \"note\": \"README-SIMULATED-EVENT.txt\"}",
+        "fields": {
+          "damaged_count": 11,
+          "original_hashes_remaining": 0,
+          "files_with_suffix": 11,
+          "note_written": true
+        },
+        "event_time": "2026-11-29T08:05:51.128269+00:00",
+        "damaged_sample": [
+          {
+            "from": "archive/2026/q3/meeting-minutes.txt",
+            "to": "archive/2026/q3/meeting-minutes.txt.pnwc-damaged",
+            "size_before": 160
+          },
+          {
+            "from": "archive/README.txt",
+            "to": "archive/README.txt.pnwc-damaged",
+            "size_before": 116
+          },
+          {
+            "from": "config/app.ini",
+            "to": "config/app.ini.pnwc-damaged",
+            "size_before": 205
+          }
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "negative-simulator-refuses-outside-sandbox",
+      "kind": "event",
+      "action": "simulator-refuses",
+      "description": "The simulator exits 2 and changes nothing when --data is outside the sandbox or the sandbox lacks the marker file",
+      "inputs": [
+        "simulate_destructive_event.py"
+      ],
+      "expected": {
+        "returncode": 2,
+        "refusals": [
+          "is not inside the sandbox",
+          "is not a lab sandbox"
+        ]
+      },
+      "observed": {
+        "attempts": [
+          {
+            "command": [
+              "python3",
+              "-I",
+              "-B",
+              "simulate_destructive_event.py",
+              "--sandbox",
+              "sandbox",
+              "--data",
+              "decoy-outside-sandbox"
+            ],
+            "returncode": 2,
+            "refused": "/tmp/pnwc-recovery-rpe_2fqh/decoy-outside-sandbox is not inside the sandbox /tmp/pnwc-recovery-rpe_2fqh/sandbox",
+            "error": null
+          },
+          {
+            "command": [
+              "python3",
+              "-I",
+              "-B",
+              "simulate_destructive_event.py",
+              "--sandbox",
+              "decoy-outside-sandbox",
+              "--data",
+              "decoy-outside-sandbox"
+            ],
+            "returncode": 2,
+            "refused": "/tmp/pnwc-recovery-rpe_2fqh/decoy-outside-sandbox is not a lab sandbox (no .pnwc-recovery-sandbox marker)",
+            "error": null
+          }
+        ],
+        "decoy_unchanged": true
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "backup-post-event",
+      "kind": "backup",
+      "action": "backup-post-event",
+      "description": "A scheduled-style backup after the event succeeds, so the damaged state becomes the latest snapshot",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "fields": {
+          "snapshot_count": 2
+        }
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18000/",
+          "backup",
+          "/tmp/pnwc-recovery-rpe_2fqh/sandbox/data",
+          "--json",
+          "--tag",
+          "post-event"
+        ],
+        "returncode": 0,
+        "output_tail": "{\"message_type\":\"summary\",\"files_new\":12,\"files_changed\":0,\"files_unmodified\":0,\"dirs_new\":1,\"dirs_changed\":12,\"dirs_unmodified\":0,\"data_blobs\":14,\"tree_blobs\":14,\"data_added\":4205729,\"data_added_packed\":4202905,\"total_files_processed\":12,\"total_bytes_processed\":4196555,\"total_duration\":0.743829232,\"backup_start\":\"2026-11-29T08:05:51.185575375Z\",\"backup_end\":\"2026-11-29T08:05:51.929404595Z\",\"snapshot_id\":\"d9ed666be080947ed1282bb1cd67ee1e8a59450e18d6e3599be9f1cb044168e2\"}",
+        "summary": {
+          "snapshot_id": "d9ed666be080947ed1282bb1cd67ee1e8a59450e18d6e3599be9f1cb044168e2",
+          "files_new": 12,
+          "files_changed": 0,
+          "files_unmodified": 0,
+          "total_files_processed": 12
+        },
+        "snapshots": [
+          {
+            "id": "a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f",
+            "time": "2026-11-29T08:05:49.551560843Z",
+            "tags": [
+              "baseline-pre-event"
+            ]
+          },
+          {
+            "id": "d9ed666be080947ed1282bb1cd67ee1e8a59450e18d6e3599be9f1cb044168e2",
+            "time": "2026-11-29T08:05:51.185575375Z",
+            "tags": [
+              "post-event"
+            ]
+          }
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "append-only-forget-refused",
+      "kind": "append-only",
+      "action": "forget-refused",
+      "description": "restic forget <baseline> through the append-only server exits 3 with 'failed to remove one or more snapshots'; the baseline is still listed",
+      "inputs": [],
+      "expected": {
+        "returncode": 3,
+        "output_contains": [
+          "unable to remove snapshot/",
+          "failed to remove one or more snapshots"
+        ],
+        "fields": {
+          "baseline_still_listed": true,
+          "snapshot_count": 2
+        }
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18000/",
+          "forget",
+          "a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f"
+        ],
+        "returncode": 3,
+        "output_tail": "unable to remove snapshot/a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f from the repository\nfailed to remove one or more snapshots\nmain.init\n\t/restic/cmd/restic/cmd_forget.go:69\nruntime.doInit1\n\t/usr/local/go/src/runtime/proc.go:8154\nruntime.doInit\n\t/usr/local/go/src/runtime/proc.go:8121\nruntime.main\n\t/usr/local/go/src/runtime/proc.go:269\nruntime.goexit\n\t/usr/local/go/src/runtime/asm_amd64.s:1264",
+        "snapshots_after": [
+          "a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f",
+          "d9ed666be080947ed1282bb1cd67ee1e8a59450e18d6e3599be9f1cb044168e2"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "append-only-forget-prune-refused",
+      "kind": "append-only",
+      "action": "forget-refused",
+      "description": "restic forget --keep-last 1 --prune exits 3 and the baseline is still listed",
+      "inputs": [],
+      "expected": {
+        "returncode": 3,
+        "output_contains": [
+          "unable to remove snapshot/",
+          "failed to remove one or more snapshots"
+        ],
+        "fields": {
+          "baseline_still_listed": true,
+          "snapshot_count": 2
+        }
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18000/",
+          "forget",
+          "--keep-last",
+          "1",
+          "--prune"
+        ],
+        "returncode": 3,
+        "output_tail": "unable to remove snapshot/a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f from the repository\nfailed to remove one or more snapshots\nmain.init\n\t/restic/cmd/restic/cmd_forget.go:69\nruntime.doInit1\n\t/usr/local/go/src/runtime/proc.go:8154\nruntime.doInit\n\t/usr/local/go/src/runtime/proc.go:8121\nruntime.main\n\t/usr/local/go/src/runtime/proc.go:269\nruntime.goexit\n\t/usr/local/go/src/runtime/asm_amd64.s:1264",
+        "snapshots_after": [
+          "a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f",
+          "d9ed666be080947ed1282bb1cd67ee1e8a59450e18d6e3599be9f1cb044168e2"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "append-only-http-delete-refused",
+      "kind": "append-only",
+      "action": "http-delete-refused",
+      "description": "Raw HTTP DELETE of the baseline snapshot file and of /config returns 403; the snapshot listing still holds the baseline",
+      "inputs": [],
+      "expected": {
+        "delete_status": {
+          "/snapshots/@BASELINE@": 403,
+          "/config": 403
+        },
+        "baseline_still_listed": true
+      },
+      "observed": {
+        "delete_status": {
+          "/snapshots/@BASELINE@": 403,
+          "/config": 403
+        },
+        "list_status": 200,
+        "snapshots_listed": [
+          "a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f",
+          "d9ed666be080947ed1282bb1cd67ee1e8a59450e18d6e3599be9f1cb044168e2"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "negative-restore-latest-is-damaged",
+      "kind": "restore",
+      "action": "restore-latest",
+      "description": "Restoring the latest (post-event) snapshot succeeds but yields 0 verified files and 11 damaged ones: picking the snapshot matters",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "fields": {
+          "verified": 0,
+          "damaged_files": 11
+        }
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18000/",
+          "restore",
+          "d9ed666be080947ed1282bb1cd67ee1e8a59450e18d6e3599be9f1cb044168e2:/tmp/pnwc-recovery-rpe_2fqh/sandbox/data",
+          "--target",
+          "/tmp/pnwc-recovery-rpe_2fqh/sandbox/restore-latest"
+        ],
+        "returncode": 0,
+        "output_tail": "restoring snapshot d9ed666b of [/tmp/pnwc-recovery-rpe_2fqh/sandbox/data] at 2026-11-29 08:05:51.185575375 +0000 UTC by root@ip-10-0-130-171 to /tmp/pnwc-recovery-rpe_2fqh/sandbox/restore-latest\nSummary: Restored 21 files/dirs (4.002 MiB) in 0:00",
+        "fields": {
+          "verified": 0,
+          "damaged_files": 11
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "restore-pre-event-snapshot",
+      "kind": "restore",
+      "action": "restore-baseline",
+      "description": "Restoring the baseline snapshot into a new target gives all 10 files with matching SHA-256 and no missing or extra files",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "fields": {
+          "verified": 10,
+          "mismatched": [],
+          "missing": [],
+          "extra": []
+        }
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18000/",
+          "restore",
+          "a371ac57bc84dc9619076eaa8640ecd80da4b021d697b3ca15c9aade242c879f:/tmp/pnwc-recovery-rpe_2fqh/sandbox/data",
+          "--target",
+          "/tmp/pnwc-recovery-rpe_2fqh/sandbox/restore-baseline"
+        ],
+        "returncode": 0,
+        "output_tail": "restoring snapshot a371ac57 of [/tmp/pnwc-recovery-rpe_2fqh/sandbox/data] at 2026-11-29 08:05:49.551560843 +0000 UTC by root@ip-10-0-130-171 to /tmp/pnwc-recovery-rpe_2fqh/sandbox/restore-baseline\nSummary: Restored 18 files/dirs (4.002 MiB) in 0:00",
+        "verification": {
+          "verified": 10,
+          "expected": 10,
+          "mismatched": [],
+          "missing": [],
+          "extra": []
+        },
+        "file_hashes": {
+          "archive/2026/q3/meeting-minutes.txt": "eebe3c31abb5b5ddc73ef378e2a46a2bb7ed89b6fba63fb95452913f6b7d3423",
+          "archive/README.txt": "cfb76027c495e9e39dbec1624df30765f74780be8c37366969e9fea4ac013076",
+          "config/app.ini": "d766d0d7b796b633aa7245b36ed5068f7e1ae0cf6e6f9ede65a4ea9134d80cad",
+          "finance/invoices-2026-q3.csv": "57c3d0b725882b4af974e0898c8c8761e9b537cedb7f20f6e0d6a400da46cadb",
+          "finance/ledger-notes.txt": "be5f2f67af9ce76f3765cce952153ad929faeff462d12e85a04aea6786934fda",
+          "generated/blob-4mib.bin": "e9e1835db58db7e51a5d16e15a148a520eed0ad2582aeecdce6855bc42e7f381",
+          "ops/dns-runbook.txt": "0f89056c27d8c09cb61cc8e8d693a2aa5200fdef73218e5c063765f38b49550f",
+          "ops/inventory.json": "a343fd8cd83850f1670bf800bbfc5cb88c35b179a28b1feb04b2b6c032369f6b",
+          "projects/design-spec.txt": "2becea921014e7d96776a486b987347f2bfe428665bc242260523c3cd726dfb7",
+          "projects/schedule.csv": "52d9abb5019385379872d1f7d297837f0217d40617b9ef835cc52e388c7e7fcd"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "check-read-data",
+      "kind": "integrity",
+      "action": "restic-check",
+      "description": "restic check --read-data on the append-only repository reads every pack and reports no errors",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "no errors were found"
+        ]
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18000/",
+          "check",
+          "--read-data"
+        ],
+        "returncode": 0,
+        "output_tail": "using temporary cache in /tmp/pnwc-recovery-rpe_2fqh/restic-cache/restic-check-cache-195249190\ncreate exclusive lock for repository\nload indexes\ncheck all packs\ncheck snapshots, trees and blobs\n[0:00] 100.00%  2 / 2 snapshots\nread all data\n[0:00] 100.00%  4 / 4 packs\nno errors were found"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "contrast-forget-allowed-without-append-only",
+      "kind": "append-only",
+      "action": "forget-allowed",
+      "description": "Contrast: on the server without --append-only, restic forget of one of two snapshots exits 0 and removes it",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "fields": {
+          "snapshot_count": 1,
+          "forgotten_still_listed": false
+        }
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18001/",
+          "forget",
+          "376e6fcb2e03f5a2a1e79996464c8c51ca73ae794ba47b7d319eb23d8854c160"
+        ],
+        "returncode": 0,
+        "output_tail": "[0:00] 100.00%  1 / 1 files deleted",
+        "setup": [
+          {
+            "command": [
+              "restic",
+              "-r",
+              "rest:http://127.0.0.1:18001/",
+              "init"
+            ],
+            "returncode": 0,
+            "output_tail": "created restic repository b09496ed38 at rest:http://127.0.0.1:18001/\n\nPlease note that knowledge of your password is required to access\nthe repository. Losing your password means that your data is\nirrecoverably lost.",
+            "error": null
+          },
+          {
+            "command": [
+              "restic",
+              "-r",
+              "rest:http://127.0.0.1:18001/",
+              "backup",
+              "/tmp/pnwc-recovery-rpe_2fqh/sandbox/restore-baseline",
+              "--json",
+              "--tag",
+              "rw-first"
+            ],
+            "returncode": 0,
+            "output_tail": "",
+            "error": null
+          },
+          {
+            "command": [
+              "restic",
+              "-r",
+              "rest:http://127.0.0.1:18001/",
+              "backup",
+              "/tmp/pnwc-recovery-rpe_2fqh/sandbox/restore-baseline",
+              "--json",
+              "--tag",
+              "rw-second"
+            ],
+            "returncode": 0,
+            "output_tail": "",
+            "error": null
+          }
+        ],
+        "forgot": "376e6fcb2e03f5a2a1e79996464c8c51ca73ae794ba47b7d319eb23d8854c160",
+        "snapshots_after": [
+          "3482913cf1e5ea21b1a8364345fd35d57b5c8ca2320d4dfaf100f0b338dc8f41"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "negative-corrupted-pack-detected",
+      "kind": "integrity",
+      "action": "corrupt-pack",
+      "description": "After one byte in the largest pack file of the second repository is flipped, restic check --read-data exits 1, reports 'ciphertext verification failed' for the pack and ends with 'repository contains errors'",
+      "inputs": [],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "ciphertext verification failed",
+          "The repository contains damaged pack files",
+          "repository contains errors"
+        ]
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18001/",
+          "check",
+          "--read-data"
+        ],
+        "returncode": 1,
+        "output_tail": "[0:00] 100.00%  1 / 1 snapshots\nread all data\n[0:00] 100.00%  3 / 3 packs\npack 8b94b7590afcb0d1d42a8dd178f10c6f3c939d022ec24b3b3b6971d06d4de457 contains 2 errors: [blob 6b48f70504e1ca7d0c8c8c7214ed100a2c87d15afb42a7b4ee8655e95fb5eef2: decrypting blob <data/6b48f705> from pack 8b94b7590afcb0d1d42a8dd178f10c6f3c939d022ec24b3b3b6971d06d4de457 failed: ciphertext verification failed unexpected pack id ec2583294bd9847a8fbe540c714a43c0d08b2a331f573b0f54bcc1ca8980e12f]\n\nThe repository contains damaged pack files. These damaged files must be removed to repair the repository. This can be done using the following commands. Please read the troubleshooting guide at https://restic.readthedocs.io/en/stable/077_troubleshooting.html first.\n\nrestic repair packs 8b94b7590afcb0d1d42a8dd178f10c6f3c939d022ec24b3b3b6971d06d4de457\nrestic repair snapshots --forget\n\nDamaged pack files can be caused by backend problems, hardware problems or bugs in restic. Please open an issue at https://github.com/restic/restic/issues/new/choose for further troubleshooting!\nFatal: repository contains errors",
+        "corruption": {
+          "pack": "repo-read-write/data/8b/8b94b7590afcb0d1d42a8dd178f10c6f3c939d022ec24b3b3b6971d06d4de457",
+          "size": 4196891,
+          "offset": 2098445,
+          "sha256_before": "8b94b7590afcb0d1d42a8dd178f10c6f3c939d022ec24b3b3b6971d06d4de457",
+          "sha256_after": "ec2583294bd9847a8fbe540c714a43c0d08b2a331f573b0f54bcc1ca8980e12f",
+          "packs_in_repo": 3
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "documented-check-without-read-data",
+      "kind": "integrity",
+      "action": "restic-check",
+      "description": "Plain restic check (no --read-data) on the same corrupted repository: exits 0 with 'no errors were found': a structure-only check does not read pack contents",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "no errors were found"
+        ]
+      },
+      "observed": {
+        "command": [
+          "restic",
+          "-r",
+          "rest:http://127.0.0.1:18001/",
+          "check"
+        ],
+        "returncode": 0,
+        "output_tail": "using temporary cache in /tmp/pnwc-recovery-rpe_2fqh/restic-cache/restic-check-cache-51933650\ncreate exclusive lock for repository\nload indexes\ncheck all packs\ncheck snapshots, trees and blobs\n[0:00] 100.00%  1 / 1 snapshots\nno errors were found"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "measure-restore-and-data-age",
+      "kind": "measure",
+      "action": "measure",
+      "description": "Records restore duration, data age at the event (snapshot time to event time) and the lost file; lab-only numbers",
+      "inputs": [],
+      "expected": {
+        "lost_files": [
+          "late/written-after-baseline.txt"
+        ],
+        "recovered_files": 10,
+        "max_seconds": 600
+      },
+      "observed": {
+        "baseline_snapshot_time": "2026-11-29T08:05:49.551560843Z",
+        "event_time": "2026-11-29T08:05:51.128269+00:00",
+        "restore_finished": "2026-11-29T08:05:56.951571+00:00",
+        "restore_duration_seconds": 0.717,
+        "data_age_at_event_seconds": 1.577,
+        "outage_to_restored_seconds": 5.823,
+        "recovered_files": 10,
+        "lost_files": [
+          "late/written-after-baseline.txt"
+        ],
+        "label": "lab-only numbers on synthetic data; not an RPO or RTO for any real system"
+      },
+      "status": "pass",
+      "problems": []
+    }
+  ],
+  "measurements": {
+    "baseline_snapshot_time": "2026-11-29T08:05:49.551560843Z",
+    "event_time": "2026-11-29T08:05:51.128269+00:00",
+    "restore_finished": "2026-11-29T08:05:56.951571+00:00",
+    "restore_duration_seconds": 0.717,
+    "data_age_at_event_seconds": 1.577,
+    "outage_to_restored_seconds": 5.823,
+    "recovered_files": 10,
+    "lost_files": [
+      "late/written-after-baseline.txt"
+    ],
+    "label": "lab-only numbers on synthetic data; not an RPO or RTO for any real system"
+  },
+  "summary": {
+    "pass": 18,
+    "fail": 0,
+    "error": 0,
+    "not-run": 0,
+    "total": 18,
+    "input_hashes_match": true,
+    "package_pins_match": true,
+    "complete": true,
+    "overall": "pass"
+  }
+}

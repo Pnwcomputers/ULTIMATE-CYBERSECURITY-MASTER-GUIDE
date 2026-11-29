@@ -1,6 +1,6 @@
 # Backup & Restore Recovery Lab
 
-_Last reviewed: 2026-11-29 (no CI evidence committed yet; synthetic, illustrative files only)_
+_Last reviewed: 2026-11-29 (18 of 18 cases passed in CI run 46240939395; synthetic, illustrative files only)_
 
 **Prerequisites:** [Incident Response index](../../../README.md) · [Cybersecurity playbooks: ransomware incident](../../../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · Linux with `unshare` and Python 3.12 for a local run.
 
@@ -107,7 +107,32 @@ The first command downloads from GitHub. A local run writes `evidence_origin: lo
 
 ## 📊 Observed CI Evidence
 
-No CI evidence is committed yet.
+Evidence: [`evidence/ci-run-46240939395.json`](./evidence/ci-run-46240939395.json), downloaded from the `recovery-evidence-46240939395` artifact of [CI run 46240939395](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240939395) (commit `7142e39`). The run before it, [46240815742](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240815742) on commit `eea3225`, also passed 18 of 18 with the looser expectations of that commit; its messages are what the current expectations pin.
+
+- **Runner:** Python 3.12.16 on `Linux-7.0.0-1018-aws-x86_64-with-glibc2.39`, whole run inside `unshare -rn` with only loopback up.
+- **Tools:** restic 0.20.0 and rest-server 0.15.0, both matching the pins. `install_tools.py` found the rest-server binary at `rest-server_0.15.0_linux_amd64/rest-server` inside the tarball.
+- **Summary:** 18 of 18 cases passed, with input hashes and tool versions matching the manifest.
+
+| Case | Kind | Observed output | Observed |
+| --- | --- | --- | --- |
+| `isolation-probe` | isolation | lo up; `192.0.2.1:443` gave `ENETUNREACH`; loopback connect worked | observed pass |
+| `servers-start` | setup | `/healthz` 204 on both; logs show "Append only mode enabled" and "Append only mode disabled" | observed pass |
+| `repo-init-append-only` | backup | rc 0, `created restic repository ... at rest:http://127.0.0.1:18000/` | observed pass |
+| `backup-baseline` | backup | rc 0, staged dataset 10 of 10 hashes matched, `files_new` 10, 1 snapshot | observed pass |
+| `late-write-after-baseline` | event | `late/written-after-baseline.txt` written | observed pass |
+| `simulated-destructive-event` | event | rc 0, 11 files damaged and renamed, 0 original hashes left, note file written | observed pass |
+| `negative-simulator-refuses-outside-sandbox` | event | rc 2 twice: "is not inside the sandbox" and "is not a lab sandbox (no .pnwc-recovery-sandbox marker)"; decoy unchanged | observed pass |
+| `backup-post-event` | backup | rc 0, `files_new` 12 (11 damaged files and the note), 2 snapshots | observed pass |
+| `append-only-forget-refused` | append-only | rc 3, `unable to remove snapshot/<id> from the repository`, `failed to remove one or more snapshots` (followed by a Go stack trace); both snapshots still listed | observed pass |
+| `append-only-forget-prune-refused` | append-only | rc 3, same messages; both snapshots still listed | observed pass |
+| `append-only-http-delete-refused` | append-only | `DELETE /snapshots/<baseline>` 403, `DELETE /config` 403; listing still holds both snapshots | observed pass |
+| `negative-restore-latest-is-damaged` | restore | rc 0, 0 verified files, 11 damaged files | observed pass |
+| `restore-pre-event-snapshot` | restore | rc 0, 10 of 10 SHA-256 matches, none missing, mismatched or extra | observed pass |
+| `check-read-data` | integrity | rc 0, read 4 of 4 packs, `no errors were found` | observed pass |
+| `contrast-forget-allowed-without-append-only` | append-only | rc 0, one of two snapshots removed | observed pass |
+| `negative-corrupted-pack-detected` | integrity | rc 1, `ciphertext verification failed` in the flipped 4.0 MiB pack, then `restic repair packs <id>` advice and `Fatal: repository contains errors` | observed pass |
+| `documented-check-without-read-data` | integrity | rc 0, `no errors were found` on the same corrupted repository | observed pass |
+| `measure-restore-and-data-age` | measure | restore 0.717 s; data age at event 1.577 s; event to restored 5.823 s; 10 files recovered; lost `late/written-after-baseline.txt` (lab-only) | observed pass |
 
 ## 🔍 Evidence Interpretation
 
