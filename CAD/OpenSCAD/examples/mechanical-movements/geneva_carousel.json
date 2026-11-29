@@ -6,7 +6,8 @@
             "pocket_d": "0"
         },
         "eight-slot": {
-            "slots": "8"
+            "slots": "8",
+            "knob_d": "4"
         }
     }
 }

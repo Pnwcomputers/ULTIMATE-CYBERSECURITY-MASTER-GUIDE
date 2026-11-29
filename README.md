@@ -120,7 +120,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | Section | Description |
 |---|---|
 | 🤖 [AI Cybersecurity Resources](./AI/README.md) | Self-hosted AI agents (OpenClaw, AnythingLLM), LLM prompting for security, offline AI deployment, and AI-powered security workflows |
-| 🛠️ [CAD & 3D Printing](./CAD/README.md) | OpenSCAD design for printable cases, cradles, adapters and replacement parts, with hardware mockups, clash testing, snap fits and a full T-Embed + GPS cradle tutorial |
+| 🛠️ [CAD & 3D Printing](./CAD/README.md) | OpenSCAD design for printable cases, cradles, adapters and replacement parts, with hardware mockups, clash testing, snap fits, a full T-Embed + GPS cradle tutorial and [mechanical movements](./CAD/OpenSCAD/07-mechanical-movements.md) (gears, ratchets, cams, toggles) |
 | 📋 [Checklists](./Checklists/README.md) | Pre-engagement, testing, and post-engagement checklists |
 | ☁️ [Cloud Security](./Cloud/README.md) | Shared-responsibility models, common misconfigurations, and provider-specific attack surfaces and hardening for AWS, Azure/Entra ID, and GCP, plus a cross-provider [Cloud Identity](./Cloud/Identity/README.md) section |
 | 📋 [Compliance & GRC](./Compliance/README.md) | Governance, risk, and compliance guidance covering NIST CSF 2.0, ISO 27001, SOC 2, PCI DSS, CIS Controls, GDPR, HIPAA, CCPA, and control mapping |
@@ -297,7 +297,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | [Wiring, Network Connectors & Data Cables](./HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) | Ethernet, fiber, USB, Thunderbolt, harnesses and cable security |
 | [Drive Assessment & Forensic Write Blocking](./IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) | Evidence acquisition, write blockers and failing-media triage |
 | [Circuit Design & Device Engineering](./HardwareHacking/CircuitDesign/README.md) | Power and charging, USB-C and PD, storage, displays, signal buses, firmware programming and PCB bring-up |
-| [CAD & 3D Printing: OpenSCAD](./CAD/OpenSCAD/README.md) | Design printable cases, adapters and replacement parts; mock up devices, connectors and cables to prove fit before printing |
+| [CAD & 3D Printing: OpenSCAD](./CAD/OpenSCAD/README.md) | Design printable cases, adapters and replacement parts; mock up devices, connectors and cables to prove fit before printing; [mechanical movements](./CAD/OpenSCAD/07-mechanical-movements.md) for shutters, latches and test fixtures |
 | [WiFi Pineapple Mark VII Campaigns](./Wardriving/README.md#optimized-mark-vii-setup--campaign-configuration) | Recommended setup plus five scoped, reproducible wireless assessment campaigns |
 | [WiFi Pineapple Pager Payloads](./Wardriving/README.md#wifi-pineapple-pager--payloads-sideloading--defensive-labs) | User/Recon/Alert, payload.sh side-loading, review, monitoring and recovery |
 | [Popular Rubber Ducky Payload GitHub Projects](./Scripts/Ducky/README.md#curated-github-payload-projects--popularity-compatibility--trust) | Source-reviewed official/community GitHub libraries, popularity, DuckyScript generation and safer testing |

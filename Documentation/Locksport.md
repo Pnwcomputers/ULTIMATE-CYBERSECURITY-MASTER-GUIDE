@@ -1014,6 +1014,7 @@ Common at SSV (safe and vault) trade events and some locksport championships.
 - [bruce_firmware.md](bruce_firmware.md) - Bruce firmware includes 125 kHz RFID and 13.56 MHz NFC cloning (electronic complement to physical locksport)
 - [evil_m5.md](evil_m5.md) - Evil-M5 NFC/RFID features for badge cloning alongside physical access assessment
 - [../HardwareHacking/Chapter1.md](../HardwareHacking/Chapter1.md) - Hardware hacking fundamentals: physical layer access complements lock bypass in red-team engagements
+- [../CAD/OpenSCAD/07-mechanical-movements.md](../CAD/OpenSCAD/07-mechanical-movements.md) - Parametric teaching models of the cams, ratchets, detents and indexing wheels found inside locks and safes (cutaway study models, not bypass tools)
 
 ---
 

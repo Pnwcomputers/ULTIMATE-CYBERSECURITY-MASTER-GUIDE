@@ -220,6 +220,7 @@ In this conceptual circuit, a 4.2 V battery gives a nominal 2.1 V at the ADC. Th
 | [Altium Designer](https://www.altium.com/altium-designer) | Commercial PCB design with managed libraries and team workflows. |
 | [LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html) & [ngspice](https://ngspice.sourceforge.io/) | Simulate filters, regulator transients and circuit behavior with appropriate models. Validate assumptions on hardware. |
 | [SnapMagic Search](https://www.snapeda.com/) & [Ultra Librarian](https://www.ultralibrarian.com/) | Download candidate symbols, footprints and models when the built-in library lacks a part. |
+| [OpenSCAD (repository CAD guide)](../../CAD/OpenSCAD/README.md) · [Mechanical movements](../../CAD/OpenSCAD/07-mechanical-movements.md) | Parametric enclosures, button actuators, sliding covers and fixture clamps checked against mockups of the exported board before printing. |
 | Manufacturer datasheets, evaluation board files & CAD downloads | Verify pinout, package variant, land pattern, exposed-pad connection and actual mechanical dimensions. |
 
 Save verified symbols and footprints with the project. For every imported part, compare pin numbers, pin 1, pad sizes, body outline, polarity and connector orientation against the exact datasheet and mechanical drawing. A correct-looking 3D model says little about pad numbering. Confirm the pick-and-place rotation and the manufacturer part number in the BOM before ordering.

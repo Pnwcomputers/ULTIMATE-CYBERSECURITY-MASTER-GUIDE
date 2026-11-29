@@ -475,6 +475,7 @@ These hardware testing guides and scripts are provided for:
 - [Manjaro_Intel_TestBench.md](Manjaro_Intel_TestBench.md) - Dedicated Intel test bench guide
 - [py/README.md](py/README.md) - Python orchestration scripts for automated testing
 - [../Homelab/HomeLab_Setup.md](../Homelab/HomeLab_Setup.md) - Homelab context for test bench
+- [../CAD/OpenSCAD/07-mechanical-movements.md](../CAD/OpenSCAD/07-mechanical-movements.md) - Printable test fixtures: a crank-driven button-press rig and a toggle clamp for pogo-pin beds (software-verified models)
 
 ---
 
