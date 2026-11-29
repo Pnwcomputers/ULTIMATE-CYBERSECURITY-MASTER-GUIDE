@@ -91,6 +91,10 @@ python3 -B ../../../../tools/check_mechanisms_math.py --echo-dir out --summary o
 
 ## Rack & Pinion: Webcam Privacy Shutter
 
+![OpenSCAD preview of the rack-and-pinion webcam shutter: housing plate with lens window, rack and blade, pinion with thumb knob](./images/mechanisms/rack_pinion_shutter.png)
+
+*Rendered by OpenSCAD 2021.01 in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (OpenCSG preview with mockups). Not a photograph of a print.*
+
 **Brown no. 113:** "Circular into rectilinear motion, or vice versa, by means of rack and pinion." Related: no. 114 (mutilated pinion driving a top and bottom rack), no. 115 (double rack), no. 139 (internal rack in a sliding frame).
 
 **Application:** a thumb knob turns a pinion; the rack carries a blade that covers a laptop or USB camera window. Turning the knob `knob_turn` degrees slides the blade from open to closed.
@@ -115,6 +119,10 @@ With the defaults (m = 1, z = 18, `knob_turn = 120`): pitch diameter 18 mm, trav
 
 ## Ratchet & Pawl: One-Way Seal Spool
 
+![OpenSCAD preview of the ratchet seal spool: saw-tooth wheel with spool and hex grip, pushing pawl on its pivot, band anchor post](./images/mechanisms/ratchet_seal.png)
+
+*Rendered by OpenSCAD 2021.01 in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (OpenCSG preview with mockups). Not a photograph of a print.*
+
 **Brown no. 225:** "Intermittent circular motion of the ratchet-wheel from vibratory motion of the arm carrying a pawl." Related: no. 75 (pawl on a vibrating bar), no. 206 and no. 236 (two pawls for nearly continuous motion), no. 240 ("varieties of stops for a ratchet-wheel"), and no. 121, no. 155 and no. 415 for reversible clicks.
 
 **Application:** a spool that winds a seal wire and cannot be backed off without forcing the pawl. It is a teaching model of a one-way mechanism, **not a certified security seal**: any printed ratchet can be forced, so tamper evidence must come from a witness mark or frangible cover that you add and inspect.
@@ -135,6 +143,10 @@ S&M §136 also describes a symmetric **reversible click** that "can occupy eithe
 ---
 
 ## Intermittent Indexing: Geneva-Style Carousel
+
+![OpenSCAD preview of the six-slot Geneva-style carousel: driver with locking disc and pin beside the slotted wheel with token pockets](./images/mechanisms/geneva_carousel.png)
+
+*Rendered by OpenSCAD 2021.01 in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (OpenCSG preview with mockups). Not a photograph of a print.*
 
 **Brown no. 68:** "The single tooth, A, of the driving-wheel, B, acts in the notches of the wheel, C, and turns the latter the distance of one notch in every revolution of C [sic; B is meant]. No stop is necessary in this movement, as the driving-wheel, B, serves as a lock by fitting into the hollows cut in the circumference of the wheel, C, between its notches." Both 1868 scans read "revolution of C". Related: no. 241 (wheel with one tooth) and no. 212, the watch "Geneva-stop" (see the note above).
 
@@ -158,6 +170,10 @@ Defaults (n = 6, c = 50 mm, pin 5 mm): crank radius 25 mm, wheel radius 43.301 m
 
 ## Cam & Follower: Enclosure Latch
 
+![OpenSCAD preview of the cam latch: harmonic plate cam with knob pushing a round-nosed bolt through its guide toward a lid strike](./images/mechanisms/cam_latch.png)
+
+*Rendered by OpenSCAD 2021.01 in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (OpenCSG preview with mockups). Not a photograph of a print.*
+
 **Brown no. 96:** "A heart-cam. Uniform traversing motion is imparted to the horizontal bar by the rotation of the heart-shaped cam." No. 97 is the grooved version; no. 276 is a cam "of equal diameter".
 
 **Application:** a quarter-to-half-turn knob throws a bolt into a lid strike: rise, hold (the bolt stays out over the high dwell), return, hold.
@@ -175,6 +191,10 @@ Pressure angle (derived for an in-line follower): φ = atan((ds/dθ) / (R0 + s))
 ---
 
 ## Worm & Worm-Wheel: Antenna Positioner Axis
+
+![OpenSCAD preview of the worm positioner: approximate worm between bearing blocks driving a wheel with an antenna mast](./images/mechanisms/worm_positioner.png)
+
+*Rendered by OpenSCAD 2021.01 in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (OpenCSG preview with mockups). Not a photograph of a print.*
 
 **Brown no. 31:** "Worm or endless screw and a worm-wheel. This effects the same result as 29; and as it is more easily constructed, it is oftener used." No. 202 is a heavier variant; no. 275 drives a rack.
 
@@ -197,6 +217,10 @@ Defaults: mx = 1, single start, d1 = 16 mm, z2 = 30: lead 3.142 mm, lead angle 3
 
 ## Crank-Slider & Scotch Yoke: Button-Press Rig
 
+![OpenSCAD preview of the button-press rig: crank, connecting rod and plunger slider in its guide above a tactile switch mockup](./images/mechanisms/button_rig.png)
+
+*Rendered by OpenSCAD 2021.01 in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (OpenCSG preview with mockups). Not a photograph of a print.*
+
 **Brown no. 92:** "Ordinary crank motion." **Brown no. 93:** "Crank motion, with the crank-wrist working in a slotted yoke, thereby dispensing with the oscillating connecting-rod or pitman." No. 146 adds that the yoke groove "may be so shaped as to obtain a uniform reciprocating rectilinear motion".
 
 **Application:** a geared motor (mockup) turns the crank; the plunger presses a button or tactile switch once per turn, for endurance or debounce tests. Choose `drive = "crank_slider"` or `"scotch_yoke"`.
@@ -214,6 +238,10 @@ Defaults: crank 6 mm, rod 30 mm (ratio 5), stroke 12 mm, rod angle up to 11.54°
 
 ## Toggle Joint: Pogo-Pin Fixture Clamp
 
+![OpenSCAD preview of the toggle clamp: two links on a fixed pivot driving a guided pressure plate above a board and pogo-pin mockups](./images/mechanisms/toggle_clamp.png)
+
+*Rendered by OpenSCAD 2021.01 in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (OpenCSG preview with mockups). Not a photograph of a print.*
+
 **Brown no. 140:** "The toggle-joint arranged for a punching machine." **Brown no. 164:** "A knee-lever, differing slightly from the toggle-joint shown in 140. It is often used for presses and stamps, as a great force can be obtained by it."
 
 **Application:** the pressure plate of a bed-of-nails fixture pushes a board onto spring-loaded test pins. The effort at the knee shrinks as the links straighten.
@@ -229,6 +257,10 @@ Defaults (L = 25 mm, 40° open, 5° closed): advantage 0.596 open and 5.715 clos
 ---
 
 ## Mangle Rack: Card Shuttle
+
+![OpenSCAD preview of the mangle-rack card shuttle: pin loop frame with a lobed pinion inside and a card mockup on the frame](./images/mechanisms/mangle_shuttle.png)
+
+*Rendered by OpenSCAD 2021.01 in [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (OpenCSG preview with mockups). Not a photograph of a print.*
 
 **Brown no. 197:** "What is called a 'mangle-rack.' A continuous rotation of the pinion will give a reciprocating motion to the square frame. The pinion-shaft must be free to rise and fall, to pass round the guides at the ends of the rack." Related: no. 36 (mangle-wheel), no. 54 ("Mangle or star-wheel, for producing an alternating rotary motion"), no. 198 and no. 199.
 
@@ -258,13 +290,31 @@ These are starting points for a tuned FDM printer, not material data. Print the 
 
 ## Verification Record
 
+Verified in software, not physically printed. Evidence: [`ci-run-46308091471.json`](./examples/mechanical-movements/evidence/ci-run-46308091471.json) from [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) on Ubuntu 24.04 with the archive package `openscad` 2021.01-6build4 ("OpenSCAD version 2021.01"), 2026-11-29.
+
 | Item | How It Was Checked | Result |
 |---|---|---|
-| Demo `.scad` files, presets | `check.sh`: design-check evaluation with `--hardwarnings`, default and every preset | Pending first CI evidence |
-| Printable parts | ASCII STL export of every part in `printable_parts` | Pending first CI evidence |
-| Clash sweeps | `part="clash"` at every phase in `clash_phases` | Pending first CI evidence |
-| Formulas | `tools/check_mechanisms_math.py` against every reported value | Pending first CI evidence |
+| Design checks | `check.sh`: every demo evaluated with `--hardwarnings`, default parameters and all 9 presets (17 configurations) | Pass: no `ERROR:` or `WARNING:` line |
+| Printable parts | ASCII STL export of every part named in `printable_parts` | 25 parts exported, none empty |
+| Clash sweeps | `part="clash"` at every phase in `clash_phases` | 40 of 40 empty (mangle shuttle not modeled) |
+| Negative controls | Clash test with one part held out of step (`theta=0`, `w_angle=0`, `s_now=0`) | 3 of 3 detected the interference |
+| Formulas | [`check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) recomputed every echoed value | 17 of 17 configurations match |
 | Physical prints | **Not yet performed** | Record printer, material and result here after test printing |
+
+Selected values echoed by OpenSCAD in that run (default parameters unless noted):
+
+| Demo | Echoed Values |
+|---|---|
+| `rack_pinion_shutter` | pitch_d 18, tip_d 20, root_d 15.5, base_d 16.9145, undercut_limit 17.0973, travel_per_rev 56.5487, shutter_travel 18.8496 |
+| `ratchet_seal` | click_angle 30, tooth_depth 4, engagement 3, pulls_in true, normal_offset 4 |
+| `geneva_carousel` | crank_r 25, wheel_r 43.3013, pin_travel 18.3013, motion_fraction 0.333333, peak_speed_ratio 1; `four-slot`: 0.25 and 2.41421 |
+| `cam_latch` | max_pressure_angle_found 13.4876 (harmonic), 10.1512 (`uniform-heart`), 16.781 (`parabolic`); lift_at_90 5.12132 |
+| `worm_positioner` | lead_angle 3.57633, friction_angle 5.71059, self_locking true, center_distance 23; `khk-table-4-23`: lead_angle 7.76517, center_distance 67 |
+| `button_rig` | stroke 12, rod_max_angle 11.537, harmonic_error_90 0.606123, pos_at_90 29.3939; `scotch-yoke`: pos_at_45 4.24264 |
+| `toggle_clamp` | advantage_open 0.595877, advantage_closed 5.71503, plate_travel 11.5075, knee_force_closed 1.04986 |
+| `mangle_shuttle` | stroke 32, pinion_rp 5.09296, pinion_rise 7.81408, cycle_turns 2.76715 |
+
+The cam checker also reports a **note** for the `uniform-heart` preset: its pitch line has corners (minimum convex radius 0.147 mm against 4.3 mm needed), so a roller cannot follow the uniform-motion profile exactly at the ends of the rise and return.
 
 ---
 

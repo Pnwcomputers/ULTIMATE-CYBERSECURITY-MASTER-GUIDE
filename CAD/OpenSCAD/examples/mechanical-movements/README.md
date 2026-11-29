@@ -60,7 +60,7 @@ python3 -B ../../../../tools/check_mechanisms_math.py --echo-dir out --summary o
 
 ## Verification
 
-Evidence: no CI evidence is committed yet for this example.
+Evidence: [`evidence/ci-run-46308091471.json`](./evidence/ci-run-46308091471.json) from [CI run 46308091471](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471) (Ubuntu 24.04, `openscad` 2021.01-6build4). All 17 configurations passed their design checks and matched the independent formulas, 25 printable parts exported, 40 of 40 clash checks were empty and 3 of 3 negative controls detected their deliberate interference. The idealized formulas, the worm's self-locking rule in particular, are not a brake or a strength rating. See the [Verification Record](../../07-mechanical-movements.md#verification-record) for the echoed values. Preview images in [`../../images/mechanisms/`](../../images/mechanisms/) were rendered in that run.
 
 ---
 [⬅️ Back to Master Index](../../../../README.md) | [🎯 Role Navigation](../../../../START_HERE.md) | [Legal Notice](../../../../LEGAL.md)

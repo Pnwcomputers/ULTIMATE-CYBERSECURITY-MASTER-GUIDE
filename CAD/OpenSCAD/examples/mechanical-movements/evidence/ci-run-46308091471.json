@@ -1,0 +1,1027 @@
+{
+  "schema_version": 1,
+  "example": "pnwc-cad-mechanical-movements",
+  "generated_at": "2026-11-29T20:45:42+00:00",
+  "evidence_origin": "ci-observed",
+  "scope_statement": "Software checks of original parametric OpenSCAD teaching models: design assertions, STL export of printable parts, clash sweeps at listed phases, and an independent recomputation of idealized textbook formulas. Verified in software, not physically printed; no material, friction, strength or fatigue behavior is tested.",
+  "git_commit": "fe064c68cc2bf3494ed1348c962a01f6e8c1bde9",
+  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46308091471",
+  "runner": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+  },
+  "tools": {
+    "openscad_version": "OpenSCAD version 2021.01",
+    "openscad_deb": "2021.01-6build4",
+    "offscreen_gl": "available",
+    "shellcheck": [
+      "version: 0.9.0"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/button_rig.json",
+      "sha256": "77be2f4b22167e9cfed7e821dfd13960902c019c4459d9685a03f3125f4c8ee5"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/button_rig.scad",
+      "sha256": "a211fb8c1a86480f2d06f858e072b1e1a7d1077f7c7dfe0190e69d4053d1fe4c"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/cam_latch.json",
+      "sha256": "e5cbcda1422d58364154163f276e7cfa734c74828c59ee512542d72c6d2e7bab"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/cam_latch.scad",
+      "sha256": "dc48758bc2cac7e9ceeadee980cd56d4fe95a179de005ea854c127e6492ea8fe"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/check.sh",
+      "sha256": "bb632e7199da1017e614f53e78cf800b79eef2ac6cbe3a9a84496f230dfe6789"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/geneva_carousel.json",
+      "sha256": "e0007bd88524cee623b04a7c338db5148abb717b33cbac92039aa2340b1afebd"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/geneva_carousel.scad",
+      "sha256": "61f8cd374707b7fda851e64c0b576da0eb6891a349ddf0cec88d487c3195b91a"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/cams.scad",
+      "sha256": "61d322038a221d299f6e83d4e481a56c82630a5483c206e1cc6d913d81952504"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/gears.scad",
+      "sha256": "6e6c1809b9420abdf9c010aeb142bfbca51c72684d3752cb87802267a428d495"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/geneva.scad",
+      "sha256": "44bb0abfa7684c2ad764cbfe34bf3a3389454715e2d7c0005cd46d730ad8082e"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/linkages.scad",
+      "sha256": "9ca2bf8119d624f5718cc268019c0ca884c16b98bdd05f2b589365c0555d5c4c"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/mangle.scad",
+      "sha256": "86bdccb3e9c52e598d5a2101fea081cb0e9154454a5f1696d0163e7ce8281050"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/ratchet.scad",
+      "sha256": "3ae74aff33ecc089e26ee2b87ca732c96baf7bc75061dbe55395229db12d8585"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/report.scad",
+      "sha256": "59ceb960cc0d765f04bef9162f6dc6fcd219a544e8af5a483ac8f2dd953ecf80"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/lib/worm.scad",
+      "sha256": "df10b235bb958ef61ccb6a5b361badf3ff0be0ff5e0ae7a90452d0a159d464f6"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/mangle_shuttle.scad",
+      "sha256": "c598d3a9a9b4ac37b379751785b8da8872e80dcda5d9171bfe343d937109d843"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/rack_pinion_shutter.json",
+      "sha256": "d7690ba92ac5639a9c4197e289885d4072332224f2d3494937abc6f5c1643c1d"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/rack_pinion_shutter.scad",
+      "sha256": "cc6f72d93a50fa75e89565ea468f148a8ba768dd5285eb146d29aef141de9085"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/ratchet_seal.scad",
+      "sha256": "d5fa6deb5e559e55876a78875776a29b3355a2a88e2d6f4bea8fc6dc83b82367"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/toggle_clamp.json",
+      "sha256": "4b53c186ae1c9920b673a838f63d6256f38d7eaad8beff0ae9fb2e3a336fae38"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/toggle_clamp.scad",
+      "sha256": "4167448674e2f0fc80720bde5a2ad87dd9c59a40b2ba1d0c754bb8c842ce8969"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/worm_positioner.json",
+      "sha256": "ce4cab507e456d7078453cf27f27dc41cd6868416036647eaa5c043640f72178"
+    },
+    {
+      "path": "CAD/OpenSCAD/examples/mechanical-movements/worm_positioner.scad",
+      "sha256": "6cd3d46b932438c6ea7a2c9f74e4493bfc9722c6e24c4737d6a30a9c006480e9"
+    },
+    {
+      "path": "tools/check_mechanisms_math.py",
+      "sha256": "aff6e88dfa457c478434d0a77d9515202ac338a9cb681cebb25293088f542da2"
+    }
+  ],
+  "results": [
+    {
+      "demo": "rack_pinion_shutter",
+      "preset": "default",
+      "values": {
+        "pitch_d": "18",
+        "tip_d": "20",
+        "root_d": "15.5",
+        "base_d": "16.9145",
+        "undercut_limit": "17.0973",
+        "travel_per_rev": "56.5487",
+        "shutter_travel": "18.8496",
+        "circular_backlash": "0.2"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": []
+    },
+    {
+      "demo": "rack_pinion_shutter",
+      "preset": "fine-module",
+      "values": {
+        "pitch_d": "16",
+        "tip_d": "17.6",
+        "root_d": "14",
+        "base_d": "15.0351",
+        "undercut_limit": "17.0973",
+        "travel_per_rev": "50.2655",
+        "shutter_travel": "20.944",
+        "circular_backlash": "0.2"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": []
+    },
+    {
+      "demo": "ratchet_seal",
+      "preset": "default",
+      "values": {
+        "click_angle": "30",
+        "tooth_depth": "4",
+        "engagement": "3",
+        "pulls_in": "true",
+        "normal_offset": "4",
+        "free_rotation": "clockwise"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": []
+    },
+    {
+      "demo": "geneva_carousel",
+      "preset": "default",
+      "values": {
+        "crank_r": "25",
+        "wheel_r": "43.3013",
+        "pin_travel": "18.3013",
+        "slot_bottom_r": "22.25",
+        "lock_r": "21",
+        "index_angle": "60",
+        "motion_fraction": "0.333333",
+        "dwell_fraction": "0.666667",
+        "peak_speed_ratio": "1",
+        "wheel_angle_q0": "28.6751",
+        "wheel_angle_q1": "23.794",
+        "wheel_angle_q2": "14.0519",
+        "wheel_angle_q3": "0",
+        "wheel_angle_q4": "-14.0519",
+        "wheel_angle_q5": "-23.794",
+        "wheel_angle_q6": "-28.6751"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "geneva_atan2_matches_lee_cho",
+          "value": 3.3306690738754696e-16,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "demo": "geneva_carousel",
+      "preset": "four-slot",
+      "values": {
+        "crank_r": "35.3553",
+        "wheel_r": "35.3553",
+        "pin_travel": "20.7107",
+        "slot_bottom_r": "11.8947",
+        "lock_r": "31.3553",
+        "index_angle": "90",
+        "motion_fraction": "0.25",
+        "dwell_fraction": "0.75",
+        "peak_speed_ratio": "2.41421",
+        "wheel_angle_q0": "43.6325",
+        "wheel_angle_q1": "37.9704",
+        "wheel_angle_q2": "24.233",
+        "wheel_angle_q3": "0",
+        "wheel_angle_q4": "-24.233",
+        "wheel_angle_q5": "-37.9704",
+        "wheel_angle_q6": "-43.6325"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "geneva_atan2_matches_lee_cho",
+          "value": 5.551115123125783e-16,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "demo": "geneva_carousel",
+      "preset": "eight-slot",
+      "values": {
+        "crank_r": "19.1342",
+        "wheel_r": "46.194",
+        "pin_travel": "15.3281",
+        "slot_bottom_r": "28.1158",
+        "lock_r": "15.1342",
+        "index_angle": "45",
+        "motion_fraction": "0.375",
+        "dwell_fraction": "0.625",
+        "peak_speed_ratio": "0.619914",
+        "wheel_angle_q0": "21.3386",
+        "wheel_angle_q1": "17.3189",
+        "wheel_angle_q2": "9.94142",
+        "wheel_angle_q3": "0",
+        "wheel_angle_q4": "-9.94142",
+        "wheel_angle_q5": "-17.3189",
+        "wheel_angle_q6": "-21.3386"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "geneva_atan2_matches_lee_cho",
+          "value": 1.6653345369377348e-16,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "demo": "cam_latch",
+      "preset": "default",
+      "values": {
+        "motion_law": "harmonic",
+        "pitch_base_r": "16",
+        "bolt_throw": "6",
+        "max_pressure_angle_found": "13.4876",
+        "high_dwell_fraction": "0.166667",
+        "lift_at_30": "0.87868",
+        "lift_at_60": "3",
+        "lift_at_90": "5.12132",
+        "lift_at_150": "6",
+        "lift_at_210": "5.12132",
+        "lift_at_240": "3",
+        "lift_at_300": "0"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "pitch_curve_min_convex_radius",
+          "value": 16.0,
+          "limit": 4.3,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "demo": "cam_latch",
+      "preset": "uniform-heart",
+      "values": {
+        "motion_law": "uniform",
+        "pitch_base_r": "16",
+        "bolt_throw": "6",
+        "max_pressure_angle_found": "10.1512",
+        "high_dwell_fraction": "0.166667",
+        "lift_at_30": "1.5",
+        "lift_at_60": "3",
+        "lift_at_90": "4.5",
+        "lift_at_150": "6",
+        "lift_at_210": "4.5",
+        "lift_at_240": "3",
+        "lift_at_300": "0"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "pitch_curve_min_convex_radius",
+          "value": 0.14737728914942705,
+          "limit": 4.3,
+          "status": "note"
+        }
+      ]
+    },
+    {
+      "demo": "cam_latch",
+      "preset": "parabolic",
+      "values": {
+        "motion_law": "parabolic",
+        "pitch_base_r": "16",
+        "bolt_throw": "6",
+        "max_pressure_angle_found": "16.781",
+        "high_dwell_fraction": "0.166667",
+        "lift_at_30": "0.75",
+        "lift_at_60": "3",
+        "lift_at_90": "5.25",
+        "lift_at_150": "6",
+        "lift_at_210": "5.25",
+        "lift_at_240": "3",
+        "lift_at_300": "0"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "pitch_curve_min_convex_radius",
+          "value": 14.733929160620189,
+          "limit": 4.3,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "demo": "worm_positioner",
+      "preset": "default",
+      "values": {
+        "lead": "3.14159",
+        "lead_angle": "3.57633",
+        "friction_angle": "5.71059",
+        "self_locking": "true",
+        "khk_single_start_4deg": "true",
+        "ratio": "30",
+        "center_distance": "23",
+        "wheel_pitch_d": "30",
+        "output_deg_per_worm_turn": "12"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "khk_table_4_23_lead_angle",
+          "value": 7.765166018425333,
+          "status": "pass"
+        },
+        {
+          "name": "khk_table_4_23_center_distance",
+          "value": 67.0,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "demo": "worm_positioner",
+      "preset": "two-start",
+      "values": {
+        "lead": "6.28319",
+        "lead_angle": "7.12502",
+        "friction_angle": "5.71059",
+        "self_locking": "false",
+        "khk_single_start_4deg": "false",
+        "ratio": "15",
+        "center_distance": "23",
+        "wheel_pitch_d": "30",
+        "output_deg_per_worm_turn": "24"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "khk_table_4_23_lead_angle",
+          "value": 7.765166018425333,
+          "status": "pass"
+        },
+        {
+          "name": "khk_table_4_23_center_distance",
+          "value": 67.0,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "demo": "worm_positioner",
+      "preset": "khk-table-4-23",
+      "values": {
+        "lead": "18.8496",
+        "lead_angle": "7.76517",
+        "friction_angle": "5.71059",
+        "self_locking": "false",
+        "khk_single_start_4deg": "false",
+        "ratio": "15",
+        "center_distance": "67",
+        "wheel_pitch_d": "90",
+        "output_deg_per_worm_turn": "24"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "khk_table_4_23_lead_angle",
+          "value": 7.765166018425333,
+          "status": "pass"
+        },
+        {
+          "name": "khk_table_4_23_center_distance",
+          "value": 67.0,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "demo": "button_rig",
+      "preset": "default",
+      "values": {
+        "drive": "crank_slider",
+        "stroke": "12",
+        "press_depth": "0.2",
+        "rod_ratio": "5",
+        "rod_max_angle": "11.537",
+        "harmonic_error_90": "0.606123",
+        "pos_at_0": "36",
+        "pos_at_45": "33.9411",
+        "pos_at_90": "29.3939",
+        "pos_at_135": "25.4558",
+        "pos_at_180": "24"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": []
+    },
+    {
+      "demo": "button_rig",
+      "preset": "scotch-yoke",
+      "values": {
+        "drive": "scotch_yoke",
+        "stroke": "12",
+        "press_depth": "0.2",
+        "pos_at_0": "6",
+        "pos_at_45": "4.24264",
+        "pos_at_90": "0",
+        "pos_at_135": "-4.24264",
+        "pos_at_180": "-6"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": []
+    },
+    {
+      "demo": "toggle_clamp",
+      "preset": "default",
+      "values": {
+        "advantage_open": "0.595877",
+        "advantage_closed": "5.71503",
+        "plate_travel": "11.5075",
+        "knee_offset_open": "16.0697",
+        "clamp_load": "6",
+        "knee_force_closed": "1.04986"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "toolbox_a_over_2h_matches",
+          "value": 5.715026151380672,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "demo": "toggle_clamp",
+      "preset": "short-links",
+      "values": {
+        "advantage_open": "0.5",
+        "advantage_closed": "5.71503",
+        "plate_travel": "11.5635",
+        "knee_offset_open": "14.1421",
+        "clamp_load": "6",
+        "knee_force_closed": "1.04986"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": [
+        {
+          "name": "toolbox_a_over_2h_matches",
+          "value": 5.715026151380672,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "demo": "mangle_shuttle",
+      "preset": "default",
+      "values": {
+        "stroke": "32",
+        "pinion_rp": "5.09296",
+        "pinion_rise": "7.81408",
+        "cycle_turns": "2.76715",
+        "row_fraction": "0.722766"
+      },
+      "mismatches": [],
+      "problems": [],
+      "status": "pass",
+      "extra_checks": []
+    }
+  ],
+  "echo_runs": [
+    {
+      "demo": "rack_pinion_shutter",
+      "preset": "default",
+      "result": "pass"
+    },
+    {
+      "demo": "rack_pinion_shutter",
+      "preset": "fine-module",
+      "result": "pass"
+    },
+    {
+      "demo": "ratchet_seal",
+      "preset": "default",
+      "result": "pass"
+    },
+    {
+      "demo": "geneva_carousel",
+      "preset": "default",
+      "result": "pass"
+    },
+    {
+      "demo": "geneva_carousel",
+      "preset": "four-slot",
+      "result": "pass"
+    },
+    {
+      "demo": "geneva_carousel",
+      "preset": "eight-slot",
+      "result": "pass"
+    },
+    {
+      "demo": "cam_latch",
+      "preset": "default",
+      "result": "pass"
+    },
+    {
+      "demo": "cam_latch",
+      "preset": "uniform-heart",
+      "result": "pass"
+    },
+    {
+      "demo": "cam_latch",
+      "preset": "parabolic",
+      "result": "pass"
+    },
+    {
+      "demo": "worm_positioner",
+      "preset": "default",
+      "result": "pass"
+    },
+    {
+      "demo": "worm_positioner",
+      "preset": "two-start",
+      "result": "pass"
+    },
+    {
+      "demo": "worm_positioner",
+      "preset": "khk-table-4-23",
+      "result": "pass"
+    },
+    {
+      "demo": "button_rig",
+      "preset": "default",
+      "result": "pass"
+    },
+    {
+      "demo": "button_rig",
+      "preset": "scotch-yoke",
+      "result": "pass"
+    },
+    {
+      "demo": "toggle_clamp",
+      "preset": "default",
+      "result": "pass"
+    },
+    {
+      "demo": "toggle_clamp",
+      "preset": "short-links",
+      "result": "pass"
+    },
+    {
+      "demo": "mangle_shuttle",
+      "preset": "default",
+      "result": "pass"
+    }
+  ],
+  "exports": [
+    {
+      "demo": "rack_pinion_shutter",
+      "part": "housing",
+      "facets": 544
+    },
+    {
+      "demo": "rack_pinion_shutter",
+      "part": "shutter",
+      "facets": 284
+    },
+    {
+      "demo": "rack_pinion_shutter",
+      "part": "pinion",
+      "facets": 2044
+    },
+    {
+      "demo": "ratchet_seal",
+      "part": "housing",
+      "facets": 780
+    },
+    {
+      "demo": "ratchet_seal",
+      "part": "wheel",
+      "facets": 864
+    },
+    {
+      "demo": "ratchet_seal",
+      "part": "pawl",
+      "facets": 404
+    },
+    {
+      "demo": "geneva_carousel",
+      "part": "housing",
+      "facets": 780
+    },
+    {
+      "demo": "geneva_carousel",
+      "part": "wheel",
+      "facets": 2544
+    },
+    {
+      "demo": "geneva_carousel",
+      "part": "driver",
+      "facets": 1592
+    },
+    {
+      "demo": "cam_latch",
+      "part": "housing",
+      "facets": 300
+    },
+    {
+      "demo": "cam_latch",
+      "part": "cam",
+      "facets": 2208
+    },
+    {
+      "demo": "cam_latch",
+      "part": "bolt",
+      "facets": 136
+    },
+    {
+      "demo": "worm_positioner",
+      "part": "housing",
+      "facets": 756
+    },
+    {
+      "demo": "worm_positioner",
+      "part": "worm",
+      "facets": 70224
+    },
+    {
+      "demo": "worm_positioner",
+      "part": "wheel",
+      "facets": 13692
+    },
+    {
+      "demo": "button_rig",
+      "part": "housing",
+      "facets": 236
+    },
+    {
+      "demo": "button_rig",
+      "part": "crank",
+      "facets": 576
+    },
+    {
+      "demo": "button_rig",
+      "part": "slider",
+      "facets": 220
+    },
+    {
+      "demo": "button_rig",
+      "part": "rod",
+      "facets": 588
+    },
+    {
+      "demo": "toggle_clamp",
+      "part": "housing",
+      "facets": 236
+    },
+    {
+      "demo": "toggle_clamp",
+      "part": "plate",
+      "facets": 204
+    },
+    {
+      "demo": "toggle_clamp",
+      "part": "upper_link",
+      "facets": 588
+    },
+    {
+      "demo": "toggle_clamp",
+      "part": "lower_link",
+      "facets": 776
+    },
+    {
+      "demo": "mangle_shuttle",
+      "part": "frame",
+      "facets": 6066
+    },
+    {
+      "demo": "mangle_shuttle",
+      "part": "pinion",
+      "facets": 1152
+    }
+  ],
+  "clash": [
+    {
+      "demo": "rack_pinion_shutter",
+      "phase": "0",
+      "result": "empty"
+    },
+    {
+      "demo": "rack_pinion_shutter",
+      "phase": "0.25",
+      "result": "empty"
+    },
+    {
+      "demo": "rack_pinion_shutter",
+      "phase": "0.5",
+      "result": "empty"
+    },
+    {
+      "demo": "rack_pinion_shutter",
+      "phase": "0.75",
+      "result": "empty"
+    },
+    {
+      "demo": "rack_pinion_shutter",
+      "phase": "1",
+      "result": "empty"
+    },
+    {
+      "demo": "ratchet_seal",
+      "phase": "0",
+      "result": "empty"
+    },
+    {
+      "demo": "geneva_carousel",
+      "phase": "0",
+      "result": "empty"
+    },
+    {
+      "demo": "geneva_carousel",
+      "phase": "0.05",
+      "result": "empty"
+    },
+    {
+      "demo": "geneva_carousel",
+      "phase": "0.1",
+      "result": "empty"
+    },
+    {
+      "demo": "geneva_carousel",
+      "phase": "0.16",
+      "result": "empty"
+    },
+    {
+      "demo": "geneva_carousel",
+      "phase": "0.25",
+      "result": "empty"
+    },
+    {
+      "demo": "geneva_carousel",
+      "phase": "0.5",
+      "result": "empty"
+    },
+    {
+      "demo": "geneva_carousel",
+      "phase": "0.84",
+      "result": "empty"
+    },
+    {
+      "demo": "geneva_carousel",
+      "phase": "0.9",
+      "result": "empty"
+    },
+    {
+      "demo": "geneva_carousel",
+      "phase": "0.95",
+      "result": "empty"
+    },
+    {
+      "demo": "cam_latch",
+      "phase": "0",
+      "result": "empty"
+    },
+    {
+      "demo": "cam_latch",
+      "phase": "0.1",
+      "result": "empty"
+    },
+    {
+      "demo": "cam_latch",
+      "phase": "0.2",
+      "result": "empty"
+    },
+    {
+      "demo": "cam_latch",
+      "phase": "0.3",
+      "result": "empty"
+    },
+    {
+      "demo": "cam_latch",
+      "phase": "0.4",
+      "result": "empty"
+    },
+    {
+      "demo": "cam_latch",
+      "phase": "0.5",
+      "result": "empty"
+    },
+    {
+      "demo": "cam_latch",
+      "phase": "0.6",
+      "result": "empty"
+    },
+    {
+      "demo": "cam_latch",
+      "phase": "0.7",
+      "result": "empty"
+    },
+    {
+      "demo": "cam_latch",
+      "phase": "0.85",
+      "result": "empty"
+    },
+    {
+      "demo": "worm_positioner",
+      "phase": "0",
+      "result": "empty"
+    },
+    {
+      "demo": "worm_positioner",
+      "phase": "0.5",
+      "result": "empty"
+    },
+    {
+      "demo": "button_rig",
+      "phase": "0",
+      "result": "empty"
+    },
+    {
+      "demo": "button_rig",
+      "phase": "0.125",
+      "result": "empty"
+    },
+    {
+      "demo": "button_rig",
+      "phase": "0.25",
+      "result": "empty"
+    },
+    {
+      "demo": "button_rig",
+      "phase": "0.375",
+      "result": "empty"
+    },
+    {
+      "demo": "button_rig",
+      "phase": "0.5",
+      "result": "empty"
+    },
+    {
+      "demo": "button_rig",
+      "phase": "0.625",
+      "result": "empty"
+    },
+    {
+      "demo": "button_rig",
+      "phase": "0.75",
+      "result": "empty"
+    },
+    {
+      "demo": "button_rig",
+      "phase": "0.875",
+      "result": "empty"
+    },
+    {
+      "demo": "toggle_clamp",
+      "phase": "0",
+      "result": "empty"
+    },
+    {
+      "demo": "toggle_clamp",
+      "phase": "0.25",
+      "result": "empty"
+    },
+    {
+      "demo": "toggle_clamp",
+      "phase": "0.5",
+      "result": "empty"
+    },
+    {
+      "demo": "toggle_clamp",
+      "phase": "0.75",
+      "result": "empty"
+    },
+    {
+      "demo": "toggle_clamp",
+      "phase": "1",
+      "result": "empty"
+    },
+    {
+      "demo": "mangle_shuttle",
+      "phase": "none",
+      "result": "not-modeled"
+    }
+  ],
+  "negative_controls": [
+    {
+      "demo": "rack_pinion_shutter",
+      "control": "pinion-not-turned",
+      "result": "detected"
+    },
+    {
+      "demo": "geneva_carousel",
+      "control": "wheel-not-driven",
+      "result": "detected"
+    },
+    {
+      "demo": "cam_latch",
+      "control": "bolt-not-lifted",
+      "result": "detected"
+    }
+  ],
+  "images": [
+    {
+      "name": "button_rig.png",
+      "sha256": "955eed2cb274a1fc4d8afc88e78a46d15782c65651a10a37233094088ca9bd04",
+      "bytes": 18993
+    },
+    {
+      "name": "cam_latch.png",
+      "sha256": "28c4b1bad5a5e552aedcb9477925a64c53334808517c952910ef0162863f4f9d",
+      "bytes": 22650
+    },
+    {
+      "name": "geneva_carousel.png",
+      "sha256": "7bb4f34327e2dd64578fbe3238a5238450810ba766a3aea7853ccac7633f7b87",
+      "bytes": 26031
+    },
+    {
+      "name": "mangle_shuttle.png",
+      "sha256": "0c1918a262a3744f67f01895033906634dcee69d1df5717f54eebf4903da0ce0",
+      "bytes": 26226
+    },
+    {
+      "name": "rack_pinion_shutter.png",
+      "sha256": "ac470523189ec95de97c0f9f50c40aa951e834703bc75b658c96951852f2a367",
+      "bytes": 20808
+    },
+    {
+      "name": "ratchet_seal.png",
+      "sha256": "e4e08422932c96cd10bdc90d18742d100996860ca512de3ec84eccd9330b8ca5",
+      "bytes": 26550
+    },
+    {
+      "name": "toggle_clamp.png",
+      "sha256": "1f6028ac313d8b88f70c8690f5f1ace04f1cfeefe37cbd51f4cae73a15699b22",
+      "bytes": 22008
+    },
+    {
+      "name": "worm_positioner.png",
+      "sha256": "ef8874d27111316a897a34954a5bd9db4e9cf315098caf5a605f718707074690",
+      "bytes": 56618
+    }
+  ],
+  "summary": {
+    "overall": "pass",
+    "complete": true,
+    "configurations": 17,
+    "exports": 25,
+    "clash_checks": 40,
+    "negative_controls": 3
+  }
+}
