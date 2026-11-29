@@ -1,6 +1,6 @@
 # Wazuh & Suricata Canary Detection Lab
 
-_Last reviewed: 2026-11-28 (no committed CI evidence yet; the CI results table below stays empty until an evidence manifest is committed)_
+_Last reviewed: 2026-11-28 (20 of 20 fixtures matched in CI run 46217905792; synthetic canaries only)_
 
 **Prerequisites:** [Detection Engineering index](../../README.md) · [Wazuh deployment](../../../SIEM/wazuh.md) · [Suricata + Zeek](../../../IDS%26IPS/suricata+zeek.md) · Python 3.12, Docker and Ubuntu 24.04 for a local engine run.
 
@@ -86,10 +86,43 @@ The duplicate expectations come from documented or source-read behavior:
 
 ## Observed CI Evidence
 
-No evidence manifest has been committed yet, so no result is claimed here. Once an evidence manifest is committed under `evidence/`, this table lists each fixture's observed status from that file. `tools/tests/test_detection_lab.py` fails if a row here disagrees with the committed evidence, or if that evidence is stale against the current fixture hashes.
+Source: [`evidence/ci-run-46217905792.json`](./evidence/ci-run-46217905792.json), written by [CI run 46217905792](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46217905792) at commit `f24e21b` on 2026-11-29T02:55:22+00:00. Summary: 20 pass, 0 fail, 0 error, 0 not run, and every input hash matched. `tools/tests/test_detection_lab.py` fails if a row here disagrees with that file, or if the file goes stale against the current fixture and rule hashes.
 
-| Fixture | Engine | Kind | Observed |
-| --- | --- | --- | --- |
+Engines recorded in that run:
+
+- **Suricata:** `This is Suricata version 8.0.8 RELEASE`, run via `sudo -n` because the packaged `/etc/suricata/suricata.yaml` was not readable by the runner user. `suricata -T` returned 0.
+- **Wazuh:** `wazuh-control info` reported WAZUH_VERSION `v4.14.11` and WAZUH_REVISION `rc2`. The pulled digest was `wazuh/wazuh-manager@sha256:3d0e5752ea98cb3b036530074cd9851dce6ab1fa01122e0d939226b766389a6d`, and the rule file in the container matched the committed one (`lab_rules_loaded_match: true`).
+- **Python packages:** sigma-cli 4.0.1, pySigma 2.1.2 and yara-x 1.25.0, on Python 3.12.16.
+
+| Fixture | Engine | Kind | Observed output | Observed |
+| --- | --- | --- | --- | --- |
+| `suricata-http-positive` | Suricata | positive | sids [1007001], rc 0 | observed pass |
+| `suricata-http-negative` | Suricata | negative | sids [], rc 0 | observed pass |
+| `suricata-dns-positive` | Suricata | positive | sids [1007002], rc 0 | observed pass |
+| `suricata-dns-negative` | Suricata | negative | sids [], rc 0 | observed pass |
+| `suricata-http-malformed-checksum` | Suricata | malformed | sids [], rc 0 | observed pass |
+| `suricata-http-duplicate` | Suricata | duplicate | sids [1007001], rc 0 | observed pass |
+| `wazuh-http-positive` | Wazuh | positive | 100601/L10/alert=true | observed pass |
+| `wazuh-dns-positive` | Wazuh | positive | 100602/L10/alert=true | observed pass |
+| `wazuh-negative-other-sid` | Wazuh | negative | 86601/L3/alert=true | observed pass |
+| `wazuh-malformed-truncated` | Wazuh | malformed | no rule/L-/alert=false | observed pass |
+| `wazuh-http-duplicate` | Wazuh | duplicate | 100601/L10/alert=true; 100603/L12/alert=true | observed pass |
+| `chain-suricata-http-to-wazuh` | Wazuh | positive | 100601/L10/alert=true | observed pass |
+| `sigma-check-valid` | Sigma | positive | rc 0 | observed pass |
+| `sigma-convert-splunk` | Sigma | positive | rc 0 | observed pass |
+| `sigma-convert-without-pipeline` | Sigma | negative | rc 2 | observed pass |
+| `sigma-check-malformed` | Sigma | malformed | rc 1 | observed pass |
+| `yara-positive` | YARA-X | positive | rules ['PNWC_Lab_Canary_Text'], counts {'$marker': 1} | observed pass |
+| `yara-negative` | YARA-X | negative | rules [], counts {} | observed pass |
+| `yara-duplicate` | YARA-X | duplicate | rules ['PNWC_Lab_Canary_Text'], counts {'$marker': 2} | observed pass |
+| `yara-malformed-rule` | YARA-X | malformed | CompileError E025 | observed pass |
+
+What this run also showed:
+
+- **Wazuh rule IDs:** logtest returned `output.rule.id` as a JSON string.
+- **Wazuh malformed line:** the truncated line was still attributed to the `json` decoder, but no rule matched and no alert was generated.
+- **Suricata malformed checksum:** the replay logged one `anomaly` and one `http` EVE record with no alert. The evidence stores event-type counts only, not the content of those records.
+- **Suricata duplicate:** the replay logged two `http` records and one alert, which matches the threshold `limit` setting.
 
 ## Evidence Interpretation
 

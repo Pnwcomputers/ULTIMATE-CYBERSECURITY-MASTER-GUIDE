@@ -1,0 +1,980 @@
+{
+  "schema_version": 1,
+  "lab": "pnwc-detection-lab-wazuh-suricata",
+  "generated_at": "2026-11-29T02:55:22+00:00",
+  "evidence_origin": "ci-observed",
+  "scope_statement": "Observed engine output for synthetic benign canary fixtures only. Not evidence of production coverage, alert delivery, dashboards, or analyst response.",
+  "git_commit": "f24e21bbdb16cf5f3a79cd702385c448e172bf23",
+  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46217905792",
+  "runner": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+  },
+  "engines_selected": [
+    "sigma",
+    "suricata",
+    "wazuh",
+    "yara_x"
+  ],
+  "engines": {
+    "suricata": {
+      "binary": "/usr/bin/suricata",
+      "via_sudo": true,
+      "version_output": "This is Suricata version 8.0.8 RELEASE",
+      "version": "8.0.8",
+      "config": "/etc/suricata/suricata.yaml",
+      "config_test_returncode": 0,
+      "config_test_output_tail": "i: suricata: This is Suricata version 8.0.8 RELEASE running in SYSTEM mode\ni: suricata: Configuration provided was successfully loaded. Exiting."
+    },
+    "wazuh": {
+      "readiness": {
+        "ready_after_seconds": 0.6,
+        "probe_codemsg": 0
+      },
+      "container": "pnwc-wazuh-lab",
+      "image_ref": "wazuh/wazuh-manager:4.14.11@sha256:3d0e5752ea98cb3b036530074cd9851dce6ab1fa01122e0d939226b766389a6d",
+      "image_id": "sha256:22501c43d97590caa39c797c8ac7922101efbfb6457f82c5fbecf6636c1df8a2",
+      "repo_digests": [
+        "wazuh/wazuh-manager@sha256:3d0e5752ea98cb3b036530074cd9851dce6ab1fa01122e0d939226b766389a6d"
+      ],
+      "pinned_index_digest": "sha256:3d0e5752ea98cb3b036530074cd9851dce6ab1fa01122e0d939226b766389a6d",
+      "pinned_digest_present": true,
+      "wazuh_control_info": {
+        "WAZUH_VERSION": "v4.14.11",
+        "WAZUH_REVISION": "rc2",
+        "WAZUH_TYPE": "server"
+      },
+      "version": "v4.14.11",
+      "lab_rules_sha256_in_container": "9e3924348cbd14b0f64404d98f7848b6e3a66c88e29e479f3f1f51d868fca184",
+      "lab_rules_sha256_committed": "9e3924348cbd14b0f64404d98f7848b6e3a66c88e29e479f3f1f51d868fca184",
+      "lab_rules_loaded_match": true
+    },
+    "sigma": {
+      "packages": {
+        "sigma-cli": "4.0.1",
+        "pySigma": "2.1.2",
+        "pysigma-backend-splunk": "3.0.1",
+        "pysigma-pipeline-sysmon": "3.0.0",
+        "pysigma-pipeline-windows": "3.0.0"
+      },
+      "cli": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/sigma"
+    },
+    "yara_x": {
+      "package": "yara-x",
+      "version": "1.25.0"
+    }
+  },
+  "inputs": [
+    {
+      "path": "fixtures/pcap/suricata_dns_negative.pcap",
+      "sha256": "5be9df2522eb7d6d44fcc45ab14c11319ead337db222c80ea70a2961bd8b72a0",
+      "expected_sha256": "5be9df2522eb7d6d44fcc45ab14c11319ead337db222c80ea70a2961bd8b72a0",
+      "match": true
+    },
+    {
+      "path": "fixtures/pcap/suricata_dns_positive.pcap",
+      "sha256": "727825c06e99dbdce47338c1bb0fba9c1a5b2f3170f7b32202562e4a2582a922",
+      "expected_sha256": "727825c06e99dbdce47338c1bb0fba9c1a5b2f3170f7b32202562e4a2582a922",
+      "match": true
+    },
+    {
+      "path": "fixtures/pcap/suricata_http_duplicate.pcap",
+      "sha256": "c97fbe8a91de55405b06ba9d5522c6a61299cce7019577bcf1406fd3c12fd477",
+      "expected_sha256": "c97fbe8a91de55405b06ba9d5522c6a61299cce7019577bcf1406fd3c12fd477",
+      "match": true
+    },
+    {
+      "path": "fixtures/pcap/suricata_http_malformed_checksum.pcap",
+      "sha256": "e06c007f5086217d15c043c6c7a6d0bce88692f1f40c756bd7d22e90ac41515f",
+      "expected_sha256": "e06c007f5086217d15c043c6c7a6d0bce88692f1f40c756bd7d22e90ac41515f",
+      "match": true
+    },
+    {
+      "path": "fixtures/pcap/suricata_http_negative.pcap",
+      "sha256": "342586d22daeafaba237e4df69a0ff055b64d04e8cf17f815b34ce383f198f1b",
+      "expected_sha256": "342586d22daeafaba237e4df69a0ff055b64d04e8cf17f815b34ce383f198f1b",
+      "match": true
+    },
+    {
+      "path": "fixtures/pcap/suricata_http_positive.pcap",
+      "sha256": "0710a087e450bb84d3690a1aba875cb8451f27161445851f7564467eb3b9ec71",
+      "expected_sha256": "0710a087e450bb84d3690a1aba875cb8451f27161445851f7564467eb3b9ec71",
+      "match": true
+    },
+    {
+      "path": "fixtures/sigma/malformed_missing_selection.yml",
+      "sha256": "3e29563b1b042c5e582d46215d0e440154a84441dc2d997e4a958d29d3932a2a",
+      "expected_sha256": "3e29563b1b042c5e582d46215d0e440154a84441dc2d997e4a958d29d3932a2a",
+      "match": true
+    },
+    {
+      "path": "fixtures/wazuh/wazuh_alert_malformed_truncated.jsonl",
+      "sha256": "82b36fdaf44c9b6b56f3d3deef858559887efb6e558d519625642f78d1542016",
+      "expected_sha256": "82b36fdaf44c9b6b56f3d3deef858559887efb6e558d519625642f78d1542016",
+      "match": true
+    },
+    {
+      "path": "fixtures/wazuh/wazuh_alert_negative_other_sid.jsonl",
+      "sha256": "f7aba70024dc96fb7542c8bc9dde18487ba7165b1ad58c09d5472a30e8fb1595",
+      "expected_sha256": "f7aba70024dc96fb7542c8bc9dde18487ba7165b1ad58c09d5472a30e8fb1595",
+      "match": true
+    },
+    {
+      "path": "fixtures/wazuh/wazuh_dns_alert_positive.jsonl",
+      "sha256": "1d6a2c69bd51f851c46a8fd8699d53a9a9e6bd080a084977918be837b00ab784",
+      "expected_sha256": "1d6a2c69bd51f851c46a8fd8699d53a9a9e6bd080a084977918be837b00ab784",
+      "match": true
+    },
+    {
+      "path": "fixtures/wazuh/wazuh_http_alert_duplicate.jsonl",
+      "sha256": "3e39daf5b587051d13097aeda30f034b573ba5f0924ebde192d0132050df473f",
+      "expected_sha256": "3e39daf5b587051d13097aeda30f034b573ba5f0924ebde192d0132050df473f",
+      "match": true
+    },
+    {
+      "path": "fixtures/wazuh/wazuh_http_alert_positive.jsonl",
+      "sha256": "6dabb4eb32d9a75441b647c5300c3f5887165d44ce2a411a31b1f5e311c308e7",
+      "expected_sha256": "6dabb4eb32d9a75441b647c5300c3f5887165d44ce2a411a31b1f5e311c308e7",
+      "match": true
+    },
+    {
+      "path": "fixtures/yara/canary_duplicate.txt",
+      "sha256": "cc6cfaa760e7cf98f89b55f0fff3c1edd0dfbd414b4539875c927d0ea1a0cdf5",
+      "expected_sha256": "cc6cfaa760e7cf98f89b55f0fff3c1edd0dfbd414b4539875c927d0ea1a0cdf5",
+      "match": true
+    },
+    {
+      "path": "fixtures/yara/canary_negative_near_miss.txt",
+      "sha256": "ad3199a81e7695f9c3f1617bced01dc3275e33f182efd8a89c649a4fd3bdfd81",
+      "expected_sha256": "ad3199a81e7695f9c3f1617bced01dc3275e33f182efd8a89c649a4fd3bdfd81",
+      "match": true
+    },
+    {
+      "path": "fixtures/yara/canary_positive.txt",
+      "sha256": "40edd6b85f1ad401c1abb02d7f853e03d850447fb1d276aeae5f3469aa14d45c",
+      "expected_sha256": "40edd6b85f1ad401c1abb02d7f853e03d850447fb1d276aeae5f3469aa14d45c",
+      "match": true
+    },
+    {
+      "path": "fixtures/yara/malformed_rule.yar",
+      "sha256": "ec31bf636846fa7824c2fe4945960178d932261cacff358215e12411d9378322",
+      "expected_sha256": "ec31bf636846fa7824c2fe4945960178d932261cacff358215e12411d9378322",
+      "match": true
+    },
+    {
+      "path": "rules/sigma/proc_creation_win_pnwc_lab_canary.yml",
+      "sha256": "4cdbbe19c12d06fd1f7be0953dc10143d9dc3003c1ed2e4abfde3f863230511c",
+      "expected_sha256": "4cdbbe19c12d06fd1f7be0953dc10143d9dc3003c1ed2e4abfde3f863230511c",
+      "match": true
+    },
+    {
+      "path": "rules/suricata/pnwc_detection_lab.rules",
+      "sha256": "ba1bc329a7a66d4c98135e11a5ae00ddaa53188534bbcd26af254c8323f8a6f4",
+      "expected_sha256": "ba1bc329a7a66d4c98135e11a5ae00ddaa53188534bbcd26af254c8323f8a6f4",
+      "match": true
+    },
+    {
+      "path": "rules/wazuh/pnwc_detection_lab_rules.xml",
+      "sha256": "9e3924348cbd14b0f64404d98f7848b6e3a66c88e29e479f3f1f51d868fca184",
+      "expected_sha256": "9e3924348cbd14b0f64404d98f7848b6e3a66c88e29e479f3f1f51d868fca184",
+      "match": true
+    },
+    {
+      "path": "rules/yara/pnwc_lab_canary.yar",
+      "sha256": "3d69abf38fdd7a31ae2a4d6b66f4b6a55270747b53e5ff4392af2e3f191a0dc4",
+      "expected_sha256": "3d69abf38fdd7a31ae2a4d6b66f4b6a55270747b53e5ff4392af2e3f191a0dc4",
+      "match": true
+    },
+    {
+      "path": "tools/logtest_client.py",
+      "sha256": "24f031db02dc1e8e8805955d64358b7513085ae711905860752372ce2d5c6df7",
+      "expected_sha256": "24f031db02dc1e8e8805955d64358b7513085ae711905860752372ce2d5c6df7",
+      "match": true
+    }
+  ],
+  "results": [
+    {
+      "id": "suricata-http-positive",
+      "engine": "suricata",
+      "kind": "positive",
+      "input": "fixtures/pcap/suricata_http_positive.pcap",
+      "description": "Complete TCP/HTTP flow requesting the canary URI on Host example.test",
+      "expected": {
+        "returncode": 0,
+        "alert_sids": [
+          1007001
+        ]
+      },
+      "observed": {
+        "command": [
+          "sudo",
+          "-n",
+          "suricata",
+          "-r",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/fixtures/pcap/suricata_http_positive.pcap",
+          "-c",
+          "/etc/suricata/suricata.yaml",
+          "-S",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
+          "-l",
+          "/tmp/pnwc-detection-lab-hrehs81q/suricata-http-positive",
+          "-k",
+          "all",
+          "--runmode",
+          "single"
+        ],
+        "returncode": 0,
+        "eve_present": true,
+        "alert_sids": [
+          1007001
+        ],
+        "event_type_counts": {
+          "alert": 1,
+          "http": 1,
+          "fileinfo": 1,
+          "flow": 1,
+          "stats": 1
+        },
+        "alerts": [
+          {
+            "timestamp": "2025-11-24T16:00:00.060000+0000",
+            "src_ip": "192.0.2.10",
+            "src_port": 40000,
+            "dest_ip": "198.51.100.20",
+            "dest_port": 80,
+            "proto": "TCP",
+            "app_proto": "http",
+            "signature": "PNWC LAB canary HTTP URI request"
+          }
+        ],
+        "stderr_tail": ""
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "suricata-http-negative",
+      "engine": "suricata",
+      "kind": "negative",
+      "input": "fixtures/pcap/suricata_http_negative.pcap",
+      "description": "Near-miss URI /lab-canary-7f3b (one character different)",
+      "expected": {
+        "returncode": 0,
+        "alert_sids": []
+      },
+      "observed": {
+        "command": [
+          "sudo",
+          "-n",
+          "suricata",
+          "-r",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/fixtures/pcap/suricata_http_negative.pcap",
+          "-c",
+          "/etc/suricata/suricata.yaml",
+          "-S",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
+          "-l",
+          "/tmp/pnwc-detection-lab-hrehs81q/suricata-http-negative",
+          "-k",
+          "all",
+          "--runmode",
+          "single"
+        ],
+        "returncode": 0,
+        "eve_present": true,
+        "alert_sids": [],
+        "event_type_counts": {
+          "http": 1,
+          "fileinfo": 1,
+          "flow": 1,
+          "stats": 1
+        },
+        "alerts": [],
+        "stderr_tail": ""
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "suricata-dns-positive",
+      "engine": "suricata",
+      "kind": "positive",
+      "input": "fixtures/pcap/suricata_dns_positive.pcap",
+      "description": "UDP DNS A query for canary-7f3a.example.test",
+      "expected": {
+        "returncode": 0,
+        "alert_sids": [
+          1007002
+        ]
+      },
+      "observed": {
+        "command": [
+          "sudo",
+          "-n",
+          "suricata",
+          "-r",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/fixtures/pcap/suricata_dns_positive.pcap",
+          "-c",
+          "/etc/suricata/suricata.yaml",
+          "-S",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
+          "-l",
+          "/tmp/pnwc-detection-lab-hrehs81q/suricata-dns-positive",
+          "-k",
+          "all",
+          "--runmode",
+          "single"
+        ],
+        "returncode": 0,
+        "eve_present": true,
+        "alert_sids": [
+          1007002
+        ],
+        "event_type_counts": {
+          "alert": 1,
+          "dns": 1,
+          "flow": 1,
+          "stats": 1
+        },
+        "alerts": [
+          {
+            "timestamp": "2025-11-24T16:00:00.000000+0000",
+            "src_ip": "192.0.2.10",
+            "src_port": 53000,
+            "dest_ip": "203.0.113.53",
+            "dest_port": 53,
+            "proto": "UDP",
+            "app_proto": "dns",
+            "signature": "PNWC LAB canary DNS query"
+          }
+        ],
+        "stderr_tail": ""
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "suricata-dns-negative",
+      "engine": "suricata",
+      "kind": "negative",
+      "input": "fixtures/pcap/suricata_dns_negative.pcap",
+      "description": "Near-miss query canary-7f3a.example.test.invalid (fails endswith)",
+      "expected": {
+        "returncode": 0,
+        "alert_sids": []
+      },
+      "observed": {
+        "command": [
+          "sudo",
+          "-n",
+          "suricata",
+          "-r",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/fixtures/pcap/suricata_dns_negative.pcap",
+          "-c",
+          "/etc/suricata/suricata.yaml",
+          "-S",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
+          "-l",
+          "/tmp/pnwc-detection-lab-hrehs81q/suricata-dns-negative",
+          "-k",
+          "all",
+          "--runmode",
+          "single"
+        ],
+        "returncode": 0,
+        "eve_present": true,
+        "alert_sids": [],
+        "event_type_counts": {
+          "dns": 1,
+          "flow": 1,
+          "stats": 1
+        },
+        "alerts": [],
+        "stderr_tail": ""
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "suricata-http-malformed-checksum",
+      "engine": "suricata",
+      "kind": "malformed",
+      "input": "fixtures/pcap/suricata_http_malformed_checksum.pcap",
+      "description": "Canary request segment carries an invalid TCP checksum; replay uses -k all so it must be rejected",
+      "expected": {
+        "returncode": 0,
+        "alert_sids": []
+      },
+      "observed": {
+        "command": [
+          "sudo",
+          "-n",
+          "suricata",
+          "-r",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/fixtures/pcap/suricata_http_malformed_checksum.pcap",
+          "-c",
+          "/etc/suricata/suricata.yaml",
+          "-S",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
+          "-l",
+          "/tmp/pnwc-detection-lab-hrehs81q/suricata-http-malformed-checksum",
+          "-k",
+          "all",
+          "--runmode",
+          "single"
+        ],
+        "returncode": 0,
+        "eve_present": true,
+        "alert_sids": [],
+        "event_type_counts": {
+          "anomaly": 1,
+          "http": 1,
+          "fileinfo": 1,
+          "flow": 1,
+          "stats": 1
+        },
+        "alerts": [],
+        "stderr_tail": ""
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "suricata-http-duplicate",
+      "engine": "suricata",
+      "kind": "duplicate",
+      "input": "fixtures/pcap/suricata_http_duplicate.pcap",
+      "description": "Two canary flows from the same source 1 s apart; rule threshold type limit, track by_src, count 1, seconds 3600",
+      "expected": {
+        "returncode": 0,
+        "alert_sids": [
+          1007001
+        ]
+      },
+      "observed": {
+        "command": [
+          "sudo",
+          "-n",
+          "suricata",
+          "-r",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/fixtures/pcap/suricata_http_duplicate.pcap",
+          "-c",
+          "/etc/suricata/suricata.yaml",
+          "-S",
+          "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
+          "-l",
+          "/tmp/pnwc-detection-lab-hrehs81q/suricata-http-duplicate",
+          "-k",
+          "all",
+          "--runmode",
+          "single"
+        ],
+        "returncode": 0,
+        "eve_present": true,
+        "alert_sids": [
+          1007001
+        ],
+        "event_type_counts": {
+          "alert": 1,
+          "http": 2,
+          "fileinfo": 2,
+          "flow": 2,
+          "stats": 1
+        },
+        "alerts": [
+          {
+            "timestamp": "2025-11-24T16:00:00.060000+0000",
+            "src_ip": "192.0.2.10",
+            "src_port": 40003,
+            "dest_ip": "198.51.100.20",
+            "dest_port": 80,
+            "proto": "TCP",
+            "app_proto": "http",
+            "signature": "PNWC LAB canary HTTP URI request"
+          }
+        ],
+        "stderr_tail": ""
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "wazuh-http-positive",
+      "engine": "wazuh",
+      "kind": "positive",
+      "input": "fixtures/wazuh/wazuh_http_alert_positive.jsonl",
+      "description": "EVE alert for sid 1007001",
+      "expected": {
+        "events": [
+          {
+            "rule_id": "100601",
+            "level": 10,
+            "alert": true,
+            "decoder": "json"
+          }
+        ]
+      },
+      "observed": {
+        "events_sent": 1,
+        "events_sha256": [
+          "58a9be83b9edc0f6026d617daa98313def80bc00bdef34f7a3af62b06a7dce5d"
+        ],
+        "per_event": [
+          {
+            "error": 0,
+            "codemsg": 0,
+            "alert": true,
+            "rule_id": "100601",
+            "rule_id_json_type": "str",
+            "level": 10,
+            "description": "PNWC lab: Suricata HTTP canary signature 1007001 observed",
+            "firedtimes": 1,
+            "decoder": "json",
+            "messages": [
+              "INFO: (7202): Session initialized with token '7a21be43'"
+            ]
+          }
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "wazuh-dns-positive",
+      "engine": "wazuh",
+      "kind": "positive",
+      "input": "fixtures/wazuh/wazuh_dns_alert_positive.jsonl",
+      "description": "EVE alert for sid 1007002",
+      "expected": {
+        "events": [
+          {
+            "rule_id": "100602",
+            "level": 10,
+            "alert": true,
+            "decoder": "json"
+          }
+        ]
+      },
+      "observed": {
+        "events_sent": 1,
+        "events_sha256": [
+          "9b479a560fae8800f9eab15b205971befcd961235d1daef03928d861430dcb22"
+        ],
+        "per_event": [
+          {
+            "error": 0,
+            "codemsg": 0,
+            "alert": true,
+            "rule_id": "100602",
+            "rule_id_json_type": "str",
+            "level": 10,
+            "description": "PNWC lab: Suricata DNS canary signature 1007002 observed",
+            "firedtimes": 1,
+            "decoder": "json",
+            "messages": [
+              "INFO: (7202): Session initialized with token 'f9da8ed7'"
+            ]
+          }
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "wazuh-negative-other-sid",
+      "engine": "wazuh",
+      "kind": "negative",
+      "input": "fixtures/wazuh/wazuh_alert_negative_other_sid.jsonl",
+      "description": "EVE alert for unrelated local sid 1007099: only the built-in generic Suricata rule 86601 should fire",
+      "expected": {
+        "events": [
+          {
+            "rule_id": "86601",
+            "level": 3,
+            "alert": true,
+            "decoder": "json"
+          }
+        ]
+      },
+      "observed": {
+        "events_sent": 1,
+        "events_sha256": [
+          "17e17aa328741ad1591a2827f17b395dffe024fd13d1b0e48692ca6b41fb1d51"
+        ],
+        "per_event": [
+          {
+            "error": 0,
+            "codemsg": 0,
+            "alert": true,
+            "rule_id": "86601",
+            "rule_id_json_type": "str",
+            "level": 3,
+            "description": "Suricata: Alert - PNWC LAB unrelated local signature",
+            "firedtimes": 1,
+            "decoder": "json",
+            "messages": [
+              "INFO: (7202): Session initialized with token '64b660c3'"
+            ]
+          }
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "wazuh-malformed-truncated",
+      "engine": "wazuh",
+      "kind": "malformed",
+      "input": "fixtures/wazuh/wazuh_alert_malformed_truncated.jsonl",
+      "description": "Truncated EVE JSON line: no Suricata or lab rule may match and no alert may be generated",
+      "expected": {
+        "events": [
+          {
+            "alert": false,
+            "rule_id_not_in": [
+              "100601",
+              "100602",
+              "100603",
+              "86600",
+              "86601",
+              "86602",
+              "86603",
+              "86604"
+            ]
+          }
+        ]
+      },
+      "observed": {
+        "events_sent": 1,
+        "events_sha256": [
+          "070b087c67d99ffceb225df46c2366991f7e1801d402f7558e955c8bc72e27b5"
+        ],
+        "per_event": [
+          {
+            "error": 0,
+            "codemsg": 0,
+            "alert": false,
+            "rule_id": null,
+            "rule_id_json_type": null,
+            "level": null,
+            "description": null,
+            "firedtimes": null,
+            "decoder": "json",
+            "messages": [
+              "INFO: (7202): Session initialized with token '41951273'"
+            ]
+          }
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "wazuh-http-duplicate",
+      "engine": "wazuh",
+      "kind": "duplicate",
+      "input": "fixtures/wazuh/wazuh_http_alert_duplicate.jsonl",
+      "description": "Same sid 1007001 EVE alert twice in one logtest session: first hits 100601, second hits frequency rule 100603",
+      "expected": {
+        "events": [
+          {
+            "rule_id": "100601",
+            "level": 10,
+            "alert": true
+          },
+          {
+            "rule_id": "100603",
+            "level": 12,
+            "alert": true
+          }
+        ]
+      },
+      "observed": {
+        "events_sent": 2,
+        "events_sha256": [
+          "58a9be83b9edc0f6026d617daa98313def80bc00bdef34f7a3af62b06a7dce5d",
+          "58a9be83b9edc0f6026d617daa98313def80bc00bdef34f7a3af62b06a7dce5d"
+        ],
+        "per_event": [
+          {
+            "error": 0,
+            "codemsg": 0,
+            "alert": true,
+            "rule_id": "100601",
+            "rule_id_json_type": "str",
+            "level": 10,
+            "description": "PNWC lab: Suricata HTTP canary signature 1007001 observed",
+            "firedtimes": 1,
+            "decoder": "json",
+            "messages": [
+              "INFO: (7202): Session initialized with token '9a65842c'"
+            ]
+          },
+          {
+            "error": 0,
+            "codemsg": 0,
+            "alert": true,
+            "rule_id": "100603",
+            "rule_id_json_type": "str",
+            "level": 12,
+            "description": "PNWC lab: HTTP canary signature 1007001 repeated within 300 seconds",
+            "firedtimes": 1,
+            "decoder": "json"
+          }
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "chain-suricata-http-to-wazuh",
+      "engine": "wazuh",
+      "kind": "positive",
+      "input": "suricata-eve:suricata-http-positive",
+      "description": "The real eve.json alert line Suricata wrote for suricata-http-positive, replayed into wazuh-logtest",
+      "expected": {
+        "events": [
+          {
+            "rule_id": "100601",
+            "level": 10,
+            "alert": true,
+            "decoder": "json"
+          }
+        ]
+      },
+      "observed": {
+        "events_sent": 1,
+        "events_sha256": [
+          "6481e854a52b1f211266b4c5138b98f84ed6a73e63423dc6887132e72c4a80df"
+        ],
+        "per_event": [
+          {
+            "error": 0,
+            "codemsg": 0,
+            "alert": true,
+            "rule_id": "100601",
+            "rule_id_json_type": "str",
+            "level": 10,
+            "description": "PNWC lab: Suricata HTTP canary signature 1007001 observed",
+            "firedtimes": 1,
+            "decoder": "json",
+            "messages": [
+              "INFO: (7202): Session initialized with token '00c12315'"
+            ]
+          }
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "sigma-check-valid",
+      "engine": "sigma",
+      "kind": "positive",
+      "input": "rules/sigma/proc_creation_win_pnwc_lab_canary.yml",
+      "description": "sigma check --fail-on-issues on the lab rule",
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "No validation issues found."
+        ]
+      },
+      "observed": {
+        "command": [
+          "sigma",
+          "check",
+          "--fail-on-issues",
+          "rules/sigma/proc_creation_win_pnwc_lab_canary.yml"
+        ],
+        "returncode": 0,
+        "stdout": "=== Summary ===\nFound 0 errors, 0 condition errors and 0 issues.\nNo rule errors found.\nNo condition errors found.\nNo validation issues found.",
+        "output": "\n=== Summary ===\nFound 0 errors, 0 condition errors and 0 issues.\nNo rule errors found.\nNo condition errors found.\nNo validation issues found.\nParsing Sigma rules\nChecking Sigma rules\n",
+        "output_tail": "=== Summary ===\nFound 0 errors, 0 condition errors and 0 issues.\nNo rule errors found.\nNo condition errors found.\nNo validation issues found.\nParsing Sigma rules\nChecking Sigma rules"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "sigma-convert-splunk",
+      "engine": "sigma",
+      "kind": "positive",
+      "input": "rules/sigma/proc_creation_win_pnwc_lab_canary.yml",
+      "description": "Convert with the splunk backend and the sysmon + splunk_windows pipelines; output must equal the golden query",
+      "expected": {
+        "returncode": 0,
+        "stdout": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\pnwc-lab-canary.exe\" CommandLine=\"*PNWC-LAB-CANARY-7F3A*\""
+      },
+      "observed": {
+        "command": [
+          "sigma",
+          "convert",
+          "-t",
+          "splunk",
+          "-p",
+          "sysmon",
+          "-p",
+          "splunk_windows",
+          "rules/sigma/proc_creation_win_pnwc_lab_canary.yml"
+        ],
+        "returncode": 0,
+        "stdout": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\pnwc-lab-canary.exe\" CommandLine=\"*PNWC-LAB-CANARY-7F3A*\"",
+        "output": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\pnwc-lab-canary.exe\" CommandLine=\"*PNWC-LAB-CANARY-7F3A*\"\nParsing Sigma rules\n",
+        "output_tail": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\pnwc-lab-canary.exe\" CommandLine=\"*PNWC-LAB-CANARY-7F3A*\"\nParsing Sigma rules"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "sigma-convert-without-pipeline",
+      "engine": "sigma",
+      "kind": "negative",
+      "input": "rules/sigma/proc_creation_win_pnwc_lab_canary.yml",
+      "description": "Converting for splunk without a processing pipeline must be refused",
+      "expected": {
+        "returncode": 2,
+        "output_contains": [
+          "Processing pipeline required by backend"
+        ]
+      },
+      "observed": {
+        "command": [
+          "sigma",
+          "convert",
+          "-t",
+          "splunk",
+          "rules/sigma/proc_creation_win_pnwc_lab_canary.yml"
+        ],
+        "returncode": 2,
+        "stdout": "",
+        "output": "Usage: sigma convert [OPTIONS] INPUT...\nTry 'sigma convert --help' for help.\n\nError: \nProcessing pipeline required by backend! Define a custom pipeline or choose a predefined one.\n\nGet all available pipelines for splunk with:\nsigma list pipelines splunk\n\nIf you never heard about processing pipelines you should get familiar with them\n(https://sigmahq-pysigma.readthedocs.io/en/latest/Processing_Pipelines.html).\nIf you know what you're doing add --without-pipeline to your command line to suppress this error.\n\n",
+        "output_tail": "\nError: \nProcessing pipeline required by backend! Define a custom pipeline or choose a predefined one.\n\nGet all available pipelines for splunk with:\nsigma list pipelines splunk\n\nIf you never heard about processing pipelines you should get familiar with them\n(https://sigmahq-pysigma.readthedocs.io/en/latest/Processing_Pipelines.html).\nIf you know what you're doing add --without-pipeline to your command line to suppress this error."
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "sigma-check-malformed",
+      "engine": "sigma",
+      "kind": "malformed",
+      "input": "fixtures/sigma/malformed_missing_selection.yml",
+      "description": "Condition references an undefined detection identifier",
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "missing_identifier"
+        ]
+      },
+      "observed": {
+        "command": [
+          "sigma",
+          "check",
+          "--fail-on-issues",
+          "fixtures/sigma/malformed_missing_selection.yml"
+        ],
+        "returncode": 1,
+        "stdout": "Condition error in /home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/fixtures/sigma/malformed_missing_selection.yml:Detection 'missing_identifier' not defined in detections in /home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/fixtures/sigma/malformed_missing_selection.yml\n\n=== Summary ===\nFound 0 errors, 1 condition errors and 0 issues.\nNo rule errors found.\n\nCondition error summary:\n+-------+-------------------------------------------------------------+\n| Count | Condition Error                                             |\n+-------+-------------------------------------------------------------+\n| 1     | Detection 'missing_identifier' not defined in detections in |\n|       | /home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-            |\n|       | GUIDE/ULTIMATE-CYBERSECURITY-MASTER-                        |\n|       | GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-     |\n|       | suricata/fixtures/sigma/malformed_missing_selection.yml     |\n+-------+-------------------------------------------------------------+\nNo validation issues found.\nCheck failure",
+        "output": "Condition error in /home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/fixtures/sigma/malformed_missing_selection.yml:Detection 'missing_identifier' not defined in detections in /home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/fixtures/sigma/malformed_missing_selection.yml\n\n=== Summary ===\nFound 0 errors, 1 condition errors and 0 issues.\nNo rule errors found.\n\nCondition error summary:\n+-------+-------------------------------------------------------------+\n| Count | Condition Error                                             |\n+-------+-------------------------------------------------------------+\n| 1     | Detection 'missing_identifier' not defined in detections in |\n|       | /home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-            |\n|       | GUIDE/ULTIMATE-CYBERSECURITY-MASTER-                        |\n|       | GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-     |\n|       | suricata/fixtures/sigma/malformed_missing_selection.yml     |\n+-------+-------------------------------------------------------------+\nNo validation issues found.\nCheck failure\nParsing Sigma rules\nChecking Sigma rules\n",
+        "output_tail": "| 1     | Detection 'missing_identifier' not defined in detections in |\n|       | /home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-            |\n|       | GUIDE/ULTIMATE-CYBERSECURITY-MASTER-                        |\n|       | GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-     |\n|       | suricata/fixtures/sigma/malformed_missing_selection.yml     |\n+-------+-------------------------------------------------------------+\nNo validation issues found.\nCheck failure\nParsing Sigma rules\nChecking Sigma rules"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "yara-positive",
+      "engine": "yara_x",
+      "kind": "positive",
+      "input": "fixtures/yara/canary_positive.txt",
+      "description": "Text file containing the canary marker once",
+      "expected": {
+        "matching_rules": [
+          "PNWC_Lab_Canary_Text"
+        ],
+        "pattern_match_counts": {
+          "$marker": 1
+        }
+      },
+      "observed": {
+        "rule": "rules/yara/pnwc_lab_canary.yar",
+        "matching_rules": [
+          "PNWC_Lab_Canary_Text"
+        ],
+        "pattern_match_counts": {
+          "$marker": 1
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "yara-negative",
+      "engine": "yara_x",
+      "kind": "negative",
+      "input": "fixtures/yara/canary_negative_near_miss.txt",
+      "description": "Near-miss marker ending 7F3B",
+      "expected": {
+        "matching_rules": [],
+        "pattern_match_counts": {}
+      },
+      "observed": {
+        "rule": "rules/yara/pnwc_lab_canary.yar",
+        "matching_rules": [],
+        "pattern_match_counts": {}
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "yara-duplicate",
+      "engine": "yara_x",
+      "kind": "duplicate",
+      "input": "fixtures/yara/canary_duplicate.txt",
+      "description": "Marker present twice: the rule matches once and the pattern records two matches",
+      "expected": {
+        "matching_rules": [
+          "PNWC_Lab_Canary_Text"
+        ],
+        "pattern_match_counts": {
+          "$marker": 2
+        }
+      },
+      "observed": {
+        "rule": "rules/yara/pnwc_lab_canary.yar",
+        "matching_rules": [
+          "PNWC_Lab_Canary_Text"
+        ],
+        "pattern_match_counts": {
+          "$marker": 2
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "yara-malformed-rule",
+      "engine": "yara_x",
+      "kind": "malformed",
+      "input": "fixtures/yara/canary_positive.txt",
+      "description": "Rule whose condition names an undefined pattern must fail to compile",
+      "expected": {
+        "compile_error": true,
+        "error_code": "E025"
+      },
+      "observed": {
+        "rule": "fixtures/yara/malformed_rule.yar",
+        "compile_error": "error[E025]: unknown pattern `$undefined_pattern`"
+      },
+      "status": "pass",
+      "problems": []
+    }
+  ],
+  "summary": {
+    "pass": 20,
+    "fail": 0,
+    "error": 0,
+    "not-run": 0,
+    "total": 20,
+    "input_hashes_match": true,
+    "complete": true,
+    "overall": "pass"
+  }
+}
