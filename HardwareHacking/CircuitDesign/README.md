@@ -6,6 +6,7 @@ Design a low-voltage embedded device from a block diagram through PCB bring-up. 
 
 ## In This Guide
 
+- [Wiring, network connectors and data cables](#wiring-network-connectors--data-cables)
 - [Circuit fundamentals](#power-supplies-charging--protection) and the [battery-sense schematic](#worked-example--measure-a-1s-battery-with-an-adc)
 - [Online simulators](#online-circuit-simulators--interactive-lessons)
 - [KiCad tutorials](#kicad-tutorials--from-circuit-to-pcb) for a test coupon, one PCB with multiple circuits, and two connected boards
@@ -68,6 +69,94 @@ For a rechargeable handheld, start with a documented protected single-cell pack 
 USB data capability, Type-C current advertisement and USB PD contracts are separate. Make the board work within the source's allowed current and do not assume that seeing 5 V grants 3 A. Keep D+/D− over a continuous reference plane and follow the PHY and fabricator stackup for differential impedance. Minimize stubs and avoid routing through plane gaps. Place connector-side protection first in the signal path. A power-only Type-C sink still needs valid CC termination.
 
 [USB-IF specifications](https://www.usb.org/documents) · [Espressif ESP32-S3 Hardware Design Guidelines](https://documentation.espressif.com/esp-hardware-design-guidelines/en/latest/esp32s3/index.html)
+
+## Wiring, Network Connectors & Data Cables
+
+Choose the link by what **both endpoints need to do**. Record the connector at each end, electrical interface or protocol, required data rate, power or PoE, and cable length. Make a separate pin map for any custom harness. A connector that fits can still carry a different signal or voltage.
+
+```mermaid
+flowchart TD
+  Job{"What must the cable do?"}
+  Job --> Network["Network link · media, rate, optics or PoE"]
+  Job --> Computer["Computer peripheral · data, display and power"]
+  Job --> Bench["Board harness · pinout, voltage and return"]
+  Network --> Verify["Check both endpoints and test with a known-good link"]
+  Computer --> Verify
+  Bench --> Verify
+```
+
+### Copper Network Wiring
+
+| Connector | Common use | What to check |
+|---|---|---|
+| 8P8C, commonly called RJ45 | Twisted-pair Ethernet | Confirm the port is Ethernet. Serial console ports may use the same connector with a different pinout. Check cable category, link rate, length and PoE. |
+| RJ11-style six-position modular plug | Telephone or DSL | Check the actual line assignment and number of fitted contacts. An analog phone line can carry ringing voltage. Keep it away from low-voltage GPIO test equipment. |
+| BNC | Coaxial video, test gear and legacy 10BASE2 Ethernet | Confirm the required impedance and termination. Legacy 10BASE2 uses 50 Ω coax. Many video systems use 75 Ω. Matching the plug shape alone can produce reflections. |
+| SFP-family direct-attach copper | Short switch-to-switch or switch-to-server links | Match the port form factor, supported rate, vendor compatibility, passive/active cable support and length. |
+
+For new twisted-pair runs, Cat 5e is a common choice for 1000BASE-T and Cat 6A supports a standards-compliant 10GBASE-T channel up to 100 m. Follow the installation rating and channel requirements, especially for patch lead length, PoE bundles and existing Cat 6 runs. Use solid conductors for permanent runs and flexible stranded patch leads where movement is expected. Match terminations to cable construction and follow the installation design for shielding and bonding.
+
+| Wiring standard | Pins 1 through 8 in order |
+|---|---|
+| T568A | White/green, green, white/orange, blue, white/blue, orange, white/brown, brown |
+| T568B | White/orange, orange, white/green, blue, white/blue, green, white/brown, brown |
+
+Use the same scheme at both ends for a straight-through cable. Confirm connector orientation on the manufacturer's drawing before counting pins. Keep the twists close to the termination. A split pair can pass a basic continuity check, so use a wiremap tester with split-pair detection. On a production run, certify the channel for its intended category. If a gigabit link negotiates at 100 Mb/s, check both port settings and test all four pairs with a known-good patch lead and wiremap tester before changing switch configuration. Match IEEE PoE compatibility across switch, injector and device. Verify vendor-specific passive injectors separately, since they can apply power without IEEE PoE detection.
+
+### Fiber & Optical Transceivers
+
+| Connector | What it looks like or how it mates | Common uses |
+|---|---|---|
+| LC | Small latch, 1.25 mm ferrule, simplex or duplex | Many SFP-family optical modules |
+| SC | Push-pull housing, 2.5 mm ferrule, simplex or duplex | Telecom and premises links, including some fiber-to-the-home systems |
+| ST | Bayonet twist, 2.5 mm ferrule per connector | Legacy building links and industrial equipment |
+| FC | Threaded coupling, 2.5 mm ferrule per connector | Legacy single-mode systems and optical instruments |
+| MT-RJ | Small latch with two fibers in a shared rectangular ferrule | Legacy duplex premises links |
+| MPO / MTP | Keyed push-pull array with a multifiber ferrule | Parallel optics and high-density trunks. MTP is a branded implementation of MPO. |
+
+The supplied connector chart is a visual starting point. LC and SC can be used with one or two fibers, and the MT-RJ and MPO entries use shared rectangular ferrules. A single-fiber connector such as ST or FC can still be used as a pair for a duplex link. Connector choice follows the installed optics and cabling, so match **transceiver type and rate, wavelength, fiber class, polish and polarity** before buying.
+
+- **Duplex link.** Match both transceivers and connect each transmitter to the opposite receiver. Match multimode or single-mode fiber to the specified optics and calculate optical loss across the complete path.
+- **Single-fiber BiDi.** Order complementary transmit/receive wavelengths as a matched pair. Confirm the connector and polish at each end. APC and UPC terminations must not mate directly.
+- **Parallel MPO link.** Verify the required fiber count, pinned or unpinned ends, key orientation and end-to-end polarity using the transceiver and trunk documentation. A matching shell provides no assurance of lane alignment.
+- **First inspection.** Disable optical sources before handling or inspecting the link. Use appropriate fiber inspection tools and the inspect-clean-inspect procedure. Never look into a connector or transceiver. Check the switch's optical diagnostics against the supported range, and verify the path with optical test gear as needed.
+
+[The Fiber Optic Association reference guide](https://www.thefoa.org/tech/ref/contents.html) · [Chart publisher](https://ipcisco.com/)
+
+### USB, USB-C, Thunderbolt & Lightning
+
+| Cable or interface | Selection rule | Quick verification |
+|---|---|---|
+| USB-A to USB-B, Mini-B or Micro-B | Match the device receptacle precisely. Select a data cable for instruments, serial adapters and firmware recovery. SuperSpeed USB-B and Micro-B have distinct connectors from their USB 2.0 counterparts. | Verify device enumeration before starting a flash or acquisition. |
+| USB-A to USB-C | Useful for USB peripherals or firmware tools on an older host. Check the cable and devices for data rate and charging compatibility. | A successful charge does not establish that data works. Verify enumeration. |
+| USB-C to USB-C | Check the required **data rate, wattage and display or tunneling support** separately. USB 2.0-capable C-to-C cables can still carry high charging power. USB4 and display features depend on the equipment and cable. | Check the vendor or USB-IF markings and the negotiated rate or display mode. Try both orientations while diagnosing a suspect port. |
+| Thunderbolt 1 or 2 | Mini DisplayPort-shaped connection. Verify explicit Thunderbolt support and any required adapter. | A Mini DisplayPort cable or port alone provides no Thunderbolt connection. |
+| Thunderbolt 3, 4 or 5 | USB-C-shaped connection. Select a certified cable for the required generation and length and verify host and peripheral support. Thunderbolt 4 supports 40 Gb/s link capability. Thunderbolt 5 supports 80 Gb/s bidirectionally and up to 120 Gb/s in one direction with Bandwidth Boost. | Confirm the dock or SSD enumerates as intended. Verify downstream display, USB and charging independently. |
+| Lightning | Apple connector used by specific devices and accessories. Use a compatible data-capable Apple or MFi cable for sync and recovery. Check any adapter's supported functions. | Verify the phone or accessory appears on the host. For USB-C Apple devices, check the model's documented USB rate. |
+
+For a recovery kit, label a known-good USB 2.0 data lead, a cable rated for the SSD or dock, and any dedicated charging cable separately. Check connector fit, data support and negotiated speed before treating a failure as firmware or storage trouble. On Linux, compare `lsusb -t` before and after connecting a known device. Avoid relying on an adapter chain for first bring-up.
+
+[USB-IF cable markings](https://usb.org/sites/default/files/usb_type-c_cable_logo_usage_guidelines_jan26_final.pdf) · [Intel Thunderbolt technology](https://www.intel.com/content/www/us/en/architecture-and-technology/thunderbolt/overview.html) · [Apple USB-C to Lightning adapter capabilities](https://support.apple.com/en-us/109044)
+
+### Custom Wiring & Board Harnesses
+
+1. **Record the pinout from both ends.** Label connector IDs, pin 1, mating-face view, voltages, direction and return paths. Use a keyed housing with strain relief when a reversed connector could cause damage. Check every conductor, including ground and shield, against the harness drawing before powering the board.
+2. **Size power conductors and contacts for peak current.** Evaluate wire gauge, connector rating, installed length, voltage drop and temperature. Include the return conductor in the loop resistance. On the [two-board logger](#tutorial-3--split-the-logger-into-a-baseboard--a-front-panel), measure 3.3 V at the panel with the backlight at full brightness.
+3. **Keep signal types separate.** Short jumper leads suit slow bench signals. For a longer link, use the interface and cable specified for that environment, such as a matched differential pair for RS-485. Keep USB and Ethernet pairs intact. For a USB-to-UART adapter, check TTL voltage versus RS-232 levels, cross TX/RX, connect signal ground and verify whether the adapter's power pin should remain disconnected.
+4. **Test unpowered, then under load.** Check continuity, shorts, polarity and end-to-end orientation. Apply current-limited power and check voltage at the load. Use the oscilloscope or protocol-specific tester for intermittent or speed-dependent faults.
+
+### O.MG Cables, USB Data Blockers & Forensic Write Blockers
+
+| Item | Purpose | Verification |
+|---|---|---|
+| O.MG cable or another cable with embedded electronics | A cable can look ordinary and still present an unexpected USB device. Treat unknown or unattended cables as untrusted. | Use known inventory and a trusted charger. For suspected exposure, preserve the cable and review USB device events and endpoint alerts. Do not test the cable on a production or evidence workstation. |
+| Charge-only cable or USB data blocker | Prevents supported data paths from reaching the host while allowing compatible charging. | Test with a trusted host and known data device. Confirm charging and absence of device enumeration in both orientations where applicable. Verify which data lanes and PD modes the exact product supports. |
+| Forensic hardware write blocker | Allows a compatible evidence drive to be read while blocking writes from the acquisition host. | Match the evidence interface and blocker firmware. Validate first on sacrificial media, record model and firmware, and check applicable NIST test results. Preserve acquisition logs and hashes. |
+| Filesystem read-only mounting | Controls how the OS mounts a filesystem for routine inspection. | Record acquisition controls separately. Read-only mounting alone does not provide the same enforcement as a validated forensic write blocker. |
+
+Use data blocking for **charging** and write blocking for **reading evidence**. If a data blocker stops a drive from enumerating, it cannot serve as a forensic write blocker. On the evidence bench, verify your specific drive, bridge and blocker combination with test media before attaching the original. For incident response, disconnect a suspect cable, label it and preserve it under your evidence process. Retain connection timestamps and USB events when investigating an unexpected keyboard, network or storage device.
+
+[Hak5 O.MG cable product reference](https://hak5.org/products/omg-cable) · [NIST CFTT hardware write-blocker test reports](https://www.nist.gov/itl/csd/secure-systems-and-applications/computer-forensics-tool-testing-program-cftt/cftt-6) · [Cyberdeck evidence handling](../../Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md)
 
 ## Memory, Storage & Displays
 
