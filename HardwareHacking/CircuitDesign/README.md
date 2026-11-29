@@ -103,6 +103,8 @@ For new twisted-pair runs, Cat 5e is a common choice for 1000BASE-T and Cat 6A s
 
 Use the same scheme at both ends for a straight-through cable. Confirm connector orientation on the manufacturer's drawing before counting pins. Keep the twists close to the termination. A split pair can pass a basic continuity check, so use a wiremap tester with split-pair detection. On a production run, certify the channel for its intended category. If a gigabit link negotiates at 100 Mb/s, check both port settings and test all four pairs with a known-good patch lead and wiremap tester before changing switch configuration. Match IEEE PoE compatibility across switch, injector and device. Verify vendor-specific passive injectors separately, since they can apply power without IEEE PoE detection.
 
+For selecting a monitoring point after confirming the physical link, see [Network TAPs & Packet Visibility](../../Documentation/network-taps-and-packet-visibility.md).
+
 ### Fiber & Optical Transceivers
 
 | Connector | What it looks like or how it mates | Common uses |
@@ -146,6 +148,10 @@ For a recovery kit, label a known-good USB 2.0 data lead, a cable rated for the 
 4. **Test unpowered, then under load.** Check continuity, shorts, polarity and end-to-end orientation. Apply current-limited power and check voltage at the load. Use the oscilloscope or protocol-specific tester for intermittent or speed-dependent faults.
 
 ### O.MG Cables, USB Data Blockers & Forensic Write Blockers
+
+![Comparison of data-capable, charge-only and forensic write-blocked USB paths](../../assets/diagrams/usb-blocker-data-paths.svg)
+
+For device selection, validation and imaging workflows, see [Drive Assessment & Forensic Write Blocking](../../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md).
 
 | Item | Purpose | Verification |
 |---|---|---|

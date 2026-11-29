@@ -16,6 +16,13 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Flipper firmware comparison](../Documentation/flipper-firmware-comparison.md) | [Firmware migration checkpoints](./diagrams/flipper-firmware-migration.svg) | Backup, migration and recovery |
 | [Portable device SD data](../Documentation/portable-device-sd-data.md) | [Portable device data paths](./diagrams/portable-device-data-paths.svg) | Local storage and export destinations |
 
+## Cable & Drive Assessment Visuals
+
+| Diagram | Embedded guide |
+|---|---|
+| [USB cable and blocker data paths](./diagrams/usb-blocker-data-paths.svg) | [Wiring and data cables](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) |
+| [Drive acquisition decision paths](./diagrams/drive-assessment-paths.svg) | [Drive Assessment & Forensic Write Blocking](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) |
+
 ## Circuit Design Visuals
 
 | Diagram | Embedded guide & purpose |
