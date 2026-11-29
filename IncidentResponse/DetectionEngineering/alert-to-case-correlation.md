@@ -83,7 +83,7 @@ Playbook:           <IR playbook followed>
 Feedback to rule:   <tuning record ID, or "none">
 ```
 
-"Rule evidence" points at what is actually known about the rule. For the canary lab rules that is [`evidence/ci-run-46217905792.json`](./labs/wazuh-suricata/evidence/ci-run-46217905792.json), which covers synthetic fixtures only and says nothing about alert delivery or analyst handling.
+"Rule evidence" points at what is actually known about the rule. For the canary lab rules that is [`evidence/ci-run-46219831976.json`](./labs/wazuh-suricata/evidence/ci-run-46219831976.json), which covers synthetic fixtures only and says nothing about alert delivery or analyst handling.
 
 ## 🧯 IR Procedures In This Repository
 

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "lab": "pnwc-detection-lab-wazuh-suricata",
-  "generated_at": "2026-11-29T02:55:22+00:00",
+  "generated_at": "2026-11-29T03:21:01+00:00",
   "evidence_origin": "ci-observed",
   "scope_statement": "Observed engine output for synthetic benign canary fixtures only. Not evidence of production coverage, alert delivery, dashboards, or analyst response.",
-  "git_commit": "f24e21bbdb16cf5f3a79cd702385c448e172bf23",
-  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46217905792",
+  "git_commit": "5e1572992445e668782d285d4e7dc5dd2260f9f8",
+  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46219831976",
   "runner": {
     "python": "3.12.16",
-    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
   },
   "engines_selected": [
     "sigma",
@@ -28,7 +28,7 @@
     },
     "wazuh": {
       "readiness": {
-        "ready_after_seconds": 0.6,
+        "ready_after_seconds": 0.5,
         "probe_codemsg": 0
       },
       "container": "pnwc-wazuh-lab",
@@ -45,8 +45,8 @@
         "WAZUH_TYPE": "server"
       },
       "version": "v4.14.11",
-      "lab_rules_sha256_in_container": "9e3924348cbd14b0f64404d98f7848b6e3a66c88e29e479f3f1f51d868fca184",
-      "lab_rules_sha256_committed": "9e3924348cbd14b0f64404d98f7848b6e3a66c88e29e479f3f1f51d868fca184",
+      "lab_rules_sha256_in_container": "b36c9d4531def01eb9236ecf4cd1390d48496038ef70b7557e762f5baadc7f89",
+      "lab_rules_sha256_committed": "b36c9d4531def01eb9236ecf4cd1390d48496038ef70b7557e762f5baadc7f89",
       "lab_rules_loaded_match": true
     },
     "sigma": {
@@ -175,8 +175,8 @@
     },
     {
       "path": "rules/wazuh/pnwc_detection_lab_rules.xml",
-      "sha256": "9e3924348cbd14b0f64404d98f7848b6e3a66c88e29e479f3f1f51d868fca184",
-      "expected_sha256": "9e3924348cbd14b0f64404d98f7848b6e3a66c88e29e479f3f1f51d868fca184",
+      "sha256": "b36c9d4531def01eb9236ecf4cd1390d48496038ef70b7557e762f5baadc7f89",
+      "expected_sha256": "b36c9d4531def01eb9236ecf4cd1390d48496038ef70b7557e762f5baadc7f89",
       "match": true
     },
     {
@@ -217,7 +217,7 @@
           "-S",
           "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
           "-l",
-          "/tmp/pnwc-detection-lab-hrehs81q/suricata-http-positive",
+          "/tmp/pnwc-detection-lab-unksc9sq/suricata-http-positive",
           "-k",
           "all",
           "--runmode",
@@ -274,7 +274,7 @@
           "-S",
           "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
           "-l",
-          "/tmp/pnwc-detection-lab-hrehs81q/suricata-http-negative",
+          "/tmp/pnwc-detection-lab-unksc9sq/suricata-http-negative",
           "-k",
           "all",
           "--runmode",
@@ -319,7 +319,7 @@
           "-S",
           "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
           "-l",
-          "/tmp/pnwc-detection-lab-hrehs81q/suricata-dns-positive",
+          "/tmp/pnwc-detection-lab-unksc9sq/suricata-dns-positive",
           "-k",
           "all",
           "--runmode",
@@ -375,7 +375,7 @@
           "-S",
           "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
           "-l",
-          "/tmp/pnwc-detection-lab-hrehs81q/suricata-dns-negative",
+          "/tmp/pnwc-detection-lab-unksc9sq/suricata-dns-negative",
           "-k",
           "all",
           "--runmode",
@@ -417,7 +417,7 @@
           "-S",
           "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
           "-l",
-          "/tmp/pnwc-detection-lab-hrehs81q/suricata-http-malformed-checksum",
+          "/tmp/pnwc-detection-lab-unksc9sq/suricata-http-malformed-checksum",
           "-k",
           "all",
           "--runmode",
@@ -463,7 +463,7 @@
           "-S",
           "/home/runner/work/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/IncidentResponse/DetectionEngineering/labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules",
           "-l",
-          "/tmp/pnwc-detection-lab-hrehs81q/suricata-http-duplicate",
+          "/tmp/pnwc-detection-lab-unksc9sq/suricata-http-duplicate",
           "-k",
           "all",
           "--runmode",
@@ -531,7 +531,7 @@
             "firedtimes": 1,
             "decoder": "json",
             "messages": [
-              "INFO: (7202): Session initialized with token '7a21be43'"
+              "INFO: (7202): Session initialized with token '063d51a0'"
             ]
           }
         ]
@@ -572,7 +572,7 @@
             "firedtimes": 1,
             "decoder": "json",
             "messages": [
-              "INFO: (7202): Session initialized with token 'f9da8ed7'"
+              "INFO: (7202): Session initialized with token '3f4cc3c0'"
             ]
           }
         ]
@@ -613,7 +613,7 @@
             "firedtimes": 1,
             "decoder": "json",
             "messages": [
-              "INFO: (7202): Session initialized with token '64b660c3'"
+              "INFO: (7202): Session initialized with token 'efa41ff7'"
             ]
           }
         ]
@@ -661,7 +661,7 @@
             "firedtimes": null,
             "decoder": "json",
             "messages": [
-              "INFO: (7202): Session initialized with token '41951273'"
+              "INFO: (7202): Session initialized with token '8c0a8775'"
             ]
           }
         ]
@@ -707,7 +707,7 @@
             "firedtimes": 1,
             "decoder": "json",
             "messages": [
-              "INFO: (7202): Session initialized with token '9a65842c'"
+              "INFO: (7202): Session initialized with token '1a691d57'"
             ]
           },
           {
@@ -745,7 +745,7 @@
       "observed": {
         "events_sent": 1,
         "events_sha256": [
-          "6481e854a52b1f211266b4c5138b98f84ed6a73e63423dc6887132e72c4a80df"
+          "1e5835c069f53dd6f16cf24f3738ef7ed1ca56acecbe160856a2dad617e0867d"
         ],
         "per_event": [
           {
@@ -759,7 +759,7 @@
             "firedtimes": 1,
             "decoder": "json",
             "messages": [
-              "INFO: (7202): Session initialized with token '00c12315'"
+              "INFO: (7202): Session initialized with token '98f9cd0c'"
             ]
           }
         ]

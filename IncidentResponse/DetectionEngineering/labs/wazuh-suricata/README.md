@@ -1,6 +1,6 @@
 # Wazuh & Suricata Canary Detection Lab
 
-_Last reviewed: 2026-11-28 (20 of 20 fixtures matched in CI run 46217905792; synthetic canaries only)_
+_Last reviewed: 2026-11-28 (20 of 20 fixtures matched in CI run 46219831976; synthetic canaries only)_
 
 **Prerequisites:** [Detection Engineering index](../../README.md) · [Wazuh deployment](../../../SIEM/wazuh.md) · [Suricata + Zeek](../../../IDS%26IPS/suricata+zeek.md) · Python 3.12, Docker and Ubuntu 24.04 for a local engine run.
 
@@ -86,7 +86,7 @@ The duplicate expectations come from documented or source-read behavior:
 
 ## Observed CI Evidence
 
-Source: [`evidence/ci-run-46217905792.json`](./evidence/ci-run-46217905792.json), written by [CI run 46217905792](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46217905792) at commit `f24e21b` on 2026-11-29T02:55:22+00:00. Summary: 20 pass, 0 fail, 0 error, 0 not run, and every input hash matched. `tools/tests/test_detection_lab.py` fails if a row here disagrees with that file, or if the file goes stale against the current fixture and rule hashes.
+Source: [`evidence/ci-run-46219831976.json`](./evidence/ci-run-46219831976.json), written by [CI run 46219831976](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46219831976) at commit `5e15729` (the pull-request merge ref of `8698df2`, with the Wazuh container on `--network none`) on 2026-11-29T03:21:01+00:00. Summary: 20 pass, 0 fail, 0 error, 0 not run, and every input hash matched. `tools/tests/test_detection_lab.py` fails if a row here disagrees with that file, or if the file goes stale against the current fixture and rule hashes.
 
 Engines recorded in that run:
 

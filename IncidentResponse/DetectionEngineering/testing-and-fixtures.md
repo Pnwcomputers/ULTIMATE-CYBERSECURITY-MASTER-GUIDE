@@ -1,6 +1,6 @@
 # 🧷 Detection Testing & Fixtures
 
-_Last reviewed: 2026-11-28 (worked example: canary lab CI run 46217905792, 20 of 20 fixtures matched)_
+_Last reviewed: 2026-11-28 (worked example: canary lab CI run 46219831976, 20 of 20 fixtures matched)_
 
 **Prerequisites:** [Detection Engineering index](./README.md) · [Rule lifecycle](./rule-lifecycle.md) · [Wazuh + Suricata canary lab](./labs/wazuh-suricata/README.md).
 
@@ -74,7 +74,7 @@ The expectation manifest is written before the run and never edited to match a r
 
 ## 🧾 Evidence Manifest
 
-[`run_lab.py`](./labs/wazuh-suricata/run_lab.py) writes the evidence manifest with `--evidence <path>` and refuses to overwrite an existing file. The committed [`evidence/ci-run-46217905792.json`](./labs/wazuh-suricata/evidence/ci-run-46217905792.json) has these top-level keys:
+[`run_lab.py`](./labs/wazuh-suricata/run_lab.py) writes the evidence manifest with `--evidence <path>` and refuses to overwrite an existing file. The committed [`evidence/ci-run-46219831976.json`](./labs/wazuh-suricata/evidence/ci-run-46219831976.json) has these top-level keys:
 
 | Key | Content |
 | --- | --- |
