@@ -55,7 +55,13 @@ class App:
     # the standard library's 100 lines of 64 KiB (header-section-size-cap), there is
     # no connection timeout and an unread body is drained before the answer
     # (slow-client-and-unread-body), and 100 (Continue) is sent before the
-    # route is known (expect-100-continue-respects-body-cap).
+    # route is known (expect-100-continue-respects-body-cap). A request head
+    # may trickle in for ever (slow-client-and-unread-body), every
+    # connection gets a thread (concurrent-connections-capped), HTTP/0.9 and
+    # HTTP/1.2 are served, 0.9 with no status line (http-version-refused), a
+    # stalled body holds the connection with no answer (body-stall-is-408),
+    # and a body shorter than Content-Length is handled as complete
+    # (incomplete-body-refused).
     STRICT_FRAMING = False
 
     def __init__(self, env: labcore.LabEnv):
@@ -298,6 +304,8 @@ class App:
 
     # ---- upload-type-by-content ------------------------------------------
     # Only the file name's extension is checked; the content is not.
+    # unauthenticated-storage-refused: anyone may upload or import, with no
+    # token and no quota.
     def upload_avatar(self, req):
         name = req.arg("filename", "")
         if not name.lower().endswith(".png"):
@@ -350,7 +358,8 @@ class App:
 
     # ---- webhook-* --------------------------------------------------------
     # Standard Webhooks style signature, compared with ==; webhook-timestamp
-    # is signed but never checked for age, and webhook-id is never remembered.
+    # is signed but never checked for age, and webhook-id is never remembered
+    # (webhook-replay, webhook-replay-concurrent).
     def webhook(self, req):
         msg_id = req.headers.get("webhook-id", "")
         timestamp = req.headers.get("webhook-timestamp", "")
@@ -367,7 +376,8 @@ class App:
     # Default validation only: no depth, alias or introspection limits, so
     # graphql-fragment-fanout and graphql-aliases-through-fragments execute.
     # graphql-operation-selection: operationName is ignored, and a document
-    # with two operations is answered 200 with an error.
+    # with two operations is answered 200 with an error. graphql-variables:
+    # "variables" is ignored too, so a required variable is always missing.
     def graphql(self, req):
         from graphql import graphql_sync
         schema, root = labcore.graphql_schema_and_root(self.env)

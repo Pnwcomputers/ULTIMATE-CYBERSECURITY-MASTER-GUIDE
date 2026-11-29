@@ -165,10 +165,9 @@ def loopback_connect(base: str, timeout: float) -> socket.socket:
     return socket.create_connection((parts.hostname, parts.port), timeout=timeout)
 
 
-def raw_exchange(base: str, data: bytes, timeout: float = 10.0) -> list[dict]:
+def raw_stream(base: str, data: bytes, timeout: float = 10.0) -> bytes:
     """Send ``data`` as-is on one connection to the loopback server, half-close,
-    and parse every HTTP/1.1 response that comes back before EOF. Used by the
-    framing cases, where http.client would refuse to send the request."""
+    and return every byte that comes back before EOF."""
     stream = b""
     with loopback_connect(base, timeout) as s:
         s.sendall(data)
@@ -178,7 +177,13 @@ def raw_exchange(base: str, data: bytes, timeout: float = 10.0) -> list[dict]:
                 stream += chunk
         except ConnectionResetError:
             pass  # keep what arrived before the reset
-    return parse_replies(stream)
+    return stream
+
+
+def raw_exchange(base: str, data: bytes, timeout: float = 10.0) -> list[dict]:
+    """raw_stream(), then every HTTP/1.x response in it. Used by the framing
+    cases, where http.client would refuse to send the request."""
+    return parse_replies(raw_stream(base, data, timeout))
 
 
 def parse_replies(stream: bytes) -> list[dict]:
@@ -581,12 +586,19 @@ def check_conflicting_cl(ctx):
 
 def check_upload_type(ctx):
     c = ctx.client()
-    good = c.post("/api/upload/avatar?filename=avatar.png", body=tiny_png(),
+    good = c.post("/api/upload/avatar?filename=avatar.png", token=uploader(ctx), body=tiny_png(),
                   headers={"Content-Type": "image/png"})
     fake = b"<html><body><script>alert('lab')</script></body></html>"
-    bad = c.post("/api/upload/avatar?filename=avatar.png", body=fake, headers={"Content-Type": "image/png"})
+    bad = c.post("/api/upload/avatar?filename=avatar.png", token=uploader(ctx), body=fake, headers={"Content-Type": "image/png"})
     return outcome(bad.status == 201, good.status == 201, html_named_png=bad.status,
                    real_png=good.status, stored_as=(good.json() or {}).get("stored_as"))
+
+
+def uploader(ctx) -> str:
+    """The bearer token the storage routes are called with: the fixed twin
+    refuses unauthenticated uploads and imports (unauthenticated-storage-refused);
+    the vulnerable twin ignores it."""
+    return ctx.env.token_for("alice")
 
 
 def imported_files(env) -> set[str]:
@@ -596,9 +608,9 @@ def imported_files(env) -> set[str]:
 
 def check_zip_slip(ctx):
     c = ctx.client()
-    benign = c.post("/api/import/zip", body=make_zip({"docs/readme.txt": b"hello"}))
+    benign = c.post("/api/import/zip", token=uploader(ctx), body=make_zip({"docs/readme.txt": b"hello"}))
     before = imported_files(ctx.env)
-    evil = c.post("/api/import/zip", body=make_zip({"ok.txt": b"fine", "../zip-slip-escaped.txt": b"escaped"}))
+    evil = c.post("/api/import/zip", token=uploader(ctx), body=make_zip({"ok.txt": b"fine", "../zip-slip-escaped.txt": b"escaped"}))
     escaped = (ctx.env.sandbox / "imports" / "zip-slip-escaped.txt").exists()
     # A refused archive must leave nothing behind ("nothing extracted").
     left = sorted(imported_files(ctx.env) - before) if evil.status != 201 else []
@@ -610,9 +622,9 @@ def check_zip_slip(ctx):
 def check_zip_bomb(ctx):
     c = ctx.client()
     archive = make_zip({"zeros.bin": bytes(16 * 1024 * 1024)})
-    benign = c.post("/api/import/zip", body=make_zip({"a.txt": b"hello"}))
+    benign = c.post("/api/import/zip", token=uploader(ctx), body=make_zip({"a.txt": b"hello"}))
     before = imported_files(ctx.env)
-    reply = c.post("/api/import/zip", body=archive)
+    reply = c.post("/api/import/zip", token=uploader(ctx), body=archive)
     written = (reply.json() or {}).get("extracted_bytes", 0) if reply.status == 201 else 0
     left = sorted(imported_files(ctx.env) - before) if reply.status != 201 else []
     return outcome(written > 4 * 1024 * 1024 or bool(left), benign.status == 201, archive_bytes=len(archive),
@@ -864,7 +876,7 @@ def check_client_input_errors(ctx):
                 "300-character member name": make_zip({"n" * 300: b"x"})}
     results = {}
     for label, data in archives.items():
-        reply = c.post("/api/import/zip", body=data)
+        reply = c.post("/api/import/zip", token=uploader(ctx), body=data)
         results[label] = {"status": reply.status, "content_type": (reply.header("Content-Type") or "").split(";")[0]}
     reply = c.post("/api/admin/users/99/disable", token=carol)
     results["disable user 99"] = {"status": reply.status,
@@ -874,7 +886,7 @@ def check_client_input_errors(ctx):
         {"status": raw[0]["status"],
          "content_type": next((v for k, v in raw[0]["headers"] if k.lower() == "content-type"), "")}
         if raw else {"status": None, "content_type": "no response: connection dropped"})
-    benign = c.post("/api/import/zip", body=make_zip({"docs/readme.txt": b"hello"}))
+    benign = c.post("/api/import/zip", token=uploader(ctx), body=make_zip({"docs/readme.txt": b"hello"}))
     bad = [k for k, v in results.items() if v["status"] is None or v["status"] >= 500]
     return outcome(bool(bad), benign.status == 201, results=results, server_error_or_dropped=bad)
 
@@ -954,6 +966,16 @@ def archive_content_probes() -> dict[str, bytes]:
     probes["UTF-8 flag with name bytes ff 64 2e 74 78 74"] = bytes(bad_name)
     long_name = "/".join(["\U0001F600" * 63] * 16)  # 1023 characters, 4047 bytes, 252-byte segments
     probes["1023-character, 4047-byte member path"] = bytes(_zip_with(long_name, b"q"))
+    # Round 3: the central directory is valid, so ZipFile() opens the
+    # archive, and zf.open() fails on the local header instead.
+    two = bytearray(make_zip({"a.txt": b"first " * 20, "b.txt": b"second " * 20}))
+    local = bytearray(two)
+    struct.pack_into("<H", local, 6, struct.unpack_from("<H", local, 6)[0] | 0x800)  # local header only
+    local[30] = 0xFF  # first byte of the local name: "\xff.txt" is not UTF-8
+    probes["UTF-8 flag in the local header only, name bytes ff 2e 74 78 74"] = bytes(local)
+    eocd = two.rfind(b"PK\x05\x06")
+    struct.pack_into("<I", two, eocd + 16, struct.unpack_from("<I", two, eocd + 16)[0] + 1000)
+    probes["end-of-central-directory offset 1000 bytes past the real one"] = bytes(two)
     return probes
 
 
@@ -964,10 +986,10 @@ def check_archive_contents_errors(ctx):
     before = imported_files(ctx.env)
     results = {}
     for label, data in archive_content_probes().items():
-        reply = c.post("/api/import/zip", body=data)
+        reply = c.post("/api/import/zip", token=uploader(ctx), body=data)
         results[label] = {"status": reply.status, "content_type": content_type(reply)}
     left = sorted(imported_files(ctx.env) - before)
-    benign = c.post("/api/import/zip", body=make_zip({"docs/readme.txt": b"hello"}))
+    benign = c.post("/api/import/zip", token=uploader(ctx), body=make_zip({"docs/readme.txt": b"hello"}))
     bad = [k for k, v in results.items() if v["status"] >= 500]
     return outcome(bool(bad) or bool(left), benign.status == 201, results=results, server_errors=bad,
                    files_left=len(left))
@@ -1066,7 +1088,7 @@ def check_host_header(ctx):
     three is served."""
     req = "GET /api/items?limit=1 HTTP/1.1\r\n{}Connection: close\r\n\r\n"
     probes = {"no Host": "", "two Host fields": "Host: 127.0.0.1\r\nHost: app.example.test\r\n",
-              "Host: a b@c": "Host: a b@c\r\n"}
+              "Host: a b@c": "Host: a b@c\r\n", "Host: a:99999 (port over 65535)": "Host: a:99999\r\n"}
     results = {k: _status_and_type(raw_exchange(ctx.base, req.format(v).encode("ascii")))
                for k, v in probes.items()}
     sane = ctx.client().get("/api/items?limit=1")
@@ -1101,7 +1123,13 @@ def check_server_errors_problem_json(ctx):
     probes = {"GET /api/items HTTP/1.1 extra": (b"GET /api/items HTTP/1.1 extra\r\nHost: 127.0.0.1\r\n\r\n", b"extra"),
               "GET / HTTP/2.0": (b"GET / HTTP/2.0\r\nHost: 127.0.0.1\r\n\r\n", b"2.0"),
               "FOO / HTTP/1.1": (b"FOO / HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", b"FOO"),
-              "101 header fields": (f"GET / HTTP/1.1\r\nHost: 127.0.0.1\r\n{fields}\r\n".encode("ascii"), None)}
+              "101 header fields": (f"GET / HTTP/1.1\r\nHost: 127.0.0.1\r\n{fields}\r\n".encode("ascii"), None),
+              # Round 3: one CRLF before the request line is ignored; these
+              # are not, and must still get an answer.
+              "two empty lines, then GET": (b"\r\n\r\nGET /api/items HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", None),
+              "bare LF, then GET": (b"\nGET /api/items HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", None),
+              "whitespace-only line, then GET": (b" \r\nGET /api/items HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", None),
+              "two empty lines only": (b"\r\n\r\n", None)}
     results, bad = {}, []
     for label, (data, echo) in probes.items():
         replies = raw_exchange(ctx.base, data)
@@ -1154,7 +1182,10 @@ def check_slow_client(ctx):
     holds the connection 8 seconds later (the fixed twin's socket timeout is
     5 seconds). (2) POST /nope declares a 1000-byte body that never comes.
     Flaw: no response within 3 seconds, because the server waits to drain
-    the body before answering."""
+    the body before answering. (3) A request head trickled one byte every
+    2 seconds (each wait under the 5-second socket timeout). Flaw: the server
+    still holds the connection 16 seconds later (the fixed twin's head
+    deadline is 10 seconds from the first byte)."""
     started = time.monotonic()
     with loopback_connect(ctx.base, 10) as stalled:
         stalled.sendall(b"GET /api/items?limit=1 HTTP/1.1\r\n")
@@ -1164,11 +1195,30 @@ def check_slow_client(ctx):
         unread.sendall(b"POST /nope HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 1000\r\n\r\n")
         _, got = _wait_for_close(unread, 3.0)
     replies = parse_replies(got)
+    trickle_closed, trickled, stream = False, 0, b""
+    started = time.monotonic()
+    with loopback_connect(ctx.base, 10) as slow:
+        slow.sendall(b"GET /api/items?limit=1 HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Trickle: ")
+        while time.monotonic() - started < 16.0:
+            try:
+                slow.sendall(b"a")
+            except OSError:
+                trickle_closed = True
+                break
+            trickled += 1
+            trickle_closed, more = _wait_for_close(slow, 2.0)
+            stream += more
+            if trickle_closed:
+                break
+    trickle_held = round(time.monotonic() - started, 1)
+    trickle_replies = parse_replies(stream)
     sane = ctx.client().get("/api/items?limit=1")
     answered = replies[0]["status"] if replies else None
-    return outcome(not closed or answered is None, sane.status == 200,
+    return outcome(not closed or answered is None or not trickle_closed, sane.status == 200,
                    stalled_connection_closed_by_server=closed, seconds_until_closed_or_gave_up=held,
-                   unsent_body_route_status=answered)
+                   unsent_body_route_status=answered, trickled_head_closed_by_server=trickle_closed,
+                   trickled_head_seconds=trickle_held, trickled_bytes=trickled,
+                   trickled_head_status=trickle_replies[0]["status"] if trickle_replies else None)
 
 
 def _expect_continue(ctx, path: str, body: bytes, declared: int) -> list[int]:
@@ -1234,6 +1284,167 @@ def check_graphql_operation_selection(ctx):
                    errors=errors[:2], operation_name_b=named.status, operation_b_ran=picked)
 
 
+# ---- review round 3 ---------------------------------------------------------
+
+CONNECTION_POLICY = 64  # the concurrent-connection cap the check holds both variants to
+
+
+def check_connection_cap(ctx):
+    """80 connections opened at once, each sending one byte and stopping.
+    Flaw: the server starts a thread for more than 64 of them (one thread per
+    connection, no cap). Sanity: a normal request is served once they close."""
+    baseline, socks = threading.active_count(), []
+    try:
+        for _ in range(80):
+            sock = loopback_connect(ctx.base, 5)
+            sock.sendall(b"G")
+            socks.append(sock)
+        time.sleep(1.0)
+        threads = threading.active_count() - baseline
+        refused = 0
+        for sock in socks:
+            sock.settimeout(0.05)
+            try:
+                refused += sock.recv(64).startswith(b"HTTP/1.1 503")
+            except OSError:
+                pass
+    finally:
+        for sock in socks:
+            sock.close()
+    deadline = time.monotonic() + 8
+    while threading.active_count() > baseline and time.monotonic() < deadline:
+        time.sleep(0.05)
+    sane = ctx.client().get("/api/items?limit=1")
+    return outcome(threads > CONNECTION_POLICY, sane.status == 200, connections=80, policy=CONNECTION_POLICY,
+                   server_threads_started=threads, answered_503=refused)
+
+
+def check_webhook_replay_concurrent(ctx):
+    """50,000 live ids in the replay cache (filled in process, where the
+    implementation has one), then 20 distinct signed deliveries at once, 20
+    concurrent copies of one more, and every one of them again, one at a
+    time. Flaw: a delivery is processed more than once, or a re-send is not
+    answered as a duplicate. Sanity: every delivery is processed."""
+    now = int(ctx.env.clock.now())
+    cache = getattr(ctx.app, "seen_webhooks", None)
+    if cache is not None:
+        for i in range(50_000):
+            cache[f"prefill-{i}"] = now + 600
+    body = b'{"type":"invoice.paid"}'
+    ids = [f"msg_burst_{i}" for i in range(20)]
+
+    def send(msg_id):
+        return ctx.client().post("/webhooks/events", body=body, headers=webhook_headers(ctx.env, msg_id, now, body))
+
+    distinct = _burst(20, lambda i: send(ids[i]).status)
+    copies = _burst(20, lambda i: send("msg_same").status)
+    resent = {msg_id: send(msg_id).json() or {} for msg_id in [*ids, "msg_same"]}
+    counts = {msg_id: ctx.env.events.count(msg_id) for msg_id in [*ids, "msg_same"]}
+    twice = sorted(k for k, v in counts.items() if v > 1)
+    not_duplicate = sorted(k for k, v in resent.items() if "duplicate" not in v)
+    return outcome(bool(twice) or bool(not_duplicate), all(v >= 1 for v in counts.values()),
+                   prefilled_ids=50_000 if cache is not None else 0,
+                   distinct_statuses=sorted(set(map(str, distinct))), copies_statuses=sorted(set(map(str, copies))),
+                   times_processed_msg_same=counts["msg_same"], processed_more_than_once=len(twice),
+                   resend_not_answered_duplicate=len(not_duplicate))
+
+
+def check_http_version(ctx):
+    """POST /api/notes as HTTP/0.9 (with headers and a body) and GET as
+    HTTP/1.2. Flaw: either is served, or answered without a status line."""
+    probes = {"POST /api/notes HTTP/0.9": (b"POST /api/notes HTTP/0.9\r\nHost: 127.0.0.1\r\n"
+                                           b"Content-Type: application/json\r\nContent-Length: 7\r\n\r\n{\"a\":1}"),
+              "GET /api/items?limit=1 HTTP/1.2": b"GET /api/items?limit=1 HTTP/1.2\r\nHost: 127.0.0.1\r\n\r\n"}
+    results, bad = {}, []
+    for label, data in probes.items():
+        stream = raw_stream(ctx.base, data)
+        result = _status_and_type(parse_replies(stream))
+        result["status_line"] = stream.startswith(b"HTTP/1.")
+        result["note_stored"] = b"stored_bytes" in stream
+        results[label] = result
+        if not result["status_line"] or result["status"] not in (400, 505) or result["note_stored"]:
+            bad.append(label)
+    sane = ctx.client().get("/api/items?limit=1")
+    return outcome(bool(bad), sane.status == 200, results=results, served=bad)
+
+
+def check_body_stall(ctx):
+    """POST /api/notes declares 100 bytes, sends 5 and stops, with the
+    connection left open. Flaw: no answer within 8 seconds, or a 5xx (the
+    fixed twin's socket timeout is 5 seconds; a stall is a 408)."""
+    head = (b"POST /api/notes HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\n"
+            b"Content-Length: 100\r\n\r\n")
+    started = time.monotonic()
+    with loopback_connect(ctx.base, 10) as s:
+        s.sendall(head + b'{"a":')
+        closed, got = _wait_for_close(s, 8.0)
+    held = round(time.monotonic() - started, 1)
+    replies = parse_replies(got)
+    status = replies[0]["status"] if replies else None
+    sane = ctx.client().post("/api/notes", json_body={"text": "hello"})
+    return outcome(status is None or status >= 500, sane.status == 201, status=status, seconds=held,
+                   closed_by_server=closed, content_type=_status_and_type(replies)["content_type"])
+
+
+def check_incomplete_body(ctx):
+    """Bodies shorter than Content-Length, then end of stream: a 7-byte note
+    declared as 100 bytes, and a 24-byte PNG start declared as 5000. Flaw:
+    either is answered 2xx, or the truncated file is stored."""
+    uploads = ctx.env.sandbox / "uploads"
+    count = lambda: len(list(uploads.iterdir())) if uploads.exists() else 0
+    before = count()
+    note = _note_request(["Content-Length: 100"], b'{"a":1}')
+    png = tiny_png()[:24]
+    avatar = (f"POST /api/upload/avatar?filename=a.png HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+              f"Authorization: Bearer {uploader(ctx)}\r\nContent-Type: image/png\r\n"
+              f"Content-Length: 5000\r\n\r\n").encode("ascii") + png
+    results = {"note: 7 of 100 bytes": _status_and_type(raw_exchange(ctx.base, note)),
+               "avatar: 24 of 5000 bytes": _status_and_type(raw_exchange(ctx.base, avatar))}
+    stored = count() - before
+    sane = ctx.client().post("/api/notes", json_body={"text": "hello"})
+    served = [k for k, v in results.items() if v["status"] is not None and v["status"] < 300]
+    return outcome(bool(served) or stored > 0, sane.status == 201, results=results, served=served,
+                   truncated_files_stored=stored)
+
+
+def check_unauthenticated_storage(ctx):
+    """An avatar upload and a zip import with no Authorization header.
+    Flaw: either is stored. Sanity: both succeed with alice's token."""
+    def files():
+        return sum(1 for d in ("uploads", "imports") if (ctx.env.sandbox / d).exists()
+                   for p in (ctx.env.sandbox / d).rglob("*") if p.is_file())
+    c = ctx.client()
+    before = files()
+    up = c.post("/api/upload/avatar?filename=a.png", body=tiny_png(), headers={"Content-Type": "image/png"})
+    imp = c.post("/api/import/zip", body=make_zip({"a.txt": b"hello"}))
+    stored = files() - before
+    good_up = c.post("/api/upload/avatar?filename=a.png", body=tiny_png(), token=uploader(ctx),
+                     headers={"Content-Type": "image/png"})
+    good_imp = c.post("/api/import/zip", body=make_zip({"a.txt": b"hello"}), token=uploader(ctx))
+    return outcome(up.status < 300 or imp.status < 300 or stored > 0,
+                   good_up.status == 201 and good_imp.status == 201,
+                   unauthenticated_upload=up.status, unauthenticated_import=imp.status, files_stored=stored,
+                   with_token=[good_up.status, good_imp.status])
+
+
+def check_graphql_variables(ctx):
+    """An operation with a required Int variable, sent with {"i": 1}, with
+    {"i": "x"} and with no variables. Flaw: the first does not return user 1,
+    or either of the others is not a 400 request error."""
+    doc = "query($i: Int!) { user(id: $i) { id name } }"
+    c = ctx.client()
+    good = c.post("/graphql", json_body={"query": doc, "variables": {"i": 1}})
+    wrong = c.post("/graphql", json_body={"query": doc, "variables": {"i": "x"}})
+    missing = c.post("/graphql", json_body={"query": doc})
+    user = (((good.json() or {}).get("data") or {}).get("user") or {})
+    ran = gql_ok(good) and user.get("id") == 1
+    benign = gql(ctx, "{ user(id: 1) { name } }")
+    errors = [e.get("message", "")[:120] for e in (wrong.json() or {}).get("errors", [])]
+    return outcome(not ran or wrong.status != 400 or missing.status != 400, gql_ok(benign),
+                   with_variable=good.status, variable_used=ran, wrong_type=wrong.status, missing=missing.status,
+                   wrong_type_errors=errors[:1])
+
+
 CHECKS = {
     "isolation-probe": None,  # handled by run_probe
     "bola": check_bola, "bfla": check_bfla,
@@ -1265,6 +1476,9 @@ CHECKS = {
     "slow-client": check_slow_client, "expect-100": check_expect_100,
     "unauthenticated-state": check_unauthenticated_state,
     "graphql-operation-selection": check_graphql_operation_selection,
+    "connection-cap": check_connection_cap, "webhook-replay-concurrent": check_webhook_replay_concurrent,
+    "http-version": check_http_version, "body-stall": check_body_stall, "incomplete-body": check_incomplete_body,
+    "unauthenticated-storage": check_unauthenticated_storage, "graphql-variables": check_graphql_variables,
 }
 
 

@@ -42,7 +42,9 @@ STDLIB_CASES = ("bola-read-other-user-record", "session-rotation-on-login", "con
                 "login-throttling", "client-input-errors-not-5xx", "archive-contents-errors-not-5xx",
                 "numeric-path-id-overflow-not-5xx", "login-throttling-concurrent-burst", "host-header-required-single",
                 "duplicate-singleton-fields", "server-errors-are-problem-json", "header-section-size-cap",
-                "expect-100-continue-respects-body-cap", "unauthenticated-state-bounded")
+                "expect-100-continue-respects-body-cap", "unauthenticated-state-bounded",
+                "concurrent-connections-capped", "webhook-replay-concurrent", "http-version-refused",
+                "body-stall-is-408", "incomplete-body-refused", "unauthenticated-storage-refused")
 
 
 def load(name: str):
@@ -285,9 +287,36 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(status["expect-100-continue-respects-body-cap"]["observed"]["fixed"]["details"]
                              ["oversized_statuses"], [413])
             sizes = status["unauthenticated-state-bounded"]["observed"]["fixed"]["details"]["sizes"]
-            self.assertLessEqual(sizes["sessions"], 256)
-            self.assertLessEqual(sizes["oauth_tx"], 256)
+            self.assertLessEqual(sizes["sessions"], 8)  # one client address: its own cap
+            self.assertLessEqual(sizes["oauth_tx"], 8)
             self.assertLessEqual(sizes["login_failure_keys"], 64)
+            # Review round 3.
+            for label, result in status["server-errors-are-problem-json"]["observed"]["fixed"]["details"]["results"].items():
+                if label.startswith(("two empty", "bare LF", "whitespace-only")):
+                    self.assertEqual((result["status"], result["content_type"]), (400, "application/problem+json"), label)
+            cap = status["concurrent-connections-capped"]["observed"]
+            self.assertLessEqual(cap["fixed"]["details"]["server_threads_started"], 64)
+            self.assertGreater(cap["fixed"]["details"]["answered_503"], 0)
+            self.assertEqual(cap["vulnerable"]["details"]["server_threads_started"], 80)
+            hook = status["webhook-replay-concurrent"]["observed"]["fixed"]["details"]
+            self.assertEqual((hook["prefilled_ids"], hook["times_processed_msg_same"], hook["processed_more_than_once"],
+                              hook["resend_not_answered_duplicate"]), (50000, 1, 0, 0))
+            for result in status["http-version-refused"]["observed"]["fixed"]["details"]["results"].values():
+                self.assertEqual((result["status"], result["content_type"], result["note_stored"]),
+                                 (505, "application/problem+json", False))
+            self.assertFalse(status["http-version-refused"]["observed"]["vulnerable"]["details"]["results"]
+                             ["POST /api/notes HTTP/0.9"]["status_line"])
+            stall = status["body-stall-is-408"]["observed"]["fixed"]["details"]
+            self.assertEqual((stall["status"], stall["content_type"], stall["closed_by_server"]),
+                             (408, "application/problem+json", True))
+            short = status["incomplete-body-refused"]["observed"]
+            for result in short["fixed"]["details"]["results"].values():
+                self.assertEqual((result["status"], result["connection_close"]), (400, True))
+            self.assertEqual(short["fixed"]["details"]["truncated_files_stored"], 0)
+            self.assertEqual(short["vulnerable"]["details"]["truncated_files_stored"], 1)
+            storage = status["unauthenticated-storage-refused"]["observed"]["fixed"]["details"]
+            self.assertEqual((storage["unauthenticated_upload"], storage["unauthenticated_import"],
+                              storage["files_stored"]), (401, 401, 0))
             throttle = status["login-throttling"]["observed"]["fixed"]["details"]
             self.assertEqual(throttle["first_429_at_attempt"], 6)
             self.assertEqual(throttle["right_password_same_client"], 429)
@@ -397,9 +426,12 @@ class FixedImplementationTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def call(self, method, target, headers=None, body=b""):
+    def call(self, method, target, headers=None, body=b"", client="127.0.0.1"):
         headers = {k.lower(): v for k, v in (headers or {}).items()}
-        return self.app.handle(self.core.Request(method, target, headers, io.BytesIO(body), len(body)))
+        return self.app.handle(self.core.Request(method, target, headers, io.BytesIO(body), len(body), client))
+
+    def alice(self):
+        return {"Authorization": f"Bearer {self.env.token_for('alice')}"}
 
     def test_every_401_has_a_www_authenticate_challenge(self):
         src = (LAB / "impl/fixed_api.py").read_text(encoding="utf-8")
@@ -443,7 +475,7 @@ class FixedImplementationTests(unittest.TestCase):
 
     def test_failed_import_leaves_nothing_extracted(self):
         imports = self.env.sandbox / "imports"
-        resp = self.call("POST", "/api/import/zip", body=lying_zip())
+        resp = self.call("POST", "/api/import/zip", self.alice(), body=lying_zip())
         self.assertEqual(resp.status, 400)  # zipfile stops at the declared size, then the CRC fails
         self.assertEqual([p for p in imports.rglob("*") if p.is_file()] if imports.exists() else [], [])
         self.assertEqual(list(imports.iterdir()) if imports.exists() else [], [])
@@ -451,7 +483,7 @@ class FixedImplementationTests(unittest.TestCase):
             (dest / "partial.bin").write_bytes(b"\0" * 1024)
             return None
         with unittest.mock.patch.object(self.fixed.App, "_extract", side_effect=hit_the_cap) as extract:
-            capped = self.call("POST", "/api/import/zip", body=lying_zip())
+            capped = self.call("POST", "/api/import/zip", self.alice(), body=lying_zip())
         extract.assert_called_once()
         self.assertEqual(capped.status, 413)
         self.assertEqual(list(imports.iterdir()) if imports.exists() else [], [])
@@ -513,11 +545,11 @@ class FixedImplementationTests(unittest.TestCase):
                 m[k] = v
             return m
         check = self.core.strict_field_problem
-        for host in ("127.0.0.1:8080", "app.example.test", "[::1]:443", "a"):
+        for host in ("127.0.0.1:8080", "app.example.test", "[::1]:443", "a", "a:65535", "a:"):
             self.assertIsNone(check(msg(("Host", host)), "HTTP/1.1"), host)
         self.assertIn("Host", check(msg(), "HTTP/1.1"))
         self.assertIsNone(check(msg(), "HTTP/1.0"))
-        for host in ("a b@c", "a@b", "", "x/y"):
+        for host in ("a b@c", "a@b", "", "x/y", "a:65536", "a:99999"):
             self.assertIn("invalid Host", check(msg(("Host", host)), "HTTP/1.1"), host)
         for name in self.core.SINGLETON_FIELDS:
             self.assertIn(f"more than one {name}", check(msg(("Host", "a"), (name, "1"), (name, "2")), "HTTP/1.1")
@@ -563,7 +595,7 @@ class FixedImplementationTests(unittest.TestCase):
     def test_archive_contents_that_cannot_be_extracted_are_400(self):
         imports = self.env.sandbox / "imports"
         for label, data in self.lab.archive_content_probes().items():
-            resp = self.call("POST", "/api/import/zip", body=data)
+            resp = self.call("POST", "/api/import/zip", self.alice(), body=data)
             self.assertEqual(resp.status, 400, label)
             self.assertEqual(dict(resp.headers)["Content-Type"], "application/problem+json", label)
         self.assertEqual([p for p in imports.rglob("*") if p.is_file()] if imports.exists() else [], [])
@@ -573,15 +605,116 @@ class FixedImplementationTests(unittest.TestCase):
         for _ in range(self.fixed.MAX_ANON_SESSIONS + 50):
             self.call("POST", "/session")
             self.call("GET", "/oauth/login")
+        # One client address keeps only its own few, the newest ones.
+        self.assertEqual(len(self.app.sessions), self.fixed.MAX_ANON_SESSIONS_PER_CLIENT)
+        self.assertEqual(len(self.app.oauth_tx), self.fixed.MAX_OAUTH_TX_PER_CLIENT)
+        # Many addresses fill the global caps; then new ones are refused (429),
+        # and nothing anyone already holds is evicted.
+        clients = [f"127.0.{i // 250 + 5}.{i % 250 + 1}" for i in range(self.fixed.MAX_ANON_SESSIONS + 10)]
+        statuses = [self.call("POST", "/session", client=c).status for c in clients]
         self.assertEqual(len(self.app.sessions), self.fixed.MAX_ANON_SESSIONS)
-        self.assertEqual(len(self.app.oauth_tx), self.fixed.MAX_OAUTH_TX)
+        self.assertEqual(statuses.count(429), len(clients) + self.fixed.MAX_ANON_SESSIONS_PER_CLIENT
+                         - self.fixed.MAX_ANON_SESSIONS)
         login = self.call("POST", "/login", body=json.dumps({"username": "alice",
                                                              "password": "alice-lab-password"}).encode())
-        self.assertEqual(login.status, 200)  # an authenticated session is added, not evicted
+        self.assertEqual(login.status, 200)  # an authenticated session is added, not refused
         self.assertEqual(len(self.app.sessions), self.fixed.MAX_ANON_SESSIONS + 1)
         self.env.clock.advance(self.fixed.OAUTH_TX_TTL + 1)
         self.call("GET", "/oauth/login")
         self.assertEqual(len(self.app.oauth_tx), 1)
+
+    def test_one_client_cannot_evict_another_clients_login(self):
+        victim = self.call("GET", "/oauth/login", client="127.0.0.2")
+        tx_id = dict(victim.headers)["Set-Cookie"].split(";")[0].split("=", 1)[1]
+        statuses = [self.call("GET", "/oauth/login", client=f"127.0.1.{i % 250 + 1}").status
+                    for i in range(self.fixed.MAX_OAUTH_TX + 50)]
+        self.assertIn(tx_id, self.app.oauth_tx)
+        self.assertIn(429, statuses)
+        self.assertLessEqual(len(self.app.oauth_tx), self.fixed.MAX_OAUTH_TX)
+
+    def test_sessions_per_user_are_bounded(self):
+        body = json.dumps({"username": "alice", "password": "alice-lab-password"}).encode()
+        with unittest.mock.patch.object(self.env, "check_password", return_value=self.env.users[1]):
+            for _ in range(self.fixed.MAX_SESSIONS_PER_USER + 5):
+                self.assertEqual(self.call("POST", "/login", body=body).status, 200)
+        self.assertEqual(len(self.app.sessions), self.fixed.MAX_SESSIONS_PER_USER)
+
+    def test_concurrent_session_writes_with_a_large_store_are_not_5xx(self):
+        import threading
+        now = self.env.clock.now()
+        for i in range(100_000):  # live authenticated sessions, as if from repeated logins
+            sid = f"pre-{i}"
+            self.app.sessions[sid] = {"user_id": 1, "created": now, "last_seen": now, "client": "127.0.0.1"}
+        self.env.clock.advance(self.fixed.SESSION_SWEEP_INTERVAL + 1)  # the first write sweeps
+        barrier, statuses = threading.Barrier(30), []
+        def start(i):
+            barrier.wait()
+            statuses.append(self.call("POST", "/session", client=f"127.0.2.{i + 1}").status)
+        for _ in range(3):
+            threads = [threading.Thread(target=start, args=(i,)) for i in range(30)]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+        self.assertEqual(sorted(set(statuses)), [200])
+        self.assertEqual(self.env.log, [])
+
+    def test_webhook_replay_cache_holds_under_concurrency(self):
+        import threading
+        now = int(self.env.clock.now())
+        for i in range(200_000):
+            self.app.seen_webhooks[f"pre-{i}"] = now + 600
+        body = b'{"type":"invoice.paid"}'
+        headers = self.lab.webhook_headers(self.env, "msg_once", now, body)
+        barrier = threading.Barrier(20)
+        def send():
+            barrier.wait()
+            self.call("POST", "/webhooks/events", headers, body)
+        threads = [threading.Thread(target=send) for _ in range(20)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(self.env.events.count("msg_once"), 1)
+        self.assertEqual(len(self.app.seen_webhooks), 200_001)
+        self.env.clock.advance(601)
+        later = self.lab.webhook_headers(self.env, "msg_later", int(self.env.clock.now()), body)
+        self.assertEqual(self.call("POST", "/webhooks/events", later, body).status, 200)
+        self.assertEqual(list(self.app.seen_webhooks), ["msg_later"])  # expired ids pruned in place
+
+    def test_storage_needs_a_token_and_fits_a_quota(self):
+        png = self.lab.tiny_png()
+        self.assertEqual(self.call("POST", "/api/upload/avatar?filename=a.png", body=png).status, 401)
+        self.assertEqual(self.call("POST", "/api/import/zip", body=self.lab.make_zip({"a": b"x"})).status, 401)
+        self.assertEqual(self.call("POST", "/api/upload/avatar?filename=a.png", self.alice(), png).status, 201)
+        self.app.stored_bytes[1] = self.fixed.MAX_STORED_BYTES_PER_USER - 10
+        self.assertEqual(self.call("POST", "/api/upload/avatar?filename=a.png", self.alice(), png).status, 413)
+        bob = {"Authorization": f"Bearer {self.env.token_for('bob')}"}
+        self.assertEqual(self.call("POST", "/api/upload/avatar?filename=a.png", bob, png).status, 201)
+
+    def test_short_body_is_refused_before_the_route_runs(self):
+        req = self.core.Request("POST", "/api/notes", {}, io.BytesIO(b'{"a":1}'), 100)
+        with self.assertRaises(self.core.RequestAborted) as raised:
+            self.app.handle(req)
+        self.assertEqual(raised.exception.status, 400)
+        lax = self.core.Request("POST", "/api/notes", {}, io.BytesIO(b'{"a":1}'), 100, strict=False)
+        self.assertEqual(lax.body(), b'{"a":1}')  # the vulnerable twin's framing
+        self.assertEqual(self.env.log, [])
+
+    def test_graphql_variables_are_coerced(self):
+        doc = "query($i: Int!) { user(id: $i) { id } }"
+        def post(payload):
+            resp = self.call("POST", "/graphql", body=json.dumps(payload).encode())
+            return resp.status, json.loads(resp.body)
+        try:
+            import graphql  # noqa: F401
+        except ImportError:
+            self.skipTest("graphql-core is not installed")
+        self.assertEqual(post({"query": doc, "variables": {"i": 1}}), (200, {"data": {"user": {"id": 1}}}))
+        for variables in ({"i": "x"}, {}, None, ["i"], "i=1"):
+            status, body = post({"query": doc, "variables": variables})
+            self.assertEqual(status, 400, variables)
+            self.assertTrue(body["errors"], variables)
 
     def test_continue_is_offered_only_within_the_route_limit(self):
         allowed = self.app.continue_allowed
@@ -598,6 +731,46 @@ class FixedImplementationTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
         self.assertEqual([r["status"] for r in replies], [400])
+
+    def test_leading_garbage_lines_and_old_versions_get_an_answer(self):
+        server, base = self.core.serve(self.app)
+        try:
+            for data, status in ((b"\r\n\r\nGET /api/items HTTP/1.1\r\nHost: x\r\n\r\n", 400),
+                                 (b"\nGET /api/items HTTP/1.1\r\nHost: x\r\n\r\n", 400),
+                                 (b" \r\nGET /api/items HTTP/1.1\r\nHost: x\r\n\r\n", 400), (b"\r\n\r\n", 400),
+                                 (b"\r\nGET /api/items HTTP/1.1\r\nHost: x\r\n\r\n", 200),
+                                 (b"GET /api/items HTTP/0.9\r\nHost: x\r\n\r\n", 505),
+                                 (b"GET /api/items HTTP/1.2\r\nHost: x\r\n\r\n", 505),
+                                 (b"GET /api/items HTTP/1.0\r\n\r\n", 200)):
+                replies = self.lab.raw_exchange(base, data)
+                self.assertEqual([r["status"] for r in replies], [status], data)
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_trickled_head_is_closed_at_the_deadline(self):
+        import socket
+        import time
+        with unittest.mock.patch.object(self.core, "HEAD_DEADLINE", 1.5):
+            server, base = self.core.serve(self.app)
+            try:
+                with self.lab.loopback_connect(base, 10) as s:
+                    s.sendall(b"GET /api/items HTTP/1.1\r\nHost: x\r\nX-A: ")
+                    started, got = time.monotonic(), b""
+                    while time.monotonic() - started < 6:
+                        try:
+                            s.sendall(b"a")
+                        except OSError:
+                            break
+                        closed, more = self.lab._wait_for_close(s, 0.5)
+                        got += more
+                        if closed:
+                            break
+                    self.assertLess(time.monotonic() - started, 4)
+                self.assertEqual([r["status"] for r in self.lab.parse_replies(got)], [408])
+            finally:
+                server.shutdown()
+                server.server_close()
 
     def test_default_body_cap_applies_before_authentication(self):
         big = b"{" + b" " * (16 * 1024) + b"}"
@@ -655,10 +828,10 @@ class FixedImplementationTests(unittest.TestCase):
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", UserWarning)  # zipfile warns about the duplicate on purpose
                 data = zipped(*names)
-            resp = self.call("POST", "/api/import/zip", body=data)
+            resp = self.call("POST", "/api/import/zip", self.alice(), body=data)
             self.assertEqual(resp.status, 400, names)
             self.assertEqual(dict(resp.headers)["Content-Type"], "application/problem+json", names)
-        self.assertEqual(self.call("POST", "/api/import/zip", body=zipped("dir/", "dir/a.txt", "n" * 255)).status, 201)
+        self.assertEqual(self.call("POST", "/api/import/zip", self.alice(), body=zipped("dir/", "dir/a.txt", "n" * 255)).status, 201)
         self.assertEqual(self.env.log, [])
 
 

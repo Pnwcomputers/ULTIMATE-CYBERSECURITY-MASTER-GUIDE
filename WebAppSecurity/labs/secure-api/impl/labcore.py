@@ -60,9 +60,20 @@ REQUEST_LINE_RE = re.compile(rb"[A-Za-z]+ [\x21-\x7e]+ HTTP/[0-9]\.[0-9]\r\n\Z")
 MAX_FIELD_SECTION = 16 * 1024
 STRICT_SOCKET_TIMEOUT = 5.0
 LISTEN_BACKLOG = 128
+# slow-client-and-unread-body: STRICT_SOCKET_TIMEOUT bounds one wait for
+# data, so a client that sends one byte every few seconds would never hit it.
+# These bound the whole request head (from its first byte) and the whole
+# body; past either the server answers 408 and closes. concurrent-connections-
+# capped: at most MAX_CONNECTIONS connections are served at once, and one
+# more is answered 503 and closed instead of getting a thread.
+HEAD_DEADLINE = 10.0
+BODY_DEADLINE = 10.0
+MAX_CONNECTIONS = 64
+# http-version-refused: strict framing serves HTTP/1.0 and HTTP/1.1 only.
+SUPPORTED_VERSIONS = ("HTTP/1.0", "HTTP/1.1")
 # RFC 9112 section 3.2 and RFC 9110 section 7.2: Host = uri-host [ ":" port ].
 # The lab accepts a reg-name, an IPv4 address or a bracketed IPv6 literal.
-HOST_RE = re.compile(r"(?:[A-Za-z0-9._~!$&'()*+,;=%-]+|\[[0-9A-Fa-f:.]+\])(?::[0-9]{0,5})?")
+HOST_RE = re.compile(r"(?:[A-Za-z0-9._~!$&'()*+,;=%-]+|\[[0-9A-Fa-f:.]+\])(?::(?P<port>[0-9]{0,5}))?")
 # Fields whose value is a single item: more than one field line for any of
 # them is refused, so a proxy that reads the first and an application that
 # reads the last cannot disagree about which value applies.
@@ -87,9 +98,20 @@ def pkce_s256(verifier: str) -> str:
 # HTTP layer
 # --------------------------------------------------------------------------
 
+class RequestAborted(Exception):
+    """Raised while reading a request (strict framing only) when the client
+    stops sending or ends the body early. labcore answers ``status`` and
+    closes; the application's own error handler must let it through, so it
+    is never turned into a 500."""
+
+    def __init__(self, status: int, reason: str):
+        super().__init__(reason)
+        self.status, self.reason = status, reason
+
+
 class Request:
     def __init__(self, method: str, target: str, headers: dict[str, str], reader, length: int,
-                 client: str = LOOPBACK):
+                 client: str = LOOPBACK, strict: bool = True):
         parts = urllib.parse.urlsplit(target)  # ValueError for a target such as "http://[::1/x"
         self.method = method
         self.client = client  # the peer address, used by the login throttle
@@ -97,6 +119,7 @@ class Request:
         self.query = urllib.parse.parse_qs(parts.query)
         self.headers = headers  # lower-cased names
         self.content_length = length
+        self.strict = strict
         self._reader = reader
         self._body: bytes | None = None
         self.cookies: dict[str, str] = {}
@@ -115,7 +138,15 @@ class Request:
 
     def body(self) -> bytes:
         if self._body is None:
-            self._body = self._reader.read(self.content_length) if self.content_length else b""
+            data = self._reader.read(self.content_length) if self.content_length else b""
+            # incomplete-body-refused: RFC 9112 section 8, a message that ends
+            # before Content-Length bytes is incomplete and is never handed
+            # to the route. (Lax framing, vulnerable_api.py only, uses
+            # whatever arrived before EOF.)
+            if self.strict and len(data) != self.content_length:
+                raise RequestAborted(400, f"request body ended after {len(data)} of "
+                                          f"{self.content_length} bytes (RFC 9112 section 8)")
+            self._body = data
         return self._body
 
     def json(self):
@@ -263,7 +294,8 @@ def strict_field_problem(message, request_version: str) -> str | None:
     if request_version == "HTTP/1.1":
         if not hosts:
             return "an HTTP/1.1 request must carry a Host field (RFC 9112 section 3.2)"
-        if not HOST_RE.fullmatch(hosts[0].strip(" \t")):
+        found = HOST_RE.fullmatch(hosts[0].strip(" \t"))
+        if not found or (found.group("port") and int(found.group("port")) > 65535):
             return "invalid Host field value (RFC 9112 section 3.2)"
     return None
 
@@ -274,16 +306,53 @@ class _LineRecorder:
 
     With ``limit`` set (strict framing), the field lines after the request
     line may add up to at most ``limit`` bytes; past that, readline raises
-    http.client.LineTooLong, which http.server answers with 431."""
+    http.client.LineTooLong, which http.server answers with 431. With ``sock``
+    set (strict framing too), the head must arrive within HEAD_DEADLINE
+    seconds of its first byte and a body within BODY_DEADLINE seconds, however
+    the bytes are spaced; otherwise RequestAborted(408) is raised."""
 
-    def __init__(self, raw, limit: int | None = None):
+    def __init__(self, raw, limit: int | None = None, sock=None):
         self.raw, self.lines, self.on, self.limit, self.used = raw, [], False, limit, 0
+        self.sock, self.deadline = sock, None
 
     def reset(self):
-        self.lines, self.used = [], 0
+        self.lines, self.used, self.deadline = [], 0, None
+
+    def _wait(self, deadline: float | None, what: str) -> bytes:
+        """At least one byte (b"" at EOF), waiting no longer than the
+        socket timeout or, once ``deadline`` is set, the time left before it."""
+        if deadline is not None:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise RequestAborted(408, f"{what} not received in time")
+            self.sock.settimeout(min(STRICT_SOCKET_TIMEOUT, remaining))
+        try:
+            return self.raw.peek(1)
+        except TimeoutError:
+            if deadline is None:
+                raise  # idle before the first byte: http.server closes quietly
+            raise RequestAborted(408, f"{what} not received in time") from None
+
+    def _deadline_readline(self, size: int) -> bytes:
+        buf = bytearray()
+        while size < 0 or len(buf) < size:
+            data = self._wait(self.deadline, "request head")
+            if not data:
+                break
+            if self.deadline is None:
+                self.deadline = time.monotonic() + HEAD_DEADLINE  # from the first byte
+            want = len(data) if size < 0 else min(len(data), size - len(buf))
+            newline = data.find(b"\n", 0, want)
+            buf += self.raw.read(newline + 1 if newline >= 0 else want)
+            if newline >= 0:
+                break
+        return bytes(buf)
 
     def readline(self, size=-1):
-        line = self.raw.readline(size)
+        if self.sock is not None and self.on:
+            line = self._deadline_readline(size if size is not None else -1)
+        else:
+            line = self.raw.readline(size)
         if self.on:
             if self.limit is not None and self.lines:
                 self.used += len(line)
@@ -291,6 +360,17 @@ class _LineRecorder:
                     raise http.client.LineTooLong(f"header section over {self.limit} bytes")
             self.lines.append(line)
         return line
+
+    def read(self, size=-1):
+        if self.sock is None or size is None or size < 0:
+            return self.raw.read(size)
+        deadline, out = time.monotonic() + BODY_DEADLINE, bytearray()
+        while len(out) < size:
+            if not self._wait(deadline, "request body"):
+                break  # EOF: Request.body() refuses the short body
+            out += self.raw.read1(min(65536, size - len(out)))
+        self.sock.settimeout(STRICT_SOCKET_TIMEOUT)
+        return bytes(out)
 
     def __getattr__(self, name):
         return getattr(self.raw, name)
@@ -312,20 +392,34 @@ def _handler_for(app):
 
         def setup(self):
             super().setup()
-            self.rfile = _LineRecorder(self.rfile, MAX_FIELD_SECTION if strict else None)
+            self.rfile = _LineRecorder(self.rfile, MAX_FIELD_SECTION if strict else None,
+                                       self.connection if strict else None)
 
         def handle_one_request(self):
             self.rfile.reset()
             self.rfile.on = True
             try:
                 super().handle_one_request()
+            except RequestAborted as exc:  # strict framing only
+                # slow-client-and-unread-body: the head did not arrive in time.
+                self.request_version = self.default_request_version
+                self.requestline, self.command = "", None
+                self._finish_unread(problem(exc.status, self.responses.get(exc.status, ("Error",))[0],
+                                            exc.reason))
             finally:
                 self.rfile.on = False
 
         if strict:
             def parse_request(self):
+                # server-errors-are-problem-json: send_error() below runs
+                # before http.server's own parse_request has set these, and
+                # send_response() needs request_version.
+                self.request_version = self.default_request_version
+                self.requestline, self.command = "", None
                 # RFC 9112 section 2.2: a server SHOULD ignore at least one
-                # empty line received before the request-line.
+                # empty line received before the request-line. Exactly one
+                # CRLF is ignored; more, a bare LF or a line of whitespace is
+                # a 400.
                 if self.raw_requestline == b"\r\n" and self.rfile.lines == [b"\r\n"]:
                     self.rfile.reset()
                     self.raw_requestline = self.rfile.readline(65537)
@@ -337,10 +431,19 @@ def _handler_for(app):
                         self.close_connection = True
                         return False
                 if not self.raw_requestline.strip():
-                    self.requestline, self.command = "", None
+                    self.close_connection = True
                     self.send_error(400)
                     return False
-                return super().parse_request()
+                if not super().parse_request():
+                    return False
+                if self.request_version not in SUPPORTED_VERSIONS:
+                    # http-version-refused: http.server would serve HTTP/0.9
+                    # (an answer with no status line or headers) and any
+                    # 1.x. Answer as HTTP/1.1 so the status line is sent.
+                    self.request_version = self.default_request_version
+                    self.send_error(505)
+                    return False
+                return True
 
             def send_error(self, code, message=None, explain=None):
                 """RFC 9457 problem details for the errors http.server
@@ -383,6 +486,7 @@ def _handler_for(app):
             self.rfile.on = False
             headers = {k.lower(): v for k, v in self.headers.items()}
             if strict:
+                self.connection.settimeout(STRICT_SOCKET_TIMEOUT)
                 reason = strict_line_problem(self.rfile.lines) or strict_field_problem(
                     self.headers, self.request_version)
                 if reason:
@@ -395,7 +499,7 @@ def _handler_for(app):
             else:
                 length = lax_body_length(self.headers)
             try:
-                req = Request(self.command, self.path, headers, self.rfile, length, self.client_address[0])
+                req = Request(self.command, self.path, headers, self.rfile, length, self.client_address[0], strict)
             except ValueError:
                 if not strict:
                     # INTENTIONALLY LAX (vulnerable_api.py, case
@@ -408,6 +512,13 @@ def _handler_for(app):
             if strict:
                 try:
                     resp = app.handle(req)
+                except RequestAborted as exc:
+                    # body-stall-is-408 / incomplete-body-refused: the client
+                    # stopped sending the body or ended it early. That is a
+                    # 408 or 400 and the end of the connection, not a 500.
+                    self._finish_unread(problem(exc.status, self.responses.get(exc.status, ("Error",))[0],
+                                                exc.reason))
+                    return
                 except Exception:  # never drop the connection without an answer
                     resp = problem(500, "Internal Server Error")
                 if not req.body_read and length:
@@ -472,6 +583,46 @@ def _handler_for(app):
 class _LoopbackHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
     request_queue_size = LISTEN_BACKLOG  # socketserver's default is 5
+    slots = None  # concurrent-connections-capped: a semaphore under strict framing
+
+    def process_request(self, request, client_address):
+        if self.slots is not None and not self.slots.acquire(blocking=False):
+            self._refuse_busy(request)
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            if self.slots is not None:
+                self.slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            if self.slots is not None:
+                self.slots.release()
+
+    @staticmethod
+    def _refuse_busy(request):
+        """503 problem details on a connection that gets no thread. What the
+        client already sent is discarded first (without waiting), so closing
+        the socket does not reset the connection before the answer is read."""
+        body = problem(503, "Service Unavailable", "too many open connections").body
+        head = (f"HTTP/1.1 503 Service Unavailable\r\nContent-Type: application/problem+json\r\n"
+                f"Content-Length: {len(body)}\r\nRetry-After: 1\r\nConnection: close\r\n\r\n").encode("ascii")
+        try:
+            request.setblocking(False)
+            try:
+                while request.recv(65536):
+                    pass
+            except (BlockingIOError, InterruptedError):
+                pass
+            request.settimeout(0.5)
+            request.sendall(head + body)
+        except OSError:
+            pass
 
     def handle_error(self, request, client_address):
         # A client that hangs up mid-exchange (the slow-client cases do on
@@ -493,6 +644,8 @@ def serve(app, host: str = LOOPBACK):
     if not addr.is_loopback:
         raise ValueError(f"refusing to bind non-loopback address {host}")
     server = _LoopbackHTTPServer((host, 0), _handler_for(app))
+    if getattr(app, "STRICT_FRAMING", True):
+        server.slots = threading.BoundedSemaphore(MAX_CONNECTIONS)
     bound = server.server_address[0]
     if not ipaddress.ip_address(bound).is_loopback:  # belt and braces
         server.server_close()

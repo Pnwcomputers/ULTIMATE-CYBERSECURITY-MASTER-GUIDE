@@ -10,6 +10,7 @@ storage, logging and monitoring, and review of its own.
 from __future__ import annotations
 
 import base64
+import collections
 import hashlib
 import hmac
 import io
@@ -55,14 +56,25 @@ GRAPHQL_MAX_FIELDS = 500        # fields after expanding every fragment spread
 # ceiling for a declared length, not a per-route budget.
 DEFAULT_MAX_BODY = 16 * 1024
 # unauthenticated-state-bounded: what an unauthenticated client can make the
-# server store is capped. Expired sessions and login transactions older than
-# OAUTH_TX_TTL are evicted on write, then the oldest anonymous session or
-# transaction goes once a cap is reached; empty login-failure windows are
+# server store is capped. Expired sessions are swept at most once every
+# SESSION_SWEEP_INTERVAL seconds (not on every write) and login transactions
+# older than OAUTH_TX_TTL are evicted on write. Each client address may hold
+# MAX_ANON_SESSIONS_PER_CLIENT anonymous sessions and MAX_OAUTH_TX_PER_CLIENT
+# login transactions; past that its own oldest one goes. When the global cap
+# is reached, a new one is refused with 429, so no client can evict another
+# client's session or in-flight login. Empty login-failure windows are
 # deleted, not kept.
 MAX_ANON_SESSIONS = 256
 MAX_OAUTH_TX = 256
+MAX_ANON_SESSIONS_PER_CLIENT = 8
+MAX_OAUTH_TX_PER_CLIENT = 8
+MAX_SESSIONS_PER_USER = 32      # a user's own oldest session goes past this
+SESSION_SWEEP_INTERVAL = 60
 OAUTH_TX_TTL = 600
 MAX_LOGIN_FAILURE_KEYS = 1024
+# unauthenticated-storage-refused: uploads and imports need a bearer token,
+# and each user may keep at most this many bytes in the sandbox.
+MAX_STORED_BYTES_PER_USER = 32 * 1024 * 1024
 # archive-contents-errors-not-5xx: only these member compression methods are
 # extracted, and a member path is limited in bytes, not only characters.
 ZIP_METHODS = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}
@@ -109,13 +121,25 @@ class App:
     def __init__(self, env: labcore.LabEnv):
         self.env = env
         self.sessions: dict[str, dict] = {}
-        self.oauth_tx: dict[str, dict] = {}
+        self.oauth_tx: collections.OrderedDict[str, dict] = collections.OrderedDict()
         self.refresh_tokens: dict[str, dict] = {}
         self.revoked_families: set[str] = set()
         self.rate: dict[str, list[float]] = {}
-        self.seen_webhooks: dict[str, float] = {}
+        # webhook-replay-concurrent: ordered by expiry, pruned from the front.
+        self.seen_webhooks: collections.OrderedDict[str, float] = collections.OrderedDict()
         self.login_failures: dict[tuple[str, ...], list[float]] = {}
+        self.stored_bytes: dict[int, int] = {}
         self._login_lock = threading.Lock()
+        # webhook-replay-concurrent / session-state-thread-safety: one lock
+        # around every check-then-change of the shared dictionaries
+        # (sessions, login transactions, refresh tokens, rate windows, the
+        # replay cache, storage quotas). The server runs one thread per
+        # connection, so without it two requests can both see "not yet used".
+        self._lock = threading.RLock()
+        self._anon_by_client: dict[str, dict[str, None]] = {}  # client -> its anonymous session ids, oldest first
+        self._by_user: dict[int, dict[str, None]] = {}         # user id -> its session ids, oldest first
+        self._tx_by_client: dict[str, dict[str, None]] = {}
+        self._last_sweep = env.clock.now()
         self.body_limits = {self.upload_avatar: MAX_UPLOAD_BYTES, self.import_zip: MAX_ARCHIVE_BYTES,
                             self.webhook: MAX_WEBHOOK_BYTES}
         env.auth_server_policy = self.redirect_uri_allowed
@@ -162,6 +186,8 @@ class App:
             return problem(413, "Content Too Large", f"limit for this route is {limit} bytes")
         try:
             return func(req, **kwargs)
+        except labcore.RequestAborted:
+            raise  # a stalled or short body: labcore answers 408 or 400, not 500
         except Exception as exc:
             self.env.log.append(f"{req.method} {req.path}: {exc!r}")
             return problem(500, "Internal Server Error")
@@ -226,10 +252,11 @@ class App:
         user["disabled"] = True
         # disabled-user-loses-access: end its sessions and refresh-token
         # families now, not when they would expire.
-        for sid in [s for s, rec in self.sessions.items() if rec["user_id"] == user["id"]]:
-            del self.sessions[sid]
-        self.revoked_families |= {rec["family"] for rec in self.refresh_tokens.values()
-                                  if rec["user_id"] == user["id"]}
+        with self._lock:
+            for sid in list(self._by_user.get(user["id"], ())):
+                self._drop_session(sid)
+            self.revoked_families |= {rec["family"] for rec in self.refresh_tokens.values()
+                                      if rec["user_id"] == user["id"]}
         return json_response(200, {"disabled": user["id"]})
 
     # ---- bopla-mass-assignment ------------------------------------------
@@ -266,17 +293,37 @@ class App:
     # ---- oauth-state-csrf / oauth-pkce-code-injection --------------------
     # state, PKCE S256 and nonce are created per login transaction and bound
     # to the user agent through a __Host- cookie.
+    def _drop_tx(self, tx_id):
+        """Remove one login transaction and its index entry (under _lock)."""
+        tx = self.oauth_tx.pop(tx_id, None)
+        if tx is not None:
+            own = self._tx_by_client.get(tx["client"])
+            if own is not None:
+                own.pop(tx_id, None)
+                if not own:
+                    del self._tx_by_client[tx["client"]]
+        return tx
+
     def oauth_login(self, req):
         now = self.env.clock.now()
-        for old in [k for k, v in self.oauth_tx.items() if now - v["created"] > OAUTH_TX_TTL]:
-            del self.oauth_tx[old]
-        while len(self.oauth_tx) >= MAX_OAUTH_TX:  # unauthenticated-state-bounded
-            del self.oauth_tx[next(iter(self.oauth_tx))]
         tx_id = secrets.token_urlsafe(24)
         verifier = secrets.token_urlsafe(48)  # 64 unreserved characters (RFC 7636 4.1: 43-128)
         tx = {"state": secrets.token_urlsafe(24), "nonce": secrets.token_urlsafe(24),
-              "verifier": verifier, "created": self.env.clock.now()}
-        self.oauth_tx[tx_id] = tx
+              "verifier": verifier, "created": now, "client": req.client}
+        with self._lock:  # unauthenticated-state-bounded
+            while self.oauth_tx:  # oldest first, so stop at the first live one
+                oldest = next(iter(self.oauth_tx))
+                if now - self.oauth_tx[oldest]["created"] <= OAUTH_TX_TTL:
+                    break
+                self._drop_tx(oldest)
+            own = self._tx_by_client.get(req.client, {})
+            while len(own) >= MAX_OAUTH_TX_PER_CLIENT:  # this client's own oldest login goes
+                self._drop_tx(next(iter(own)))
+            if len(self.oauth_tx) >= MAX_OAUTH_TX:
+                return problem(429, "Too Many Requests", "too many logins in progress; try again later",
+                               headers=[("Retry-After", "60"), ("Cache-Control", "no-store")])
+            self.oauth_tx[tx_id] = tx
+            self._tx_by_client.setdefault(req.client, {})[tx_id] = None
         params = {"response_type": "code", "client_id": labcore.CLIENT_ID,
                   "redirect_uri": labcore.REDIRECT_URI, "scope": "openid", "state": tx["state"],
                   "nonce": tx["nonce"], "code_challenge": labcore.pkce_s256(verifier),
@@ -285,7 +332,8 @@ class App:
         return labcore.Response(302, b"", "text/plain", [("Location", location), cookie(TX_COOKIE, tx_id)])
 
     def oauth_callback(self, req):
-        tx = self.oauth_tx.pop(req.cookies.get(TX_COOKIE, ""), None)  # one-time use
+        with self._lock:
+            tx = self._drop_tx(req.cookies.get(TX_COOKIE, ""))  # one-time use
         state = req.arg("state", "")
         if tx is None or not hmac.compare_digest(state.encode(), tx["state"].encode()):
             return problem(400, "Bad Request", "state does not match this browser's login")
@@ -304,7 +352,7 @@ class App:
         user = self.env.users[int(claims["sub"])]
         if user["disabled"]:
             return unauthorized(req, "login refused", SESSION_CHALLENGE)
-        sid = self._new_session(user["id"])
+        sid = self._new_session(user["id"], req.client)
         return json_response(200, {"user": user["username"]}, [cookie(SESSION_COOKIE, sid)])
 
     # ---- oidc-id-token-* --------------------------------------------------
@@ -330,18 +378,46 @@ class App:
         return claims
 
     # ---- session-* --------------------------------------------------------
-    def _new_session(self, user_id):
+    def _drop_session(self, sid):
+        """Remove one session and its index entry (under _lock)."""
+        rec = self.sessions.pop(sid, None)
+        if rec is None:
+            return
+        index, key = ((self._anon_by_client, rec["client"]) if rec["user_id"] is None
+                      else (self._by_user, rec["user_id"]))
+        own = index.get(key)
+        if own is not None:
+            own.pop(sid, None)
+            if not own:
+                del index[key]
+
+    def _sweep_sessions(self, now, force=False):
+        """Drop expired sessions, at most once per SESSION_SWEEP_INTERVAL
+        (under _lock). A request never scans every session itself."""
+        if force or now - self._last_sweep >= SESSION_SWEEP_INTERVAL:
+            self._last_sweep = now
+            for sid in [k for k, v in self.sessions.items() if self._expired(v, now)]:
+                self._drop_session(sid)
+
+    def _new_session(self, user_id, client):
+        """A new session ID, or None when the anonymous-session cap is full."""
         sid = secrets.token_urlsafe(32)  # 256 bits from the CSPRNG
         now = self.env.clock.now()
-        # unauthenticated-state-bounded: drop expired sessions, and keep at
-        # most MAX_ANON_SESSIONS anonymous ones (the oldest goes first).
-        for old in [k for k, v in self.sessions.items() if self._expired(v, now)]:
-            del self.sessions[old]
-        if user_id is None:
-            anonymous = [k for k, v in self.sessions.items() if v["user_id"] is None]
-            for old in anonymous[:max(0, len(anonymous) - MAX_ANON_SESSIONS + 1)]:
-                del self.sessions[old]
-        self.sessions[sid] = {"user_id": user_id, "created": now, "last_seen": now}
+        with self._lock:
+            self._sweep_sessions(now)
+            if user_id is None:  # unauthenticated-state-bounded
+                index, key, per_key = self._anon_by_client, client, MAX_ANON_SESSIONS_PER_CLIENT
+            else:
+                index, key, per_key = self._by_user, user_id, MAX_SESSIONS_PER_USER
+            own = index.get(key, {})
+            while len(own) >= per_key:  # only the same client's or user's oldest goes
+                self._drop_session(next(iter(own)))
+            if user_id is None and sum(map(len, self._anon_by_client.values())) >= MAX_ANON_SESSIONS:
+                self._sweep_sessions(now, force=True)
+                if sum(map(len, self._anon_by_client.values())) >= MAX_ANON_SESSIONS:
+                    return None
+            self.sessions[sid] = {"user_id": user_id, "created": now, "last_seen": now, "client": client}
+            index.setdefault(key, {})[sid] = None
         return sid
 
     @staticmethod
@@ -350,20 +426,24 @@ class App:
 
     def _session(self, req):
         sid = req.cookies.get(SESSION_COOKIE, "")
-        session = self.sessions.get(sid)
-        if session is None:
-            return None
         now = self.env.clock.now()
-        expired = self._expired(session, now)
-        disabled = session["user_id"] is not None and self.env.users[session["user_id"]]["disabled"]
-        if expired or disabled:
-            del self.sessions[sid]
-            return None
-        session["last_seen"] = now
-        return session
+        with self._lock:
+            session = self.sessions.get(sid)
+            if session is None:
+                return None
+            expired = self._expired(session, now)
+            disabled = session["user_id"] is not None and self.env.users[session["user_id"]]["disabled"]
+            if expired or disabled:
+                self._drop_session(sid)
+                return None
+            session["last_seen"] = now
+            return session
 
     def session_start(self, req):
-        sid = self._new_session(None)
+        sid = self._new_session(None, req.client)
+        if sid is None:
+            return problem(429, "Too Many Requests", "too many anonymous sessions; try again later",
+                           headers=[("Retry-After", "60"), ("Cache-Control", "no-store")])
         return json_response(200, {"anonymous": True}, [cookie(SESSION_COOKIE, sid)])
 
     # session-rotation-on-login: a new ID on every login; the old one is gone.
@@ -406,8 +486,9 @@ class App:
                     window.remove(now)
                     if not window:
                         del self.login_failures[key]
-        self.sessions.pop(req.cookies.get(SESSION_COOKIE, ""), None)
-        sid = self._new_session(user["id"])
+        with self._lock:
+            self._drop_session(req.cookies.get(SESSION_COOKIE, ""))
+        sid = self._new_session(user["id"], req.client)
         return json_response(200, {"user": user["username"]}, [cookie(SESSION_COOKIE, sid)])
 
     def me(self, req):
@@ -418,7 +499,8 @@ class App:
 
     # session-logout-server-side: the server forgets the session.
     def logout(self, req):
-        self.sessions.pop(req.cookies.get(SESSION_COOKIE, ""), None)
+        with self._lock:
+            self._drop_session(req.cookies.get(SESSION_COOKIE, ""))
         return json_response(200, {"logged_out": True},
                              [("Set-Cookie", f"{SESSION_COOKIE}=; {COOKIE_ATTRS}; Max-Age=0")])
 
@@ -427,7 +509,8 @@ class App:
     # used one revokes the whole token family.
     def _issue_refresh(self, user_id, family):
         token = secrets.token_urlsafe(32)
-        self.refresh_tokens[token] = {"user_id": user_id, "family": family, "used": False}
+        with self._lock:
+            self.refresh_tokens[token] = {"user_id": user_id, "family": family, "used": False}
         return token
 
     def token_issue(self, req):
@@ -438,14 +521,15 @@ class App:
 
     def token_refresh(self, req):
         token = str((parse_json_object(req) or {}).get("refresh_token", ""))
-        record = self.refresh_tokens.get(token)
-        if (record is None or record["family"] in self.revoked_families
-                or self.env.users[record["user_id"]]["disabled"]):
-            return json_response(400, {"error": "invalid_grant"})
-        if record["used"]:
-            self.revoked_families.add(record["family"])
-            return json_response(400, {"error": "invalid_grant", "error_description": "refresh token reuse"})
-        record["used"] = True
+        with self._lock:  # check and mark used atomically
+            record = self.refresh_tokens.get(token)
+            if (record is None or record["family"] in self.revoked_families
+                    or self.env.users[record["user_id"]]["disabled"]):
+                return json_response(400, {"error": "invalid_grant"})
+            if record["used"]:
+                self.revoked_families.add(record["family"])
+                return json_response(400, {"error": "invalid_grant", "error_description": "refresh token reuse"})
+            record["used"] = True
         return json_response(200, {"access_token": secrets.token_urlsafe(24),
                                    "refresh_token": self._issue_refresh(record["user_id"], record["family"])})
 
@@ -457,14 +541,14 @@ class App:
         if user is None:
             return unauthorized(req)
         now = self.env.clock.now()
-        window = [t for t in self.rate.get(req.bearer(), []) if now - t < RATE_WINDOW]
-        if len(window) >= RATE_LIMIT:
-            retry = max(1, int(RATE_WINDOW - (now - window[0])) + 1)
+        with self._lock:
+            window = [t for t in self.rate.get(req.bearer(), []) if now - t < RATE_WINDOW]
             self.rate[req.bearer()] = window
-            return problem(429, "Too Many Requests", f"limit is {RATE_LIMIT} per {RATE_WINDOW} s",
-                           headers=[("Retry-After", str(retry)), ("Cache-Control", "no-store")])
-        window.append(now)
-        self.rate[req.bearer()] = window
+            if len(window) >= RATE_LIMIT:
+                retry = max(1, int(RATE_WINDOW - (now - window[0])) + 1)
+                return problem(429, "Too Many Requests", f"limit is {RATE_LIMIT} per {RATE_WINDOW} s",
+                               headers=[("Retry-After", str(retry)), ("Cache-Control", "no-store")])
+            window.append(now)
         return json_response(200, {"results": [], "q": req.arg("q", "")[:100]})
 
     # ---- max-page-size ----------------------------------------------------
@@ -490,14 +574,33 @@ class App:
     # Size limit, extension allowlist, the PNG signature and IHDR chunk, and
     # a server-generated file name. (A real service would also re-encode the
     # image; see the README.)
+    # unauthenticated-storage-refused: anything kept on disk needs a bearer
+    # token and fits the user's quota.
+    def _reserve_storage(self, user, size):
+        with self._lock:
+            used = self.stored_bytes.get(user["id"], 0)
+            if used + size > MAX_STORED_BYTES_PER_USER:
+                return False
+            self.stored_bytes[user["id"]] = used + size
+            return True
+
+    def _release_storage(self, user, size):
+        with self._lock:
+            self.stored_bytes[user["id"]] = max(0, self.stored_bytes.get(user["id"], 0) - size)
+
     def upload_avatar(self, req):
         if req.content_length > MAX_UPLOAD_BYTES:
             return problem(413, "Content Too Large")
+        user = self.caller(req)
+        if user is None:
+            return unauthorized(req)
         if Path(req.arg("filename", "")).suffix.lower() != ".png":
             return problem(415, "Unsupported Media Type", "only .png is accepted")
         data = req.body()
         if not (data.startswith(PNG_SIGNATURE) and data[12:16] == b"IHDR"):
             return problem(415, "Unsupported Media Type", "content is not a PNG image")
+        if not self._reserve_storage(user, len(data)):
+            return problem(413, "Content Too Large", "storage quota for this user is full")
         target = self.env.sandbox / "uploads" / f"{uuid.uuid4().hex}.png"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
@@ -511,6 +614,9 @@ class App:
     def import_zip(self, req):
         if req.content_length > MAX_ARCHIVE_BYTES:
             return problem(413, "Content Too Large")
+        user = self.caller(req)
+        if user is None:
+            return unauthorized(req)
         dest = (self.env.sandbox / "imports" / secrets.token_hex(8)).resolve()
         try:
             zf = zipfile.ZipFile(io.BytesIO(req.body()))
@@ -524,6 +630,7 @@ class App:
                 return problem(413, "Content Too Large", "too many files")
             if sum(i.file_size for i in infos) > MAX_UNCOMPRESSED_BYTES:
                 return problem(413, "Content Too Large", "uncompressed size over the limit")
+            declared = sum(i.file_size for i in infos)
             reason = _member_names_problem(infos)  # client-input-errors-not-5xx
             if reason:
                 return problem(400, "Bad Request", reason)
@@ -542,6 +649,10 @@ class App:
                     return problem(400, "Bad Request", "archive member compression method is not supported")
                 if len(str(target).encode("utf-8")) > MAX_TARGET_PATH_BYTES:
                     return problem(400, "Bad Request", "archive member path is too long to store")
+            # The declared size is reserved first; what was really written
+            # replaces it below (the inflate cap stops a lying archive).
+            if not self._reserve_storage(user, declared):
+                return problem(413, "Content Too Large", "storage quota for this user is full")
             dest.mkdir(parents=True)
             # All or nothing: on any refusal or error while inflating, every
             # file written for this request is removed again.
@@ -549,17 +660,34 @@ class App:
                 written = self._extract(zf, infos, dest)
             # archive-contents-errors-not-5xx: a member that cannot be
             # inflated (zlib.error, EOFError), needs a password (RuntimeError),
-            # uses a method zipfile lacks (NotImplementedError) or cannot be
-            # stored (OSError) is a client error, and nothing is kept.
-            except (zipfile.BadZipFile, zlib.error, EOFError, NotImplementedError, RuntimeError, OSError):
+            # uses a method zipfile lacks (NotImplementedError), cannot be
+            # stored (OSError), or whose local header disagrees with the
+            # central directory (ValueError: a name flagged UTF-8 that is not,
+            # which is a UnicodeDecodeError, or an offset that makes
+            # zipfile seek before the start) is a client error, and nothing
+            # is kept. Anything else zipfile raises on client bytes is a 400
+            # too, logged on the server.
+            except (zipfile.BadZipFile, zlib.error, EOFError, NotImplementedError, RuntimeError, OSError,
+                    ValueError):
                 shutil.rmtree(dest, ignore_errors=True)
+                self._release_storage(user, declared)
                 return problem(400, "Bad Request", "archive member is corrupt, unsupported or cannot be stored")
+            except Exception as exc:
+                shutil.rmtree(dest, ignore_errors=True)
+                self._release_storage(user, declared)
+                self.env.log.append(f"zip import refused: {exc!r}")
+                return problem(400, "Bad Request", "archive member cannot be extracted")
             except BaseException:
                 shutil.rmtree(dest, ignore_errors=True)
+                self._release_storage(user, declared)
                 raise
+            self._release_storage(user, declared)
             if written is None:
                 shutil.rmtree(dest, ignore_errors=True)
                 return problem(413, "Content Too Large", "inflated size over the limit")
+            if not self._reserve_storage(user, written):
+                shutil.rmtree(dest, ignore_errors=True)
+                return problem(413, "Content Too Large", "storage quota for this user is full")
         return json_response(201, {"extracted_bytes": written, "files": len(infos)})
 
     @staticmethod
@@ -616,11 +744,19 @@ class App:
         if not any(hmac.compare_digest(c.encode(), expected.encode())
                    for c in req.headers.get("webhook-signature", "").split(" ") if c):
             return unauthorized(req, "bad signature", WEBHOOK_CHALLENGE)
-        self.seen_webhooks = {k: v for k, v in self.seen_webhooks.items() if v > now}
-        if msg_id in self.seen_webhooks:
-            return json_response(200, {"duplicate": msg_id})  # acknowledged, not processed again
-        self.seen_webhooks[msg_id] = now + 2 * WEBHOOK_TOLERANCE
-        self.env.events.append(msg_id)
+        # webhook-replay-concurrent: prune, check and remember under one
+        # lock, in place (expired ids are popped from the front), so two
+        # concurrent copies cannot both be "new" and no live id is lost.
+        with self._lock:
+            while self.seen_webhooks:
+                oldest, expires = next(iter(self.seen_webhooks.items()))
+                if expires > now:
+                    break
+                self.seen_webhooks.popitem(last=False)
+            if msg_id in self.seen_webhooks:
+                return json_response(200, {"duplicate": msg_id})  # acknowledged, not processed again
+            self.seen_webhooks[msg_id] = now + 2 * WEBHOOK_TOLERANCE
+            self.env.events.append(msg_id)
         return json_response(200, {"accepted": msg_id})
 
     # ---- graphql-* --------------------------------------------------------
@@ -632,6 +768,7 @@ class App:
     def graphql(self, req):
         from graphql import (GraphQLError, NoSchemaIntrospectionCustomRule, execute_sync,
                              get_operation_ast, parse, specified_rules, validate)
+        from graphql.execution.values import get_variable_values
         if req.content_length > MAX_NOTE_BYTES:
             return problem(413, "Content Too Large")
         schema, root = labcore.graphql_schema_and_root(self.env)
@@ -639,6 +776,11 @@ class App:
         operation_name = body.get("operationName")
         if operation_name is not None and not isinstance(operation_name, str):
             return json_response(400, {"errors": [{"message": "operationName must be a string"}]})
+        # graphql-variables: "variables" is an object or absent; it is
+        # coerced before execution, and a coercion error is a request error.
+        variables = body.get("variables")
+        if variables is not None and not isinstance(variables, dict):
+            return json_response(400, {"errors": [{"message": "variables must be an object"}]})
         try:
             document = parse(str(body.get("query", "")), max_tokens=GRAPHQL_MAX_TOKENS)
         except GraphQLError as exc:
@@ -651,11 +793,17 @@ class App:
             return json_response(400, {"errors": [{"message": e.message} for e in errors]})
         # graphql-operation-selection: choosing the operation is a request
         # error (400 with its message), not an "internal error" with 200.
-        if get_operation_ast(document, operation_name) is None:
+        operation = get_operation_ast(document, operation_name)
+        if operation is None:
             message = ("operationName is required when the document has more than one operation"
                        if operation_name is None else "operationName does not name an operation in the document")
             return json_response(400, {"errors": [{"message": message}]})
-        result = execute_sync(schema, document, root_value=root, operation_name=operation_name)
+        coerced = get_variable_values(schema, operation.variable_definitions or (), variables or {},
+                                      max_errors=10, hide_suggestions=True)
+        if isinstance(coerced, list):
+            return json_response(400, {"errors": [{"message": e.message} for e in coerced]})
+        result = execute_sync(schema, document, root_value=root, operation_name=operation_name,
+                              variable_values=variables or {})
         out = {"data": result.data}
         if result.errors:
             out["errors"] = [{"message": "internal error"} for _ in result.errors]
