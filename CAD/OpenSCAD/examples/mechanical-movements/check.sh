@@ -13,7 +13,10 @@
 #   2. exports every printable part named in the demo's "printable_parts"
 #      report line as ASCII STL and fails if one is empty,
 #   3. runs part="clash" at every phase in the "clash_phases" report line and
-#      fails unless the result is empty.
+#      fails unless the result is empty,
+#   4. runs negative controls: the same clash test with one moving part held
+#      out of step (its derived angle overridden with -D). These MUST report
+#      clash facets, which shows the sweep can detect an interference.
 # Results go to out/; out/summary.tsv is read by tools/check_mechanisms_math.py.
 # Requires the `openscad` binary on PATH (tested with 2021.01) and python3.
 # =============================================================================
@@ -34,6 +37,13 @@ SUMMARY="$OUT/summary.tsv"
 : > "$SUMMARY"
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
+
+# Negative controls: demo|label|phase|override (the override desynchronizes a part).
+NEGATIVE=(
+    'rack_pinion_shutter|pinion-not-turned|0.5|theta=0'
+    'geneva_carousel|wheel-not-driven|0.08|w_angle=0'
+    'cam_latch|bolt-not-lifted|0.25|s_now=0'
+)
 
 report_value() {   # report_value <echo file> <demo> <key>
     sed -n "s/^ECHO: \"MM|$2|$3|\(.*\)\"$/\1/p" "$1" | head -n 1
@@ -105,7 +115,21 @@ for demo in "${DEMOS[@]}"; do
         printf 'clash\t%s\t%s\tempty\n' "$demo" "$ph" >> "$SUMMARY"
     done
 
-    # 4. Optional preview image (OpenCSG preview; needs an X display).
+    # 4. Negative controls for this demo: the clash output must NOT be empty.
+    for row in "${NEGATIVE[@]}"; do
+        IFS='|' read -r ndemo label nph override <<< "$row"
+        [[ "$ndemo" == "$demo" ]] || continue
+        neg_file="$OUT/${demo}_negative_${label}.stl"
+        echo "==> $demo negative control $label ($override at phase=$nph)"
+        if ! LC_ALL=C openscad -o "$neg_file" --export-format asciistl -D 'part="clash"' \
+                -D "phase=$nph" -D "$override" "$demo.scad" >"$OUT/${demo}_negative_${label}.log" 2>&1 ||
+            ! grep -q 'facet normal' "$neg_file"; then
+            fail "$demo negative control $label found no clash: the sweep is not sensitive"
+        fi
+        printf 'negative\t%s\t%s\tdetected\n' "$demo" "$label" >> "$SUMMARY"
+    done
+
+    # 5. Optional preview image (OpenCSG preview; needs an X display).
     if [[ "$PNG" -eq 1 ]]; then
         png="$OUT/png/$demo.png"
         echo "==> $demo preview -> $png"

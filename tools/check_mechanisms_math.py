@@ -36,6 +36,7 @@ EXAMPLE = ROOT / "CAD/OpenSCAD/examples/mechanical-movements"
 IMAGES = ROOT / "CAD/OpenSCAD/images/mechanisms"
 DEMOS = ["rack_pinion_shutter", "ratchet_seal", "geneva_carousel", "cam_latch",
          "worm_positioner", "button_rig", "toggle_clamp", "mangle_shuttle"]
+NEGATIVE_CONTROLS = 3          # rows of NEGATIVE=() in check.sh
 STRUCTURAL_KEYS = {"printable_parts", "clash_phases"}
 REL_TOL = 1e-5
 ABS_TOL = 1e-5
@@ -455,6 +456,7 @@ def build_evidence(results, summary_rows, png_dir: Path | None, versions: dict) 
     exports = [{"demo": r[1], "part": r[2], "facets": int(r[3])} for r in summary_rows if r[0] == "export"]
     clash = [{"demo": r[1], "phase": r[2], "result": r[3]} for r in summary_rows if r[0] == "clash"]
     echo_rows = [{"demo": r[1], "preset": r[2], "result": r[3]} for r in summary_rows if r[0] == "echo"]
+    negative = [{"demo": r[1], "control": r[2], "result": r[3]} for r in summary_rows if r[0] == "negative"]
     images = []
     if png_dir and png_dir.is_dir():
         for png in sorted(png_dir.glob("*.png")):
@@ -468,6 +470,7 @@ def build_evidence(results, summary_rows, png_dir: Path | None, versions: dict) 
         clash_ok = any(c["demo"] == demo for c in clash)
         complete = complete and parts_ok and clash_ok
     complete = complete and all(c["result"] in ("empty", "not-modeled") for c in clash)
+    complete = complete and len(negative) == NEGATIVE_CONTROLS and all(n["result"] == "detected" for n in negative)
     return {
         "schema_version": 1,
         "example": "pnwc-cad-mechanical-movements",
@@ -483,9 +486,11 @@ def build_evidence(results, summary_rows, png_dir: Path | None, versions: dict) 
         "echo_runs": echo_rows,
         "exports": exports,
         "clash": clash,
+        "negative_controls": negative,
         "images": images,
         "summary": {"overall": "pass" if complete else "fail", "complete": complete,
-                    "configurations": len(results), "exports": len(exports), "clash_checks": len(clash)},
+                    "configurations": len(results), "exports": len(exports), "clash_checks": len(clash),
+                    "negative_controls": len(negative)},
     }
 
 

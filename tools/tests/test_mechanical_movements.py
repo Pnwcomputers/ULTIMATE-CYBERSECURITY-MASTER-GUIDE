@@ -74,6 +74,10 @@ class DemoStructureTests(unittest.TestCase):
         self.assertEqual(m.group(1).split(), CHECKER.DEMOS)
         self.assertIn("--hardwarnings", text)
         self.assertIn("Current top level object is empty.", text)
+        negatives = re.findall(r"^    '([a-z_]+)\|[a-z-]+\|[0-9.]+\|[a-z_]+=0'$", text, re.M)
+        self.assertEqual(len(negatives), CHECKER.NEGATIVE_CONTROLS)
+        for demo in negatives:
+            self.assertIn(demo, CHECKER.DEMOS)
 
     def test_no_mockups_in_printable_branches(self):
         for demo in CHECKER.DEMOS:
