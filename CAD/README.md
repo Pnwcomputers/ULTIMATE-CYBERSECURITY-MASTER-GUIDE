@@ -20,7 +20,7 @@ _Last reviewed: 2026-11-14_
 
 Security work runs on small, awkward hardware: handheld RF tools, SDRs, dev boards, GPS modules, antennas and battery packs that never come with the mount, cradle or adapter you need. This section collects the CAD workflows used to design those parts in-house, with an emphasis on **mocking up the real hardware first** so designs fit on the first print.
 
-## 💡 Why CAD Skills & a Capable 3D Printer Belong Together
+## 💡 Why CAD Skills and a Capable 3D Printer Belong Together
 
 A 3D printer on its own mostly prints other people's files. Pair it with the ability to **design**, and it becomes a small in-house workshop. You stop asking "does anyone sell a part for this?" and start asking "what are the dimensions?"
 
