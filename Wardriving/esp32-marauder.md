@@ -1,5 +1,7 @@
 # ESP32 Marauder: Wardriving with GPS and WiGLE
 
+[Device Setup & Defensive Checkout](../Documentation/portable-device-checkouts.md#marauder-v8) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
+
 See [Circuit Design & Device Engineering](../HardwareHacking/CircuitDesign/README.md#community-projects-as-design-references) for the hardware design decisions behind community handhelds and a worked logger architecture.
 
 _Last reviewed: 2026-10-22_
