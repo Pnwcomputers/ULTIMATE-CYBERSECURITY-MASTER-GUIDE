@@ -112,7 +112,7 @@ In this conceptual circuit, a 4.2 V battery gives a nominal 2.1 V at the ADC. Th
 
 | Tool or source | Use |
 |---|---|
-| [KiCad](https://www.kicad.org/) & [official libraries](https://www.kicad.org/libraries/) | Open-source schematic capture, PCB layout, ERC/DRC, 3D fit checks and manufacturing exports. |
+| [KiCad](https://www.kicad.org/) & [official libraries](https://www.kicad.org/libraries/) · [KiCad tutorials](#kicad-tutorials--from-circuit-to-pcb) | Open-source schematic capture, PCB layout, ERC/DRC, 3D fit checks and manufacturing exports. |
 | [EasyEDA](https://easyeda.com/) | Schematic and layout with supplier-linked libraries. Check exact stock part, package and assembly availability independently. |
 | [Altium Designer](https://www.altium.com/altium-designer) | Commercial PCB design with managed libraries and team workflows. |
 | [LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html) & [ngspice](https://ngspice.sourceforge.io/) | Simulate filters, regulator transients and circuit behavior with appropriate models. Validate assumptions on hardware. |
@@ -120,6 +120,65 @@ In this conceptual circuit, a 4.2 V battery gives a nominal 2.1 V at the ADC. Th
 | Manufacturer datasheets, evaluation board files & CAD downloads | Verify pinout, package variant, land pattern, exposed-pad connection and actual mechanical dimensions. |
 
 Save verified symbols and footprints with the project. For every imported part, compare pin numbers, pin 1, pad sizes, body outline, polarity and connector orientation against the exact datasheet and mechanical drawing. A correct-looking 3D model says little about pad numbering. Confirm the pick-and-place rotation and the manufacturer part number in the BOM before ordering.
+
+## KiCad Tutorials — From Circuit to PCB
+
+Use the [official Getting Started tutorial](https://docs.kicad.org/) for your installed KiCad release. The documentation also links the Schematic Editor, PCB Editor, and Gerber Viewer manuals. The [official part libraries](https://www.kicad.org/libraries/) contain symbols, footprints and 3D models. The [KiCad Library Conventions](https://klc.kicad.org/) describe how those parts are drawn and checked. Use the manufacturer’s package drawing when verifying a specific component.
+
+```mermaid
+flowchart TD
+  Requirements["Requirements and pin map"] --> Schematic["Schematic and footprint mapping"]
+  Schematic --> ERC{"ERC and schematic review pass?"}
+  ERC -->|"Revise"| Schematic
+  ERC -->|"Pass"| Layout["Placement and routing"]
+  Layout --> DRC{"DRC and mechanical review pass?"}
+  DRC -->|"Revise"| Layout
+  DRC -->|"Pass"| Fabrication["Gerbers, drills and board review"]
+```
+
+### Tutorial 1 — Lay Out the Battery Sense Circuit
+
+Build the [battery divider and ADC filter](#worked-example--measure-a-1s-battery-with-an-adc) as a small bench coupon. The coupon uses a current-limited bench supply in place of the cell and connects to a separately powered ADC board for measurement.
+
+1. **Capture the schematic.** Create a new project. Place a two-pin input connector, R1 and R2, C1, and a two-pin output connector. Wire input pin 1 through R1 to `SENSE`. Connect R2 and C1 between `SENSE` and `GND`. Put `SENSE` and `GND` on output pins 1 and 2. Use 47 kΩ for both resistors and 100 nF for C1. Label the input and output nets and annotate the components. Run ERC and inspect each finding. If your ground symbol triggers a power-source warning because the input connector is passive, add `PWR_FLAG` to the externally driven ground net after confirming that source.
+2. **Assign footprints.** Choose resistors and a capacitor in a package you can assemble, such as 0805. Assign connectors with the actual pitch, mounting style, mating direction and pin 1 from the selected part drawing. If a part is missing, create project-specific symbol and footprint libraries. Add them through the project-specific library tables using paths relative to `${KIPRJMOD}`. Keep the symbol, footprint, license and datasheet link with the project. Check every symbol pin against its footprint pad.
+3. **Place and route.** Use **Tools → Update PCB from Schematic**. Draw one closed outline on `Edge.Cuts`; enter the fabricator’s clearances and minimum track, via, and drill sizes in Board Setup. Place the connectors for probe access, keep the sense node short, and put C1 next to the output. Add a ground zone and refill it after routing. Provide labeled pads for input, sense, and ground. Use the 3D Viewer and a 1:1 print to confirm orientation and connector clearance.
+4. **Check and export.** Run DRC and fix unconnected items and clearance violations. Plot Gerbers, generate drill files, and reopen the outputs in Gerber Viewer. Verify the copper, mask openings, legend orientation, outline and hole alignment. Record component values, footprints and part numbers in the BOM.
+5. **Measure.** Confirm continuity with power off. Apply 3.0 V, 3.7 V and 4.2 V from the bench supply and measure approximately 1.50 V, 1.85 V and 2.10 V at `SENSE`. Then attach a separately powered, compatible ADC with common ground. Compare readings and observe the node with a high-impedance probe after a voltage step. Evaluate measurement loading and ADC acquisition time before putting the circuit on the logger.
+
+### Tutorial 2 — Design a Single PCB With Multiple Circuits
+
+Use the [logger architecture](#requirements--architecture) as the project’s root sheet. Make one physical PCB and use hierarchical sheets to keep the schematic readable.
+
+| Hierarchical sheet | Draw and review | First functional check |
+|---|---|---|
+| USB input & power | USB-C sink, input protection, regulator and power flags on externally supplied rails where needed. Add the charging and battery power-path sheet for a later revision. | Verify source voltage, idle current and 3.3 V under a controlled load. |
+| MCU & recovery | Module power pins and decoupling, reset, boot straps, USB data and labeled programming pads. Check the exact module pinout before assigning GPIO. | Flash a minimal image and confirm that reset and recovery work with every peripheral attached. |
+| Storage & display | Shared SPI where practical, independent chip selects, correct reset bias and display backlight driver. Use separate buses if the card and display fail combined-load tests. | Write and read a test file while updating the display. Scope the card supply during writes. |
+| Sensors & voltage sense | I²C pull-ups, analog filter and test points, and GNSS UART if fitted. Expose only the needed ports on the parent sheet. | Check I²C edge timing and compare ADC measurements against a DMM. |
+
+Connect the parent sheet’s ports deliberately. Use hierarchical labels for sheet interfaces and reserve global labels for nets intended to cross the entire project. Review all exports in the schematic before pressing **Update PCB from Schematic**. In the board editor, place the USB and power circuitry near the input, isolate the MCU antenna keepout, keep high-current loops compact, and place the analog network away from switching and digital clocks. Follow the MCU reference layout and board fabricator’s stackup for USB routing. Treat ERC and DRC as checks on the model, then measure power, signal levels, and temperature on assembled hardware.
+
+### Tutorial 3 — Split the Logger Into a Baseboard & a Front Panel
+
+![Conceptual PCB placement showing the USB, power, MCU and microSD on the baseboard and the display, controls and sensor on a separate front panel](../../assets/diagrams/kicad-logger-board-partition.svg)
+
+1. **Choose the split based on enclosure and signals.** Keep USB data, microSD and the switching regulator local to the baseboard. Move the SPI display, buttons, backlight driver and I²C sensor to the front panel. Start with a short cable and conservative bus speeds. Consider a different interconnect if signal quality fails at the installed cable length.
+2. **Freeze the connector contract.** Use a keyed mating pair and specify its pin 1, cable orientation, voltage, signal directions, return paths, reset states and revision. The example below assumes a write-only 3.3 V display and a local backlight driver. Check actual display logic, connector current rating and voltage drop under full brightness before using this pinout.
+3. **Design two KiCad projects.** Each project gets its own schematic, board outline and production outputs. Use the shared connector contract in both schematics. Review connectors end to end against the harness drawing, including a possible cable reversal or mirror orientation. ERC and DRC run per project, so compare the two pin tables separately. Export STEP for both boards to check standoffs, cable bends and connector clearance in the enclosure.
+4. **Test each board before mating.** Power the baseboard on the bench first. Check the panel using a current-limited 3.3 V supply and suitable test firmware or fixture. Check cable continuity and ground before connecting the boards with power off. Test at the final cable length while updating the display, reading the sensor and writing to microSD. Probe clock edges and measure rail droop at the panel. For the I²C bus, account for cable capacitance and the parallel effect of all pull-ups.
+
+| Example pin | Net | Direction & reset notes |
+|---|---|---|
+| 1 | `3V3_PANEL` | Base → panel. Size for display and backlight peaks. |
+| 2, 4, 12 | `GND` | Return conductors. Pin 4 sits beside the SPI clock. |
+| 3, 5 | `SPI_SCK`, `SPI_MOSI` | Base → panel. Keep the traces and cable short. |
+| 6, 7 | `LCD_CS_N`, `LCD_DC` | Base → panel. Hold chip select inactive during reset. |
+| 8, 9 | `I2C_SDA`, `I2C_SCL` | Open-drain bus with a documented effective pull-up per line. |
+| 10 | `KEY_IRQ_N` | Panel → base. Example assumes a local I²C button expander with an open-drain interrupt. |
+| 11 | `BL_EN` | Base → panel. Set a defined off state during reset. |
+
+Use a display with a valid local reset circuit or add a connector pin for a dedicated reset signal. A revision that needs display reads, touch data on another bus, or hot-plug support needs a new interface review and potentially a larger connector. Document this example as a design exercise until part selection, electrical checks, and the physical prototype are complete.
 
 ## PCB Layout, Fabrication & Bring-Up
 
