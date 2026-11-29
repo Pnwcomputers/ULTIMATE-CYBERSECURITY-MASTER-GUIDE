@@ -1,6 +1,6 @@
 # Software Supply-Chain Tooling Lab
 
-_Last reviewed: 2026-11-28 (no CI evidence committed yet; synthetic, illustrative fixtures only)_
+_Last reviewed: 2026-11-28 (26 of 26 cases passed in CI run 46226817429; synthetic, illustrative fixtures only)_
 
 **Prerequisites:** [Software supply-chain assessment](../../software-supply-chain-assessment.md) · [Container security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
 
@@ -114,7 +114,41 @@ These are the expectations in `manifest.json`, not observations. The table below
 
 ## Observed CI Evidence
 
-No CI evidence has been committed yet.
+Evidence: [`evidence/ci-run-46226817429.json`](./evidence/ci-run-46226817429.json), downloaded from the `supply-chain-evidence-46226817429` artifact of [CI run 46226817429](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46226817429) (commit `711221d`).
+
+- **Runner:** Python 3.12.16 on `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39`, tools sandboxed with `unshare -rn`.
+- **Tools:** Syft 1.57.2, Grype 0.122.1, Cosign 3.1.6, zizmor 1.33.1 and actionlint 1.7.12, all matching the pins.
+- **Grype database:** schema `v6.1.10`, built `2026-11-28T06:20:09Z`, downloaded from `grype.anchore.io` by `grype db update` with checksum `sha256:20e87eca…cc99a7` (from `grype db status`).
+- **Summary:** 26 of 26 cases passed, with input hashes and tool versions matching the manifest.
+
+| Case | Kind | Observed output | Observed |
+| --- | --- | --- | --- |
+| `isolation-probe` | isolation | rc 0, `isolated: ENETUNREACH` | observed pass |
+| `sbom-dir-vulnerable` | sbom | rc 0, SPDX-2.3 + CycloneDX 1.7, `pkg:pypi/pyyaml@5.3.1` | observed pass |
+| `sbom-dir-patched` | sbom | rc 0, `pkg:pypi/pyyaml@5.4.1` | observed pass |
+| `sbom-oci-archive` | sbom | rc 0, zlib1g deb purl; `container` at `sha256:f31c486f…61bf3` | observed pass |
+| `negative-sbom-oci-dot-entry` | sbom | rc 1, `potential path traversal attack with entry: "./"` | observed pass |
+| `vuln-db-status` | vuln | rc 0, schema v6.1.10, built 2026-11-28T06:20:09Z, `valid: true` | observed pass |
+| `vuln-positive-pyyaml-5.3.1` | vuln | rc 2, GHSA-8q59-q68h-6hv4 Critical on pyyaml 5.3.1, fix 5.4 | observed pass |
+| `vuln-negative-pyyaml-5.4.1` | vuln | rc 0, no matches | observed pass |
+| `negative-vuln-no-db` | vuln | rc 1, `failed to load vulnerability db: database does not exist` | observed pass |
+| `signing-config-no-tlog` | signing | rc 0, empty `rekorTlogConfig` and `tsaConfig` | observed pass |
+| `signing-generate-key-pairs` | signing | rc 0, two encrypted key pairs | observed pass |
+| `signing-sign-blob-no-tlog` | signing | rc 0, v0.3 bundle, `verificationMaterial` = `publicKey` only | observed pass |
+| `signing-verify-blob` | signing | rc 0, `Verified OK` | observed pass |
+| `negative-verify-tampered-blob` | signing | rc 1, `invalid signature when validating ASN.1 encoded signature` | observed pass |
+| `negative-verify-wrong-key` | signing | rc 1, same `invalid signature` error | observed pass |
+| `negative-sign-wrong-password` | signing | rc 1, `reading key: decrypt: encrypted: decryption failed` | observed pass |
+| `documented-sign-default-needs-sigstore` | signing | rc 1, TUF fetch of `tuf-repo-cdn.sigstore.dev` failed: `network is unreachable` | observed pass |
+| `documented-verify-default-needs-sigstore` | signing | rc 1, `getting trusted root from TUF for new bundle verification` | observed pass |
+| `attest-blob-slsa-provenance` | attestation | rc 0, Statement v0.1, `https://slsa.dev/provenance/v1`, subject `artifact.txt` sha256 `2cc1e694…119cb` | observed pass |
+| `attest-verify` | attestation | rc 0, `Verified OK` | observed pass |
+| `negative-attest-wrong-type` | attestation | rc 1, `invalid predicate type, expected spdxjson got https://slsa.dev/provenance/v1` | observed pass |
+| `negative-attest-tampered-blob` | attestation | rc 1, `provided artifact digests do not match digests in statement` | observed pass |
+| `lint-zizmor-bad-workflow` | lint | rc 14, the five planted audits | observed pass |
+| `lint-zizmor-good-workflow` | lint | rc 0, `[]` | observed pass |
+| `lint-actionlint-bad-workflow` | lint | rc 1, `potentially untrusted ... [expression]` | observed pass |
+| `lint-actionlint-good-workflow` | lint | rc 0, no output | observed pass |
 
 ## Evidence Interpretation
 

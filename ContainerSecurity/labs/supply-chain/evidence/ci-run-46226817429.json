@@ -1,0 +1,1092 @@
+{
+  "schema_version": 1,
+  "lab": "pnwc-supply-chain",
+  "generated_at": "2026-11-29T04:55:38+00:00",
+  "evidence_origin": "ci-observed",
+  "scope_statement": "Behavior of pinned Syft, Grype, Cosign, zizmor and actionlint releases on small synthetic, illustrative fixtures: SBOM structure and package sets, matching of one published advisory against a vulnerable and a patched pin, key-based signing and SLSA provenance attestation with no transparency log, and workflow lint findings on sample files. Tools ran in a network namespace with no interfaces up; nothing was uploaded to Rekor or Fulcio. This is not an assessment of any real project, image, registry or pipeline, and Grype results depend on the vulnerability database recorded in the evidence.",
+  "git_commit": "711221d71ce3358b43d35fef30f98881a5b4457c",
+  "ci_run_url": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46226817429",
+  "runner": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "isolation": "unshare -rn"
+  },
+  "tools": {
+    "pinned": {
+      "syft": "1.57.2",
+      "grype": "0.122.1",
+      "cosign": "3.1.6",
+      "zizmor": "1.33.1",
+      "actionlint": "1.7.12"
+    },
+    "installed": {
+      "syft": "1.57.2",
+      "grype": "0.122.1",
+      "cosign": "3.1.6",
+      "zizmor": "1.33.1",
+      "actionlint": "1.7.12"
+    },
+    "assets": {
+      "syft": {
+        "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz",
+        "sha256": "ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b"
+      },
+      "grype": {
+        "url": "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_amd64.tar.gz",
+        "sha256": "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538"
+      },
+      "cosign": {
+        "url": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-linux-amd64",
+        "sha256": "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+      },
+      "actionlint": {
+        "url": "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz",
+        "sha256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+      }
+    }
+  },
+  "grype_db": {
+    "schemaVersion": "v6.1.10",
+    "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-11-28T00:20:59Z_1795846809.tar.zst?checksum=sha256%3A20e87eca6bc40cb81914053c71cda4bb2521174e9e8bbf9752cab98ea5cc99a7",
+    "built": "2026-11-28T06:20:09Z",
+    "path": "/home/runner/work/_temp/grype-db/6/vulnerability.db",
+    "valid": true
+  },
+  "kinds_selected": [
+    "attestation",
+    "isolation",
+    "lint",
+    "sbom",
+    "signing",
+    "vuln"
+  ],
+  "inputs": [
+    {
+      "path": "fixtures/python-patched/requirements.txt",
+      "sha256": "e21456264e58960e90f27c38320cea6e8e0e8a5efcf7affd04bc9459eb8d1a10",
+      "expected_sha256": "e21456264e58960e90f27c38320cea6e8e0e8a5efcf7affd04bc9459eb8d1a10",
+      "match": true
+    },
+    {
+      "path": "fixtures/python-vulnerable/requirements.txt",
+      "sha256": "19717806b8681785ecba27917db5b5e3c71b5afa7de85bc26be8ba70b95d1c11",
+      "expected_sha256": "19717806b8681785ecba27917db5b5e3c71b5afa7de85bc26be8ba70b95d1c11",
+      "match": true
+    },
+    {
+      "path": "fixtures/signing/artifact.txt",
+      "sha256": "2cc1e694e3d2b717db20aa4f52282f083912cc20230db686d13d98fce80119cb",
+      "expected_sha256": "2cc1e694e3d2b717db20aa4f52282f083912cc20230db686d13d98fce80119cb",
+      "match": true
+    },
+    {
+      "path": "fixtures/signing/slsa-provenance-predicate.json",
+      "sha256": "ee973c06370567d602bd7389870d647095ffb14a1c1fd4de8f00a54262d82900",
+      "expected_sha256": "ee973c06370567d602bd7389870d647095ffb14a1c1fd4de8f00a54262d82900",
+      "match": true
+    },
+    {
+      "path": "fixtures/workflows/bad-workflow.yml",
+      "sha256": "1d99be9f52af3796ffb6a1892bfca3faa42355f5174795588137b5233bf89681",
+      "expected_sha256": "1d99be9f52af3796ffb6a1892bfca3faa42355f5174795588137b5233bf89681",
+      "match": true
+    },
+    {
+      "path": "fixtures/workflows/good-workflow.yml",
+      "sha256": "df7133de0875f5756e31c0803df15741b7548922dc38783bdf72c14399605947",
+      "expected_sha256": "df7133de0875f5756e31c0803df15741b7548922dc38783bdf72c14399605947",
+      "match": true
+    },
+    {
+      "path": "requirements-supply-chain.txt",
+      "sha256": "57bf59c1dcb3abeb2043336395a6c8719ebc0996bd1c4f157722e97471a0bb42",
+      "expected_sha256": "57bf59c1dcb3abeb2043336395a6c8719ebc0996bd1c4f157722e97471a0bb42",
+      "match": true
+    }
+  ],
+  "results": [
+    {
+      "id": "isolation-probe",
+      "kind": "isolation",
+      "action": "isolation-probe",
+      "description": "Inside the tool sandbox a TCP connect to 192.0.2.1:443 fails with ENETUNREACH",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "isolated: ENETUNREACH"
+        ]
+      },
+      "observed": {
+        "command": [
+          "python3",
+          "-I",
+          "-c",
+          "<connect 192.0.2.1:443 probe>"
+        ],
+        "returncode": 0,
+        "output_tail": "isolated: ENETUNREACH"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "sbom-dir-vulnerable",
+      "kind": "sbom",
+      "action": "syft-dir",
+      "description": "syft scan dir: writes SPDX 2.3 and CycloneDX JSON listing exactly pyyaml 5.3.1",
+      "inputs": [
+        "fixtures/python-vulnerable/requirements.txt"
+      ],
+      "expected": {
+        "spdx": {
+          "spdxVersion": "SPDX-2.3",
+          "dataLicense": "CC0-1.0",
+          "creators_include": [
+            "Organization: Anchore, Inc",
+            "Tool: syft-1.57.2"
+          ]
+        },
+        "cyclonedx": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.7"
+        },
+        "purls": [
+          "pkg:pypi/pyyaml@5.3.1"
+        ]
+      },
+      "observed": {
+        "command": [
+          "syft",
+          "scan",
+          "dir:fixtures/python-vulnerable",
+          "-q",
+          "-o",
+          "spdx-json=out/python-vulnerable.spdx.json",
+          "-o",
+          "cyclonedx-json=out/python-vulnerable.cdx.json"
+        ],
+        "returncode": 0,
+        "output_tail": "",
+        "spdx": {
+          "spdxVersion": "SPDX-2.3",
+          "dataLicense": "CC0-1.0",
+          "creators": [
+            "Organization: Anchore, Inc",
+            "Tool: syft-1.57.2"
+          ],
+          "purls": [
+            "pkg:pypi/pyyaml@5.3.1"
+          ]
+        },
+        "cyclonedx": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.7",
+          "purls": [
+            "pkg:pypi/pyyaml@5.3.1"
+          ],
+          "metadata_component": {
+            "type": "file",
+            "version": null
+          }
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "sbom-dir-patched",
+      "kind": "sbom",
+      "action": "syft-dir",
+      "description": "syft scan dir: on the patched fixture lists exactly pyyaml 5.4.1",
+      "inputs": [
+        "fixtures/python-patched/requirements.txt"
+      ],
+      "expected": {
+        "cyclonedx": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.7"
+        },
+        "purls": [
+          "pkg:pypi/pyyaml@5.4.1"
+        ]
+      },
+      "observed": {
+        "command": [
+          "syft",
+          "scan",
+          "dir:fixtures/python-patched",
+          "-q",
+          "-o",
+          "cyclonedx-json=out/python-patched.cdx.json"
+        ],
+        "returncode": 0,
+        "output_tail": "",
+        "spdx": null,
+        "cyclonedx": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.7",
+          "purls": [
+            "pkg:pypi/pyyaml@5.4.1"
+          ],
+          "metadata_component": {
+            "type": "file",
+            "version": null
+          }
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "sbom-oci-archive",
+      "kind": "sbom",
+      "action": "syft-oci-archive",
+      "description": "syft scan oci-archive: on a generated one-layer OCI image finds the dpkg package and the image digest",
+      "inputs": [],
+      "expected": {
+        "spdx": {
+          "spdxVersion": "SPDX-2.3",
+          "dataLicense": "CC0-1.0",
+          "creators_include": [
+            "Organization: Anchore, Inc",
+            "Tool: syft-1.57.2"
+          ],
+          "purls": [
+            "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12&upstream=zlib",
+            "pkg:oci/out%2Flab-image.oci.tar@sha256%3A@MANIFEST_HEX@?arch=amd64"
+          ]
+        },
+        "cyclonedx": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.7",
+          "metadata_component": {
+            "type": "container",
+            "version": "@MANIFEST_DIGEST@"
+          }
+        },
+        "purls": [
+          "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12&upstream=zlib"
+        ]
+      },
+      "observed": {
+        "command": [
+          "syft",
+          "scan",
+          "oci-archive:out/lab-image.oci.tar",
+          "-q",
+          "-o",
+          "spdx-json=out/lab-image.spdx.json",
+          "-o",
+          "cyclonedx-json=out/lab-image.cdx.json"
+        ],
+        "returncode": 0,
+        "output_tail": "",
+        "spdx": {
+          "spdxVersion": "SPDX-2.3",
+          "dataLicense": "CC0-1.0",
+          "creators": [
+            "Organization: Anchore, Inc",
+            "Tool: syft-1.57.2"
+          ],
+          "purls": [
+            "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12&upstream=zlib",
+            "pkg:oci/out%2Flab-image.oci.tar@sha256%3Af31c486f837871c261da644a137f23b4e95fa8ec4ee014421474743097961bf3?arch=amd64"
+          ]
+        },
+        "cyclonedx": {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.7",
+          "purls": [
+            "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12&upstream=zlib"
+          ],
+          "metadata_component": {
+            "type": "container",
+            "version": "sha256:f31c486f837871c261da644a137f23b4e95fa8ec4ee014421474743097961bf3"
+          }
+        },
+        "generated": {
+          "manifest_digest": "sha256:f31c486f837871c261da644a137f23b4e95fa8ec4ee014421474743097961bf3",
+          "archive_sha256": "2981a34e8365b71c5a475e51e713cb4738e837e5efca3f10e7076e8497bcc9c5"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "negative-sbom-oci-dot-entry",
+      "kind": "sbom",
+      "action": "syft-oci-dot-entry",
+      "description": "syft refuses an oci-archive whose first member is ./ (as made by tar -C dir -cf x.tar .)",
+      "inputs": [],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "potential path traversal"
+        ]
+      },
+      "observed": {
+        "command": [
+          "syft",
+          "scan",
+          "oci-archive:out/lab-image-dot.oci.tar",
+          "-o",
+          "cyclonedx-json"
+        ],
+        "returncode": 1,
+        "output_tail": "[0000] ERROR could not determine source: an error occurred attempting to resolve 'out/lab-image-dot.oci.tar': oci-archive: failed to visit tar entry=\"./\" : potential path traversal attack with entry: \"./\"",
+        "generated": {
+          "archive_sha256": "ce30a0877e5b0c0be5c28f9f6e2c3d523afce27cb8d931ab1ed47f5676cd246e"
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "vuln-db-status",
+      "kind": "vuln",
+      "action": "grype-db-status",
+      "description": "grype db status reports a valid database (downloaded before the run)",
+      "inputs": [],
+      "expected": {
+        "returncode": 0
+      },
+      "observed": {
+        "command": [
+          "grype",
+          "db",
+          "status",
+          "-o",
+          "json"
+        ],
+        "returncode": 0,
+        "output_tail": "{\n \"schemaVersion\": \"v6.1.10\",\n \"from\": \"https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-11-28T00:20:59Z_1795846809.tar.zst?checksum=sha256%3A20e87eca6bc40cb81914053c71cda4bb2521174e9e8bbf9752cab98ea5cc99a7\",\n \"built\": \"2026-11-28T06:20:09Z\",\n \"path\": \"/home/runner/work/_temp/grype-db/6/vulnerability.db\",\n \"valid\": true\n}",
+        "status": {
+          "schemaVersion": "v6.1.10",
+          "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-11-28T00:20:59Z_1795846809.tar.zst?checksum=sha256%3A20e87eca6bc40cb81914053c71cda4bb2521174e9e8bbf9752cab98ea5cc99a7",
+          "built": "2026-11-28T06:20:09Z",
+          "path": "/home/runner/work/_temp/grype-db/6/vulnerability.db",
+          "valid": true
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "vuln-positive-pyyaml-5.3.1",
+      "kind": "vuln",
+      "action": "grype-scan",
+      "description": "grype on the vulnerable SBOM reports GHSA-8q59-q68h-6hv4 and --fail-on critical exits 2",
+      "inputs": [
+        "fixtures/python-vulnerable/requirements.txt"
+      ],
+      "expected": {
+        "returncode": 2,
+        "advisory": {
+          "ghsa": "GHSA-8q59-q68h-6hv4",
+          "cve": "CVE-2020-14343",
+          "package": "pyyaml",
+          "package_version": "5.3.1",
+          "first_patched": "5.4",
+          "url": "https://github.com/advisories/GHSA-8q59-q68h-6hv4"
+        },
+        "advisory_reported": true
+      },
+      "observed": {
+        "command": [
+          "grype",
+          "sbom:out/python-vulnerable.cdx.json",
+          "-o",
+          "json",
+          "--fail-on",
+          "critical"
+        ],
+        "returncode": 2,
+        "output_tail": "{\"matches\":[{\"vulnerability\":{\"id\":\"GHSA-8q59-q68h-6hv4\",\"dataSource\":\"https://github.com/advisories/GHSA-8q59-q68h-6hv4\",\"namespace\":\"github:language:python\",\"severity\":\"Critical\",\"urls\":[\"https://nvd.nist.gov/vuln/detail/CVE-2020-14343\",\"https://github.com/yaml/pyyaml/commit/a001f2782501ad2d24986959f0239a354675f9dc\",\"https://bugzilla.redhat.com/show_bug.cgi?id=1860466\",\"https://github.com/yaml/pyyaml/issues/420#issuecomment-663673966\",\"https://www.oracle.com/security-alerts/cpuapr2022.html\",\"https://www.oracle.com/security-alerts/cpujul2022.html\",\"https://github.com/SeldonIO/seldon-core/issues/2252\",\"https://github.com/yaml/pyyaml/issues/420\",\"https://github.com/pypa/advisory-database/tree/main/vulns/pyyaml/PYSEC-2021-142.yaml\",\"https://pypi.org/project/PyYAML\"],\"description\":\"Improper Input Validation in PyYAML\",\"cvss\":[{\"type\":\"Secondary\",\"version\":\"3.1\",\"vector\":\"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\"metrics\":{\"baseScore\":9.8,\"exploitabilityScore\":3.9,\"impactScore\":5.9},\"vendorMetadata\":{}},{\"type\":\"Secondary\",\"version\":\"4.0\",\"vector\":\"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\",\"metrics\":{\"baseScore\":9.3},\"vendorMetadata\":{}}],\"epss\":[{\"cve\":\"CVE-2020-14343\",\"epss\":0.0624,\"percentile\":0.94336,\"date\":\"2026-11-27\"}],\"cwes\":[{\"cve\":\"CVE-2020-14343\",\"cwe\":\"CWE-20\",\"source\":\"secalert@redhat.com\",\"type\":\"Secondary\"},{\"cve\":\"CVE-2020-14343\",\"cwe\":\"CWE-20\",\"source\":\"nvd@nist.gov\",\"type\":\"Primary\"}],\"fix\":{\"versions\":[\"5.4\"],\"state\":\"fixed\",\"available\":[{\"version\":\"5.4\",\"date\":\"2021-03-26\",\"kind\":\"first-observed\"}]},\"advisories\":[],\"risk\":5.787599999999999},\"relatedVulnerabilities\":[{\"id\":\"CVE-2020-14343\",\"dataSource\":\"https://nvd.nist.gov/vuln/detail/CVE-2020-14343\",\"namespace\":\"nvd:cpe\",\"severity\":\"Critical\",\"urls\":[\"https://bugzilla.redhat.com/show_bug.cgi?id=1860466\",\"https://github.com/SeldonIO/seldon-core/issues/2252\",\"https://github.com/yaml/pyyaml/issues/420\",\"https://www.oracle.com/security-alerts/cpuapr2022.html\",\"https://www.oracle.com/security-alerts/cpujul2022.html\"],\"description\":\"A vulnerability was discovered in the PyYAML library in versions before 5.4, where it is susceptible to arbitrary code execution when it processes untrusted YAML files through the full_load method or with the FullLoader loader. Applications that use the library to process untrusted input may be vulnerable to this flaw. This flaw allows an attacker to execute arbitrary code on the system by abusing the python/object/new constructor. This flaw is due to an incomplete fix for CVE-2020-1747.\",\"cvss\":[{\"source\":\"nvd@nist.gov\",\"type\":\"Primary\",\"version\":\"3.1\",\"vector\":\"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\"metrics\":{\"baseScore\":9.8,\"exploitabilityScore\":3.9,\"impactScore\":5.9},\"vendorMetadata\":{}},{\"source\":\"nvd@nist.gov\",\"type\":\"Primary\",\"version\":\"2.0\",\"vector\":\"AV:N/AC:L/Au:N/C:C/I:C/A:C\",\"metrics\":{\"baseScore\":10,\"exploitabilityScore\":10,\"impactScore\":10.1},\"vendorMetadata\":{}}],\"epss\":[{\"cve\":\"CVE-2020-14343\",\"epss\":0.0624,\"percentile\":0.94336,\"date\":\"2026-11-27\"}],\"cwes\":[{\"cve\":\"CVE-2020-14343\",\"cwe\":\"CWE-20\",\"source\":\"secalert@redhat.com\",\"type\":\"Secondary\"},{\"cve\":\"CVE-2020-14343\",\"cwe\":\"CWE-20\",\"source\":\"nvd@nist.gov\",\"type\":\"Primary\"}]}],\"matchDetails\":[{\"type\":\"exact-direct-match\",\"matcher\":\"python-matcher\",\"searchedBy\":{\"language\":\"python\",\"namespace\":\"github:language:python\",\"package\":{\"name\":\"pyyaml\",\"version\":\"5.3.1\"}},\"found\":{\"vulnerabilityID\":\"GHSA-8q59-q68h-6hv4\",\"versionConstraint\":\"<5.4 (python)\"},\"fix\":{\"suggestedVersion\":\"5.4\"}}],\"artifact\":{\"id\":\"pkg:pypi/pyyaml@5.3.1?package-id=134b010929e18315\",\"name\":\"pyyaml\",\"version\":\"5.3.1\",\"type\":\"python\",\"locations\":[{\"path\":\"/requirements.txt\",\"accessPath\":\"\"}],\"language\":\"python\",\"licenses\":[],\"cpes\":[\"cpe:2.3:a:python-pyyaml:python-pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-pyyaml:python_pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_pyyaml:python-pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_pyyaml:python_pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:python-pyyaml:pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python-pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:python_pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:python_pyyaml:pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:pyyaml:python-pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:pyyaml:python_pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:python:pyyaml:5.3.1:*:*:*:*:*:*:*\",\"cpe:2.3:a:pyyaml:pyyaml:5.3.1:*:*:*:*:*:*:*\"],\"purl\":\"pkg:pypi/pyyaml@5.3.1\",\"upstreams\":[]}}],\"source\":{\"type\":\"file\",\"target\":\"fixtures/python-vulnerable\"},\"distro\":{\"name\":\"\",\"version\":\"\",\"idLike\":null},\"descriptor\":{\"name\":\"grype\",\"version\":\"0.122.1\",\"configuration\":{\"output\":[\"json\"],\"file\":\"\",\"pretty\":false,\"distro\":\"\",\"add-cpes-if-none\":false,\"output-template-file\":\"\",\"check-for-app-update\":false,\"only-fixed\":false,\"only-notfixed\":false,\"ignore-wontfix\":\"\",\"platform\":\"\",\"search\":{\"scope\":\"squashed\",\"unindexed-archives\":false,\"indexed-archives\":true},\"ignore\":[{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"kernel-headers\",\"version\":\"\",\"language\":\"\",\"type\":\"rpm\",\"location\":\"\",\"upstream-name\":\"kernel\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux(-.*)?-headers-.*\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux.*\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux-libc-dev\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux-kbuild-.*\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux.*\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"}],\"exclude\":[],\"externalSources\":{\"enable\":false,\"maven\":{\"searchUpstreamBySha1\":true,\"baseUrl\":\"https://search.maven.org/solrsearch/select\",\"rateLimit\":300000000}},\"match\":{\"java\":{\"using-cpes\":false},\"jvm\":{\"using-cpes\":true},\"dotnet\":{\"using-cpes\":false},\"golang\":{\"using-cpes\":false,\"always-use-cpe-for-stdlib\":false,\"allow-main-module-pseudo-version-comparison\":false},\"javascript\":{\"using-cpes\":false},\"python\":{\"using-cpes\":false},\"ruby\":{\"using-cpes\":false},\"rust\":{\"using-cpes\":false},\"hex\":{\"using-cpes\":false},\"stock\":{\"using-cpes\":true},\"dpkg\":{\"using-cpes\":false,\"missing-epoch-strategy\":\"zero\",\"use-cpes-for-eol\":false},\"rpm\":{\"using-cpes\":false,\"missing-epoch-strategy\":\"auto\",\"use-cpes-for-eol\":false}},\"fail-on-severity\":\"critical\",\"registry\":{\"insecure-skip-tls-verify\":false,\"insecure-use-http\":false,\"ca-cert\":\"\"},\"show-suppressed\":false,\"include-matcher-suppressions\":false,\"by-cve\":false,\"SortBy\":{\"sort-by\":\"risk\"},\"name\":\"\",\"default-image-pull-source\":\"\",\"from\":null,\"vex-documents\":[],\"vex-add\":[],\"match-upstream-kernel-headers\":false,\"fix-channel\":{\"redhat-eus\":{\"apply\":\"auto\",\"versions\":\">= 8.0\"},\"ubuntu-esm\":{\"apply\":\"auto\",\"versions\":\"\"}},\"timestamp\":true,\"alerts\":{\"enable-eol-distro-warnings\":true},\"db\":{\"cache-dir\":\"/home/runner/work/_temp/grype-db\",\"update-url\":\"https://grype.anchore.io/databases\",\"ca-cert\":\"\",\"auto-update\":false,\"validate-by-hash-on-start\":true,\"validate-age\":true,\"max-allowed-built-age\":432000000000000,\"require-update-check\":false,\"update-available-timeout\":30000000000,\"update-download-timeout\":300000000000,\"max-update-check-frequency\":7200000000000},\"exp\":{},\"dev\":{\"db\":{\"debug\":false}}},\"db\":{\"status\":{\"schemaVersion\":\"v6.1.10\",\"from\":\"https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-11-28T00:20:59Z_1795846809.tar.zst?checksum=sha256%3A20e87eca6bc40cb81914053c71cda4bb2521174e9e8bbf9752cab98ea5cc99a7\",\"built\":\"2026-11-28T06:20:09Z\",\"path\":\"/home/runner/work/_temp/grype-db/6/vulnerability.db\",\"valid\":true},\"providers\":{\"alma\":{\"captured\":\"2026-11-28T00:21:13Z\",\"input\":\"xxh64:cbc8b5ab817a738e\"},\"alpine\":{\"captured\":\"2026-11-28T00:21:07Z\",\"input\":\"xxh64:388ea92c2ff06018\"},\"amazon\":{\"captured\":\"2026-11-28T00:21:07Z\",\"input\":\"xxh64:4e4b44e1d5ace1ce\"},\"arch\":{\"captured\":\"2026-11-28T00:21:02Z\",\"input\":\"xxh64:36e9cb9432fae192\"},\"bitnami\":{\"captured\":\"2026-11-28T00:21:11Z\",\"input\":\"xxh64:9e4e3a02774a857a\"},\"chainguard\":{\"captured\":\"2026-11-28T00:21:09Z\",\"input\":\"xxh64:21206558b518b9c1\"},\"chainguard-libraries\":{\"captured\":\"2026-11-28T00:21:06Z\",\"input\":\"xxh64:85a2816e697e9a85\"},\"debian\":{\"captured\":\"2026-11-28T00:21:19Z\",\"input\":\"xxh64:6e26d038055046bd\"},\"dhi\":{\"captured\":\"2026-11-28T00:21:14Z\",\"input\":\"xxh64:0b720577623d37c2\"},\"echo\":{\"captured\":\"2026-11-28T00:21:04Z\",\"input\":\"xxh64:01e91841d6c7b2a4\"},\"eol\":{\"captured\":\"2026-11-28T00:21:07Z\",\"input\":\"xxh64:7660029a533f5711\"},\"epss\":{\"captured\":\"2026-11-28T00:20:59Z\",\"input\":\"xxh64:650a861e533102bd\"},\"fedora\":{\"captured\":\"2026-11-28T00:21:11Z\",\"input\":\"xxh64:b5f799a76b5032cd\"},\"github\":{\"captured\":\"2026-11-28T00:21:22Z\",\"input\":\"xxh64:70c90a2b6cd1dbfb\"},\"govulndb\":{\"captured\":\"2026-11-28T00:21:13Z\",\"input\":\"xxh64:0a4da48d8a3ddd61\"},\"hummingbird\":{\"captured\":\"2026-11-28T00:24:18Z\",\"input\":\"xxh64:9f5397973459a9dd\"},\"kev\":{\"captured\":\"2026-11-28T00:21:04Z\",\"input\":\"xxh64:0bbc18170b40c952\"},\"mariner\":{\"captured\":\"2026-11-28T00:21:09Z\",\"input\":\"xxh64:b9835a6c4716ebcc\"},\"minimos\":{\"captured\":\"2026-11-28T00:21:13Z\",\"input\":\"xxh64:6860a18bb40a60db\"},\"nvd\":{\"captured\":\"2026-11-28T00:22:22Z\",\"input\":\"xxh64:d89b716cd1200962\"},\"oracle\":{\"captured\":\"2026-11-28T00:21:48Z\",\"input\":\"xxh64:7b9e03fac083c8e1\"},\"photon\":{\"captured\":\"2026-11-28T00:21:10Z\",\"input\":\"xxh64:5f1f060bbfa5f494\"},\"rhel\":{\"captured\":\"2026-11-28T00:22:45Z\",\"input\":\"xxh64:8ff4af61363daaba\"},\"secureos\":{\"captured\":\"2026-11-28T00:21:10Z\",\"input\":\"xxh64:1619e93b51d1be00\"},\"sles\":{\"captured\":\"2026-11-28T00:23:20Z\",\"input\":\"xxh64:289dada6c096dcdd\"},\"ubuntu\":{\"captured\":\"2026-11-28T00:22:18Z\",\"input\":\"xxh64:643225e854b753fb\"},\"wolfi\":{\"captured\":\"2026-11-28T00:21:09Z\",\"input\":\"xxh64:6e07e3c130c92117\"}}},\"timestamp\":\"2026-11-29T04:55:23.360122869Z\"}}\n[0000] ERROR discovered vulnerabilities at or above the severity threshold",
+        "matches": [
+          {
+            "id": "GHSA-8q59-q68h-6hv4",
+            "severity": "Critical",
+            "related": [
+              "CVE-2020-14343"
+            ],
+            "fix_versions": [
+              "5.4"
+            ],
+            "package": "pyyaml",
+            "version": "5.3.1"
+          }
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "vuln-negative-pyyaml-5.4.1",
+      "kind": "vuln",
+      "action": "grype-scan",
+      "description": "grype on the patched SBOM does not report GHSA-8q59-q68h-6hv4 and --fail-on critical exits 0",
+      "inputs": [
+        "fixtures/python-patched/requirements.txt"
+      ],
+      "expected": {
+        "returncode": 0,
+        "advisory": {
+          "ghsa": "GHSA-8q59-q68h-6hv4",
+          "cve": "CVE-2020-14343",
+          "package": "pyyaml",
+          "package_version": "5.3.1",
+          "first_patched": "5.4",
+          "url": "https://github.com/advisories/GHSA-8q59-q68h-6hv4"
+        },
+        "advisory_reported": false
+      },
+      "observed": {
+        "command": [
+          "grype",
+          "sbom:out/python-patched.cdx.json",
+          "-o",
+          "json",
+          "--fail-on",
+          "critical"
+        ],
+        "returncode": 0,
+        "output_tail": "{\"matches\":[],\"source\":{\"type\":\"file\",\"target\":\"fixtures/python-patched\"},\"distro\":{\"name\":\"\",\"version\":\"\",\"idLike\":null},\"descriptor\":{\"name\":\"grype\",\"version\":\"0.122.1\",\"configuration\":{\"output\":[\"json\"],\"file\":\"\",\"pretty\":false,\"distro\":\"\",\"add-cpes-if-none\":false,\"output-template-file\":\"\",\"check-for-app-update\":false,\"only-fixed\":false,\"only-notfixed\":false,\"ignore-wontfix\":\"\",\"platform\":\"\",\"search\":{\"scope\":\"squashed\",\"unindexed-archives\":false,\"indexed-archives\":true},\"ignore\":[{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"kernel-headers\",\"version\":\"\",\"language\":\"\",\"type\":\"rpm\",\"location\":\"\",\"upstream-name\":\"kernel\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux(-.*)?-headers-.*\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux.*\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux-libc-dev\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"},{\"vulnerability\":\"\",\"include-aliases\":false,\"reason\":\"\",\"namespace\":\"\",\"fix-state\":\"\",\"package\":{\"name\":\"linux-kbuild-.*\",\"version\":\"\",\"language\":\"\",\"type\":\"deb\",\"location\":\"\",\"upstream-name\":\"linux.*\"},\"vex-status\":\"\",\"vex-justification\":\"\",\"match-type\":\"exact-indirect-match\"}],\"exclude\":[],\"externalSources\":{\"enable\":false,\"maven\":{\"searchUpstreamBySha1\":true,\"baseUrl\":\"https://search.maven.org/solrsearch/select\",\"rateLimit\":300000000}},\"match\":{\"java\":{\"using-cpes\":false},\"jvm\":{\"using-cpes\":true},\"dotnet\":{\"using-cpes\":false},\"golang\":{\"using-cpes\":false,\"always-use-cpe-for-stdlib\":false,\"allow-main-module-pseudo-version-comparison\":false},\"javascript\":{\"using-cpes\":false},\"python\":{\"using-cpes\":false},\"ruby\":{\"using-cpes\":false},\"rust\":{\"using-cpes\":false},\"hex\":{\"using-cpes\":false},\"stock\":{\"using-cpes\":true},\"dpkg\":{\"using-cpes\":false,\"missing-epoch-strategy\":\"zero\",\"use-cpes-for-eol\":false},\"rpm\":{\"using-cpes\":false,\"missing-epoch-strategy\":\"auto\",\"use-cpes-for-eol\":false}},\"fail-on-severity\":\"critical\",\"registry\":{\"insecure-skip-tls-verify\":false,\"insecure-use-http\":false,\"ca-cert\":\"\"},\"show-suppressed\":false,\"include-matcher-suppressions\":false,\"by-cve\":false,\"SortBy\":{\"sort-by\":\"risk\"},\"name\":\"\",\"default-image-pull-source\":\"\",\"from\":null,\"vex-documents\":[],\"vex-add\":[],\"match-upstream-kernel-headers\":false,\"fix-channel\":{\"redhat-eus\":{\"apply\":\"auto\",\"versions\":\">= 8.0\"},\"ubuntu-esm\":{\"apply\":\"auto\",\"versions\":\"\"}},\"timestamp\":true,\"alerts\":{\"enable-eol-distro-warnings\":true},\"db\":{\"cache-dir\":\"/home/runner/work/_temp/grype-db\",\"update-url\":\"https://grype.anchore.io/databases\",\"ca-cert\":\"\",\"auto-update\":false,\"validate-by-hash-on-start\":true,\"validate-age\":true,\"max-allowed-built-age\":432000000000000,\"require-update-check\":false,\"update-available-timeout\":30000000000,\"update-download-timeout\":300000000000,\"max-update-check-frequency\":7200000000000},\"exp\":{},\"dev\":{\"db\":{\"debug\":false}}},\"db\":{\"status\":{\"schemaVersion\":\"v6.1.10\",\"from\":\"https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-11-28T00:20:59Z_1795846809.tar.zst?checksum=sha256%3A20e87eca6bc40cb81914053c71cda4bb2521174e9e8bbf9752cab98ea5cc99a7\",\"built\":\"2026-11-28T06:20:09Z\",\"path\":\"/home/runner/work/_temp/grype-db/6/vulnerability.db\",\"valid\":true},\"providers\":{\"alma\":{\"captured\":\"2026-11-28T00:21:13Z\",\"input\":\"xxh64:cbc8b5ab817a738e\"},\"alpine\":{\"captured\":\"2026-11-28T00:21:07Z\",\"input\":\"xxh64:388ea92c2ff06018\"},\"amazon\":{\"captured\":\"2026-11-28T00:21:07Z\",\"input\":\"xxh64:4e4b44e1d5ace1ce\"},\"arch\":{\"captured\":\"2026-11-28T00:21:02Z\",\"input\":\"xxh64:36e9cb9432fae192\"},\"bitnami\":{\"captured\":\"2026-11-28T00:21:11Z\",\"input\":\"xxh64:9e4e3a02774a857a\"},\"chainguard\":{\"captured\":\"2026-11-28T00:21:09Z\",\"input\":\"xxh64:21206558b518b9c1\"},\"chainguard-libraries\":{\"captured\":\"2026-11-28T00:21:06Z\",\"input\":\"xxh64:85a2816e697e9a85\"},\"debian\":{\"captured\":\"2026-11-28T00:21:19Z\",\"input\":\"xxh64:6e26d038055046bd\"},\"dhi\":{\"captured\":\"2026-11-28T00:21:14Z\",\"input\":\"xxh64:0b720577623d37c2\"},\"echo\":{\"captured\":\"2026-11-28T00:21:04Z\",\"input\":\"xxh64:01e91841d6c7b2a4\"},\"eol\":{\"captured\":\"2026-11-28T00:21:07Z\",\"input\":\"xxh64:7660029a533f5711\"},\"epss\":{\"captured\":\"2026-11-28T00:20:59Z\",\"input\":\"xxh64:650a861e533102bd\"},\"fedora\":{\"captured\":\"2026-11-28T00:21:11Z\",\"input\":\"xxh64:b5f799a76b5032cd\"},\"github\":{\"captured\":\"2026-11-28T00:21:22Z\",\"input\":\"xxh64:70c90a2b6cd1dbfb\"},\"govulndb\":{\"captured\":\"2026-11-28T00:21:13Z\",\"input\":\"xxh64:0a4da48d8a3ddd61\"},\"hummingbird\":{\"captured\":\"2026-11-28T00:24:18Z\",\"input\":\"xxh64:9f5397973459a9dd\"},\"kev\":{\"captured\":\"2026-11-28T00:21:04Z\",\"input\":\"xxh64:0bbc18170b40c952\"},\"mariner\":{\"captured\":\"2026-11-28T00:21:09Z\",\"input\":\"xxh64:b9835a6c4716ebcc\"},\"minimos\":{\"captured\":\"2026-11-28T00:21:13Z\",\"input\":\"xxh64:6860a18bb40a60db\"},\"nvd\":{\"captured\":\"2026-11-28T00:22:22Z\",\"input\":\"xxh64:d89b716cd1200962\"},\"oracle\":{\"captured\":\"2026-11-28T00:21:48Z\",\"input\":\"xxh64:7b9e03fac083c8e1\"},\"photon\":{\"captured\":\"2026-11-28T00:21:10Z\",\"input\":\"xxh64:5f1f060bbfa5f494\"},\"rhel\":{\"captured\":\"2026-11-28T00:22:45Z\",\"input\":\"xxh64:8ff4af61363daaba\"},\"secureos\":{\"captured\":\"2026-11-28T00:21:10Z\",\"input\":\"xxh64:1619e93b51d1be00\"},\"sles\":{\"captured\":\"2026-11-28T00:23:20Z\",\"input\":\"xxh64:289dada6c096dcdd\"},\"ubuntu\":{\"captured\":\"2026-11-28T00:22:18Z\",\"input\":\"xxh64:643225e854b753fb\"},\"wolfi\":{\"captured\":\"2026-11-28T00:21:09Z\",\"input\":\"xxh64:6e07e3c130c92117\"}}},\"timestamp\":\"2026-11-29T04:55:24.192480025Z\"}}",
+        "matches": []
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "negative-vuln-no-db",
+      "kind": "vuln",
+      "action": "grype-no-db",
+      "description": "grype with an empty DB cache and auto-update off exits 1 (a tool error, not a clean scan)",
+      "inputs": [],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "database does not exist"
+        ]
+      },
+      "observed": {
+        "command": [
+          "grype",
+          "sbom:out/python-vulnerable.cdx.json",
+          "-o",
+          "json"
+        ],
+        "returncode": 1,
+        "output_tail": "[0000] ERROR failed to load vulnerability db: database does not exist"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "signing-config-no-tlog",
+      "kind": "signing",
+      "action": "cosign-signing-config",
+      "description": "cosign signing-config create with no services gives empty Rekor and TSA configs",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "document": {
+          "mediaType": "application/vnd.dev.sigstore.signingconfig.v0.2+json",
+          "rekorTlogConfig": {},
+          "tsaConfig": {}
+        }
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "signing-config",
+          "create",
+          "--out",
+          "out/no-tlog-signing-config.json"
+        ],
+        "returncode": 0,
+        "output_tail": "",
+        "signing_config": {
+          "mediaType": "application/vnd.dev.sigstore.signingconfig.v0.2+json",
+          "rekorTlogConfig": {},
+          "tsaConfig": {}
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "signing-generate-key-pairs",
+      "kind": "signing",
+      "action": "cosign-generate-keys",
+      "description": "cosign generate-key-pair writes encrypted key pairs (one primary, one unrelated)",
+      "inputs": [],
+      "expected": {
+        "returncode": 0,
+        "private_key_header": "-----BEGIN ENCRYPTED SIGSTORE PRIVATE KEY-----"
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "generate-key-pair"
+        ],
+        "returncode": 0,
+        "output_tail": "Private key written to cosign.key\nPublic key written to cosign.pub",
+        "primary_private_key_header": "-----BEGIN ENCRYPTED SIGSTORE PRIVATE KEY-----",
+        "primary_public_key_sha256": "1561f47dc090ff9f90a0ef03b350c145c4110f6fb3e4c4ca0292c4a781ce3cd8",
+        "other_private_key_header": "-----BEGIN ENCRYPTED SIGSTORE PRIVATE KEY-----",
+        "other_public_key_sha256": "47f896c6eecf25dded78470525e1d43b2db8a3ddfd924f5f522166debd8b8939"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "signing-sign-blob-no-tlog",
+      "kind": "signing",
+      "action": "cosign-sign-blob",
+      "description": "cosign sign-blob --key with the empty signing config writes a v0.3 bundle holding only a public-key hint",
+      "inputs": [
+        "fixtures/signing/artifact.txt"
+      ],
+      "expected": {
+        "returncode": 0,
+        "bundle": {
+          "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "keys": [
+            "mediaType",
+            "messageSignature",
+            "verificationMaterial"
+          ],
+          "verificationMaterial": [
+            "publicKey"
+          ]
+        }
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "sign-blob",
+          "--yes",
+          "--key",
+          "keys/primary/cosign.key",
+          "--signing-config",
+          "out/no-tlog-signing-config.json",
+          "--bundle",
+          "out/artifact.bundle.json",
+          "fixtures/signing/artifact.txt"
+        ],
+        "returncode": 0,
+        "output_tail": "Using payload from: fixtures/signing/artifact.txt\nSigning artifact...\nWrote bundle to file out/artifact.bundle.json",
+        "bundle": {
+          "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "keys": [
+            "mediaType",
+            "messageSignature",
+            "verificationMaterial"
+          ],
+          "verificationMaterial": [
+            "publicKey"
+          ]
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "signing-verify-blob",
+      "kind": "signing",
+      "action": "cosign-verify",
+      "description": "cosign verify-blob --key --insecure-ignore-tlog=true accepts the untouched artifact",
+      "inputs": [
+        "fixtures/signing/artifact.txt"
+      ],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "Verified OK"
+        ]
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "verify-blob",
+          "--key",
+          "keys/primary/cosign.pub",
+          "--bundle",
+          "out/artifact.bundle.json",
+          "--insecure-ignore-tlog=true",
+          "fixtures/signing/artifact.txt"
+        ],
+        "returncode": 0,
+        "output_tail": "WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob.\nVerified OK"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "negative-verify-tampered-blob",
+      "kind": "signing",
+      "action": "cosign-verify-tampered",
+      "description": "verify-blob rejects the artifact with one appended line",
+      "inputs": [
+        "fixtures/signing/artifact.txt"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "invalid signature"
+        ]
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "verify-blob",
+          "--key",
+          "keys/primary/cosign.pub",
+          "--bundle",
+          "out/artifact.bundle.json",
+          "--insecure-ignore-tlog=true",
+          "out/artifact-tampered.txt"
+        ],
+        "returncode": 1,
+        "output_tail": "WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob.\nError: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature\nerror during command execution: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "negative-verify-wrong-key",
+      "kind": "signing",
+      "action": "cosign-verify-wrong-key",
+      "description": "verify-blob rejects the bundle against an unrelated public key",
+      "inputs": [
+        "fixtures/signing/artifact.txt"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "failed to verify signature"
+        ]
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "verify-blob",
+          "--key",
+          "keys/other/cosign.pub",
+          "--bundle",
+          "out/artifact.bundle.json",
+          "--insecure-ignore-tlog=true",
+          "fixtures/signing/artifact.txt"
+        ],
+        "returncode": 1,
+        "output_tail": "WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob.\nError: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature\nerror during command execution: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "negative-sign-wrong-password",
+      "kind": "signing",
+      "action": "cosign-sign-wrong-password",
+      "description": "sign-blob with the wrong COSIGN_PASSWORD cannot decrypt the key",
+      "inputs": [
+        "fixtures/signing/artifact.txt"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "decryption failed"
+        ]
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "sign-blob",
+          "--yes",
+          "--key",
+          "keys/primary/cosign.key",
+          "--signing-config",
+          "out/no-tlog-signing-config.json",
+          "--bundle",
+          "out/wrong-password.bundle.json",
+          "fixtures/signing/artifact.txt"
+        ],
+        "returncode": 1,
+        "output_tail": "Error: signing fixtures/signing/artifact.txt: getting keypair and token: getting signer: reading key: decrypt: encrypted: decryption failed\nerror during command execution: signing fixtures/signing/artifact.txt: getting keypair and token: getting signer: reading key: decrypt: encrypted: decryption failed"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "documented-sign-default-needs-sigstore",
+      "kind": "signing",
+      "action": "cosign-sign-default",
+      "description": "Without a signing config, sign-blob fetches the public TUF signing config (which includes Rekor) and fails when offline",
+      "inputs": [
+        "fixtures/signing/artifact.txt"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "error getting signing config from TUF"
+        ]
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "sign-blob",
+          "--key",
+          "keys/primary/cosign.key",
+          "--bundle",
+          "out/default.bundle.json",
+          "fixtures/signing/artifact.txt"
+        ],
+        "returncode": 1,
+        "output_tail": "Error: error getting signing config from TUF: error getting signing config from TUF: failed to load metadata: tuf refresh failed: Get \"https://tuf-repo-cdn.sigstore.dev/17.root.json\": dial tcp: lookup tuf-repo-cdn.sigstore.dev on 127.0.0.53:53: dial udp 127.0.0.53:53: connect: network is unreachable\nerror during command execution: error getting signing config from TUF: error getting signing config from TUF: failed to load metadata: tuf refresh failed: Get \"https://tuf-repo-cdn.sigstore.dev/17.root.json\": dial tcp: lookup tuf-repo-cdn.sigstore.dev on 127.0.0.53:53: dial udp 127.0.0.53:53: connect: network is unreachable"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "documented-verify-default-needs-sigstore",
+      "kind": "signing",
+      "action": "cosign-verify-default-tlog",
+      "description": "Without --insecure-ignore-tlog, verify-blob needs the public trusted root and fails when offline",
+      "inputs": [
+        "fixtures/signing/artifact.txt"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "trusted root from TUF"
+        ]
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "verify-blob",
+          "--key",
+          "keys/primary/cosign.pub",
+          "--bundle",
+          "out/artifact.bundle.json",
+          "fixtures/signing/artifact.txt"
+        ],
+        "returncode": 1,
+        "output_tail": "Error: setting trusted material: getting trusted root from TUF for new bundle verification: error getting live trusted root: failed to create TUF client failed to load metadata: tuf refresh failed: Get \"https://tuf-repo-cdn.sigstore.dev/17.root.json\": dial tcp: lookup tuf-repo-cdn.sigstore.dev on 127.0.0.53:53: dial udp 127.0.0.53:53: connect: network is unreachable\nerror during command execution: setting trusted material: getting trusted root from TUF for new bundle verification: error getting live trusted root: failed to create TUF client failed to load metadata: tuf refresh failed: Get \"https://tuf-repo-cdn.sigstore.dev/17.root.json\": dial tcp: lookup tuf-repo-cdn.sigstore.dev on 127.0.0.53:53: dial udp 127.0.0.53:53: connect: network is unreachable"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "attest-blob-slsa-provenance",
+      "kind": "attestation",
+      "action": "cosign-attest",
+      "description": "cosign attest-blob --type slsaprovenance1 wraps the predicate in a DSSE in-toto Statement bound to the artifact digest",
+      "inputs": [
+        "fixtures/signing/artifact.txt",
+        "fixtures/signing/slsa-provenance-predicate.json"
+      ],
+      "expected": {
+        "returncode": 0,
+        "bundle": {
+          "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "verificationMaterial": [
+            "publicKey"
+          ],
+          "payloadType": "application/vnd.in-toto+json",
+          "statement": {
+            "_type": "https://in-toto.io/Statement/v0.1",
+            "predicateType": "https://slsa.dev/provenance/v1",
+            "subject": [
+              {
+                "name": "artifact.txt",
+                "digest": {
+                  "sha256": "@ARTIFACT_SHA256@"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "attest-blob",
+          "--yes",
+          "--key",
+          "keys/primary/cosign.key",
+          "--signing-config",
+          "out/no-tlog-signing-config.json",
+          "--type",
+          "slsaprovenance1",
+          "--predicate",
+          "fixtures/signing/slsa-provenance-predicate.json",
+          "--bundle",
+          "out/attestation.bundle.json",
+          "fixtures/signing/artifact.txt"
+        ],
+        "returncode": 0,
+        "output_tail": "Using payload from: fixtures/signing/artifact.txt\nUsing payload from: fixtures/signing/slsa-provenance-predicate.json\nSigning artifact...\nWrote bundle to file out/attestation.bundle.json",
+        "bundle": {
+          "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "keys": [
+            "dsseEnvelope",
+            "mediaType",
+            "verificationMaterial"
+          ],
+          "verificationMaterial": [
+            "publicKey"
+          ],
+          "payloadType": "application/vnd.in-toto+json",
+          "statement": {
+            "_type": "https://in-toto.io/Statement/v0.1",
+            "predicateType": "https://slsa.dev/provenance/v1",
+            "subject": [
+              {
+                "name": "artifact.txt",
+                "digest": {
+                  "sha256": "2cc1e694e3d2b717db20aa4f52282f083912cc20230db686d13d98fce80119cb"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "attest-verify",
+      "kind": "attestation",
+      "action": "cosign-verify-attestation",
+      "description": "verify-blob-attestation --type slsaprovenance1 accepts the attestation",
+      "inputs": [
+        "fixtures/signing/artifact.txt"
+      ],
+      "expected": {
+        "returncode": 0,
+        "output_contains": [
+          "Verified OK"
+        ]
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "verify-blob-attestation",
+          "--key",
+          "keys/primary/cosign.pub",
+          "--bundle",
+          "out/attestation.bundle.json",
+          "--insecure-ignore-tlog=true",
+          "--type",
+          "slsaprovenance1",
+          "fixtures/signing/artifact.txt"
+        ],
+        "returncode": 0,
+        "output_tail": "WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob attestation.\nVerified OK"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "negative-attest-wrong-type",
+      "kind": "attestation",
+      "action": "cosign-verify-attestation-wrong-type",
+      "description": "verify-blob-attestation --type spdxjson rejects a SLSA provenance attestation",
+      "inputs": [
+        "fixtures/signing/artifact.txt"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "invalid predicate type"
+        ]
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "verify-blob-attestation",
+          "--key",
+          "keys/primary/cosign.pub",
+          "--bundle",
+          "out/attestation.bundle.json",
+          "--insecure-ignore-tlog=true",
+          "--type",
+          "spdxjson",
+          "fixtures/signing/artifact.txt"
+        ],
+        "returncode": 1,
+        "output_tail": "WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob attestation.\nError: invalid predicate type, expected spdxjson got https://slsa.dev/provenance/v1\nerror during command execution: invalid predicate type, expected spdxjson got https://slsa.dev/provenance/v1"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "negative-attest-tampered-blob",
+      "kind": "attestation",
+      "action": "cosign-verify-attestation-tampered",
+      "description": "verify-blob-attestation rejects an artifact whose digest is not the Statement subject",
+      "inputs": [
+        "fixtures/signing/artifact.txt"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "provided artifact digests do not match digests in statement"
+        ]
+      },
+      "observed": {
+        "command": [
+          "cosign",
+          "verify-blob-attestation",
+          "--key",
+          "keys/primary/cosign.pub",
+          "--bundle",
+          "out/attestation.bundle.json",
+          "--insecure-ignore-tlog=true",
+          "--type",
+          "slsaprovenance1",
+          "out/artifact-tampered.txt"
+        ],
+        "returncode": 1,
+        "output_tail": "WARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob attestation.\nError: failed to verify signature: provided artifact digests do not match digests in statement\nerror during command execution: failed to verify signature: provided artifact digests do not match digests in statement"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "lint-zizmor-bad-workflow",
+      "kind": "lint",
+      "action": "zizmor",
+      "description": "zizmor --offline reports the five planted audit findings and exits 14 (highest finding high)",
+      "inputs": [
+        "fixtures/workflows/bad-workflow.yml"
+      ],
+      "expected": {
+        "returncode": 14,
+        "audits": [
+          "artipacked",
+          "dangerous-triggers",
+          "excessive-permissions",
+          "template-injection",
+          "unpinned-uses"
+        ]
+      },
+      "observed": {
+        "command": [
+          "zizmor",
+          "--offline",
+          "--no-config",
+          "--format",
+          "json",
+          "fixtures/workflows/bad-workflow.yml"
+        ],
+        "returncode": 14,
+        "output_tail": "            }\n          },\n          \"feature\": \"actions/checkout@v4\",\n          \"comments\": []\n        }\n      }\n    ],\n    \"ignored\": false,\n    \"fixes\": []\n  }\n] INFO zizmor: \ud83c\udf08 zizmor v1.33.1\n INFO audit: zizmor: \ud83c\udf08 completed fixtures/workflows/bad-workflow.yml",
+        "audits": [
+          "artipacked",
+          "dangerous-triggers",
+          "excessive-permissions",
+          "template-injection",
+          "unpinned-uses"
+        ]
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "lint-zizmor-good-workflow",
+      "kind": "lint",
+      "action": "zizmor",
+      "description": "zizmor --offline reports no findings on the hardened sample and exits 0",
+      "inputs": [
+        "fixtures/workflows/good-workflow.yml"
+      ],
+      "expected": {
+        "returncode": 0,
+        "audits": []
+      },
+      "observed": {
+        "command": [
+          "zizmor",
+          "--offline",
+          "--no-config",
+          "--format",
+          "json",
+          "fixtures/workflows/good-workflow.yml"
+        ],
+        "returncode": 0,
+        "output_tail": "[] INFO zizmor: \ud83c\udf08 zizmor v1.33.1\n INFO audit: zizmor: \ud83c\udf08 completed fixtures/workflows/good-workflow.yml",
+        "audits": []
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "lint-actionlint-bad-workflow",
+      "kind": "lint",
+      "action": "actionlint",
+      "description": "actionlint flags the untrusted expression in run: and exits 1",
+      "inputs": [
+        "fixtures/workflows/bad-workflow.yml"
+      ],
+      "expected": {
+        "returncode": 1,
+        "output_contains": [
+          "\"github.event.pull_request.title\" is potentially untrusted",
+          "[expression]"
+        ]
+      },
+      "observed": {
+        "command": [
+          "actionlint",
+          "-no-color",
+          "-shellcheck=",
+          "-pyflakes=",
+          "fixtures/workflows/bad-workflow.yml"
+        ],
+        "returncode": 1,
+        "output_tail": "fixtures/workflows/bad-workflow.yml:16:30: \"github.event.pull_request.title\" is potentially untrusted. avoid using it directly in inline scripts. instead, pass it through an environment variable. see https://docs.github.com/en/actions/reference/security/secure-use#good-practices-for-mitigating-script-injection-attacks for more details [expression]\n   |\n16 |       - run: echo \"Title ${{ github.event.pull_request.title }}\"\n   |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+      },
+      "status": "pass",
+      "problems": []
+    },
+    {
+      "id": "lint-actionlint-good-workflow",
+      "kind": "lint",
+      "action": "actionlint",
+      "description": "actionlint reports nothing on the hardened sample",
+      "inputs": [
+        "fixtures/workflows/good-workflow.yml"
+      ],
+      "expected": {
+        "returncode": 0
+      },
+      "observed": {
+        "command": [
+          "actionlint",
+          "-no-color",
+          "-shellcheck=",
+          "-pyflakes=",
+          "fixtures/workflows/good-workflow.yml"
+        ],
+        "returncode": 0,
+        "output_tail": ""
+      },
+      "status": "pass",
+      "problems": []
+    }
+  ],
+  "summary": {
+    "pass": 26,
+    "fail": 0,
+    "error": 0,
+    "not-run": 0,
+    "total": 26,
+    "input_hashes_match": true,
+    "package_pins_match": true,
+    "complete": true,
+    "overall": "pass"
+  }
+}
