@@ -26,7 +26,7 @@
 
 **Curated cheat sheet/reference index:** [October 2026 Review & Navigation](./CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). Covers Debian, Arch, ports/HTTP/regex, Aircrack-ng, Marauder, Pwnagotchi, Wireshark, OSINT, Volatility, NanoVNA, Bash, glossary and general cliff notes. Also see the [November 2026 Devhints-informed CLI field reference](./devhints-cli-field-reference.md) for practical command examples. PDF references retain separate provenance and currency caveats.
 
-**Current verification record:** [November 3 integration and recent push quality review](INTEGRATION-QUALITY-REVIEW-2026-11-03.md) distinguishes passing internal CI from untested external tools and hardware.
+**Current verification record:** [November 29 expansion review](EXPANSION-REVIEW-2026-11-29.md) records the focused source checks, parser corrections, exact local test results and remaining live-lab limits. The earlier [November 3 integration review](INTEGRATION-QUALITY-REVIEW-2026-11-03.md) remains a historical snapshot.
 
 **Operational verification:** [Lab & SIEM/EDR Validation Matrix](LAB-VERIFICATION-MATRIX.md) and [Wazuh Synthetic Rule Validation & Recovery](WAZUH-SYNTHETIC-RULE-VALIDATION.md) records procedure-specific evidence, test blockers and non-production fixture boundaries. [Main Branch Ruleset Setup](BRANCH-PROTECTION-SETUP.md) lists the admin-only checks and safe PR enforcement settings. [Legacy Archive Dispositions](../Scripts/GO/ARCHIVE-INVENTORY.md) identifies older Python examples without claiming modern runtime support.
 

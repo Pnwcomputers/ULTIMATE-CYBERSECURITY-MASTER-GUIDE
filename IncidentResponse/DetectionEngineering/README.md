@@ -1,6 +1,6 @@
 # 🧪 Detection Engineering
 
-_Last reviewed: 2026-11-28 (one engine-verified lab; see its evidence section for what CI observed)_
+_Last reviewed: 2026-11-29 (release metadata rechecked; one engine-verified lab; see its evidence section for what CI observed)_
 
 **Prerequisites:** [Incident Response index](../README.md) · [Detection content validation](../SIEM/detection-content-validation.md) · [Wazuh deployment](../SIEM/wazuh.md).
 

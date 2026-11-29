@@ -381,6 +381,9 @@ DIAGRAM_GUIDES = {
     "assets/diagrams/incident-casebook-scope-evidence-action-approval.svg": (
         "PlayBooks/cybersecurity_playbooks.md",
     ),
+    "assets/diagrams/identity-token-revocation-boundaries.svg": (
+        "Cloud/Identity/token-theft-and-session-revocation.md",
+    ),
 }
 
 

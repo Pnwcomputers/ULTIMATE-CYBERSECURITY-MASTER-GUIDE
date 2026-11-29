@@ -61,6 +61,8 @@ jobs:
         run: python3 -B -m unittest discover -s tests/hardening -v
       - name: Local failure regressions
         run: python3 -B -m unittest discover -s tools/tests -v
+      - name: Markdown code-block syntax
+        run: python3 -B tools/check_markdown_code_blocks.py .
       - name: Report templates (structure and CVSS grammar)
         run: python3 -B tools/validate_report_templates.py
       - name: NanoVNA fixtures

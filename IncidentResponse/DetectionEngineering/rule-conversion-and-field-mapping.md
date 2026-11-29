@@ -1,6 +1,6 @@
 # 🔄 Rule Conversion & Field Mapping
 
-_Last reviewed: 2026-11-28 (commands below run offline with sigma-cli 4.0.1 and pySigma 2.1.2; no SIEM executed the output)_
+_Last reviewed: 2026-11-29 (commands below ran offline with sigma-cli 4.0.1 and pySigma 2.1.2; no SIEM executed the output; release metadata rechecked)_
 
 **Prerequisites:** [Detection Engineering index](./README.md) · [Rule lifecycle](./rule-lifecycle.md) · [Detection content validation](../SIEM/detection-content-validation.md).
 
@@ -31,6 +31,8 @@ Every converted query is pinned to a toolchain version, compared with a golden o
 | pysigma-backend-splunk | 3.0.1 | Targets `splunk` and `splunk_spl2`; both require a processing pipeline |
 | pysigma-pipeline-sysmon | 3.0.0 | Pipeline `sysmon` |
 | pysigma-pipeline-windows | 3.0.0 | Pipelines `windows-logsources` and `windows-audit` |
+
+These are the versions whose output is captured by the lab, not a claim that every package is the newest. [pySigma `2.2.0`](https://github.com/SigmaHQ/pySigma/releases/tag/v2.2.0) was released on 2026-11-29; it is intentionally not substituted here until the conversion fixtures and golden outputs have been rerun and reviewed with that version.
 
 `sigma list pipelines` with this set also lists `splunk_windows`, `splunk_sysmon_acceleration` and `splunk_cim` from the Splunk backend. pySigma-backend-elasticsearch 2.1.1 requires pySigma <2.0.0, so it cannot be installed alongside this set. Install with exact pins, as in the lab's [`requirements-lab.txt`](./labs/wazuh-suricata/requirements-lab.txt), rather than `sigma plugin install`, which fetches a plugin directory from GitHub and calls `pip install` at run time.
 

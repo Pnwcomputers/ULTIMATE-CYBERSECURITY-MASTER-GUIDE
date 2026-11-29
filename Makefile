@@ -14,6 +14,7 @@ audit-strict:
 docs:
 	$(PYTHON) -B tools/check_duplicate_sections.py
 	$(PYTHON) -B tools/check_markdown_numbered_lists.py
+	$(PYTHON) -B tools/check_markdown_code_blocks.py .
 
 tests:
 	$(PYTHON) -B Algorithms/labs/algorithm_lab.py

@@ -419,7 +419,7 @@ grep -r "pattern" /var/log/
 - Expert testimony preparation
 
 ### Forensics Tools
-```bash
+```text
 # Disk imaging
 dd, dcfldd, FTK Imager
 
