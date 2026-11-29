@@ -112,7 +112,7 @@ In this conceptual circuit, a 4.2 V battery gives a nominal 2.1 V at the ADC. Th
 
 | Tool or source | Use |
 |---|---|
-| [KiCad](https://www.kicad.org/) & [official libraries](https://www.kicad.org/libraries/) · [KiCad tutorials](#kicad-tutorials--from-circuit-to-pcb) | Open-source schematic capture, PCB layout, ERC/DRC, 3D fit checks and manufacturing exports. |
+| [KiCad](https://www.kicad.org/) & [official libraries](https://www.kicad.org/libraries/) · [KiCad tutorials](#kicad-tutorials--from-circuit-to-pcb) · [Subsystem tutorials](#kicad-subsystem-tutorials--power-interfaces--connectivity) | Open-source schematic capture, PCB layout, ERC/DRC, 3D fit checks and manufacturing exports. |
 | [EasyEDA](https://easyeda.com/) | Schematic and layout with supplier-linked libraries. Check exact stock part, package and assembly availability independently. |
 | [Altium Designer](https://www.altium.com/altium-designer) | Commercial PCB design with managed libraries and team workflows. |
 | [LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html) & [ngspice](https://ngspice.sourceforge.io/) | Simulate filters, regulator transients and circuit behavior with appropriate models. Validate assumptions on hardware. |
@@ -179,6 +179,85 @@ Connect the parent sheet’s ports deliberately. Use hierarchical labels for she
 | 11 | `BL_EN` | Base → panel. Set a defined off state during reset. |
 
 Use a display with a valid local reset circuit or add a connector pin for a dedicated reset signal. A revision that needs display reads, touch data on another bus, or hot-plug support needs a new interface review and potentially a larger connector. Document this example as a design exercise until part selection, electrical checks, and the physical prototype are complete.
+
+## KiCad Subsystem Tutorials — Power, Interfaces & Connectivity
+
+These exercises expand the single-board logger. Build and validate each circuit on its own before joining it to the rest. Use the same net names in KiCad, your pin map and firmware. The rail and interface names below are examples. Select exact part numbers and check ratings before drawing the final schematic.
+
+### 1. USB Input & Regulated Power
+
+1. **Draw the input sheet.** On a fixed 5 V USB-C sink, use the CC terminations in [USB-C Data, Power & PD](#usb-c-data-power--pd). Separate raw `VBUS` from `5V_IN` with a current-limited input stage appropriate for your USB source and startup load. Select VBUS transient protection for the operating voltage and required clamp. Put connector ESD parts near the receptacle. Connect the data lines and VBUS sense using the module's USB reference design.
+2. **Draw the regulator sheet.** For a 5 V bench-powered 3.3 V board, choose a buck regulator with suitable input range and enough load margin for the radio, display and card. Copy the chosen IC's application circuit and recommended layout. In KiCad, keep the input capacitor against VIN and its power return, the switch-node copper compact, and the feedback connection away from the switch node. Keep an uninterrupted reference plane for the USB pair. Check the enable and soft-start states.
+3. **Verify on the bench.** With the battery absent, test continuity, then power the designated input with a current-limited supply. Confirm idle input current and 3.3 V at the MCU and card. Add a controlled load, then test USB enumeration in both plug orientations. Scope the rail at the loads during startup and a combined card write and display refresh.
+
+### 2. Step Down, Step Up & Maintain a Rail as the Battery Falls
+
+| Exercise | Source & load | Example part to study | What to prove |
+|---|---|---|---|
+| Step down | 5 V input to 3.3 V logic | [TI TPS62160 buck](https://www.ti.com/product/TPS62160) | Startup and regulation at the lowest allowed input voltage, including the cable drop. |
+| Step up | 1S system rail to a separate 5 V accessory | [TI TPS61023 boost](https://www.ti.com/product/TPS61023) | Output current at lowest input, quiescent current and whether disable isolates the load. |
+| Buck-boost | 1S system rail to regulated 3.3 V logic | [TI TPS63070 buck-boost](https://www.ti.com/product/TPS63070) | Regulation below, near and above 3.3 V, plus behavior when input drops below the system cutoff. |
+
+Draw one technology per power rail. Use the IC's reference values and check inductor saturation current, ceramic capacitor derating, thermal performance and the feedback network before ordering. For a 5 V accessory drawing 300 mA, the load is 1.5 W. At 3.0 V input and assumed 85% efficiency, the boost stage draws about 0.59 A on average. Size the source and connector for that demand plus startup and other loads. Use the datasheet to calculate inductor peak current separately. Test at low, nominal and high input voltage with a bench supply and a controlled load. Keep the accessory output distinct from USB input VBUS.
+
+### 3. Battery Charging & Running the Board at the Same Time
+
+```mermaid
+flowchart TD
+  USB["Protected 5 V USB input"] --> Charger["1S charger with power path"]
+  Charger <-->|"BAT pin"| Pack["Specified protected 1S pack"]
+  Charger -->|"SYS or OUT pin"| Reg["3.3 V buck-boost"]
+  Reg --> Load["MCU, display, sensor and storage"]
+  Temp["Pack temperature sensor"] --> Charger
+```
+
+1. **Battery and charger.** Choose a protected pack and a charger that matches its allowed charge voltage, current and temperature range. Use the connector polarity specified by the pack vendor. Follow the charger's reference design for the battery thermistor, limits, status pins and thermal pad. The [TI BQ24074](https://www.ti.com/product/BQ24074) is a concrete example of a 4.2 V single-cell charger with a separate system output.
+2. **Charge while operating.** Connect the regulator to charger `SYS` or `OUT`, according to the datasheet. The system load and charge current must share the input budget. Set input and charge limits from the actual USB entitlement, pack and thermal design. Check when the charger reduces charge current or allows the pack to supplement the load. Verify the system output's full range, including battery-only operation. Use a controller and power stage rated for the application if adding PD voltages.
+3. **Measure the modes.** With the board loaded and USB connected, observe input current, charger status and charge termination. Confirm rail stability during USB removal and reconnection. Check operation without a cell only if the charger supports it. Use a suitable battery simulator or the specified pack and the manufacturer's test procedure. Test enclosure temperature and low-battery shutdown under simultaneous screen, storage and network activity.
+
+### 4. Buttons, Indicator LEDs & Touchscreen
+
+1. **Button sheet.** Draw an active-low momentary switch to ground with an external pull-up to 3.3 V where the reset state matters. Add ESD protection for a cable or external button as appropriate. Choose a GPIO free of boot straps and define a firmware debounce interval from measured bounce. Verify one logical action per press and ensure a held button at power-on does not enter recovery.
+2. **Indicator sheet.** A red LED with approximately 2.0 V forward drop at about 2 mA on a 3.3 V rail gives a nominal resistor of 650 Ω. A 680 Ω starting value gives about 1.9 mA at nominal voltages. Check current using actual LED tolerances and the GPIO rating. Use a transistor or LED driver for higher current. Keep the LED status meanings visible in firmware and silkscreen documentation.
+3. **Display and touch sheet.** Treat an SPI TFT, its backlight and its capacitive touch controller as three interfaces. Connect display `SCK`, `MOSI`, `CS`, `DC` and reset as specified. Follow the module's LED-current requirement for the backlight, with a defined off state before PWM starts. On a typical I²C touch controller, budget pull-ups, reset, interrupt and any address-select behavior. Confirm logic voltage and the flex connector pinout from the exact panel datasheet. First display color bars, then exercise touch interrupts and map coordinates for every display rotation. Check whether backlight PWM or an active charger causes false touches.
+
+### 5. Sensors & Trustworthy Readings
+
+```mermaid
+flowchart TD
+  Sensor["I²C sensor or analog front end"] --> Capture["Read sample, timestamp and status"]
+  Capture --> Valid{"Sample valid?"}
+  Valid -->|"Yes"| Cal["Convert units and apply calibration"]
+  Valid -->|"No"| Fault["Record fault or stale sample"]
+  Cal --> Output["Display, SD log or telemetry"]
+```
+
+1. **Digital sensor.** For a 3.3 V I²C temperature and humidity sensor, draw its local bypass capacitor, SDA and SCL pull-ups, and any address pin. Document the chosen address and check for conflicts with the touchscreen. When using a breakout, include onboard pull-ups in the effective resistance. Position the sensor away from the regulator and screen backlight.
+2. **Analog sensor.** Use the existing battery-divider example as a second channel. Verify ADC input range over all source and fault conditions, and check conversion settling with the actual source impedance. Compare several known voltages against a DMM. For resistive sensors, evaluate bias current, self-heating and cable noise before selecting the divider.
+3. **Firmware and validation.** Read the sensor's identity or status where supported. Log timestamp, units, raw and converted readings during calibration. Handle an invalid response, timeout or unplugged sensor explicitly rather than displaying an old value as current. Compare readings at two or more known conditions, then repeat with the screen and radio active. Preserve raw data so a calibration change can be checked later.
+
+### 6. Ethernet, Wi-Fi & Bluetooth LE
+
+| Link | Schematic and layout exercise | Bench exercise |
+|---|---|---|
+| SPI Ethernet | Start with a documented W5500 module with magnetics and RJ45. Route compatible SPI signals, dedicated chip select, reset and interrupt, plus the module's specified supply and decoupling. Verify MISO release before sharing with the display or SD, or allocate a separate SPI controller. A chip-down RJ45 design requires the vendor PHY, magnetics, termination, ESD and isolation guidance. | Connect to a lab switch. Verify link, DHCP or a documented static address, a ping to a known endpoint, and recovery after unplugging the cable. Repeat while writing to SD. |
+| Wi-Fi | Use the ESP32-S3 module's 2.4 GHz antenna and follow the keepout for the exact SKU. Keep the battery, display metal, copper and cables clear of the antenna region. Check supply transient margin under RF load. | Join a known lab AP. Record reconnection time and test telemetry with the enclosure closed, then repeat during a card write. |
+| Bluetooth LE | Use the module's BLE radio. Define a small GATT service for sensor status and a separate characteristic for configuration. For settings writes, require appropriate security and authorization. Budget antenna placement and radio time jointly with Wi-Fi. | Use a known test phone. Read and subscribe to sensor status, confirm unauthorized settings writes are rejected, and check reconnect after power cycling. Repeat while Wi-Fi carries telemetry. |
+
+The ESP32-S3 shares 2.4 GHz radio time between Wi-Fi and Bluetooth LE. Record latency and missed updates with each link alone and again with both active. Keep the wired and wireless link policies explicit in firmware. For a simple logger, prefer Ethernet when it has a usable route, fall back to Wi-Fi on link loss, and retain BLE for nearby setup and status. Queue local records during an outage and confirm they are delivered once connectivity returns.
+
+[WIZnet W5500 documentation](https://docs.wiznet.io/Product/Chip/Ethernet/W5500) · [Espressif RF coexistence guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/coexist.html)
+
+### 7. Integrate the Circuits & Test Combined Loads
+
+| Test | Record | Pass when |
+|---|---|---|
+| USB insertion and removal while logging | Input voltage, system rail, reset reason and SD write status | Rail remains within device limits, or reset and pending writes recover as designed. |
+| Full backlight, touch and RF activity | Rail minimum, enclosure temperature, touch events and sensor contrast with idle | No unexpected reset, false touches or unexplained measurement drift. |
+| Ethernet loss with Wi-Fi available | Interface change, queued records and recovery time | The device reaches its configured destination again within the design target and accounts for every queued record. |
+| Boot with all cables and peripherals attached | GPIO reset levels, module boot status and recovery access | The board starts normally and intended boot recovery remains available. |
+
+Build this in stages. Verify USB power and a minimal firmware image first, add the UI and sensors second, then add storage and networking. Add the battery power path after the USB-powered version is stable. Name each power rail and connector revision in the release notes so a firmware or board change can be traced to the corresponding schematic.
 
 ## PCB Layout, Fabrication & Bring-Up
 
