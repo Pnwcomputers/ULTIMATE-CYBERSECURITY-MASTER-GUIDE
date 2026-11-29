@@ -357,6 +357,6 @@
     "fixtures/dataset/ops/inventory.json": "a343fd8cd83850f1670bf800bbfc5cb88c35b179a28b1feb04b2b6c032369f6b",
     "fixtures/dataset/projects/design-spec.txt": "2becea921014e7d96776a486b987347f2bfe428665bc242260523c3cd726dfb7",
     "fixtures/dataset/projects/schedule.csv": "52d9abb5019385379872d1f7d297837f0217d40617b9ef835cc52e388c7e7fcd",
-    "simulate_destructive_event.py": "5a14baa5a8ce38ada698768f42862f6195af4d37c72cae1ee381afac877c7fae"
+    "simulate_destructive_event.py": "e845e6fdc866a5617207490cc9d8c5d615a559b5a47926c76d4f45686bd3c1c4"
   }
 }

@@ -6,7 +6,8 @@ and renames each one with a ``.pnwc-damaged`` suffix, so a restore test has
 something to recover from. It does no encryption, keeps no key, opens no
 network connection, does not persist and does not spread.
 
-Guard rails (any failure exits 2 and changes nothing):
+Guard rails (all checked before any file is touched; a refusal exits 2 and
+changes nothing):
 
 * ``--sandbox`` must be a directory that holds the marker file
   ``.pnwc-recovery-sandbox`` written by the lab runner;
@@ -15,7 +16,10 @@ Guard rails (any failure exits 2 and changes nothing):
   symlinks, devices or other special files), at most ``--max-files`` files.
 
 Exit status: 0 when every file was overwritten and renamed, 2 on a refusal or
-usage error. A JSON summary is printed on stdout.
+usage error. A JSON summary is printed on stdout. An OS error while damaging
+files (after the checks pass) is not caught: the script exits with a traceback
+(status 1) and the files it already processed stay damaged. That only ever
+affects the sandbox copy the checks above accepted.
 """
 from __future__ import annotations
 
