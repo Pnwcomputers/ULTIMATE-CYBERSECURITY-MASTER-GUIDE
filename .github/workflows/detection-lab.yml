@@ -7,7 +7,7 @@ on:
       - 'tools/tests/test_detection_lab.py'
       - '.github/workflows/detection-lab.yml'
   push:
-    branches: [main, feat/detection-engineering]
+    branches: [main]
     paths:
       - 'IncidentResponse/DetectionEngineering/labs/**'
       - 'tools/tests/test_detection_lab.py'
@@ -44,7 +44,8 @@ jobs:
       - name: Start pinned Wazuh manager (no published ports)
         run: |
           docker pull "$WAZUH_IMAGE"
-          docker run -d --name pnwc-wazuh-lab \
+          # No network: logtest is driven only through docker exec.
+          docker run -d --name pnwc-wazuh-lab --network none \
             -v "$PWD/$LAB_DIR/rules/wazuh/pnwc_detection_lab_rules.xml:/wazuh-config-mount/etc/rules/pnwc_detection_lab_rules.xml:ro" \
             "$WAZUH_IMAGE"
       - name: Install pinned Suricata (OISF stable PPA)

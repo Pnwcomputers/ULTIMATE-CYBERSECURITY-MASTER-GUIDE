@@ -165,6 +165,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | Hardware Testing | [Python Diagnostic Suite](./HardwareTesting/py/README.md) | Automated hardware tests and result reporting |
 | Incident Response | [Endpoint Visibility](./IncidentResponse/Endpoint-Visibility/README.md) | Sysmon, Linux audit/syslog, and Osquery telemetry |
 | Incident Response | [SIEM](./IncidentResponse/SIEM/README.md) | Centralized search and security monitoring guides |
+| Incident Response | [Detection Engineering](./IncidentResponse/DetectionEngineering/README.md) | One CI engine-verified canary lab on synthetic fixtures: Suricata PCAP replay, Wazuh logtest, Sigma validation and conversion, YARA-X |
 | Incident Response | [IDS & IPS](./IncidentResponse/IDS%26IPS/readme.md) | Wireless and wired intrusion detection guides |
 | Incident Response | [Honeypots](./IncidentResponse/HoneyPot/readme.md) | Raspberry Pi, Proxmox VM, ESP32-S3, OpenCanary, Cowrie and Wazuh reporting, with direct project guides |
 | Incident Response | [Digital Forensics](./IncidentResponse/Digital-Forensics/README.md) | Memory, disk, and live-response references |

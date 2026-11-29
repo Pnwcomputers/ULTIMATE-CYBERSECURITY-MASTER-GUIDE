@@ -392,7 +392,7 @@
     "fixtures/yara/malformed_rule.yar": "ec31bf636846fa7824c2fe4945960178d932261cacff358215e12411d9378322",
     "rules/sigma/proc_creation_win_pnwc_lab_canary.yml": "4cdbbe19c12d06fd1f7be0953dc10143d9dc3003c1ed2e4abfde3f863230511c",
     "rules/suricata/pnwc_detection_lab.rules": "ba1bc329a7a66d4c98135e11a5ae00ddaa53188534bbcd26af254c8323f8a6f4",
-    "rules/wazuh/pnwc_detection_lab_rules.xml": "9e3924348cbd14b0f64404d98f7848b6e3a66c88e29e479f3f1f51d868fca184",
+    "rules/wazuh/pnwc_detection_lab_rules.xml": "b36c9d4531def01eb9236ecf4cd1390d48496038ef70b7557e762f5baadc7f89",
     "rules/yara/pnwc_lab_canary.yar": "3d69abf38fdd7a31ae2a4d6b66f4b6a55270747b53e5ff4392af2e3f191a0dc4",
     "tools/logtest_client.py": "24f031db02dc1e8e8805955d64358b7513085ae711905860752372ce2d5c6df7"
   }

@@ -14,7 +14,7 @@ This lab gives each engine detection content and synthetic fixtures, then checks
 - **YARA-X 1.25.0** scans benign canary text files.
 
 > [!IMPORTANT]
-> **Authorization & safety:** every input is a synthetic, benign canary. Addresses come from RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) and names fall under `example.test` or `.invalid`. Nothing in the lab sends a packet. PCAPs are written to disk and replayed with `suricata -r`. The Wazuh container publishes no ports. Do not point these rules or tools at systems you are not authorized to test.
+> **Authorization & safety:** every input is a synthetic, benign canary. Addresses come from RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) and names fall under `example.test` or `.invalid`. No fixture is sent over a network: PCAPs are written to disk and replayed with `suricata -r`, and EVE lines go to `wazuh-logtest` through `docker exec`. The Wazuh container publishes no ports, although in CI it keeps Docker's default outbound network access; the workflow's only intended network use is pulling the pinned image and installing packages. Do not point these rules or tools at systems you are not authorized to test.
 
 ## Layout
 

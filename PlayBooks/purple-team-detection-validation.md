@@ -18,6 +18,8 @@ _Last reviewed: 2026-11-02 (references only; no attack simulations run)_
 
 *Conceptual architecture, not a deployed or exercised orchestrator.* CTI and AI-generated test suggestions require an explicit approval gate. A rule or a local fixture pass is **not** evidence of live SIEM/EDR detection; see the [evidence-level diagram](../Documentation/CANARY-DETECTION-VALIDATOR.md#evidence-levels--live-lab-verification).
 
+**Canonical reference:** [Detection Engineering Labs](../IncidentResponse/DetectionEngineering/README.md) — CI-executed synthetic fixture checks for Sigma validation and conversion, Wazuh logtest, Suricata PCAP replay and YARA-X. This playbook keeps the authorized Atomic Red Team procedure and worksheet; a lab fixture pass does not replace step 5 on an approved VM.
+
 ## A repeatable detection experiment
 
 1. Choose one control gap and MITRE ATT&CK technique from a **current**

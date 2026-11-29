@@ -4,6 +4,8 @@ _Last reviewed: 2026-11-24 (source mapping; no rules deployed)_
 
 **Prerequisites:** [SIEM index](README.md) · [Endpoint visibility](../Endpoint-Visibility/README.md) · [Purple Team exercises](../../PlayBooks/purple-team-detection-validation.md).
 
+**Canonical reference:** [Detection Engineering Labs](../DetectionEngineering/README.md) — the engine-verified home for reproducible detection fixtures. Its [Wazuh & Suricata canary lab](../DetectionEngineering/labs/wazuh-suricata/README.md) runs Suricata, `wazuh-logtest`, sigma-cli and YARA-X on synthetic positive, negative, malformed and duplicate inputs in CI. This page keeps the upstream source mapping, the promotion workflow and the pass criteria.
+
 ## Sources by role
 
 | Project | Reference application |
@@ -38,6 +40,8 @@ _Last reviewed: 2026-11-24 (source mapping; no rules deployed)_
 | Missing field | Predictable failure, gap documented |
 | Sensor offline | Health alert or acknowledged loss of visibility |
 | Correlation | Correct timestamps, event identity and confidence |
+
+For a worked example of steps 4 and 5 with recorded engine output, see the [canary lab's observed CI evidence](../DetectionEngineering/labs/wazuh-suricata/README.md#observed-ci-evidence). It covers synthetic inputs only, not ingestion, sensor health or correlation.
 
 ## PNWC sensor integration
 

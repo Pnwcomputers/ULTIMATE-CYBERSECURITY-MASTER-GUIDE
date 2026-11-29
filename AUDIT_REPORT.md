@@ -225,7 +225,7 @@ listed topic is **referenced in many files but lacks a dedicated section**.
 | ✅ Done | **Container & Kubernetes Security** | ~35 files; scattered | Delivered: [`ContainerSecurity/`](./ContainerSecurity/README.md) (image/runtime, escape, K8s RBAC/Pod Security) |
 | ✅ Done | **Cryptography** | ~24 files; only in cliff notes | Delivered: [`Cryptography/`](./Cryptography/README.md) (algorithms, applied crypto, post-quantum) |
 | ✅ Done | **Compliance / GRC** | ~82 mentions; no structured home | Delivered: [`Compliance/`](./Compliance/README.md) (NIST CSF 2.0, ISO 27001:2022, SOC 2, PCI DSS 4.0.1, CIS v8; GDPR/HIPAA/CCPA) |
-| Low | **Detection Engineering** | ~27 files; partial via SIEM | extend `IncidentResponse/` (Sigma/YARA rule authoring) |
+| ✅ Done | **Detection Engineering** | ~27 files; partial via SIEM | Addressed 2026-11-28: [`IncidentResponse/DetectionEngineering/`](./IncidentResponse/DetectionEngineering/README.md) (engine-verified Suricata, Wazuh logtest, Sigma and YARA-X canary lab; existing validation pages link to it) |
 
 Each new section should follow the house template (Purpose/Function/Goal/When to
 Use + a section README) and carry the standard safety header (F-09).
