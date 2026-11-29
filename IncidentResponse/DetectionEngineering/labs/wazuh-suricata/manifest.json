@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "lab": "pnwc-detection-lab-wazuh-suricata",
+  "engines": {
+    "suricata": {
+      "version": "8.0.8",
+      "apt_package": "suricata=1:8.0.8-0ubuntu0",
+      "apt_source": "ppa:oisf/suricata-stable",
+      "replay_flags": [
+        "-r",
+        "<pcap>",
+        "-c",
+        "/etc/suricata/suricata.yaml",
+        "-S",
+        "<rules>",
+        "-l",
+        "<dir>",
+        "-k",
+        "all",
+        "--runmode",
+        "single"
+      ]
+    },
+    "wazuh": {
+      "version": "v4.14.11",
+      "image": "wazuh/wazuh-manager:4.14.11",
+      "index_digest": "sha256:3d0e5752ea98cb3b036530074cd9851dce6ab1fa01122e0d939226b766389a6d",
+      "rules_mount": "/wazuh-config-mount/etc/rules/pnwc_detection_lab_rules.xml",
+      "logtest_socket": "/var/ossec/queue/sockets/logtest",
+      "logtest_location": "/var/log/suricata/eve.json"
+    },
+    "sigma": {
+      "packages": {
+        "sigma-cli": "4.0.1",
+        "pySigma": "2.1.2",
+        "pysigma-backend-splunk": "3.0.1",
+        "pysigma-pipeline-sysmon": "3.0.0",
+        "pysigma-pipeline-windows": "3.0.0"
+      }
+    },
+    "yara_x": {
+      "packages": {
+        "yara-x": "1.25.0"
+      }
+    }
+  },
+  "rule_files": {
+    "suricata": "rules/suricata/pnwc_detection_lab.rules",
+    "wazuh": "rules/wazuh/pnwc_detection_lab_rules.xml",
+    "sigma": "rules/sigma/proc_creation_win_pnwc_lab_canary.yml",
+    "yara_x": "rules/yara/pnwc_lab_canary.yar"
+  },
+  "lab_rule_ids": {
+    "suricata_sids": [
+      1007001,
+      1007002
+    ],
+    "wazuh_rule_ids": [
+      100601,
+      100602,
+      100603
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "suricata-http-positive",
+      "engine": "suricata",
+      "kind": "positive",
+      "input": "fixtures/pcap/suricata_http_positive.pcap",
+      "description": "Complete TCP/HTTP flow requesting the canary URI on Host example.test",
+      "expect": {
+        "returncode": 0,
+        "alert_sids": [
+          1007001
+        ]
+      }
+    },
+    {
+      "id": "suricata-http-negative",
+      "engine": "suricata",
+      "kind": "negative",
+      "input": "fixtures/pcap/suricata_http_negative.pcap",
+      "description": "Near-miss URI /lab-canary-7f3b (one character different)",
+      "expect": {
+        "returncode": 0,
+        "alert_sids": []
+      }
+    },
+    {
+      "id": "suricata-dns-positive",
+      "engine": "suricata",
+      "kind": "positive",
+      "input": "fixtures/pcap/suricata_dns_positive.pcap",
+      "description": "UDP DNS A query for canary-7f3a.example.test",
+      "expect": {
+        "returncode": 0,
+        "alert_sids": [
+          1007002
+        ]
+      }
+    },
+    {
+      "id": "suricata-dns-negative",
+      "engine": "suricata",
+      "kind": "negative",
+      "input": "fixtures/pcap/suricata_dns_negative.pcap",
+      "description": "Near-miss query canary-7f3a.example.test.invalid (fails endswith)",
+      "expect": {
+        "returncode": 0,
+        "alert_sids": []
+      }
+    },
+    {
+      "id": "suricata-http-malformed-checksum",
+      "engine": "suricata",
+      "kind": "malformed",
+      "input": "fixtures/pcap/suricata_http_malformed_checksum.pcap",
+      "description": "Canary request segment carries an invalid TCP checksum; replay uses -k all so it must be rejected",
+      "expect": {
+        "returncode": 0,
+        "alert_sids": []
+      }
+    },
+    {
+      "id": "suricata-http-duplicate",
+      "engine": "suricata",
+      "kind": "duplicate",
+      "input": "fixtures/pcap/suricata_http_duplicate.pcap",
+      "description": "Two canary flows from the same source 1 s apart; rule threshold type limit, track by_src, count 1, seconds 3600",
+      "expect": {
+        "returncode": 0,
+        "alert_sids": [
+          1007001
+        ]
+      }
+    },
+    {
+      "id": "wazuh-http-positive",
+      "engine": "wazuh",
+      "kind": "positive",
+      "input": "fixtures/wazuh/wazuh_http_alert_positive.jsonl",
+      "description": "EVE alert for sid 1007001",
+      "expect": {
+        "events": [
+          {
+            "rule_id": "100601",
+            "level": 10,
+            "alert": true,
+            "decoder": "json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wazuh-dns-positive",
+      "engine": "wazuh",
+      "kind": "positive",
+      "input": "fixtures/wazuh/wazuh_dns_alert_positive.jsonl",
+      "description": "EVE alert for sid 1007002",
+      "expect": {
+        "events": [
+          {
+            "rule_id": "100602",
+            "level": 10,
+            "alert": true,
+            "decoder": "json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wazuh-negative-other-sid",
+      "engine": "wazuh",
+      "kind": "negative",
+      "input": "fixtures/wazuh/wazuh_alert_negative_other_sid.jsonl",
+      "description": "EVE alert for unrelated local sid 1007099: only the built-in generic Suricata rule 86601 should fire",
+      "expect": {
+        "events": [
+          {
+            "rule_id": "86601",
+            "level": 3,
+            "alert": true,
+            "decoder": "json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wazuh-malformed-truncated",
+      "engine": "wazuh",
+      "kind": "malformed",
+      "input": "fixtures/wazuh/wazuh_alert_malformed_truncated.jsonl",
+      "description": "Truncated EVE JSON line: no Suricata or lab rule may match and no alert may be generated",
+      "expect": {
+        "events": [
+          {
+            "alert": false,
+            "rule_id_not_in": [
+              "100601",
+              "100602",
+              "100603",
+              "86600",
+              "86601",
+              "86602",
+              "86603",
+              "86604"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wazuh-http-duplicate",
+      "engine": "wazuh",
+      "kind": "duplicate",
+      "input": "fixtures/wazuh/wazuh_http_alert_duplicate.jsonl",
+      "description": "Same sid 1007001 EVE alert twice in one logtest session: first hits 100601, second hits frequency rule 100603",
+      "expect": {
+        "events": [
+          {
+            "rule_id": "100601",
+            "level": 10,
+            "alert": true
+          },
+          {
+            "rule_id": "100603",
+            "level": 12,
+            "alert": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "chain-suricata-http-to-wazuh",
+      "engine": "wazuh",
+      "kind": "positive",
+      "input": "suricata-eve:suricata-http-positive",
+      "description": "The real eve.json alert line Suricata wrote for suricata-http-positive, replayed into wazuh-logtest",
+      "expect": {
+        "events": [
+          {
+            "rule_id": "100601",
+            "level": 10,
+            "alert": true,
+            "decoder": "json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sigma-check-valid",
+      "engine": "sigma",
+      "kind": "positive",
+      "input": "rules/sigma/proc_creation_win_pnwc_lab_canary.yml",
+      "description": "sigma check --fail-on-issues on the lab rule",
+      "args": [
+        "check",
+        "--fail-on-issues"
+      ],
+      "expect": {
+        "returncode": 0,
+        "output_contains": [
+          "No validation issues found."
+        ]
+      }
+    },
+    {
+      "id": "sigma-convert-splunk",
+      "engine": "sigma",
+      "kind": "positive",
+      "input": "rules/sigma/proc_creation_win_pnwc_lab_canary.yml",
+      "description": "Convert with the splunk backend and the sysmon + splunk_windows pipelines; output must equal the golden query",
+      "args": [
+        "convert",
+        "-t",
+        "splunk",
+        "-p",
+        "sysmon",
+        "-p",
+        "splunk_windows"
+      ],
+      "expect": {
+        "returncode": 0,
+        "stdout": "source=\"WinEventLog:Microsoft-Windows-Sysmon/Operational\" EventCode=1 Image=\"*\\\\pnwc-lab-canary.exe\" CommandLine=\"*PNWC-LAB-CANARY-7F3A*\""
+      }
+    },
+    {
+      "id": "sigma-convert-without-pipeline",
+      "engine": "sigma",
+      "kind": "negative",
+      "input": "rules/sigma/proc_creation_win_pnwc_lab_canary.yml",
+      "description": "Converting for splunk without a processing pipeline must be refused",
+      "args": [
+        "convert",
+        "-t",
+        "splunk"
+      ],
+      "expect": {
+        "returncode": 2,
+        "output_contains": [
+          "Processing pipeline required by backend"
+        ]
+      }
+    },
+    {
+      "id": "sigma-check-malformed",
+      "engine": "sigma",
+      "kind": "malformed",
+      "input": "fixtures/sigma/malformed_missing_selection.yml",
+      "description": "Condition references an undefined detection identifier",
+      "args": [
+        "check",
+        "--fail-on-issues"
+      ],
+      "expect": {
+        "returncode": 1,
+        "output_contains": [
+          "missing_identifier"
+        ]
+      }
+    },
+    {
+      "id": "yara-positive",
+      "engine": "yara_x",
+      "kind": "positive",
+      "input": "fixtures/yara/canary_positive.txt",
+      "description": "Text file containing the canary marker once",
+      "expect": {
+        "matching_rules": [
+          "PNWC_Lab_Canary_Text"
+        ],
+        "pattern_match_counts": {
+          "$marker": 1
+        }
+      }
+    },
+    {
+      "id": "yara-negative",
+      "engine": "yara_x",
+      "kind": "negative",
+      "input": "fixtures/yara/canary_negative_near_miss.txt",
+      "description": "Near-miss marker ending 7F3B",
+      "expect": {
+        "matching_rules": [],
+        "pattern_match_counts": {}
+      }
+    },
+    {
+      "id": "yara-duplicate",
+      "engine": "yara_x",
+      "kind": "duplicate",
+      "input": "fixtures/yara/canary_duplicate.txt",
+      "description": "Marker present twice: the rule matches once and the pattern records two matches",
+      "expect": {
+        "matching_rules": [
+          "PNWC_Lab_Canary_Text"
+        ],
+        "pattern_match_counts": {
+          "$marker": 2
+        }
+      }
+    },
+    {
+      "id": "yara-malformed-rule",
+      "engine": "yara_x",
+      "kind": "malformed",
+      "input": "fixtures/yara/canary_positive.txt",
+      "description": "Rule whose condition names an undefined pattern must fail to compile",
+      "rule": "fixtures/yara/malformed_rule.yar",
+      "expect": {
+        "compile_error": true,
+        "error_code": "E025"
+      }
+    }
+  ],
+  "sha256": {
+    "fixtures/pcap/suricata_dns_negative.pcap": "5be9df2522eb7d6d44fcc45ab14c11319ead337db222c80ea70a2961bd8b72a0",
+    "fixtures/pcap/suricata_dns_positive.pcap": "727825c06e99dbdce47338c1bb0fba9c1a5b2f3170f7b32202562e4a2582a922",
+    "fixtures/pcap/suricata_http_duplicate.pcap": "c97fbe8a91de55405b06ba9d5522c6a61299cce7019577bcf1406fd3c12fd477",
+    "fixtures/pcap/suricata_http_malformed_checksum.pcap": "e06c007f5086217d15c043c6c7a6d0bce88692f1f40c756bd7d22e90ac41515f",
+    "fixtures/pcap/suricata_http_negative.pcap": "342586d22daeafaba237e4df69a0ff055b64d04e8cf17f815b34ce383f198f1b",
+    "fixtures/pcap/suricata_http_positive.pcap": "0710a087e450bb84d3690a1aba875cb8451f27161445851f7564467eb3b9ec71",
+    "fixtures/sigma/malformed_missing_selection.yml": "3e29563b1b042c5e582d46215d0e440154a84441dc2d997e4a958d29d3932a2a",
+    "fixtures/wazuh/wazuh_alert_malformed_truncated.jsonl": "82b36fdaf44c9b6b56f3d3deef858559887efb6e558d519625642f78d1542016",
+    "fixtures/wazuh/wazuh_alert_negative_other_sid.jsonl": "f7aba70024dc96fb7542c8bc9dde18487ba7165b1ad58c09d5472a30e8fb1595",
+    "fixtures/wazuh/wazuh_dns_alert_positive.jsonl": "1d6a2c69bd51f851c46a8fd8699d53a9a9e6bd080a084977918be837b00ab784",
+    "fixtures/wazuh/wazuh_http_alert_duplicate.jsonl": "3e39daf5b587051d13097aeda30f034b573ba5f0924ebde192d0132050df473f",
+    "fixtures/wazuh/wazuh_http_alert_positive.jsonl": "6dabb4eb32d9a75441b647c5300c3f5887165d44ce2a411a31b1f5e311c308e7",
+    "fixtures/yara/canary_duplicate.txt": "cc6cfaa760e7cf98f89b55f0fff3c1edd0dfbd414b4539875c927d0ea1a0cdf5",
+    "fixtures/yara/canary_negative_near_miss.txt": "ad3199a81e7695f9c3f1617bced01dc3275e33f182efd8a89c649a4fd3bdfd81",
+    "fixtures/yara/canary_positive.txt": "40edd6b85f1ad401c1abb02d7f853e03d850447fb1d276aeae5f3469aa14d45c",
+    "fixtures/yara/malformed_rule.yar": "ec31bf636846fa7824c2fe4945960178d932261cacff358215e12411d9378322",
+    "rules/sigma/proc_creation_win_pnwc_lab_canary.yml": "4cdbbe19c12d06fd1f7be0953dc10143d9dc3003c1ed2e4abfde3f863230511c",
+    "rules/suricata/pnwc_detection_lab.rules": "ba1bc329a7a66d4c98135e11a5ae00ddaa53188534bbcd26af254c8323f8a6f4",
+    "rules/wazuh/pnwc_detection_lab_rules.xml": "9e3924348cbd14b0f64404d98f7848b6e3a66c88e29e479f3f1f51d868fca184",
+    "rules/yara/pnwc_lab_canary.yar": "3d69abf38fdd7a31ae2a4d6b66f4b6a55270747b53e5ff4392af2e3f191a0dc4",
+    "tools/logtest_client.py": "24f031db02dc1e8e8805955d64358b7513085ae711905860752372ce2d5c6df7"
+  }
+}

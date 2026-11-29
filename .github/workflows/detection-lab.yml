@@ -1,0 +1,89 @@
+name: Detection engineering lab (engine-verified)
+
+on:
+  pull_request:
+    paths:
+      - 'IncidentResponse/DetectionEngineering/labs/**'
+      - 'tools/tests/test_detection_lab.py'
+      - '.github/workflows/detection-lab.yml'
+  push:
+    branches: [main, feat/detection-engineering]
+    paths:
+      - 'IncidentResponse/DetectionEngineering/labs/**'
+      - 'tools/tests/test_detection_lab.py'
+      - '.github/workflows/detection-lab.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LAB_DIR: IncidentResponse/DetectionEngineering/labs/wazuh-suricata
+  WAZUH_IMAGE: wazuh/wazuh-manager:4.14.11@sha256:3d0e5752ea98cb3b036530074cd9851dce6ab1fa01122e0d939226b766389a6d
+  SURICATA_PKG: suricata=1:8.0.8-0ubuntu0
+
+jobs:
+  engines:
+    name: Suricata, Wazuh logtest, Sigma and YARA-X fixtures
+    # ubuntu-latest now resolves to 26.04; the lab is pinned to 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Offline lab contract tests and deterministic PCAP generation
+        # *.pcap is git-ignored repo-wide; the generator output is pinned by the
+        # SHA-256 values in manifest.json, which run_lab.py re-checks.
+        run: |
+          python3 -B -m unittest discover -s tools/tests -p 'test_detection_lab.py' -v
+          python3 -B "$LAB_DIR/tools/gen_pcaps.py"
+      - name: Start pinned Wazuh manager (no published ports)
+        run: |
+          docker pull "$WAZUH_IMAGE"
+          docker run -d --name pnwc-wazuh-lab \
+            -v "$PWD/$LAB_DIR/rules/wazuh/pnwc_detection_lab_rules.xml:/wazuh-config-mount/etc/rules/pnwc_detection_lab_rules.xml:ro" \
+            "$WAZUH_IMAGE"
+      - name: Install pinned Suricata (OISF stable PPA)
+        run: |
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq software-properties-common
+          sudo add-apt-repository -y ppa:oisf/suricata-stable
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$SURICATA_PKG"
+          suricata -V
+      - name: Install pinned Sigma and YARA-X
+        run: |
+          python3 -m pip install --disable-pip-version-check -r "$LAB_DIR/requirements-lab.txt"
+          python3 -m pip freeze | grep -i -E '^(sigma-cli|pysigma|yara-x)' || true
+      - name: Run lab and write evidence manifest
+        run: |
+          python3 -B "$LAB_DIR/run_lab.py" --require-complete \
+            --wazuh-container pnwc-wazuh-lab \
+            --evidence "$RUNNER_TEMP/detection-lab-evidence.json"
+      - name: Evidence summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/detection-lab-evidence.json" ]; then
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("| fixture | engine | kind | status |"); print("|---|---|---|---|"); [print("| %s | %s | %s | %s |" % (r["id"], r["engine"], r["kind"], r["status"])) for r in d["results"]]; print(); print("summary: %s" % d["summary"])' \
+              "$RUNNER_TEMP/detection-lab-evidence.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Wazuh container diagnostics
+        if: failure()
+        run: |
+          docker ps -a
+          docker logs --tail 200 pnwc-wazuh-lab || true
+      - name: Upload evidence manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: detection-lab-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/detection-lab-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Stop Wazuh container
+        if: always()
+        run: docker rm -f pnwc-wazuh-lab || true

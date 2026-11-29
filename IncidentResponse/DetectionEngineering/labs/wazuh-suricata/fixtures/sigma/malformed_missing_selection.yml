@@ -1,0 +1,14 @@
+title: PNWC Lab Malformed Canary Rule
+id: 0c6f0b8e-5d55-4a59-9b0c-6a9f2d1e7a10
+status: experimental
+description: Intentionally broken Sigma rule; its condition references a detection identifier that does not exist.
+author: PNWC detection lab
+date: 2026-11-28
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\pnwc-lab-canary.exe'
+    condition: selection and missing_identifier
+level: low

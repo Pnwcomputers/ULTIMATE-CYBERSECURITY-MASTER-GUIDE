@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**448 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**450 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -25,7 +25,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | HardwareHacking | 16 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 4 | [Open section](#homelab) |
-| IncidentResponse | 43 | [Open section](#incidentresponse) |
+| IncidentResponse | 45 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
 | OPSEC | 10 | [Open section](#opsec) |
 | OSINT | 21 | [Open section](#osint) |
@@ -396,6 +396,8 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 | Document | Repository Path |
 | --- | --- |
+| [README — IncidentResponse/DetectionEngineering](./IncidentResponse/DetectionEngineering/README.md) | `IncidentResponse/DetectionEngineering/README.md` |
+| [README — IncidentResponse/DetectionEngineering/labs/wazuh-suricata](./IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md) | `IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md` |
 | [Digital-Forensics/Disks/autopsy_kape.md](./IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md) | `IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md` |
 | [Digital-Forensics/LiveData/live_data_collection.md](./IncidentResponse/Digital-Forensics/LiveData/live_data_collection.md) | `IncidentResponse/Digital-Forensics/LiveData/live_data_collection.md` |
 | [Digital-Forensics/Memory/volatility_cheatsheet.md](./IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md) | `IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md` |

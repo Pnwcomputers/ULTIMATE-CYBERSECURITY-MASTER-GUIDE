@@ -1,0 +1,4 @@
+Synthetic lab note.
+first: PNWC-LAB-CANARY-7F3A
+second: PNWC-LAB-CANARY-7F3A
+end of file

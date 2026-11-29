@@ -1,0 +1,17 @@
+title: PNWC Lab Canary Process Execution
+id: 2b6b9e97-31f3-49d6-897f-54d090b856a3
+status: experimental
+description: Detects execution of the benign PNWC detection-lab canary binary with its canary marker argument. Synthetic lab content only.
+author: PNWC detection lab
+date: 2026-11-28
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\pnwc-lab-canary.exe'
+        CommandLine|contains: 'PNWC-LAB-CANARY-7F3A'
+    condition: selection
+falsepositives:
+    - Authorized detection-lab runs of the canary binary
+level: low
