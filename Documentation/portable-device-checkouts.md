@@ -6,6 +6,18 @@ Use these procedures to qualify hardware, confirm its observation limits and gen
 
 ![Three portable devices and their distinct storage paths](../assets/diagrams/portable-device-data-paths.svg)
 
+```mermaid
+flowchart TD
+  Identify["Confirm board revision"] --> Match["Match vendor firmware target"]
+  Match --> Boot{"Boot and controls work?"}
+  Boot -->|"Yes"| Export["Verify expected SD or app export"]
+  Boot -->|"No"| Recover["Check power, cable and recovery mode"]
+  Recover --> Match
+  Export --> Record["Record firmware version and storage path"]
+```
+
+When diagnosing a custom board, use the [circuit design bring-up sequence](../HardwareHacking/CircuitDesign/README.md#pcb-layout-fabrication--bring-up) to check power, reset and peripheral interfaces before swapping firmware.
+
 ## OUI-Spy Unified Blue
 
 **Bench setup.** Confirm the board revision and ESP32-S3 target against the upstream project. Unified Blue and the older standalone Detector have separate instructions. Use the upstream board-matched release or installer with a data cable, record the tag, and confirm the mode labels after boot. Its configuration/dashboard AP is a transmitter even when the selected observation mode listens passively. Keep management access on the bench and change the mode's default credentials where supported.
