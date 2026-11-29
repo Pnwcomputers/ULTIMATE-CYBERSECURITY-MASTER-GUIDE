@@ -1,5 +1,7 @@
 # Drive Assessment & Forensic Write Blocking
 
+**Related reading:** [Portable device SD cards and exports](../../../Documentation/portable-device-sd-data.md) · [Encrypted storage and recovery considerations](../../../Cryptography/encrypted-storage.md)
+
 [Digital Forensics](../README.md) · [Disk Analysis With Autopsy & KAPE](./autopsy_kape.md) · [Hardware Testing](../../../HardwareTesting/README.md) · [Cable & Blocker Selection](../../../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables)
 
 Start with the goal and the condition of the device. An evidence acquisition prioritizes preservation, repeatability and documentation. A recovery job prioritizes readable data and may need to minimize reads on an unstable drive. In both cases, assess and image the source before repairing a filesystem or running stress tests.

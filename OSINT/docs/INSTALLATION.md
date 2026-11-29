@@ -1,5 +1,9 @@
 # Installation Guide
 
+**Related reading:** [Platform compatibility](COMPATIBILITY.md) · [Installation troubleshooting](TROUBLESHOOTING.md)
+
+**Section index:** [OSINT (Open Source Intelligence) Resources](../README.md)
+
 ## System Requirements
 
 ### Minimum Requirements

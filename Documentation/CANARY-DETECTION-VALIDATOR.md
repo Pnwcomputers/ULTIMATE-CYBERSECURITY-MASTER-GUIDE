@@ -1,5 +1,7 @@
 # Offline Canary Detection Evidence Validator
 
+**Section index:** [Technical Documentation](README.md)
+
 _Introduced November 11, 2026. This is an **evidence comparison tool**, **not** an attack engine, Wazuh emulator, SIEM connection, or hardware certification._
 
 **Canonical reference:** [Detection Engineering Labs](../IncidentResponse/DetectionEngineering/README.md) — engine-observed fixture results (Suricata, Wazuh logtest, Sigma, YARA-X) are recorded in each lab's evidence manifest. This page remains the reference for `tools/lab_detection_validator.py`, its input contracts and verdict semantics; lab evidence is not fed through this validator.

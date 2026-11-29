@@ -1,5 +1,7 @@
 # Flipper Zero Firmware & App Compatibility
 
+**Section index:** [Technical Documentation](README.md)
+
 [Flipper Zero Field Guide](flipper_zero_guide.md) · [Device Firmware Catalog](device-firmware-list.md) · [SD Card Data & Resources](portable-device-sd-data.md)
 
 ![Flipper firmware migration and restore checkpoints](../assets/diagrams/flipper-firmware-migration.svg)

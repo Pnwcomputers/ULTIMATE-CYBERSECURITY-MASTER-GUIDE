@@ -1,5 +1,9 @@
 # Portable Device SD Card Data & Resources
 
+**Related reading:** [USB and SD evidence acquisition](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md)
+
+**Section index:** [Technical Documentation](README.md)
+
 [Portable Device Checkouts](portable-device-checkouts.md) · [Flipper Firmware Comparison](flipper-firmware-comparison.md) · [Cyberdeck Evidence & Privacy](../Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md)
 
 ![Device examples arranged by media and export destination](../assets/diagrams/portable-device-data-paths.svg)

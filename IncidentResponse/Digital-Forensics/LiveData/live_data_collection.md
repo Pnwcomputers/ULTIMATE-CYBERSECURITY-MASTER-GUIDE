@@ -1,5 +1,7 @@
 # 🚨 Live Response Collection Guide
 
+**Section index:** [Digital Forensics (DFIR)](../README.md)
+
 ## 🎯 Purpose
 Live data collection and triage guide for capturing volatile evidence from a running system during incident response - covering memory acquisition, network state, process state, and persistence mechanisms before powering down.
 

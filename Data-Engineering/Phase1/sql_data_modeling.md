@@ -1,5 +1,7 @@
 # 🗃️ SQL & Data Modeling
 
+**Section index:** [Phase 1: Data Engineering Foundations](README.md)
+
 <div align="center">
 
 **Queries, joins, aggregates, window functions, constraints, transactions, indexes, and analytical models**

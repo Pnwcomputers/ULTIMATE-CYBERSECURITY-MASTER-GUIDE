@@ -1,5 +1,9 @@
 # Example Cyberdeck Engagement Plan — Fictional Training Scenario
 
+**Related reading:** [Evidence handling and approval boundaries](../docs/EVIDENCE_AND_PRIVACY.md)
+
+**Section index:** [Field/OTG CybSec Audit Cyberdeck: Reference Edition](../README.md)
+
 **Sample only. Not an authorization, contract, signed Rules of Engagement or legal advice.** Do not perform active client testing based on this example.
 
 | Field | Example Value |

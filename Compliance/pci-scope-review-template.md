@@ -1,5 +1,7 @@
 # PCI DSS Scope Review — Reusable Evidence Worksheet
 
+**Section index:** [Compliance & GRC](README.md)
+
 _Companion to the [PCI DSS 4.0.1 Scoping & Segmentation Field Guide](pci-dss-scoping.md). **Blank template only.** Do not commit completed client copies, real payment account data, production configurations, credential material, or private third-party agreements to a public repository._
 
 > [!CAUTION]

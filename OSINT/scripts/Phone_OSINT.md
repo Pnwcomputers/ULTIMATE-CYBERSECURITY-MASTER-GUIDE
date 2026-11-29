@@ -1,5 +1,7 @@
 # Phone Number OSINT Investigation Script
 
+**Section index:** [OSINT (Open Source Intelligence) Resources](../README.md)
+
 Script for automated phone number OSINT - carrier lookup, breach history, spam database checks, and reverse lookup URL generation. Supports single numbers, comma-separated lists, or a file of numbers.
 
 ## 🎯 Purpose

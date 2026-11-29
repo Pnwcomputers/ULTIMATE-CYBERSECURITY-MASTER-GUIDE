@@ -1,5 +1,7 @@
 # 🪟 Windows Sysmon Deployment Guide
 
+**Section index:** [Endpoint Visibility (Edr / Telemetry)](../README.md)
+
 ## 🎯 Purpose
 Windows Sysmon deployment guide - covering installation, configuration (SwiftOnSecurity, Olaf Hartong configs), and key event IDs for endpoint visibility, threat hunting, and incident response.
 

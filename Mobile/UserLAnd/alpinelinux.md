@@ -1,5 +1,7 @@
 # Alpine Linux Network Auditing Toolkit Guide
 
+**Related reading:** [Linux CLI reference](../../Documentation/devhints-cli-field-reference.md)
+
 ## 🎯 Purpose
 
 Provide a practical Alpine Linux reference for mobile network diagnostics and authorized client audits through UserLAnd.

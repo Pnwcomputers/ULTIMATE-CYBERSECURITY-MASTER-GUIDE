@@ -1,5 +1,7 @@
 # Breach Exposure Check AgentFlow
 
+**Section index:** [AnythingLLM Agentflow Documentation](README.md)
+
 ## Purpose
 
 Use Have I Been Pwned (HIBP) breach metadata to help an organization or account owner assess exposure. Run checks only for an account owner, a verified domain administrator, or an assessment expressly authorized in writing.

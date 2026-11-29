@@ -1,5 +1,7 @@
 # Email OSINT Investigation Script
 
+**Section index:** [OSINT (Open Source Intelligence) Resources](../README.md)
+
 Script for automated email OSINT - breach history (HaveIBeenPwned), paste exposure, Hunter.io verification, EmailRep reputation, LeakLookup credential search, Gravatar presence, and social media account checks.
 
 ## 🎯 Purpose

@@ -1,4 +1,6 @@
 # 🛠️ Core OSINT Toolkit
+
+**Section index:** [OSINT Investigator Playbook — Case Management & Evidence Collection](README.md)
 The playbook integrates the following industry-standard tools for deep reconnaissance:
 
 | Tool | Category | Primary Function |

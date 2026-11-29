@@ -1,5 +1,7 @@
 # ThreatIntelCheck AgentFlow
 
+**Section index:** [AnythingLLM Agentflow Documentation](README.md)
+
 ## Purpose
 
 Summarize provider-reported observations about one authorized IP address or domain for analyst review. Provider scores and labels are time-bound inputs, not proof of malicious activity, attribution, or a block decision.

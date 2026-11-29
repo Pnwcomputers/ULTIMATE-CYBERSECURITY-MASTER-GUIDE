@@ -1,5 +1,7 @@
 # Domain / IP Recon Investigation Script
 
+**Section index:** [OSINT (Open Source Intelligence) Resources](../README.md)
+
 Script for domain and IP OSINT. Provider lookups run by default. Direct Nmap, RustScan, Nuclei, Dirsearch, and WhatWeb probes require the explicit `--active` option and are limited to IPs supplied with `-i` or `-f`; addresses discovered by theHarvester are never scanned automatically.
 
 ## 🎯 Purpose

@@ -1,5 +1,7 @@
 # Evasion Engineering — Defensive Analysis
 
+**Section index:** [Tradecraft](README.md)
+
 > This guide explains evasion behaviors so defenders can recognize, investigate, and reduce them. It does not provide payload loaders, bypass code, injection procedures, or commands for disabling security controls. Behavior and telemetry vary by operating system, product, version, and configuration; no single signal proves malicious activity.
 
 ## Table of Contents

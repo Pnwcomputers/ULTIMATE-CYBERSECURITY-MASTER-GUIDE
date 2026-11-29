@@ -1,5 +1,7 @@
 # Cyberdeck Qualification Record — Blank Training Template
 
+**Section index:** [Field/OTG CybSec Audit Cyberdeck: Reference Edition](../README.md)
+
 [Acceptance Matrix](../docs/ACCEPTANCE_TESTS.md)
 
 Copy into a private, protected location before recording real equipment or case information. This blank template is not a passed test or authorization.

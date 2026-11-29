@@ -1,5 +1,7 @@
 # CompanyOSINT AgentFlow
 
+**Section index:** [AnythingLLM Agentflow Documentation](README.md)
+
 ## Purpose
 
 Summarize public, organization-level information from approved sources to support scope review. Treat each observation as a lead with provenance and uncertainty, not as proof of ownership, exposure, or vulnerability.

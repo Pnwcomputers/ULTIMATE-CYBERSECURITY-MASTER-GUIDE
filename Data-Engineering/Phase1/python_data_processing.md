@@ -1,5 +1,7 @@
 # 🐍 Python for Data Processing
 
+**Section index:** [Phase 1: Data Engineering Foundations](README.md)
+
 <div align="center">
 
 **Bounded memory, correct encoding, honest timestamps, and testable pipeline code**

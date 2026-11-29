@@ -1,5 +1,7 @@
 # 🦌 ELK Stack SIEM Deployment Guide
 
+**Section index:** [SIEM Deployment Guides](README.md)
+
 > **SECURITY STATUS — ISOLATED LAB ONLY**
 >
 > This walkthrough is undergoing security remediation. Existing examples

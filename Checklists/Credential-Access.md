@@ -1,4 +1,6 @@
 # Credential Access
+
+**Related reading:** [Identity containment and incident response](../Cloud/Identity/identity-incident-response.md)
 _Credential exposure risks and defensive detection coverage mapped to MITRE ATT&CK technique IDs. Source: Pentest Laboratories._
 
 **Purpose:** Summarizes credential exposure paths that defenders can inventory, monitor, and mitigate on Windows and Active Directory systems. The referenced techniques include credential stores, authentication prompts, password-filter changes, and Kerberos configuration weaknesses.
