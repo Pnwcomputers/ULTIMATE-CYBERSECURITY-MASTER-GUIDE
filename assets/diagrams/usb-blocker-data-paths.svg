@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+<title id="title">What passes through each USB connection?</title>
+<desc id="desc">A normal cable carries supported power and data, a charge-only path blocks USB device traffic, and a validated forensic blocker permits storage reads while rejecting writes.</desc>
+<rect width="880" height="300" rx="14" fill="#e7f2ff"/>
+<g font-family="sans-serif" font-size="18" fill="#17314c">
+<text x="25" y="37" font-weight="bold" font-size="25">What passes through each USB connection?</text>
+<rect x="25" y="61" width="830" height="61" rx="8" fill="white" stroke="#b6c9dc"/><text x="43" y="86" font-weight="bold">Known-good data cable</text><text x="43" y="108" font-size="15">Power if supported · data flows between host and peripheral</text>
+<rect x="25" y="133" width="830" height="61" rx="8" fill="white" stroke="#b6c9dc"/><text x="43" y="158" font-weight="bold">Charge-only cable or USB data blocker</text><text x="43" y="180" font-size="15">Compatible charging passes · verify that a known data device does not enumerate</text>
+<rect x="25" y="205" width="830" height="61" rx="8" fill="white" stroke="#b6c9dc"/><text x="43" y="230" font-weight="bold">Validated forensic write blocker</text><text x="43" y="252" font-size="15">Storage reads pass to the host · supported host writes to the evidence drive are blocked</text>
+</g>
+</svg>

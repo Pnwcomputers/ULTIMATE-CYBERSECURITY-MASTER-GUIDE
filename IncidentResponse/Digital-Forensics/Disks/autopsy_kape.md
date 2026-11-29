@@ -1,6 +1,8 @@
 
 # 💽 Disk Forensics Guide (Autopsy & KAPE)
 
+Start with [Drive Assessment & Forensic Write Blocking](./drive-assessment-write-blocking.md) to choose an acquisition path and validate the blocker before examining a working copy.
+
 ## 🎯 Purpose
 Disk forensics guide covering evidence acquisition practices, Autopsy (image and logical-source analysis), and KAPE (Kroll Artifact Parser and Extractor - targeted artifact collection and processing). KAPE collection is not a bit-for-bit disk image.
 

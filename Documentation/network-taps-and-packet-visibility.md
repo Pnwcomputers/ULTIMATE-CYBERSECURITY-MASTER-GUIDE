@@ -1,5 +1,7 @@
 # LAN TAPs, Passive & Active Network Taps, SPAN & Packet Visibility
 
+Use the [Wiring, Network Connectors & Data Cables guide](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) to verify copper category, optical media and polarity before selecting a TAP.
+
 _Reviewed: 2026-11-24. Product claims were checked against manufacturer documentation; no Ethernet link or throughput was physically tested._
 
 > [!CAUTION]

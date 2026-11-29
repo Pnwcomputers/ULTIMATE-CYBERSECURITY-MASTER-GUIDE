@@ -2,6 +2,8 @@
 
 [Cyberdeck Home](../README.md) · [Offline Helper](../tools/evidence_manifest.py) · [Example Metadata](../templates/EVIDENCE_RECORD.example.json)
 
+For disk and USB media, see [Drive Assessment & Forensic Write Blocking](../../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) and [Cable & Blocker Selection](../../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables).
+
 ## Local-First Handling
 
 ![Cyberdeck local-first evidence lifecycle from approved collection through encrypted originals, hash inventory, independent review and redacted sharing](../../assets/diagrams/cyberdeck-evidence-and-redaction-lifecycle.svg)

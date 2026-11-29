@@ -1,5 +1,7 @@
 # PNWC WinPE: Offline Recovery & Triage
 
+See [Drive Assessment & Forensic Write Blocking](./Disks/drive-assessment-write-blocking.md) for source identification, failing-drive stop conditions and recording image verification.
+
 _Integration prepared: 2026-11-23 · Boot & hardware validation: not performed._
 
 [PNWC WinPE Builder](https://github.com/Pnwcomputers/PNWC-WinPE-Builder) is the
