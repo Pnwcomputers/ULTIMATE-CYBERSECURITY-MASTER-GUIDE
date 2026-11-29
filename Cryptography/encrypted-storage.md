@@ -1,5 +1,7 @@
 # Encrypted Drives, Removable Storage, and Key Protection
 
+**Related reading:** [Write-blocked drive assessment](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md)
+
 _Last reviewed: 2026-11-20 (primary-source and visual review; no hardware, mount, key, or encryption operations performed)_
 
 Part of [Cryptography](./README.md) in the [Ultimate Cybersecurity Master Guide](../README.md).

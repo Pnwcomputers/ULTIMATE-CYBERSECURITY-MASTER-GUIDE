@@ -1,5 +1,7 @@
 # 🔷 Splunk SIEM Deployment Guide
 
+**Section index:** [SIEM Deployment Guides](README.md)
+
 ## 🎯 Purpose
 Splunk SIEM deployment guide - covering installation, index configuration, Universal Forwarder deployment, SPL search queries, dashboards, and detection rule development for Splunk Free (500MB/day) and Enterprise.
 

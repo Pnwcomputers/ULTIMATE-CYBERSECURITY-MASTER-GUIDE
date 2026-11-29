@@ -1,5 +1,7 @@
 # 🛡️ Kubernetes Admission, RBAC & Network Policy
 
+**Related reading:** [Software supply-chain assessment](software-supply-chain-assessment.md)
+
 _Last reviewed: 2026-11-28 (worked examples observed in [k8s-admission lab](labs/k8s-admission/README.md) CI run 46226561778, 24 of 24 cases, on a disposable kind v0.33.0 / Kubernetes v1.37.0 cluster; other statements are from Kubernetes and project documentation)_
 
 **Prerequisites:** [Kubernetes security](kubernetes.md) · [Container security](containers.md) · [Glossary](../GLOSSARY.md).

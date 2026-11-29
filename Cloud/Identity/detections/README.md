@@ -1,5 +1,9 @@
 # Identity Detections for Entra ID, AWS & Google Cloud
 
+**Related reading:** [Cloud identity incident response](../identity-incident-response.md)
+
+**Section index:** [Cloud Identity Security](../README.md)
+
 _Last reviewed: 2026-11-28 (44 of 44 cases passed in CI run 46223278498; synthetic events only)_
 
 **Prerequisites:** [Cloud security index](../../README.md) · [Detection Engineering index](../../../IncidentResponse/DetectionEngineering/README.md) · [Rule conversion & field mapping](../../../IncidentResponse/DetectionEngineering/rule-conversion-and-field-mapping.md) · Python 3.12 for a local run.

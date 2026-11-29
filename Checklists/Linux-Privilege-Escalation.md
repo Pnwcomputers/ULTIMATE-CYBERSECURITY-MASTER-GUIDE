@@ -1,5 +1,7 @@
 # Linux Privilege Escalation
 
+**Related reading:** [Linux audit logging and monitoring](../IncidentResponse/Endpoint-Visibility/Linux/auditd_syslog.md)
+
 ![Defensive Linux privilege exposure assessment from identifying exact distribution and installed package versions through sudo/SUID/cron configuration, vendor CVE applicability and approved remediation](../assets/diagrams/linux-privilege-risk-and-vendor-patch-triage.svg)
 
 *Conceptual risk triage, not an instruction to elevate privileges.* Distribution vendors often backport patches without changing upstream version numbers; [Canonical's Ubuntu CVE tracker](https://ubuntu.com/security/cves) and [Red Hat's security data](https://access.redhat.com/security/security-updates/) identify affected package builds and fixes. A `uname -r` release or downloaded exploit list is not sufficient to establish vulnerability or a safe exploit test.

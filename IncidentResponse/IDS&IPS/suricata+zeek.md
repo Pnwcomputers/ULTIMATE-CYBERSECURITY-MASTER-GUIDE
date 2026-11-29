@@ -1,5 +1,7 @@
 # 🛡️ Intrusion Detection & Intrusion Prevention with Suricata & Zeek
 
+**Section index:** [IDS & IPS Deployment Guides](readme.md)
+
 <div align="center">
 
 **Signature-based blocking + protocol-level network security monitoring, standalone or on a firewall VM**

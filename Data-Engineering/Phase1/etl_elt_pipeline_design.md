@@ -1,5 +1,7 @@
 # 🔄 ETL & ELT Pipeline Design
 
+**Section index:** [Phase 1: Data Engineering Foundations](README.md)
+
 <div align="center">
 
 **Staging, incremental loads, idempotent writes, checkpoints, backfills, and reconciliation**

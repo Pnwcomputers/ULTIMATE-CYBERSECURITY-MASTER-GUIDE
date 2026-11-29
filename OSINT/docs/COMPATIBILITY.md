@@ -1,5 +1,9 @@
 # Platform Compatibility
 
+**Related reading:** [Installation steps](INSTALLATION.md)
+
+**Section index:** [OSINT (Open Source Intelligence) Resources](../README.md)
+
 ## Compatibility Targets
 
 | Platform | Support target | Notes |

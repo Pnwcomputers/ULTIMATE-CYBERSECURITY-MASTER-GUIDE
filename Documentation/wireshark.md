@@ -1,6 +1,8 @@
 
 # 🦈 Wireshark Advanced Capture & Protocol Reference
 
+**Section index:** [Technical Documentation](README.md)
+
 > [!IMPORTANT]
 > **Canonical filter library:** [Wireshark Master Filter List](./wireshark-master-filters.md) · [Field Cheat Sheet](./wireshark-cheatsheet.md) · [133-entry validated filter catalog](./wireshark-filter-catalog.tsv). This existing page remains the **advanced capture/hardware reference**. The examples below contain explanatory comments inside some fenced blocks; paste only the actual filter expression, **not** a comment or a complete block. Filter matches do not prove that an attack occurred. Verify remote capture commands and hardware features before use.
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+<title id="title">Choose the acquisition path</title>
+<desc id="desc">Categorize the media before reading it. The three lanes describe physical damage, stable evidence, and unstable readable media.</desc>
+<rect width="880" height="300" rx="14" fill="#e7f2ff"/>
+<g font-family="sans-serif" font-size="18" fill="#17314c">
+<text x="25" y="37" font-weight="bold" font-size="25">Choose the acquisition path</text>
+<rect x="25" y="61" width="830" height="61" rx="8" fill="white" stroke="#b6c9dc"/><text x="43" y="86" font-weight="bold">Physical damage or severe instability</text><text x="43" y="108" font-size="15">Stop power cycling → preserve the drive, enclosure and labels → consult a recovery specialist</text>
+<rect x="25" y="133" width="830" height="61" rx="8" fill="white" stroke="#b6c9dc"/><text x="43" y="158" font-weight="bold">Stable media for evidence</text><text x="43" y="180" font-size="15">Source → validated write blocker → acquisition host → verified image on separate storage</text>
+<rect x="25" y="205" width="830" height="61" rx="8" fill="white" stroke="#b6c9dc"/><text x="43" y="230" font-weight="bold">Unstable but readable recovery media</text><text x="43" y="252" font-size="15">Source → controlled imaging → separate healthy destination → preserve image, logs and mapfile</text>
+</g>
+</svg>

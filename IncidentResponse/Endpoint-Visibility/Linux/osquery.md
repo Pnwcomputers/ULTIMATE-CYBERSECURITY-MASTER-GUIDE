@@ -1,5 +1,7 @@
 # 🔎 Osquery Deployment Guide
 
+**Section index:** [Endpoint Visibility (Edr / Telemetry)](../README.md)
+
 _Last reviewed: 2026-11-24_
 
 ## 🎯 Purpose

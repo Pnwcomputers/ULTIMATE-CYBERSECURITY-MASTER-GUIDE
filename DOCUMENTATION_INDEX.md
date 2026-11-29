@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**487 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**488 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -25,7 +25,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | HardwareHacking | 17 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 4 | [Open section](#homelab) |
-| IncidentResponse | 51 | [Open section](#incidentresponse) |
+| IncidentResponse | 52 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
 | OPSEC | 10 | [Open section](#opsec) |
 | OSINT | 21 | [Open section](#osint) |
@@ -427,6 +427,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [DetectionEngineering/testing-and-fixtures.md](./IncidentResponse/DetectionEngineering/testing-and-fixtures.md) | `IncidentResponse/DetectionEngineering/testing-and-fixtures.md` |
 | [DetectionEngineering/tuning-and-false-positives.md](./IncidentResponse/DetectionEngineering/tuning-and-false-positives.md) | `IncidentResponse/DetectionEngineering/tuning-and-false-positives.md` |
 | [Digital-Forensics/Disks/autopsy_kape.md](./IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md) | `IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md` |
+| [Digital-Forensics/Disks/drive-assessment-write-blocking.md](./IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) | `IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md` |
 | [Digital-Forensics/LiveData/live_data_collection.md](./IncidentResponse/Digital-Forensics/LiveData/live_data_collection.md) | `IncidentResponse/Digital-Forensics/LiveData/live_data_collection.md` |
 | [Digital-Forensics/Memory/volatility_cheatsheet.md](./IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md) | `IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md` |
 | [README — IncidentResponse/Digital-Forensics](./IncidentResponse/Digital-Forensics/README.md) | `IncidentResponse/Digital-Forensics/README.md` |

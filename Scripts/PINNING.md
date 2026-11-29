@@ -1,5 +1,9 @@
 # Tool pinning policy
 
+**Related reading:** [Dependency provenance and verification](../ContainerSecurity/software-supply-chain-assessment.md)
+
+**Section index:** [Security Scripts & Tools](README.md)
+
 `Scripts/pnwc_install_tools.sh` and `OSINT/Playbook/install_dependencies.sh`
 install third-party tools only at versions recorded in `Scripts/tool_pins.conf`.
 The file is **data, not code**: it is parsed line by line against a strict
