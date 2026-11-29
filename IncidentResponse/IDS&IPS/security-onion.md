@@ -34,9 +34,9 @@ Give operators the sizing and architecture facts to check before installing Secu
 
 - [What Security Onion Actually Is](#-what-security-onion-actually-is)
 - [Architecture & Node Types](#️-architecture--node-types)
-- [Hardware Sizing](#-hardware-sizing)
+- [Hardware Sizing](#️-hardware-sizing)
 - [Installation](#-installation)
-- [Post-Install Configuration](#-post-install-configuration)
+- [Post-Install Configuration](#️-post-install-configuration)
 - [Where the Pieces You Already Know Live](#-where-the-pieces-you-already-know-live)
 - [Common Gotchas](#-common-gotchas)
 - [⚠️ Security Notes](#️-security-notes)

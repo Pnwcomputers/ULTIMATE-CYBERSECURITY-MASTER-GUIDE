@@ -55,10 +55,10 @@ assessed and attacked, and how to harden and monitor each platform.
 
 - [Overview](#-overview)
 - [Shared Responsibility Model](#-shared-responsibility-model)
-- [Recurring Misconfiguration Classes](#-recurring-misconfiguration-classes)
-- [Assessment Tooling](#-assessment-tooling)
+- [Recurring Misconfiguration Classes](#️-recurring-misconfiguration-classes)
+- [Assessment Tooling](#️-assessment-tooling)
 - [Folder Contents](#-folder-contents)
-- [Security & Legal Disclaimer](#-security--legal-disclaimer)
+- [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Resources](#-resources)
 
 ---

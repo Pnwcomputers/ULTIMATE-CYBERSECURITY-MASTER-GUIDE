@@ -51,9 +51,9 @@ workloads are attacked and how to harden them, complementing the
 
 - [Overview](#-overview)
 - [The Container Threat Model](#-the-container-threat-model)
-- [Tooling](#-tooling)
+- [Tooling](#️-tooling)
 - [Folder Contents](#-folder-contents)
-- [Security & Legal Disclaimer](#-security--legal-disclaimer)
+- [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Resources](#-resources)
 
 ---

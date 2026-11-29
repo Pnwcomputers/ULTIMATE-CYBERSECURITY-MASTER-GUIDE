@@ -36,12 +36,12 @@ Get from a clean OS install to a fully dashboarded multi-honeypot deployment, un
 ## 📋 Table of Contents
 
 - [What T-Pot Actually Is](#-what-t-pot-actually-is)
-- [System Requirements](#-system-requirements)
+- [System Requirements](#️-system-requirements)
 - [Placement](#-placement)
 - [Installation](#-installation)
-- [Hive vs. Sensor (Distributed) Deployment](#-hive-vs-sensor-distributed-deployment)
+- [Hive vs. Sensor (Distributed) Deployment](#️-hive-vs-sensor-distributed-deployment)
 - [First Start & Remote Access](#-first-start--remote-access)
-- [Customizing Which Honeypots Run](#-customizing-which-honeypots-run)
+- [Customizing Which Honeypots Run](#️-customizing-which-honeypots-run)
 - [Maintenance](#-maintenance)
 - [Common Gotchas](#-common-gotchas)
 - [⚠️ Security Notes](#️-security-notes)

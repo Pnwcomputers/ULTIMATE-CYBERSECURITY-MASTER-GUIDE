@@ -39,7 +39,7 @@ Get Dionaea capturing real exploit payloads reliably, with the Docker path so th
 - [Dionaea vs. Connection-Logging Honeypots](#-dionaea-vs-connection-logging-honeypots)
 - [Deployment Workflow](#-deployment-workflow)
 - [Installation — Docker (recommended)](#-installation--docker-recommended)
-- [Installation — From Source (alternative)](#-installation--from-source-alternative)
+- [Installation — From Source (alternative)](#️-installation--from-source-alternative)
 - [Ports & Services](#-ports--services)
 - [Where Captured Samples Land](#-where-captured-samples-land)
 - [Common Gotchas](#-common-gotchas)

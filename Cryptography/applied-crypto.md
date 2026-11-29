@@ -4,7 +4,7 @@
 > Educational reference. Use maintained cryptographic libraries and, where policy
 > requires them, validated modules in their approved configurations. The failures
 > below include protocol and implementation **misuses**. See the
-> [section notice](README.md#-important-notice).
+> [section notice](README.md#️-important-notice).
 
 ## 🎯 Purpose
 
