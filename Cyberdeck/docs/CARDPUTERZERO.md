@@ -38,6 +38,18 @@ The switch changes where the CM0 USB connection goes. In device mode, expect the
 
 [M5Stack usage and interface guide](https://docs.m5stack.com/en/compute/cardputerzero/usage)
 
+```mermaid
+flowchart TD
+  Role{"What are you connecting?"}
+  Role -->|"Peripheral or Ethernet"| Host["Host mode · switch right/down"]
+  Role -->|"Workstation for recovery"| Device["Device mode · switch left/up"]
+  Role -->|"Charger"| Charge["Either mode · USB-C2"]
+  Host --> Hub["USB-A, USB-C1, expansion USB or Ethernet"]
+  Device --> Cable["USB-C2 data cable"]
+```
+
+For the difference between a USB device connection, charge input and negotiated power, see [USB-C Data, Power & PD](../../HardwareHacking/CircuitDesign/README.md#usb-c-data-power--pd).
+
 ## Install & Recover The System
 
 1. For a stock standard unit, first try its supplied card. For Lite or a clean installation, use a spare microSD and a reader on a trusted computer. Back up any existing data before writing.
