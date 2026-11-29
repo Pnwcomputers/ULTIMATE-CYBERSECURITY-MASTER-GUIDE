@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="435" viewBox="0 0 920 435" role="img" aria-labelledby="title desc">
+  <title id="title">What each KiCad export tells the manufacturer</title>
+  <desc id="desc">Gerber and drill geometry, BOM component identity, and positions with coordinates and rotation converge in the assembler preview. D1 is an example of a polarized part to inspect.</desc>
+  <rect width="920" height="435" rx="16" fill="#edf5ff"/>
+  <g font-family="sans-serif" font-size="17" fill="#132a43">
+    <text x="32" y="39" font-size="25">What each KiCad export tells the manufacturer</text>
+    <rect x="34" y="88" width="228" height="77" rx="9" fill="#fff" stroke="#2d5981" stroke-width="2"/><text x="48" y="117" font-size="19">Gerber + drill</text><text x="48" y="143" font-size="15">Board layers and holes</text><rect x="34" y="188" width="228" height="77" rx="9" fill="#fff" stroke="#2d5981" stroke-width="2"/><text x="48" y="217" font-size="19">BOM</text><text x="48" y="243" font-size="15">Reference → exact part</text><rect x="34" y="288" width="228" height="77" rx="9" fill="#fff" stroke="#2d5981" stroke-width="2"/><text x="48" y="317" font-size="19">CPL / positions</text><text x="48" y="343" font-size="15">Reference → XY, side, rotation</text><rect x="562" y="184" width="320" height="92" rx="9" fill="#fff" stroke="#2d5981" stroke-width="2"/><text x="576" y="213" font-size="19">Assembly preview · D1</text><text x="576" y="239" font-size="15">Check cathode mark and board side</text><path d="M262 126 H398 V207 H562 M262 226 H562 M262 326 H398 V253 H562" fill="none" stroke="#2d5981" stroke-width="3"/><text x="34" y="407" font-size="18">Use the same board revision and reference designators across exports.</text>
+  </g>
+</svg>
