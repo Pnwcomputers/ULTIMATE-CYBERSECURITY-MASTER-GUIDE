@@ -54,7 +54,7 @@
     "triage_control_id": {"pattern": "MS\\.[A-Z]+\\.\\d+\\.\\d+v\\d+"},
     "plan_control_id": {"pattern": "MS\\.[A-Z]+\\.\\d+\\.\\d+v\\d+"},
     "scuba_result": {"enum": ["Pass", "Fail", "Warning", "N/A", "Omitted", "Incorrect Result", "Error - Test results missing", "Error"]},
-    "criticality": {"enum": ["Shall", "Should", "Shall/3rd Party", "Should/3rd Party", "Shall/Not-implemented", "Should/Not-implemented"]},
+    "criticality": {"enum": ["Shall", "Should", "Shall/3rd Party", "Should/3rd Party", "Shall/Not-implemented", "Should/Not-implemented", "Shall/Not-Implemented", "Should/Not-Implemented"]},
     "disposition": {"enum": ["verified noncompliance", "approved exception", "not applicable", "inconclusive"]},
     "remediation_completion_date": {"pattern": "\\d{4}-\\d{2}-\\d{2}", "also": ["Not scheduled"]},
     "method_parity": {"enum": ["full repeat of original test", "partial repeat", "documentation review only"]},

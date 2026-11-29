@@ -90,7 +90,7 @@ Every item has a unique ID and a hash, and every change of custody is recorded w
 ## 📚 Sources
 
 - [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) (August 2006): chain of custody and data collection logging.
-- [SWGDE Best Practices for Digital Evidence Collection](https://www.swgde.org/documents/published-complete-listing/18-f-002-swgde-best-practices-for-digital-evidence-collection/), 18-F-002 version 1.0 (2018-07-11, published). SWGDE posted version 2.0 (2025-06-30) as a draft for public comment; it is not final. This template paraphrases SWGDE and does not imply SWGDE endorsement.
+- [SWGDE Best Practices for Digital Evidence Collection](https://www.swgde.org/18-f-002-2-0/), 18-F-002-2.0 (2025-11-20, Final Approved Document; approved by SWGDE vote 2025-11-18). It replaces [version 1.0](https://www.swgde.org/documents/published-complete-listing/18-f-002-swgde-best-practices-for-digital-evidence-collection/) (2018-07-11); both versions carry the chain-of-custody wording quoted here (section 14 in 2.0, section 7 in 1.0). This template paraphrases SWGDE and does not imply SWGDE endorsement.
 - [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (April 2025), RS.AN-06 and RS.AN-07.
 - [ISO/IEC 27037:2012](https://www.iso.org/standard/44381.html): title and scope only.
 

@@ -1286,7 +1286,7 @@ Recommended report section order:
 5. **Recommendations** - Prioritized remediation steps
 6. **Conclusion** - Summary and next steps, including any approved retest
 
-Methodology details (tools with versions, procedures, timeline, limitations) and appendices (detailed findings, sanitized tool output and raw data) complete the report. A fill-in template is in [Report Writing](#report-writing).
+Methodology details (tools with versions, procedures, timeline, limitations) and appendices (detailed findings, sanitized tool output and raw data) complete the report. A fill-in template is in [Report Writing](#report-writing); the full set of validated templates is in [Report Templates](Templates/README.md).
 
 Severity bands for software and hardware vulnerabilities follow the CVSS qualitative scale; prefer CVSS v4.0 for new findings and include the vector string:
 
@@ -1307,6 +1307,10 @@ Severity is a scored rating, not a measure of how easy a flaw is to exploit. For
 ---
 
 ## Report Writing
+
+The template below is a minimal counts-only outline. The maintained versions in [Templates/](Templates/README.md) add document control, scope, methodology, CVSS v4.0 vectors, remediation tracking, retest records and filled examples; CI checks their structure and CVSS vector grammar, not their content.
+
+**Canonical reference:** [Executive Summary Template](Templates/executive-summary.md) — this section is a summary.
 
 ### Executive Summary Template
 ```markdown

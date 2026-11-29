@@ -62,7 +62,7 @@ _Last reviewed: 2026-11-29_
 
 | Field | Value |
 | --- | --- |
-| Lessons learned (`lessons_learned`) | The alert carried enough fields (flow tuple, signature ID and revision) to scope the event without other data. Wazuh logtest gave no processing time, so detection latency could not be measured |
+| Lessons learned (`lessons_learned`) | The alert carried enough fields (flow tuple, application protocol, signature ID and message) to scope the event without other data. Wazuh logtest gave no processing time, so detection latency could not be measured |
 | Improvement actions (`improvement_actions`) | Add a live-sensor test that records alert delivery time (owner: Analyst E) |
 | After-action owner (`after_action_owner`) | Incident Lead F (synthetic) |
 

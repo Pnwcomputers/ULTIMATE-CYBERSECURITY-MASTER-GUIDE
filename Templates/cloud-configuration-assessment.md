@@ -13,7 +13,7 @@ Reports a configuration compliance assessment of a cloud tenant against a publis
 
 ## ⚙️ Function
 
-Uses the per-control fields of CISA ScubaGear v2.0.0 output (Control ID, Requirement, Result, Criticality, Details) and the extra columns its `ActionPlan.csv` adds for each failed control (Non-Compliance Reason, Remediation Completion Date, Justification). Reviewer dispositions follow the four triage outcomes in the repository's [SCuBA guide](../Cloud/m365-scuba-assessment.md#client-report-fields).
+Uses the per-control fields of CISA ScubaGear v2.0.0 output (Control ID, Requirement, Result, Criticality, Details) and the extra columns its `ActionPlan.csv` adds for each control whose Result is `Fail`, that is, each failed `Shall` control (Non-Compliance Reason, Remediation Completion Date, Justification). Reviewer dispositions follow the four triage outcomes in the repository's [SCuBA guide](../Cloud/m365-scuba-assessment.md#client-report-fields).
 
 ## 🏆 Goal
 
@@ -28,7 +28,7 @@ Every result that is not `Pass` is triaged, and tool errors, omissions and manua
 ## 🧭 Result & Triage Values
 
 - **ScubaGear Result** values in v2.0.0 output: `Pass`, `Fail`, `Warning`, `N/A` (usually a manual check), `Omitted`, `Incorrect Result`, `Error - Test results missing` and `Error`. In ScubaGear's report code, a failed `Should` control shows as `Warning`, and a control whose criticality ends in `3rd Party` or `Not-Implemented` shows as `N/A`.
-- **Criticality** values documented in the v2.0.0 output schema: `Shall`, `Should`, `Shall/3rd Party`, `Should/3rd Party`, `Shall/Not-implemented` and `Should/Not-implemented`.
+- **Criticality** values documented in the v2.0.0 output schema: `Shall`, `Should`, `Shall/3rd Party`, `Should/3rd Party`, `Shall/Not-implemented` and `Should/Not-implemented`. The v2.0.0 Rego policies and sample `ScubaResults.csv` spell the last two `Shall/Not-Implemented` and `Should/Not-Implemented`; copy whichever spelling your output contains.
 - **Reviewer disposition** for each non-pass result: `verified noncompliance`, `approved exception`, `not applicable` or `inconclusive`. These are reviewer decisions, not ScubaGear output.
 - ScubaGear writes each run to a new time-stamped folder. Keep the whole folder, because a summary CSV alone does not hold all the exported evidence.
 
@@ -80,7 +80,7 @@ Every result that is not `Pass` is triaged, and tool errors, omissions and manua
 
 ## 🛠️ Action Plan
 
-<!-- The first four columns match ScubaGear's ActionPlan.csv; Owner is added here. Remediation Completion Date is agreed with the owner, or Not scheduled. -->
+<!-- The first four columns are taken from ScubaGear's ActionPlan.csv, which also repeats every ScubaResults.csv column; Owner is added here. Remediation Completion Date is agreed with the owner, or Not scheduled. -->
 
 | Control ID | Non-Compliance Reason | Remediation Completion Date | Justification | Owner |
 | --- | --- | --- | --- | --- |

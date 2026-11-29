@@ -34,7 +34,7 @@ _Last reviewed: 2026-11-29_
 | Control ID | Requirement | Result | Criticality | Details |
 | --- | --- | --- | --- | --- |
 | MS.AAD.1.1v1 | Legacy authentication SHALL be blocked. | Pass | Shall | Illustrative: a conditional access policy blocks legacy authentication for all users |
-| MS.AAD.2.2v1 | A notification SHOULD be sent to the administrator when high-risk users are detected. | Warning | Should | Illustrative: no risky-user notification recipient configured |
+| MS.AAD.3.7v1 | Managed devices SHOULD be required for authentication. | Warning | Should | Illustrative: no conditional access policy requires a compliant or hybrid-joined device |
 | MS.AAD.3.1v1 | Phishing-resistant MFA SHALL be enforced for all users. | Fail | Shall | Illustrative: policy excludes a pilot group still on app-based MFA |
 | MS.AAD.7.1v1 | A minimum of two users and a maximum of eight users SHALL be provisioned with the Global Administrator role. | Error | Shall | Illustrative: role assignment data could not be read during the run |
 | MS.EXO.4.1v1 | A DMARC policy SHALL be published for every second-level domain. | Fail | Shall | Illustrative: no DMARC record found for one accepted domain |
@@ -43,7 +43,7 @@ _Last reviewed: 2026-11-29_
 
 | Control ID | Disposition | Reviewer Note | Evidence Ref |
 | --- | --- | --- | --- |
-| MS.AAD.2.2v1 | verified noncompliance | Confirmed in the admin portal that no recipient is set | Screenshot SC-EX-001 (synthetic) |
+| MS.AAD.3.7v1 | verified noncompliance | Confirmed in the admin portal that no conditional access policy grants access only to compliant or hybrid-joined devices | Screenshot SC-EX-001 (synthetic) |
 | MS.AAD.3.1v1 | approved exception | Pilot group exempt until FIDO2 keys are issued; compensating sign-in risk policy in place; review 2027-01-31 | Exception record EXC-EX-001 (synthetic) |
 | MS.AAD.7.1v1 | inconclusive | Tool error, not a pass: rerun after the assessment account's directory read permission is confirmed | Run log excerpt LOG-EX-001 (synthetic) |
 | MS.EXO.4.1v1 | verified noncompliance | DNS lookup during the window confirmed no DMARC record for the domain | DNS query record DNS-EX-001 (synthetic) |

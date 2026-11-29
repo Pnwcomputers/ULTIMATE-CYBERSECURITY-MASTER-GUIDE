@@ -41,6 +41,10 @@ _Last reviewed: 2026-11-02 (documentation review; no issue tracker installed)_
 | Retest | New evidence, tester and result |
 | Data handling | Recipients, retention and legal hold |
 
+The [vulnerability finding](../Templates/vulnerability-finding.md), [remediation tracker](../Templates/remediation-tracker.md) and [retest and closure](../Templates/retest-and-closure-report.md) templates turn this schema into fill-in records checked by `tools/validate_report_templates.py`. This page stays the canonical case process; the templates hold the field-level report format.
+
+**Canonical reference:** [Report Templates](../Templates/README.md) — this section is a summary.
+
 ## Integration guardrails
 
 Avoid automatically uploading raw scans, employee identities, network maps or incident evidence to a hosted service without an approved data processing agreement. For later automation use idempotent import keys based on engagement, asset and check ID; never equate a successful import with a verified flaw. Test retention and restoration before use.
