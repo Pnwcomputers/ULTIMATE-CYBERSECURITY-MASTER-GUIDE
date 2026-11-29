@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**508 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**517 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -38,7 +38,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Templates | 19 | [Open section](#templates) |
 | Tradecraft | 14 | [Open section](#tradecraft) |
 | Wardriving | 12 | [Open section](#wardriving) |
-| WebAppSecurity | 5 | [Open section](#webappsecurity) |
+| WebAppSecurity | 14 | [Open section](#webappsecurity) |
 | assets | 3 | [Open section](#assets) |
 | uConsole | 7 | [Open section](#uconsole) |
 
@@ -690,10 +690,19 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Document | Repository Path |
 | --- | --- |
 | [README — WebAppSecurity](./WebAppSecurity/README.md) | `WebAppSecurity/README.md` |
+| [api-authorization.md](./WebAppSecurity/api-authorization.md) | `WebAppSecurity/api-authorization.md` |
+| [api-threat-modeling.md](./WebAppSecurity/api-threat-modeling.md) | `WebAppSecurity/api-threat-modeling.md` |
+| [file-upload-and-parser-boundaries.md](./WebAppSecurity/file-upload-and-parser-boundaries.md) | `WebAppSecurity/file-upload-and-parser-boundaries.md` |
+| [README — WebAppSecurity/labs/secure-api](./WebAppSecurity/labs/secure-api/README.md) | `WebAppSecurity/labs/secure-api/README.md` |
 | [methodology.md](./WebAppSecurity/methodology.md) | `WebAppSecurity/methodology.md` |
+| [oauth-oidc-implementation.md](./WebAppSecurity/oauth-oidc-implementation.md) | `WebAppSecurity/oauth-oidc-implementation.md` |
 | [owasp-assessment-and-nuclei.md](./WebAppSecurity/owasp-assessment-and-nuclei.md) | `WebAppSecurity/owasp-assessment-and-nuclei.md` |
 | [owasp-top-10.md](./WebAppSecurity/owasp-top-10.md) | `WebAppSecurity/owasp-top-10.md` |
+| [rate-limiting-and-resource-exhaustion.md](./WebAppSecurity/rate-limiting-and-resource-exhaustion.md) | `WebAppSecurity/rate-limiting-and-resource-exhaustion.md` |
+| [secure-error-handling.md](./WebAppSecurity/secure-error-handling.md) | `WebAppSecurity/secure-error-handling.md` |
+| [session-and-token-lifecycle.md](./WebAppSecurity/session-and-token-lifecycle.md) | `WebAppSecurity/session-and-token-lifecycle.md` |
 | [sqlmap-guide.md](./WebAppSecurity/sqlmap-guide.md) | `WebAppSecurity/sqlmap-guide.md` |
+| [webhooks-graphql-and-grpc.md](./WebAppSecurity/webhooks-graphql-and-grpc.md) | `WebAppSecurity/webhooks-graphql-and-grpc.md` |
 
 ## assets
 

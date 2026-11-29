@@ -352,6 +352,9 @@ AKIA[0-9A-Z]{16}
 ^\$2[aby]?\$\d{2}\$[./A-Za-z0-9]{53}$
 ~~~
 
+The JWT pattern matches only the three-part compact shape; a match is not validation.
+**Canonical reference:** [OAuth 2.0 & OIDC implementation](../WebAppSecurity/oauth-oidc-implementation.md) for signature, algorithm and claim checks.
+
 ### Log Analysis & SIEM
 ~~~
 # Syslog timestamp (RFC 3164)

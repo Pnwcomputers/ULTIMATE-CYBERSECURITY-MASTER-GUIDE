@@ -165,6 +165,10 @@ Server-Side Template Injection Prevention Cheat Sheet](https://cheatsheetseries.
 - Return generic errors to users and keep sensitive diagnostic details in access-
   controlled logs.
 
+**Canonical reference:** [File upload & parser boundaries](WebAppSecurity/file-upload-and-parser-boundaries.md) (XML and uploads),
+[Webhooks, GraphQL & gRPC](WebAppSecurity/webhooks-graphql-and-grpc.md) (GraphQL limits) and
+[Secure error handling](WebAppSecurity/secure-error-handling.md) (error responses).
+
 OWASP's [Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)
 and [NoSQL Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html)
 provide additional prevention guidance.

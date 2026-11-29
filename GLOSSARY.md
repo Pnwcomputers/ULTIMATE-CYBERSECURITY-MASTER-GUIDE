@@ -2,7 +2,7 @@
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](./Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
-_Last reviewed: 2026-11-28 (supply-chain, Kubernetes, and backup and recovery terms added from primary sources)_
+_Last reviewed: 2026-11-29 (supply-chain, Kubernetes, backup and recovery, and web/API terms added from primary sources)_
 
 A quick reference for acronyms and terms used across this repository. Terms are grouped by domain; within each group they are alphabetical. Link to a term with an anchor, e.g. `[C2](GLOSSARY.md#c2--command-and-control)`.
 
@@ -121,6 +121,14 @@ See the [Wireshark filters](./Documentation/wireshark.md) and [deauthentication 
 - **RPO — Recovery Point Objective:** "The point in time to which data must be recovered after an outage" (NIST glossary, from SP 800-34 Rev. 1); in practice, how much recent data loss is acceptable. <https://csrc.nist.gov/glossary/term/recovery_point_objective>
 - **RTO — Recovery Time Objective:** "The overall length of time an information system's components can be in the recovery phase before negatively impacting the organization's mission or mission/business processes" (NIST glossary, from SP 800-34 Rev. 1). <https://csrc.nist.gov/glossary/term/recovery_time_objective>
 - **WORM — Write Once Read Many:** Storage that lets data be written once and then only read until its retention ends (acronym as expanded in NIST SP 800-209). Amazon S3 Object Lock is one implementation: it requires S3 Versioning, and in compliance mode no user, including the root user, can overwrite or delete a protected object version during its retention period. <https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html>
+
+## Web & API Security
+
+- **BFLA — Broken Function Level Authorization:** OWASP API5:2023. Complex access-control policies and an unclear separation between administrative and regular functions lead to authorization flaws that let an attacker reach other users' resources or administrative functions. <https://api-security.owasp.org/editions/2023/en/0x11-t10/> · See [WebAppSecurity/api-authorization.md](WebAppSecurity/api-authorization.md).
+- **BOLA — Broken Object Level Authorization:** OWASP API1:2023. APIs expose endpoints that handle object identifiers, so an object-level authorization check is needed in every function that accesses a data source using an ID from the user. <https://api-security.owasp.org/editions/2023/en/0x11-t10/> · See [WebAppSecurity/api-authorization.md](WebAppSecurity/api-authorization.md).
+- **DPoP — Demonstrating Proof of Possession:** RFC 9449 (September 2023) mechanism for sender-constraining OAuth 2.0 access and refresh tokens at the application level, so a replayed token can be detected. The client sends a `DPoP` header holding a proof JWT with `typ` `dpop+jwt`, signed by a key whose public part is in the JWT header. <https://www.rfc-editor.org/rfc/rfc9449> · See [WebAppSecurity/oauth-oidc-implementation.md](WebAppSecurity/oauth-oidc-implementation.md).
+- **PKCE — Proof Key for Code Exchange:** RFC 7636 (pronounced "pixy") mitigation for authorization code interception. The client sends `code_challenge` = BASE64URL(SHA256(`code_verifier`)) with method `S256` and proves possession of the verifier when redeeming the code. RFC 9700 (BCP 240) says "Public clients MUST use PKCE". <https://www.rfc-editor.org/rfc/rfc7636> · See [WebAppSecurity/oauth-oidc-implementation.md](WebAppSecurity/oauth-oidc-implementation.md).
+- **Problem Details:** RFC 9457 (July 2023, obsoletes RFC 7807) format for machine-readable error details in HTTP API responses, served as `application/problem+json` with the members `type`, `status`, `title`, `detail` and `instance`. <https://www.rfc-editor.org/rfc/rfc9457> · See [WebAppSecurity/secure-error-handling.md](WebAppSecurity/secure-error-handling.md).
 
 ## Frameworks & Standards
 

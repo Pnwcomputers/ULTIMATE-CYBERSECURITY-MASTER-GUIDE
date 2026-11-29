@@ -39,7 +39,11 @@ Indexes the Web Application Security section: an OWASP Top 10 deep-dive (2025
 final edition, mapped to the superseded 2021 edition) and a full web application penetration testing
 methodology covering reconnaissance, mapping, the Burp Suite workflow, injection
 and access-control testing, business-logic flaws, and API/GraphQL testing - each
-paired with defensive guidance.
+paired with defensive guidance. Eight canonical API security guides cover threat
+modeling, authorization, OAuth 2.0/OIDC, session and token lifecycle, rate limits,
+file and parser boundaries, error handling, and webhooks, GraphQL and gRPC; the
+[secure API lab](./labs/secure-api/README.md) shows each control against a
+vulnerable counterpart on loopback only.
 
 ## 🏆 Goal
 Give practitioners a single canonical web-AppSec reference: understand each risk
@@ -59,6 +63,7 @@ being scattered across the master guides.
 - [Overview](#-overview)
 - [Folder Contents](#-folder-contents)
 - [Testing Approach](#-testing-approach)
+- [Labs](#-labs)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Related Sections](#-related-sections)
 - [Resources](#-resources)
@@ -86,6 +91,15 @@ it), mirroring the [Tradecraft](../Tradecraft/) convention.
 | **[methodology.md](./methodology.md)** | Web app pentest methodology: recon, mapping, Burp Suite workflow, injection/access-control/business-logic testing, API & GraphQL testing, reporting | ✅ Complete |
 | **[owasp-assessment-and-nuclei.md](./owasp-assessment-and-nuclei.md)** | Versioned ASVS requirements, WSTG test methods, reviewed Nuclei templates, evidence and retesting workflow | ✅ Reference |
 | **[sqlmap-guide.md](./sqlmap-guide.md)** | SQLi detection in synthetic labs, false positives, remediation & evidence | Guide |
+| **[api-threat-modeling.md](./api-threat-modeling.md)** | API threat modeling: assets, trust boundaries and abuse cases mapped to the OWASP API Security Top 10 2023 | Guide |
+| **[api-authorization.md](./api-authorization.md)** | Object, function and property-level authorization (API1, API5, API3:2023), mass assignment and excessive data exposure | Guide |
+| **[oauth-oidc-implementation.md](./oauth-oidc-implementation.md)** | OAuth 2.0 and OpenID Connect clients and servers: RFC 9700, PKCE (RFC 7636), redirect URI matching, ID token and JWT validation, sender-constrained tokens | Guide |
+| **[session-and-token-lifecycle.md](./session-and-token-lifecycle.md)** | Session cookies, rotation, timeouts, logout, refresh-token rotation, revocation and introspection | Guide |
+| **[rate-limiting-and-resource-exhaustion.md](./rate-limiting-and-resource-exhaustion.md)** | Server-side rate limits, `429`/`Retry-After`, pagination, payload and execution limits (API4, API6:2023) | Guide |
+| **[file-upload-and-parser-boundaries.md](./file-upload-and-parser-boundaries.md)** | File uploads, archive extraction (zip slip, decompression bombs), XML/XXE parser hardening and content sniffing | Guide |
+| **[secure-error-handling.md](./secure-error-handling.md)** | Generic error responses, RFC 9457 Problem Details, server-side logging and failing closed | Guide |
+| **[webhooks-graphql-and-grpc.md](./webhooks-graphql-and-grpc.md)** | Inbound webhook signatures, timestamps and replay protection; GraphQL depth, alias and introspection limits; gRPC authentication and reflection | Guide |
+| **[labs/secure-api/](./labs/secure-api/README.md)** | Loopback-only CI lab: an intentionally vulnerable and a fixed API for BOLA/BFLA/BOPLA, OAuth/OIDC, sessions, limits, uploads and parsers, webhooks, GraphQL and fail-closed errors | Lab |
 
 ---
 
@@ -100,12 +114,25 @@ A web assessment generally proceeds in phases (detailed in
 
 1. **Recon & mapping** - enumerate content, endpoints, technologies, and roles.
 2. **Configuration & deployment** - TLS, headers, exposed files, default creds.
-3. **Authentication & session** - login flaws, session handling, MFA, JWT.
+3. **Authentication & session** - login flaws, session handling, MFA, JWT
+   (see [OAuth 2.0 & OIDC implementation](./oauth-oidc-implementation.md) and [Session & token lifecycle](./session-and-token-lifecycle.md)).
 4. **Authorization** - horizontal/vertical access control (the #1 risk class).
 5. **Input handling** - injection (SQLi, command, template), XSS, deserialization.
 6. **Business logic** - abuse of legitimate functionality and workflows.
-7. **APIs** - REST and GraphQL-specific testing.
+7. **APIs** - REST, GraphQL and gRPC testing, plus webhooks (see
+   [API authorization](./api-authorization.md), [Rate limiting & resource exhaustion](./rate-limiting-and-resource-exhaustion.md) and [Webhooks, GraphQL & gRPC](./webhooks-graphql-and-grpc.md)).
 8. **Reporting** - reproducible findings mapped to OWASP / CWE with remediation.
+
+---
+
+## 🧪 Labs
+
+- **[Secure API lab](./labs/secure-api/README.md)** - an intentionally vulnerable and a fixed
+  implementation of the same small API, attacked by local checks on `127.0.0.1` inside an
+  `unshare -rn` network namespace. All 67 cases passed in
+  [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46241150192)
+  ([evidence manifest](./labs/secure-api/evidence/ci-run-46241150192.json)). The code is synthetic
+  and illustrative; it is not an assessment of any real application, framework or library.
 
 ---
 
@@ -158,5 +185,15 @@ A web assessment generally proceeds in phases (detailed in
 - [owasp-top-10.md](owasp-top-10.md) - OWASP Top 10:2025 deep-dive with testing and defense
 - [methodology.md](methodology.md) - Web application penetration testing methodology
 - [owasp-assessment-and-nuclei.md](owasp-assessment-and-nuclei.md) - ASVS/WSTG mapping and safe Nuclei review
+- [sqlmap-guide.md](sqlmap-guide.md) - SQLi detection in synthetic labs
+- [api-threat-modeling.md](api-threat-modeling.md) - API threat modeling
+- [api-authorization.md](api-authorization.md) - API authorization
+- [oauth-oidc-implementation.md](oauth-oidc-implementation.md) - OAuth 2.0 & OIDC implementation
+- [session-and-token-lifecycle.md](session-and-token-lifecycle.md) - Session & token lifecycle
+- [rate-limiting-and-resource-exhaustion.md](rate-limiting-and-resource-exhaustion.md) - Rate limiting & resource exhaustion
+- [file-upload-and-parser-boundaries.md](file-upload-and-parser-boundaries.md) - File upload & parser boundaries
+- [secure-error-handling.md](secure-error-handling.md) - Secure error handling
+- [webhooks-graphql-and-grpc.md](webhooks-graphql-and-grpc.md) - Webhooks, GraphQL & gRPC
+- [labs/secure-api/README.md](labs/secure-api/README.md) - Vulnerable vs fixed API lab with CI evidence
 - [../GLOSSARY.md](../GLOSSARY.md) - Acronyms and terms (OWASP, CWE, SSRF, XSS…)
 - [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms

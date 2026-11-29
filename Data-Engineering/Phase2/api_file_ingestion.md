@@ -137,6 +137,8 @@ Use bounded exponential backoff with jitter, for example a random delay between 
 
 The lab exercises generic transient failures and full jitter with an injected wait function. It records intended waits without sleeping. It does **not** parse HTTP headers or implement OAuth, redirects, streaming response limits, or a live HTTP client.
 
+This section covers the client side. For the server side of quotas, `429` and `Retry-After`, see [Rate limiting & resource exhaustion](../../WebAppSecurity/rate-limiting-and-resource-exhaustion.md).
+
 Control the aggregate rate across workers. Ten individually polite workers can still overwhelm one account-level quota. Bound concurrency and track throttles, attempts, bytes, page count, and oldest uncollected data.
 
 ---

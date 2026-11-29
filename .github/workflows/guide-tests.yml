@@ -18,6 +18,7 @@ on:
       - 'Data-Engineering/Phase2/**'
       - 'Data-Engineering/Phase3/**'
       - 'Algorithms/labs/**'
+      - 'WebAppSecurity/labs/**'
       - 'Templates/**'
       - 'tools/**'
       - '.github/workflows/guide-tests.yml'

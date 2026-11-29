@@ -60,7 +60,7 @@ has been installed, configured, connected or deployed as part of this change.
 
 - [Programming / Python](./python.md) → FastAPI and Django for controlled API labs.
 - [Web application security](../WebAppSecurity/README.md) → the OWASP API Security
-  reference plus framework documentation.
+  reference plus framework documentation; [API authorization](../WebAppSecurity/api-authorization.md) maps the 2023 risks to controls.
 - [Data engineering](../Data-Engineering/README.md) → PostgreSQL and Redis.
 - [Cloud security](../Cloud/README.md) → infrastructure and API documentation.
 - [Homelab](../Homelab/README.md) → Packer and reproducible lab approaches.
