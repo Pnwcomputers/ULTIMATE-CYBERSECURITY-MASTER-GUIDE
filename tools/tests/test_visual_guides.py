@@ -384,6 +384,12 @@ DIAGRAM_GUIDES = {
     "assets/diagrams/identity-token-revocation-boundaries.svg": (
         "Cloud/Identity/token-theft-and-session-revocation.md",
     ),
+    "assets/diagrams/recovery-dependency-plan-waves.svg": (
+        "IncidentResponse/Recovery/recovery-dependency-mapping.md",
+    ),
+    "assets/diagrams/kubernetes-external-secret-delivery-paths.svg": (
+        "ContainerSecurity/workload-identity-and-secrets.md",
+    ),
 }
 
 

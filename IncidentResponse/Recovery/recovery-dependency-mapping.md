@@ -1,6 +1,6 @@
 # 🕸️ Recovery Dependency Mapping
 
-_Last reviewed: 2026-11-29 (assembled from NIST, CISA and Microsoft documentation; the example map is illustrative and was not tested against a real environment)_
+_Last reviewed: 2026-11-29 (NIST and Microsoft requirements rechecked; the executable validator was tested with synthetic data, but no real recovery environment was contacted)_
 
 **Prerequisites:** [Recovery index](./README.md) · [Backup isolation & restore testing](./backup-isolation-and-restore-testing.md)
 
@@ -84,15 +84,40 @@ The ordering rule: a service can be restored once every service it depends on ha
 
 For Active Directory, Microsoft's forest recovery guide sets its own order: start with a writeable DC in the forest root domain, and "always recover a parent domain before recovering a child". See [identity & DNS recovery](./identity-and-dns-recovery.md).
 
+## 🧪 Executable Dependency-Plan Lab
+
+The illustrative graph above is useful for discussion but cannot detect a misspelled service, a hidden cycle, a later-tier prerequisite, or a service with no security acceptance check. The repository's [dependency-plan lab](./labs/dependency-plan/README.md) adds a versioned JSON contract and a standard-library Python validator for those failure modes.
+
+![Five recovery waves with functional and security acceptance gates](../../assets/diagrams/recovery-dependency-plan-waves.svg)
+
+The committed example is deliberately synthetic. Run it from the repository root:
+
+```bash
+python3 -B IncidentResponse/Recovery/labs/dependency-plan/validate_plan.py \
+  IncidentResponse/Recovery/labs/dependency-plan/plan.example.json \
+  --format markdown
+```
+
+The report provides:
+
+- deterministic waves: every declared dependency appears in an earlier wave;
+- the longest dependency chain based on operator-supplied duration estimates;
+- an error for missing references, self-dependencies, duplicate IDs, cycles, later-tier dependencies, incomplete restore-source metadata, or missing functional/security checks; and
+- a warning when the computed planning estimate exceeds a declared RTO target.
+
+The tool does **not** discover omitted dependencies, restore anything, prove a backup is clean, measure an RTO, or authorize a production return. The example's 180-minute critical path is a planning calculation, not observed recovery evidence. Use a timed functional exercise and the [RPO/RTO guide](./rpo-rto-validation.md) for measured results.
+
 ## See also
 
 - [Identity & DNS recovery](./identity-and-dns-recovery.md)
 - [Known-clean rebuild](./known-clean-rebuild.md)
+- [Recovery dependency-plan lab](./labs/dependency-plan/README.md)
 - [Data pipeline runbooks & recovery drills](../../Data-Engineering/Phase3/pipeline_observability.md)
 
 ## Related Files
 
 - [README.md](README.md) - Recovery section index
+- [labs/dependency-plan/README.md](labs/dependency-plan/README.md) - Offline validator, synthetic plan and reproducible evidence report
 - [rpo-rto-validation.md](rpo-rto-validation.md) - Turning the map into measured RTO and RPO
 - [../README.md](../README.md) - Incident Response section index
 

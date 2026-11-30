@@ -1306,3 +1306,12 @@ Original conceptual response flow. Revocation behavior and delay vary by provide
 | Diagram | Embedded guide |
 |---|---|
 | [Identity token containment boundaries](./diagrams/identity-token-revocation-boundaries.svg) | [Token theft & session revocation](../Cloud/Identity/token-theft-and-session-revocation.md#-theft-patterns) |
+
+## Recovery and Kubernetes Secret Delivery Visuals
+
+These conceptual diagrams make ordering and storage boundaries explicit. They do not depict a tested production environment.
+
+| Diagram | Embedded guide | Focus |
+|---|---|---|
+| [Recovery dependency-plan waves](./diagrams/recovery-dependency-plan-waves.svg) | [Recovery dependency mapping](../IncidentResponse/Recovery/recovery-dependency-mapping.md#-executable-dependency-plan-lab) | Dependency waves, functional/security acceptance gates and the distinction between planning estimates and measured RTO |
+| [Kubernetes external-secret delivery paths](./diagrams/kubernetes-external-secret-delivery-paths.svg) | [Workload identity & secrets](../ContainerSecurity/workload-identity-and-secrets.md#external-secret-stores) | ESO synchronization, direct CSI mounts, optional native-Secret sync, storage boundaries and reload behavior |
