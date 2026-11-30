@@ -36,6 +36,7 @@ class ToolkitRefreshTests(toolkit.InstallerBase):
 
     def test_recon_does_not_consume_rejected_source_trees(self):
         result = self.run_script('''
+PKG_MGR=apt
 pkg_install() { :; }; pip_install() { :; }; pipx_install() { :; }; go_install() { :; }
 git_clone_tool() { GIT_TOOL_READY=0; }
 command() { if [[ "$1" == -v ]]; then return 0; else builtin command "$@"; fi; }
@@ -49,6 +50,7 @@ install_recon
     def test_malformed_gem_pin_cannot_use_unpinned_override(self):
         self.pins.write_text("gem:evil-winrm=\n")
         result = self.run_script('''
+PKG_MGR=apt
 pkg_install() { :; }; git_clone_tool() { GIT_TOOL_READY=0; }
 command() { if [[ "$1" == -v ]]; then return 0; else builtin command "$@"; fi; }
 gem() { echo UNSAFE_GEM; }
