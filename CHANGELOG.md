@@ -1,9 +1,9 @@
 # 🔄 Change Log - November 30, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2235
-- **Files Modified**: 4835
-- **New Files**: 1679
+- **Commits Analyzed**: 2236
+- **Files Modified**: 4844
+- **New Files**: 1681
 - **Deleted Files**: 124
 
 ## 📝 Detailed Changes
@@ -614,6 +614,7 @@
 - Initial commit (`29ba5d2`)
 
 ### 🐛 Fixes
+- fix: refresh installers and enforce source verification (#826) (`8ed5976`)
 - feat: Web & API Security Engineering with a vulnerable-vs-fixed secure-API lab (#811) (`e45c58a`)
 - docs: fix 35 TOC anchors that were broken on GitHub (#803) (`c0ea578`)
 - fix: correct audited cybersecurity guidance (`76e8eb6`)
@@ -2259,8 +2260,18 @@
 <details>
 <summary>Click to view full file list</summary>
 
-- `DOCUMENTATION_INDEX.md`
+- `.github/workflows/guide-tests.yml`
+- `AI/AnythingLLM/README.md`
+- `OSINT/Playbook/install_dependencies.sh`
+- `Scripts/PINNING.md`
+- `Scripts/lib/safe_install.sh`
+- `Scripts/pnwc_install_tools.sh`
+- `Scripts/tool_pins.conf`
+- `installer.sh`
+- `tests/hardening/test_installer_refresh.py`
+- `tools/tests/test_anythingllm_installer.py`
 - `CHANGELOG.md`
+- `DOCUMENTATION_INDEX.md`
 - `.github/workflows/markdownlint.yml`
 - `Compliance/README.md`
 - `ContainerSecurity/software-supply-chain-assessment.md`
@@ -2291,7 +2302,6 @@
 - `Reports/SECURITY_REMEDIATION_PLAN.md`
 - `SDR/hackrf.md`
 - `.github/workflows/cad-mechanisms.yml`
-- `.github/workflows/guide-tests.yml`
 - `CAD/OpenSCAD/01-fundamentals.md`
 - `CAD/OpenSCAD/02-project-structure.md`
 - `CAD/OpenSCAD/03-mockups-and-fit-checks.md`
@@ -2509,7 +2519,6 @@
 - `SDR/rfid.md`
 - `SDR/subghz.md`
 - `Scripts/GO/shells/README.md`
-- `Scripts/PINNING.md`
 - `Tradecraft/evasion.md`
 - `Cyberdeck/docs/CARDPUTERZERO.md`
 - `Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md`
@@ -2713,7 +2722,6 @@
 - `SDR/sdr_hacking.md`
 - `Scripts/Bash/bash_scripting_cheat-sheet.md`
 - `Tradecraft/metasploit-framework-guide.md`
-- `AI/AnythingLLM/README.md`
 - `AI/AnythingLLM/flow-cve_lookup.md`
 - `AI/OpenClaw/README.md`
 - `AI/README.md`
@@ -2750,7 +2758,6 @@
 - `OSINT/OSINT_TOOLS_CATALOG.md`
 - `OSINT/OSINT_socialmedia.md`
 - `OSINT/Playbook/abuse_report_generator.sh`
-- `OSINT/Playbook/install_dependencies.sh`
 - `OSINT/Playbook/investigation_guide.md`
 - `OSINT/Playbook/osint_investigator.sh`
 - `OSINT/Playbook/scripts/crypto_audit.sh`
@@ -2796,8 +2803,6 @@
 - `Scripts/Python/twitter_interests.py`
 - `Scripts/Python/twitter_recon.py`
 - `Scripts/Python/virus_check.py`
-- `Scripts/pnwc_install_tools.sh`
-- `Scripts/tool_pins.conf`
 - `SpaceSecurity/README.md`
 - `Tradecraft/av-edr-evasion.md`
 - `Tradecraft/c2-frameworks.md`
@@ -2805,7 +2810,6 @@
 - `Tradecraft/network-detection.md`
 - `Tradecraft/osint-threat-intel.md`
 - `Wardriving/sigroam-scout-lite.md`
-- `installer.sh`
 - `uConsole/CM4-SETUP.md`
 - `uConsole/CM5-SETUP.md`
 - `AI/AnythingLLM/anything_llm_agentflows.md`
@@ -2902,7 +2906,6 @@
 - `CaseStudies/README.md`
 - `CaseStudies/hardware/xerox-docucolor-machine-identification-code.md`
 - `assets/diagrams/repository-search-paths.svg`
-- `Scripts/lib/safe_install.sh`
 - `assets/diagrams/script-pin-validation-flow.svg`
 - `assets/diagrams/wifi-capture-mode-boundaries.svg`
 - `assets/diagrams/supply-chain-attestation-layers.svg`
