@@ -1,14 +1,15 @@
 # 🔄 Change Log - November 30, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2231
-- **Files Modified**: 4827
-- **New Files**: 1678
+- **Commits Analyzed**: 2233
+- **Files Modified**: 4832
+- **New Files**: 1679
 - **Deleted Files**: 124
 
 ## 📝 Detailed Changes
 
 ### ✨ New Content
+- Add centered banner to WinPE recovery guide (#820) (`386f5ce`)
 - feat: add validated recovery dependency planning (#818) (`18fb944`)
 - Audit expanded security guides and add executable-example checks (#815) (`d0e2f0f`)
 - Add linked author artwork to the main README (#809) (`217f40c`)
@@ -1600,6 +1601,7 @@
 - Update README.md (`c8e58fc`)
 
 ### 📚 Documentation
+- Document Destiny Verify as an optional audit tool (#822) (`43d651c`)
 - Alphabetize standalone README reference tables (#810) (`5025ac1`)
 - Improve repository-wide section and related-guide navigation (#808) (`40c6eca`)
 - docs: establish canonical sources for duplicated master-guide topics (#799) (`f1eb2f7`)
@@ -2255,6 +2257,12 @@
 <details>
 <summary>Click to view full file list</summary>
 
+- `Compliance/README.md`
+- `ContainerSecurity/software-supply-chain-assessment.md`
+- `PDF/README.md`
+- `IncidentResponse/Digital-Forensics/pnwc-winpe-recovery-triage.md`
+- `assets/pnwc-winpe-builder-header.webp`
+- `CHANGELOG.md`
 - `.github/workflows/recovery-dependency-plan.yml`
 - `ContainerSecurity/workload-identity-and-secrets.md`
 - `DOCUMENTATION_INDEX.md`
@@ -2270,7 +2278,6 @@
 - `tools/tests/test_recovery_dependency_plan.py`
 - `tools/tests/test_visual_guides.py`
 - `Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md`
-- `PDF/README.md`
 - `PlayBooks/HackRFAuditPlayBook.md`
 - `README.md`
 - `Reports/AUDIT_FINDINGS.md`
@@ -2280,7 +2287,6 @@
 - `Reports/REVIEW_2026-11-28.md`
 - `Reports/SECURITY_REMEDIATION_PLAN.md`
 - `SDR/hackrf.md`
-- `CHANGELOG.md`
 - `.github/workflows/cad-mechanisms.yml`
 - `.github/workflows/guide-tests.yml`
 - `CAD/OpenSCAD/01-fundamentals.md`
@@ -2454,7 +2460,6 @@
 - `Checklists/voip-checklist.md`
 - `Cloud/Identity/detections/README.md`
 - `Compliance/pci-scope-review-template.md`
-- `ContainerSecurity/software-supply-chain-assessment.md`
 - `Cryptography/encrypted-storage.md`
 - `Cyberdeck/templates/ASSESSMENT_REPORT.example.md`
 - `Cyberdeck/templates/ENGAGEMENT_PLAN.example.md`
@@ -2507,7 +2512,6 @@
 - `Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md`
 - `IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md`
 - `IncidentResponse/Digital-Forensics/README.md`
-- `IncidentResponse/Digital-Forensics/pnwc-winpe-recovery-triage.md`
 - `assets/diagrams/drive-assessment-paths.svg`
 - `assets/diagrams/usb-blocker-data-paths.svg`
 - `.github/workflows/k8s-admission-lab.yml`
@@ -2627,7 +2631,6 @@
 - `Tradecraft/active-directory.md`
 - `tools/tests/test_identity_detections.py`
 - `.github/workflows/link-check.yml`
-- `Compliance/README.md`
 - `Compliance/frameworks.md`
 - `Compliance/regulations.md`
 - `Cryptography/README.md`
