@@ -35,6 +35,40 @@ Use the flow notes to build a synthetic-data lab, then decide which analyst-revi
 
 This directory contains example configuration notes for AgentFlows used in authorized security work. They are not proof that a flow was run successfully against a live service; validate available blocks, provider settings, and data handling in your installed release.
 
+## Linux Desktop Installer
+
+The repository's root [`installer.sh`](../../installer.sh) installs **AnythingLLM Desktop** for a regular Linux user on x86_64 or arm64. The cybersecurity toolkit has a separate [`Scripts/pnwc_install_tools.sh`](../../Scripts/pnwc_install_tools.sh) installer.
+
+Run the reviewed local script from the repository checkout:
+
+```sh
+sh installer.sh --help
+sh installer.sh --skip-engines
+```
+
+The AppImage needs `curl` and `sha256sum` (normally supplied by coreutils). It installs into `$HOME` by default; set `ANYTHING_LLM_INSTALL_DIR` to choose another directory. The installer obtains the architecture-specific checksum from the [official AnythingLLM GitHub release](https://github.com/Mintplex-Labs/anything-llm/releases/latest), compares it with the downloaded CDN AppImage, and publishes only verified bytes. A missing, malformed, or mismatched checksum stops the update and preserves the previous AppImage. During a CDN/release rollout, retry after the published copies agree. `ANYTHINGLLM_APPIMAGE_SHA256` overrides automatic lookup with a separately verified digest; verification cannot be bypassed.
+
+### Optional Local Model Engines
+
+Without `--skip-engines`, the script supports the engine versions selected by the [official vendor Linux installer](https://cdn.anythingllm.com/latest/installer.sh), reviewed **November 30, 2026**:
+
+| Component | Vendor version | Required digest variable |
+| --- | --- | --- |
+| Ollama, only when existing Ollama model blobs are present | 0.20.7 | `ANYTHINGLLM_OLLAMA_SHA256` |
+| Lemonade server (`lemond`) | 2026.40.0 | `ANYTHINGLLM_LEMOND_SHA256` |
+| llama.cpp CPU package | b11425 | `ANYTHINGLLM_LLAMACPP_SHA256` |
+| llama.cpp Vulkan add-on | b11425 | `ANYTHINGLLM_LLAMACPP_VULKAN_SHA256` |
+| llama.cpp CUDA package, selected for compatible NVIDIA hardware | b11425, CUDA 12.8 or 13.4 | `ANYTHINGLLM_LLAMACPP_CUDA_SHA256` |
+| FastFlowLM, for compatible AMD XDNA2 NPUs | 1.0.7 | `ANYTHINGLLM_FLM_SHA256` |
+
+These are the vendor's customized engine archives. Their `.sha256` and `.sha256sum` sidecars were unavailable when checked; **the installer skips an optional engine without its trusted, exact artifact digest**. Obtain engine digests from authenticated vendor metadata; a standalone project's similarly named release can contain different bytes. Never substitute an arbitrary hash or disable verification. Set only digests matching the current architecture and the selected backend before running `sh installer.sh`. Ollama additionally needs `zstd`; gzip engine archives require `tar`. Existing engines remain available if an update fails verification or publication.
+
+llama.cpp requires glibc 2.34+ on x86_64 or 2.38+ on arm64. CUDA selection also checks the NVIDIA driver, GPU compute capability, and glibc version. FastFlowLM requires an AMD XDNA2 NPU, glibc 2.39+, and a working `amdxdna` driver (vendor guidance specifies Linux 6.14+); this script does not install kernel drivers. CPU-only installs can proceed without GPU add-ons, while updates preserve installed GPU backends if their verified replacements are unavailable.
+
+Installing the Desktop AppImage does not mean an optional local-model engine was installed. Configure a remote provider or supply the missing engine digest before using local inference. AnythingLLM itself may offer additional engine downloads; those are outside this script's verification.
+
+The script creates no AppArmor policy and does not disable the AppImage sandbox. Installer-managed desktop launchers handle paths containing spaces and are refreshed when the install directory changes. Existing custom or legacy launchers are preserved; update their `Exec` path manually if you move the AppImage.
+
 ---
 
 ## Available Flow Documentation

@@ -203,13 +203,34 @@ fetch_rockyou() {
     return 0
 }
 
-# Create a symlink in /usr/local/bin for a python script
+# Link an already-executable script without changing its pinned checkout.
 make_symlink() {
     local name="$1"
     local path="$2"
     if [[ -f "$path" ]]; then
-        chmod +x "$path"
-        ln -sf "$path" "/usr/local/bin/$name" && ok "  Symlink: /usr/local/bin/$name → $path"
+        if [[ -x "$path" ]]; then
+            ln -sf "$path" "/usr/local/bin/$name" && ok "  Symlink: /usr/local/bin/$name → $path"
+        else
+            warn "  $name is not executable in the verified checkout"
+            FAILED_TOOLS+=("$name (not executable)")
+        fi
+    fi
+}
+
+# Python source tools must keep using their dependency environment after this
+# installer exits. Publish a wrapper atomically, replacing an old symlink rather
+# than following it and overwriting a file inside the pinned checkout.
+make_python_launcher() {
+    local name="$1" path="$2" bindir="${3:-/usr/local/bin}" stage
+    [[ -f "$path" ]] || { FAILED_TOOLS+=("$name (entrypoint missing)"); return 1; }
+    stage=$(mktemp "$bindir/.pnwc-launcher.XXXXXXXX") || return 1
+    if printf '#!/usr/bin/env bash\nexec %q %q "$@"\n' "$(_pnwc_venv_python)" "$path" > "$stage" \
+        && chmod 755 "$stage" && mv -fT -- "$stage" "$bindir/$name"; then
+        ok "  Launcher: $bindir/$name → $path"
+    else
+        rm -f -- "$stage"
+        FAILED_TOOLS+=("$name (launcher)")
+        return 1
     fi
 }
 
@@ -342,8 +363,11 @@ install_recon() {
 
     # Photon — no setup.py/pyproject.toml; must be run directly
     git_clone_tool "Photon" "https://github.com/s0md3v/Photon.git"
-    "$INSTALL_DIR/venv/bin/python" -m pip install -q -r "$INSTALL_DIR/Photon/requirements.txt" >> "$LOGFILE" 2>&1 || warn "Photon requirements install failed"
-    make_symlink "photon" "$INSTALL_DIR/Photon/photon.py"
+    if [[ "$GIT_TOOL_READY" == 1 ]]; then
+        "$INSTALL_DIR/venv/bin/python" -m pip install -q -r "$INSTALL_DIR/Photon/requirements.txt" >> "$LOGFILE" 2>&1 \
+            && make_python_launcher "photon" "$INSTALL_DIR/Photon/photon.py" \
+            || { warn "Photon requirements install failed"; FAILED_TOOLS+=("Photon"); }
+    fi
 
     # Metagoofil — laramies/metagoofil (last commit 2015, the former git:metagoofil
     # source) is Python 2 code and does not run under Python 3, so it is no longer
@@ -356,7 +380,7 @@ install_recon() {
     # Sherlock — at the pinned commit the code is the sherlock_project package
     # (entry point sherlock_project.sherlock:main), so install the checkout into the venv.
     git_clone_tool "sherlock" "https://github.com/sherlock-project/sherlock.git"
-    if [[ -d "$INSTALL_DIR/sherlock/.git" ]]; then
+    if [[ "$GIT_TOOL_READY" == 1 ]]; then
         "$INSTALL_DIR/venv/bin/python" -m pip install -q "$INSTALL_DIR/sherlock" >> "$LOGFILE" 2>&1 \
             && ln -sf "$INSTALL_DIR/venv/bin/sherlock" /usr/local/bin/sherlock \
             || { warn "Sherlock install failed"; FAILED_TOOLS+=("sherlock"); }
@@ -365,8 +389,11 @@ install_recon() {
     # SpiderFoot (if not in packages)
     if ! command -v spiderfoot &>/dev/null; then
         git_clone_tool "spiderfoot" "https://github.com/smicallef/spiderfoot.git"
-        "$INSTALL_DIR/venv/bin/python" -m pip install -q -r "$INSTALL_DIR/spiderfoot/requirements.txt" >> "$LOGFILE" 2>&1 || warn "SpiderFoot requirements install failed"
-        make_symlink "spiderfoot" "$INSTALL_DIR/spiderfoot/sf.py"
+        if [[ "$GIT_TOOL_READY" == 1 ]]; then
+            "$INSTALL_DIR/venv/bin/python" -m pip install -q -r "$INSTALL_DIR/spiderfoot/requirements.txt" >> "$LOGFILE" 2>&1 \
+                && make_python_launcher "spiderfoot" "$INSTALL_DIR/spiderfoot/sf.py" \
+                || { warn "SpiderFoot requirements install failed"; FAILED_TOOLS+=("spiderfoot"); }
+        fi
     fi
 
     # PhoneInfoga — go install fails (web assets not bundled); use a prebuilt release
@@ -396,8 +423,11 @@ install_recon() {
 
     # Recon-ng
     git_clone_tool "recon-ng" "https://github.com/lanmaster53/recon-ng.git"
-    "$INSTALL_DIR/venv/bin/python" -m pip install -q -r "$INSTALL_DIR/recon-ng/REQUIREMENTS" >> "$LOGFILE" 2>&1 || warn "recon-ng requirements install failed"
-    make_symlink "recon-ng" "$INSTALL_DIR/recon-ng/recon-ng"
+    if [[ "$GIT_TOOL_READY" == 1 ]]; then
+        "$INSTALL_DIR/venv/bin/python" -m pip install -q -r "$INSTALL_DIR/recon-ng/REQUIREMENTS" >> "$LOGFILE" 2>&1 \
+            && make_python_launcher "recon-ng" "$INSTALL_DIR/recon-ng/recon-ng" \
+            || { warn "recon-ng requirements install failed"; FAILED_TOOLS+=("recon-ng"); }
+    fi
 
     ok "Recon & OSINT tools installed"
 }
@@ -436,7 +466,9 @@ install_network() {
 
     # Responder
     git_clone_tool "Responder" "https://github.com/lgandx/Responder.git"
-    make_symlink "responder" "$INSTALL_DIR/Responder/Responder.py"
+    if [[ "$GIT_TOOL_READY" == 1 ]]; then
+        make_python_launcher "responder" "$INSTALL_DIR/Responder/Responder.py"
+    fi
 
     # NetExec — Kali apt has 'netexec'. NetExec is not published on PyPI; upstream
     # installs from git (pipx install git+https://github.com/Pennyw0rth/NetExec). The venv
@@ -463,8 +495,8 @@ install_network() {
     # Evil-WinRM
     if command -v gem &>/dev/null; then
         local ew_ver ew_rc
-        ew_ver=$(pin_get "gem:evil-winrm") && ew_rc=0 || ew_rc=1
-        if (( ew_rc == 0 )) && ! safe_is_version "$ew_ver"; then
+        ew_ver=$(pin_get "gem:evil-winrm") && ew_rc=0 || ew_rc=$?
+        if (( ew_rc == 2 )) || { (( ew_rc == 0 )) && ! safe_is_version "$ew_ver"; }; then
             error "  invalid pin for gem:evil-winrm"; FAILED_TOOLS+=("gem:evil-winrm (invalid pin)")
         elif (( ew_rc == 0 )); then
             gem install evil-winrm -v "$ew_ver" --quiet >> "$LOGFILE" 2>&1 && ok "evil-winrm installed" \
@@ -520,13 +552,26 @@ install_web() {
 
     # WhatWeb — not a RubyGems package; clone and symlink the script
     git_clone_tool "WhatWeb" "https://github.com/urbanadventurer/WhatWeb.git"
-    if [[ -d "$INSTALL_DIR/WhatWeb" ]] && command -v bundle &>/dev/null; then
-        bundle install --gemfile="$INSTALL_DIR/WhatWeb/Gemfile" --quiet >> "$LOGFILE" 2>&1 || true
+    if [[ "$GIT_TOOL_READY" == 1 ]]; then
+        if command -v bundle &>/dev/null; then
+            bundle install --gemfile="$INSTALL_DIR/WhatWeb/Gemfile" --quiet >> "$LOGFILE" 2>&1 \
+                || { warn "WhatWeb dependencies failed"; FAILED_TOOLS+=("WhatWeb"); }
+        else
+            MANUAL_TOOLS+=("WhatWeb dependencies (install Bundler and run bundle install in $INSTALL_DIR/WhatWeb)")
+        fi
+        make_symlink "whatweb" "$INSTALL_DIR/WhatWeb/whatweb"
     fi
-    make_symlink "whatweb" "$INSTALL_DIR/WhatWeb/whatweb"
 
-    # AutoRecon
-    pip_install autorecon
+    # The intended AutoRecon is distributed from its upstream Git source or by
+    # Kali; the similarly named PyPI project has no usable release artifacts.
+    if ! command -v autorecon &>/dev/null; then
+        if [[ "$PKG_MGR" == apt ]]; then
+            pkg_install autorecon
+        fi
+        if ! command -v autorecon &>/dev/null; then
+            MANUAL_TOOLS+=("AutoRecon (Kali: apt install autorecon; other systems: https://github.com/AutoRecon/AutoRecon)")
+        fi
+    fi
 
     ok "Web application security tools installed"
 }
@@ -592,7 +637,9 @@ install_exploit() {
     # SecLists (wordlists)
     if [[ ! -d /usr/share/seclists ]] && [[ ! -d "$INSTALL_DIR/SecLists" ]]; then
         git_clone_tool "SecLists" "https://github.com/danielmiessler/SecLists.git"
-        ln -sf "$INSTALL_DIR/SecLists" /usr/share/seclists && ok "SecLists linked to /usr/share/seclists"
+        if [[ "$GIT_TOOL_READY" == 1 ]]; then
+            ln -sf "$INSTALL_DIR/SecLists" /usr/share/seclists && ok "SecLists linked to /usr/share/seclists"
+        fi
     else
         ok "SecLists already present"
     fi
@@ -609,8 +656,10 @@ install_exploit() {
 
     # Empire — requires Docker; clone repo for reference, manual setup required
     git_clone_tool "Empire" "https://github.com/BC-SECURITY/Empire.git"
-    info "Empire cloned → start with: cd $INSTALL_DIR/Empire && docker compose up -d"
-    MANUAL_TOOLS+=("Empire (Docker: cd $INSTALL_DIR/Empire && docker compose up -d)")
+    if [[ "$GIT_TOOL_READY" == 1 ]]; then
+        info "Empire cloned → start with: cd $INSTALL_DIR/Empire && docker compose up -d"
+        MANUAL_TOOLS+=("Empire (Docker: cd $INSTALL_DIR/Empire && docker compose up -d)")
+    fi
 
     # PowerSploit (reference; upstream repository is archived, last push 2020)
     git_clone_tool "PowerSploit" "https://github.com/PowerShellMafia/PowerSploit.git"
@@ -621,7 +670,9 @@ install_exploit() {
     # ExploitDB searchsploit
     if ! command -v searchsploit &>/dev/null; then
         git_clone_tool "exploitdb" "https://gitlab.com/exploit-database/exploitdb.git"
-        make_symlink "searchsploit" "$INSTALL_DIR/exploitdb/searchsploit"
+        if [[ "$GIT_TOOL_READY" == 1 ]]; then
+            make_symlink "searchsploit" "$INSTALL_DIR/exploitdb/searchsploit"
+        fi
     fi
 
     ok "Exploitation frameworks installed"
@@ -654,7 +705,7 @@ install_password() {
         *) ;;
     esac
     git_clone_tool "mentalist" "https://github.com/sc0tfree/mentalist.git"
-    if [[ -d "$INSTALL_DIR/mentalist/.git" ]]; then
+    if [[ "$GIT_TOOL_READY" == 1 ]]; then
         "$INSTALL_DIR/venv/bin/python" -m pip install -q "$INSTALL_DIR/mentalist" >> "$LOGFILE" 2>&1 \
             || { warn "Mentalist install failed"; FAILED_TOOLS+=("mentalist"); }
     fi
@@ -692,14 +743,19 @@ install_wireless() {
 
     # Wifite2
     git_clone_tool "wifite2" "https://github.com/derv82/wifite2.git"
-    make_symlink "wifite2" "$INSTALL_DIR/wifite2/Wifite.py"
+    if [[ "$GIT_TOOL_READY" == 1 ]]; then
+        make_python_launcher "wifite2" "$INSTALL_DIR/wifite2/Wifite.py"
+    fi
 
     # hcxtools / hcxdumptool (for PMKID attacks)
     if [[ "$PKG_MGR" == "apt" ]]; then
         pkg_install hcxtools hcxdumptool
     else
         git_clone_tool "hcxtools" "https://github.com/ZerBea/hcxtools.git"
-        (cd "$INSTALL_DIR/hcxtools" && make -j"$(nproc)" install >> "$LOGFILE" 2>&1) || warn "hcxtools build failed"
+        if [[ "$GIT_TOOL_READY" == 1 ]]; then
+            (cd "$INSTALL_DIR/hcxtools" && make -j"$(nproc)" install >> "$LOGFILE" 2>&1) \
+                || { warn "hcxtools build failed"; FAILED_TOOLS+=("hcxtools"); }
+        fi
     fi
 
     # Bettercap (already in network, but re-confirm)
@@ -841,8 +897,11 @@ install_forensics() {
     # radare2 (from source if package old)
     if ! command -v r2 &>/dev/null; then
         git_clone_tool "radare2" "https://github.com/radareorg/radare2.git"
-        bash "$INSTALL_DIR/radare2/sys/install.sh" >> "$LOGFILE" 2>&1 \
-            && ok "radare2 built from source" || warn "radare2 build failed"
+        if [[ "$GIT_TOOL_READY" == 1 ]]; then
+            bash "$INSTALL_DIR/radare2/sys/install.sh" >> "$LOGFILE" 2>&1 \
+                && ok "radare2 built from source" \
+                || { warn "radare2 build failed"; FAILED_TOOLS+=("radare2"); }
+        fi
     fi
 
     # Python forensics (unicorn requires cmake; pwntools already installed in exploit section)
@@ -917,7 +976,9 @@ install_defense() {
     # Lynis
     if ! command -v lynis &>/dev/null; then
         git_clone_tool "lynis" "https://github.com/CISOfy/lynis.git"
-        make_symlink "lynis" "$INSTALL_DIR/lynis/lynis"
+        if [[ "$GIT_TOOL_READY" == 1 ]]; then
+            make_symlink "lynis" "$INSTALL_DIR/lynis/lynis"
+        fi
     fi
 
     ok "Defense & monitoring tools installed"
@@ -950,13 +1011,13 @@ install_hardware() {
     # ChipWhisperer — dedicated venv keeps its dependencies (numpy>=2.0.0 at the pinned
     # commit's pyproject.toml) separate from the shared tool venv
     git_clone_tool "chipwhisperer" "https://github.com/newaetech/chipwhisperer.git"
-    if [[ -d "$INSTALL_DIR/chipwhisperer/.git" ]]; then
+    if [[ "$GIT_TOOL_READY" == 1 ]]; then
         python3 -m venv /opt/chipwhisperer-env >> "$LOGFILE" 2>&1 \
             && /opt/chipwhisperer-env/bin/pip install -q -e "$INSTALL_DIR/chipwhisperer/" >> "$LOGFILE" 2>&1 \
             && ok "ChipWhisperer installed in /opt/chipwhisperer-env (use: /opt/chipwhisperer-env/bin/python)" \
             || { warn "ChipWhisperer install failed"; FAILED_TOOLS+=("chipwhisperer"); }
     else
-        warn "ChipWhisperer checkout not available (no pin); skipping its install"
+        warn "ChipWhisperer checkout was not verified; skipping its install"
     fi
 
     # Bus Pirate scripts / pyserial tools
@@ -983,7 +1044,9 @@ install_wordlists() {
     # SecLists (large — already handled in exploit section)
     [[ ! -d /usr/share/seclists ]] && [[ ! -d "$INSTALL_DIR/SecLists" ]] && {
         git_clone_tool "SecLists" "https://github.com/danielmiessler/SecLists.git"
-        ln -sf "$INSTALL_DIR/SecLists" /usr/share/seclists
+        if [[ "$GIT_TOOL_READY" == 1 ]]; then
+            ln -sf "$INSTALL_DIR/SecLists" /usr/share/seclists
+        fi
     }
 
     # FuzzDB
@@ -1004,10 +1067,14 @@ install_pnwc_scripts() {
     git_clone_tool "ULTIMATE-CYBERSECURITY-MASTER-GUIDE" \
         "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE.git"
 
-    ok "PNWC master guide cloned to $INSTALL_DIR/ULTIMATE-CYBERSECURITY-MASTER-GUIDE"
-    info "Playbooks: $INSTALL_DIR/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/PlayBooks/"
-    info "Scripts:   $INSTALL_DIR/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/Scripts/"
-    info "Checklists:$INSTALL_DIR/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/Checklists/"
+    if [[ "$GIT_TOOL_READY" == 1 ]]; then
+        ok "PNWC master guide cloned to $INSTALL_DIR/ULTIMATE-CYBERSECURITY-MASTER-GUIDE"
+        info "Playbooks: $INSTALL_DIR/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/PlayBooks/"
+        info "Scripts:   $INSTALL_DIR/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/Scripts/"
+        info "Checklists:$INSTALL_DIR/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/Checklists/"
+    else
+        MANUAL_TOOLS+=("PNWC master guide (review and add git:ULTIMATE-CYBERSECURITY-MASTER-GUIDE, or use this existing repository checkout)")
+    fi
 }
 
 # =============================================================================

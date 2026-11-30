@@ -256,6 +256,7 @@ python_app_from_git() {
     local checkout="${TOOLS_DIR}/${name}" dir="${OSINT_HOME}/venvs/${name}"
 
     git_clone_tool "$name" "$url"
+    [[ "$GIT_TOOL_READY" == 1 ]] || return 0
     [[ -d "${checkout}/.git" ]] || return 0
     if [[ ! -f "${checkout}/${req}" || ! -f "${checkout}/${entry}" ]]; then
         warn "  ${name}: expected files not found in checkout"
@@ -411,8 +412,10 @@ install_monolith() {
 
     if command -v cargo &>/dev/null; then
         local ver rc
-        ver=$(pin_get "cargo:monolith") && rc=0 || rc=1
-        if (( rc == 0 )); then
+        ver=$(pin_get "cargo:monolith") && rc=0 || rc=$?
+        if (( rc == 2 )); then
+            error "  invalid pin for cargo:monolith"; FAILED_TOOLS+=("cargo:monolith (invalid pin)")
+        elif (( rc == 0 )); then
             if safe_is_version "$ver"; then
                 cargo install --locked --root "${HOME}/.local" --version "$ver" monolith >> "$LOGFILE" 2>&1 \
                     && ok "  monolith installed (cargo ${ver})" \
