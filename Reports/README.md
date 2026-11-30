@@ -1,0 +1,41 @@
+# 📑 Repository Reports & Audit Records
+
+> Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md). Dated audit, review and remediation records for the repository itself, kept out of the root directory.
+
+## 🎯 Purpose
+
+Collects the repository's own audit findings, review logs and remediation plans in one place, so readers can find the history of corrections without it cluttering the root.
+
+## ⚙️ Function
+
+Indexes each report with its date and status. Every report describes the scope of its own dated review; none of them certifies the current state of the repository.
+
+## 🏆 Goal
+
+Make past review decisions traceable while making clear which document is current guidance and which is history.
+
+## 📋 When To Use
+
+- You want to know why a section was changed, removed or labeled the way it is.
+- You are planning a new review and want to see what earlier passes covered and left open.
+- You need the canonical-source decisions recorded in the audit report.
+
+## 📂 Reports
+
+| Report | Date | Status |
+|---|---|---|
+| [Factual Accuracy Review](./REVIEW_2026-11-28.md) | 2026-11-28 | Most recent repository-wide review: method, results, owner decisions and limits |
+| [Whole Repository Review](./REVIEW_2026-11-19.md) | 2026-11-19 | Earlier broad review and its section-by-section follow-ups |
+| [Audit Report — Planning Deliverables](./AUDIT_REPORT.md) | 2026-08-03 (status notes updated later) | Historical planning proposals; holds the canonical-source table and expansion status |
+| [Audit Findings Register](./AUDIT_FINDINGS.md) | 2026-08-03 | Historical findings register; read its scope notice |
+| [Repository Security Remediation & Staging Plan](./SECURITY_REMEDIATION_PLAN.md) | 2026-10-12 | Historical draft; re-verify claims against the current branch |
+
+> [!NOTE]
+> For the current verification process, use the [Repository Verification & Content Completeness Protocol](../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md). The reports above are dated records, not current certifications.
+
+## Related Files
+
+- [Repository Verification & Content Completeness Protocol](../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md)
+- [Lab, SIEM/EDR & Hardware Verification Matrix](../Documentation/LAB-VERIFICATION-MATRIX.md)
+- [CHANGELOG](../CHANGELOG.md)
+- [Documentation Index](../DOCUMENTATION_INDEX.md)

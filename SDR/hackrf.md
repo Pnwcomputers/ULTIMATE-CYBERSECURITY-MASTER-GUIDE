@@ -1106,7 +1106,7 @@ Hardware corrections are grounded in [HackRF One specifications](https://hackrf.
 
 Other direct mentions appear in the root `README.md`, `ENHANCED_MASTER_GUIDE.md`, `START_HERE.md`, `GLOSSARY.md`, `Homelab/README.md`, `Documentation/evil_m5.md`, and `AI/OpenClaw/agent_skill_config.md`. These are primarily navigation, hardware lists, comparisons, or agent-context entries, rather than independent HackRF audit procedures.
 
-The existing `AUDIT_FINDINGS.md` records broader maintenance concerns, including SDR software compatibility. Use it as an issue-tracking reference, not as proof that an installed decoder works. No dedicated PortaPack/Mayhem operational guide was found; Section 9 supplies that workflow and links to upstream firmware documentation.
+The existing `Reports/AUDIT_FINDINGS.md` records broader maintenance concerns, including SDR software compatibility. Use it as an issue-tracking reference, not as proof that an installed decoder works. No dedicated PortaPack/Mayhem operational guide was found; Section 9 supplies that workflow and links to upstream firmware documentation.
 
 This integrated copy lives at `SDR/hackrf.md`, alongside the [SDR index](README.md). The [companion engagement playbook](../PlayBooks/HackRFAuditPlayBook.md) is a separate file. Preserve the correct local path and reconcile substantive procedure changes between the two copies rather than treating them as one synchronized document.
 

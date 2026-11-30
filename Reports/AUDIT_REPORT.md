@@ -202,7 +202,7 @@ logically. A higher-effort version physically relocates them into folders.
 ### Recommended approach
 
 - **Phase 1 (safe, recommended):** ✅ **Done** - implemented as the
-  [Navigate by Area](./README.md#-navigate-by-area) grouped index in `README.md`
+  [Navigate by Area](../README.md#-navigate-by-area) grouped index in `README.md`
   (zero file moves, zero broken links). Complements `START_HERE.md`'s by-role routing.
 - **Phase 2 (owner-gated):** *if* physical reorganization is desired, move one
   group at a time, each as its own PR, updating every inbound link and anchor and
@@ -220,13 +220,13 @@ listed topic is **referenced in many files but lacks a dedicated section**.
 
 | Priority | Topic | Evidence | Proposed home |
 |----------|-------|----------|---------------|
-| ✅ Done | **Web Application Security** | ~47 files mentioned it; no dedicated section | Delivered: [`WebAppSecurity/`](./WebAppSecurity/README.md) (OWASP Top 10:2025 deep-dive + full methodology). Web & API security engineering addressed 2026-11-28: canonical guides for [API threat modeling](./WebAppSecurity/api-threat-modeling.md), [API authorization](./WebAppSecurity/api-authorization.md), [OAuth 2.0 & OIDC implementation](./WebAppSecurity/oauth-oidc-implementation.md), [session & token lifecycle](./WebAppSecurity/session-and-token-lifecycle.md), [rate limiting & resource exhaustion](./WebAppSecurity/rate-limiting-and-resource-exhaustion.md), [file upload & parser boundaries](./WebAppSecurity/file-upload-and-parser-boundaries.md), [secure error handling](./WebAppSecurity/secure-error-handling.md), and [webhooks, GraphQL & gRPC](./WebAppSecurity/webhooks-graphql-and-grpc.md), plus the CI-verified [secure API lab](./WebAppSecurity/labs/secure-api/README.md) (67 of 67 cases passed in CI run 46241150192); overlapping pages now carry **Canonical reference** pointers |
-| ✅ Done | **Cloud Security** | ~42 files; only inside master guides | Delivered: [`Cloud/`](./Cloud/README.md) (AWS, Azure/Entra ID, GCP - attack surface + hardening) |
-| ✅ Done | **Container & Kubernetes Security** | ~35 files; scattered | Delivered: [`ContainerSecurity/`](./ContainerSecurity/README.md) (image/runtime, escape, K8s RBAC/Pod Security). Addressed 2026-11-28: canonical guides for admission, RBAC and NetworkPolicy, workload identity and secrets, and runtime detection, plus the CI-verified [Kubernetes admission lab](./ContainerSecurity/labs/k8s-admission/README.md) (24 of 24 cases passed in CI run 46226561778) |
-| ✅ Done | **Software Supply Chain** | Spread across `ContainerSecurity/`, OWASP A03/A08 and the master guide's CI/CD list | Addressed 2026-11-28: canonical guides for [SBOM & dependency analysis](./ContainerSecurity/sbom-and-dependency-analysis.md), [signing & provenance](./ContainerSecurity/signing-and-provenance.md) and [CI/CD & GitHub Actions](./ContainerSecurity/ci-cd-threat-model-and-github-actions.md), plus the CI-verified [supply-chain tooling lab](./ContainerSecurity/labs/supply-chain/README.md) (26 of 26 cases passed in CI run 46226817429); overlapping pages now carry **Canonical reference** pointers |
-| ✅ Done | **Cryptography** | ~24 files; only in cliff notes | Delivered: [`Cryptography/`](./Cryptography/README.md) (algorithms, applied crypto, post-quantum) |
-| ✅ Done | **Compliance / GRC** | ~82 mentions; no structured home | Delivered: [`Compliance/`](./Compliance/README.md) (NIST CSF 2.0, ISO 27001:2022, SOC 2, PCI DSS 4.0.1, CIS v8; GDPR/HIPAA/CCPA) |
-| ✅ Done | **Detection Engineering** | ~27 files; partial via SIEM | Addressed 2026-11-28: [`IncidentResponse/DetectionEngineering/`](./IncidentResponse/DetectionEngineering/README.md) (engine-verified Suricata, Wazuh logtest, Sigma and YARA-X canary lab; existing validation pages link to it) |
+| ✅ Done | **Web Application Security** | ~47 files mentioned it; no dedicated section | Delivered: [`WebAppSecurity/`](../WebAppSecurity/README.md) (OWASP Top 10:2025 deep-dive + full methodology). Web & API security engineering addressed 2026-11-28: canonical guides for [API threat modeling](../WebAppSecurity/api-threat-modeling.md), [API authorization](../WebAppSecurity/api-authorization.md), [OAuth 2.0 & OIDC implementation](../WebAppSecurity/oauth-oidc-implementation.md), [session & token lifecycle](../WebAppSecurity/session-and-token-lifecycle.md), [rate limiting & resource exhaustion](../WebAppSecurity/rate-limiting-and-resource-exhaustion.md), [file upload & parser boundaries](../WebAppSecurity/file-upload-and-parser-boundaries.md), [secure error handling](../WebAppSecurity/secure-error-handling.md), and [webhooks, GraphQL & gRPC](../WebAppSecurity/webhooks-graphql-and-grpc.md), plus the CI-verified [secure API lab](../WebAppSecurity/labs/secure-api/README.md) (67 of 67 cases passed in CI run 46241150192); overlapping pages now carry **Canonical reference** pointers |
+| ✅ Done | **Cloud Security** | ~42 files; only inside master guides | Delivered: [`Cloud/`](../Cloud/README.md) (AWS, Azure/Entra ID, GCP - attack surface + hardening) |
+| ✅ Done | **Container & Kubernetes Security** | ~35 files; scattered | Delivered: [`ContainerSecurity/`](../ContainerSecurity/README.md) (image/runtime, escape, K8s RBAC/Pod Security). Addressed 2026-11-28: canonical guides for admission, RBAC and NetworkPolicy, workload identity and secrets, and runtime detection, plus the CI-verified [Kubernetes admission lab](../ContainerSecurity/labs/k8s-admission/README.md) (24 of 24 cases passed in CI run 46226561778) |
+| ✅ Done | **Software Supply Chain** | Spread across `ContainerSecurity/`, OWASP A03/A08 and the master guide's CI/CD list | Addressed 2026-11-28: canonical guides for [SBOM & dependency analysis](../ContainerSecurity/sbom-and-dependency-analysis.md), [signing & provenance](../ContainerSecurity/signing-and-provenance.md) and [CI/CD & GitHub Actions](../ContainerSecurity/ci-cd-threat-model-and-github-actions.md), plus the CI-verified [supply-chain tooling lab](../ContainerSecurity/labs/supply-chain/README.md) (26 of 26 cases passed in CI run 46226817429); overlapping pages now carry **Canonical reference** pointers |
+| ✅ Done | **Cryptography** | ~24 files; only in cliff notes | Delivered: [`Cryptography/`](../Cryptography/README.md) (algorithms, applied crypto, post-quantum) |
+| ✅ Done | **Compliance / GRC** | ~82 mentions; no structured home | Delivered: [`Compliance/`](../Compliance/README.md) (NIST CSF 2.0, ISO 27001:2022, SOC 2, PCI DSS 4.0.1, CIS v8; GDPR/HIPAA/CCPA) |
+| ✅ Done | **Detection Engineering** | ~27 files; partial via SIEM | Addressed 2026-11-28: [`IncidentResponse/DetectionEngineering/`](../IncidentResponse/DetectionEngineering/README.md) (engine-verified Suricata, Wazuh logtest, Sigma and YARA-X canary lab; existing validation pages link to it) |
 
 Each new section should follow the house template (Purpose/Function/Goal/When to
 Use + a section README) and carry the standard safety header (F-09).
@@ -243,7 +243,7 @@ Use + a section README) and carry the standard safety header (F-09).
   `CaseStudies/` section with one file each and a defensive-lessons footer.
 - **Reporting templates** — the repo has playbooks and checklists but no
   pentest/IR **report** templates; a `Templates/` folder would round out the
-  workflow. **Addressed 2026-11-28:** [`Templates/`](Templates/README.md) adds
+  workflow. **Addressed 2026-11-28:** [`Templates/`](../Templates/README.md) adds
   nine report templates with filled examples, their structure and
   CVSS vector grammar checked in CI; existing reporting
   sections now point to them with **Canonical reference** links.
@@ -312,6 +312,6 @@ best scheduled deliberately rather than done in bulk.
 | E. Cross-Linking Plan | This document |
 | F. Proposed Information Architecture | This document |
 | G. Content Expansion Plan | This document |
-| H. Style Guide | [STYLE_GUIDE.md](./STYLE_GUIDE.md) (to be reconciled — see G) |
+| H. Style Guide | [STYLE_GUIDE.md](../STYLE_GUIDE.md) (to be reconciled — see G) |
 | I. Implementation Roadmap | This document |
 | J. Proposed Changes | Register PRs #24–#26; this report's plans |
