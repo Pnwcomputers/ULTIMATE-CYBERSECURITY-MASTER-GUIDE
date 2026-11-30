@@ -1,14 +1,15 @@
 # 🔄 Change Log - November 30, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2229
-- **Files Modified**: 4814
-- **New Files**: 1669
+- **Commits Analyzed**: 2231
+- **Files Modified**: 4827
+- **New Files**: 1678
 - **Deleted Files**: 124
 
 ## 📝 Detailed Changes
 
 ### ✨ New Content
+- feat: add validated recovery dependency planning (#818) (`18fb944`)
 - Audit expanded security guides and add executable-example checks (#815) (`d0e2f0f`)
 - Add linked author artwork to the main README (#809) (`217f40c`)
 - Add wiring, network connectors and data cable selection guide (#807) (`1d1f6b7`)
@@ -913,6 +914,7 @@
 - Correct link formatting for ESP32-S2 section (`89aebe1`)
 
 ### ♻️ Updates & Refactors
+- chore: move audit and review reports into Reports/ (#817) (`a61337a`)
 - feat(cad): parametric OpenSCAD mechanisms after Brown's 507 Mechanical Movements (#816) (`3279415`)
 - Update README.md (`31f98e5`)
 - Update README.md (`a9ec69d`)
@@ -2253,6 +2255,32 @@
 <details>
 <summary>Click to view full file list</summary>
 
+- `.github/workflows/recovery-dependency-plan.yml`
+- `ContainerSecurity/workload-identity-and-secrets.md`
+- `DOCUMENTATION_INDEX.md`
+- `IncidentResponse/Recovery/README.md`
+- `IncidentResponse/Recovery/labs/dependency-plan/README.md`
+- `IncidentResponse/Recovery/labs/dependency-plan/evidence/example-plan-report.json`
+- `IncidentResponse/Recovery/labs/dependency-plan/plan.example.json`
+- `IncidentResponse/Recovery/labs/dependency-plan/validate_plan.py`
+- `IncidentResponse/Recovery/recovery-dependency-mapping.md`
+- `assets/README.md`
+- `assets/diagrams/kubernetes-external-secret-delivery-paths.svg`
+- `assets/diagrams/recovery-dependency-plan-waves.svg`
+- `tools/tests/test_recovery_dependency_plan.py`
+- `tools/tests/test_visual_guides.py`
+- `Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md`
+- `PDF/README.md`
+- `PlayBooks/HackRFAuditPlayBook.md`
+- `README.md`
+- `Reports/AUDIT_FINDINGS.md`
+- `Reports/AUDIT_REPORT.md`
+- `Reports/README.md`
+- `Reports/REVIEW_2026-11-19.md`
+- `Reports/REVIEW_2026-11-28.md`
+- `Reports/SECURITY_REMEDIATION_PLAN.md`
+- `SDR/hackrf.md`
+- `CHANGELOG.md`
 - `.github/workflows/cad-mechanisms.yml`
 - `.github/workflows/guide-tests.yml`
 - `CAD/OpenSCAD/01-fundamentals.md`
@@ -2299,12 +2327,10 @@
 - `CAD/OpenSCAD/images/mechanisms/worm_positioner.png`
 - `CAD/README.md`
 - `Cyberdeck/README.md`
-- `DOCUMENTATION_INDEX.md`
 - `Documentation/Locksport.md`
 - `HardwareHacking/CircuitDesign/README.md`
 - `HardwareHacking/README.md`
 - `HardwareTesting/README.md`
-- `README.md`
 - `SDR/README.md`
 - `SPECIALIZED_TOPICS_GUIDE.md`
 - `START_HERE.md`
@@ -2314,7 +2340,6 @@
 - `Cloud/Identity/token-theft-and-session-revocation.md`
 - `ContainerSecurity/container-runtime-detection.md`
 - `ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md`
-- `ContainerSecurity/workload-identity-and-secrets.md`
 - `Documentation/EXPANSION-REVIEW-2026-11-29.md`
 - `Documentation/README.md`
 - `Homelab/HomeLab_Setup.md`
@@ -2324,12 +2349,10 @@
 - `PlayBooks/cybersecurity_playbooks.md`
 - `WebAppSecurity/oauth-oidc-implementation.md`
 - `WebAppSecurity/owasp-assessment-and-nuclei.md`
-- `assets/README.md`
 - `assets/diagrams/identity-token-revocation-boundaries.svg`
 - `cybersecurity_cliff_notes.md`
 - `tools/check_markdown_code_blocks.py`
 - `tools/tests/test_markdown_code_blocks.py`
-- `tools/tests/test_visual_guides.py`
 - `.github/workflows/secure-api-lab.yml`
 - `AUDIT_REPORT.md`
 - `Cloud/Identity/oauth-consent-and-app-investigation.md`
@@ -2367,7 +2390,6 @@
 - `.github/workflows/recovery-lab.yml`
 - `ENHANCED_MASTER_GUIDE.md`
 - `IncidentResponse/README.md`
-- `IncidentResponse/Recovery/README.md`
 - `IncidentResponse/Recovery/backup-isolation-and-restore-testing.md`
 - `IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md`
 - `IncidentResponse/Recovery/destructive-event-evidence-collection.md`
@@ -2389,7 +2411,6 @@
 - `IncidentResponse/Recovery/labs/backup-restore/manifest.json`
 - `IncidentResponse/Recovery/labs/backup-restore/run_lab.py`
 - `IncidentResponse/Recovery/labs/backup-restore/simulate_destructive_event.py`
-- `IncidentResponse/Recovery/recovery-dependency-mapping.md`
 - `IncidentResponse/Recovery/rpo-rto-validation.md`
 - `PlayBooks/BlueTeam_IncResp_Enhanced.md`
 - `PlayBooks/BlueTeam_IncResp_Simple.md`
@@ -2619,7 +2640,6 @@
 - `IncidentResponse/IDS&IPS/snort.md`
 - `Scripts/README.md`
 - `uConsole/CM5-DISPLAY-RECOVERY.md`
-- `CHANGELOG.md`
 - `assets/diagrams/adc-battery-sense.svg`
 - `assets/diagrams/kicad-assembly-file-handoff.svg`
 - `assets/diagrams/kicad-logger-board-partition.svg`
@@ -2735,7 +2755,6 @@
 - `OSINT/Playbook/scripts/username_audit.sh`
 - `OSINT/Playbook/toolkit_integration.sh`
 - `OSINT/awesome-osint-list-curated.md`
-- `PDF/README.md`
 - `PlayBooks/GitHubPlaybooks.md`
 - `PlayBooks/PurpleTeam_Simple.md`
 - `REVIEW_2026-11-28.md`
@@ -2810,7 +2829,6 @@
 - `SpaceSecurity/PartII.md`
 - `SpaceSecurity/PartIII.md`
 - `SpaceSecurity/PartIV.md`
-- `PlayBooks/HackRFAuditPlayBook.md`
 - `assets/diagrams/hackrf-audit-evidence-workflow.svg`
 - `assets/diagrams/biscuit-hardware-and-data-roles.svg`
 - `assets/diagrams/sigroam-scout-lite-data-paths.svg`
@@ -3290,7 +3308,6 @@
 - `.github/workflows/repository-static-syntax.yml`
 - `.github/workflows/visual-coverage.yml`
 - `CAD/OpenSCAD/images/openscad-shortcuts-cheatsheet.svg`
-- `Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md`
 - `assets/diagrams/repository-evidence-gates.svg`
 - `assets/diagrams/tradecraft-scope-to-detection-loop.svg`
 - `assets/imageplacement.md`
@@ -3430,7 +3447,6 @@
 - `assets/diagrams/aws-imdsv2-token-boundary.svg`
 - `assets/diagrams/aws-request-policy-evaluation.svg`
 - `assets/diagrams/aws-s3-independent-controls.svg`
-- `SDR/hackrf.md`
 - `assets/diagrams/hackrf-guide-bench-observation.svg`
 - `assets/diagrams/hackrf-guide-evidence-ladder.svg`
 - `assets/diagrams/hackrf-guide-iq-representations.svg`
