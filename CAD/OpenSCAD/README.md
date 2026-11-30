@@ -25,7 +25,7 @@ _Last reviewed: 2026-11-14_
 A practical path from "I need a bracket for this radio" to a part that fits the first time. You will learn the OpenSCAD language, how to structure a parametric project, how to **mock up the real hardware** (devices, boards, connectors, cables) and prove clearance before printing, and how to design features that print well, all anchored by a complete worked example: a T-Embed CC1101 sleeve with a GT-U7 GPS pod, SMA bulkhead, routed cable, PCB snap latches and a snap-on lid.
 
 > [!TIP]
-> **Why bother?** Design skills turn a 3D printer into a repair shop and prototyping lab: replacement clips and covers, protective cases, mounts, jigs and function-expanding accessories, plus your own inventions. See [Why CAD Skills & a Capable 3D Printer Belong Together](../README.md#-why-cad-skills--a-capable-3d-printer-belong-together).
+> **Why bother?** Design skills turn a 3D printer into a repair shop and prototyping lab: replacement clips and covers, protective cases, mounts, jigs and function-expanding accessories, plus your own inventions. See [Why CAD Skills and a Capable 3D Printer Belong Together](../README.md#-why-cad-skills-and-a-capable-3d-printer-belong-together).
 
 ## 📋 When to Use
 
