@@ -1,8 +1,8 @@
 # 🔄 Change Log - November 30, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2233
-- **Files Modified**: 4832
+- **Commits Analyzed**: 2235
+- **Files Modified**: 4835
 - **New Files**: 1679
 - **Deleted Files**: 124
 
@@ -1601,6 +1601,7 @@
 - Update README.md (`c8e58fc`)
 
 ### 📚 Documentation
+- docs: regenerate documentation index total (#824) (`9475392`)
 - Document Destiny Verify as an optional audit tool (#822) (`43d651c`)
 - Alphabetize standalone README reference tables (#810) (`5025ac1`)
 - Improve repository-wide section and related-guide navigation (#808) (`40c6eca`)
@@ -1861,6 +1862,7 @@
 - Delete Deep_learning_with_python--develop_deep.pdf (`60cac26`)
 
 ### ⚡ Other Changes
+- ci: bump DavidAnson/markdownlint-cli2-action from 25.0.0 to 25.1.0 (#823) (`ae970c7`)
 - feat: Incident Recovery & Ransomware section with a CI-verified backup/restore lab (#813) (`3a08c5e`)
 - feat: professional security report templates with validated examples (#812) (`9c357a3`)
 - feat: supply-chain, CI/CD and Kubernetes security with CI-verified labs (#806) (`cba9a2d`)
@@ -2257,15 +2259,16 @@
 <details>
 <summary>Click to view full file list</summary>
 
+- `DOCUMENTATION_INDEX.md`
+- `CHANGELOG.md`
+- `.github/workflows/markdownlint.yml`
 - `Compliance/README.md`
 - `ContainerSecurity/software-supply-chain-assessment.md`
 - `PDF/README.md`
 - `IncidentResponse/Digital-Forensics/pnwc-winpe-recovery-triage.md`
 - `assets/pnwc-winpe-builder-header.webp`
-- `CHANGELOG.md`
 - `.github/workflows/recovery-dependency-plan.yml`
 - `ContainerSecurity/workload-identity-and-secrets.md`
-- `DOCUMENTATION_INDEX.md`
 - `IncidentResponse/Recovery/README.md`
 - `IncidentResponse/Recovery/labs/dependency-plan/README.md`
 - `IncidentResponse/Recovery/labs/dependency-plan/evidence/example-plan-report.json`
@@ -3551,7 +3554,6 @@
 - `tools/tests/test_audit_manifests.py`
 - `.github/workflows/duplicate-sections.yml`
 - `.github/workflows/markdown-numbered-lists.yml`
-- `.github/workflows/markdownlint.yml`
 - `tools/maintenance_candidate_triage.py`
 - `tools/tests/test_maintenance_candidate_triage.py`
 - `.gitattributes`
