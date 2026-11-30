@@ -30,7 +30,7 @@ A 3D printer on its own mostly prints other people's files. Pair it with the abi
 | ♻️ **Replace what you can't buy** | Discontinued or proprietary plastic parts, odd one-off brackets, spares for gear you depend on in the field. Keep the design file and you can print another one any time. |
 | 🛡️ **Protect your gear** | Fitted cases, bumpers, sleeves, screen guards, connector covers and antenna caps sized to *your* device, not a generic one. |
 | 🧷 **Mount & organize** | Brackets, rail and tripod adapters, desk and vehicle mounts, cable guides, pegboard and drawer inserts, labeled bit and SD-card holders. |
-| 🧰 **Make the tools you need** | Jigs and alignment fixtures, soldering and probe holders, test-clip guides, drill templates, gauges and spacers for repeatable work. |
+| 🧰 **Make the tools you need** | Jigs and alignment fixtures, soldering and probe holders, test-clip guides, drill templates, gauges and spacers for repeatable work, and moving fixtures such as [toggle clamps and button-press rigs](./OpenSCAD/07-mechanical-movements.md). |
 | 🚀 **Expand what a device can do** | Add-on pods for GPS, extra radios or batteries, SMA antenna mounts, cooling ducts, button extenders, and the kind of T-Embed + GPS cradle built in the [tutorial](./OpenSCAD/04-tutorial-gps-cradle.md). |
 | 💭 **Build your own ideas** | Go from a sketch on a napkin, born of inspiration or necessity, to a physical prototype the same day. Revise it in minutes and reprint. |
 
@@ -58,7 +58,9 @@ A 3D printer on its own mostly prints other people's files. Pair it with the abi
 | [Tutorial: T-Embed + GPS Cradle](./OpenSCAD/04-tutorial-gps-cradle.md) | Step-by-step build with SMA bulkhead, cable routing, PCB latches and snap lid |
 | [Design for 3D Printing](./OpenSCAD/05-design-for-printing.md) | Tolerances, orientation, snap-fit strain, inlays, materials, troubleshooting |
 | [Keyboard & Mouse Cheat Sheet](./OpenSCAD/06-keyboard-shortcuts.md) | Printable one-page reference of the most-used OpenSCAD shortcuts |
+| [Mechanical Movements](./OpenSCAD/07-mechanical-movements.md) | Gears, ratchets, Geneva indexing, cams, worms, linkages and toggles after Brown's 1868 catalog, with checked math |
 | [Example: GPS Cradle Source](./OpenSCAD/examples/gps-cradle/README.md) | Ready-to-render `.scad` files, parameter presets and `check.sh` |
+| [Example: Mechanical Movements Source](./OpenSCAD/examples/mechanical-movements/README.md) | Eight mechanism demos with a shared `lib/`, presets, `check.sh` and an independent math checker |
 
 ## Typical Projects
 
@@ -69,6 +71,10 @@ A 3D printer on its own mostly prints other people's files. Pair it with the abi
 | Screwless PCB or module carrier | [PCB ledges & snap latches](./OpenSCAD/04-tutorial-gps-cradle.md#step-10-pcb-ledges--snap-latches) |
 | Battery door, clip or other replacement part | [Fundamentals](./OpenSCAD/01-fundamentals.md) + [Tolerances & Fits](./OpenSCAD/05-design-for-printing.md#tolerances--fits) |
 | Cable exit, strain relief or routing channel | [Cable notch](./OpenSCAD/04-tutorial-gps-cradle.md#step-9-cable-entry-notch) + [cable mockups](./OpenSCAD/03-mockups-and-fit-checks.md#cables--ribbons) |
+| Webcam privacy shutter or sliding cover | [Rack & pinion](./OpenSCAD/07-mechanical-movements.md#rack--pinion-webcam-privacy-shutter) |
+| Indexing carousel, one-way spool or cam latch | [Geneva-style carousel](./OpenSCAD/07-mechanical-movements.md#intermittent-indexing-geneva-style-carousel), [ratchet](./OpenSCAD/07-mechanical-movements.md#ratchet--pawl-one-way-seal-spool), [cam latch](./OpenSCAD/07-mechanical-movements.md#cam--follower-enclosure-latch) |
+| Test fixture: button-press rig or pogo-pin clamp | [Crank-slider rig](./OpenSCAD/07-mechanical-movements.md#crank-slider--scotch-yoke-button-press-rig), [toggle clamp](./OpenSCAD/07-mechanical-movements.md#toggle-joint-pogo-pin-fixture-clamp) |
+| Antenna positioner axis that holds its angle | [Worm & worm-wheel](./OpenSCAD/07-mechanical-movements.md#worm--worm-wheel-antenna-positioner-axis) |
 
 > [!NOTE]
 > Designs in this section are verified **in software** (they render, export and pass their clash tests and assertions). A design is only "print-verified" when a maintainer records the printer, material and result. Vendor dimensions are starting points; measure your own hardware.

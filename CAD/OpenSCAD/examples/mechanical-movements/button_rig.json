@@ -1,0 +1,8 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "scotch-yoke": {
+            "drive": "scotch_yoke"
+        }
+    }
+}

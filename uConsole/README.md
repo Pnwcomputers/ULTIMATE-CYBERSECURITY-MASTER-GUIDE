@@ -403,4 +403,4 @@ To contribute to the uConsole section:
 - [scripts/README.md](scripts/README.md) - Automated post-flash setup scripts for CM4 and CM5
 - [../SDR/sdr.md](../SDR/sdr.md) - SDR fundamentals for the RTL-SDR built into the uConsole
 - [../Documentation/blackarch.md](../Documentation/blackarch.md) - BlackArch repo for additional pentesting tools on the uConsole
-- [../CAD/README.md](../CAD/README.md) - CAD & 3D printing: design printed mounts, antenna brackets, port covers and carry accessories for the uConsole
+- [../CAD/README.md](../CAD/README.md) - CAD & 3D printing: design printed mounts, antenna brackets, port covers and carry accessories for the uConsole; [mechanical movements](../CAD/OpenSCAD/07-mechanical-movements.md) for sliding covers, latches and antenna positioners

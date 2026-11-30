@@ -1,0 +1,10 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "short-links": {
+            "link_l": "20",
+            "alpha_open": "45",
+            "load_clearance": "8"
+        }
+    }
+}
