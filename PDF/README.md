@@ -931,6 +931,10 @@ We welcome high-quality PDF contributions from security professionals.
 - [../START_HERE.md](../START_HERE.md) - Starting point for the entire guide
 
 
+## PDF hygiene screening
+
+[Destiny Verify](../ContainerSecurity/software-supply-chain-assessment.md#destiny-verify) can flag incremental updates, selected actions and metadata for review. Verify redactions independently before sharing a PDF. Use the reference handling guidance below when assessing an unfamiliar file.
+
 ## Review notes (2026-11-19)
 
 These PDFs are imported third-party reference material. The source PDFs have not been modified; use the notes here to avoid treating risky, outdated, or unverified examples as ready-to-run guidance. Perform offensive work only in explicitly authorized environments, and verify commands and tool status against current primary sources.
