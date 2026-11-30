@@ -109,8 +109,7 @@ safe_fetch_verified() {
     tmpd=$(mktemp -d "${TMPDIR:-/tmp}/pnwc.XXXXXXXXXX") || return 4
     chmod 700 "$tmpd" || { rm -rf -- "$tmpd"; return 4; }
 
-    _safe_fetch_into "$url" "$want" "$dest" "$protos" "$tmpd/download.part"
-    rc=$?
+    _safe_fetch_into "$url" "$want" "$dest" "$protos" "$tmpd/download.part" && rc=0 || rc=$?
     rm -rf -- "$tmpd"
     return $rc
 }
@@ -429,7 +428,7 @@ go_install() {
         FAILED_TOOLS+=("go:$pkg (GOSUMDB=off)")
         return 0
     fi
-    ver=$(pin_get "go:$pkg"); rc=$?
+    ver=$(pin_get "go:$pkg") && rc=0 || rc=$?
     case "$rc" in
         0)
             safe_is_version "$ver" || { error "  invalid pin for go:$pkg"; FAILED_TOOLS+=("go:$pkg (invalid pin)"); return 0; }
@@ -455,8 +454,12 @@ go_install() {
 
 # git clone a tool into the tools directory, checked out at the pinned commit
 # (git:<name>=<40-hex>). Existing checkouts are never modified or "pulled".
+# GIT_TOOL_READY is 1 only when callers may consume this checkout. The function
+# still returns 0 after recording a skip/failure so bulk installs reach summary.
+# shellcheck disable=SC2034  # output read by the sourcing installer
 git_clone_tool() {
     local name="$1" url="$2" commit rc target
+    GIT_TOOL_READY=0
     target="$(_pnwc_tools_dir)/$name"
     if [[ ! "$name" =~ ^[A-Za-z0-9._-]+$ ]]; then
         error "  invalid tool name: $name"; return 0
@@ -467,7 +470,7 @@ git_clone_tool() {
         return 0
     fi
 
-    commit=$(pin_get "git:$name"); rc=$?
+    commit=$(pin_get "git:$name") && rc=0 || rc=$?
     if (( rc == 2 )); then
         error "  malformed pin for git:$name"
         FAILED_TOOLS+=("git:$name (invalid pin)")
@@ -491,6 +494,7 @@ git_clone_tool() {
             # configuration is not needed to verify an already-local pinned tree.
             if [[ "$existing_head" == "$commit" && -z "$status" ]]; then
                 ok "  $name already at pinned commit ${commit:0:12} with clean tree"
+                GIT_TOOL_READY=1
                 return 0
             fi
         fi
@@ -506,6 +510,7 @@ git_clone_tool() {
            && git -C "$target" checkout -q --detach FETCH_HEAD >> "${LOGFILE:-/dev/null}" 2>&1 \
            && [[ "$(git -C "$target" rev-parse HEAD)" == "$commit" ]]; then
             ok "  $name checked out at ${commit:0:12}"
+            GIT_TOOL_READY=1
         else
             warn "  Failed to fetch pinned commit for $name"
             rm -rf -- "$target"
@@ -516,12 +521,16 @@ git_clone_tool() {
 
     if [[ -e "$target" ]]; then
         warn "  $name already present; not updating (no pin recorded)"
+        if unpinned_ok "git:$name"; then
+            [[ -d "$target/.git" ]] && GIT_TOOL_READY=1
+        fi
         return 0
     fi
     unpinned_ok "git:$name" || return 0
     info "  Cloning $name from $url (UNPINNED)"
     if git clone --depth=1 -q "$url" "$target" >> "${LOGFILE:-/dev/null}" 2>&1; then
         ok "  $name cloned to $target"
+        GIT_TOOL_READY=1
     else
         warn "  Failed to clone $name"
         FAILED_TOOLS+=("git:$name")
@@ -532,7 +541,7 @@ git_clone_tool() {
 # SHA-256 (dl:<NAME>:sha256:<ARCH>). There is NO bypass for a missing pin.
 fetch_pinned() {
     local name="$1" tag="$2" url="$3" dest="$4" sha rc
-    sha=$(pin_get "dl:${name}:sha256:${tag}"); rc=$?
+    sha=$(pin_get "dl:${name}:sha256:${tag}") && rc=0 || rc=$?
     if (( rc == 1 )); then
         warn "  $name: no pinned SHA-256 (dl:${name}:sha256:${tag}) — not downloading"
         SKIPPED_TOOLS+=("dl:${name} (no pinned SHA-256)")
@@ -563,7 +572,7 @@ release_prereqs() {
     # A source may be pinned by release version (dl:NAME:version) or, for raw files
     # served from a repository, by a 40-hex commit (dl:NAME:commit).
     local c rc
-    c=$(pin_get "dl:${name}:commit"); rc=$?
+    c=$(pin_get "dl:${name}:commit") && rc=0 || rc=$?
     if (( rc == 0 )); then
         if ! safe_is_commit "$c"; then
             error "  $name: invalid commit pin (dl:${name}:commit)"
@@ -576,7 +585,7 @@ release_prereqs() {
         FAILED_TOOLS+=("dl:${name} (invalid pin)")
         return 1
     else
-        REL_VER=$(pin_version "$name"); rc=$?
+        REL_VER=$(pin_version "$name") && rc=0 || rc=$?
         if (( rc == 2 )); then
             error "  $name: invalid version pin (dl:${name}:version)"
             FAILED_TOOLS+=("dl:${name} (invalid pin)")

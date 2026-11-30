@@ -53,6 +53,7 @@ jobs:
         # shellcheck is preinstalled on GitHub's ubuntu runners.
         run: |
           shellcheck -S warning \
+            installer.sh \
             Scripts/lib/safe_install.sh \
             Scripts/pnwc_install_tools.sh \
             OSINT/Playbook/*.sh \
