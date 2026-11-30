@@ -1,5 +1,9 @@
 # PNWC WinPE: Offline Recovery & Triage
 
+<p align="center">
+  <img src="../../assets/pnwc-winpe-builder-header.webp" alt="PNWC WinPE Builder banner with Pacific Northwest mountains and a Windows recovery USB drive" width="900">
+</p>
+
 See [Drive Assessment & Forensic Write Blocking](./Disks/drive-assessment-write-blocking.md) for source identification, failing-drive stop conditions and recording image verification.
 
 _Integration prepared: 2026-11-23 · Boot & hardware validation: not performed._
