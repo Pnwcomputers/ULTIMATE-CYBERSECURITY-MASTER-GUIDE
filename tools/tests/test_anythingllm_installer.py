@@ -178,14 +178,20 @@ class AnythingLLMInstallerTests(unittest.TestCase):
         self.assertEqual(self.shell("has_ollama_models").returncode, 0)
 
     def test_cuda_selection_respects_architecture_driver_and_glibc(self):
+        commands = self.folder / "bin"
+        commands.mkdir()
+        nvidia_smi = commands / "nvidia-smi"
         for platform, driver, compute, glibc, expected in (
                 ("linux-x64", "580.0", "8.6", True, "cuda-13.4"),
                 ("linux-x64", "570.0", "8.6", True, "cuda-12.8"),
                 ("linux-arm64", "570.0", "8.6", True, ""),
                 ("linux-x64", "580.0", "7.0", True, ""),
                 ("linux-x64", "580.0", "8.6", False, "")):
+            nvidia_smi.write_text("#!/bin/sh\nprintf '%s\\n' " + shlex.quote(driver + ", " + compute) + "\n",
+                                  encoding="utf-8")
+            nvidia_smi.chmod(0o755)
             result = self.shell("LLAMACPP_PLATFORM=" + platform + "\n"
-                                + "nvidia-smi() { printf '%s\\n' " + shlex.quote(driver + ", " + compute) + "; };\n"
+                                + "PATH=" + shlex.quote(shell_path(commands)) + ':"$PATH"\n'
                                 + "glibc_at_least() { return " + ("0" if glibc else "1") + "; };\n"
                                 + "select_llamacpp_cuda")
             self.assertEqual(result.returncode, 0, result.stderr)
