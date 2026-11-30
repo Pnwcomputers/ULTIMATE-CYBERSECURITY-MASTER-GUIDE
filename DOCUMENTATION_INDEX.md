@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**520 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**521 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -8,7 +8,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 | Section | Documents | Open |
 | --- | ---: | --- |
-| Root Guides & Repository Documents | 18 | [Open section](#root-guides--repository-documents) |
+| Root Guides & Repository Documents | 13 | [Open section](#root-guides--repository-documents) |
 | .github | 7 | [Open section](#github) |
 | AI | 36 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
@@ -31,6 +31,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | OSINT | 21 | [Open section](#osint) |
 | PDF | 1 | [Open section](#pdf) |
 | PlayBooks | 16 | [Open section](#playbooks) |
+| Reports | 6 | [Open section](#reports) |
 | ReverseEngineering | 5 | [Open section](#reverseengineering) |
 | SDR | 23 | [Open section](#sdr) |
 | Scripts | 8 | [Open section](#scripts) |
@@ -46,16 +47,11 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 | Document | Repository Path |
 | --- | --- |
-| [AUDIT_FINDINGS.md](./AUDIT_FINDINGS.md) | `AUDIT_FINDINGS.md` |
-| [AUDIT_REPORT.md](./AUDIT_REPORT.md) | `AUDIT_REPORT.md` |
 | [CHANGELOG.md](./CHANGELOG.md) | `CHANGELOG.md` |
 | [ENHANCED_MASTER_GUIDE.md](./ENHANCED_MASTER_GUIDE.md) | `ENHANCED_MASTER_GUIDE.md` |
 | [GLOSSARY.md](./GLOSSARY.md) | `GLOSSARY.md` |
 | [LEGAL.md](./LEGAL.md) | `LEGAL.md` |
 | [README.md](./README.md) | `README.md` |
-| [REVIEW_2026-11-19.md](./REVIEW_2026-11-19.md) | `REVIEW_2026-11-19.md` |
-| [REVIEW_2026-11-28.md](./REVIEW_2026-11-28.md) | `REVIEW_2026-11-28.md` |
-| [SECURITY_REMEDIATION_PLAN.md](./SECURITY_REMEDIATION_PLAN.md) | `SECURITY_REMEDIATION_PLAN.md` |
 | [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | `SPECIALIZED_TOPICS_GUIDE.md` |
 | [START_HERE.md](./START_HERE.md) | `START_HERE.md` |
 | [STYLE_GUIDE.md](./STYLE_GUIDE.md) | `STYLE_GUIDE.md` |
@@ -565,6 +561,17 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [security-training-lab-pathways.md](./PlayBooks/security-training-lab-pathways.md) | `PlayBooks/security-training-lab-pathways.md` |
 | [sop_phishing_analysis.md](./PlayBooks/sop_phishing_analysis.md) | `PlayBooks/sop_phishing_analysis.md` |
 | [unauth_access.md](./PlayBooks/unauth_access.md) | `PlayBooks/unauth_access.md` |
+
+## Reports
+
+| Document | Repository Path |
+| --- | --- |
+| [AUDIT_FINDINGS.md](./Reports/AUDIT_FINDINGS.md) | `Reports/AUDIT_FINDINGS.md` |
+| [AUDIT_REPORT.md](./Reports/AUDIT_REPORT.md) | `Reports/AUDIT_REPORT.md` |
+| [README — Reports](./Reports/README.md) | `Reports/README.md` |
+| [REVIEW_2026-11-19.md](./Reports/REVIEW_2026-11-19.md) | `Reports/REVIEW_2026-11-19.md` |
+| [REVIEW_2026-11-28.md](./Reports/REVIEW_2026-11-28.md) | `Reports/REVIEW_2026-11-28.md` |
+| [SECURITY_REMEDIATION_PLAN.md](./Reports/SECURITY_REMEDIATION_PLAN.md) | `Reports/SECURITY_REMEDIATION_PLAN.md` |
 
 ## ReverseEngineering
 

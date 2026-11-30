@@ -357,9 +357,11 @@ These are source-attributed references, not claims that every upstream tool is i
 
 | Resource | Purpose |
 |---|---|
-| [Audit Findings Register](./AUDIT_FINDINGS.md) | Historical August assessment and remediation register; read its scope notice |
-| [Repository Security Remediation & Staging Plan](./SECURITY_REMEDIATION_PLAN.md) | Historical October draft; re-verify claims and status against the current branch |
-| [Audit Report](./AUDIT_REPORT.md) | Historical planning proposals, linked to the findings register |
+| [Repository Reports & Audit Records](./Reports/README.md) | Index of every dated audit, review and remediation record |
+| [Factual Accuracy Review (2026-11-28)](./Reports/REVIEW_2026-11-28.md) | Most recent repository-wide review |
+| [Audit Findings Register](./Reports/AUDIT_FINDINGS.md) | Historical August assessment and remediation register; read its scope notice |
+| [Repository Security Remediation & Staging Plan](./Reports/SECURITY_REMEDIATION_PLAN.md) | Historical October draft; re-verify claims and status against the current branch |
+| [Audit Report](./Reports/AUDIT_REPORT.md) | Historical planning proposals, linked to the findings register |
 
 These records describe their dated review scope; they do not certify the current repository.
 
