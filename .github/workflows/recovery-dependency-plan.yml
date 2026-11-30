@@ -1,0 +1,47 @@
+name: Recovery dependency-plan lab
+
+on:
+  pull_request:
+    paths:
+      - 'IncidentResponse/Recovery/labs/dependency-plan/**'
+      - 'tools/tests/test_recovery_dependency_plan.py'
+      - '.github/workflows/recovery-dependency-plan.yml'
+  push:
+    paths:
+      - 'IncidentResponse/Recovery/labs/dependency-plan/**'
+      - 'tools/tests/test_recovery_dependency_plan.py'
+      - '.github/workflows/recovery-dependency-plan.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate schema, graph, waves and deterministic evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Contract and failure-path tests
+        run: python3 -B -m unittest tools.tests.test_recovery_dependency_plan -v
+      - name: Regenerate evidence without overwriting the committed artifact
+        run: |
+          python3 -B IncidentResponse/Recovery/labs/dependency-plan/validate_plan.py \
+            IncidentResponse/Recovery/labs/dependency-plan/plan.example.json \
+            --output "$RUNNER_TEMP/recovery-dependency-report.json"
+          cmp \
+            IncidentResponse/Recovery/labs/dependency-plan/evidence/example-plan-report.json \
+            "$RUNNER_TEMP/recovery-dependency-report.json"
+      - name: Upload regenerated report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: recovery-dependency-report-${{ github.run_id }}
+          path: ${{ runner.temp }}/recovery-dependency-report.json
+          if-no-files-found: error
+          retention-days: 30

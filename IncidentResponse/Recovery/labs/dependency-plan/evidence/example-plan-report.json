@@ -1,0 +1,95 @@
+{
+  "critical_path": [
+    "recovery-network",
+    "time-source",
+    "directory-dns",
+    "database",
+    "order-application"
+  ],
+  "critical_path_estimate_minutes": 180,
+  "errors": [],
+  "evidence_boundary": "Planning-only graph analysis. Estimates are supplied inputs, not measured RTOs; acceptance checks and recovery actions were not executed.",
+  "plan_id": "example-recovery-dependency-plan",
+  "schema_version": 1,
+  "service_count": 9,
+  "services": {
+    "backup-service": {
+      "earliest_completion_minutes": 50,
+      "target_rto_minutes": 60,
+      "wave": 1,
+      "within_target_estimate": true
+    },
+    "build-system": {
+      "earliest_completion_minutes": 115,
+      "target_rto_minutes": 180,
+      "wave": 3,
+      "within_target_estimate": true
+    },
+    "database": {
+      "earliest_completion_minutes": 135,
+      "target_rto_minutes": 180,
+      "wave": 3,
+      "within_target_estimate": true
+    },
+    "directory-dns": {
+      "earliest_completion_minutes": 75,
+      "target_rto_minutes": 90,
+      "wave": 2,
+      "within_target_estimate": true
+    },
+    "offline-key-store": {
+      "earliest_completion_minutes": 15,
+      "target_rto_minutes": 30,
+      "wave": 0,
+      "within_target_estimate": true
+    },
+    "order-application": {
+      "earliest_completion_minutes": 180,
+      "target_rto_minutes": 240,
+      "wave": 4,
+      "within_target_estimate": true
+    },
+    "recovery-communications": {
+      "earliest_completion_minutes": 10,
+      "target_rto_minutes": 30,
+      "wave": 0,
+      "within_target_estimate": true
+    },
+    "recovery-network": {
+      "earliest_completion_minutes": 20,
+      "target_rto_minutes": 45,
+      "wave": 0,
+      "within_target_estimate": true
+    },
+    "time-source": {
+      "earliest_completion_minutes": 30,
+      "target_rto_minutes": 60,
+      "wave": 1,
+      "within_target_estimate": true
+    }
+  },
+  "source_plan_sha256": "a67655ad8165adf06ff12fc7f28217e4f16cc9b210edf252467bd53e7ce4f003",
+  "valid": true,
+  "warnings": [],
+  "waves": [
+    [
+      "offline-key-store",
+      "recovery-communications",
+      "recovery-network"
+    ],
+    [
+      "backup-service",
+      "time-source"
+    ],
+    [
+      "directory-dns"
+    ],
+    [
+      "build-system",
+      "database"
+    ],
+    [
+      "order-application"
+    ]
+  ]
+}

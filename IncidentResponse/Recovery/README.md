@@ -1,6 +1,6 @@
 # 🔁 Incident Recovery & Ransomware Resilience
 
-_Last reviewed: 2026-11-29 (sources checked against the primary documents listed below; only the [backup & restore lab](./labs/backup-restore/README.md) was executed, in CI)_
+_Last reviewed: 2026-11-29 (sources checked against the primary documents listed below; the backup/restore lab and offline dependency-plan validator have automated tests)_
 
 **Prerequisites:** [Incident Response index](../README.md) · [Cybersecurity playbooks: ransomware incident](../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · [Blue Team incident response (enhanced)](../../PlayBooks/BlueTeam_IncResp_Enhanced.md)
 
@@ -9,11 +9,11 @@ _Last reviewed: 2026-11-29 (sources checked against the primary documents listed
 
 ## 🎯 Purpose
 
-Collect, in one place, recovery guidance that is tied to named primary sources (NIST, CISA, Microsoft, AWS, the restic project) and to one CI-verified lab, instead of generic advice that "backups exist".
+Collect, in one place, recovery guidance tied to named primary sources (NIST, CISA, Microsoft, AWS, the restic project) and reproducible labs, instead of generic advice that "backups exist".
 
 ## ⚙️ Function
 
-Each guide below covers one part of recovery. Every standard is cited with its identifier and date, quoted text is marked as a quote, and anything that was not verified is labelled as such. The only executed evidence is the [backup & restore lab](./labs/backup-restore/README.md); all other procedures are assembled from documentation and were **not** exercised against a real environment.
+Each guide below covers one part of recovery. Every standard is cited with its identifier and date, quoted text is marked as a quote, and anything that was not verified is labelled as such. The [backup & restore lab](./labs/backup-restore/README.md) executes a synthetic restore. The [dependency-plan lab](./labs/dependency-plan/README.md) validates only an offline JSON graph; it does not contact or recover infrastructure. Other procedures are assembled from documentation and were **not** exercised against a real environment.
 
 ## 🏆 Goal
 
@@ -32,7 +32,7 @@ Let a responder or planner answer four questions with evidence: Is the restorati
 | Guide | Description |
 | --- | --- |
 | [Backup isolation & restore testing](./backup-isolation-and-restore-testing.md) | 3-2-1 copies, append-only, offline and object-lock storage, and how to prove a restore works |
-| [Recovery dependency mapping](./recovery-dependency-mapping.md) | What has to come back first (identity, DNS, keys, build systems) and how to record it |
+| [Recovery dependency mapping](./recovery-dependency-mapping.md) | What has to come back first (identity, DNS, keys, build systems), how to record it, and an executable graph validator |
 | [Identity & DNS recovery](./identity-and-dns-recovery.md) | Active Directory forest recovery and Microsoft Entra Backup and Recovery, linking the cloud identity playbooks |
 | [Known-clean rebuild](./known-clean-rebuild.md) | Golden images, infrastructure as code and checks before a rebuilt system rejoins production |
 | [Destructive-event evidence collection](./destructive-event-evidence-collection.md) | What to preserve before restoring over the evidence |
@@ -40,6 +40,7 @@ Let a responder or planner answer four questions with evidence: Is the restorati
 | [Tabletop & functional exercises](./exercises-tabletop-and-functional.md) | Exercising the recovery plan with NIST SP 800-84 and CISA exercise packages |
 | [Decision records: legal, insurance & regulatory](./decision-records-legal-insurance-regulatory.md) | Dated, jurisdiction-labelled reporting and payment facts and a decision-record template; not legal advice |
 | [Backup & restore recovery lab](./labs/backup-restore/README.md) | CI-verified restic and append-only rest-server lab on synthetic files |
+| [Recovery dependency-plan lab](./labs/dependency-plan/README.md) | Offline schema and graph checks, deterministic recovery waves, acceptance gates and planning-only critical-path estimates |
 
 ## 🧭 Recovery Outcomes (NIST CSF 2.0)
 
@@ -79,6 +80,7 @@ The NIST Cybersecurity Framework 2.0 ([NIST CSWP 29](https://nvlpubs.nist.gov/ni
 
 - [../README.md](../README.md) - Incident Response section index
 - [labs/backup-restore/README.md](labs/backup-restore/README.md) - CI-verified restore test used as the worked example throughout this section
+- [labs/dependency-plan/README.md](labs/dependency-plan/README.md) - Offline dependency-plan validator and synthetic evidence report
 - [../../Cloud/Identity/identity-incident-response.md](../../Cloud/Identity/identity-incident-response.md) - Cloud identity incident playbook
 - [../Digital-Forensics/README.md](../Digital-Forensics/README.md) - Digital forensics index
 - [../../PlayBooks/cybersecurity_playbooks.md](../../PlayBooks/cybersecurity_playbooks.md) - Operational playbooks, including the ransomware incident playbook

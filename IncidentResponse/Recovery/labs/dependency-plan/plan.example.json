@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "plan_id": "example-recovery-dependency-plan",
+  "scope_statement": "Illustrative synthetic recovery plan for reserved example services. It does not describe or measure any real environment, recovery action, RTO, or RPO.",
+  "services": [
+    {
+      "id": "recovery-communications",
+      "name": "Out-of-band recovery communications",
+      "tier": 0,
+      "owner": "Incident commander",
+      "dependencies": [],
+      "estimated_restore_minutes": 10,
+      "target_rto_minutes": 30,
+      "restore_source": {"type": "manual", "reference": "offline contact tree v3", "integrity_record": "sealed copy inventory CO-001"},
+      "credentials": {"mechanism": "pre-enrolled recovery devices", "location": "sealed recovery kit RK-001"},
+      "acceptance_checks": [
+        {"id": "comms-functional", "type": "functional", "procedure": "Place a test call and send a synthetic status message to the exercise roster.", "evidence": "redacted call and message receipt IDs"},
+        {"id": "comms-security", "type": "security", "procedure": "Confirm only the exercise roster can join and the production SSO dependency is absent.", "evidence": "membership export and access-denial record"}
+      ],
+      "evidence_required": ["operator", "start and finish timestamps", "contact-tree version", "acceptance-check results"]
+    },
+    {
+      "id": "offline-key-store",
+      "name": "Offline recovery key store",
+      "tier": 0,
+      "owner": "Recovery security lead",
+      "dependencies": [],
+      "estimated_restore_minutes": 15,
+      "target_rto_minutes": 30,
+      "restore_source": {"type": "manual", "reference": "dual-control key ceremony KC-002", "integrity_record": "sealed media hashes KH-001"},
+      "credentials": {"mechanism": "dual-control break-glass shares", "location": "two separately controlled offline safes"},
+      "acceptance_checks": [
+        {"id": "keys-functional", "type": "functional", "procedure": "Unlock only the synthetic recovery key in the isolated exercise environment.", "evidence": "key identifier and successful synthetic decrypt result"},
+        {"id": "keys-security", "type": "security", "procedure": "Verify dual control, media seals, recorded hashes, and no production key export.", "evidence": "two-person sign-off and media hash comparison"}
+      ],
+      "evidence_required": ["custody record", "media hash", "two-person authorization", "synthetic decrypt result"]
+    },
+    {
+      "id": "recovery-network",
+      "name": "Isolated recovery network",
+      "tier": 0,
+      "owner": "Network recovery lead",
+      "dependencies": [],
+      "estimated_restore_minutes": 20,
+      "target_rto_minutes": 45,
+      "restore_source": {"type": "configuration", "reference": "versioned recovery VLAN configuration NET-004", "integrity_record": "signed configuration digest NET-HASH-004"},
+      "credentials": {"mechanism": "local console recovery account", "location": "offline privileged-access envelope PA-002"},
+      "acceptance_checks": [
+        {"id": "network-functional", "type": "functional", "procedure": "Verify synthetic hosts can reach approved recovery services and DNS only.", "evidence": "approved-flow test results"},
+        {"id": "network-security", "type": "security", "procedure": "Verify production routes, Internet egress, wireless bridges, and unapproved management paths are denied.", "evidence": "deny test results and reviewed ruleset export"}
+      ],
+      "evidence_required": ["configuration digest", "ruleset export", "positive flow test", "negative flow test"]
+    },
+    {
+      "id": "time-source",
+      "name": "Recovery time source",
+      "tier": 1,
+      "owner": "Infrastructure recovery lead",
+      "dependencies": ["recovery-network"],
+      "estimated_restore_minutes": 10,
+      "target_rto_minutes": 60,
+      "restore_source": {"type": "configuration", "reference": "recovery NTP configuration TIME-002", "integrity_record": "signed configuration digest TIME-HASH-002"},
+      "credentials": {"mechanism": "local appliance account", "location": "offline privileged-access envelope PA-003"},
+      "acceptance_checks": [
+        {"id": "time-functional", "type": "functional", "procedure": "Compare the recovery source with two approved references and record offset.", "evidence": "timestamped offset readings"},
+        {"id": "time-security", "type": "security", "procedure": "Verify only recovery-network clients can query it and configuration changes are authenticated.", "evidence": "access test and configuration audit record"}
+      ],
+      "evidence_required": ["configuration digest", "offset readings", "access test", "operator sign-off"]
+    },
+    {
+      "id": "backup-service",
+      "name": "Break-glass backup service",
+      "tier": 1,
+      "owner": "Backup recovery lead",
+      "dependencies": ["offline-key-store", "recovery-network"],
+      "estimated_restore_minutes": 30,
+      "target_rto_minutes": 60,
+      "restore_source": {"type": "rebuild", "reference": "offline backup-service image BKP-009", "integrity_record": "image digest and software bill of materials BKP-HASH-009"},
+      "credentials": {"mechanism": "local break-glass account and offline repository key", "location": "offline key store; no directory dependency"},
+      "acceptance_checks": [
+        {"id": "backup-functional", "type": "functional", "procedure": "List the synthetic restore set and restore its canary file into a new target.", "evidence": "snapshot ID, canary hash, and restore command record"},
+        {"id": "backup-security", "type": "security", "procedure": "Verify image and repository integrity before use and deny production connectivity.", "evidence": "image digest, repository check, and negative network test"}
+      ],
+      "evidence_required": ["image digest", "repository integrity result", "snapshot ID", "canary restore hash"]
+    },
+    {
+      "id": "directory-dns",
+      "name": "Directory and recovery DNS",
+      "tier": 1,
+      "owner": "Identity recovery lead",
+      "dependencies": ["offline-key-store", "recovery-network", "time-source"],
+      "estimated_restore_minutes": 45,
+      "target_rto_minutes": 90,
+      "restore_source": {"type": "backup", "reference": "tested writable forest-root DC backup ID AD-017", "integrity_record": "backup catalog and malware-review record AD-INT-017"},
+      "credentials": {"mechanism": "directory recovery password and local hypervisor account", "location": "dual-control offline key store"},
+      "acceptance_checks": [
+        {"id": "directory-functional", "type": "functional", "procedure": "Verify synthetic user authentication, authoritative DNS answers, time alignment, and directory health in isolation.", "evidence": "test account result, DNS queries, clock offset, and health output"},
+        {"id": "directory-security", "type": "security", "procedure": "Verify the recovered controller is isolated, the backup predates the exercise incident, and known indicators are absent.", "evidence": "isolation test, backup timestamp, and indicator review record"}
+      ],
+      "evidence_required": ["backup ID", "integrity review", "DNS results", "authentication result", "security review"]
+    },
+    {
+      "id": "build-system",
+      "name": "Isolated build and deployment service",
+      "tier": 2,
+      "owner": "Platform recovery lead",
+      "dependencies": ["backup-service", "directory-dns"],
+      "estimated_restore_minutes": 40,
+      "target_rto_minutes": 180,
+      "restore_source": {"type": "rebuild", "reference": "signed build image BUILD-006 and source snapshot SRC-021", "integrity_record": "image, source, and dependency-lock digests BUILD-INT-006"},
+      "credentials": {"mechanism": "recovery workload identity", "location": "new isolated trust binding; no copied production token"},
+      "acceptance_checks": [
+        {"id": "build-functional", "type": "functional", "procedure": "Build the synthetic canary from the pinned source and dependency set twice.", "evidence": "two artifact digests and build logs"},
+        {"id": "build-security", "type": "security", "procedure": "Verify the runner has no production credentials and only approved dependency sources are reachable.", "evidence": "credential inventory and egress-denial results"}
+      ],
+      "evidence_required": ["source digest", "dependency lock digest", "build logs", "artifact digests", "egress test"]
+    },
+    {
+      "id": "database",
+      "name": "Order database",
+      "tier": 2,
+      "owner": "Database recovery lead",
+      "dependencies": ["backup-service", "directory-dns"],
+      "estimated_restore_minutes": 60,
+      "target_rto_minutes": 180,
+      "restore_source": {"type": "backup", "reference": "synthetic database backup DB-031 and matching engine image", "integrity_record": "backup hash and engine-image digest DB-INT-031"},
+      "credentials": {"mechanism": "new recovery-only database credential", "location": "offline key store, rotated before production release"},
+      "acceptance_checks": [
+        {"id": "database-functional", "type": "functional", "procedure": "Run synthetic consistency checks and compare expected row counts and canary values.", "evidence": "consistency output, row counts, and canary query result"},
+        {"id": "database-security", "type": "security", "procedure": "Verify restored roles, extensions, jobs, and outbound connections against the approved baseline.", "evidence": "role/configuration diff and denied outbound test"}
+      ],
+      "evidence_required": ["backup hash", "engine-image digest", "consistency output", "baseline diff", "outbound test"]
+    },
+    {
+      "id": "order-application",
+      "name": "Illustrative order application",
+      "tier": 3,
+      "owner": "Application recovery lead",
+      "dependencies": ["build-system", "database", "directory-dns"],
+      "estimated_restore_minutes": 45,
+      "target_rto_minutes": 240,
+      "restore_source": {"type": "rebuild", "reference": "artifact produced by recovered build-system from SRC-021", "integrity_record": "signed artifact digest APP-INT-044"},
+      "credentials": {"mechanism": "new workload identity and rotated application secret", "location": "recovery trust binding and offline key store"},
+      "acceptance_checks": [
+        {"id": "application-functional", "type": "functional", "procedure": "Complete a synthetic order transaction and verify database state and rollback behavior.", "evidence": "transaction ID, expected state, and rollback test result"},
+        {"id": "application-security", "type": "security", "procedure": "Verify authentication, authorization, logging, dependency digests, and denied unapproved egress before release.", "evidence": "security smoke-test record, artifact digest, and egress result"}
+      ],
+      "evidence_required": ["artifact digest", "transaction result", "authorization tests", "logging evidence", "release approval"]
+    }
+  ]
+}

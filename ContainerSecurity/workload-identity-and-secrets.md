@@ -1,6 +1,6 @@
 # 🔑 Workload Identity & Secrets
 
-_Last reviewed: 2026-11-29 (bound-token RBAC behaviour observed in [k8s-admission lab](labs/k8s-admission/README.md) CI run 46226561778; release versions were checked against the projects' GitHub releases; encryption at rest, external secret stores and cloud workload identity are from vendor and project documentation and were not tested here)_
+_Last reviewed: 2026-11-29 (bound-token RBAC behaviour observed in [k8s-admission lab](labs/k8s-admission/README.md) CI run 46226561778; project versions and external-secret behavior were rechecked against official release and project documentation; external stores and cloud workload identity were not tested here)_
 
 **Prerequisites:** [Kubernetes security](kubernetes.md) · [Kubernetes admission, RBAC & network policy](kubernetes-admission-rbac-and-network-policy.md) · [Conditional access & workload identities](../Cloud/Identity/conditional-access-and-workload-identities.md).
 
@@ -99,9 +99,21 @@ Keeping the source of truth in a dedicated secret manager gives you rotation, ac
 | Project | Latest release (2026-11-29) | Model |
 | --- | --- | --- |
 | [External Secrets Operator](https://github.com/external-secrets/external-secrets) | v2.15.0 | Controller that syncs values from an external store into Kubernetes Secrets. CNCF Sandbox project |
-| [Secrets Store CSI Driver](https://github.com/kubernetes-sigs/secrets-store-csi-driver) | v1.6.2 | "A subproject of Kubernetes SIG Auth". Mounts secrets into Pods as a volume through a `SecretProviderClass`; provider plugins exist for AWS, Azure, GCP and Vault |
+| [Secrets Store CSI Driver](https://github.com/kubernetes-sigs/secrets-store-csi-driver) | v1.6.1 | A Kubernetes SIG Auth subproject. Mounts values into Pods through a `SecretProviderClass`; the official provider list includes Akeyless, AWS, Azure, Conjur, GCP, OpenBao and Vault |
 
-Trade-off: a synced Kubernetes Secret still lands in etcd (so still needs encryption at rest and tight RBAC), while a CSI mount delivers the value as a file; the driver's README lists optional "sync with Kubernetes Secrets", which puts the value back in etcd if you turn it on. Either way, the operator or driver's own identity to the secret store becomes a high-value credential. Give it workload identity, not a static key.
+![External Secrets Operator and Secrets Store CSI Driver delivery paths](../assets/diagrams/kubernetes-external-secret-delivery-paths.svg)
+
+The architecture decision is where the secret value is materialized and how the application reloads it:
+
+| Choice | Where the value appears | Rotation behavior and review points |
+| --- | --- | --- |
+| External Secrets Operator (ESO) | ESO's `ExternalSecret` produces a native Kubernetes `Secret`, so the value crosses the API and persistent etcd boundary | `Periodic` is the default refresh policy; `CreatedOnce` and `OnChange` have different update semantics. Choose the policy deliberately and alert on the resource's Ready condition. See the [official ExternalSecret API](https://external-secrets.io/main/api/externalsecret/) |
+| CSI volume mount | On Linux the driver documents a `tmpfs` volume mounted into the Pod. On Windows, the project warns that values are written to the node filesystem and may be persistent | Auto-rotation must be enabled (`enableSecretRotation=true` with Helm), the provider must support it, and the application must watch the mounted file. The driver does not restart application Pods. See [concepts](https://secrets-store-csi-driver.sigs.k8s.io/concepts.html), [installation](https://secrets-store-csi-driver.sigs.k8s.io/getting-started/installation) and [rotation](https://secrets-store-csi-driver.sigs.k8s.io/topics/secret-auto-rotation.html) |
+| CSI plus optional Secret sync | The file mount remains, and `syncSecret.enabled=true` permits a native Kubernetes `Secret` to be created | This reintroduces the API/etcd and RBAC exposure. A Secret used as an environment variable is not updated inside a running container; restart or safely roll the workload after rotation |
+
+Whenever either path creates a native Kubernetes Secret, follow [Kubernetes Secret good practices](https://kubernetes.io/docs/concepts/security/secrets-good-practices/): enable encryption at rest and restrict `get`, `list` and `watch` access. Base64 is an encoding, not protection. Also protect node access: a user who can exec into the workload or administer the node can read material available to that workload.
+
+The operator or provider's identity to the external store is itself high value. Prefer a narrowly scoped workload identity over a static key; pin its namespace, ServiceAccount, audience and allowed provider paths. Rotation changes stored or mounted bytes—it does not prove the application has reopened its connection, reloaded the file, or stopped accepting the old credential. Test those application-specific outcomes.
 
 ## Cloud Workload Identity
 
@@ -135,6 +147,9 @@ Review the cloud side the same way as GitHub Actions OIDC: the `sub` must name o
 - [ ] RBAC on `secrets` is limited to the workloads and operators that need it.
 - [ ] Cloud trust policies pin namespace and ServiceAccount exactly.
 - [ ] External secret operators authenticate with workload identity, not static keys.
+- [ ] ESO refresh policy or CSI rotation settings match the intended credential lifecycle.
+- [ ] Applications reload mounted files, and workloads using environment variables are safely restarted after rotation.
+- [ ] Windows CSI nodes have an explicit control for the driver's potentially persistent node-filesystem material.
 
 ---
 
