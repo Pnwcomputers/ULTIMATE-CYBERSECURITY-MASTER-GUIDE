@@ -54,6 +54,24 @@ The audit identified and corrected malformed Wazuh XML: rule `100340` had been p
 | [Data Engineering Fixtures](../Data-Engineering/README.md) | Five local Phase 1 walkthroughs and eight synthetic Phase 2/3 labs ran with Python and SQLite. [PR #601](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/pull/601) and [PR #597](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/pull/597) | External broker/store and real telemetry behavior, ingestion latency, security of credentials and rollback | Local execution and fixtures only |
 | [uConsole CM5 setup](../uConsole/CM5-SETUP.md) | Verified the Raspberry Pi source and ran fixture tests for read-only EEPROM reporting. [PR #609](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/pull/609) | Confirm the carrier revision, firmware, EEPROM settings, image and recovery media, then verify NVMe boot on the device | Source and fixtures only; hardware blocked |
 
+## Offline Matrix Consistency Check
+
+From the repository root, run the standard-library-only check:
+
+```bash
+python3 -B tools/validate_lab_matrix.py
+python3 -B -m unittest discover -s tools/tests -p 'test_lab_matrix.py' -v
+```
+
+The check validates canonical procedure paths, explicit status labels and required
+acceptance limitations. For a CI-verified row, it compares the linked committed
+evidence with the lab manifest and the matrix's run URL, tested commit and case
+count. A PR's tested merge commit can differ from its branch head. Existing
+per-lab tests still own engine-specific rules, tool pins and fixture generation.
+This check reads files only: it does not rerun labs, verify GitHub remotely, test
+hardware or contact providers. Blocked and **Not run** records remain valid;
+passing this consistency check cannot close issue #190 or grant deployment approval.
+
 ## Repeatable Test Sequence
 
 1. **Approve scope:** record named operator, authorization window, written owner approval, isolated lab network, allowed simulated activity, stop conditions, and emergency contact. A fixture is not approval for external or production targeting.
