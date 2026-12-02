@@ -71,6 +71,14 @@ python3 -B tools/repository_quality_audit.py --strict-syntax
 
 The [Repository Quality Inventory workflow](../.github/workflows/repository-quality-inventory.yml) runs on relevant PRs, weekly, and on demand. The [Maintenance Operations Guide](REPOSITORY-MAINTENANCE-OPERATIONS.md) defines the CI worker roles and the monthly issue-triage cadence. Its warnings are informational by design; many README templates, example credentials, and practice targets are intentionally incomplete until an engagement. Review each candidate in context, and only mark an issue fixed when supported by test evidence.
 
+Both maintenance inventories share line-level table candidate checks. Escaped
+literal pipes do not create blank cells; real blank edge and interior cells
+remain queued, including deliberately blank operator forms. The parser follows
+[GFM pipe escaping](https://github.github.com/gfm/#tables-extension-) for cell
+separators and keeps its conservative inline-code treatment; it is not a complete
+Markdown renderer or a verdict that a blank is defective. No template path or
+historical example is blanket-excluded by this table check.
+
 ## Required Review Sequence
 
 1. **Inventory:** identify the canonical guide, related indexes, executable assets, and references. Check that the path and exact capitalization exist.
@@ -142,3 +150,4 @@ Copy this into a PR description and **complete it with actual evidence**:
 ---
 
 [Back to Documentation](README.md) · [Main Index](../README.md) · [Style Guide](../STYLE_GUIDE.md)
+

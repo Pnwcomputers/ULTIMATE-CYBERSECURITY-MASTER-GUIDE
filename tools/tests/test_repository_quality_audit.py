@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 SOURCE = Path(__file__).resolve().parents[1] / "repository_quality_audit.py"
-spec = importlib.util.spec_from_file_location("repository_quality_audit", SOURCE)
+spec = importlib.util.spec_from_file_location("tools.repository_quality_audit", SOURCE)
 audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 
@@ -45,3 +45,4 @@ class QualityInventoryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

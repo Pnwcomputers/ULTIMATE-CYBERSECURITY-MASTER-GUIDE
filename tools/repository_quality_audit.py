@@ -12,6 +12,11 @@ import shutil
 import subprocess
 import sys
 
+if __package__:
+    from .markdown_table_candidates import table_has_empty_cell
+else:
+    from markdown_table_candidates import table_has_empty_cell
+
 SKIP = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".mypy_cache"}
 MARKER = re.compile(r"^(?:\s*(?:[-*]\s+)?(?:#+\s+)?(?:TODO|TBD|FIXME)\s*[:—-]|.*\bCOMING SOON\b|.*\bTO BE (?:RECORDED|ASSIGNED|CONFIRMED|ADDED)\b)", re.I)
 LINK = re.compile(r"\[(?:link|CVE-XXXX-XXXX)\](?!\()", re.I)
@@ -50,13 +55,8 @@ def inspect(root: Path):
                     labels.append("incomplete-marker")
                 if LINK.search(line):
                     labels.append("unresolved-label")
-                # Ignore pipe operators within inline code (e.g. Wireshark ||),
-                # and do not mistake legitimate non-table prose for empty cells.
-                cleaned = re.sub(r"`+[^`]*`+", "INLINE_CODE", line)
-                if cleaned.lstrip().startswith("|") and cleaned.count("|") >= 3:
-                    cells = cleaned.strip().strip("|").split("|")
-                    if any(not cell.strip() for cell in cells):
-                        labels.append("empty-table-cell")
+                if table_has_empty_cell(line):
+                    labels.append("empty-table-cell")
                 if "http://" in line:
                     labels.append("plaintext-http")
                 for label in labels:
@@ -114,7 +114,8 @@ def render(root, counts, errors, candidates, max_items):
               "", "| Candidate | Count |", "|---|---:|"]
     for kind, qty in sorted(found.items()):
         lines.append("| " + kind + " | " + str(qty) + " |")
-    lines += ["", "First " + str(max_items) + " candidates:", ""]
+    lines += ["", "First " + str(min(max_items, len(candidates))) + " of " +
+              str(len(candidates)) + " candidates:", ""]
     for p, n, kind, value in candidates[:max_items]:
         lines.append("- " + p + ":" + str(n) + " — " + kind + ": " + value.replace("|", "/"))
     if len(candidates) > max_items:
@@ -152,3 +153,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
