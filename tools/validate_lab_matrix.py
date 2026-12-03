@@ -88,6 +88,68 @@ def procedure_rows(text):
     return rows
 
 
+def check_ci_scope(manifest, record, status):
+    """Bind a status to the recorded lab kind, without interpreting prose as proof.
+
+    These are existing manifest/evidence contracts, not new runtime assertions.
+    Engine-specific tests continue to validate versions and observed outcomes.
+    A new kind of lab must define its scope contract before gaining a CI label.
+    """
+    scope = manifest.get("scope_statement")
+    if scope is not None:
+        require(isinstance(scope, str) and scope.strip() and record.get("scope_statement") == scope,
+                "Evidence scope differs from the current manifest")
+    engines = manifest.get("engines")
+    tools = manifest.get("tools")
+    tool_versions = manifest.get("tool_versions")
+    dependencies = manifest.get("dependencies")
+    observed_tools = record.get("tools", {})
+    runner = record.get("runner", {})
+    if isinstance(engines, dict) and engines:
+        selected = record.get("engines_selected")
+        observed = record.get("engines")
+        require(isinstance(selected, list) and len(selected) == len(engines)
+                and set(selected) == set(engines) and isinstance(observed, dict)
+                and set(observed) == set(engines)
+                and all(isinstance(value, dict) and value for value in observed.values()),
+                "Engine-scoped status needs the complete selected engine record")
+        expected = "Engine-verified in CI (synthetic canaries only); ingestion and delivery lab blocked"
+    elif isinstance(tools, dict) and {"kind", "kubectl"} <= set(tools):
+        cluster = record.get("cluster", {})
+        nodes = cluster.get("nodes") if isinstance(cluster, dict) else None
+        require(isinstance(observed_tools, dict) and isinstance(observed_tools.get("installed"), dict)
+                and {"kind", "kubectl"} <= set(observed_tools["installed"])
+                and isinstance(cluster, dict) and isinstance(cluster.get("context"), str)
+                and cluster["context"].startswith("kind-") and cluster.get("setup_error") is None
+                and isinstance(nodes, list) and len(nodes) == 1 and isinstance(nodes[0], dict)
+                and isinstance(nodes[0].get("node_info"), dict) and nodes[0]["node_info"],
+                "Cluster-scoped status needs a disposable single-node kind record")
+        expected = "Cluster-verified in CI (disposable single-node kind cluster, synthetic workloads only)"
+    elif isinstance(dependencies, dict) and dependencies:
+        observed_dependencies = record.get("dependencies", {})
+        require(isinstance(observed_dependencies, dict)
+                and observed_dependencies.get("installed") == dependencies
+                and isinstance(runner, dict) and runner.get("isolation") == "unshare -rn"
+                and runner.get("bound_hosts") == ["127.0.0.1"],
+                "Loopback behaviour status needs dependency and isolation records")
+        expected = "Behaviour-verified in CI (synthetic, illustrative code on loopback only)"
+    elif isinstance(tool_versions, dict) and tool_versions:
+        require(isinstance(observed_tools, dict) and observed_tools.get("installed") == tool_versions
+                and isinstance(runner, dict) and runner.get("isolation") == "unshare -rn",
+                "Tool-scoped status needs matching tools and isolation records")
+        if "dataset" in manifest or "servers" in manifest:
+            require(isinstance(manifest.get("dataset"), dict) and isinstance(manifest.get("servers"), dict)
+                    and manifest["dataset"] and manifest["servers"] and isinstance(record.get("servers"), dict)
+                    and set(record["servers"]) == set(manifest["servers"]),
+                    "File recovery status needs its dataset and server records")
+            expected = "Tool-verified in CI (synthetic files only)"
+        else:
+            expected = "Tool-verified in CI (synthetic fixtures only)"
+    else:
+        raise ValueError("Unsupported manifest/evidence CI scope contract")
+    require(status == expected, "Matrix CI status differs from the manifest/evidence scope")
+
+
 def check_ci_claim(root, matrix, row, guide):
     links = LINK.findall(row[1])
     evidence = [h for h in links if not urlsplit(h).scheme
@@ -117,6 +179,7 @@ def check_ci_claim(root, matrix, row, guide):
     require(timestamp.tzinfo is not None, "Evidence test date requires a timezone")
     require(isinstance(record.get("scope_statement"), str) and record["scope_statement"].strip(),
             "Evidence scope is missing")
+    check_ci_scope(manifest, record, row[3])
     cases = manifest.get("cases", manifest.get("fixtures"))
     require(isinstance(cases, list) and cases, "Manifest case inventory is missing")
     ids = [c.get("id") if isinstance(c, dict) else None for c in cases]
