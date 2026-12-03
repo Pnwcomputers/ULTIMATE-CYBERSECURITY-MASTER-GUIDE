@@ -68,6 +68,11 @@ acceptance limitations. For a CI-verified row, it compares the linked committed
 evidence with the lab manifest and the matrix's run URL, tested commit and case
 count. A PR's tested merge commit can differ from its branch head. Existing
 per-lab tests still own engine-specific rules, tool pins and fixture generation.
+CI status labels are bound to the manifest/evidence kind: engine selections,
+single-node kind cluster records, isolated tool fixtures, file-recovery records
+or loopback behaviour records. A tool fixture cannot acquire a cluster or engine
+label merely because both labels are scoped to CI. Where a manifest records its
+scope statement, the evidence must retain that exact statement and its limits.
 This check reads files only: it does not rerun labs, verify GitHub remotely, test
 hardware or contact providers. Blocked and **Not run** records remain valid;
 passing this consistency check cannot close issue #190 or grant deployment approval.

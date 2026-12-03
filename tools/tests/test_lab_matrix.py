@@ -1,5 +1,6 @@
 """Central evidence-link regressions; no lab engine or service is executed."""
 from contextlib import redirect_stdout
+from copy import deepcopy
 import io
 import json
 from pathlib import Path
@@ -23,6 +24,49 @@ class CurrentMatrixTests(unittest.TestCase):
         for field in ('runtime_executed', 'hardware_verified', 'provider_verified', 'issue_190_ready_to_close'):
             self.assertIs(False, report[field])
 
+    def committed_ci_records(self):
+        matrix = ROOT / checker.MATRIX
+        for row in checker.procedure_rows(checker.read_text(matrix)):
+            if checker.STATUSES[row[3]] != 'ci-lab':
+                continue
+            evidence_link = next(h for h in checker.LINK.findall(row[1])
+                                 if '/evidence/' in h and h.endswith('.json'))
+            path = checker.local_file(ROOT.resolve(), matrix.parent, evidence_link)
+            manifest = checker.read_json(path.parent.parent / 'manifest.json')
+            yield row[3], manifest, checker.read_json(path)
+
+    def test_every_committed_ci_status_rejects_other_lab_scope_labels(self):
+        statuses = [label for label, tier in checker.STATUSES.items() if tier == 'ci-lab']
+        for current, manifest, record in self.committed_ci_records():
+            checker.check_ci_scope(manifest, record, current)
+            for different in statuses:
+                if different != current:
+                    with self.subTest(lab=manifest['lab'], unsupported_status=different):
+                        with self.assertRaises(ValueError):
+                            checker.check_ci_scope(manifest, record, different)
+
+    def test_status_needs_its_recorded_engine_cluster_or_isolation_context(self):
+        for status, manifest, record in self.committed_ci_records():
+            changed = deepcopy(record)
+            if 'engines' in manifest:
+                changed['engines_selected'] = changed['engines_selected'][:-1]
+            elif status.startswith('Cluster-verified'):
+                changed['cluster']['nodes'] *= 2
+            else:
+                changed['runner']['isolation'] = 'not-isolated'
+            with self.subTest(lab=manifest['lab']):
+                with self.assertRaises(ValueError):
+                    checker.check_ci_scope(manifest, changed, status)
+
+    def test_recorded_scope_cannot_drift_from_manifest_limits(self):
+        for status, manifest, record in self.committed_ci_records():
+            if 'scope_statement' in manifest:
+                changed = deepcopy(record)
+                changed['scope_statement'] = 'Production and live provider outcomes verified.'
+                with self.subTest(lab=manifest['lab']):
+                    with self.assertRaises(ValueError):
+                        checker.check_ci_scope(manifest, changed, status)
+
 
 class MatrixMutationTests(unittest.TestCase):
     def setUp(self):
@@ -38,13 +82,16 @@ class MatrixMutationTests(unittest.TestCase):
         (self.lab / 'run_lab.py').write_text('raise AssertionError("Do not execute lab runners")\n', encoding='utf-8')
         self.manifest_path = self.lab / 'manifest.json'
         self.evidence_path = self.lab / 'evidence' / 'ci-run-123.json'
-        self.manifest = {'schema_version': 1, 'lab': 'synthetic-lab',
+        scope = 'Synthetic illustrative fixture only; no production coverage.'
+        self.manifest = {'schema_version': 1, 'lab': 'synthetic-lab', 'scope_statement': scope,
+                         'tool_versions': {'fixture-tool': '1.0'},
                          'cases': [{'id': 'positive'}, {'id': 'negative'}], 'sha256': {'fixture.txt': 'a' * 64}}
         self.evidence = {
             'schema_version': 1, 'lab': 'synthetic-lab', 'evidence_origin': 'ci-observed',
             'git_commit': '1' * 40, 'generated_at': '2026-11-29T00:00:00+00:00',
             'ci_run_url': 'https://github.com/' + checker.REPOSITORY + '/actions/runs/123',
-            'scope_statement': 'Synthetic illustrative fixture only; no production coverage.',
+            'scope_statement': scope, 'tools': {'installed': {'fixture-tool': '1.0'}},
+            'runner': {'isolation': 'unshare -rn'},
             'inputs': [{'path': 'fixture.txt', 'sha256': 'a' * 64, 'expected_sha256': 'a' * 64, 'match': True}],
             'results': [{'id': 'positive', 'status': 'pass', 'observed': {'returncode': 0}},
                         {'id': 'negative', 'status': 'pass', 'observed': {'returncode': 1}}],
@@ -100,6 +147,20 @@ class MatrixMutationTests(unittest.TestCase):
     def test_production_or_unscoped_status_is_rejected(self):
         self.text = self.text.replace('Hardware blocked', 'Verified: production')
         self.write_matrix()
+        self.reject()
+
+    def test_tool_fixture_cannot_claim_cluster_or_engine_verification(self):
+        original = self.text
+        for status in ('Cluster-verified in CI (disposable single-node kind cluster, synthetic workloads only)',
+                       'Engine-verified in CI (synthetic canaries only); ingestion and delivery lab blocked'):
+            with self.subTest(status=status):
+                self.text = original.replace('Tool-verified in CI (synthetic fixtures only)', status)
+                self.write_matrix()
+                self.reject()
+
+    def test_unsupported_ci_scope_schema_is_rejected(self):
+        del self.manifest['tool_versions']
+        self.write_json()
         self.reject()
 
     def test_missing_or_repeated_canonical_guide_is_rejected(self):
