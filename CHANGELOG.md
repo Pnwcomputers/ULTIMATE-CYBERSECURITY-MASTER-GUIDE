@@ -1,8 +1,8 @@
 # 🔄 Change Log - December 03, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2240
-- **Files Modified**: 4866
+- **Commits Analyzed**: 2241
+- **Files Modified**: 4871
 - **New Files**: 1687
 - **Deleted Files**: 124
 
@@ -919,6 +919,7 @@
 - Correct link formatting for ESP32-S2 section (`89aebe1`)
 
 ### ♻️ Updates & Refactors
+- Remove Destiny Verify section; its link no longer matches (#834) (`5aeb6b0`)
 - chore: move audit and review reports into Reports/ (#817) (`a61337a`)
 - feat(cad): parametric OpenSCAD mechanisms after Brown's 507 Mechanical Movements (#816) (`3279415`)
 - Update README.md (`31f98e5`)
@@ -2264,13 +2265,17 @@
 <details>
 <summary>Click to view full file list</summary>
 
+- `Compliance/README.md`
+- `ContainerSecurity/software-supply-chain-assessment.md`
+- `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md`
+- `PDF/README.md`
+- `CHANGELOG.md`
 - `.github/workflows/maintenance-triage.yml`
 - `Algorithms/hexadecimal-and-binary-analysis.md`
 - `Checklists/Linux-Privilege-Escalation.md`
 - `DOCUMENTATION_INDEX.md`
 - `Documentation/AUDIT-QUEUE-DISPOSITIONS.json`
 - `Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md`
-- `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md`
 - `Documentation/README.md`
 - `Documentation/esp32-security-firmware-catalog.md`
 - `ENHANCED_MASTER_GUIDE.md`
@@ -2286,7 +2291,6 @@
 - `tools/maintenance_candidate_triage.py`
 - `tools/markdown_table_candidates.py`
 - `tools/tests/test_markdown_table_candidates.py`
-- `CHANGELOG.md`
 - `.github/workflows/guide-tests.yml`
 - `AI/AnythingLLM/README.md`
 - `OSINT/Playbook/install_dependencies.sh`
@@ -2298,9 +2302,6 @@
 - `tests/hardening/test_installer_refresh.py`
 - `tools/tests/test_anythingllm_installer.py`
 - `.github/workflows/markdownlint.yml`
-- `Compliance/README.md`
-- `ContainerSecurity/software-supply-chain-assessment.md`
-- `PDF/README.md`
 - `IncidentResponse/Digital-Forensics/pnwc-winpe-recovery-triage.md`
 - `assets/pnwc-winpe-builder-header.webp`
 - `.github/workflows/recovery-dependency-plan.yml`
