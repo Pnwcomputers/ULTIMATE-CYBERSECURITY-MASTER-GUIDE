@@ -1,5 +1,7 @@
 """Unit fixtures for the offline repository QA review queue."""
 import importlib.util
+import json
+from collections import Counter
 from pathlib import Path
 import shutil
 import tempfile
@@ -41,6 +43,41 @@ class QualityInventoryTests(unittest.TestCase):
             (root / "bad.sh").write_text("if true; then\n  echo unexpected\n")
             _, errors, _ = audit.inspect(root)
             self.assertTrue(any("bash syntax" in message for _, message in errors))
+
+    def test_recorded_dispositions_apply_only_to_unchanged_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "Documentation").mkdir()
+            (root / "Scripts" / "GO").mkdir(parents=True)
+            (root / "form.md").write_text("| Operator | |\n| Changed | |\n", encoding="utf-8")
+            (root / "Scripts" / "GO" / "old.py").write_text("print 'legacy'\n")
+            (root / "Documentation" / "AUDIT-QUEUE-DISPOSITIONS.json").write_text(json.dumps({
+                "entries": [{"path": "form.md", "kind": "empty-table-cell",
+                             "excerpt": "| Operator | |", "classification": "intentional-operator-input"},
+                            {"path": "form.md", "kind": "empty-table-cell",
+                             "excerpt": "| Changed before edit | |", "classification": "intentional-operator-input"}]
+            }), encoding="utf-8")
+            (root / "Scripts" / "GO" / "archive_manifest.json").write_text(json.dumps({
+                "entries": [{"path": "old.py", "python3_ast": "fails-legacy-syntax",
+                             "disposition": "historical-only"}]
+            }), encoding="utf-8")
+            _, errors, candidates = audit.inspect(root)
+            self.assertEqual(errors, [])
+            unreviewed, reviewed = audit.split_reviewed(candidates, audit.load_dispositions(root))
+            self.assertEqual([c[3] for c in unreviewed], ["| Changed | |"])
+            self.assertEqual(sorted(c[4] for c in reviewed),
+                             ["archived-historical-only", "intentional-operator-input"])
+            report = audit.render(root, Counter(), errors, unreviewed, 10, reviewed)
+            self.assertIn("Unreviewed candidates: 1 | Previously reviewed and unchanged: 2", report)
+
+    def test_missing_disposition_files_leave_every_candidate_unreviewed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.md").write_text("TODO: finish\n", encoding="utf-8")
+            _, _, candidates = audit.inspect(root)
+            unreviewed, reviewed = audit.split_reviewed(candidates, audit.load_dispositions(root))
+            self.assertEqual(len(unreviewed), 1)
+            self.assertEqual(reviewed, [])
 
 
 if __name__ == "__main__":

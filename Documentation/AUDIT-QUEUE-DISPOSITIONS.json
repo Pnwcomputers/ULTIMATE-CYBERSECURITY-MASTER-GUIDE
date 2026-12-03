@@ -1,0 +1,370 @@
+{
+  "review_type": "audit-queue-line-dispositions",
+  "review_date_utc": "2026-12-03",
+  "issue": "https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/828",
+  "scope": "Candidates from tools/repository_quality_audit.py that were not already covered by MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json or Scripts/GO/archive_manifest.json. Each line was read in context.",
+  "matching": "An entry applies only while path, kind and the 140-character excerpt match exactly; editing the line returns it to the unreviewed queue. review_line is informational and may drift.",
+  "limits": "Static review only. No link, service, lab or hardware was exercised by this record.",
+  "entries": [
+    {
+      "path": "AI/OpenClaw/README.md",
+      "kind": "plaintext-http",
+      "excerpt": "- Ollama base URL → `http://YOUR_OLLAMA_IP:11434` *(no `/v1` suffix)*",
+      "classification": "illustrative-placeholder-http",
+      "rationale": "Operator placeholder or private-lab address for a self-hosted service (Ollama, Bjorn, WebUI); the guide describes it as lab or management-network only, not a public link.",
+      "review_line": 217
+    },
+    {
+      "path": "AI/offline-llm.md",
+      "kind": "plaintext-http",
+      "excerpt": "- **Ollama Base URL**: `http://localhost:11434` when the app and Ollama share a host/network namespace. In Docker, localhost refers to the A",
+      "classification": "loopback-or-isolated-lab-http",
+      "rationale": "Plain HTTP to a loopback or host-local lab service; the surrounding text scopes it to the local host or an isolated lab and does not recommend exposing it.",
+      "review_line": 251
+    },
+    {
+      "path": "AI/offline-llm.md",
+      "kind": "plaintext-http",
+      "excerpt": "- [ ] Ollama is running: `curl http://localhost:11434/api/tags`",
+      "classification": "loopback-or-isolated-lab-http",
+      "rationale": "Plain HTTP to a loopback or host-local lab service; the surrounding text scopes it to the local host or an isolated lab and does not recommend exposing it.",
+      "review_line": 525
+    },
+    {
+      "path": "AI/offline-llm.md",
+      "kind": "plaintext-http",
+      "excerpt": "- [ ] Correct URL in settings: `http://localhost:11434`",
+      "classification": "loopback-or-isolated-lab-http",
+      "rationale": "Plain HTTP to a loopback or host-local lab service; the surrounding text scopes it to the local host or an isolated lab and does not recommend exposing it.",
+      "review_line": 526
+    },
+    {
+      "path": "Cloud/Identity/identity-log-sources.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| | Microsoft Entra ID | AWS | Google Cloud / Workspace |",
+      "classification": "table-header-corner",
+      "rationale": "Empty top-left header cell of a comparison table; structural, not missing data.",
+      "review_line": 29
+    },
+    {
+      "path": "ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| | ValidatingAdmissionPolicy | [Kyverno](https://github.com/kyverno/kyverno) | [OPA Gatekeeper](https://github.com/open-policy-agent/gateke",
+      "classification": "table-header-corner",
+      "rationale": "Empty top-left header cell of a comparison table; structural, not missing data.",
+      "review_line": 205
+    },
+    {
+      "path": "ContainerSecurity/labs/k8s-admission/README.md",
+      "kind": "plaintext-http",
+      "excerpt": "- **`reach`** runs `wget -q -T 2 -O - http://<web Pod IP>:8080/` with `kubectl exec` from a client Pod. An attempt counts as reachable only ",
+      "classification": "illustrative-placeholder-http",
+      "rationale": "Operator placeholder or private-lab address for a self-hosted service (Ollama, Bjorn, WebUI); the guide describes it as lab or management-network only, not a public link.",
+      "review_line": 54
+    },
+    {
+      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "kind": "plaintext-http",
+      "excerpt": "| Loopback HTTP | `http://127.0.0.1:11434`, `http://localhost:9000` | Accept only for a service bound to the actual loopback interface; cont",
+      "classification": "http-classification-reference",
+      "rationale": "Example rows in the HTTP reference classification guide itself; they define how plaintext HTTP is reviewed.",
+      "review_line": 11
+    },
+    {
+      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "kind": "plaintext-http",
+      "excerpt": "| Private lab HTTP | `http://192.168.1.50:9000` (documentation address) | Mark **lab-only**; do not expose authenticated admin UI or credent",
+      "classification": "http-classification-reference",
+      "rationale": "Example rows in the HTTP reference classification guide itself; they define how plaintext HTTP is reviewed.",
+      "review_line": 12
+    },
+    {
+      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "kind": "plaintext-http",
+      "excerpt": "| Container-internal HTTP | `http://opensearch:9200`, `http://mongodb:27017` | Potentially appropriate inside a segmented container network;",
+      "classification": "http-classification-reference",
+      "rationale": "Example rows in the HTTP reference classification guide itself; they define how plaintext HTTP is reviewed.",
+      "review_line": 13
+    },
+    {
+      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "kind": "plaintext-http",
+      "excerpt": "| IMDS link-local HTTP | `http://169.254.169.254/latest` | AWS instance metadata endpoints are special host-local services; use IMDSv2 token",
+      "classification": "http-classification-reference",
+      "rationale": "Example rows in the HTTP reference classification guide itself; they define how plaintext HTTP is reviewed.",
+      "review_line": 14
+    },
+    {
+      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "kind": "plaintext-http",
+      "excerpt": "| Test/attack demonstration | `http://example.test`, `http://attacker/...` | Synthetic targets and offensive examples are not a recommendati",
+      "classification": "http-classification-reference",
+      "rationale": "Example rows in the HTTP reference classification guide itself; they define how plaintext HTTP is reviewed.",
+      "review_line": 15
+    },
+    {
+      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "kind": "plaintext-http",
+      "excerpt": "| Tor onion service | `http://example.onion` (illustrative only) | Tor-specific destination; must be reviewed for authenticity, v3 address a",
+      "classification": "http-classification-reference",
+      "rationale": "Example rows in the HTTP reference classification guide itself; they define how plaintext HTTP is reviewed.",
+      "review_line": 17
+    },
+    {
+      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "kind": "plaintext-http",
+      "excerpt": "| External vendor reference | Public `http://` documentation or downloads | Verify canonical HTTPS replacement **and content** from the offi",
+      "classification": "http-classification-reference",
+      "rationale": "Example rows in the HTTP reference classification guide itself; they define how plaintext HTTP is reviewed.",
+      "review_line": 18
+    },
+    {
+      "path": "Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md",
+      "kind": "incomplete-marker",
+      "excerpt": "| Stale \"Coming soon\", incorrect counts or missing-phase claims | Documentation defect | Verify current tree, update assertions, and cross-l",
+      "classification": "marker-false-positive",
+      "rationale": "Prose that quotes or describes the marker words (for example \"Coming soon\" or \"to be added\") rather than leaving work unfinished.",
+      "review_line": 102
+    },
+    {
+      "path": "Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md",
+      "kind": "incomplete-marker",
+      "excerpt": "| NOV11-02 | Documentation index reported an obsolete document count and June 2026 date; architecture coverage was an unscoped \"Coming Soon\"",
+      "classification": "marker-false-positive",
+      "rationale": "Prose that quotes or describes the marker words (for example \"Coming soon\" or \"to be added\") rather than leaving work unfinished.",
+      "review_line": 120
+    },
+    {
+      "path": "Documentation/bjorn_pi.md",
+      "kind": "plaintext-http",
+      "excerpt": "3. The web UI reachable at `http://<pi-ip>:8000`",
+      "classification": "illustrative-placeholder-http",
+      "rationale": "Operator placeholder or private-lab address for a self-hosted service (Ollama, Bjorn, WebUI); the guide describes it as lab or management-network only, not a public link.",
+      "review_line": 294
+    },
+    {
+      "path": "Homelab/workflows/self-hosted_network_attacks.md",
+      "kind": "plaintext-http",
+      "excerpt": "6. Confirm the WebUI is reachable only through a management interface, close unexpected exposed ports, change all credentials/tokens, restri",
+      "classification": "illustrative-placeholder-http",
+      "rationale": "Operator placeholder or private-lab address for a self-hosted service (Ollama, Bjorn, WebUI); the guide describes it as lab or management-network only, not a public link.",
+      "review_line": 202
+    },
+    {
+      "path": "IncidentResponse/Recovery/labs/backup-restore/README.md",
+      "kind": "plaintext-http",
+      "excerpt": "| `repo-init-append-only` | backup | rc 0, `created restic repository ... at rest:http://127.0.0.1:18000/` | observed pass |",
+      "classification": "loopback-or-isolated-lab-http",
+      "rationale": "Plain HTTP to a loopback or host-local lab service; the surrounding text scopes it to the local host or an isolated lab and does not recommend exposing it.",
+      "review_line": 120
+    },
+    {
+      "path": "IncidentResponse/SIEM/elk_stack.md",
+      "kind": "plaintext-http",
+      "excerpt": "> **HTTP vs HTTPS:** Because `xpack.security.enabled` is set explicitly, Elasticsearch skips [security auto-configuration](https://www.elast",
+      "classification": "scheme-explanation",
+      "rationale": "Explains when http:// versus https:// applies (tool input or TLS state); not a link.",
+      "review_line": 239
+    },
+    {
+      "path": "IncidentResponse/SIEM/graylog.md",
+      "kind": "plaintext-http",
+      "excerpt": "| `GRAYLOG_HTTP_EXTERNAL_URI` | External URL | `http://ip:9000/` |",
+      "classification": "illustrative-placeholder-http",
+      "rationale": "Operator placeholder or private-lab address for a self-hosted service (Ollama, Bjorn, WebUI); the guide describes it as lab or management-network only, not a public link.",
+      "review_line": 1058
+    },
+    {
+      "path": "IncidentResponse/SIEM/graylog.md",
+      "kind": "plaintext-http",
+      "excerpt": "| `GRAYLOG_ELASTICSEARCH_HOSTS` | OpenSearch URL | `http://opensearch:9200` |",
+      "classification": "container-internal-http",
+      "rationale": "Service URL inside a segmented container network, documented as such; not a public external link.",
+      "review_line": 1060
+    },
+    {
+      "path": "IncidentResponse/SIEM/splunk.md",
+      "kind": "plaintext-http",
+      "excerpt": "On the **Docker host only**, open `http://127.0.0.1:8000` for this isolated lab. Because plaintext HTTP is used here, do not put credentials",
+      "classification": "loopback-or-isolated-lab-http",
+      "rationale": "Plain HTTP to a loopback or host-local lab service; the surrounding text scopes it to the local host or an isolated lab and does not recommend exposing it.",
+      "review_line": 276
+    },
+    {
+      "path": "Mobile/README.md",
+      "kind": "plaintext-http",
+      "excerpt": "Open the local web interface at `http://127.0.0.1:8000`. The publisher",
+      "classification": "loopback-or-isolated-lab-http",
+      "rationale": "Plain HTTP to a loopback or host-local lab service; the surrounding text scopes it to the local host or an isolated lab and does not recommend exposing it.",
+      "review_line": 134
+    },
+    {
+      "path": "Mobile/UserLAnd/alpinelinux.md",
+      "kind": "plaintext-http",
+      "excerpt": "Nikto must receive the correct `http://` or `https://` URL. `-Format txt` selects the report format and `-output` selects its destination. I",
+      "classification": "scheme-explanation",
+      "rationale": "Explains when http:// versus https:// applies (tool input or TLS state); not a link.",
+      "review_line": 291
+    },
+    {
+      "path": "Mobile/UserLAnd/alpinelinux.md",
+      "kind": "plaintext-http",
+      "excerpt": "| All web endpoints passed to Nikto with `http://` | Selects HTTPS for identified TLS/HTTPS endpoints and port 443. |",
+      "classification": "scheme-explanation",
+      "rationale": "Explains when http:// versus https:// applies (tool input or TLS state); not a link.",
+      "review_line": 1119
+    },
+    {
+      "path": "Mobile/UserLAnd/readme.md",
+      "kind": "incomplete-marker",
+      "excerpt": "Use commands for the distribution actually running in the session. Execute administrative package operations with the session's configured p",
+      "classification": "marker-false-positive",
+      "rationale": "Prose that quotes or describes the marker words (for example \"Coming soon\" or \"to be added\") rather than leaving work unfinished.",
+      "review_line": 175
+    },
+    {
+      "path": "PlayBooks/PurpleTeam_Multi-Scrip.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| Scope / authorization | |",
+      "classification": "intentional-operator-input",
+      "rationale": "Blank field in a record or worksheet that the operator fills in during an authorized test; it cannot be pre-filled without real observations.",
+      "review_line": 153
+    },
+    {
+      "path": "PlayBooks/PurpleTeam_Multi-Scrip.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| Scenario and canary | |",
+      "classification": "intentional-operator-input",
+      "rationale": "Blank field in a record or worksheet that the operator fills in during an authorized test; it cannot be pre-filled without real observations.",
+      "review_line": 154
+    },
+    {
+      "path": "PlayBooks/PurpleTeam_Multi-Scrip.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| Host snapshot / test identity | |",
+      "classification": "intentional-operator-input",
+      "rationale": "Blank field in a record or worksheet that the operator fills in during an authorized test; it cannot be pre-filled without real observations.",
+      "review_line": 155
+    },
+    {
+      "path": "PlayBooks/PurpleTeam_Multi-Scrip.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| Expected telemetry source and event | |",
+      "classification": "intentional-operator-input",
+      "rationale": "Blank field in a record or worksheet that the operator fills in during an authorized test; it cannot be pre-filled without real observations.",
+      "review_line": 156
+    },
+    {
+      "path": "PlayBooks/PurpleTeam_Multi-Scrip.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| Observed result and timestamp | |",
+      "classification": "intentional-operator-input",
+      "rationale": "Blank field in a record or worksheet that the operator fills in during an authorized test; it cannot be pre-filled without real observations.",
+      "review_line": 157
+    },
+    {
+      "path": "PlayBooks/PurpleTeam_Multi-Scrip.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| Missing, delayed, or unavailable data | |",
+      "classification": "intentional-operator-input",
+      "rationale": "Blank field in a record or worksheet that the operator fills in during an authorized test; it cannot be pre-filled without real observations.",
+      "review_line": 158
+    },
+    {
+      "path": "PlayBooks/PurpleTeam_Multi-Scrip.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| Cleanup / restoration result | |",
+      "classification": "intentional-operator-input",
+      "rationale": "Blank field in a record or worksheet that the operator fills in during an authorized test; it cannot be pre-filled without real observations.",
+      "review_line": 159
+    },
+    {
+      "path": "PlayBooks/PurpleTeam_Multi-Scrip.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| Follow-up owner | |",
+      "classification": "intentional-operator-input",
+      "rationale": "Blank field in a record or worksheet that the operator fills in during an authorized test; it cannot be pre-filled without real observations.",
+      "review_line": 160
+    },
+    {
+      "path": "Reports/AUDIT_FINDINGS.md",
+      "kind": "plaintext-http",
+      "excerpt": "| F-05 | Low | Link hygiene | External links using `http://` where `https://` may be available | 6 hosts | Medium | ✅ Fixed (#25) |",
+      "classification": "historical-audit-record",
+      "rationale": "Historical audit or remediation record describing an earlier link-hygiene finding; rewriting it would falsify the record.",
+      "review_line": 42
+    },
+    {
+      "path": "Reports/AUDIT_FINDINGS.md",
+      "kind": "plaintext-http",
+      "excerpt": "## F-05 — Insecure `http://` external links",
+      "classification": "historical-audit-record",
+      "rationale": "Historical audit or remediation record describing an earlier link-hygiene finding; rewriting it would falsify the record.",
+      "review_line": 216
+    },
+    {
+      "path": "Reports/AUDIT_FINDINGS.md",
+      "kind": "plaintext-http",
+      "excerpt": "- **Issue:** External links use `http://` where an `https://` equivalent may",
+      "classification": "historical-audit-record",
+      "rationale": "Historical audit or remediation record describing an earlier link-hygiene finding; rewriting it would falsify the record.",
+      "review_line": 219
+    },
+    {
+      "path": "Reports/SECURITY_REMEDIATION_PLAN.md",
+      "kind": "plaintext-http",
+      "excerpt": "The local Kibana example becomes http://127.0.0.1:5601.",
+      "classification": "historical-audit-record",
+      "rationale": "Historical audit or remediation record describing an earlier link-hygiene finding; rewriting it would falsify the record.",
+      "review_line": 336
+    },
+    {
+      "path": "SDR/nanovna/11-worksheet-and-exercises.md",
+      "kind": "empty-table-cell",
+      "excerpt": "| **Check device, expected response, tolerance, actual result** | |",
+      "classification": "intentional-operator-input",
+      "rationale": "Blank field in a record or worksheet that the operator fills in during an authorized test; it cannot be pre-filled without real observations.",
+      "review_line": 95
+    },
+    {
+      "path": "SPECIALIZED_TOPICS_GUIDE.md",
+      "kind": "plaintext-http",
+      "excerpt": "2. Base URL: `http://localhost:11434`",
+      "classification": "loopback-or-isolated-lab-http",
+      "rationale": "Plain HTTP to a loopback or host-local lab service; the surrounding text scopes it to the local host or an isolated lab and does not recommend exposing it.",
+      "review_line": 242
+    },
+    {
+      "path": "SPECIALIZED_TOPICS_GUIDE.md",
+      "kind": "plaintext-http",
+      "excerpt": "- Ollama: point OpenClaw at the native Ollama URL (`http://<ollama-ip>:11434`, **no** `/v1` suffix - OpenClaw's [Ollama provider docs](https",
+      "classification": "illustrative-placeholder-http",
+      "rationale": "Operator placeholder or private-lab address for a self-hosted service (Ollama, Bjorn, WebUI); the guide describes it as lab or management-network only, not a public link.",
+      "review_line": 371
+    },
+    {
+      "path": "WebAppSecurity/labs/secure-api/README.md",
+      "kind": "plaintext-http",
+      "excerpt": "| `client-input-errors-not-5xx` | Empty zip member name, a file and a directory with one name, a 300-character member name and disabling use",
+      "classification": "intentional-malformed-test-input",
+      "rationale": "Deliberately malformed request-target used as a negative test case in the secure API lab.",
+      "review_line": 130
+    },
+    {
+      "path": "WebAppSecurity/labs/secure-api/README.md",
+      "kind": "plaintext-http",
+      "excerpt": "| `client-input-errors-not-5xx` | errors | three archives 500 `text/plain`, user 99 500, `http://[::1/x` connection dropped | three archives",
+      "classification": "intentional-malformed-test-input",
+      "rationale": "Deliberately malformed request-target used as a negative test case in the secure API lab.",
+      "review_line": 208
+    },
+    {
+      "path": "uConsole/CM4-SETUP.md",
+      "kind": "plaintext-http",
+      "excerpt": "tar1090 is installed and configured by the AIO board package. Access the web UI at `http://localhost/tar1090` once running. The menu launche",
+      "classification": "loopback-or-isolated-lab-http",
+      "rationale": "Plain HTTP to a loopback or host-local lab service; the surrounding text scopes it to the local host or an isolated lab and does not recommend exposing it.",
+      "review_line": 446
+    }
+  ]
+}
