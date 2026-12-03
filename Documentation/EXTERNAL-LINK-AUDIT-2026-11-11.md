@@ -29,6 +29,10 @@ The separate [HTTP candidate classifications](HTTP-LINKS-CLASSIFICATION.md) dist
 - A successful URL request cannot prove accuracy of vendor firmware/API/version claims. Current links must be checked in context, especially installers, chipset specifications, and ToS.
 - This sweep reports a baseline *before* the link repairs. The PR offline internal link, lint, syntax and fixture checks are separate gates. A clean subsequent online sweep has not yet been established, and the number of unresolved external errors must not be misrepresented as zero.
 
+## Later Rechecks
+
+- [December 3, 2026 recheck](EXTERNAL-LINK-RECHECK-2026-12-03.md) of the November 30 scheduled sweep.
+
 ## Repeatable Follow-up
 
 Run the [Link Check workflow](../.github/workflows/link-check.yml) using its scheduled or manual **external-links** job and save the output. Record exact URL, relevant product/version, source owner, redirect/final host, HTTP status and queried date for each reviewed resource. Continue to distinguish hard 404 from bot-denied or rate-limited access. Do not automate active offensive test endpoints or bypass vendor anti-bot controls.

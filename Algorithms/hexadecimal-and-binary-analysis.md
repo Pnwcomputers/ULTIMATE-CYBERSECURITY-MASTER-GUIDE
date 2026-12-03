@@ -89,7 +89,7 @@ Signatures are clues, not proof of validity or maliciousness. Use format parsers
 | [Hex Fiend](https://hexfiend.com/) | macOS; large file editing and comparison |
 | [GHex](https://gitlab.gnome.org/GNOME/ghex) | Linux/GNOME; graphical hex editing |
 | [wxHexEditor](https://github.com/EUA/wxHexEditor) | Cross-platform source project; large binary inspection; check current build support |
-| [xxd](https://vimhelp.org/xxd.txt.html) / hexdump / od | CLI byte dumps and conversion; availability depends on OS/packages |
+| [xxd](https://github.com/vim/vim/blob/master/runtime/doc/xxd.1) / hexdump / od | CLI byte dumps and conversion; availability depends on OS/packages |
 | [Wireshark](https://www.wireshark.org/docs/wsug_html_chunked/ChUsePacketBytesPaneSection.html) | Packet byte inspection, protocol-field highlighting, reassembly views |
 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | Binary disassembly, decompilation and bytes/memory inspection |
 | [CyberChef](https://github.com/gchq/CyberChef) | Local/offline data transformation; From Hex, To Hex and parsing |

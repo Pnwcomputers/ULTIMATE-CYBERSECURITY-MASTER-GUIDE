@@ -2152,7 +2152,7 @@ These workflows are receive-only unless noted, and their canonical pages check t
 The US baseline:
 
 - **Radio rules:** Requirements depend on the service, band, device, power, location, and activity. [FCC Part 15](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15) operation is conditional and does not permit jamming or interference.
-- **Jamming:** Unauthorized jamming is prohibited ([47 U.S.C. § 333](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title47-section333&num=0&edition=prelim), FCC jammer guidance).
+- **Jamming:** Unauthorized jamming is prohibited ([47 U.S.C. § 333](https://www.govinfo.gov/link/uscode/47/333), FCC jammer guidance).
 - **Do not:** Do not radiate simulated GNSS signals over the air without specific regulatory authorization. Do not operate cell-site simulators ("IMSI catchers") outside an authorized, isolated test network. Receiving, decoding, storing, and sharing traffic are separate activities with their own legal considerations.
 - **Containment:** A Faraday enclosure or dummy load reduces emissions but does not replace authorization.
 - **Before any transmission:** Prefer receive-only or file-based testing. Confirm written authorization and the regulatory basis. Stay off aviation (121.5 MHz, 1090 MHz), COSPAS-SARSAT 406 MHz, GPS L1/L2, cellular, public-safety, and marine-distress frequencies. Keep power within the limit, keep transmissions short and stop on interference, and log time, frequency, power, duration, and purpose.
