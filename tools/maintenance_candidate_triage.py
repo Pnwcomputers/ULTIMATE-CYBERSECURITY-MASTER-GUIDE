@@ -10,6 +10,11 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+if __package__:
+    from .markdown_table_candidates import table_has_empty_cell
+else:
+    from markdown_table_candidates import table_has_empty_cell
+
 SKIP = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache"}
 HTTP = re.compile(r"http://[^\s'\x22\x60)\]}]+", re.IGNORECASE)
 FENCE = re.compile(r"^ {0,3}([" + re.escape(chr(96)) + r"]{3,}|~{3,})")
@@ -17,7 +22,6 @@ DOC_NETS = [ipaddress.ip_network(net) for net in
             ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")]
 PLACEHOLDER = re.compile(r"(?:<|>|[$}{]|your_|example|target|attacker|evil|c2-|server[-_]?ip|host[-_]?ip)",
                          re.IGNORECASE)
-INLINE = re.compile(re.escape(chr(96)) + r"+[^" + re.escape(chr(96)) + r"]*" + re.escape(chr(96)) + r"+")
 
 
 def classify_http(url: str) -> str:
@@ -52,21 +56,6 @@ def classify_http(url: str) -> str:
         if "." not in host or host.endswith((".local", ".internal", ".test")):
             return "private-service-or-test"
     return "external-public-http-needs-review"
-
-
-def table_has_empty_cell(line: str) -> bool:
-    """Look for Markdown table blanks, ignoring inline code and escaped pipes."""
-    cleaned = INLINE.sub("INLINE_CODE", line).strip()
-    if not cleaned.startswith("|") or cleaned.count("|") < 3:
-        return False
-    cells = re.split(r"(?<!\\)\|", cleaned)
-    if cells and not cells[0]:
-        cells.pop(0)
-    if cells and not cells[-1]:
-        cells.pop()
-    if len(cells) < 2:
-        return False
-    return any(not cell.strip() for cell in cells)
 
 
 def scan_root(root: Path) -> list[dict[str, object]]:
@@ -161,3 +150,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
