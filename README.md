@@ -1,7 +1,5 @@
 # 🛡️ Ultimate Cybersecurity Master Guide
 
-[Portable Device Checkouts](./Documentation/portable-device-checkouts.md) · [Flipper Firmware Comparison](./Documentation/flipper-firmware-comparison.md) · [SD Card Data & Resources](./Documentation/portable-device-sd-data.md)
-
 <p align="center">
   <img src="./assets/cybersecurityguide.png" alt="PNWC Ultimate Cybersecurity Master Guide" width="600"/>
 </p>
@@ -57,6 +55,8 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | Choose A Learning Path By Role | [Start Here: Choose Your Path](./START_HERE.md#-choose-your-path) |
 | Find A Guide By Goal Or Task | [Start Here: Quick Start](./START_HERE.md#-quick-start) |
 | Browse Every Section | [Navigate By Area](#-navigate-by-area) |
+
+[Portable Device Checkouts](./Documentation/portable-device-checkouts.md) · [Flipper Firmware Comparison](./Documentation/flipper-firmware-comparison.md) · [SD Card Data & Resources](./Documentation/portable-device-sd-data.md)
 
 ![Diagram showing when to use local search, GitHub code search, Wiki search, or the complete documentation index](./assets/diagrams/repository-search-paths.svg)
 
