@@ -1966,7 +1966,7 @@ Prefer current project documentation and supported package sources over copied i
 
 | Tool or format | Typical context | Reference and handling note |
 |---|---|---|
-| Ghidra | Cross-platform reverse engineering | [Official installation guide](https://github.com/NationalSecurityAgency/ghidra/blob/master/InstallationGuide.html); verify the release requirements before installation. |
+| Ghidra | Cross-platform reverse engineering | [Official Getting Started guide](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md); verify the release requirements before installation. |
 | Volatility 3 | Memory forensics on supported Python platforms | [Official documentation](https://volatility3.readthedocs.io/en/latest/); use plugins appropriate to the image and record acquisition context. |
 | YARA | Cross-platform pattern matching | [Official documentation](https://yara.readthedocs.io/); a rule match is a lead, not a malware verdict. |
 | Wireshark | Packet analysis on Windows, Linux, and macOS | [Official documentation](https://www.wireshark.org/docs/); captures may contain credentials and personal data. |

@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**522 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**523 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -21,7 +21,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cryptography | 16 | [Open section](#cryptography) |
 | Cyberdeck | 14 | [Open section](#cyberdeck) |
 | Data-Engineering | 18 | [Open section](#data-engineering) |
-| Documentation | 79 | [Open section](#documentation) |
+| Documentation | 80 | [Open section](#documentation) |
 | HardwareHacking | 17 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 4 | [Open section](#homelab) |
@@ -302,6 +302,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md](./Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | `Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md` |
 | [EXPANSION-REVIEW-2026-11-29.md](./Documentation/EXPANSION-REVIEW-2026-11-29.md) | `Documentation/EXPANSION-REVIEW-2026-11-29.md` |
 | [EXTERNAL-LINK-AUDIT-2026-11-11.md](./Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md) | `Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md` |
+| [EXTERNAL-LINK-RECHECK-2026-12-03.md](./Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md) | `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md` |
 | [HTTP-LINKS-CLASSIFICATION.md](./Documentation/HTTP-LINKS-CLASSIFICATION.md) | `Documentation/HTTP-LINKS-CLASSIFICATION.md` |
 | [INTEGRATION-QUALITY-REVIEW-2026-11-03.md](./Documentation/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) | `Documentation/INTEGRATION-QUALITY-REVIEW-2026-11-03.md` |
 | [LAB-VERIFICATION-MATRIX.md](./Documentation/LAB-VERIFICATION-MATRIX.md) | `Documentation/LAB-VERIFICATION-MATRIX.md` |

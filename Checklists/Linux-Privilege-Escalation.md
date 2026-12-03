@@ -21,10 +21,10 @@ _Common Linux local privilege escalation vectors._
 * [LPE-01 - Dirty Cow](https://dirtycow.ninja/)
 * [LPE-02 - SUID Executables](https://pentestlab.blog/2017/09/25/suid-executables/)
 * [LPE-03 - Sudo Users](https://gtfobins.org/gtfobins/sudo/)
-* [LPE-04 - Wildcard Injection](https://hacktricks.wiki/en/linux-hardening/privilege-escalation/wildcards-spare-tricks.html)
+* [LPE-04 - Wildcard Injection](https://hacktricks.wiki/en/linux-hardening/interesting-files-permissions/wildcards-spare-tricks.html)
 * [LPE-05 - Kernel Exploits](https://github.com/lucyoa/kernel-exploits)
-* [LPE-06 - Path Hijacking](https://hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html)
-* [LPE-07 - Misconfigured Cron jobs](https://hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html)
+* [LPE-06 - Path Hijacking](https://hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html) (section "Writable PATH abuses")
+* [LPE-07 - Misconfigured Cron jobs](https://hacktricks.wiki/en/linux-hardening/linux-basics/linux-privilege-escalation/index.html) (section "Scheduled/Cron jobs")
 * [LPE-08 - Baron Samedit](https://blog.qualys.com/vulnerabilities-threat-research/2021/01/26/cve-2021-3156-heap-based-buffer-overflow-in-sudo-baron-samedit)
 
 ---

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import json
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +22,53 @@ SKIP = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache",
 MARKER = re.compile(r"^(?:\s*(?:[-*]\s+)?(?:#+\s+)?(?:TODO|TBD|FIXME)\s*[:—-]|.*\bCOMING SOON\b|.*\bTO BE (?:RECORDED|ASSIGNED|CONFIRMED|ADDED)\b)", re.I)
 LINK = re.compile(r"\[(?:link|CVE-XXXX-XXXX)\](?!\()", re.I)
 FENCE = re.compile(r"^ {0,3}(" + r"(?:\x60){3,}|~{3,}" + r")")
+
+# Recorded human review decisions. A candidate counts as reviewed only when its
+# path, kind and exact excerpt still match a recorded entry, so any edit to a
+# reviewed line puts it back in the unreviewed queue.
+DISPOSITIONS = "Documentation/AUDIT-QUEUE-DISPOSITIONS.json"
+EMPTY_CELL_REVIEW = "Documentation/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json"
+ARCHIVE_MANIFEST = "Scripts/GO/archive_manifest.json"
+
+
+def _read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+
+
+def load_dispositions(root: Path) -> dict[tuple[str, str, str], str]:
+    """Map (path, kind, excerpt) to the recorded review classification."""
+    reviewed: dict[tuple[str, str, str], str] = {}
+    data = _read_json(root / DISPOSITIONS)
+    for entry in (data or {}).get("entries", []):
+        key = (entry["path"], entry["kind"], entry["excerpt"])
+        reviewed[key] = entry["classification"]
+    data = _read_json(root / EMPTY_CELL_REVIEW)
+    for entry in (data or {}).get("entries", []):
+        if entry.get("classification") == "intentional-operator-input":
+            key = (entry["path"], "empty-table-cell", entry["baseline_excerpt"].strip()[:140])
+            reviewed.setdefault(key, "intentional-operator-input")
+    data = _read_json(root / ARCHIVE_MANIFEST)
+    for entry in (data or {}).get("entries", []):
+        if entry.get("python3_ast") == "fails-legacy-syntax":
+            key = ("Scripts/GO/" + entry["path"], "legacy-python2-syntax", "*")
+            reviewed[key] = "archived-" + entry["disposition"]
+    return reviewed
+
+
+def split_reviewed(candidates, reviewed):
+    """Return (unreviewed, reviewed) candidate lists; reviewed items carry their classification."""
+    open_items, done = [], []
+    for item in candidates:
+        path, _, kind, value = item
+        label = reviewed.get((path, kind, value)) or reviewed.get((path, kind, "*"))
+        if label:
+            done.append(item + (label,))
+        else:
+            open_items.append(item)
+    return open_items, done
 
 
 def inspect(root: Path):
@@ -89,7 +137,7 @@ def inspect(root: Path):
     return counts, errors, candidates
 
 
-def render(root, counts, errors, candidates, max_items):
+def render(root, counts, errors, candidates, max_items, reviewed=()):
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     found = Counter(item[2] for item in candidates)
     lines = [
@@ -111,15 +159,25 @@ def render(root, counts, errors, candidates, max_items):
     lines += ["", "## Placeholder & Content Review Candidates", "",
               "Markers do not automatically indicate defects; forms and examples may be intentional. "
               "Legacy Python 2 syntax in Scripts/GO is flagged here rather than treated as a modern Python 3 runtime failure.",
-              "", "| Candidate | Count |", "|---|---:|"]
-    for kind, qty in sorted(found.items()):
-        lines.append("| " + kind + " | " + str(qty) + " |")
+              "", "Unreviewed candidates: " + str(len(candidates)) +
+              " | Previously reviewed and unchanged: " + str(len(reviewed)),
+              "", "| Candidate | Unreviewed | Reviewed |", "|---|---:|---:|"]
+    done = Counter(item[2] for item in reviewed)
+    for kind in sorted(set(found) | set(done)):
+        lines.append("| " + kind + " | " + str(found[kind]) + " | " + str(done[kind]) + " |")
     lines += ["", "First " + str(min(max_items, len(candidates))) + " of " +
               str(len(candidates)) + " candidates:", ""]
     for p, n, kind, value in candidates[:max_items]:
         lines.append("- " + p + ":" + str(n) + " — " + kind + ": " + value.replace("|", "/"))
     if len(candidates) > max_items:
         lines.append("- Additional candidates omitted: " + str(len(candidates) - max_items))
+    if not candidates and reviewed:
+        lines.append("- No unreviewed candidates. Every flagged line matches a recorded review decision.")
+    if reviewed:
+        labels = Counter(item[4] for item in reviewed)
+        lines += ["", "Recorded decisions for unchanged lines (see " + DISPOSITIONS + ", " +
+                  EMPTY_CELL_REVIEW + " and " + ARCHIVE_MANIFEST + "): " +
+                  ", ".join(k + " " + str(v) for k, v in sorted(labels.items())) + "."]
     lines += ["", "## Mandatory Manual Checks", "",
               "- Check all external URLs and versioned vendor claims against authoritative pages.",
               "- Run samples only in isolated, permitted environments and record outputs and dependencies.",
@@ -135,6 +193,10 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--max-items", type=int, default=100)
     parser.add_argument("--strict-syntax", action="store_true")
+    parser.add_argument("--all", action="store_true",
+                        help="list every candidate, ignoring recorded review decisions")
+    parser.add_argument("--unreviewed-count-file", type=Path,
+                        help="write the number of syntax findings plus unreviewed candidates here")
     args = parser.parse_args()
     if args.max_items < 1:
         parser.error("--max-items must be positive")
@@ -142,7 +204,12 @@ def main():
     if not root.is_dir():
         parser.error("root directory does not exist")
     counts, errors, candidates = inspect(root)
-    summary = render(root, counts, errors, candidates, args.max_items)
+    reviewed = []
+    if not args.all:
+        candidates, reviewed = split_reviewed(candidates, load_dispositions(root))
+    summary = render(root, counts, errors, candidates, args.max_items, reviewed)
+    if args.unreviewed_count_file:
+        args.unreviewed_count_file.write_text(str(len(errors) + len(candidates)) + "\n", encoding="utf-8")
     if args.output:
         args.output.write_text(summary, encoding="utf-8")
         print("Wrote " + str(args.output))

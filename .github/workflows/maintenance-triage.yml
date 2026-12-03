@@ -27,7 +27,8 @@ jobs:
         env:
           REPORT: ${{ runner.temp }}/repo-audit-queue.md
         run: |
-          python3 -B tools/repository_quality_audit.py --output "$REPORT" --max-items 60
+          python3 -B tools/repository_quality_audit.py --output "$REPORT" --max-items 60 \
+            --unreviewed-count-file "$RUNNER_TEMP/unreviewed-count.txt"
           echo "### Monthly Audit Candidate Summary" >> "$GITHUB_STEP_SUMMARY"
           cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
       - name: Open or update one review issue
@@ -52,9 +53,13 @@ jobs:
             --json number,title \
             --jq '.[] | select(.title == "Automated Repository Audit Queue") | .number' \
             | head -n 1)
+          unreviewed=$(cat "$RUNNER_TEMP/unreviewed-count.txt")
           if [ -n "$issue" ]; then
             gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$body"
             echo "Updated review issue #$issue" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$unreviewed" -eq 0 ]; then
+            # Every flagged line matches a recorded review decision; nothing new to triage.
+            echo "No unreviewed candidates; no review issue opened." >> "$GITHUB_STEP_SUMMARY"
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
             echo "Created one review issue." >> "$GITHUB_STEP_SUMMARY"

@@ -27,7 +27,7 @@ Every converted query is pinned to a toolchain version, compared with a golden o
 | Package | Version | Notes |
 | --- | --- | --- |
 | sigma-cli | 4.0.1 | Requires Python >=3.11,<4.0 and pySigma >=2.0.0,<3.0.0 |
-| pySigma | 2.1.2 | |
+| pySigma | 2.1.2 | Core library; inside sigma-cli 4.0.1's required range (>=2.0.0,<3.0.0) |
 | pysigma-backend-splunk | 3.0.1 | Targets `splunk` and `splunk_spl2`; both require a processing pipeline |
 | pysigma-pipeline-sysmon | 3.0.0 | Pipeline `sysmon` |
 | pysigma-pipeline-windows | 3.0.0 | Pipelines `windows-logsources` and `windows-audit` |
