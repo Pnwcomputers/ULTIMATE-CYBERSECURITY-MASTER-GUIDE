@@ -22,14 +22,6 @@ _Last reviewed: 2026-11-28 (cross-links to the canonical guides and the CI lab a
 
 These checks complement one another. A Scorecard result is not a security certificate; an SBOM is not proof of software integrity; a matching CVE may not be exploitable in the deployed environment.
 
-### Destiny Verify
-
-[Destiny Verify](https://github.com/karany97/destiny) is an optional MIT-licensed Python 3.10+ CLI whose package declares no third-party runtime dependencies. Use its GitHub Actions, MCP configuration and Unicode checks to flag mutable action references, risky launcher patterns and suspicious bidirectional characters for manual review. If you add its action to CI, pin a reviewed full commit SHA.
-
-Treat SBOM, VEX, SLSA and OSCAL findings as format and policy checks. Use the separate attestation workflow below to verify signatures, artifact digests and trusted build identities. The OSCAL check focuses on component-definition JSON. The macOS egress check inspects saved rules. Verify actual traffic separately when assessing isolation.
-
-The PDF check flags indicators such as incremental updates, selected actions and metadata. A clean scan cannot establish redaction completeness or that a file is safe to open. See [PDF reference handling](../PDF/README.md#review-notes-2026-11-19) and [Compliance & GRC](../Compliance/README.md#related-files).
-
 ## Inspect-first engagement workflow
 
 ![Repository practices, artifact contents and release-origin verification are complementary evidence sources](../assets/diagrams/supply-chain-complementary-evidence.svg)
