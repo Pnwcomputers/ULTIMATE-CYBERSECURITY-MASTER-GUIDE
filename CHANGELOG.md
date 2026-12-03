@@ -1,9 +1,9 @@
-# 🔄 Change Log - November 30, 2026
+# 🔄 Change Log - December 03, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2236
-- **Files Modified**: 4844
-- **New Files**: 1681
+- **Commits Analyzed**: 2240
+- **Files Modified**: 4866
+- **New Files**: 1687
 - **Deleted Files**: 124
 
 ## 📝 Detailed Changes
@@ -614,6 +614,9 @@
 - Initial commit (`29ba5d2`)
 
 ### 🐛 Fixes
+- Audit queue honors reviewed lines; fix dead links from Nov 30 sweep (#833) (`812106a`)
+- fix: bind lab verification labels to recorded evidence scope (#832) (`56548f5`)
+- fix: preserve escaped table pipes and real blanks in audit reports (#829) (`ae5ab34`)
 - fix: refresh installers and enforce source verification (#826) (`8ed5976`)
 - feat: Web & API Security Engineering with a vulnerable-vs-fixed secure-API lab (#811) (`e45c58a`)
 - docs: fix 35 TOC anchors that were broken on GitHub (#803) (`c0ea578`)
@@ -1863,6 +1866,7 @@
 - Delete Deep_learning_with_python--develop_deep.pdf (`60cac26`)
 
 ### ⚡ Other Changes
+- test(labs): guard matrix evidence against manifest drift (#830) (`166611c`)
 - ci: bump DavidAnson/markdownlint-cli2-action from 25.0.0 to 25.1.0 (#823) (`ae970c7`)
 - feat: Incident Recovery & Ransomware section with a CI-verified backup/restore lab (#813) (`3a08c5e`)
 - feat: professional security report templates with validated examples (#812) (`9c357a3`)
@@ -2260,6 +2264,29 @@
 <details>
 <summary>Click to view full file list</summary>
 
+- `.github/workflows/maintenance-triage.yml`
+- `Algorithms/hexadecimal-and-binary-analysis.md`
+- `Checklists/Linux-Privilege-Escalation.md`
+- `DOCUMENTATION_INDEX.md`
+- `Documentation/AUDIT-QUEUE-DISPOSITIONS.json`
+- `Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md`
+- `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md`
+- `Documentation/README.md`
+- `Documentation/esp32-security-firmware-catalog.md`
+- `ENHANCED_MASTER_GUIDE.md`
+- `IncidentResponse/DetectionEngineering/rule-conversion-and-field-mapping.md`
+- `SDR/README.md`
+- `SPECIALIZED_TOPICS_GUIDE.md`
+- `tools/repository_quality_audit.py`
+- `tools/tests/test_repository_quality_audit.py`
+- `Documentation/LAB-VERIFICATION-MATRIX.md`
+- `tools/tests/test_lab_matrix.py`
+- `tools/validate_lab_matrix.py`
+- `Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md`
+- `tools/maintenance_candidate_triage.py`
+- `tools/markdown_table_candidates.py`
+- `tools/tests/test_markdown_table_candidates.py`
+- `CHANGELOG.md`
 - `.github/workflows/guide-tests.yml`
 - `AI/AnythingLLM/README.md`
 - `OSINT/Playbook/install_dependencies.sh`
@@ -2270,8 +2297,6 @@
 - `installer.sh`
 - `tests/hardening/test_installer_refresh.py`
 - `tools/tests/test_anythingllm_installer.py`
-- `CHANGELOG.md`
-- `DOCUMENTATION_INDEX.md`
 - `.github/workflows/markdownlint.yml`
 - `Compliance/README.md`
 - `ContainerSecurity/software-supply-chain-assessment.md`
@@ -2291,7 +2316,6 @@
 - `assets/diagrams/recovery-dependency-plan-waves.svg`
 - `tools/tests/test_recovery_dependency_plan.py`
 - `tools/tests/test_visual_guides.py`
-- `Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md`
 - `PlayBooks/HackRFAuditPlayBook.md`
 - `README.md`
 - `Reports/AUDIT_FINDINGS.md`
@@ -2350,8 +2374,6 @@
 - `HardwareHacking/CircuitDesign/README.md`
 - `HardwareHacking/README.md`
 - `HardwareTesting/README.md`
-- `SDR/README.md`
-- `SPECIALIZED_TOPICS_GUIDE.md`
 - `START_HERE.md`
 - `tools/check_mechanisms_math.py`
 - `tools/tests/test_mechanical_movements.py`
@@ -2360,10 +2382,8 @@
 - `ContainerSecurity/container-runtime-detection.md`
 - `ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md`
 - `Documentation/EXPANSION-REVIEW-2026-11-29.md`
-- `Documentation/README.md`
 - `Homelab/HomeLab_Setup.md`
 - `IncidentResponse/DetectionEngineering/README.md`
-- `IncidentResponse/DetectionEngineering/rule-conversion-and-field-mapping.md`
 - `Makefile`
 - `PlayBooks/cybersecurity_playbooks.md`
 - `WebAppSecurity/oauth-oidc-implementation.md`
@@ -2377,7 +2397,6 @@
 - `Cloud/Identity/oauth-consent-and-app-investigation.md`
 - `Cryptography/applied-crypto.md`
 - `Data-Engineering/Phase2/api_file_ingestion.md`
-- `Documentation/LAB-VERIFICATION-MATRIX.md`
 - `Documentation/curated-technical-docs.md`
 - `Documentation/mitm-detection-prevention.md`
 - `Documentation/references.md`
@@ -2407,7 +2426,6 @@
 - `tools/tests/test_secure_api_lab.py`
 - `ultimate_cybersecurity_master_guide.md`
 - `.github/workflows/recovery-lab.yml`
-- `ENHANCED_MASTER_GUIDE.md`
 - `IncidentResponse/README.md`
 - `IncidentResponse/Recovery/backup-isolation-and-restore-testing.md`
 - `IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md`
@@ -2468,7 +2486,6 @@
 - `AI/AnythingLLM/flow-email_osint.md`
 - `AI/AnythingLLM/flow-threat_intel.md`
 - `Checklists/Credential-Access.md`
-- `Checklists/Linux-Privilege-Escalation.md`
 - `Checklists/microsoft-exchange.md`
 - `Checklists/voip-checklist.md`
 - `Cloud/Identity/detections/README.md`
@@ -2486,7 +2503,6 @@
 - `Documentation/CANARY-DETECTION-VALIDATOR.md`
 - `Documentation/cypherpunk-pentesting-toolkit-review.md`
 - `Documentation/devhints-cli-field-reference.md`
-- `Documentation/esp32-security-firmware-catalog.md`
 - `Documentation/evil_m5.md`
 - `Documentation/firmware-web-flashers.md`
 - `Documentation/flipper-firmware-comparison.md`
@@ -2854,7 +2870,6 @@
 - `Data-Engineering/README.md`
 - `Algorithms/ascii-and-character-encoding.md`
 - `Algorithms/labs/algorithm_lab.py`
-- `Algorithms/hexadecimal-and-binary-analysis.md`
 - `Algorithms/foundations-and-complexity.md`
 - `Cryptography/Classical/alphabets.md`
 - `Algorithms/README.md`
@@ -3548,7 +3563,6 @@
 - `Documentation/fixtures/lab-canary-observations.jsonl`
 - `.github/workflows/repository-quality-inventory.yml`
 - `Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.json`
-- `Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md`
 - `Documentation/MARKDOWN-COMPLETENESS-DISPOSITIONS.md`
 - `Documentation/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json`
 - `Documentation/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md`
@@ -3557,20 +3571,16 @@
 - `tools/tests/test_audit_manifests.py`
 - `.github/workflows/duplicate-sections.yml`
 - `.github/workflows/markdown-numbered-lists.yml`
-- `tools/maintenance_candidate_triage.py`
 - `tools/tests/test_maintenance_candidate_triage.py`
 - `.gitattributes`
 - `.editorconfig`
 - `.github/CODEOWNERS`
 - `.github/ISSUE_TEMPLATE/verification_finding.md`
 - `.github/PULL_REQUEST_TEMPLATE.md`
-- `.github/workflows/maintenance-triage.yml`
 - `Data-Engineering/Phase2/README.md`
 - `Documentation/REPOSITORY-MAINTENANCE-OPERATIONS.md`
 - `Scripts/PowerShell/port_scanner.ps1`
 - `tests/hardening/test_osint_investigator.py`
-- `tools/repository_quality_audit.py`
-- `tools/tests/test_repository_quality_audit.py`
 - `Documentation/chimerable.md`
 - `Documentation/esp-terminator.md`
 - `Documentation/firmware-catalog-verification.json`
