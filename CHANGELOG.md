@@ -1,8 +1,8 @@
 # 🔄 Change Log - December 03, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2241
-- **Files Modified**: 4871
+- **Commits Analyzed**: 2242
+- **Files Modified**: 4873
 - **New Files**: 1687
 - **Deleted Files**: 124
 
@@ -919,6 +919,7 @@
 - Correct link formatting for ESP32-S2 section (`89aebe1`)
 
 ### ♻️ Updates & Refactors
+- Update README.md (`dc868ee`)
 - Remove Destiny Verify section; its link no longer matches (#834) (`5aeb6b0`)
 - chore: move audit and review reports into Reports/ (#817) (`a61337a`)
 - feat(cad): parametric OpenSCAD mechanisms after Brown's 507 Mechanical Movements (#816) (`3279415`)
@@ -2265,11 +2266,12 @@
 <details>
 <summary>Click to view full file list</summary>
 
+- `README.md`
+- `CHANGELOG.md`
 - `Compliance/README.md`
 - `ContainerSecurity/software-supply-chain-assessment.md`
 - `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md`
 - `PDF/README.md`
-- `CHANGELOG.md`
 - `.github/workflows/maintenance-triage.yml`
 - `Algorithms/hexadecimal-and-binary-analysis.md`
 - `Checklists/Linux-Privilege-Escalation.md`
@@ -2318,7 +2320,6 @@
 - `tools/tests/test_recovery_dependency_plan.py`
 - `tools/tests/test_visual_guides.py`
 - `PlayBooks/HackRFAuditPlayBook.md`
-- `README.md`
 - `Reports/AUDIT_FINDINGS.md`
 - `Reports/AUDIT_REPORT.md`
 - `Reports/README.md`
