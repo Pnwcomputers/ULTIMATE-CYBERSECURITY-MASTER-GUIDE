@@ -173,7 +173,6 @@ cross-framework crosswalks to accelerate this.
 ---
 
 ## Related Files
-- [Destiny Verify](../ContainerSecurity/software-supply-chain-assessment.md#destiny-verify) - Optional artifact format and policy checks for SBOM, VEX, SLSA and OSCAL inputs
 - [frameworks.md](frameworks.md) - Security control frameworks
 - [regulations.md](regulations.md) - Data-protection regulations
 - [pci-dss-scoping.md](pci-dss-scoping.md) - PCI DSS scope decisions and validation

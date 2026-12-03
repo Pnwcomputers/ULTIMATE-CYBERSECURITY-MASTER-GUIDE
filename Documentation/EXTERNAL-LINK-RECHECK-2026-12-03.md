@@ -9,7 +9,7 @@ This record covers status and page identity only. It does not certify vendor cla
 | Group (distinct URLs) | Method | Result |
 |---|---|---|
 | GitHub file links reported 503 (46) | This repository's files through the GitHub contents API; third-party files through `raw.githubusercontent.com` at the same ref and path | 45 exist. The 503s were GitHub throttling the unauthenticated checker. One (Ghidra `InstallationGuide.html`) is a real 404 and is replaced below. |
-| Reported 404 (11) | Fetched each page; for moved pages, fetched the replacement or confirmed the source file in the publisher's repository | 6 replaced, 4 load normally, 1 needs an owner decision (below). |
+| Reported 404 (11) | Fetched each page; for moved pages, fetched the replacement or confirmed the source file in the publisher's repository | 6 replaced, 4 load normally, 1 removed with its section (below). |
 | Reported 502, connection errors and timeouts (17) | Fetched each page once | See the last table. |
 | Reported 403 (87) and 429 (5) | Not rechecked one by one | Still unverified host restrictions, as in the November 11 record. |
 
@@ -28,9 +28,9 @@ This record covers status and page identity only. It does not certify vendor cla
 
 The four NXP links (PN532 data sheet and product page, PN7160 product page, UM10204 I²C specification) load normally in a fetcher. The PN532 page still shows "Not Recommended for New Designs" and recommends PN7160, matching the guide. The 404s were NXP answering the automated checker.
 
-## Open: Destiny Verify
+## Removed: Destiny Verify
 
-`ContainerSecurity/software-supply-chain-assessment.md` (added in #822) links `https://github.com/karany97/destiny` as an MIT-licensed Python 3.10+ CLI. On December 3, `git ls-remote` asked for credentials and raw file requests returned 404, while one web fetch showed a single-commit repository describing a different macOS tool. The link no longer supports the guide's description. Keeping, rewriting or removing the section (also referenced from `Compliance/README.md` and `PDF/README.md`) is left to the repository owner.
+`ContainerSecurity/software-supply-chain-assessment.md` (added in #822) linked `https://github.com/karany97/destiny` as an MIT-licensed Python 3.10+ CLI. On December 3, `git ls-remote` asked for credentials and raw file requests returned 404, while one web fetch showed a single-commit repository describing a different macOS tool. The link no longer supported the guide's description, so the repository owner had the section and its references in `Compliance/README.md` and `PDF/README.md` removed on December 3.
 
 ## Other Errors From The November 30 Run
 
