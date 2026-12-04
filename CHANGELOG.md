@@ -1,8 +1,8 @@
 # 🔄 Change Log - December 03, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2242
-- **Files Modified**: 4873
+- **Commits Analyzed**: 2243
+- **Files Modified**: 4875
 - **New Files**: 1687
 - **Deleted Files**: 124
 
@@ -1868,6 +1868,7 @@
 - Delete Deep_learning_with_python--develop_deep.pdf (`60cac26`)
 
 ### ⚡ Other Changes
+- Record December 3 recheck of 403/429 and Washington Post links (#837) (`43026d1`)
 - test(labs): guard matrix evidence against manifest drift (#830) (`166611c`)
 - ci: bump DavidAnson/markdownlint-cli2-action from 25.0.0 to 25.1.0 (#823) (`ae970c7`)
 - feat: Incident Recovery & Ransomware section with a CI-verified backup/restore lab (#813) (`3a08c5e`)
@@ -2266,11 +2267,11 @@
 <details>
 <summary>Click to view full file list</summary>
 
-- `README.md`
+- `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md`
 - `CHANGELOG.md`
+- `README.md`
 - `Compliance/README.md`
 - `ContainerSecurity/software-supply-chain-assessment.md`
-- `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md`
 - `PDF/README.md`
 - `.github/workflows/maintenance-triage.yml`
 - `Algorithms/hexadecimal-and-binary-analysis.md`
