@@ -1,0 +1,43 @@
+name: Rust security labs
+
+on:
+  push:
+    paths:
+      - 'Rust/labs/**'
+      - '.github/workflows/rust-labs.yml'
+  pull_request:
+    paths:
+      - 'Rust/labs/**'
+      - '.github/workflows/rust-labs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  labs:
+    name: Format, lint & test (Rust/labs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Rust/labs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install stable Rust with Clippy and rustfmt
+        # rustup is preinstalled on GitHub's ubuntu runners.
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+          rustc --version
+          cargo --version
+      - name: Formatting
+        run: cargo fmt --all --check
+      - name: Fetch locked dependencies
+        run: cargo fetch --locked
+      - name: Clippy (warnings are errors)
+        run: cargo clippy --workspace --all-targets --locked --offline -- -D warnings
+      - name: Tests
+        run: cargo test --workspace --locked --offline

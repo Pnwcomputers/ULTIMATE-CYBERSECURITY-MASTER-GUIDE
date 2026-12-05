@@ -1315,3 +1315,13 @@ These conceptual diagrams make ordering and storage boundaries explicit. They do
 |---|---|---|
 | [Recovery dependency-plan waves](./diagrams/recovery-dependency-plan-waves.svg) | [Recovery dependency mapping](../IncidentResponse/Recovery/recovery-dependency-mapping.md#-executable-dependency-plan-lab) | Dependency waves, functional/security acceptance gates and the distinction between planning estimates and measured RTO |
 | [Kubernetes external-secret delivery paths](./diagrams/kubernetes-external-secret-delivery-paths.svg) | [Workload identity & secrets](../ContainerSecurity/workload-identity-and-secrets.md#external-secret-stores) | ESO synchronization, direct CSI mounts, optional native-Secret sync, storage boundaries and reload behavior |
+
+## Rust Security Visual Guides
+
+These three original SVG diagrams support the [Rust For Cybersecurity](../Rust/README.md) section. They are conceptual summaries of the cited sources, not measurements; tool placement is illustrative.
+
+| Diagram | Embedded guide | Focus |
+|---|---|---|
+| [Rust security ecosystem map](./diagrams/rust-security-ecosystem-map.svg) | [Rust For Cybersecurity](../Rust/README.md) | Language guarantees, toolchain and crate ecosystem feeding defensive tools, platforms, assessment tools and adversary malware |
+| [Ownership & borrowing rules](./diagrams/rust-ownership-borrowing-rules.svg) | [Rust fundamentals](../Rust/rust-fundamentals-for-security.md#ownership-borrowing--lifetimes) | Six compiler-enforced rules, the bug class each prevents, and what Rust does not prevent |
+| [Crate supply-chain controls](./diagrams/rust-crate-supply-chain-controls.svg) | [Cargo, crates & supply chain](../Rust/cargo-crates-and-supply-chain.md#supply-chain-controls) | Choose, pin, check, trust and ship stages, build-time code execution and real crates.io incidents |

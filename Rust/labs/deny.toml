@@ -1,0 +1,30 @@
+# cargo-deny policy for the Rust security labs.
+# Run from this folder:  cargo deny check
+# Docs: https://embarkstudios.github.io/cargo-deny/
+
+[advisories]
+# Fail on any RustSec advisory (vulnerable, unmaintained, unsound or yanked).
+# To accept a specific advisory, list its ID here with a reason.
+ignore = []
+
+[licenses]
+# Allow only these SPDX licenses in third-party dependencies.
+allow = ["MIT", "Apache-2.0"]
+confidence-threshold = 0.9
+
+[licenses.private]
+# The lab crates set `publish = false` and carry no license of their own.
+ignore = true
+
+[bans]
+# Two copies of one crate are a smell (bigger attack surface), not an error.
+multiple-versions = "warn"
+# Never accept `version = "*"` requirements.
+wildcards = "deny"
+
+[sources]
+# Only crates.io; no git dependencies or alternative registries.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

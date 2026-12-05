@@ -1,5 +1,7 @@
 # Keeps the commit-SHA-pinned GitHub Actions current. Review each update PR:
 # the version comment beside each SHA is rewritten by Dependabot.
+# Also proposes Cargo.lock updates for the Rust security labs; review the
+# lockfile diff (new crates, owners, build scripts) before merging.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
@@ -8,3 +10,9 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "ci"
+  - package-ecosystem: "cargo"
+    directory: "/Rust/labs"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "deps"
