@@ -126,7 +126,7 @@ Blocks:   16 x 16384 bytes, 0 at or above 7.2 bits/byte
 
 The plain-text fixture scored 4.761 bits per byte. On Linux or macOS, drop `.exe`; the tool reports ELF fields (class, byte order, type, machine) instead of PE fields.
 
-The strip uses ` .:-=+*#%@` from low to high entropy, one character per block. Code and data sit around 5–6.5 bits per byte; values near 8 suggest compressed or encrypted content, which in an executable can mean a packer. High entropy is a triage hint, not a verdict: ZIP, PNG and JPEG files are legitimately high-entropy.
+The strip uses a space for the lowest entropy, then `.:-=+*#%@` up to the highest, one character per block. Code and data sit around 5–6.5 bits per byte; values near 8 suggest compressed or encrypted content, which in an executable can mean a packer. High entropy is a triage hint, not a verdict: ZIP, PNG and JPEG files are legitimately high-entropy.
 
 **How it works:**
 
