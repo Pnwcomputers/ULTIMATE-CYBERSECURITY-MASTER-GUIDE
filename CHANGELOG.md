@@ -1,14 +1,15 @@
-# 🔄 Change Log - December 03, 2026
+# 🔄 Change Log - December 05, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2243
-- **Files Modified**: 4875
-- **New Files**: 1687
+- **Commits Analyzed**: 2245
+- **Files Modified**: 4888
+- **New Files**: 1720
 - **Deleted Files**: 124
 
 ## 📝 Detailed Changes
 
 ### ✨ New Content
+- feat: add Rust for cybersecurity section, hands-on labs and CI (#841) (`3b20007`)
 - Add centered banner to WinPE recovery guide (#820) (`386f5ce`)
 - feat: add validated recovery dependency planning (#818) (`18fb944`)
 - Audit expanded security guides and add executable-example checks (#815) (`d0e2f0f`)
@@ -1607,6 +1608,7 @@
 - Update README.md (`c8e58fc`)
 
 ### 📚 Documentation
+- feat: Windows security workstation guide with bare-metal & VM winget installers (#839) (`fc54c81`)
 - docs: regenerate documentation index total (#824) (`9475392`)
 - Document Destiny Verify as an optional audit tool (#822) (`43d651c`)
 - Alphabetize standalone README reference tables (#810) (`5025ac1`)
@@ -2267,16 +2269,57 @@
 <details>
 <summary>Click to view full file list</summary>
 
-- `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md`
-- `CHANGELOG.md`
+- `.github/dependabot.yml`
+- `.github/workflows/rust-labs.yml`
+- `DOCUMENTATION_INDEX.md`
+- `GLOSSARY.md`
+- `Makefile`
 - `README.md`
+- `ReverseEngineering/README.md`
+- `Rust/README.md`
+- `Rust/cargo-crates-and-supply-chain.md`
+- `Rust/labs/.gitignore`
+- `Rust/labs/Cargo.lock`
+- `Rust/labs/Cargo.toml`
+- `Rust/labs/README.md`
+- `Rust/labs/clippy.toml`
+- `Rust/labs/crates/entropy-inspector/Cargo.toml`
+- `Rust/labs/crates/entropy-inspector/src/lib.rs`
+- `Rust/labs/crates/entropy-inspector/src/main.rs`
+- `Rust/labs/crates/integrity-manifest/Cargo.toml`
+- `Rust/labs/crates/integrity-manifest/src/lib.rs`
+- `Rust/labs/crates/integrity-manifest/src/main.rs`
+- `Rust/labs/crates/log-triage/Cargo.toml`
+- `Rust/labs/crates/log-triage/src/lib.rs`
+- `Rust/labs/crates/log-triage/src/main.rs`
+- `Rust/labs/crates/log-triage/tests/fixture.rs`
+- `Rust/labs/crates/loopback-port-check/Cargo.toml`
+- `Rust/labs/crates/loopback-port-check/src/lib.rs`
+- `Rust/labs/crates/loopback-port-check/src/main.rs`
+- `Rust/labs/deny.toml`
+- `Rust/labs/fixtures/synthetic-ssh-auth.txt`
+- `Rust/project-ideas.md`
+- `Rust/rust-fundamentals-for-security.md`
+- `Rust/rust-in-security-tooling.md`
+- `Rust/secure-rust-development.md`
+- `START_HERE.md`
+- `Scripts/README.md`
+- `assets/README.md`
+- `assets/diagrams/rust-crate-supply-chain-controls.svg`
+- `assets/diagrams/rust-ownership-borrowing-rules.svg`
+- `assets/diagrams/rust-security-ecosystem-map.svg`
+- `Homelab/README.md`
+- `Homelab/windows-security-workstation.md`
+- `Scripts/PowerShell/install-windows-host-toolkit.ps1`
+- `Scripts/PowerShell/install-windows-vm-toolkit.ps1`
+- `CHANGELOG.md`
+- `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md`
 - `Compliance/README.md`
 - `ContainerSecurity/software-supply-chain-assessment.md`
 - `PDF/README.md`
 - `.github/workflows/maintenance-triage.yml`
 - `Algorithms/hexadecimal-and-binary-analysis.md`
 - `Checklists/Linux-Privilege-Escalation.md`
-- `DOCUMENTATION_INDEX.md`
 - `Documentation/AUDIT-QUEUE-DISPOSITIONS.json`
 - `Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md`
 - `Documentation/README.md`
@@ -2315,7 +2358,6 @@
 - `IncidentResponse/Recovery/labs/dependency-plan/plan.example.json`
 - `IncidentResponse/Recovery/labs/dependency-plan/validate_plan.py`
 - `IncidentResponse/Recovery/recovery-dependency-mapping.md`
-- `assets/README.md`
 - `assets/diagrams/kubernetes-external-secret-delivery-paths.svg`
 - `assets/diagrams/recovery-dependency-plan-waves.svg`
 - `tools/tests/test_recovery_dependency_plan.py`
@@ -2377,7 +2419,6 @@
 - `HardwareHacking/CircuitDesign/README.md`
 - `HardwareHacking/README.md`
 - `HardwareTesting/README.md`
-- `START_HERE.md`
 - `tools/check_mechanisms_math.py`
 - `tools/tests/test_mechanical_movements.py`
 - `uConsole/README.md`
@@ -2387,7 +2428,6 @@
 - `Documentation/EXPANSION-REVIEW-2026-11-29.md`
 - `Homelab/HomeLab_Setup.md`
 - `IncidentResponse/DetectionEngineering/README.md`
-- `Makefile`
 - `PlayBooks/cybersecurity_playbooks.md`
 - `WebAppSecurity/oauth-oidc-implementation.md`
 - `WebAppSecurity/owasp-assessment-and-nuclei.md`
@@ -2404,7 +2444,6 @@
 - `Documentation/mitm-detection-prevention.md`
 - `Documentation/references.md`
 - `Documentation/security-public-api-catalog.md`
-- `GLOSSARY.md`
 - `Tradecraft/hydra-guide.md`
 - `WebAppSecurity/README.md`
 - `WebAppSecurity/api-authorization.md`
@@ -2672,7 +2711,6 @@
 - `IncidentResponse/HoneyPot/tpot.md`
 - `IncidentResponse/IDS&IPS/security-onion.md`
 - `IncidentResponse/IDS&IPS/snort.md`
-- `Scripts/README.md`
 - `uConsole/CM5-DISPLAY-RECOVERY.md`
 - `assets/diagrams/adc-battery-sense.svg`
 - `assets/diagrams/kicad-assembly-file-handoff.svg`
@@ -2877,7 +2915,6 @@
 - `Cryptography/Classical/alphabets.md`
 - `Algorithms/README.md`
 - `Algorithms/hex-ascii-field-reference.md`
-- `ReverseEngineering/README.md`
 - `Cryptography/Classical/security.md`
 - `WebAppSecurity/sqlmap-guide.md`
 - `CaseStudies/hardware/unsaflok-3m-hotel-locks.md`
@@ -3033,7 +3070,6 @@
 - `Documentation/wifite-guide.md`
 - `Documentation/wireshark-cheatsheet.md`
 - `Documentation/wordlists-password-auditing.md`
-- `Homelab/README.md`
 - `Homelab/proxmox-security-monitoring-visibility.md`
 - `OSINT/sherlock-guide.md`
 - `Tradecraft/README.md`
@@ -3666,7 +3702,6 @@
 - `tests/hardening/test_phone_audit.py`
 - `tests/hardening/test_scammer_crypto_threat_apis.py`
 - `tests/hardening/test_scan_evidence.py`
-- `.github/dependabot.yml`
 - `tests/hardening/test_collector_failures.py`
 - `tests/hardening/test_domain_monitor.py`
 - `tests/hardening/test_installer_checks.py`
