@@ -240,6 +240,19 @@ UNEXPECTED  dropper.txt
 > [!WARNING]
 > A matching hash shows the bytes did not change since the manifest was made. It does not prove who made the manifest or when. Store manifests separately from the data, and sign them or record them in your case notes.
 
+## Cleanup
+
+The labs change no system settings and leave no process running. What they leave behind:
+
+- **Build output:** `target/` inside `Rust/labs/` (or the folder you set with `CARGO_TARGET_DIR`), often several hundred MB. `.gitignore` keeps it out of commits, and `cargo clean` removes it.
+- **Lab 3:** stop any test listener you started to try the tool.
+- **Lab 4:** the folder copy and the `.sha256` manifest you created. `.gitignore` does not cover them, so `git status` shows them as untracked. Delete them unless they have become part of a real case record.
+
+```bash
+cargo clean
+git status --short
+```
+
 ## Supply-Chain Checks
 
 The labs have nine third-party crates in total, all brought in by `sha2`. Check them the way you would check a real project:
