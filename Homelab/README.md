@@ -122,6 +122,7 @@ The routing, switching, and boundary protection of the lab.
 |-------------|------------|-------------|
 | **[PNWC Cyberdeck Public Reference](../Cyberdeck/README.md)** | Portable Field Assessment | Hardware roles, segmented topology, staged procedures and evidence handling (private portal not included). |
 | **[Lab Setup & Maintenance](./HomeLab_Setup.md)** | Architecture | Core procedures for architecting, deploying, and maintaining homelab environments. |
+| **[Windows Security Workstation](./windows-security-workstation.md)** | Bare Metal & VM Tooling | Which Windows security tools belong on the host and which belong in VMs, with winget installers for each half. |
 | **[Provisioning Workflows](./workflows/)** | Automation | Step-by-step guides for deployment workflows (Ansible/Terraform) and automation playbooks. |
 | **[Wireless Lab Security Assessment](./workflows/self-hosted_network_attacks.md)** | Authorized Testing | Master playbook with [RaspyJack Pi deployment & six labs](./workflows/self-hosted_network_attacks.md#raspyjack--raspberry-pi-portable-assessment-workflow), network isolation and defensive validation. |
 | **Incident Response** | Blue Team | SOPs for log ingestion (ELK/Splunk) and artifact analysis within the lab environment. |

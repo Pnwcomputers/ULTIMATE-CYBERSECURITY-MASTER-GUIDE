@@ -191,6 +191,8 @@ MUST be compiled and tested in isolated environments before use.
 |--------|-------------|------------|
 | **adlogin.ps1** | RETIRED AND INERT — former Active Directory password spray | ⚫ RETIRED |
 | **cred_hunt.ps1** | RETIRED AND INERT — former credential and secret collector | ⚫ RETIRED |
+| **install-windows-host-toolkit.ps1** | winget installer for the bare-metal half of the [Windows security workstation](../Homelab/windows-security-workstation.md); `-ListOnly` dry run | 🟢 LOW |
+| **install-windows-vm-toolkit.ps1** | winget installer for the VM half of the [Windows security workstation](../Homelab/windows-security-workstation.md); refuses to run outside a VM unless `-Force` | 🟢 LOW |
 | **localbrute.ps1** | RETIRED AND INERT — former local password guesser | ⚫ RETIRED |
 | **localbrute-extra-mini.ps1** | RETIRED AND INERT — former local password guesser | ⚫ RETIRED |
 | **port-scan-tcp.ps1** | TCP port scanning utility | 🟡 MEDIUM |
