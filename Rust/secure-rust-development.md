@@ -330,6 +330,8 @@ fuzz_target!(|data: &[u8]| {
 });
 ```
 
+`parse_pe` and `parse_elf` are the lab crate's real public parsers, but this fuzz target was **not built or run** for this guide: it needs a nightly toolchain and libFuzzer, which the labs' stable-only CI does not install.
+
 Miri runs an existing test suite in an interpreter that checks every memory access: `rustup +nightly component add miri`, then `cargo +nightly miri test`.
 
 ## Release Hardening
