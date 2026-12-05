@@ -33,6 +33,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | **Understand Everyday Algorithms & Their Security Uses** | [Algorithm Index](Algorithms/README.md) → [Complexity & Data Structures](Algorithms/foundations-and-complexity.md) → [Graphs & Routing](Algorithms/graphs-and-routing.md) → [Offline Labs](Algorithms/labs.md) |
 | **Read Hex, ASCII & Binary Data** | [Hexadecimal](./Algorithms/hexadecimal-and-binary-analysis.md) → [ASCII & Unicode](./Algorithms/ascii-and-character-encoding.md) → [Field Reference & Labs](./Algorithms/hex-ascii-field-reference.md) |
 | **Explore PageRank, Binary Search, Sorting & Compression** | [Search, Indexing & Ranking](Algorithms/search-sorting-and-indexing.md) → [Compression, Hashing & Cryptography](Algorithms/compression-hashing-and-crypto.md) |
+| **Learn Rust For Security Tools & Memory Safety** | [Rust For Cybersecurity](Rust/README.md) → [Fundamentals](Rust/rust-fundamentals-for-security.md) → [Hands-On Labs](Rust/labs/README.md) → [Secure Development](Rust/secure-rust-development.md) → [Project Ideas](Rust/project-ideas.md) |
 | **Understand How Cryptography Relates To Other Algorithms** | [Cryptographic Algorithmic Parallels](Algorithms/cryptography-parallels.md) → [Cryptography Reference](Cryptography/algorithms.md) → [Applied TLS, KDFs & Identity](Cryptography/applied-crypto.md) |
 | **Study historical incidents & hardware disclosures** | [Case Studies Index](./CaseStudies/README.md) → [Historical Attack Analyses](./ENHANCED_MASTER_GUIDE.md#real-world-attack-case-studies) for incident details and defensive lessons. |
 | **Need Quick Commands** | Use [Cliff Notes](cybersecurity_cliff_notes.md) for security concepts or the [CLI Field Cheat Sheet](Documentation/devhints-cli-field-reference.md) for everyday Linux, transfer, GPG, Git and Docker commands |
@@ -184,6 +185,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | 🏠 **[Homelab Guides](Homelab/README.md)** | Building and maintaining safe, isolated labs for offensive and defensive practice |
 | 🚨 **[Incident Response](IncidentResponse/README.md)** | Blue Team operations; threat detection, log aggregation, artifact analysis, SIEM setup |
 | 💻 **[Scripts](Scripts/README.md)** | Security automation; Bash, Python, PowerShell, C, Go, Ducky scripts |
+| 🦀 **[Rust For Cybersecurity](Rust/README.md)** | Memory safety and its limits, Cargo crates and supply-chain controls, secure coding, Rust tools and malware, and four tested offline labs |
 | 📋 **[Checklists](Checklists/README.md)** | Pre-engagement, testing, and post-engagement checklists |
 | 🔬 **[Reverse Engineering](ReverseEngineering/README.md)** | Ghidra binary analysis, scripting, headless processing, and comparison workflows |
 | 🗄️ **[Data Engineering](Data-Engineering/README.md)** | Phased learning path, ingestion, storage, orchestration, observability, testing, and recovery |

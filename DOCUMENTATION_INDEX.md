@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**524 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**531 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -33,6 +33,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | PlayBooks | 16 | [Open section](#playbooks) |
 | Reports | 6 | [Open section](#reports) |
 | ReverseEngineering | 5 | [Open section](#reverseengineering) |
+| Rust | 7 | [Open section](#rust) |
 | SDR | 23 | [Open section](#sdr) |
 | Scripts | 8 | [Open section](#scripts) |
 | SpaceSecurity | 6 | [Open section](#spacesecurity) |
@@ -585,6 +586,18 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [remnux-malware-analysis-guide.md](./ReverseEngineering/remnux-malware-analysis-guide.md) | `ReverseEngineering/remnux-malware-analysis-guide.md` |
 | [vx-underground.md](./ReverseEngineering/vx-underground.md) | `ReverseEngineering/vx-underground.md` |
 | [yara-x-rule-lab.md](./ReverseEngineering/yara-x-rule-lab.md) | `ReverseEngineering/yara-x-rule-lab.md` |
+
+## Rust
+
+| Document | Repository Path |
+| --- | --- |
+| [README — Rust](./Rust/README.md) | `Rust/README.md` |
+| [cargo-crates-and-supply-chain.md](./Rust/cargo-crates-and-supply-chain.md) | `Rust/cargo-crates-and-supply-chain.md` |
+| [README — Rust/labs](./Rust/labs/README.md) | `Rust/labs/README.md` |
+| [project-ideas.md](./Rust/project-ideas.md) | `Rust/project-ideas.md` |
+| [rust-fundamentals-for-security.md](./Rust/rust-fundamentals-for-security.md) | `Rust/rust-fundamentals-for-security.md` |
+| [rust-in-security-tooling.md](./Rust/rust-in-security-tooling.md) | `Rust/rust-in-security-tooling.md` |
+| [secure-rust-development.md](./Rust/secure-rust-development.md) | `Rust/secure-rust-development.md` |
 
 ## SDR
 

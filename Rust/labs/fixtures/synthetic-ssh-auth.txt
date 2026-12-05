@@ -1,0 +1,22 @@
+2026-11-30T09:58:00Z sshd[2001]: Server listening on 0.0.0.0 port 22.
+2026-11-30T10:00:01Z sshd[2101]: Failed password for root from 192.0.2.10 port 50122 ssh2
+2026-11-30T10:00:07Z sshd[2102]: Failed password for invalid user admin from 192.0.2.10 port 50124 ssh2
+2026-11-30T10:00:12Z sshd[2103]: Failed password for invalid user test from 192.0.2.10 port 50126 ssh2
+2026-11-30T10:00:19Z sshd[2104]: Failed password for root from 192.0.2.10 port 50128 ssh2
+2026-11-30T10:00:26Z sshd[2105]: Failed password for invalid user oracle from 192.0.2.10 port 50130 ssh2
+2026-11-30T10:00:33Z sshd[2106]: Failed password for deploy from 192.0.2.10 port 50132 ssh2
+2026-11-30T10:00:41Z sshd[2107]: Accepted password for deploy from 192.0.2.10 port 50134 ssh2
+2026-11-30T10:02:10Z sshd[2120]: Accepted publickey for analyst from 198.51.100.7 port 50200 ssh2
+2026-11-30T10:03:00Z sshd[2130]: Failed password for backup from 203.0.113.5 port 40001 ssh2
+2026-11-30T10:06:00Z sshd[2131]: Failed password for backup from 203.0.113.5 port 40002 ssh2
+2026-11-30T10:09:00Z sshd[2132]: Failed password for backup from 203.0.113.5 port 40003 ssh2
+2026-11-30T10:12:00Z sshd[2133]: Failed password for backup from 203.0.113.5 port 40004 ssh2
+2026-11-30T10:12:30Z sshd[2134]: Accepted password for backup from 203.0.113.5 port 40005 ssh2
+2026-11-30T10:15:02Z sshd[2140]: Failed password for invalid user pi from 2001:db8::25 port 61000 ssh2
+2026-11-30T10:15:09Z sshd[2141]: Failed password for invalid user pi from 2001:db8::25 port 61002 ssh2
+2026-11-30T10:15:15Z sshd[2142]: Failed password for invalid user ubuntu from 2001:db8::25 port 61004 ssh2
+2026-11-30T10:15:22Z sshd[2143]: Failed password for invalid user ubuntu from 2001:db8::25 port 61006 ssh2
+2026-11-30T10:15:30Z sshd[2144]: Failed password for root from 2001:db8::25 port 61008 ssh2
+2026-11-30T10:16:00Z sshd[2145]: Connection closed by 2001:db8::25 port 61010 [preauth]
+2026-11-30T10:20:00Z sshd[2150]: Failed password for root from 192.0.2.300 port 1 ssh2
+2026-11-31T10:21:00Z sshd[2151]: Failed password for root from 192.0.2.11 port 2 ssh2

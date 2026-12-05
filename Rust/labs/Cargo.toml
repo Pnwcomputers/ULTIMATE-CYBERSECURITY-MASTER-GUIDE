@@ -1,0 +1,34 @@
+# Rust security labs: one Cargo workspace, four small offline tools.
+# See README.md in this folder for what each lab teaches and how to run it.
+
+[workspace]
+resolver = "3"
+members = [
+    "crates/log-triage",
+    "crates/entropy-inspector",
+    "crates/loopback-port-check",
+    "crates/integrity-manifest",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# sha2 0.11 (integrity-manifest) needs Rust 1.88; the other labs need 1.85+.
+rust-version = "1.88"
+publish = false
+
+# Shared lint policy. CI runs Clippy with `-D warnings`, so "warn" here fails the
+# build. Tests may still use unwrap/expect (see clippy.toml).
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+
+# Keep integer-overflow checks in release builds: a wrapped length or offset is
+# a classic parser bug, and these labs parse untrusted input.
+[profile.release]
+overflow-checks = true

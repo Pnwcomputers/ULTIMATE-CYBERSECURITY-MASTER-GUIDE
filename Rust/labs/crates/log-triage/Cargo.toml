@@ -1,0 +1,12 @@
+[package]
+name = "log-triage"
+description = "Offline SSH authentication-log triage: failure bursts and success-after-burst findings"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

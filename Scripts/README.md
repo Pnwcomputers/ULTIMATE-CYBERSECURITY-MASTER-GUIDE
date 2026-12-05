@@ -11,6 +11,8 @@ requires a separate metadata parser. Use it on systems you are authorized to exa
 
 
 
+**Compiled, memory-safe tools:** for automation that parses untrusted files or must ship as a single binary, see [Rust For Cybersecurity](../Rust/README.md) and its tested [Rust security labs](../Rust/labs/README.md) (log triage, file triage, loopback listener audit, integrity manifests).
+
 **Documentation references:** [Curated technical docs](../Documentation/curated-technical-docs.md) links to GitHub Docs, Git tutorials, and Go by Example for script review and maintenance; prefer vendor docs for current syntax.
 
 **Secret and dependency checks:** [OpenSSF Scorecard, Gitleaks, Syft and OSV supply-chain workflow](../ContainerSecurity/software-supply-chain-assessment.md) explains versioned inspection and evidence handling for the scripts collection; source code is not automatically safe because it is published.
