@@ -31,6 +31,9 @@
 | [Public-to-Private Implementation Roadmap](docs/IMPLEMENTATION_ROADMAP.md) | Milestones, private data contracts and completion criteria for expanding your own setup |
 | [Architecture & Network Zones](docs/ARCHITECTURE.md) | Portable layout, GL.iNet/MikroTik boundary and visibility limitations |
 | **[Portable Wireless & Field Device Operations](docs/PORTABLE_WIRELESS_FIELD_DEVICES.md)** | Field deployment and evidence workflows for Flipper Zero, WiFi Pineapple, Bruce, M5StickC Plus2 and standalone/Flipper Marauder, excluding hardware-hacking bench procedures |
+| [One-Click Orchestrated Runs & Pivots](docs/ORCHESTRATED_RUNS.md) | Preview-bound push-button runs, record-and-continue resilience and result-driven follow-ups that never exceed the signed method |
+| [Threat-Intel API Integration](docs/THREAT_INTEL_INTEGRATION.md) | Safe pattern and provider catalog for third-party reputation, scan-data, malware and breach lookups |
+| [Updates, Launchers & Headless Operation](docs/UPDATES_AND_OPERATIONS.md) | Git-pull updates with per-device deploy keys, one launcher per host, headless service and health checks |
 | [Assessment Workflow](docs/ASSESSMENT_WORKFLOW.md) | Authorization-first staged field process and example engagement profiles |
 | [Evidence, Privacy & Custody](docs/EVIDENCE_AND_PRIVACY.md) | Local evidence handling, hashes, redaction, retention and limits |
 | [Hardware & Feature Status](docs/HARDWARE_AND_STATUS.md) | What the private prototype reports as implemented versus planned, and what is actually in this public edition |
@@ -136,7 +139,7 @@ Never put client data, case folders, credentials, signed authorization forms or 
 | Fictional template examples and a harmless offline SHA-256 utility | Authentication tokens, service endpoints, VPN/router configs or credentials |
 | Hardware categories, integration caveats and staged roadmap | Proprietary deployment scripts, internal SOPs, vendor-connection details and unreviewed implementations |
 
-**Current status:** The separate private prototype has a localhost dashboard, engagement records, bounded authorized single-target Nmap functions, manual device-export intake and draft reports. Wider device automation, public-vantage scanning, real e-sign verification and validated encrypted evidence-vault deployment are not completed by publication of this reference.
+**Current status:** The separate private prototype has a localhost dashboard, engagement records, bounded authorized single-target Nmap functions, manual device-export intake and draft reports. It has since added operator-initiated third-party threat-intel lookups, a preview-bound one-click run with result-driven pivots, a health/update panel and Git-pull updates; these are tested offline but not yet qualified live, and only their **design** is described here ([orchestrated runs](docs/ORCHESTRATED_RUNS.md), [threat intel](docs/THREAT_INTEL_INTEGRATION.md), [updates](docs/UPDATES_AND_OPERATIONS.md)). Wider device automation, public-vantage scanning, real e-sign verification and validated encrypted evidence-vault deployment are not completed by publication of this reference.
 
 ## Related Guides
 

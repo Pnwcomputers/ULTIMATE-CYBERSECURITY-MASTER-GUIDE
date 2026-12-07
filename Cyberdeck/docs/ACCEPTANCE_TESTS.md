@@ -26,6 +26,10 @@ Use PASS, FAIL, BLOCKED or NOT TESTED. NOT APPLICABLE requires a reason and revi
 | Q16 | Verify M5StickC Plus2 exact firmware, data retention and export | Bruce/Marauder/NEMO build identified; claimed evidence file actually exists or documented manual-only output | Plus2 wireless use |
 | Q17 | Qualify optional WiFi Pineapple Mark VII/Pager in isolated lab | Management isolated, modes verified passive-first, test AP observed, reports reviewed and all sessions/payloads stopped | Pineapple use |
 | Q18 | Review all wireless artifacts and privacy handling before case import | Original hash/size, UTC/source, SSID/GPS minimization, redaction and permitted share destination recorded | Any wireless field collection |
+| Q19 | Confirm threat-intel keys are git-ignored, owner-only and refused when world-readable; run a live self-test with benign samples | `git check-ignore` matches; each configured provider answers or records a reason; private IPs refused before any request | [Threat-intel integration](THREAT_INTEL_INTEGRATION.md) |
+| Q20 | Attempt an upload/submission without confirmations and with both | Refused without both; accepted request is audited without the key | Any provider submission |
+| Q21 | Change scope after a run preview; remove the scanner; force one step to fail; trigger stop mid-run | Start refuses a stale digest; missing tool and failure are recorded while the run completes with gaps; stop halts all remaining steps | [Orchestrated runs](ORCHESTRATED_RUNS.md) |
+| Q22 | Pull an update on each host with and without local edits | Fast-forward only; refuses over edits; tests run; case data and ignored keys untouched; rollback commit shown | [Git-pull updates](UPDATES_AND_OPERATIONS.md) |
 
 For deny tests, an unreachable destination alone is weak evidence: first show that the intended listener is healthy from an allowed path and corroborate enforcement with router/configuration evidence. For an IDS check, independently prove the event reached the sensor before interpreting a missing alert.
 

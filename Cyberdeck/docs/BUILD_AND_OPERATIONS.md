@@ -87,5 +87,5 @@ After collection, preserve originals, create hashes, review derivatives and use 
 | Hash mismatch | Changed bytes, partial transfer, wrong case or baseline | Preserve both versions; investigate without regenerating away the discrepancy |
 | Empty manifest | Selected directory, file types, symlink-only content | Confirm intended files exist; an empty inventory is not collection evidence |
 | Read error or storage full | Permissions, media health, capacity and locks | Stop evidence writes; preserve existing material and record the failure |
-| Local portal unreachable | Binding, process state, local firewall and logs | Use recovery access; do not expose the portal publicly as a workaround |
+| Local portal unreachable | Binding, process state, local firewall and logs | Use recovery access; do not expose the portal publicly as a workaround; on a headless host use an [SSH tunnel](UPDATES_AND_OPERATIONS.md#headless-host-as-a-service) |
 | Time discrepancy | UTC settings, clock source, offline drift | Record offset and uncertainty; do not silently rewrite originals |
