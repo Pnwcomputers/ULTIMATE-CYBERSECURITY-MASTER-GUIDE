@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**553 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**554 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -42,7 +42,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Templates | 19 | [Open section](#templates) |
 | Tradecraft | 14 | [Open section](#tradecraft) |
 | Wardriving | 12 | [Open section](#wardriving) |
-| WebAppSecurity | 14 | [Open section](#webappsecurity) |
+| WebAppSecurity | 15 | [Open section](#webappsecurity) |
 | assets | 3 | [Open section](#assets) |
 | uConsole | 7 | [Open section](#uconsole) |
 
@@ -757,6 +757,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [methodology.md](./WebAppSecurity/methodology.md) | `WebAppSecurity/methodology.md` |
 | [oauth-oidc-implementation.md](./WebAppSecurity/oauth-oidc-implementation.md) | `WebAppSecurity/oauth-oidc-implementation.md` |
 | [owasp-assessment-and-nuclei.md](./WebAppSecurity/owasp-assessment-and-nuclei.md) | `WebAppSecurity/owasp-assessment-and-nuclei.md` |
+| [owasp-cheat-sheet-series.md](./WebAppSecurity/owasp-cheat-sheet-series.md) | `WebAppSecurity/owasp-cheat-sheet-series.md` |
 | [owasp-top-10.md](./WebAppSecurity/owasp-top-10.md) | `WebAppSecurity/owasp-top-10.md` |
 | [rate-limiting-and-resource-exhaustion.md](./WebAppSecurity/rate-limiting-and-resource-exhaustion.md) | `WebAppSecurity/rate-limiting-and-resource-exhaustion.md` |
 | [secure-error-handling.md](./WebAppSecurity/secure-error-handling.md) | `WebAppSecurity/secure-error-handling.md` |

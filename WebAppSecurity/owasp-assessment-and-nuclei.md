@@ -17,7 +17,7 @@ _Last reviewed: 2026-11-29 (OWASP release status rechecked; no target scanning p
 | --- | --- | --- |
 | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS) | Versioned *verification requirements* for application and API controls; choose the appropriate level with the customer | Exact **ASVS version and requirement ID**, outcome, observed control and exceptions |
 | [OWASP WSTG](https://github.com/OWASP/wstg) | Versioned *test methodology* for web/authentication, authorization, sessions, configuration and APIs | Scenario/test identifier, test inputs (sanitized), request/response metadata and observed behavior |
-| [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries) | Defensive implementation advice to accompany remediation | Specific recommended control, environment, developer/owner |
+| [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries) | Defensive implementation advice to accompany remediation; use the [integrated catalog and finding → fix lookup](./owasp-cheat-sheet-series.md) | Specific recommended control, environment, developer/owner |
 | [ProjectDiscovery Nuclei Templates](https://github.com/projectdiscovery/nuclei-templates) | Optional **reviewed** automated checks for explicitly approved assets | Template ID + hash/version, matcher evidence, scope, false-positive review |
 
 ASVS and WSTG are **not interchangeable**: requirements describe what a system

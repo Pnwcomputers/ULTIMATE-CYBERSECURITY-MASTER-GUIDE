@@ -684,7 +684,7 @@ closed are covered in [Secure error handling](secure-error-handling.md).
 
 - [OWASP Top 10](https://owasp.org/Top10/) - authoritative source (check current edition)
 - [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) - how to test each category
-- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) - defensive guidance per topic
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) - defensive guidance per topic; the [integrated reference](owasp-cheat-sheet-series.md#top-102025--cheat-sheet-map) maps each 2025 category to its cheat sheets
 - [MITRE CWE](https://cwe.mitre.org/) - weakness identifiers used above
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security) - hands-on labs per vulnerability class
 
@@ -693,6 +693,7 @@ closed are covered in [Secure error handling](secure-error-handling.md).
 ## Related Files
 - [README.md](README.md) - Web Application Security section index
 - [methodology.md](methodology.md) - the assessment workflow that applies these categories
+- [owasp-cheat-sheet-series.md](owasp-cheat-sheet-series.md) - every OWASP cheat sheet, mapped to these 2025 categories
 - [labs/secure-api/README.md](labs/secure-api/README.md) - vulnerable vs fixed API lab with CI evidence
 - [api-threat-modeling.md](api-threat-modeling.md) - API threat modeling
 - [api-authorization.md](api-authorization.md) - API authorization
