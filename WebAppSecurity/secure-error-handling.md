@@ -159,6 +159,7 @@ In Python, `%r` formatting (as in the handler above) escapes CR and LF in the lo
 - [OWASP Error Handling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html) · [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 
 ## See also
+- [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#logging-errors--monitoring): error handling and logging cheat sheets
 - [OWASP Top 10:2025 deep-dive](owasp-top-10.md)
 - [API authorization](api-authorization.md)
 - [Incident response playbooks](../PlayBooks/cybersecurity_playbooks.md)

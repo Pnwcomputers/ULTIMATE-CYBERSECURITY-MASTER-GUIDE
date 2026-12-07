@@ -158,6 +158,7 @@ The lab's `upload-type-by-content`, `archive-zip-slip`, `archive-decompression-b
 - [defusedxml](https://github.com/tiran/defusedxml) · [Snyk Zip Slip](https://github.com/snyk/zip-slip-vulnerability)
 
 ## See also
+- [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#input-handling-parsers--server-side-requests): file upload, XXE, path traversal and document-rendering cheat sheets
 - [Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md)
 - [Secure error handling](secure-error-handling.md): what to return when a parser refuses input
 - [Hex & ASCII field reference](../Algorithms/hex-ascii-field-reference.md): reading file signatures

@@ -264,6 +264,7 @@ Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/g
 ---
 
 ## Related Files
+- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#supply-chain-cicd-containers--infrastructure) - OWASP secure cloud architecture, serverless, IaC and workload identity cheat sheets
 - [aws.md](aws.md) - Amazon Web Services security
 - [azure.md](azure.md) - Microsoft Azure & Entra ID security
 - [gcp.md](gcp.md) - Google Cloud Platform security

@@ -173,6 +173,7 @@ The [Secure API lab](labs/secure-api/README.md) passed 67 of 67 cases in [CI run
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
 
 ## See also
+- [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#secure-design-architecture--sdlc): threat modeling, abuse case and attack surface cheat sheets
 - [API authorization](api-authorization.md)
 - [OAuth & OIDC implementation](oauth-oidc-implementation.md)
 - [Webhooks, GraphQL & gRPC](webhooks-graphql-and-grpc.md)

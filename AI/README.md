@@ -350,6 +350,7 @@ Provider model availability, context limits, quotas, pricing and data-use terms 
 - [📋 Checklists](../Checklists/)
 
 ## Related Files
+- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#ai-llm--agent-security) - OWASP prompt injection, AI agent, MCP and RAG cheat sheets
 - [offensive_ai.md](offensive_ai.md) - Adversarial ML and offensive AI techniques
 - [offline-llm.md](offline-llm.md) - Air-gapped LLM deployment with Ollama + AnythingLLM
 - [ai_prompts.md](ai_prompts.md) - Prompt engineering cheat sheet for security workflows

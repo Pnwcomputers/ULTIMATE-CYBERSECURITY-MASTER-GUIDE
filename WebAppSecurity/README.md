@@ -89,7 +89,7 @@ it), mirroring the [Tradecraft](../Tradecraft/) convention.
 |------|-------------|--------|
 | **[owasp-top-10.md](./owasp-top-10.md)** | OWASP Top 10:2025 final-edition deep-dive - each category with exploitation, testing, and defense, plus a 2021→2025 mapping | ✅ Complete |
 | **[methodology.md](./methodology.md)** | Web app pentest methodology: recon, mapping, Burp Suite workflow, injection/access-control/business-logic testing, API & GraphQL testing, reporting | ✅ Complete |
-| **[owasp-cheat-sheet-series.md](./owasp-cheat-sheet-series.md)** | All 143 OWASP cheat sheets grouped by topic, a Top 10:2025 map, a finding → fix lookup for reports, and an offline/homelab mirror | ✅ Reference |
+| **[owasp-cheat-sheet-series.md](./owasp-cheat-sheet-series.md)** | All 143 OWASP index entries (139 current cheat sheets by topic, 4 retired with replacements), a Top 10:2025 map, a finding → fix lookup for reports, and an offline/homelab mirror | ✅ Reference |
 | **[owasp-assessment-and-nuclei.md](./owasp-assessment-and-nuclei.md)** | Versioned ASVS requirements, WSTG test methods, reviewed Nuclei templates, evidence and retesting workflow | ✅ Reference |
 | **[sqlmap-guide.md](./sqlmap-guide.md)** | SQLi detection in synthetic labs, false positives, remediation & evidence | Guide |
 | **[api-threat-modeling.md](./api-threat-modeling.md)** | API threat modeling: assets, trust boundaries and abuse cases mapped to the OWASP API Security Top 10 2023 | Guide |

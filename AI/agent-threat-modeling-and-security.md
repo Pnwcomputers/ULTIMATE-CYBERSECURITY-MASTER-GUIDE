@@ -159,7 +159,7 @@ Disable the affected integration or credential; preserve tamper-resistant logs; 
 
 [MCP & Permissions](mcp-tooling-and-permissions.md) · [Security Evals](llm-security-evaluation-promptfoo.md) · [AI Evaluations](ai-evaluation-and-regression-testing.md) · [Security Operations](ai-security-operations-workflows.md) · [Context Engineering](context-engineering-and-memory.md)
 
-References: [OWASP Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) · [OWASP Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MITRE ATLAS](https://atlas.mitre.org/) · [NIST Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence).
+References: [OWASP Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) · [OWASP Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [All AI & agent cheat sheets](../WebAppSecurity/owasp-cheat-sheet-series.md#ai-llm--agent-security) · [MITRE ATLAS](https://atlas.mitre.org/) · [NIST Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence).
 
 ---
 

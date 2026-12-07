@@ -4,6 +4,8 @@ _Review date: October 31, 2026 (Pacific time). This is a targeted content and sa
 
 [Main guide](../README.md) · [Start here](../START_HERE.md) · [Documentation index](./README.md) · [Legal terms](../LEGAL.md)
 
+**December 7 addition:** [OWASP Cheat Sheet Series Reference](../WebAppSecurity/owasp-cheat-sheet-series.md) — a linked catalog of OWASP's application security cheat sheets with original one-line summaries, verified against upstream source on December 7, 2026. It was not part of the October 31 audit.
+
 **November 2 addition:** [CLI Field Cheat Sheet (Devhints-informed)](./devhints-cli-field-reference.md) — a new, independently written reference. It was not part of the October 31 audit and its commands have not been run on every supported platform.
 
 ## Reader-first quick reference collection

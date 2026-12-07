@@ -159,7 +159,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | 📟 [uConsole](./uConsole/README.md) | Configuration, portable pentesting setups, and operational workflows optimized for the [ClockworkPi](https://www.clockworkpi.com/) [uConsole](https://www.clockworkpi.com/uconsole) cyberdeck |
 | 🚷 [Unauthorized Access Investigation Playbook](./PlayBooks/unauth_access.md) | Playbook for investigating suspected or confirmed unauthorized-access incidents |
 | 📍 [Wardriving & Wireless Surveying](./Wardriving/README.md) | GNSS-tagged Wi-Fi/BLE inventory, Flipper/ESP32-C5 hardware, mobile and Kismet guides, field procedures, and private log handling |
-| 🕸️ [Web Application Security](./WebAppSecurity/README.md) | OWASP Top 10 guidance, an [integrated OWASP Cheat Sheet Series reference](./WebAppSecurity/owasp-cheat-sheet-series.md) (all 143 sheets, finding → fix map), a complete web-application pentesting methodology, and canonical API security guides (authorization, OAuth 2.0/OIDC, sessions and tokens, rate limits, uploads and parsers, error handling, webhooks, GraphQL and gRPC) with a CI-verified [vulnerable vs fixed API lab](./WebAppSecurity/labs/secure-api/README.md) |
+| 🕸️ [Web Application Security](./WebAppSecurity/README.md) | OWASP Top 10 guidance, an [integrated OWASP Cheat Sheet Series reference](./WebAppSecurity/owasp-cheat-sheet-series.md) (139 current sheets plus 4 retired entries, finding → fix map), a complete web-application pentesting methodology, and canonical API security guides (authorization, OAuth 2.0/OIDC, sessions and tokens, rate limits, uploads and parsers, error handling, webhooks, GraphQL and gRPC) with a CI-verified [vulnerable vs fixed API lab](./WebAppSecurity/labs/secure-api/README.md) |
 
 
 ## Subsection Indexes & Focused Entry Points
@@ -332,6 +332,7 @@ These are source-attributed references, not claims that every upstream tool is i
 | **[Fact-Checking & AI Audits](./AI/verification-and-ai-audits.md)** | Evidence-based checking of claims, sources and agent actions |
 | **[Notebooks, GPTs & Plugins](./AI/ai-workspaces-notebooks-and-assistants.md)** | Projects, notebooks, reusable assistants and integrations |
 | [Glossary](./GLOSSARY.md) | Acronyms and terms used across the repository (C2, EDR, IoC, TTP, OPSEC, SIEM, etc.) |
+| **[OWASP Cheat Sheet Series Reference](./WebAppSecurity/owasp-cheat-sheet-series.md)** | All OWASP application security cheat sheets by topic, a Top 10:2025 map, a finding → fix lookup for reports and an offline mirror |
 | **[Cheat Sheet & Reference Index](./Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md)** | Reviewed system administration, OSINT, wireless, forensics, Bash, SDR, ports and security quick references |
 | **[PNWC Cyberdeck Public Reference](./Cyberdeck/README.md)** | Public companion to the proprietary Cyberdeck prototype: network zones, consent-first workflows, hardware status and local-only evidence hashing |
 | **[Staged Client Security Assessment Blueprint](./PlayBooks/assessment-service-integration-map.md)** | Consent, OWASP/SCuBA checks, endpoint/DFIR collection, Atomic/Sigma validation, supply-chain checks, findings and retests |

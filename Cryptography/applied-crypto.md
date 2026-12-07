@@ -666,6 +666,7 @@ See [Encrypted Drives and Removable Storage](./encrypted-storage.md) for product
 
 ## Related Files
 
+- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#cryptography-tls--secrets) - OWASP cryptographic storage, key, secrets, TLS and post-quantum cheat sheets
 - [README.md](README.md) - Cryptography section index
 - [algorithms.md](algorithms.md) - Algorithm reference by primitive
 - [security-keys-passkeys.md](security-keys-passkeys.md) - FIDO2, passkeys, assurance levels
