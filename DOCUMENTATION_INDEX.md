@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**554 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**556 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -28,11 +28,11 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Homelab | 5 | [Open section](#homelab) |
 | IncidentResponse | 63 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
-| OPSEC | 10 | [Open section](#opsec) |
+| OPSEC | 11 | [Open section](#opsec) |
 | OSINT | 21 | [Open section](#osint) |
 | PDF | 1 | [Open section](#pdf) |
 | PlayBooks | 16 | [Open section](#playbooks) |
-| Programming | 8 | [Open section](#programming) |
+| Programming | 9 | [Open section](#programming) |
 | Reports | 6 | [Open section](#reports) |
 | ReverseEngineering | 5 | [Open section](#reverseengineering) |
 | Rust | 7 | [Open section](#rust) |
@@ -526,6 +526,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [OPSEC_guide.md](./OPSEC/OPSEC_guide.md) | `OPSEC/OPSEC_guide.md` |
 | [README — OPSEC](./OPSEC/README.md) | `OPSEC/README.md` |
 | [anonymity-layering.md](./OPSEC/anonymity-layering.md) | `OPSEC/anonymity-layering.md` |
+| [five-nine-fourteen-eyes.md](./OPSEC/five-nine-fourteen-eyes.md) | `OPSEC/five-nine-fourteen-eyes.md` |
 | [README — OPSEC/press-freedom](./OPSEC/press-freedom/README.md) | `OPSEC/press-freedom/README.md` |
 | [press-freedom/data-retention-removal.md](./OPSEC/press-freedom/data-retention-removal.md) | `OPSEC/press-freedom/data-retention-removal.md` |
 | [press-freedom/device-network-protection.md](./OPSEC/press-freedom/device-network-protection.md) | `OPSEC/press-freedom/device-network-protection.md` |
@@ -594,6 +595,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [README — Programming](./Programming/README.md) | `Programming/README.md` |
 | [code-recipes.md](./Programming/code-recipes.md) | `Programming/code-recipes.md` |
 | [combining-languages.md](./Programming/combining-languages.md) | `Programming/combining-languages.md` |
+| [common-traits.md](./Programming/common-traits.md) | `Programming/common-traits.md` |
 | [complete-programs.md](./Programming/complete-programs.md) | `Programming/complete-programs.md` |
 | [languages-compared.md](./Programming/languages-compared.md) | `Programming/languages-compared.md` |
 | [script-index.md](./Programming/script-index.md) | `Programming/script-index.md` |

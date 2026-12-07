@@ -317,6 +317,7 @@ ok     10.0.20.5:22                 open    open      bastion SSH
 
 ## See Also
 
+- [Common Traits Across Languages](./common-traits.md) for the shared layout every program here follows
 - [Code Recipes](./code-recipes.md) for the building blocks used above
 - [Script Templates](./templates/README.md) to start your own
 - [CLI Programming worked labs](../Data-Engineering/CLI-Programming/worked-labs.md) for a three-language inventory pipeline

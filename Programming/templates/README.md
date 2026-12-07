@@ -15,6 +15,8 @@ Copy a template instead of starting from an empty file. Each one already does th
 
 ## What Every Template Gives You
 
+Each template follows the cross-language layout described in [Common Traits](../common-traits.md): header, imports and settings, constants, functions, entry point, exit status.
+
 | Feature | Bash | Python | PowerShell | Go |
 |---|---|---|---|---|
 | Help text | `usage()` + `-h` | `argparse` | Comment-based help (`Get-Help .\X.ps1 -Full`) | `flag.Usage` |
