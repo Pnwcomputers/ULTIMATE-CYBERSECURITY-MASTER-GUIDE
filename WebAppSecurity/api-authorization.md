@@ -199,6 +199,7 @@ The lab's `bola-*`, `bfla-*` and `bopla-*` cases follow this pattern over HTTP o
 - [OWASP Mass Assignment Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html)
 
 ## See also
+- [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#authorization--access-control): authorization, IDOR and mass-assignment cheat sheets
 - [OWASP Top 10:2025 A01 Broken Access Control](owasp-top-10.md#a01-broken-access-control)
 - [Secure error handling](secure-error-handling.md)
 - [Webhooks, GraphQL & gRPC](webhooks-graphql-and-grpc.md): authorization inside resolvers and interceptors

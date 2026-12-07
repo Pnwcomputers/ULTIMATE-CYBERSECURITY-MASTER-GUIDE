@@ -620,6 +620,7 @@ This comprehensive guide covers the essential topics in cybersecurity and penetr
 *Remember: With great power comes great responsibility. Always use these skills ethically and legally.*
 
 ## Related Files
+- [WebAppSecurity/owasp-cheat-sheet-series.md](WebAppSecurity/owasp-cheat-sheet-series.md) - OWASP Cheat Sheet Series reference — all OWASP cheat sheets mapped to the Top 10:2025
 - [README.md](README.md) - Full repo index
 - [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) - Full methodology context
 - [PlayBooks/NetworkAuditPlayBook.md](PlayBooks/NetworkAuditPlayBook.md) - Canonical engagement procedure, severity bands, and report structure

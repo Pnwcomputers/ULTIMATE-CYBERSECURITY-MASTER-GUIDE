@@ -82,6 +82,7 @@ Rather than importing leaked lists into a production network, use a reputable br
 
 | Guide | Purpose |
 |---|---|
+| [OWASP Cheat Sheet Series](../WebAppSecurity/owasp-cheat-sheet-series.md#authentication--identity) | Password storage, MFA, passkey and credential-stuffing guidance |
 | [Hashcat](./hashcat-guide.md) | Offline test workflow |
 | [Rainbow Tables](./rainbow-tables-guide.md) | Precomputation limitations |
 | [Hydra](../Tradecraft/hydra-guide.md) | Separate online-authentication risk and controls |

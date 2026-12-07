@@ -176,6 +176,7 @@ Each lab README lists its exact pins, the per-case observations and its limitati
 ---
 
 ## Related Files
+- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#supply-chain-cicd-containers--infrastructure) - OWASP supply-chain, CI/CD, Docker, Kubernetes and IaC cheat sheets
 - [containers.md](containers.md) - Container image & runtime security
 - [kubernetes.md](kubernetes.md) - Kubernetes security
 - [software-supply-chain-assessment.md](software-supply-chain-assessment.md) - Supply-chain assessment engagement workflow

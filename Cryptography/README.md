@@ -225,6 +225,7 @@ For OpenPGP key inspection, file encryption, detached signatures and verificatio
 ---
 
 ## Related Files
+- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#cryptography-tls--secrets) - OWASP cryptographic storage, key, secrets, TLS and post-quantum cheat sheets
 - [algorithms.md](algorithms.md) - algorithm reference by primitive
 - [applied-crypto.md](applied-crypto.md) - TLS, password storage, key management
 - [security-keys-passkeys.md](security-keys-passkeys.md) - FIDO2 and passkey fundamentals, levels and deployment

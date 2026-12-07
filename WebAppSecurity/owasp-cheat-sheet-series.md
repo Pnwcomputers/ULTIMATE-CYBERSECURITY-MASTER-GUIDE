@@ -1,6 +1,6 @@
 # 📑 OWASP Cheat Sheet Series - Integrated Reference
 
-_Last reviewed: 2026-12-06 (all 143 cheat sheet links taken from the live alphabetical index; index pages, offline bundle, build steps and license checked against the official site and repository on that date)_
+_Last reviewed: 2026-12-07. All 143 index entries were checked against the live sitemap, and each one-line note was compared with the cheat sheet's own source text at [OWASP/CheatSheetSeries@83c625b](https://github.com/OWASP/CheatSheetSeries/tree/83c625b) (2026-12-05). The index pages, the offline bundle layout (from upstream's build workflow), the build steps and the license were checked against the same sources._
 
 > [!NOTE]
 > **Defensive reference.** The OWASP Cheat Sheet Series is primarily remediation and
@@ -15,7 +15,7 @@ as a first-class reference: every cheat sheet, grouped by topic, mapped to the
 OWASP Top 10:2025 and to the matching guides already in this repository.
 
 ## ⚙️ Function
-- Catalogs all **143** cheat sheets published on the site, each with a one-line note on when to reach for it.
+- Catalogs all **143** entries in OWASP's index: **139** current cheat sheets, each with a one-line note on when to use it, plus **4** retired stubs with their replacements.
 - Maps the **Top 10:2025** categories to cheat sheets (OWASP's own index still maps the 2021 list).
 - Gives a **finding → fix** lookup for writing remediation in assessment reports.
 - Shows how to keep an **offline / homelab mirror** and how to track updates.
@@ -123,7 +123,7 @@ Cite the cheat sheet alongside the CWE and, where the client uses it, the ASVS r
 | Missing security headers / CSP | [HTTP Headers](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html) · [CSP](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html) | [A02](./owasp-top-10.md#a02-security-misconfiguration) |
 | Over-permissive CORS | [CORS Security](https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html) | [A02](./owasp-top-10.md#a02-security-misconfiguration) |
 | Clickjacking | [Clickjacking Defense](https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html) | [A02](./owasp-top-10.md#a02-security-misconfiguration) |
-| Weak TLS configuration | [Transport Layer Security](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) · [TLS Cipher String](https://cheatsheetseries.owasp.org/cheatsheets/TLS_Cipher_String_Cheat_Sheet.html) | [Applied cryptography](../Cryptography/applied-crypto.md) |
+| Weak TLS configuration | [Transport Layer Security](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) | [Applied cryptography](../Cryptography/applied-crypto.md) |
 | Secrets in code, images or CI logs | [Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) | [Workload identity & secrets](../ContainerSecurity/workload-identity-and-secrets.md) |
 | SSRF | [SSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) | [A01](./owasp-top-10.md#a01-broken-access-control) |
 | XXE | [XXE Prevention](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html) | [File upload & parsers](./file-upload-and-parser-boundaries.md) |
@@ -149,9 +149,10 @@ Cite the cheat sheet alongside the CWE and, where the client uses it, the ASVS r
 
 ## Complete Catalog By Topic
 
-All 143 cheat sheets listed in the [alphabetical index](https://cheatsheetseries.owasp.org/Glossary.html)
-on the review date, each placed in exactly one group. The notes are PNWC summaries of when to use each
-sheet, not excerpts; the cheat sheet itself is the authority. OWASP adds and renames sheets over time,
+All 143 entries in the [alphabetical index](https://cheatsheetseries.owasp.org/Glossary.html) on the review date:
+139 current cheat sheets, each in exactly one topic group, and 4 retired entries listed last with their replacements.
+The notes are PNWC summaries of when to use each sheet, checked against the sheet's source text; they are not excerpts,
+and the cheat sheet itself is the authority. OWASP adds and renames sheets over time,
 so re-check the index when this page's review date gets old.
 
 ### Secure Design, Architecture & SDLC
@@ -164,7 +165,7 @@ so re-check the index when this page's review date gets old.
 | [Abuse Case](https://cheatsheetseries.owasp.org/cheatsheets/Abuse_Case_Cheat_Sheet.html) | Turning attacker goals into testable abuse cases and requirements |
 | [Attack Surface Analysis](https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html) | Inventorying entry points and tracking how the surface changes |
 | [Secure Product Design](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html) | Security principles to apply at the product and feature design stage |
-| [Secure Application Development](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Application_Development_Cheat_Sheet.html) | A broad secure-development baseline for engineering teams |
+| [Secure Application Development](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Application_Development_Cheat_Sheet.html) | Routing an application's architecture to the cheat sheets that apply to it |
 | [Secure Code Review](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html) | Planning and running manual security code review |
 | [Business Logic Security](https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html) | Workflow abuse, race conditions and logic flaws scanners miss |
 | [Microservices Security](https://cheatsheetseries.owasp.org/cheatsheets/Microservices_Security_Cheat_Sheet.html) | Service-to-service authentication, authorization and logging |
@@ -192,15 +193,15 @@ so re-check the index when this page's review date gets old.
 | [Passkey Security](https://cheatsheetseries.owasp.org/cheatsheets/Passkey_Security_Cheat_Sheet.html) | Deploying passkeys / WebAuthn safely |
 | [Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) | Hashing algorithms and parameters for stored passwords |
 | [Forgot Password](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) | Secure password reset flows and tokens |
-| [Security Questions](https://cheatsheetseries.owasp.org/cheatsheets/Choosing_and_Using_Security_Questions_Cheat_Sheet.html) | Why security questions are weak and how to limit the damage |
-| [Credential Stuffing Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html) | Defending login endpoints against reused-credential attacks |
+| [Security Questions](https://cheatsheetseries.owasp.org/cheatsheets/Choosing_and_Using_Security_Questions_Cheat_Sheet.html) | Legacy only: NIST SP 800-63B-4 no longer accepts them as an authentication factor |
+| [Credential Stuffing Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html) | Defending logins against credential stuffing and password spraying |
 | [Email Validation & Verification](https://cheatsheetseries.owasp.org/cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.html) | Validating addresses and proving ownership |
 | [SAML Security](https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html) | SAML assertion validation and common SSO pitfalls |
 | [OAuth 2.0](https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html) | OAuth 2.0 client and authorization-server hardening |
 | [JSON Web Token](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html) | JWT validation, algorithm confusion and token storage |
 | [JAAS](https://cheatsheetseries.owasp.org/cheatsheets/JAAS_Cheat_Sheet.html) | Java Authentication and Authorization Service configuration |
 | [Identity Propagation Patterns](https://cheatsheetseries.owasp.org/cheatsheets/Identity_Propagation_Patterns_Cheat_Sheet.html) | Carrying user identity safely across service hops |
-| [Workload Identity Federation](https://cheatsheetseries.owasp.org/cheatsheets/Workload_Identity_Federation_Cheat_Sheet.html) | Replacing long-lived cloud keys with federated workload identity |
+| [Workload Identity Federation](https://cheatsheetseries.owasp.org/cheatsheets/Workload_Identity_Federation_Cheat_Sheet.html) | Replacing stored cloud credentials in CI/CD with federated (OIDC) workload identity |
 
 ### Authorization & Access Control
 
@@ -209,10 +210,9 @@ so re-check the index when this page's review date gets old.
 | Cheat Sheet | Use It For |
 | --- | --- |
 | [Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | Core rules: deny by default, check every request, least privilege |
-| [Access Control](https://cheatsheetseries.owasp.org/cheatsheets/Access_Control_Cheat_Sheet.html) | Access-control models and enforcement points |
-| [Authorization Patterns](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Patterns_Cheat_Sheet.html) | RBAC, ABAC, ReBAC and policy-engine design choices |
-| [Authorization Decisions & Output Handling](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.html) | Enforcing decisions consistently and filtering what is returned |
-| [Authorization Policy & Data Distribution](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Policy_And_Data_Distribution_Cheat_Sheet.html) | Distributing policy and entitlement data to enforcement points |
+| [Authorization Patterns](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Patterns_Cheat_Sheet.html) | Where to place policy decision (PDP) and enforcement (PEP) points |
+| [Authorization Decisions & Output Handling](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.html) | Applying PDP decisions at enforcement points before data is released (incl. OpenID AuthZEN) |
+| [Authorization Policy & Data Distribution](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Policy_And_Data_Distribution_Cheat_Sheet.html) | Keeping the policy and attribute data behind decisions accurate and current |
 | [Authorization Testing Automation](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html) | Automating authorization matrix tests |
 | [Authorization Regression Testing](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Regression_Testing_Cheat_Sheet.html) | Keeping access-control fixes from regressing |
 | [IDOR Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html) | Object-level authorization (BOLA / IDOR) |
@@ -237,7 +237,7 @@ so re-check the index when this page's review date gets old.
 | [HTML5 Security](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html) | postMessage, storage, sandboxed frames and other HTML5 APIs |
 | [Web Front-End Security](https://cheatsheetseries.owasp.org/cheatsheets/Web_Frontend_Security_Cheat_Sheet.html) | Client-side code risks (formerly the AJAX cheat sheet) |
 | [DOM Clobbering Prevention](https://cheatsheetseries.owasp.org/cheatsheets/DOM_Clobbering_Prevention_Cheat_Sheet.html) | Preventing injected markup from overwriting DOM globals |
-| [Third-Party JavaScript Management](https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html) | Controlling and integrity-checking third-party scripts |
+| [Third-Party JavaScript Management](https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html) | Governing marketing/analytics tags and other third-party scripts |
 | [Browser Extension Vulnerabilities](https://cheatsheetseries.owasp.org/cheatsheets/Browser_Extension_Vulnerabilities_Cheat_Sheet.html) | Security issues specific to browser extensions |
 | [Unvalidated Redirects & Forwards](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) | Open redirect prevention |
 
@@ -248,7 +248,6 @@ so re-check the index when this page's review date gets old.
 | Cheat Sheet | Use It For |
 | --- | --- |
 | [Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html) | General injection defenses across interpreters |
-| [Injection Prevention in Java](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_in_Java_Cheat_Sheet.html) | Java-specific injection defenses |
 | [SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) | Prepared statements and other SQLi defenses |
 | [Query Parameterization](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html) | Parameterized query examples by language |
 | [NoSQL Security](https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html) | NoSQL injection and database hardening |
@@ -286,7 +285,7 @@ so re-check the index when this page's review date gets old.
 | Cheat Sheet | Use It For |
 | --- | --- |
 | [REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html) | Building and hardening REST APIs |
-| [REST Assessment](https://cheatsheetseries.owasp.org/cheatsheets/REST_Assessment_Cheat_Sheet.html) | Assessing REST APIs during a test |
+| [REST Assessment](https://cheatsheetseries.owasp.org/cheatsheets/REST_Assessment_Cheat_Sheet.html) | Assessing web services and REST APIs during a test |
 | [GraphQL](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html) | Query limits, introspection and authorization for GraphQL |
 | [gRPC Security](https://cheatsheetseries.owasp.org/cheatsheets/gRPC_Security_Cheat_Sheet.html) | Authentication, TLS and reflection for gRPC services |
 | [WebSocket Security](https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html) | Origin checks, authentication and message validation |
@@ -305,8 +304,6 @@ so re-check the index when this page's review date gets old.
 | [Key Management](https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html) | Key generation, storage, rotation and destruction |
 | [Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) | Vaults, injection and rotation of application secrets |
 | [Transport Layer Security](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) | TLS configuration for applications |
-| [Transport Layer Protection](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html) | Protecting data in transit beyond basic TLS settings |
-| [TLS Cipher String](https://cheatsheetseries.owasp.org/cheatsheets/TLS_Cipher_String_Cheat_Sheet.html) | Example cipher strings for different compatibility levels |
 | [Pinning](https://cheatsheetseries.owasp.org/cheatsheets/Pinning_Cheat_Sheet.html) | When certificate/public-key pinning is and is not appropriate |
 | [Post-Quantum Cryptography](https://cheatsheetseries.owasp.org/cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.html) | Planning migration to post-quantum algorithms |
 
@@ -331,13 +328,13 @@ so re-check the index when this page's review date gets old.
 | [Dependency Graph & SBOM](https://cheatsheetseries.owasp.org/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.html) | Generating and using SBOMs and dependency graphs |
 | [npm Security](https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html) | npm package and registry hygiene |
 | [CI/CD Security](https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html) | Pipeline isolation, secrets and artifact integrity |
-| [GitHub Actions Security](https://cheatsheetseries.owasp.org/cheatsheets/GitHub_Actions_Security_Cheat_Sheet.html) | Workflow permissions, pinning and untrusted triggers |
+| [GitHub Actions Security](https://cheatsheetseries.owasp.org/cheatsheets/GitHub_Actions_Security_Cheat_Sheet.html) | Preventing attacker-controlled code execution in (mainly public-repo) workflows |
 | [Infrastructure as Code Security](https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html) | Scanning and reviewing IaC templates |
 | [Docker Security](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html) | Docker daemon, image and runtime hardening |
 | [Node.js Docker](https://cheatsheetseries.owasp.org/cheatsheets/NodeJS_Docker_Cheat_Sheet.html) | Building minimal, non-root Node.js images |
 | [Kubernetes Security](https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html) | Cluster, workload and RBAC hardening |
 | [Serverless / FaaS Security](https://cheatsheetseries.owasp.org/cheatsheets/Serverless_FaaS_Security_Cheat_Sheet.html) | Function permissions, triggers and event injection |
-| [Database Security](https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html) | Database connection, authentication and hardening |
+| [Database Security](https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html) | Securely configuring SQL servers (MySQL, PostgreSQL, MariaDB, SQL Server) |
 | [Subdomain Takeover Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Subdomain_Takeover_Prevention_Cheat_Sheet.html) | Dangling DNS records and decommissioning |
 | [C-Based Toolchain Hardening](https://cheatsheetseries.owasp.org/cheatsheets/C-Based_Toolchain_Hardening_Cheat_Sheet.html) | Compiler and linker hardening flags |
 
@@ -387,6 +384,17 @@ so re-check the index when this page's review date gets old.
 | [Third-Party Payment Gateway Integration](https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Payment_Gateway_Integration_Cheat_Sheet.html) | Integrating hosted payment providers safely |
 | [Automotive Security](https://cheatsheetseries.owasp.org/cheatsheets/Automotive_Security_Cheat_Sheet.html) | Vehicle and connected-car systems |
 | [Drone Security](https://cheatsheetseries.owasp.org/cheatsheets/Drone_Security_Cheat_Sheet.html) | UAV, ground-station and link security |
+
+### Retired & Redirected Entries
+
+These still appear in OWASP's index but only point elsewhere. Cite the replacement, not the stub.
+
+| Index Entry | Status | Use Instead |
+| --- | --- | --- |
+| [Access Control](https://cheatsheetseries.owasp.org/cheatsheets/Access_Control_Cheat_Sheet.html) | Deprecated upstream | [Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) |
+| [Transport Layer Protection](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html) | Deprecated upstream | [Transport Layer Security](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) |
+| [TLS Cipher String](https://cheatsheetseries.owasp.org/cheatsheets/TLS_Cipher_String_Cheat_Sheet.html) | Deprecated upstream | [Transport Layer Security](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) |
+| [Injection Prevention in Java](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_in_Java_Cheat_Sheet.html) | Content moved | [Java Security](https://cheatsheetseries.owasp.org/cheatsheets/Java_Security_Cheat_Sheet.html) |
 ---
 
 ## Offline & Homelab Mirror
@@ -402,11 +410,10 @@ reverse proxy.
 mkdir -p ~/mirrors/owasp-cheatsheets && cd ~/mirrors/owasp-cheatsheets
 curl -fL -o bundle.zip https://cheatsheetseries.owasp.org/bundle.zip
 sha256sum bundle.zip | tee bundle.zip.sha256   # record what you mirrored and when
-unzip -q -o bundle.zip -d site
+unzip -q -o bundle.zip            # the archive contains a top-level site/ folder
 
-# Locate the folder that holds index.html, then serve it on loopback only
-find site -maxdepth 3 -name index.html
-python3 -m http.server 8000 --bind 127.0.0.1 --directory site   # adjust if index.html is one level deeper
+# Serve on loopback only
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
 > [!NOTE]
@@ -421,8 +428,12 @@ Per the [project README](https://github.com/OWASP/CheatSheetSeries#local-build-)
 git clone --depth 1 https://github.com/OWASP/CheatSheetSeries.git
 cd CheatSheetSeries
 make generate-site
-make serve   # binds port 8000
+make serve   # serves ./generated/site on port 8000
 ```
+
+> [!NOTE]
+> `make serve` runs `python3 -m http.server` without `--bind`, so it listens on every interface.
+> On a shared network, run `python3 -m http.server 8000 --bind 127.0.0.1 -d generated/site` instead.
 
 ### Option 3 - Container
 

@@ -95,6 +95,7 @@ A lab result here means the engines produced the recorded output for synthetic c
 
 ## See also
 
+- [OWASP Cheat Sheet Series](../../WebAppSecurity/owasp-cheat-sheet-series.md#logging-errors--monitoring): logging and the application logging vocabulary to build detections on
 - [Wazuh synthetic rule validation](../../Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md): the manual `wazuh-logtest` procedure for the Kismet, nzyme and honeypot rules
 - [Suricata + Zeek validation and testing](../IDS%26IPS/suricata+zeek.md#-validation--testing): offline `suricata -r` replay guidance
 - [YARA-X rule lab](../../ReverseEngineering/yara-x-rule-lab.md): YARA-X rule design and fixture prediction

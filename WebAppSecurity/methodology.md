@@ -460,6 +460,7 @@ flowchart LR
 ---
 
 ## Related Files
+- [WebAppSecurity/owasp-cheat-sheet-series.md](./owasp-cheat-sheet-series.md#finding--fix-quick-lookup) - OWASP Cheat Sheet Series: remediation reference for each finding type
 - [README.md](README.md) - Web Application Security section index
 - [owasp-top-10.md](owasp-top-10.md) - the risk classes this methodology tests for
 - [labs/secure-api/README.md](labs/secure-api/README.md) - vulnerable vs fixed API lab with CI evidence

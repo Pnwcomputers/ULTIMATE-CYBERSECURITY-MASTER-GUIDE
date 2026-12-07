@@ -52,6 +52,7 @@ Avoid automatically uploading raw scans, employee identities, network maps or in
 ## Sources and linked procedures
 
 - [DefectDojo](https://github.com/DefectDojo/django-DefectDojo) and [official documentation](https://docs.defectdojo.com/) (BSD-3-Clause source repository; verify current per-file terms).
+- [OWASP Cheat Sheet Series finding → fix lookup](../WebAppSecurity/owasp-cheat-sheet-series.md#finding--fix-quick-lookup) for remediation references.
 - [Purple Team validation](purple-team-detection-validation.md) · [DFIR triage](../IncidentResponse/Digital-Forensics/velociraptor-artifact-triage.md) · [API catalog](../Documentation/security-public-api-catalog.md).
 
 ---

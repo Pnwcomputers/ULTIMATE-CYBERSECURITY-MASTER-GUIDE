@@ -254,6 +254,7 @@ Evidence: [`evidence/ci-run-46241150192.json`](./evidence/ci-run-46241150192.jso
 
 ## See also
 
+- [OWASP Cheat Sheet Series reference](../../owasp-cheat-sheet-series.md#finding--fix-quick-lookup): the cheat sheet behind each fix in this lab
 - [Web application testing methodology](../../methodology.md): Phase 4 (authentication and session) and Phase 8 (API and GraphQL)
 - [OWASP ASVS & Nuclei assessment](../../owasp-assessment-and-nuclei.md): how to cite ASVS requirement IDs in a report
 - [OAuth consent investigation](../../../Cloud/Identity/oauth-consent-and-app-investigation.md) and [token theft & session revocation](../../../Cloud/Identity/token-theft-and-session-revocation.md): the identity-provider side

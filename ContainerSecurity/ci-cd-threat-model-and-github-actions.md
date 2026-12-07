@@ -205,6 +205,7 @@ A local offline run against this repository's `.github/workflows/` on 2026-11-28
 
 ## See also
 
+- [OWASP Cheat Sheet Series](../WebAppSecurity/owasp-cheat-sheet-series.md#supply-chain-cicd-containers--infrastructure): CI/CD and GitHub Actions cheat sheets
 - [Supply-chain tooling lab](labs/supply-chain/README.md): the sample workflows and observed lint output
 - [Signing & provenance](signing-and-provenance.md): what to do with the artifacts a hardened pipeline produces
 - [SBOM & dependency analysis](sbom-and-dependency-analysis.md): scanner exit codes for pipeline gates

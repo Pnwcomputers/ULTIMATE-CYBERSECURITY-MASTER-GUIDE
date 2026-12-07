@@ -344,6 +344,7 @@ To contribute to the Mobile section:
 ---
 
 ## Related Files
+- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#mobile-payments--specialized-systems) - OWASP mobile application security cheat sheet and MASVS index
 - [../Checklists/Android-Applications-Checklist.md](../Checklists/Android-Applications-Checklist.md) - Android APK triage checklist
 - [../Checklists/README.md](../Checklists/README.md) - Checklists section index
 - [../ultimate_cybersecurity_master_guide.md#mobile-device-security](../ultimate_cybersecurity_master_guide.md#mobile-device-security) - master guide summary that points to this section

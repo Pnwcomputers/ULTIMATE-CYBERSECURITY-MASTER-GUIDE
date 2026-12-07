@@ -143,6 +143,7 @@ The [guide tests workflow](../.github/workflows/guide-tests.yml) runs both on ev
 
 ## See also
 
+- [OWASP Cheat Sheet Series finding → fix lookup](../WebAppSecurity/owasp-cheat-sheet-series.md#finding--fix-quick-lookup): remediation references for report findings
 - [Checklists](../Checklists/README.md)
 - [Playbooks](../PlayBooks/README.md)
 - [Glossary](../GLOSSARY.md)

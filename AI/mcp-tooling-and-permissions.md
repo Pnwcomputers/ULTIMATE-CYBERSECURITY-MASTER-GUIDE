@@ -127,7 +127,7 @@ Start with a mock read-only ticket service and synthetic records. Record discove
 
 ## Related Guides & Primary Sources
 
-[Structured Output Contracts](structured-outputs-and-data-contracts.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Reliability & Recovery](agent-reliability-and-recovery.md) · [Observability](ai-observability-and-auditing.md)
+[Structured Output Contracts](structured-outputs-and-data-contracts.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Reliability & Recovery](agent-reliability-and-recovery.md) · [Observability](ai-observability-and-auditing.md) · [OWASP MCP & agent cheat sheets](../WebAppSecurity/owasp-cheat-sheet-series.md#ai-llm--agent-security)
 
 References: [MCP 2026-07-28 Specification](https://modelcontextprotocol.io/specification/2026-07-28) · [MCP Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [MCP Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html).
 
