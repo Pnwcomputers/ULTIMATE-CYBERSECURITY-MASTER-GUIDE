@@ -1,0 +1,48 @@
+{
+  "title": "SYNTHETIC SAMPLE shaped like the CISA Catalog of Known Exploited Vulnerabilities",
+  "catalogVersion": "2026.12.01-sample",
+  "dateReleased": "2026-12-01T00:00:00.000Z",
+  "count": 3,
+  "vulnerabilities": [
+    {
+      "cveID": "CVE-2099-0001",
+      "vendorProject": "Example Networks",
+      "product": "EdgeGate VPN",
+      "vulnerabilityName": "Example Networks EdgeGate VPN Example Vulnerability (fictional)",
+      "dateAdded": "2026-11-20",
+      "shortDescription": "Fictional entry used only for offline tests.",
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "dueDate": "2026-12-11",
+      "knownRansomwareCampaignUse": "Known",
+      "notes": "",
+      "cwes": ["CWE-787"]
+    },
+    {
+      "cveID": "CVE-2099-0002",
+      "vendorProject": "Synthetic Storage",
+      "product": "NAS OS",
+      "vulnerabilityName": "Synthetic Storage NAS OS Example Vulnerability (fictional)",
+      "dateAdded": "2026-10-02",
+      "shortDescription": "Fictional entry used only for offline tests.",
+      "requiredAction": "Apply mitigations per vendor instructions.",
+      "dueDate": "2026-10-23",
+      "knownRansomwareCampaignUse": "Unknown",
+      "notes": "",
+      "cwes": [],
+      "forensicTriage": "No"
+    },
+    {
+      "cveID": "CVE-2099-0003",
+      "vendorProject": "Unrelated Vendor",
+      "product": "Widget",
+      "vulnerabilityName": "Fictional",
+      "dateAdded": "2026-09-01",
+      "shortDescription": "Fictional entry used only for offline tests.",
+      "requiredAction": "Apply mitigations per vendor instructions.",
+      "dueDate": "2026-09-22",
+      "knownRansomwareCampaignUse": "Unknown",
+      "notes": "",
+      "cwes": []
+    }
+  ]
+}

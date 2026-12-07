@@ -1,0 +1,68 @@
+# Script Templates: Safe Starting Points
+
+_Last reviewed: 2026-12-06_
+
+[Programming Hub](../README.md) · [Code Recipes](../code-recipes.md) · [Complete Programs](../complete-programs.md)
+
+Copy a template instead of starting from an empty file. Each one already does the boring-but-important parts correctly, so your first version is a reviewable tool rather than a one-off.
+
+| Template | Language | Start It With |
+|---|---|---|
+| [`bash_template.sh`](./bash_template.sh) | Bash | `cp bash_template.sh ~/bin/my-task.sh && chmod +x ~/bin/my-task.sh` |
+| [`python_cli_template.py`](./python_cli_template.py) | Python 3.10+ | `cp python_cli_template.py my_task.py` |
+| [`Invoke-Template.ps1`](./Invoke-Template.ps1) | PowerShell 5.1 / 7 | `Copy-Item Invoke-Template.ps1 .\Get-MyThing.ps1` (use an approved verb: `Get-Verb`) |
+| [`go_cli_template/`](./go_cli_template/main.go) | Go | Copy the folder, edit the module path in `go.mod`, then `go run . FILE` |
+
+## What Every Template Gives You
+
+| Feature | Bash | Python | PowerShell | Go |
+|---|---|---|---|---|
+| Help text | `usage()` + `-h` | `argparse` | Comment-based help (`Get-Help .\X.ps1 -Full`) | `flag.Usage` |
+| Input validation | Argument count, readable files | `type=Path`, size cap | `[ValidateScript]`, `[ValidateNotNullOrEmpty]` | Flag checks, exit 2 |
+| Dry run | `-n` via `run()` wrapper | Add a `--dry-run` flag (pattern in [tidy_folder.py](../programs/tidy_folder.py)) | `-WhatIf` / `-Confirm` via `SupportsShouldProcess` | Add a flag |
+| Diagnostics off stdout | `log()` to stderr | `logging` to stderr | `Write-Verbose` / `Write-Error` streams | `slog` to stderr |
+| Structured output | TSV | JSON, JSON Lines or CSV | Objects (caller chooses `Export-Csv` / `ConvertTo-Json`) | JSON Lines |
+| Cleanup on exit | `trap cleanup EXIT` | Context managers | `try/finally`, `end {}` | `defer` |
+| Strictness | `set -Eeuo pipefail`, `IFS`, `umask 077` | Type hints, frozen dataclass | `Set-StrictMode -Version 3.0`, `$ErrorActionPreference = 'Stop'` | Compiler + `go vet` |
+| Exit codes | 0 / 1 / 2 | 0 / 1 / 2 | 0 / 1 | 0 / 1 / 2 |
+| Pipeline input | — | `-` for stdin | `ValueFromPipeline` (`Get-ChildItem \| .\X.ps1`) | — |
+
+## How To Adapt A Template
+
+1. **Rename it and rewrite the header comment** with the one-line purpose, an example and the exit codes.
+2. **Replace the core function only** (`process_one`, `analyze`, `Get-FileSummary`). Keep it free of printing and exiting so it can be tested.
+3. **List real dependencies** (`require` in Bash) and fail early if one is missing.
+4. **Add the side effect last**, behind the dry-run mechanism, and log exactly what changed.
+5. **Write one test with a small fixture**, following [`test_programs.py`](../programs/test_programs.py).
+6. **Lint it:** `shellcheck`, `python3 -m pyflakes` or `ruff`, `Invoke-ScriptAnalyzer`, `go vet`.
+
+## Template Walkthrough: The Bash Skeleton
+
+```text
+set -Eeuo pipefail   -> stop on errors, unset variables, failed pipe stages; -E keeps the ERR trap in functions
+IFS=$'\n\t'          -> unquoted expansions no longer split on spaces
+umask 077            -> files the script creates are private
+log/debug/die        -> one place to format messages, always on stderr
+cleanup + trap EXIT  -> temp folder removed on every exit path
+require              -> dependency check before any work
+run                  -> executes, or prints with %q quoting in dry-run mode
+parse_args           -> getopts with explicit errors and exit 2
+process_one          -> the only function you normally rewrite
+main                 -> orchestration: parse, check, work, publish atomically
+```
+
+## Linting Commands
+
+```bash
+shellcheck -S warning Programming/templates/*.sh Programming/programs/*.sh
+python3 -m py_compile Programming/templates/python_cli_template.py
+(cd Programming/templates/go_cli_template && gofmt -l . && go vet ./...)
+```
+
+```powershell
+Install-Module PSScriptAnalyzer -Scope CurrentUser     # once
+Invoke-ScriptAnalyzer -Path .\Programming -Recurse -Severity Warning,Error
+```
+
+---
+[⬅️ Programming Hub](../README.md) | [Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)

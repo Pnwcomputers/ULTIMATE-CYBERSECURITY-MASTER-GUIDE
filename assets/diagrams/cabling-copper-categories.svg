@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-labelledby="title desc">
+<title id="title">Twisted-pair categories by rated bandwidth</title><desc id="desc">Horizontal bars of tested bandwidth in megahertz: Cat 5e 100, Cat 6 250, Cat 6A 500, Cat 7 600 (ISO), Cat 7A 1000 (ISO), Cat 8 2000. Typical use: Cat 5e gigabit at 100 meters; Cat 6 1 to 5 gigabit, 10 gigabit only about 37 to 55 meters; Cat 6A 10 gigabit at 100 meters; Cat 7 and 7A ISO Class F and FA shielded systems; Cat 8 25 or 40 gigabit to 30 meters.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="450.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Twisted-pair categories by rated bandwidth</text>
+<text x="30.0" y="72.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Tested bandwidth (MHz) — bar length to scale</text>
+<text x="146.0" y="124.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">Cat 5e</text>
+<rect x="160.0" y="104.0" width="28.0" height="30.0" rx="5" fill="#6c8fb0" stroke="none" stroke-width="1.4"/>
+<text x="196.0" y="124.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="start">100 MHz</text>
+<text x="276.0" y="124.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">1G · 100 m (2.5G on good runs)</text>
+<text x="146.0" y="176.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">Cat 6</text>
+<rect x="160.0" y="156.0" width="70.0" height="30.0" rx="5" fill="#4f7fa8" stroke="none" stroke-width="1.4"/>
+<text x="238.0" y="176.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="start">250 MHz</text>
+<text x="318.0" y="176.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">1–5G · 10G only ≈37–55 m</text>
+<text x="146.0" y="228.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">Cat 6A</text>
+<rect x="160.0" y="208.0" width="140.0" height="30.0" rx="5" fill="#2b5d8a" stroke="none" stroke-width="1.4"/>
+<text x="308.0" y="228.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="start">500 MHz</text>
+<text x="388.0" y="228.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">10G · 100 m · commercial default</text>
+<text x="146.0" y="280.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">Cat 7 (ISO)</text>
+<rect x="160.0" y="260.0" width="168.0" height="30.0" rx="5" fill="#7a7a9a" stroke="none" stroke-width="1.4"/>
+<text x="336.0" y="280.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="start">600 MHz</text>
+<text x="416.0" y="280.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">10G · Class F, shielded</text>
+<text x="146.0" y="332.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">Cat 7A (ISO)</text>
+<rect x="160.0" y="312.0" width="280.0" height="30.0" rx="5" fill="#6b6b8a" stroke="none" stroke-width="1.4"/>
+<text x="448.0" y="332.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="start">1000 MHz</text>
+<text x="528.0" y="332.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">10G · Class FA, shielded</text>
+<text x="146.0" y="384.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">Cat 8</text>
+<rect x="160.0" y="364.0" width="560.0" height="30.0" rx="5" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="728.0" y="384.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="start">2000 MHz</text>
+<text x="174.0" y="384.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="start">25/40G · 30 m data center</text>
+<line x1="160.0" y1="412.0" x2="160.0" y2="418.0" stroke="#315370" stroke-width="1"/>
+<text x="160.0" y="434.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="normal" text-anchor="middle">0</text>
+<line x1="300.0" y1="412.0" x2="300.0" y2="418.0" stroke="#315370" stroke-width="1"/>
+<text x="300.0" y="434.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="normal" text-anchor="middle">500</text>
+<line x1="440.0" y1="412.0" x2="440.0" y2="418.0" stroke="#315370" stroke-width="1"/>
+<text x="440.0" y="434.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="normal" text-anchor="middle">1000</text>
+<line x1="580.0" y1="412.0" x2="580.0" y2="418.0" stroke="#315370" stroke-width="1"/>
+<text x="580.0" y="434.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="normal" text-anchor="middle">1500</text>
+<line x1="720.0" y1="412.0" x2="720.0" y2="418.0" stroke="#315370" stroke-width="1"/>
+<text x="720.0" y="434.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="normal" text-anchor="middle">2000</text>
+<line x1="160.0" y1="412.0" x2="720.0" y2="412.0" stroke="#315370" stroke-width="1"/>
+</svg>

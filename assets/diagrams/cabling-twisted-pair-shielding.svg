@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title desc">
+<title id="title">Twisted-pair shielding codes</title><desc id="desc">Four cross sections. U/UTP has a jacket around four unshielded pairs. F/UTP adds one overall foil. U/FTP puts foil around each pair. S/FTP has an overall braid plus foil around each pair. The code reads overall shield, then pair shield, then TP.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="400.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Twisted-pair shielding codes</text>
+<text x="30.0" y="72.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Code = overall shield / pair shield + TP   (U unshielded · F foil · S braid)</text>
+<circle cx="135.0" cy="210.0" r="82.0" fill="#5b6b7a" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="135.0" cy="210.0" r="74.0" fill="#f4f6f8" stroke="none" stroke-width="1.5"/>
+<circle cx="102.0" cy="184.0" r="7.0" fill="#e07b1f" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="116.0" cy="184.0" r="7.0" fill="#ffffff" stroke="#e07b1f" stroke-width="2"/>
+<circle cx="154.0" cy="184.0" r="7.0" fill="#2e8b57" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="168.0" cy="184.0" r="7.0" fill="#ffffff" stroke="#2e8b57" stroke-width="2"/>
+<circle cx="102.0" cy="236.0" r="7.0" fill="#2f6fd6" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="116.0" cy="236.0" r="7.0" fill="#ffffff" stroke="#2f6fd6" stroke-width="2"/>
+<circle cx="154.0" cy="236.0" r="7.0" fill="#8b5a2b" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="168.0" cy="236.0" r="7.0" fill="#ffffff" stroke="#8b5a2b" stroke-width="2"/>
+<text x="135.0" y="326.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="middle">U/UTP</text>
+<text x="135.0" y="352.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="middle">offices, homes</text>
+<circle cx="365.0" cy="210.0" r="82.0" fill="#5b6b7a" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="365.0" cy="210.0" r="74.0" fill="#f4f6f8" stroke="none" stroke-width="1.5"/>
+<circle cx="365.0" cy="210.0" r="67.0" fill="none" stroke="#8a96a3" stroke-width="3"/>
+<circle cx="332.0" cy="184.0" r="7.0" fill="#e07b1f" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="346.0" cy="184.0" r="7.0" fill="#ffffff" stroke="#e07b1f" stroke-width="2"/>
+<circle cx="384.0" cy="184.0" r="7.0" fill="#2e8b57" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="398.0" cy="184.0" r="7.0" fill="#ffffff" stroke="#2e8b57" stroke-width="2"/>
+<circle cx="332.0" cy="236.0" r="7.0" fill="#2f6fd6" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="346.0" cy="236.0" r="7.0" fill="#ffffff" stroke="#2f6fd6" stroke-width="2"/>
+<circle cx="384.0" cy="236.0" r="7.0" fill="#8b5a2b" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="398.0" cy="236.0" r="7.0" fill="#ffffff" stroke="#8b5a2b" stroke-width="2"/>
+<text x="365.0" y="326.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="middle">F/UTP</text>
+<text x="365.0" y="352.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="middle">noisy sites, 10G bundles</text>
+<circle cx="595.0" cy="210.0" r="82.0" fill="#5b6b7a" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="595.0" cy="210.0" r="74.0" fill="#f4f6f8" stroke="none" stroke-width="1.5"/>
+<circle cx="569.0" cy="184.0" r="17.0" fill="#d9dee3" stroke="#8a96a3" stroke-width="1.2"/>
+<circle cx="562.0" cy="184.0" r="7.0" fill="#e07b1f" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="576.0" cy="184.0" r="7.0" fill="#ffffff" stroke="#e07b1f" stroke-width="2"/>
+<circle cx="621.0" cy="184.0" r="17.0" fill="#d9dee3" stroke="#8a96a3" stroke-width="1.2"/>
+<circle cx="614.0" cy="184.0" r="7.0" fill="#2e8b57" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="628.0" cy="184.0" r="7.0" fill="#ffffff" stroke="#2e8b57" stroke-width="2"/>
+<circle cx="569.0" cy="236.0" r="17.0" fill="#d9dee3" stroke="#8a96a3" stroke-width="1.2"/>
+<circle cx="562.0" cy="236.0" r="7.0" fill="#2f6fd6" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="576.0" cy="236.0" r="7.0" fill="#ffffff" stroke="#2f6fd6" stroke-width="2"/>
+<circle cx="621.0" cy="236.0" r="17.0" fill="#d9dee3" stroke="#8a96a3" stroke-width="1.2"/>
+<circle cx="614.0" cy="236.0" r="7.0" fill="#8b5a2b" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="628.0" cy="236.0" r="7.0" fill="#ffffff" stroke="#8b5a2b" stroke-width="2"/>
+<text x="595.0" y="326.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="middle">U/FTP</text>
+<text x="595.0" y="352.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="middle">Cat 6A/8, data centers</text>
+<circle cx="825.0" cy="210.0" r="82.0" fill="#5b6b7a" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="825.0" cy="210.0" r="74.0" fill="#f4f6f8" stroke="none" stroke-width="1.5"/>
+<circle cx="825.0" cy="210.0" r="72.0" fill="none" stroke="#b07a3a" stroke-width="4" stroke-dasharray="2 2"/>
+<circle cx="825.0" cy="210.0" r="67.0" fill="none" stroke="#8a96a3" stroke-width="3"/>
+<circle cx="799.0" cy="184.0" r="17.0" fill="#d9dee3" stroke="#8a96a3" stroke-width="1.2"/>
+<circle cx="792.0" cy="184.0" r="7.0" fill="#e07b1f" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="806.0" cy="184.0" r="7.0" fill="#ffffff" stroke="#e07b1f" stroke-width="2"/>
+<circle cx="851.0" cy="184.0" r="17.0" fill="#d9dee3" stroke="#8a96a3" stroke-width="1.2"/>
+<circle cx="844.0" cy="184.0" r="7.0" fill="#2e8b57" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="858.0" cy="184.0" r="7.0" fill="#ffffff" stroke="#2e8b57" stroke-width="2"/>
+<circle cx="799.0" cy="236.0" r="17.0" fill="#d9dee3" stroke="#8a96a3" stroke-width="1.2"/>
+<circle cx="792.0" cy="236.0" r="7.0" fill="#2f6fd6" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="806.0" cy="236.0" r="7.0" fill="#ffffff" stroke="#2f6fd6" stroke-width="2"/>
+<circle cx="851.0" cy="236.0" r="17.0" fill="#d9dee3" stroke="#8a96a3" stroke-width="1.2"/>
+<circle cx="844.0" cy="236.0" r="7.0" fill="#8b5a2b" stroke="#13283c" stroke-width="0.8"/>
+<circle cx="858.0" cy="236.0" r="7.0" fill="#ffffff" stroke="#8b5a2b" stroke-width="2"/>
+<text x="825.0" y="326.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="middle">S/FTP</text>
+<text x="825.0" y="352.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="middle">Cat 7/7A, industrial</text>
+<text x="30.0" y="384.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">Grey ring = foil · dotted copper ring = braid · shielding works only when jacks, cords and panel are shielded and bonded.</text>
+</svg>

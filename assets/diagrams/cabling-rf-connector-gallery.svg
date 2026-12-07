@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="title desc">
+<title id="title">RF connector identification</title><desc id="desc">Ten connectors seen from the mating face of the male (plug) side. N: large threaded, 50 ohm, outdoor and infrastructure. SMA: small threaded with a center pin, SDR and modules. RP-SMA: same threads but a socket instead of a pin, consumer Wi-Fi. TNC: threaded BNC. BNC: bayonet, 50 or 75 ohm, test gear and video. F: threaded 75 ohm where the center conductor is the cable's own wire, TV and satellite. UHF PL-259: HF radio. MCX/MMCX: snap-on. U.FL/MHF I: micro snap-on for boards. MHF4/W.FL: smaller and not U.FL compatible.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="560.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">RF connector identification</text>
+<text x="30.0" y="72.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Plug (male) faces shown. Filled dot = pin, ring = socket. Check thread AND center contact.</text>
+<rect x="30.0" y="90.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="116.0" cy="164.0" r="42.0" fill="#c9cfd6" stroke="#13283c" stroke-width="1.5"/>
+<line x1="153.0" y1="164.0" x2="158.0" y2="164.0" stroke="#13283c" stroke-width="1"/>
+<line x1="148.0" y1="182.5" x2="152.4" y2="185.0" stroke="#13283c" stroke-width="1"/>
+<line x1="134.5" y1="196.0" x2="137.0" y2="200.4" stroke="#13283c" stroke-width="1"/>
+<line x1="116.0" y1="201.0" x2="116.0" y2="206.0" stroke="#13283c" stroke-width="1"/>
+<line x1="97.5" y1="196.0" x2="95.0" y2="200.4" stroke="#13283c" stroke-width="1"/>
+<line x1="84.0" y1="182.5" x2="79.6" y2="185.0" stroke="#13283c" stroke-width="1"/>
+<line x1="79.0" y1="164.0" x2="74.0" y2="164.0" stroke="#13283c" stroke-width="1"/>
+<line x1="84.0" y1="145.5" x2="79.6" y2="143.0" stroke="#13283c" stroke-width="1"/>
+<line x1="97.5" y1="132.0" x2="95.0" y2="127.6" stroke="#13283c" stroke-width="1"/>
+<line x1="116.0" y1="127.0" x2="116.0" y2="122.0" stroke="#13283c" stroke-width="1"/>
+<line x1="134.5" y1="132.0" x2="137.0" y2="127.6" stroke="#13283c" stroke-width="1"/>
+<line x1="148.0" y1="145.5" x2="152.4" y2="143.0" stroke="#13283c" stroke-width="1"/>
+<circle cx="116.0" cy="164.0" r="34.0" fill="#f0e6c8" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="116.0" cy="164.0" r="21.1" fill="#ffffff" stroke="#aab3bd" stroke-width="1"/>
+<circle cx="116.0" cy="164.0" r="3.6" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="116.0" y="250.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">N-type</text>
+<text x="116.0" y="272.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">threaded · 50 Ω</text>
+<text x="116.0" y="292.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">outdoor, infrastructure</text>
+<rect x="212.0" y="90.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="298.0" cy="164.0" r="30.0" fill="#c9cfd6" stroke="#13283c" stroke-width="1.5"/>
+<line x1="323.0" y1="164.0" x2="328.0" y2="164.0" stroke="#13283c" stroke-width="1"/>
+<line x1="319.7" y1="176.5" x2="324.0" y2="179.0" stroke="#13283c" stroke-width="1"/>
+<line x1="310.5" y1="185.7" x2="313.0" y2="190.0" stroke="#13283c" stroke-width="1"/>
+<line x1="298.0" y1="189.0" x2="298.0" y2="194.0" stroke="#13283c" stroke-width="1"/>
+<line x1="285.5" y1="185.7" x2="283.0" y2="190.0" stroke="#13283c" stroke-width="1"/>
+<line x1="276.3" y1="176.5" x2="272.0" y2="179.0" stroke="#13283c" stroke-width="1"/>
+<line x1="273.0" y1="164.0" x2="268.0" y2="164.0" stroke="#13283c" stroke-width="1"/>
+<line x1="276.3" y1="151.5" x2="272.0" y2="149.0" stroke="#13283c" stroke-width="1"/>
+<line x1="285.5" y1="142.3" x2="283.0" y2="138.0" stroke="#13283c" stroke-width="1"/>
+<line x1="298.0" y1="139.0" x2="298.0" y2="134.0" stroke="#13283c" stroke-width="1"/>
+<line x1="310.5" y1="142.3" x2="313.0" y2="138.0" stroke="#13283c" stroke-width="1"/>
+<line x1="319.7" y1="151.5" x2="324.0" y2="149.0" stroke="#13283c" stroke-width="1"/>
+<circle cx="298.0" cy="164.0" r="22.0" fill="#f0e6c8" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="298.0" cy="164.0" r="13.6" fill="#ffffff" stroke="#aab3bd" stroke-width="1"/>
+<circle cx="298.0" cy="164.0" r="3.6" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="298.0" y="250.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">SMA plug</text>
+<text x="298.0" y="272.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">threaded · pin</text>
+<text x="298.0" y="292.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">SDR, modules, test</text>
+<rect x="394.0" y="90.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="480.0" cy="164.0" r="30.0" fill="#c9cfd6" stroke="#13283c" stroke-width="1.5"/>
+<line x1="505.0" y1="164.0" x2="510.0" y2="164.0" stroke="#13283c" stroke-width="1"/>
+<line x1="501.7" y1="176.5" x2="506.0" y2="179.0" stroke="#13283c" stroke-width="1"/>
+<line x1="492.5" y1="185.7" x2="495.0" y2="190.0" stroke="#13283c" stroke-width="1"/>
+<line x1="480.0" y1="189.0" x2="480.0" y2="194.0" stroke="#13283c" stroke-width="1"/>
+<line x1="467.5" y1="185.7" x2="465.0" y2="190.0" stroke="#13283c" stroke-width="1"/>
+<line x1="458.3" y1="176.5" x2="454.0" y2="179.0" stroke="#13283c" stroke-width="1"/>
+<line x1="455.0" y1="164.0" x2="450.0" y2="164.0" stroke="#13283c" stroke-width="1"/>
+<line x1="458.3" y1="151.5" x2="454.0" y2="149.0" stroke="#13283c" stroke-width="1"/>
+<line x1="467.5" y1="142.3" x2="465.0" y2="138.0" stroke="#13283c" stroke-width="1"/>
+<line x1="480.0" y1="139.0" x2="480.0" y2="134.0" stroke="#13283c" stroke-width="1"/>
+<line x1="492.5" y1="142.3" x2="495.0" y2="138.0" stroke="#13283c" stroke-width="1"/>
+<line x1="501.7" y1="151.5" x2="506.0" y2="149.0" stroke="#13283c" stroke-width="1"/>
+<circle cx="480.0" cy="164.0" r="22.0" fill="#f0e6c8" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="480.0" cy="164.0" r="13.6" fill="#ffffff" stroke="#aab3bd" stroke-width="1"/>
+<circle cx="480.0" cy="164.0" r="5.0" fill="#ffffff" stroke="#13283c" stroke-width="2"/>
+<text x="480.0" y="250.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">RP-SMA plug</text>
+<text x="480.0" y="272.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">threaded · socket</text>
+<text x="480.0" y="292.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">consumer Wi-Fi</text>
+<rect x="576.0" y="90.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="662.0" cy="164.0" r="36.0" fill="#c9cfd6" stroke="#13283c" stroke-width="1.5"/>
+<line x1="693.0" y1="164.0" x2="698.0" y2="164.0" stroke="#13283c" stroke-width="1"/>
+<line x1="688.8" y1="179.5" x2="693.2" y2="182.0" stroke="#13283c" stroke-width="1"/>
+<line x1="677.5" y1="190.8" x2="680.0" y2="195.2" stroke="#13283c" stroke-width="1"/>
+<line x1="662.0" y1="195.0" x2="662.0" y2="200.0" stroke="#13283c" stroke-width="1"/>
+<line x1="646.5" y1="190.8" x2="644.0" y2="195.2" stroke="#13283c" stroke-width="1"/>
+<line x1="635.2" y1="179.5" x2="630.8" y2="182.0" stroke="#13283c" stroke-width="1"/>
+<line x1="631.0" y1="164.0" x2="626.0" y2="164.0" stroke="#13283c" stroke-width="1"/>
+<line x1="635.2" y1="148.5" x2="630.8" y2="146.0" stroke="#13283c" stroke-width="1"/>
+<line x1="646.5" y1="137.2" x2="644.0" y2="132.8" stroke="#13283c" stroke-width="1"/>
+<line x1="662.0" y1="133.0" x2="662.0" y2="128.0" stroke="#13283c" stroke-width="1"/>
+<line x1="677.5" y1="137.2" x2="680.0" y2="132.8" stroke="#13283c" stroke-width="1"/>
+<line x1="688.8" y1="148.5" x2="693.2" y2="146.0" stroke="#13283c" stroke-width="1"/>
+<circle cx="662.0" cy="164.0" r="28.0" fill="#f0e6c8" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="662.0" cy="164.0" r="17.4" fill="#ffffff" stroke="#aab3bd" stroke-width="1"/>
+<circle cx="662.0" cy="164.0" r="3.6" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="662.0" y="250.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">TNC</text>
+<text x="662.0" y="272.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">threaded BNC</text>
+<text x="662.0" y="292.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">older APs, GPS</text>
+<rect x="758.0" y="90.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="844.0" cy="164.0" r="30.0" fill="#c9cfd6" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="844.0" cy="164.0" r="22.0" fill="#ffffff" stroke="#13283c" stroke-width="1.5"/>
+<rect x="810.0" y="160.0" width="6.0" height="8.0" rx="1" fill="#8a96a3" stroke="#13283c" stroke-width="1.4"/>
+<rect x="874.0" y="160.0" width="6.0" height="8.0" rx="1" fill="#8a96a3" stroke="#13283c" stroke-width="1.4"/>
+<circle cx="844.0" cy="164.0" r="3.6" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="844.0" y="250.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">BNC</text>
+<text x="844.0" y="272.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">bayonet · 50/75 Ω</text>
+<text x="844.0" y="292.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">test gear, video</text>
+<rect x="30.0" y="326.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="116.0" cy="400.0" r="32.0" fill="#c9cfd6" stroke="#13283c" stroke-width="1.5"/>
+<line x1="143.0" y1="400.0" x2="148.0" y2="400.0" stroke="#13283c" stroke-width="1"/>
+<line x1="139.4" y1="413.5" x2="143.7" y2="416.0" stroke="#13283c" stroke-width="1"/>
+<line x1="129.5" y1="423.4" x2="132.0" y2="427.7" stroke="#13283c" stroke-width="1"/>
+<line x1="116.0" y1="427.0" x2="116.0" y2="432.0" stroke="#13283c" stroke-width="1"/>
+<line x1="102.5" y1="423.4" x2="100.0" y2="427.7" stroke="#13283c" stroke-width="1"/>
+<line x1="92.6" y1="413.5" x2="88.3" y2="416.0" stroke="#13283c" stroke-width="1"/>
+<line x1="89.0" y1="400.0" x2="84.0" y2="400.0" stroke="#13283c" stroke-width="1"/>
+<line x1="92.6" y1="386.5" x2="88.3" y2="384.0" stroke="#13283c" stroke-width="1"/>
+<line x1="102.5" y1="376.6" x2="100.0" y2="372.3" stroke="#13283c" stroke-width="1"/>
+<line x1="116.0" y1="373.0" x2="116.0" y2="368.0" stroke="#13283c" stroke-width="1"/>
+<line x1="129.5" y1="376.6" x2="132.0" y2="372.3" stroke="#13283c" stroke-width="1"/>
+<line x1="139.4" y1="386.5" x2="143.7" y2="384.0" stroke="#13283c" stroke-width="1"/>
+<circle cx="116.0" cy="400.0" r="24.0" fill="#eef1f4" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="116.0" cy="400.0" r="14.9" fill="#ffffff" stroke="#aab3bd" stroke-width="1"/>
+<circle cx="116.0" cy="400.0" r="3.6" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="116.0" y="486.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">F-type</text>
+<text x="116.0" y="508.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">threaded · 75 Ω</text>
+<text x="116.0" y="528.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">TV, satellite, MoCA</text>
+<rect x="212.0" y="326.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="298.0" cy="400.0" r="42.0" fill="#c9cfd6" stroke="#13283c" stroke-width="1.5"/>
+<line x1="335.0" y1="400.0" x2="340.0" y2="400.0" stroke="#13283c" stroke-width="1"/>
+<line x1="330.0" y1="418.5" x2="334.4" y2="421.0" stroke="#13283c" stroke-width="1"/>
+<line x1="316.5" y1="432.0" x2="319.0" y2="436.4" stroke="#13283c" stroke-width="1"/>
+<line x1="298.0" y1="437.0" x2="298.0" y2="442.0" stroke="#13283c" stroke-width="1"/>
+<line x1="279.5" y1="432.0" x2="277.0" y2="436.4" stroke="#13283c" stroke-width="1"/>
+<line x1="266.0" y1="418.5" x2="261.6" y2="421.0" stroke="#13283c" stroke-width="1"/>
+<line x1="261.0" y1="400.0" x2="256.0" y2="400.0" stroke="#13283c" stroke-width="1"/>
+<line x1="266.0" y1="381.5" x2="261.6" y2="379.0" stroke="#13283c" stroke-width="1"/>
+<line x1="279.5" y1="368.0" x2="277.0" y2="363.6" stroke="#13283c" stroke-width="1"/>
+<line x1="298.0" y1="363.0" x2="298.0" y2="358.0" stroke="#13283c" stroke-width="1"/>
+<line x1="316.5" y1="368.0" x2="319.0" y2="363.6" stroke="#13283c" stroke-width="1"/>
+<line x1="330.0" y1="381.5" x2="334.4" y2="379.0" stroke="#13283c" stroke-width="1"/>
+<circle cx="298.0" cy="400.0" r="34.0" fill="#f0e6c8" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="298.0" cy="400.0" r="21.1" fill="#ffffff" stroke="#aab3bd" stroke-width="1"/>
+<circle cx="298.0" cy="400.0" r="5.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="298.0" y="486.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">UHF PL-259</text>
+<text x="298.0" y="508.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">threaded</text>
+<text x="298.0" y="528.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">HF/VHF radio</text>
+<rect x="394.0" y="326.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="480.0" cy="400.0" r="16.0" fill="#e7c86a" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="480.0" cy="400.0" r="10.0" fill="#ffffff" stroke="#13283c" stroke-width="1"/>
+<circle cx="480.0" cy="400.0" r="3.6" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="480.0" y="486.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">MCX / MMCX</text>
+<text x="480.0" y="508.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">snap-on</text>
+<text x="480.0" y="528.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">GPS, SDR dongles</text>
+<rect x="576.0" y="326.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<rect x="649.0" y="387.0" width="26.0" height="26.0" rx="2" fill="#d8dde2" stroke="#13283c" stroke-width="1.4"/>
+<circle cx="662.0" cy="400.0" r="9.0" fill="#e7c86a" stroke="#13283c" stroke-width="1"/>
+<circle cx="662.0" cy="400.0" r="3.5" fill="#ffffff" stroke="#13283c" stroke-width="0.8"/>
+<text x="662.0" y="486.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">U.FL / MHF I</text>
+<text x="662.0" y="508.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">micro snap · 6 GHz</text>
+<text x="662.0" y="528.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">Wi-Fi cards, ESP32</text>
+<rect x="758.0" y="326.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<rect x="835.0" y="391.0" width="18.0" height="18.0" rx="2" fill="#d8dde2" stroke="#13283c" stroke-width="1.4"/>
+<circle cx="844.0" cy="400.0" r="6.0" fill="#e7c86a" stroke="#13283c" stroke-width="1"/>
+<circle cx="844.0" cy="400.0" r="2.2" fill="#ffffff" stroke="#13283c" stroke-width="0.8"/>
+<text x="844.0" y="486.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">MHF4 / W.FL</text>
+<text x="844.0" y="508.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">smaller snap</text>
+<text x="844.0" y="528.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">M.2 cards; ≠ U.FL</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="title desc">
+<title id="title">Decibels and dBm at a glance</title><desc id="desc">Left: power remaining after a loss: 0 dB 100 percent, 1 dB 79 percent, 3 dB 50, 6 dB 25, 10 dB 10, 20 dB 1, 30 dB 0.1 percent. Right: dBm scale where plus 30 dBm is 1 watt, plus 20 dBm 100 milliwatts typical of a Wi-Fi access point, 0 dBm 1 milliwatt, minus 30 dBm 1 microwatt; for Wi-Fi receive, about minus 50 dBm is excellent, minus 67 dBm a common design target, minus 80 dBm weak, and minus 90 to minus 95 dBm near the noise floor.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="520.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Decibels and dBm at a glance</text>
+<text x="30.0" y="76.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="start">Loss → power left</text>
+<text x="90.0" y="121.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">0 dB</text>
+<rect x="104.0" y="102.0" width="330.0" height="30.0" rx="4" fill="#e6ecf2" stroke="none" stroke-width="1.4"/>
+<rect x="104.0" y="102.0" width="330.0" height="30.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="444.0" y="123.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="start">100%</text>
+<text x="90.0" y="175.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">1 dB</text>
+<rect x="104.0" y="156.0" width="330.0" height="30.0" rx="4" fill="#e6ecf2" stroke="none" stroke-width="1.4"/>
+<rect x="104.0" y="156.0" width="260.7" height="30.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="444.0" y="177.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="start">79%</text>
+<text x="90.0" y="229.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">3 dB</text>
+<rect x="104.0" y="210.0" width="330.0" height="30.0" rx="4" fill="#e6ecf2" stroke="none" stroke-width="1.4"/>
+<rect x="104.0" y="210.0" width="165.0" height="30.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="444.0" y="231.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="start">50%</text>
+<text x="90.0" y="283.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">6 dB</text>
+<rect x="104.0" y="264.0" width="330.0" height="30.0" rx="4" fill="#e6ecf2" stroke="none" stroke-width="1.4"/>
+<rect x="104.0" y="264.0" width="82.5" height="30.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="444.0" y="285.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="start">25%</text>
+<text x="90.0" y="337.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">10 dB</text>
+<rect x="104.0" y="318.0" width="330.0" height="30.0" rx="4" fill="#e6ecf2" stroke="none" stroke-width="1.4"/>
+<rect x="104.0" y="318.0" width="33.0" height="30.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="444.0" y="339.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="start">10%</text>
+<text x="90.0" y="391.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">20 dB</text>
+<rect x="104.0" y="372.0" width="330.0" height="30.0" rx="4" fill="#e6ecf2" stroke="none" stroke-width="1.4"/>
+<rect x="104.0" y="372.0" width="3.3" height="30.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="444.0" y="393.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="start">1%</text>
+<text x="90.0" y="445.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="end">30 dB</text>
+<rect x="104.0" y="426.0" width="330.0" height="30.0" rx="4" fill="#e6ecf2" stroke="none" stroke-width="1.4"/>
+<rect x="104.0" y="426.0" width="2.5" height="30.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="444.0" y="447.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="start">0.1%</text>
+<text x="30.0" y="500.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="start">Losses in series add in dB: 2 + 0.5 + 3.5 = 6 dB = 25% left.</text>
+<text x="560.0" y="76.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="start">dBm (absolute power)</text>
+<line x1="640.0" y1="96.0" x2="640.0" y2="470.0" stroke="#13283c" stroke-width="3"/>
+<line x1="630.0" y1="96.0" x2="650.0" y2="96.0" stroke="#13283c" stroke-width="2.5"/>
+<text x="658.0" y="101.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">+30 dBm = 1 W</text>
+<line x1="630.0" y1="124.8" x2="650.0" y2="124.8" stroke="#13283c" stroke-width="2.5"/>
+<text x="658.0" y="129.8" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">+20 dBm = 100 mW (typical AP)</text>
+<line x1="630.0" y1="182.3" x2="650.0" y2="182.3" stroke="#13283c" stroke-width="2.5"/>
+<text x="658.0" y="187.3" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">0 dBm = 1 mW</text>
+<line x1="630.0" y1="268.6" x2="650.0" y2="268.6" stroke="#13283c" stroke-width="2.5"/>
+<text x="658.0" y="273.6" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">−30 dBm = 1 µW</text>
+<line x1="630.0" y1="326.2" x2="650.0" y2="326.2" stroke="#19716a" stroke-width="2.5"/>
+<text x="658.0" y="331.2" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">−50 excellent Wi-Fi receive</text>
+<line x1="630.0" y1="375.1" x2="650.0" y2="375.1" stroke="#19716a" stroke-width="2.5"/>
+<text x="658.0" y="380.1" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">−67 common design target</text>
+<line x1="630.0" y1="412.5" x2="650.0" y2="412.5" stroke="#99551d" stroke-width="2.5"/>
+<text x="658.0" y="417.5" fill="#99551d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">−80 weak / unreliable</text>
+<line x1="630.0" y1="449.9" x2="650.0" y2="449.9" stroke="#a33b3b" stroke-width="2.5"/>
+<text x="658.0" y="454.9" fill="#a33b3b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">−90 to −95 noise floor</text>
+<text x="560.0" y="500.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="start">Wi-Fi receive levels are common rules of thumb, not limits.</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc">
+<title id="title">PoE power: what the switch sends and what the device gets</title><desc id="desc">Stacked bars per PoE type showing guaranteed device power and worst-case cable loss: 802.3af Type 1 sources 15.4 watts and guarantees 12.95 watts at the device; 802.3at Type 2 sources 30 watts and guarantees 25.5 watts; 802.3bt Type 3 sources 60 watts and guarantees 51 watts; 802.3bt Type 4 sources 90 watts and guarantees 71.3 watts. The difference is heat in a worst-case 100 meter cable.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="440.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">PoE power: what the switch sends and what the device gets</text>
+<text x="30.0" y="72.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Bar length to scale. Teal = guaranteed at the powered device (PD); orange = worst-case cable loss.</text>
+<text x="30.0" y="130.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="start">802.3af · Type 1 · PoE</text>
+<text x="30.0" y="150.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="start">switch sources 15.4 W</text>
+<rect x="300.0" y="110.0" width="80.6" height="34.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<rect x="380.6" y="110.0" width="15.2" height="34.0" rx="4" fill="#d98a3a" stroke="none" stroke-width="1.4"/>
+<text x="403.8" y="133.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="start">12.95 W at device · −2.45 W in cable</text>
+<text x="30.0" y="204.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="start">802.3at · Type 2 · PoE+</text>
+<text x="30.0" y="224.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="start">switch sources 30 W</text>
+<rect x="300.0" y="184.0" width="158.7" height="34.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<rect x="458.7" y="184.0" width="28.0" height="34.0" rx="4" fill="#d98a3a" stroke="none" stroke-width="1.4"/>
+<text x="494.7" y="207.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="start">25.5 W at device · −4.5 W in cable</text>
+<text x="30.0" y="278.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="start">802.3bt · Type 3 · PoE++</text>
+<text x="30.0" y="298.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="start">switch sources 60 W</text>
+<rect x="300.0" y="258.0" width="317.3" height="34.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<rect x="617.3" y="258.0" width="56.0" height="34.0" rx="4" fill="#d98a3a" stroke="none" stroke-width="1.4"/>
+<text x="310.0" y="281.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="start">51 W at device</text>
+<text x="681.3" y="281.0" fill="#99551d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" text-anchor="start">−9 W</text>
+<text x="30.0" y="352.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="start">802.3bt · Type 4 · PoE++</text>
+<text x="30.0" y="372.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="start">switch sources 90 W</text>
+<rect x="300.0" y="332.0" width="443.6" height="34.0" rx="4" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<rect x="743.6" y="332.0" width="116.4" height="34.0" rx="4" fill="#d98a3a" stroke="none" stroke-width="1.4"/>
+<text x="310.0" y="355.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="start">71.3 W at device</text>
+<text x="868.0" y="355.0" fill="#99551d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" text-anchor="start">−18.7 W</text>
+<text x="30.0" y="416.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">Pairs: Types 1–2 use 2 pairs; Type 3 uses 2 or 4; Type 4 always 4. Real loss is lower on short, thick cable.</text>
+</svg>

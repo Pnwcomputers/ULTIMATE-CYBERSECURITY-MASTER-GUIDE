@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="title desc">
+<title id="title">Pluggable transceiver families</title><desc id="desc">Three rows. One lane: SFP 1 gigabit, SFP+ 10, SFP28 25, SFP56 50. Four lanes: QSFP+ 40 gigabit, QSFP28 100, QSFP56 200. Eight lanes: QSFP-DD and OSFP for 400 and 800 gigabit. SFP-family modules share one cage size and QSFP-family modules another; larger, faster cages often accept older modules of the same family, but speed support and vendor coding must still match.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="470.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Pluggable transceiver families</text>
+<text x="30.0" y="72.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Same cage size within a family. Fitting is not the same as working: check speed and vendor coding.</text>
+<text x="30.0" y="140.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">1 lane</text>
+<text x="30.0" y="162.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start">LC duplex · DAC</text>
+<rect x="250.0" y="100.0" width="156.0" height="86.0" rx="10" fill="#eaf2fb" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="328.0" y="130.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" text-anchor="middle">SFP</text>
+<text x="328.0" y="152.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">1G</text>
+<rect x="323.0" y="164.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<line x1="406.0" y1="143.0" x2="422.0" y2="143.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="422.0" y="100.0" width="156.0" height="86.0" rx="10" fill="#eaf2fb" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="500.0" y="130.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" text-anchor="middle">SFP+</text>
+<text x="500.0" y="152.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">10G</text>
+<rect x="495.0" y="164.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<line x1="578.0" y1="143.0" x2="594.0" y2="143.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="594.0" y="100.0" width="156.0" height="86.0" rx="10" fill="#eaf2fb" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="672.0" y="130.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" text-anchor="middle">SFP28</text>
+<text x="672.0" y="152.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">25G</text>
+<rect x="667.0" y="164.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<line x1="750.0" y1="143.0" x2="766.0" y2="143.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="766.0" y="100.0" width="156.0" height="86.0" rx="10" fill="#eaf2fb" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="844.0" y="130.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" text-anchor="middle">SFP56</text>
+<text x="844.0" y="152.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">50G</text>
+<rect x="839.0" y="164.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="258.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">4 lanes</text>
+<text x="30.0" y="280.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start">MPO-12 (SR4) · LC (LR4) · breakout</text>
+<rect x="250.0" y="218.0" width="156.0" height="86.0" rx="10" fill="#e3f2ee" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="328.0" y="248.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" text-anchor="middle">QSFP+</text>
+<text x="328.0" y="270.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">40G</text>
+<rect x="302.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="316.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="330.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="344.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<line x1="406.0" y1="261.0" x2="422.0" y2="261.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="422.0" y="218.0" width="156.0" height="86.0" rx="10" fill="#e3f2ee" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="500.0" y="248.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" text-anchor="middle">QSFP28</text>
+<text x="500.0" y="270.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">100G</text>
+<rect x="474.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="488.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="502.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="516.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<line x1="578.0" y1="261.0" x2="594.0" y2="261.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="594.0" y="218.0" width="156.0" height="86.0" rx="10" fill="#e3f2ee" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="672.0" y="248.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" text-anchor="middle">QSFP56</text>
+<text x="672.0" y="270.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">200G</text>
+<rect x="646.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="660.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="674.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="688.0" y="282.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="376.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">8 lanes</text>
+<text x="30.0" y="398.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start">MPO-12/16 · LC · DAC/AOC</text>
+<rect x="250.0" y="336.0" width="156.0" height="86.0" rx="10" fill="#f6eedd" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="328.0" y="366.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" text-anchor="middle">QSFP-DD</text>
+<text x="328.0" y="388.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">400/800G</text>
+<rect x="274.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="288.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="302.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="316.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="330.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="344.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="358.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="372.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<line x1="406.0" y1="379.0" x2="422.0" y2="379.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="422.0" y="336.0" width="156.0" height="86.0" rx="10" fill="#f6eedd" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="500.0" y="366.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" text-anchor="middle">OSFP</text>
+<text x="500.0" y="388.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">400/800G</text>
+<rect x="446.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="460.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="474.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="488.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="502.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="516.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="530.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<rect x="544.0" y="400.0" width="10.0" height="10.0" rx="2" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="452.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">Arrows = newer, faster member of the same family. Both ends of a link need the same optic type (SR≠LR).</text>
+</svg>

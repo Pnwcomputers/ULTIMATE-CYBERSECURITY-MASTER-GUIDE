@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" width="960" height="610" role="img" aria-labelledby="title desc">
+<title id="title">Choosing a language for the job</title><desc id="desc">Decision list. Chain existing commands on Linux or macOS: Bash. Administer Windows, Active Directory or Microsoft 365: PowerShell. Parse, transform, call APIs or automate files: Python. Ship one binary to many machines: Go. Parse hostile input at scale or need memory-safety guarantees: Rust. Call a native library, kernel or firmware interface: C. Search logs already in a SIEM or database: the platform's query language such as SPL, KQL or SQL. Team skills and existing code can override these.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="610.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Choosing a language for the job</text>
+<text x="30.0" y="72.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Ask in order; the first strong “yes” is usually the right starting point.</text>
+<rect x="30.0" y="96.0" width="600.0" height="50.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="48.0" y="127.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" text-anchor="start">Chain existing commands on Linux / macOS?</text>
+<line x1="636.0" y1="121.0" x2="700.0" y2="121.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="708.0" y="103.0" width="222.0" height="36.0" rx="18.0" fill="#2f6b4f" stroke="none" stroke-width="1.4"/>
+<text x="819.0" y="127.1" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">Bash</text>
+<rect x="30.0" y="162.0" width="600.0" height="50.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="48.0" y="193.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" text-anchor="start">Administer Windows, Active Directory or Microsoft 365?</text>
+<line x1="636.0" y1="187.0" x2="700.0" y2="187.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="708.0" y="169.0" width="222.0" height="36.0" rx="18.0" fill="#2b5d8a" stroke="none" stroke-width="1.4"/>
+<text x="819.0" y="193.1" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">PowerShell</text>
+<rect x="30.0" y="228.0" width="600.0" height="50.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="48.0" y="259.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" text-anchor="start">Parse, transform, call APIs, automate files?</text>
+<line x1="636.0" y1="253.0" x2="700.0" y2="253.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="708.0" y="235.0" width="222.0" height="36.0" rx="18.0" fill="#7a5a12" stroke="none" stroke-width="1.4"/>
+<text x="819.0" y="259.1" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">Python</text>
+<rect x="30.0" y="294.0" width="600.0" height="50.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="48.0" y="325.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" text-anchor="start">Ship one binary to many machines or OSes?</text>
+<line x1="636.0" y1="319.0" x2="700.0" y2="319.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="708.0" y="301.0" width="222.0" height="36.0" rx="18.0" fill="#1d6f73" stroke="none" stroke-width="1.4"/>
+<text x="819.0" y="325.1" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">Go</text>
+<rect x="30.0" y="360.0" width="600.0" height="50.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="48.0" y="391.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" text-anchor="start">Parse hostile input at scale / need memory safety?</text>
+<line x1="636.0" y1="385.0" x2="700.0" y2="385.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="708.0" y="367.0" width="222.0" height="36.0" rx="18.0" fill="#8a4b1d" stroke="none" stroke-width="1.4"/>
+<text x="819.0" y="391.1" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">Rust</text>
+<rect x="30.0" y="426.0" width="600.0" height="50.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="48.0" y="457.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" text-anchor="start">Call a native library, kernel or firmware interface?</text>
+<line x1="636.0" y1="451.0" x2="700.0" y2="451.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="708.0" y="433.0" width="222.0" height="36.0" rx="18.0" fill="#6b3f6b" stroke="none" stroke-width="1.4"/>
+<text x="819.0" y="457.1" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">C</text>
+<rect x="30.0" y="492.0" width="600.0" height="50.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="48.0" y="523.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" text-anchor="start">Search logs already in a SIEM or database?</text>
+<line x1="636.0" y1="517.0" x2="700.0" y2="517.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="708.0" y="499.0" width="222.0" height="36.0" rx="18.0" fill="#8a3b2e" stroke="none" stroke-width="1.4"/>
+<text x="819.0" y="523.1" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">SPL / KQL / SQL</text>
+<text x="30.0" y="572.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="start">Then check: where will it run, who maintains it, what already exists in that language?</text>
+</svg>

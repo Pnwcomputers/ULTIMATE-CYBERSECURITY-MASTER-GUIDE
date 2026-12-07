@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title desc">
+<title id="title">Command-line languages by role</title><desc id="desc">Six cards. Bash and POSIX shell glue commands on Linux, macOS and appliances. PowerShell administers Windows and the Microsoft cloud. Python handles automation, parsing, APIs and data. Go and Rust build single-binary compiled tools. C, C++ and assembly cover native code, firmware and exploit analysis. Query and rule languages such as SQL, SPL, KQL, Sigma and YARA run detections and record queries. Each card lists a defensive, authorized-testing and operations use.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="600.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Command-line languages by role</text>
+<text x="30.0" y="70.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Most real jobs combine two or three, joined by files, JSON on stdin/stdout and exit codes.</text>
+<rect x="30.0" y="92.0" width="286.0" height="226.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M30 102 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#2f6b4f" stroke="none"/>
+<text x="44.0" y="115.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Bash / POSIX sh</text>
+<text x="44.0" y="154.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">Glue on Linux, macOS, appliances</text>
+<rect x="44.0" y="174.0" width="74.0" height="24.0" rx="12.0" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="81.0" y="190.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Defense</text>
+<text x="128.0" y="191.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">live triage, cron checks</text>
+<rect x="44.0" y="214.0" width="74.0" height="24.0" rx="12.0" fill="#99551d" stroke="none" stroke-width="1.4"/>
+<text x="81.0" y="230.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Testing</text>
+<text x="128.0" y="231.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">target shells, wrappers</text>
+<rect x="44.0" y="254.0" width="74.0" height="24.0" rx="12.0" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="81.0" y="270.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Ops</text>
+<text x="128.0" y="271.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">installers, backups</text>
+<rect x="337.0" y="92.0" width="286.0" height="226.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M337 102 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#2b5d8a" stroke="none"/>
+<text x="351.0" y="115.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">PowerShell</text>
+<text x="351.0" y="154.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">Windows &amp; Microsoft cloud admin</text>
+<rect x="351.0" y="174.0" width="74.0" height="24.0" rx="12.0" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="388.0" y="190.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Defense</text>
+<text x="435.0" y="191.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">event logs, Defender, AD</text>
+<rect x="351.0" y="214.0" width="74.0" height="24.0" rx="12.0" fill="#99551d" stroke="none" stroke-width="1.4"/>
+<text x="388.0" y="230.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Testing</text>
+<text x="435.0" y="231.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">AD and Windows assessment</text>
+<rect x="351.0" y="254.0" width="74.0" height="24.0" rx="12.0" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="388.0" y="270.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Ops</text>
+<text x="435.0" y="271.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">onboarding, M365, reports</text>
+<rect x="644.0" y="92.0" width="286.0" height="226.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M644 102 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#7a5a12" stroke="none"/>
+<text x="658.0" y="115.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Python</text>
+<text x="658.0" y="154.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">Automation, parsing, APIs, data</text>
+<rect x="658.0" y="174.0" width="74.0" height="24.0" rx="12.0" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="695.0" y="190.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Defense</text>
+<text x="742.0" y="191.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">log triage, enrichment, FIM</text>
+<rect x="658.0" y="214.0" width="74.0" height="24.0" rx="12.0" fill="#99551d" stroke="none" stroke-width="1.4"/>
+<text x="695.0" y="230.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Testing</text>
+<text x="742.0" y="231.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">Scapy, Impacket, PoCs</text>
+<rect x="658.0" y="254.0" width="74.0" height="24.0" rx="12.0" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="695.0" y="270.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Ops</text>
+<text x="742.0" y="271.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">boring-stuff chores, reports</text>
+<rect x="30.0" y="336.0" width="286.0" height="226.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M30 346 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#1d6f73" stroke="none"/>
+<text x="44.0" y="359.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Go &amp; Rust</text>
+<text x="44.0" y="398.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">Single-binary compiled tools</text>
+<rect x="44.0" y="418.0" width="74.0" height="24.0" rx="12.0" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="81.0" y="434.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Defense</text>
+<text x="128.0" y="435.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">agents, safe file parsers</text>
+<rect x="44.0" y="458.0" width="74.0" height="24.0" rx="12.0" fill="#99551d" stroke="none" stroke-width="1.4"/>
+<text x="81.0" y="474.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Testing</text>
+<text x="128.0" y="475.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">cross-platform tooling</text>
+<rect x="44.0" y="498.0" width="74.0" height="24.0" rx="12.0" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="81.0" y="514.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Ops</text>
+<text x="128.0" y="515.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">CLIs handed to clients</text>
+<rect x="337.0" y="336.0" width="286.0" height="226.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M337 346 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#6b3f6b" stroke="none"/>
+<text x="351.0" y="359.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">C / C++ &amp; assembly</text>
+<text x="351.0" y="398.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">Native code, firmware, exploits</text>
+<rect x="351.0" y="418.0" width="74.0" height="24.0" rx="12.0" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="388.0" y="434.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Defense</text>
+<text x="435.0" y="435.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">patch &amp; vuln analysis</text>
+<rect x="351.0" y="458.0" width="74.0" height="24.0" rx="12.0" fill="#99551d" stroke="none" stroke-width="1.4"/>
+<text x="388.0" y="474.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Testing</text>
+<text x="435.0" y="475.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">exploit understanding</text>
+<rect x="351.0" y="498.0" width="74.0" height="24.0" rx="12.0" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="388.0" y="514.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Ops</text>
+<text x="435.0" y="515.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">embedded and drivers</text>
+<rect x="644.0" y="336.0" width="286.0" height="226.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M644 346 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#8a3b2e" stroke="none"/>
+<text x="658.0" y="359.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Query &amp; rule languages</text>
+<text x="658.0" y="398.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">SQL, SPL, KQL, Sigma, YARA</text>
+<rect x="658.0" y="418.0" width="74.0" height="24.0" rx="12.0" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="695.0" y="434.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Defense</text>
+<text x="742.0" y="435.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">hunting and detections</text>
+<rect x="658.0" y="458.0" width="74.0" height="24.0" rx="12.0" fill="#99551d" stroke="none" stroke-width="1.4"/>
+<text x="695.0" y="474.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Testing</text>
+<text x="742.0" y="475.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">purple-team validation</text>
+<rect x="658.0" y="498.0" width="74.0" height="24.0" rx="12.0" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="695.0" y="514.5" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Ops</text>
+<text x="742.0" y="515.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">asset and job records</text>
+</svg>

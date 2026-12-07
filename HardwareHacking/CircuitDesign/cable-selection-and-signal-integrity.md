@@ -2,7 +2,7 @@
 
 Use this guide when planning a new cable run or troubleshooting a link that works on the bench but fails in the wall, rack or field. Identify the **signal**, **connector at each end**, **performance required**, **installed length**, **power needs** and **environment** first. A cable that clicks into place may carry the wrong signal, lack required power conductors or fail at the target speed.
 
-[Back to Circuit Design](./README.md#wiring-network-connectors--data-cables) · [LAN TAPs and packet visibility](../../Documentation/network-taps-and-packet-visibility.md) · [NanoVNA bench guide](../../SDR/nanovna/README.md)
+[Back to Circuit Design](./README.md#wiring-network-connectors--data-cables) · [Cabling deep reference](../../Cabling/README.md) · [LAN TAPs and packet visibility](../../Documentation/network-taps-and-packet-visibility.md) · [NanoVNA bench guide](../../SDR/nanovna/README.md)
 
 ## 1. Choose the link before the cable
 

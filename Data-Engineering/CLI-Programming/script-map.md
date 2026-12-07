@@ -2,7 +2,7 @@
 
 [CLI Programming](./README.md) · [Script collection](../../Scripts/README.md) · [Tool pinning policy](../../Scripts/PINNING.md)
 
-This is a reader's map, not a blanket runtime or safety endorsement. Existing entries are indexed by purpose and point straight to their code or lab instructions. Some run only on certain platforms, and some historic entries are retired. New examples are local-only and covered by [verification](./worked-labs.md#verify-the-examples).
+For every script in the repository grouped by purpose and language, see the generated [Script & Program Index](../../Programming/script-index.md). This is a reader's map, not a blanket runtime or safety endorsement. Existing entries are indexed by purpose and point straight to their code or lab instructions. Some run only on certain platforms, and some historic entries are retired. New examples are local-only and covered by [verification](./worked-labs.md#verify-the-examples).
 
 | Purpose | Language | Start here | Notes |
 |---|---|---|---|

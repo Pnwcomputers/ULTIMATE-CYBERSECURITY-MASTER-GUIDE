@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**538 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**553 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -13,6 +13,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | AI | 36 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
 | CAD | 11 | [Open section](#cad) |
+| Cabling | 7 | [Open section](#cabling) |
 | CaseStudies | 7 | [Open section](#casestudies) |
 | Checklists | 18 | [Open section](#checklists) |
 | Cloud | 14 | [Open section](#cloud) |
@@ -31,6 +32,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | OSINT | 21 | [Open section](#osint) |
 | PDF | 1 | [Open section](#pdf) |
 | PlayBooks | 16 | [Open section](#playbooks) |
+| Programming | 8 | [Open section](#programming) |
 | Reports | 6 | [Open section](#reports) |
 | ReverseEngineering | 5 | [Open section](#reverseengineering) |
 | Rust | 7 | [Open section](#rust) |
@@ -146,6 +148,18 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [README — CAD/OpenSCAD/examples/gps-cradle](./CAD/OpenSCAD/examples/gps-cradle/README.md) | `CAD/OpenSCAD/examples/gps-cradle/README.md` |
 | [README — CAD/OpenSCAD/examples/mechanical-movements](./CAD/OpenSCAD/examples/mechanical-movements/README.md) | `CAD/OpenSCAD/examples/mechanical-movements/README.md` |
 | [README — CAD](./CAD/README.md) | `CAD/README.md` |
+
+## Cabling
+
+| Document | Repository Path |
+| --- | --- |
+| [README — Cabling](./Cabling/README.md) | `Cabling/README.md` |
+| [copper-network-cabling.md](./Cabling/copper-network-cabling.md) | `Cabling/copper-network-cabling.md` |
+| [fiber-optics-and-transceivers.md](./Cabling/fiber-optics-and-transceivers.md) | `Cabling/fiber-optics-and-transceivers.md` |
+| [installation-environments.md](./Cabling/installation-environments.md) | `Cabling/installation-environments.md` |
+| [power-signal-loss-and-amplification.md](./Cabling/power-signal-loss-and-amplification.md) | `Cabling/power-signal-loss-and-amplification.md` |
+| [rf-antenna-and-coax.md](./Cabling/rf-antenna-and-coax.md) | `Cabling/rf-antenna-and-coax.md` |
+| [video-audio-and-peripheral-cabling.md](./Cabling/video-audio-and-peripheral-cabling.md) | `Cabling/video-audio-and-peripheral-cabling.md` |
 
 ## CaseStudies
 
@@ -572,6 +586,19 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [security-training-lab-pathways.md](./PlayBooks/security-training-lab-pathways.md) | `PlayBooks/security-training-lab-pathways.md` |
 | [sop_phishing_analysis.md](./PlayBooks/sop_phishing_analysis.md) | `PlayBooks/sop_phishing_analysis.md` |
 | [unauth_access.md](./PlayBooks/unauth_access.md) | `PlayBooks/unauth_access.md` |
+
+## Programming
+
+| Document | Repository Path |
+| --- | --- |
+| [README — Programming](./Programming/README.md) | `Programming/README.md` |
+| [code-recipes.md](./Programming/code-recipes.md) | `Programming/code-recipes.md` |
+| [combining-languages.md](./Programming/combining-languages.md) | `Programming/combining-languages.md` |
+| [complete-programs.md](./Programming/complete-programs.md) | `Programming/complete-programs.md` |
+| [languages-compared.md](./Programming/languages-compared.md) | `Programming/languages-compared.md` |
+| [script-index.md](./Programming/script-index.md) | `Programming/script-index.md` |
+| [security-and-operations-uses.md](./Programming/security-and-operations-uses.md) | `Programming/security-and-operations-uses.md` |
+| [README — Programming/templates](./Programming/templates/README.md) | `Programming/templates/README.md` |
 
 ## Reports
 
