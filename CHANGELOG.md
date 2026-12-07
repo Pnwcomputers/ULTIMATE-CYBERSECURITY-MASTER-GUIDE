@@ -1,14 +1,18 @@
-# 🔄 Change Log - December 05, 2026
+# 🔄 Change Log - December 07, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2245
-- **Files Modified**: 4888
-- **New Files**: 1720
+- **Commits Analyzed**: 2251
+- **Files Modified**: 4975
+- **New Files**: 1805
 - **Deleted Files**: 124
 
 ## 📝 Detailed Changes
 
 ### ✨ New Content
+- Add runnable PowerShell inventory lab and Windows fixtures (#845) (`bcf67ae`)
+- Add cross-language Common Traits guide and Five/Nine/Fourteen Eyes OPSEC guide (#848) (`190b2a5`)
+- Add Programming and Cabling sections with tested programs and diagrams (#846) (`ec42e0a`)
+- Add CLI programming and cabling guides with verified cross-links (#843) (`df254e8`)
 - feat: add Rust for cybersecurity section, hands-on labs and CI (#841) (`3b20007`)
 - Add centered banner to WinPE recovery guide (#820) (`386f5ce`)
 - feat: add validated recovery dependency planning (#818) (`18fb944`)
@@ -1608,6 +1612,8 @@
 - Update README.md (`c8e58fc`)
 
 ### 📚 Documentation
+- docs(webappsec): fact-check OWASP cheat sheet reference and crosslink repo-wide (#847) (`a7aaa7b`)
+- docs(webappsec): integrate OWASP Cheat Sheet Series reference (#842) (`cdf0333`)
 - feat: Windows security workstation guide with bare-metal & VM winget installers (#839) (`fc54c81`)
 - docs: regenerate documentation index total (#824) (`9475392`)
 - Document Destiny Verify as an optional audit tool (#822) (`43d651c`)
@@ -2269,12 +2275,154 @@
 <details>
 <summary>Click to view full file list</summary>
 
+- `.github/workflows/guide-tests.yml`
+- `Data-Engineering/CLI-Programming/Get-BackupSummary.ps1`
+- `Data-Engineering/CLI-Programming/README.md`
+- `Data-Engineering/CLI-Programming/language-and-interoperability.md`
+- `Data-Engineering/CLI-Programming/script-map.md`
+- `Data-Engineering/CLI-Programming/test_powershell_summary.py`
+- `Data-Engineering/CLI-Programming/worked-labs.md`
+- `CAD/OpenSCAD/02-project-structure.md`
+- `DOCUMENTATION_INDEX.md`
+- `Documentation/VPN.md`
+- `GLOSSARY.md`
+- `OPSEC/README.md`
+- `OPSEC/anonymity-layering.md`
+- `OPSEC/five-nine-fourteen-eyes.md`
+- `OPSEC/press-freedom/README.md`
+- `Programming/README.md`
+- `Programming/common-traits.md`
+- `Programming/complete-programs.md`
+- `Programming/languages-compared.md`
+- `Programming/templates/README.md`
+- `README.md`
+- `assets/README.md`
+- `assets/diagrams/opsec-five-nine-fourteen-eyes.svg`
+- `assets/diagrams/programming-common-anatomy.svg`
+- `.github/workflows/programming-section.yml`
+- `.gitignore`
+- `Cabling/README.md`
+- `Cabling/copper-network-cabling.md`
+- `Cabling/fiber-optics-and-transceivers.md`
+- `Cabling/installation-environments.md`
+- `Cabling/power-signal-loss-and-amplification.md`
+- `Cabling/rf-antenna-and-coax.md`
+- `Cabling/video-audio-and-peripheral-cabling.md`
+- `HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md`
+- `Makefile`
+- `Programming/code-recipes.md`
+- `Programming/combining-languages.md`
+- `Programming/programs/Get-HostAuditSnapshot.ps1`
+- `Programming/programs/auth_log_triage.py`
+- `Programming/programs/file_integrity_baseline.py`
+- `Programming/programs/fixtures/auth-iso.log`
+- `Programming/programs/fixtures/auth.log`
+- `Programming/programs/fixtures/inventory.csv`
+- `Programming/programs/fixtures/kev-sample.json`
+- `Programming/programs/host_snapshot.sh`
+- `Programming/programs/kev_inventory_match.py`
+- `Programming/programs/port_policy_check/go.mod`
+- `Programming/programs/port_policy_check/main.go`
+- `Programming/programs/port_policy_check/main_test.go`
+- `Programming/programs/test_programs.py`
+- `Programming/programs/tidy_folder.py`
+- `Programming/script-index.md`
+- `Programming/security-and-operations-uses.md`
+- `Programming/templates/Invoke-Template.ps1`
+- `Programming/templates/bash_template.sh`
+- `Programming/templates/go_cli_template/go.mod`
+- `Programming/templates/go_cli_template/main.go`
+- `Programming/templates/python_cli_template.py`
+- `Programming/tools/build_script_index.py`
+- `START_HERE.md`
+- `Scripts/README.md`
+- `assets/diagrams/cabling-amplifier-placement.svg`
+- `assets/diagrams/cabling-av-connectors.svg`
+- `assets/diagrams/cabling-coax-anatomy.svg`
+- `assets/diagrams/cabling-copper-categories.svg`
+- `assets/diagrams/cabling-db-scale.svg`
+- `assets/diagrams/cabling-fiber-connectors.svg`
+- `assets/diagrams/cabling-fiber-types.svg`
+- `assets/diagrams/cabling-installation-environments.svg`
+- `assets/diagrams/cabling-overview-map.svg`
+- `assets/diagrams/cabling-poe-power-budget.svg`
+- `assets/diagrams/cabling-rf-connector-gallery.svg`
+- `assets/diagrams/cabling-t568-pinouts.svg`
+- `assets/diagrams/cabling-transceiver-families.svg`
+- `assets/diagrams/cabling-twisted-pair-shielding.svg`
+- `assets/diagrams/cabling-voltage-drop.svg`
+- `assets/diagrams/programming-cli-tool-anatomy.svg`
+- `assets/diagrams/programming-interop-patterns.svg`
+- `assets/diagrams/programming-language-choice.svg`
+- `assets/diagrams/programming-language-landscape.svg`
+- `assets/diagrams/programming-security-uses-map.svg`
+- `AI/README.md`
+- `AI/agent-threat-modeling-and-security.md`
+- `AI/mcp-tooling-and-permissions.md`
+- `Cloud/README.md`
+- `ContainerSecurity/README.md`
+- `ContainerSecurity/ci-cd-threat-model-and-github-actions.md`
+- `ContainerSecurity/software-supply-chain-assessment.md`
+- `Cryptography/README.md`
+- `Cryptography/applied-crypto.md`
+- `Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md`
+- `Documentation/wordlists-password-auditing.md`
+- `IncidentResponse/DetectionEngineering/README.md`
+- `Mobile/README.md`
+- `PlayBooks/assessment-findings-lifecycle.md`
+- `Templates/README.md`
+- `WebAppSecurity/README.md`
+- `WebAppSecurity/api-authorization.md`
+- `WebAppSecurity/api-threat-modeling.md`
+- `WebAppSecurity/file-upload-and-parser-boundaries.md`
+- `WebAppSecurity/labs/secure-api/README.md`
+- `WebAppSecurity/methodology.md`
+- `WebAppSecurity/oauth-oidc-implementation.md`
+- `WebAppSecurity/owasp-cheat-sheet-series.md`
+- `WebAppSecurity/rate-limiting-and-resource-exhaustion.md`
+- `WebAppSecurity/secure-error-handling.md`
+- `WebAppSecurity/session-and-token-lifecycle.md`
+- `WebAppSecurity/sqlmap-guide.md`
+- `WebAppSecurity/webhooks-graphql-and-grpc.md`
+- `cybersecurity_cliff_notes.md`
+- `Documentation/upstream-security-projects-register.md`
+- `WebAppSecurity/owasp-assessment-and-nuclei.md`
+- `WebAppSecurity/owasp-top-10.md`
+- `Cloud/Identity/identity-log-sources.md`
+- `Cloud/Identity/token-theft-and-session-revocation.md`
+- `Data-Engineering/CLI-Programming/backup_summary.mjs`
+- `Data-Engineering/CLI-Programming/fixtures/inventory-invalid.csv`
+- `Data-Engineering/CLI-Programming/fixtures/inventory.csv`
+- `Data-Engineering/CLI-Programming/fixtures/sample.html`
+- `Data-Engineering/CLI-Programming/offline_records.py`
+- `Data-Engineering/CLI-Programming/recipes-and-templates.md`
+- `Data-Engineering/CLI-Programming/review_template.py`
+- `Data-Engineering/CLI-Programming/run_inventory.sh`
+- `Data-Engineering/CLI-Programming/test_workflow.py`
+- `Data-Engineering/README.md`
+- `Documentation/README.md`
+- `Documentation/devhints-cli-field-reference.md`
+- `Documentation/guide-navigation-and-visual-expansion.md`
+- `Documentation/network-device-discovery-comparison.md`
+- `Documentation/network-taps-and-packet-visibility.md`
+- `Documentation/python.md`
+- `HardwareHacking/CircuitDesign/README.md`
+- `HardwareHacking/README.md`
+- `HardwareTesting/README.md`
+- `Homelab/windows-security-workstation.md`
+- `SDR/README.md`
+- `STYLE_GUIDE.md`
+- `Scripts/Bash/bash_scripting_cheat-sheet.md`
+- `assets/diagrams/cable-ethernet-channel.svg`
+- `assets/diagrams/cable-media-selection.svg`
+- `assets/diagrams/cable-optical-budget.svg`
+- `assets/diagrams/cable-rf-connectors.svg`
+- `assets/diagrams/cli-automation-contract.svg`
+- `assets/diagrams/identity-logs-coverage-readback.svg`
+- `assets/diagrams/windows-workstation-tool-placement.svg`
+- `CHANGELOG.md`
 - `.github/dependabot.yml`
 - `.github/workflows/rust-labs.yml`
-- `DOCUMENTATION_INDEX.md`
-- `GLOSSARY.md`
-- `Makefile`
-- `README.md`
 - `ReverseEngineering/README.md`
 - `Rust/README.md`
 - `Rust/cargo-crates-and-supply-chain.md`
@@ -2302,31 +2450,23 @@
 - `Rust/rust-fundamentals-for-security.md`
 - `Rust/rust-in-security-tooling.md`
 - `Rust/secure-rust-development.md`
-- `START_HERE.md`
-- `Scripts/README.md`
-- `assets/README.md`
 - `assets/diagrams/rust-crate-supply-chain-controls.svg`
 - `assets/diagrams/rust-ownership-borrowing-rules.svg`
 - `assets/diagrams/rust-security-ecosystem-map.svg`
 - `Homelab/README.md`
-- `Homelab/windows-security-workstation.md`
 - `Scripts/PowerShell/install-windows-host-toolkit.ps1`
 - `Scripts/PowerShell/install-windows-vm-toolkit.ps1`
-- `CHANGELOG.md`
 - `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md`
 - `Compliance/README.md`
-- `ContainerSecurity/software-supply-chain-assessment.md`
 - `PDF/README.md`
 - `.github/workflows/maintenance-triage.yml`
 - `Algorithms/hexadecimal-and-binary-analysis.md`
 - `Checklists/Linux-Privilege-Escalation.md`
 - `Documentation/AUDIT-QUEUE-DISPOSITIONS.json`
 - `Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md`
-- `Documentation/README.md`
 - `Documentation/esp32-security-firmware-catalog.md`
 - `ENHANCED_MASTER_GUIDE.md`
 - `IncidentResponse/DetectionEngineering/rule-conversion-and-field-mapping.md`
-- `SDR/README.md`
 - `SPECIALIZED_TOPICS_GUIDE.md`
 - `tools/repository_quality_audit.py`
 - `tools/tests/test_repository_quality_audit.py`
@@ -2337,7 +2477,6 @@
 - `tools/maintenance_candidate_triage.py`
 - `tools/markdown_table_candidates.py`
 - `tools/tests/test_markdown_table_candidates.py`
-- `.github/workflows/guide-tests.yml`
 - `AI/AnythingLLM/README.md`
 - `OSINT/Playbook/install_dependencies.sh`
 - `Scripts/PINNING.md`
@@ -2372,7 +2511,6 @@
 - `SDR/hackrf.md`
 - `.github/workflows/cad-mechanisms.yml`
 - `CAD/OpenSCAD/01-fundamentals.md`
-- `CAD/OpenSCAD/02-project-structure.md`
 - `CAD/OpenSCAD/03-mockups-and-fit-checks.md`
 - `CAD/OpenSCAD/04-tutorial-gps-cradle.md`
 - `CAD/OpenSCAD/05-design-for-printing.md`
@@ -2416,40 +2554,26 @@
 - `CAD/README.md`
 - `Cyberdeck/README.md`
 - `Documentation/Locksport.md`
-- `HardwareHacking/CircuitDesign/README.md`
-- `HardwareHacking/README.md`
-- `HardwareTesting/README.md`
 - `tools/check_mechanisms_math.py`
 - `tools/tests/test_mechanical_movements.py`
 - `uConsole/README.md`
-- `Cloud/Identity/token-theft-and-session-revocation.md`
 - `ContainerSecurity/container-runtime-detection.md`
 - `ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md`
 - `Documentation/EXPANSION-REVIEW-2026-11-29.md`
 - `Homelab/HomeLab_Setup.md`
-- `IncidentResponse/DetectionEngineering/README.md`
 - `PlayBooks/cybersecurity_playbooks.md`
-- `WebAppSecurity/oauth-oidc-implementation.md`
-- `WebAppSecurity/owasp-assessment-and-nuclei.md`
 - `assets/diagrams/identity-token-revocation-boundaries.svg`
-- `cybersecurity_cliff_notes.md`
 - `tools/check_markdown_code_blocks.py`
 - `tools/tests/test_markdown_code_blocks.py`
 - `.github/workflows/secure-api-lab.yml`
 - `AUDIT_REPORT.md`
 - `Cloud/Identity/oauth-consent-and-app-investigation.md`
-- `Cryptography/applied-crypto.md`
 - `Data-Engineering/Phase2/api_file_ingestion.md`
 - `Documentation/curated-technical-docs.md`
 - `Documentation/mitm-detection-prevention.md`
 - `Documentation/references.md`
 - `Documentation/security-public-api-catalog.md`
 - `Tradecraft/hydra-guide.md`
-- `WebAppSecurity/README.md`
-- `WebAppSecurity/api-authorization.md`
-- `WebAppSecurity/api-threat-modeling.md`
-- `WebAppSecurity/file-upload-and-parser-boundaries.md`
-- `WebAppSecurity/labs/secure-api/README.md`
 - `WebAppSecurity/labs/secure-api/evidence/ci-run-46241150192.json`
 - `WebAppSecurity/labs/secure-api/impl/fixed_api.py`
 - `WebAppSecurity/labs/secure-api/impl/labcore.py`
@@ -2457,12 +2581,6 @@
 - `WebAppSecurity/labs/secure-api/manifest.json`
 - `WebAppSecurity/labs/secure-api/requirements-secure-api.txt`
 - `WebAppSecurity/labs/secure-api/run_lab.py`
-- `WebAppSecurity/methodology.md`
-- `WebAppSecurity/owasp-top-10.md`
-- `WebAppSecurity/rate-limiting-and-resource-exhaustion.md`
-- `WebAppSecurity/secure-error-handling.md`
-- `WebAppSecurity/session-and-token-lifecycle.md`
-- `WebAppSecurity/webhooks-graphql-and-grpc.md`
 - `advanced_techniques_part2.md`
 - `advanced_techniques_supplement.md`
 - `tools/tests/test_secure_api_lab.py`
@@ -2496,8 +2614,6 @@
 - `tools/tests/test_recovery_lab.py`
 - `Cloud/m365-scuba-assessment.md`
 - `PlayBooks/NetworkAuditPlayBook.md`
-- `PlayBooks/assessment-findings-lifecycle.md`
-- `Templates/README.md`
 - `Templates/cloud-configuration-assessment.md`
 - `Templates/detection-validation-report.md`
 - `Templates/evidence-and-chain-of-custody.md`
@@ -2544,12 +2660,10 @@
 - `Documentation/BRANCH-PROTECTION-SETUP.md`
 - `Documentation/CANARY-DETECTION-VALIDATOR.md`
 - `Documentation/cypherpunk-pentesting-toolkit-review.md`
-- `Documentation/devhints-cli-field-reference.md`
 - `Documentation/evil_m5.md`
 - `Documentation/firmware-web-flashers.md`
 - `Documentation/flipper-firmware-comparison.md`
 - `Documentation/microcontroller_wifi_testing.md`
-- `Documentation/network-taps-and-packet-visibility.md`
 - `Documentation/portable-device-checkouts.md`
 - `Documentation/portable-device-sd-data.md`
 - `Documentation/wireshark.md`
@@ -2566,7 +2680,6 @@
 - `IncidentResponse/SIEM/splunk.md`
 - `IncidentResponse/SIEM/wazuh.md`
 - `Mobile/UserLAnd/alpinelinux.md`
-- `OPSEC/anonymity-layering.md`
 - `OSINT/Playbook/scripts/README.md`
 - `OSINT/Playbook/tools_api.md`
 - `OSINT/docs/COMPATIBILITY.md`
@@ -2587,8 +2700,6 @@
 - `.github/workflows/k8s-admission-lab.yml`
 - `.github/workflows/supply-chain-lab.yml`
 - `Cloud/Identity/conditional-access-and-workload-identities.md`
-- `ContainerSecurity/README.md`
-- `ContainerSecurity/ci-cd-threat-model-and-github-actions.md`
 - `ContainerSecurity/containers.md`
 - `ContainerSecurity/docker-cli-operations-reference.md`
 - `ContainerSecurity/kubernetes.md`
@@ -2629,7 +2740,6 @@
 - `ContainerSecurity/sbom-and-dependency-analysis.md`
 - `ContainerSecurity/signing-and-provenance.md`
 - `Data-Engineering/Phase3/pipeline_testing_cicd.md`
-- `Documentation/upstream-security-projects-register.md`
 - `PlayBooks/assessment-service-integration-map.md`
 - `tools/tests/test_k8s_admission_lab.py`
 - `tools/tests/test_supply_chain_lab.py`
@@ -2691,9 +2801,7 @@
 - `Cloud/Identity/detections/run_detections.py`
 - `Cloud/Identity/identity-incident-response.md`
 - `Cloud/Identity/identity-lifecycle-and-privileged-access.md`
-- `Cloud/Identity/identity-log-sources.md`
 - `Cloud/Identity/phishing-resistant-authentication.md`
-- `Cloud/README.md`
 - `Cloud/aws.md`
 - `Cloud/azure.md`
 - `Cloud/gcp.md`
@@ -2703,7 +2811,6 @@
 - `.github/workflows/link-check.yml`
 - `Compliance/frameworks.md`
 - `Compliance/regulations.md`
-- `Cryptography/README.md`
 - `IncidentResponse/HoneyPot/cowrie.md`
 - `IncidentResponse/HoneyPot/dionaea.md`
 - `IncidentResponse/HoneyPot/honeypi.md`
@@ -2769,19 +2876,15 @@
 - `assets/diagrams/flipper-firmware-migration.svg`
 - `assets/diagrams/portable-device-data-paths.svg`
 - `AUDIT_FINDINGS.md`
-- `Documentation/python.md`
 - `HardwareHacking/Chapter2.md`
-- `Mobile/README.md`
 - `OSINT/OSINT_GUIDE.md`
 - `OSINT/README.md`
 - `SDR/rtl433-passive-telemetry-lab.md`
 - `SDR/sdr.md`
 - `SDR/sdr_hacking.md`
-- `Scripts/Bash/bash_scripting_cheat-sheet.md`
 - `Tradecraft/metasploit-framework-guide.md`
 - `AI/AnythingLLM/flow-cve_lookup.md`
 - `AI/OpenClaw/README.md`
-- `AI/README.md`
 - `AI/ai-evaluation-and-regression-testing.md`
 - `AI/ai-usage-interaction-guide.md`
 - `AI/offensive_ai.md`
@@ -2881,7 +2984,6 @@
 - `Scripts/Bash/nuclei_web_scanner.sh`
 - `Scripts/Python/port_scanner.py`
 - `assets/diagrams/nuclei-oast-traffic-boundary.svg`
-- `OPSEC/README.md`
 - `Documentation/hashcat-guide.md`
 - `assets/diagrams/hashcat-authorized-audit-workflow.svg`
 - `Documentation/rainbow-tables-guide.md`
@@ -2891,7 +2993,6 @@
 - `Documentation/hcxtoolshashcat.md`
 - `PlayBooks/PurpleTeam_Multi-Scrip.md`
 - `LEGAL.md`
-- `STYLE_GUIDE.md`
 - `Scripts/Ducky/README.md`
 - `SpaceSecurity/PartII.md`
 - `SpaceSecurity/PartIII.md`
@@ -2908,7 +3009,6 @@
 - `SDR/evil-crow-rf-v2.md`
 - `Cyberdeck/docs/IMPLEMENTATION_ROADMAP.md`
 - `Data-Engineering/Phase3/README.md`
-- `Data-Engineering/README.md`
 - `Algorithms/ascii-and-character-encoding.md`
 - `Algorithms/labs/algorithm_lab.py`
 - `Algorithms/foundations-and-complexity.md`
@@ -2916,7 +3016,6 @@
 - `Algorithms/README.md`
 - `Algorithms/hex-ascii-field-reference.md`
 - `Cryptography/Classical/security.md`
-- `WebAppSecurity/sqlmap-guide.md`
 - `CaseStudies/hardware/unsaflok-3m-hotel-locks.md`
 - `IncidentResponse/network_intrusion.md`
 - `IncidentResponse/IDS&IPS/readme.md`
@@ -2927,7 +3026,6 @@
 - `Documentation/network-segmentation-dmz-acl-vlan.md`
 - `assets/diagrams/network-segmentation-enforcement-and-visibility.svg`
 - `Documentation/netalertx-device-discovery-monitoring.md`
-- `Documentation/network-device-discovery-comparison.md`
 - `Documentation/wireshark-defensive-investigations.md`
 - `assets/diagrams/wireshark-capture-to-conclusion.svg`
 - `assets/diagrams/netalertx-discovery-visibility-boundaries.svg`
@@ -2951,9 +3049,7 @@
 - `AI/ai-security-operations-workflows.md`
 - `AI/ai-observability-and-auditing.md`
 - `AI/agent-reliability-and-recovery.md`
-- `AI/mcp-tooling-and-permissions.md`
 - `assets/diagrams/mcp-protocol-lifecycle-eras.svg`
-- `AI/agent-threat-modeling-and-security.md`
 - `CaseStudies/hardware/directv-dss-smart-card-black-sunday.md`
 - `CaseStudies/hardware/tesla-model-s-key-fob-2018.md`
 - `CaseStudies/hardware/onity-locks-2012.md`
@@ -3069,7 +3165,6 @@
 - `Documentation/wifi-deauthentication-detection.md`
 - `Documentation/wifite-guide.md`
 - `Documentation/wireshark-cheatsheet.md`
-- `Documentation/wordlists-password-auditing.md`
 - `Homelab/proxmox-security-monitoring-visibility.md`
 - `OSINT/sherlock-guide.md`
 - `Tradecraft/README.md`
@@ -3165,7 +3260,6 @@
 - `Checklists/AppLocker.md`
 - `OSINT/Playbook/api_keys.conf`
 - `OSINT/docs/FAQ.md`
-- `.gitignore`
 - `Scripts/Bash/admin-panel-sniffer.sh`
 - `Scripts/Bash/arp-spoofing-detect.sh`
 - `Scripts/Bash/attack.sh`
@@ -3436,7 +3530,6 @@
 - `assets/diagrams/black-hat-bash-lab-boundaries.svg`
 - `assets/diagrams/vm-network-isolation-modes.svg`
 - `assets/diagrams/tor-circuit-visibility.svg`
-- `Documentation/VPN.md`
 - `assets/diagrams/vpn-trust-boundaries.svg`
 - `assets/diagrams/nzyme-band-split-tap-architecture.svg`
 - `assets/diagrams/nzyme-wazuh-event-ingestion.svg`
@@ -3631,11 +3724,9 @@
 - `HardwareHacking/firmware-web-flashers.md`
 - `Data-Engineering/Phase1/README.md`
 - `IncidentResponse/HoneyPot/readme.md`
-- `OPSEC/press-freedom/README.md`
 - `SDR/nanovna/README.md`
 - `Documentation/INTEGRATION-QUALITY-REVIEW-2026-11-03.md`
 - `PlayBooks/security-training-lab-pathways.md`
-- `Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md`
 - `tools/check_markdown_numbered_lists.py`
 - `Documentation/vscode.md`
 - `tools/check_duplicate_sections.py`
