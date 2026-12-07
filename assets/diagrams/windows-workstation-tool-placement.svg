@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 391" role="img" aria-labelledby="title desc">
+<title id="title">Where should a new tool run?</title>
+<desc id="desc">Keep trusted daily tools on a hardened host, put untrusted inputs or client data in a dedicated virtual machine, and deliberately control network, clipboard and file transfer paths.</desc>
+<rect x="1" y="1" width="1078" height="389" rx="20" fill="#f7fafc" stroke="#8fa8b9"/>
+<rect x="25" y="24" width="73" height="5" rx="2" fill="#007572"/>
+<g font-family="system-ui, sans-serif" fill="#142539">
+<text x="25" y="64" font-size="30" font-weight="700">Where should a new tool run?</text>
+<text x="25" y="96" font-size="17">Decide by hardware needs, data sensitivity and the trust you can give the inputs.</text>
+<rect x="25" y="125" width="326" height="160" rx="13" fill="#fff" stroke="#007572"/>
+<text x="44" y="154" font-size="14" fill="#007572" font-weight="700">01  HOST</text>
+<text x="44" y="186" font-size="21" font-weight="700">Trusted daily work</text>
+<text x="44" y="216" font-size="16">Keep endpoint protection enabled</text>
+<text x="44" y="239" font-size="16">Use only reviewed host tools</text>
+<text x="44" y="262" font-size="16">Keep host data out of test VMs</text>
+<path d="M355 205h18m-6-6 6 6-6 6" stroke="#31475a" stroke-width="2" fill="none"/>
+<rect x="377" y="125" width="326" height="160" rx="13" fill="#fff" stroke="#31539f"/>
+<text x="396" y="154" font-size="14" fill="#31539f" font-weight="700">02  GUEST</text>
+<text x="396" y="186" font-size="21" font-weight="700">Isolate the work</text>
+<text x="396" y="216" font-size="16">Use a per-engagement VM</text>
+<text x="396" y="239" font-size="16">Verify NIC and share settings</text>
+<text x="396" y="262" font-size="16">Keep sensitive evidence scoped</text>
+<path d="M707 205h18m-6-6 6 6-6 6" stroke="#31475a" stroke-width="2" fill="none"/>
+<rect x="729" y="125" width="326" height="160" rx="13" fill="#fff" stroke="#66509a"/>
+<text x="748" y="154" font-size="14" fill="#66509a" font-weight="700">03  EXPORT</text>
+<text x="748" y="186" font-size="21" font-weight="700">Check the boundary</text>
+<text x="748" y="216" font-size="16">Use an approved transfer path</text>
+<text x="748" y="239" font-size="16">Record file hashes where needed</text>
+<text x="748" y="262" font-size="16">Retain or dispose per agreement</text>
+<rect x="25" y="310" width="1030" height="55" rx="11" fill="#e2eef2"/>
+<text x="44" y="345" font-size="17" font-weight="650">Snapshots help you roll back a VM. They do not replace independent evidence backups.</text>
+</g>
+</svg>

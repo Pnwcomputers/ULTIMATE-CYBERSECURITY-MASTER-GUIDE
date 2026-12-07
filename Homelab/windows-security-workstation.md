@@ -34,6 +34,10 @@ A daily-driver host that stays clean with Microsoft Defender fully on, plus disp
 
 ## The Split At A Glance
 
+![A three-step tool placement workflow: keep trusted work on the host, isolate sensitive or untrusted work in a dedicated guest, and control exports.](../assets/diagrams/windows-workstation-tool-placement.svg)
+
+*Conceptual placement guide.* For a guest that should not reach the host or LAN, an internal/host-only network is not the same as a private guest-to-guest switch. Verify the actual hypervisor settings and connectivity; disable shared folders, clipboard, and device redirection unless needed. Keep evidence backups separately from VM [checkpoints](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints). For ordinary local scripting practice, use the [CLI programming examples](../Data-Engineering/CLI-Programming/README.md).
+
 | Bare Metal (Host) | Virtual Machine |
 |---|---|
 | Everyday utilities and your password manager | Web-application proxies and fuzzers |

@@ -73,7 +73,8 @@ boundary near the top. It **adds** context; it never replaces or removes content
 - **Resource Navigation Tables:** Use two-column Markdown tables (`Resource | Description` or `Goal | Recommended Route`) for collections of navigation links rather than dense inline link paragraphs. Keep one clearly named entry per row and a useful description; for longer task routes, use a numbered `Step | Guide / Activity` table. Keep actual checklists and commands in their appropriate list or code formats.
 - **Mobile Readability:** Prefer short labels and two columns in navigation tables; avoid long unbroken URL strings and excessive links in a single cell. Do not convert every instructional list into a table.
 - **Anchor Compatibility:** If renaming a heading changes the GitHub-generated fragment, preserve old incoming links with a unique explicit `<a id="old-fragment"></a>` anchor and update local table-of-contents text and targets.
-- **Navigation QA:** Check that every new guide is reachable from its nearest section index, that root/role navigation reaches each section, and that all relative paths and in-page fragments resolve before merging.
+- **Navigation QA:** Run `python tools/audit_documentation_reachability.py --require-discovery` for reachability and review the pull request’s **Internal links (offline)** check for paths and fragments. These checks are complementary: a reachable page can still contain a broken fragment. For emoji headings, copy the fragment from the GitHub-rendered heading link; emoji such as ⚠️ may leave an invisible variation selector in the rendered fragment.
+- **Useful Backlinks:** A topic page should link to a prerequisite or next practical step where it helps a reader decide what to do. Add a return link from the related guide when the relationship is useful in both directions. Avoid bulk keyword-based crosslinks.
 - **Navigation Footer:** Long guides should end with a standard navigation footer:
   ```markdown
   ---

@@ -101,6 +101,8 @@ Recommended minimal event fields: `source`, `timestamp_utc`, `site`, `vlan`, `ob
 
 See [Wireshark Defensive Investigations](./wireshark-defensive-investigations.md), [LAN TAPs & SPAN](./network-taps-and-packet-visibility.md), and [VLAN/DMZ/ACL Segmentation](./network-segmentation-dmz-acl-vlan.md).
 
+If observations vanish at a physical link, verify the link medium, rated reach and transceiver match before attributing missing data to the discovery tool. See [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md).
+
 ## Implementation Acceptance Checklist
 
 1. Inventory network gateways, L2 VLANs, IP prefixes, DHCP authorities, controllers and management zones.

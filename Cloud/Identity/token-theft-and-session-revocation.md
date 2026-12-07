@@ -27,6 +27,8 @@ When credentials or sessions are compromised, revoke them in an order that actua
 
 ---
 
+<a id="theft-patterns"></a>
+
 ## 🕳️ Theft Patterns
 
 | Pattern | What is stolen | Why MFA does not stop it | ATT&CK |

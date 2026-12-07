@@ -16,10 +16,22 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Flipper firmware comparison](../Documentation/flipper-firmware-comparison.md) | [Firmware migration checkpoints](./diagrams/flipper-firmware-migration.svg) | Backup, migration and recovery |
 | [Portable device SD data](../Documentation/portable-device-sd-data.md) | [Portable device data paths](./diagrams/portable-device-data-paths.svg) | Local storage and export destinations |
 
+## Automation & Identity Telemetry Visuals
+
+| Diagram | Embedded guide |
+|---|---|
+| [CLI automation contract](./diagrams/cli-automation-contract.svg) | [CLI Programming & Automation](../Data-Engineering/CLI-Programming/README.md): make the interface between tools explicit. |
+| [Identity telemetry coverage and readback](./diagrams/identity-logs-coverage-readback.svg) | [Identity Log Sources](../Cloud/Identity/identity-log-sources.md): distinguish collection configuration from verified delivery. |
+| [Windows host and guest tool placement](./diagrams/windows-workstation-tool-placement.svg) | [Windows Security Workstation](../Homelab/windows-security-workstation.md): distinguish host tools, guest isolation and controlled exports. |
+
 ## Cable & Drive Assessment Visuals
 
 | Diagram | Embedded guide |
 |---|---|
+| [Media selection](./diagrams/cable-media-selection.svg) | [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) |
+| [Ethernet permanent link and channel](./diagrams/cable-ethernet-channel.svg) | [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) |
+| [Optical loss budget](./diagrams/cable-optical-budget.svg) | [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) |
+| [RF connector identification](./diagrams/cable-rf-connectors.svg) | [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) |
 | [USB cable and blocker data paths](./diagrams/usb-blocker-data-paths.svg) | [Wiring and data cables](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) |
 | [Drive acquisition decision paths](./diagrams/drive-assessment-paths.svg) | [Drive Assessment & Forensic Write Blocking](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) |
 
@@ -1305,7 +1317,7 @@ Original conceptual response flow. Revocation behavior and delay vary by provide
 
 | Diagram | Embedded guide |
 |---|---|
-| [Identity token containment boundaries](./diagrams/identity-token-revocation-boundaries.svg) | [Token theft & session revocation](../Cloud/Identity/token-theft-and-session-revocation.md#-theft-patterns) |
+| [Identity token containment boundaries](./diagrams/identity-token-revocation-boundaries.svg) | [Token theft & session revocation](../Cloud/Identity/token-theft-and-session-revocation.md#theft-patterns) |
 
 ## Recovery and Kubernetes Secret Delivery Visuals
 

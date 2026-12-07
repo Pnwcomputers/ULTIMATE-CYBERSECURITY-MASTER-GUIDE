@@ -8,6 +8,7 @@ authorized IT administration, security assessments and incident-response labs.
 [Cheat sheet index](CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) ·
 [Linux](LinuxCheatSheet.md) ·
 [Bash scripting](../Scripts/Bash/bash_scripting_cheat-sheet.md) ·
+[Runnable CLI programs and templates](../Data-Engineering/CLI-Programming/README.md) ·
 [Container security](../ContainerSecurity/README.md) ·
 [Repository home](../README.md)
 
