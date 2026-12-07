@@ -117,6 +117,8 @@ These areas overlap. Use this section for the data pipeline foundations and the 
 
 ## 🚀 Start Here: Choose Your Entry Point
 
+**Building your first command-line tool?** Start with [CLI Programming & Automation](CLI-Programming/README.md) for runnable local examples, language choices, and reusable patterns. Use the [repository script inventory](../Scripts/README.md) to find existing tools.
+
 Choose an entry point based on the work you need to do.
 
 | If you want to… | Start with | Why |

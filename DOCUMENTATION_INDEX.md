@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**531 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**538 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -20,9 +20,9 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | ContainerSecurity | 13 | [Open section](#containersecurity) |
 | Cryptography | 16 | [Open section](#cryptography) |
 | Cyberdeck | 14 | [Open section](#cyberdeck) |
-| Data-Engineering | 18 | [Open section](#data-engineering) |
-| Documentation | 80 | [Open section](#documentation) |
-| HardwareHacking | 17 | [Open section](#hardwarehacking) |
+| Data-Engineering | 23 | [Open section](#data-engineering) |
+| Documentation | 81 | [Open section](#documentation) |
+| HardwareHacking | 18 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 5 | [Open section](#homelab) |
 | IncidentResponse | 63 | [Open section](#incidentresponse) |
@@ -273,6 +273,11 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 | Document | Repository Path |
 | --- | --- |
+| [README — Data-Engineering/CLI-Programming](./Data-Engineering/CLI-Programming/README.md) | `Data-Engineering/CLI-Programming/README.md` |
+| [CLI-Programming/language-and-interoperability.md](./Data-Engineering/CLI-Programming/language-and-interoperability.md) | `Data-Engineering/CLI-Programming/language-and-interoperability.md` |
+| [CLI-Programming/recipes-and-templates.md](./Data-Engineering/CLI-Programming/recipes-and-templates.md) | `Data-Engineering/CLI-Programming/recipes-and-templates.md` |
+| [CLI-Programming/script-map.md](./Data-Engineering/CLI-Programming/script-map.md) | `Data-Engineering/CLI-Programming/script-map.md` |
+| [CLI-Programming/worked-labs.md](./Data-Engineering/CLI-Programming/worked-labs.md) | `Data-Engineering/CLI-Programming/worked-labs.md` |
 | [README — Data-Engineering/Phase1](./Data-Engineering/Phase1/README.md) | `Data-Engineering/Phase1/README.md` |
 | [Phase1/data_engineering_fundamentals.md](./Data-Engineering/Phase1/data_engineering_fundamentals.md) | `Data-Engineering/Phase1/data_engineering_fundamentals.md` |
 | [Phase1/data_quality_schema_contracts.md](./Data-Engineering/Phase1/data_quality_schema_contracts.md) | `Data-Engineering/Phase1/data_quality_schema_contracts.md` |
@@ -344,6 +349,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [flipper-firmware-comparison.md](./Documentation/flipper-firmware-comparison.md) | `Documentation/flipper-firmware-comparison.md` |
 | [flipper_zero_guide.md](./Documentation/flipper_zero_guide.md) | `Documentation/flipper_zero_guide.md` |
 | [ghostesp-revival.md](./Documentation/ghostesp-revival.md) | `Documentation/ghostesp-revival.md` |
+| [guide-navigation-and-visual-expansion.md](./Documentation/guide-navigation-and-visual-expansion.md) | `Documentation/guide-navigation-and-visual-expansion.md` |
 | [hashcat-guide.md](./Documentation/hashcat-guide.md) | `Documentation/hashcat-guide.md` |
 | [hcxtoolshashcat.md](./Documentation/hcxtoolshashcat.md) | `Documentation/hcxtoolshashcat.md` |
 | [microcontroller_wifi_testing.md](./Documentation/microcontroller_wifi_testing.md) | `Documentation/microcontroller_wifi_testing.md` |
@@ -389,6 +395,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [Chapter4.md](./HardwareHacking/Chapter4.md) | `HardwareHacking/Chapter4.md` |
 | [Chapter5.md](./HardwareHacking/Chapter5.md) | `HardwareHacking/Chapter5.md` |
 | [README — HardwareHacking/CircuitDesign](./HardwareHacking/CircuitDesign/README.md) | `HardwareHacking/CircuitDesign/README.md` |
+| [CircuitDesign/cable-selection-and-signal-integrity.md](./HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) | `HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md` |
 | [GreatFETone.md](./HardwareHacking/GreatFETone.md) | `HardwareHacking/GreatFETone.md` |
 | [HiLetgo.md](./HardwareHacking/HiLetgo.md) | `HardwareHacking/HiLetgo.md` |
 | [JTAGulator.md](./HardwareHacking/JTAGulator.md) | `HardwareHacking/JTAGulator.md` |

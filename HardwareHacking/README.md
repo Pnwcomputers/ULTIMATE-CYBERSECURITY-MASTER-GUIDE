@@ -25,7 +25,7 @@
 
 Start with the [Circuit Design guide](./CircuitDesign/README.md) to build a low-voltage embedded board. It covers power, charging, USB-C data and PD, display and storage interfaces, programming, PCB tools and first-board testing.
 
-See [Wiring, Network Connectors & Data Cables](./CircuitDesign/README.md#wiring-network-connectors--data-cables) for copper and fiber links, USB-C and Thunderbolt, bench harnesses, and data and write blockers.
+See [Wiring, Network Connectors & Data Cables](./CircuitDesign/README.md#wiring-network-connectors--data-cables) for copper and fiber links, USB-C and Thunderbolt, bench harnesses, and data and write blockers. The dedicated [Cable Selection & Signal Integrity guide](./CircuitDesign/cable-selection-and-signal-integrity.md) covers reach, attenuation, AV and RF connectors, and verification by installation type.
 
 ## Expanded Device & Firmware Coverage
 

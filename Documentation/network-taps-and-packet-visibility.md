@@ -2,7 +2,7 @@
 
 **Related reading:** [VLAN and segment boundaries](network-segmentation-dmz-acl-vlan.md)
 
-Use the [Wiring, Network Connectors & Data Cables guide](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) to verify copper category, optical media and polarity before selecting a TAP.
+Use the [Wiring, Network Connectors & Data Cables guide](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) to verify copper category, optical media and polarity before selecting a TAP. Use [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) to check whether the live optical link has enough margin for the splitter before scheduling an insertion.
 
 _Reviewed: 2026-11-24. Product claims were checked against manufacturer documentation; no Ethernet link or throughput was physically tested._
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 391" role="img" aria-labelledby="title desc">
+<title id="title">Identity telemetry: prove it arrives</title>
+<desc id="desc">Start at Entra sign-in and audit logs, AWS CloudTrail management events, or Google Cloud Audit Logs and Workspace audit logs. Route the chosen categories through an appropriate connector, trail or sink, and verify the original event arrives in the destination.</desc>
+<rect x="1" y="1" width="1078" height="389" rx="20" fill="#f7fafc" stroke="#8fa8b9"/>
+<rect x="25" y="24" width="73" height="5" rx="2" fill="#007572"/>
+<g font-family="system-ui, sans-serif" fill="#142539">
+<text x="25" y="64" font-size="30" font-weight="700">Identity telemetry: prove it arrives</text>
+<text x="25" y="96" font-size="17">A source setting is not a verified evidence path.</text>
+<rect x="25" y="125" width="326" height="160" rx="13" fill="#fff" stroke="#007572"/>
+<text x="44" y="154" font-size="14" fill="#007572" font-weight="700">01  SOURCE</text>
+<text x="44" y="186" font-size="21" font-weight="700">Expected event</text>
+<text x="44" y="216" font-size="16">Entra: sign-in or audit</text>
+<text x="44" y="239" font-size="16">AWS: CloudTrail management</text>
+<text x="44" y="262" font-size="16">Google: Cloud or Workspace audit</text>
+<path d="M355 205h18m-6-6 6 6-6 6" stroke="#31475a" stroke-width="2" fill="none"/>
+<rect x="377" y="125" width="326" height="160" rx="13" fill="#fff" stroke="#31539f"/>
+<text x="396" y="154" font-size="14" fill="#31539f" font-weight="700">02  ROUTE</text>
+<text x="396" y="186" font-size="21" font-weight="700">Configured collection</text>
+<text x="396" y="216" font-size="16">Choose category and scope</text>
+<text x="396" y="239" font-size="16">Export or route to storage / SIEM</text>
+<text x="396" y="262" font-size="16">Check destination access policy</text>
+<path d="M707 205h18m-6-6 6 6-6 6" stroke="#31475a" stroke-width="2" fill="none"/>
+<rect x="729" y="125" width="326" height="160" rx="13" fill="#fff" stroke="#66509a"/>
+<text x="748" y="154" font-size="14" fill="#66509a" font-weight="700">03  READ BACK</text>
+<text x="748" y="186" font-size="21" font-weight="700">Corroborate delivery</text>
+<text x="748" y="216" font-size="16">Find the event by ID and time</text>
+<text x="748" y="239" font-size="16">Compare actor, action and target</text>
+<text x="748" y="262" font-size="16">Record lag and coverage gaps</text>
+<rect x="25" y="310" width="1030" height="55" rx="11" fill="#e2eef2"/>
+<text x="44" y="345" font-size="17" font-weight="650">Record “not observed” separately from “the event did not happen.”</text>
+</g>
+</svg>

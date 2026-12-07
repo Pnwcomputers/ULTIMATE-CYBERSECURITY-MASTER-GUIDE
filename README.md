@@ -48,6 +48,8 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | I Want To... | Start Here |
 |---|---|
 | Browse Every Documentation Page | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) |
+| Build or reuse CLI automation | [CLI Programming & Automation](./Data-Engineering/CLI-Programming/README.md) |
+| Choose or troubleshoot a cable run | [Cable Selection & Signal Integrity](./HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) |
 | Search Guide Text on GitHub | [Open repository code search](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/search?type=code) — Enter your topic in the search box; GitHub sign-in is required |
 | Search Wiki Pages | [Open the project Wiki](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/wiki) and use its search field |
 | Search Offline | [Local search helper](./tools/search_docs.py) — If you have a clone, run `python tools/search_docs.py "printer identification dots"` |

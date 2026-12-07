@@ -7,6 +7,7 @@ Design a low-voltage embedded device from a block diagram through PCB bring-up. 
 ## In This Guide
 
 - [Wiring, network connectors and data cables](#wiring-network-connectors--data-cables)
+  - [Cable Selection, Signal Loss & Run Lengths](./cable-selection-and-signal-integrity.md)
 - [Circuit fundamentals](#power-supplies-charging--protection) and the [battery-sense schematic](#worked-example--measure-a-1s-battery-with-an-adc)
 - [Online simulators](#online-circuit-simulators--interactive-lessons)
 - [KiCad tutorials](#kicad-tutorials--from-circuit-to-pcb) for a test coupon, one PCB with multiple circuits, and two connected boards
@@ -73,6 +74,8 @@ USB data capability, Type-C current advertisement and USB PD contracts are separ
 ## Wiring, Network Connectors & Data Cables
 
 Choose the link by what **both endpoints need to do**. Record the connector at each end, electrical interface or protocol, required data rate, power or PoE, and cable length. Make a separate pin map for any custom harness. A connector that fits can still carry a different signal or voltage.
+
+For installation examples, illustrated media comparisons and worked signal/power budgets, see [Cable Selection, Signal Loss & Run Lengths](./cable-selection-and-signal-integrity.md). It covers structured copper, OM4/OS2 and SFP optics, AV, antenna coax, flex connectors and extenders.
 
 ```mermaid
 flowchart TD

@@ -26,6 +26,10 @@ Make sure the evidence an identity investigation needs is being collected and re
 
 ## 📊 Cross-Provider Comparison
 
+![Three stages for identity telemetry: identify the expected provider event, configure collection, and read the matching event back at the destination.](../../assets/diagrams/identity-logs-coverage-readback.svg)
+
+*Conceptual workflow.* A provider retention setting does not prove your SIEM received the event. In an approved test environment, compare a known, benign event with its destination record: preserve source and reception timestamps, verify identifiers rather than joining on usernames alone, and record any lag or missing fields. Microsoft Entra [diagnostic settings](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-stream-logs-to-event-hub), AWS [CloudTrail trails](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trails.html), and Google Cloud [log sinks](https://docs.cloud.google.com/logging/docs/routing/overview) are different mechanisms, not interchangeable retention settings. For a local-only example of the consumer side, start with [CLI Programming & Automation](../../Data-Engineering/CLI-Programming/README.md).
+
 | | Microsoft Entra ID | AWS | Google Cloud / Workspace |
 | --- | --- | --- | --- |
 | Sign-in events | `SigninLogs` (interactive), `AADNonInteractiveUserSignInLogs`, `AADServicePrincipalSignInLogs`, `AADManagedIdentitySignInLogs` | CloudTrail `ConsoleLogin` (`signin.amazonaws.com`); IAM Identity Center `CredentialChallenge`, `CredentialVerification`, `UserAuthentication` | Workspace login audit (`applicationName` "login"): `login_success`, `login_failure`, `suspicious_login` and others |

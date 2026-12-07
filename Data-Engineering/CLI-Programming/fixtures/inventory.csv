@@ -1,0 +1,4 @@
+asset_id,owner,backup_status
+APP-03,Operations,unknown
+LAB-01,Helpdesk,current
+LAB-02,Helpdesk,stale
