@@ -31,6 +31,9 @@ The new [wireless field-device runbook](PORTABLE_WIRELESS_FIELD_DEVICES.md) docu
 | Case records, guided questions, bounded one-IP Nmap | Implemented privately with safety restrictions | **Not included** |
 | Device export ingestion and draft reports | Manual/partial private implementation | Documentation and example schema only |
 | Device firmware/approval previews | Planning UI, not device drivers | Conceptual reference only |
+| Third-party threat-intel lookups and confirmed submissions | Implemented privately; offline-tested, live provider self-test pending | [Design pattern & provider catalog](THREAT_INTEL_INTEGRATION.md) only |
+| Preview-bound one-click run with result-driven pivots | Implemented privately; offline-tested | [Design reference](ORCHESTRATED_RUNS.md) only |
+| Health panel, launchers, Git-pull updates, headless service | Implemented privately; partly exercised on Linux only | [Generic patterns](UPDATES_AND_OPERATIONS.md) only |
 | Offsite runner, automatic live hardware collection | Planned / partially prototyped | **Not included** |
 | Signature provider validation and production evidence vault | Not yet qualified end-to-end | **Not included** |
 | Read-only offline SHA-256 manifest of preexisting files | Public helper implemented here | **Included** |
