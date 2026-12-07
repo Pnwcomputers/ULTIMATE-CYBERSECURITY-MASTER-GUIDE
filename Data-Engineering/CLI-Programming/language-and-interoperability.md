@@ -20,6 +20,8 @@ A CLI is a way to run a program, not a language family. The shell launches progr
 
 ## Design an interchange contract
 
+Try the contract with a second runtime: the [PowerShell inventory lab](./worked-labs.md#4-powershell-swap-the-consumer-without-changing-the-python-producer) reads the same Python-produced records as the Node.js tool.
+
 Two tools can usually work together without sharing source, types, or runtimes. They need to agree on the boundary.
 
 1. **Inputs:** command arguments, a local file, or standard input. Publish supported encodings, size limits, and what an empty input means. Do not pass secrets as command arguments.

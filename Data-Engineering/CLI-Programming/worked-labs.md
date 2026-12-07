@@ -75,19 +75,34 @@ Read [the complete wrapper](./run_inventory.sh). Argument and dependency checks 
 
 The pattern is useful for working notes and record keeping: collect → verify → summarize → hand off for review. Keep the original outside the cleanup path; the wrapper deletes only its own temporary file. A force-kill or machine crash can prevent trap cleanup. Use an appropriate temporary storage and retention policy for real records.
 
-**PowerShell 7 alternative:** with an existing private directory and a fresh filename, run each stage separately. Replace `python` with your installation's Python 3 command if different:
+### 4. PowerShell: swap the consumer without changing the Python producer
+
+Read [the complete PowerShell consumer](./Get-BackupSummary.ps1). From this chapter in PowerShell, run the same synthetic CSV through Python and hand the output to PowerShell via a UTF-8 file:
 
 ~~~powershell
-$stage = Join-Path (Get-Location) 'checked-inventory.jsonl'
-if (Test-Path -LiteralPath $stage) { throw 'Choose a fresh staging path' }
-python ./offline_records.py inventory ./fixtures/inventory.csv |
-    Set-Content -LiteralPath $stage -Encoding utf8NoBOM
-if ($LASTEXITCODE -ne 0) { throw 'Inventory producer failed; do not use the staging file' }
-Get-Content -LiteralPath $stage -Encoding utf8 | node ./backup_summary.mjs
-if ($LASTEXITCODE -ne 0) { throw 'Inventory consumer failed' }
+$stage = [IO.Path]::GetTempFileName()
+try {
+    $records = @(python ./offline_records.py inventory ./fixtures/inventory.csv)
+    if ($LASTEXITCODE -ne 0) { throw 'Inventory producer failed' }
+    [IO.File]::WriteAllLines($stage, [string[]]$records, [Text.UTF8Encoding]::new($false))
+    & ./Get-BackupSummary.ps1 -InputPath $stage
+    if ($LASTEXITCODE -ne 0) { throw 'Inventory summary failed' }
+} finally {
+    Remove-Item -LiteralPath $stage
+}
 ~~~
 
-This is an illustrative PowerShell 7 alternative, not a PowerShell cleanup wrapper. The Node consumer can accept CRLF in its input. Do not use the repository as a staging location for real customer records.
+Set `python` to your Python 3 command if needed. Expect the same counts and source digest as in the Node example: three assets and two needing review. The command stages synthetic inventory data temporarily; use approved private storage and a retention policy for real records.
+
+| Step | What it does | Why it matters |
+|---|---|---|
+| `Read-InventoryText` | Opens a literal filesystem path, caps input at 8 MiB and decodes UTF-8, accepting a UTF-8 byte-order mark. | Handles paths with spaces or brackets and avoids relying on version-dependent PowerShell redirection defaults. |
+| `Get-InventorySummary` | Uses `ConvertFrom-Json` per line, checks version and types, enforces distinct case-sensitive IDs and one source hash, then calculates counts. | A malformed row never becomes a partial success; `unknown` is kept separate from `stale`. This is a contract validator for the supplied producer, not a general-purpose or canonical JSON parser. |
+| Script entry point | Emits only the final summary on stdout, puts sanitized diagnostics on stderr, and exits 0, 1 (input/read error) or 2 (missing argument). | A caller can tell a failed job from a successful report without collecting paths or row contents in its log. |
+
+To verify it on either shell edition, run `python -m unittest discover -s . -p test_powershell_summary.py -v`, with PowerShell available. Set the `PNWC_POWERSHELL` environment variable to `powershell` or `pwsh` to select which executable the tests invoke. This workflow does not contact any host or assess whether a backup is restorable.
+
+Primary references: [PowerShell character encoding](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding) · [ConvertFrom-Json](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json).
 
 ## Lab 2: extract data from saved HTML
 
@@ -110,4 +125,4 @@ Primary references: [Python CSV module](https://docs.python.org/3/library/csv.ht
 
 ## Verify the examples
 
-Run `python3 test_workflow.py` from this directory with Python, Bash and Node on PATH. The regression suite checks successful output and provenance, HTML parsing, malformed and oversized inputs, a schema mismatch, empty data, and the read-only template. It does not exercise a live site, a native PowerShell runtime, or a production dataset.
+Run `python3 test_workflow.py` from this directory with Python, Bash and Node on PATH. The regression suite checks successful output and provenance, HTML parsing, malformed and oversized inputs, a schema mismatch, empty data, and the read-only template. Run the separate PowerShell suite above for native PowerShell coverage. Neither suite exercises a live site or production dataset.
