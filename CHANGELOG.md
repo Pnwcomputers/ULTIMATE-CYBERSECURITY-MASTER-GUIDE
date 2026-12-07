@@ -1,14 +1,15 @@
 # 🔄 Change Log - December 07, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2251
-- **Files Modified**: 4975
-- **New Files**: 1805
+- **Commits Analyzed**: 2252
+- **Files Modified**: 4982
+- **New Files**: 1808
 - **Deleted Files**: 124
 
 ## 📝 Detailed Changes
 
 ### ✨ New Content
+- Cyberdeck: add generic threat-intel, orchestrated-run and update/operations references (#849) (`96426d1`)
 - Add runnable PowerShell inventory lab and Windows fixtures (#845) (`bcf67ae`)
 - Add cross-language Common Traits guide and Five/Nine/Fourteen Eyes OPSEC guide (#848) (`190b2a5`)
 - Add Programming and Cabling sections with tested programs and diagrams (#846) (`ec42e0a`)
@@ -2275,6 +2276,16 @@
 <details>
 <summary>Click to view full file list</summary>
 
+- `Cyberdeck/README.md`
+- `Cyberdeck/docs/ACCEPTANCE_TESTS.md`
+- `Cyberdeck/docs/BUILD_AND_OPERATIONS.md`
+- `Cyberdeck/docs/HARDWARE_AND_STATUS.md`
+- `Cyberdeck/docs/IMPLEMENTATION_ROADMAP.md`
+- `Cyberdeck/docs/ORCHESTRATED_RUNS.md`
+- `Cyberdeck/docs/THREAT_INTEL_INTEGRATION.md`
+- `Cyberdeck/docs/UPDATES_AND_OPERATIONS.md`
+- `DOCUMENTATION_INDEX.md`
+- `CHANGELOG.md`
 - `.github/workflows/guide-tests.yml`
 - `Data-Engineering/CLI-Programming/Get-BackupSummary.ps1`
 - `Data-Engineering/CLI-Programming/README.md`
@@ -2283,7 +2294,6 @@
 - `Data-Engineering/CLI-Programming/test_powershell_summary.py`
 - `Data-Engineering/CLI-Programming/worked-labs.md`
 - `CAD/OpenSCAD/02-project-structure.md`
-- `DOCUMENTATION_INDEX.md`
 - `Documentation/VPN.md`
 - `GLOSSARY.md`
 - `OPSEC/README.md`
@@ -2420,7 +2430,6 @@
 - `assets/diagrams/cli-automation-contract.svg`
 - `assets/diagrams/identity-logs-coverage-readback.svg`
 - `assets/diagrams/windows-workstation-tool-placement.svg`
-- `CHANGELOG.md`
 - `.github/dependabot.yml`
 - `.github/workflows/rust-labs.yml`
 - `ReverseEngineering/README.md`
@@ -2552,7 +2561,6 @@
 - `CAD/OpenSCAD/images/mechanisms/toggle_clamp.png`
 - `CAD/OpenSCAD/images/mechanisms/worm_positioner.png`
 - `CAD/README.md`
-- `Cyberdeck/README.md`
 - `Documentation/Locksport.md`
 - `tools/check_mechanisms_math.py`
 - `tools/tests/test_mechanical_movements.py`
@@ -3007,7 +3015,6 @@
 - `Documentation/bluetooth-radio-adapter-guide.md`
 - `Checklists/command-and-control.md`
 - `SDR/evil-crow-rf-v2.md`
-- `Cyberdeck/docs/IMPLEMENTATION_ROADMAP.md`
 - `Data-Engineering/Phase3/README.md`
 - `Algorithms/ascii-and-character-encoding.md`
 - `Algorithms/labs/algorithm_lab.py`
@@ -3102,7 +3109,6 @@
 - `SDR/nanovna/tools/s1pdiff.py`
 - `tools/tests/test_review_fixes.py`
 - `Cyberdeck/docs/ARCHITECTURE.md`
-- `Cyberdeck/docs/HARDWARE_AND_STATUS.md`
 - `PlayBooks/README.md`
 - `HardwareTesting/py/full_hw_suite.py`
 - `Data-Engineering/Phase3/pipeline_observability.md`
@@ -3138,7 +3144,6 @@
 - `assets/diagrams/dns-encryption-and-validation-boundaries.svg`
 - `assets/diagrams/tap-full-duplex-monitor-capacity.svg`
 - `assets/diagrams/vlan-forwarding-policy-boundaries.svg`
-- `Cyberdeck/docs/ACCEPTANCE_TESTS.md`
 - `assets/diagrams/cyberdeck-qualification-evidence-gate.svg`
 - `assets/diagrams/openclaw-gateway-access-checks.svg`
 - `assets/diagrams/uconsole-parrot-cm5-plan-and-readback.svg`
@@ -3371,7 +3376,6 @@
 - `Scripts/Python/ssh_brutekey.py`
 - `HardwareHacking/images/m5stick-cc1101-spi-profiles.svg`
 - `HardwareHacking/m5stickc-plus2-hackstarterpack.md`
-- `Cyberdeck/docs/BUILD_AND_OPERATIONS.md`
 - `Cyberdeck/docs/images/build-operations-flow.svg`
 - `CAD/OpenSCAD/images/fit-check-workflow.svg`
 - `CAD/OpenSCAD/images/gps-cradle-coordinate-section.svg`
