@@ -15,6 +15,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Counter-surveillance](../Documentation/counter-surveillance-wireless-threats.md) | [ALPR privacy review](./diagrams/alpr-privacy-review.svg) | Collection, access, sharing and retention |
 | [Flipper firmware comparison](../Documentation/flipper-firmware-comparison.md) | [Firmware migration checkpoints](./diagrams/flipper-firmware-migration.svg) | Backup, migration and recovery |
 | [Portable device SD data](../Documentation/portable-device-sd-data.md) | [Portable device data paths](./diagrams/portable-device-data-paths.svg) | Local storage and export destinations |
+| [Five, Nine & Fourteen Eyes](../OPSEC/five-nine-fourteen-eyes.md) | [Alliance rings & related forums](./diagrams/opsec-five-nine-fourteen-eyes.svg) | Who shares signals intelligence, and what that means for privacy choices |
 
 ## Automation & Identity Telemetry Visuals
 
@@ -44,6 +45,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Integration patterns](./diagrams/programming-interop-patterns.svg) | [Combining Languages](../Programming/combining-languages.md) |
 | [CLI tool anatomy](./diagrams/programming-cli-tool-anatomy.svg) | [Complete Programs](../Programming/complete-programs.md) |
 | [Four kinds of work](./diagrams/programming-security-uses-map.svg) | [Security & Operations Uses](../Programming/security-and-operations-uses.md) |
+| [Common anatomy of a program](./diagrams/programming-common-anatomy.svg) | [Common Traits](../Programming/common-traits.md) |
 
 ## Cabling Section Visuals
 

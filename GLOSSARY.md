@@ -2,7 +2,7 @@
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](./Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
-_Last reviewed: 2026-11-29 (supply-chain, Kubernetes, backup and recovery, and web/API terms added from primary sources)_
+_Last reviewed: 2026-12-07 (intelligence-alliance terms added; supply-chain, Kubernetes, backup and recovery, and web/API terms added 2026-11-29 from primary sources)_
 
 A quick reference for acronyms and terms used across this repository. Terms are grouped by domain; within each group they are alphabetical. Link to a term with an anchor, e.g. `[C2](GLOSSARY.md#c2--command-and-control)`.
 
@@ -12,11 +12,13 @@ A quick reference for acronyms and terms used across this repository. Terms are 
 - **CIA Triad:** Confidentiality, Integrity, Availability — the three core goals of information security.
 - **CVE — Common Vulnerabilities and Exposures:** A public identifier for a specific known vulnerability (e.g., `CVE-2024-3094`).
 - **CVSS — Common Vulnerability Scoring System:** A 0–10 severity score for a vulnerability.
+- **Five Eyes (FVEY):** The signals-intelligence partnership of Australia, Canada, New Zealand, the United Kingdom and the United States under the UKUSA Agreement; "Nine Eyes" and "Fourteen Eyes" are informal labels for wider groupings with European partners. See [OPSEC/five-nine-fourteen-eyes.md](OPSEC/five-nine-fourteen-eyes.md).
 - **IoC — Indicator of Compromise:** An artifact (hash, IP, domain, filename) that suggests a breach.
 - **OPSEC — Operations Security:** A process for identifying and protecting sensitive information about an operation from adversarial observation and analysis.
 - **PoC — Proof of Concept:** Minimal code/steps demonstrating that a vulnerability is exploitable.
 - **RoE — Rules of Engagement:** The agreed scope, timing, and constraints of an authorized security engagement.
 - **TTP — Tactics, Techniques, and Procedures:** The behavioral patterns of an adversary, as catalogued by MITRE ATT&CK.
+- **UKUSA — United Kingdom–United States Agreement:** The 1946 signals-intelligence agreement (originally BRUSA) later extended to Canada, Australia and New Zealand; the legal basis of the Five Eyes. See [OPSEC/five-nine-fourteen-eyes.md](OPSEC/five-nine-fourteen-eyes.md).
 
 ## Offensive / Red Team
 
@@ -53,7 +55,9 @@ A quick reference for acronyms and terms used across this repository. Terms are 
 
 - **OSINT — Open-Source Intelligence:** Intelligence gathered from publicly available sources. See [OSINT/OSINT_GUIDE.md](OSINT/OSINT_GUIDE.md).
 - **Pivot (OSINT):** Using one identifier (email, username, domain) to discover linked identifiers.
+- **SIGINT — Signals Intelligence:** Intelligence derived from intercepted communications (COMINT) and other electronic signals (ELINT). See [OPSEC/five-nine-fourteen-eyes.md](OPSEC/five-nine-fourteen-eyes.md) and [SDR](SDR/README.md).
 - **SOCMINT — Social Media Intelligence:** OSINT derived specifically from social platforms.
+- **SSEUR — SIGINT Seniors Europe:** A forum of SIGINT agency heads, formed in 1982, comprising the Five Eyes and nine European partners as of 2013 documents; commonly called "Fourteen Eyes". See [OPSEC/five-nine-fourteen-eyes.md](OPSEC/five-nine-fourteen-eyes.md).
 - **TI — Threat Intelligence:** Operationalized knowledge about adversaries and their infrastructure. See [Tradecraft/osint-threat-intel.md](Tradecraft/osint-threat-intel.md).
 
 ## Cryptography & Encoding

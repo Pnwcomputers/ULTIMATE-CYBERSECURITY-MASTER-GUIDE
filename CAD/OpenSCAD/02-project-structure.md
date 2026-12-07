@@ -274,6 +274,7 @@ The example ships a ready-made [`check.sh`](./examples/gps-cradle/check.sh): it 
 - [Fundamentals](./01-fundamentals.md)
 - [Mockups & Fit Checks](./03-mockups-and-fit-checks.md)
 - [GPS Cradle Tutorial](./04-tutorial-gps-cradle.md)
+- [Common Traits Across Languages](../../Programming/common-traits.md): the same header → parameters → modules → entry layout in Bash, Python, Go and other languages
 - [Official Customizer documentation](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/Customizer)
 
 ---

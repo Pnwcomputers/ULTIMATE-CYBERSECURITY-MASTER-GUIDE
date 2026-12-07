@@ -67,7 +67,7 @@ Match egress and isolation to the task, document the expected route, and validat
 A VPN is one possible routing control, not a baseline requirement. Before adding another network provider, identify what a VPN would hide and what would remain visible.
 A correctly configured VPN hides the direct connection to destination services from the local network; the network can still see the VPN endpoint and traffic patterns. Destination services see the VPN exit address. Trust shifts to the VPN provider, which can observe connection metadata; HTTPS separately protects web content in transit. A VPN does not protect identity-bearing logins, browser fingerprints, or traffic from apps outside the tunnel. Provider features, server availability, and settings change; consult the provider's current documentation. [Mullvad's current app guide](https://mullvad.net/en/help/using-mullvad-vpn-app) documents its own options, including DAITA and multihop, with configuration and availability caveats.
 
-Provider features, including port forwarding, can change; check current documentation when a task depends on them. Adding another VPN changes which providers and networks you trust, but does not by itself establish anonymity.
+Provider features, including port forwarding, can change; check current documentation when a task depends on them. Adding another VPN changes which providers and networks you trust, but does not by itself establish anonymity. Provider jurisdiction is one input, not a verdict: [Five, Nine & Fourteen Eyes](./five-nine-fourteen-eyes.md) explains the alliances and the lawful-access laws that matter more than alliance membership.
 
 ---
 

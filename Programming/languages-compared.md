@@ -141,6 +141,7 @@ Ratings are relative and assume typical use, not theoretical limits.
 
 ## See Also
 
+- [Common Traits Across Languages](./common-traits.md): the layout, building blocks and naming rules all of these languages share
 - [Combining Languages](./combining-languages.md): how these languages hand data to each other, and the incompatibilities to watch for
 - [Security & Operations Uses](./security-and-operations-uses.md): task-by-task language choices with repository examples
 - [Language and interoperability contract guide](../Data-Engineering/CLI-Programming/language-and-interoperability.md)

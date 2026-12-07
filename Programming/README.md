@@ -21,6 +21,7 @@ This section teaches programming the way a working IT and security technician us
 
 | Goal | Recommended Route |
 |---|---|
+| Learn the structure every language shares (layout, variables, functions, errors, naming) | [Common Traits Across Languages](./common-traits.md) |
 | Decide which language to learn or use next | [Languages Compared](./languages-compared.md) |
 | Make Bash, PowerShell, Python and Go work together | [Combining Languages](./combining-languages.md) |
 | See how each language is used for defense, testing, operations and record keeping | [Security & Operations Uses](./security-and-operations-uses.md) |
@@ -61,12 +62,13 @@ python3 -m unittest discover -s Programming/programs -p 'test_*.py' -v
 
 ## Learning Path
 
-1. **Pick one glue language and one "real" language.** For most technicians that is Bash *or* PowerShell (whichever matches the machines you touch most) plus Python. See [Languages Compared](./languages-compared.md#which-two-languages-first).
-2. **Read one complete program end to end** before writing your own: [auth_log_triage.py](./complete-programs.md#ssh-authentication-log-triage) is the best first read.
-3. **Copy a template**, change one thing, run it with `--help`, then with a dry run.
-4. **Learn the contract between tools:** JSON on stdout, messages on stderr, a meaningful exit code. See [Combining Languages](./combining-languages.md).
-5. **Add a test with a fixture** for each bug you fix. The tests in [`test_programs.py`](./programs/test_programs.py) show the pattern.
-6. **Graduate to compiled tools** when you need a single binary or strict memory safety: [port_policy_check](./complete-programs.md#tcp-port-policy-check-go), then the [Rust labs](../Rust/labs/README.md).
+1. **Learn the shared skeleton first.** Every language in this section uses the same layout (header, imports, constants, functions, entry point, exit status); see [Common Traits](./common-traits.md).
+2. **Pick one glue language and one "real" language.** For most technicians that is Bash *or* PowerShell (whichever matches the machines you touch most) plus Python. See [Languages Compared](./languages-compared.md#which-two-languages-first).
+3. **Read one complete program end to end** before writing your own: [auth_log_triage.py](./complete-programs.md#ssh-authentication-log-triage) is the best first read.
+4. **Copy a template**, change one thing, run it with `--help`, then with a dry run.
+5. **Learn the contract between tools:** JSON on stdout, messages on stderr, a meaningful exit code. See [Combining Languages](./combining-languages.md).
+6. **Add a test with a fixture** for each bug you fix. The tests in [`test_programs.py`](./programs/test_programs.py) show the pattern.
+7. **Graduate to compiled tools** when you need a single binary or strict memory safety: [port_policy_check](./complete-programs.md#tcp-port-policy-check-go), then the [Rust labs](../Rust/labs/README.md).
 
 ## Rules Every Program Here Follows
 

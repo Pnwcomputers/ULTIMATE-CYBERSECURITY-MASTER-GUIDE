@@ -63,7 +63,7 @@ Treat provider statements as claims to verify, not guarantees. Compare current d
 | Can the service meet operational needs? | Stable exit locations, protocol support, DNS behavior, accessibility, support, and any client allowlisting requirement |
 | What are the legal and business risks? | Operator entity, infrastructure partners, ownership changes, and applicable legal process |
 
-Country membership labels alone are not a useful provider score. Legal process, provider architecture, evidence retention, ownership, and the user's own identifiers all matter. Avoid unsupported “best VPN” rankings, fixed-price tables, and blanket claims that a jurisdiction makes a provider safe or unsafe.
+Country membership labels alone are not a useful provider score (see [Five, Nine & Fourteen Eyes](../OPSEC/five-nine-fourteen-eyes.md) for what those alliances are and the laws that actually reach providers). Legal process, provider architecture, evidence retention, ownership, and the user's own identifiers all matter. Avoid unsupported “best VPN” rankings, fixed-price tables, and blanket claims that a jurisdiction makes a provider safe or unsafe.
 
 A free service is not automatically malicious, and a paid service is not automatically private. Evaluate funding, data practices, independent review, and technical behavior.
 

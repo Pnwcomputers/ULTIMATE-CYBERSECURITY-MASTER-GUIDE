@@ -117,6 +117,7 @@ This directory covers **operational security for authorized security work and pr
 | **[Encrypted USB Drives and Removable Storage](../Cryptography/encrypted-storage.md)** | Choose vetted encrypted storage, back up and validate recovery. | BitLocker, LUKS, VeraCrypt, hardware drives, PhantomDrive research limits, and client evidence handling. |
 | **[Hardware Security Keys and Passkeys](../Cryptography/security-keys-passkeys.md)** | Protect accounts used in portable field workflows. | FIDO2, SoloKeys, device-bound/synced passkeys, token custody and recovery. |
 | **[press-freedom/README.md](./press-freedom/README.md)** | Protect journalists, newsrooms and confidential sources. | [Computers/phones/networks](./press-freedom/device-network-protection.md), [retention/disposal](./press-freedom/data-retention-removal.md), and [duress/seizure response](./press-freedom/duress-seizure-response.md). |
+| **[five-nine-fourteen-eyes.md](./five-nine-fourteen-eyes.md)** | What the Five, Nine and Fourteen Eyes intelligence alliances are, who belongs, what they do and how they are overseen. | UKUSA history, member agencies, SSEUR/SSPAC, FIORC oversight, myths vs facts, UK/Australia/US lawful-access laws, provider-choice guidance. |
 | **[anonymity-layering.md](./anonymity-layering.md)** | Choose network routes and compartments by task and threat model; VPN use is optional. | Threat-model-driven layering, self-owned VPS exits, paid residential proxy workflows, proxychains-ng leak prevention. |
 
 | **[Proxy types and Froxy research](./proxy-reference-froxy.md)** | Understand HTTP/HTTPS/SOCKS, DNS leaks and free-list discovery risks. | Lab-only Froxy library review; why untrusted proxies are inappropriate for client evidence and source protection. |
@@ -242,7 +243,7 @@ Architecture and retention details: [Whonix design](https://www.whonix.org/wiki/
 
 **A VPN is optional.** Use one only when your threat model or organizational policy identifies a specific benefit and accounts for the provider, routing, and failure risks. A VPN does not inherently improve Tor anonymity; the Tor Project generally does not recommend combining VPN and Tor except for advanced users who understand the configuration and tradeoffs. [^tor-vpn]
 
-A correctly configured full-tunnel VPN encrypts traffic between the device and the VPN endpoint and reduces direct exposure to the local network and ISP. The provider becomes another party you must trust. Continue using HTTPS, supported updates, endpoint protections, and identity separation.
+A correctly configured full-tunnel VPN encrypts traffic between the device and the VPN endpoint and reduces direct exposure to the local network and ISP. The provider becomes another party you must trust. Judge that trust on logging, ownership, audits and the laws that can compel the provider, not on alliance labels alone; see [Five, Nine & Fourteen Eyes](./five-nine-fourteen-eyes.md). Continue using HTTPS, supported updates, endpoint protections, and identity separation.
 
 | Environment | Recommended Approach | Important Qualification |
 |-------------|----------------------|-------------------------|
@@ -462,6 +463,7 @@ Avoid guarantees such as “untraceable,” “zero leaks,” or “leaves no ev
 - [Whonix + Kicksecure USB Setup Guide](./whonix-kicksecure-usb-guide.md)
 - [Tails USB Setup Guide](./tails-usb-setup-guide.md)
 - [Anonymity Layering for OSINT & Active Engagements](./anonymity-layering.md)
+- [Five, Nine & Fourteen Eyes: Intelligence-Sharing Alliances](./five-nine-fourteen-eyes.md)
 - [Tradecraft](../Tradecraft/)
 - [Master Index](../README.md)
 

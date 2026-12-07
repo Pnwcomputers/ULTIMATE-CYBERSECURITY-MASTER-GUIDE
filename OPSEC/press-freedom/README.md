@@ -33,7 +33,7 @@ Before starting a story or assignment, ask:
 
 1. Whose physical safety, liberty, livelihood or reputation could be affected?
 2. Which identities, devices, location data, photos, metadata, cloud accounts, logs and colleagues can connect a source to the reporting?
-3. Who could demand, seize, steal, image or remotely access the data? What is their technical and legal power?
+3. Who could demand, seize, steal, image or remotely access the data? What is their technical and legal power? (For providers in Five Eyes countries, see [Five, Nine & Fourteen Eyes](../five-nine-fourteen-eyes.md#laws-worth-knowing-in-five-eyes-countries).)
 4. Can information be **collected less often**, **stored for less time**, **pseudonymized**, or **kept out of the journalist's personal device**?
 5. What must be preserved for journalism, legal, evidentiary, contractual or regulatory reasons?
 6. Who has authority to approve access, retention, transfer, destruction and emergency response?
@@ -96,6 +96,7 @@ Protecting journalism and sources is an important purpose, but this guide **does
 - [OPSEC fundamentals](../README.md)
 - [Tails portable workstation guide](../tails-usb-setup-guide.md)
 - [Whonix/Kicksecure](../whonix-kicksecure-usb-guide.md)
+- [Five, Nine & Fourteen Eyes](../five-nine-fourteen-eyes.md): which intelligence alliances and lawful-access laws may reach a provider
 - [Encrypted storage and backups](../../Cryptography/encrypted-storage.md)
 - [FIDO2 security keys and passkeys](../../Cryptography/security-keys-passkeys.md)
 

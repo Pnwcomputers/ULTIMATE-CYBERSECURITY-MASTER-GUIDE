@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" aria-labelledby="title desc">
+<title id="title">Five, Nine &amp; Fourteen Eyes: who is in which ring</title><desc id="desc">Three nested rings. The inner ring is the Five Eyes signals-intelligence alliance under the UKUSA Agreement: the United States (NSA), United Kingdom (GCHQ), Canada (CSE), Australia (ASD) and New Zealand (GCSB). The middle ring, often called Nine Eyes, adds Denmark, France, the Netherlands and Norway. The outer ring, often called Fourteen Eyes and formally SIGINT Seniors Europe (SSEUR), adds Belgium, Germany, Italy, Spain and Sweden. A side panel notes SIGINT Seniors Pacific (SSPAC), whose members beyond the Five Eyes included South Korea, Singapore, Thailand, France and India as of 2013, and that the outer groups are cooperation forums between agencies, not a treaty alliance.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="1000.0" height="660.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Five, Nine &amp; Fourteen Eyes: who is in which ring</text>
+<text x="30.0" y="70.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="normal" text-anchor="start">Membership of the outer rings comes from leaked 2013 documents and reporting; governments do not publish it.</text>
+<circle cx="340.0" cy="380.0" r="270.0" fill="#faeddc" stroke="#99551d" stroke-width="2"/>
+<circle cx="340.0" cy="380.0" r="190.0" fill="#e0f3ef" stroke="#19716a" stroke-width="2"/>
+<circle cx="340.0" cy="380.0" r="112.0" fill="#edf5ff" stroke="#376383" stroke-width="2.2"/>
+<text x="340.0" y="308.0" fill="#376383" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" text-anchor="middle">FIVE EYES (UKUSA)</text>
+<text x="340.0" y="336.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="middle">US · NSA</text>
+<text x="340.0" y="357.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="middle">UK · GCHQ</text>
+<text x="340.0" y="378.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="middle">Canada · CSE</text>
+<text x="340.0" y="399.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="middle">Australia · ASD</text>
+<text x="340.0" y="420.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="middle">New Zealand · GCSB</text>
+<text x="340.0" y="232.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="middle">NINE EYES (informal label)</text>
+<text x="228.0" y="280.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle">Denmark</text>
+<text x="452.0" y="280.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle">France</text>
+<text x="224.0" y="506.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle">Netherlands</text>
+<text x="452.0" y="502.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle">Norway</text>
+<text x="340.0" y="148.0" fill="#99551d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" text-anchor="middle">FOURTEEN EYES</text>
+<text x="340.0" y="170.0" fill="#99551d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" text-anchor="middle">SIGINT Seniors Europe (SSEUR)</text>
+<text x="112.0" y="320.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle">Belgium</text>
+<text x="568.0" y="320.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle">Germany</text>
+<text x="108.0" y="470.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle">Italy</text>
+<text x="572.0" y="470.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle">Spain</text>
+<text x="340.0" y="616.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle">Sweden</text>
+<rect x="650.0" y="100.0" width="320.0" height="238.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M650 110 a10 10 0 0 1 10 -10 h300 a10 10 0 0 1 10 10 v24 h-320 z" fill="#315370" stroke="none"/>
+<text x="664.0" y="123.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Related forums</text>
+<text x="666.0" y="168.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">SSEUR: founded 1982 with nine members,</text>
+<text x="666.0" y="189.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">focused then on the Soviet military.</text>
+<text x="666.0" y="210.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">SSPAC (founded 2005): Five Eyes plus</text>
+<text x="666.0" y="231.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">South Korea, Singapore, Thailand;</text>
+<text x="666.0" y="252.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">France and India by 2013.</text>
+<text x="666.0" y="273.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">Third parties share selectively; they</text>
+<text x="666.0" y="294.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">are not bound by the UKUSA Agreement.</text>
+<rect x="650.0" y="356.0" width="320.0" height="234.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M650 366 a10 10 0 0 1 10 -10 h300 a10 10 0 0 1 10 10 v24 h-320 z" fill="#376383" stroke="none"/>
+<text x="664.0" y="379.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">What it is (and is not)</text>
+<text x="666.0" y="424.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">Is: agency-to-agency SIGINT sharing,</text>
+<text x="666.0" y="445.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">joint advisories, shared standards.</text>
+<text x="666.0" y="466.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">Is not: one law, one database, or a</text>
+<text x="666.0" y="487.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">reason a VPN in a non-member country</text>
+<text x="666.0" y="508.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">is automatically safe. Your provider's</text>
+<text x="666.0" y="529.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">logs, ownership and local law matter</text>
+<text x="666.0" y="550.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">more than which ring a country is in.</text>
+</svg>

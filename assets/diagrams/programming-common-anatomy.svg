@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" role="img" aria-labelledby="title desc">
+<title id="title">Common anatomy of a program, in seven languages</title><desc id="desc">A table. Rows are the shared sections of a program in reading order: header, imports or settings, constants, types, functions, entry point and exit status. Columns show the syntax for Bash, PowerShell, Python, Go, C, Rust and JavaScript. A footer notes that OpenSCAD models put Customizer parameters at the top before the first module, and Arduino sketches put pins and settings at the top and then use setup() once and loop() repeatedly.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="1100.0" height="640.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Common anatomy of a program, in seven languages</text>
+<text x="30.0" y="70.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Same rows in every language; only the cells change. Read top to bottom.</text>
+<rect x="160.0" y="92.0" width="130.0" height="36.0" rx="8" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="225.0" y="116.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Bash</text>
+<rect x="294.0" y="92.0" width="130.0" height="36.0" rx="8" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="359.0" y="116.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">PowerShell</text>
+<rect x="428.0" y="92.0" width="130.0" height="36.0" rx="8" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="493.0" y="116.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Python</text>
+<rect x="562.0" y="92.0" width="130.0" height="36.0" rx="8" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="627.0" y="116.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Go</text>
+<rect x="696.0" y="92.0" width="130.0" height="36.0" rx="8" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="761.0" y="116.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">C</text>
+<rect x="830.0" y="92.0" width="130.0" height="36.0" rx="8" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="895.0" y="116.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Rust</text>
+<rect x="964.0" y="92.0" width="130.0" height="36.0" rx="8" fill="#376383" stroke="none" stroke-width="1.4"/>
+<text x="1029.0" y="116.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">JavaScript</text>
+<rect x="30.0" y="136.0" width="1066.0" height="50.0" rx="8" fill="#edf5ff" stroke="none" stroke-width="1.4"/>
+<text x="42.0" y="167.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="start">1 Header</text>
+<text x="225.0" y="167.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">#!/usr/bin/env bash</text>
+<text x="359.0" y="167.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">&lt;# .SYNOPSIS #&gt;</text>
+<text x="493.0" y="167.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">#!/usr/bin/env python3</text>
+<text x="627.0" y="167.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">// Package doc</text>
+<text x="761.0" y="167.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">/* comment */</text>
+<text x="895.0" y="167.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">//! crate docs</text>
+<text x="1029.0" y="167.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">#!/usr/bin/env node</text>
+<rect x="30.0" y="192.0" width="1066.0" height="50.0" rx="8" fill="#e0f3ef" stroke="none" stroke-width="1.4"/>
+<text x="42.0" y="223.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="start">2 Imports</text>
+<text x="225.0" y="223.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">set -euo pipefail</text>
+<text x="359.0" y="223.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">param() first</text>
+<text x="493.0" y="223.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">import sys</text>
+<text x="627.0" y="223.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">import (...)</text>
+<text x="761.0" y="223.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">#include &lt;stdio.h&gt;</text>
+<text x="895.0" y="223.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">use std::fs;</text>
+<text x="1029.0" y="223.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">import fs from 'fs'</text>
+<rect x="30.0" y="248.0" width="1066.0" height="50.0" rx="8" fill="#edf5ff" stroke="none" stroke-width="1.4"/>
+<text x="42.0" y="279.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="start">3 Constants</text>
+<text x="225.0" y="279.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">readonly MAX=5</text>
+<text x="359.0" y="279.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">$MaxPort = 5</text>
+<text x="493.0" y="279.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">MAX = 5</text>
+<text x="627.0" y="279.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">const max = 5</text>
+<text x="761.0" y="279.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">#define MAX 5</text>
+<text x="895.0" y="279.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">const MAX: u32 = 5;</text>
+<text x="1029.0" y="279.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">const MAX = 5;</text>
+<rect x="30.0" y="304.0" width="1066.0" height="50.0" rx="8" fill="#e0f3ef" stroke="none" stroke-width="1.4"/>
+<text x="42.0" y="335.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="start">4 Types</text>
+<text x="225.0" y="335.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">(arrays only)</text>
+<text x="359.0" y="335.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">class</text>
+<text x="493.0" y="335.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">@dataclass</text>
+<text x="627.0" y="335.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">type T struct{}</text>
+<text x="761.0" y="335.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">struct t {...};</text>
+<text x="895.0" y="335.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">struct / enum</text>
+<text x="1029.0" y="335.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">class T {}</text>
+<rect x="30.0" y="360.0" width="1066.0" height="50.0" rx="8" fill="#edf5ff" stroke="none" stroke-width="1.4"/>
+<text x="42.0" y="391.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="start">5 Functions</text>
+<text x="225.0" y="391.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">name() { ...; }</text>
+<text x="359.0" y="391.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">function Verb-Noun {}</text>
+<text x="493.0" y="391.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">def name():</text>
+<text x="627.0" y="391.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">func name()</text>
+<text x="761.0" y="391.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">int name(void)</text>
+<text x="895.0" y="391.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">fn name()</text>
+<text x="1029.0" y="391.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">function name()</text>
+<rect x="30.0" y="416.0" width="1066.0" height="50.0" rx="8" fill="#e0f3ef" stroke="none" stroke-width="1.4"/>
+<text x="42.0" y="447.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="start">6 Entry point</text>
+<text x="225.0" y="447.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">main "$@"</text>
+<text x="359.0" y="447.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">script body</text>
+<text x="493.0" y="447.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">if __name__ ==</text>
+<text x="627.0" y="447.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">func main()</text>
+<text x="761.0" y="447.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">int main(void)</text>
+<text x="895.0" y="447.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">fn main()</text>
+<text x="1029.0" y="447.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">main();</text>
+<rect x="30.0" y="472.0" width="1066.0" height="50.0" rx="8" fill="#edf5ff" stroke="none" stroke-width="1.4"/>
+<text x="42.0" y="503.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="start">7 Exit status</text>
+<text x="225.0" y="503.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">exit 1</text>
+<text x="359.0" y="503.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">exit 1</text>
+<text x="493.0" y="503.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">sys.exit(1)</text>
+<text x="627.0" y="503.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">os.Exit(1)</text>
+<text x="761.0" y="503.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">return 1;</text>
+<text x="895.0" y="503.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">process::exit(1)</text>
+<text x="1029.0" y="503.0" fill="#13283c" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="normal" text-anchor="middle">process.exitCode=1</text>
+<rect x="30.0" y="532.0" width="1040.0" height="92.0" rx="10" fill="#faeddc" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="48.0" y="562.0" fill="#99551d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" text-anchor="start">Same skeleton outside general-purpose code</text>
+<text x="48.0" y="588.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">OpenSCAD: header comment → Customizer parameters before the first module → module definitions → top-level render call</text>
+<text x="48.0" y="610.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">Arduino / ESP32: header comment → pin and setting constants → helper functions → setup() runs once → loop() repeats</text>
+</svg>
