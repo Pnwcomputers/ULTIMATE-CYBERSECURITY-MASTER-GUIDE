@@ -32,6 +32,8 @@
 
 **November 11, 2026 source audits:** [Complete 167-Cell Disposition](MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) (with [machine-readable manifest](MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json)) distinguishes corrected missing table headings from intentionally empty case/measurement templates. [External Link Sweep](EXTERNAL-LINK-AUDIT-2026-11-11.md) and [full 205-outcome JSON](EXTERNAL-LINK-AUDIT-2026-11-11.json) identify concrete 404 repairs separately from 403/429/timeout uncertainties. The [December 3 recheck](EXTERNAL-LINK-RECHECK-2026-12-03.md) replaces the dead links from the November 30 weekly sweep and confirms that its GitHub 503s were throttling. [Audit queue dispositions](AUDIT-QUEUE-DISPOSITIONS.json) record the line-level review decisions the monthly audit queue now honors.
 
+**Navigation and illustrations:** [Guide Navigation & Visual Expansion](guide-navigation-and-visual-expansion.md) records the link and image census, the highest-value gaps, and the checks for future additions.
+
 **Repository-wide quality review:** [Verification & Content Completeness Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) covers source provenance, technical claims, testable examples, placeholders, external links, confidence levels, and evidence retention. [Maintenance, Workers & Automation](REPOSITORY-MAINTENANCE-OPERATIONS.md) covers the CI jobs, local setup, scheduled triage, source-control protections and task lifecycle.
 
 ## Expanded Device & Firmware Coverage
@@ -137,6 +139,7 @@ This directory contains comprehensive technical documentation, operational proce
 | [Passive Bluetooth Scanning & Sniffing](./bluetooth-passive-scanning-sniffing.md) | Passive/active BLE, `bluetoothctl`, `btmon`, raw sniffers, privacy and address rotation | Protocol guide |
 | [SBC, Firmware & Radio Add-Ons](./sbc-radio-addon-compatibility.md) | Raspberry Pi, uConsole, ESP32/Flipper, USB Wi-Fi/BLE, CC1101, PN532, nRF24, GPS & Pi HATs | Compatibility matrix |
 | [LAN TAPs & Network Visibility](./network-taps-and-packet-visibility.md) | Great Scott Throwing Star, copper/fiber TAP, 1G+ active, SPAN, breakout and IDS | Network guide |
+| [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) | Ethernet and fiber/SFP, AV, RF connectors, channel length and loss | Physical-layer guide |
 
 ### Defensive Wireless, DNS, MITM & Segmentation Playbooks
 
@@ -193,6 +196,7 @@ This directory contains comprehensive technical documentation, operational proce
 ### Programming & Scripting
 | File | Description | Size/Type |
 | :--- | :--- | :--- |
+| [CLI Programming & Automation](../Data-Engineering/CLI-Programming/README.md) | Runnable local examples, language selection, shell interop and reusable templates | Learning path |
 | [python.md](./python.md) | Python programming reference for security applications | Reference |
 | **[curated-technical-docs.md](./curated-technical-docs.md)** | Select links from Beautiful Docs for software, security labs, writing and documentation tooling | Curated links |
 | [arduinoIDE.md](./arduinoIDE.md) | Arduino IDE general setup & configuration guide | Guide |

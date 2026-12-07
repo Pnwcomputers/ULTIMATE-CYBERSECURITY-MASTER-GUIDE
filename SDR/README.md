@@ -25,6 +25,8 @@
 
 ## Dedicated Firmware Labs
 
+Before choosing a receiver or antenna, compare [RF cable, connector and loss considerations](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) with the [NanoVNA cable measurement guide](nanovna/06-cables-filters-other-uses.md). A connector that fits does not establish impedance or band compatibility.
+
 | Resource | Role & Compatibility Boundary |
 |---|---|
 | [Evil Crow RF V2](./evil-crow-rf-v2.md) | Matched firmware/web assets and narrowband receiver validation. |

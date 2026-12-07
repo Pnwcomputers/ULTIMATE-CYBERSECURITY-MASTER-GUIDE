@@ -12,6 +12,8 @@
 > [!TIP]
 > **New to Python?** This page assumes Python fundamentals and starts at ctypes and debuggers. Begin with the beginner path in the master guide: [Python for Security Professionals](../ultimate_cybersecurity_master_guide.md#python-for-security-professionals) (data types, string formatting, file I/O, JSON, TCP client/server and a port-check example) and [Python Automation Scripts](../ultimate_cybersecurity_master_guide.md#python-automation-scripts) (file-system automation). For shell automation, see the [Bash Scripting Cheat Sheet](../Scripts/Bash/bash_scripting_cheat-sheet.md).
 
+For complete programs with local test data, error handling, and reusable patterns for everyday automation, start with [CLI Programming & Automation](../Data-Engineering/CLI-Programming/README.md).
+
 ## 🎯 Purpose
 Quick-reference for Python scripting in security contexts - covering ctypes/WinAPI bindings, manual and PyDbg/Immunity debugging, fuzzing (including legacy Sulley), IDAPython and PyEMU reverse engineering automation, plus short socket, HTTP and subprocess patterns.
 

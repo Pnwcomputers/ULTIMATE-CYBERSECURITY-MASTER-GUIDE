@@ -1,0 +1,36 @@
+# 💻 CLI Programming & Automation
+
+**Build small, reviewable tools for IT operations, data assessment and defensive security.**
+
+[Data Engineering](../README.md) · [Script collection](../../Scripts/README.md) · [Master guide](../../README.md) · [Responsible use](../../LEGAL.md)
+
+## Start here
+
+| I want to… | Start with |
+|---|---|
+| Pick a language or make different tools work together | [Language and interoperability guide](./language-and-interoperability.md) |
+| Build and run complete programs, with each important function explained | [Worked labs](./worked-labs.md) |
+| Copy a pattern for ad hoc work or bootstrap a script | [Recipes and reusable templates](./recipes-and-templates.md) |
+| Find code already in this repository by language and purpose | [Script and program map](./script-map.md) |
+
+![A shell or scheduler passes arguments to a collector, which sends schema-versioned output to a validator; diagnostics use standard error, and any failed stage prevents a report from being committed.](../../assets/diagrams/cli-automation-contract.svg)
+
+*Keep computation behind a clear input/output contract. The wrapper sequences stages, while each stage validates its own inputs.*
+
+## Why learn this?
+
+Repeatable scripts make it easier to show what you checked, distinguish missing information from a clean result, and rerun the same workflow when a client or teammate asks for evidence. Start with the repetitive work: inventory exports, backup review queues, file naming plans, and document search. Keep inputs small and fictional until your tests pass.
+
+- **IT and housekeeping:** normalize CSV exports and derive a review queue. Keep an immutable original and write derived results separately.
+- **Record keeping:** capture the source, tool version, exit result and output date. Minimize identifying data and avoid copying secrets into reports.
+- **Defensive security:** parse logs already collected with permission, compare approved configuration snapshots, and produce reviewable evidence. An observation is not a verdict.
+- **Authorized assessment:** CLI languages also support reporting and evidence normalization in manually scoped red-team or purple-team work. In this subsection, that means reading existing assessor-supplied artifacts and comparing expected versus observed outcomes against an agreed scope, not probing targets, reproducing exploits, handling credentials, or automating attack actions.
+
+## Learning sequence
+
+1. Run the [offline labs](./worked-labs.md#run-the-complete-workflow) against the bundled inputs and compare expected output.
+2. Read the [function breakdowns](./worked-labs.md#follow-the-functions) and change exactly one fixture field at a time.
+3. Write down your own [interchange contract](./language-and-interoperability.md#design-an-interchange-contract) before adding a second language.
+4. Add fixtures for malformed data, missing permissions, and empty input. Treat a failed job as unknown state, not zero findings.
+
+For larger systems, continue with [data pipeline foundations](../Phase1/README.md), [secure data pipelines](../data_pipelines.md), [computational foundations](../../Algorithms/README.md) and [memory-safe CLI labs](../../Rust/labs/README.md).
