@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title desc">
+<title id="title">One skill set, four kinds of work</title><desc id="desc">Four columns. Defense: log triage, integrity monitoring, firewall policy checks and detection-as-code, typically Python and SIEM queries. Authorized testing: scope files, scanner-output parsing, protocol labs and reporting, typically Python and Bash. IT operations: health snapshots, onboarding, patching and backup tests, typically PowerShell and Bash. Data and records: API collection, inventory matching, file housekeeping and evidence manifests, typically Python and SQL. Every column ends with a reviewable output and a record of how it was produced.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="500.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">One skill set, four kinds of work</text>
+<rect x="30.0" y="80.0" width="211.0" height="330.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M30 90 a10 10 0 0 1 10 -10 h191 a10 10 0 0 1 10 10 v24 h-211 z" fill="#19716a" stroke="none"/>
+<text x="44.0" y="103.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Defense</text>
+<circle cx="54.0" cy="145.0" r="5.0" fill="#19716a" stroke="none" stroke-width="1.5"/>
+<text x="68.0" y="150.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">log triage</text>
+<circle cx="54.0" cy="191.0" r="5.0" fill="#19716a" stroke="none" stroke-width="1.5"/>
+<text x="68.0" y="196.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">file integrity</text>
+<circle cx="54.0" cy="237.0" r="5.0" fill="#19716a" stroke="none" stroke-width="1.5"/>
+<text x="68.0" y="242.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">port-policy checks</text>
+<circle cx="54.0" cy="283.0" r="5.0" fill="#19716a" stroke="none" stroke-width="1.5"/>
+<text x="68.0" y="288.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">detection-as-code</text>
+<rect x="42.0" y="340.0" width="187.0" height="52.0" rx="8" fill="#eef1f4" stroke="none" stroke-width="1.4"/>
+<text x="135.5" y="361.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Typical</text>
+<text x="135.5" y="382.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Python · SIEM query</text>
+<rect x="256.0" y="80.0" width="211.0" height="330.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M256 90 a10 10 0 0 1 10 -10 h191 a10 10 0 0 1 10 10 v24 h-211 z" fill="#99551d" stroke="none"/>
+<text x="270.0" y="103.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Authorized testing</text>
+<circle cx="280.0" cy="145.0" r="5.0" fill="#99551d" stroke="none" stroke-width="1.5"/>
+<text x="294.0" y="150.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">scope as a file</text>
+<circle cx="280.0" cy="191.0" r="5.0" fill="#99551d" stroke="none" stroke-width="1.5"/>
+<text x="294.0" y="196.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">parse scanner output</text>
+<circle cx="280.0" cy="237.0" r="5.0" fill="#99551d" stroke="none" stroke-width="1.5"/>
+<text x="294.0" y="242.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">protocol labs</text>
+<circle cx="280.0" cy="283.0" r="5.0" fill="#99551d" stroke="none" stroke-width="1.5"/>
+<text x="294.0" y="288.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">report evidence</text>
+<rect x="268.0" y="340.0" width="187.0" height="52.0" rx="8" fill="#eef1f4" stroke="none" stroke-width="1.4"/>
+<text x="361.5" y="361.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Typical</text>
+<text x="361.5" y="382.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Python · Bash</text>
+<rect x="482.0" y="80.0" width="211.0" height="330.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M482 90 a10 10 0 0 1 10 -10 h191 a10 10 0 0 1 10 10 v24 h-211 z" fill="#376383" stroke="none"/>
+<text x="496.0" y="103.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">IT operations</text>
+<circle cx="506.0" cy="145.0" r="5.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<text x="520.0" y="150.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">health snapshots</text>
+<circle cx="506.0" cy="191.0" r="5.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<text x="520.0" y="196.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">onboarding</text>
+<circle cx="506.0" cy="237.0" r="5.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<text x="520.0" y="242.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">patch reports</text>
+<circle cx="506.0" cy="283.0" r="5.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<text x="520.0" y="288.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">restore tests</text>
+<rect x="494.0" y="340.0" width="187.0" height="52.0" rx="8" fill="#eef1f4" stroke="none" stroke-width="1.4"/>
+<text x="587.5" y="361.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Typical</text>
+<text x="587.5" y="382.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">PowerShell · Bash</text>
+<rect x="708.0" y="80.0" width="211.0" height="330.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M708 90 a10 10 0 0 1 10 -10 h191 a10 10 0 0 1 10 10 v24 h-211 z" fill="#6b3f6b" stroke="none"/>
+<text x="722.0" y="103.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Data &amp; records</text>
+<circle cx="732.0" cy="145.0" r="5.0" fill="#6b3f6b" stroke="none" stroke-width="1.5"/>
+<text x="746.0" y="150.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">API / feed collection</text>
+<circle cx="732.0" cy="191.0" r="5.0" fill="#6b3f6b" stroke="none" stroke-width="1.5"/>
+<text x="746.0" y="196.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">inventory matching</text>
+<circle cx="732.0" cy="237.0" r="5.0" fill="#6b3f6b" stroke="none" stroke-width="1.5"/>
+<text x="746.0" y="242.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">file housekeeping</text>
+<circle cx="732.0" cy="283.0" r="5.0" fill="#6b3f6b" stroke="none" stroke-width="1.5"/>
+<text x="746.0" y="288.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">evidence manifests</text>
+<rect x="720.0" y="340.0" width="187.0" height="52.0" rx="8" fill="#eef1f4" stroke="none" stroke-width="1.4"/>
+<text x="813.5" y="361.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Typical</text>
+<text x="813.5" y="382.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Python · SQL</text>
+<rect x="30.0" y="428.0" width="900.0" height="50.0" rx="10" fill="#e0f3ef" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="480.0" y="459.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" text-anchor="middle">Every column ends the same way: reviewable output + scope + tool version + input hash</text>
+</svg>

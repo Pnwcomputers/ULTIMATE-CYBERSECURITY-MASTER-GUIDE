@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="title desc">
+<title id="title">Audio and video connectors</title><desc id="desc">Ten connectors. Digital video: HDMI, DisplayPort with one chamfered corner, and USB-C carrying DisplayPort Alt Mode. BNC for SDI video on 75 ohm coax. RJ45 used for HDBaseT and AV-over-IP. Balanced audio: XLR and quarter-inch TRS. Unbalanced audio: RCA. Speakon for loudspeakers. TOSLINK for optical digital audio.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="560.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Audio and video connectors</text>
+<text x="30.0" y="72.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Same plug, different signal: check what the port actually carries.</text>
+<rect x="30.0" y="90.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<polygon points="76.0,150.0 156.0,150.0 156.0,166.0 146.0,178.0 86.0,178.0 76.0,166.0" fill="#2b2f35" stroke="#13283c" stroke-width="1.4"/>
+<rect x="84.0" y="156.0" width="64.0" height="8.0" rx="1" fill="#d4b04a" stroke="none" stroke-width="1.4"/>
+<text x="116.0" y="250.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">HDMI</text>
+<text x="116.0" y="272.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">digital video + audio</text>
+<text x="116.0" y="292.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">certified tier per mode</text>
+<rect x="212.0" y="90.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<polygon points="260.0,150.0 336.0,150.0 336.0,170.0 328.0,178.0 260.0,178.0" fill="#2b2f35" stroke="#13283c" stroke-width="1.4"/>
+<rect x="268.0" y="157.0" width="58.0" height="8.0" rx="1" fill="#d4b04a" stroke="none" stroke-width="1.4"/>
+<text x="298.0" y="250.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">DisplayPort</text>
+<text x="298.0" y="272.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">digital video</text>
+<text x="298.0" y="292.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">DP40 / DP80 tiers</text>
+<rect x="394.0" y="90.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<rect x="450.0" y="154.0" width="60.0" height="20.0" rx="10" fill="#c9cfd6" stroke="#13283c" stroke-width="1.4"/>
+<rect x="460.0" y="161.0" width="40.0" height="6.0" rx="3" fill="#2b2f35" stroke="none" stroke-width="1.4"/>
+<text x="480.0" y="250.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">USB-C</text>
+<text x="480.0" y="272.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">DP Alt Mode / USB4</text>
+<text x="480.0" y="292.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">full-featured cable</text>
+<rect x="576.0" y="90.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="662.0" cy="164.0" r="30.0" fill="#c9cfd6" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="662.0" cy="164.0" r="22.0" fill="#ffffff" stroke="#13283c" stroke-width="1.5"/>
+<rect x="628.0" y="160.0" width="6.0" height="8.0" rx="1" fill="#8a96a3" stroke="#13283c" stroke-width="1.4"/>
+<rect x="692.0" y="160.0" width="6.0" height="8.0" rx="1" fill="#8a96a3" stroke="#13283c" stroke-width="1.4"/>
+<circle cx="662.0" cy="164.0" r="3.6" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="662.0" y="250.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">BNC (SDI)</text>
+<text x="662.0" y="272.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">75 Ω coax video</text>
+<text x="662.0" y="292.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">3G / 12G-SDI</text>
+<rect x="758.0" y="90.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<rect x="818.0" y="142.0" width="52.0" height="40.0" rx="3" fill="#e8eef3" stroke="#13283c" stroke-width="1.4"/>
+<rect x="834.0" y="182.0" width="20.0" height="8.0" rx="1" fill="#e8eef3" stroke="#13283c" stroke-width="1.4"/>
+<rect x="822.0" y="146.0" width="3.0" height="12.0" rx="0" fill="#d4b04a" stroke="none" stroke-width="1.4"/>
+<rect x="827.6" y="146.0" width="3.0" height="12.0" rx="0" fill="#d4b04a" stroke="none" stroke-width="1.4"/>
+<rect x="833.2" y="146.0" width="3.0" height="12.0" rx="0" fill="#d4b04a" stroke="none" stroke-width="1.4"/>
+<rect x="838.8" y="146.0" width="3.0" height="12.0" rx="0" fill="#d4b04a" stroke="none" stroke-width="1.4"/>
+<rect x="844.4" y="146.0" width="3.0" height="12.0" rx="0" fill="#d4b04a" stroke="none" stroke-width="1.4"/>
+<rect x="850.0" y="146.0" width="3.0" height="12.0" rx="0" fill="#d4b04a" stroke="none" stroke-width="1.4"/>
+<rect x="855.6" y="146.0" width="3.0" height="12.0" rx="0" fill="#d4b04a" stroke="none" stroke-width="1.4"/>
+<rect x="861.2" y="146.0" width="3.0" height="12.0" rx="0" fill="#d4b04a" stroke="none" stroke-width="1.4"/>
+<text x="844.0" y="250.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">RJ45</text>
+<text x="844.0" y="272.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">HDBaseT / AV-over-IP</text>
+<text x="844.0" y="292.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">not interchangeable</text>
+<rect x="30.0" y="326.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="116.0" cy="400.0" r="32.0" fill="#c9cfd6" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="104.0" cy="392.0" r="5.0" fill="#ffffff" stroke="#13283c" stroke-width="1.2"/>
+<circle cx="128.0" cy="392.0" r="5.0" fill="#ffffff" stroke="#13283c" stroke-width="1.2"/>
+<circle cx="116.0" cy="412.0" r="5.0" fill="#ffffff" stroke="#13283c" stroke-width="1.2"/>
+<rect x="112.0" y="366.0" width="8.0" height="8.0" rx="1" fill="#c9cfd6" stroke="#13283c" stroke-width="1.4"/>
+<text x="116.0" y="486.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">XLR</text>
+<text x="116.0" y="508.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">balanced mic / line</text>
+<text x="116.0" y="528.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">pin 2 hot, +48 V phantom</text>
+<rect x="212.0" y="326.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<rect x="248.0" y="393.0" width="40.0" height="14.0" rx="2" fill="#c9cfd6" stroke="#13283c" stroke-width="1.4"/>
+<rect x="288.0" y="393.0" width="18.0" height="14.0" rx="1" fill="#c9cfd6" stroke="#13283c" stroke-width="1.4"/>
+<rect x="308.0" y="393.0" width="18.0" height="14.0" rx="1" fill="#c9cfd6" stroke="#13283c" stroke-width="1.4"/>
+<path d="M328.0 393 Q344.0 400 328.0 407 Z" fill="#c9cfd6" stroke="#13283c" stroke-width="1.5"/>
+<line x1="306.0" y1="392.0" x2="306.0" y2="408.0" stroke="#13283c" stroke-width="3"/>
+<line x1="326.0" y1="392.0" x2="326.0" y2="408.0" stroke="#13283c" stroke-width="3"/>
+<text x="268.0" y="434.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="normal" text-anchor="middle">sleeve</text>
+<text x="298.0" y="434.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="normal" text-anchor="middle">ring</text>
+<text x="334.0" y="434.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="normal" text-anchor="middle">tip</text>
+<text x="298.0" y="486.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">¼″ TRS</text>
+<text x="298.0" y="508.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">balanced or stereo</text>
+<text x="298.0" y="528.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">check the gear</text>
+<rect x="394.0" y="326.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="480.0" cy="400.0" r="24.0" fill="#d4b04a" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="480.0" cy="400.0" r="14.0" fill="#ffffff" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="480.0" cy="400.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="480.0" y="486.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">RCA</text>
+<text x="480.0" y="508.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">unbalanced line, S/PDIF</text>
+<text x="480.0" y="528.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">short runs</text>
+<rect x="576.0" y="326.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="662.0" cy="400.0" r="32.0" fill="#2b2f35" stroke="#13283c" stroke-width="1.5"/>
+<circle cx="662.0" cy="400.0" r="22.0" fill="#4a525c" stroke="none" stroke-width="1.5"/>
+<rect x="658.0" y="368.0" width="8.0" height="10.0" rx="1" fill="#2b2f35" stroke="#13283c" stroke-width="1.4"/>
+<circle cx="662.0" cy="400.0" r="6.0" fill="#d4b04a" stroke="none" stroke-width="1.5"/>
+<text x="662.0" y="486.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">Speakon</text>
+<text x="662.0" y="508.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">amp → loudspeaker</text>
+<text x="662.0" y="528.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">locking, high current</text>
+<rect x="758.0" y="326.0" width="172.0" height="222.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<polygon points="824.0,382.0 864.0,382.0 864.0,408.0 854.0,418.0 834.0,418.0 824.0,408.0" fill="#2b2f35" stroke="#13283c" stroke-width="1.4"/>
+<circle cx="844.0" cy="400.0" r="5.0" fill="#e04848" stroke="none" stroke-width="1.5"/>
+<text x="844.0" y="486.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">TOSLINK</text>
+<text x="844.0" y="508.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">optical digital audio</text>
+<text x="844.0" y="528.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">plastic fiber</text>
+</svg>

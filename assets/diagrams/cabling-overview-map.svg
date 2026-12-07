@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="title desc">
+<title id="title">Cable families and what each one is for</title><desc id="desc">Six cards. Twisted-pair copper carries Ethernet, PoE and HDBaseT up to a 100 meter channel; watch the category, PoE heat and copper-clad aluminum. Fiber carries backbones and links between buildings and racks, from about 100 to 400 meters on OM4 to 10 kilometers and more on OS2; watch type match, cleaning and polarity. Coax serves antennas, SDR, TV and MoCA, with reach set by decibels of loss at the frequency; watch 50 versus 75 ohm and connector gender. Video cables (HDMI, DisplayPort, SDI) reach a few meters passively; buy the certified tier for the mode. Audio cables run long when balanced; watch ground loops and speaker gauge. Power runs are limited by voltage drop. A footer shows residential, commercial and server-room settings.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="560.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Cable families and what each one is for</text>
+<text x="30.0" y="72.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Four questions first: what signal, how far, how much power, what environment?</text>
+<rect x="30.0" y="90.0" width="286.0" height="172.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M30 100 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#2b5d8a" stroke="none"/>
+<text x="44.0" y="113.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Twisted-pair copper</text>
+<text x="44.0" y="162.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Job</text>
+<text x="104.0" y="162.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">Ethernet · PoE · HDBaseT</text>
+<text x="44.0" y="196.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Reach</text>
+<text x="104.0" y="196.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">100 m channel</text>
+<text x="44.0" y="230.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Watch</text>
+<text x="104.0" y="230.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">category, PoE heat, CCA</text>
+<rect x="337.0" y="90.0" width="286.0" height="172.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M337 100 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#7a5a12" stroke="none"/>
+<text x="351.0" y="113.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Fiber optic</text>
+<text x="351.0" y="162.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Job</text>
+<text x="411.0" y="162.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">Backbones, buildings, racks</text>
+<text x="351.0" y="196.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Reach</text>
+<text x="411.0" y="196.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">OM4 100–400 m · OS2 10 km+</text>
+<text x="351.0" y="230.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Watch</text>
+<text x="411.0" y="230.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">type match, cleaning, polarity</text>
+<rect x="644.0" y="90.0" width="286.0" height="172.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M644 100 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#1d6f73" stroke="none"/>
+<text x="658.0" y="113.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Coax (RF &amp; TV)</text>
+<text x="658.0" y="162.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Job</text>
+<text x="718.0" y="162.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">Antennas, SDR, TV, MoCA</text>
+<text x="658.0" y="196.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Reach</text>
+<text x="718.0" y="196.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">set by dB at the frequency</text>
+<text x="658.0" y="230.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Watch</text>
+<text x="718.0" y="230.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">50 vs 75 Ω, connector gender</text>
+<rect x="30.0" y="278.0" width="286.0" height="172.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M30 288 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#6b3f6b" stroke="none"/>
+<text x="44.0" y="301.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Video</text>
+<text x="44.0" y="350.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Job</text>
+<text x="104.0" y="350.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">HDMI · DisplayPort · SDI</text>
+<text x="44.0" y="384.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Reach</text>
+<text x="104.0" y="384.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">a few metres passive</text>
+<text x="44.0" y="418.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Watch</text>
+<text x="104.0" y="418.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">certified tier for the mode</text>
+<rect x="337.0" y="278.0" width="286.0" height="172.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M337 288 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#2f6b4f" stroke="none"/>
+<text x="351.0" y="301.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Audio</text>
+<text x="351.0" y="350.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Job</text>
+<text x="411.0" y="350.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">XLR · TRS · RCA · speaker</text>
+<text x="351.0" y="384.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Reach</text>
+<text x="411.0" y="384.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">balanced runs go long</text>
+<text x="351.0" y="418.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Watch</text>
+<text x="411.0" y="418.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">ground loops, speaker gauge</text>
+<rect x="644.0" y="278.0" width="286.0" height="172.0" rx="10" fill="#ffffff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M644 288 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#8a3b2e" stroke="none"/>
+<text x="658.0" y="301.0" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Power</text>
+<text x="658.0" y="350.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Job</text>
+<text x="718.0" y="350.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">DC · PoE · 70/100 V speaker</text>
+<text x="658.0" y="384.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Reach</text>
+<text x="718.0" y="384.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">set by voltage drop</text>
+<text x="658.0" y="418.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" text-anchor="start">Watch</text>
+<text x="718.0" y="418.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">gauge × length × current</text>
+<rect x="30.0" y="474.0" width="286.0" height="58.0" rx="10" fill="#e0f3ef" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="173.0" y="508.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Residential: home runs, Cat 6, RG-6</text>
+<rect x="337.0" y="474.0" width="286.0" height="58.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="480.0" y="508.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Commercial: telecom rooms, Cat 6A, CMP</text>
+<rect x="644.0" y="474.0" width="286.0" height="58.0" rx="10" fill="#faeddc" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="787.0" y="508.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Server room: DAC/AOC, MPO, airflow</text>
+</svg>

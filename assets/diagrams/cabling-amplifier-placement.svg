@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="title desc">
+<title id="title">Where to put the amplifier</title><desc id="desc">Two receive chains. Top: antenna, then 6.8 dB of cable loss, then a receiver with a 6 dB noise figure; system noise figure about 12.8 dB. Bottom: antenna, then a low-noise amplifier with 20 dB gain and 1 dB noise figure, then the same cable and receiver; system noise figure about 1.6 dB. Amplifying before the loss improves sensitivity by about 11 dB.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="430.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Where to put the amplifier</text>
+<text x="30.0" y="84.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="start">Cable first, then receiver</text>
+<rect x="30.0" y="96.0" width="110.0" height="76.0" rx="10" fill="#eef1f4" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="85.0" y="128.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">Antenna</text>
+<text x="85.0" y="152.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle"></text>
+<line x1="140.0" y1="134.0" x2="162.0" y2="134.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="164.0" y="96.0" width="170.0" height="76.0" rx="10" fill="#faeddc" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="249.0" y="128.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">Cable</text>
+<text x="249.0" y="152.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">−6.8 dB</text>
+<line x1="334.0" y1="134.0" x2="356.0" y2="134.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="358.0" y="96.0" width="150.0" height="76.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="433.0" y="128.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">Receiver</text>
+<text x="433.0" y="152.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">NF 6 dB</text>
+<rect x="730.0" y="114.0" width="200.0" height="40.0" rx="20.0" fill="#b5532d" stroke="none" stroke-width="1.4"/>
+<text x="830.0" y="139.8" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">System NF ≈ 12.8 dB</text>
+<text x="30.0" y="222.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="start">LNA at the antenna, then cable, then receiver</text>
+<rect x="30.0" y="234.0" width="110.0" height="76.0" rx="10" fill="#eef1f4" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="85.0" y="266.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">Antenna</text>
+<text x="85.0" y="290.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle"></text>
+<line x1="140.0" y1="272.0" x2="162.0" y2="272.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="164.0" y="234.0" width="150.0" height="76.0" rx="10" fill="#e0f3ef" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="239.0" y="266.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">LNA</text>
+<text x="239.0" y="290.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">+20 dB, NF 1 dB</text>
+<line x1="314.0" y1="272.0" x2="336.0" y2="272.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="338.0" y="234.0" width="120.0" height="76.0" rx="10" fill="#faeddc" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="398.0" y="266.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">Cable</text>
+<text x="398.0" y="290.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">−6.8 dB</text>
+<line x1="458.0" y1="272.0" x2="480.0" y2="272.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="482.0" y="234.0" width="120.0" height="76.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="542.0" y="266.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">Receiver</text>
+<text x="542.0" y="290.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">NF 6 dB</text>
+<rect x="730.0" y="252.0" width="200.0" height="40.0" rx="20.0" fill="#19716a" stroke="none" stroke-width="1.4"/>
+<text x="830.0" y="277.8" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" text-anchor="middle">System NF ≈ 1.6 dB</text>
+<rect x="30.0" y="340.0" width="900.0" height="70.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="48.0" y="368.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" text-anchor="start">Friis: F = F₁ + (F₂ − 1)/G₁. The first stage sets the noise; loss before it adds directly.</text>
+<text x="48.0" y="394.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">Does not help with overload, a wrong or blocked antenna, or digital links (use regeneration).</text>
+</svg>

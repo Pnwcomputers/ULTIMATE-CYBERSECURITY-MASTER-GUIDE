@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="title desc">
+<title id="title">Installation environments compared</title><desc id="desc">Three panels. Residential: every room home-runs to one structured media panel, Cat 6 and RG-6 in CMR or CMX jackets, conduit or pull strings for future runs, labels on both ends. Commercial: each floor's work areas run to a telecom room, plenum CMP cable in air-handling ceilings, cable tray and J-hooks, certified links and standardized labels, fiber backbone between floors. Server room: racks with patch panels, short color-coded cords, DAC and fiber trunks, hot-aisle and cold-aisle airflow kept clear.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="540.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Installation environments compared</text>
+<rect x="30.0" y="70.0" width="286.0" height="450.0" rx="10" fill="#e0f3ef" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="46.0" y="100.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="start">Residential</text>
+<polygon points="60.0,190.0 173.0,130.0 286.0,190.0" fill="#ffffff" stroke="#13283c" stroke-width="1.4"/>
+<rect x="70.0" y="190.0" width="206.0" height="150.0" rx="2" fill="#ffffff" stroke="#13283c" stroke-width="1.4"/>
+<rect x="80.0" y="202.0" width="86.0" height="56.0" rx="2" fill="#eef1f4" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="98.0" cy="242.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<rect x="180.0" y="202.0" width="86.0" height="56.0" rx="2" fill="#eef1f4" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="198.0" cy="242.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<rect x="80.0" y="272.0" width="86.0" height="56.0" rx="2" fill="#eef1f4" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="98.0" cy="312.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<rect x="180.0" y="272.0" width="86.0" height="56.0" rx="2" fill="#eef1f4" stroke="#9cb7d0" stroke-width="1.4"/>
+<circle cx="198.0" cy="312.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<rect x="154.0" y="316.0" width="38.0" height="22.0" rx="2" fill="#19716a" stroke="#13283c" stroke-width="1.4"/>
+<path d="M98 242 L173 325" fill="none" stroke="#376383" stroke-width="1.4"/>
+<path d="M198 242 L173 325" fill="none" stroke="#376383" stroke-width="1.4"/>
+<path d="M98 312 L173 325" fill="none" stroke="#376383" stroke-width="1.4"/>
+<path d="M198 312 L173 325" fill="none" stroke="#376383" stroke-width="1.4"/>
+<circle cx="52.0" cy="392.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="64.0" y="397.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">home-run every jack to one panel</text>
+<circle cx="52.0" cy="424.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="64.0" y="429.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">Cat 6 · RG-6 · CMR/CMX</text>
+<circle cx="52.0" cy="456.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="64.0" y="461.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">conduit + pull strings</text>
+<circle cx="52.0" cy="488.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="64.0" y="493.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">label both ends, photo walls</text>
+<rect x="337.0" y="70.0" width="286.0" height="450.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="353.0" y="100.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="start">Commercial</text>
+<rect x="367.0" y="130.0" width="226.0" height="62.0" rx="2" fill="#ffffff" stroke="#13283c" stroke-width="1.4"/>
+<rect x="543.0" y="142.0" width="40.0" height="38.0" rx="2" fill="#19716a" stroke="#13283c" stroke-width="1.4"/>
+<circle cx="385.0" cy="172.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M385 172 L385 146 L543 146" fill="none" stroke="#376383" stroke-width="1"/>
+<circle cx="423.0" cy="172.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M423 172 L423 146 L543 146" fill="none" stroke="#376383" stroke-width="1"/>
+<circle cx="461.0" cy="172.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M461 172 L461 146 L543 146" fill="none" stroke="#376383" stroke-width="1"/>
+<circle cx="499.0" cy="172.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M499 172 L499 146 L543 146" fill="none" stroke="#376383" stroke-width="1"/>
+<rect x="367.0" y="202.0" width="226.0" height="62.0" rx="2" fill="#ffffff" stroke="#13283c" stroke-width="1.4"/>
+<rect x="543.0" y="214.0" width="40.0" height="38.0" rx="2" fill="#19716a" stroke="#13283c" stroke-width="1.4"/>
+<circle cx="385.0" cy="244.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M385 244 L385 218 L543 218" fill="none" stroke="#376383" stroke-width="1"/>
+<circle cx="423.0" cy="244.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M423 244 L423 218 L543 218" fill="none" stroke="#376383" stroke-width="1"/>
+<circle cx="461.0" cy="244.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M461 244 L461 218 L543 218" fill="none" stroke="#376383" stroke-width="1"/>
+<circle cx="499.0" cy="244.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M499 244 L499 218 L543 218" fill="none" stroke="#376383" stroke-width="1"/>
+<rect x="367.0" y="274.0" width="226.0" height="62.0" rx="2" fill="#ffffff" stroke="#13283c" stroke-width="1.4"/>
+<rect x="543.0" y="286.0" width="40.0" height="38.0" rx="2" fill="#19716a" stroke="#13283c" stroke-width="1.4"/>
+<circle cx="385.0" cy="316.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M385 316 L385 290 L543 290" fill="none" stroke="#376383" stroke-width="1"/>
+<circle cx="423.0" cy="316.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M423 316 L423 290 L543 290" fill="none" stroke="#376383" stroke-width="1"/>
+<circle cx="461.0" cy="316.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M461 316 L461 290 L543 290" fill="none" stroke="#376383" stroke-width="1"/>
+<circle cx="499.0" cy="316.0" r="4.0" fill="#376383" stroke="none" stroke-width="1.5"/>
+<path d="M499 316 L499 290 L543 290" fill="none" stroke="#376383" stroke-width="1"/>
+<line x1="563.0" y1="142.0" x2="563.0" y2="314.0" stroke="#c9902e" stroke-width="4"/>
+<text x="553.0" y="352.0" fill="#99551d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="end">fiber riser</text>
+<circle cx="359.0" cy="392.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="371.0" y="397.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">work areas → floor telecom room</text>
+<circle cx="359.0" cy="424.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="371.0" y="429.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">Cat 6A · CMP in plenum</text>
+<circle cx="359.0" cy="456.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="371.0" y="461.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">tray / J-hooks, no ceiling tiles</text>
+<circle cx="359.0" cy="488.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="371.0" y="493.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">certify + TIA-606-style labels</text>
+<rect x="644.0" y="70.0" width="286.0" height="450.0" rx="10" fill="#faeddc" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="660.0" y="100.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="start">Server room</text>
+<rect x="674.0" y="130.0" width="60.0" height="82.0" rx="2" fill="#2b2f35" stroke="#13283c" stroke-width="1.4"/>
+<rect x="680.0" y="136.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="680.0" y="148.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="680.0" y="160.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="680.0" y="172.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="680.0" y="184.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="680.0" y="196.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="750.0" y="130.0" width="60.0" height="82.0" rx="2" fill="#2b2f35" stroke="#13283c" stroke-width="1.4"/>
+<rect x="756.0" y="136.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="756.0" y="148.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="756.0" y="160.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="756.0" y="172.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="756.0" y="184.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="756.0" y="196.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="826.0" y="130.0" width="60.0" height="82.0" rx="2" fill="#2b2f35" stroke="#13283c" stroke-width="1.4"/>
+<rect x="832.0" y="136.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="832.0" y="148.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="832.0" y="160.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="832.0" y="172.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="832.0" y="184.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="832.0" y="196.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="674.0" y="250.0" width="60.0" height="82.0" rx="2" fill="#2b2f35" stroke="#13283c" stroke-width="1.4"/>
+<rect x="680.0" y="256.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="680.0" y="268.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="680.0" y="280.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="680.0" y="292.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="680.0" y="304.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="680.0" y="316.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="750.0" y="250.0" width="60.0" height="82.0" rx="2" fill="#2b2f35" stroke="#13283c" stroke-width="1.4"/>
+<rect x="756.0" y="256.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="756.0" y="268.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="756.0" y="280.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="756.0" y="292.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="756.0" y="304.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="756.0" y="316.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="826.0" y="250.0" width="60.0" height="82.0" rx="2" fill="#2b2f35" stroke="#13283c" stroke-width="1.4"/>
+<rect x="832.0" y="256.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="832.0" y="268.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="832.0" y="280.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="832.0" y="292.0" width="48.0" height="8.0" rx="1" fill="#3a6ea5" stroke="none" stroke-width="1.4"/>
+<rect x="832.0" y="304.0" width="48.0" height="8.0" rx="1" fill="#2e8b57" stroke="none" stroke-width="1.4"/>
+<rect x="832.0" y="316.0" width="48.0" height="8.0" rx="1" fill="#e07b1f" stroke="none" stroke-width="1.4"/>
+<rect x="674.0" y="216.0" width="212.0" height="24.0" rx="2" fill="#cfe4f7" stroke="none" stroke-width="1.4"/>
+<text x="780.0" y="233.0" fill="#376383" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">cold aisle</text>
+<rect x="674.0" y="336.0" width="212.0" height="20.0" rx="2" fill="#f6d6c4" stroke="none" stroke-width="1.4"/>
+<text x="780.0" y="351.0" fill="#a33b3b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">hot aisle</text>
+<circle cx="666.0" cy="392.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="678.0" y="397.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">DAC in rack · fiber between</text>
+<circle cx="666.0" cy="424.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="678.0" y="429.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">short color-coded cords</text>
+<circle cx="666.0" cy="456.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="678.0" y="461.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">keep hot/cold aisles clear</text>
+<circle cx="666.0" cy="488.0" r="4.0" fill="#13283c" stroke="none" stroke-width="1.5"/>
+<text x="678.0" y="493.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">every cable in DCIM records</text>
+</svg>

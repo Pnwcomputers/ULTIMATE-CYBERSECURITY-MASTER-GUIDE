@@ -20,6 +20,8 @@ tests:
 	$(PYTHON) -B Algorithms/labs/algorithm_lab.py
 	$(PYTHON) -B -m unittest discover -s tests/hardening -v
 	$(PYTHON) -B -m unittest discover -s tools/tests -v
+	$(PYTHON) -B -m unittest discover -s Programming/programs -p 'test_*.py' -v
+	$(PYTHON) -B Programming/tools/build_script_index.py --check
 
 links:
 	@command -v lychee >/dev/null || { echo 'Install the lychee link checker first (see .github/workflows/link-check.yml)' >&2; exit 2; }

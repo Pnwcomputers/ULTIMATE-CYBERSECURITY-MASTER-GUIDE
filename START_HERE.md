@@ -29,6 +29,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 
 | Goal | Recommended Route |
 |---|---|
+| **Learn programming for security & IT** | [Programming Hub](Programming/README.md) → [Languages Compared](Programming/languages-compared.md) → [Complete Programs](Programming/complete-programs.md) → [Script & Program Index](Programming/script-index.md) |
 | **Write or reuse CLI automation** | [CLI Programming & Automation](Data-Engineering/CLI-Programming/README.md) → [Scripts inventory](Scripts/README.md) → [Data pipeline guidance](Data-Engineering/data_pipelines.md). |
 | **New to Cybersecurity** | Start with [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md) → Part I (Foundations) |
 | **Understand Everyday Algorithms & Their Security Uses** | [Algorithm Index](Algorithms/README.md) → [Complexity & Data Structures](Algorithms/foundations-and-complexity.md) → [Graphs & Routing](Algorithms/graphs-and-routing.md) → [Offline Labs](Algorithms/labs.md) |
@@ -73,6 +74,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 
 | Goal | Recommended Route |
 |---|---|
+| **Learn cable types, connectors & loss** | [Cabling Hub](Cabling/README.md) → [Copper & PoE](Cabling/copper-network-cabling.md) → [Fiber & SFP](Cabling/fiber-optics-and-transceivers.md) → [RF & Coax](Cabling/rf-antenna-and-coax.md) → [Power & Loss](Cabling/power-signal-loss-and-amplification.md) |
 | **Choose or diagnose a cable run** | [Cable Selection & Signal Integrity](HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) → [Circuit Design wiring and connectors](HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) → [Network taps](Documentation/network-taps-and-packet-visibility.md) to compare optical loss, insertion risks, and non-inline mirroring. |
 | **Need Docker or Compose diagnostics** | [Docker Operations Cheat Sheet](ContainerSecurity/docker-cli-operations-reference.md) → [Container Runtime Security](ContainerSecurity/containers.md) for host/socket risks and hardening. |
 | **Container / Kubernetes Security** | [Container & Kubernetes Security](ContainerSecurity/README.md) ([Containers](ContainerSecurity/containers.md) · [Docker CLI/Compose](ContainerSecurity/docker-cli-operations-reference.md) · [Kubernetes](ContainerSecurity/kubernetes.md)) → [Admission, RBAC & NetworkPolicy](ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md) · [Workload identity & secrets](ContainerSecurity/workload-identity-and-secrets.md) · [Runtime detection](ContainerSecurity/container-runtime-detection.md); observed cluster behavior in the [admission lab](ContainerSecurity/labs/k8s-admission/README.md) |

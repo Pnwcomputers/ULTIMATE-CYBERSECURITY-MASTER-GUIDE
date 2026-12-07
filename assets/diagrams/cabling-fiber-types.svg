@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="title desc">
+<title id="title">Fiber types: core sizes and jacket colors</title><desc id="desc">Four cross sections drawn to scale inside the same 125 micron cladding: single-mode OS1/OS2 with a 9 micron core and yellow jacket; laser-optimized multimode OM3/OM4 with a 50 micron core and aqua jacket, sometimes violet for OM4; OM5 wideband multimode with a 50 micron core and lime green jacket; and legacy OM1 with a 62.5 micron core or OM2 with 50 micron, both orange.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="470.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Fiber types: core sizes and jacket colors</text>
+<text x="30.0" y="72.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Cores drawn to scale inside a 125 µm cladding. Read the jacket print: color alone is a hint.</text>
+<circle cx="135.0" cy="215.0" r="92.0" fill="#e6c619" stroke="#13283c" stroke-width="1.2"/>
+<circle cx="135.0" cy="215.0" r="80.0" fill="#f2f6f9" stroke="#9aa7b4" stroke-width="1"/>
+<circle cx="135.0" cy="215.0" r="40.0" fill="#dfe8ef" stroke="#9aa7b4" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="135.0" cy="215.0" r="3.9" fill="#2b6fb3" stroke="none" stroke-width="1.5"/>
+<text x="135.0" y="338.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="middle">OS1 / OS2</text>
+<text x="135.0" y="360.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">single-mode · 9 µm core</text>
+<text x="135.0" y="384.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">1310/1550 nm lasers</text>
+<text x="135.0" y="402.2" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">10 km+ (10GBASE-LR)</text>
+<circle cx="365.0" cy="215.0" r="92.0" fill="#36b8c4" stroke="#13283c" stroke-width="1.2"/>
+<path d="M365 123 A92 92 0 0 1 457 215 L445 215 A80 80 0 0 0 365 135 Z" fill="#a25ab0" stroke="none" stroke-width="1.5"/>
+<circle cx="365.0" cy="215.0" r="80.0" fill="#f2f6f9" stroke="#9aa7b4" stroke-width="1"/>
+<circle cx="365.0" cy="215.0" r="40.0" fill="#dfe8ef" stroke="#9aa7b4" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="365.0" cy="215.0" r="16.0" fill="#2b6fb3" stroke="none" stroke-width="1.5"/>
+<text x="365.0" y="338.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="middle">OM3 / OM4</text>
+<text x="365.0" y="360.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">laser-optimized MM · 50 µm core</text>
+<text x="365.0" y="384.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">850 nm VCSEL</text>
+<text x="365.0" y="402.2" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">10G: 300 / 400 m</text>
+<circle cx="595.0" cy="215.0" r="92.0" fill="#9bd13b" stroke="#13283c" stroke-width="1.2"/>
+<circle cx="595.0" cy="215.0" r="80.0" fill="#f2f6f9" stroke="#9aa7b4" stroke-width="1"/>
+<circle cx="595.0" cy="215.0" r="40.0" fill="#dfe8ef" stroke="#9aa7b4" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="595.0" cy="215.0" r="16.0" fill="#2b6fb3" stroke="none" stroke-width="1.5"/>
+<text x="595.0" y="338.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="middle">OM5</text>
+<text x="595.0" y="360.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">wideband MM · 50 µm core</text>
+<text x="595.0" y="384.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">850–953 nm SWDM</text>
+<text x="595.0" y="402.2" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">SR reach ≈ OM4</text>
+<circle cx="825.0" cy="215.0" r="92.0" fill="#e88a2e" stroke="#13283c" stroke-width="1.2"/>
+<circle cx="825.0" cy="215.0" r="80.0" fill="#f2f6f9" stroke="#9aa7b4" stroke-width="1"/>
+<circle cx="825.0" cy="215.0" r="40.0" fill="#dfe8ef" stroke="#9aa7b4" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="825.0" cy="215.0" r="20.0" fill="#2b6fb3" stroke="none" stroke-width="1.5"/>
+<text x="825.0" y="338.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" text-anchor="middle">OM1 / OM2</text>
+<text x="825.0" y="360.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">legacy MM · 62.5 µm core</text>
+<text x="825.0" y="384.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">62.5 µm (OM1) or 50</text>
+<text x="825.0" y="402.2" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">legacy gigabit</text>
+<text x="451.0" y="120.0" fill="#7a3d88" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600" text-anchor="start">violet = OM4 option</text>
+<text x="30.0" y="452.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start">Dashed ring = 62.5 µm reference. Never mix core sizes in one link.</text>
+</svg>

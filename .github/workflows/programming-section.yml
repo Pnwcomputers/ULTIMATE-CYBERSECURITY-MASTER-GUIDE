@@ -1,0 +1,66 @@
+name: Programming Section Checks
+
+on:
+  pull_request:
+    paths:
+      - 'Programming/**'
+      - '.github/workflows/programming-section.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Programming/**'
+      - '.github/workflows/programming-section.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  programs:
+    name: Programs, templates and script index
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GOTOOLCHAIN: local   # use the runner's preinstalled Go; do not download toolchains
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: ShellCheck (preinstalled on ubuntu runners)
+        run: shellcheck -S warning Programming/programs/*.sh Programming/templates/*.sh
+
+      - name: Go formatting and vet
+        run: |
+          go version
+          for mod in Programming/programs/port_policy_check Programming/templates/go_cli_template; do
+            test -z "$(gofmt -l "$mod")" || { gofmt -l "$mod"; exit 1; }
+            (cd "$mod" && go vet ./...)
+          done
+
+      - name: Offline regression tests (Python, Bash, Go)
+        run: python3 -B -m unittest discover -s Programming/programs -p 'test_*.py' -v
+
+      - name: Script index is current
+        run: python3 -B Programming/tools/build_script_index.py --check
+
+      - name: Parse PowerShell files (no execution)
+        shell: pwsh
+        run: |
+          $problems = @()
+          Get-ChildItem -Path Programming -Filter '*.ps1' -Recurse | ForEach-Object {
+            $tokens = $null; $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$parseErrors) | Out-Null
+            foreach ($e in $parseErrors) { $problems += "$($_.FullName): $($e.Message)" }
+          }
+          if (Get-Module -ListAvailable -Name PSScriptAnalyzer) {
+            $findings = Invoke-ScriptAnalyzer -Path Programming -Recurse -Severity Error
+            foreach ($f in $findings) { $problems += "$($f.ScriptName):$($f.Line) $($f.RuleName) $($f.Message)" }
+          } else {
+            Write-Host 'PSScriptAnalyzer not installed on this runner; parse check only.'
+          }
+          if ($problems.Count) { $problems | Write-Error; exit 1 }
+          Write-Host 'PowerShell parse check passed; no scripts executed.'

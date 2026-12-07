@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc">
+<title id="title">How programs in different languages work together</title><desc id="desc">Six integration patterns from loose to tight coupling: files such as CSV, JSON or SQLite; pipes carrying JSON Lines; a child process started with an argument list that returns an exit code; a network API such as HTTP, gRPC or a queue; an embedded scripting engine such as Lua in Nmap or Python in Ghidra; and a foreign function interface such as ctypes, cgo or P/Invoke that runs native code in the same process. Looser patterns are safer and more portable; tighter ones are faster but more fragile.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="440.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">How programs in different languages work together</text>
+<rect x="30.0" y="90.0" width="144.0" height="200.0" rx="10" fill="#e0f3ef" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="102.0" y="124.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">Files</text>
+<text x="102.0" y="168.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">CSV · JSON · SQLite</text>
+<text x="102.0" y="230.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">audit trail, async</text>
+<text x="102.0" y="268.0" fill="#9cb7d0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" text-anchor="middle">1</text>
+<line x1="172.0" y1="190.0" x2="185.2" y2="190.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="183.2" y="90.0" width="144.0" height="200.0" rx="10" fill="#e0f3ef" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="255.2" y="124.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">Pipes</text>
+<text x="255.2" y="168.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">JSON Lines on stdout</text>
+<text x="255.2" y="230.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">fast, streaming</text>
+<text x="255.2" y="268.0" fill="#9cb7d0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" text-anchor="middle">2</text>
+<line x1="325.2" y1="190.0" x2="338.4" y2="190.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="336.4" y="90.0" width="144.0" height="200.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="408.4" y="124.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">Child process</text>
+<text x="408.4" y="168.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">arg list + exit code</text>
+<text x="408.4" y="230.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">reuse any tool</text>
+<text x="408.4" y="268.0" fill="#9cb7d0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" text-anchor="middle">3</text>
+<line x1="478.4" y1="190.0" x2="491.6" y2="190.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="489.6" y="90.0" width="144.0" height="200.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="561.6" y="124.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">Network API</text>
+<text x="561.6" y="168.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">HTTP · gRPC · queue</text>
+<text x="561.6" y="230.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">services, many hosts</text>
+<text x="561.6" y="268.0" fill="#9cb7d0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" text-anchor="middle">4</text>
+<line x1="631.6" y1="190.0" x2="644.8" y2="190.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="642.8" y="90.0" width="144.0" height="200.0" rx="10" fill="#faeddc" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="714.8" y="124.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">Embedded</text>
+<text x="714.8" y="168.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">Lua in Nmap</text>
+<text x="714.8" y="230.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">extend a host app</text>
+<text x="714.8" y="268.0" fill="#9cb7d0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" text-anchor="middle">5</text>
+<line x1="784.8" y1="190.0" x2="798.0" y2="190.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="796.0" y="90.0" width="144.0" height="200.0" rx="10" fill="#faeddc" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="868.0" y="124.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">FFI</text>
+<text x="868.0" y="168.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="normal" text-anchor="middle">ctypes · cgo · P/Invoke</text>
+<text x="868.0" y="230.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">in-process, crash risk</text>
+<text x="868.0" y="268.0" fill="#9cb7d0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" text-anchor="middle">6</text>
+<line x1="60.0" y1="340.0" x2="900.0" y2="340.0" stroke="#19716a" stroke-width="4" marker-end="url(#arrowT)"/>
+<path d="M60 340 L72 333 L72 347 Z" fill="#19716a" stroke="none" stroke-width="1.5"/>
+<text x="60.0" y="372.0" fill="#19716a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="start">← loose: safer, portable, easy to audit</text>
+<text x="900.0" y="372.0" fill="#99551d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="end">tight: faster, more fragile →</text>
+<text x="30.0" y="412.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="normal" text-anchor="start">Default to files or pipes with a versioned JSON contract; move right only when you must.</text>
+</svg>

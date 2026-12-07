@@ -35,6 +35,36 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [USB cable and blocker data paths](./diagrams/usb-blocker-data-paths.svg) | [Wiring and data cables](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) |
 | [Drive acquisition decision paths](./diagrams/drive-assessment-paths.svg) | [Drive Assessment & Forensic Write Blocking](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) |
 
+## Programming Section Visuals
+
+| Diagram | Embedded guide |
+|---|---|
+| [Languages by role](./diagrams/programming-language-landscape.svg) | [Programming Hub](../Programming/README.md) |
+| [Choosing a language](./diagrams/programming-language-choice.svg) | [Languages Compared](../Programming/languages-compared.md) |
+| [Integration patterns](./diagrams/programming-interop-patterns.svg) | [Combining Languages](../Programming/combining-languages.md) |
+| [CLI tool anatomy](./diagrams/programming-cli-tool-anatomy.svg) | [Complete Programs](../Programming/complete-programs.md) |
+| [Four kinds of work](./diagrams/programming-security-uses-map.svg) | [Security & Operations Uses](../Programming/security-and-operations-uses.md) |
+
+## Cabling Section Visuals
+
+| Diagram | Embedded guide |
+|---|---|
+| [Cable families](./diagrams/cabling-overview-map.svg) | [Cabling Hub](../Cabling/README.md) |
+| [Category bandwidth](./diagrams/cabling-copper-categories.svg) | [Copper Network Cabling](../Cabling/copper-network-cabling.md) |
+| [Shielding codes](./diagrams/cabling-twisted-pair-shielding.svg) | [Copper Network Cabling](../Cabling/copper-network-cabling.md) |
+| [T568A/B pinouts](./diagrams/cabling-t568-pinouts.svg) | [Copper Network Cabling](../Cabling/copper-network-cabling.md) |
+| [PoE power budget](./diagrams/cabling-poe-power-budget.svg) | [Copper Network Cabling](../Cabling/copper-network-cabling.md) |
+| [Fiber core sizes and colors](./diagrams/cabling-fiber-types.svg) | [Fiber Optics & Transceivers](../Cabling/fiber-optics-and-transceivers.md) |
+| [Fiber connectors and polish](./diagrams/cabling-fiber-connectors.svg) | [Fiber Optics & Transceivers](../Cabling/fiber-optics-and-transceivers.md) |
+| [SFP to OSFP families](./diagrams/cabling-transceiver-families.svg) | [Fiber Optics & Transceivers](../Cabling/fiber-optics-and-transceivers.md) |
+| [Coax anatomy and loss](./diagrams/cabling-coax-anatomy.svg) | [RF, Antenna & Coax](../Cabling/rf-antenna-and-coax.md) |
+| [RF connector identification](./diagrams/cabling-rf-connector-gallery.svg) | [RF, Antenna & Coax](../Cabling/rf-antenna-and-coax.md) |
+| [Audio and video connectors](./diagrams/cabling-av-connectors.svg) | [Video, Audio & Peripheral](../Cabling/video-audio-and-peripheral-cabling.md) |
+| [Voltage drop by gauge](./diagrams/cabling-voltage-drop.svg) | [Power, Signal Loss & Amplification](../Cabling/power-signal-loss-and-amplification.md) |
+| [Decibels and dBm](./diagrams/cabling-db-scale.svg) | [Power, Signal Loss & Amplification](../Cabling/power-signal-loss-and-amplification.md) |
+| [Amplifier placement](./diagrams/cabling-amplifier-placement.svg) | [Power, Signal Loss & Amplification](../Cabling/power-signal-loss-and-amplification.md) |
+| [Installation environments](./diagrams/cabling-installation-environments.svg) | [Installation Environments](../Cabling/installation-environments.md) |
+
 ## Circuit Design Visuals
 
 | Diagram | Embedded guide & purpose |

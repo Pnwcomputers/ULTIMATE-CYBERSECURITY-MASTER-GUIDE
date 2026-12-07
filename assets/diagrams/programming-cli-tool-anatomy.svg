@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title desc">
+<title id="title">Anatomy of a trustworthy command-line tool</title><desc id="desc">Left to right: parse and validate arguments, read bounded input, transform with pure functions that do no input or output, then emit versioned structured data on standard output. Diagnostics go to standard error and the program returns a documented exit code: 0 success, 1 findings or failure, 2 usage error.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#376383"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#19716a"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#99551d"/></marker></defs>
+<rect x="0.0" y="0.0" width="960.0" height="400.0" rx="15" fill="#f6f9fc" stroke="none" stroke-width="1.4"/>
+<text x="30.0" y="44.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="700" text-anchor="start">Anatomy of a trustworthy command-line tool</text>
+<rect x="30.0" y="80.0" width="168.0" height="120.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="114.0" y="112.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">1 Arguments</text>
+<text x="114.0" y="146.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">argparse · getopts</text>
+<text x="114.0" y="172.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">param() · flag</text>
+<line x1="198.0" y1="140.0" x2="211.0" y2="140.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="213.0" y="80.0" width="168.0" height="120.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="297.0" y="112.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">2 Validate</text>
+<text x="297.0" y="146.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">types, ranges, paths</text>
+<text x="297.0" y="172.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">fail fast: exit 2</text>
+<line x1="381.0" y1="140.0" x2="394.0" y2="140.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="396.0" y="80.0" width="168.0" height="120.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="480.0" y="112.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">3 Read input</text>
+<text x="480.0" y="146.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">size and line caps</text>
+<text x="480.0" y="172.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">stream, don't slurp</text>
+<line x1="564.0" y1="140.0" x2="577.0" y2="140.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="579.0" y="80.0" width="168.0" height="120.0" rx="10" fill="#e0f3ef" stroke="#19716a" stroke-width="2.4"/>
+<text x="663.0" y="112.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">4 Pure logic</text>
+<text x="663.0" y="146.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">no I/O, no exit</text>
+<text x="663.0" y="172.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">unit-test with fixtures</text>
+<line x1="747.0" y1="140.0" x2="760.0" y2="140.0" stroke="#376383" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="762.0" y="80.0" width="168.0" height="120.0" rx="10" fill="#edf5ff" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="846.0" y="112.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="middle">5 Emit</text>
+<text x="846.0" y="146.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">JSON / CSV on stdout</text>
+<text x="846.0" y="172.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="normal" text-anchor="middle">schema_version field</text>
+<rect x="120.0" y="250.0" width="330.0" height="96.0" rx="10" fill="#faeddc" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="140.0" y="280.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">stderr: diagnostics</text>
+<text x="140.0" y="306.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">progress, warnings, errors</text>
+<text x="140.0" y="324.9" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">never mixed into the data stream</text>
+<rect x="500.0" y="250.0" width="430.0" height="96.0" rx="10" fill="#efeafa" stroke="#9cb7d0" stroke-width="1.4"/>
+<text x="520.0" y="280.0" fill="#13283c" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="700" text-anchor="start">Exit code: the machine-readable verdict</text>
+<text x="520.0" y="306.0" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">0 success · 1 findings or failure · 2 usage</text>
+<text x="520.0" y="324.9" fill="#315370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="normal" text-anchor="start">documented in --help and the header</text>
+<line x1="285.0" y1="202.0" x2="285.0" y2="248.0" stroke="#9cb7d0" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="715.0" y1="202.0" x2="715.0" y2="248.0" stroke="#9cb7d0" stroke-width="2" stroke-dasharray="5 4"/>
+</svg>

@@ -1,0 +1,5 @@
+host,vendor,product,version
+fw-01,Example Networks,EdgeGate VPN,9.1.2
+web-01,Apache,HTTP Server,2.4.62
+nas-01,Synthetic Storage Co.,NAS OS,7.2
+desk-14,ExampleSoft,PDF Viewer,24.1

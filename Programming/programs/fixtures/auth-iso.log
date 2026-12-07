@@ -1,0 +1,3 @@
+2026-12-06T03:14:12.120044-08:00 bastion sshd[2107]: Failed password for root from 2001:db8::50 port 51141 ssh2
+2026-12-06T03:14:15.002211-08:00 bastion sshd[2107]: Failed password for root from 2001:db8::50 port 51141 ssh2
+2026-12-06T11:00:01Z bastion sshd-session[9001]: Accepted publickey for jon from 2001:db8::50 port 50000 ssh2

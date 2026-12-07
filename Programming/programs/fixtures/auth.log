@@ -1,0 +1,12 @@
+Dec  6 03:14:01 bastion sshd[2101]: Invalid user admin from 203.0.113.50 port 51122
+Dec  6 03:14:03 bastion sshd[2101]: Failed password for invalid user admin from 203.0.113.50 port 51122 ssh2
+Dec  6 03:14:07 bastion sshd[2104]: Invalid user oracle from 203.0.113.50 port 51130
+Dec  6 03:14:09 bastion sshd[2104]: Failed password for invalid user oracle from 203.0.113.50 port 51130 ssh2
+Dec  6 03:14:12 bastion sshd[2107]: Failed password for root from 203.0.113.50 port 51141 ssh2
+Dec  6 03:14:15 bastion sshd[2107]: Failed password for root from 203.0.113.50 port 51141 ssh2
+Dec  6 03:14:19 bastion sshd[2110]: Failed password for root from 203.0.113.50 port 51150 ssh2
+Dec  6 08:02:44 bastion sshd[3301]: Failed password for jon from 198.51.100.23 port 40022 ssh2
+Dec  6 08:02:51 bastion sshd[3301]: Accepted password for jon from 198.51.100.23 port 40022 ssh2
+Dec  6 09:30:10 bastion sshd[3410]: Accepted publickey for backup from 192.168.10.5 port 50510 ssh2: ED25519 SHA256:EXAMPLEONLYnotarealkeyfingerprint
+Dec  6 09:31:00 bastion CRON[3420]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  6 09:40:00 bastion sshd[3500]: Failed password for root from not-an-ip port 1 ssh2
