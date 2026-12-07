@@ -16,7 +16,7 @@
 
 **Payment-page scope & third-party checkout:** [PCI DSS 4.0.1 Scoping & Segmentation](../Compliance/pci-dss-scoping.md#merchant-checkout--saq-eligibility--avoid-common-shortcuts) distinguishes hosted redirects, processor iframes, merchant-managed scripts, required ASV scanning where applicable, and PCI compliance-assessment boundaries.
 
-**Related application security references:** [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries), [awesome-appsec](https://github.com/paragonie/awesome-appsec) and [the PNWC source map](../Documentation/awesome-hacking-collections-integration.md).
+**Related application security references:** [OWASP Cheat Sheet Series - integrated reference](./owasp-cheat-sheet-series.md) ([upstream](https://github.com/OWASP/CheatSheetSeries)), [awesome-appsec](https://github.com/paragonie/awesome-appsec) and [the PNWC source map](../Documentation/awesome-hacking-collections-integration.md).
 
 
 **Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
@@ -89,6 +89,7 @@ it), mirroring the [Tradecraft](../Tradecraft/) convention.
 |------|-------------|--------|
 | **[owasp-top-10.md](./owasp-top-10.md)** | OWASP Top 10:2025 final-edition deep-dive - each category with exploitation, testing, and defense, plus a 2021→2025 mapping | ✅ Complete |
 | **[methodology.md](./methodology.md)** | Web app pentest methodology: recon, mapping, Burp Suite workflow, injection/access-control/business-logic testing, API & GraphQL testing, reporting | ✅ Complete |
+| **[owasp-cheat-sheet-series.md](./owasp-cheat-sheet-series.md)** | All 143 OWASP cheat sheets grouped by topic, a Top 10:2025 map, a finding → fix lookup for reports, and an offline/homelab mirror | ✅ Reference |
 | **[owasp-assessment-and-nuclei.md](./owasp-assessment-and-nuclei.md)** | Versioned ASVS requirements, WSTG test methods, reviewed Nuclei templates, evidence and retesting workflow | ✅ Reference |
 | **[sqlmap-guide.md](./sqlmap-guide.md)** | SQLi detection in synthetic labs, false positives, remediation & evidence | Guide |
 | **[api-threat-modeling.md](./api-threat-modeling.md)** | API threat modeling: assets, trust boundaries and abuse cases mapped to the OWASP API Security Top 10 2023 | Guide |
@@ -121,7 +122,8 @@ A web assessment generally proceeds in phases (detailed in
 6. **Business logic** - abuse of legitimate functionality and workflows.
 7. **APIs** - REST, GraphQL and gRPC testing, plus webhooks (see
    [API authorization](./api-authorization.md), [Rate limiting & resource exhaustion](./rate-limiting-and-resource-exhaustion.md) and [Webhooks, GraphQL & gRPC](./webhooks-graphql-and-grpc.md)).
-8. **Reporting** - reproducible findings mapped to OWASP / CWE with remediation.
+8. **Reporting** - reproducible findings mapped to OWASP / CWE with remediation
+   (the [cheat sheet finding → fix lookup](./owasp-cheat-sheet-series.md#finding--fix-quick-lookup) gives the remediation reference).
 
 ---
 
@@ -163,7 +165,7 @@ A web assessment generally proceeds in phases (detailed in
 - [OWASP Top 10:2025](https://top10.owasp.org/) - current awareness document for broad risk prioritization; it is not a comprehensive test plan or compliance standard.
 - [OWASP Web Security Testing Guide (WSTG) v4.2](https://wstg.owasp.org/v4.2/) - versioned practical test scenarios; adapt them to scope and threat model, and do not treat the guide as a rigid checklist or compliance standard.
 - [OWASP Application Security Verification Standard (ASVS)](https://owasp.org/www-project-application-security-verification-standard/) - verifiable security requirements
-- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) - concise defensive guidance per topic
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) - concise defensive guidance per topic; see the [integrated reference](./owasp-cheat-sheet-series.md) for the full catalog and finding → fix map
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security) - free, hands-on labs
 - [MITRE CWE](https://cwe.mitre.org/) - weakness taxonomy referenced by findings
 
@@ -184,6 +186,7 @@ A web assessment generally proceeds in phases (detailed in
 ## Related Files
 - [owasp-top-10.md](owasp-top-10.md) - OWASP Top 10:2025 deep-dive with testing and defense
 - [methodology.md](methodology.md) - Web application penetration testing methodology
+- [owasp-cheat-sheet-series.md](owasp-cheat-sheet-series.md) - OWASP Cheat Sheet Series catalog, Top 10:2025 map and finding → fix lookup
 - [owasp-assessment-and-nuclei.md](owasp-assessment-and-nuclei.md) - ASVS/WSTG mapping and safe Nuclei review
 - [sqlmap-guide.md](sqlmap-guide.md) - SQLi detection in synthetic labs
 - [api-threat-modeling.md](api-threat-modeling.md) - API threat modeling

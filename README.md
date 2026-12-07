@@ -159,7 +159,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | 📟 [uConsole](./uConsole/README.md) | Configuration, portable pentesting setups, and operational workflows optimized for the [ClockworkPi](https://www.clockworkpi.com/) [uConsole](https://www.clockworkpi.com/uconsole) cyberdeck |
 | 🚷 [Unauthorized Access Investigation Playbook](./PlayBooks/unauth_access.md) | Playbook for investigating suspected or confirmed unauthorized-access incidents |
 | 📍 [Wardriving & Wireless Surveying](./Wardriving/README.md) | GNSS-tagged Wi-Fi/BLE inventory, Flipper/ESP32-C5 hardware, mobile and Kismet guides, field procedures, and private log handling |
-| 🕸️ [Web Application Security](./WebAppSecurity/README.md) | OWASP Top 10 guidance, a complete web-application pentesting methodology, and canonical API security guides (authorization, OAuth 2.0/OIDC, sessions and tokens, rate limits, uploads and parsers, error handling, webhooks, GraphQL and gRPC) with a CI-verified [vulnerable vs fixed API lab](./WebAppSecurity/labs/secure-api/README.md) |
+| 🕸️ [Web Application Security](./WebAppSecurity/README.md) | OWASP Top 10 guidance, an [integrated OWASP Cheat Sheet Series reference](./WebAppSecurity/owasp-cheat-sheet-series.md) (all 143 sheets, finding → fix map), a complete web-application pentesting methodology, and canonical API security guides (authorization, OAuth 2.0/OIDC, sessions and tokens, rate limits, uploads and parsers, error handling, webhooks, GraphQL and gRPC) with a CI-verified [vulnerable vs fixed API lab](./WebAppSecurity/labs/secure-api/README.md) |
 
 
 ## Subsection Indexes & Focused Entry Points
@@ -552,6 +552,7 @@ The complete source and license register is [available in the upstream project r
 
 | Original GitHub resources | Where their guidance is integrated |
 | --- | --- |
+| [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries) (CC BY-SA 4.0) | [Catalog, Top 10:2025 map, finding → fix lookup and offline mirror](./WebAppSecurity/owasp-cheat-sheet-series.md) |
 | [OWASP WSTG](https://github.com/OWASP/wstg) and [OWASP ASVS](https://github.com/OWASP/ASVS) (CC BY-SA 4.0); [Nuclei templates](https://github.com/projectdiscovery/nuclei-templates) (MIT) | [Versioned web/API verification and safe template review](./WebAppSecurity/owasp-assessment-and-nuclei.md) |
 | [Red Canary Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) (MIT); [SigmaHQ](https://github.com/SigmaHQ/sigma); [Elastic detection rules](https://github.com/elastic/detection-rules) | [Purple Team test procedures](./PlayBooks/purple-team-detection-validation.md) and [detection rule validation](./IncidentResponse/SIEM/detection-content-validation.md). Check individual rule licensing. |
 | [Velociraptor](https://github.com/Velocidex/velociraptor) and [ForensicArtifacts](https://github.com/ForensicArtifacts/artifacts) (Apache-2.0 for ForensicArtifacts) | [Consent-first endpoint and DFIR evidence acquisition](./IncidentResponse/Digital-Forensics/velociraptor-artifact-triage.md) |
