@@ -13,6 +13,7 @@ For every script in the repository grouped by purpose and language, see the gene
 | Stage a validated offline workflow | Bash | [run_inventory.sh](./run_inventory.sh) | New wrapper for this subsection; no network dependency. |
 | Convert inventory and page metadata to JSON Lines | Python | [offline_records.py](./offline_records.py) | New standard-library example; local or saved inputs only. |
 | Summarize an inventory stream | JavaScript / Node.js | [backup_summary.mjs](./backup_summary.mjs) | New consumer of the versioned inventory schema. |
+| Summarize a saved inventory export | PowerShell | [Get-BackupSummary.ps1](./Get-BackupSummary.ps1) | Alternate consumer for the same schema. Uses a literal path, not console redirection. |
 | Observe local Windows configuration | PowerShell | [system_enum.ps1](../../Scripts/PowerShell/system_enum.ps1) | Windows only; inspect current source and module assumptions first. Output includes potentially sensitive host details. |
 | Inventory Recycle Bin entries | Python | [dump_recyclebin.py](../../Scripts/Python/dump_recyclebin.py) | Windows; read-only; reports accessible entries, not their original paths or deletion times. |
 | Triage stored log lines or local file types | Rust | [Log and file labs](../../Rust/labs/README.md) | Use the synthetic fixtures; triage output is not a malware or incident verdict. |

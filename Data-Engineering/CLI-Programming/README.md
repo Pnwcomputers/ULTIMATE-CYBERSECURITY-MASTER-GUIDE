@@ -10,6 +10,7 @@
 |---|---|
 | Pick a language or make different tools work together | [Language and interoperability guide](./language-and-interoperability.md) |
 | Build and run complete programs, with each important function explained | [Worked labs](./worked-labs.md) |
+| Run the same inventory workflow in PowerShell | [PowerShell consumer walkthrough](./worked-labs.md#4-powershell-swap-the-consumer-without-changing-the-python-producer) |
 | Copy a pattern for ad hoc work or bootstrap a script | [Recipes and reusable templates](./recipes-and-templates.md) |
 | Find code already in this repository by language and purpose | [Script and program map](./script-map.md) |
 
