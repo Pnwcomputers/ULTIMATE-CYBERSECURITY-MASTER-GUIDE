@@ -1,5 +1,7 @@
 # 🤖 AI Cybersecurity Resources
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/ai-development-operating-model.md).
+
 **Additional development resources:** [CLI & Reproducible Development Environments](../Programming/development-environment.md).
 
 **Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).

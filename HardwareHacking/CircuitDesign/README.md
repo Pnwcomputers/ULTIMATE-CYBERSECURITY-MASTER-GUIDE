@@ -1,5 +1,7 @@
 # Circuit Design & Device Engineering
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../../Programming/Handbook/README.md) · [Applied reference](../../Programming/Handbook/project-playbooks.md).
+
 **Development resources:** [Practical programming techniques](../../Programming/development-techniques.md) · [CLI & development environment setup](../../Programming/development-environment.md).
 
 [Hardware Hacking](../README.md) · [Repository Index](../../README.md)
