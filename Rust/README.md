@@ -16,7 +16,7 @@
 
 ---
 
-Rust is a compiled systems language whose compiler rejects the use-after-free, out-of-bounds and data-race bugs behind most critical C and C++ vulnerabilities, without a garbage collector. This section explains what that guarantee covers, how the Cargo and crates ecosystem works (and how it is attacked), how to write Rust that holds up against hostile input, where Rust already appears in the tools and platforms you defend, and what to build next. Every claim links to a primary source, and the [labs](./labs/README.md) are a working Cargo workspace with tests.
+Rust is a compiled systems language that uses [ownership and borrowing](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html) to enforce memory-safety rules without a garbage collector. Safe Rust prevents data races, but not all race conditions; invalid checked indexing can cause a runtime panic rather than a compile-time error. See the [Rustonomicon on races](https://doc.rust-lang.org/nomicon/races.html) and [Rust Reference on panics](https://doc.rust-lang.org/stable/reference/panic.html). This section explains those guarantees, dependency risks, secure development, tool use and the tested [lab workspace](./labs/README.md). Unsafe code and unsound foreign interfaces must uphold their own safety contracts.
 
 > [!NOTE]
 > **Scope:** Rust removes whole classes of memory-safety bugs from *safe* code. It does not remove logic flaws, denial-of-service panics, supply-chain risk or bugs inside `unsafe` blocks. Treat "written in Rust" as one control among many, never as a security verdict.
@@ -85,7 +85,7 @@ Readers should be able to:
 
 | Evidence | Source |
 |---|---|
-| About 70% of the CVEs Microsoft assigns each year are memory-safety issues | [MSRC, July 2019](https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code) |
+| Microsoft's July 2019 analysis reported approximately 70% of its assigned CVEs involved memory safety | [MSRC, July 2019](https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code) |
 | Around 70% of Chromium's high-severity security bugs are memory-unsafety problems | [Chromium memory safety](https://www.chromium.org/Home/chromium-security/memory-safety/) |
 | Android's memory-safety share of vulnerabilities fell from 76% (2019) to 24% (2024) as new code moved to memory-safe languages | [Google Security Blog, Sept 2024](https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html) |
 | Android reported about 0.2 memory-safety vulnerabilities per million lines of Rust, against about 1,000 per million for its C/C++ history | [Google, Nov 2025](https://blog.google/security/rust-in-android-move-fast-fix-things/) |

@@ -16,11 +16,11 @@ Rust compiles ahead of time to native code. It has no garbage collector and no m
 
 ## Why Memory Safety Matters
 
-Memory-safety bugs (use-after-free, buffer overflows, out-of-bounds reads, data races) are the largest single source of serious vulnerabilities in large C and C++ codebases:
+Memory-safety bugs (use-after-free, buffer overflows, out-of-bounds reads and data races) have been a major source of serious vulnerabilities in particular large C and C++ codebases. The following are project-specific historical observations, not a universal or current industry-wide percentage:
 
 | Organization | Finding | Source |
 |---|---|---|
-| Microsoft | About 70% of the CVEs it assigns each year are memory-safety issues | [MSRC, 16 Jul 2019](https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code) |
+| Microsoft | Microsoft's July 2019 analysis reported approximately 70% of the CVEs it assigned were memory-safety issues | [MSRC, 16 Jul 2019](https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code) |
 | Chromium | Around 70% of high-severity security bugs are memory-unsafety problems | [Chromium memory safety](https://www.chromium.org/Home/chromium-security/memory-safety/) |
 | Android | Memory-safety share of vulnerabilities fell from 76% (2019) to 24% (2024) as new code shifted to memory-safe languages | [Google, 25 Sep 2024](https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html) |
 | Android | Below 20% in 2025; about 0.2 memory-safety vulnerabilities per million lines of Rust versus about 1,000 per million historically for C/C++ | [Google, 13 Nov 2025](https://blog.google/security/rust-in-android-move-fast-fix-things/) |

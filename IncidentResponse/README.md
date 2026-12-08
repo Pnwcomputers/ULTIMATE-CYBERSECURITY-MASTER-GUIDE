@@ -1,5 +1,16 @@
 # 🚨 Incident Response & Log Aggregation
 
+**Start here**
+
+| Resource | Best for |
+|---|---|
+| [Digital forensics](./Digital-Forensics/README.md) | Evidence acquisition and triage |
+| [Endpoint visibility](./Endpoint-Visibility/README.md) | Host telemetry |
+| [SIEM & log analysis](./SIEM/README.md) | Centralized monitoring and detection |
+| [Detection engineering](./DetectionEngineering/README.md) | Engine-verified synthetic labs |
+| [IDS & IPS](./IDS%26IPS/readme.md) | Network and wireless monitoring |
+
+
 <div align="center">
 
 **Blue Team operations, threat detection, digital forensics, and standardized response procedures**

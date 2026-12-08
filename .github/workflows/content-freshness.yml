@@ -1,13 +1,18 @@
 name: Monthly Content Freshness
 
 # Keeps the fact-check going between manual reviews. Builds an offline queue of
-# pages whose review date or dated "latest/current release" claims have aged
-# past their window, and keeps ONE tracking issue up to date. It never edits
+# pages with missing/stale review markers or version/release claim candidates,
+# and keeps ONE tracking issue up to date. Full inventory is an artifact. It never edits
 # content and never treats a queued page as wrong; a human re-verifies each item.
 
 on:
   schedule:
     - cron: '43 8 15 * *'   # 15th of each month, 08:43 UTC
+  pull_request:
+    paths:
+      - 'tools/content_freshness_audit.py'
+      - 'tools/tests/test_content_freshness.py'
+      - '.github/workflows/content-freshness.yml'
   workflow_dispatch:
     inputs:
       review_days:
@@ -21,12 +26,35 @@ permissions:
   contents: read
 
 concurrency:
-  group: content-freshness
-  cancel-in-progress: false
+  group: content-freshness-${{ github.event.pull_request.number || 'maintenance' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  preview:
+    name: Editorial inventory preview (read-only)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test and generate inventory
+        run: |
+          python3 -B -m unittest discover -s tools/tests -p test_content_freshness.py -v
+          python3 -B tools/content_freshness_audit.py --max-items 20 \
+            --output "$RUNNER_TEMP/freshness.md" --json-output "$RUNNER_TEMP/freshness.json"
+          cat "$RUNNER_TEMP/freshness.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: editorial-inventory-preview
+          path: |
+            ${{ runner.temp }}/freshness.md
+            ${{ runner.temp }}/freshness.json
+          retention-days: 30
   queue:
     name: Build freshness queue
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -44,8 +72,17 @@ jobs:
         run: |
           python3 -B tools/content_freshness_audit.py \
             --review-days "$REVIEW_DAYS" --claim-days "$CLAIM_DAYS" --max-items 40 \
-            --output "$RUNNER_TEMP/freshness.md" --due-count-file "$RUNNER_TEMP/due.txt"
+            --output "$RUNNER_TEMP/freshness.md" --json-output "$RUNNER_TEMP/freshness.json" \
+            --due-count-file "$RUNNER_TEMP/due.txt"
           cat "$RUNNER_TEMP/freshness.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: editorial-inventory
+          path: |
+            ${{ runner.temp }}/freshness.md
+            ${{ runner.temp }}/freshness.json
+          retention-days: 30
 
       - name: Open, update or close the tracking issue
         env:
@@ -56,13 +93,14 @@ jobs:
           body="$RUNNER_TEMP/body.md"
           {
             printf 'Generated from commit %s.\n\n' "$GITHUB_SHA"
+            printf 'Full JSON inventory: https://github.com/%s/actions/runs/%s (Artifacts).\n\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
             cat "$RUNNER_TEMP/freshness.md"
             printf '\nSource: tools/content_freshness_audit.py · Protocol: [Repository Verification Protocol](https://github.com/%s/blob/main/Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)\n' "$GITHUB_REPOSITORY"
           } > "$body"
           due=$(cat "$RUNNER_TEMP/due.txt")
           issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
-            --search "in:title \"$title\"" --json number,title \
-            --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+            --search "in:title \"$title\"" --limit 100 --json number,title \
+            --jq 'map(select(.title == "Content Freshness Review Queue")) | first | .number // empty')
           if [ -n "$issue" ] && [ "$due" -eq 0 ]; then
             gh issue comment "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$body"
             gh issue close "$issue" --repo "$GITHUB_REPOSITORY" --reason completed

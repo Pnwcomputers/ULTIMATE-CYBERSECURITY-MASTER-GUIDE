@@ -1,6 +1,16 @@
 <a id="diagram-and-image-asset-index"></a>
 # Diagram & Image Asset Index
 
+**Start here**
+
+| Resource | Best for |
+|---|---|
+| [Browse the guide](../README.md) | Topic-first navigation |
+| [Find a document](../DOCUMENTATION_INDEX.md) | Full documentation catalog |
+| [Image placement notes](./imageplacement.md) | Where diagrams are used |
+| [Visual audit record](../Reports/audits/VISUAL-AUDIT-2026-11-02.md) | Historical inventory and limitations |
+
+
 _Visual placements updated 2026-11-25. Figures show conceptual examples unless their captions identify live evidence._
 
 Return to [the main guide](../README.md) or [the visual reference notes](./imageplacement.md).

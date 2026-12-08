@@ -23,6 +23,13 @@
 
 ---
 
+### Reader-First Landing Pages
+
+- Put a short purpose and three to six task-oriented entry links before dense reference tables. Section indexes should route to canonical deep guides rather than repeat their contents.
+- Use a restrained set of meaningful badges; label exactly what each check verifies. Keep branding and readable headings consistent. Prefer two-column navigation tables and avoid repeated decorative graphics.
+- Preserve existing anchors and stable paths. Large README size (48 KiB or more) is a review candidate, not an automatic failure: move or condense duplicated material only after checking inbound links and wiki rendering.
+- The editorial inventory reports H1 and large-index signals; review exceptions for templates, image-first introductions, historical records and generated catalogs. Do not bulk-reformat code, evidence or literal identifiers.
+
 ## 2. File Naming & Directory Structure
 
 - **Relative Links Only:** Never use root-relative paths starting with `/` (e.g., `/IncidentResponse/SIEM`). Always use relative paths starting with `./` or `../`.
