@@ -1,5 +1,7 @@
 # Software Supply-Chain Assessment and SBOM Workflow
 
+**Development resources:** [CLI & development environment setup](../Programming/development-environment.md) · [Practical programming techniques](../Programming/development-techniques.md).
+
 **Related reading:** [Kubernetes admission, RBAC and network policy](kubernetes-admission-rbac-and-network-policy.md)
 
 _Last reviewed: 2026-11-28 (cross-links to the canonical guides and the CI lab added; this page scans no artifacts)_

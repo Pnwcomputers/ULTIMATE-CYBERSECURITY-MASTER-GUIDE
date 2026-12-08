@@ -1,5 +1,7 @@
 # Circuit Design & Device Engineering
 
+**Development resources:** [Practical programming techniques](../../Programming/development-techniques.md) · [CLI & development environment setup](../../Programming/development-environment.md).
+
 [Hardware Hacking](../README.md) · [Repository Index](../../README.md)
 
 Design a low-voltage embedded device from a block diagram through PCB bring-up. The running example is a handheld environmental and GNSS logger with USB-C, an ESP32-S3 module, an I²C sensor, a small SPI display and microSD. A first revision can run from USB. Add battery power once the basic board works.

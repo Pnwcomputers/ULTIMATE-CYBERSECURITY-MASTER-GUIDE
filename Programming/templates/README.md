@@ -1,5 +1,7 @@
 # Script Templates: Safe Starting Points
 
+**Development resources:** [CLI & development environment setup](../development-environment.md) · [Program lifecycle & self-cleanup](../program-lifecycle-and-cleanup.md).
+
 _Last reviewed: 2026-12-06_
 
 [Programming Hub](../README.md) · [Code Recipes](../code-recipes.md) · [Complete Programs](../complete-programs.md)
