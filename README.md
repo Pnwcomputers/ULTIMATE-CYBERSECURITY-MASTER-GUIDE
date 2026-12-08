@@ -78,6 +78,10 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | I Want To... | Start Here |
 |---|---|
 | Browse Every Documentation Page | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) |
+| Programming Techniques & Code Lifecycle | [Programming Techniques & Code Lifecycle](./Programming/development-techniques.md) |
+| CLI & Reproducible Development Environments | [CLI & Reproducible Development Environments](./Programming/development-environment.md) |
+| AI-Assisted & Self-Hosted Coding | [AI-Assisted & Self-Hosted Coding](./Programming/ai-assisted-development.md) |
+| Debugging, Testing & Secure Delivery | [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md) |
 | Learn programming for security & IT work | [Programming Hub](./Programming/README.md): languages, recipes, templates and complete programs |
 | Find an existing script by purpose & language | [Script & Program Index](./Programming/script-index.md) |
 | Build or reuse CLI automation | [CLI Programming & Automation](./Data-Engineering/CLI-Programming/README.md) |

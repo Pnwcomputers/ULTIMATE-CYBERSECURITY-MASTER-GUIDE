@@ -17,6 +17,8 @@ Routes readers by role and objective (beginner, pentester, OSCP candidate, blue 
 
 ## 🎯 Quick Start
 
+**Development resources:** [Programming Techniques & Code Lifecycle](./Programming/development-techniques.md) · [CLI & Reproducible Development Environments](./Programming/development-environment.md) · [AI-Assisted & Self-Hosted Coding](./Programming/ai-assisted-development.md) · [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md).
+
 **Looking for the PNWC Cyberdeck?** Start at the **[Cyberdeck Public Reference & Project Index](Cyberdeck/README.md)** for the field hardware architecture, authorized assessment workflow, evidence guidance and current status. This companion does not distribute the private application.
 
 **Can't find a topic?** Browse the [Complete Documentation Index](DOCUMENTATION_INDEX.md), including all nested guides.

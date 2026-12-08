@@ -28,6 +28,10 @@ This section teaches programming the way a working IT and security technician us
 | Read complete programs with every function explained | [Complete Programs, Explained](./complete-programs.md) |
 | Copy a working snippet for a common task in four languages | [Code Recipes](./code-recipes.md) |
 | Start a new script from a safe skeleton | [Script Templates](./templates/README.md) |
+| Programming Techniques & Code Lifecycle | [Programming Techniques & Code Lifecycle](./development-techniques.md) |
+| CLI & Reproducible Development Environments | [CLI & Reproducible Development Environments](./development-environment.md) |
+| AI-Assisted & Self-Hosted Coding | [AI-Assisted & Self-Hosted Coding](./ai-assisted-development.md) |
+| Debugging, Testing & Secure Delivery | [Debugging, Testing & Secure Delivery](./testing-and-delivery.md) |
 | Find code that already exists in this repository | [Script & Program Index](./script-index.md) (all 300+ files by purpose and language) |
 
 ## What Is In This Section

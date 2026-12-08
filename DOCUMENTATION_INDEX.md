@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**563 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**567 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -32,7 +32,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | OSINT | 21 | [Open section](#osint) |
 | PDF | 1 | [Open section](#pdf) |
 | PlayBooks | 16 | [Open section](#playbooks) |
-| Programming | 9 | [Open section](#programming) |
+| Programming | 13 | [Open section](#programming) |
 | Reports | 20 | [Open section](#reports) |
 | ReverseEngineering | 5 | [Open section](#reverseengineering) |
 | Rust | 7 | [Open section](#rust) |
@@ -587,6 +587,10 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Document | Repository Path |
 | --- | --- |
 | [README — Programming](./Programming/README.md) | `Programming/README.md` |
+| [ai-assisted-development.md](./Programming/ai-assisted-development.md) | `Programming/ai-assisted-development.md` |
+| [development-environment.md](./Programming/development-environment.md) | `Programming/development-environment.md` |
+| [development-techniques.md](./Programming/development-techniques.md) | `Programming/development-techniques.md` |
+| [testing-and-delivery.md](./Programming/testing-and-delivery.md) | `Programming/testing-and-delivery.md` |
 | [code-recipes.md](./Programming/code-recipes.md) | `Programming/code-recipes.md` |
 | [combining-languages.md](./Programming/combining-languages.md) | `Programming/combining-languages.md` |
 | [common-traits.md](./Programming/common-traits.md) | `Programming/common-traits.md` |

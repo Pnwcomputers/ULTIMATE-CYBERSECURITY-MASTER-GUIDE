@@ -6,6 +6,8 @@
 
 ## Start here
 
+**Development resources:** [Programming Techniques & Code Lifecycle](../../Programming/development-techniques.md) · [CLI & Reproducible Development Environments](../../Programming/development-environment.md).
+
 | I want to… | Start with |
 |---|---|
 | Pick a language or make different tools work together | [Language and interoperability guide](./language-and-interoperability.md) |
