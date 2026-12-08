@@ -14,7 +14,7 @@ Bring Red-Team attack techniques and Blue-Team detections together in repeatable
 
 ## ⚙️ Function
 
-A named-tool, enterprise-scale exercise framework: MITRE-mapped attack simulation (Atomic Red Team, Caldera, Metasploit), detection engineering (Sigma, YARA, OSQuery), hunting/visibility (Velociraptor, Falcon, Sysmon), network analysis (Zeek, Suricata), and formal exercise tracking/reporting (MITRE Engage, Jira, Splunk Phantom, TheHive). This is the **enterprise-tooled version** of `PurpleTeam_Simple.md` - same red/blue/purple collaboration model, but with the full toolchain and process workflow needed to run and report on exercises across an entire org.
+A named-tool, enterprise-scale exercise framework: MITRE-mapped attack simulation (Atomic Red Team, Caldera, Metasploit), detection engineering (Sigma, YARA, OSQuery), hunting/visibility (Velociraptor, Falcon, Sysmon), network analysis (Zeek, Suricata), and formal exercise tracking/reporting (VECTR, Jira, Splunk Phantom, TheHive). This is the **enterprise-tooled version** of `PurpleTeam_Simple.md` - same red/blue/purple collaboration model, but with the full toolchain and process workflow needed to run and report on exercises across an entire org.
 
 ## 🏆 Goal
 
@@ -40,7 +40,7 @@ Only explicitly approved Windows, Linux, macOS, cloud, application and network a
 | **Detection Engineering** | Sigma, YARA, OSQuery | Cross-platform rule/sig development |
 | **Hunting & Visibility** | Velociraptor, CrowdStrike Falcon, Sysmon | Endpoint telemetry & proactive querying |
 | **Network Analysis** | Zeek, Suricata, SecurityOnion | Packet capture, IDS/IPS, full-stack monitoring |
-| **Collaboration & Tracking** | MITRE Engage, Jira, ServiceNow | Exercise planning, ticketing, and AAR tracking |
+| **Collaboration & Tracking** | VECTR, Jira, ServiceNow | Exercise planning, ticketing, and AAR tracking |
 | **Lab Automation** | Docker, Vagrant, Ansible, Packer | Build reproducible test environments |
 | **Reporting & Metrics** | Splunk SOAR (formerly Phantom), TheHive, Elastic dashboards | Draft reporting and evidence-linked metrics; verify installed version and permissions |
 

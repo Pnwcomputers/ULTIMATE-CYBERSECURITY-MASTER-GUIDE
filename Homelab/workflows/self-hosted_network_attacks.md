@@ -55,7 +55,7 @@ This section details every piece of hardware in your arsenal, its specific role,
 | **Hak5 WiFi Pineapple** | **Rogue AP / MITM**<br>The "Evil Twin" platform. | **Boot:** Power on.<br>**Access:** Web UI at `172.16.42.1:1471`.<br>**Action:** Module > PineAP > Enable. |
 | **WiFi Pineapple Pager** | **Handheld WiFi Pineapple**<br>Hak5's standalone, payload-powered Pineapple (not an accessory for another Pineapple). | **Setup:** Follow Hak5's [WiFi Pineapple Pager documentation](https://docs.hak5.org/wifi-pineapple-pager/wifi-pineapple-pager-by-hak5).<br>**Use:** PineAP, recon (2.4/5/6 GHz, Bluetooth, BLE) and DuckyScript payloads; alert payloads can signal live WiFi activity with ringtones, vibration and visuals. See the [hak5/wifipineapplepager](https://github.com/hak5/wifipineapplepager) README. |
 | **Pwnagotchi** <br>*(Pi Zero + E-ink)* | **AI Handshake Hunter**<br>Passive/Active learning capture. | **Boot:** Plug into battery. Watch screen.<br>**Status:** Face = Happy (Capturing).<br>**Retrieve:** The upstream default capture directory is `/root/handshakes`; image and local configuration can change it. Confirm the configured path and use the installed image's documented, authenticated transfer method from an authorized management connection. Do not assume a USB mass-storage mode exposes `/handshakes`. |
-| **Bjorn** <br>*(Pi Zero + E-ink)* | **Aggressive Scanner**<br>Network vulnerability scanner/deauther. | **Boot:** Plug into battery.<br>**Action:** Automatically scans/attacks based on `config.yaml`. <br>**Display:** Shows current target and capture status. |
+| **Bjorn** <br>*(Pi Zero + E-ink)* | **Network Service Scanner**<br>Host/port discovery and service brute-force on a joined network (no Wi-Fi deauth). | **Boot:** Plug into battery.<br>**Action:** Automatically scans/attacks based on `config.yaml`. <br>**Display:** Shows current target and capture status. |
 | **M5Stack Fire** <br>*(Purple Hash Monster)* | **PMKID Capture**<br>Captures RSN PMKIDs (WPA2). | **Boot:** Press Red button.<br>**Usage:** Device auto-scans 2.4G. Screen lists captured hashes.<br>**Log:** Hashes saved to SD card. |
 | **M5Stack Cardputer** <br>*(Evil-M5)* | **Portable Swiss Army Knife**<br>Deauth, Beacon Spam, Probing. | **Boot:** Power switch.<br>**Menu:** Select `WiFi` > `Scan` > Select Target > `Deauth`.<br>**Keyboard:** Use onboard keys to select menu options. |
 
@@ -140,7 +140,7 @@ flowchart LR
 * **Tool:** M5Stack Fire (Purple Hash Monster) & Bjorn
 * **Action:**
     * **Purple Hash Monster:** Capture PMKID.
-    * **Bjorn:** Aggressive de-authentication to force 4-way handshakes.
+    * **Bjorn:** Not a Wi-Fi tool; use a deauth-capable device (e.g., Evil-M5) only where the written scope allows it, or rely on passive handshake/PMKID capture.
 * **Logging:** Export `.pcap`/`.pcapng` captures and convert them with `hcxpcapngtool` to Hashcat mode 22000 (`.hc22000`); the legacy `.hccapx` format (mode 2500) is deprecated in current Hashcat.
 
 ### 3. Signal Replay (RF)
@@ -191,13 +191,13 @@ RaspyJack includes payloads that can affect networks, collect credentials or lau
 4. Follow the [upstream installer](https://github.com/7h30th3r0n3/Raspyjack/wiki/Installation) only after approval. The documented path is `/root/Raspyjack`; execute from a local console and select the correct display type. The upstream installer may set up SPI, I²C, systemd units, Wi-Fi/network tools and a WebUI.
 5. Reboot in the lab. Confirm expected screen/menu, network interface IDs and health checks; do **not** enable any offensive payloads. Run these read-only checks:
 
-~~~bash
+```bash
 uname -a
 cat /etc/os-release
 ip -br link
 sudo ss -lntp
 systemctl --type=service --state=running | grep -Ei 'raspyjack|caddy' || true
-~~~
+```
 
 6. Confirm the WebUI is reachable only through a management interface, close unexpected exposed ports, change all credentials/tokens, restrict access with firewall/VLAN rules and verify TLS if configured. Upstream documents `https://<device-ip>/` with an optional `http://<device-ip>:8080` fallback; a working HTTP fallback is **not** secure for untrusted networks.
 7. Back up the configured lab image and document the commit, dependency versions, screen/hat, authorized network, remote-access configuration and rollback procedure.
@@ -613,8 +613,8 @@ Describe what an attacker could do.
 * **Fix:** Regularly backup `/root/brain.nn` and `/root/handshakes/` to the Kali Pi or a laptop. Use a "Safe Shutdown" script/button if available.
 
 ### 3. De-Confliction (Bjorn vs. Pineapple)
-* **Problem:** Bjorn may attack the Pineapple's Rogue AP if not scoped correctly, confusing your own logs.
-* **Fix:** Add the Pineapple's MAC address and "Evil Twin" SSIDs to Bjorn's `whitelist.txt` (or equivalent config) so your tools don't fight each other.
+* **Problem:** Bjorn may scan or brute-force the Pineapple's management interface if it is on the same network, confusing your own logs.
+* **Fix:** Exclude the Pineapple's IP/MAC in Bjorn's configuration (`ip_scan_blacklist` / `mac_scan_blacklist` in `config/shared_config.json`) so your tools don't fight each other.
 
 ## Related Files
 - [../../Homelab/HomeLab_Setup.md](../../Homelab/HomeLab_Setup.md) - Homelab infrastructure this workflow runs on

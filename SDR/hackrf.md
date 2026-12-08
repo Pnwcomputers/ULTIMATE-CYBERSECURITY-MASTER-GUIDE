@@ -303,7 +303,7 @@ date,time,hz_low,hz_high,hz_bin_width,num_samples,power_bin_0,power_bin_1,...
 - A sweep consists of multiple frequency segments. Sort by timestamp and frequency when plotting; file order is not necessarily ascending frequency.
 - Each power column represents a bin. Preserve the row's start/end frequencies and bin width.
 - `num_samples` is not elapsed time or a packet count.
-- Upstream gives all rows within one sweep a shared timestamp; those bins were not sampled simultaneously.
+- By default `hackrf_sweep` timestamps rows per USB transfer; with `-n` every row in a sweep shares one timestamp. In either case the bins were not sampled simultaneously.
 - Do not label raw sweep values as calibrated dBm or infer transmitter power from them.
 - Hold gain, antenna, bandwidth, position, and processing constant for comparisons.
 

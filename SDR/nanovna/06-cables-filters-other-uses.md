@@ -286,7 +286,7 @@ This is S21 territory — you need both ports.
 | **−3 dB bandwidth** | Frequencies where S21 drops 3 dB from peak | Per design |
 | **Stopband rejection** | S21 LOGMAG at the frequency you want killed | 40–90 dB |
 | **Passband ripple** | Variation of S21 within the passband | < 0.5 dB |
-| **Input return loss** | S11 / SWR in the passband | < −15 dB |
+| **Input return loss** | S11 / SWR in the passband | > 15 dB (S11 < −15 dB) |
 | **Group delay flatness** | S21 DELAY across the passband | Application-dependent |
 
 ### Dynamic range limit
@@ -436,7 +436,7 @@ Cheap adapters are frequently terrible above a few hundred MHz.
 1. Full SOLT calibration at the end of a good cable.
 2. Attach the adapter under test with the **LOAD** on its far side.
 3. Sweep. A good adapter adds almost nothing — return loss should stay better
-   than about −30 dB.
+   than about 30 dB (S11 below −30 dB).
 4. A bad adapter shows visible degradation climbing with frequency.
 
 Do this once with a bag of adapters and you'll throw several away. Label the good
@@ -450,7 +450,7 @@ ones and keep them in the calibration-quality bag.
 band. Check both the value *and* the flatness — cheap pads often roll off at UHF.
 
 **Dummy loads:** S11 measurement. Sweep it across the full range. A good load
-stays better than −25 dB everywhere. Many inexpensive "1 kW dummy loads" are
+stays better than 25 dB return loss (S11 below −25 dB) everywhere. Many inexpensive "1 kW dummy loads" are
 fine at HF and turn into something else entirely above 200 MHz. Worth knowing
 before you trust one for a tuning session.
 

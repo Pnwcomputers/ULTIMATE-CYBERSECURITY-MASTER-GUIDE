@@ -62,8 +62,7 @@ While you are in **File** > **Preferences**, tweak these settings for a much bet
 
 * **Show verbose output during:** Check **"compile"** and **"upload"**. This is crucial for troubleshooting when a board refuses to flash or code fails.
 * **Compiler warnings:** Set this to **"All"** or **"More"**. It helps catch sloppy code and memory leaks before they become runtime bugs.
-* **Display line numbers:** **Checked** (Essential for debugging).
-* **Enable Code Folding:** **Checked** (Helps navigate large files).
+* Line numbers and code folding are always on in IDE 2.x; they are no longer Preferences options.
 * **Auto save:** **Checked** (Saves you from losing work).
 
 ## Step 5: Essential Universal Libraries

@@ -184,7 +184,7 @@ Use these as learning milestones, supported by your own lab results:
 
 Apply the foundations to [Secure Data Pipelines & Security Automation](../data_pipelines.md), which connects security telemetry processing with TLS, SSH, Git, caching, Kafka, and Ansible.
 
-For the broader learning roadmap, return to the [Data Engineering overview](../README.md). That index distinguishes published material from proposed future documents. Phase 2 and Phase 3 are identified there as proposed; they are not prerequisites for completing this section.
+For the broader learning roadmap, return to the [Data Engineering overview](../README.md). That index lists Phase 2 and Phase 3 as published; they build on this section but are not prerequisites for completing it.
 
 ---
 

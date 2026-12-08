@@ -40,14 +40,14 @@ The following custom AgentFlows are referenced in these workflows:
 **Purpose:** Gather intelligence before active testing begins
 
 **Workflow Steps:**
-1. **CompanyOSINT** → Identify company structure, employee information, and email formats
+1. **CompanyOSINT** → Summarize organization-level public facts with provenance (no employee profiling or email-format inference)
    - Input: `company_name`, `domain`
 2. **DomainRecon** → Map attack surface and discover subdomains
    - Input: `domain`
-3. **EmailOSINT** → Investigate key personnel emails for breach history
-   - Input: Key personnel emails from CompanyOSINT
+3. **EmailOSINT** → Owner-consented or explicitly authorized address exposure check (HIBP metadata only)
+   - Input: one address whose owner consented or that is in written scope
 4. **GitHubSecrets** → Search for exposed credentials and secrets
-   - Input: `target_domain`
+   - Input: `authorized_repositories`, locally redacted `scanner_alerts`
 5. **BreachChecker** → Identify compromised accounts and leaked data
    - Input: `domain`
 
@@ -127,7 +127,7 @@ VulnReportGenerator (document findings)
 ```
 CompanyOSINT (company intelligence)
     ↓
-EmailOSINT (key personnel investigation)
+EmailOSINT (authorized address exposure check)
     ↓
 GitHubSecrets (credential exposure)
     ↓
@@ -173,7 +173,7 @@ Compile into final report
 
 **Workflow Steps:**
 1. **CompanyOSINT** → Determine email format and company structure
-2. **EmailOSINT** → Investigate key personnel emails for exposed data
+2. **EmailOSINT** → Owner-consented or explicitly authorized address exposure check (HIBP metadata only)
 3. **DomainRecon** → Map complete attack surface including subdomains
 4. **GitHubSecrets** → Identify exposed credentials in public repositories
 

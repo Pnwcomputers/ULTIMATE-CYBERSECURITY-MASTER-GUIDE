@@ -247,11 +247,11 @@ ws-spare-01   NULL
 | --- | --- |
 | Is unknown | `col IS NULL` |
 | Is known | `col IS NOT NULL` |
-| Not equal, treating unknown as "not equal" | `col IS DISTINCT FROM value` (standard) · `col IS NOT value` (SQLite) · `col <> value OR col IS NULL` (portable) |
+| Not equal, treating unknown as "not equal" | `col IS DISTINCT FROM value` (standard; SQLite 3.39.0+) · `col IS NOT value` (SQLite, any version) · `col <> value OR col IS NULL` (portable) |
 | Substitute a display value | `COALESCE(col, 'UNASSIGNED')` |
 
 > [!NOTE]
-> `IS DISTINCT FROM` is the standard spelling and works in PostgreSQL and SQL Server 2022+. SQLite spells it `IS NOT`. MySQL uses the null-safe equality operator `<=>` with negation. The portable `col <> value OR col IS NULL` form works everywhere and is the safest choice for SQL that moves between engines.
+> `IS DISTINCT FROM` is the standard spelling and works in PostgreSQL and SQL Server 2022+. SQLite supports it from 3.39.0 and has long accepted the equivalent `IS NOT`. MySQL uses the null-safe equality operator `<=>` with negation. The portable `col <> value OR col IS NULL` form works everywhere and is the safest choice for SQL that moves between engines.
 
 Three further consequences worth internalizing:
 
@@ -564,7 +564,7 @@ EXPLAIN QUERY PLAN SELECT * FROM checkins WHERE asset_id = 3;
 ```
 
 ```text
-SEARCH checkins USING INDEX idx_checkins_asset_time (asset_id=?)
+SEARCH checkins USING INDEX sqlite_autoindex_checkins_1 (asset_id=?)
 ```
 
 The `UNIQUE (asset_id, checked_at)` constraint from §1 created an index automatically. Every `PRIMARY KEY` and `UNIQUE` constraint does. Before adding an index, check whether a constraint already provides it — a redundant index costs write throughput and storage for no gain.

@@ -394,8 +394,9 @@ sha256sum image.dd
 #### 4. Analysis
 ```bash
 # File system analysis
-autopsy
-sleuthkit
+autopsy                      # GUI front end for The Sleuth Kit
+mmls disk.img                # The Sleuth Kit is a set of tools, e.g. mmls (partitions)
+fls -r -o <offset> disk.img  # and fls (file listing); there is no single `sleuthkit` command
 
 # Memory analysis - Volatility 3 (current; no profiles, uses symbol tables)
 vol -f memory.dump windows.info

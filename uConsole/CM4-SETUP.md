@@ -70,8 +70,8 @@ This guide assumes the following hardware stack:
 | **Handheld** | ClockworkPi uConsole |
 | **Compute Module** | Raspberry Pi CM4 (with HackerGadgets CM4 adapter board) |
 | **Extension Board** | HackerGadgets AIO v2 (RTL-SDR / LoRa / GPS / RTC / USB Hub) |
-| **OS** | Rex's Kali Linux or Rex's Debian Trixie (6.12.y kernel) |
-| **WiFi Adapter** | External monitor-mode capable adapter (CM4 onboard WiFi does NOT support monitor mode) |
+| **OS** | Rex's Kali Linux or Rex's Debian Trixie (current threads ship 7.1.y kernels; record `uname -r`) |
+| **WiFi Adapter** | External monitor-mode capable adapter (CM4 onboard WiFi does NOT support monitor mode with the stock driver; Kali's Nexmon packages are untested on the uConsole CM4) |
 
 ### What the AIO v2 Provides
 
@@ -102,7 +102,7 @@ These are the **AIO v2** control GPIOs. (AIO v1 used different pins for LoRa and
 
 ## Choosing Your OS: Kali vs Trixie
 
-Rex maintains community images for the uConsole that include a custom kernel (6.12.y) with all necessary hardware patches for the uConsole display, keyboard, and trackball. His images also include a custom APT repository required for the `hackergadgets-uconsole-aio-board` package - that package is not available on stock ClockworkPi or upstream Kali images.
+Rex maintains community images for the uConsole that include a custom kernel (current Kali and Trixie threads use the rpi-7.1.y branch) with all necessary hardware patches for the uConsole display, keyboard, and trackball. His images also include a custom APT repository required for the `hackergadgets-uconsole-aio-board` package - that package is not available on stock ClockworkPi or upstream Kali images.
 
 Rex's images include several conveniences that this guide relies on:
 - Auto-expanding root filesystem on first boot (no `raspi-config` needed)
@@ -136,13 +136,13 @@ Debian 13 (Trixie) base with packages from **the image's compatible Debian/Raspb
 
 ### Download Your Image
 **Kali:**
-- **Thread:** [Kali 6.12.y for the uConsole and DevTerm](https://forum.clockworkpi.com/t/kali-6-12-y-for-the-uconsole-and-devterm/14463)
+- **Thread:** [Kali 7.1.y for the uConsole and DevTerm](https://forum.clockworkpi.com/t/kali-7-1-y-for-the-uconsole-and-devterm/14463)
 - Look for the MEGA or Google Drive link in the first post
 - Use the image labeled with kernel **6.12.67** or later (required for the new uConsole screens)
 - Default credentials: `kali` / `kali`
 
 **Trixie:**
-- **Thread:** [Trixie 6.12.y for the uConsole and DevTerm](https://forum.clockworkpi.com/t/trixie-6-12-y-for-the-uconsole-and-devterm/19457)
+- **Thread:** [Trixie 7.1.y for the uConsole and DevTerm](https://forum.clockworkpi.com/t/trixie-7-1-y-for-the-uconsole-and-devterm/19457)
 - MEGA / Google Drive link in the first post
 - Same kernel requirement (6.12.67+)
 - Default credentials: `pi` / `clockworkpi`
@@ -182,7 +182,7 @@ Power on. Rex's images auto-expand the root filesystem on first boot and then re
 
 Record the module model, kernel, operating system, desktop session, boot configuration and battery board before installing anything. Run the relative script paths below from the `uConsole/` directory in a local checkout:
 
-~~~bash
+```bash
 cat /etc/os-release
 uname -a
 cat /proc/device-tree/model
@@ -191,17 +191,17 @@ findmnt /
 dpkg -l lightdm labwc raspberrypi-sys-mods 2>/dev/null || true
 grep -nE '^(enable_uart|dtoverlay|dtparam)' /boot/firmware/config.txt
 bash ./scripts/uconsole-cm4-setup.sh --status
-~~~
+```
 
 Commands above are read-only. A working desktop is an asset worth preserving. Do **not** replace LightDM greeters, remove `raspberrypi-sys-mods`, disable cryptsetup-initramfs or delete the Python `EXTERNALLY-MANAGED` marker as generic preflight steps. Preserve the image's existing UART/RTC/SPI configuration until hardware-specific evidence shows a change is needed.
 
 Before any package action, **image the whole storage device** and record a recovery path. A configuration snapshot (below) is supplementary, not a recovery image.
 
-~~~bash
+```bash
 bash ./scripts/uconsole-cm4-setup.sh --help
 bash ./scripts/uconsole-cm4-setup.sh --dry-run --with-aio
 sudo bash ./scripts/uconsole-cm4-setup.sh --snapshot
-~~~
+```
 
 The script's `--dry-run` checks the supported hardware, OS and option combination without running
 the APT resolver. The package simulation is separate. Use the next section to inspect proposed
@@ -214,11 +214,11 @@ If `--status` reports wrong/unknown hardware or mixed Kali sources on Debian, **
 
 Check the image vendor's exact update notes, repository origins and package resolver plan **before** deciding on upgrades:
 
-~~~bash
+```bash
 apt-cache policy
 sudo apt-get update
 apt-get -s upgrade
-~~~
+```
 
 `apt-get update` refreshes package metadata; `apt-get -s upgrade` is a **simulation**, not an upgrade. Inspect proposed kernel, firmware, session, desktop and AIO changes. The v2.0 CM4 setup script deliberately **does not perform an upgrade**, force overwrites, reboot or change the hostname. Do not add Kali Rolling APT sources to Debian, and do not rely on a global `Dpkg::Options::=--force-overwrite` workaround.
 
@@ -230,10 +230,10 @@ Use `sudo dpkg-reconfigure tzdata` when needed. The initial account password mus
 
 **Native Kali image only:** preview an optional metapackage using the v2.0 script; changes require a separate explicit invocation and confirmation:
 
-~~~bash
+```bash
 bash ./scripts/uconsole-cm4-setup.sh --kali-tools --dry-run
 sudo bash ./scripts/uconsole-cm4-setup.sh --kali-tools
-~~~
+```
 
 The script checks the CM4 model, OS family and APT sources and refuses package removals in its simulation. Package maintainer scripts and compatible dependency updates can still modify the system; keep a full backup. Nothing here guarantees that every package is available for the image's architecture.
 
@@ -253,29 +253,10 @@ git clone https://github.com/hackergadgets/aiov2_ctl.git
 cd aiov2_ctl
 sudo python3 ./aiov2_ctl.py --install
 
-# Fix PATH for root environments
-sudo ln -sf /usr/local/bin/aiov2_ctl /usr/bin/aiov2_ctl
-
-# Verify
+# Verify (installed to /usr/local/bin)
 command -v aiov2_ctl && aiov2_ctl --status
 ```
-The install enables the `aiov2-rails-boot.service` so boot-rail settings persist across reboots.
-
-**Fix `.pygpsclient` venv ownership (required for `aiov2_ctl --gui`)**
-
-`python3 ./aiov2_ctl.py --install` creates a Python venv at `~/.pygpsclient/` but runs as root, so the venv files are root-owned. The regular user can't launch `--gui` until ownership is corrected and PyQt6 is installed inside the venv:
-
-```bash
-# Fix ownership so your regular user owns the venv
-sudo chown -R $USER:$USER ~/.pygpsclient
-
-# Install PyQt6 inside the venv (not the system Python)
-# Use the existing virtual environment's own pip only after checking ownership;
-# never use --break-system-packages as a routine repair.
-
-# Verify
-aiov2_ctl --status
-```
+`--install` copies the tool to `/usr/local/bin/aiov2_ctl` and enables `aiov2-rails-boot.service` so boot-rail settings persist across reboots. It does not create a Python virtual environment; the GUI uses system `python3` with `python3-pyqt6`. If the GUI fails, run `sudo apt-get install -y python3-pyqt6 libxcb-cursor0` and start `aiov2_ctl --gui` as the desktop user.
 
 **Enable the system tray GUI on login (optional)**
 ```bash
@@ -290,11 +271,11 @@ aiov2_ctl --autostart
 
 Only install the HackerGadgets board package if your **actual uConsole has the AIO v2 hardware**, and its package candidate is present in the image's compatible Debian/Rex sources. Current official vendor instructions recommend `hackergadgets-uconsole-aio-board` and optionally `aiov2_ctl` companion apps. The control utility can be used independently; do not presume your chosen image requires a particular install order.
 
-~~~bash
+```bash
 apt-cache policy hackergadgets-uconsole-aio-board
 bash ./scripts/uconsole-cm4-setup.sh --with-aio --dry-run
 sudo bash ./scripts/uconsole-cm4-setup.sh --with-aio
-~~~
+```
 
 The script backs up selected configuration and simulates APT first; it does not install an unchecked script, fetch incompatible Bookworm `.deb` files over HTTP, purge/retry packages automatically or reconfigure boot overlays. Review any APT result before confirming the proposed installation. The package **may** add services and runtime dependencies; inspect the final desktop and board operation after installation. For additional apps, follow the [current HackerGadgets control utility instructions](https://github.com/hackergadgets/aiov2_ctl) and [official AIO v2 board setup](https://hackergadgets.com/pages/hackergadgets-uconsole-rtl-sdr-lora-gps-rtc-usb-hub-all-in-one-extension-board-setup-guide) instead of executing moving GitHub installer scripts from a shell pipeline.
 
@@ -383,7 +364,7 @@ Lora:
 ```
 
 ### Connect the Antenna
-Connect a 433 or 915 MHz antenna (region-dependent) to the IPEX connector labeled "LoRa" on the AIO v2 board.
+Connect an 868 MHz (EU) or 915 MHz (US) antenna, matching your region, to the IPEX connector labeled "LoRa" on the AIO v2 board. The AIO v2 radio covers 860–960 MHz, so 433 MHz antennas do not apply.
 **Never transmit without an antenna connected - the SX1262's PA can be damaged by reflected power.**
 
 ### First-Time Meshtastic Setup (Web UI)
@@ -474,7 +455,7 @@ aiov2_ctl --boot-rails-status
 
 ## Step 12: WiFi Pentesting Setup
 
-The CM4's onboard WiFi does not support monitor mode. You need an external USB WiFi adapter.
+The CM4's onboard Broadcom/Cypress WiFi does not support monitor mode with the stock driver. Kali's Nexmon packages support it on tested Raspberry Pi 4 configurations, but this uConsole CM4 combination is unverified. An external USB WiFi adapter is the dependable choice.
 
 ### Install the DKMS Driver
 Driver support is **chipset, USB ID, kernel and distro-specific**. First inspect `lsusb`, `uname -r`, `modinfo` and the candidate package; do not assume every CM4/Rex image has compatible headers, or every adapter uses the same DKMS module:
@@ -526,7 +507,12 @@ sudo dhclient eth0
 ip addr show eth0
 
 # Credential-capture demonstration with synthetic lab accounts only.
-sudo responder -I eth0 -wrf
+# Start in passive analyze mode (no poisoning) and review the output first.
+sudo responder -I eth0 -A
+
+# Lab-only poisoning demonstration. Current Responder releases no longer accept
+# the old -r/-f flags; check `responder -h`.
+# sudo responder -I eth0 -w
 ```
 
 ---
@@ -552,11 +538,11 @@ sudo fdisk -l /dev/nvme0n1     # Full partition info
 
 Read-only assessment:
 
-~~~bash
+```bash
 lsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,MOUNTPOINTS
 lspci
 sudo rpi-eeprom-config  # if installed on your image; inspect BOOT_ORDER
-~~~
+```
 
 Consult [Raspberry Pi's official Compute Module boot/EEPROM documentation](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/raspberry-pi/eeprom-bootloader.adoc) for the **specific CM4 carrier board** and boot order. Updating EEPROM, enabling PCIe and cloning a root filesystem are **separate procedures** with data-loss/brick risks. Image and test a spare storage device first; retain the original boot media until a full power-cycle boot and restore are proven.
 
@@ -581,7 +567,7 @@ Consult [Raspberry Pi's official Compute Module boot/EEPROM documentation](https
 | Label | Purpose | Antenna Type |
 |---|---|---|
 | SDR | RTL-SDR receiver | Wideband, or frequency-specific |
-| LoRa | SX1262 transceiver | 433 or 915 MHz (region-dependent) |
+| LoRa | SX1262 transceiver | 868 MHz (EU) or 915 MHz (US) to match your region. The AIO v2 radio covers 860–960 MHz, so 433 MHz antennas do not apply |
 | GPS | GPS/BDS/GNSS receiver | Active or passive GPS antenna |
 
 *The antenna mounting kit (sold with some variants) supports up to 7 antennas.*
@@ -766,16 +752,7 @@ Install affected packages from Kali explicitly:
 ```bash
 # Retired: do not install Kali repository packages into Debian.
 ```
-To make the pin permanent:
-```bash
-sudo tee /etc/apt/preferences.d/kali-pin <<'EOF'
-Package: *
-Pin: release o=Kali
-Pin-Priority: 900
-EOF
-
-sudo apt update
-```
+Retired: do not add Kali sources or APT pins to Debian. Use a native Kali image or resolve dependencies from the image's own repositories.
 
 ### Meshtasticd dependency errors on Trixie (`libgpiod2`/`libyaml-cpp0.7`)
 If you skipped Step 6 and are trying to install manually:
@@ -790,24 +767,14 @@ If you skipped Step 6 and are trying to install manually:
 
 ### `aiov2_ctl --gui` fails: "PyQt6 is not installed"
 
-`aiov2_ctl --install` creates a Python venv at `~/.pygpsclient/` as root, so the files are root-owned after the script runs. Fix it:
+`aiov2_ctl --install` does not create a Python virtual environment; the GUI uses system `python3` with `python3-pyqt6`. Install the packages and start the GUI as your desktop user (not with sudo):
 
 ```bash
-# Restore ownership
-sudo chown -R $USER:$USER ~/.pygpsclient
-
-# Install PyQt6 inside the venv
-# Verify an isolated venv and compatibility; do not bypass Python protections.
-
-# Now try the GUI
+sudo apt-get install -y python3-pyqt6 libxcb-cursor0
 aiov2_ctl --gui
 ```
 
-Also ensure `libxcb-cursor0` is installed - the Qt6 XCB platform plugin won't load without it:
-
-```bash
-sudo apt install -y libxcb-cursor0
-```
+`libxcb-cursor0` is required by the Qt 6 XCB platform plugin.
 
 ### `aiov2_ctl --gui` errors over SSH
 
@@ -839,9 +806,9 @@ Log out and back in to confirm the error is gone.
 ### Forum Threads
 | Resource | URL |
 |---|---|
-| Rex's Kali Image | `https://forum.clockworkpi.com/t/kali-6-12-y-for-the-uconsole-and-devterm/14463` |
+| Rex's Kali Image | `https://forum.clockworkpi.com/t/kali-7-1-y-for-the-uconsole-and-devterm/14463` |
 | Rex's Bookworm Image | `https://forum.clockworkpi.com/t/bookworm-6-12-y-for-the-uconsole-and-devterm/15847` |
-| Rex's Trixie Image | `https://forum.clockworkpi.com/t/trixie-6-12-y-for-the-uconsole-and-devterm/19457` |
+| Rex's Trixie Image | `https://forum.clockworkpi.com/t/trixie-7-1-y-for-the-uconsole-and-devterm/19457` |
 | Rex's AIO Board Package Thread | `https://forum.clockworkpi.com/t/hackergadgets-aio-board-package/17875` |
 | Updated Images (New Screens) | `https://forum.clockworkpi.com/t/updated-images-for-new-uconsole-screens/21666` |
 | AIO v2 Discussion | `https://forum.clockworkpi.com/t/uconsole-aio-v2-rtl-sdr-lora-gps-rtc-usb-hub-usb-3-0-rj45-ethernet/20800` |

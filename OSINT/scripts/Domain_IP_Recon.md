@@ -2,10 +2,10 @@
 
 **Section index:** [OSINT (Open Source Intelligence) Resources](../README.md)
 
-Script for domain and IP OSINT. Provider lookups run by default. Direct Nmap, RustScan, Nuclei, Dirsearch, and WhatWeb probes require the explicit `--active` option and are limited to IPs supplied with `-i` or `-f`; addresses discovered by theHarvester are never scanned automatically.
+Script for domain and IP OSINT. The maintained [`../Playbook/scripts/scammer_audit.sh`](../Playbook/scripts/scammer_audit.sh) is **passive by default**: it queries third-party providers only. Active probes (RustScan, Nmap including `--script vuln`, banner grabs, WhatWeb, Nuclei, Dirsearch) run only with `-a`/`--active`, and only against the `-d` domain and the IPs supplied with `-i` or `-f`. IPs discovered by theHarvester get passive lookups only and are never scanned. Use `--active` only when written scope covers every target.
 
 ## 🎯 Purpose
-Self-contained Bash script combining theHarvester and provider lookups with optional, explicitly enabled active scanning. Direct probes require `--active` and explicitly supplied IP targets; discovered IPs are reported only and are not passed to scanners. Distinct from [Email_OSINT.md](Email_OSINT.md) (email-only, no active scanning) and [Phone_OSINT.md](Phone_OSINT.md) (phone-only) - this is the domain/IP/infrastructure half of the toolkit referenced in [../Playbook/investigation_guide.md](../Playbook/investigation_guide.md).
+Combines theHarvester and provider lookups with optional, explicitly enabled active scanning (direct probes require `--active`). Distinct from [Email_OSINT.md](Email_OSINT.md) (email-only, no active scanning) and [Phone_OSINT.md](Phone_OSINT.md) (phone-only) - this is the domain/IP/infrastructure half of the toolkit referenced in [../Playbook/investigation_guide.md](../Playbook/investigation_guide.md).
 
 ## Passive-first workflow
 
@@ -21,18 +21,18 @@ flowchart LR
 ```
 
 ## ⚙️ Function
-A single Bash script accepting a domain, email, or explicitly supplied IPs. It performs provider lookups and writes organized output; only IPs supplied with `-i` or `-f` are eligible for active scans, and only when `--active` is set.
+A single Bash script accepting a domain, email, or explicitly supplied IPs. It performs provider lookups and writes organized output. Only the `-d` domain and IPs supplied with `-i` or `-f` are eligible for active scans, and only when `--active` is set.
 
 ## 🏆 Goal
-Collect organized, passive-first OSINT findings. If a written scope authorizes direct testing, explicitly enable `--active` and provide only the in-scope IPs with `-i` or `-f`.
+Collect organized OSINT findings. Passive lookups need no target authorization; add `--active` only when a written scope authorizes direct testing of every target it will probe.
 
 ## 📋 When to Use
 - Investigating a scam/phishing domain or its hosting infrastructure as part of the fraud investigation workflow
-- Active testing is optional and can affect third-party/shared infrastructure. Use `--active` only when written scope specifically authorizes the exact IPs supplied with `-i` or `-f`. A domain lookup or discovered address is not authorization to probe it.
+- Active testing is optional and can affect third-party/shared infrastructure. Use `--active` only when written scope specifically authorizes the domain and every IP supplied with `-i`/`-f`. A domain lookup or discovered address is not authorization to probe it.
 
 **Required:** Bash, `curl`, and `jq`. `theHarvester` is optional for provider-based discovery. **Active-scan tools:** `nmap`, `whatweb`, `nuclei`, and `dirsearch`; RustScan additionally needs Docker and its pinned image.  
 **Install:** `sudo apt install jq curl`; install optional tools only for the lookups and expressly authorized active scans you plan to use.  
-**Usage:** Copy the script below into a `.sh` file and `chmod +x` it. Provider lookups run without direct probing. Add `--active` only for expressly authorized, explicitly supplied IP targets (`-i` or `-f`). Domain-discovered addresses are never scanned automatically.
+**Usage:** The block below is an archived, non-runnable excerpt kept for reference. Use the maintained script at [`../Playbook/scripts/scammer_audit.sh`](../Playbook/scripts/scammer_audit.sh) after reviewing it; it is passive unless you add `-a`/`--active`.
 
 **Optional API keys** (set via environment or a private `~/.config/osint-investigator/api_keys.conf`, mode `600`). The config accepts simple `export KEY="value"` entries and is parsed as data, not executed.
 - `CRIMINALIP_KEY` - [criminalip.io](https://www.criminalip.io/)

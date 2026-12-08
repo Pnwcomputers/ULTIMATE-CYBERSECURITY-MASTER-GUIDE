@@ -248,7 +248,7 @@ The simplest install, no software needed beyond a Chromium-based browser with We
    - **T-Deck:** Hold the trackball/trackpad center while pressing RST (left side).
 4. Click **Connect** in the flasher; select the device's serial port.
 5. Click **Flash**. The web flasher streams the binary over WebSerial and verifies.
-6. On Linux, if the port permissions block you, run: `sudo setfacl -m u::rw /dev/ttyACM0` (or add yourself to the `dialout` group).
+6. On Linux, if the port permissions block you, run: `sudo setfacl -m u:$USER:rw /dev/ttyACM0` (temporary until the device is re-plugged), or add yourself to the `dialout` group (`uucp` on Arch) and log in again.
 
 The web flasher is the path the Bruce team recommends because it always ships the latest release and handles the device-specific binary selection automatically.
 
@@ -400,7 +400,7 @@ This is the marquee Bruce capability that Evil-M5 lacks. With a CC1101 attached 
 With a PN532 attached, Bruce reads, writes, and clones 13.56 MHz MIFARE Classic tags (and other ISO 14443A variants). With a 125 kHz module, it handles the older low-frequency RFID standards common in legacy access control.
 
 **Procedure (read and clone a MIFARE Classic):**
-1. **RFID → Config → RFID Module → PN532**. Confirm I²C address; the PN532 default is typically 0x24 or 0x48 depending on jumper configuration.
+1. **RFID → Config → RFID Module → PN532**. The PN532 uses one fixed I²C address, 0x24 (7-bit; 0x48/0x49 in 8-bit read/write form). The board's jumpers or switches select HSU, I²C or SPI mode, not the address.
 2. **RFID → Read tag**. Hold the tag against the PN532 antenna; Bruce reads UID, manufacturer block, and any readable sectors.
 3. Note any sectors that come back as "auth failed" - those use non-default keys. Bruce can attempt the well-known key dictionary (default keys, MFOC-style attacks) depending on firmware version.
 4. **RFID → Clone tag**. Place a writable MIFARE tag against the antenna; Bruce writes the captured data.
@@ -454,7 +454,7 @@ The WebUI exposes payload management in a browser - useful for rapid iteration w
 
 For Bad BLE, the same payload format works but delivery is over BLE HID instead of USB. The target host must allow pairing or already trust the device.
 
-**Defenses.** Same as covered in the Evil-M5 chapter - USB device-control policy (Windows USB Restrict, macOS USB Restricted Mode, Linux usbguard), EDR rules on rapid-keystroke HID enumeration, and physical security on unattended workstations. For Bad BLE specifically, BLE pairing prompts on modern OSes (iOS, Android, Windows 11, macOS) require user confirmation - that confirmation is the defense, and user training is the mitigation.
+**Defenses.** Same as covered in the Evil-M5 chapter - USB device-control policy (Windows Device Installation Restrictions or Defender for Endpoint device control, macOS "Allow accessories to connect" on Apple silicon plus MDM, Linux usbguard), EDR rules on rapid-keystroke HID enumeration, and physical security on unattended workstations. For Bad BLE specifically, BLE pairing prompts on modern OSes (iOS, Android, Windows 11, macOS) require user confirmation - that confirmation is the defense, and user training is the mitigation.
 
 ### 8.9 JavaScript Interpreter
 
@@ -717,10 +717,10 @@ Building on the Evil-M5 defense matrix, the following addresses Bruce's expanded
 | NFC clone (MIFARE Classic, 125 kHz) | Migrate to MIFARE DESFire EV3 / iCLASS SE / HID Seos. Audit physical access systems for legacy card support. |
 | FM broadcast | Inside-building shielding is overkill; the real control is property-owner awareness and physical access to the antenna location. |
 | NRF24 jammer | Same as sub-GHz jammer - RF spectrum monitoring, physical security. |
-| BadUSB / Bad BLE | USB and Bluetooth device-control policies (Windows, macOS USB Restricted Mode, Linux usbguard). EDR rules on rapid-keystroke HID enumeration. |
+| BadUSB / Bad BLE | USB and Bluetooth device-control policies (Windows device-installation restrictions, macOS "Allow accessories to connect", Linux usbguard). EDR rules on rapid-keystroke HID enumeration. |
 | IR replay against IR access control | Audit any access control that relies on IR. Migrate to encrypted protocols (most IR access systems should not exist in 2026). |
 | WireGuard implant | Egress filtering on WireGuard ports (default 51820/UDP). DNS monitoring for unusual outbound queries. Physical-presence audits on long-deployed engagements. |
-| ESPNOW between devices | Detection is nearly impossible - ESPNOW uses the Wi-Fi PHY without 802.11 framing. Physical security on the deployment area. |
+| ESPNOW between devices | ESP-NOW sends 802.11 vendor-specific Action frames without association, so a monitor-mode sensor on the channel can see them (Wireshark: `wlan.fc.type_subtype == 0x000d`, Espressif OUI 18:FE:34). Physical security on the deployment area. |
 
 The pattern from Evil-M5 holds: every individual attack has a known mitigation; the question is whether the target environment has actually deployed it.
 
@@ -736,9 +736,9 @@ The pattern from Evil-M5 holds: every individual attack has a known mitigation; 
 
 **Sub-GHz transmit produces nothing.** CC1101 wiring or pin config. Verify TX/RX pins in **RF → Config** match your actual wiring. Test with the Spectrum visualizer first - if you can see signals, RX works; then test TX with an SDR receiver nearby.
 
-**PN532 not detected.** I²C address mismatch. PN532 has two address modes (0x24 / 0x48 depending on jumper). Bruce's RFID Config menu lets you select. Verify with an I²C scanner sketch if needed.
+**PN532 not detected.** Confirm the module's interface switches are set to I²C and the wiring is correct; the address is fixed at 0x24 (7-bit). Verify with an I²C scanner sketch if needed.
 
-**BadUSB types nothing.** USB CDC mode wrong, or device enumerated as a different USB class. Reflash with the correct partition layout. On Cardputer, USB Mode = HID, USB CDC on Boot = Enabled.
+**BadUSB types nothing.** USB CDC mode wrong, or device enumerated as a different USB class. Reflash with the correct partition layout. When building from source, set Tools → USB Mode = "USB-OTG (TinyUSB)" (HID needs the OTG/TinyUSB stack); prebuilt Bruce images already set this. Confirm the host sees a HID keyboard and that the keyboard layout matches.
 
 **JS interpreter rejects the script.** Doolittle is a subset of JS - not full ES2020. Check the wiki's Interpreter page for supported syntax. Common pitfalls: `async/await` not supported, no DOM, no Node-style filesystem API (use Bruce's exposed `sd.*` / `lfs.*` instead).
 

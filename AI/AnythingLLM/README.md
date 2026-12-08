@@ -77,7 +77,7 @@ The script creates no AppArmor policy and does not disable the AppImage sandbox.
 
 #### [Companyosint](flow-company_osint.md)
 **Purpose:** Gathers public information about target companies  
-**Outputs:** Email formats, employees, tech stack, social media presence  
+**Outputs:** Organization-level observations with source, retrieval date and confidence; scope leads for human review  
 **Use Cases:** Pre-engagement intelligence, company profiling  
 
 #### [Domainrecon](flow-domain_recon.md)

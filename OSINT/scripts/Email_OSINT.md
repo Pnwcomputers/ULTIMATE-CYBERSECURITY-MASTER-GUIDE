@@ -18,10 +18,10 @@ Run one command against a suspected scammer's email address and get back breach 
 - Verifying whether an email address is disposable/deliverable and checking its associated breach history before further investigation
 
 **Dependencies:** `jq`, `curl`, `dig`, `whois`  
-**Usage:** Copy the script below into a `.sh` file and `chmod +x` it.
+**Usage:** The block below is an archived, non-runnable excerpt kept for reference. Use the maintained script at [`../Playbook/scripts/email_audit.sh`](../Playbook/scripts/email_audit.sh) after reviewing it.
 
 **Optional API keys** (set via environment or `~/.config/osint-investigator/api_keys.conf`):
-- `HIBP_KEY` - [haveibeenpwned.com/API/Key](https://haveibeenpwned.com/API/Key) ($3.50/month)
+- `HIBP_KEY` - [haveibeenpwned.com/API/Key](https://haveibeenpwned.com/API/Key) (paid subscription required; see [current pricing](https://haveibeenpwned.com/Subscription))
 - `HUNTER_KEY` - [hunter.io](https://hunter.io/) (free tier available)
 - `LEAKLOOKUP_KEY` - [leak-lookup.com](https://leak-lookup.com/)
 - `INTELX_KEY` - [intelx.io](https://intelx.io/). Optional `INTELX_API_HOST` selects the API host for your account tier: `2.intelx.io` (paid, the default), `free.intelx.io` (free account) or `public.intelx.io` (no account), per [help.intelx.io/api](https://help.intelx.io/api/).

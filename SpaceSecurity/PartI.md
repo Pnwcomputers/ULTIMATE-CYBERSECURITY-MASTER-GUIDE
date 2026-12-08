@@ -50,7 +50,7 @@ The segments have distinct attack surfaces. Risk can cross between them where mi
 
 #### Why Space Security Matters Now
 
-- Proliferated LEO constellations (including Starlink, OneWeb, and Amazon Kuiper) provide connectivity and other services whose criticality depends on the user and mission
+- Proliferated LEO constellations (including Starlink, OneWeb, and Amazon Leo, formerly Project Kuiper) provide connectivity and other services whose criticality depends on the user and mission
 - Military and government systems rely on commercial SATCOM for comms, ISR, and PNT
 - GNSS is embedded in financial systems, power grids, cellular networks, and aviation
 - Nation-state actors (Russia, China, Iran, North Korea) actively develop ASAT and cyber capabilities targeting space systems
@@ -176,7 +176,7 @@ Space Segment (Research/Lab Context)
 | **gr-satellites** | Satellite signal decoder | Supports dozens of amateur/CubeSat formats |
 | [HackRF One](https://greatscottgadgets.com/hackrf/one/) | Half-duplex transceiver (1 MHz – 6 GHz; cannot transmit and receive simultaneously) | TX capability - use only in authorized lab context |
 | **USRP** | High-performance SDR platform | Research-grade signal work |
-| **SatDump** | Satellite data decoder | NOAA, Meteor, MetOp, etc. |
+| **SatDump** | Satellite data decoder | Meteor, MetOp and other weather satellites (legacy NOAA POES decommissioned 2025) |
 | **Wireshark** | Ground network traffic analysis | With custom CCSDS dissectors |
 | **COSMOS** | Open-source mission control framework | FSW testing and simulation |
 | **OpenSatCom** | SATCOM protocol research toolkit | Academic/research use |

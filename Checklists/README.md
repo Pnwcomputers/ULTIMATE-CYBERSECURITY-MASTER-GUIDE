@@ -67,7 +67,7 @@ These checklists serve as:
 |-----------|-------------|------------|
 | **[Initial-Access.md](./Initial-Access.md)** | Initial access techniques and vectors (MITRE ATT&CK) | Entry Points |
 | **[Credential-Access.md](./Credential-Access.md)** | Credential dumping, theft, and access techniques | Credentials |
-| **[Environment-Breakout-Checklist.md](./Environment-Breakout-Checklist.md)** | Container and sandbox escape techniques | Breakout |
+| **[Environment-Breakout-Checklist.md](./Environment-Breakout-Checklist.md)** | Kiosk, published-application and restricted-desktop breakout review prompts | Breakout |
 
 ### Privilege Escalation
 
@@ -750,7 +750,7 @@ We welcome contributions from security professionals to improve and expand this 
 ### Professional Certifications
 
 - **OSCP**: Offensive Security Certified Professional
-- **OSCE**: Offensive Security Certified Expert
+- **OSCE³**: OffSec Certified Expert³ (awarded for OSWE + OSEP + OSED; replaced the retired OSCE)
 - **OSEP**: Offensive Security Experienced Penetration Tester
 - **GPEN**: GIAC Penetration Tester
 - **GXPN**: GIAC Exploit Researcher and Advanced Penetration Tester
@@ -785,7 +785,7 @@ We welcome contributions from security professionals to improve and expand this 
 ```
 📁 Current Checklists: 17 comprehensive checklists
 📖 Categories: AD Security, Initial Access, PrivEsc, Lateral Movement, Evasion, Applications
-🔄 Last Updated: November 2024
+🔄 Last Updated: November 2026 (see each checklist for its own review date)
 👥 Maintained by: Pacific Northwest Computers (PNWC)
 📝 Status: Active & Growing
 ```

@@ -111,7 +111,7 @@ Use an authorized breach-notification service that returns breach names and expo
 
 #### Step 3: HaveIBeenPwned Check (if API configured)
 
-The toolkit automatically queries HIBP when the API key is set.
+HIBP is not queried by the main `osint_investigator.sh` email module (it runs Holehe and h8mail only). With `HAVEIBEENPWNED_API_KEY` (or `HIBP_KEY`) configured, run `scripts/email_audit.sh -e <address>` (or use the HIBP website or API directly).
 
 **What to look for:**
 - Breach names and dates
@@ -546,7 +546,8 @@ From investigation, compile:
 
 Use template from toolkit:
 ```
-./osint_investigator.sh → Reports Menu → Generate Abuse Report Template
+bash osint_investigator.sh → [5] Reports & Abuse Reports → [A] Launch Abuse Report Generator
+# or run ./abuse_report_generator.sh directly; numbered entries 1-5 are not wired up
 ```
 
 Include:

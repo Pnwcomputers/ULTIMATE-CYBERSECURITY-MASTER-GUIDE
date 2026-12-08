@@ -244,7 +244,7 @@ Procedure:
    ```
    https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
    ```
-3. In **Tools → Board → Boards Manager**, install **esp32 by Espressif Systems**. The project documentation specifically requires version **2.1.4 or earlier** and warns that 3.x (including the `3.0.0-alpha3` revision) breaks the build on most non-M5 boards. Choose the **ESP32/M5Stack board package and library versions required by the exact upstream commit and selected board**. Older 2.x directions are historical guidance, not a universal compatibility guarantee.
+3. In **Tools → Board → Boards Manager**, install the **M5Stack** board package (`m5stack:esp32`). The project documentation specifically requires version **2.1.4 or earlier** of that package and warns that 3.x (including the `3.0.0-alpha3` revision) breaks the build on most non-M5 boards. Choose the **ESP32/M5Stack board package and library versions required by the exact upstream commit and selected board**. Older 2.x directions are historical guidance, not a universal compatibility guarantee.
 4. Install the M5Stack board package - see `https://docs.m5stack.com/en/arduino/arduino_board` (verify current URL; M5Stack docs restructure periodically) or search M5Stack's Arduino quickstart in their official docs.
 5. Install the following libraries via **Library Manager**:
    - `Adafruit_NeoPixel`
@@ -449,7 +449,7 @@ This is the marquee feature and the one most likely to appear in your book's "wh
 
 The on-device `Aircrack` module performs limited cracking against small wordlists; do not expect to crack a strong PSK on a 240 MHz Xtensa core. Use the device for capture, your workstation or GPU rig for cracking.
 
-**Check Handshakes** validates a captured pcap to confirm the four messages are present and complete. A common failure mode is capturing M1+M2 only; useless for cracking. Verify before walking away from the engagement.
+**Check Handshakes** validates a captured pcap to confirm the four messages are present and complete. A usable EAPOL message pair from the same exchange (M1+M2 or M2+M3) is sufficient for hashcat mode 22000; a lone message or messages from different exchanges are not. Verify before walking away from the engagement.
 
 ### 8.8 BadUSB
 
@@ -462,7 +462,7 @@ The on-device `Aircrack` module performs limited cracking against small wordlist
 4. `BadUSB → Run`. The payload executes at HID typing speed.
 5. The WebUI BadUSB editor lets you compose payloads from a browser without touching the SD card; useful for rapid iteration.
 
-**Defensive observation.** Endpoint detection that watches for sudden HID device attachment, especially combined with rapid keystroke entry from an unrecognized vendor ID, catches this trivially. The hardware-level mitigation is to require admin authorization for new HID devices (Windows USB Restrict policy, macOS USB Restricted Mode, Linux usbguard).
+**Defensive observation.** Endpoint detection that watches for sudden HID device attachment, especially combined with rapid keystroke entry from an unrecognized vendor ID, catches this trivially. The hardware-level mitigation is to require admin authorization for new HID devices (Windows Device Installation Restrictions or Defender for Endpoint device control, macOS "Allow accessories to connect" on Apple silicon plus MDM, Linux usbguard).
 
 ### 8.9 EAPOL / Deauth detection (defensive)
 
@@ -620,7 +620,7 @@ Run them in order; each builds on the previous.
 
 **Success criteria.** Notepad opens and types the message. The host's USB device manager shows the Cardputer enumerated as a keyboard.
 
-**Debrief.** Enable Windows' "USB Restrict" policy or macOS USB Restricted Mode. Repeat. What changes? What is the residual risk against an unlocked, unattended workstation?
+**Debrief.** Enable a Windows device-installation restriction policy or macOS "Allow accessories to connect" (Ask for new accessories). Repeat. What changes? What is the residual risk against an unlocked, unattended workstation?
 
 ### Exercise 8; Full kill chain on your lab
 
@@ -728,12 +728,12 @@ The original eight exercises above describe particular attack workflows. The fol
 2. On a disposable Windows/Linux test host, open a **blank text editor and focus it manually**.
 3. Stage a compatible simple script only after checking the firmware's exact BadUSB syntax:
 
-~~~text
+```text
 REM Training-only: editor already open; no shell/privileged commands
 DELAY 2000
 STRING PNWC-EVILM5-HID-LAB
 ENTER
-~~~
+```
 
 4. Trigger once under direct observation. Record whether the exact marker appears and any USB device-control/EDR event.
 5. If the marker goes elsewhere, immediately stop. Remove the board and restore the host; do not test credential prompts or app launch sequences.
@@ -791,7 +791,7 @@ For each major attack class, the table below names the control that defeats it. 
 | Evil twin / captive portal phishing | WPA2-Enterprise with EAP-TLS using internal CA. Never use PSK on networks of consequence. User training: never enter Wi-Fi credentials into a webpage. |
 | Handshake capture + offline crack | Long, random PSK (≥20 chars) on PSK networks. Migrate to Enterprise. WPA3-SAE resists offline brute force. |
 | Beacon spam | Largely a nuisance, not a compromise vector. WIDS will flag it. |
-| BadUSB | USB device control (Windows USB Restrict, macOS USB Restricted Mode, Linux usbguard). Physical security on unattended workstations. Endpoint detection rules on sudden HID enumeration + rapid keystroke entry. |
+| BadUSB | USB device control (Windows device-installation restrictions, macOS "Allow accessories to connect", Linux usbguard). Physical security on unattended workstations. Endpoint detection rules on sudden HID enumeration + rapid keystroke entry. |
 | DHCP starvation / rogue DHCP | Switch-port DHCP snooping. ARP inspection. Static reservations for critical hosts. |
 | Responder / NTLMv2 capture | Disable LLMNR, NetBIOS-NS, and mDNS where not required. Enforce SMB signing. |
 | Reverse TCP implant | Egress filtering. DNS monitoring for anomalous outbound. Asset inventory and physical sweeps. |

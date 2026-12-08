@@ -138,7 +138,7 @@ Use only when a test collector is listening on loopback at port 5514. This sends
 ~~~python
 import socket
 
-message = b"<134>1 - - - - - PURPLE_TEST_CANARY"
+message = b"<134>1 - - - - - - PURPLE_TEST_CANARY"
 with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
     sock.settimeout(2)
     sock.sendto(message, ("127.0.0.1", 5514))

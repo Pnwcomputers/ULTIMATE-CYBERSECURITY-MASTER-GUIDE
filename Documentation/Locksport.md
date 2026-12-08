@@ -262,16 +262,17 @@ The locksport community (particularly /r/lockpicking and associated discord comm
 
 | Belt | Typical Locks |
 |------|--------------|
-| White | Master Lock No. 3, basic padlocks |
-| Yellow | Master Lock 140, American Lock 1100 |
-| Orange | Master Lock 930, ABUS 55/40 |
-| Green | Kwikset deadbolts, Master Lock Pro Series |
-| Blue | Schlage B-series, ABUS 64TI |
-| Purple | Medeco Biaxial, Mul-T-Lock MT5 |
-| Red | ASSA Abloy Protec, Abloy Protec2 |
-| Brown | Bowley Lock, Sargent & Greenleaf 833 |
-| Black | DOM ix KG, EVVA 3KS |
-| Red/Black | Reserved for exceptional achievements |
+| White | Open any lock with any tool (e.g. Master Lock No. 3) |
+| Yellow | ABUS 55/30, Master Lock No. 140, Kwikset Classic |
+| Orange | ABUS 65/40, Master Lock No. 150 |
+| Green | ABUS 72/40, Master Lock No. 410, American Lock 1100 |
+| Blue | ASSA 700, DOM Plura, Medeco BiLevel |
+| Purple | ASSA Desmo, Mul-T-Lock Interactive, Schlage Everest |
+| Brown | ASSA d12, KABA Gemini, WEST 916 |
+| Red | Abloy Classic, ABUS EC700, EVVA 3KS |
+| Black | Abloy Protec, ASSA Twin 6000 |
+
+The lock lists change over time; check the current LockPickers United belt list for the official examples.
 
 ---
 
@@ -315,7 +316,7 @@ Rules on purchasing, possessing, carrying, importing, and using lock tools vary 
 
 - **DEF CON Lockpicking Village** - Annual; Las Vegas; competitions and open picking tables
 - **TOOOL chapters** - Regular meetups in major cities worldwide
-- **SSdev (Safe & Vault Technicians Association)** - Professional context; manipulation competitions
+- **SAVTA (Safe & Vault Technicians Association, a division of ALOA)** - Professional context; SAFETECH convention includes manipulation competitions
 - **Locksport Europe** - Continental European championships
 - **ALOA (Associated Locksmiths of America)** - Professional association; competitions at annual convention
 
@@ -527,11 +528,11 @@ Manipulation is the locksport-relevant method - no damage, no drilling, recovera
 A standard 3-wheel combination lock:
 
 ```
-Dial → Spindle → Drive cam (wheel 3)
+Dial → Spindle → Drive cam
                      │ 
                [Pick-up pin/fly]
                      ↓
-              Wheel 2 → Wheel 1
+         Wheel 3 → Wheel 2 → Wheel 1
               
 Each wheel has a notch (gate).
 When all three gates align, the fence drops into them,
@@ -550,7 +551,7 @@ releasing the bolt.
 
 **Step 1: Contact Points**
 
-Rotate the dial while holding the handle with very light upward or downward pressure (direction depends on bolt orientation). As you rotate, the fence contacts the wheel surface. Note the dial positions where you feel a slight "drop" or change in resistance - these are the **contact points** where the fence is contacting a wheel's notch.
+Rotate the dial while holding the handle with very light upward or downward pressure (direction depends on bolt orientation). As you rotate, the lever nose meets the edges of the drive-cam gate. The two dial readings where it touches the left and right sides are the **left and right contact points**. Their spacing narrows slightly when the fence is over a wheel gate, and graphing these readings reveals each wheel's gate position.
 
 **Step 2: Building the Graph**
 
@@ -605,7 +606,7 @@ Once all three gate positions are identified, dial them in sequence using the st
 | **Covert Instruments** | Specialty and slim tools; covert carry focus | $20–$50/pick |
 | **Red Team Tools** | High-end; specialty designs | $30–$70/pick |
 
-**Material:** High-carbon spring steel (most picks). Titanium (some premium picks - lighter, non-magnetic, corrosion-resistant). Avoid stainless steel (too brittle, snaps under lateral load).
+**Material:** Spring-tempered steel (most picks), often Type 301 high-yield stainless (e.g. SouthOrd MAX picks). Titanium (some premium picks - lighter, non-magnetic, corrosion-resistant). Avoid soft, unhardened stock, which bends.
 
 **Handle style:** Preference varies. Solid handles (Peterson) provide better feedback transmission for SPP. Padded handles reduce hand fatigue during long sessions. Try both.
 
@@ -728,7 +729,7 @@ In a dimple lock, the key bitting is on the flat faces of the key rather than th
 - Often bidirectional (key inserts either way)
 - Higher pin counts common (6–8 pins per side)
 - Require narrower, specialized picks (dimple picks)
-- Common brands: ABUS Plus, Kaba, some Mul-T-Lock variants
+- Common brands: Kaba (e.g. Kaba 8/Gemini), EVVA, many European dimple cylinders
 
 **Picking dimple locks:** Same SPP principles apply, but the pick must reach pins on multiple planes. Dimple picks have a specifically shaped tip designed to engage the circular pin bottoms without slipping off.
 
@@ -974,7 +975,7 @@ Competitors are given identical locked padlocks and a set of blanks (usually 3�
 
 #### Safe Manipulation Competitions
 
-Common at SSV (safe and vault) trade events and some locksport championships.
+Common at SAVTA's SAFETECH convention and some locksport championships.
 
 - Identical safe locks pre-set to unknown combinations
 - Competitors attempt to manipulate open; scored on time

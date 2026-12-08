@@ -76,7 +76,7 @@ Specifications below identify representative model variants. Frequency coverage 
 
 | Device model | Representative RF coverage | TX capability | Notes |
 |---------------|-----------------------------|---------------|-------|
-| [RTL-SDR Blog V4](https://www.rtl-sdr.com/about-RTL-SDR/) | 24 MHz–1.766 GHz | No | Other RTL-SDR tuner models have different ranges and gaps. |
+| [RTL-SDR Blog V4](https://www.rtl-sdr.com/about-RTL-SDR/) | 500 kHz–1.766 GHz (HF via built-in upconverter) | No | Other RTL-SDR tuner models have different ranges and gaps. |
 | [HackRF One](https://hackrf.readthedocs.io/en/stable/hackrf_one.html) | 1 MHz–6 GHz | Yes; half-duplex | Product range does not establish permission to transmit. |
 | [USRP B210](https://files.ettus.com/manual/page_usrp_b200.html) | 70 MHz–6 GHz | Yes; 2 TX / 2 RX | Capabilities and performance depend on configuration and host. |
 | [Airspy HF+](https://airspy.com/airspy-hf-plus/) | 9 kHz–31 MHz and 60–260 MHz | No | The HF+ Discovery is a different model with different published low-frequency coverage. |
@@ -145,16 +145,16 @@ USERS SHOULD UNDERSTAND:
 - CCSDS 350.0-G-3: *The Application of Security to CCSDS Protocols*
 - CCSDS 351.0-M-1: *Security Architecture for Space Data Systems*
 - NIST SP 800-53 Rev 5 - Control families applicable to space (SA, SI, SC, AU)
-- NIST IR 8270: *An Overview of Cybersecurity for Commercial Satellite Operations*
+- NIST IR 8270: *Introduction to Cybersecurity for Commercial Satellite Operations*
 - CISA: *Space Systems Critical Infrastructure Security and Resilience*
 - Aerospace Corporation: *Defending Space Systems from Cyber Threats*
 
 #### Research and Presentations
 
-- IOActive: *SATCOM Security* (2014, 2020 revisit)
+- IOActive: *SATCOM Security* (2014, 2018 revisit)
 - DEF CON Aerospace Village proceedings (annual)
-- Hack-A-Sat CTF competition (annual - US Space Force / Air Force)
-- Black Hat 2020 - Ruben Santamarta: Revisiting SATCOM Security
+- Hack-A-Sat CTF competition (US Space Force / AFRL, 2020–2023; [challenge archive](https://github.com/deptofdefense/hack-a-sat-library))
+- Black Hat USA 2018 - Ruben Santamarta: *Last Call for SATCOM Security*
 
 #### Online Resources
 

@@ -554,7 +554,7 @@ Quick descriptions of what each tool does, organized by category.
 | Tool | Purpose |
 | :--- | :--- |
 | `hackrf` | HackRF One control - `hackrf_info`, `hackrf_transfer`, `hackrf_sweep`. |
-| `rtl-sdr` | RTL2832U-based dongles - `rtl_sdr`, `rtl_fm`, `rtl_433`, `rtl_tcp`. |
+| `rtl-sdr` | RTL2832U-based dongles - `rtl_sdr`, `rtl_fm`, `rtl_tcp`, `rtl_test`, `rtl_power`. `rtl_433` is a separate project and package. |
 | `gnuradio` | Visual signal processing flowgraphs (GNU Radio Companion). |
 | `gr-osmosdr` | GNU Radio source/sink for HackRF, RTL-SDR, BladeRF, etc. |
 | `gqrx` | GUI spectrum analyzer / receiver. |

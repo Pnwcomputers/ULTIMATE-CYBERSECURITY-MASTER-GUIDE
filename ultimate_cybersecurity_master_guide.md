@@ -510,7 +510,8 @@ The cheat sheet has tested, quoted versions of each pattern, including [position
 # Domain enumeration
 whois domain.com
 nslookup domain.com
-dig domain.com ANY
+dig domain.com A           # Query record types one at a time;
+dig domain.com TXT         # ANY returns minimal answers (RFC 8482)
 host -t mx domain.com  # Mail servers
 host -t ns domain.com  # Name servers
 host -t txt domain.com # TXT records
