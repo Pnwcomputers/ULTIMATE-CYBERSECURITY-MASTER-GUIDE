@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" role="img" aria-labelledby="title desc">
+<title id="title">Kerberos attack paths in Active Directory</title>
+<desc id="desc">Client, domain controller KDC and service. Step 1 AS exchange (event 4768) is abused by AS-REP roasting when pre-authentication is disabled. Step 2 TGS exchange (event 4769) is abused by Kerberoasting because the service ticket is encrypted with the service account key. Step 3 presents the ticket to the service. A golden ticket is a TGT forged with the krbtgt key and used at the KDC; a silver ticket is a service ticket forged with the service account key and sent directly to the service, so the KDC logs no 4769 for it.</desc>
+<rect width="1100" height="720" rx="18" fill="#f4f7fb"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#486581"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+<text x="550.0" y="38" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17324d">Kerberos attack paths in Active Directory (defender view)</text>
+<rect x="40" y="175" width="240" height="110" rx="12" fill="#fde2e2" stroke="#c0392b" stroke-width="1.6"/>
+<text x="160" y="222" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17324d">Client or attacker</text>
+<text x="160" y="246" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68">domain user or a host</text>
+<text x="160" y="264" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68">with valid credentials</text>
+<rect x="800" y="80" width="260" height="110" rx="12" fill="#dceeff" stroke="#3982b8" stroke-width="1.6"/>
+<text x="930" y="125" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17324d">Domain controller (KDC)</text>
+<text x="930" y="150" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68">holds krbtgt and every</text>
+<text x="930" y="168" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68">account's long-term keys</text>
+<rect x="800" y="300" width="260" height="100" rx="12" fill="#e3f4e1" stroke="#486581" stroke-width="1.6"/>
+<text x="930" y="342" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17324d">Service (SPN)</text>
+<text x="930" y="366" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68">e.g. MSSQL, CIFS, HTTP</text>
+<path d="M280 195L798 112" fill="none" stroke="#486581" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="470" y="116" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d">1 · AS-REQ / AS-REP → TGT · event 4768</text>
+<path d="M280 220L798 165" fill="none" stroke="#486581" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="560" y="232" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d">2 · TGS-REQ / TGS-REP → service ticket · event 4769</text>
+<path d="M280 255L798 345" fill="none" stroke="#486581" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="470" y="348" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d">3 · AP-REQ: present the ticket to the service</text>
+<path d="M190 175C190 62 600 62 798 98" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<text x="470" y="56" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#c0392b">G · forged TGT (golden ticket) used at the KDC</text>
+<path d="M170 285C170 430 600 430 798 380" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<text x="470" y="434" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#c0392b">S · forged service ticket (silver ticket) sent straight to the service</text>
+<rect x="40" y="470" width="245" height="200" rx="12" fill="#ffffff" stroke="#486581" stroke-width="1.6"/>
+<text x="54" y="498" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#17324d">AS-REP roasting · step 1</text>
+<text x="54" y="528" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">Accounts with Kerberos pre-</text>
+<text x="54" y="554" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">authentication disabled get an</text>
+<text x="54" y="580" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">AS-REP encrypted with the user's</text>
+<text x="54" y="606" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">key: offline password guessing.</text>
+<text x="54" y="632" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">Watch 4768 with pre-auth type 0.</text>
+<rect x="303" y="470" width="245" height="200" rx="12" fill="#ffffff" stroke="#486581" stroke-width="1.6"/>
+<text x="317" y="498" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#17324d">Kerberoasting · step 2</text>
+<text x="317" y="528" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">Any domain user can request a</text>
+<text x="317" y="554" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">ticket for an SPN; it is encrypted</text>
+<text x="317" y="580" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">with the service account's key:</text>
+<text x="317" y="606" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">offline guessing of weak secrets.</text>
+<text x="317" y="632" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">Watch 4769 volume and RC4 use.</text>
+<rect x="566" y="470" width="245" height="200" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.6"/>
+<text x="580" y="498" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#c0392b">Golden ticket · G</text>
+<text x="580" y="528" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">A TGT forged with the stolen</text>
+<text x="580" y="554" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">krbtgt key, accepted by the KDC</text>
+<text x="580" y="580" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">for any service ticket. Needs</text>
+<text x="580" y="606" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">domain compromise; recover by</text>
+<text x="580" y="632" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">resetting krbtgt twice.</text>
+<rect x="829" y="470" width="245" height="200" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.6"/>
+<text x="843" y="498" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#c0392b">Silver ticket · S</text>
+<text x="843" y="528" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">A service ticket forged with the</text>
+<text x="843" y="554" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">service account's key and sent</text>
+<text x="843" y="580" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">directly to the service. The KDC</text>
+<text x="843" y="606" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">never sees it, so there is no 4769;</text>
+<text x="843" y="632" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">detect on the service host.</text>
+<text x="40" y="700" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68">Solid arrows = normal Kerberos exchange; dashed red = forged ticket. Events 4768 and 4769 are logged on domain controllers when Kerberos auditing is enabled.</text>
+</svg>

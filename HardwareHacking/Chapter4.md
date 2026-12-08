@@ -67,7 +67,7 @@ SPA examines one or a small number of traces for visible structure associated wi
 Power measurements can reflect circuit activity, but there is no universal proportionality between trace amplitude and the number of 1 bits in a value. Hamming-weight and Hamming-distance models are hypotheses used in particular analyses; actual leakage depends on the implementation, transitions, measurement path, and noise.
 
 <p align="center">
-  <img src="../assets/SPAonRSA.jpg" alt="Illustrative power-trace pattern sometimes associated with square and multiply operations; actual traces depend on implementation and measurement setup." width="600"/>
+  <img src="../assets/diagrams/spa-square-and-multiply-trace.svg" alt="Synthetic SPA trace of left-to-right square-and-multiply for exponent bits 1 0 1 1 0 1: every bit starts with a square (S) and bits equal to 1 add a longer, higher multiply (M). Real traces depend on the implementation and measurement setup; constant-time code removes the pattern." width="600"/>
 </p>
 
 #### SPA on RSA

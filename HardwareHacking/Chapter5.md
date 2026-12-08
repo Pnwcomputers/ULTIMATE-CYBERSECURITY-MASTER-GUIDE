@@ -73,6 +73,10 @@ Use documented, maintained routines that match the exact data format and setup. 
 
 CPA compares measured traces with a predicted leakage model for candidate intermediate values. For an authorized lab exercise, use a documented, owned development target or a provided simulation dataset and verify results with known test vectors.
 
+![CPA flow for one AES key byte: acquire traces with known plaintexts, try all 256 key-byte guesses, predict Hamming-weight leakage of the S-box output, correlate with every sample point, and rank guesses by the largest absolute correlation peak](../assets/diagrams/cpa-correlation-power-analysis-flow.svg)
+
+*Figure: CPA on one AES key byte. Key guesses run 0x00–0xFF (256 values). The leakage model is a hypothesis; Hamming distance often fits register-update leakage better than Hamming weight.*
+
 ChipWhisperer's maintained analyzer supports CPA for compatible projects. Its documented flow is to open the project, select a leakage model, run the analyzer, and inspect the key guess and convergence plots. See the [Analyzer API documentation](https://chipwhisperer.readthedocs.io/en/latest/analyzer-api.html) and the [SCA101 CPA tutorial](https://github.com/newaetech/chipwhisperer-tutorials/blob/master/courses_sca101_SOLN_Lab%204_2%20-%20CPA%20on%20Firmware%20Implementation%20of%20AES-CWNANO-CWNANO.rst).
 
 A Pearson-correlation peak is a candidate, not standalone confirmation. Review the leakage model, sampling/alignment choices, candidate ranking over traces, controls, and whether the guessed key correctly predicts outputs on independent test vectors. Report the target, software version, analysis settings, and limits. Follow the official analyzer workflow for the installed release because project formats, leakage models, and target configurations vary.

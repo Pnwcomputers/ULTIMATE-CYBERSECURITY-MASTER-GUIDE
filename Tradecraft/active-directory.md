@@ -171,7 +171,7 @@ If exposure is suspected, preserve relevant logs and follow the organization's i
  
 Kerberos attack paths often exploit weak service-account secrets, disabled pre-authentication, compromised ticket-signing keys, or excessive delegation. The labels below describe risk patterns for defenders; they are not instructions to obtain or forge tickets.
  
-![Illustrative Active Directory attack-path map; use as a conceptual aid, not as proof of a specific Kerberos attack](../assets/ad_attack_paths.png)
+![Kerberos attack paths: AS exchange (event 4768) abused by AS-REP roasting, TGS exchange (event 4769) abused by Kerberoasting, golden tickets forged with the krbtgt key and used at the KDC, and silver tickets forged with a service key and sent straight to the service](../assets/diagrams/kerberos-attack-paths.svg)
  
 ```mermaid
 sequenceDiagram
