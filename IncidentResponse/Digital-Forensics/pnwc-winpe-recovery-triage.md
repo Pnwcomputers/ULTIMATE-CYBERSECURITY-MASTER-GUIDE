@@ -121,7 +121,7 @@ Before field use, retain evidence for the exact image and target platform:
 
 This integration does not claim a completed WinPE build, boot test, tool
 compatibility certification or forensic validation. Follow the
-[Repository Verification Protocol](../../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md)
+[Repository Verification Protocol](../../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
 when recording those checks.
 
 ## Related Guides

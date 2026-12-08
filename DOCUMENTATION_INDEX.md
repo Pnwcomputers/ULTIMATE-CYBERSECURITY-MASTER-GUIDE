@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**560 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**563 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -8,7 +8,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 | Section | Documents | Open |
 | --- | ---: | --- |
-| Root Guides & Repository Documents | 13 | [Open section](#root-guides--repository-documents) |
+| Root Guides & Repository Documents | 14 | [Open section](#root-guides--repository-documents) |
 | .github | 8 | [Open section](#github) |
 | AI | 36 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
@@ -22,7 +22,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cryptography | 16 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
-| Documentation | 81 | [Open section](#documentation) |
+| Documentation | 70 | [Open section](#documentation) |
 | HardwareHacking | 18 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 5 | [Open section](#homelab) |
@@ -33,7 +33,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | PDF | 1 | [Open section](#pdf) |
 | PlayBooks | 16 | [Open section](#playbooks) |
 | Programming | 9 | [Open section](#programming) |
-| Reports | 6 | [Open section](#reports) |
+| Reports | 20 | [Open section](#reports) |
 | ReverseEngineering | 5 | [Open section](#reverseengineering) |
 | Rust | 7 | [Open section](#rust) |
 | SDR | 23 | [Open section](#sdr) |
@@ -43,7 +43,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Tradecraft | 14 | [Open section](#tradecraft) |
 | Wardriving | 12 | [Open section](#wardriving) |
 | WebAppSecurity | 15 | [Open section](#webappsecurity) |
-| assets | 3 | [Open section](#assets) |
+| assets | 2 | [Open section](#assets) |
 | uConsole | 7 | [Open section](#uconsole) |
 
 ## Root Guides & Repository Documents
@@ -54,6 +54,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [ENHANCED_MASTER_GUIDE.md](./ENHANCED_MASTER_GUIDE.md) | `ENHANCED_MASTER_GUIDE.md` |
 | [GLOSSARY.md](./GLOSSARY.md) | `GLOSSARY.md` |
 | [LEGAL.md](./LEGAL.md) | `LEGAL.md` |
+| [NOTICE.md](./NOTICE.md) | `NOTICE.md` |
 | [README.md](./README.md) | `README.md` |
 | [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | `SPECIALIZED_TOPICS_GUIDE.md` |
 | [START_HERE.md](./START_HERE.md) | `START_HERE.md` |
@@ -321,22 +322,11 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | --- | --- |
 | [Aircrack-ng_Commands.md](./Documentation/Aircrack-ng_Commands.md) | `Documentation/Aircrack-ng_Commands.md` |
 | [ArchLinux_CheatSheet.md](./Documentation/ArchLinux_CheatSheet.md) | `Documentation/ArchLinux_CheatSheet.md` |
-| [BRANCH-PROTECTION-SETUP.md](./Documentation/BRANCH-PROTECTION-SETUP.md) | `Documentation/BRANCH-PROTECTION-SETUP.md` |
 | [CANARY-DETECTION-VALIDATOR.md](./Documentation/CANARY-DETECTION-VALIDATOR.md) | `Documentation/CANARY-DETECTION-VALIDATOR.md` |
-| [CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md](./Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | `Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md` |
-| [EXPANSION-REVIEW-2026-11-29.md](./Documentation/EXPANSION-REVIEW-2026-11-29.md) | `Documentation/EXPANSION-REVIEW-2026-11-29.md` |
-| [EXTERNAL-LINK-AUDIT-2026-11-11.md](./Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md) | `Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md` |
-| [EXTERNAL-LINK-RECHECK-2026-12-03.md](./Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md) | `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md` |
-| [HTTP-LINKS-CLASSIFICATION.md](./Documentation/HTTP-LINKS-CLASSIFICATION.md) | `Documentation/HTTP-LINKS-CLASSIFICATION.md` |
-| [INTEGRATION-QUALITY-REVIEW-2026-11-03.md](./Documentation/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) | `Documentation/INTEGRATION-QUALITY-REVIEW-2026-11-03.md` |
 | [LAB-VERIFICATION-MATRIX.md](./Documentation/LAB-VERIFICATION-MATRIX.md) | `Documentation/LAB-VERIFICATION-MATRIX.md` |
 | [LinuxCheatSheet.md](./Documentation/LinuxCheatSheet.md) | `Documentation/LinuxCheatSheet.md` |
 | [Locksport.md](./Documentation/Locksport.md) | `Documentation/Locksport.md` |
-| [MARKDOWN-COMPLETENESS-DISPOSITIONS.md](./Documentation/MARKDOWN-COMPLETENESS-DISPOSITIONS.md) | `Documentation/MARKDOWN-COMPLETENESS-DISPOSITIONS.md` |
-| [MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md](./Documentation/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) | `Documentation/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md` |
 | [README — Documentation](./Documentation/README.md) | `Documentation/README.md` |
-| [REPOSITORY-MAINTENANCE-OPERATIONS.md](./Documentation/REPOSITORY-MAINTENANCE-OPERATIONS.md) | `Documentation/REPOSITORY-MAINTENANCE-OPERATIONS.md` |
-| [REPOSITORY-VERIFICATION-PROTOCOL.md](./Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md) | `Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md` |
 | [TOR.md](./Documentation/TOR.md) | `Documentation/TOR.md` |
 | [VPN.md](./Documentation/VPN.md) | `Documentation/VPN.md` |
 | [WAZUH-SYNTHETIC-RULE-VALIDATION.md](./Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md) | `Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md` |
@@ -616,6 +606,20 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [REVIEW_2026-11-19.md](./Reports/REVIEW_2026-11-19.md) | `Reports/REVIEW_2026-11-19.md` |
 | [REVIEW_2026-11-28.md](./Reports/REVIEW_2026-11-28.md) | `Reports/REVIEW_2026-11-28.md` |
 | [SECURITY_REMEDIATION_PLAN.md](./Reports/SECURITY_REMEDIATION_PLAN.md) | `Reports/SECURITY_REMEDIATION_PLAN.md` |
+| [audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md](./Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | `Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md` |
+| [audits/EXPANSION-REVIEW-2026-11-29.md](./Reports/audits/EXPANSION-REVIEW-2026-11-29.md) | `Reports/audits/EXPANSION-REVIEW-2026-11-29.md` |
+| [audits/EXTERNAL-LINK-AUDIT-2026-11-11.md](./Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md) | `Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md` |
+| [audits/EXTERNAL-LINK-RECHECK-2026-12-03.md](./Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md) | `Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md` |
+| [audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md](./Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) | `Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md` |
+| [audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md](./Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) | `Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md` |
+| [README — Reports/audits](./Reports/audits/README.md) | `Reports/audits/README.md` |
+| [audits/VISUAL-AUDIT-2026-11-02.md](./Reports/audits/VISUAL-AUDIT-2026-11-02.md) | `Reports/audits/VISUAL-AUDIT-2026-11-02.md` |
+| [maintenance/BRANCH-PROTECTION-SETUP.md](./Reports/maintenance/BRANCH-PROTECTION-SETUP.md) | `Reports/maintenance/BRANCH-PROTECTION-SETUP.md` |
+| [maintenance/HTTP-LINKS-CLASSIFICATION.md](./Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md) | `Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md` |
+| [maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md](./Reports/maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md) | `Reports/maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md` |
+| [README — Reports/maintenance](./Reports/maintenance/README.md) | `Reports/maintenance/README.md` |
+| [maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md](./Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) | `Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md` |
+| [maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md](./Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) | `Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md` |
 
 ## ReverseEngineering
 
@@ -776,7 +780,6 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Document | Repository Path |
 | --- | --- |
 | [README — assets](./assets/README.md) | `assets/README.md` |
-| [VISUAL-AUDIT-2026-11-02.md](./assets/VISUAL-AUDIT-2026-11-02.md) | `assets/VISUAL-AUDIT-2026-11-02.md` |
 | [imageplacement.md](./assets/imageplacement.md) | `assets/imageplacement.md` |
 
 ## uConsole

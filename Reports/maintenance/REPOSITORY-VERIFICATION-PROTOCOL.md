@@ -6,10 +6,10 @@ _Review initiated: 2026-11-11 · Baseline commit: `c94db6b4cbea0068aeff61ee49f0f
 
 Keep technical explanations, source links, code samples, and client-facing procedures correct as tools, threats, hardware revisions, and operating systems change. Do not equate a successful lint run with a working deployment or a verified security claim.
 
-**Use this protocol when adding, editing, reviewing, or running any guide or script.** Read [STYLE_GUIDE.md](../STYLE_GUIDE.md), [LEGAL.md](../LEGAL.md), and the relevant section index first.
+**Use this protocol when adding, editing, reviewing, or running any guide or script.** Read [STYLE_GUIDE.md](../../STYLE_GUIDE.md), [LEGAL.md](../../LEGAL.md), and the relevant section index first.
 
 
-![Whole-repository audit evidence gates from complete inventory and static checks through source verification, lab evidence and reviewed publication](../assets/diagrams/repository-evidence-gates.svg)
+![Whole-repository audit evidence gates from complete inventory and static checks through source verification, lab evidence and reviewed publication](../../assets/diagrams/repository-evidence-gates.svg)
 
 *Original conceptual process map.* Static checks, authoritative source research, synthetic fixtures, authorized lab experiments and observed production outcomes are **different evidence classes**. No inference about deployed security controls follows merely from a generated visual.
 
@@ -17,7 +17,7 @@ Keep technical explanations, source links, code samples, and client-facing proce
 
 The GitHub tree at commit `f0aace74fb74ccf3a1fea8b961f12c9551469138` contained **1,036 tracked files**, including **405 Markdown documents**, **186 SVG figures**, **181 Python files**, **96 shell scripts** and **12 PowerShell scripts**. These counts are a timestamped baseline, **not dynamic badges**, and exclude later audit changes. The existing November 11 baseline below must be read as historical, not as the current file count.
 
-The [Whole Repository Visual Coverage & Safety workflow](../.github/workflows/visual-coverage.yml) now scans **every Markdown document and SVG in the checkout**, creates a full inventory and rejects missing local image embeds, malformed SVG, embedded scripts and unsafe external SVG references. Its report also distinguishes **linked** figures from **actually embedded** figures and identifies missing accessibility fields. Reports are stored as CI artifacts; missing figure placements require a context-specific edit with an accurate caption, not an indiscriminate README insertion.
+The [Whole Repository Visual Coverage & Safety workflow](../../.github/workflows/visual-coverage.yml) now scans **every Markdown document and SVG in the checkout**, creates a full inventory and rejects missing local image embeds, malformed SVG, embedded scripts and unsafe external SVG references. Its report also distinguishes **linked** figures from **actually embedded** figures and identifies missing accessibility fields. Reports are stored as CI artifacts; missing figure placements require a context-specific edit with an accurate caption, not an indiscriminate README insertion.
 
 Run the new scan locally with:
 
@@ -69,7 +69,7 @@ python3 -B tools/repository_quality_audit.py --max-items 200
 python3 -B tools/repository_quality_audit.py --strict-syntax
 ~~~
 
-The [Repository Quality Inventory workflow](../.github/workflows/repository-quality-inventory.yml) runs on relevant PRs, weekly, and on demand. The [Maintenance Operations Guide](REPOSITORY-MAINTENANCE-OPERATIONS.md) defines the CI worker roles and the monthly issue-triage cadence. Its warnings are informational by design; many README templates, example credentials, and practice targets are intentionally incomplete until an engagement. Review each candidate in context, and only mark an issue fixed when supported by test evidence.
+The [Repository Quality Inventory workflow](../../.github/workflows/repository-quality-inventory.yml) runs on relevant PRs, weekly, and on demand. The [Maintenance Operations Guide](REPOSITORY-MAINTENANCE-OPERATIONS.md) defines the CI worker roles and the monthly issue-triage cadence. Its warnings are informational by design; many README templates, example credentials, and practice targets are intentionally incomplete until an engagement. Review each candidate in context, and only mark an issue fixed when supported by test evidence.
 
 Both maintenance inventories share line-level table candidate checks. Escaped
 literal pipes do not create blank cells; real blank edge and interior cells
@@ -149,5 +149,5 @@ Copy this into a PR description and **complete it with actual evidence**:
 
 ---
 
-[Back to Documentation](README.md) · [Main Index](../README.md) · [Style Guide](../STYLE_GUIDE.md)
+[Back to Documentation](../../Documentation/README.md) · [Main Index](../../README.md) · [Style Guide](../../STYLE_GUIDE.md)
 

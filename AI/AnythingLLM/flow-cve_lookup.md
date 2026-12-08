@@ -25,7 +25,7 @@ Triaging scanner output during a vulnerability assessment; researching a CVE fou
 | Is a patch or mitigation available? | Vendor release note/security bulletin | Include exact fixed version/build, URL, date, restart/rollback requirements |
 | What is the urgency? | Business impact, exposure, affected assets, confirmed exploitation and existing controls | Distinguish CVSS severity from environmental risk and client-specific SLAs |
 
-Use [Repository Verification Protocol](../../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md) for unknown-data handling and proof levels.
+Use [Repository Verification Protocol](../../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) for unknown-data handling and proof levels.
 
 
 ## Flow Information

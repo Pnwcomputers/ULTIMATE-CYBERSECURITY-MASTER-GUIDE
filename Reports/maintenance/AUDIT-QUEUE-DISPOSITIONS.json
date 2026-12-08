@@ -63,7 +63,7 @@
       "review_line": 54
     },
     {
-      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "path": "Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md",
       "kind": "plaintext-http",
       "excerpt": "| Loopback HTTP | `http://127.0.0.1:11434`, `http://localhost:9000` | Accept only for a service bound to the actual loopback interface; cont",
       "classification": "http-classification-reference",
@@ -71,7 +71,7 @@
       "review_line": 11
     },
     {
-      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "path": "Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md",
       "kind": "plaintext-http",
       "excerpt": "| Private lab HTTP | `http://192.168.1.50:9000` (documentation address) | Mark **lab-only**; do not expose authenticated admin UI or credent",
       "classification": "http-classification-reference",
@@ -79,7 +79,7 @@
       "review_line": 12
     },
     {
-      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "path": "Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md",
       "kind": "plaintext-http",
       "excerpt": "| Container-internal HTTP | `http://opensearch:9200`, `http://mongodb:27017` | Potentially appropriate inside a segmented container network;",
       "classification": "http-classification-reference",
@@ -87,7 +87,7 @@
       "review_line": 13
     },
     {
-      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "path": "Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md",
       "kind": "plaintext-http",
       "excerpt": "| IMDS link-local HTTP | `http://169.254.169.254/latest` | AWS instance metadata endpoints are special host-local services; use IMDSv2 token",
       "classification": "http-classification-reference",
@@ -95,7 +95,7 @@
       "review_line": 14
     },
     {
-      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "path": "Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md",
       "kind": "plaintext-http",
       "excerpt": "| Test/attack demonstration | `http://example.test`, `http://attacker/...` | Synthetic targets and offensive examples are not a recommendati",
       "classification": "http-classification-reference",
@@ -103,7 +103,7 @@
       "review_line": 15
     },
     {
-      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "path": "Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md",
       "kind": "plaintext-http",
       "excerpt": "| Tor onion service | `http://example.onion` (illustrative only) | Tor-specific destination; must be reviewed for authenticity, v3 address a",
       "classification": "http-classification-reference",
@@ -111,7 +111,7 @@
       "review_line": 17
     },
     {
-      "path": "Documentation/HTTP-LINKS-CLASSIFICATION.md",
+      "path": "Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md",
       "kind": "plaintext-http",
       "excerpt": "| External vendor reference | Public `http://` documentation or downloads | Verify canonical HTTPS replacement **and content** from the offi",
       "classification": "http-classification-reference",
@@ -119,7 +119,7 @@
       "review_line": 18
     },
     {
-      "path": "Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md",
+      "path": "Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md",
       "kind": "incomplete-marker",
       "excerpt": "| Stale \"Coming soon\", incorrect counts or missing-phase claims | Documentation defect | Verify current tree, update assertions, and cross-l",
       "classification": "marker-false-positive",
@@ -127,7 +127,7 @@
       "review_line": 102
     },
     {
-      "path": "Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md",
+      "path": "Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md",
       "kind": "incomplete-marker",
       "excerpt": "| NOV11-02 | Documentation index reported an obsolete document count and June 2026 date; architecture coverage was an unscoped \"Coming Soon\"",
       "classification": "marker-false-positive",

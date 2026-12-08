@@ -54,7 +54,7 @@ class ContentFreshnessTests(unittest.TestCase):
     def test_historical_records_are_skipped(self):
         self.write("Reports/AUDIT.md", "_Last reviewed: 2020-01-01_\n")
         self.write("CHANGELOG.md", "current release 1.0 (2020-01-01)\n")
-        self.write("Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md", "audit 2020-01-01\n")
+        self.write("Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md", "audit 2020-01-01\n")
         self.assertEqual(cfa.tracked_markdown(self.root), [])
 
     def test_unreviewed_pages_are_listed_largest_first(self):

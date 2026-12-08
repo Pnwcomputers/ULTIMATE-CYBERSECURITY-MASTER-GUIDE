@@ -13,6 +13,8 @@
   <img src="https://img.shields.io/badge/Focus-Cross_Domain-purple" alt="Cross-domain cybersecurity"/>
   <img src="https://img.shields.io/badge/Scripts-Source_Collection-red" alt="Scripts"/>
   <img src="https://img.shields.io/badge/Use-See_LEGAL.md-yellow" alt="Review legal notice"/>
+  <a href="./NOTICE.md"><img src="https://img.shields.io/badge/Docs-CC_BY_4.0-lightgrey" alt="Docs license: CC BY 4.0"/></a>
+  <a href="./NOTICE.md"><img src="https://img.shields.io/badge/Code-MIT-blue" alt="Code license: MIT"/></a>
   <img src="https://img.shields.io/github/last-commit/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE" alt="Last Commit"/>
 </p>
 
@@ -62,6 +64,7 @@ The three [primary master guides](#primary-master-guides) contain technical mate
 - [🙏 Credits & Acknowledgments](#-credits--acknowledgments)
 - [📚 Complete Bibliography](#-complete-bibliography)
 - [⚖️ Legal Disclaimer](#️-legal-disclaimer)
+- [📜 License](#-license)
 - [📬 Contributing & Contact](#-contributing--contact)
 - [📎 Related Files](#-related-files)
 
@@ -365,7 +368,7 @@ These are source-attributed references, not claims that every upstream tool is i
 | **[Notebooks, GPTs & Plugins](./AI/ai-workspaces-notebooks-and-assistants.md)** | Projects, notebooks, reusable assistants and integrations |
 | [Glossary](./GLOSSARY.md) | Acronyms and terms used across the repository (C2, EDR, IoC, TTP, OPSEC, SIEM, etc.) |
 | **[OWASP Cheat Sheet Series Reference](./WebAppSecurity/owasp-cheat-sheet-series.md)** | All OWASP application security cheat sheets by topic, a Top 10:2025 map, a finding → fix lookup for reports and an offline mirror |
-| **[Cheat Sheet & Reference Index](./Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md)** | Reviewed system administration, OSINT, wireless, forensics, Bash, SDR, ports and security quick references |
+| **[Cheat Sheet & Reference Index](./Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md)** | Reviewed system administration, OSINT, wireless, forensics, Bash, SDR, ports and security quick references |
 | **[PNWC Cyberdeck Public Reference](./Cyberdeck/README.md)** | Public companion to the proprietary Cyberdeck prototype: network zones, consent-first workflows, hardware status and local-only evidence hashing |
 | **[Staged Client Security Assessment Blueprint](./PlayBooks/assessment-service-integration-map.md)** | Consent, OWASP/SCuBA checks, endpoint/DFIR collection, Atomic/Sigma validation, supply-chain checks, findings and retests |
 | **[Upstream Security Project Source Register](./Documentation/upstream-security-projects-register.md)** | Verified project links, license considerations, workflow ownership, integration status and maintenance process |
@@ -389,9 +392,9 @@ These are source-attributed references, not claims that every upstream tool is i
 
 ### Maintenance & Historical Reviews
 
-**Current verification process:** [Repository Verification & Content Completeness Protocol](./Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md) documents evidence grades, executable-code and dependency review, placeholder disposition, limitations of CI, and November 11, 2026 sampled findings. [Repository Maintenance, Worker Roles & Automation](./Documentation/REPOSITORY-MAINTENANCE-OPERATIONS.md) explains CI runners, task lifecycle, release/review gates, monthly triage and safety boundaries. Run [offline quality inventory](./tools/repository_quality_audit.py) locally or consult the [CI inventory workflow](./.github/workflows/repository-quality-inventory.yml) for a continuously updated review queue. A passing CI job is not an end-to-end technical certification.
+**Current verification process:** [Repository Verification & Content Completeness Protocol](./Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) documents evidence grades, executable-code and dependency review, placeholder disposition, limitations of CI, and November 11, 2026 sampled findings. [Repository Maintenance, Worker Roles & Automation](./Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) explains CI runners, task lifecycle, release/review gates, monthly triage and safety boundaries. Run [offline quality inventory](./tools/repository_quality_audit.py) locally or consult the [CI inventory workflow](./.github/workflows/repository-quality-inventory.yml) for a continuously updated review queue. A passing CI job is not an end-to-end technical certification.
 
-**Current integration/CI review:** [November 3, 2026 quality report](./Documentation/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) describes the November 3 merged updates, verified checks, corrections and runtime limitations; it is not a current whole-repository audit.
+**Current integration/CI review:** [November 3, 2026 quality report](./Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) describes the November 3 merged updates, verified checks, corrections and runtime limitations; it is not a current whole-repository audit.
 
 | Resource | Purpose |
 |---|---|
@@ -528,12 +531,12 @@ Found something wrong or outdated? Open an [outdated content](./.github/ISSUE_TE
 | Metric | Count |
 |---|---|
 | Content sections | 34 top-level folders |
-| Markdown documents | 561 |
+| Markdown documents | 564 |
 | Source files | 408 (Python 236 · Shell 100 · OpenSCAD 21 · PowerShell 17 · Go 15 · Rust 9 · C 6 · JavaScript 2 · Ruby 2) |
 | Hands-on labs | 7 lab workspaces under `labs/` folders |
 | Original diagrams | 409 SVGs in `assets/diagrams/` |
 | Automated checks | 28 GitHub Actions workflows · 61 test modules |
-| Tracked files | 1,691 |
+| Tracked files | 1,696 |
 
 *Generated by `tools/update_readme_stats.py` from tracked files and refreshed by the weekly housekeeping workflow. Counts describe the repository, not how much of it has been deployment-tested.*
 
@@ -1013,6 +1016,14 @@ See [LEGAL.md](./LEGAL.md) for general legal and responsible-use considerations.
 
 ---
 
+## 📜 License
+
+Original written content (guides, playbooks, checklists, templates and original diagrams) is licensed under [CC BY 4.0](./LICENSE): you may share and adapt it, including commercially, if you credit Jon-Eric Pienkowski / Pacific Northwest Computers and link back. Original code is licensed under the [MIT License](./LICENSE-CODE).
+
+Third-party material is **not** covered and keeps its owners' terms. That includes the bundled PDFs, the archived `Scripts/GO` collection, code adapted from *Violent Python*, images whose origin is not yet recorded, and the PNWC name, logos and photo. [NOTICE.md](./NOTICE.md) lists every exclusion and shows how to give credit.
+
+---
+
 ## 📬 Contributing & Contact
 
 This is a personal operational knowledge base, but the security community thrives on shared knowledge.
@@ -1058,6 +1069,6 @@ Want to help the community?
 | [Secure Data Pipelines](./Data-Engineering/data_pipelines.md) | TLS, SSH, Git, parsing, enrichment, Kafka, and Ansible |
 | [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | Third guide in the series |
 | [START_HERE.md](./START_HERE.md) | Quick navigation guide to all sections |
-| [Visual Coverage Review](./assets/VISUAL-AUDIT-2026-11-02.md) | Repository-wide image inventory, integration results, verification limits and future needs |
+| [Visual Coverage Review](./Reports/audits/VISUAL-AUDIT-2026-11-02.md) | Repository-wide image inventory, integration results, verification limits and future needs |
 
 *Main index reorganized December 7, 2026 (structure, navigation and the fact corrections listed in PR #851) · Maintained by [PNW Computers](https://pnwcomputers.com) · Vancouver, WA*

@@ -1,6 +1,6 @@
 # 📑 Repository Reports & Audit Records
 
-> Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md). Dated audit, review and remediation records for the repository itself, kept out of the root directory.
+> Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md). Dated audit, review and remediation records for the repository itself, plus the maintainer process documents, kept apart from the reader guides.
 
 ## 🎯 Purpose
 
@@ -30,12 +30,19 @@ Make past review decisions traceable while making clear which document is curren
 | [Audit Findings Register](./AUDIT_FINDINGS.md) | 2026-08-03 | Historical findings register; read its scope notice |
 | [Repository Security Remediation & Staging Plan](./SECURITY_REMEDIATION_PLAN.md) | 2026-10-12 | Historical draft; re-verify claims against the current branch |
 
+## 🗂️ Folders
+
+| Folder | Contents |
+|---|---|
+| [Dated Audit Records](./audits/README.md) | Link, visual, empty-cell, integration and expansion reviews from October–December 2026 |
+| [Maintainer Process](./maintenance/README.md) | Verification protocol, automation roles, branch protection and recorded audit decisions |
+
 > [!NOTE]
-> For the current verification process, use the [Repository Verification & Content Completeness Protocol](../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md). The reports above are dated records, not current certifications.
+> For the current verification process, use the [Repository Verification & Content Completeness Protocol](maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md). The reports above are dated records, not current certifications.
 
 ## Related Files
 
-- [Repository Verification & Content Completeness Protocol](../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md)
+- [Repository Verification & Content Completeness Protocol](maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
 - [Lab, SIEM/EDR & Hardware Verification Matrix](../Documentation/LAB-VERIFICATION-MATRIX.md)
 - [CHANGELOG](../CHANGELOG.md)
 - [Documentation Index](../DOCUMENTATION_INDEX.md)

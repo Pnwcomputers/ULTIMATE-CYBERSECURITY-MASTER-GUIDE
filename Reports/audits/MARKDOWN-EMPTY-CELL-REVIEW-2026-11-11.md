@@ -14,8 +14,8 @@ The complete [line-by-line review manifest](MARKDOWN-EMPTY-CELL-REVIEW-2026-11-1
 
 The previous offline inventory tool counted 168 blank Markdown **lines**, while the contextual candidate triage found 167 **individual cells/lines** on the same review. Differences reflect each heuristic's handling of Markdown separators, escapes and code context, not an outstanding undocumented omission.
 
-The offline scanner is not a completeness oracle. New defects, unsupported vendor facts or future placeholders should still be reviewed under the [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md). Test status must be linked to the exact commit and CI run; this is a **structural/source completeness review**, not a claim that any live SIEM, radio, API or client device has been tested.
+The offline scanner is not a completeness oracle. New defects, unsupported vendor facts or future placeholders should still be reviewed under the [Verification Protocol](../maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md). Test status must be linked to the exact commit and CI run; this is a **structural/source completeness review**, not a claim that any live SIEM, radio, API or client device has been tested.
 
 ---
 
-[Documentation Index](README.md) · [Completeness Handling](MARKDOWN-COMPLETENESS-DISPOSITIONS.md) · [Lab Validation](LAB-VERIFICATION-MATRIX.md)
+[Documentation Index](../../Documentation/README.md) · [Completeness Handling](../maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md) · [Lab Validation](../../Documentation/LAB-VERIFICATION-MATRIX.md)

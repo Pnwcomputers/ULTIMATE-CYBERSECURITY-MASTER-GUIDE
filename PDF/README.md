@@ -32,6 +32,7 @@ Provide organized offline access to security references for study and reference.
 
 - [Overview](#-overview)
 - [PDF Library Contents](#-pdf-library-contents)
+- [Source Register](#-source-register)
 - [Document Categories](#️-document-categories)
 - [How to Use These Resources](#-how-to-use-these-resources)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
@@ -115,6 +116,44 @@ This directory contains **curated PDF reference materials, cheat sheets, and tec
 | PDF | Description | Focus Area |
 |-----|-------------|------------|
 | **[docker-pen-test.pdf](./docker-pen-test.pdf)** | Docker container penetration testing techniques | Container Security |
+
+---
+
+## 📜 Source Register
+
+Every PDF here was written by someone else and is kept as an offline study copy. **None of them
+is covered by this repository's CC BY 4.0 or MIT licenses**; copyright stays with each author (see
+[NOTICE.md](../NOTICE.md)). Authors are taken from the PDF itself or its metadata. Where a file
+names no author, the origin is a best match from its structure and is marked as such.
+
+_Last reviewed: 2026-12-07_
+
+| File | Author / publisher | Original source | Basis |
+|---|---|---|---|
+| `AD_Attacks_.pdf` | Swissky and PayloadsAllTheThings contributors (likely) | Export of [PayloadsAllTheThings — Active Directory Attack](https://github.com/swisskyrepo/PayloadsAllTheThings) (since moved to [InternalAllTheThings](https://swisskyrepo.github.io/InternalAllTheThings/)) | Section order and headings match; no author in the file |
+| `AD_Post_Exploitation.pdf` | infosecn1nja | Print of the [AD-Attack-Defense](https://github.com/infosecn1nja/AD-Attack-Defense) README | Page 1 shows the repository |
+| `IDOR_Guide.pdf` | Unknown | Unknown | No author or source in the file |
+| `Linux_Privilege_Escalation.pdf` | Unknown | Unknown | No author or source in the file |
+| `Network_101_1738356173.pdf` | Aamir Sohail | Unknown (LinkedIn-style export) | Author named on its pages |
+| `Network_Essentials.pdf` | Unknown | Unknown (Cisco-oriented training notes) | No author or source in the file |
+| `OSCP_Cheat_Sheet.pdf` | Unknown | Unknown | Image-only; no readable author |
+| `Pentest_Check_List.pdf` | Sqreen | Sqreen's *Pentest Best Practices Checklist* | Publisher named in the file |
+| `Pentest_Guide.pdf` | Goverdhan Kumar | *Penetration Testing, Beginners To Expert!* | Author's profile linked on the last page |
+| `ReactJs_Cheatsheet.pdf` | Unknown | Unknown | Image-only; no readable author |
+| `SSH_Access_.pdf` | Zayan Ahmed | Unknown | Author named on page 1 |
+| `Web_Attacks_.pdf` | Ricardo Iramar dos Santos (riramar) (likely) | Export of [Web-Attack-Cheat-Sheet](https://github.com/riramar/Web-Attack-Cheat-Sheet) | Title and contents match; no author in the file |
+| `Web_application_Firewall__.pdf` | Unknown | Unknown | Link list with no author |
+| `Wi_Fi_hacking__.pdf` | Unknown | Unknown | No author or source in the file |
+| `Wireshark_Cheat_Sheet.pdf` | Raj Bhatia | Unknown (LinkedIn-style export) | Author named in the file |
+| `docker-pen-test.pdf` | Ignite Technologies | [Hacking Articles](https://www.hackingarticles.in/) | PDF metadata and page footer |
+| `ssh-pen-testing.pdf` | Ignite Technologies | [Hacking Articles](https://www.hackingarticles.in/) | Page footer |
+| `zero-day-hunter.pdf` | Unknown (signed only as "a girl who breaks things beautifully") | Unknown | Pseudonymous zine |
+| `../Documentation/Ethical.Hacking.MindMap.pdf` | Unknown | Unknown | Mind map with no author |
+| `../Documentation/SAST.Scanners.-.We.Hack.Purple.Cheat.Sheet.pdf` | We Hack Purple (Tanya Janca) | We Hack Purple SAST cheat sheet | PDF metadata and page text |
+
+**Rights holders:** if one of these files is yours and you would like it credited differently or
+removed, open a [verification finding](../.github/ISSUE_TEMPLATE/verification_finding.md) issue.
+Files whose author stays unknown are candidates for replacement with a link to an original source.
 
 ---
 

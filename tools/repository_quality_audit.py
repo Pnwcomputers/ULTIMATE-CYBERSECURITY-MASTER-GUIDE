@@ -26,8 +26,8 @@ FENCE = re.compile(r"^ {0,3}(" + r"(?:\x60){3,}|~{3,}" + r")")
 # Recorded human review decisions. A candidate counts as reviewed only when its
 # path, kind and exact excerpt still match a recorded entry, so any edit to a
 # reviewed line puts it back in the unreviewed queue.
-DISPOSITIONS = "Documentation/AUDIT-QUEUE-DISPOSITIONS.json"
-EMPTY_CELL_REVIEW = "Documentation/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json"
+DISPOSITIONS = "Reports/maintenance/AUDIT-QUEUE-DISPOSITIONS.json"
+EMPTY_CELL_REVIEW = "Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json"
 ARCHIVE_MANIFEST = "Scripts/GO/archive_manifest.json"
 
 
@@ -183,7 +183,7 @@ def render(root, counts, errors, candidates, max_items, reviewed=()):
               "- Run samples only in isolated, permitted environments and record outputs and dependencies.",
               "- Review blanks and placeholders in context; never invent client data, credentials or evidence.",
               "- Review PowerShell separately; it is counted but not parsed here.",
-              "- See Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md for closure standards.", ""]
+              "- See Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md for closure standards.", ""]
     return "\n".join(lines)
 
 

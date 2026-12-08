@@ -1,0 +1,22 @@
+# 🗓️ Dated Audit Records
+
+> Part of [Repository Reports & Audit Records](../README.md). Each file records one dated review of
+> this repository. They are history, not current certifications.
+
+_Last reviewed: 2026-12-07_
+
+| Record | Date | What it covers |
+|---|---|---|
+| [External Link Recheck](./EXTERNAL-LINK-RECHECK-2026-12-03.md) | 2026-12-03 | Follow-up check of external links flagged earlier |
+| [Expansion Review](./EXPANSION-REVIEW-2026-11-29.md) | 2026-11-29 | Source checks, parser corrections and test results for the November expansion |
+| [External URL Audit](./EXTERNAL-LINK-AUDIT-2026-11-11.md) ([JSON](./EXTERNAL-LINK-AUDIT-2026-11-11.json)) | 2026-11-11 | Repository-wide external URL status |
+| [Empty-Cell Review](./MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) ([JSON](./MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json)) | 2026-11-11 | Disposition of every empty Markdown table cell |
+| [Integration Quality Review](./INTEGRATION-QUALITY-REVIEW-2026-11-03.md) | 2026-11-03 | Quality review of recent integrations and pushes |
+| [Visual Coverage Review](./VISUAL-AUDIT-2026-11-02.md) | 2026-11-02 | Image inventory, placement and remaining visual needs |
+| [Cheat Sheet & Reference Review Index](./CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | 2026-10-31 | Validation and provenance status of the quick references |
+
+The JSON manifests are read by `tools/tests/test_audit_manifests.py`; keep their paths stable.
+
+## Related Files
+
+- [Repository Reports & Audit Records](../README.md) · [Maintainer Process](../maintenance/README.md)

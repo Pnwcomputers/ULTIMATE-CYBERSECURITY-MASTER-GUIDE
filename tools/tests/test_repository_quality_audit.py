@@ -48,10 +48,11 @@ class QualityInventoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "Documentation").mkdir()
+            (root / "Reports" / "maintenance").mkdir(parents=True)
             (root / "Scripts" / "GO").mkdir(parents=True)
             (root / "form.md").write_text("| Operator | |\n| Changed | |\n", encoding="utf-8")
             (root / "Scripts" / "GO" / "old.py").write_text("print 'legacy'\n")
-            (root / "Documentation" / "AUDIT-QUEUE-DISPOSITIONS.json").write_text(json.dumps({
+            (root / "Reports" / "maintenance" / "AUDIT-QUEUE-DISPOSITIONS.json").write_text(json.dumps({
                 "entries": [{"path": "form.md", "kind": "empty-table-cell",
                              "excerpt": "| Operator | |", "classification": "intentional-operator-input"},
                             {"path": "form.md", "kind": "empty-table-cell",

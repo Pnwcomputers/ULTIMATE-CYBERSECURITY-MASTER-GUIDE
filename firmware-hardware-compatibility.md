@@ -47,7 +47,7 @@ radio module, pin map or firmware build.
 Use this page to find current reference material before selecting hardware or
 installing firmware. Treat source checks and local fixture tests as distinct
 from a physical device test; see the
-[Repository Verification Protocol](./Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md).
+[Repository Verification Protocol](./Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).
 
 ---
 

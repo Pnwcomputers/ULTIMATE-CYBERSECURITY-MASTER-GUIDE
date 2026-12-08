@@ -17,7 +17,7 @@ _Review baseline: November 11, 2026 · The offline audit reported roughly 166 em
 
 **Assessment and consent forms:** engagement owner supplies legal entity, scoped IPs/hostnames, dates, authorized methods, excluded assets, escalation contacts and sign-off **before** any active test. Blank scope is not consent. Store signed forms and private environment names outside the public repository.
 
-**Detection records:** lab operator supplies test ID, expected alert and field mapping, positive and negative fixtures, observed data, rule/SIEM version, false-positive tally, time and approval. Enter **“Not tested”** when telemetry is unavailable. See [Lab Matrix](LAB-VERIFICATION-MATRIX.md).
+**Detection records:** lab operator supplies test ID, expected alert and field mapping, positive and negative fixtures, observed data, rule/SIEM version, false-positive tally, time and approval. Enter **“Not tested”** when telemetry is unavailable. See [Lab Matrix](../../Documentation/LAB-VERIFICATION-MATRIX.md).
 
 **Security remediation plans:** where historical base SHAs, ownership or test records are absent, use **“Historical value not recorded”**; assign fresh verification owner/date only after actual validation. See [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md).
 
@@ -25,7 +25,7 @@ _Review baseline: November 11, 2026 · The offline audit reported roughly 166 em
 
 ## Completed Baseline Review
 
-The [November 11, 2026 complete 167-candidate review](MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) and [line-by-line manifest](MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json) record **51 structural documentation defects corrected** and **116 intentional operator-entry cells preserved**. All entries retain their baseline location, classification, and reason. This is not evidence of hardware or client testing.
+The [November 11, 2026 complete 167-candidate review](../audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) and [line-by-line manifest](../audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json) record **51 structural documentation defects corrected** and **116 intentional operator-entry cells preserved**. All entries retain their baseline location, classification, and reason. This is not evidence of hardware or client testing.
 
 ## Machine-Readable Review Queue
 
@@ -43,4 +43,4 @@ This guide records a concrete review process and representative dispositions for
 
 ---
 
-[Documentation Index](README.md) · [Maintenance Operations](REPOSITORY-MAINTENANCE-OPERATIONS.md)
+[Documentation Index](../../Documentation/README.md) · [Maintenance Operations](REPOSITORY-MAINTENANCE-OPERATIONS.md)

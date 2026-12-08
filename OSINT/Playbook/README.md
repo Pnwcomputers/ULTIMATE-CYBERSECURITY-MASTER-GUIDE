@@ -77,4 +77,4 @@ Priorities for actual new development: replace/report unfinished report-menu act
 
 ---
 
-[Manual Investigation Workflow](investigation_guide.md) · [OSINT Index](../README.md) · [Verification Protocol](../../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Main Index](../../README.md)
+[Manual Investigation Workflow](investigation_guide.md) · [OSINT Index](../README.md) · [Verification Protocol](../../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Main Index](../../README.md)

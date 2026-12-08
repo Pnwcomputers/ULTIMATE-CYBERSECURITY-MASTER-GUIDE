@@ -88,4 +88,4 @@ Some Nmap modes require elevated privileges or capabilities; the OSINT case menu
 
 ## Related References
 
-[OSINT Index](../README.md) · [Investigator Playbook](../Playbook/README.md) · [Verification Protocol](../../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Main Index](../../README.md)
+[OSINT Index](../README.md) · [Investigator Playbook](../Playbook/README.md) · [Verification Protocol](../../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Main Index](../../README.md)

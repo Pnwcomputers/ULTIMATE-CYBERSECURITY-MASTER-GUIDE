@@ -16,7 +16,7 @@ For evidence media and unstable originals, start with [Drive Assessment & Forens
 
 ---
 
-**Memory reference:** [Volatility 3 cheat sheet](./Memory/volatility_cheatsheet.md) · [cheat-sheet audit index](../../Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). Keep original memory evidence immutable; confirm supported plugin names, dependencies and symbols locally.
+**Memory reference:** [Volatility 3 cheat sheet](./Memory/volatility_cheatsheet.md) · [cheat-sheet audit index](../../Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). Keep original memory evidence immutable; confirm supported plugin names, dependencies and symbols locally.
 
 **Algorithmic evidence integrity:** [Cryptographic Hashes, Merkle Trees & Source Trust](../../Algorithms/cryptography-parallels.md#8-integrity-merkle-trees-signed-updates--forensics) explains why SHA-256, signatures, timeline sorting and source provenance are complementary, and why a matching digest alone cannot establish chain of custody.
 

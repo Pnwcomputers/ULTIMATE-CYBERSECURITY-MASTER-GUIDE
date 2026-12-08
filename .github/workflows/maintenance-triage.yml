@@ -45,7 +45,7 @@ jobs:
             printf 'This is a **review queue**, not an assertion that every candidate is defective or a security certificate.\n'
             printf 'Work the items as separate, scoped PRs; retain operator input templates and historical examples.\n'
             printf 'Never post private case data or auto-execute unfamiliar samples.\n\n'
-            printf 'Source: [Repository Verification Protocol](https://github.com/%s/blob/main/Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md)\n\n' "$GITHUB_REPOSITORY"
+            printf 'Source: [Repository Verification Protocol](https://github.com/%s/blob/main/Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)\n\n' "$GITHUB_REPOSITORY"
             cat "$REPORT"
           } > "$body"
           issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \

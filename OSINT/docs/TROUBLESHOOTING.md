@@ -50,4 +50,4 @@ Use the documented configuration flow and protect private settings (including `~
 
 If the problem persists, open a [GitHub issue using an appropriate template](../../.github/CONTRIBUTING.md#-reporting-issues). Provide the OS and tool versions, the exact **redacted** command, exit code, observed vs expected result, relevant sanitized stderr, and whether evidence was marked `complete`, `partial`, or `not_run`.
 
-**Related:** [Investigator Feature Matrix](../Playbook/README.md#actual-feature-status) · [Manual Investigation Guide](../Playbook/investigation_guide.md) · [Verification Protocol](../../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md).
+**Related:** [Investigator Feature Matrix](../Playbook/README.md#actual-feature-status) · [Manual Investigation Guide](../Playbook/investigation_guide.md) · [Verification Protocol](../../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).
