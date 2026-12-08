@@ -366,7 +366,7 @@ a string prefix alone is not an authenticated source identity.
 
 ```powershell
 # Enable logging for dropped and successful connections
-Set-NetFirewallProfile -Profile Domain,Public,Private -LogBlocked True -LogAllowed True -LogFileName "%systemroot%\system32\LogFiles\Firewall\pfirewall.log" -LogMaxSizeKilobytes 32768
+Set-NetFirewallProfile -Profile Domain,Public,Private -LogBlocked True -LogAllowed True -LogFileName "%systemroot%\system32\LogFiles\Firewall\pfirewall.log" -LogMaxSizeKilobytes 32767
 ```
 
 #### Forward via Wazuh Agent

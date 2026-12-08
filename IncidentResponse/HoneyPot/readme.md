@@ -62,13 +62,13 @@ This sub-section favors **hands-on, from-a-real-build detail** where it exists; 
 
 ## 🗂️ Platform Comparison
 
-| Platform | Guide | Type | Resource Footprint | Captures / Emulates |
-|---|---|---|---|---|
+| Platform | Type | Resource Footprint | Captures / Emulates |
+|---|---|---|---|
 | 🐍 **[OpenCanary](./opencanary.md)** | Low-interaction | Very low — runs on a Pi 3B | SSH, FTP, HTTP(S), Telnet, MySQL, MSSQL, SMB, RDP, TFTP, NTP, SNMP, port-scan detection |
 | 🐚 **[Cowrie](./cowrie.md)** | Medium-to-high interaction | Low-moderate | Full emulated SSH/Telnet shell session — records real attacker commands, keystrokes, and file up/downloads, not just the login attempt |
 | 🕷️ **[Dionaea](./dionaea.md)** | Low-interaction, payload-focused | Low (Docker) | FTP, SMB, MySQL, MSSQL, TFTP, MQTT, SIP, Memcached — captures the actual **malware payload** dropped by an exploit, not just the connection |
 | 🍯🐝 **[HoneyPi](./honeypi.md)** | Low-interaction | Very low — runs on a Pi | Port-scan detection (via PSAD), FTP, Telnet, VNC — built for **internal**-network placement rather than internet-facing decoys |
-| 🐳 **[T-Pot](./tpot.md)** | Multi-platform (20+ honeypots at once) | High — 8-16 GB RAM, 128+ GB disk | Everything above plus ~15 more (ConPot, Honeytrap, ADBHoney, Heralding, Log4Pot, and more), with Elastic Stack dashboards and an attack map bundled in |
+| 🐳 **[T-Pot](./tpot.md)** | Multi-platform (20+ honeypots at once) | High — 8-16 GB RAM, 128+ GB disk | Cowrie and Dionaea plus many more (ConPot, Honeytrap, ADBHoney, Heralding, Log4Pot, and more; not OpenCanary or HoneyPi), with Elastic Stack dashboards and an attack map bundled in |
 
 ---
 
