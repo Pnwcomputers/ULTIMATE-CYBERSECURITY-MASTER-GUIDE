@@ -17,6 +17,9 @@ Make changes measurable, reviewable and reversible for IT scripts, firmware, doc
 | Fuzz | Bounded malformed synthetic parser input | Coverage and sanitizers matter |
 | Contract | Verify exit codes, schema and failure behavior | Maintain version compatibility |
 | Performance | Compare same workload and baseline | Synthetic workload may differ from production |
+| Differential | Compare equivalent implementations on the same input | Shared assumptions can hide defects |
+| Metamorphic | Check that permuting input records preserves order-independent counts | Only valid where the specified relationship holds |
+| Fault injection | Simulate publication failure and verify the previous report survives | Simulated failures do not cover every real-world failure |
 | Hardware-in-loop | Verify peripheral behavior and recovery | Simulation cannot prove physical behavior |
 
 Use [pytest](https://docs.pytest.org/en/stable/) fixtures and parametrization, [Hypothesis](https://hypothesis.readthedocs.io/en/latest/) for property-based testing, or language equivalents. Exclude customer records and credentials.
@@ -54,6 +57,8 @@ Local hooks can be bypassed; enforce essential gates in CI and branch protection
 - Update and rollback instructions address data migration.
 - Documentation, reciprocal links and review evidence are updated.
 - Untested hardware, platforms and integrations are explicitly recorded.
+
+The [offline lifecycle lab](./labs/README.md) demonstrates fault injection, deterministic output and repeat-run tests with Python's standard-library `unittest` and `unittest.mock`. See [unittest.mock](https://docs.python.org/3/library/unittest.mock.html).
 
 ## Repository-Specific Checks
 

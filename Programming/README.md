@@ -33,7 +33,7 @@ This section teaches programming the way a working IT and security technician us
 | Find code that already exists in this repository | [Script & Program Index](./script-index.md) (all 300+ files by purpose and language) |
 | Maintainable patterns, cleanup and performance | [Practical Programming Techniques](./development-techniques.md) |
 | Set up a reproducible CLI workstation | [CLI & Development Environments](./development-environment.md) |
-| Understand program lifecycle and safe cleanup | [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md) |
+| Understand program lifecycle and safe cleanup | [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md) · [Offline Lifecycle Lab](./labs/README.md) |
 | Verify changes and secure software delivery | [Debugging, Testing & Secure Delivery](./testing-and-delivery.md) |
 | Organize, test, review and release code | [Testing & Release Workflow](./development-workflow.md) |
 | Use hosted and local coding agents safely | [AI Coding & Self-Hosted Agents](./ai-assisted-development.md) |
@@ -43,6 +43,7 @@ This section teaches programming the way a working IT and security technician us
 | Folder or File | Contents |
 |---|---|
 | [`programs/`](./programs/) | Seven complete, tested programs: SSH log triage, file-integrity baseline, CISA KEV inventory matcher, folder organizer with undo, Linux host snapshot, Windows audit snapshot, TCP port-policy checker |
+| [`labs/`](./labs/README.md) | Offline lifecycle lab: repeatable report publication, owned scratch cleanup and fault injection |
 | [`templates/`](./templates/README.md) | Starter skeletons for Bash, Python, PowerShell and Go with argument parsing, logging, dry runs and exit codes already wired |
 | [`tools/build_script_index.py`](./tools/build_script_index.py) | Regenerates the repository-wide script index; CI fails if it is stale |
 | [`programs/test_programs.py`](./programs/test_programs.py) | Offline regression tests for every program and template |

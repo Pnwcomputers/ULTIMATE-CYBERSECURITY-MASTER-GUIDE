@@ -140,6 +140,8 @@ Quantization can reduce quality. Record model ID, quantization, runtime version 
 
 Prompt instructions alone cannot reliably enforce security. Use OS and repository controls; do not let an agent independently merge its own changes or deploy to production.
 
+A useful first agent exercise is the [offline lifecycle lab](./labs/README.md): ask an agent to explain the invariant, review the code, run the existing tests and propose one additional test without changing behavior. Keep edits in a reviewed worktree and verify the actual test output.
+
 ## Related Guides
 
 - [Issue-to-release workflow](./development-workflow.md)
