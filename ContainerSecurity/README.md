@@ -1,4 +1,6 @@
 # 📦 Container & Kubernetes Security
+
+**Development resources:** [CLI & development environment setup](../Programming/development-environment.md) · [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md).
 **Older container-security ecosystem:** [Cypherpunk toolkit curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) cross-references legacy scanners and emphasizes current supply-chain and Kubernetes policy verification.
 
 

@@ -1,5 +1,7 @@
 # 🧮 Algorithms & Computational Foundations
 
+**Development resources:** [Practical programming techniques](../Programming/development-techniques.md).
+
 <div align="center">
 
 **Algorithms Behind Everyday Computing, Networking, Cryptography & Cybersecurity**

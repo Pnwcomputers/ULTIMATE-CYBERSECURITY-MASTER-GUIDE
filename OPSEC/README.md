@@ -1,5 +1,7 @@
 # 🔒 OPSEC (Operational Security)
 
+**Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md) · [Program lifecycle & self-cleanup](../Programming/program-lifecycle-and-cleanup.md).
+
 <div align="center">
 
 **Comprehensive operational security practices for cybersecurity professionals and security researchers**
