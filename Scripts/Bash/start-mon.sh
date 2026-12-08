@@ -88,7 +88,7 @@ read -p "$(echo -e ${YELLOW}"[?] Select interface (number or name): "${NC})" int
 # Validate interface selection
 if [[ $int_input =~ ^[0-9]+$ ]] && [ ${int_map[$int_input]+isset} ]; then
     int=${int_map[$int_input]}
-elif [[ " ${int_map[@]} " =~ " ${int_input} " ]]; then
+elif [[ " ${int_map[*]} " == *" ${int_input} "* ]]; then
     int=$int_input
 else
     echo -e "${RED}[!] Invalid selection!${NC}"

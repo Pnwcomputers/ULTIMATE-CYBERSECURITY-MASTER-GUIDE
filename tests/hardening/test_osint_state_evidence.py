@@ -1,7 +1,6 @@
 """R5 (case state) and R8 (evidence preservation) regression tests."""
 import hashlib
 import json
-import os
 import stat
 import subprocess
 import sys

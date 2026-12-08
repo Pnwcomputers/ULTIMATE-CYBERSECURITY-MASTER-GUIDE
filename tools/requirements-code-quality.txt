@@ -1,0 +1,11 @@
+# Linters for .github/workflows/code-quality.yml and `make lint`.
+# Hashes are the manylinux x86_64 wheels from PyPI, verified 2026-12-07.
+# Install with: pip install --require-hashes --only-binary=:all: -r tools/requirements-code-quality.txt
+# Dependabot does not update hash-pinned files: bump versions and hashes by hand.
+ruff==0.17.6 \
+    --hash=sha256:aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4
+shellcheck-py==0.11.0.1 \
+    --hash=sha256:1b274df81de5b000ff78db433e7328b87e52e3c38481c60f8e488c3095beef05
+# Same wheel and hash as ContainerSecurity/labs/supply-chain/requirements-supply-chain.txt.
+zizmor==1.33.1 \
+    --hash=sha256:49eb92a95347e7da58c3123e4d5b297dbb6fe8ecc328e9db68df14c08e25e151

@@ -16,6 +16,13 @@
   <img src="https://img.shields.io/github/last-commit/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE" alt="Last Commit"/>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/workflows/guide-tests.yml"><img src="https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/workflows/guide-tests.yml/badge.svg" alt="Guide tests"/></a>
+  <a href="https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/workflows/link-check.yml"><img src="https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/workflows/link-check.yml/badge.svg" alt="Link check"/></a>
+  <a href="https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/workflows/markdownlint.yml"><img src="https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/workflows/markdownlint.yml/badge.svg" alt="Markdown lint"/></a>
+  <a href="https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/workflows/code-quality.yml"><img src="https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/workflows/code-quality.yml/badge.svg" alt="Code quality"/></a>
+</p>
+
 > **A curated cybersecurity knowledge base with original guides, references and tools**  
 > *Review the [Legal and Responsible Use Notice](./LEGAL.md) before using the repository.*
 
@@ -23,9 +30,9 @@
 >
 > "It ain't what you don't know that gets you into trouble. It's what you know for sure that just ain't so."
 
----
+Browse online through the [Project Wiki](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/wiki), by role with [START_HERE.md](./START_HERE.md), or page by page in the [Complete Documentation Index](./DOCUMENTATION_INDEX.md).
 
-### [The Project Wiki](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/wiki): You can also browse this repository through its dedicated [Wiki](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/wiki).
+---
 
 ## 🧭 About This Index
 
@@ -37,10 +44,30 @@ Use [START_HERE.md](./START_HERE.md) to navigate by role or goal.
 
 The three [primary master guides](#primary-master-guides) contain technical material; this page helps you find it.
 
-<h1 align="center"><strong>THANK YOU FOR CHECKING THIS OUT!</strong></h1>
+<p align="center"><strong>THANK YOU FOR CHECKING THIS OUT!</strong></p>
+
+## 📑 Contents
+
+- [🎯 Start Here](#-start-here)
+- [🧭 Navigate By Area](#-navigate-by-area)
+- [📚 Primary Master Guides](#-primary-master-guides)
+- [🧩 Operational Sections](#-operational-sections)
+- [🔎 Subsection Indexes & Focused Entry Points](#-subsection-indexes--focused-entry-points)
+- [📖 Supporting Guides & Reference Material](#-supporting-guides--reference-material)
+- [🆕 Unique & Personal Content](#-unique--personal-content)
+- [✅ Quality & Maintenance](#-quality--maintenance)
+- [📊 Repository at a Glance](#-repository-at-a-glance)
+- [🚀 What You Can Do With This Guide](#-what-you-can-do-with-this-guide)
+- [🏆 What Makes This Guide Different](#-what-makes-this-guide-different)
+- [🙏 Credits & Acknowledgments](#-credits--acknowledgments)
+- [📚 Complete Bibliography](#-complete-bibliography)
+- [⚖️ Legal Disclaimer](#️-legal-disclaimer)
+- [📬 Contributing & Contact](#-contributing--contact)
+- [📎 Related Files](#-related-files)
 
 ---
-## 🎯 Start Here:
+
+## 🎯 Start Here
 
 **Featured Project:** **[PNWC Cyberdeck — Public Reference Edition](./Cyberdeck/README.md)** 
 The goal for this sub-project is to help bring the portable field-assessment architecture, network segmentation, hardware roles, authorization-first workflows and offline evidence gathering all together into one automated platform. This is also a public reference to our own personal/private project; this is not our actual private operators portal. This project is *NOT* a completed nor finished project/system, and is still *A WORK IN PROGRESS*!!
@@ -67,13 +94,9 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 
 *Use the offline helper when you have a local copy; otherwise use GitHub code search, the Wiki, or the documentation index.*
 
-### Prefer routing by **role/goal**? Use [START_HERE.md](./START_HERE.md). 
-
-### Looking for section and guide listings? See [Supporting Guides & Reference](#supporting-guides) below.
-
 ---
 
-## 🧭 Navigate By Area:
+## 🧭 Navigate By Area
 
 **Browse without opening the GitHub Code file list:** choose a subject in the table below, then select a linked guide from that section's README. For a reader-first route, [START HERE](./START_HERE.md).
 
@@ -104,15 +127,17 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | 🔍 **OSINT & Recon** | [OSINT](./OSINT/README.md) | [Tools Catalog](./OSINT/OSINT_TOOLS_CATALOG.md) · [Tsurugi Linux OSINT](./OSINT/TSURUGI_LINUX_OSINT_GUIDE.md) · [Investigator Playbook](./OSINT/Playbook/README.md) |
 | 📍 **Wireless Surveying & Wardriving** | [Wardriving](./Wardriving/README.md) | [SigRoam](./Wardriving/sigroam-scout-lite.md) · [Marauder](./Wardriving/esp32-marauder.md) · [Biscuit](./Wardriving/biscuit.md) · [AWOK Dual C5](./Wardriving/awok-dual-c5-biscuit.md) · [Wardrive Go](./Wardriving/wardrive-go.md) · [Kismet](./Wardriving/kismet.md) · [Wireshark Filters](./Documentation/wireshark-master-filters.md) · [Deauthentication Analysis](./Documentation/wifi-deauthentication-detection.md) · [Kismet + Wazuh Lab](./IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md) · [nzyme + Wazuh](./IncidentResponse/IDS%26IPS/nzyme-wazuh-integration.md) |
 | 📡 **Specialized & Hardware** | [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | [AI](./AI/README.md) · [SDR](./SDR/README.md) · [HardwareHacking](./HardwareHacking/README.md) · [HardwareTesting](./HardwareTesting/README.md) · [SpaceSecurity](./SpaceSecurity/README.md) · [Mobile](./Mobile/README.md) · [uConsole](./uConsole/README.md) · [CAD & 3D Printing](./CAD/README.md) |
-| 🔐 **Governance, Crypto & Reference** | [Compliance](./Compliance/README.md) | [Cryptography](./Cryptography/README.md) · [Security Keys & Passkeys](./Cryptography/security-keys-passkeys.md) · [Encrypted Storage](./Cryptography/encrypted-storage.md) · [Documentation](./Documentation/README.md) · [GLOSSARY.md](./GLOSSARY.md) · [OPSEC](./OPSEC/README.md) |
+| 🔐 **Governance, Crypto & Reference** | [Compliance](./Compliance/README.md) | [PCI DSS Scoping](./Compliance/pci-dss-scoping.md) · [Cryptography](./Cryptography/README.md) · [Security Keys & Passkeys](./Cryptography/security-keys-passkeys.md) · [Encrypted Storage](./Cryptography/encrypted-storage.md) · [Documentation](./Documentation/README.md) · [GLOSSARY.md](./GLOSSARY.md) · [OPSEC](./OPSEC/README.md) |
 | 📰 **Press Freedom & Source Safety** | [Press Freedom](./OPSEC/press-freedom/README.md) | [Device & Mobile Protection](./OPSEC/press-freedom/device-network-protection.md) · [Data Retention](./OPSEC/press-freedom/data-retention-removal.md) · [Duress & Seizure Response](./OPSEC/press-freedom/duress-seizure-response.md) |
 | ⚖️ **Legal & Contributing** | [LEGAL.md](./LEGAL.md) | [STYLE_GUIDE.md](./STYLE_GUIDE.md) · [Contributing](./.github/CONTRIBUTING.md) · [Security Policy](./.github/SECURITY.md) |
+
+**All sections A–Z:** [AI](./AI/README.md) · [Algorithms](./Algorithms/README.md) · [Assets & Diagrams](./assets/README.md) · [Cabling](./Cabling/README.md) · [CAD](./CAD/README.md) · [Case Studies](./CaseStudies/README.md) · [Checklists](./Checklists/README.md) · [Cloud](./Cloud/README.md) · [Compliance](./Compliance/README.md) · [Container Security](./ContainerSecurity/README.md) · [Cryptography](./Cryptography/README.md) · [Cyberdeck](./Cyberdeck/README.md) · [Data Engineering](./Data-Engineering/README.md) · [Documentation](./Documentation/README.md) · [Hardware Hacking](./HardwareHacking/README.md) · [Hardware Testing](./HardwareTesting/README.md) · [Homelab](./Homelab/README.md) · [Incident Response](./IncidentResponse/README.md) · [Mobile](./Mobile/README.md) · [OPSEC](./OPSEC/README.md) · [OSINT](./OSINT/README.md) · [PDF](./PDF/README.md) · [Playbooks](./PlayBooks/README.md) · [Programming](./Programming/README.md) · [Reports](./Reports/README.md) · [Reverse Engineering](./ReverseEngineering/README.md) · [Rust](./Rust/README.md) · [Scripts](./Scripts/README.md) · [SDR](./SDR/README.md) · [Space Security](./SpaceSecurity/README.md) · [Templates](./Templates/README.md) · [Tradecraft](./Tradecraft/README.md) · [uConsole](./uConsole/README.md) · [Wardriving](./Wardriving/README.md) · [Web App Security](./WebAppSecurity/README.md)
 
 ---
 
 <a id="primary-master-guides"></a>
 
-## 📚 Primary Master Guides:
+## 📚 Primary Master Guides
 
 | Guide | Description |
 |---|---|
@@ -122,7 +147,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 
 ---
 
-## Operational Sections
+## 🧩 Operational Sections
 ### _A grouped map of the whole repository_
 
 | Section | Description |
@@ -150,7 +175,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | 🔬 [Network Audit Playbook](./PlayBooks/NetworkAuditPlayBook.md) | Field-ready professional network security audit procedure |
 | 📋 [Operational Playbooks](./PlayBooks/cybersecurity_playbooks.md) | Full index of playbooks covering network audits, Wi-Fi assessments, incident response, phishing, and unauthorized-access investigations |
 | 🔴 [OPSEC](./OPSEC/README.md) | Operational security practices covering anonymity workflows, isolated virtual machines, identity separation, and personal rules for professionals, plus [what the Five, Nine & Fourteen Eyes alliances mean for provider choice](./OPSEC/five-nine-fourteen-eyes.md) |
-| 🔍 [OSINT Guide, Tools & Techniques](./OSINT/OSINT_GUIDE.md) | Comprehensive OSINT methodology with 400+ categorized tools, investigation workflows, and automated VM setup |
+| 🔍 [OSINT Guide, Tools & Techniques](./OSINT/OSINT_GUIDE.md) | Comprehensive OSINT methodology linking about 200 tools and services, investigation workflows, and automated VM setup |
 | 📄 [PDF Resources](./PDF/README.md) | Curated PDF references and guides |
 | 📚 [Playbooks Collection](./PlayBooks/README.md) | Simple, detailed, and multi-script Purple Team, Blue Team, Red Team, and incident-response exercises and procedures |
 | 📰 [Press Freedom, Source Protection & Digital Safety](./OPSEC/press-freedom/README.md) | Journalist computer, cellphone, network and confidential-source security; lawful retention and disposal; duress and device seizure preparation |
@@ -168,8 +193,9 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | 📍 [Wardriving & Wireless Surveying](./Wardriving/README.md) | GNSS-tagged Wi-Fi/BLE inventory, Flipper/ESP32-C5 hardware, mobile and Kismet guides, field procedures, and private log handling |
 | 🕸️ [Web Application Security](./WebAppSecurity/README.md) | OWASP Top 10 guidance, an [integrated OWASP Cheat Sheet Series reference](./WebAppSecurity/owasp-cheat-sheet-series.md) (139 current sheets plus 4 retired entries, finding → fix map), a complete web-application pentesting methodology, and canonical API security guides (authorization, OAuth 2.0/OIDC, sessions and tokens, rate limits, uploads and parsers, error handling, webhooks, GraphQL and gRPC) with a CI-verified [vulnerable vs fixed API lab](./WebAppSecurity/labs/secure-api/README.md) |
 
+---
 
-## Subsection Indexes & Focused Entry Points
+## 🔎 Subsection Indexes & Focused Entry Points
 
 | Parent Area | Subsection / Guide | Coverage |
 |---|---|---|
@@ -205,7 +231,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 
 <a id="supporting-guides"></a>
 
-## 📖 Supporting Guides & Reference Material:
+## 📖 Supporting Guides & Reference Material
 
 ### PCI DSS Scoping & Segmentation
 
@@ -213,7 +239,6 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 |---|---|
 | [PCI DSS 4.0.1 Scoping & Segmentation Field Guide](./Compliance/pci-dss-scoping.md) | Evidence-based scope review for payment-data flows, connected-to and security-impacting systems, segmentation, service providers, and recurring review |
 | [Blank PCI DSS Scope Review Worksheet](./Compliance/pci-scope-review-template.md) | Privacy-conscious template for recording scope decisions and evidence; not a compliance certification |
-
 
 ### Focused Security Tool Guides
 
@@ -268,7 +293,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | [Snort 3 IDS/IPS](./IncidentResponse/IDS%26IPS/snort.md) | Lua, rules, packet capture, offline tests, IDS vs IPS |
 | [nzyme Wireless Detection](./IncidentResponse/IDS%26IPS/nzyme_wids.md) | Distributed monitor-mode taps, rogue AP/deauth, Wazuh |
 
-### Algorithms, Computing & Cybersecurity:
+### Algorithms, Computing & Cybersecurity
 
 | Guide | Focus |
 |---|---|
@@ -280,7 +305,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | [Detection & Recommendation Algorithms](./Algorithms/detection-and-recommendations.md) | Pattern matching, anomaly scores, streaming & abuse prevention |
 | [Runnable Offline Algorithm Labs](./Algorithms/labs.md) | Synthetic examples & local tests without external traffic |
 
-### Hexadecimal, ASCII & Byte-Level Security:
+### Hexadecimal, ASCII & Byte-Level Security
 
 | Guide | Focus |
 |---|---|
@@ -288,7 +313,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | [ASCII, Unicode & Character Encoding](./Algorithms/ascii-and-character-encoding.md) | Text encodings, control bytes, decoding & input validation |
 | [Hex & ASCII Field Reference & Offline Labs](./Algorithms/hex-ascii-field-reference.md) | Full ASCII lookup table, commands, synthetic binary, encoding, YARA & packet labs |
 
-### Curated Research & Practice:
+### Curated Research & Practice
 
 | Resource | Description |
 |---|---|
@@ -297,7 +322,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | [Cypherpunk Historical Toolkit Review](./Documentation/cypherpunk-pentesting-toolkit-review.md) | Historical tools and their modern relevance |
 | [Ethical CTF Pathways](./PlayBooks/security-training-lab-pathways.md) | Controlled lab and training progression |
 
-### DIY Hardware & Firmware References: *(ESP32, RaspberryPi, etc)*
+### DIY Hardware & Firmware References *(ESP32, RaspberryPi, etc)*
 
 | Resource | Description |
 |---|---|
@@ -324,7 +349,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 
 These are source-attributed references, not claims that every upstream tool is installed or tested.
 
-### Core References:
+### Core References
 
 | Resource | Description |
 |---|---|
@@ -362,7 +387,7 @@ These are source-attributed references, not claims that every upstream tool is i
 
 ---
 
-### Maintenance & Historical Reviews:
+### Maintenance & Historical Reviews
 
 **Current verification process:** [Repository Verification & Content Completeness Protocol](./Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md) documents evidence grades, executable-code and dependency review, placeholder disposition, limitations of CI, and November 11, 2026 sampled findings. [Repository Maintenance, Worker Roles & Automation](./Documentation/REPOSITORY-MAINTENANCE-OPERATIONS.md) explains CI runners, task lifecycle, release/review gates, monthly triage and safety boundaries. Run [offline quality inventory](./tools/repository_quality_audit.py) locally or consult the [CI inventory workflow](./.github/workflows/repository-quality-inventory.yml) for a continuously updated review queue. A passing CI job is not an end-to-end technical certification.
 
@@ -380,23 +405,23 @@ These records describe their dated review scope; they do not certify the current
 
 ---
 
-## 🆕 Unique & Personal Content:
+## 🆕 Unique & Personal Content
 
 Content sourced from PNWC's internal Notion knowledge base and real-world operations - not found in textbooks.
 
-### 🔴 OPSEC & Operations:
+### 🔴 OPSEC & Operations
 
 - Personal field rules (*"ALWAYS use a 3rd-party network!"*)
 - VM isolation and compartmentalization procedures
 - Anonymity and identity-separation workflows
 
-### 🔍 OSINT Arsenal:
+### 🔍 OSINT Arsenal
 
-- 400+ tools organized by category
+- About 200 linked tools and services, organized by category
 - Automated OSINT VM build scripts
 - Full investigation methodology (target profiling → pivot → report)
 
-### 📘 Team Playbooks:
+### 📘 Team Playbooks
 
 **Purple Team**
 
@@ -420,25 +445,25 @@ Content sourced from PNWC's internal Notion knowledge base and real-world operat
 - [Graylog SIEM Deployment](./IncidentResponse/SIEM/graylog.md)
 - [Log Aggregation Guide](./IncidentResponse/log_agg.md)
 
-### 💻 Custom Scripts & Tools:
+### 💻 Custom Scripts & Tools
 
 - **[`pnwc_install_tools.sh`](./Scripts/pnwc_install_tools.sh)** - Cross-distro Linux tool installer (apt · pacman · dnf)
-- **[PowerShell](./Scripts/PowerShell)** - 12 scripts: AD testing, SMB auth, brute force, port scanning, reverse shells, system enumeration
+- **[PowerShell](./Scripts/PowerShell)** - 14 scripts: AD testing, SMB auth, brute force, port scanning, reverse shells, system enumeration
 - **[Python](./Scripts/Python)** - Scripts for network recon, credential analysis, Bluetooth, web, geolocation, exploitation tools
 - **[Bash](./Scripts/Bash)** - System admin, recon, auditing, log analysis utilities (`Scripts/Bash/`)
 - **[C](./Scripts/C)** - Low-level utilities: user enumeration, port scanning, system manipulation
 - **SQL scripts** - No bundled examples; the unsafe static WordPress account-creation example was retired.
 - **[Go](./Scripts/GO)** - (`Scripts/GO/`)
 
-### 🎯 Attack Case Studies & Verified Hardware Research:
+### 🎯 Attack Case Studies & Verified Hardware Research
 
 The [Case Studies Index](./CaseStudies/README.md) organizes sourced hardware, RFID, key-fob and side-channel disclosures with defensive takeaways. Start with [Unsaflok (three million hotel doors)](./CaseStudies/hardware/unsaflok-3m-hotel-locks.md), [Onity](./CaseStudies/hardware/onity-locks-2012.md), [Tesla Key Fob](./CaseStudies/hardware/tesla-model-s-key-fob-2018.md), or [EUCLEAK](./CaseStudies/hardware/eucleak-yubikey-2024.md).
 
-### 🎯 Attack Case Studies (Historical References):
+### 🎯 Attack Case Studies (Historical References)
 
 Browse the [historical case study references](./CaseStudies/README.md#attack-case-studies-historical-references) in the Case Studies Index for Stuxnet, WannaCry, EternalBlue, SolarWinds, Carbanak, NotPetya, and the Snowden / NSA disclosures.
 
-### 🔧 Hardware Arsenal Documented:
+### 🔧 Hardware Arsenal Documented
 
 | Device | Reference |
 |---|---|
@@ -456,7 +481,7 @@ Browse the [historical case study references](./CaseStudies/README.md#attack-cas
 | T48 / TL866-3G IC Programmer | [Guide](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/HardwareHacking/T48_TL866-3G.md) |
 | WiFi Pineapple Mark VII | [Authorized Wireless Assessment Guide](./Wardriving/README.md#wifi-pineapple-mark-vii--authorized-wireless-security-assessment) · [Product](https://shop.hak5.org/products/wifi-pineapple) |
 
-### 📟 uConsole & Portable Operations:
+### 📟 uConsole & Portable Operations
 
 Field-side cybersecurity requires reliable, highly-portable hardware. This section is dedicated to the **ClockworkPi uConsole**. It includes step-by-step documentation on turning the uConsole into a dedicated cyberdeck for mobile operations.
 
@@ -482,20 +507,37 @@ Field-side cybersecurity requires reliable, highly-portable hardware. This secti
 
 ---
 
-## 📊 Repository Statistics
+## ✅ Quality & Maintenance
 
-**Historical snapshot (September 11, 2026):** counts below are retained for provenance and should not be interpreted as the current live inventory after subsequent additions. They are not claims that every example has been deployment-tested.
+This repository is maintained with GitHub Actions rather than AI code assistants. Every workflow is pinned to a full commit SHA and runs with read-only permissions unless a job needs to open a pull request or an issue. See the [workflow catalog](./.github/workflows/README.md) for what each job checks.
 
-| Category | Count / Definition |
+| Check | What it covers |
 |---|---|
-| Top-level content sections | 23; excludes `.github` and `assets` |
-| Tracked files | 495 across the repository |
-| Markdown documents | 206 files with a `.md` extension, including indexes |
-| Playbook documents | 10 Markdown files under `PlayBooks/`, excluding its README |
-| Script source files | 215 `.py`, `.sh`, `.ps1`, `.go`, `.c`, `.rb`, `.js`, or `.sql` files under `Scripts/` |
-| Bibliography entries | 78 listed references, including books and educational materials |
+| Guide tests & labs | Unit tests for tools and installers, plus CI-verified detection, recovery, supply-chain, Kubernetes and API labs |
+| Links & Markdown | Offline link and anchor checks on every PR, a weekly external link sweep, markdownlint, code-block parsing |
+| Code quality | actionlint and zizmor for workflows, ShellCheck for shell scripts, Ruff for Python, PowerShell parsing |
+| Content freshness | A monthly queue of pages whose review dates or version claims have aged past their review window |
+| Housekeeping | A weekly pull request that regenerates the changelog, indexes and the statistics below |
 
-Original compilation figures such as the number of internal PNWC documents are provenance notes, not live repository inventory metrics.
+Found something wrong or outdated? Open an [outdated content](./.github/ISSUE_TEMPLATE/outdated_content.md) or [verification finding](./.github/ISSUE_TEMPLATE/verification_finding.md) issue.
+
+## 📊 Repository at a Glance
+
+<!-- repo-stats:start -->
+
+| Metric | Count |
+|---|---|
+| Content sections | 34 top-level folders |
+| Markdown documents | 561 |
+| Source files | 408 (Python 236 · Shell 100 · OpenSCAD 21 · PowerShell 17 · Go 15 · Rust 9 · C 6 · JavaScript 2 · Ruby 2) |
+| Hands-on labs | 7 lab workspaces under `labs/` folders |
+| Original diagrams | 409 SVGs in `assets/diagrams/` |
+| Automated checks | 28 GitHub Actions workflows · 61 test modules |
+| Tracked files | 1,691 |
+
+*Generated by `tools/update_readme_stats.py` from tracked files and refreshed by the weekly housekeeping workflow. Counts describe the repository, not how much of it has been deployment-tested.*
+
+<!-- repo-stats:end -->
 
 ---
 
@@ -516,11 +558,26 @@ Original compilation figures such as the number of internal PNWC documents are p
 
 ### For Your Career
 
-- ✅ Prepare for OSCP, CEH, GPEN, CySA+, CISSP
+- ✅ Build background knowledge for OSCP+, CEH, GPEN, CySA+ and CISSP
 - ✅ Build skills for SOC analyst roles
 - ✅ Work as a professional pentester or red teamer
 - ✅ Specialize in OSINT, forensics, or hardware security
 - ✅ Build automation tooling for security workflows
+
+## 🏆 What Makes This Guide Different
+
+| Feature | Detail |
+|---|---|
+| 📚 Reference bibliography | Curated books and researchers; verify technical claims against the cited sources and editions |
+| 🏢 Original guides and runbooks | Topic-focused explanations, field checklists and operational references |
+| 🎯 Security case studies | Evidence-based analysis of incidents, controls and defensive lessons |
+| ⚙️ Operational playbook collection | Procedures for assessment, incident response, and team exercises |
+| 🛠️ Security script collection | Source examples to review and validate in the intended environment |
+| 📡 Hardware and embedded security | Device, protocol, firmware and compatibility guides |
+| 🔍 OSINT research resources | Curated sources and methods; listings do not imply every project is verified or integrated |
+| 🤖 AI security workflows | Self-hosted LLM integration for security operations |
+| 🎓 Certification background | Supports OSCP+, CEH, GPEN, CySA+ and CISSP study; not mapped to official exam objectives |
+| 🔁 Cross-domain coverage | Offense + Defense + Operations + Forensics + Data Engineering |
 
 ---
 
@@ -528,7 +585,8 @@ Original compilation figures such as the number of internal PNWC documents are p
 
 This guide stands on the shoulders of the global cybersecurity community.
 
-### 📎 Cited Sources For Curated Reference Additions
+<details>
+<summary><strong>📎 Cited Sources For Curated Reference Additions</strong></summary>
 
 The following external resources informed **selected, original PNWC reference
 pages**; their content is not bulk mirrored. Links point to the source projects
@@ -551,7 +609,10 @@ changes. See the [legal notice](./LEGAL.md).
 
 **Other already-integrated references:** [Devhints commands (merged PR #156)](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/pull/156) from [rstacruz/cheatsheets](https://github.com/rstacruz/cheatsheets), [Public APIs catalog (merged PR #157)](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/pull/157) from [public-apis/public-apis](https://github.com/public-apis/public-apis), and [Beautiful Docs/Froxy/Docker references (merged PR #158)](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/pull/158).
 
-### 📎 Additional Sourced Assessment, Detection & Research Workflows
+</details>
+
+<details>
+<summary><strong>📎 Additional Sourced Assessment, Detection & Research Workflows</strong></summary>
 
 New PNWC guides are original summaries and procedural checklists with direct
 links to upstream source repositories. **Documentation-only integration does
@@ -575,7 +636,10 @@ reviewed; upstream code execution, customer scans, Microsoft tenant access,
 radio capture and automated deployment were not undertaken. Confirm source
 release, file license and legal scope before operational reuse.
 
-### 🛠️ Key Tools & Frameworks
+</details>
+
+<details>
+<summary><strong>🛠️ Key Tools & Frameworks</strong></summary>
 
 #### Exploitation & Post-exploitation
 
@@ -690,7 +754,10 @@ release, file license and legal scope before operational reuse.
 | [Dionaea](https://github.com/DinoTools/dionaea) | DinoTools |
 | [T-Pot](https://github.com/telekom-security/tpotce) | Deutsche Telekom Security |
 
-### 📚 Book Authors & Publishers
+</details>
+
+<details>
+<summary><strong>📚 Book Authors & Publishers</strong></summary>
 
 **No Starch Press** *(primary reference publisher)*
 
@@ -704,7 +771,10 @@ release, file license and legal scope before operational reuse.
 
 > See the [full 78-entry bibliography](#complete-bibliography) below.
 
-### 🐧 Security Linux Distributions
+</details>
+
+<details>
+<summary><strong>🐧 Security Linux Distributions</strong></summary>
 
 | Distribution | Reference |
 |---|---|
@@ -715,7 +785,10 @@ release, file license and legal scope before operational reuse.
 | Tails | [Official Site](https://tails.net/) |
 | Whonix | [Official Site](https://www.whonix.org/) |
 
-### 🌐 Knowledge Frameworks & Communities
+</details>
+
+<details>
+<summary><strong>🌐 Knowledge Frameworks & Communities</strong></summary>
 
 | Resource | Type / Notes |
 |---|---|
@@ -732,7 +805,10 @@ release, file license and legal scope before operational reuse.
 | [TryHackMe FREE Roadmap](https://github.com/uttambodara/TryHackMeRoadmap) | Community-curated learning roadmap, by [Uttambodara](https://github.com/uttambodara); availability and room counts may change |
 | [VulnHub](https://www.vulnhub.com/) | Practice machines |
 
-### 🔐 Privacy & Anonymity Tools
+</details>
+
+<details>
+<summary><strong>🔐 Privacy & Anonymity Tools</strong></summary>
 
 | Resource | Type |
 |---|---|
@@ -744,17 +820,23 @@ release, file license and legal scope before operational reuse.
 | [Tor Project](https://www.torproject.org/) | Anonymity network |
 | [VeraCrypt](https://veracrypt.io/) | Encrypted storage |
 
-### 🎓 Certification Bodies
+</details>
+
+<details>
+<summary><strong>🎓 Certification Bodies</strong></summary>
 
 | Organization | Training / Certification Examples |
 |---|---|
 | [CompTIA](https://www.comptia.org/) | Security+, PenTest+, CySA+ |
 | [EC-Council](https://www.eccouncil.org/) | CEH, CHFI |
 | [GIAC](https://www.giac.org/) | GPEN, GWAPT, GCIH |
-| [(ISC)²](https://www.isc2.org/) | CISSP |
+| [ISC2](https://www.isc2.org/) | CISSP |
 | [OffSec](https://www.offsec.com/) | Security training and certifications |
 
-### 👥 Notable Security Researchers
+</details>
+
+<details>
+<summary><strong>👥 Notable Security Researchers</strong></summary>
 
 Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · HD Moore · Tavis Ormandy · Marcus Hutchins · Brian Krebs · Troy Hunt · Katie Moussouris · Parisa Tabriz · The Grugq · and countless others
 
@@ -762,9 +844,14 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 
 <a id="complete-bibliography"></a>
 
+</details>
+
+---
+
 ## 📚 Complete Bibliography
 
-### I. Foundational & General Hacking
+<details>
+<summary><strong>I. Foundational & General Hacking</strong></summary>
 
 1. **Hacking: The Art of Exploitation (2nd Ed.)** - Jon Erickson · No Starch Press · 2008 · ISBN 978-1593271442
 2. **The Basics of Hacking and Penetration Testing (2nd Ed.)** - Patrick Engebretson · Syngress · 2013 · ISBN 978-0124116443
@@ -778,7 +865,10 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 10. **Ethical Hacking MindMap** - Educational material
 11. **Introduction to Ethical Hacking** - Chinni Diwakar · Educational material
 
-### II. Penetration Testing & Operations
+</details>
+
+<details>
+<summary><strong>II. Penetration Testing & Operations</strong></summary>
 
 12. **Penetration Testing: A Hands-On Introduction to Hacking** - Georgia Weidman · No Starch Press · 2014 · ISBN 978-1593275648
 13. **The Hacker Playbook 3: Red Team Edition** - Peter Kim · Secure Planet · 2018 · ISBN 978-1980901754
@@ -791,14 +881,20 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 20. **Pentest in Office365 and Security** - Joas Antonio · Educational material
 21. **Exploiting Misconfigurations (CSP Bypass)** - Jamy Casteel · GIAC/SANS Gold Paper · 2021
 
-### III. Defense & Team Strategies
+</details>
+
+<details>
+<summary><strong>III. Defense & Team Strategies</strong></summary>
 
 22. **RTFM: Red Team Field Manual** - Ben Clark · CreateSpace · 2014 · ISBN 978-1494295509
 23. **Blue Team Field Manual (BTFM)** - Alan J. White, Ben Clark · CreateSpace · 2017 · ISBN 978-1541216044
 24. **Purple Team Field Manual (PTFM)** - Tim Bryant · Self-published · 2020
 25. **Jump-start Your SOC Analyst Career** - Tyler Wall, Jarrett Rodrick · Apress · 2021 · ISBN 978-1484269039
 
-### IV. Operating Systems, Tools & Frameworks
+</details>
+
+<details>
+<summary><strong>IV. Operating Systems, Tools & Frameworks</strong></summary>
 
 26. **Kali Linux Revealed** - Raphaël Hertzog, Jim O'Gorman, Mati Aharoni · Offsec Press · 2017 · ISBN 978-0997615609
 27. **Mastering Kali Linux for Advanced Penetration Testing** - Robert W. Beggs · Packt · 2014 · ISBN 978-1782163121
@@ -815,7 +911,10 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 38. **Shell Scripting: Expert Recipes** - Steve Parker · Wrox
 39. **Ultimate Linux Projects** - Future PLC (Linux Format) · 2022
 
-### V. Web & Network Security
+</details>
+
+<details>
+<summary><strong>V. Web & Network Security</strong></summary>
 
 40. **The Web Application Hacker's Handbook (2nd Ed.)** - Stuttard, Pinto · Wiley · 2011 · ISBN 978-1118026472
 41. **Web Application Security for Dummies** - Mike Shema · Wiley · 2011 · ISBN 978-1119994879
@@ -827,7 +926,10 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 47. **SQL Injection - Comprehensive Guide** - Educational material
 48. **Learn SQL Using Squid Game** - @codechips (Cody) · Educational material
 
-### VI. Wireless & Mobile Hacking
+</details>
+
+<details>
+<summary><strong>VI. Wireless & Mobile Hacking</strong></summary>
 
 49. **WiFi Hacking for Beginners** - James Wells · Self-published
 50. **Kali Linux Wireless Pentesting and Security for Beginners** - Hardeep Singh · 2017
@@ -835,14 +937,20 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 52. **Hacking HLR, HSS and MME Core Network Elements** - Philippe Langlois · Black Hat USA 2014
 53. **Hacking LTE Public Warning Systems** - Weiguang Li · HAXPO Conference
 
-### VII. Reverse Engineering & Exploit Development
+</details>
+
+<details>
+<summary><strong>VII. Reverse Engineering & Exploit Development</strong></summary>
 
 54. **Practical Reverse Engineering** - Dang, Gazet, Bachaalany · Wiley · 2014 · ISBN 978-1118787311
 55. **Mastering Reverse Engineering** - Reginald Wong · Packt · 2018 · ISBN 978-1788838849
 56. **Reverse Engineering for Beginners** - Dennis Yurichev · Creative Commons · 2016
 57. **Reverse Engineering for Beginners (Lite)** - Dennis Yurichev · Creative Commons
 
-### VIII. Programming & Data Science For Security
+</details>
+
+<details>
+<summary><strong>VIII. Programming & Data Science For Security</strong></summary>
 
 58. **Black Hat Python** - Justin Seitz · No Starch Press · 2014 · ISBN 978-1593275907
 59. **Violent Python** - TJ O'Connor · Syngress · 2012 · ISBN 978-1597499576
@@ -855,14 +963,20 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 66. **Long Short-Term Memory Networks with Python** - Jason Brownlee · Machine Learning Mastery · 2017
 67. **Machine Learning with Python for Everyone** - Mark E. Fenner · Addison-Wesley
 
-### IX. Social Engineering & Forensics
+</details>
+
+<details>
+<summary><strong>IX. Social Engineering & Forensics</strong></summary>
 
 68. **Social Engineering: The Science of Human Hacking** - Christopher Hadnagy · Wiley · 2018 · ISBN 978-1119433385
 69. **The Art of Invisibility** - Kevin Mitnick · Little, Brown & Company · 2017 · ISBN 978-0316380492
 70. **Digital Forensics Explained (2nd Ed.)** - Greg Gogolin · CRC Press · 2021 · ISBN 978-0367502812
 71. **How to Hide Data in Audio Files (Steganography)** - Ismael Nelson S. · Educational material
 
-### X. Dark Web & Lab Guides
+</details>
+
+<details>
+<summary><strong>X. Dark Web & Lab Guides</strong></summary>
 
 72. **Dark Web: Exploring and Data Mining the Dark Side of the Web** - Hsinchun Chen · Springer · 2012 · ISBN 978-1461415565
 73. **Inside the Dark Web** - Arun Adhikari · DARKNET
@@ -871,6 +985,8 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 76. **DOS LAB - Denial of Service Attack Techniques** - Chinni Diwakar · Educational material
 77. **Metasploit Framework Guide** - Chinni Diwakar · Educational material
 78. **System Hacking LAB** - Chinni Diwakar · Educational material
+
+</details>
 
 ---
 
@@ -894,23 +1010,6 @@ Kevin Mitnick (1963–2023) · Bruce Schneier · Dan Kaminsky (1979–2021) · H
 - Defensive security tooling and monitoring
 
 See [LEGAL.md](./LEGAL.md) for general legal and responsible-use considerations.
-
----
-
-## 🏆 What Makes This Guide Different
-
-| Feature | Detail |
-|---|---|
-| 📚 Reference bibliography | Curated books and researchers; verify technical claims against the cited sources and editions |
-| 🏢 Original guides and runbooks | Topic-focused explanations, field checklists and operational references |
-| 🎯 Security case studies | Evidence-based analysis of incidents, controls and defensive lessons |
-| ⚙️ Operational playbook collection | Procedures for assessment, incident response, and team exercises |
-| 🛠️ Security script collection | Source examples to review and validate in the intended environment |
-| 📡 Hardware and embedded security | Device, protocol, firmware and compatibility guides |
-| 🔍 OSINT research resources | Curated sources and methods; listings do not imply every project is verified or integrated |
-| 🤖 AI security workflows | Self-hosted LLM integration for security operations |
-| 🎓 Cert-aligned content | OSCP · CEH · GPEN · CySA+ · CISSP mapped |
-| 🔁 Cross-domain coverage | Offense + Defense + Operations + Forensics + Data Engineering |
 
 ---
 
@@ -945,9 +1044,7 @@ Want to help the community?
 
 ---
 
-*Main index editorial review: November 24, 2026 (index and navigation reviewed; not a whole-repository code or external-link certification) · Maintained by [PNW Computers](https://pnwcomputers.com) · Vancouver, WA*
-
-## Related Files
+## 📎 Related Files
 
 | Guide | Description |
 |---|---|
@@ -962,3 +1059,5 @@ Want to help the community?
 | [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | Third guide in the series |
 | [START_HERE.md](./START_HERE.md) | Quick navigation guide to all sections |
 | [Visual Coverage Review](./assets/VISUAL-AUDIT-2026-11-02.md) | Repository-wide image inventory, integration results, verification limits and future needs |
+
+*Main index reorganized December 7, 2026 (structure, navigation and the fact corrections listed in PR #851) · Maintained by [PNW Computers](https://pnwcomputers.com) · Vancouver, WA*

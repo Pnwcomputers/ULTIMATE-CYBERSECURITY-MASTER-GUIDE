@@ -1,0 +1,78 @@
+name: Monthly Content Freshness
+
+# Keeps the fact-check going between manual reviews. Builds an offline queue of
+# pages whose review date or dated "latest/current release" claims have aged
+# past their window, and keeps ONE tracking issue up to date. It never edits
+# content and never treats a queued page as wrong; a human re-verifies each item.
+
+on:
+  schedule:
+    - cron: '43 8 15 * *'   # 15th of each month, 08:43 UTC
+  workflow_dispatch:
+    inputs:
+      review_days:
+        description: 'Flag pages whose newest review date is older than this many days'
+        default: '180'
+      claim_days:
+        description: 'Flag dated version/release claims older than this many days'
+        default: '120'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-freshness
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    name: Build freshness queue
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Generate queue (offline, read-only)
+        env:
+          REVIEW_DAYS: ${{ inputs.review_days || '180' }}
+          CLAIM_DAYS: ${{ inputs.claim_days || '120' }}
+        run: |
+          python3 -B tools/content_freshness_audit.py \
+            --review-days "$REVIEW_DAYS" --claim-days "$CLAIM_DAYS" --max-items 40 \
+            --output "$RUNNER_TEMP/freshness.md" --due-count-file "$RUNNER_TEMP/due.txt"
+          cat "$RUNNER_TEMP/freshness.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open, update or close the tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          title='Content Freshness Review Queue'
+          body="$RUNNER_TEMP/body.md"
+          {
+            printf 'Generated from commit %s.\n\n' "$GITHUB_SHA"
+            cat "$RUNNER_TEMP/freshness.md"
+            printf '\nSource: tools/content_freshness_audit.py · Protocol: [Repository Verification Protocol](https://github.com/%s/blob/main/Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md)\n' "$GITHUB_REPOSITORY"
+          } > "$body"
+          due=$(cat "$RUNNER_TEMP/due.txt")
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "in:title \"$title\"" --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if [ -n "$issue" ] && [ "$due" -eq 0 ]; then
+            gh issue comment "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+            gh issue close "$issue" --repo "$GITHUB_REPOSITORY" --reason completed
+            echo "Closed #$issue: nothing overdue." >> "$GITHUB_STEP_SUMMARY"
+          elif [ -n "$issue" ]; then
+            gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+            echo "Updated #$issue." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$due" -gt 0 ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+            echo "Opened a tracking issue." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Nothing overdue; no issue opened." >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**559 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**560 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -9,7 +9,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Section | Documents | Open |
 | --- | ---: | --- |
 | Root Guides & Repository Documents | 13 | [Open section](#root-guides--repository-documents) |
-| .github | 7 | [Open section](#github) |
+| .github | 8 | [Open section](#github) |
 | AI | 36 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
 | CAD | 11 | [Open section](#cad) |
@@ -75,6 +75,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [ISSUE_TEMPLATE/verification_finding.md](./.github/ISSUE_TEMPLATE/verification_finding.md) | `.github/ISSUE_TEMPLATE/verification_finding.md` |
 | [PULL_REQUEST_TEMPLATE.md](./.github/PULL_REQUEST_TEMPLATE.md) | `.github/PULL_REQUEST_TEMPLATE.md` |
 | [SECURITY.md](./.github/SECURITY.md) | `.github/SECURITY.md` |
+| [README — .github/workflows](./.github/workflows/README.md) | `.github/workflows/README.md` |
 
 ## AI
 

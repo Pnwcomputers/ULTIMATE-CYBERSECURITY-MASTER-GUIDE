@@ -1,7 +1,6 @@
 """R8: toolkit_integration.sh wrapper functions must not report success when the
 underlying script fails. Several run_* functions used to run the real tool and then
 print success() unconditionally, discarding its exit status."""
-import os
 import re
 import shutil
 import stat

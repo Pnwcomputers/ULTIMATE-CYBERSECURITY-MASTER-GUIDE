@@ -7,7 +7,6 @@ shims that only record their arguments, so nothing is installed or downloaded.
 import hashlib
 import os
 import shutil
-import stat
 import subprocess
 import tempfile
 import unittest

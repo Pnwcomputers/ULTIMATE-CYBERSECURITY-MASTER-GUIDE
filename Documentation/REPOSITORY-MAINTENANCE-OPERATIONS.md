@@ -34,7 +34,8 @@ The [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) is the authorit
 | Audit inventory worker | Current checked-out file tree | Weekly or PR static candidates for blank tables, TODO, insecure HTTP and archived language versions | Classify template, historical, new defect, unsafe pattern or verified exception |
 | Maintenance triage worker | Static inventory, current SHA and review schedule | Monthly update of a single audit issue; no executable content modification | Create individual scoped issues/PRs with owners and evidence |
 | Dependency worker | Versioned GitHub Actions dependencies | Dependabot PRs for reviewed action pin changes | Check the upstream release, SHA, permissions, tests and lockfile impact |
-| Changelog worker | Accepted commits | Generate a proposed changelog PR | Verify that entries reflect merged behavior, not untested functionality |
+| Housekeeping worker | Accepted commits and tracked files | One weekly PR regenerating the changelog, documentation index, script index and README statistics | Verify that entries reflect merged behavior and that only generated files changed |
+| Content freshness worker | Review dates and dated version claims in tracked Markdown | Monthly update of a single freshness issue; closes it when nothing is overdue | Re-verify each queued claim against its primary source and update the page's review date |
 | Cybersecurity analyst | Advisory, CVE, ATT&CK technique, vendor release | Draft references or lab ideas only, with provenance and uncertainty | Independently check CTI, scope, expected detection fields and vendor documentation |
 | Purple Team lab operator | Approved exercise plan and synthetic targets | Execute **only** explicitly approved benign tests on isolated canary assets | Approve actual target list, safety controls, SIEM/EDR evidence and cleanup; do not deploy generated payloads automatically |
 
@@ -51,7 +52,9 @@ The last two roles can involve AI assistance, but they are **not** untrusted inp
 | Repository Static Syntax | Python, shell or PowerShell changes | Maintained Python AST, Bash parser and PowerShell parser gates | No execution of repository scripts |
 | Repository Quality Inventory | Relevant PR, weekly, manual | Review candidates; legacy examples classified separately | No write |
 | Monthly Maintenance Triage | First of month, manual | Updates or creates **one** review issue | Job-scoped Issues write |
-| Auto-Generate CHANGELOG | Main changes/manual | Proposed changelog PR | Job-scoped contents/PR write |
+| Code Quality | Python, shell or workflow changes, manual | actionlint, zizmor, ShellCheck errors and Ruff correctness rules gate; wider Ruff and ShellCheck warnings reported | No write |
+| Weekly Housekeeping | Weekly (Monday), manual | One PR regenerating changelog, indexes and README statistics | Job-scoped contents/PR write |
+| Monthly Content Freshness | 15th of month, manual | Updates, creates or closes **one** freshness issue | Job-scoped Issues write |
 | Dependabot | Weekly | Proposed action update PR | GitHub-managed updates, require review |
 
 The maintained-source syntax gate deliberately does **not** claim that Python 2 examples under Scripts/GO work on Python 3; review their [historical status](../Scripts/GO/README.md). PowerShell is parsed but not run. Link status, scripts requiring a physical radio, hardware adapters, cloud accounts or live SIEM access remain to be checked manually.
@@ -68,6 +71,8 @@ make audit
 make audit-strict
 make docs
 make tests
+make lint        # needs: pip install --require-hashes -r tools/requirements-code-quality.txt
+make freshness
 make verify
 ~~~
 
