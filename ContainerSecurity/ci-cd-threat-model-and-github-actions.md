@@ -1,5 +1,7 @@
 # 🔧 CI/CD Threat Model & GitHub Actions Hardening
 
+**Advanced developer handbook:** [Automated release engineering](../Programming/Handbook/release-engineering.md) · [Compiler optimization & build caching](../Programming/Handbook/compiler-optimization-and-caching.md).
+
 **Development reference:** [Testing & Release Workflow](../Programming/development-workflow.md).
 
 

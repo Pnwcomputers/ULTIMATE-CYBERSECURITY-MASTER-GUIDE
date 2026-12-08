@@ -1,5 +1,7 @@
 # AI-Assisted & Self-Hosted Coding Workflows
 
+**Advanced developer handbook:** [Local AI coding benchmarks](Handbook/local-ai-coding-benchmarks.md) · [Multi-agent development](Handbook/multi-agent-development.md) · [Reusable AI skills & instructions](Handbook/reusable-ai-development-skills.md).
+
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/ai-development-operating-model.md).
 
 Use hosted or local coding assistants while retaining ownership of design, privacy, testing and release decisions.

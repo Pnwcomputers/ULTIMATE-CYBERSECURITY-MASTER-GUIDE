@@ -44,6 +44,17 @@ Record goal, platforms, acceptance tests, risk boundary and rollback before codi
 | ESP32 firmware | Memory, hardware state, recovery | Host logic and board tests, controlled power-loss tests, measured performance |
 | Multi-repository projects | Independent lanes and release gates | Versioned contracts, reviewed PRs, integration test |
 
+## Advanced engineering labs & references
+
+| Topic | Guide |
+|---|---|
+| Measure compiler flags, LTO, PGO and cache hits | [Compiler optimization & build caching](compiler-optimization-and-caching.md) |
+| Evaluate local model speed and coding correctness | [Local AI coding benchmarks](local-ai-coding-benchmarks.md) |
+| Coordinate roles, worktrees and integration gates | [Multi-agent development](multi-agent-development.md) |
+| Map requirements to independently reviewed tests | [Specification & test-driven AI](spec-and-test-driven-ai.md) |
+| Build, verify, sign and distribute artifacts | [Automated release engineering](release-engineering.md) |
+| Create reusable skills, prompts and repository rules | [Reusable AI skills & instructions](reusable-ai-development-skills.md) |
+
 ## Solo developer's daily loop
 
 Choose one measurable outcome. Inspect branch state and recent failures. Use separate worktrees for unrelated tasks. Implement the smallest useful patch; run targeted tests. Review the diff, request broader CI, and update the handoff before switching projects. Measure elapsed time including rework, escaped defects, build time and successful releases, not lines generated or commits alone.

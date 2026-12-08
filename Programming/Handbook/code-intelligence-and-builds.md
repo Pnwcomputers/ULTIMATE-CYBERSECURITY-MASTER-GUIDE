@@ -1,5 +1,7 @@
 # Code Intelligence, Git Recovery & Build Efficiency
 
+**Advanced handbook:** [Compiler optimization & build caching](compiler-optimization-and-caching.md).
+
 [Handbook](README.md) · [CLI setup](../development-environment.md) · [Testing and delivery](../testing-and-delivery.md)
 
 | Tool | Understands | Best for |

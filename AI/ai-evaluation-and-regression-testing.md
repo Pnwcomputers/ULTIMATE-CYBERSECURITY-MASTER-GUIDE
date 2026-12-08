@@ -1,5 +1,7 @@
 # AI Evaluation, Regression Testing & Quality Gates
 
+**Advanced developer handbook:** [Local AI coding benchmarks](../Programming/Handbook/local-ai-coding-benchmarks.md) · [Specification & test-driven AI](../Programming/Handbook/spec-and-test-driven-ai.md).
+
 **Development resources:** [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
 
 _Last reviewed: 2026-11-24 · These are repeatable test methods, not claims that a live eval has run._

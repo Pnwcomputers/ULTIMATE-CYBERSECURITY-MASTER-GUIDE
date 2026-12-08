@@ -38,6 +38,8 @@ This section teaches programming the way a working IT and security technician us
 | Organize, test, review and release code | [Testing & Release Workflow](./development-workflow.md) |
 | Use hosted and local coding agents safely | [AI Coding & Self-Hosted Agents](./ai-assisted-development.md) |
 
+**Advanced handbook:** [Compiler optimization & build caching](Handbook/compiler-optimization-and-caching.md) · [Local AI coding benchmarks](Handbook/local-ai-coding-benchmarks.md) · [Multi-agent development](Handbook/multi-agent-development.md) · [Specification & test-driven AI](Handbook/spec-and-test-driven-ai.md) · [Automated release engineering](Handbook/release-engineering.md) · [Reusable AI skills & instructions](Handbook/reusable-ai-development-skills.md).
+
 ## What Is In This Section
 
 | Folder or File | Contents |

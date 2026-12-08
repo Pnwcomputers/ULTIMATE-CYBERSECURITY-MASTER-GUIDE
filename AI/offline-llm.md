@@ -1,5 +1,7 @@
 # Build a Local LLM System with Dolphin, Ollama, and AnythingLLM
 
+**Advanced developer handbook:** [Local AI coding benchmarks](../Programming/Handbook/local-ai-coding-benchmarks.md).
+
 **Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
 
 

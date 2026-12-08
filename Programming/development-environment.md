@@ -1,5 +1,7 @@
 # CLI & Reproducible Development Environments
 
+**Advanced developer handbook:** [Compiler optimization & build caching](Handbook/compiler-optimization-and-caching.md) · [Reusable AI skills & instructions](Handbook/reusable-ai-development-skills.md).
+
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/code-intelligence-and-builds.md).
 
 Set up productive development workstations without mixing dependencies, administrative credentials or customer data.

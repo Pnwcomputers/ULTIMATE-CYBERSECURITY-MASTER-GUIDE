@@ -1,5 +1,7 @@
 # Applied Engineering Playbooks: Security, IT Automation, Firmware & Repositories
 
+**Advanced handbook:** [Compiler optimization & build caching](compiler-optimization-and-caching.md) · [Automated release engineering](release-engineering.md) · [Specification & test-driven AI](spec-and-test-driven-ai.md).
+
 [Handbook](README.md) · [Templates](project-templates.md) · [Testing and delivery](../testing-and-delivery.md)
 
 Generic project profiles, not claims that any particular external project implements these features.

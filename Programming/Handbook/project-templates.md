@@ -1,5 +1,7 @@
 # Copyable Developer Productivity Templates
 
+**Advanced handbook:** [Reusable AI skills & instructions](reusable-ai-development-skills.md) · [Automated release engineering](release-engineering.md).
+
 [Handbook](README.md) · [Playbooks](project-playbooks.md) · [AI operating model](ai-development-operating-model.md) · [Script templates](../templates/README.md)
 
 Copy into a project and replace placeholders. These are examples, not active GitHub configuration or executable skills.

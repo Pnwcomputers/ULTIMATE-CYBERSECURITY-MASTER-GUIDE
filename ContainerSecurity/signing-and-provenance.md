@@ -1,5 +1,7 @@
 # ✍️ Signing & Provenance
 
+**Advanced developer handbook:** [Automated release engineering](../Programming/Handbook/release-engineering.md).
+
 _Last reviewed: 2026-11-28 (key-based Cosign signing and attestation observed in [supply-chain lab](labs/supply-chain/README.md) CI run 46226817429 with no transparency log; keyless and SLSA verifier statements are from upstream documentation only)_
 
 **Prerequisites:** [SBOM & dependency analysis](sbom-and-dependency-analysis.md) · [Software supply-chain assessment](software-supply-chain-assessment.md) · [Cryptographic hashes & signed artifacts](../Algorithms/cryptography-parallels.md).

@@ -1,5 +1,7 @@
 # AI Project Milestones, Acceptance Criteria & Evidence-Driven Progress
 
+**Advanced developer handbook:** [Specification & test-driven AI](../Programming/Handbook/spec-and-test-driven-ai.md).
+
 _Last reviewed: 2026-11-24_
 
 Milestones turn a large AI-assisted project into **specific outcomes that can be independently checked**. They protect against vague "almost done" claims, lost context between sessions, premature releases, and agents working outside authorization. This is a hands-on implementation guide for a solo operator or multi-agent team.
