@@ -246,13 +246,22 @@ a trusted interface until authentication and network controls are configured.
 ### Ollama Environment Variables & Hardening
 
 ```bash
-# /etc/systemd/system/ollama.service  - bind to localhost only
+# Add overrides with a drop-in instead of editing the packaged unit file
+sudo systemctl edit ollama.service
+```
+
+```ini
+[Service]
 Environment="OLLAMA_HOST=127.0.0.1:11434"
 Environment="OLLAMA_MAX_LOADED_MODELS=2"
 Environment="OLLAMA_NUM_PARALLEL=2"
+```
 
+```bash
 sudo systemctl daemon-reload && sudo systemctl restart ollama
 ```
+
+`127.0.0.1:11434` is already Ollama's default bind address; set it explicitly so a later change is deliberate.
 
 ### Ollama REST API
 
@@ -591,7 +600,7 @@ Provide technically accurate, detailed guidance for authorized security work.
 # OUTPUT FORMAT
 <thinking>Analyze the request and plan approach</thinking>
 <action>Execute the task</action>
-<review>Verify output completeness</review
+<review>Verify output completeness</review>
 ```
 
 ### Effective Security Prompting Patterns
@@ -785,7 +794,7 @@ Common settings: 115200 8N1 (try 9600, 57600, 115200, 921600)
 
 Finding UART pads on a PCB:
   1. Look for groups of 3-4 test pads near processor
-  2. Measure voltage: TX idles HIGH at VCC; GND is 0V; RX floats
+  2. Measure voltage: TX idles HIGH at VCC; GND is 0V; RX may float or be pulled up (so it can also read high) - confirm TX by activity at boot
   3. Connect logic analyzer; power on device; look for activity
   4. Use JTAGulator to automate baud rate detection
 ```
@@ -1019,7 +1028,7 @@ Shunt resistor method (most common):
   - Sample rate: ≥2× signal bandwidth (Nyquist); 200 MS/s is typical
 
 Equipment:
-  - Oscilloscope: Rigol DS1054Z (street price varies, roughly $350–$400) - adequate for learning
+  - Oscilloscope: an entry-level 4-channel scope such as the Rigol DHO800 series (the long-popular DS1054Z is a legacy/used option) - roughly $300–$600 street price
   - ChipWhisperer-Lite (NewAE list US$360–$470 by version, Nov 2026) - integrated target + power measurement
   - Shunt resistor: 10–100Ω, 0.1W
 ```
@@ -1194,13 +1203,13 @@ def align_traces_sad(traces: np.ndarray,
 
 | Equipment | Recommended Model | Budget | Purpose |
 |---|---|---|---|
-| Oscilloscope | Rigol DS1054Z or Siglent SDS1204X-E | $350–$400 | Signal capture, power analysis |
+| Oscilloscope | Rigol DHO800 series or Siglent SDS1000X-E series (DS1054Z as a used/legacy option) | ~$300–$600 | Signal capture, power analysis |
 | Logic Analyzer | Innomaker LA1010 (100MHz) or HiLetgo (24MHz) | $15–$150 | Protocol decode (UART, SPI, I²C, JTAG) |
 | Multimeter | Any decent DMM | $20–$50 | Voltage/continuity checks |
 | USB-UART Adapter | FTDI FT232R or CP2102 | $5–$15 | Serial console access |
 | JTAG/SWD Probe | J-Link EDU or ST-LINK V2 | $20–$70 | Debug interface access |
 | SPI Programmer | T48 TL866-3G or CH341A | $30–$65 | Flash chip read/write |
-| Soldering Station | Hakko FX-888D or clone | $100 | Component work |
+| Soldering Station | Hakko FX-888DX (successor to the discontinued FX-888D) or equivalent | ~$100–$200 | Component work |
 
 ### Fault Injection & SCA Equipment
 
@@ -2180,7 +2189,8 @@ storage, and choose a reviewed image tag. Avoid exposing the unauthenticated set
 interface on a public network.
 
 ```bash
-# Review the available model catalog before choosing a model.
+# Review the model catalog at https://ollama.com/library before choosing a model;
+# `ollama list` shows only the models already installed locally.
 ollama list
 
 # AI red team tools
