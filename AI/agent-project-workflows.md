@@ -1,5 +1,7 @@
 # Project and Agent Workflows: Goals, Milestones, Lanes and Resuming Work
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/ai-development-operating-model.md).
+
 **Additional development resources:** [Practical Programming Techniques](../Programming/development-techniques.md).
 
 **Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md) · [Testing & Release Workflow](../Programming/development-workflow.md).

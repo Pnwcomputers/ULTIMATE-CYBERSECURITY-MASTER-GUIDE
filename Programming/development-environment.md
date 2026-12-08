@@ -1,5 +1,7 @@
 # CLI & Reproducible Development Environments
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/code-intelligence-and-builds.md).
+
 Set up productive development workstations without mixing dependencies, administrative credentials or customer data.
 
 [Programming Hub](./README.md) · [Development Techniques](./development-techniques.md) · [Testing & Delivery](./testing-and-delivery.md) · [AI Coding](./ai-assisted-development.md)

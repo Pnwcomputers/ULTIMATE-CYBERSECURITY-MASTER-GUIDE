@@ -1,5 +1,7 @@
 # 🧮 Algorithms & Computational Foundations
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/advanced-patterns.md).
+
 **Additional development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
 
 **Development reference:** [Practical Programming Techniques](../Programming/development-techniques.md).
