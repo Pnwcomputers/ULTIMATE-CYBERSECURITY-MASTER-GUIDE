@@ -19,6 +19,8 @@ This section teaches programming the way a working IT and security technician us
 
 ## Start Here
 
+**[Software Engineering & Developer Productivity Handbook](Handbook/README.md)** — advanced patterns, Git recovery, build optimization, applied project playbooks, AI workflows and reusable templates.
+
 | Goal | Recommended Route |
 |---|---|
 | Learn the structure every language shares (layout, variables, functions, errors, naming) | [Common Traits Across Languages](./common-traits.md) |

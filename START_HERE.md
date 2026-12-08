@@ -1,5 +1,7 @@
 # 🛡️ Start Here - Your Complete Cybersecurity Guide Collection
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](Programming/Handbook/README.md).
+
 **Additional development resources:** [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) · [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md).
 
 > **Role- and Goal-Based Navigation Guide**  
