@@ -586,6 +586,8 @@ check_spam_databases() {
     local PHONE="$1"
     local OUTPUT="$2"
     local NORMALIZED=$(normalize_phone "$PHONE")
+    local NATIONAL=$(get_national_number "$PHONE")
+    local AREA_CODE="${NATIONAL:0:3}" EXCHANGE="${NATIONAL:3:3}" LINE="${NATIONAL:6:4}"
     
     log "${GREEN}    [*] Checking spam databases...${NC}"
     
@@ -610,7 +612,7 @@ check_spam_databases() {
         "https://800notes.com/Phone.aspx/$NORMALIZED",
         "https://www.whocallsme.com/Phone-Number.aspx/$AREA_CODE/$EXCHANGE/$LINE",
         "https://www.shouldianswer.com/phone-number/$NORMALIZED",
-        "https://www.nomorobo.com/lookup/${NORMALIZED:0:3}-${NORMALIZED:3:3}-${NORMALIZED:6:4}"
+        "https://www.nomorobo.com/lookup/${NATIONAL:0:3}-${NATIONAL:3:3}-${NATIONAL:6:4}"
     ]
 }
 EOF
@@ -655,6 +657,7 @@ reverse_phone_lookup() {
     local PHONE="$1"
     local OUTPUT="$2"
     local NORMALIZED=$(normalize_phone "$PHONE")
+    local NATIONAL=$(get_national_number "$PHONE")
     
     log "${GREEN}    [*] Attempting reverse phone lookup...${NC}"
     
@@ -663,9 +666,9 @@ reverse_phone_lookup() {
 {
     "phone": "$NORMALIZED",
     "reverse_lookup_urls": {
-        "whitepages": "https://www.whitepages.com/phone/1-${NORMALIZED:0:3}-${NORMALIZED:3:3}-${NORMALIZED:6:4}",
+        "whitepages": "https://www.whitepages.com/phone/1-${NATIONAL:0:3}-${NATIONAL:3:3}-${NATIONAL:6:4}",
         "truepeoplesearch": "https://www.truepeoplesearch.com/results?phoneno=$NORMALIZED",
-        "fastpeoplesearch": "https://www.fastpeoplesearch.com/${NORMALIZED:0:3}-${NORMALIZED:3:3}-${NORMALIZED:6:4}",
+        "fastpeoplesearch": "https://www.fastpeoplesearch.com/${NATIONAL:0:3}-${NATIONAL:3:3}-${NATIONAL:6:4}",
         "spydialer": "https://www.spydialer.com/results.aspx?phone=$NORMALIZED",
         "zlookup": "https://www.zlookup.com/reverse-phone-lookup/$NORMALIZED",
         "calleridtest": "https://www.calleridtest.com/look-up-phone-number.php?number=$NORMALIZED"
