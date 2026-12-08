@@ -160,7 +160,7 @@ Entra sign-in and audit table names, fields, activity names and retention by lic
 - [ROADtools (Entra ID)](https://github.com/dirkjanm/ROADtools) / [AzureHound](https://github.com/SpecterOps/AzureHound)
 - [Microsoft Cloud Adoption Framework - Secure](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/secure/)
 - [Entra ID security operations guide](https://learn.microsoft.com/en-us/entra/architecture/security-operations-introduction)
-- [MITRE ATT&CK Cloud (Azure AD / Office 365)](https://attack.mitre.org/matrices/enterprise/cloud/)
+- [MITRE ATT&CK Cloud (Identity Provider / Office Suite)](https://attack.mitre.org/matrices/enterprise/cloud/)
 
 ---
 
