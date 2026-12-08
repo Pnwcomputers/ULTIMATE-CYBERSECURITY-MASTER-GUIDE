@@ -20,7 +20,7 @@ The informational online lychee scan reported **205 failed URL occurrences** (ac
 
 The [complete individual results and dispositions](EXTERNAL-LINK-AUDIT-2026-11-11.json) include **all 205 failed occurrences**, exact baseline paths and lines, source URLs, outcome and any verified proposed replacement. For the **17 occurrences of 404** (13 distinct URLs), PR #195 corrects or retires the recorded links using official publishers' current destination/documentation where verifiable; examples include Apache Arrow Parquet, GitGuardian API, BinaryEdge, Hex-Rays, osquery releases, NXP PN532 datasheet, WorldDAB, an internal nzyme link, and h8mail. The original dead video is removed rather than replaced with an invented recording.
 
-The separate [HTTP candidate classifications](HTTP-LINKS-CLASSIFICATION.md) distinguish intentional loopback, Docker-only networking, instance metadata, synthetic targets, and captive-portal demonstrations from externally navigated references. The Arduino ESP8266 board-manager URL now uses HTTPS; unverified plaintext vendor downloads have been withdrawn from recommended install examples; a public vulnerable-web-host example now defaults to **an authorized localhost test environment**.
+The separate [HTTP candidate classifications](../maintenance/HTTP-LINKS-CLASSIFICATION.md) distinguish intentional loopback, Docker-only networking, instance metadata, synthetic targets, and captive-portal demonstrations from externally navigated references. The Arduino ESP8266 board-manager URL now uses HTTPS; unverified plaintext vendor downloads have been withdrawn from recommended install examples; a public vulnerable-web-host example now defaults to **an authorized localhost test environment**.
 
 ## Still Unverified
 
@@ -35,8 +35,8 @@ The separate [HTTP candidate classifications](HTTP-LINKS-CLASSIFICATION.md) dist
 
 ## Repeatable Follow-up
 
-Run the [Link Check workflow](../.github/workflows/link-check.yml) using its scheduled or manual **external-links** job and save the output. Record exact URL, relevant product/version, source owner, redirect/final host, HTTP status and queried date for each reviewed resource. Continue to distinguish hard 404 from bot-denied or rate-limited access. Do not automate active offensive test endpoints or bypass vendor anti-bot controls.
+Run the [Link Check workflow](../../.github/workflows/link-check.yml) using its scheduled or manual **external-links** job and save the output. Record exact URL, relevant product/version, source owner, redirect/final host, HTTP status and queried date for each reviewed resource. Continue to distinguish hard 404 from bot-denied or rate-limited access. Do not automate active offensive test endpoints or bypass vendor anti-bot controls.
 
 ---
 
-[Documentation Index](README.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) · [Issue #187](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/187)
+[Documentation Index](../../Documentation/README.md) · [Verification Protocol](../maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Issue #187](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/187)

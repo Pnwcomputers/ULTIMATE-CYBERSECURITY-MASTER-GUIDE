@@ -102,7 +102,9 @@ Use of this repository does not grant permission to access systems, accounts, da
 or radio services.
 
 This notice is informational and does not replace a separately reviewed license,
-contract, or terms-of-use agreement. To the extent permitted by applicable law, the
+contract, or terms-of-use agreement. Copyright licensing is described in
+[NOTICE.md](./NOTICE.md): original written content is CC BY 4.0, original code is MIT,
+and third-party material keeps its owners' terms. To the extent permitted by applicable law, the
 repository content is provided without warranty. Nothing in this paragraph waives
 rights or responsibilities that cannot legally be waived.
 

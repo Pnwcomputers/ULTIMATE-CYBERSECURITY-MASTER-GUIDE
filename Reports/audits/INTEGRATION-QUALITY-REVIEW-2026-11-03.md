@@ -41,7 +41,7 @@ CI checks re-run after each later commit; consult the [PR checks tab](https://gi
 
 - **Not done:** executing every script or example; testing M5Stick/CC1101/BLE/USB firmware on physical equipment; deploying Snort/Suricata/Security Onion or testing SPAN; connecting external OSINT providers or API accounts; scanning customer assets.
 - **Not established:** that every external project, website, command, API, tutorial, firmware release or link across the full repository remains current. The new curation is **link/reference integration**, not software installation, synchronization, license approval or a vulnerability certification.
-- **Review before field use:** pin exact project/release, inspect source licenses/dependencies, evaluate privacy and authorization, confirm current platform docs, run isolated fixtures, and record real test evidence. For source age/maintenance, see [source register](upstream-security-projects-register.md).
+- **Review before field use:** pin exact project/release, inspect source licenses/dependencies, evaluate privacy and authorization, confirm current platform docs, run isolated fixtures, and record real test evidence. For source age/maintenance, see [source register](../../Documentation/upstream-security-projects-register.md).
 - **Avoid duplicate PR merges:** merge only #165 after checks pass, and close superseded #162–#164.
 
-[Main index](../README.md) · [Technical docs](README.md) · [Legal](../LEGAL.md).
+[Main index](../../README.md) · [Technical docs](../../Documentation/README.md) · [Legal](../../LEGAL.md).

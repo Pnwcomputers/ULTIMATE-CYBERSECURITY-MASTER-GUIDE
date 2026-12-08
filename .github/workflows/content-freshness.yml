@@ -57,7 +57,7 @@ jobs:
           {
             printf 'Generated from commit %s.\n\n' "$GITHUB_SHA"
             cat "$RUNNER_TEMP/freshness.md"
-            printf '\nSource: tools/content_freshness_audit.py · Protocol: [Repository Verification Protocol](https://github.com/%s/blob/main/Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md)\n' "$GITHUB_REPOSITORY"
+            printf '\nSource: tools/content_freshness_audit.py · Protocol: [Repository Verification Protocol](https://github.com/%s/blob/main/Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)\n' "$GITHUB_REPOSITORY"
           } > "$body"
           due=$(cat "$RUNNER_TEMP/due.txt")
           issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \

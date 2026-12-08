@@ -18,6 +18,10 @@ By submitting a contribution, you confirm:
 
 ---
 
+## 📜 Licensing of Contributions
+
+By opening a pull request you agree that your contribution is offered under the license of the material it changes: [CC BY 4.0](../LICENSE) for written content and diagrams, [MIT](../LICENSE-CODE) for code. Do not submit material you did not write unless its license allows redistribution; if you include third-party work, name the author, source and license in the file and in your PR description. See [NOTICE.md](../NOTICE.md).
+
 ## 📋 What We Accept
 
 ### ✅ Welcome
@@ -121,7 +125,7 @@ Always link to the **official homepage or official GitHub repo** - not forks, mi
 
 ---
 
-For repeatable local checks, use [Maintainer Operations](../Documentation/REPOSITORY-MAINTENANCE-OPERATIONS.md) and the [Verification Protocol](../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md). Pull request checks and Markdown lint are not substitutes for source verification or safe runtime testing.
+For repeatable local checks, use [Maintainer Operations](../Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) and the [Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md). Pull request checks and Markdown lint are not substitutes for source verification or safe runtime testing.
 
 ## 🗂️ Where Things Go
 
@@ -159,7 +163,7 @@ Use the issue templates provided - they keep reports consistent and actionable.
 | [Outdated Content](ISSUE_TEMPLATE/outdated_content.md) | Outdated versions, links or instructions |
 | [Verification Finding](ISSUE_TEMPLATE/verification_finding.md) | Evidence-backed errors in technical claims or commands |
 
-[Complete Documentation Index](../DOCUMENTATION_INDEX.md) · [Verification Protocol](../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md).
+[Complete Documentation Index](../DOCUMENTATION_INDEX.md) · [Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).
 
 ---
 

@@ -92,4 +92,4 @@ python3 -B -m unittest tools.tests.test_recovery_dependency_plan -v
 
 ---
 
-[Recovery dependency mapping](../../recovery-dependency-mapping.md) · [Recovery index](../../README.md) · [Verification protocol](../../../../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md)
+[Recovery dependency mapping](../../recovery-dependency-mapping.md) · [Recovery index](../../README.md) · [Verification protocol](../../../../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)

@@ -37,6 +37,7 @@ Use **Not tested**, **Not applicable**, or **Blocked** rather than leaving the t
 - [ ] Any code has tests or an explicit unsupported/legacy label; no unsafe executable sample is presented as verified.
 - [ ] Data sources, affected/fixed versions, CVE status and vendor claims have authoritative references.
 - [ ] No credentials, real client targets, personal evidence, case details or untrusted production data are included.
+- [ ] I wrote this material or have the right to submit it; any third-party content names its author, source and license (see [NOTICE.md](../NOTICE.md)).
 - [ ] Pull request CI and the appropriate additional local checks completed successfully.
 - [ ] Any intentional placeholders, blanks, unsupported devices or unexecuted labs are explicitly identified.
 - [ ] Autonomous AI agents/CI workers have least-privilege, do not execute arbitrary CTI inputs, and require approval for writes or changes to live systems.
@@ -45,4 +46,4 @@ Use **Not tested**, **Not applicable**, or **Blocked** rather than leaving the t
 
 What remains unverified? Link any follow-up issues, owned tasks and acceptance criteria.
 
-References: [Style Guide](../STYLE_GUIDE.md), [Repository Verification Protocol](../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md), [Maintenance Operations](../Documentation/REPOSITORY-MAINTENANCE-OPERATIONS.md).
+References: [Style Guide](../STYLE_GUIDE.md), [Repository Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md), [Maintenance Operations](../Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md).

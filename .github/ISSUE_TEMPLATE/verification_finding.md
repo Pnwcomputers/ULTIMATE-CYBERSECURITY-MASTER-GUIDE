@@ -35,4 +35,4 @@ assignees: Pnwcomputers
 - **Privacy or authorization constraints:**
 - **Reviewer sign-off and commit/PR:**
 
-Do not post real credentials, client data, incident evidence, or private IP inventories. Follow [Repository Verification Protocol](../../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md).
+Do not post real credentials, client data, incident evidence, or private IP inventories. Follow [Repository Verification Protocol](../../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).

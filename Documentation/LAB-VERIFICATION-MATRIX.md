@@ -116,4 +116,4 @@ This is the starting work product for [issue #190](https://github.com/Pnwcompute
 
 ---
 
-[Documentation Index](README.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) · [Maintenance Operations](REPOSITORY-MAINTENANCE-OPERATIONS.md)
+[Documentation Index](README.md) · [Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Maintenance Operations](../Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md)

@@ -55,4 +55,4 @@ External-link availability is time-dependent and the repository's online link wo
 
 ---
 
-[Verification protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) · [Documentation index](README.md) · [Master index](../README.md)
+[Verification protocol](../maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Documentation index](../../Documentation/README.md) · [Master index](../../README.md)

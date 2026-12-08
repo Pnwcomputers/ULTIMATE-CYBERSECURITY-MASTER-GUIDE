@@ -6,7 +6,7 @@ _Reviewed: November 11, 2026 · Applies to the public Ultimate Cybersecurity Mas
 
 This guide defines how to maintain a repository with hundreds of Markdown references, teaching scripts, lab procedures, assets, and GitHub Actions workflows. Its goal is to keep the project teachable, reproducible and safe without allowing automation to silently rewrite trusted content or run offensive tooling.
 
-The [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) is the authority for evidence labels and what counts as a verified correction. [STYLE_GUIDE.md](../STYLE_GUIDE.md) governs presentation; [CONTRIBUTING.md](../.github/CONTRIBUTING.md) covers submissions and [SECURITY.md](../.github/SECURITY.md) explains private disclosure.
+The [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) is the authority for evidence labels and what counts as a verified correction. [STYLE_GUIDE.md](../../STYLE_GUIDE.md) governs presentation; [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) covers submissions and [SECURITY.md](../../.github/SECURITY.md) explains private disclosure.
 
 **Rules:** Prefer one canonical deep guide per subject; give each file a discoverable entry in its nearest index. A GitHub check pass proves a *specific check*, not end-to-end accuracy. Keep client data, API keys, case evidence and internal infrastructure details outside this public repository.
 
@@ -14,15 +14,15 @@ The [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) is the authorit
 
 | Role | Location | Maintenance contract |
 |---|---|---|
-| Primary landing page | [Root README](../README.md) | Concise navigation; do not duplicate complete guides here |
-| Goal-based routes | [Start Here](../START_HERE.md) | Link readers to topics by role and desired task |
-| Cross-cutting rules | [Style Guide](../STYLE_GUIDE.md) and [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) | A shared standard, referenced rather than copied |
-| Domain ownership | [AI](../AI/README.md), [OSINT](../OSINT/README.md), [Incident Response](../IncidentResponse/README.md) and other section READMEs | Canonical steps, prerequisites, results and related resources |
-| Executable examples | [Scripts](../Scripts/README.md) | Explicit interpreter, scope, dependencies, dry-run or lab boundary, expected behavior and limitations |
-| Historical research | [Scripts/GO](../Scripts/GO/README.md) and dated audit reports | Preserve provenance; label legacy syntax, status and EOL behavior |
-| Tests & QA tools | [tests](../tests/hardening/), [tools](../tools/) | Deterministic, isolated checks; no customer targets and no side effects |
-| CI workers | [GitHub Actions](../.github/workflows/) | Exact scope, minimum permissions and visible failures |
-| Review & change control | [Issue templates](../.github/ISSUE_TEMPLATE/), [PR template](../.github/PULL_REQUEST_TEMPLATE.md), [CODEOWNERS](../.github/CODEOWNERS) | Assign specific work; record sources and actual test evidence |
+| Primary landing page | [Root README](../../README.md) | Concise navigation; do not duplicate complete guides here |
+| Goal-based routes | [Start Here](../../START_HERE.md) | Link readers to topics by role and desired task |
+| Cross-cutting rules | [Style Guide](../../STYLE_GUIDE.md) and [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) | A shared standard, referenced rather than copied |
+| Domain ownership | [AI](../../AI/README.md), [OSINT](../../OSINT/README.md), [Incident Response](../../IncidentResponse/README.md) and other section READMEs | Canonical steps, prerequisites, results and related resources |
+| Executable examples | [Scripts](../../Scripts/README.md) | Explicit interpreter, scope, dependencies, dry-run or lab boundary, expected behavior and limitations |
+| Historical research | [Scripts/GO](../../Scripts/GO/README.md) and dated audit reports | Preserve provenance; label legacy syntax, status and EOL behavior |
+| Tests & QA tools | [tests](../../tests/hardening), [tools](../../tools) | Deterministic, isolated checks; no customer targets and no side effects |
+| CI workers | [GitHub Actions](../../.github/workflows) | Exact scope, minimum permissions and visible failures |
+| Review & change control | [Issue templates](../../.github/ISSUE_TEMPLATE), [PR template](../../.github/PULL_REQUEST_TEMPLATE.md), [CODEOWNERS](../../.github/CODEOWNERS) | Assign specific work; record sources and actual test evidence |
 
 ## Worker Lanes & Responsibilities
 
@@ -57,7 +57,7 @@ The last two roles can involve AI assistance, but they are **not** untrusted inp
 | Monthly Content Freshness | 15th of month, manual | Updates, creates or closes **one** freshness issue | Job-scoped Issues write |
 | Dependabot | Weekly | Proposed action update PR | GitHub-managed updates, require review |
 
-The maintained-source syntax gate deliberately does **not** claim that Python 2 examples under Scripts/GO work on Python 3; review their [historical status](../Scripts/GO/README.md). PowerShell is parsed but not run. Link status, scripts requiring a physical radio, hardware adapters, cloud accounts or live SIEM access remain to be checked manually.
+The maintained-source syntax gate deliberately does **not** claim that Python 2 examples under Scripts/GO work on Python 3; review their [historical status](../../Scripts/GO/README.md). PowerShell is parsed but not run. Link status, scripts requiring a physical radio, hardware adapters, cloud accounts or live SIEM access remain to be checked manually.
 
 ## Local Setup & Repeatable Checks
 
@@ -133,4 +133,4 @@ This creates a sustainable maintenance cycle without turning the project into an
 
 ---
 
-[Documentation Index](README.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) · [Repository Index](../README.md) · [Contributing](../.github/CONTRIBUTING.md)
+[Documentation Index](../../Documentation/README.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) · [Repository Index](../../README.md) · [Contributing](../../.github/CONTRIBUTING.md)

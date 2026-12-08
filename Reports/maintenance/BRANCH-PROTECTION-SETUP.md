@@ -1,6 +1,6 @@
 # Protected Main Ruleset: Admin Setup & Verification
 
-**Section index:** [Technical Documentation](README.md)
+**Section index:** [Technical Documentation](../../Documentation/README.md)
 
 _Configuration review: November 11, 2026 · Repository: `Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE` · [Existing ruleset](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/rules/10087669)._
 
@@ -36,4 +36,4 @@ References: [GitHub: Available rules for rulesets](https://docs.github.com/en/re
 
 ---
 
-[Maintenance Operations](REPOSITORY-MAINTENANCE-OPERATIONS.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) · [Main Index](../README.md)
+[Maintenance Operations](REPOSITORY-MAINTENANCE-OPERATIONS.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) · [Main Index](../../README.md)

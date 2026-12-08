@@ -1,6 +1,6 @@
 # Guide Navigation & Visual Expansion
 
-[Start Here](../START_HERE.md) · [Full documentation index](../DOCUMENTATION_INDEX.md) · [Visual asset index](../assets/README.md) · [Verification protocol](REPOSITORY-VERIFICATION-PROTOCOL.md)
+[Start Here](../START_HERE.md) · [Full documentation index](../DOCUMENTATION_INDEX.md) · [Visual asset index](../assets/README.md) · [Verification protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
 
 ## What this pass covers
 
@@ -25,6 +25,6 @@ After integration, the same checks covered 539 Markdown pages, 7,236 contextual 
 1. Choose the smallest diagram that explains a decision, boundary or flow. Keep exact numerical limits and device exceptions in the adjacent table or prose so they are searchable and easier to update.
 2. Embed the image next to the paragraph that interprets it. Use descriptive alternative text and mark examples as conceptual unless they show measurements or other observed evidence.
 3. Add an entry in the [visual asset index](../assets/README.md), and add one or two contextual links from the chapters where readers are most likely to get stuck. Prefer branch-relative file links and explicit, stable anchors for cross-chapter deep links.
-4. Run the [repository verification checks](REPOSITORY-VERIFICATION-PROTOCOL.md), including Markdown discoverability, local link and fragment validation, and visual safety. Preview new SVGs as rendered images, not just as XML. Rebuild the documentation index after adding or renaming pages.
+4. Run the [repository verification checks](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md), including Markdown discoverability, local link and fragment validation, and visual safety. Preview new SVGs as rendered images, not just as XML. Rebuild the documentation index after adding or renaming pages.
 
 Keep text-only checklists and templates text-only when a diagram would merely restate the fields. Prioritize diagrams when they expose a missing step or distinguish cases that a reader might otherwise confuse.

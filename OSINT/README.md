@@ -31,7 +31,7 @@
 | Reference | Description |
 |---|---|
 | [OSINT Investigator Cheat Sheet](./OSINT_CHEATSHEET.md) | Fast syntax and field references |
-| [Cheat Sheet & Reference Index](../Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | Cross-section reference inventory |
+| [Cheat Sheet & Reference Index](../Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | Cross-section reference inventory |
 
 For evidence handling, verification and case files, use the investigation playbook.
 

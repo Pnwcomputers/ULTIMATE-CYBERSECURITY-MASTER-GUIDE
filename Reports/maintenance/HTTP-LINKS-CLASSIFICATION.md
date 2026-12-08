@@ -2,7 +2,7 @@
 
 _Reviewed November 11, 2026 · This document describes classifications and corrected examples. It does **not** claim that every public URL was reachable or content-verified._
 
-The [Link Check workflow](../.github/workflows/link-check.yml) verifies relative paths and anchors on pull requests. Its online job runs on schedule/manual dispatch, flags 401/403/429 for follow-up instead of treating them as passing, and is **informational**. A green PR therefore does not certify vendor uptime, firmware maintenance, safe installer binaries, or current terms.
+The [Link Check workflow](../../.github/workflows/link-check.yml) verifies relative paths and anchors on pull requests. Its online job runs on schedule/manual dispatch, flags 401/403/429 for follow-up instead of treating them as passing, and is **informational**. A green PR therefore does not certify vendor uptime, firmware maintenance, safe installer binaries, or current terms.
 
 ## HTTP Reference Dispositions
 
@@ -13,11 +13,11 @@ The [Link Check workflow](../.github/workflows/link-check.yml) verifies relative
 | Container-internal HTTP | `http://opensearch:9200`, `http://mongodb:27017` | Potentially appropriate inside a segmented container network; not suitable as an internet URL |
 | IMDS link-local HTTP | `http://169.254.169.254/latest` | AWS instance metadata endpoints are special host-local services; use IMDSv2 token flow and host controls; do not “fix” by changing scheme blindly |
 | Test/attack demonstration | `http://example.test`, `http://attacker/...` | Synthetic targets and offensive examples are not a recommendation to use plaintext on actual networks |
-| Historical signature-test endpoint | `testmynids.org` | The current [Suricata verification procedure](../IncidentResponse/IDS%26IPS/suricata+zeek.md#-validation--testing) uses an approved local capture and matching benign controls. |
+| Historical signature-test endpoint | `testmynids.org` | The current [Suricata verification procedure](../../IncidentResponse/IDS%26IPS/suricata+zeek.md#-validation--testing) uses an approved local capture and matching benign controls. |
 | Tor onion service | `http://example.onion` (illustrative only) | Tor-specific destination; must be reviewed for authenticity, v3 address and the site's trust boundary; plain HTTP string alone does not establish public-cleartext routing |
 | External vendor reference | Public `http://` documentation or downloads | Verify canonical HTTPS replacement **and content** from the official publisher; log redirect/status, maintenance date, license and required version |
-| Historic/invalid endpoint | Previously referenced `timetravel.mementoweb.org` | Replaced in [historical OSINT workflow](../Tradecraft/osint-threat-intel.md) with Internet Archive's HTTPS CDX endpoint; document API rate limits and missing capture ambiguity |
-| Commercial/unlicensed HTTP API | Previously referenced the ip-api free HTTP endpoint | Removed from the remaining [OSINT investigation guide](../OSINT/Playbook/investigation_guide.md); use TLS-only RDAP for allocation metadata, not physical geolocation |
+| Historic/invalid endpoint | Previously referenced `timetravel.mementoweb.org` | Replaced in [historical OSINT workflow](../../Tradecraft/osint-threat-intel.md) with Internet Archive's HTTPS CDX endpoint; document API rate limits and missing capture ambiguity |
+| Commercial/unlicensed HTTP API | Previously referenced the ip-api free HTTP endpoint | Removed from the remaining [OSINT investigation guide](../../OSINT/Playbook/investigation_guide.md); use TLS-only RDAP for allocation metadata, not physical geolocation |
 
 ## Review A Public Link Completely
 
@@ -27,8 +27,8 @@ The [Link Check workflow](../.github/workflows/link-check.yml) verifies relative
 4. Separate genuine defects from intentionally HTTP-only lab and metadata references; record why an exception is acceptable and what controls are necessary.
 5. Review changed Markdown with offline internal link/fragment validation and Markdown lint. For external status, use the scheduled or manually dispatched online workflow, archive its results and document host-level skips/timeouts.
 
-The [automated candidate triage](../tools/maintenance_candidate_triage.py) produces a path-and-line inventory, including empty-table candidates. It reports **candidates**, never certifies a URL. Follow up unverified public sites in [issue #187](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/187).
+The [automated candidate triage](../../tools/maintenance_candidate_triage.py) produces a path-and-line inventory, including empty-table candidates. It reports **candidates**, never certifies a URL. Follow up unverified public sites in [issue #187](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/187).
 
 ---
 
-[Documentation Index](README.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md)
+[Documentation Index](../../Documentation/README.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md)

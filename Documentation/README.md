@@ -24,17 +24,17 @@
 
 **M5StickC Plus2:** [Safe HackStarterPack lab and source mapping](../HardwareHacking/m5stickc-plus2-hackstarterpack.md) complements the device-specific [Bruce](bruce_firmware.md) and [Evil-M5](evil_m5.md) chapters.
 
-**Curated cheat sheet/reference index:** [October 2026 Review & Navigation](./CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). Covers Debian, Arch, ports/HTTP/regex, Aircrack-ng, Marauder, Pwnagotchi, Wireshark, OSINT, Volatility, NanoVNA, Bash, glossary and general cliff notes. Also see the [November 2026 Devhints-informed CLI field reference](./devhints-cli-field-reference.md) for practical command examples. PDF references retain separate provenance and currency caveats.
+**Curated cheat sheet/reference index:** [October 2026 Review & Navigation](../Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). Covers Debian, Arch, ports/HTTP/regex, Aircrack-ng, Marauder, Pwnagotchi, Wireshark, OSINT, Volatility, NanoVNA, Bash, glossary and general cliff notes. Also see the [November 2026 Devhints-informed CLI field reference](./devhints-cli-field-reference.md) for practical command examples. PDF references retain separate provenance and currency caveats.
 
-**Current verification record:** [November 29 expansion review](EXPANSION-REVIEW-2026-11-29.md) records the focused source checks, parser corrections, exact local test results and remaining live-lab limits. The earlier [November 3 integration review](INTEGRATION-QUALITY-REVIEW-2026-11-03.md) remains a historical snapshot.
+**Current verification record:** [November 29 expansion review](../Reports/audits/EXPANSION-REVIEW-2026-11-29.md) records the focused source checks, parser corrections, exact local test results and remaining live-lab limits. The earlier [November 3 integration review](../Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) remains a historical snapshot.
 
-**Operational verification:** [Lab & SIEM/EDR Validation Matrix](LAB-VERIFICATION-MATRIX.md) and [Wazuh Synthetic Rule Validation & Recovery](WAZUH-SYNTHETIC-RULE-VALIDATION.md) records procedure-specific evidence, test blockers and non-production fixture boundaries. [Main Branch Ruleset Setup](BRANCH-PROTECTION-SETUP.md) lists the admin-only checks and safe PR enforcement settings. [Legacy Archive Dispositions](../Scripts/GO/ARCHIVE-INVENTORY.md) identifies older Python examples without claiming modern runtime support.
+**Operational verification:** [Lab & SIEM/EDR Validation Matrix](LAB-VERIFICATION-MATRIX.md) and [Wazuh Synthetic Rule Validation & Recovery](WAZUH-SYNTHETIC-RULE-VALIDATION.md) records procedure-specific evidence, test blockers and non-production fixture boundaries. [Main Branch Ruleset Setup](../Reports/maintenance/BRANCH-PROTECTION-SETUP.md) lists the admin-only checks and safe PR enforcement settings. [Legacy Archive Dispositions](../Scripts/GO/ARCHIVE-INVENTORY.md) identifies older Python examples without claiming modern runtime support.
 
-**November 11, 2026 source audits:** [Complete 167-Cell Disposition](MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) (with [machine-readable manifest](MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json)) distinguishes corrected missing table headings from intentionally empty case/measurement templates. [External Link Sweep](EXTERNAL-LINK-AUDIT-2026-11-11.md) and [full 205-outcome JSON](EXTERNAL-LINK-AUDIT-2026-11-11.json) identify concrete 404 repairs separately from 403/429/timeout uncertainties. The [December 3 recheck](EXTERNAL-LINK-RECHECK-2026-12-03.md) replaces the dead links from the November 30 weekly sweep and confirms that its GitHub 503s were throttling. [Audit queue dispositions](AUDIT-QUEUE-DISPOSITIONS.json) record the line-level review decisions the monthly audit queue now honors.
+**November 11, 2026 source audits:** [Complete 167-Cell Disposition](../Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) (with [machine-readable manifest](../Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json)) distinguishes corrected missing table headings from intentionally empty case/measurement templates. [External Link Sweep](../Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md) and [full 205-outcome JSON](../Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.json) identify concrete 404 repairs separately from 403/429/timeout uncertainties. The [December 3 recheck](../Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md) replaces the dead links from the November 30 weekly sweep and confirms that its GitHub 503s were throttling. [Audit queue dispositions](../Reports/maintenance/AUDIT-QUEUE-DISPOSITIONS.json) record the line-level review decisions the monthly audit queue now honors.
 
 **Navigation and illustrations:** [Guide Navigation & Visual Expansion](guide-navigation-and-visual-expansion.md) records the link and image census, the highest-value gaps, and the checks for future additions.
 
-**Repository-wide quality review:** [Verification & Content Completeness Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) covers source provenance, technical claims, testable examples, placeholders, external links, confidence levels, and evidence retention. [Maintenance, Workers & Automation](REPOSITORY-MAINTENANCE-OPERATIONS.md) covers the CI jobs, local setup, scheduled triage, source-control protections and task lifecycle.
+**Repository-wide quality review:** [Verification & Content Completeness Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) covers source provenance, technical claims, testable examples, placeholders, external links, confidence levels, and evidence retention. [Maintenance, Workers & Automation](../Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) covers the CI jobs, local setup, scheduled triage, source-control protections and task lifecycle.
 
 ## Expanded Device & Firmware Coverage
 
@@ -225,7 +225,7 @@ This directory contains comprehensive technical documentation, operational proce
 | [references.md](./references.md) | Port/service conventions, HTTP status and regex patterns with validation caveats | Reference Guide |
 | **[Security API Catalog & Cookbook](./security-public-api-catalog.md)** | Curated provider API references, NVD/CISA KEV, URLhaus auth caveat, and read-only CLI examples | API reference |
 | **[Security Project Source Register](./upstream-security-projects-register.md)** | Source attribution, licenses, integrated guides, lab-only status and update process for 20+ selected projects | Reference index |
-| **[Cheat Sheet / Reference Review Index](./CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md)** | Direct links to every reviewed quick reference and its validation/provenance status | Master index |
+| **[Cheat Sheet / Reference Review Index](../Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md)** | Direct links to every reviewed quick reference and its validation/provenance status | Master index |
 
 ### Other Resources
 | Site | Description |
@@ -327,7 +327,7 @@ We welcome contributions from security professionals and researchers.
 * **Inventory status:** Dynamic; use this index and the GitHub directory listing rather than a stale hard-coded document count.
 * **Index reviewed:** November 11, 2026 (navigation and editorial status, not every external URL or command).
 * **Maintained by:** Pacific Northwest Computers (PNWC)
-* **Status:** Actively maintained; see the [verification protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) for evidence levels.
+* **Status:** Actively maintained; see the [verification protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) for evidence levels.
 
 ---
 
@@ -345,7 +345,7 @@ These are scoped coverage gaps, not nonexistent documents or promises of complet
 
 ## 🔗 Related Files
 - [Diagram and Image Asset Index](../assets/README.md) - Topic-specific visual workflows and diagrams across the repository
-- [Repository Visual Coverage Review](../assets/VISUAL-AUDIT-2026-11-02.md) - Placement audit, validation limits, and future screenshot requirements
+- [Repository Visual Coverage Review](../Reports/audits/VISUAL-AUDIT-2026-11-02.md) - Placement audit, validation limits, and future screenshot requirements
 - [../Homelab/README.md](../Homelab/README.md) - Homelab build guides and network architecture
 - [../OSINT/README.md](../OSINT/README.md) - OSINT methodology and tools guide
 - [../Checklists/README.md](../Checklists/README.md) - Security assessment checklists

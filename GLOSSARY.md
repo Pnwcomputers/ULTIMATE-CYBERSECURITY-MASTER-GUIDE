@@ -1,6 +1,6 @@
 # 📖 Glossary
 
-**Reference index and audit status:** [Reviewed cheat sheets and references](./Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
+**Reference index and audit status:** [Reviewed cheat sheets and references](./Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
 _Last reviewed: 2026-12-07 (intelligence-alliance terms added; supply-chain, Kubernetes, backup and recovery, and web/API terms added 2026-11-29 from primary sources)_
 
