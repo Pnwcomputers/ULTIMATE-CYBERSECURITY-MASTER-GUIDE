@@ -333,9 +333,9 @@ system_context: Java application servers running Log4j 2.14.1
 ```
 @agent use CVELookup flow
 cve_id: CVE-2023-23397
-system_context: Microsoft Exchange Server 2019 on Windows Server 2019,
-500 mailboxes, internet-facing, handles sensitive customer communications,
-cannot patch until next maintenance window (2 weeks)
+system_context: Microsoft 365 Apps (Outlook for Windows) on 500 internet-connected
+user workstations, mailboxes hosted on Exchange Server 2019, handles sensitive
+customer communications, cannot patch Office until next maintenance window (2 weeks)
 ```
 
 ### Expected Output

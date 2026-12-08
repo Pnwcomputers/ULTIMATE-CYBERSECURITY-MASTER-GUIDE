@@ -217,8 +217,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 - CTF assistance and lab environment support
 
 **Included resources:**
-- OpenClaw Rex agent config - Pentest-focused persona with scope guardrails
-- OpenClaw Oliver agent config - OSINT-focused research assistant
+- OpenClaw `red-team` and `osint` workspace role ideas (`agent_skill_config.md`) - define persona and scope rules in each workspace's `SOUL.md`/`AGENTS.md`
 - `use_cases.md` red team and OSINT sections
 - `offensive_ai.md` - treats AI/ML systems themselves as the attack surface (data poisoning, evasion, prompt injection, model extraction), distinct from using AI as an offensive tool
 
@@ -236,8 +235,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 - Security awareness training content
 
 **Included resources:**
-- OpenClaw Blaine agent config - Blue team analyst persona with MITRE ATT&CK awareness
-- OpenClaw daily security digest cron job - Automated CVE and threat briefings
+- OpenClaw `blue-team` workspace role idea; schedule any digest with `openclaw cron` (see `agent_skill_config.md` › scheduled work)
 - `use_cases.md` blue team section
 
 ---
@@ -263,26 +261,25 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 4. Reference **ai_prompts.md** for prompt engineering techniques to improve output quality
 
 ### For Blue Teamers & SOC Analysts
-- Deploy the Blaine (blue team analyst) agent persona from `agent_skill_config.md`
-- Set up the daily security digest cron job for automated CVE and threat briefings
+- Create a `blue-team` agent (`openclaw agents add <id>`) and put its persona in the workspace `SOUL.md`/`AGENTS.md`
+- Schedule a security digest with `openclaw cron` if you want automated CVE and threat briefings
 - Use the log analysis and SIEM rule writing prompts in `use_cases.md`
 - Connect OpenClaw to Telegram for mobile alert notifications
 
 ### For Penetration Testers
-- Deploy the Rex (pentester) and Oliver (OSINT) agent personas
-- Use the multi-agent pentest workflow in `agent_skill_config.md` for end-to-end engagement support
+- Create `red-team` and `osint` agents (`openclaw agents add <id>`) with scope rules in each workspace's `SOUL.md`/`AGENTS.md`
 - Reference `use_cases.md` red team section for methodology, reporting, and tool reference
 - Use local Ollama models for sensitive engagement data (select them by the provider/model reference configured on your Gateway; aliases such as `@ollama` exist only if you configured them)
 
 ### For Sensitive / Air-gapped Environments
 - Follow `offline-llm.md` for fully offline deployment
 - For an air-gapped setup, follow `offline-llm.md` to disable Ollama cloud features and verify the UI, telemetry, embeddings, tools, storage, backups, and network paths; a local inference backend alone does not prove that no data leaves the machine
-- Apply the `agent_skill_config.md` homelab agent (Homer) for infrastructure management
+- Create a `homelab` agent for infrastructure management, following `agent_skill_config.md`
 
 ### Customization Tips
-- **Adapt agent personas**: Edit the `instructions` field in agent configs to match your business name, client base, and tooling
-- **Adjust model routing**: Change `primary`/`fallback` model assignments per agent based on your API budget
-- **Modify cron schedules**: Update cron expressions in `agent_skill_config.md` to match your timezone and preferred timing
+- **Adapt agent personas**: edit each workspace's `SOUL.md` / `AGENTS.md`, not JSON config keys (per-agent persona keys are unsupported and can make the gateway reject the config)
+- **Adjust model routing**: set each agent's `model` reference; fallback chains belong in the defaults model configuration (`fallbacks` array) for your installed release
+- **Modify schedules**: use `openclaw cron` and its version-specific help
 - **Extend skill prompts**: Each skill's prompt template is plain text - customize it to reference your specific environment
 
 ---
