@@ -11,6 +11,13 @@ umask 077
 #         ./scammer_audit.sh -f <file_with_ips>
 #         ./scammer_audit.sh -e <email>
 #
+#  SAFETY: by default the script is PASSIVE. It only queries third-party
+#  OSINT providers and never sends probes to the target. Active scanning
+#  (RustScan, Nmap, banner grabs, WhatWeb, Nuclei, Dirsearch) runs only
+#  with -a/--active, and only against the -d domain and the IPs you supply
+#  with -i/-f. IPs discovered by theHarvester are looked up passively and
+#  are NEVER scanned. Use -a only when written scope covers every target.
+#
 #  theHarvester handles: Shodan, VirusTotal, Hunter, SecurityTrails,
 #                        WhoisXML, ZoomEye, Censys, FullHunt, IntelX
 #
@@ -84,6 +91,8 @@ SKIP_DIRSEARCH=false
 QUICK_MODE=false
 PARALLEL_MODE=false
 MAX_PARALLEL=3
+ACTIVE_MODE=false
+DISCOVERED_IPS=()
 
 # Banner
 print_banner() {
@@ -108,12 +117,18 @@ usage() {
     echo "       $0 -e <email> [options]"
     echo "       $0 -f <file_with_ips> [options]"
     echo ""
+    echo "Default mode is PASSIVE: provider lookups only, no probes sent to targets."
+    echo ""
     echo "Options:"
+    echo "  -a, --active  Enable active scanning (RustScan, Nmap, banner grabs,"
+    echo "                WhatWeb, Nuclei, Dirsearch) of the -d domain and the IPs"
+    echo "                given with -i/-f ONLY. Discovered IPs are never scanned."
+    echo "                Use only when written scope authorizes every target."
     echo "  -d    Target domain (e.g., example-scam-domain.tld)"
     echo "  -i    Target IP address(es), comma-separated"
     echo "  -e    Target email address for breach lookups"
     echo "  -f    File containing IPs (one per line)"
-    echo "  -s    Skip aggressive nmap scan (no sudo prompt)"
+    echo "  -s    Skip aggressive nmap prompt (active mode only)"
     echo "  -n    Skip Nuclei vulnerability scan"
     echo "  -D    Skip Dirsearch directory enumeration"
     echo "  -q    Quick mode (skip slow scans)"
@@ -121,11 +136,11 @@ usage() {
     echo "  -h    Show this help message"
     echo ""
     echo "Examples:"
-    echo "  $0 -d example-scam-domain.tld"
+    echo "  $0 -d example-scam-domain.tld                        # passive only"
     echo "  $0 -d example-scam-domain.tld -e scammer@example.invalid"
-    echo "  $0 -i 192.0.2.1,198.51.100.1"
-    echo "  $0 -d example-scam-domain.tld -p    # Parallel scanning"
-    echo "  $0 -d example-scam-domain.tld -q    # Quick mode"
+    echo "  $0 -i 192.0.2.1,198.51.100.1                         # passive IP lookups"
+    echo "  $0 --active -d example-scam-domain.tld -i 192.0.2.1  # in-scope active scan"
+    echo "  $0 --active -f in_scope_ips.txt -p -q                # parallel, quick"
     exit 1
 }
 
@@ -134,7 +149,9 @@ check_dependencies() {
     echo -e "${BLUE}[*] Checking dependencies...${NC}"
     
     MISSING=()
-    command -v nmap &> /dev/null || MISSING+=("nmap")
+    if [ "$ACTIVE_MODE" = true ]; then
+        command -v nmap &> /dev/null || MISSING+=("nmap")
+    fi
     command -v curl &> /dev/null || MISSING+=("curl")
     command -v jq &> /dev/null || MISSING+=("jq")
     
@@ -165,9 +182,20 @@ check_dependencies() {
     echo ""
 }
 
-# Parse arguments
-while getopts "d:i:e:f:snDqph" opt; do
+# Parse arguments (translate the long --active flag for getopts)
+ARGS=()
+for arg in "$@"; do
+    case "$arg" in
+        --active) ARGS+=("-a") ;;
+        --help) ARGS+=("-h") ;;
+        *) ARGS+=("$arg") ;;
+    esac
+done
+set -- "${ARGS[@]}"
+
+while getopts "ad:i:e:f:snDqph" opt; do
     case $opt in
+        a) ACTIVE_MODE=true ;;
         d) DOMAIN="$OPTARG" ;;
         i) IFS=',' read -ra IPS <<< "$OPTARG" ;;
         e) EMAIL="$OPTARG" ;;
@@ -333,7 +361,12 @@ log "Investigation started: $(date)"
 log "Output directory: $OUTPUT_DIR"
 [ -n "$DOMAIN" ] && log "Target Domain: $DOMAIN"
 [ -n "$EMAIL" ] && log "Target Email: $EMAIL"
-log "Target IPs: ${IPS[*]:-Will extract from theHarvester}"
+log "Target IPs: ${IPS[*]:-none supplied (discovered IPs get passive lookups only)}"
+if [ "$ACTIVE_MODE" = true ]; then
+    log "${YELLOW}Mode: ACTIVE - probes will be sent to the -d domain and the supplied IPs only${NC}"
+else
+    log "${GREEN}Mode: PASSIVE - provider lookups only; add -a/--active for in-scope scanning${NC}"
+fi
 log "Quick Mode: $QUICK_MODE | Parallel Mode: $PARALLEL_MODE"
 log ""
 
@@ -699,6 +732,7 @@ run_rustscan() {
 #############################################
 scan_ip() {
     local IP="$1"
+    local SCAN_MODE="${2:-passive}"   # "active" only for supplied IPs with -a
     local IP_SAFE; IP_SAFE=$(echo "$IP" | tr ':' '_')
     local IP_DIR="$OUTPUT_DIR/ips/$IP_SAFE"
     mkdir -p "$IP_DIR"
@@ -732,7 +766,10 @@ scan_ip() {
     sleep 1
     
     query_leaklookup "$IP" "ip_address" "$IP_DIR/leaklookup.json"
-    
+
+    # Everything below sends traffic to the target; gate it on active mode.
+    NMAP_BASIC_OK=false
+    if [ "$SCAN_MODE" = active ]; then
     #-----------------------------------------
     # RustScan (Fast Port Discovery)
     #-----------------------------------------
@@ -808,6 +845,9 @@ scan_ip() {
         run_dirsearch "$WEB_TARGET" "$IP_DIR/dirsearch_results.txt"
     elif [ "$NMAP_BASIC_OK" = true ]; then
         log "${YELLOW}[!] No web ports (80/443) detected, skipping web recon${NC}"
+    fi
+    else
+        log "${CYAN}[*] Passive mode for $IP - no port scans, banner grabs or web recon sent${NC}"
     fi
     
     #-----------------------------------------
@@ -923,9 +963,9 @@ if [ -n "$DOMAIN" ]; then
         
         theHarvester -d "$DOMAIN" -b hunter,shodan,virustotal,whoisxml,zoomeye,censys,fullhunt,intelx,securityTrails 2>&1 | tee "$OUTPUT_DIR/1_theharvester.txt"
         
-        # Extract IPs if none provided
+        # Record discovered IPs for passive lookups only (never scanned)
         if [ ${#IPS[@]} -eq 0 ]; then
-            log "${GREEN}[*] Extracting IPs from theHarvester results...${NC}"
+            log "${GREEN}[*] Extracting IPs from theHarvester results (passive lookups only)...${NC}"
             
             # Extract IPv4
             IPV4_LIST=$(grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' "$OUTPUT_DIR/1_theharvester.txt" | sort -u)
@@ -934,16 +974,16 @@ if [ -n "$DOMAIN" ]; then
             IPV6_LIST=$(grep -oE '([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}' "$OUTPUT_DIR/1_theharvester.txt" | sort -u)
             
             while IFS= read -r ip; do
-                [ -n "$ip" ] && IPS+=("$ip")
+                [ -n "$ip" ] && DISCOVERED_IPS+=("$ip")
             done <<< "$IPV4_LIST"
             
             while IFS= read -r ip; do
-                [ -n "$ip" ] && IPS+=("$ip")
+                [ -n "$ip" ] && DISCOVERED_IPS+=("$ip")
             done <<< "$IPV6_LIST"
             
-            if [ ${#IPS[@]} -gt 0 ]; then
-                log "${GREEN}[+] Extracted ${#IPS[@]} IP(s):${NC}"
-                printf '%s\n' "${IPS[@]}" | tee -a "$LOG_FILE"
+            if [ ${#DISCOVERED_IPS[@]} -gt 0 ]; then
+                log "${GREEN}[+] Extracted ${#DISCOVERED_IPS[@]} IP(s) (will NOT be scanned):${NC}"
+                printf '%s\n' "${DISCOVERED_IPS[@]}" | tee -a "$LOG_FILE"
             else
                 log "${YELLOW}[!] No IPs found from theHarvester${NC}"
             fi
@@ -978,19 +1018,23 @@ if [ -n "$DOMAIN" ]; then
     # FullHunt — attack surface and subdomains
     query_fullhunt "$DOMAIN" "$OUTPUT_DIR/domain/fullhunt.json"
 
-    # WhatWeb
-    if command -v whatweb &> /dev/null; then
-        log "${GREEN}[*] Running WhatWeb on domain...${NC}"
-        whatweb "http://$DOMAIN" --log-json="$OUTPUT_DIR/domain/whatweb_http.json" > "$OUTPUT_DIR/domain/whatweb_http.txt" 2>&1
-        whatweb "https://$DOMAIN" --log-json="$OUTPUT_DIR/domain/whatweb_https.json" > "$OUTPUT_DIR/domain/whatweb_https.txt" 2>&1
-        log "${GREEN}[+] WhatWeb complete${NC}"
+    if [ "$ACTIVE_MODE" = true ]; then
+        # WhatWeb
+        if command -v whatweb &> /dev/null; then
+            log "${GREEN}[*] Running WhatWeb on domain...${NC}"
+            whatweb "http://$DOMAIN" --log-json="$OUTPUT_DIR/domain/whatweb_http.json" > "$OUTPUT_DIR/domain/whatweb_http.txt" 2>&1
+            whatweb "https://$DOMAIN" --log-json="$OUTPUT_DIR/domain/whatweb_https.json" > "$OUTPUT_DIR/domain/whatweb_https.txt" 2>&1
+            log "${GREEN}[+] WhatWeb complete${NC}"
+        fi
+
+        # Nuclei on domain
+        run_nuclei "https://$DOMAIN" "$OUTPUT_DIR/domain/nuclei_results.txt"
+
+        # Dirsearch on domain
+        run_dirsearch "https://$DOMAIN" "$OUTPUT_DIR/domain/dirsearch_results.txt"
+    else
+        log "${CYAN}[*] Passive mode - skipping WhatWeb, Nuclei and Dirsearch against $DOMAIN (use -a/--active if in scope)${NC}"
     fi
-
-    # Nuclei on domain
-    run_nuclei "https://$DOMAIN" "$OUTPUT_DIR/domain/nuclei_results.txt"
-
-    # Dirsearch on domain
-    run_dirsearch "https://$DOMAIN" "$OUTPUT_DIR/domain/dirsearch_results.txt"
 fi
 
 
@@ -1048,17 +1092,27 @@ fi
 
 
 #############################################
-# 4) Scan All IPs
+# 4) IP Investigation
+#    Supplied IPs: active scans only with -a/--active.
+#    Discovered IPs: passive provider lookups only, always.
 #############################################
-if [ ${#IPS[@]} -gt 0 ]; then
-    section "4) Scanning ${#IPS[@]} IP Address(es)"
+SUPPLIED_MODE=passive
+[ "$ACTIVE_MODE" = true ] && SUPPLIED_MODE=active
+IP_TARGETS=()
+IP_MODES=()
+for IP in "${IPS[@]}"; do IP_TARGETS+=("$IP"); IP_MODES+=("$SUPPLIED_MODE"); done
+for IP in "${DISCOVERED_IPS[@]}"; do IP_TARGETS+=("$IP"); IP_MODES+=("passive"); done
+ALL_IPS=("${IP_TARGETS[@]}")
+
+if [ ${#IP_TARGETS[@]} -gt 0 ]; then
+    section "4) Investigating ${#IP_TARGETS[@]} IP Address(es)"
     
     if [ "$PARALLEL_MODE" = true ]; then
         log "${YELLOW}[*] Running in PARALLEL mode (max $MAX_PARALLEL simultaneous)${NC}"
         
         job_count=0
-        for IP in "${IPS[@]}"; do
-            scan_ip "$IP" &
+        for idx in "${!IP_TARGETS[@]}"; do
+            scan_ip "${IP_TARGETS[$idx]}" "${IP_MODES[$idx]}" &
             job_count=$((job_count + 1))
             
             if [ $job_count -ge $MAX_PARALLEL ]; then
@@ -1070,11 +1124,11 @@ if [ ${#IPS[@]} -gt 0 ]; then
         wait
     else
         IP_COUNT=0
-        for IP in "${IPS[@]}"; do
+        for idx in "${!IP_TARGETS[@]}"; do
             IP_COUNT=$((IP_COUNT + 1))
             log ""
-            log "${YELLOW}[*] Scanning IP $IP_COUNT of ${#IPS[@]}: $IP${NC}"
-            scan_ip "$IP"
+            log "${YELLOW}[*] IP $IP_COUNT of ${#IP_TARGETS[@]}: ${IP_TARGETS[$idx]} (${IP_MODES[$idx]})${NC}"
+            scan_ip "${IP_TARGETS[$idx]}" "${IP_MODES[$idx]}"
         done
     fi
 fi
@@ -1083,10 +1137,10 @@ fi
 #############################################
 # 5) Aggressive Scans (Optional)
 #############################################
-if [ "$SKIP_AGGRESSIVE" = false ] && [ ${#IPS[@]} -gt 0 ]; then
+if [ "$ACTIVE_MODE" = true ] && [ "$SKIP_AGGRESSIVE" = false ] && [ ${#IPS[@]} -gt 0 ]; then
     section "5) Aggressive Scans (Optional)"
     
-    log "${YELLOW}[?] Run aggressive nmap on all IPs? (requires sudo) [y/N]${NC}"
+    log "${YELLOW}[?] Run aggressive nmap on the ${#IPS[@]} supplied IP(s)? (requires sudo) [y/N]${NC}"
     read -t 15 -n 1 RUN_AGGRESSIVE
     echo ""
     
@@ -1126,10 +1180,14 @@ EOF
 
 [ -n "$DOMAIN" ] && echo "Domain: $DOMAIN" >> "$SUMMARY_FILE"
 [ -n "$EMAIL" ] && echo "Email: $EMAIL" >> "$SUMMARY_FILE"
-echo "Total IPs Scanned: ${#IPS[@]}" >> "$SUMMARY_FILE"
+echo "Mode: $([ "$ACTIVE_MODE" = true ] && echo ACTIVE || echo PASSIVE)" >> "$SUMMARY_FILE"
 echo "" >> "$SUMMARY_FILE"
-echo "IP Addresses:" >> "$SUMMARY_FILE"
+echo "Supplied IP Addresses (${#IPS[@]}, $SUPPLIED_MODE):" >> "$SUMMARY_FILE"
 for IP in "${IPS[@]}"; do
+    echo "  - $IP" >> "$SUMMARY_FILE"
+done
+echo "Discovered IP Addresses (${#DISCOVERED_IPS[@]}, passive lookups only - not scanned):" >> "$SUMMARY_FILE"
+for IP in "${DISCOVERED_IPS[@]}"; do
     echo "  - $IP" >> "$SUMMARY_FILE"
 done
 
@@ -1150,7 +1208,7 @@ Additional APIs (this script):
   - ipinfo.io       (IP geolocation)
   - ip-api.com      (DISABLED by default; proxy/hosting values unavailable)
 
-Scanning Tools:
+Scanning Tools (active mode only, supplied targets only):
   - Nmap            (Port scanning, service detection, vuln scripts)
   - RustScan        (Fast port discovery)
   - WhatWeb         (Web technology fingerprinting)
@@ -1171,7 +1229,7 @@ EOF
 fi
 
 # Add each IP's summary
-for IP in "${IPS[@]}"; do
+for IP in "${ALL_IPS[@]}"; do
     IP_SAFE=$(echo "$IP" | tr ':' '_')
     if [ -f "$OUTPUT_DIR/ips/$IP_SAFE/SUMMARY.txt" ]; then
         echo "" >> "$SUMMARY_FILE"
@@ -1230,7 +1288,7 @@ $OUTPUT_DIR/
 └── ips/                        (Per-IP results)
 EOF
 
-for IP in "${IPS[@]}"; do
+for IP in "${ALL_IPS[@]}"; do
     IP_SAFE=$(echo "$IP" | tr ':' '_')
     cat << EOF >> "$SUMMARY_FILE"
     └── $IP_SAFE/
@@ -1270,8 +1328,8 @@ log "Quick commands:"
 log "  ${CYAN}cat $OUTPUT_DIR/MASTER_SUMMARY.txt${NC}"
 log "  ${CYAN}ls -la $OUTPUT_DIR/ips/${NC}"
 log ""
-log "IPs scanned: ${#IPS[@]}"
-for IP in "${IPS[@]}"; do
+log "IPs investigated: ${#ALL_IPS[@]} (actively scanned: $([ "$ACTIVE_MODE" = true ] && echo "${#IPS[@]}" || echo 0))"
+for IP in "${ALL_IPS[@]}"; do
     IP_SAFE=$(echo "$IP" | tr ':' '_')
     log "  - $IP -> $OUTPUT_DIR/ips/$IP_SAFE/"
 done
