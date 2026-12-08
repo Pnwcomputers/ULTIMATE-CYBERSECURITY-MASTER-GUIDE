@@ -1,5 +1,7 @@
 # 🧮 Algorithms & Computational Foundations
 
+**Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
+
 <div align="center">
 
 **Algorithms Behind Everyday Computing, Networking, Cryptography & Cybersecurity**

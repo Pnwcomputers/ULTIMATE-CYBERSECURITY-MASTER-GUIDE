@@ -1,5 +1,7 @@
 # 🏠 Cybersecurity Homelab
 
+**Development resources:** [CLI & Reproducible Environments](../Programming/development-environment.md) · [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md).
+
 <div align="center">
 
 **Building, configuring, and maintaining isolated environments for offensive and defensive research**

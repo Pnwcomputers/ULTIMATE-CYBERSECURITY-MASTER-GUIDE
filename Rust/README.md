@@ -1,5 +1,7 @@
 # 🦀 Rust For Cybersecurity
 
+**Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
+
 <div align="center">
 
 **Memory-Safe Systems Programming For Defenders, Tool Builders & Analysts**
