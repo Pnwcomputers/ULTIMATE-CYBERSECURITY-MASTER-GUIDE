@@ -1,5 +1,7 @@
 # 🛡️ Start Here - Your Complete Cybersecurity Guide Collection
 
+**Development resources:** [CLI & development environment setup](Programming/development-environment.md) · [Practical programming techniques](Programming/development-techniques.md) · [AI-assisted & self-hosted coding](Programming/ai-assisted-development.md).
+
 > **Role- and Goal-Based Navigation Guide**  
 > Direct paths to readable guide pages for every practitioner role (Red Team, Blue Team, OSINT, Forensics, Homelab, Career), without browsing GitHub's Code file list.
 

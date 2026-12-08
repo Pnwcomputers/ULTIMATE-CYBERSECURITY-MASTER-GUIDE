@@ -1,5 +1,7 @@
 # 🤖 AI Cybersecurity Resources
 
+**Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md) · [CLI & development environment setup](../Programming/development-environment.md).
+
 <div align="center">
 
 **AI, Machine Learning, and Generative Intelligence resources applied to cybersecurity**

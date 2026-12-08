@@ -79,6 +79,7 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 |---|---|
 | Browse Every Documentation Page | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) |
 | Learn programming for security & IT work | [Programming Hub](./Programming/README.md): languages, recipes, templates and complete programs |
+| Improve development workflows, CLI setup and AI coding | [Practical programming techniques](Programming/development-techniques.md) · [Program lifecycle & self-cleanup](Programming/program-lifecycle-and-cleanup.md) · [CLI & development environment setup](Programming/development-environment.md) · [AI-assisted & self-hosted coding](Programming/ai-assisted-development.md) |
 | Find an existing script by purpose & language | [Script & Program Index](./Programming/script-index.md) |
 | Build or reuse CLI automation | [CLI Programming & Automation](./Data-Engineering/CLI-Programming/README.md) |
 | Choose or troubleshoot a cable run | [Cable Selection & Signal Integrity](./HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) |
