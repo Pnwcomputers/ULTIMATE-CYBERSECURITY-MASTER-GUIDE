@@ -31,6 +31,7 @@ This section teaches programming the way a working IT and security technician us
 | Programming Techniques & Code Lifecycle | [Programming Techniques & Code Lifecycle](./development-techniques.md) |
 | CLI & Reproducible Development Environments | [CLI & Reproducible Development Environments](./development-environment.md) |
 | AI-Assisted & Self-Hosted Coding | [AI-Assisted & Self-Hosted Coding](./ai-assisted-development.md) |
+| Program Lifecycle & Self-Cleanup | [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md) |
 | Debugging, Testing & Secure Delivery | [Debugging, Testing & Secure Delivery](./testing-and-delivery.md) |
 | Find code that already exists in this repository | [Script & Program Index](./script-index.md) (all 300+ files by purpose and language) |
 

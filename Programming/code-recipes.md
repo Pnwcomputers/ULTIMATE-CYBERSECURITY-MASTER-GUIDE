@@ -1,6 +1,6 @@
 # Code Recipes: Common Tasks In Python, Bash, PowerShell & Go
 
-**Development resources:** [Programming Techniques & Code Lifecycle](./development-techniques.md) · [Debugging, Testing & Secure Delivery](./testing-and-delivery.md).
+**Development resources:** [Programming Techniques & Code Lifecycle](./development-techniques.md) · [Debugging, Testing & Secure Delivery](./testing-and-delivery.md) · [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md).
 
 _Last reviewed: 2026-12-06_
 
