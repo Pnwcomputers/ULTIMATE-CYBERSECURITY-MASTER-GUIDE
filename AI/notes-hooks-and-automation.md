@@ -1,5 +1,7 @@
 # Notes, Memory, Hooks & Automation in AI Projects
 
+**Advanced developer handbook:** [Reusable AI skills & instructions](../Programming/Handbook/reusable-ai-development-skills.md).
+
 **Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md) · [CLI & development environment setup](../Programming/development-environment.md).
 
 _Last reviewed: 2026-11-24_
