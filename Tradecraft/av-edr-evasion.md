@@ -448,7 +448,7 @@ Sysmon cannot see these protection changes: Event ID 10 records process-handle a
 
 Windows process creation allows specifying a parent process handle via extended attributes. This lets malware make `cmd.exe` appear to have been spawned by `explorer.exe` (normal) rather than by the actual malicious parent.
 
-**Detection:** Sysmon logs both the actual spawning process and the reported parent. Correlating Sysmon Event 1 with Event 4688 `ParentProcessId` reveals the discrepancy. EDRs with kernel-level process tracking see through this.
+**Detection:** Sysmon Event 1 and Security Event 4688 both record the spoofed parent, so they cannot reveal it on their own. Use ETW Microsoft-Windows-Kernel-Process process-start events, where the EventHeader ProcessId (the real creator) differs from ParentProcessID, or EDR telemetry that records the true creator.
 
 ```yaml
 title: Mismatched Parent-Child Process Relationship
@@ -542,7 +542,7 @@ level: low
 | Process injection | Sysmon 8/10, memory scanning | Behavioral analytics | Medium |
 | Reflective DLL load | Memory scanner (PE in MEM_PRIVATE) | Module list gap | Medium |
 | Sleep obfuscation | RX→RW→RX transitions, snapshot scan | Timing correlation | Medium |
-| Parent spoofing | Event 4688 parent correlation | Sysmon Event 1 | Low |
+| Parent spoofing | ETW Kernel-Process creator vs. ParentProcessID mismatch | EDR 'real parent' field | High |
 | Token manipulation | Event 4624/4648, Sysmon 10 | Identity delta monitoring | Low |
 
 ### Tiered Alert Model
@@ -660,7 +660,7 @@ auditpol /set /subcategory:"DPAPI Activity" /success:enable /failure:enable
     </ImageLoad>
 
     <!-- Event 25: ProcessTampering - hollowing indicator -->
-    <ProcessTampering onmatch="include" />
+    <ProcessTampering onmatch="exclude" />  <!-- empty exclude = log all Event 25 -->
 </EventFiltering>
 ```
 

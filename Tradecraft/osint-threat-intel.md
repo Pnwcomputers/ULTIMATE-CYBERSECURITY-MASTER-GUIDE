@@ -173,7 +173,7 @@ whois -h whois.apnic.net <IP>    # APNIC (Asia-Pacific)
  
 ### Certificate Transparency
  
-CT logs record every issued TLS certificate - excellent for subdomain discovery:
+CT logs record certificates issued by publicly trusted CAs (browsers require this), which makes them useful for subdomain discovery; certificates from private/internal CAs and self-signed certificates do not appear:
  
 ```bash
 # crt.sh
@@ -540,7 +540,7 @@ curl "https://ahmia.fi/search/?q=target+company"
 | CrowdStrike Falcon X | Integrated with EDR |
 | Flashpoint | Criminal forum monitoring |
 | Intel 471 | Threat actor profiling |
-| Digital Shadows | Attack surface + dark web |
+| ReliaQuest GreyMatter Digital Risk Protection (formerly Digital Shadows SearchLight) | Attack surface + dark web |
  
 ### VirusTotal Workflows
  
@@ -1093,14 +1093,14 @@ sudo apt install kali-tools-information-gathering
 | Tool | Windows | Linux | Notes |
 |---|---|---|---|
 | **Maltego** | ✅ native installer | ✅ AppImage/deb | Best on Windows - Java GUI |
-| **SpiderFoot** | ✅ `pip install` | ✅ `pip3 install` | Web UI on both |
-| **Recon-ng** | ✅ `pip install` | ✅ `apt install` | Console UI, Metasploit-like |
-| **theHarvester** | ✅ `pip install` | ✅ `apt install` | CLI, passive focused |
+| **SpiderFoot** | ✅ git clone + `pip install -r requirements.txt` | ✅ git clone / `apt install spiderfoot` (Kali) | Web UI on both |
+| **Recon-ng** | ✅ git clone (or WSL/Kali) | ✅ `apt install recon-ng` | Console UI, Metasploit-like |
+| **theHarvester** | ✅ git clone + `uv sync` | ✅ `apt install theharvester` | CLI, passive focused |
 | **Shodan CLI** | ✅ `pip install` | ✅ `pip3 install` | Requires API key |
 | **Censys CLI** | ✅ `pip install` | ✅ `pip3 install` | Requires API key |
 | **amass** | ✅ binary/Go | ✅ `apt install` | Best passive subdomain tool |
 | **subfinder** | ✅ Go binary | ✅ Go/apt | Fast, API-key driven |
-| **trufflehog** | ✅ pip/binary | ✅ install script | Secret scanning |
+| **trufflehog** | ✅ official v3 release binary (not pip: PyPI `trufflehog` is legacy v2) | ✅ install script | Secret scanning |
 | **dnstwist** | ✅ `pip install` | ✅ `pip3/apt` | Brand monitoring |
 | **h8mail** | ✅ `pip install` | ✅ `pip3 install` | Breach data hunting |
 | **gobuster** | ✅ Go binary | ✅ `apt install` | DNS/dir brute force |
