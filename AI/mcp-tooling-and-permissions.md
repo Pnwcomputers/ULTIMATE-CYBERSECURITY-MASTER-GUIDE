@@ -1,6 +1,7 @@
 # MCP, Tool Integration & Secure Agent Permissions
 
-**Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md).
+**Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
+
 
 _Last reviewed: 2026-11-24 · Consult the exact protocol and SDK version before implementation._
 

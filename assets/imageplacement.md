@@ -49,7 +49,7 @@ This homelab and operational network topology is designed around compartmentaliz
 * **OPNsense / UniFi Edge:** The figure is an **example architecture**, not confirmation of a deployed stack. A routing firewall (OPNsense or suitably configured UniFi gateway) can enforce VLAN and WAN policy **only where traffic traverses that firewall**. Check inter-VLAN routes, switch management, management-plane access, and exceptions rather than assuming isolation.
 * **Tailscale (Mesh VPN):** Provides secure, encrypted access to internal resources from external locations without exposing standard listening ports to the public internet.
 * **Nginx Proxy Manager:** Handles internal reverse proxying and SSL certificate management, cleanly routing authorized traffic to the correct backend services.
-* **TrueNAS SCALE:** Can serve as a central storage platform; supported applications and virtualization features depend on the installed release and deployment design. A storage system is not automatically isolated simply because a router, VLAN or proxy exists elsewhere in the diagram.
+* **TrueNAS Community Edition (formerly TrueNAS SCALE):** Can serve as a central storage platform; supported applications and virtualization features depend on the installed release and deployment design. A storage system is not automatically isolated simply because a router, VLAN or proxy exists elsewhere in the diagram.
 
 ---
 

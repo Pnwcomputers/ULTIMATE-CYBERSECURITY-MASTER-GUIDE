@@ -83,7 +83,7 @@ Both are capable engines. This repository records a past Snort package/repositor
 
 3. If the official repo fails, choose:
    └─> Build from source (Snort 2.9.x — dependency-heavy, slow).
-   └─> Install the Snort 3 .deb release directly from GitHub.
+   └─> Build Snort 3 (with LibDAQ) from the official source release (snort.org / github.com/snort3/snort3 releases).
    └─> OR: pivot to Suricata (see When to Pivot, below).
 
 4. Configure:

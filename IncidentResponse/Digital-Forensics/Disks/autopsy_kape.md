@@ -694,7 +694,8 @@ Autopsy has no built-in "Search Online"/VirusTotal context-menu action. Copy the
 
 **Export Timeline:**
 1. **Tools → Timeline**
-2. **File → Export → CSV**
+2. Use the toolbar **Snapshot Report** button to save an HTML snapshot of the current view
+3. For data you can process elsewhere, use **Generate Report → TSK Body File** and process the body file with `mactime` or another timeline tool
 
 ---
 

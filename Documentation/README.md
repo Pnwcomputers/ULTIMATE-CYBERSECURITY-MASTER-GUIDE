@@ -1,6 +1,9 @@
 # 📚 Technical Documentation
 
-**Development resources:** [CLI & development environment setup](../Programming/development-environment.md) · [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md).
+**Additional development resources:** [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md).
+
+**Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
+
 
 [Portable Device Checkouts](./portable-device-checkouts.md) · [Flipper Firmware Comparison](./flipper-firmware-comparison.md) · [SD Card Data & Resources](./portable-device-sd-data.md)
 

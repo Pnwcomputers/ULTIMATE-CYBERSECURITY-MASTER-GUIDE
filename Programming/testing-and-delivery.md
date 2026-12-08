@@ -1,6 +1,6 @@
 # Debugging, Testing, Secure Delivery & Maintenance
 
-Make changes measurable, reviewable and reversible for IT scripts, firmware, documentation and AI-generated patches.
+Make changes measurable, reviewable and reversible for IT scripts, firmware, documentation and AI-generated patches. This reference expands the testing and delivery gates in the [issue-to-release workflow](./development-workflow.md).
 
 [Programming Hub](./README.md) · [Development Techniques](./development-techniques.md) · [Development Environment](./development-environment.md) · [AI Coding](./ai-assisted-development.md)
 

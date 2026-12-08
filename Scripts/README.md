@@ -7,7 +7,10 @@ requires a separate metadata parser. Use it on systems you are authorized to exa
 
 # 💻 Security Scripts & Tools
 
-**Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [CLI & Reproducible Environments](../Programming/development-environment.md) · [Program Lifecycle & Self-Cleanup](../Programming/program-lifecycle-and-cleanup.md).
+**Additional development resources:** [CLI & Development Environments](../Programming/development-environment.md) · [Program Lifecycle & Self-Cleanup](../Programming/program-lifecycle-and-cleanup.md).
+
+**Development reference:** [Practical Programming Techniques](../Programming/development-techniques.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
+
 
 **Find by purpose and language:** the generated [Script & Program Index](../Programming/script-index.md) lists all scripts with retired/historical status. [Programming Hub](../Programming/README.md) has tested programs, recipes and templates.
 **Learn before you reuse:** [CLI Programming & Automation](../Data-Engineering/CLI-Programming/README.md) explains tool selection, cross-language inputs and outputs, and complete offline practice programs.
@@ -81,7 +84,7 @@ Inspect provenance and source before running downloaded scripts.
 ---
 
 ## 🎯 Purpose
-A curated entry point for selected script examples in Bash, C, Go, PowerShell, Python, SQL and YAML. It is not a complete inventory or an execution-safety review. Most language folders do not have their own README; inspect each file and its dependencies before use.
+A curated entry point for selected script examples in Bash, C, Go, PowerShell, Python and YAML. It is not a complete inventory or an execution-safety review. Most language folders do not have their own README; inspect each file and its dependencies before use.
 
 ## ⚙️ Function
 Covers directory structure, selected script categories, usage guidance, authorization boundaries, contributing guidelines, and quick links. Most language subfolders have no separate README. Differs from [Scripts/Bash/BashBunny/README.md](Bash/BashBunny/README.md), [Scripts/Bash/bash_scripting_cheat-sheet.md](Bash/bash_scripting_cheat-sheet.md), and [Scripts/Ducky/README.md](Ducky/README.md), which document a specific script collection or reference topic rather than the folder as a whole. The published repository includes executable scripts in these directories; do not infer availability or safety from a partial local checkout. Review [legacy archive dispositions](GO/ARCHIVE-INVENTORY.md) separately.
@@ -543,7 +546,7 @@ We welcome contributions from security professionals, but all scripts must meet 
 ### Professional Development
 
 **Certifications:**
-- **OSCP**: Offensive Security Certified Professional
+- **OSCP / OSCP+**: OffSec Certified Professional
 - **CEH**: Certified Ethical Hacker
 - **GPEN**: GIAC Penetration Tester
 - **GWAPT**: GIAC Web Application Penetration Tester
@@ -582,8 +585,8 @@ We welcome contributions from security professionals, but all scripts must meet 
 ## 📊 Repository Statistics
 
 ```
-📁 Script Directories: 7 language categories
-💻 Languages: Bash, C, Go, PowerShell, Python, SQL, YAML
+📁 Script Directories: 6 language categories
+💻 Languages: Bash, C, Go (historical mixed-language archive), PowerShell, Python, YAML
 🔧 Index: Selected examples; repository tree is authoritative for file presence
 ⚠️ Risk: Varies by file; review source and effects before use
 🔄 Review status: Historical collection under ongoing review

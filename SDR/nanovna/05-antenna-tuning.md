@@ -274,7 +274,8 @@ Use the L-network formula on that 25 Ω:
 
 ```
 Q        = √(50/25 − 1) = 1
-X_series = 1 × 25 = 25 Ω    → series L at the load side  = 280 nH
+X_series = 1 × 25 = +25 Ω net; the load already has −j25,
+           so the series L supplies +j50 Ω  → series L at the load side  = 560 nH
 X_shunt  = 50 / 1  = 50 Ω    → shunt C at the input side  = 224 pF
 ```
 

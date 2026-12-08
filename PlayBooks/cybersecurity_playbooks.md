@@ -1091,8 +1091,8 @@ ufw deny from attacker_ip
 
 #### Data Exfiltration Detection
 ```text
-# Large outbound transfers
-tcpdump -nn -r pcap_file 'greater 10000' and dst net not 10.0.0.0/8
+# Large outbound transfers (per-conversation byte totals; sort by bytes and review non-10.0.0.0/8 peers)
+tshark -r pcap_file -q -z conv,ip
 netstat -ant | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -nr
 
 # DNS tunneling detection
@@ -1571,7 +1571,7 @@ echo "[*] Top 10 targeted usernames:"
 grep "Failed password" $LOG_FILE | grep -oE 'for (invalid user )?[^ ]+' | awk '{print $NF}' | sort | uniq -c | sort -nr | head -10
 
 echo ""
-echo "[*] Failed login timeline (last 24 hours):"
+echo "[*] Last 100 failed SSH logins:"
 grep "Failed password" $LOG_FILE | tail -n 100
 ```
 

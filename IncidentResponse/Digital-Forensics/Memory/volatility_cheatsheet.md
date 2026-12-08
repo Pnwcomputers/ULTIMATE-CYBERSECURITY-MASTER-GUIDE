@@ -628,10 +628,7 @@ Extracts LSA secrets:
 python3 vol.py -f memory.dmp windows.registry.lsadump
 ```
 
-**Contains:**
-- Service account passwords
-- Cached domain credentials
-- VPN/dial-up passwords
+**Contains:** LSA secrets such as service account passwords, auto-logon `DefaultPassword`, the machine account secret (`$MACHINE.ACC`), DPAPI system keys and `NL$KM` (the key that protects cached logons). Cached domain credentials themselves come from `windows.registry.cachedump`.
 
 ### windows.registry.cachedump
 
@@ -767,9 +764,12 @@ python3 vol.py -f memory.dmp timeliner.Timeliner
 ```bash
 # Generate timeline in CSV format
 python3 vol.py -f memory.dmp -r csv timeliner.Timeliner > timeline.csv
+# In the CSV the first column is TreeDepth and Created Date is column 4;
+# sort with a CSV-aware tool, not `sort -k1`
 
-# Sort by time
-sort -t',' -k1 timeline.csv > timeline_sorted.csv
+# Or write a bodyfile (volatility.body) into the -o directory and sort it with mactime
+python3 vol.py -f memory.dmp -o ./timeline timeliner.Timeliner --create-bodyfile
+mactime -b ./timeline/volatility.body -d > timeline_sorted.csv
 ```
 
 ---

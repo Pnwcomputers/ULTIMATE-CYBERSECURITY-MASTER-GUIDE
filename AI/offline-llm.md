@@ -1,6 +1,7 @@
 # Build a Local LLM System with Dolphin, Ollama, and AnythingLLM
 
-**Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md).
+**Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
+
 
 ## 🎯 Purpose
 Configuration guide for pursuing a local-only LLM deployment using Ollama, Dolphin models, and AnythingLLM. A local model does not by itself create an air gap: verify application telemetry, integrations, service bindings, storage, and network egress for the specific build.

@@ -28,12 +28,13 @@ This section teaches programming the way a working IT and security technician us
 | Read complete programs with every function explained | [Complete Programs, Explained](./complete-programs.md) |
 | Copy a working snippet for a common task in four languages | [Code Recipes](./code-recipes.md) |
 | Start a new script from a safe skeleton | [Script Templates](./templates/README.md) |
-| Programming Techniques & Code Lifecycle | [Programming Techniques & Code Lifecycle](./development-techniques.md) |
-| CLI & Reproducible Development Environments | [CLI & Reproducible Development Environments](./development-environment.md) |
-| AI-Assisted & Self-Hosted Coding | [AI-Assisted & Self-Hosted Coding](./ai-assisted-development.md) |
-| Program Lifecycle & Self-Cleanup | [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md) |
-| Debugging, Testing & Secure Delivery | [Debugging, Testing & Secure Delivery](./testing-and-delivery.md) |
 | Find code that already exists in this repository | [Script & Program Index](./script-index.md) (all 300+ files by purpose and language) |
+| Maintainable patterns, cleanup and performance | [Practical Programming Techniques](./development-techniques.md) |
+| Set up a reproducible CLI workstation | [CLI & Development Environments](./development-environment.md) |
+| Understand program lifecycle and safe cleanup | [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md) |
+| Verify changes and secure software delivery | [Debugging, Testing & Secure Delivery](./testing-and-delivery.md) |
+| Organize, test, review and release code | [Testing & Release Workflow](./development-workflow.md) |
+| Use hosted and local coding agents safely | [AI Coding & Self-Hosted Agents](./ai-assisted-development.md) |
 
 ## What Is In This Section
 

@@ -12,6 +12,7 @@
 | Self-deleting code | Removes its own executable or source after use; prefer an external package manager or job controller |
 | One-shot job | Runs a bounded task, records outcome and exits |
 | Ephemeral worker | Disposable CI or test runtime recreated from a known image |
+| Quine | Program that outputs its own source; distinct from self-deletion |
 | Self-modifying code | Changes executable instructions at runtime, e.g. JIT; not cleanup |
 | Dead-code elimination | Compiler removes provably unnecessary code |
 | Self-healing service | Detects failure and attempts bounded recovery with alerts |
@@ -50,12 +51,12 @@ The context manager requests cleanup on normal exit, including ordinary exceptio
 |---|---|
 | Python | with, try/finally, atexit for normal interpreter shutdown |
 | Bash | EXIT trap for owned resources; fatal termination can bypass it |
-| PowerShell | try/finally; use literal paths for literal filenames |
-| Go | defer near successful acquisition; os.Exit bypasses defers |
+| Java, C# and PowerShell | try/finally for ordinary exception handling; OS termination can bypass cleanup; PowerShell literal paths avoid wildcard interpretation |
+| Go | defer near successful acquisition; arguments are evaluated when registered; os.Exit bypasses defers |
 | Rust | RAII and Drop; abrupt termination or abort can bypass destructors |
 | C++ | RAII and scoped objects; abrupt termination can bypass destructors |
 
-Use a trusted package manager, installer controller or CI job for managed installation/uninstallation. Record version, outcome and approved scope. A one-shot task does not need to remove itself to be finished.
+Use a trusted package manager, installer controller or CI job for managed installation/uninstallation. An explicitly invoked uninstaller should use a manifest, preview, ownership checks, confirmation and logs; preserve user data and recovery paths. A build clean target should remove only declared generated artifacts. Record version, outcome and approved scope. A one-shot task does not need to remove itself to be finished.
 
 Test ordinary success and exceptions, permission failures, independent concurrent scratch spaces and restart after an abrupt failure. Retention requirements override cleanup. Unexpected executable disappearance, deleted logs or inconsistent artifact history warrant investigation; disappearance alone does not prove malicious behavior.
 
@@ -64,6 +65,8 @@ Test ordinary success and exceptions, permission failures, independent concurren
 A temporary release flag needs an owner, expiry or migration milestone, acceptance criteria, tests for both states and a reviewed removal change. CI can report overdue flags. Long-lived operational switches have different lifecycle requirements; flags do not replace authorization. See [Feature Toggles](https://martinfowler.com/articles/feature-toggles.html).
 
 ## Sources and related resources
+
+[Go defer](https://go.dev/blog/defer-panic-and-recover) · [Rust ownership](https://doc.rust-lang.org/stable/book/ch04-01-what-is-ownership.html) · [Issue-to-release workflow](development-workflow.md)
 
 [Python tempfile](https://docs.python.org/3/library/tempfile.html) · [Python atexit](https://docs.python.org/3/library/atexit.html) · [NIST SSDF](https://csrc.nist.gov/projects/ssdf) · [Digital forensics](../IncidentResponse/Digital-Forensics/README.md) · [Reverse engineering](../ReverseEngineering/README.md) · [OPSEC](../OPSEC/README.md) · [Rust](../Rust/README.md) · [Templates](templates/README.md)
 

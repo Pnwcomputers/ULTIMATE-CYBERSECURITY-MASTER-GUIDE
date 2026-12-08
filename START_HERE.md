@@ -1,5 +1,7 @@
 # 🛡️ Start Here - Your Complete Cybersecurity Guide Collection
 
+**Additional development resources:** [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) · [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md).
+
 > **Role- and Goal-Based Navigation Guide**  
 > Direct paths to readable guide pages for every practitioner role (Red Team, Blue Team, OSINT, Forensics, Homelab, Career), without browsing GitHub's Code file list.
 
@@ -17,8 +19,6 @@ Routes readers by role and objective (beginner, pentester, OSCP candidate, blue 
 
 ## 🎯 Quick Start
 
-**Development resources:** [Programming Techniques & Code Lifecycle](./Programming/development-techniques.md) · [CLI & Reproducible Development Environments](./Programming/development-environment.md) · [AI-Assisted & Self-Hosted Coding](./Programming/ai-assisted-development.md) · [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md) · [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md).
-
 **Looking for the PNWC Cyberdeck?** Start at the **[Cyberdeck Public Reference & Project Index](Cyberdeck/README.md)** for the field hardware architecture, authorized assessment workflow, evidence guidance and current status. This companion does not distribute the private application.
 
 **Can't find a topic?** Browse the [Complete Documentation Index](DOCUMENTATION_INDEX.md), including all nested guides.
@@ -32,6 +32,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | Goal | Recommended Route |
 |---|---|
 | **Learn programming for security & IT** | [Programming Hub](Programming/README.md) → [Languages Compared](Programming/languages-compared.md) → [Complete Programs](Programming/complete-programs.md) → [Script & Program Index](Programming/script-index.md) |
+| **Set up an efficient development workflow** | [Practical Programming Techniques](./Programming/development-techniques.md) → [CLI & Development Environments](./Programming/development-environment.md) → [Testing & Release Workflow](./Programming/development-workflow.md) → [AI Coding & Self-Hosted Agents](./Programming/ai-assisted-development.md) |
 | **Write or reuse CLI automation** | [CLI Programming & Automation](Data-Engineering/CLI-Programming/README.md) → [Scripts inventory](Scripts/README.md) → [Data pipeline guidance](Data-Engineering/data_pipelines.md). |
 | **New to Cybersecurity** | Start with [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md) → Part I (Foundations) |
 | **Understand Everyday Algorithms & Their Security Uses** | [Algorithm Index](Algorithms/README.md) → [Complexity & Data Structures](Algorithms/foundations-and-complexity.md) → [Graphs & Routing](Algorithms/graphs-and-routing.md) → [Offline Labs](Algorithms/labs.md) |

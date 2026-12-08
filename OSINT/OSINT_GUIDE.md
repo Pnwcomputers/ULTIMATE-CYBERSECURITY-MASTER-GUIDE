@@ -1874,7 +1874,7 @@ This OSINT guide incorporates knowledge, tools, and methodologies from the follo
 
 - **Bellingcat** - Open source investigative journalism
 - **OWASP** - Open Web Application Security Project
-- **Paterva** - Maltego development
+- **Maltego Technologies GmbH** - Maltego development (originally created by Paterva)
 - **Sector035** - OSINT education and resources
 
 ### Additional Resources

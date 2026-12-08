@@ -189,7 +189,7 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
 **Failed Logon Spike (Splunk ES):**
 
 ```splunk
-index=wineventlog sourcetype=WinEventLog:Security EventCode=4625
+index=wineventlog source="WinEventLog:Security" EventCode=4625
 | bin _time span=5m
 | stats count by _time, user
 | where count > 50

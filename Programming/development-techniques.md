@@ -8,6 +8,9 @@ Build maintainable, predictable utilities for IT operations, defensive security 
 
 | Technique | When to use | Failure mode to avoid |
 |---|---|---|
+| Composition | Combine small functions and adapters | Avoid abstraction without a clear reason to change |
+| Negative code | Remove obsolete logic and dependencies after checking callers and compatibility | Breaking downstream users |
+| Dry run and explicit apply | Preview changes and validate again before mutation | Applying a stale plan |
 | Guard clauses | Reject invalid input early | Silently swallowing errors |
 | Pure functions and functional core / imperative shell | Isolate parsing and decisions from I/O | Hiding side effects |
 | Dependency injection | Supply a fake clock, filesystem or HTTP adapter in tests | Overengineering simple scripts |
@@ -32,7 +35,7 @@ Build maintainable, predictable utilities for IT operations, defensive security 
 | Dependency inversion | Isolate changing infrastructure | Premature abstraction |
 | Structured logging | Diagnose operational failures | Logging secrets or customer records |
 
-Use the simplest pattern that meets the requirements. Profile before optimizing; see [Algorithms](../Algorithms/README.md).
+Use the simplest pattern that meets the requirements. Use Python `cProfile` or Go `pprof` to measure representative workloads. Check latency, throughput, memory, I/O and build time; compare repeated equivalent runs. Profile before optimizing; see [Algorithms](../Algorithms/README.md).
 
 ## Program Lifecycle & Cleanup
 
@@ -78,6 +81,10 @@ Keep source, tests, fixtures, documentation and generated output distinct. Docum
 [Common traits](./common-traits.md) · [Complete programs](./complete-programs.md) · [Circuit design](../HardwareHacking/CircuitDesign/README.md) · [Web application security](../WebAppSecurity/README.md)
 
 ## Related Guides
+
+- [Issue-to-release workflow](./development-workflow.md)
+- [Script templates](./templates/README.md)
+- [Scripts collection](../Scripts/README.md)
 
 - [CLI programming](../Data-Engineering/CLI-Programming/README.md)
 - [Secure Rust development](../Rust/secure-rust-development.md)

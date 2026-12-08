@@ -39,6 +39,9 @@ Terminal multiplexers, fuzzy finders, file finders, diff viewers and task runner
 
 | Tool | Example / purpose |
 |---|---|
+| [mise](https://mise.jdx.dev/) | Project tool versions, environment and tasks; inspect configuration before trusting it |
+| fzf / fd / bat | Fuzzy search, file discovery and syntax-highlighted viewing |
+| Make / just | Project task runners; review recipes before running |
 | GitHub CLI | `gh pr status` — inspect PRs; `gh auth status` — verify login |
 | tmux | `tmux new -s dev` — persistent terminal session |
 | PowerShell | `Get-ChildItem -File` — object pipeline |
@@ -48,6 +51,25 @@ Terminal multiplexers, fuzzy finders, file finders, diff viewers and task runner
 Check `git --version`, `gh --version`, `python3 --version` and Git author configuration. Keep Linux-heavy WSL projects in the Linux filesystem for typical Linux tool performance. Windows PowerShell 5.1 and PowerShell 7 differ; BSD and GNU utilities can differ on macOS and Linux. Review dotfiles and startup scripts; use `.editorconfig` where useful. Verify SSH host keys and use scoped credentials. [GitHub CLI manual](https://cli.github.com/manual/).
 
 ## Project Bootstrap
+
+### Suggested Project Layout
+
+~~~text
+project/
+  README.md
+  AGENTS.md
+  src/
+  tests/
+  fixtures/
+  docs/
+  scripts/
+  .github/workflows/
+  .editorconfig
+  .gitignore
+  .env.example
+~~~
+
+Use only placeholder values in `.env.example`. Add the language-native manifest and lockfile; keep generated output separate. Document supported OS and architecture. Use the same build and test tasks locally and in CI. On macOS, install Xcode Command Line Tools when required. Use a credential manager or passphrase-protected SSH key and separate customer credentials. Diagnose wrong runtimes with PATH and version checks; diagnose platform-specific builds using lockfiles and OS dependencies. Avoid shell tracing around secrets. Never make destructive commands silently more permissive with aliases.
 
 Keep a README with setup and test commands, declared runtime requirements, reviewed dependency lockfiles where supported, example configuration without real secrets, tests and a dedicated output directory. A gitignore is not a security boundary. Separate project environments from system Python.
 
@@ -116,6 +138,10 @@ Use a restricted account for remote development, separate CI and deployment cred
 
 ## Related Guides
 
+- [Issue-to-release workflow](./development-workflow.md)
+- [Windows security workstation](../Homelab/windows-security-workstation.md)
+- [VS Code](../Documentation/vscode.md)
+
 - [Rust](../Rust/README.md)
 - [OPSEC](../OPSEC/README.md)
 - [Supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md)
@@ -129,6 +155,8 @@ Use a restricted account for remote development, separate CI and deployment cred
 
 ## Primary References
 
+- [VS Code Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers/)
+- [Microsoft WSL environment setup](https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
 - [Git worktree](https://git-scm.com/docs/git-worktree)
 - [Ripgrep](https://github.com/BurntSushi/ripgrep)
 - [jq manual](https://jqlang.org/manual/)

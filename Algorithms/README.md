@@ -1,6 +1,9 @@
 # 🧮 Algorithms & Computational Foundations
 
-**Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
+**Additional development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
+
+**Development reference:** [Practical Programming Techniques](../Programming/development-techniques.md).
+
 
 <div align="center">
 

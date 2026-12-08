@@ -432,7 +432,7 @@ Everything in GNU Radio is a **flowgraph**: data (streams of complex or real sam
 sudo apt install gnuradio gqrx-sdr gr-osmosdr
 
 # Arch Linux
-sudo pacman -S gnuradio gnuradio-companion gr-osmosdr
+sudo pacman -S gnuradio gnuradio-companion gnuradio-osmosdr
 
 # macOS (Homebrew)
 brew install gnuradio
@@ -744,9 +744,9 @@ reviewed; a license, ownership or shielding bag alone is not universal permissio
 
 Conceptual ordering:
 
-~~~text
+```text
 Audio source → audio filtering → NBFM modulator → interpolation/filtering → RF sink
-~~~
+```
 
 Keep the audio rate at the modulator's audio input; the modulator produces its
 configured quadrature rate. Do not upsample audio to a different rate and leave
@@ -929,7 +929,7 @@ source usage text. Option sets differ between forks and packages, so confirm wit
 the installed tool's `-h` output. Frequency and rate arguments accept `k`/`M`/`G`
 suffixes; `-g` is tuner gain in dB (the nearest supported step is used).
 
-~~~bash
+```bash
 # Record raw IQ (interleaved unsigned 8-bit I/Q) from an authorized 433.92 MHz lab source
 # -f center frequency, -s sample rate, -g gain, -n number of I/Q samples (20480000 = 10 s at 2.048 MS/s)
 rtl_sdr -f 433.92M -s 2048000 -g 40 -n 20480000 ism_433.cu8
@@ -940,7 +940,7 @@ rtl_fm -f 162.400M -M fm -s 48k -r 48k output_noaa.raw
 
 # Sequential power sweep, 100 MHz-1 GHz in 1 MHz bins, 10 s integration, stop after 1 hour
 rtl_power -f 100M:1000M:1M -g 50 -i 10 -e 3600 spectrum_scan.csv
-~~~
+```
 
 `rtl_power` retunes across the range, so it does not capture the span
 simultaneously. Its CSV columns are labelled `dbm`, but the values are
@@ -1124,10 +1124,10 @@ The documented receive-only pipeline feeds `rtl_fm`'s raw signed 16-bit audio
 to read stdin, `-r` gives the audio sample rate, and `-c` names the configuration
 file ([direwolf(1)](https://manpages.debian.org/testing/direwolf/direwolf.1)):
 
-~~~bash
+```bash
 # North American APRS (144.390 MHz); use 144.800M in Europe
 rtl_fm -f 144.39M - | direwolf -c sdr.conf -r 24000 -D 1 -
-~~~
+```
 
 For receive-only use, keep the configuration's transmit/IGate settings disabled.
 
@@ -1184,7 +1184,7 @@ A 2.4 GHz-capable receiver is not automatically a full-band hopping sniffer.
 protocols and multiple backends. Match the region, device and decoder; its name
 does not mean it is limited to 433 MHz. Use the [dedicated receive-only lab](rtl433-passive-telemetry-lab.md).
 
-~~~bash
+```bash
 # Source-reviewed examples; use the installed build's help before any capture.
 rtl_433 -V
 rtl_433 -R help
@@ -1192,7 +1192,7 @@ rtl_433 -R help
 rtl_433 -f 433.92M -s 250000 -F json:lab-events.json
 # Pulse analyzer for an unrecognized lab signal: print pulse analysis and attempt a decode
 rtl_433 -f 433.92M -A
-~~~
+```
 
 Typical decoder families include tire-pressure (TPMS) sensors, weather stations,
 utility/power meters, door and window sensors, and some remotes. Support is
@@ -1246,7 +1246,7 @@ enable remote feed sharing without explicit authorization.
 Options below are from dump1090-fa's built-in help. The FlightAware package
 installs the binary as `dump1090-fa`; a source build produces `dump1090`.
 
-~~~bash
+```bash
 # Interactive aircraft table plus local network services on default ports
 # (raw input 30001, raw output 30002, BaseStation 30003, Beast output 30005)
 dump1090-fa --net --net-ri-port 30001 --interactive
@@ -1254,7 +1254,7 @@ dump1090-fa --net --net-ri-port 30001 --interactive
 # Print only the raw hex of each message
 dump1090-fa --raw
 # Each line is one hex-encoded message, e.g. *8D4840D6202CC371C32CE0576098;
-~~~
+```
 
 For offline decoding, [pyModeS](https://pypi.org/project/pyModeS/) 3.x
 (Python 3.11+) replaced the 2.x function-per-field API (`pms.icao()`,
@@ -1262,14 +1262,14 @@ For offline decoding, [pyModeS](https://pypi.org/project/pyModeS/) 3.x
 frame is an aircraft-identification message (type code 4), so it carries a
 callsign but no altitude. Install it in a virtual environment.
 
-~~~bash
+```bash
 python3 -c "
 from pyModeS import decode
 r = decode('8D4840D6202CC371C32CE0576098')
 print('ICAO:', r['icao'])
 print('Callsign:', r.get('callsign'))
 "
-~~~
+```
 
 ---
 
@@ -1489,10 +1489,10 @@ class MultiSDRMonitor:
 
 **HackRF Sweep for spectrum coverage:**
 
-~~~bash
+```bash
 # Source-reviewed sequential scan, not simultaneous IQ or calibrated channel power.
 hackrf_sweep -f 1:6000 -g 16 -l 16 -w 1000000 -1 > sweep.csv
-~~~
+```
 
 #### High-Speed ADC Platforms
 

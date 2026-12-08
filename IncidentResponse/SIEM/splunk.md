@@ -214,10 +214,14 @@ sudo -u splunk /opt/splunk/bin/splunk start --accept-license
 #### Step 2.5: Enable Boot Start
 
 ```bash
-# Enable systemd service
-sudo /opt/splunk/bin/splunk enable boot-start -user splunk -systemd-managed 1
+# Stop splunkd first; enable boot-start refuses to run while Splunk is running
+sudo -u splunk /opt/splunk/bin/splunk stop
 
-# Verify service
+# Enable systemd service
+sudo /opt/splunk/bin/splunk enable boot-start -systemd-managed 1 -user splunk -group splunk
+
+# Start under systemd and verify service
+sudo systemctl start Splunkd
 sudo systemctl status Splunkd
 ```
 

@@ -1,12 +1,13 @@
 # 💻 CLI Programming & Automation
 
+**Development reference:** [Practical Programming Techniques](../../Programming/development-techniques.md) · [CLI & Development Environments](../../Programming/development-environment.md).
+
+
 **Build small, reviewable tools for IT operations, data assessment and defensive security.**
 
 [Data Engineering](../README.md) · [Programming Hub](../../Programming/README.md) · [Script collection](../../Scripts/README.md) · [Master guide](../../README.md) · [Responsible use](../../LEGAL.md)
 
 ## Start here
-
-**Development resources:** [Programming Techniques & Code Lifecycle](../../Programming/development-techniques.md) · [CLI & Reproducible Development Environments](../../Programming/development-environment.md).
 
 | I want to… | Start with |
 |---|---|

@@ -360,14 +360,14 @@ This page is the **Tsurugi execution environment** for the workflows in the repo
 |---|---|---|
 | [OSINT master guide](OSINT_GUIDE.md) | Methodology, legality, collection cycle | Follow this page for Tsurugi-specific OS setup |
 | [Manual investigation procedures](Playbook/investigation_guide.md) | Sequence domain, email, phone, username, crypto, reporting tasks | Manually verify every step and output |
-| [Investigator Playbook README](Playbook/README.md) | Experimental menu-driven case-directory prototype | **The README expressly states major modules and reporting are not implemented** |
+| [Investigator Playbook README](Playbook/README.md) | Experimental menu-driven case-directory prototype | **Partially implemented.** The numbered report actions and web UI are unfinished; see its feature matrix |
 | [Email OSINT](scripts/Email_OSINT.md) | Optional research with reviewed API access | Third-party keys, ToS, PII restrictions; documentation includes scripts, not guaranteed Tsurugi packages |
 | [Domain/IP Recon](scripts/Domain_IP_Recon.md) | Domain infrastructure workflow | Contains active scanning; disable until scanning is explicitly in scope |
 | [Phone OSINT](scripts/Phone_OSINT.md) | Phone-number workflow | Some lookups need keys and may provide unreliable personal-data attribution |
 | [OSINT cheatsheet](OSINT_CHEATSHEET.md) | Terminal reference | Check each installed tool's syntax/version |
 | [OPSEC](../OPSEC/README.md) | Privacy, compartmentalization, VPN practices | Profile-switching alone provides no anonymity |
 
-**Prototype warning:** At the time of this update, [`Playbook/README.md`](Playbook/README.md) says that `osint_investigator.sh` implements case-directory creation and a config template only. It identifies the investigation menu, evidence hashing, chain-of-custody and report-generation features as **unimplemented**. Do not use the prototype as an evidence collection system, or rely on older descriptions of unsupported flags, until code and tests substantiate them.
+**Prototype warning:** [`Playbook/README.md`](Playbook/README.md) documents a partially implemented toolkit. Case management, the email/phone/domain/IP/username collectors and SHA-256 evidence capture are implemented. The numbered report-menu entries are not wired up and `web_interface.py` is absent. It is not a certified evidence system; do not rely on older descriptions of unsupported flags until code and tests substantiate them.
 
 If you elect to test any PNWC installer, do so **first in a disposable VM snapshot as a normal user**, read its pinning and compatibility notes, and check that it will not overwrite Tsurugi's packaged tools or custom configuration. It is not required to use the manual methods above.
 

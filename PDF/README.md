@@ -820,7 +820,7 @@ We welcome high-quality PDF contributions from security professionals.
 
 ### Certification Preparation
 
-- **OSCP**: Offensive Security Certified Professional
+- **OSCP / OSCP+**: OffSec Certified Professional
 - **CEH**: Certified Ethical Hacker
 - **GPEN**: GIAC Penetration Tester
 - **GWAPT**: GIAC Web Application Penetration Tester

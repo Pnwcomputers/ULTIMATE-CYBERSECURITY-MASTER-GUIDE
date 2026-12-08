@@ -386,8 +386,8 @@ Target: 915 MHz, want ≤ 1.5:1, ISM band 902–928 MHz.
 
 **Initial sweep result:**
 ```
-Marker 1 (minimum): 878.4 MHz, SWR 1.31:1, RL −17.6 dB
-Marker 2 @ 915 MHz: SWR 2.42:1, Z = 41.3 + j27.8 Ω
+Marker 1 (minimum): 878.4 MHz, SWR 1.31:1, RL 17.6 dB
+Marker 2 @ 915 MHz: SWR 1.88:1, Z = 41.3 + j27.8 Ω
 ```
 
 **Diagnosis:** Resonance is 36.6 MHz low. At 915 MHz the impedance is
@@ -396,7 +396,7 @@ Marker 2 @ 915 MHz: SWR 2.42:1, Z = 41.3 + j27.8 Ω
 **Correction:**
 ```
 Required frequency shift = 915 / 878.4 = 1.0417  → +4.17%
-Required length change   = −4.17%
+Required length change   = 1 − 878.4/915 ≈ −4.0%
 ```
 
 Whip is a quarter-wave at ~878 MHz. Theoretical quarter wave at 878.4 MHz with
@@ -404,7 +404,7 @@ VF ≈ 0.95:
 ```
 λ/4 = (71.3 / 878.4) m = 8.12 cm
 ```
-Trim 4.17% of 8.12 cm = **3.4 mm**.
+Trim 4.0% of 8.12 cm ≈ **3.3 mm**.
 
 **Practice:** trim **2 mm** first, re-sweep. Iterate. You can always remove more
 metal; you cannot put it back.
@@ -412,15 +412,15 @@ metal; you cannot put it back.
 **After 2 mm:**
 ```
 Marker 1: 900.1 MHz, SWR 1.22:1
-Marker 2 @ 915 MHz: SWR 1.58:1, Z = 44.8 + j9.1 Ω
+Marker 2 @ 915 MHz: SWR 1.25:1, Z = 44.8 + j9.1 Ω
 ```
 
 Moving the right way. Trim another 1.5 mm.
 
 **After a further 1.5 mm:**
 ```
-Marker 1: 916.8 MHz, SWR 1.14:1, RL −23.8 dB
-Marker 2 @ 915 MHz: SWR 1.16:1, Z = 48.2 − j3.4 Ω
+Marker 1: 916.8 MHz, SWR 1.14:1, RL 23.8 dB
+Marker 2 @ 915 MHz: SWR 1.08:1, Z = 48.2 − j3.4 Ω
 2:1 SWR bandwidth: 881 – 954 MHz  ✓ covers 902–928 comfortably
 ```
 

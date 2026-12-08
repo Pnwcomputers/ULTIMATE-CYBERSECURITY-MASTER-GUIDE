@@ -140,7 +140,7 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 
 ## 🔴 Why Space Security Matters Now
 
-- **Proliferated LEO constellations** (Starlink, OneWeb, Kuiper) serve millions of users and carry critical infrastructure traffic
+- **Proliferated LEO constellations** (Starlink, OneWeb, Amazon Leo, formerly Project Kuiper) serve millions of users and carry critical infrastructure traffic
 - **GNSS is everywhere**: financial systems, power grids, cellular networks, aviation, maritime, and autonomous vehicles all depend on GPS/Galileo/GLONASS timing and positioning
 - **Military dependence on commercial SATCOM**: DoD and allied forces rely heavily on commercial satellite communications for operations
 - **Nation-state ASAT programs**: Russia, China, Iran, and North Korea actively develop kinetic and cyber capabilities targeting space systems
@@ -180,7 +180,7 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 | [**GNU Radio**](https://www.gnuradio.org/) | SDR signal processing framework | Core platform for all RF analysis |
 | [**SDR#**](https://airspy.com/download/) / [**GQRX**](https://www.gqrx.dk/) / [**SDR++**](https://github.com/AlexandreRouma/SDRPlusPlus) | SDR receiver GUI | Spectrum monitoring and visualization |
 | [**gr-satellites**](https://github.com/daniestevez/gr-satellites) | Satellite signal decoder | Supports dozens of amateur/CubeSat formats |
-| [**SatDump**](https://github.com/SatDump/SatDump) | Satellite data decoder | NOAA, Meteor, MetOp weather satellites |
+| [**SatDump**](https://github.com/SatDump/SatDump) | Satellite data decoder | Meteor, MetOp and other weather satellites (legacy NOAA POES decommissioned 2025) |
 | [**HackRF One**](https://greatscottgadgets.com/hackrf/one/) | Half-duplex transceiver (1 MHz – 6 GHz; cannot transmit and receive simultaneously) | TX capability: authorized lab use only |
 | [**USRP B210**](https://www.ettus.com/all-products/ub210-kit/) | High-performance SDR (70 MHz – 6 GHz) | Research-grade wideband analysis |
 | [**RTL-SDR**](https://www.rtl-sdr.com/) | Receive-only SDR (500 kHz – 1.75 GHz) | Passive monitoring, entry-level |
@@ -286,7 +286,7 @@ USERS EXPLICITLY ACKNOWLEDGE:
 | CCSDS 350.0-G-3 | *The Application of Security to CCSDS Protocols* |
 | CCSDS 351.0-M-1 | *Security Architecture for Space Data Systems* |
 | NIST SP 800-53 Rev 5 | Control families applicable to space (SA, SI, SC, AU) |
-| NIST IR 8270 | *An Overview of Cybersecurity for Commercial Satellite Operations* |
+| NIST IR 8270 | *Introduction to Cybersecurity for Commercial Satellite Operations* (final, July 2023) |
 | CISA Guidance | *Space Systems Critical Infrastructure Security and Resilience* |
 | Aerospace Corp | *Defending Space Systems from Cyber Threats* |
 
@@ -297,8 +297,8 @@ USERS EXPLICITLY ACKNOWLEDGE:
 |----------|-------------|
 | [Hack-A-Sat](https://afresearchlab.com/technology/hack-a-sat/) | CTF run by US Space Force / AFRL (2020–2023; see the [challenge archive](https://github.com/deptofdefense/hack-a-sat-library)) |
 | [DEF CON Aerospace Village](https://aerospacevillage.org/) | Aerospace security community and talks |
-| [IOActive: SATCOM Security](https://ioactive.com/resources/white-papers/) | Pre-auth RCE research across major SATCOM vendors (2014, 2020) |
-| [Black Hat 2020: Ruben Santamarta](https://www.blackhat.com/us-20/briefings/schedule/#a-decade-after-stuxnet-satcom-is-still-broken-20511) | Revisited SATCOM vulnerabilities; aviation implications |
+| [IOActive: SATCOM Security](https://ioactive.com/resources/white-papers/) | Pre-auth RCE research across major SATCOM vendors (2014, 2018) |
+| [Black Hat USA 2018: Ruben Santamarta, *Last Call for SATCOM Security*](https://i.blackhat.com/us-18/Thu-August-9/us-18-Santamarta-Last-Call-For-Satcom-Security.pdf) | Revisited SATCOM vulnerabilities; aviation implications |
 | DEF CON 30 (2022): Starlink (original video unavailable on 2026-11-11) | Historical physical fault-injection research; locate verified original recording before citing playback |
 
 ### Online Resources

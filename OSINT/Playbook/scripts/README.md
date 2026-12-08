@@ -29,14 +29,17 @@ These scripts are automatically detected by `toolkit_integration.sh` and can be 
 Full domain/IP reconnaissance including:
 - theHarvester integration
 - CriminalIP, HIBP, LeakLookup, Netlas APIs
-- Nmap, RustScan, WhatWeb, Nuclei, Dirsearch scanning
+- Nmap, RustScan, WhatWeb, Nuclei, Dirsearch scanning (only with `-a`/`--active`)
 - Master summary report generation
 
+**Passive by default.** Without `-a`/`--active` the script only queries third-party providers and sends nothing to the targets. With `--active` it scans the `-d` domain and the IPs you supply with `-i`/`-f` only. IPs that theHarvester discovers are always looked up passively and never scanned. Use `--active` only when written scope covers every target.
+
 ```bash
-./scammer_audit.sh -d example.com                    # Domain investigation
-./scammer_audit.sh -i 192.0.2.10                     # IP investigation
-./scammer_audit.sh -d example.com -e scam@example.test  # Combined
-./scammer_audit.sh -q -d example.com                 # Quick mode
+./scammer_audit.sh -d example.com                    # Passive domain investigation
+./scammer_audit.sh -i 192.0.2.10                     # Passive IP lookups
+./scammer_audit.sh -d example.com -e scam@example.test  # Combined, passive
+./scammer_audit.sh --active -d example.com -i 192.0.2.10  # In-scope active scan
+./scammer_audit.sh --active -q -d example.com        # Active, quick mode
 ```
 
 ### email_audit.sh

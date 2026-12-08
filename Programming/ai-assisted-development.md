@@ -9,6 +9,7 @@ Use hosted or local coding assistants while retaining ownership of design, priva
 | Tool / layer | Best fit | Official documentation |
 |---|---|---|
 | OpenAI Codex | Agentic repository work with sandbox and approval controls | [Security](https://learn.chatgpt.com/docs/agent-approvals-security) |
+| GitHub Copilot CLI | Terminal coding and GitHub workflows | [Official guide](https://docs.github.com/en/copilot/how-tos/copilot-cli) |
 | Claude Code | Terminal coding agent with configurable permissions | [Permissions](https://code.claude.com/docs/en/permissions) |
 | Aider | Git-oriented terminal pair programming, including local models | [Ollama integration](https://aider.chat/docs/llms/ollama.html) |
 | OpenCode | Provider-configurable coding agent | [Providers](https://opencode.ai/docs/providers/) |
@@ -103,6 +104,10 @@ flowchart TD
 
 For shared servers, use an authenticated private gateway, restricted firewall rules, per-user project/credential isolation, quotas and limited logs. A VPN alone is not per-user authorization. Review remote embeddings, indexing and telemetry. See [Continue's Ollama setup](https://docs.continue.dev/guides/ollama-guide) and [vLLM](https://docs.vllm.ai/en/latest/).
 
+### Ollama Integrations
+
+With the corresponding clients installed, Ollama documents `ollama launch opencode` and `ollama launch codex`. Choose a locally installed model explicitly; these integrations can also offer cloud models. Confirm actual routing and tool support. `ollama ps` reports running models and processor/context information. Ollama recommends at least 64k context for coding/agent workflows, but model and hardware limits vary. See [Codex integration](https://docs.ollama.com/integrations/codex), [OpenCode integration](https://docs.ollama.com/integrations/opencode), and [Codex CLI](https://developers.openai.com/codex/cli).
+
 ## Hardware & Evaluation
 
 Parameter count, weight quantization, context length, KV cache, runtime overhead and concurrency affect memory. Seven billion parameters at four bits is approximately 3.5 GB of raw weight data before overhead. Actual files and memory usage vary. Benchmark CPU and GPU options on representative tasks instead of assuming a fixed hardware requirement.
@@ -134,6 +139,9 @@ Quantization can reduce quality. Record model ID, quantization, runtime version 
 Prompt instructions alone cannot reliably enforce security. Use OS and repository controls; do not let an agent independently merge its own changes or deploy to production.
 
 ## Related Guides
+
+- [Issue-to-release workflow](./development-workflow.md)
+- [AI verification and audits](../AI/verification-and-ai-audits.md)
 
 - [AI engineering handbook](../AI/README.md#ai-engineering--agent-operations-handbook)
 - [Offline LLM setup](../AI/offline-llm.md)

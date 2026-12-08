@@ -172,7 +172,8 @@ before decoding.
 hackrf_transfer -r capture.iq -f 437500000 -s 2000000 -g 40 -l 32
 
 # SatDump example for a signal and receiver supported by the installed build.
-satdump live noaa_hrpt baseband --source airspy --samplerate 6e6 --frequency 1707e6
+# Legacy NOAA POES (NOAA-15/18/19) were decommissioned in 2025; this uses MetOp AHRPT.
+satdump live metop_ahrpt metop_output --source airspy --samplerate 6e6 --frequency 1701.3e6
 
 # Replace SATELLITE_NAME with a supported decoder, and CAPTURE.c64 with a
 # converted complex64 IQ recording. --iq is a flag; it does not take a filename.

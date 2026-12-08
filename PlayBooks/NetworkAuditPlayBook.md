@@ -528,7 +528,7 @@ Notes: [Any relevant observations]
 
 **Example Entry:**
 ```
-2025-10-23 14:32:15 PST - Wireless Network Scan Initiated
+2025-10-23 14:32:15 PDT (UTC-07:00) - Wireless Network Scan Initiated
 Tool: Airodump-ng v1.7
 Target: Corporate Network Vicinity (Building A)
 Purpose: Identify all wireless networks and access points

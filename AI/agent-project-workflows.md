@@ -1,6 +1,9 @@
 # Project and Agent Workflows: Goals, Milestones, Lanes and Resuming Work
 
-**Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md) · [Practical programming techniques](../Programming/development-techniques.md).
+**Additional development resources:** [Practical Programming Techniques](../Programming/development-techniques.md).
+
+**Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
+
 
 _Last reviewed: 2026-11-24_
 

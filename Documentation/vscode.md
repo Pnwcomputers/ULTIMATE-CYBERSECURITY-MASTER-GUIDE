@@ -1,5 +1,8 @@
 # Visual Studio Code: The Ultimate Developer Setup Guide
 
+**Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
+
+
 Visual Studio Code (VS Code) is the industry standard for modern software development. Whether you are building web applications, writing Python scripts, or managing embedded systems, a properly configured VS Code environment will exponentially increase your productivity.
 
 ## 🎯 Purpose
@@ -63,7 +66,7 @@ If your projects extend beyond software into microcontrollers (Arduino, ESP32, S
 
 AI coding tools are transforming development by generating boilerplate, writing tests, and explaining complex logic. Add one of these top-tier AI assistants to your environment:
 
-* **[GitHub Copilot:](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot)** The industry standard. It acts as an advanced autocomplete, suggesting whole lines or entire functions as you type. *(Requires a paid subscription or GitHub Student Developer Pack).*
+* **[GitHub Copilot:](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot)** The industry standard. It acts as an advanced autocomplete, suggesting whole lines or entire functions as you type. *(Copilot Free is available with any GitHub account, with monthly limits; paid Pro/Pro+ plans remove or raise the limits; verified students get Pro free.)*
 * **[Gemini Code Assist:](https://marketplace.visualstudio.com/items?itemName=Google.geminicodeassist)** Google's enterprise-grade AI assistant, offering robust code generation, chat capabilities, and deep integration for broader workflows.
 * **[Claude Code for VS Code:](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)** Work with Claude directly in your codebase. Build, debug, and deploy from within your workspace.
 * **[Cline:](https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev)** Excellent alternative if you are looking for free-tier capabilities or different AI models to test within your workspace. Cline can also be setup to handle complex software development tasks step-by-step.

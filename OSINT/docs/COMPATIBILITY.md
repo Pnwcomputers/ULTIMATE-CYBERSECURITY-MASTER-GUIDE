@@ -64,7 +64,7 @@ go version
 
 ## Known Issues
 
-- **masscan** requires root (`sudo`) for raw packet sending — wrap with `sudo masscan` or run the investigator script as root
+- **masscan** needs raw-socket privileges — if an authorized test requires it, run that one command with `sudo masscan …`. `osint_investigator.sh` does not call masscan; do not run it or its installer as root
 - **wkhtmltopdf** was removed from Debian testing on 2025-02-05 and is not packaged for Debian 13 or Kali Rolling (Debian 12 still has 0.12.6); the upstream project is archived, so prefer another pandoc PDF engine where possible ([Debian tracker](https://tracker.debian.org/pkg/wkhtmltopdf))
 - **holehe** may show false negatives on some platforms due to anti-bot measures — results are best-effort
 - **theHarvester** from apt on Kali may lag behind the GitHub version; install from source for the latest data sources

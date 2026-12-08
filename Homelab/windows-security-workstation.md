@@ -1,5 +1,8 @@
 # 🪟 Windows Security Workstation: Bare Metal & VM Toolkit
 
+**Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
+
+
 _Last reviewed: 2026-12-04_
 
 > [!CAUTION]
