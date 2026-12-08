@@ -60,6 +60,10 @@ Use a trusted package manager, installer controller or CI job for managed instal
 
 Test ordinary success and exceptions, permission failures, independent concurrent scratch spaces and restart after an abrupt failure. Retention requirements override cleanup. Unexpected executable disappearance, deleted logs or inconsistent artifact history warrant investigation; disappearance alone does not prove malicious behavior.
 
+## Offline Lifecycle Lab
+
+Run the [offline lifecycle lab](./labs/README.md) to see deterministic output, idempotent publication, private staging and failure-path tests together. Its report is synthetic and deliberately lives in a temporary workspace; real evidence and audit records must be retained outside disposable scratch space. The lab does not delete its executable or any existing user files.
+
 ## Temporary Feature Flags
 
 A temporary release flag needs an owner, expiry or migration milestone, acceptance criteria, tests for both states and a reviewed removal change. CI can report overdue flags. Long-lived operational switches have different lifecycle requirements; flags do not replace authorization. See [Feature Toggles](https://martinfowler.com/articles/feature-toggles.html).
