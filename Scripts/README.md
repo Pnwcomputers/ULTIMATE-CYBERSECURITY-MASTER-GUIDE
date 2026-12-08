@@ -7,6 +7,9 @@ requires a separate metadata parser. Use it on systems you are authorized to exa
 
 # 💻 Security Scripts & Tools
 
+**Development reference:** [Practical Programming Techniques](../Programming/development-techniques.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
+
+
 **Find by purpose and language:** the generated [Script & Program Index](../Programming/script-index.md) lists all scripts with retired/historical status. [Programming Hub](../Programming/README.md) has tested programs, recipes and templates.
 **Learn before you reuse:** [CLI Programming & Automation](../Data-Engineering/CLI-Programming/README.md) explains tool selection, cross-language inputs and outputs, and complete offline practice programs.
 **Legacy script collection:** [Cypherpunk toolkit review](../Documentation/cypherpunk-pentesting-toolkit-review.md) provides safe source attribution and Python 2 → Python 3 modernization cautions. It does not add third-party executables or payloads.

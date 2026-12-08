@@ -29,6 +29,10 @@ This section teaches programming the way a working IT and security technician us
 | Copy a working snippet for a common task in four languages | [Code Recipes](./code-recipes.md) |
 | Start a new script from a safe skeleton | [Script Templates](./templates/README.md) |
 | Find code that already exists in this repository | [Script & Program Index](./script-index.md) (all 300+ files by purpose and language) |
+| Maintainable patterns, cleanup and performance | [Practical Programming Techniques](./development-techniques.md) |
+| Set up a reproducible CLI workstation | [CLI & Development Environments](./development-environment.md) |
+| Organize, test, review and release code | [Testing & Release Workflow](./development-workflow.md) |
+| Use hosted and local coding agents safely | [AI Coding & Self-Hosted Agents](./ai-assisted-development.md) |
 
 ## What Is In This Section
 

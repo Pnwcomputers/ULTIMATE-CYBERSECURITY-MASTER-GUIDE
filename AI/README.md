@@ -1,5 +1,8 @@
 # 🤖 AI Cybersecurity Resources
 
+**Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
+
+
 <div align="center">
 
 **AI, Machine Learning, and Generative Intelligence resources applied to cybersecurity**

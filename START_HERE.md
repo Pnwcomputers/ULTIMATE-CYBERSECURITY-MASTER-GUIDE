@@ -30,6 +30,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | Goal | Recommended Route |
 |---|---|
 | **Learn programming for security & IT** | [Programming Hub](Programming/README.md) → [Languages Compared](Programming/languages-compared.md) → [Complete Programs](Programming/complete-programs.md) → [Script & Program Index](Programming/script-index.md) |
+| **Set up an efficient development workflow** | [Practical Programming Techniques](./Programming/development-techniques.md) → [CLI & Development Environments](./Programming/development-environment.md) → [Testing & Release Workflow](./Programming/development-workflow.md) → [AI Coding & Self-Hosted Agents](./Programming/ai-assisted-development.md) |
 | **Write or reuse CLI automation** | [CLI Programming & Automation](Data-Engineering/CLI-Programming/README.md) → [Scripts inventory](Scripts/README.md) → [Data pipeline guidance](Data-Engineering/data_pipelines.md). |
 | **New to Cybersecurity** | Start with [Ultimate Master Guide](ultimate_cybersecurity_master_guide.md) → Part I (Foundations) |
 | **Understand Everyday Algorithms & Their Security Uses** | [Algorithm Index](Algorithms/README.md) → [Complexity & Data Structures](Algorithms/foundations-and-complexity.md) → [Graphs & Routing](Algorithms/graphs-and-routing.md) → [Offline Labs](Algorithms/labs.md) |

@@ -1,5 +1,8 @@
 # 🏠 Cybersecurity Homelab
 
+**Development reference:** [CLI & Development Environments](../Programming/development-environment.md) · [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
+
+
 <div align="center">
 
 **Building, configuring, and maintaining isolated environments for offensive and defensive research**
