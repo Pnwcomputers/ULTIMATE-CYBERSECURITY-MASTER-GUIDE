@@ -1,5 +1,7 @@
 # Debugging, Testing, Secure Delivery & Maintenance
 
+**Advanced developer handbook:** [Automated release engineering](Handbook/release-engineering.md) · [Specification & test-driven AI](Handbook/spec-and-test-driven-ai.md).
+
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/project-playbooks.md).
 
 Make changes measurable, reviewable and reversible for IT scripts, firmware, documentation and AI-generated patches. This reference expands the testing and delivery gates in the [issue-to-release workflow](./development-workflow.md).

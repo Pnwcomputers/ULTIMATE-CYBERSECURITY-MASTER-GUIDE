@@ -1,5 +1,7 @@
 # Circuit Design & Device Engineering
 
+**Advanced developer handbook:** [Compiler optimization & build caching](../../Programming/Handbook/compiler-optimization-and-caching.md) · [Automated release engineering](../../Programming/Handbook/release-engineering.md).
+
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../../Programming/Handbook/README.md) · [Applied reference](../../Programming/Handbook/project-playbooks.md).
 
 **Development resources:** [Practical programming techniques](../../Programming/development-techniques.md) · [CLI & development environment setup](../../Programming/development-environment.md).
