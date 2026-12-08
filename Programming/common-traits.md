@@ -59,7 +59,7 @@ Defining things at the top is a *good habit everywhere*, but in some languages i
 
 ## 3. One Program, Four Languages
 
-The same tiny tool (report which lines of a file are not valid port numbers), written in the shared layout. Section numbers in the comments match the table in section 1. The Python, Bash and Go versions were run against the same input and produced identical results.
+The same tiny tool (report which lines of a file are not valid port numbers), written in the shared layout. Section numbers in the comments match the table in section 1. The Python, Bash and Go versions were run against the same input and produced identical results for that input (Go's `strconv.Atoi` also accepts a leading `+`/`-`, so the Go version treats `+80` as valid where Python and Bash reject it).
 
 ```python
 #!/usr/bin/env python3

@@ -67,7 +67,7 @@ The manifest is maintained at [archive_manifest.json](archive_manifest.json); a 
 ## Critical Compatibility & Risk Notes
 
 - The **6 remaining syntax-failing files** contain Python 2 patterns such as print statements; modernizing print alone is insufficient when libraries like `Queue`, `urllib2`, `BaseHTTPServer` or byte/string semantics changed. Python 2 is end-of-life and is not a recommended mitigation.
-- Historical credential testing, active enumeration, exploitation, remote shells and file-serving examples must **not** run on customer networks merely because their source is present. `enumeration/ad_self_service_miner.py` explicitly disables certificate verification; do not treat that as a safe default.
+- Historical credential testing, active enumeration, exploitation, remote shells and file-serving examples must **not** run on customer networks merely because their source is present. `enumeration/ad_self_service_miner.py` formerly disabled certificate verification; it is now an inert notice. Do not restore that pattern.
 - `osint/shodan_ip.py` contains an empty API key placeholder. Do not embed real secrets in this public repository. Live providers and billing/terms remain unverified.
 - `cloud/s3browse.go` is also an unfinished Go sketch; it is not covered by the Python-only count.
 - The practical upgrade path is to **write a separate supported Python 3 utility** with tests and explicit scope rather than mechanically converting or executing old, poorly understood attack tools. No untested operational replacement was introduced in this review.
