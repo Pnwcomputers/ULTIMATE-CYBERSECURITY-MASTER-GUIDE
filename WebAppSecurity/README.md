@@ -1,5 +1,7 @@
 # 🕸️ Web Application Security
 
+**Development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
+
 <div align="center">
 
 **Methodology, OWASP Top 10, and tooling for authorized web application security assessment**
