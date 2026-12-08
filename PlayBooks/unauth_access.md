@@ -117,7 +117,7 @@ Event ID 4769 - Kerberos service ticket requested
 **Splunk Query - Failed Logins:**
 
 ```spl
-index=windows sourcetype="WinEventLog:Security" EventCode=4625
+index=windows source="WinEventLog:Security" EventCode=4625
 | stats count by Account_Name, Source_Network_Address, Failure_Reason
 | where count > 5
 | sort -count
@@ -126,7 +126,7 @@ index=windows sourcetype="WinEventLog:Security" EventCode=4625
 **Splunk Query - Successes and Failures Within the Same 30-Minute Window (Triage):**
 
 ```spl
-index=windows sourcetype="WinEventLog:Security" (EventCode=4625 OR EventCode=4624)
+index=windows source="WinEventLog:Security" (EventCode=4625 OR EventCode=4624)
 | eval target_user=coalesce(Account_Name, TargetUserName)
 | eval source_ip=coalesce(Source_Network_Address, IpAddress)
 | where isnotnull(target_user) AND isnotnull(source_ip)
@@ -305,7 +305,7 @@ Get-MgUser -UserId jsmith@example.com | Format-List
 
 ```spl
 # Windows - Success after failures from same IP
-index=windows sourcetype="WinEventLog:Security" EventCode=4624 
+index=windows source="WinEventLog:Security" EventCode=4624 
   Account_Name="jsmith" Source_Network_Address="203.0.113.19"
 | table _time, Account_Name, Logon_Type, Source_Network_Address
 ```
@@ -741,10 +741,13 @@ VERIFICATION
 
 ```powershell
 # Exchange Online - Message trace
-Get-MessageTrace -SenderAddress jsmith@example.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date)
+Get-MessageTraceV2 -SenderAddress jsmith@example.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date)  # requires ExchangeOnlineManagement 3.7.0+
 
 # Mailbox audit log
 Search-UnifiedAuditLog -UserIds jsmith@example.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -RecordType ExchangeItem
+
+# Mail-read evidence (MailItemsAccessed, RecordType ExchangeItemAggregated)
+Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds jsmith@example.com -Operations MailItemsAccessed -ResultSize 5000
 ```
 
 **Unified Audit Log:**
@@ -784,7 +787,7 @@ AzureActivity
 
 | Question | Investigation Method |
 |----------|---------------------|
-| What emails were read? | Mailbox audit log |
+| What emails were read? | MailItemsAccessed audit records (RecordType ExchangeItemAggregated; check IsThrottled) |
 | What emails were sent? | Message trace |
 | What files were accessed? | SharePoint/OneDrive audit |
 | What files were downloaded? | File operation logs |
@@ -888,7 +891,7 @@ SigninLogs
 **Splunk Alert:**
 
 ```spl
-index=windows sourcetype="WinEventLog:Security" EventCode=4625
+index=windows source="WinEventLog:Security" EventCode=4625
 | bucket _time span=5m
 | stats count by Account_Name, Source_Network_Address, _time
 | where count > 10

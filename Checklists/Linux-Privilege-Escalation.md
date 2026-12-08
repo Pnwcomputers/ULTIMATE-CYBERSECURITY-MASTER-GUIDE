@@ -10,7 +10,7 @@ _Common Linux local privilege escalation vectors._
 
 **Purpose:** Covers the path from an unprivileged shell on a Linux host to root - the standard set of misconfigurations and kernel vulnerabilities that show up repeatedly across real-world Linux systems and CTF-style privilege escalation challenges alike. Unlike the AD-focused checklists in this repo, most items here are host-local rather than network/protocol-based.
  
-**Function:** The list spans three categories: kernel-level vulnerabilities (Dirty Cow, Baron Samedit - actual CVEs with specific affected version ranges), misconfiguration abuse (SUID binaries, sudo permissions, cron jobs, PATH hijacking - legitimate system features configured too permissively), and technique classes rather than single bugs (wildcard injection is a pattern that applies to any privileged script calling `tar`/`rsync`/`chown` unsafely, not a single fixed vulnerability).
+**Function:** The list spans three categories: named CVEs with specific affected version ranges (Dirty COW in the Linux kernel; Baron Samedit in the setuid `sudo` binary), misconfiguration abuse (SUID binaries, sudo permissions, cron jobs, PATH hijacking - legitimate system features configured too permissively), and technique classes rather than single bugs (wildcard injection is a pattern that applies to any privileged script calling `tar`/`rsync`/`chown` unsafely, not a single fixed vulnerability).
  
 **Goal:** Identify, classify and remediate verified Linux local privilege risks and distinguish configuration exposure from a confirmed exploit path. Kernel/package vulnerability handling and sudo/SUID/cron permission hardening have different evidence and remediation requirements; never equate a scan match with proven root compromise.
  
