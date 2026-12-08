@@ -502,8 +502,7 @@ Repair by resetting the watermark and rerunning:
 ```bash
 python3 -c "
 import sqlite3; c=sqlite3.connect('warehouse.db')
-with c: c.execute(\"UPDATE pipeline_state SET watermark='1970-01-01T00:00:00+00:00'
-                   WHERE pipeline='assets'\")"
+with c: c.execute(\"UPDATE pipeline_state SET watermark='1970-01-01T00:00:00+00:00' WHERE pipeline='assets'\")"
 python3 elt.py
 python3 elt.py reconcile
 ```
