@@ -1,8 +1,16 @@
 # 📚 Technical Documentation
 
-**Additional development resources:** [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md).
+**Start here**
 
-**Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
+| Resource | Best for |
+|---|---|
+| [Find every reference](../DOCUMENTATION_INDEX.md) | Complete documentation catalog |
+| [CLI field commands](./devhints-cli-field-reference.md) | Command-line and operations reference |
+| [Portable device guides](./portable-device-checkouts.md) | Hardware selection and checkouts |
+| [Check lab evidence](./LAB-VERIFICATION-MATRIX.md) | Scope and verification limitations |
+
+
+**Development references:** [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md) · [CLI & Development Environments](../Programming/development-environment.md).
 
 
 [Portable Device Checkouts](./portable-device-checkouts.md) · [Flipper Firmware Comparison](./flipper-firmware-comparison.md) · [SD Card Data & Resources](./portable-device-sd-data.md)

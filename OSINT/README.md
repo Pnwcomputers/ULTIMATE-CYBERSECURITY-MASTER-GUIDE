@@ -1,4 +1,14 @@
 # 🔍 OSINT (Open Source Intelligence) Resources
+
+**Start here**
+
+| Resource | Best for |
+|---|---|
+| [Learn OSINT foundations](./OSINT_GUIDE.md) | Methodology and reference material |
+| [Find tools](./OSINT_TOOLS_CATALOG.md) | Tool selection and limitations |
+| [Plan an investigation](./Playbook/README.md) | Evidence-led case workflow |
+| [Verify sources](./bellingcat-source-verification.md) | Corroboration, uncertainty and provenance |
+
 **Historical OSINT/CTF recon reading:** [Cypherpunk toolkit curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) flags outdated people-search links and separates public challenge research from live-person targeting.
 
 

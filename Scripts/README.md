@@ -1,3 +1,16 @@
+# 💻 Security Scripts & Tools
+
+**Start here**
+
+| Resource | Best for |
+|---|---|
+| [Find a program](../Programming/script-index.md) | Generated purpose/language catalog |
+| [Learn programming](../Programming/README.md) | Tested examples and templates |
+| [Build CLI automation](../Data-Engineering/CLI-Programming/README.md) | Interchange contracts and practice labs |
+| [Check historical status](./GO/README.md) | Legacy collection and runtime limitations |
+| [Review dependencies](./PINNING.md) | Version and dependency policy |
+
+
 > **Runtime status:** The [historical collection](GO/README.md) includes Python 2 examples and an unfinished Go sketch. Listing a script here does not certify that it runs on a current system.
 
 The read-only [Windows Recycle Bin inventory](Python/dump_recyclebin.py) lists entries in
@@ -5,11 +18,8 @@ accessible SID folders on the system drive and reports an incomplete result if a
 cannot be read. It lists storage filenames. Reading original paths and deletion times
 requires a separate metadata parser. Use it on systems you are authorized to examine.
 
-# 💻 Security Scripts & Tools
 
-**Additional development resources:** [CLI & Development Environments](../Programming/development-environment.md) · [Program Lifecycle & Self-Cleanup](../Programming/program-lifecycle-and-cleanup.md).
-
-**Development reference:** [Practical Programming Techniques](../Programming/development-techniques.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
+**Development references:** [CLI & Development Environments](../Programming/development-environment.md) · [Program Lifecycle & Self-Cleanup](../Programming/program-lifecycle-and-cleanup.md) · [Practical Programming Techniques](../Programming/development-techniques.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
 
 
 **Find by purpose and language:** the generated [Script & Program Index](../Programming/script-index.md) lists all scripts with retired/historical status. [Programming Hub](../Programming/README.md) has tested programs, recipes and templates.

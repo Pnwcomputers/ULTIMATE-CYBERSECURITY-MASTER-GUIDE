@@ -1,5 +1,15 @@
 # 🔧 Hardware Hacking
 
+**Start here**
+
+| Resource | Best for |
+|---|---|
+| [Circuit design](./CircuitDesign/README.md) | Low-voltage embedded design and wiring |
+| [Choose device firmware](../Documentation/device-firmware-list.md) | Board-first compatibility and limitations |
+| [Portable device checkouts](../Documentation/portable-device-checkouts.md) | Hardware and field-work references |
+| [Development techniques](../Programming/development-techniques.md) | Maintainable firmware and automation |
+
+
 **Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md).
 
 [Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
