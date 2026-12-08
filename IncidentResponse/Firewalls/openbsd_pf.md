@@ -122,9 +122,9 @@ pfctl -sa                # show (almost) everything
 
 > **🔒 Remote-admin safety:** never `pfctl -f` a ruleset you haven't `-nf`-checked, and when working remotely, arrange an auto-revert so a mistake can't lock you out:
 > ```sh
-> pfctl -f /etc/pf.conf && sleep 60 && pfctl -f /etc/pf.conf.known-good
+> nohup sh -c 'pfctl -f /etc/pf.conf && sleep 60 && pfctl -f /etc/pf.conf.known-good' >/dev/null 2>&1 &
 > ```
-> Better still: a cron/at job that reloads the last-known-good ruleset in N minutes unless you cancel it.
+> Run it with `nohup` in the background so a dropped SSH session can't kill the revert; note the revert always runs after 60 s unless you cancel it. Better still: a cron/at job that reloads the last-known-good ruleset in N minutes unless you cancel it.
 
 ---
 
@@ -159,7 +159,7 @@ table <spamd> persist file "/etc/mail/spamd.block"        # loaded from file
 pfctl -t bruteforce -T show           # list entries
 pfctl -t bruteforce -T add 1.2.3.4    # add live
 pfctl -t bruteforce -T delete 1.2.3.4 # remove live
-pfctl -t bruteforce -T expire 86400   # drop entries idle > 1 day (cron this!)
+pfctl -t bruteforce -T expire 86400   # remove entries added (or stats-cleared) more than 1 day ago (cron this!)
 ```
 
 ### 🧼 Normalization (scrub) and antispoof
@@ -305,6 +305,9 @@ dmz_web = "10.0.2.10"
 match out on egress inet from { 10.0.0.0/24, 10.0.2.0/24 } to any nat-to (egress:0)
 
 block log all
+
+pass out on egress inet                 # LAN/DMZ traffic leaving to the Internet (NAT applied by the match rule)
+pass out on $dmz_if inet proto tcp to $dmz_web port { 80, 443 }   # redirected web traffic into the DMZ
 
 # Internet -> DMZ web only
 pass in on egress inet proto tcp to (egress) port { 80, 443 } rdr-to $dmz_web
@@ -542,10 +545,10 @@ pass in on egress proto tcp to port 22 \
 | `overload <bruteforce>` | A source that trips either limit is added to the table |
 | `flush global` | Immediately drop **all** of that source's existing states, not just new ones |
 
-**Don't let the table grow forever**; expire idle offenders on a schedule:
+**Don't let the table grow forever**; expire old entries on a schedule:
 
 ```sh
-# crontab: nightly, drop anyone quiet for 24h
+# crontab: nightly, drop entries added more than 24h ago
 0 3 * * *  /sbin/pfctl -t bruteforce -T expire 86400
 ```
 
@@ -554,7 +557,7 @@ Apply the same shape to web (`port { 80, 443 }`), SMTP, etc. Tune the numbers to
 ### 🧯 Global State Defense Knobs
 
 ```pf
-set optimization aggressive        # reap idle states faster under pressure
+set optimization aggressive        # shorter state timeouts at all times (less memory, but idle connections are dropped early)
 # Adaptive syncookies blunt SYN floods by only committing state once a handshake completes:
 set syncookies adaptive (start 25%, end 12%)
 ```
@@ -585,7 +588,7 @@ pass out log on egress proto tcp to any port smtp
 ```sh
 spamd-setup            # load/refresh lists (cron this; -b for blacklist-only)
 spamdb                 # inspect/manage the greylist + whitelist database
-spamdb -t -a trap@yourdomain.example   # add a greytrap bait address
+spamdb -T -a 'trap@yourdomain.example'   # add a greytrap (SPAMTRAP) bait address
 ```
 
 **Behavior:**

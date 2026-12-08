@@ -373,14 +373,21 @@ filter {
 # ============================================
 output {
   # Send to Elasticsearch
-  elasticsearch {
-    hosts => ["http://elasticsearch:9200"]
-    user => "logstash_writer"
-    password => "${LOGSTASH_WRITER_PASSWORD}"
-    index => "%{[@metadata][beat]}-%{[@metadata][version]}-%{+YYYY.MM.dd}"
-    
-    # For non-beat inputs, use a default index
-    # index => "logstash-%{+YYYY.MM.dd}"
+  if [@metadata][beat] {
+    elasticsearch {
+      hosts => ["http://elasticsearch:9200"]
+      user => "logstash_writer"
+      password => "${LOGSTASH_WRITER_PASSWORD}"
+      index => "%{[@metadata][beat]}-%{[@metadata][version]}-%{+YYYY.MM.dd}"
+    }
+  } else {
+    # For non-beat inputs (syslog on port 5000), use a default index
+    elasticsearch {
+      hosts => ["http://elasticsearch:9200"]
+      user => "logstash_writer"
+      password => "${LOGSTASH_WRITER_PASSWORD}"
+      index => "logstash-%{+YYYY.MM.dd}"
+    }
   }
 
   # Debug output (comment out in production)
@@ -610,7 +617,7 @@ Get-Service winlogbeat
 
 ```powershell
 # Load pre-built dashboards
-.\winlogbeat.exe setup --dashboards -E output.elasticsearch.hosts=["<ELK-SERVER-IP>:9200"] -E output.elasticsearch.username=<setup-user> -E output.elasticsearch.password=$env:ES_SETUP_PASSWORD
+.\winlogbeat.exe setup --dashboards -E output.logstash.enabled=false -E output.elasticsearch.hosts=["<ELK-SERVER-IP>:9200"] -E output.elasticsearch.username=<setup-user> -E output.elasticsearch.password=$env:ES_SETUP_PASSWORD -E setup.kibana.host=<ELK-SERVER-IP>:5601
 ```
 
 ---
