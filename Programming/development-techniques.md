@@ -23,52 +23,45 @@ Build maintainable, predictable utilities for IT operations, defensive security 
 | Branch by abstraction | Incremental component migration | Removing rollback prematurely |
 | Feature flags | Separate release from deployment | Permanent obsolete release flags |
 | Circuit breaker | Repeated dependency failure | Unbounded retries |
+| Transactions / compensating actions | Multi-step changes | Assuming remote effects roll back locally |
+| Declarative configuration | Repeatable environments | Unreviewed drift |
+| Exponential backoff with jitter | Transient retry-safe failures | Retrying permanent errors or unsafe writes |
+| Golden fixtures | Stable output contracts | Blindly approving changed output |
+| Code generation | Repeated schemas and clients | Hand editing generated files |
+| Lazy initialization | Expensive optional resources | Hiding failures until critical use |
+| Dependency inversion | Isolate changing infrastructure | Premature abstraction |
 | Structured logging | Diagnose operational failures | Logging secrets or customer records |
 
 Use the simplest pattern that meets the requirements. Profile before optimizing; see [Algorithms](../Algorithms/README.md).
 
-## Self-Deleting Code Vs. Self-Cleaning Design
+## Program Lifecycle & Cleanup
 
-Executable self-deletion removes a program's own file; self-modifying code alters instructions at runtime. Both complicate reproducibility, code signing, debugging and incident investigation. Neither is recommended as ordinary application design. File deletion does not demonstrate secure erasure or removal from backups and snapshots.
+See the dedicated [program lifecycle and cleanup guide](./program-lifecycle-and-cleanup.md) for distinctions between self-deleting, self-modifying, one-shot, self-healing and self-cleaning programs, language cleanup mechanisms, a synthetic scratch-workspace example and feature flag retirement. Preserve audit records and forensic originals.
 
-Prefer auditable lifecycle techniques:
+## Design an auditable utility
 
-- Scoped temporary resources that clean up generated scratch artifacts.
-- Temporary release flags with an owner, expiry, removal issue and reviewed deletion of obsolete branches.
-- An explicitly invoked uninstaller with a manifest, dry run, ownership checks, confirmation and logs. Preserve evidence, user data and recovery paths.
+~~~mermaid
+flowchart LR
+ A[CLI inputs] --> B[Validate and normalize]
+ B --> C[Pure decision logic]
+ C --> D[Plan]
+ D --> E{Explicit apply?}
+ E -->|No| F[Dry-run report]
+ E -->|Yes| G[Authorized changes]
+ G --> H[Verify and log]
+~~~
 
-### Safe Temporary Workspace Example
+For a workstation installer, separate discovery, desired-state comparison, plan, apply, verification and rollback. Stop dependent steps when prerequisites fail. Record package versions and outcomes, not secrets. On rerun, check actual state, not a previous success marker.
 
-```python
-from pathlib import Path
-from tempfile import TemporaryDirectory
+~~~python
+def missing_packages(installed: set[str], desired: set[str]) -> list[str]:
+    return sorted(desired - installed)
 
-def summarize_demo() -> str:
-    # Only synthetic scratch data created by this function.
-    with TemporaryDirectory(prefix="report-demo-") as scratch:
-        report = Path(scratch) / "preview.txt"
-        report.write_text("items=3\n", encoding="utf-8")
-        return report.read_text(encoding="utf-8")
+assert missing_packages({"git"}, {"git", "python"}) == ["python"]
+assert missing_packages({"git"}, {"git"}) == []
+~~~
 
-if __name__ == "__main__":
-    print(summarize_demo(), end="")
-```
-
-The context manager cleans up its own workspace during normal exit and ordinary exception unwinding. Abrupt termination and filesystem errors can interfere. Never put irreplaceable evidence in a temporary workspace. See [Python tempfile](https://docs.python.org/3/library/tempfile.html).
-
-### Expiring Feature Flags
-
-| Field | Example |
-|---|---|
-| Flag | `new_report_format` |
-| Owner | Reporting maintainer |
-| Removal condition | All consumers migrated to new schema |
-| Expiry | Recorded date or milestone |
-| Verification | Test both states and rehearse rollback |
-| Cleanup | Reviewed PR removes old branch and flag |
-| Evidence | Retain issue, PR and tests |
-
-CI can report overdue flags rather than automatically rewriting deployed code. Long-lived operational switches have different lifecycle requirements. Flags are not a substitute for authorization. See [Feature Toggles](https://martinfowler.com/articles/feature-toggles.html).
+Put package-manager calls in an adapter tested on disposable VMs. Pass subprocess arguments as arrays and validate values rather than interpolating shell commands.
 
 ## Defensive Automation Contracts
 
@@ -77,6 +70,12 @@ Define input and output schemas, timeouts, permissions, side effects and exit co
 When invoking another process, prefer a Python argument list with `subprocess.run`, `check=True` and a timeout rather than constructing shell commands. Validate operands, too: argument lists do not prevent every kind of option injection. Do not pass credentials in arguments. See [Python subprocess](https://docs.python.org/3/library/subprocess.html).
 
 For installers and migrations, separate inspect, plan, apply and verify. Detect existing state, stage updates, retain rollback, bound retries and log what actually succeeded. For performance, measure wall time, memory and I/O with representative fixtures before changing algorithms or concurrency.
+
+## Organization & Maintenance
+
+Keep source, tests, fixtures, documentation and generated output distinct. Document build/test commands, supported environments, sample I/O and limitations. Record architectural decisions (context, alternatives, decision and consequences) in short ADRs. Track TODOs in issues, prefer small PRs, and separate dependency upgrades from behavioral changes. Use interactive staging (`git add -p`) for focused commits; `git revert` reverses a published change without rewriting history. For firmware, test power loss, partial writes and recovery on real hardware. See [testing and delivery](./testing-and-delivery.md).
+
+[Common traits](./common-traits.md) · [Complete programs](./complete-programs.md) · [Circuit design](../HardwareHacking/CircuitDesign/README.md) · [Web application security](../WebAppSecurity/README.md)
 
 ## Related Guides
 

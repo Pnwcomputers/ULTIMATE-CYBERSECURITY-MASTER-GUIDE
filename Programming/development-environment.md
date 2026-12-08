@@ -35,6 +35,18 @@ On supported Windows hosts, Microsoft documents `wsl --install`; administrator r
 
 Terminal multiplexers, fuzzy finders, file finders, diff viewers and task runners are optional improvements. Use the existing [CLI field reference](../Documentation/devhints-cli-field-reference.md) and [CLI programming labs](../Data-Engineering/CLI-Programming/README.md) for worked examples.
 
+### Additional Tools & Environment Checks
+
+| Tool | Example / purpose |
+|---|---|
+| GitHub CLI | `gh pr status` — inspect PRs; `gh auth status` — verify login |
+| tmux | `tmux new -s dev` — persistent terminal session |
+| PowerShell | `Get-ChildItem -File` — object pipeline |
+| Language server | Go to definition, rename, diagnostics |
+| Debugger | Python `pdb` — inspect execution |
+
+Check `git --version`, `gh --version`, `python3 --version` and Git author configuration. Keep Linux-heavy WSL projects in the Linux filesystem for typical Linux tool performance. Windows PowerShell 5.1 and PowerShell 7 differ; BSD and GNU utilities can differ on macOS and Linux. Review dotfiles and startup scripts; use `.editorconfig` where useful. Verify SSH host keys and use scoped credentials. [GitHub CLI manual](https://cli.github.com/manual/).
+
 ## Project Bootstrap
 
 Keep a README with setup and test commands, declared runtime requirements, reviewed dependency lockfiles where supported, example configuration without real secrets, tests and a dedicated output directory. A gitignore is not a security boundary. Separate project environments from system Python.
@@ -47,6 +59,33 @@ uv run --locked python -m pytest -q
 ```
 
 `--locked` fails if the lock is missing or inconsistent with project metadata; `--frozen` uses the lock without checking consistency. Locking does not pin the operating system or all build inputs. See [uv documentation](https://docs.astral.sh/uv/concepts/projects/sync/).
+
+### New Python Project
+
+For a new Python project, after installing uv from official instructions:
+~~~bash
+uv init --app example-tool
+cd example-tool
+uv add --dev pytest
+uv lock
+uv sync --locked
+# Add tests before running this command:
+uv run --locked pytest
+~~~
+pytest returns nonzero when no tests are collected. Commit pyproject.toml and uv.lock, not the virtual environment. Follow the existing package manager in established projects; venv is also valid. Do not install packages into an OS-managed Python interpreter.
+
+### Other Language Ecosystems
+
+| Ecosystem | Inputs | Check |
+|---|---|---|
+| Python / uv | pyproject.toml, uv.lock | uv sync --locked |
+| Node / npm | package.json, package-lock.json | npm ci |
+| Rust | Cargo.toml, Cargo.lock for applications | cargo test --locked |
+| Go | go.mod, go.sum | go test ./... |
+| C/C++ | CMake/toolchain and dependency manifest | Separate build directory |
+| PowerShell | Script and module version requirements | Tests on supported versions |
+
+Lockfiles do not guarantee identical builds across OS/architecture/toolchains. Dependency installation can execute code. Verify provenance and record OS, compiler, flags and artifact digest.
 
 ## Parallel Work Using Git Worktrees
 
@@ -77,6 +116,11 @@ Use a restricted account for remote development, separate CI and deployment cred
 
 ## Related Guides
 
+- [Rust](../Rust/README.md)
+- [OPSEC](../OPSEC/README.md)
+- [Supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md)
+- [Circuit design](../HardwareHacking/CircuitDesign/README.md)
+- [Documentation resources](../Documentation/README.md)
 - [Scripts collection](../Scripts/README.md)
 - [Homelab](../Homelab/README.md)
 - [Container security](../ContainerSecurity/README.md)

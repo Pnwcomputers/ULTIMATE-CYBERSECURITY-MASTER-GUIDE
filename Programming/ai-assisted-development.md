@@ -12,6 +12,8 @@ Use hosted or local coding assistants while retaining ownership of design, priva
 | Claude Code | Terminal coding agent with configurable permissions | [Permissions](https://code.claude.com/docs/en/permissions) |
 | Aider | Git-oriented terminal pair programming, including local models | [Ollama integration](https://aider.chat/docs/llms/ollama.html) |
 | OpenCode | Provider-configurable coding agent | [Providers](https://opencode.ai/docs/providers/) |
+| Continue | IDE chat, completion and edits; review model roles and telemetry | [Ollama setup](https://docs.continue.dev/guides/ollama-guide) |
+| vLLM | Concurrent GPU-backed inference; secure serving and quotas | [Documentation](https://docs.vllm.ai/en/latest/) |
 | Ollama | Local inference runtime and API | [Local FAQ](https://docs.ollama.com/faq) |
 | llama.cpp | Local inference engine and server | [Project](https://github.com/ggml-org/llama.cpp) |
 
@@ -32,9 +34,22 @@ Output: Patch, executed commands/results, risks and limitations.
 
 Use small tasks, worktrees, checkpoints and a human-authored task ledger. Record model and tool versions, scope, commit, tests, review and limitations. A context reset does not prove data was erased from logs or service storage.
 
+~~~mermaid
+flowchart LR
+ A[Issue and acceptance criteria] --> B[Read files and plan]
+ B --> C[Confirm scope]
+ C --> D[Small isolated patch]
+ D --> E[Tests and security review]
+ E -->|Fail| B
+ E -->|Pass| F[Human reviews diff]
+ F --> G[PR with evidence]
+~~~
+
+Select relevant files rather than loading the entire repository. Assign parallel agents disjoint tasks and review integration. Measure net time saved, including review, reruns and debugging, rather than lines generated.
+
 ## Instructions, Skills & Tools
 
-Use [AGENTS.md](https://agents.md/) for supported coding agents to communicate setup, architecture, tests and conventions. Tool-specific files and precedence vary. Instructions are not permission enforcement.
+Use [AGENTS.md](https://agents.md/) for supported coding agents to communicate setup, architecture, tests and conventions. Claude Code uses `CLAUDE.md` and its own [settings and skills](https://code.claude.com/docs/en/settings); tool-specific files and precedence vary. Keep instructions short and link deeper procedures. Use reviewed deterministic hooks for checks; begin MCP access read-only. Instructions are not permission enforcement.
 
 Reusable skills and prompts should describe bounded workflows and verification. Plugins and Model Context Protocol (MCP) servers are dependencies: inspect provenance, code and configuration, scope permissions, and require approval for privileged or irreversible operations. Never place credentials in instruction files.
 
@@ -64,11 +79,45 @@ Developer / agent (restricted user)
 
 Ollama documents loopback as the default local bind address. Verify your configuration; do not expose the raw API publicly. Remote access requires an appropriate private network, authentication and TLS. Loopback does not prevent other local processes from accessing the service. See [Ollama FAQ](https://docs.ollama.com/faq) and [model inventory API](https://docs.ollama.com/api/tags).
 
+### Local Model Bootstrap Example
+
+After installing Ollama and Aider, replace the placeholder with an actual local model tag. Download only on an approved network; exit the interactive model session before invoking Aider in a synthetic Git checkout.
+
+~~~bash
+MODEL='REPLACE_WITH_LOCAL_MODEL_TAG'
+ollama pull "$MODEL"
+ollama list
+ollama run "$MODEL"
+export OLLAMA_API_BASE=http://127.0.0.1:11434
+aider --model "ollama_chat/$MODEL"
+~~~
+
+~~~mermaid
+flowchart TD
+ A[Developer IDE or CLI] --> B[Authenticated private access]
+ B --> C[Inference endpoint]
+ C --> D[Model files and GPU or CPU]
+ A --> E[Isolated task workspace]
+ E --> F[Tests and reviewed Git diff]
+~~~
+
+For shared servers, use an authenticated private gateway, restricted firewall rules, per-user project/credential isolation, quotas and limited logs. A VPN alone is not per-user authorization. Review remote embeddings, indexing and telemetry. See [Continue's Ollama setup](https://docs.continue.dev/guides/ollama-guide) and [vLLM](https://docs.vllm.ai/en/latest/).
+
 ## Hardware & Evaluation
 
 Parameter count, weight quantization, context length, KV cache, runtime overhead and concurrency affect memory. Seven billion parameters at four bits is approximately 3.5 GB of raw weight data before overhead. Actual files and memory usage vary. Benchmark CPU and GPU options on representative tasks instead of assuming a fixed hardware requirement.
 
 Compare models with identical synthetic tasks: passing regression tests, invalid patches, review time, time to solution, memory use and policy violations. Tokens per second alone do not measure developer effectiveness.
+
+| Deployment profile | Starting experiment |
+|---|---|
+| CPU-only / low memory | Small quantized model, measure latency |
+| Single GPU | Fit weights and context with headroom |
+| Shared inference | Benchmark queue latency and throughput |
+| Sensitive offline | Local inference and embeddings, restricted egress |
+| Hybrid | Local completion, approved cloud reasoning for permitted data |
+
+Quantization can reduce quality. Record model ID, quantization, runtime version and context settings; see [Ollama context length](https://docs.ollama.com/context-length).
 
 ## Security Boundaries
 
@@ -87,6 +136,15 @@ Prompt instructions alone cannot reliably enforce security. Use OS and repositor
 ## Related Guides
 
 - [AI engineering handbook](../AI/README.md#ai-engineering--agent-operations-handbook)
+- [Offline LLM setup](../AI/offline-llm.md)
+- [Context and memory](../AI/context-engineering-and-memory.md)
+- [Notes, skills and hooks](../AI/notes-hooks-and-automation.md)
+- [MCP tooling and permissions](../AI/mcp-tooling-and-permissions.md)
+- [Agent project workflows](../AI/agent-project-workflows.md)
+- [Model routing and cost](../AI/model-routing-and-cost-management.md)
+- [Agent threat modeling](../AI/agent-threat-modeling-and-security.md)
+- [OPSEC](../OPSEC/README.md)
+- [Documentation resources](../Documentation/README.md)
 - [AI evaluation and regression testing](../AI/ai-evaluation-and-regression-testing.md)
 - [Homelab](../Homelab/README.md)
 - [Container security](../ContainerSecurity/README.md)
@@ -94,6 +152,8 @@ Prompt instructions alone cannot reliably enforce security. Use OS and repositor
 
 ## Primary References
 
+- [Codex workflows](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex)
+- [MCP security documentation](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 - [OWASP secure coding with AI](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html)
 - [OWASP agent and MCP security](https://owasp.github.io/DevSecOpsGuideline/2-Process/2-2-Develop/2-2-5-AI-Agent-and-MCP-Security/)
 - [OWASP prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
