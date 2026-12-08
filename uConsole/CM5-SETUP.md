@@ -84,7 +84,7 @@ This guide assumes the following hardware stack:
 | **Extension Board** | HackerGadgets AIO v2 (RTL-SDR / LoRa / GPS / RTC / USB Hub) |
 | **Storage / Power** | HackerGadgets NVMe Battery Board (2× 18650 or LiPo variant) |
 | **Optional I/O** | HackerGadgets RJ45 Ethernet & USB 3.0 expansion board |
-| **OS** | Rex's Kali Linux or Rex's Debian Trixie (6.12.y kernel) |
+| **OS** | Rex's Kali Linux or Rex's Debian Trixie (current threads ship 7.1.y kernels; record `uname -r`) |
 | **WiFi Adapter** | External adapter is the dependable default. Onboard monitor/injection support depends on image, chipset, driver, and firmware; CM5 uConsole compatibility is unverified. |
 
 ### What the AIO v2 Provides
@@ -99,7 +99,7 @@ This guide assumes the following hardware stack:
 
 ### What the Upgrade Kit Boards Provide
 
-The AIO v2 has **no** Ethernet port. RJ45 and USB 3.0 come from a separate Upgrade Kit board. Per the HackerGadgets Upgrade Kit announcement:
+The AIO v2 has a Gigabit RJ45 jack and USB 3.0, but they work only together with the Upgrade Kit boards below (the CM adapter board provides the PCIe/USB 3.0 link). Per the HackerGadgets Upgrade Kit announcement:
 
 | Board | Relevant features |
 |---|---|
@@ -170,13 +170,13 @@ guidance](https://www.kali.org/docs/general-use/kali-apt-sources/)
 ### Download Your Image
 
 **Kali:**
-- **Thread:** [Kali 6.12.y for the uConsole and DevTerm](https://forum.clockworkpi.com/t/kali-6-12-y-for-the-uconsole-and-devterm/14463)
+- **Thread:** [Kali 7.1.y for the uConsole and DevTerm](https://forum.clockworkpi.com/t/kali-7-1-y-for-the-uconsole-and-devterm/14463)
 - Look for the MEGA or Google Drive link in the first post
 - Use the image labeled with kernel **6.12.67** or later (required for the new uConsole screens)
 - Default credentials: `kali` / `kali`
 
 **Trixie:**
-- **Thread:** [Trixie 6.12.y for the uConsole and DevTerm](https://forum.clockworkpi.com/t/trixie-6-12-y-for-the-uconsole-and-devterm/19457)
+- **Thread:** [Trixie 7.1.y for the uConsole and DevTerm](https://forum.clockworkpi.com/t/trixie-7-1-y-for-the-uconsole-and-devterm/19457)
 - MEGA / Google Drive link in the first post
 - Same kernel requirement (6.12.67+)
 - Default credentials: `pi` / `clockworkpi`
@@ -781,7 +781,7 @@ For this PolKit error, inspect the session's authentication-agent configuration 
 * [HackerGadgets AIO V1/V2 Setup Guide](https://hackergadgets.com/pages/hackergadgets-uconsole-rtl-sdr-lora-gps-rtc-usb-hub-all-in-one-extension-board-setup-guide)
 * [aiov2_ctl GitHub Repo](https://github.com/hackergadgets/aiov2_ctl)
 * [Rex's AIO Board Package Thread](https://forum.clockworkpi.com/t/hackergadgets-aio-board-package/17875)
-* [Rex's Trixie Image](https://forum.clockworkpi.com/t/trixie-6-12-y-for-the-uconsole-and-devterm/19457)
+* [Rex's Trixie Image](https://forum.clockworkpi.com/t/trixie-7-1-y-for-the-uconsole-and-devterm/19457)
 * [HackerGadgets Upgrade Kit thread (adapter, NVMe Battery, RJ45 & USB 3.0 boards)](https://forum.clockworkpi.com/t/hackergadgets-uconsole-upgrade-kit-adding-nvme-ssd-pcie-rj45-ethernet-and-usb-3-0-to-your-uconsole/20019)
 * [Raspberry Pi: PCIe enable, boot and Gen 3](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/raspberry-pi/pcie.adoc)
 * [Raspberry Pi: bootloader configuration (`BOOT_ORDER`, `PCIE_PROBE`)](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/raspberry-pi/eeprom-bootloader.adoc)

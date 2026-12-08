@@ -64,7 +64,7 @@ board.
 - 🛰️ **GPS** receiver configuration and PPS timing
 - ⏰ **Hardware RTC** with battery backup (PCF85063A)
 - 🔌 **NVMe storage** via the HackerGadgets NVMe Battery Board
-- 🌐 **Gigabit Ethernet** via RJ45 (Upgrade Kit RJ45 & USB 3.0 expansion board; not on the AIO v2)
+- 🌐 **Gigabit Ethernet** via RJ45 (on the AIO v2 or the Upgrade Kit RJ45 & USB 3.0 expansion board; either needs the Upgrade Kit adapter board)
 - 📶 **WiFi pentesting** with external monitor-mode adapters
 - 🔧 **GPIO power control** via `aiov2_ctl`
 - 🐧 **OS setup** for both Kali Linux and Debian Trixie (Rex's images)
@@ -112,7 +112,7 @@ See [SBC & Radio Add-On Compatibility](../Documentation/sbc-radio-addon-compatib
 | **Handheld** | ClockworkPi uConsole |
 | **Compute Module** | Raspberry Pi CM4 or CM5 (with HackerGadgets adapter board) |
 | **Extension Board** | HackerGadgets AIO v2 |
-| **OS** | Rex's Kali Linux or Rex's Debian Trixie (6.12.y kernel), *ParrotOS *work in progress* |
+| **OS** | Rex's Kali Linux or Rex's Debian Trixie (current threads ship 7.1.y kernels; record `uname -r`), *ParrotOS *work in progress* |
 | **WiFi Adapter** | External monitor-mode capable adapter (RTL8812AU recommended) |
 
 ### Optional Components
@@ -190,7 +190,7 @@ guidance](https://www.kali.org/docs/general-use/kali-apt-sources/)
 | Label | Purpose | Antenna Type |
 |---|---|---|
 | **SDR** | RTL-SDR receiver | Wideband or frequency-specific |
-| **LoRa** | SX1262 transceiver | 433 or 915 MHz (region-dependent) |
+| **LoRa** | SX1262 transceiver | 868 MHz (EU) or 915 MHz (US) to match your region; the AIO v2 radio covers 860–960 MHz, so 433 MHz antennas do not apply |
 | **GPS** | GPS/BDS/GNSS receiver | Active or passive GPS antenna |
 
 ### Gpio Control Tool - aiov2_ctl
@@ -312,8 +312,8 @@ USERS ACKNOWLEDGE:
 
 | Resource | URL |
 |---|---|
-| Rex's Kali Image | [https://forum.clockworkpi.com/t/kali-6-12-y-for-the-uconsole-and-devterm/14463](https://forum.clockworkpi.com/t/kali-6-12-y-for-the-uconsole-and-devterm/14463) |
-| Rex's Trixie Image | [https://forum.clockworkpi.com/t/trixie-6-12-y-for-the-uconsole-and-devterm/19457](https://forum.clockworkpi.com/t/trixie-6-12-y-for-the-uconsole-and-devterm/19457) |
+| Rex's Kali Image | [https://forum.clockworkpi.com/t/kali-7-1-y-for-the-uconsole-and-devterm/14463](https://forum.clockworkpi.com/t/kali-7-1-y-for-the-uconsole-and-devterm/14463) |
+| Rex's Trixie Image | [https://forum.clockworkpi.com/t/trixie-7-1-y-for-the-uconsole-and-devterm/19457](https://forum.clockworkpi.com/t/trixie-7-1-y-for-the-uconsole-and-devterm/19457) |
 | Rex's Bookworm Image | [https://forum.clockworkpi.com/t/bookworm-6-12-y-for-the-uconsole-and-devterm/15847](https://forum.clockworkpi.com/t/bookworm-6-12-y-for-the-uconsole-and-devterm/15847) |
 | AIO Board Package | [https://forum.clockworkpi.com/t/hackergadgets-aio-board-package/17875](https://forum.clockworkpi.com/t/hackergadgets-aio-board-package/17875) |
 | Updated Images (New Screens) | [https://forum.clockworkpi.com/t/updated-images-for-new-uconsole-screens/21666](https://forum.clockworkpi.com/t/updated-images-for-new-uconsole-screens/21666) |
