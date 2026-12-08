@@ -1,6 +1,6 @@
 # 🕸️ Web Application Security
 
-**Development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
+**Development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md) · [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [CLI & Reproducible Development Environments](../Programming/development-environment.md).
 
 <div align="center">
 

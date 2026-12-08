@@ -91,7 +91,7 @@ This directory contains **resources, configurations, guides, and methodologies**
 
 ## AI Engineering & Agent Operations Handbook
 
-**Development resources:** [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md).
+**Development resources:** [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md) · [CLI & Reproducible Development Environments](../Programming/development-environment.md).
 
 For this repository's **actual GitHub Actions worker lanes, audit tasks, release checks, owner controls and monthly review**, follow [Repository Maintenance & Automation](../Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) and [Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md). These implemented CI tasks are distinct from conceptual autonomous-agent architectures.
 
