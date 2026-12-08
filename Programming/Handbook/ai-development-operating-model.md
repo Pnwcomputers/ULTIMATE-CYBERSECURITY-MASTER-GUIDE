@@ -1,5 +1,7 @@
 # AI Development Operating Model
 
+**Advanced handbook:** [Local AI coding benchmarks](local-ai-coding-benchmarks.md) · [Multi-agent development](multi-agent-development.md) · [Specification & test-driven AI](spec-and-test-driven-ai.md).
+
 [Handbook](README.md) · [AI coding setup](../ai-assisted-development.md) · [Project templates](project-templates.md)
 
 ## Specification-driven and test-driven work
