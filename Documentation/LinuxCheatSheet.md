@@ -120,7 +120,7 @@ sudo arp-scan -l
 
 This covers installing the `rtl88xxau` or `rtl8812au` driver, often needed for high-power Wi-Fi adapters.
 
-**Option 1: Apt Repository (DKMS)**
+**Option 1 (Kali only): Kali Repository (DKMS)** - not available in the Debian/Ubuntu repositories.
 ```bash
 sudo apt install realtek-rtl88xxau-dkms
 ```
@@ -455,7 +455,7 @@ Quick descriptions of what each tool does, organized by category.
 | Tool | Purpose |
 | :--- | :--- |
 | `hackrf` | HackRF One control - `hackrf_info`, `hackrf_transfer`, `hackrf_sweep`. |
-| `rtl-sdr` | RTL2832U-based dongles - `rtl_sdr`, `rtl_fm`, `rtl_433`, `rtl_tcp`. |
+| `rtl-sdr` | RTL2832U-based dongles - `rtl_sdr`, `rtl_fm`, `rtl_tcp`, `rtl_test`, `rtl_power`. (`rtl_433` is a separate package: `sudo apt install rtl-433`.) |
 | `gnuradio` | Visual signal processing flowgraphs (GNU Radio Companion). |
 | `gr-osmosdr` | GNU Radio source/sink for HackRF, RTL-SDR, BladeRF, etc. |
 | `gqrx-sdr` | GUI spectrum analyzer / receiver. Needs WSLg under WSL. |
@@ -510,7 +510,7 @@ Quick descriptions of what each tool does, organized by category.
 | `ripgrep` (`rg`) | Fast recursive grep. |
 | `fd-find` (`fd`) | Fast user-friendly `find` replacement. |
 | `fzf` | Fuzzy finder - fuzzy history search, file picker, command palette. |
-| `bat` | `cat` with syntax highlighting and git integration. Binary is `batcat` on Ubuntu 22.04 (run `bat` on 23.10+ or Arch/Manjaro). |
+| `bat` | `cat` with syntax highlighting and git integration. Binary is `batcat` on Debian/Ubuntu (including 24.04; add `alias bat=batcat` or symlink it); it is `bat` on Arch/Manjaro. |
 | `eza` | Modern `ls` replacement (Ubuntu 23.10+, Arch/Manjaro; requires a PPA on Ubuntu 22.04). |
 | `zoxide` | Smarter `cd` that learns from your habits. |
 | `direnv` | Per-directory environment variables. |

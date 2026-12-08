@@ -382,8 +382,11 @@ scp root@192.168.1.1:/tmp/capture.pcap* /tmp/
 # Ubertooth - capture to pcap file, open in Wireshark after
 ubertooth-btle -f -c /tmp/ble.pcap
 
-# Ubertooth - live stream directly into Wireshark
-ubertooth-btle -f -w /dev/stdout | wireshark -k -i -
+# Ubertooth - live stream into Wireshark via a FIFO
+# (add /tmp/pipe as a pipe interface in Wireshark and start the capture first;
+#  map DLT 147 to btle under Preferences → Protocols → DLT_USER if prompted)
+mkfifo /tmp/pipe
+ubertooth-btle -f -c /tmp/pipe
 ```
 
 ### BLE Display Filters
@@ -421,8 +424,8 @@ zbdump -c 15 -w /tmp/zigbee.pcap
 # Scan for active Zigbee PANs
 zbstumbler
 
-# Replay a capture
-zbreplay -f /tmp/zigbee.pcap
+# Replay a capture (active transmission - owned, isolated lab only)
+zbreplay -c 15 -r /tmp/zigbee.pcap
 ```
 
 ### Zigbee Display Filters
@@ -441,7 +444,7 @@ zbee_zcl
 wpan.dst_pan == 0x1234
 ```
 
-> ✅ **Tip:** Go to **Analyze → Decode As → IEEE 802.15.4** to decode Zigbee frames. Add your network key under **Protocols → IEEE 802.15.4 → Decryption Keys**.
+> ✅ **Tip:** Go to **Analyze → Decode As → IEEE 802.15.4** to decode Zigbee frames. Add your Zigbee network (and link) key under **Edit → Preferences → Protocols → ZigBee → Pre-configured Keys** (the IEEE 802.15.4 Decryption Keys table is for MAC-layer security such as Thread).
 
 ---
 
@@ -453,7 +456,7 @@ RouterOS has a built-in packet sniffer with its own syntax, separate from Wiresh
 
 ```routeros
 # Configure and start the sniffer
-/tool sniffer set filter-protocol=tcp,udp,icmp filter-port=53,80,443,22 streaming-enabled=yes
+/tool sniffer set filter-ip-protocol=tcp,udp,icmp filter-port=53,80,443,22 streaming-enabled=yes
 /tool sniffer start
 
 # View captured packets
@@ -467,13 +470,13 @@ RouterOS has a built-in packet sniffer with its own syntax, separate from Wiresh
 
 ```routeros
 # Web traffic only
-/tool sniffer set filter-protocol=tcp filter-port=80,443
+/tool sniffer set filter-ip-protocol=tcp filter-port=80,443
 
 # DNS only
-/tool sniffer set filter-protocol=udp filter-port=53
+/tool sniffer set filter-ip-protocol=udp filter-port=53
 
 # SSH and management ports
-/tool sniffer set filter-protocol=tcp filter-port=22,23,8291
+/tool sniffer set filter-ip-protocol=tcp filter-port=22,23,8291
 
 # Scope to a specific interface
 /tool sniffer set filter-interface=ether1
@@ -517,8 +520,8 @@ RouterOS has a built-in packet sniffer with its own syntax, separate from Wiresh
 # Interface bandwidth stats
 /interface monitor-traffic interface=ether1
 
-# Export logs to file
-/log export file=traffic-log
+# Save the current log buffer to a file (writes traffic-log.txt)
+/log print file=traffic-log
 ```
 
 ---
