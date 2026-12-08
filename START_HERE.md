@@ -1,5 +1,7 @@
 # 🛡️ Start Here - Your Complete Cybersecurity Guide Collection
 
+**Additional development resources:** [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) · [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md).
+
 > **Role- and Goal-Based Navigation Guide**  
 > Direct paths to readable guide pages for every practitioner role (Red Team, Blue Team, OSINT, Forensics, Homelab, Career), without browsing GitHub's Code file list.
 

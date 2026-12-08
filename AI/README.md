@@ -1,5 +1,7 @@
 # 🤖 AI Cybersecurity Resources
 
+**Additional development resources:** [CLI & Reproducible Development Environments](../Programming/development-environment.md).
+
 **Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
 
 

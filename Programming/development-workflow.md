@@ -45,6 +45,8 @@ Worktrees share objects and many refs; they are not security sandboxes. Remove f
 
 ## Testing Strategy
 
+For specific test evidence, debugging steps, delivery gates and operational acceptance criteria, use the companion [Debugging, Testing & Secure Delivery](testing-and-delivery.md) reference. For scratch resource lifetimes and interruption behavior, see [Program Lifecycle & Self-Cleanup](program-lifecycle-and-cleanup.md).
+
 | Type | Purpose |
 |---|---|
 | Unit | Test pure functions and edge cases. |
@@ -67,6 +69,8 @@ Use documented project commands; see [Programming Hub](README.md) for existing t
 - Plan rollback or forward recovery; some firmware/database changes cannot be reversed.
 
 ## Solo Developer Organization
+
+Track verification evidence and separate lifecycle-specific cleanup from the release process; see the companion guides above.
 
 Maintain one backlog, short architecture decision records (ADRs), issue templates and a definition of done. Keep a progress note with branch, decisions, verification commands and unresolved blockers. Measure cycle time, defects and user outcomes, not lines generated.
 

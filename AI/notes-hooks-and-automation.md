@@ -1,5 +1,7 @@
 # Notes, Memory, Hooks & Automation in AI Projects
 
+**Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md) · [CLI & development environment setup](../Programming/development-environment.md).
+
 _Last reviewed: 2026-11-24_
 
 This guide explains how to **retain context safely** and **react to events predictably** when using AI assistants, coding agents, cybersecurity workflows, or self-hosted agent frameworks. It covers concepts, implementation, verification, failure handling, and real security operations examples. The mechanisms are not interchangeable: a note records information; a hook executes behavior.

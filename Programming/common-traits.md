@@ -1,5 +1,7 @@
 # Common Traits: Structure, Building Blocks & Design Principles Shared Across Languages & Disciplines
 
+**Additional development resources:** [Practical Programming Techniques](./development-techniques.md) · [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md).
+
 _Last reviewed: 2026-12-07_
 
 [Programming Hub](./README.md) · [Languages Compared](./languages-compared.md) · [Code Recipes](./code-recipes.md) · [Script Templates](./templates/README.md)

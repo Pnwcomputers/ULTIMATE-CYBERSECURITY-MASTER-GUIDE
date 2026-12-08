@@ -7,6 +7,8 @@ requires a separate metadata parser. Use it on systems you are authorized to exa
 
 # 💻 Security Scripts & Tools
 
+**Additional development resources:** [CLI & Development Environments](../Programming/development-environment.md) · [Program Lifecycle & Self-Cleanup](../Programming/program-lifecycle-and-cleanup.md).
+
 **Development reference:** [Practical Programming Techniques](../Programming/development-techniques.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
 
 

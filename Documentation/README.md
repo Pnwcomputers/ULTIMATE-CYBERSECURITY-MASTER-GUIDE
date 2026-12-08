@@ -1,5 +1,7 @@
 # 📚 Technical Documentation
 
+**Additional development resources:** [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md).
+
 **Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
 
 

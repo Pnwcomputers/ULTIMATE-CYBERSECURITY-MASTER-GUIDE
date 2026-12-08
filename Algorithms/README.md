@@ -1,5 +1,7 @@
 # 🧮 Algorithms & Computational Foundations
 
+**Additional development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
+
 **Development reference:** [Practical Programming Techniques](../Programming/development-techniques.md).
 
 

@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**567 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**569 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -32,7 +32,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | OSINT | 21 | [Open section](#osint) |
 | PDF | 1 | [Open section](#pdf) |
 | PlayBooks | 16 | [Open section](#playbooks) |
-| Programming | 13 | [Open section](#programming) |
+| Programming | 15 | [Open section](#programming) |
 | Reports | 20 | [Open section](#reports) |
 | ReverseEngineering | 5 | [Open section](#reverseengineering) |
 | Rust | 7 | [Open section](#rust) |
@@ -596,9 +596,11 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [development-techniques.md](./Programming/development-techniques.md) | `Programming/development-techniques.md` |
 | [development-workflow.md](./Programming/development-workflow.md) | `Programming/development-workflow.md` |
 | [languages-compared.md](./Programming/languages-compared.md) | `Programming/languages-compared.md` |
+| [program-lifecycle-and-cleanup.md](./Programming/program-lifecycle-and-cleanup.md) | `Programming/program-lifecycle-and-cleanup.md` |
 | [script-index.md](./Programming/script-index.md) | `Programming/script-index.md` |
 | [security-and-operations-uses.md](./Programming/security-and-operations-uses.md) | `Programming/security-and-operations-uses.md` |
 | [README — Programming/templates](./Programming/templates/README.md) | `Programming/templates/README.md` |
+| [testing-and-delivery.md](./Programming/testing-and-delivery.md) | `Programming/testing-and-delivery.md` |
 
 ## Reports
 

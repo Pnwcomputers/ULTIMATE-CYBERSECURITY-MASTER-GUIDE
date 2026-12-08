@@ -1,5 +1,7 @@
 # 🔧 Hardware Hacking
 
+**Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md).
+
 [Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
 
 <div align="center">

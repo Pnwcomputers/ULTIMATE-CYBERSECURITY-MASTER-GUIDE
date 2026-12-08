@@ -78,6 +78,8 @@ The goal for this sub-project is to help bring the portable field-assessment arc
 | I Want To... | Start Here |
 |---|---|
 | Browse Every Documentation Page | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) |
+| Understand program lifecycle and safe cleanup | [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) |
+| Verify changes and secure software delivery | [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md) |
 | Learn programming for security & IT work | [Programming Hub](./Programming/README.md): languages, recipes, templates and complete programs |
 | Find an existing script by purpose & language | [Script & Program Index](./Programming/script-index.md) |
 | Build or reuse CLI automation | [CLI Programming & Automation](./Data-Engineering/CLI-Programming/README.md) |

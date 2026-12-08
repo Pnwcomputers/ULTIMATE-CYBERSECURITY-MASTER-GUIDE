@@ -1,85 +1,109 @@
-# Practical Programming Techniques & Maintainable Automation
+# Practical Programming Techniques & Code Lifecycle
 
-_Source review: December 7, 2026. Examples are instructional, not production-tested._
+Build maintainable, predictable utilities for IT operations, defensive security and everyday development.
 
-[Programming Hub](README.md) · [CLI Environment](development-environment.md) · [Development Workflow](development-workflow.md) · [AI Coding](ai-assisted-development.md)
+[Programming Hub](./README.md) · [Code Recipes](./code-recipes.md) · [Development Environment](./development-environment.md) · [Testing & Delivery](./testing-and-delivery.md)
 
-**Prerequisites:** [Common traits](common-traits.md), [Code recipes](code-recipes.md).
+## Choose Techniques By Problem
 
-## Technique Selection
+| Technique | When to use | Failure mode to avoid |
+|---|---|---|
+| Composition | Combine small functions and adapters | Avoid abstraction without a clear reason to change |
+| Negative code | Remove obsolete logic and dependencies after checking callers and compatibility | Breaking downstream users |
+| Dry run and explicit apply | Preview changes and validate again before mutation | Applying a stale plan |
+| Guard clauses | Reject invalid input early | Silently swallowing errors |
+| Pure functions and functional core / imperative shell | Isolate parsing and decisions from I/O | Hiding side effects |
+| Dependency injection | Supply a fake clock, filesystem or HTTP adapter in tests | Overengineering simple scripts |
+| State machines | Installers, firmware and recovery stages | Ambiguous transitions and missing failure paths |
+| Idempotency | Repeated provisioning | Duplicated resources on retry |
+| Immutable input / copy-on-write | Preserve baselines and evidence | Overwriting originals |
+| Atomic replacement | Publish a complete report | Assuming cross-filesystem rename or crash durability |
+| Bounded concurrency and backpressure | Parallel data collection | Unbounded memory, requests and worker counts |
+| Streaming and lazy iteration | Large logs | Unbounded individual record size |
+| Caching | Expensive repeated work | Stale data and cached secrets |
+| Table-driven logic | Replace repetitive cases | Executing untrusted configuration as code |
+| Adapter / strategy | Multiple platforms or backends | Leaking platform-specific behavior into callers |
+| Branch by abstraction | Incremental component migration | Removing rollback prematurely |
+| Feature flags | Separate release from deployment | Permanent obsolete release flags |
+| Circuit breaker | Repeated dependency failure | Unbounded retries |
+| Transactions / compensating actions | Multi-step changes | Assuming remote effects roll back locally |
+| Declarative configuration | Repeatable environments | Unreviewed drift |
+| Exponential backoff with jitter | Transient retry-safe failures | Retrying permanent errors or unsafe writes |
+| Golden fixtures | Stable output contracts | Blindly approving changed output |
+| Code generation | Repeated schemas and clients | Hand editing generated files |
+| Lazy initialization | Expensive optional resources | Hiding failures until critical use |
+| Dependency inversion | Isolate changing infrastructure | Premature abstraction |
+| Structured logging | Diagnose operational failures | Logging secrets or customer records |
 
-| Technique | Application |
-|---|---|
-| Guard clauses & pure functions | Reject invalid inputs early; isolate transformations from side effects. |
-| Composition & dependency injection | Pass clocks, filesystems or network adapters into logic so tests can substitute them. |
-| Idempotence | Compare current and desired state; successful reruns should not duplicate changes. |
-| Dry run & explicit apply | Preview changes, require approval, validate again before mutation. |
-| Atomic publication | Stage output on the destination filesystem and replace it when complete; atomic visibility does not guarantee power-loss durability. |
-| Transactions & compensating actions | Commit related changes together or record completed external actions and recovery procedures. |
-| Bounded concurrency | Limit queues and workers, with cancellation, timeouts and resource budgets. |
-| Backoff & jitter | Retry transient errors within a deadline; non-idempotent actions require reconciliation or an idempotency mechanism. |
-| Streaming & batching | Process data incrementally; batch expensive calls; measure memory and latency. |
-| Caching | Key by relevant inputs and versions; specify invalidation and expiration. |
-| State machines | Represent installer phases and device states explicitly; reject invalid transitions and persist recovery checkpoints. |
-| Feature flags | Introduce reversible changes; assign temporary flags an owner and removal date. |
-| Contract-first design | Define schemas, exit codes, compatibility and versioning before implementation. |
-| Negative code | Remove obsolete logic and dependencies after checking callers, tests and compatibility. |
-| Branch by abstraction | Introduce an interface to migrate implementations incrementally without prolonged divergent branches. |
+Use the simplest pattern that meets the requirements. Use Python `cProfile` or Go `pprof` to measure representative workloads. Check latency, throughput, memory, I/O and build time; compare repeated equivalent runs. Profile before optimizing; see [Algorithms](../Algorithms/README.md).
 
-## Self-Deleting Code & Resource Lifecycles
+## Program Lifecycle & Cleanup
 
-Self-deleting code can refer to an executable removing itself, temporary artifacts being automatically cleaned up, or obsolete source being retired after migration. These are different mechanisms. Prefer scoped resource cleanup and documented uninstall procedures. Executable self-deletion is platform-dependent, can obstruct auditing and recovery, and is not secure erasure. Self-modifying code and quines (programs that output their own source) are distinct concepts.
+See the dedicated [program lifecycle and cleanup guide](./program-lifecycle-and-cleanup.md) for distinctions between self-deleting, self-modifying, one-shot, self-healing and self-cleaning programs, language cleanup mechanisms, a synthetic scratch-workspace example and feature flag retirement. Preserve audit records and forensic originals.
 
-| Mechanism | Application & Limits |
-|---|---|
-| Python context managers | Manage temporary directories and file handles on normal scope exit and ordinary exceptions. Abrupt termination can leave artifacts. |
-| Go defer | Schedule cleanup at function return; arguments are evaluated when registered. Forced process exit bypasses defers. |
-| Rust ownership / Drop | Resource lifetime follows ownership and scope; aborts and leaks can bypass destructors. |
-| Java, C# or PowerShell finally | Release resources during normal exception handling; OS termination can bypass cleanup. |
-| Build clean / package uninstall | Remove declared generated artifacts or components transparently while preserving logs and user data. |
-| Feature retirement | Confirm callers have migrated, remove the flag and obsolete branch in a reviewed change, and run regression tests. |
+## Design an auditable utility
 
-### Safe Disposable Workspace
+~~~mermaid
+flowchart LR
+ A[CLI inputs] --> B[Validate and normalize]
+ B --> C[Pure decision logic]
+ C --> D[Plan]
+ D --> E{Explicit apply?}
+ E -->|No| F[Dry-run report]
+ E -->|Yes| G[Authorized changes]
+ G --> H[Verify and log]
+~~~
 
-This Python example creates and cleans up only its own temporary workspace; it does not remove its source or user-supplied files.
+For a workstation installer, separate discovery, desired-state comparison, plan, apply, verification and rollback. Stop dependent steps when prerequisites fail. Record package versions and outcomes, not secrets. On rerun, check actual state, not a previous success marker.
 
-```python
-from pathlib import Path
-from tempfile import TemporaryDirectory
+~~~python
+def missing_packages(installed: set[str], desired: set[str]) -> list[str]:
+    return sorted(desired - installed)
 
-with TemporaryDirectory(prefix="pnwc-demo-") as workspace:
-    report = Path(workspace) / "sample.txt"
-    report.write_text("synthetic example\n", encoding="utf-8")
-    assert report.read_text(encoding="utf-8") == "synthetic example\n"
-assert not report.exists()
-```
+assert missing_packages({"git"}, {"git", "python"}) == ["python"]
+assert missing_packages({"git"}, {"git"}) == []
+~~~
 
-Keep audit records separate from scratch space. File deletion is not reliable data sanitization, especially with SSDs, backups and snapshots. Preserve incident evidence, deployment logs and customer data. Test what happens if a process crashes before cleanup.
+Put package-manager calls in an adapter tested on disposable VMs. Pass subprocess arguments as arrays and validate values rather than interpolating shell commands.
 
-## Efficiency & Debugging
+## Defensive Automation Contracts
 
-1. Define the bottleneck: latency, throughput, memory, I/O, build time or developer effort.
-2. Measure representative input before changing the code. Use language profilers such as Python cProfile and Go pprof.
-3. Improve the algorithm or remove unnecessary I/O before parallelizing.
-4. Compare repeated equivalent runs and preserve behavior with regression tests.
-5. Record trade-offs, supported environments and failure modes.
+Define input and output schemas, timeouts, permissions, side effects and exit codes. Prefer machine-readable stdout and diagnostic stderr. Treat errors as unknown state, not zero findings.
 
-Use structured logs with event, severity, operation ID and result. Redact secrets; separate machine-readable stdout from diagnostics on stderr. Avoid premature abstractions: similar code may have different reasons to change. Test malformed and empty input, timeouts, permission failures, interruption and reruns. Require previews, backups and recovery tests for destructive changes.
+When invoking another process, prefer a Python argument list with `subprocess.run`, `check=True` and a timeout rather than constructing shell commands. Validate operands, too: argument lists do not prevent every kind of option injection. Do not pass credentials in arguments. See [Python subprocess](https://docs.python.org/3/library/subprocess.html).
 
-## Primary Sources
+For installers and migrations, separate inspect, plan, apply and verify. Detect existing state, stage updates, retain rollback, bound retries and log what actually succeeded. For performance, measure wall time, memory and I/O with representative fixtures before changing algorithms or concurrency.
 
-- [Python tempfile](https://docs.python.org/3/library/tempfile.html)
-- [Go defer, panic & recover](https://go.dev/blog/defer-panic-and-recover)
-- [Rust ownership](https://doc.rust-lang.org/stable/book/ch04-01-what-is-ownership.html)
-- [NIST SSDF](https://csrc.nist.gov/projects/ssdf)
+## Organization & Maintenance
 
-## See Also
+Keep source, tests, fixtures, documentation and generated output distinct. Document build/test commands, supported environments, sample I/O and limitations. Record architectural decisions (context, alternatives, decision and consequences) in short ADRs. Track TODOs in issues, prefer small PRs, and separate dependency upgrades from behavioral changes. Use interactive staging (`git add -p`) for focused commits; `git revert` reverses a published change without rewriting history. For firmware, test power loss, partial writes and recovery on real hardware. See [testing and delivery](./testing-and-delivery.md).
 
-- [Algorithms](../Algorithms/README.md)
-- [Rust secure development](../Rust/secure-rust-development.md)
-- [Complete programs](complete-programs.md) and [templates](templates/README.md)
-- [CLI programming labs](../Data-Engineering/CLI-Programming/README.md)
-- [Scripts](../Scripts/README.md)
+[Common traits](./common-traits.md) · [Complete programs](./complete-programs.md) · [Circuit design](../HardwareHacking/CircuitDesign/README.md) · [Web application security](../WebAppSecurity/README.md)
+
+## Related Guides
+
+- [Issue-to-release workflow](./development-workflow.md)
+- [Script templates](./templates/README.md)
+- [Scripts collection](../Scripts/README.md)
+
+- [CLI programming](../Data-Engineering/CLI-Programming/README.md)
+- [Secure Rust development](../Rust/secure-rust-development.md)
+- [Hardware and firmware context](../HardwareHacking/README.md)
+- [Cyberdeck field workflows](../Cyberdeck/README.md)
+- [Software supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md)
+- [Testing and delivery](./testing-and-delivery.md)
+
+## Primary References
+
+- [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [Continuous Integration and branch by abstraction](https://www.martinfowler.com/articles/continuousIntegration.html)
+- [Feature toggles](https://martinfowler.com/articles/feature-toggles.html)
+- [Python temporary resources](https://docs.python.org/3/library/tempfile.html)
+- [Python subprocess](https://docs.python.org/3/library/subprocess.html)
+
+**Verification status (2026-12-07):** Primary references checked during drafting; example runtime and repository CI verification are separate.
+
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+[Programming Hub](./README.md) | [Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)

@@ -31,6 +31,8 @@ This section teaches programming the way a working IT and security technician us
 | Find code that already exists in this repository | [Script & Program Index](./script-index.md) (all 300+ files by purpose and language) |
 | Maintainable patterns, cleanup and performance | [Practical Programming Techniques](./development-techniques.md) |
 | Set up a reproducible CLI workstation | [CLI & Development Environments](./development-environment.md) |
+| Understand program lifecycle and safe cleanup | [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md) |
+| Verify changes and secure software delivery | [Debugging, Testing & Secure Delivery](./testing-and-delivery.md) |
 | Organize, test, review and release code | [Testing & Release Workflow](./development-workflow.md) |
 | Use hosted and local coding agents safely | [AI Coding & Self-Hosted Agents](./ai-assisted-development.md) |
 

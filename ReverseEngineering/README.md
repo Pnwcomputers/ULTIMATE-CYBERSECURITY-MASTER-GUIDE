@@ -1,4 +1,6 @@
 # 🔬 Reverse Engineering
+
+**Development resources:** [Program lifecycle & self-cleanup](../Programming/program-lifecycle-and-cleanup.md).
 **Historical x86/CTF source:** [Cypherpunk Symposium curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) routes its older debugger and assembly notes into current Ghidra/binary-analysis references and documents decompilation limitations.
 
 

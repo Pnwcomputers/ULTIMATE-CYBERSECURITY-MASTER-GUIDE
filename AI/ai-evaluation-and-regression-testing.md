@@ -1,5 +1,7 @@
 # AI Evaluation, Regression Testing & Quality Gates
 
+**Development resources:** [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
+
 _Last reviewed: 2026-11-24 · These are repeatable test methods, not claims that a live eval has run._
 
 AI evaluations (**evals**) measure whether a model or agent meets a defined task specification across a representative set of inputs. Evaluating a fluent answer is not the same as verifying tool execution, factual correctness or security. Build a suite that captures both desired behavior and prohibited actions.

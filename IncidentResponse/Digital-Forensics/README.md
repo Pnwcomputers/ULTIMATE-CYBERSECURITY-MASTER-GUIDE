@@ -1,5 +1,7 @@
 # 🔎 Digital Forensics (DFIR)
 
+**Development resources:** [Program lifecycle & self-cleanup](../../Programming/program-lifecycle-and-cleanup.md).
+
 <div align="center">
 
 **Post-incident artifact extraction and timeline reconstruction — memory, disk, and live response**

@@ -4,6 +4,8 @@
 
 # 🧳 Field/OTG CybSec Audit Cyberdeck: Reference Edition
 
+**Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
+
 <div align="center">
 
 **Portable Network Security Assessment & Evidence Workflow**
