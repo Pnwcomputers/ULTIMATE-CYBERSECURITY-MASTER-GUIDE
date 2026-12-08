@@ -674,7 +674,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [hackrf guide passband vs span](./diagrams/hackrf-guide-passband-vs-span.svg) | [Guide](../SDR/hackrf.md) |
 | [hackrf guide sweep coverage](./diagrams/hackrf-guide-sweep-coverage.svg) | [Guide](../SDR/hackrf.md) |
 | [hackrf guide evidence ladder](./diagrams/hackrf-guide-evidence-ladder.svg) | [Guide](../SDR/hackrf.md) |
-| [HackRF audit evidence workflow](./diagrams/hackrf-audit-evidence-workflow.svg) | [Audit playbook](../PlayBooks/HackRFAuditPlayBook.md) | Separates the scoped receive-only survey, IQ interpretation and evidence path from controlled bench transmission |
+|  [HackRF audit evidence workflow](./diagrams/hackrf-audit-evidence-workflow.svg) | [Audit playbook](../PlayBooks/HackRFAuditPlayBook.md) — Separates the scoped receive-only survey, IQ interpretation and evidence path from controlled bench transmission  |
 | [hackrf guide bench observation](./diagrams/hackrf-guide-bench-observation.svg) | [Guide](../SDR/hackrf.md) |
 
 ## Endpoint Collection and PF Rule Evaluation
@@ -803,11 +803,23 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [osint investigation request scope](./diagrams/osint-investigation-request-scope.svg) | [Guide](../OSINT/OSINT_GUIDE.md) |
 | [osint investigation identity evidence](./diagrams/osint-investigation-identity-evidence.svg) | [Guide](../OSINT/OSINT_GUIDE.md) |
 
+## Interface Timing Visuals
+
+Generated from code in December 2026 to replace earlier AI-generated raster figures that contradicted the protocol specifications (a clock line on UART, wrong SPI idle levels and sampling edges, too few I²C clock pulses, and incorrect JTAG TAP transitions).
+
+| Diagram | Embedded guide |
+|---|---|
+| [UART 8N1 frame (0x55)](./diagrams/uart-8n1-frame-0x55.svg) | [Hardware Hacking — Chapter 2](../HardwareHacking/Chapter2.md) |
+| [SPI modes, CPOL and CPHA](./diagrams/spi-modes-cpol-cpha.svg) | [Hardware Hacking — Chapter 2](../HardwareHacking/Chapter2.md) |
+| [I²C write to 0x50](./diagrams/i2c-write-address-0x50.svg) | [Hardware Hacking — Chapter 2](../HardwareHacking/Chapter2.md) |
+| [JTAG TAP state machine](./diagrams/jtag-tap-state-machine.svg) | [Hardware Hacking — Chapter 2](../HardwareHacking/Chapter2.md) |
+
 ## Raster Illustrations in the Hardware Chapters
+
+> **AI-generated.** Every raster image in `assets/` (JPG, PNG and WebP) was produced with AI tools. AI images can contain garbled text and technical errors; the guide text and the cited sources are authoritative where they differ. Known issues found in the December 2026 review: the CPA figure says key guesses run 0–256 (a byte has 256 values, 0–255); the SPA trace places some bit labels on the wrong bursts; the AD attack-path map skips step 3 and draws the Kerberoasting reply from the target service rather than the KDC; and the CC1101 schematic has garbled pin labels.
 
 | Asset | Chapter |
 |---|---|
-| [UART](./UART.jpg), [SPI](./SPI.jpg), [I²C](./i2c.jpg), [JTAG](./JTAG.jpg) | [Hardware Hacking — Chapter 2](../HardwareHacking/Chapter2.md) |
 | [Clock/voltage glitch](./ClockvsVoltage.jpg), [EMFI](./ElectromagneticFaultInjection.jpg), [Laser FI](./LaserFaultInjection.jpg) | [Hardware Hacking — Chapter 3](../HardwareHacking/Chapter3.md) |
 | [SPA on RSA](./SPAonRSA.jpg) | [Hardware Hacking — Chapter 4](../HardwareHacking/Chapter4.md) |
 | [Master guide banner](./cybersecurityguide.png) | [Master README](../README.md) and [START HERE](../START_HERE.md) |
@@ -817,7 +829,6 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | Historical asset | Current guide illustration |
 |---|---|
 | [Trust boundary](./CollapsingtheTrustBoundary.jpg) | [Hardware threat-model figure](../HardwareHacking/Chapter1.md) |
-| [Shunt setup](./ShuntSetup.jpg) | [Shunt-current figure](../HardwareHacking/Chapter2.md) |
 | [CPA correlation](./CPACorrelationProcess.jpg) | [Power measurement and evidence flow](../HardwareHacking/Chapter5.md) |
 
 ## Phishing Response Visuals
@@ -1292,8 +1303,8 @@ Original conceptual flow separating extraction and transactional checkpoints fro
 | Diagram | Embedded guide |
 |---|---|
 | [AI model routing and fallback](./diagrams/ai-model-routing-policy.svg) | [Model routing and cost management](../AI/model-routing-and-cost-management.md#3-routing-policy--safe-fallback) |
-| [Analyst-gated AgentFlow handoffs](./diagrams/anythingllm-analyst-gated-handoffs.svg) | [AnythingLLM workflow examples](../AI/AnythingLLM/anything_llm_agentflows.md#analyst-gated-workflow-map) | Shows scope, provider disclosure, untrusted outputs, analyst review and stop conditions |
-| [Threat intelligence evidence review](./diagrams/threat-intelligence-evidence-review.svg) | [ThreatIntelCheck](../AI/AnythingLLM/flow-threat_intel.md#analyst-review) | Separates provider observations, unknown results, local corroboration, and human action |
+|  [Analyst-gated AgentFlow handoffs](./diagrams/anythingllm-analyst-gated-handoffs.svg) | [AnythingLLM workflow examples](../AI/AnythingLLM/anything_llm_agentflows.md#analyst-gated-workflow-map) — Shows scope, provider disclosure, untrusted outputs, analyst review and stop conditions  |
+|  [Threat intelligence evidence review](./diagrams/threat-intelligence-evidence-review.svg) | [ThreatIntelCheck](../AI/AnythingLLM/flow-threat_intel.md#analyst-review) — Separates provider observations, unknown results, local corroboration, and human action  |
 | [OpenSCAD slicer and fit checks](./diagrams/openscad-slicer-fit-verification.svg) | [OpenSCAD design for printing](../CAD/OpenSCAD/05-design-for-printing.md#after-importing-into-the-slicer) |
 | [OpenSCAD preset to print file](./diagrams/openscad-preset-to-export.svg) | [OpenSCAD project structure](../CAD/OpenSCAD/02-project-structure.md#command-line-export--automation) |
 | [CAD design to verified fit loop](./diagrams/cad-design-to-fit-verification-loop.svg) | [CAD & 3D Printing](../CAD/README.md#cad-design-to-fit-loop) |

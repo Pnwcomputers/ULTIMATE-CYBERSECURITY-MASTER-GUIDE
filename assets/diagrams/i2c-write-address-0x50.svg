@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="400" viewBox="0 0 1100 400" role="img" aria-labelledby="title desc">
+<title id="title">I2C write transaction to address 0x50</title>
+<desc id="desc">I2C waveform: START with SDA falling while SCL is high, nine clock pulses carrying address bits 1010000 for 0x50, the R/W bit 0 for write, and an ACK bit driven low by the target, then STOP with SDA rising while SCL is high. SDA changes only while SCL is low.</desc>
+<rect width="1100" height="400" rx="18" fill="#f4f7fb"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#486581"/></marker></defs>
+<text x="550.0" y="40" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#17324d" >I²C write to address 0x50: START, 7-bit address, R/W, ACK, STOP</text>
+<text x="48" y="142.5" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#334e68" >SCL</text>
+<text x="48" y="262.5" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#334e68" >SDA</text>
+<polyline points="60,110 135,110 135,165 195,165 195,110 225,110 225,165 275,165 275,110 305,110 305,165 355,165 355,110 385,110 385,165 435,165 435,110 465,110 465,165 515,165 515,110 545,110 545,165 595,165 595,110 625,110 625,165 675,165 675,110 705,110 705,165 755,165 755,110 785,110 785,165 835,165 835,110 865,110 865,165 915,165 915,110 1040,110" fill="none" stroke="#17324d" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="60,230 110,230 110,285 178,285 178,230 258,230 258,285 338,285 338,230 418,230 418,285 898,285 935,285 935,230 1040,230" fill="none" stroke="#17324d" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="92" y="95" width="36" height="205" fill="#fde2b3" opacity="0.6"/>
+<rect x="920" y="95" width="30" height="205" fill="#fde2b3" opacity="0.6"/>
+<text x="110" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#17324d" >START</text>
+<text x="935" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#17324d" >STOP</text>
+<line x1="210" y1="95" x2="210" y2="300" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<text x="210" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >A6</text>
+<text x="210" y="345" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >1</text>
+<line x1="290" y1="95" x2="290" y2="300" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<text x="290" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >A5</text>
+<text x="290" y="345" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<line x1="370" y1="95" x2="370" y2="300" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<text x="370" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >A4</text>
+<text x="370" y="345" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >1</text>
+<line x1="450" y1="95" x2="450" y2="300" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<text x="450" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >A3</text>
+<text x="450" y="345" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<line x1="530" y1="95" x2="530" y2="300" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<text x="530" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >A2</text>
+<text x="530" y="345" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<line x1="610" y1="95" x2="610" y2="300" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<text x="610" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >A1</text>
+<text x="610" y="345" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<line x1="690" y1="95" x2="690" y2="300" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<text x="690" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >A0</text>
+<text x="690" y="345" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<line x1="770" y1="95" x2="770" y2="300" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<text x="770" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#17324d" >R/W</text>
+<text x="770" y="345" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<line x1="850" y1="95" x2="850" y2="300" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<text x="850" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#17324d" >ACK</text>
+<text x="850" y="345" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<text x="770" y="363" font-family="Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#334e68" >0 = write</text>
+<text x="850" y="363" font-family="Arial,sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#cf3b3b" >target pulls low</text>
+<text x="60" y="385" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68" >SDA changes only while SCL is low; a bit is read while SCL is high. START and STOP are the only SDA changes while SCL is high. Both lines are open-drain with pull-ups.</text>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="755" viewBox="0 0 1080 755" role="img" aria-labelledby="title desc">
+<title id="title">SPI modes 0 to 3 by clock polarity and phase</title>
+<desc id="desc">Four SPI modes. CPOL sets the clock idle level: low for modes 0 and 1, high for modes 2 and 3. CPHA sets the sampling edge: CPHA 0 samples on the leading edge, CPHA 1 on the trailing edge. Mode 0 samples on rising edges, mode 1 on falling, mode 2 on falling and mode 3 on rising edges. Data bit windows change on the opposite edge from sampling.</desc>
+<rect width="1080" height="755" rx="18" fill="#f4f7fb"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#486581"/></marker></defs>
+<text x="540.0" y="40" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#17324d" >SPI modes: clock idle level (CPOL) and sampling edge (CPHA)</text>
+<text x="30" y="90" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#17324d" >Mode 0</text>
+<text x="30" y="112" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#334e68" >CPOL 0 · CPHA 0</text>
+<text x="30" y="132" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#334e68" >idle low</text>
+<text x="30" y="152" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#cf3b3b" >sample: rising edge</text>
+<text x="210" y="120" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#334e68" >SCK</text>
+<polyline points="230,132 300,132 300,100 345.0,100 345.0,132 390,132 390,100 435.0,100 435.0,132 480,132 480,100 525.0,100 525.0,132 570,132 570,100 615.0,100 615.0,132 700,132" fill="none" stroke="#17324d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="210" y="175" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#334e68" >MOSI</text>
+<line x1="300" y1="88" x2="300" y2="184" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M294 84L306 84L300 94Z" fill="#cf3b3b"/>
+<line x1="390" y1="88" x2="390" y2="184" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M384 84L396 84L390 94Z" fill="#cf3b3b"/>
+<line x1="480" y1="88" x2="480" y2="184" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M474 84L486 84L480 94Z" fill="#cf3b3b"/>
+<line x1="570" y1="88" x2="570" y2="184" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M564 84L576 84L570 94Z" fill="#cf3b3b"/>
+<path d="M255 170L261 158H339.0L345.0 170L339.0 182H261Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="300.0" y="175" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b7</text>
+<path d="M345.0 170L351.0 158H429.0L435.0 170L429.0 182H351.0Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="390.0" y="175" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b6</text>
+<path d="M435.0 170L441.0 158H519.0L525.0 170L519.0 182H441.0Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="480.0" y="175" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b5</text>
+<path d="M525.0 170L531.0 158H609.0L615.0 170L609.0 182H531.0Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="570.0" y="175" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b4</text>
+<line x1="20" y1="206" x2="1060" y2="206" stroke="#d9e2ec"/>
+<text x="30" y="240" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#17324d" >Mode 1</text>
+<text x="30" y="262" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#334e68" >CPOL 0 · CPHA 1</text>
+<text x="30" y="282" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#334e68" >idle low</text>
+<text x="30" y="302" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#cf3b3b" >sample: falling edge</text>
+<text x="210" y="270" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#334e68" >SCK</text>
+<polyline points="230,282 300,282 300,250 345.0,250 345.0,282 390,282 390,250 435.0,250 435.0,282 480,282 480,250 525.0,250 525.0,282 570,282 570,250 615.0,250 615.0,282 700,282" fill="none" stroke="#17324d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="210" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#334e68" >MOSI</text>
+<line x1="345.0" y1="238" x2="345.0" y2="334" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M339.0 234L351.0 234L345.0 244Z" fill="#cf3b3b"/>
+<line x1="435.0" y1="238" x2="435.0" y2="334" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M429.0 234L441.0 234L435.0 244Z" fill="#cf3b3b"/>
+<line x1="525.0" y1="238" x2="525.0" y2="334" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M519.0 234L531.0 234L525.0 244Z" fill="#cf3b3b"/>
+<line x1="615.0" y1="238" x2="615.0" y2="334" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M609.0 234L621.0 234L615.0 244Z" fill="#cf3b3b"/>
+<path d="M300 320L306 308H384L390 320L384 332H306Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="345.0" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b7</text>
+<path d="M390 320L396 308H474L480 320L474 332H396Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="435.0" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b6</text>
+<path d="M480 320L486 308H564L570 320L564 332H486Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="525.0" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b5</text>
+<path d="M570 320L576 308H654L660 320L654 332H576Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="615.0" y="325" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b4</text>
+<line x1="20" y1="356" x2="1060" y2="356" stroke="#d9e2ec"/>
+<text x="30" y="390" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#17324d" >Mode 2</text>
+<text x="30" y="412" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#334e68" >CPOL 1 · CPHA 0</text>
+<text x="30" y="432" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#334e68" >idle high</text>
+<text x="30" y="452" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#cf3b3b" >sample: falling edge</text>
+<text x="210" y="420" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#334e68" >SCK</text>
+<polyline points="230,400 300,400 300,432 345.0,432 345.0,400 390,400 390,432 435.0,432 435.0,400 480,400 480,432 525.0,432 525.0,400 570,400 570,432 615.0,432 615.0,400 700,400" fill="none" stroke="#17324d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="210" y="475" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#334e68" >MOSI</text>
+<line x1="300" y1="388" x2="300" y2="484" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M294 384L306 384L300 394Z" fill="#cf3b3b"/>
+<line x1="390" y1="388" x2="390" y2="484" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M384 384L396 384L390 394Z" fill="#cf3b3b"/>
+<line x1="480" y1="388" x2="480" y2="484" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M474 384L486 384L480 394Z" fill="#cf3b3b"/>
+<line x1="570" y1="388" x2="570" y2="484" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M564 384L576 384L570 394Z" fill="#cf3b3b"/>
+<path d="M255 470L261 458H339.0L345.0 470L339.0 482H261Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="300.0" y="475" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b7</text>
+<path d="M345.0 470L351.0 458H429.0L435.0 470L429.0 482H351.0Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="390.0" y="475" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b6</text>
+<path d="M435.0 470L441.0 458H519.0L525.0 470L519.0 482H441.0Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="480.0" y="475" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b5</text>
+<path d="M525.0 470L531.0 458H609.0L615.0 470L609.0 482H531.0Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="570.0" y="475" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b4</text>
+<line x1="20" y1="506" x2="1060" y2="506" stroke="#d9e2ec"/>
+<text x="30" y="540" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#17324d" >Mode 3</text>
+<text x="30" y="562" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#334e68" >CPOL 1 · CPHA 1</text>
+<text x="30" y="582" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#334e68" >idle high</text>
+<text x="30" y="602" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#cf3b3b" >sample: rising edge</text>
+<text x="210" y="570" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#334e68" >SCK</text>
+<polyline points="230,550 300,550 300,582 345.0,582 345.0,550 390,550 390,582 435.0,582 435.0,550 480,550 480,582 525.0,582 525.0,550 570,550 570,582 615.0,582 615.0,550 700,550" fill="none" stroke="#17324d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="210" y="625" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#334e68" >MOSI</text>
+<line x1="345.0" y1="538" x2="345.0" y2="634" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M339.0 534L351.0 534L345.0 544Z" fill="#cf3b3b"/>
+<line x1="435.0" y1="538" x2="435.0" y2="634" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M429.0 534L441.0 534L435.0 544Z" fill="#cf3b3b"/>
+<line x1="525.0" y1="538" x2="525.0" y2="634" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M519.0 534L531.0 534L525.0 544Z" fill="#cf3b3b"/>
+<line x1="615.0" y1="538" x2="615.0" y2="634" stroke="#cf3b3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M609.0 534L621.0 534L615.0 544Z" fill="#cf3b3b"/>
+<path d="M300 620L306 608H384L390 620L384 632H306Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="345.0" y="625" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b7</text>
+<path d="M390 620L396 608H474L480 620L474 632H396Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="435.0" y="625" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b6</text>
+<path d="M480 620L486 608H564L570 620L564 632H486Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="525.0" y="625" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b5</text>
+<path d="M570 620L576 608H654L660 620L654 632H576Z" fill="#dceeff" stroke="#3982b8" stroke-width="1.5"/>
+<text x="615.0" y="625" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#17324d" >b4</text>
+<text x="30" y="697" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#334e68" >CS#</text>
+<polyline points="230,675 255,675 255,697 700,697" fill="none" stroke="#17324d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="30" y="727" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68" >CS# goes low before the first clock edge in every mode. First 4 of 8 bits shown, MSB first. Red markers and dashed lines show the sampling edges.</text>
+</svg>

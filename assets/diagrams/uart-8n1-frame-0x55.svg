@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="360" viewBox="0 0 1060 360" role="img" aria-labelledby="title desc">
+<title id="title">UART 8N1 frame carrying 0x55</title>
+<desc id="desc">Asynchronous UART frame on a single TX line: line idles high, a low start bit, eight data bits sent least-significant bit first (1,0,1,0,1,0,1,0 for 0x55, the character U), and a high stop bit. No clock signal is shared; the receiver samples each bit near its center at the agreed baud rate.</desc>
+<rect width="1060" height="360" rx="18" fill="#f4f7fb"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#486581"/></marker></defs>
+<text x="530.0" y="40" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#17324d" >UART frame: 0x55 ('U'), 8N1, least-significant bit first</text>
+<text x="60" y="125" font-family="Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#334e68" >1</text>
+<text x="60" y="195" font-family="Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<text x="60" y="82" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#334e68" >TX line</text>
+<line x1="200" y1="95" x2="200" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<line x1="270" y1="95" x2="270" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<line x1="340" y1="95" x2="340" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<line x1="410" y1="95" x2="410" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<line x1="480" y1="95" x2="480" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<line x1="550" y1="95" x2="550" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<line x1="620" y1="95" x2="620" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<line x1="690" y1="95" x2="690" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<line x1="760" y1="95" x2="760" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<line x1="830" y1="95" x2="830" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<line x1="900" y1="95" x2="900" y2="225" stroke="#bcccdc" stroke-dasharray="4 4"/>
+<polyline points="70,120 200,120 200,190 270,190 270,120 340,120 340,190 410,190 410,120 480,120 480,190 550,190 550,120 620,120 620,190 690,190 690,120 760,120 760,190 830,190 830,120 900,120 960,120" fill="none" stroke="#17324d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="135.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17324d" >Idle</text>
+<text x="235.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Start</text>
+<text x="305.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17324d" >D0</text>
+<text x="305.0" y="266" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >1</text>
+<circle cx="305.0" cy="120" r="4" fill="#cf3b3b"/>
+<text x="375.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17324d" >D1</text>
+<text x="375.0" y="266" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<circle cx="375.0" cy="190" r="4" fill="#cf3b3b"/>
+<text x="445.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17324d" >D2</text>
+<text x="445.0" y="266" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >1</text>
+<circle cx="445.0" cy="120" r="4" fill="#cf3b3b"/>
+<text x="515.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17324d" >D3</text>
+<text x="515.0" y="266" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<circle cx="515.0" cy="190" r="4" fill="#cf3b3b"/>
+<text x="585.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17324d" >D4</text>
+<text x="585.0" y="266" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >1</text>
+<circle cx="585.0" cy="120" r="4" fill="#cf3b3b"/>
+<text x="655.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17324d" >D5</text>
+<text x="655.0" y="266" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<circle cx="655.0" cy="190" r="4" fill="#cf3b3b"/>
+<text x="725.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17324d" >D6</text>
+<text x="725.0" y="266" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >1</text>
+<circle cx="725.0" cy="120" r="4" fill="#cf3b3b"/>
+<text x="795.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17324d" >D7</text>
+<text x="795.0" y="266" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68" >0</text>
+<circle cx="795.0" cy="190" r="4" fill="#cf3b3b"/>
+<text x="865.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Stop</text>
+<text x="930.0" y="245" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17324d" >Idle</text>
+<circle cx="150" cy="300" r="4" fill="#cf3b3b"/>
+<text x="162" y="305" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#334e68" >Receiver samples near the middle of each bit using its own clock at the agreed baud rate.</text>
+<text x="150" y="330" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#334e68" >There is no clock wire. Idle and stop are high (1); the start bit is low (0). An optional parity bit, when configured, sits between D7 and stop.</text>
+</svg>

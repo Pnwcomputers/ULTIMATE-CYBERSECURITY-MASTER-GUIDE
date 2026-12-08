@@ -12,7 +12,7 @@ _Last reviewed: 2026-12-07_
 
 | Material | License | File |
 |---|---|---|
-| Original written content: Markdown guides, playbooks, checklists, templates, glossary and original SVG diagrams in `assets/diagrams/` | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | [LICENSE](./LICENSE) |
+| Original written content: Markdown guides, playbooks, checklists, templates, glossary and the SVG diagrams in `assets/diagrams/` | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) | [LICENSE](./LICENSE) |
 | Original source code and configuration: scripts and programs (`.py`, `.sh`, `.ps1`, `.go`, `.rs`, `.c`, `.js`, `.mjs`, `.scad`), lab code, `tools/`, `tests/`, GitHub Actions workflows and the `Makefile` | [MIT License](https://opensource.org/license/mit) | [LICENSE-CODE](./LICENSE-CODE) |
 
 Code blocks inside Markdown guides may be used under either license.
@@ -58,20 +58,14 @@ others. They are kept as offline references, and the [PDF source register](./PDF
 names each author and original source where it could be identified. The copyright stays with
 those authors.
 
-### Images whose origin is not recorded
+### AI-generated images
 
-These raster images are excluded until their origin is confirmed. They will be moved into the
-CC BY 4.0 scope once confirmed as original:
-
-`assets/` — `CPACorrelationProcess.jpg`, `ClockvsVoltage.jpg`, `CollapsingtheTrustBoundary.jpg`,
-`ElectromagneticFaultInjection.jpg`, `JTAG.jpg`, `LaserFaultInjection.jpg`, `SPAonRSA.jpg`,
-`SPI.jpg`, `ShuntSetup.jpg`, `UART.jpg`, `i2c.jpg`, `advnacedflows.jpg`,
-`cc1101-reference-cheatsheet.jpg`, `charging-diagnostics-power-reference.jpg`,
-`mac-startup-reset-cheatsheet.png`, `pc-mac-maintenance-guide.jpg`, `printerdots.jpg`,
-`printerdotsbasic breakdown.jpg`, `ad_attack_paths.png`, `ai_agent_arch.png`,
-`cyberdeckandgear.png`, `hardware_diagnostics.png`, `jwrapper_attack.png`,
-`network_security_arch.png`, `pentest_lifecycle.png`, `ram_vs_storage.png`,
-`vm_compartmentalization.png`, `wireless_auditing.png`
+The raster images in `assets/` (JPG, PNG and WebP files, apart from the items under *Names, logos and
+likeness* below) were generated with AI tools. Under current US law, material generated entirely by AI
+without sufficient human authorship is not protected by copyright, so **no copyright is claimed in them**
+and you may reuse them freely. To the extent any rights exist in them anywhere, they are offered under
+CC BY 4.0 like the rest of the written content. AI images can contain technical errors; see the
+[asset index](./assets/README.md#raster-illustrations-in-the-hardware-chapters) for known issues.
 
 ### Names, logos and likeness
 
