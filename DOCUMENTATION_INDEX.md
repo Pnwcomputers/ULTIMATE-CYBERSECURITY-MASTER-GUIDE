@@ -588,17 +588,17 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | --- | --- |
 | [README — Programming](./Programming/README.md) | `Programming/README.md` |
 | [ai-assisted-development.md](./Programming/ai-assisted-development.md) | `Programming/ai-assisted-development.md` |
-| [development-environment.md](./Programming/development-environment.md) | `Programming/development-environment.md` |
-| [development-techniques.md](./Programming/development-techniques.md) | `Programming/development-techniques.md` |
-| [testing-and-delivery.md](./Programming/testing-and-delivery.md) | `Programming/testing-and-delivery.md` |
 | [code-recipes.md](./Programming/code-recipes.md) | `Programming/code-recipes.md` |
 | [combining-languages.md](./Programming/combining-languages.md) | `Programming/combining-languages.md` |
 | [common-traits.md](./Programming/common-traits.md) | `Programming/common-traits.md` |
 | [complete-programs.md](./Programming/complete-programs.md) | `Programming/complete-programs.md` |
+| [development-environment.md](./Programming/development-environment.md) | `Programming/development-environment.md` |
+| [development-techniques.md](./Programming/development-techniques.md) | `Programming/development-techniques.md` |
 | [languages-compared.md](./Programming/languages-compared.md) | `Programming/languages-compared.md` |
 | [script-index.md](./Programming/script-index.md) | `Programming/script-index.md` |
 | [security-and-operations-uses.md](./Programming/security-and-operations-uses.md) | `Programming/security-and-operations-uses.md` |
 | [README — Programming/templates](./Programming/templates/README.md) | `Programming/templates/README.md` |
+| [testing-and-delivery.md](./Programming/testing-and-delivery.md) | `Programming/testing-and-delivery.md` |
 
 ## Reports
 
