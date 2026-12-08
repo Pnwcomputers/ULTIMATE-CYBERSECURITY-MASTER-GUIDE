@@ -1,5 +1,8 @@
 # MCP, Tool Integration & Secure Agent Permissions
 
+**Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
+
+
 _Last reviewed: 2026-11-24 · Consult the exact protocol and SDK version before implementation._
 
 The **Model Context Protocol (MCP)** standardizes how an AI host/client discovers and uses external **tools, resources and prompts**. It does *not* automatically authorize access, guarantee that a tool is safe, or validate an agent's decision to call it. Tools may cause real-world side effects.

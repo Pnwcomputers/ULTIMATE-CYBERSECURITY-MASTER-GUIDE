@@ -1,5 +1,8 @@
 # Project and Agent Workflows: Goals, Milestones, Lanes and Resuming Work
 
+**Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
+
+
 _Last reviewed: 2026-11-24_
 
 Use a few authoritative files to make AI-assisted projects reproducible and resumable. This works with a single assistant or multiple specialist agents.

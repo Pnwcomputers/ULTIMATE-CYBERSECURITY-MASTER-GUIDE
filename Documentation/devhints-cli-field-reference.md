@@ -1,5 +1,8 @@
 # CLI Field Cheat Sheet: Devhints-Informed Quick Reference
 
+**Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
+
+
 **Section index:** [Technical Documentation](README.md)
 
 **Scope:** Practical Linux, shell, network, transfer, Git and container commands for
