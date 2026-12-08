@@ -402,6 +402,16 @@ sudo mkinitcpio -P
 Key options in `/etc/pacman.conf`:
 
 ```ini
+# General options belong in the existing [options] section,
+# which must come before any repository sections
+[options]
+# Enable colored output
+Color
+# Enable verbose package lists (shows old→new versions during upgrade)
+VerbosePkgLists
+# Enable parallel downloads (default: 5)
+ParallelDownloads = 5
+
 # Enable multilib (32-bit support — needed for Wine, Steam)
 [multilib]
 Include = /etc/pacman.d/mirrorlist
@@ -409,15 +419,6 @@ Include = /etc/pacman.d/mirrorlist
 # Add BlackArch repo
 [blackarch]
 Server = https://www.blackarch.org/blackarch/$repo/os/$arch
-
-# Enable colored output
-Color
-
-# Enable verbose package lists (shows old→new versions during upgrade)
-VerbosePkgLists
-
-# Enable parallel downloads (default: 5)
-ParallelDownloads = 5
 ```
 
 ```bash

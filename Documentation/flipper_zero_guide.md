@@ -362,7 +362,8 @@ Frequency: 390000000
 | CAME | Fixed | Common in EU gate systems |
 | Nice Flor S | Rolling | Cannot replay, capture only |
 | KeeLoq | Rolling | Automotive, some gates |
-| Chamberlain | Rolling | Security+, not replayable |
+| Chamberlain Code | Fixed | Older DIP-switch remotes (7/8/9-bit) |
+| Security+ 1.0 / 2.0 | Rolling | Chamberlain/LiftMaster; not simply replayable |
 | Linear | Fixed | Older US systems |
 | Holtek HT12X | Fixed | Common RF modules |
 | SMC5326 | Fixed | Chinese gate controllers |
@@ -446,7 +447,7 @@ HID iClass is a 13.56 MHz standard common in corporate environments. Not support
 **Install:** Flipper Lab → search "Picopass"
 
 **Capabilities:**
-- Read iClass Legacy and iClass SE credentials
+- Read iClass Legacy (and Elite with known or recovered keys) credentials; iClass SE/Seos need a HID SAM and the Seader app
 - Read Standard and High-security segments
 - Save and emulate credentials
 - iClass Elite key bruteforce (if Elite key is unknown)
@@ -1504,11 +1505,10 @@ Keep this reference on your phone or printed in your bag:
 
 **TrueNAS / Proxmox:**
 - UART Terminal for serial console to servers without iDRAC/iLO
-- Sub-GHz sensors can feed into Home Assistant via Marauder BLE bridge
+- Sub-GHz sensor data for Home Assistant: use an SDR with `rtl_433` (MQTT) on owned sensors; Flipper's Weather Station app decodes locally but has no built-in Home Assistant integration
 
 **Home Assistant:**
 - IR blaster integration: Flipper IR files compatible with HA `broadlink` format (with conversion)
-- Sub-GHz sensor decoding via Marauder
 
 ---
 

@@ -137,7 +137,7 @@ For a portable build that fits in a pocket, attaches to a USB battery, and runs 
 
 ### 3.2 The display: Waveshare 2.13" e-Paper HAT
 
-The character display is the visible identity of Bjorn. The Waveshare 2.13-inch e-Paper HAT is a black-and-white (or 3-color, with the v3) GPIO-attached display that draws essentially zero power between refreshes; ideal for a battery-powered drop device that updates its readout every minute or two.
+The character display is the visible identity of Bjorn. The Waveshare 2.13-inch e-Paper HAT is a black-and-white GPIO-attached display (Waveshare also sells separate three-colour 2.13" (B)/(C) models, which are not Bjorn's tested HATs) that draws essentially zero power between refreshes; ideal for a battery-powered drop device that updates its readout every minute or two.
 
 Bjorn's developer explicitly tested **v2 and v4** of the HAT and confirms they work. **v1 and v3** are documented as "should work but unverified"; the SPI command set is similar enough that they likely render correctly, but you may encounter the partial-refresh quirks that distinguish each Waveshare revision.
 
@@ -237,8 +237,9 @@ The Bjorn install path is more involved than ESP32 firmware flashing but well do
 Use the official **Raspberry Pi Imager** to write Raspberry Pi OS Lite to your microSD card:
 
 1. Open Raspberry Pi Imager. Choose the OS:
-   - **Pi Zero W:** "Raspberry Pi OS Lite (32-bit)", Debian 12 Bookworm, kernel 6.6; the stable target.
-   - **Pi Zero 2 W:** "Raspberry Pi OS Lite (64-bit)", same Debian/kernel.
+   - **Pi Zero W:** "Raspberry Pi OS (Legacy, 32-bit) Lite", Debian 12 Bookworm, kernel 6.6; the release Bjorn's README specifies and the stable target.
+   - **Pi Zero 2 W:** "Raspberry Pi OS (Legacy, 64-bit) Lite", same Debian/kernel.
+   - The default "Raspberry Pi OS Lite" entry in Imager is now Debian 13 Trixie, which Bjorn upstream has not documented.
 2. Choose the storage (your SD card).
 3. **Critical: open the "Edit Settings" gear before writing.** Configure:
    - **Hostname:** `bjorn` (required; the install script depends on this)
@@ -357,10 +358,10 @@ The netkb itself is a persistent record: hosts that appeared once will be retrie
 `nmap_vuln_scanner.py` invokes nmap with the **NSE vuln category** of scripts against discovered services. NSE includes hundreds of vulnerability-detection probes covering:
 
 - Common CVEs against versioned services (e.g., EternalBlue/MS17-010 against SMBv1)
-- Default-credential checks on services like FTP, MySQL, and SSH
-- Anonymous-access checks (anonymous FTP, null SMB sessions)
-- Information-disclosure probes (SMB user enumeration, NFS share listing)
+- Some information-disclosure vulnerabilities that NSE classifies as `vuln`
 - Protocol-specific weaknesses (Heartbleed, POODLE, etc.)
+
+Default-credential, anonymous-access and enumeration scripts (for example `ftp-anon`, `smb-enum-users`, `nfs-showmount`) are in the `auth`, `default` or `discovery` categories, not `vuln`; they run only if those categories or scripts are selected explicitly.
 
 Findings are catalogued in `vulnerabilities/` per host. This output is consumed by the orchestrator to prioritize subsequent brute-force and exfiltration attempts.
 
@@ -589,7 +590,7 @@ For practical zoning, follow [VLAN/ACL/DMZ Design](./network-segmentation-dmz-ac
 | SSH brute-force | OS-level authentication logs (auth.log, journalctl); fail2ban; SSH-specific IDS rules | **Key-only authentication** (disable password auth entirely); MFA for privileged accounts; fail2ban with aggressive thresholds |
 | SMB brute-force | Windows event log (4625 failed logon, 4740 account locked); SMB-specific IDS rules | Disable SMBv1 entirely; SMB signing required; account-lockout policy (5/30 is sufficient, with caveats); MFA for privileged accounts |
 | FTP/Telnet brute-force | Service authentication logs; IDS rules | **Do not run FTP or Telnet in production.** If you must, restrict to specific source IPs and use FTPS/SFTP-only |
-| RDP brute-force | Event 4625 with logon type 10 (RemoteInteractive); Network Level Authentication enforced | NLA enforced; account lockout; Remote Desktop Gateway with MFA; restrict RDP source IPs |
+| RDP brute-force | Event 4625 with logon type 3 when NLA is enforced (the default) or type 10 without NLA; correlate with RDP/TerminalServices operational logs and source IP | NLA enforced; account lockout; Remote Desktop Gateway with MFA; restrict RDP source IPs |
 | SQL brute-force | Database authentication logs; database-specific IDS rules (some IDS have MySQL probes) | Strong DB passwords; restrict DB access to application servers only via firewall; service accounts with minimal grants |
 | File exfiltration (SSH/SMB/FTP) | Volume-based anomaly detection in the IDS; egress monitoring for unusual outbound transfers (Bjorn is on the LAN, so this is intra-LAN traffic; east-west monitoring needed) | Data-loss-prevention (DLP) on file servers; access logging and review; principle-of-least-privilege on file shares |
 | SQL data dump | Database query logging and review; DAM (Database Activity Monitoring) tools | Limit database service-account scope; row-level access controls; database firewalls |
