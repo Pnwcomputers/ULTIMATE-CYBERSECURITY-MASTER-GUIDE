@@ -8,7 +8,7 @@ These legacy notes explain five illustrations now embedded in their relevant cha
 
 ## Active Directory Kerberos Attacks
 
-![AD Attack Paths](./ad_attack_paths.png)
+![Kerberos attack paths: AS-REP roasting, Kerberoasting, golden and silver tickets](./diagrams/kerberos-attack-paths.svg)
 
 Understanding the Kerberos authentication flow is critical for both attacking and defending Active Directory environments. The diagram above maps out the primary points of exploitation within the Ticket Granting Ticket (TGT) and Ticket Granting Service (TGS) exchanges:
 * **AS-REP Roasting ([ATT&CK T1558.004](https://attack.mitre.org/techniques/T1558/004/)):** When an account does not require Kerberos pre-authentication, an unauthenticated requester may obtain an AS-REP containing an encrypted portion derived from that account's long-term key. The password or NT hash is **not transmitted** in plaintext; the returned ciphertext can support offline password guessing. Disable unnecessary pre-authentication exemptions and protect accounts with strong, unique passwords.

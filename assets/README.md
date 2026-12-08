@@ -611,14 +611,14 @@ Original conceptual workflow; the exact test method and safe limits depend on th
 | Image | Used in | Explanation |
 |---|---|---|
 | [Tradecraft scope-to-detection loop](./diagrams/tradecraft-scope-to-detection-loop.svg) | [Tradecraft index](../Tradecraft/README.md) | Conceptual flow from written authorization to controlled testing, observable telemetry, defensive validation, and reporting |
-| [AD attack paths](./ad_attack_paths.png) | [AD attacks and defenses](../Tradecraft/active-directory.md#kerberos-attacks) | Kerberos and AD risk-path illustration |
+| [Kerberos attack paths](./diagrams/kerberos-attack-paths.svg) | [AD attacks and defenses](../Tradecraft/active-directory.md#kerberos-attacks) | AS-REP roasting, Kerberoasting, golden and silver tickets with the DC events defenders review |
 | [AI agent architecture](./ai_agent_arch.png) | [AI section](../AI/README.md) | Conceptual file-system-first agent/tool boundaries |
 | [Hardware diagnostics](./hardware_diagnostics.png) | [Hardware Testing](../HardwareTesting/README.md) | Reference board-level diagnostic workflow |
 | [Network architecture](./network_security_arch.png) | [Homelab](../Homelab/README.md) | Example segmented design, not a verified live topology |
 | [Charging diagnostics & power reference](./charging-diagnostics-power-reference.jpg) | [Hardware Testing](../HardwareTesting/README.md#charging--power-diagnostics) | Typical USB/laptop charging ranges and meter-reading fault isolation; match the device's own rating |
 | [Mac startup & reset cheat sheet](./mac-startup-reset-cheatsheet.png) | [Hardware Testing](../HardwareTesting/README.md#mac-startup--reset) | Apple-sourced startup keys, NVRAM/SMC resets by chip type and firmware revive/restore |
 | [PC & Mac maintenance guide](./pc-mac-maintenance-guide.jpg) | [Hardware Testing](../HardwareTesting/README.md#pc--mac-everyday-maintenance) | Client hand-out for updates, cleaning, storage, startup items, security and 3-2-1 backups |
-| [CC1101 reference sheet](./cc1101-reference-cheatsheet.jpg) | [SBC & radio add-on compatibility](../Documentation/sbc-radio-addon-compatibility.md#add-on-modules--hats-abilities--integration) | Datasheet chip pins, key registers and module examples; wire colors are vendor-specific |
+| [CC1101 quick reference](./diagrams/cc1101-quick-reference.svg) | [SBC & radio add-on compatibility](../Documentation/sbc-radio-addon-compatibility.md#add-on-modules--hats-abilities--integration) | Datasheet bands, power, pinout, register addresses and command strobes (TI SWRS061) |
 | [RAM versus storage](./ram_vs_storage.png) | [Manjaro test bench](../HardwareTesting/Manjaro_Intel_TestBench.md#5-memory-and-storage-diagnostics) | Introductory CPU/RAM/storage mental model |
 | [VM compartmentalization](./vm_compartmentalization.png) | [OPSEC guide](../OPSEC/README.md#principles) | Boundary illustration with important host/guest limitations |
 | [Wireless auditing](./wireless_auditing.png) | [Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md#section-2-wireless-specific-testing-procedures) | Wireless engagement workflow |
@@ -803,9 +803,9 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [osint investigation request scope](./diagrams/osint-investigation-request-scope.svg) | [Guide](../OSINT/OSINT_GUIDE.md) |
 | [osint investigation identity evidence](./diagrams/osint-investigation-identity-evidence.svg) | [Guide](../OSINT/OSINT_GUIDE.md) |
 
-## Interface Timing Visuals
+## Interface Timing & Side-Channel Visuals
 
-Generated from code in December 2026 to replace earlier AI-generated raster figures that contradicted the protocol specifications (a clock line on UART, wrong SPI idle levels and sampling edges, too few I²C clock pulses, and incorrect JTAG TAP transitions).
+Generated from code in December 2026 to replace earlier AI-generated raster figures that contradicted their specifications: a clock line on UART, wrong SPI idle levels and sampling edges, too few I²C clock pulses, incorrect JTAG TAP transitions, mislabeled SPA bursts and a CPA key range of 0–256. The Kerberos map and CC1101 reference below were redrawn at the same time.
 
 | Diagram | Embedded guide |
 |---|---|
@@ -813,15 +813,16 @@ Generated from code in December 2026 to replace earlier AI-generated raster figu
 | [SPI modes, CPOL and CPHA](./diagrams/spi-modes-cpol-cpha.svg) | [Hardware Hacking — Chapter 2](../HardwareHacking/Chapter2.md) |
 | [I²C write to 0x50](./diagrams/i2c-write-address-0x50.svg) | [Hardware Hacking — Chapter 2](../HardwareHacking/Chapter2.md) |
 | [JTAG TAP state machine](./diagrams/jtag-tap-state-machine.svg) | [Hardware Hacking — Chapter 2](../HardwareHacking/Chapter2.md) |
+| [SPA on square-and-multiply](./diagrams/spa-square-and-multiply-trace.svg) | [Hardware Hacking — Chapter 4](../HardwareHacking/Chapter4.md) |
+| [CPA flow for one AES key byte](./diagrams/cpa-correlation-power-analysis-flow.svg) | [Hardware Hacking — Chapter 5](../HardwareHacking/Chapter5.md) |
 
 ## Raster Illustrations in the Hardware Chapters
 
-> **AI-generated.** Every raster image in `assets/` (JPG, PNG and WebP) was produced with AI tools. AI images can contain garbled text and technical errors; the guide text and the cited sources are authoritative where they differ. Known issues found in the December 2026 review: the CPA figure says key guesses run 0–256 (a byte has 256 values, 0–255); the SPA trace places some bit labels on the wrong bursts; the AD attack-path map skips step 3 and draws the Kerberoasting reply from the target service rather than the KDC; and the CC1101 schematic has garbled pin labels.
+> **AI-generated.** Every raster image in `assets/` (JPG, PNG and WebP) was produced with AI tools. AI images can contain garbled text and technical errors; the guide text and the cited sources are authoritative where they differ. The December 2026 review replaced every raster figure it found to be inaccurate with a code-generated SVG; report any remaining error as a verification finding.
 
 | Asset | Chapter |
 |---|---|
 | [Clock/voltage glitch](./ClockvsVoltage.jpg), [EMFI](./ElectromagneticFaultInjection.jpg), [Laser FI](./LaserFaultInjection.jpg) | [Hardware Hacking — Chapter 3](../HardwareHacking/Chapter3.md) |
-| [SPA on RSA](./SPAonRSA.jpg) | [Hardware Hacking — Chapter 4](../HardwareHacking/Chapter4.md) |
 | [Master guide banner](./cybersecurityguide.png) | [Master README](../README.md) and [START HERE](../START_HERE.md) |
 
 ## Historical Hardware Illustrations
@@ -829,7 +830,6 @@ Generated from code in December 2026 to replace earlier AI-generated raster figu
 | Historical asset | Current guide illustration |
 |---|---|
 | [Trust boundary](./CollapsingtheTrustBoundary.jpg) | [Hardware threat-model figure](../HardwareHacking/Chapter1.md) |
-| [CPA correlation](./CPACorrelationProcess.jpg) | [Power measurement and evidence flow](../HardwareHacking/Chapter5.md) |
 
 ## Phishing Response Visuals
 

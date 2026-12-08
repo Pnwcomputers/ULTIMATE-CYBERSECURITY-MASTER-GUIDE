@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+<title id="title">TI CC1101 sub-GHz transceiver quick reference</title>
+<desc id="desc">Datasheet values for the TI CC1101: bands 300 to 348, 387 to 464 and 779 to 928 MHz; 1.8 to 3.6 V supply; up to +12 dBm output at 868 MHz; 0.6 to 500 kBaud; 2-FSK, 4-FSK, GFSK, MSK, ASK and OOK; 64-byte FIFOs; 26 to 27 MHz crystal. The 20-pin QLP pinout with SPI pins 1 SCLK, 2 SO, 7 CSn and 20 SI; key register addresses; and the 13 command strobes at 0x30 to 0x3D.</desc>
+<rect width="1120" height="700" rx="18" fill="#f4f7fb"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#486581"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+<text x="560.0" y="40" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#17324d">TI CC1101 sub-GHz transceiver: quick reference</text>
+<text x="560.0" y="64" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#334e68">Values from the TI CC1101 datasheet (SWRS061). Module boards add their own band limits, antennas and pin labels.</text>
+<rect x="30" y="90" width="520" height="300" rx="12" fill="#ffffff" stroke="#486581" stroke-width="1.6"/>
+<text x="50" y="120" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#17324d">Key specifications</text>
+<text x="50" y="152" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#334e68">Bands</text>
+<text x="170" y="152" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">300–348, 387–464, 779–928 MHz</text>
+<text x="50" y="182" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#334e68">Supply</text>
+<text x="170" y="182" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">1.8–3.6 V (all supply pins equal)</text>
+<text x="50" y="212" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#334e68">Max output</text>
+<text x="170" y="212" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">+12 dBm at 868 MHz, +11 at 915, +10 at 315/433</text>
+<text x="50" y="242" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#334e68">Data rate</text>
+<text x="170" y="242" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">0.6–500 kBaud (600 kbps with 4-FSK)</text>
+<text x="50" y="272" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#334e68">Modulation</text>
+<text x="170" y="272" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">2-FSK, 4-FSK, GFSK, MSK, ASK, OOK</text>
+<text x="50" y="302" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#334e68">FIFOs</text>
+<text x="170" y="302" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">64-byte TX and 64-byte RX</text>
+<text x="50" y="332" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#334e68">Crystal</text>
+<text x="170" y="332" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">26–27 MHz</text>
+<text x="50" y="362" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#334e68">Interface</text>
+<text x="170" y="362" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">4-wire SPI + GDO0/GDO2 outputs</text>
+<rect x="580" y="90" width="510" height="300" rx="12" fill="#ffffff" stroke="#486581" stroke-width="1.6"/>
+<text x="600" y="120" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#17324d">QLP-20 pinout (4 × 4 mm, die pad = GND)</text>
+<text x="600" y="152" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8"> 1</text>
+<text x="632" y="152" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#3982b8">SCLK</text>
+<text x="850" y="152" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d">11</text>
+<text x="882" y="152" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">AVDD</text>
+<text x="600" y="175" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8"> 2</text>
+<text x="632" y="175" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#3982b8">SO (GDO1)</text>
+<text x="850" y="175" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#c0392b">12</text>
+<text x="882" y="175" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#c0392b">RF_P</text>
+<text x="600" y="198" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#2e8b57"> 3</text>
+<text x="632" y="198" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#2e8b57">GDO2</text>
+<text x="850" y="198" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#c0392b">13</text>
+<text x="882" y="198" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#c0392b">RF_N</text>
+<text x="600" y="221" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d"> 4</text>
+<text x="632" y="221" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">DVDD</text>
+<text x="850" y="221" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d">14</text>
+<text x="882" y="221" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">AVDD</text>
+<text x="600" y="244" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d"> 5</text>
+<text x="632" y="244" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">DCOUPL</text>
+<text x="850" y="244" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d">15</text>
+<text x="882" y="244" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">AVDD</text>
+<text x="600" y="267" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#2e8b57"> 6</text>
+<text x="632" y="267" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#2e8b57">GDO0 (ATEST)</text>
+<text x="850" y="267" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d">16</text>
+<text x="882" y="267" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">GND</text>
+<text x="600" y="290" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8"> 7</text>
+<text x="632" y="290" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#3982b8">CSn</text>
+<text x="850" y="290" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d">17</text>
+<text x="882" y="290" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">RBIAS</text>
+<text x="600" y="313" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d"> 8</text>
+<text x="632" y="313" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">XOSC_Q1</text>
+<text x="850" y="313" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d">18</text>
+<text x="882" y="313" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">DGUARD</text>
+<text x="600" y="336" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d"> 9</text>
+<text x="632" y="336" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">AVDD</text>
+<text x="850" y="336" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d">19</text>
+<text x="882" y="336" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">GND</text>
+<text x="600" y="359" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#17324d">10</text>
+<text x="632" y="359" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">XOSC_Q2</text>
+<text x="850" y="359" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">20</text>
+<text x="882" y="359" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#3982b8">SI</text>
+<text x="600" y="382" font-family="Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#334e68">blue = SPI · green = GDO outputs · red = RF</text>
+<rect x="30" y="410" width="520" height="260" rx="12" fill="#ffffff" stroke="#486581" stroke-width="1.6"/>
+<text x="50" y="440" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#17324d">Register addresses (Table 43 and 0x3E–0x3F)</text>
+<text x="50" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x04–05</text>
+<text x="140" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SYNC1/SYNC0 — sync word</text>
+<text x="50" y="495" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x06</text>
+<text x="140" y="495" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">PKTLEN — packet length</text>
+<text x="50" y="520" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x07</text>
+<text x="140" y="520" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">PKTCTRL1 — packet automation control</text>
+<text x="50" y="545" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x08</text>
+<text x="140" y="545" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">PKTCTRL0 — packet automation control</text>
+<text x="50" y="570" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x0D–0F</text>
+<text x="140" y="570" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">FREQ2/1/0 — frequency control word</text>
+<text x="50" y="595" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x12</text>
+<text x="140" y="595" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">MDMCFG2 — modem configuration</text>
+<text x="50" y="620" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x3E</text>
+<text x="140" y="620" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">PATABLE — output power table</text>
+<text x="50" y="645" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x3F</text>
+<text x="140" y="645" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">TX/RX FIFO access</text>
+<rect x="580" y="410" width="510" height="260" rx="12" fill="#ffffff" stroke="#486581" stroke-width="1.6"/>
+<text x="600" y="440" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#17324d">Command strobes (Table 42)</text>
+<text x="600" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x30</text>
+<text x="660" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SRES</text>
+<text x="600" y="495" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x31</text>
+<text x="660" y="495" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SFSTXON</text>
+<text x="600" y="520" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x32</text>
+<text x="660" y="520" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SXOFF</text>
+<text x="600" y="545" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x33</text>
+<text x="660" y="545" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SCAL</text>
+<text x="600" y="570" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x34</text>
+<text x="660" y="570" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SRX</text>
+<text x="600" y="595" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x35</text>
+<text x="660" y="595" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">STX</text>
+<text x="600" y="620" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x36</text>
+<text x="660" y="620" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SIDLE</text>
+<text x="840" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x38</text>
+<text x="900" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SWOR</text>
+<text x="840" y="495" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x39</text>
+<text x="900" y="495" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SPWD</text>
+<text x="840" y="520" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x3A</text>
+<text x="900" y="520" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SFRX</text>
+<text x="840" y="545" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x3B</text>
+<text x="900" y="545" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SFTX</text>
+<text x="840" y="570" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x3C</text>
+<text x="900" y="570" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SWORRST</text>
+<text x="840" y="595" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#3982b8">0x3D</text>
+<text x="900" y="595" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#17324d">SNOP</text>
+<text x="600" y="650" font-family="Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#334e68">SPI header: bit 7 R/W (1 = read), bit 6 burst, bits 5–0 address.</text>
+<text x="600" y="664" font-family="Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#334e68">No strobe at 0x37. 0x30–0x3D with burst set read status registers.</text>
+</svg>

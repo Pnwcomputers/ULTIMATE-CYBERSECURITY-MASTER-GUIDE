@@ -534,7 +534,7 @@ Found something wrong or outdated? Open an [outdated content](./.github/ISSUE_TE
 | Markdown documents | 564 |
 | Source files | 408 (Python 236 · Shell 100 · OpenSCAD 21 · PowerShell 17 · Go 15 · Rust 9 · C 6 · JavaScript 2 · Ruby 2) |
 | Hands-on labs | 7 lab workspaces under `labs/` folders |
-| Original diagrams | 413 SVGs in `assets/diagrams/` |
+| Original diagrams | 417 SVGs in `assets/diagrams/` |
 | Automated checks | 28 GitHub Actions workflows · 61 test modules |
 | Tracked files | 1,695 |
 
