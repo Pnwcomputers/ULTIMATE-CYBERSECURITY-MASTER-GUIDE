@@ -65,7 +65,7 @@ These are examples of named I/O standards, not universal voltage rules. Use the 
 ### Communication Interfaces
 
 <p align="center">
-  <img src="../assets/UART.jpg" alt="Figure 2: UART Timing Diagram. A complete async frame (Start, 8 data bits, Parity, Stop). The data '0x55' (character 'U') is captured by the receiver by sampling at the center of each bit period based on the pre-configured baud rate." width="600"/>
+  <img src="../assets/diagrams/uart-8n1-frame-0x55.svg" alt="Figure 2: UART 8N1 frame for 0x55 (the character U). The TX line idles high, sends a low start bit, eight data bits least-significant bit first (1,0,1,0,1,0,1,0), and a high stop bit. There is no clock wire; the receiver samples near the middle of each bit at the agreed baud rate." width="600"/>
 </p>
 
 #### UART (Universal Asynchronous Receiver/Transmitter)
@@ -91,7 +91,7 @@ Common baud rates: 9600, 38400, 57600, 115200, 230400, 921600
 ---
 
 <p align="center">
-  <img src="../assets/SPI.jpg" alt="Figure 3: SPI Timing and Modes. Synchronized diagram showing the relationship between Chip Select (CS#), Clock (SCK), and Data (MOSI/MISO). It details how data is sampled on different clock edges depending on the Clock Polarity (CPOL) and Clock Phase (CPHA) configuration." width="600"/>
+  <img src="../assets/diagrams/spi-modes-cpol-cpha.svg" alt="Figure 3: SPI modes 0 to 3. CPOL sets the clock idle level (low for modes 0 and 1, high for modes 2 and 3) and CPHA sets the sampling edge (leading for CPHA 0, trailing for CPHA 1): mode 0 samples on rising edges, mode 1 on falling, mode 2 on falling and mode 3 on rising." width="600"/>
 </p>
 
 #### SPI (Serial Peripheral Interface)
@@ -136,7 +136,7 @@ strings firmware.bin | grep -i password
 ---
 
 <p align="center">
-  <img src="../assets/i2c.jpg" alt="Figure 4: I²C Waveform. Diagram showing the open-drain SCL/SDA lines with required pull-up resistors. It highlights the unique Start and Stop conditions (SDA transitioning while SCL is High) and the ACK/NACK bit that follows every byte." width="600"/>
+  <img src="../assets/diagrams/i2c-write-address-0x50.svg" alt="Figure 4: I2C write to address 0x50. START is SDA falling while SCL is high; nine SCL pulses carry address bits 1010000, the R/W bit 0 for write and an ACK driven low by the target; STOP is SDA rising while SCL is high. SDA otherwise changes only while SCL is low." width="600"/>
 </p>
 
 #### I²C (Inter-Integrated Circuit)
@@ -156,7 +156,7 @@ Some I²C EEPROM families use addresses in the 0x50–0x57 range, but address ma
 ---
 
 <p align="center">
-  <img src="../assets/JTAG.jpg" alt="Figure 5: JTAG TAP State Machine. Navigation of this state machine depends entirely on the logic level of the TMS signal at the rising edge of the TCK clock. Every arrow is labeled with the required TMS '0' or '1' to transition states." width="600"/>
+  <img src="../assets/diagrams/jtag-tap-state-machine.svg" alt="Figure 5: JTAG TAP controller state machine (IEEE 1149.1). All 16 states with the TMS value, sampled on the rising edge of TCK, that selects each transition. Five TCK cycles with TMS held at 1 reach Test-Logic-Reset from any state." width="600"/>
 </p>
 
 #### JTAG (Joint Test Action Group)

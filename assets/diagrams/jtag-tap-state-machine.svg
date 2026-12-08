@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="820" viewBox="0 0 1060 820" role="img" aria-labelledby="title desc">
+<title id="title">JTAG TAP controller state machine</title>
+<desc id="desc">The 16-state IEEE 1149.1 TAP controller. From Test-Logic-Reset, TMS 0 enters Run-Test/Idle; TMS 1 moves to Select-DR-Scan, then Select-IR-Scan, then back to Test-Logic-Reset. In each DR and IR column, TMS 0 goes from Select to Capture to Shift, Shift and Pause loop on 0, Exit1 goes to Pause on 0 or Update on 1, Exit2 returns to Shift on 0 or Update on 1, and Update goes to Run-Test/Idle on 0 or Select-DR-Scan on 1.</desc>
+<rect width="1060" height="820" rx="18" fill="#f4f7fb"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#486581"/></marker></defs>
+<text x="530.0" y="34" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#17324d" >JTAG TAP controller state machine (IEEE 1149.1)</text>
+<path d="M55.0 60C17.0 46 17.0 72 53.0 68" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="21.0" y="52" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M140 92.0V136.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="152" y="120.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M55.0 150C17.0 136 17.0 162 53.0 158" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="21.0" y="142" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M225 160H393" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="310" y="152" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M565 152H733" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="650" y="144" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M820 138V58H227" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="520" y="52" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M480 182.0V226.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="492" y="210.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M480 272.0V316.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="492" y="300.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M480 362.0V406.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="492" y="390.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M480 452.0V496.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="492" y="480.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M480 542.0V586.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="492" y="570.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M480 632.0V676.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="492" y="660.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M565.0 330C603.0 316 603.0 342 567.0 338" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="599.0" y="322" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M565.0 510C603.0 496 603.0 522 567.0 518" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="599.0" y="502" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M395.0 250H375.0V422H393.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="363.0" y="340" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M395.0 438H355.0V700H393.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="343.0" y="570" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M565.0 610H615.0V352H567.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="627.0" y="480" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M820 182.0V226.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="832" y="210.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M820 272.0V316.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="832" y="300.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M820 362.0V406.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="832" y="390.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M820 452.0V496.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="832" y="480.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M820 542.0V586.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="832" y="570.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M820 632.0V676.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="832" y="660.0" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M905.0 330C943.0 316 943.0 342 907.0 338" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="939.0" y="322" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M905.0 510C943.0 496 943.0 522 907.0 518" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="939.0" y="502" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M735.0 250H715.0V422H733.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="703.0" y="340" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M735.0 438H695.0V700H733.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="683.0" y="570" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M905.0 610H955.0V352H907.0" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="967.0" y="480" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M480 722V750H160V184" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="300" y="744" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M565 690H640V176H567" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="652" y="440" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<path d="M820 722V770H120V184" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="300" y="788" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >0</text>
+<path d="M905 700H990V790H660V166H567" fill="none" stroke="#486581" stroke-width="2" marker-end="url(#arr)"/>
+<text x="1002" y="748" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#cf3b3b" >1</text>
+<rect x="55.0" y="48.0" width="170" height="44" rx="10" fill="#e6e9ef" stroke="#486581" stroke-width="1.5"/>
+<text x="140" y="75" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Test-Logic-Reset</text>
+<rect x="55.0" y="138.0" width="170" height="44" rx="10" fill="#e6e9ef" stroke="#486581" stroke-width="1.5"/>
+<text x="140" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Run-Test/Idle</text>
+<rect x="395.0" y="138.0" width="170" height="44" rx="10" fill="#dceeff" stroke="#486581" stroke-width="1.5"/>
+<text x="480" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Select-DR-Scan</text>
+<rect x="395.0" y="228.0" width="170" height="44" rx="10" fill="#dceeff" stroke="#486581" stroke-width="1.5"/>
+<text x="480" y="255" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Capture-DR</text>
+<rect x="395.0" y="318.0" width="170" height="44" rx="10" fill="#dceeff" stroke="#486581" stroke-width="1.5"/>
+<text x="480" y="345" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Shift-DR</text>
+<rect x="395.0" y="408.0" width="170" height="44" rx="10" fill="#dceeff" stroke="#486581" stroke-width="1.5"/>
+<text x="480" y="435" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Exit1-DR</text>
+<rect x="395.0" y="498.0" width="170" height="44" rx="10" fill="#dceeff" stroke="#486581" stroke-width="1.5"/>
+<text x="480" y="525" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Pause-DR</text>
+<rect x="395.0" y="588.0" width="170" height="44" rx="10" fill="#dceeff" stroke="#486581" stroke-width="1.5"/>
+<text x="480" y="615" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Exit2-DR</text>
+<rect x="395.0" y="678.0" width="170" height="44" rx="10" fill="#dceeff" stroke="#486581" stroke-width="1.5"/>
+<text x="480" y="705" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Update-DR</text>
+<rect x="735.0" y="138.0" width="170" height="44" rx="10" fill="#e3f4e1" stroke="#486581" stroke-width="1.5"/>
+<text x="820" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Select-IR-Scan</text>
+<rect x="735.0" y="228.0" width="170" height="44" rx="10" fill="#e3f4e1" stroke="#486581" stroke-width="1.5"/>
+<text x="820" y="255" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Capture-IR</text>
+<rect x="735.0" y="318.0" width="170" height="44" rx="10" fill="#e3f4e1" stroke="#486581" stroke-width="1.5"/>
+<text x="820" y="345" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Shift-IR</text>
+<rect x="735.0" y="408.0" width="170" height="44" rx="10" fill="#e3f4e1" stroke="#486581" stroke-width="1.5"/>
+<text x="820" y="435" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Exit1-IR</text>
+<rect x="735.0" y="498.0" width="170" height="44" rx="10" fill="#e3f4e1" stroke="#486581" stroke-width="1.5"/>
+<text x="820" y="525" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Pause-IR</text>
+<rect x="735.0" y="588.0" width="170" height="44" rx="10" fill="#e3f4e1" stroke="#486581" stroke-width="1.5"/>
+<text x="820" y="615" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Exit2-IR</text>
+<rect x="735.0" y="678.0" width="170" height="44" rx="10" fill="#e3f4e1" stroke="#486581" stroke-width="1.5"/>
+<text x="820" y="705" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#17324d" >Update-IR</text>
+<text x="30" y="808" font-family="Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#334e68" >Edge labels are the TMS value sampled on the rising edge of TCK. Five TCK cycles with TMS = 1 reach Test-Logic-Reset from any state.</text>
+</svg>
