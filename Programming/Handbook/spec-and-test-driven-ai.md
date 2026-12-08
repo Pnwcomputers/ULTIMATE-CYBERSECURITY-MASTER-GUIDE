@@ -85,3 +85,5 @@ Firmware: specify locked/read-only/read-write transitions and invalid transition
 [Spec Kit documentation](https://github.github.com/spec-kit/) · [SDD quickstart](https://github.github.com/spec-kit/quickstart) · [Python unittest](https://docs.python.org/3/library/unittest.html) · [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final)
 
 [Testing and delivery](../testing-and-delivery.md) · [AI acceptance criteria](../../AI/milestones-and-acceptance-criteria.md) · [AI evaluations](../../AI/ai-evaluation-and-regression-testing.md) · [Project playbooks](project-playbooks.md)
+
+**Lab verification (2026-12-08):** Python 3.13.5: the stub implementation failed exactly two of four test methods (sorting and duplicates); the corrected implementation passed all four.

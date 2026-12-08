@@ -109,3 +109,5 @@ SWE-bench provides real issue tasks, but public benchmarks can be contaminated a
 [Ollama API usage metrics](https://github.com/ollama/ollama/blob/main/docs/api/usage.mdx) · [Ollama generate API](https://docs.ollama.com/api/generate) · [SWE-bench Verified](https://www.swebench.com/verified.html) · [Benchmark audit](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
 
 [Offline LLM](../../AI/offline-llm.md) · [Agent evaluation](../../AI/ai-evaluation-and-regression-testing.md) · [Cost and routing](../../AI/model-routing-and-cost-management.md) · [Benchmark template](project-templates.md)
+
+**Verification boundary:** Ollama was not installed in the editorial test environment. The local API example was not exercised against a model; no speed, accuracy or memory numbers are presented.
