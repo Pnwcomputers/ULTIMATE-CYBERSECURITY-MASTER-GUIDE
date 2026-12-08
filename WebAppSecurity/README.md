@@ -1,5 +1,7 @@
 # 🕸️ Web Application Security
 
+**Development resources:** [Practical programming techniques](../Programming/development-techniques.md) · [CLI & development environment setup](../Programming/development-environment.md).
+
 <div align="center">
 
 **Methodology, OWASP Top 10, and tooling for authorized web application security assessment**

@@ -1,5 +1,7 @@
 # 🦀 Rust For Cybersecurity
 
+**Development resources:** [Practical programming techniques](../Programming/development-techniques.md) · [CLI & development environment setup](../Programming/development-environment.md).
+
 <div align="center">
 
 **Memory-Safe Systems Programming For Defenders, Tool Builders & Analysts**
