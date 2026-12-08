@@ -1,5 +1,8 @@
 # 🛡️ Secure Rust Development
 
+**Development reference:** [Practical Programming Techniques](../Programming/development-techniques.md).
+
+
 *Part of the [Rust For Cybersecurity](./README.md) section.*
 
 **Prerequisites:** [Rust Fundamentals For Security](./rust-fundamentals-for-security.md) and [Cargo, Crates & Supply-Chain Security](./cargo-crates-and-supply-chain.md).

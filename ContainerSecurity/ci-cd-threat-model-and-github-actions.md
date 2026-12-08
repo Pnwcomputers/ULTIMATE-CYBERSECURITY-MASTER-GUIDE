@@ -1,5 +1,8 @@
 # 🔧 CI/CD Threat Model & GitHub Actions Hardening
 
+**Development reference:** [Testing & Release Workflow](../Programming/development-workflow.md).
+
+
 _Last reviewed: 2026-11-28 (zizmor and actionlint behaviour observed in [supply-chain lab](labs/supply-chain/README.md) CI run 46226817429 on two sample workflows; GitHub behaviour is from GitHub documentation)_
 
 **Prerequisites:** [Software supply-chain assessment](software-supply-chain-assessment.md) · [Conditional access & workload identities](../Cloud/Identity/conditional-access-and-workload-identities.md) · [Glossary](../GLOSSARY.md).

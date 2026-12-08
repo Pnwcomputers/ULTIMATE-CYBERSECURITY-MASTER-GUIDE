@@ -1,5 +1,8 @@
 # 📚 Technical Documentation
 
+**Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
+
+
 [Portable Device Checkouts](./portable-device-checkouts.md) · [Flipper Firmware Comparison](./flipper-firmware-comparison.md) · [SD Card Data & Resources](./portable-device-sd-data.md)
 
 <div align="center">

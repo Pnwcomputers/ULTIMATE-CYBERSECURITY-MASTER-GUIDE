@@ -1,5 +1,8 @@
 # Visual Studio Code: The Ultimate Developer Setup Guide
 
+**Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
+
+
 Visual Studio Code (VS Code) is the industry standard for modern software development. Whether you are building web applications, writing Python scripts, or managing embedded systems, a properly configured VS Code environment will exponentially increase your productivity.
 
 ## 🎯 Purpose

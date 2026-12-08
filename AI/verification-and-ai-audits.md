@@ -1,5 +1,8 @@
 # Fact-Checking, Independent Verification and AI Agent Audits
 
+**Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
+
+
 _Last reviewed: 2026-11-05_
 
 Distinguish **AI verifying supplied information** from **independently evaluating an AI's own output or actions**. Agreement between two models is not independent evidence.
