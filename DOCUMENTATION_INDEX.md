@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**569 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**570 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -33,7 +33,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | PDF | 1 | [Open section](#pdf) |
 | PlayBooks | 16 | [Open section](#playbooks) |
 | Programming | 15 | [Open section](#programming) |
-| Reports | 20 | [Open section](#reports) |
+| Reports | 21 | [Open section](#reports) |
 | ReverseEngineering | 5 | [Open section](#reverseengineering) |
 | Rust | 7 | [Open section](#rust) |
 | SDR | 23 | [Open section](#sdr) |
@@ -618,6 +618,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [audits/EXTERNAL-LINK-RECHECK-2026-12-03.md](./Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md) | `Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md` |
 | [audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md](./Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) | `Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md` |
 | [audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md](./Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) | `Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md` |
+| [audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md](./Reports/audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md) | `Reports/audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md` |
 | [README — Reports/audits](./Reports/audits/README.md) | `Reports/audits/README.md` |
 | [audits/VISUAL-AUDIT-2026-11-02.md](./Reports/audits/VISUAL-AUDIT-2026-11-02.md) | `Reports/audits/VISUAL-AUDIT-2026-11-02.md` |
 | [maintenance/BRANCH-PROTECTION-SETUP.md](./Reports/maintenance/BRANCH-PROTECTION-SETUP.md) | `Reports/maintenance/BRANCH-PROTECTION-SETUP.md` |

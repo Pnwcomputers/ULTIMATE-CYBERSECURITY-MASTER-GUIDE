@@ -232,12 +232,22 @@ def build_report(pages: list[Page], today: dt.date, review_days: int,
 
 
 def inventory(pages, excluded, today, review_days, claim_days):
+    groups = defaultdict(lambda: {"pages": 0, "no_marker": 0, "queued_pages": 0,
+                                  "layout_signals": 0})
+    for p in pages:
+        row = groups[section(p.path)]
+        row["pages"] += 1
+        row["no_marker"] += int(p.reviewed is None)
+        row["queued_pages"] += int(any(signals(p, today, review_days, claim_days).values()))
+        row["layout_signals"] += len(layout_candidates(p))
     return {
         "schema_version": 1,
         "as_of": today.isoformat(),
         "review_days": review_days,
         "claim_days": claim_days,
         "scope": "offline editorial indicators; not verified facts or deployment results",
+        "tracked_markdown_count": len(pages) + len(excluded),
+        "sections": dict(sorted(groups.items())),
         "excluded": excluded,
         "pages": [
             {"path": p.path, "section": section(p.path), "bytes": p.size,

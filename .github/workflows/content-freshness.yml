@@ -26,8 +26,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: content-freshness
-  cancel-in-progress: false
+  group: content-freshness-${{ github.event.pull_request.number || 'maintenance' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   preview:

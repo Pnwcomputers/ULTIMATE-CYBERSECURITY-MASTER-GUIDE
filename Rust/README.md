@@ -85,7 +85,7 @@ Readers should be able to:
 
 | Evidence | Source |
 |---|---|
-| About 70% of the CVEs Microsoft assigns each year are memory-safety issues | [MSRC, July 2019](https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code) |
+| Microsoft's July 2019 analysis reported approximately 70% of its assigned CVEs involved memory safety | [MSRC, July 2019](https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code) |
 | Around 70% of Chromium's high-severity security bugs are memory-unsafety problems | [Chromium memory safety](https://www.chromium.org/Home/chromium-security/memory-safety/) |
 | Android's memory-safety share of vulnerabilities fell from 76% (2019) to 24% (2024) as new code moved to memory-safe languages | [Google Security Blog, Sept 2024](https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html) |
 | Android reported about 0.2 memory-safety vulnerabilities per million lines of Rust, against about 1,000 per million for its C/C++ history | [Google, Nov 2025](https://blog.google/security/rust-in-android-move-fast-fix-things/) |
