@@ -71,7 +71,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | I Want To... | Start Here |
 |---|---|
 | Browse Every Documentation Page | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) |
-| Understand program lifecycle and safe cleanup | [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) |
+| Understand program lifecycle and safe cleanup | [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) · [Offline Lifecycle Lab](./Programming/labs/README.md) |
 | Verify changes and secure software delivery | [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md) |
 | Learn programming for security & IT work | [Programming Hub](./Programming/README.md): languages, recipes, templates and complete programs |
 | Find an existing script by purpose & language | [Script & Program Index](./Programming/script-index.md) |
