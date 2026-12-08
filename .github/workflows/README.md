@@ -56,11 +56,17 @@ These run real tools against synthetic fixtures so the guides' claims are reprod
 | Workflow | Schedule (UTC) | Output |
 |---|---|---|
 | [Weekly Housekeeping](./housekeeping.yml) | Mondays 09:17 | One PR regenerating `CHANGELOG.md`, `DOCUMENTATION_INDEX.md`, `Programming/script-index.md` and the README statistics |
-| [Monthly Content Freshness](./content-freshness.yml) | 15th, 08:43 | One issue listing pages with aged review dates or dated version claims; closed automatically when nothing is overdue |
+| [Monthly Content Freshness](./content-freshness.yml) | 15th, 08:43 | One issue with missing/stale review markers and dated/undated version candidates; section-level layout signals and full JSON artifact; closed when no pages are queued |
 | [Monthly Maintenance Triage](./maintenance-triage.yml) | 1st, 08:30 | One issue listing repository-quality review candidates |
 | [Link Check (external)](./link-check.yml) | Mondays 07:00 | Informational external-link report |
 | [Publish Project Wiki](./publish-wiki.yml) | On push to `main` | Rebuilds the GitHub Wiki from the Markdown sources |
 | Dependabot ([config](../dependabot.yml)) | Weekly | PRs for pinned action SHAs and the Rust lab lockfile |
+
+### Worker-created pull requests
+
+The housekeeping worker uses the repository's GitHub token. GitHub documents that PRs opened or updated using `GITHUB_TOKEN` can create approval-required workflow runs. A maintainer must approve those runs if prompted and wait for the required checks; never bypass the ruleset or switch to privileged PR execution to avoid approval. [GitHub token event behavior](https://docs.github.com/en/actions/concepts/security/github_token).
+
+The editorial inventory preview runs only for changes to its worker, tests or workflow, with read-only permissions. Scheduled/default-branch runs retain a full JSON artifact and update one tracking issue; they do not rewrite reviewed content.
 
 ## Running the same checks locally
 

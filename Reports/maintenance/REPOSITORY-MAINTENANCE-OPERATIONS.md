@@ -35,7 +35,7 @@ The [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) is the authorit
 | Maintenance triage worker | Static inventory, current SHA and review schedule | Monthly update of a single audit issue; no executable content modification | Create individual scoped issues/PRs with owners and evidence |
 | Dependency worker | Versioned GitHub Actions dependencies | Dependabot PRs for reviewed action pin changes | Check the upstream release, SHA, permissions, tests and lockfile impact |
 | Housekeeping worker | Accepted commits and tracked files | One weekly PR regenerating the changelog, documentation index, script index and README statistics | Verify that entries reflect merged behavior and that only generated files changed |
-| Content freshness worker | Review dates and dated version claims in tracked Markdown | Monthly update of a single freshness issue; closes it when nothing is overdue | Re-verify each queued claim against its primary source and update the page's review date |
+| Content freshness worker | Page-level review markers, dated/undated version claims and section layout signals | Monthly issue and full JSON inventory; closes the issue only when no pages require review | Re-verify each queued claim against its primary source and update the page's review date |
 | Cybersecurity analyst | Advisory, CVE, ATT&CK technique, vendor release | Draft references or lab ideas only, with provenance and uncertainty | Independently check CTI, scope, expected detection fields and vendor documentation |
 | Purple Team lab operator | Approved exercise plan and synthetic targets | Execute **only** explicitly approved benign tests on isolated canary assets | Approve actual target list, safety controls, SIEM/EDR evidence and cleanup; do not deploy generated payloads automatically |
 
@@ -58,6 +58,12 @@ The last two roles can involve AI assistance, but they are **not** untrusted inp
 | Dependabot | Weekly | Proposed action update PR | GitHub-managed updates, require review |
 
 The maintained-source syntax gate deliberately does **not** claim that Python 2 examples under Scripts/GO work on Python 3; review their [historical status](../../Scripts/GO/README.md). PowerShell is parsed but not run. Link status, scripts requiring a physical radio, hardware adapters, cloud accounts or live SIEM access remain to be checked manually.
+
+## Editorial Evidence & Worker Controls
+
+The freshness worker inventories tracked Markdown and records explicit exclusions for generated catalogs, historical reports, fixtures and evidence. It distinguishes a missing or stale review marker from a verified defect, includes undated version/release claim candidates, and identifies large landing pages or inconsistent H1 counts as informational layout signals. Its JSON inventory contains paths, content hashes, physical claim line numbers and section counts; it does not publish raw claim excerpts. Review the actual text at the recorded commit, check authoritative sources, and record corrections under the verification protocol. Do not approve a page by merely adding a date. A changed hash identifies changed bytes, not changed truth.
+
+GitHub's current [GITHUB_TOKEN documentation](https://docs.github.com/en/actions/concepts/security/github_token) explains that worker-created or updated pull requests may require a maintainer to approve their CI runs. Keep the housekeeping PR reviewable, approve those runs when required, and preserve protected-main gates. Do not replace this approval with a broad personal access token or privileged execution of untrusted PR code.
 
 ## Local Setup & Repeatable Checks
 

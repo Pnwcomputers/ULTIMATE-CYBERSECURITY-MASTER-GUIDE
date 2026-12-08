@@ -16,7 +16,7 @@
 
 ---
 
-Rust is a compiled systems language whose compiler rejects the use-after-free, out-of-bounds and data-race bugs behind most critical C and C++ vulnerabilities, without a garbage collector. This section explains what that guarantee covers, how the Cargo and crates ecosystem works (and how it is attacked), how to write Rust that holds up against hostile input, where Rust already appears in the tools and platforms you defend, and what to build next. Every claim links to a primary source, and the [labs](./labs/README.md) are a working Cargo workspace with tests.
+Rust is a compiled systems language that uses [ownership and borrowing](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html) to enforce memory-safety rules without a garbage collector. Safe Rust prevents data races, but not all race conditions; invalid checked indexing can cause a runtime panic rather than a compile-time error. See the [Rustonomicon on races](https://doc.rust-lang.org/nomicon/races.html) and [Rust Reference on panics](https://doc.rust-lang.org/stable/reference/panic.html). This section explains those guarantees, dependency risks, secure development, tool use and the tested [lab workspace](./labs/README.md). Unsafe code and unsound foreign interfaces must uphold their own safety contracts.
 
 > [!NOTE]
 > **Scope:** Rust removes whole classes of memory-safety bugs from *safe* code. It does not remove logic flaws, denial-of-service panics, supply-chain risk or bugs inside `unsafe` blocks. Treat "written in Rust" as one control among many, never as a security verdict.

@@ -79,6 +79,18 @@ separators and keeps its conservative inline-code treatment; it is not a complet
 Markdown renderer or a verdict that a blank is defective. No template path or
 historical example is blanket-excluded by this table check.
 
+## Editorial Inventory & Fact Review Coverage
+
+Run the existing freshness worker with its machine-readable output:
+
+~~~bash
+python3 -B tools/content_freshness_audit.py --json-output /tmp/editorial-inventory.json
+~~~
+
+The inventory accounts for tracked Markdown, distinguishes explicit review markers from actual evidence, and queues missing/stale markers, undated/aged version statements and future-dated markers. It lists excluded generated or historical documents with reasons. Section totals and landing-page size/H1 heuristics are navigation triage, not semantic findings. The SHA-256 hash binds the inventory to exact page bytes; a changed hash requires checking the affected claims, not a blanket rejection. PDF content, executable behavior, image semantics and source authority still need their own review. Do not treat a clear inventory or valid link as factual certification.
+
+For each material claim: record the path, heading or line, exact claim, authoritative source and relevant version/date, correction or confirmation, and independent evidence class. Prioritize installation, privileged/destructive operations, security boundaries, crypto, firmware/electrical limits, legal obligations, and version-sensitive tool claims. Then review general explanations, references and archived material. Retain unresolved or blocked findings; do not change review metadata until its stated scope is actually checked.
+
 ## Required Review Sequence
 
 1. **Inventory:** identify the canonical guide, related indexes, executable assets, and references. Check that the path and exact capitalization exist.

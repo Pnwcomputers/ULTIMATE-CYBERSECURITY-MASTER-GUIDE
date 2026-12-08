@@ -7,15 +7,9 @@
 <p align="center"><strong>Professional Cybersecurity Knowledge Base · Red Team · Blue Team · Purple Team</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Maintained-Yes-green" alt="Maintained"/>
-  <img src="https://img.shields.io/badge/References-Curated-blue" alt="Curated references"/>
-  <img src="https://img.shields.io/badge/Resources-Guides_%26_Tools-orange" alt="Guides and tools"/>
-  <img src="https://img.shields.io/badge/Focus-Cross_Domain-purple" alt="Cross-domain cybersecurity"/>
-  <img src="https://img.shields.io/badge/Scripts-Source_Collection-red" alt="Scripts"/>
-  <img src="https://img.shields.io/badge/Use-See_LEGAL.md-yellow" alt="Review legal notice"/>
   <a href="./NOTICE.md"><img src="https://img.shields.io/badge/Docs-CC_BY_4.0-lightgrey" alt="Docs license: CC BY 4.0"/></a>
   <a href="./NOTICE.md"><img src="https://img.shields.io/badge/Code-MIT-blue" alt="Code license: MIT"/></a>
-  <img src="https://img.shields.io/github/last-commit/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE" alt="Last Commit"/>
+  <img src="https://img.shields.io/github/last-commit/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE" alt="Last commit"/>
 </p>
 
 <p align="center">
@@ -25,28 +19,27 @@
   <a href="https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/workflows/code-quality.yml"><img src="https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/workflows/code-quality.yml/badge.svg" alt="Code quality"/></a>
 </p>
 
-> **A curated cybersecurity knowledge base with original guides, references and tools**  
-> *Review the [Legal and Responsible Use Notice](./LEGAL.md) before using the repository.*
+**A practical cybersecurity knowledge base** for IT operations, defensive security, authorized assessment, hardware, software development and laboratory research.
 
-> "Under pressure, you don't rise to the occasion; you fall to the level of your training."
->
-> "It ain't what you don't know that gets you into trouble. It's what you know for sure that just ain't so."
+> [!NOTE]
+> This is a maintained reference and learning project, not a blanket claim of deployment validation. Review [Legal & Responsible Use](./LEGAL.md), the [Verification Protocol](./Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) and any guide-specific prerequisites before applying procedures.
 
-Browse online through the [Project Wiki](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/wiki), by role with [START_HERE.md](./START_HERE.md), or page by page in the [Complete Documentation Index](./DOCUMENTATION_INDEX.md).
+| Start with | Best for |
+|---|---|
+| [Start Here](./START_HERE.md) | Role-based learning and practical starting points |
+| [Browse by area](#-navigate-by-area) | Topic hubs and related guides |
+| [Complete Documentation Index](./DOCUMENTATION_INDEX.md) | Every indexed Markdown page |
+| [Programming Hub](./Programming/README.md) | Scripts, development environments, AI coding and testing |
+| [Project Wiki](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/wiki) | Readable online reference |
+| [Quality & maintenance](#-quality--maintenance) | Evidence, automation and reporting corrections |
+
+Search the repository or use its topic hubs for depth. The navigation tables below preserve direct links to specialist material.
 
 ---
 
 ## 🧭 About This Index
 
-This README is the repository's front door: it lists the main sections, subsection indexes, and selected guides. 
-
-Each section link below opens its **readable README index directly**, not GitHub's file browser. Use the linked chapter and guide titles to move through the material; the code/file listing is optional for people seeking scripts or source.
-
-Use [START_HERE.md](./START_HERE.md) to navigate by role or goal. 
-
-The three [primary master guides](#primary-master-guides) contain technical material; this page helps you find it.
-
-<p align="center"><strong>THANK YOU FOR CHECKING THIS OUT!</strong></p>
+This landing page routes readers to section READMEs, specialist guides and the three [primary master guides](#primary-master-guides). Each hub provides a readable starting point; the file browser is optional. Use the complete documentation index when you need an exhaustive catalog.
 
 ## 📑 Contents
 
@@ -73,7 +66,7 @@ The three [primary master guides](#primary-master-guides) contain technical mate
 ## 🎯 Start Here
 
 **Featured Project:** **[PNWC Cyberdeck — Public Reference Edition](./Cyberdeck/README.md)** 
-The goal for this sub-project is to help bring the portable field-assessment architecture, network segmentation, hardware roles, authorization-first workflows and offline evidence gathering all together into one automated platform. This is also a public reference to our own personal/private project; this is not our actual private operators portal. This project is *NOT* a completed nor finished project/system, and is still *A WORK IN PROGRESS*!!
+A work-in-progress public reference for portable assessments, network segmentation, hardware roles and offline evidence gathering. It does not include the private operator portal or claim a finished operational platform.
 
 | I Want To... | Start Here |
 |---|---|
@@ -514,17 +507,17 @@ Field-side cybersecurity requires reliable, highly-portable hardware. This secti
 
 ## ✅ Quality & Maintenance
 
-This repository is maintained with GitHub Actions rather than AI code assistants. Every workflow is pinned to a full commit SHA and runs with read-only permissions unless a job needs to open a pull request or an issue. See the [workflow catalog](./.github/workflows/README.md) for what each job checks.
+Automated maintenance uses GitHub Actions and deterministic scripts, without requiring Copilot or an AI coding assistant. Third-party action references are pinned to full commit SHAs; workflows use read-only defaults and grant write access only to jobs that need it. Check the actual workflow results for each revision: static checks and review markers are not factual or deployment certification. See the [workflow catalog](./.github/workflows/README.md) for what each job checks.
 
 | Check | What it covers |
 |---|---|
 | Guide tests & labs | Unit tests for tools and installers, plus CI-verified detection, recovery, supply-chain, Kubernetes and API labs |
 | Links & Markdown | Offline link and anchor checks on every PR, a weekly external link sweep, markdownlint, code-block parsing |
 | Code quality | actionlint and zizmor for workflows, ShellCheck for shell scripts, Ruff for Python, PowerShell parsing |
-| Content freshness | A monthly queue of pages whose review dates or version claims have aged past their review window |
+| Content freshness | A monthly queue of missing/stale review markers and version/release candidates; full per-section JSON inventory |
 | Housekeeping | A weekly pull request that regenerates the changelog, indexes and the statistics below |
 
-Found something wrong or outdated? Open an [outdated content](./.github/ISSUE_TEMPLATE/outdated_content.md) or [verification finding](./.github/ISSUE_TEMPLATE/verification_finding.md) issue.
+For evidence standards and how to submit a correction, see the [verification protocol](./Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) and [maintenance operations](./Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md). Found something wrong or outdated? Open an [outdated content](./.github/ISSUE_TEMPLATE/outdated_content.md) or [verification finding](./.github/ISSUE_TEMPLATE/verification_finding.md) issue.
 
 ## 📊 Repository at a Glance
 
