@@ -7,6 +7,12 @@
 <p align="center"><strong>Professional Cybersecurity Knowledge Base · Red Team · Blue Team · Purple Team</strong></p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Maintained-Yes-green" alt="Maintained"/>
+  <img src="https://img.shields.io/badge/References-Curated-blue" alt="Curated references"/>
+  <img src="https://img.shields.io/badge/Resources-Guides_%26_Tools-orange" alt="Guides and tools"/>
+  <img src="https://img.shields.io/badge/Focus-Cross_Domain-purple" alt="Cross-domain cybersecurity"/>
+  <img src="https://img.shields.io/badge/Scripts-Source_Collection-red" alt="Scripts"/>
+  <img src="https://img.shields.io/badge/Use-See_LEGAL.md-yellow" alt="Review legal notice"/>
   <a href="./NOTICE.md"><img src="https://img.shields.io/badge/Docs-CC_BY_4.0-lightgrey" alt="Docs license: CC BY 4.0"/></a>
   <a href="./NOTICE.md"><img src="https://img.shields.io/badge/Code-MIT-blue" alt="Code license: MIT"/></a>
   <img src="https://img.shields.io/github/last-commit/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE" alt="Last commit"/>
