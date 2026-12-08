@@ -1,5 +1,7 @@
 # Script Templates: Safe Starting Points
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Handbook/README.md) · [Applied reference](../Handbook/project-templates.md).
+
 **Development resources:** [CLI & development environment setup](../development-environment.md) · [Program lifecycle & self-cleanup](../program-lifecycle-and-cleanup.md).
 
 _Last reviewed: 2026-12-06_

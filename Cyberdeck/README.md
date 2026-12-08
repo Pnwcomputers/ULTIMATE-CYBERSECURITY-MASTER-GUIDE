@@ -4,6 +4,8 @@
 
 # 🧳 Field/OTG CybSec Audit Cyberdeck: Reference Edition
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/project-playbooks.md).
+
 **Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
 
 <div align="center">

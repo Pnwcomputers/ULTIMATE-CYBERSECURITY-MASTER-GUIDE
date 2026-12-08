@@ -1,5 +1,7 @@
 # AI-Assisted & Self-Hosted Coding Workflows
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/ai-development-operating-model.md).
+
 Use hosted or local coding assistants while retaining ownership of design, privacy, testing and release decisions.
 
 [Programming Hub](./README.md) · [AI Engineering Resources](../AI/README.md) · [Development Environment](./development-environment.md) · [Testing & Delivery](./testing-and-delivery.md)

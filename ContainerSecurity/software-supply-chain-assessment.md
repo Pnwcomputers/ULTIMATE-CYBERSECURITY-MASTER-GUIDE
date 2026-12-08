@@ -1,5 +1,7 @@
 # Software Supply-Chain Assessment and SBOM Workflow
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/code-intelligence-and-builds.md).
+
 **Development resources:** [CLI & development environment setup](../Programming/development-environment.md) · [Practical programming techniques](../Programming/development-techniques.md).
 
 **Related reading:** [Kubernetes admission, RBAC and network policy](kubernetes-admission-rbac-and-network-policy.md)

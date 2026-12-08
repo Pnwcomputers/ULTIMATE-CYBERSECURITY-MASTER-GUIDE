@@ -80,6 +80,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | Understand program lifecycle and safe cleanup | [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) · [Offline Lifecycle Lab](./Programming/labs/README.md) |
 | Verify changes and secure software delivery | [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md) |
 | Learn programming for security & IT work | [Programming Hub](./Programming/README.md): languages, recipes, templates and complete programs |
+| Develop, test and ship maintainable software | [Software Engineering & Developer Productivity Handbook](./Programming/Handbook/README.md) |
 | Find an existing script by purpose & language | [Script & Program Index](./Programming/script-index.md) |
 | Build or reuse CLI automation | [CLI Programming & Automation](./Data-Engineering/CLI-Programming/README.md) |
 | Choose or troubleshoot a cable run | [Cable Selection & Signal Integrity](./HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) |

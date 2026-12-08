@@ -1,5 +1,7 @@
 # Efficient Development, Testing & Release Workflow
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/project-templates.md).
+
 _Source review: December 7, 2026. This is a recommended workflow, not a claim of CI or production validation._
 
 [Programming Hub](README.md) · [Techniques](development-techniques.md) · [Environment](development-environment.md) · [AI Coding](ai-assisted-development.md)

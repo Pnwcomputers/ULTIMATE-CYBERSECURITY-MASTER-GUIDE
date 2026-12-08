@@ -1,5 +1,7 @@
 # 💻 Security Scripts & Tools
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/project-playbooks.md).
+
 **Start here**
 
 | Resource | Best for |

@@ -1,5 +1,7 @@
 # Practical Programming Techniques & Code Lifecycle
 
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/advanced-patterns.md).
+
 Build maintainable, predictable utilities for IT operations, defensive security and everyday development.
 
 [Programming Hub](./README.md) · [Code Recipes](./code-recipes.md) · [Development Environment](./development-environment.md) · [Testing & Delivery](./testing-and-delivery.md)
