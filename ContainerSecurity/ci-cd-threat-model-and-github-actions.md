@@ -189,7 +189,7 @@ From `docs/usage.md` at tag v1.33.1:
 - `--offline` (or `ZIZMOR_OFFLINE`) skips the online audits: `impostor-commit`, `known-vulnerable-actions`, `ref-confusion` and `stale-action-refs`. These need a GitHub token and were not run here.
 - Per the v1.33.1 docs, `dangerous-checkout` (added in v1.33.0) flags only `allow-unsafe-pr-checkout: true`. That protection exists because `actions/checkout` v7 and later block fork checkouts on `pull_request_target` and `workflow_run` by default. The audit did not fire on the sample because the sample does not set that input. The sample pins `actions/checkout@v4`, which is older than v7, so the PR-head checkout there is not covered by that default.
 
-A local offline run against this repository's `.github/workflows/` on 2026-11-28 reported one medium finding, `artipacked` at `auto_changelog.yml:29` (checkout without `persist-credentials: false`), with the other findings suppressed by the default persona. That was a one-off research run, not a CI gate.
+A local offline run against this repository's `.github/workflows/` on 2026-11-28 reported one medium finding, `artipacked` at `auto_changelog.yml:29` (checkout without `persist-credentials: false`), with the other findings suppressed by the default persona. That workflow was later replaced by `housekeeping.yml`, which sets `persist-credentials: false`, and zizmor now runs as a CI gate in `code-quality.yml` (medium severity and above).
 
 ## Review Checklist
 

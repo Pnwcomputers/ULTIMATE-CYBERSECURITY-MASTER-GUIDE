@@ -40,7 +40,7 @@ def main():
         sys.exit(2)
     
     print(f"[+] Scanning {host} from port {start_port} to {end_port}")
-    print(f"[+] This may take a while...")
+    print("[+] This may take a while...")
     
     open_ports = []
     
@@ -60,7 +60,7 @@ def main():
                     print(f"[+] Port {port} is OPEN")
                     open_ports.append(port)
     
-    print(f"\n[+] Scan complete!")
+    print("\n[+] Scan complete!")
     print(f"[+] Found {len(open_ports)} open ports")
     if open_ports:
         print(f"[+] Open ports: {', '.join(map(str, open_ports))}")

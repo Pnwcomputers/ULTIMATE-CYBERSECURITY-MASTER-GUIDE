@@ -749,7 +749,6 @@ class FixedImplementationTests(unittest.TestCase):
             server.server_close()
 
     def test_trickled_head_is_closed_at_the_deadline(self):
-        import socket
         import time
         with unittest.mock.patch.object(self.core, "HEAD_DEADLINE", 1.5):
             server, base = self.core.serve(self.app)

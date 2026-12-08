@@ -1,9 +1,9 @@
 PYTHON ?= python3
 
-.PHONY: help audit audit-strict docs tests links rust-labs verify
+.PHONY: help audit audit-strict docs tests links lint freshness stats rust-labs verify
 
 help:
-	@printf '%s\n' 'make audit        - inventory non-executing code syntax and Markdown review candidates' 'make audit-strict - require maintained Python and shell syntax to parse' 'make docs         - run existing numbered-list and duplicate-section checks' 'make tests        - run isolated hardening and tool regression tests' 'make links        - offline Markdown file and anchor check (requires lychee)' 'make rust-labs    - format, Clippy and tests for the Rust security labs (requires cargo)' 'make verify      - audit-strict, docs and tests (not a live/hardware certification)'
+	@printf '%s\n' 'make audit        - inventory non-executing code syntax and Markdown review candidates' 'make audit-strict - require maintained Python and shell syntax to parse' 'make docs         - run existing numbered-list and duplicate-section checks' 'make tests        - run isolated hardening and tool regression tests' 'make links        - offline Markdown file and anchor check (requires lychee)' 'make lint         - actionlint, zizmor, ShellCheck and Ruff gates (see tools/requirements-code-quality.txt)' 'make freshness    - print the content freshness review queue' 'make stats        - refresh the README statistics block' 'make rust-labs    - format, Clippy and tests for the Rust security labs (requires cargo)' 'make verify      - audit-strict, docs and tests (not a live/hardware certification)'
 
 audit:
 	$(PYTHON) -B tools/repository_quality_audit.py --max-items 120
@@ -26,6 +26,19 @@ tests:
 links:
 	@command -v lychee >/dev/null || { echo 'Install the lychee link checker first (see .github/workflows/link-check.yml)' >&2; exit 2; }
 	lychee --offline --include-fragments --no-progress './**/*.md'
+
+lint:
+	@command -v ruff >/dev/null && command -v shellcheck >/dev/null && command -v zizmor >/dev/null || { echo 'pip install --require-hashes --only-binary=:all: -r tools/requirements-code-quality.txt' >&2; exit 2; }
+	git ls-files -z '*.sh' ':!:Scripts/GO/**' | xargs -0 shellcheck -S error
+	ruff check --select E9,F63,F7,F82 --extend-exclude 'Scripts/GO' .
+	zizmor --offline --min-severity medium .github/workflows
+	@command -v actionlint >/dev/null && actionlint || echo 'actionlint not installed; skipped (CI runs it)'
+
+freshness:
+	$(PYTHON) -B tools/content_freshness_audit.py
+
+stats:
+	$(PYTHON) -B tools/update_readme_stats.py
 
 rust-labs:
 	@command -v cargo >/dev/null || { echo 'Install Rust with rustup first (see Rust/README.md)' >&2; exit 2; }

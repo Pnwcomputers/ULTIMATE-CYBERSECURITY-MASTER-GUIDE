@@ -1,0 +1,85 @@
+name: Code Quality
+
+# Lints the repository's own automation and maintained source with pinned,
+# hash-verified tools. Gates only on real defects (syntax errors, undefined
+# names, ShellCheck errors, workflow security findings); style is advisory.
+# Scripts/GO is an archived, inert historical collection and is excluded.
+
+on:
+  pull_request:
+    paths:
+      - '**/*.py'
+      - '**/*.sh'
+      - '.github/workflows/**'
+      - 'tools/requirements-code-quality.txt'
+  push:
+    branches: [main]
+    paths:
+      - '**/*.py'
+      - '**/*.sh'
+      - '.github/workflows/**'
+      - 'tools/requirements-code-quality.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Same release and checksum as ContainerSecurity/labs/supply-chain/manifest.json.
+  ACTIONLINT_VERSION: '1.7.12'
+  ACTIONLINT_SHA256: '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8'
+
+jobs:
+  lint:
+    name: Workflows, shell and Python
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install hash-pinned linters
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes \
+            --only-binary=:all: -r tools/requirements-code-quality.txt
+          url="https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$RUNNER_TEMP/actionlint.tgz" "$url"
+          echo "${ACTIONLINT_SHA256}  $RUNNER_TEMP/actionlint.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: actionlint (workflow syntax and expressions)
+        run: actionlint -shellcheck="$(command -v shellcheck)" -color
+
+      - name: zizmor (workflow security)
+        run: zizmor --offline --min-severity medium --format github .github/workflows
+
+      - name: ShellCheck (errors gate; warnings summarized)
+        run: |
+          mapfile -d '' scripts < <(git ls-files -z '*.sh' ':!:Scripts/GO/**')
+          shellcheck -S error "${scripts[@]}"
+          warnings=$(shellcheck -S warning -f gcc "${scripts[@]}" | wc -l || true)
+          echo "ShellCheck: ${#scripts[@]} scripts, 0 errors, ${warnings} advisory warnings" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ruff (correctness rules gate)
+        run: |
+          ruff check --output-format github --select E9,F63,F7,F82 \
+            --extend-exclude 'Scripts/GO' .
+
+      - name: Ruff (wider advisory report)
+        if: always()
+        run: |
+          {
+            echo '### Ruff advisory findings (not gating)'
+            echo '```'
+            ruff check --exit-zero --statistics --select E,F,W,B --extend-exclude 'Scripts/GO' . || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

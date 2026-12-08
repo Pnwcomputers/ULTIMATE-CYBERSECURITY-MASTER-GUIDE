@@ -1,0 +1,80 @@
+# Workflow Catalog
+
+Every automated check and maintenance worker in this repository, grouped by purpose. All of
+them run on GitHub-hosted runners with plain GitHub Actions; none depends on an AI coding
+assistant.
+
+_Last reviewed: 2026-12-07_
+
+## Conventions every workflow follows
+
+- **Pinned actions.** Every `uses:` reference is a full 40-character commit SHA with a version
+  comment. `tests/hardening/test_workflow_pins.py` enforces this, and Dependabot proposes updates
+  weekly.
+- **Least privilege.** Top-level `permissions:` is read-only. Only the jobs that open pull requests
+  or issues get `write`, and only for that job.
+- **No persisted credentials** on read-only checkouts (`persist-credentials: false`).
+- **Concurrency groups.** A new push to a pull request cancels that PR's superseded runs;
+  scheduled and publishing jobs never cancel each other.
+- **Hash-pinned tools.** Linters come from `tools/requirements-code-quality.txt`
+  (`--require-hashes --only-binary=:all:`); downloaded binaries are checked with SHA-256.
+- **Protected `main`.** Workers that change files open a pull request; nothing pushes to `main`.
+
+## Gates on pull requests
+
+| Workflow | What it checks |
+|---|---|
+| [Code Quality](./code-quality.yml) | actionlint and zizmor on workflows, ShellCheck errors on maintained shell scripts, Ruff correctness rules on Python; wider Ruff and ShellCheck warnings are reported but do not fail |
+| [Guide tool and lab checks](./guide-tests.yml) | Hardening and tool unit tests on Linux and Windows |
+| [Repository Static Syntax](./repository-static-syntax.yml) | Parses maintained Python, shell, PowerShell and structured formats without executing them |
+| [Link Check](./link-check.yml) | Offline internal links and anchors on every change; a weekly external sweep that is informational |
+| [Markdown Lint](./markdownlint.yml) · [Duplicate sections](./duplicate-sections.yml) · [Numbered lists](./markdown-numbered-lists.yml) | Markdown formatting and structure |
+| [Documentation Discoverability](./documentation-discoverability.yml) | The documentation index is current, the wiki builds, and new pages are linked from somewhere |
+| [Visual Coverage & Safety](./visual-coverage.yml) | Diagram inventory and SVG safety (no scripts, accessible titles) |
+| [Repository Quality Inventory](./repository-quality-inventory.yml) | Review candidates such as plaintext HTTP links and placeholders |
+| [Programming Section](./programming-section.yml) | Programs, templates and the script index |
+
+## Engine-verified labs
+
+These run real tools against synthetic fixtures so the guides' claims are reproducible.
+
+| Workflow | Lab |
+|---|---|
+| [detection-lab.yml](./detection-lab.yml) | Suricata, Wazuh logtest, Sigma and YARA-X canaries |
+| [identity-detections.yml](./identity-detections.yml) | Sigma identity detections checked, converted and run in SQLite |
+| [k8s-admission-lab.yml](./k8s-admission-lab.yml) | kind cluster with Pod Security Admission, ValidatingAdmissionPolicy, RBAC and NetworkPolicy |
+| [supply-chain-lab.yml](./supply-chain-lab.yml) | Syft, Grype, Cosign, zizmor and actionlint |
+| [secure-api-lab.yml](./secure-api-lab.yml) | Vulnerable vs fixed API on loopback |
+| [recovery-lab.yml](./recovery-lab.yml) · [recovery-dependency-plan.yml](./recovery-dependency-plan.yml) | restic with an append-only rest-server; dependency-ordered recovery planning |
+| [rust-labs.yml](./rust-labs.yml) | Rust lab workspace: fmt, Clippy and tests |
+| [cad-mechanisms.yml](./cad-mechanisms.yml) | OpenSCAD renders, exports and clash checks |
+| [wids-lab-tests.yml](./wids-lab-tests.yml) · [wireshark-filters.yml](./wireshark-filters.yml) | Wireless IDS fixtures and the Wireshark filter catalog |
+| [cyberdeck-public.yml](./cyberdeck-public.yml) · [cm5-parrot-checks.yml](./cm5-parrot-checks.yml) | Cyberdeck public reference and uConsole setup scripts |
+
+## Scheduled maintenance workers
+
+| Workflow | Schedule (UTC) | Output |
+|---|---|---|
+| [Weekly Housekeeping](./housekeeping.yml) | Mondays 09:17 | One PR regenerating `CHANGELOG.md`, `DOCUMENTATION_INDEX.md`, `Programming/script-index.md` and the README statistics |
+| [Monthly Content Freshness](./content-freshness.yml) | 15th, 08:43 | One issue listing pages with aged review dates or dated version claims; closed automatically when nothing is overdue |
+| [Monthly Maintenance Triage](./maintenance-triage.yml) | 1st, 08:30 | One issue listing repository-quality review candidates |
+| [Link Check (external)](./link-check.yml) | Mondays 07:00 | Informational external-link report |
+| [Publish Project Wiki](./publish-wiki.yml) | On push to `main` | Rebuilds the GitHub Wiki from the Markdown sources |
+| Dependabot ([config](../dependabot.yml)) | Weekly | PRs for pinned action SHAs and the Rust lab lockfile |
+
+## Running the same checks locally
+
+```bash
+make help
+make verify        # audit-strict, docs and tests
+make lint          # needs the hash-pinned linters below
+make freshness     # print the content freshness queue
+python3 -m pip install --require-hashes --only-binary=:all: -r tools/requirements-code-quality.txt
+```
+
+## Related Files
+
+- [Repository Maintenance Operations](../../Documentation/REPOSITORY-MAINTENANCE-OPERATIONS.md)
+- [Repository Verification Protocol](../../Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md)
+- [Branch Protection Setup](../../Documentation/BRANCH-PROTECTION-SETUP.md)
+- [Contributing Guide](../CONTRIBUTING.md)

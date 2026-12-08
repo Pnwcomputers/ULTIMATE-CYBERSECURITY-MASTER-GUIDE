@@ -281,20 +281,24 @@ king-phisher
 
 #### Symmetric Encryption
 - Same key for encryption and decryption
-- **Algorithms**: AES, DES, 3DES, Blowfish, RC4
+- **Current**: AES (prefer an AEAD mode such as AES-GCM), ChaCha20-Poly1305
+- **Legacy / do not use for new work**: DES (broken by brute force), 3DES (NIST disallowed it for encryption after 2023), Blowfish (64-bit block), RC4 (prohibited in TLS by RFC 7465)
 - **Pros**: Fast, efficient for large data
 - **Cons**: Key distribution problem
 
 #### Asymmetric Encryption
 - Public and private key pair
-- **Algorithms**: RSA, ECC, ElGamal, DSA
+- **Algorithms**: RSA, ECC (ECDH, ECDSA, Ed25519), ElGamal; DSA is legacy (FIPS 186-5 no longer approves it for generating signatures)
 - **Pros**: Secure key exchange
 - **Cons**: Slower than symmetric
 
 ### Hash Functions
 - One-way functions
 - Fixed-length output
-- **Algorithms**: MD5, SHA-1, SHA-256, SHA-512, NTLM
+- **Current**: SHA-256, SHA-512, SHA-3, BLAKE2/BLAKE3
+- **Broken for collision resistance**: MD5, SHA-1 (fine as non-security checksums only)
+- **Password hashing is different**: use Argon2id, scrypt, bcrypt or PBKDF2, never a plain fast hash
+- **NTLM / NT hash**: the NT hash is unsalted MD4 of the password, used by the NTLM authentication protocol; it is a password-equivalent credential, not a general-purpose hash function
 
 #### Hash Characteristics
 - **Deterministic**: Same input = same output
@@ -311,9 +315,9 @@ Verify → Check signature against hash with Public Key → Valid / Invalid
 ECDSA, Ed25519) use dedicated sign/verify operations, and ECDSA/EdDSA are not encryption.
 
 ### SSL/TLS
-- **SSL**: Secure Sockets Layer (deprecated)
+- **SSL**: Secure Sockets Layer; SSL 2.0 and 3.0 are prohibited (RFC 6176, RFC 7568)
 - **TLS**: Transport Layer Security (current standard)
-- Versions: TLS 1.0, 1.1 (deprecated), 1.2, 1.3 (recommended)
+- Versions: TLS 1.0 and 1.1 (deprecated by RFC 8996), 1.2 (acceptable with modern cipher suites), 1.3 (recommended)
 
 #### SSL/TLS Testing
 ```bash

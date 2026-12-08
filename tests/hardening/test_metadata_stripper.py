@@ -1,5 +1,5 @@
 """R8: metadata_stripper.sh must not report a failed or unverifiable strip as clean."""
-import os, re, shutil, stat, subprocess, tempfile, unittest
+import os, re, stat, subprocess, tempfile, unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[2] / "OSINT" / "Playbook" / "scripts" / "metadata_stripper.sh"
