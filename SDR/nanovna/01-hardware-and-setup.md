@@ -246,9 +246,9 @@ Out of the box you get:
 | Trace | Channel | Format | Colour |
 |---|---|---|---|
 | 0 | CH0 | LOGMAG (return loss) | yellow |
-| 1 | CH0 | SMITH | green |
-| 2 | CH1 | LOGMAG (insertion loss) | blue |
-| 3 | CH1 | PHASE | red |
+| 1 | CH1 | LOGMAG (insertion loss) | cyan |
+| 2 | CH0 | SMITH | green |
+| 3 | CH1 | PHASE | magenta |
 
 For antenna work, a far more useful layout is:
 
@@ -344,7 +344,7 @@ Do this every single time. It costs three seconds and saves the instrument.
    [03-calibration.md](03-calibration.md)) and verify:
    - OPEN standard lands on the **far right** of the Smith chart
    - SHORT standard lands on the **far left**
-   - LOAD standard sits at the **center**, with return loss better than −30 dB
+   - LOAD standard sits at the **center**, with return loss better than 30 dB (S11 below −30 dB)
    If those three don't happen, your standards, your cable, or your procedure is
    wrong — stop and fix it before measuring anything real.
 7. **CAL → SAVE → slot 0** with a broad general-purpose calibration. Slot 0 is

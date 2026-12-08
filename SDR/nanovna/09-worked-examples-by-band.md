@@ -101,7 +101,7 @@ the feedpoint, 20 m of RG-213. Calibrated at the feedpoint connector, span
 | Resonance (SWR min) | **6.985 MHz** |
 | SWR at resonance | 1.42:1 |
 | Z @ 7.150 MHz | **58 + j31 Ω** |
-| SWR @ 7.150 MHz | 1.94:1 |
+| SWR @ 7.150 MHz | 1.80:1 |
 
 **Diagnosis:** Positive reactance at the target → element is electrically **too
 long**. Resistance (58 Ω) is normal for an inverted-V at that height; no matching
@@ -134,7 +134,7 @@ leg.** This time cut the full amount.
 |---|---|
 | Resonance | **7.149 MHz** |
 | SWR at resonance | 1.21:1 |
-| Return loss | −20.4 dB |
+| Return loss | 20.4 dB |
 | Z @ 7.150 MHz | 60.4 + j1.8 Ω |
 | 2:1 SWR bandwidth | 6.98 – 7.32 MHz (340 kHz) |
 
@@ -298,7 +298,7 @@ Tune the trimmer while watching the Smith marker walk to centre.
 
 | Measurement | Illustrative Value |
 |---|---|
-| SWR @ 27.205 MHz | **1.15:1** |
+| SWR @ 27.205 MHz | **1.06:1** |
 | Z | 48.9 − j2.6 Ω |
 | 2:1 SWR bandwidth | 26.74 – 27.68 MHz |
 
@@ -352,7 +352,7 @@ Trim 10 mm.
 |---|---|
 | Resonance | **51.98 MHz** |
 | SWR at resonance | 1.05:1 |
-| Return loss | −32.1 dB |
+| Return loss | 32.1 dB |
 | Z @ 52 MHz | 49.3 + j0.9 Ω |
 | 2:1 SWR bandwidth | 49.6 – 54.7 MHz |
 
@@ -407,7 +407,7 @@ Close. Remaining 0.7 mm — file it off.
 |---|---|
 | Resonance | **146.05 MHz** |
 | SWR at resonance | 1.09:1 |
-| Return loss | −27.2 dB |
+| Return loss | 27.2 dB |
 | Z @ 146 MHz | 48.6 − j2.1 Ω |
 | 2:1 SWR bandwidth | 138.9 – 153.4 MHz |
 
@@ -474,7 +474,7 @@ inputs and outputs). Span 420–500 MHz.
 | Measurement | Illustrative Value |
 |---|---|
 | Resonance | **448 MHz** |
-| SWR @ 465 MHz | 2.60:1 |
+| SWR @ 465 MHz | 1.96:1 |
 | Z @ 465 MHz | **33 + j22 Ω** |
 | Hand test on coax | **SWR shifts noticeably** ✗ |
 
@@ -489,7 +489,7 @@ shield is carrying return current.
 | Measurement | Illustrative Value |
 |---|---|
 | Resonance | **455.5 MHz** |
-| SWR @ 465 MHz | 1.90:1 |
+| SWR @ 465 MHz | 1.44:1 |
 | Z @ 465 MHz | **41 + j14 Ω** |
 | Hand test | Stable ✓ |
 
@@ -548,7 +548,7 @@ Looks great. Ship it, right?
 | Measurement | Illustrative Value |
 |---|---|
 | Resonance | **411 MHz** |
-| SWR @ 433.92 | **3.40:1** |
+| SWR @ 433.92 | **2.35:1** |
 | Z @ 433.92 | **31 + j29 Ω** |
 
 The plastic enclosure's dielectric loading plus the battery's proximity dragged
@@ -736,7 +736,7 @@ At 915 MHz, 7.7 nH is a **shorted two-wire hairpin roughly 7–8 mm long** with
 |---|---|
 | Z @ 915 MHz | 49.4 + j2.1 Ω |
 | SWR | **1.05:1** |
-| Return loss | −32.4 dB |
+| Return loss | 32.4 dB |
 | 2:1 SWR bandwidth | 889 – 944 MHz ✓ covers 902–928 |
 
 > **Measure the Yagi at operating height and clear of obstructions.** Ground
@@ -764,7 +764,7 @@ wire in an SO-239. Span 950–1250 MHz.
 | Resonance | **1032 MHz** |
 | SWR at resonance | 1.24:1 |
 | Z @ 1090 MHz | **39 + j18 Ω** |
-| SWR @ 1090 MHz | 2.20:1 |
+| SWR @ 1090 MHz | 1.61:1 |
 
 ### Arithmetic
 

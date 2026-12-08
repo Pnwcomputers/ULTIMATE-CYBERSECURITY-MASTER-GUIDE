@@ -432,7 +432,7 @@ Everything in GNU Radio is a **flowgraph**: data (streams of complex or real sam
 sudo apt install gnuradio gqrx-sdr gr-osmosdr
 
 # Arch Linux
-sudo pacman -S gnuradio gnuradio-companion gr-osmosdr
+sudo pacman -S gnuradio gnuradio-companion gnuradio-osmosdr
 
 # macOS (Homebrew)
 brew install gnuradio
