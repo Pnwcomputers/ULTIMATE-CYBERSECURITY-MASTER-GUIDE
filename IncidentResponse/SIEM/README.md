@@ -22,6 +22,8 @@
 
 Validate source content and rules before production use.
 
+**Historical detection case:** [Stalking the Wily Hacker](../../CaseStudies/stalking-the-wily-hacker.md) illustrates accounting reconciliation, independent logging and cross-source correlation; the tabletop uses synthetic data only.
+
 | Reference | Description |
 |---|---|
 | [Honeypot → Wazuh JSON Integration](../HoneyPot/wazuh-honeypot-integration.md) | Forward OpenCanary, Cowrie and DIY decoy metadata |
