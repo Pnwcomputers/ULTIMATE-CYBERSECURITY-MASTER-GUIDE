@@ -127,6 +127,31 @@ Sources: [Fiber Optic Association: loss estimation](https://www.thefoa.org/tech/
 4. **Measure, don't guess.** A light source and power meter measure end-to-end loss (the acceptance test). An OTDR shows *where* events are (connectors, splices, breaks). Switch DOM/DDM readings (Tx/Rx dBm) are useful for trends, not acceptance.
 5. **Label both fibers and both ends** with panel, port and polarity.
 
+## Worked Fiber Acceptance Record
+
+Use this record to separate **cable acceptance** (does the installed path meet its loss limit?) from **service commissioning** (does the equipment operate at the intended rate?). This is a fictional example, not a universal limit or a real installation.
+
+| Record field | Synthetic example |
+|---|---|
+| Cable ID and as-built route | F-017, Building A PP1 ports 01/02 ↔ Building B PP2 ports 01/02; save the route drawing and fiber IDs F01 and F02 |
+| Passive test boundary | 2.00 km OS2 duplex; LC/UPC at both panels; two mated pairs and two fusion splices per strand in the tested path. Equipment patch cords are outside this example's test boundary |
+| Design estimate | 2.00 km × 0.35 dB/km + 2 × 0.50 dB per mated pair + 2 × 0.10 dB per splice = **1.90 dB** at 1310 nm |
+| Installation acceptance rule | Fictional project specification: **≤ 1.90 dB** per strand at 1310 nm in the listed directions. Real limits, wavelengths, directions and handling of measurement uncertainty come from the applicable project test plan |
+| Optic check, separate from acceptance | Illustrative minimum Tx −4 dBm and receiver sensitivity −12 dBm give **8 dB** maximum before reserve. The 1.90 dB design estimate plus 2.00 dB reserve leaves 4.10 dB for any loss outside the tested boundary and further headroom. For a real channel, count its equipment cords and check maximum Tx against receiver overload as well as rate and reach |
+| Instrument and reference | Single-mode optical loss test set (OLTS), source/meter IDs DEMO-S01 / DEMO-M01; calibration current on test day; 1310 nm, documented one-cord reference for this example, compatible reference cords, zero reference checked before tests and verified again after cleaning |
+| Commissioning record | Verify polarity, record optic models and observed port speed at both ends (10 Gb/s in this example), and retain the acceptance readings even when the link is up |
+
+| Strand and direction | Initial loss | Same-direction retest | Disposition |
+|---|---:|---:|---|
+| F01, A → B | 2.30 dB | 1.70 dB | Over limit by 0.40 dB initially; within limit by 0.20 dB after retest |
+| F02, B → A | 1.60 dB | Not needed in this example | Within limit by 0.30 dB |
+
+**What changed:** A 10 Gb/s link-up observation did not clear the failed F01 reading. With the production optics disconnected and the path verified dark for inspection, the technician inspected, cleaned and re-inspected the F01 connector, then repeated the loss test with the same wavelength, reference method and direction. The record preserves both readings. Both strands now meet the fictional loss limit in the required directions; sign off only after all project-required tests are complete. If a result is near the threshold, apply the project's uncertainty and retest rule rather than rounding it into a pass. If loss remains high, use an OTDR to locate suspect events where appropriate, then repeat the end-to-end loss test after remediation.
+
+**Copy into a job record:** cable ID and route; panel/port and strand IDs; fiber and connector/polish types; test boundary; project loss limit and rule; tester, date and calibration; reference method and wavelength; direction and per-strand results; corrective action and retest; optic models, polarity, reported speed and final sign-off. Attach the raw OLTS results and as-built drawing.
+
+References: [FOA: cable-plant loss versus optical power budget](https://www.thefoa.org/tech/lossbudg.htm) · [FOA: fiber-optic testing](https://www.thefoa.org/tech/ref/basic/test.html) · [Installation labeling and documentation](./installation-environments.md#labeling--documentation-template).
+
 ## Residential, Commercial & Server-Room Fiber
 
 | Setting | What You Meet |

@@ -64,7 +64,7 @@ Wall plate:           2F-214-A            (2nd floor, room 214, jack A)
 Record:               TR2-RACKA-PP03-17 <-> 2F-214-A | Cat 6A U/UTP CMP | 63 m | certified 2026-12-06 PASS | AP-2F-214 PoE Class 4
 ```
 
-Keep the record in the client's documentation system, export a copy with each project, and include photos of the rack before and after.
+Keep the record in the client's documentation system, export a copy with each project, and include photos of the rack before and after. For fiber, use the [worked acceptance record](./fiber-optics-and-transceivers.md#worked-fiber-acceptance-record) to retain per-strand loss readings and retests alongside the labels.
 
 ## Residential vs Commercial vs Server Room At A Glance
 
