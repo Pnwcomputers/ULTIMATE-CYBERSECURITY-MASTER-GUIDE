@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**584 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**592 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -14,7 +14,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Algorithms | 11 | [Open section](#algorithms) |
 | CAD | 11 | [Open section](#cad) |
 | Cabling | 7 | [Open section](#cabling) |
-| CaseStudies | 8 | [Open section](#casestudies) |
+| CaseStudies | 16 | [Open section](#casestudies) |
 | Checklists | 18 | [Open section](#checklists) |
 | Cloud | 14 | [Open section](#cloud) |
 | Compliance | 5 | [Open section](#compliance) |
@@ -174,6 +174,14 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [hardware/tesla-model-s-key-fob-2018.md](./CaseStudies/hardware/tesla-model-s-key-fob-2018.md) | `CaseStudies/hardware/tesla-model-s-key-fob-2018.md` |
 | [hardware/unsaflok-3m-hotel-locks.md](./CaseStudies/hardware/unsaflok-3m-hotel-locks.md) | `CaseStudies/hardware/unsaflok-3m-hotel-locks.md` |
 | [hardware/xerox-docucolor-machine-identification-code.md](./CaseStudies/hardware/xerox-docucolor-machine-identification-code.md) | `CaseStudies/hardware/xerox-docucolor-machine-identification-code.md` |
+| [history-of-cybersecurity.md](./CaseStudies/history-of-cybersecurity.md) | `CaseStudies/history-of-cybersecurity.md` |
+| [kevin-mitnick-investigation.md](./CaseStudies/kevin-mitnick-investigation.md) | `CaseStudies/kevin-mitnick-investigation.md` |
+| [moonlight-maze.md](./CaseStudies/moonlight-maze.md) | `CaseStudies/moonlight-maze.md` |
+| [morris-worm-1988.md](./CaseStudies/morris-worm-1988.md) | `CaseStudies/morris-worm-1988.md` |
+| [operation-aurora-2009-2010.md](./CaseStudies/operation-aurora-2009-2010.md) | `CaseStudies/operation-aurora-2009-2010.md` |
+| [operation-sundevil-1990.md](./CaseStudies/operation-sundevil-1990.md) | `CaseStudies/operation-sundevil-1990.md` |
+| [rsa-securid-breach-2011.md](./CaseStudies/rsa-securid-breach-2011.md) | `CaseStudies/rsa-securid-breach-2011.md` |
+| [solar-sunrise-1998.md](./CaseStudies/solar-sunrise-1998.md) | `CaseStudies/solar-sunrise-1998.md` |
 | [stalking-the-wily-hacker.md](./CaseStudies/stalking-the-wily-hacker.md) | `CaseStudies/stalking-the-wily-hacker.md` |
 
 ## Checklists

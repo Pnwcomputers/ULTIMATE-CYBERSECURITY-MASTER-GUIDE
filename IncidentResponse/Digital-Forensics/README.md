@@ -2,6 +2,8 @@
 
 **Historical evidence case:** [Stalking the Wily Hacker](../../CaseStudies/stalking-the-wily-hacker.md) examines independent records, investigator notes, timelines and attribution limits.
 
+**Further historical evidence studies:** [Operation Sundevil](../../CaseStudies/operation-sundevil-1990.md) · [Mitnick](../../CaseStudies/kevin-mitnick-investigation.md) · [Moonlight Maze](../../CaseStudies/moonlight-maze.md).
+
 **Development resources:** [Program lifecycle & self-cleanup](../../Programming/program-lifecycle-and-cleanup.md).
 
 <div align="center">
