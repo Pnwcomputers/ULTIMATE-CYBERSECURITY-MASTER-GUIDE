@@ -31,8 +31,7 @@ boundaries.
 ## ⚙️ Function
 
 Connect each case to its analysis, source material, explanatory visuals, and related
-defensive guides. Enterprise incident analyses live in the Enhanced Master Guide;
-the detailed hardware cases live in this section.
+defensive guides. Enterprise incident analyses live in the Enhanced Master Guide; standalone historical and hardware cases live in this section.
 
 ## 🏆 Goal
 
@@ -61,9 +60,11 @@ engineering or operational lessons apply to a similar system.
 
 | If You Want To Understand… | Open |
 |---|---|
+| How a small accounting anomaly led to an espionage investigation | [Stalking the Wily Hacker](./stalking-the-wily-hacker.md) |
 | Worm propagation versus a ransomware payload | [WannaCry](../ENHANCED_MASTER_GUIDE.md#wannacry-breakdown) and [EternalBlue](../ENHANCED_MASTER_GUIDE.md#eternalblue-exploitation) |
 | A trusted update becoming an intrusion path | [SolarWinds](../ENHANCED_MASTER_GUIDE.md#solarwinds-attack) and [NotPetya](../ENHANCED_MASTER_GUIDE.md#notpetya-ransomware) |
-| Software changing a physical process | [Stuxnet](../ENHANCED_MASTER_GUIDE.md#stuxnet-analysis) |
+| Software changing a physical process | [Stalking the Wily Hacker (1986–1987)](./stalking-the-wily-hacker.md) | Early documented espionage investigation, anomaly detection and defensive deception · [Stoll's 1988 paper](https://doi.org/10.1145/42411.42412) |
+| [Stuxnet](../ENHANCED_MASTER_GUIDE.md#stuxnet-analysis) |
 | A technical foothold becoming financial fraud | [Carbanak](../ENHANCED_MASTER_GUIDE.md#carbanak-apt-campaign) |
 | Historical surveillance collection pathways | [Snowden disclosures](../ENHANCED_MASTER_GUIDE.md#edward-snowden-revelations) |
 | Physical interfaces and credential trust | [Onity](./hardware/onity-locks-2012.md), [Unsaflok](./hardware/unsaflok-3m-hotel-locks.md), and [DirecTV DSS](./hardware/directv-dss-smart-card-black-sunday.md) |
@@ -74,7 +75,7 @@ engineering or operational lessons apply to a similar system.
 
 ## Attack Case Studies (Historical References)
 
-Each incident title opens its analysis in the Enhanced Master Guide. The source links provide external background references; the detailed hardware research entries follow below.
+Incident titles open either a standalone study or an analysis in the Enhanced Master Guide. The source links provide external background references; the detailed hardware research entries follow below.
 
 | Incident | Type |
 |---|---|
