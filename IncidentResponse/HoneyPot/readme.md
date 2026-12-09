@@ -49,6 +49,8 @@ Enable a practitioner to stand up a working honeypot that reliably logs attacker
 
 ## 🎯 Overview
 
+**Historical deception case:** [Stalking the Wily Hacker](../../CaseStudies/stalking-the-wily-hacker.md) connects Stoll's decoy documents to modern isolated honeytokens, monitoring and containment tradeoffs.
+
 A **honeypot** is a decoy vulnerable "fake service or system" with no legitimate reason to ever be touched. Unlike a signature-based IDS or a wireless sensor, it doesn't need tuning against a baseline of normal traffic, because it has no intended business traffic. **However, asset inventory, vulnerability scanners, health checks and authorized tests can still contact a decoy**, so every hit deserves classification rather than being assumed malicious. That makes it one of the highest signal-to-noise detection sources available, for very little compute.
 
 This sub-section favors **hands-on, from-a-real-build detail** where it exists; the OpenCanary and HoneyPi guides document actual installer/dependency failures hit during a real deployment, including a genuine "HoneyPi" name collision with an unrelated project that explains one of them. The Cowrie, Dionaea, and T-Pot guides are sourced from current official documentation rather than a live build log, and are marked as such internally; they're no less accurate, just a different provenance.
