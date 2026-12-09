@@ -1,5 +1,7 @@
 # 👁️ Endpoint Visibility (Edr / Telemetry)
 
+**Historical endpoint detection case:** [Operation Aurora](../../CaseStudies/operation-aurora-2009-2010.md) connects client software exposure with endpoint visibility and post-patch investigation.
+
 <div align="center">
 
 **Host-level instrumentation — turn endpoints into rich telemetry sources for detection and hunting**
