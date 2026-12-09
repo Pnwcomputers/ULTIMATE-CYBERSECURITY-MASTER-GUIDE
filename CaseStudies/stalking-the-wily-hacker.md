@@ -22,7 +22,7 @@ At Lawrence Berkeley Laboratory (LBL, now Berkeley Lab), astronomer and systems 
 | May 1988 | Stoll published his technical account in *Communications of the ACM*, volume 31, issue 5, pages 484–497. The paper describes an ongoing investigation. |
 | 1989 | Later reporting identified the suspect as Markus Hess; Stoll published his memoir. |
 
-Stoll's paper reports approximately 450 computers targeted and successful entry into more than 30 during ten months of observation. These are historical observations, not a current compromise rate or a complete victim census. Later attribution should not be retroactively presented as a fact established at initial detection. [1][2][3]
+Stoll's paper reports approximately 450 computers targeted and successful entry into more than 30 during ten months of observation. These are historical observations, not a current compromise rate or a complete victim census. Later attribution should not be retroactively presented as a fact established at initial detection ([1], [2], [3]).
 
 ## What Failed & What Worked
 
@@ -122,12 +122,12 @@ Historical decisions to continue monitoring a compromised production system are 
 
 ## Sources & Further Reading
 
-- [1] Clifford Stoll, [*Stalking the Wily Hacker*][1], *Communications of the ACM*, 31(5), 484–497, May 1988. [National Security Archive copy](https://nsarchive.gwu.edu/document/17601-clifford-stoll-communications-acm). Primary technical account.
-- [2] [Berkeley Lab Computing Sciences history][2]. Institutional context and the 1989 memoir, *The Cuckoo's Egg: Tracking a Spy Through the Maze of Computer Espionage*.
-- [3] [Stoll's December 1989 C-SPAN Booknotes interview][3]. Later first-person account and identification of Hess; distinguish retrospective narrative from the contemporary paper.
-- [4] MITRE ATT&CK, [Valid Accounts][4].
-- [5] MITRE ATT&CK, [Remote Services][5].
-- [6] NIST, [SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management][6], April 2025.
+1. Clifford Stoll, [*Stalking the Wily Hacker*][1], *Communications of the ACM*, 31(5), 484–497, May 1988. [National Security Archive copy](https://nsarchive.gwu.edu/document/17601-clifford-stoll-communications-acm). Primary technical account.
+2. [Berkeley Lab Computing Sciences history][2]. Institutional context and the 1989 memoir, *The Cuckoo's Egg: Tracking a Spy Through the Maze of Computer Espionage*.
+3. [Stoll's December 1989 C-SPAN Booknotes interview][3]. Later first-person account and identification of Hess; distinguish retrospective narrative from the contemporary paper.
+4. MITRE ATT&CK, [Valid Accounts][4].
+5. MITRE ATT&CK, [Remote Services][5].
+6. NIST, [SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management][6], April 2025.
 
 [1]: https://doi.org/10.1145/42411.42412
 [2]: https://cs.lbl.gov/about/history/
