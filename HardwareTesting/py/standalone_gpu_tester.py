@@ -106,7 +106,7 @@ def print_banner(report_hint: str = "Not Generated Yet"):
     print("")
     print("=" * 72)
     print("   PNWC Diagnostic Tool - General GPU Hardware & Load Benchmarking")
-    print("   Pacific Northwest Computers  |  support@pnwcomputers.com")
+    print("   Pacific Northwest Computers  |  pnwcomputers@pm.me")
     print("   v2.1 -- Standalone General GPU Diagnostic")
     print("=" * 72)
     print("")

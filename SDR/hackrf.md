@@ -1135,5 +1135,5 @@ This playbook should be reviewed and updated periodically to reflect:
 - **Next Review:** December 2026, or after material hardware/software changes
 - **Owner:** Pacific Northwest Computers
 
-For questions or suggestions, contact: jon@pnwcomputers.com
+For questions or suggestions, contact: pnwcomputers@pm.me
 

@@ -110,7 +110,7 @@ def print_banner(report_file_path="Not Generated Yet"):
     print("")
     print("=" * 70)
     print("   PNWC Diagnostic Tool - NVIDIA GPU Hardware & Load Benchmarking")
-    print("   Pacific Northwest Computers  |  support@pnwcomputers.com")
+    print("   Pacific Northwest Computers  |  pnwcomputers@pm.me")
     print("   v1.3 -- Diagnostics Variant")
     print("=" * 70)
     print("")

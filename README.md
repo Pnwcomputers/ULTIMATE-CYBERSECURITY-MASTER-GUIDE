@@ -1033,7 +1033,7 @@ Third-party material is **not** covered and keeps its owners' terms. That includ
 This is a personal operational knowledge base, but the security community thrives on shared knowledge.
 
 - **PNWC Website:** [pnwcomputers.com](https://pnwcomputers.com)
-- **Email:** jon@pnwcomputers.com
+- **Email:** pnwcomputers@pm.me
 - **GitHub:** [github.com/Pnwcomputers](https://github.com/Pnwcomputers)
 
 <p align="center">

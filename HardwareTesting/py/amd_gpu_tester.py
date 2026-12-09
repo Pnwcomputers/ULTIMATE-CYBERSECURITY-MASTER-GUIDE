@@ -425,7 +425,7 @@ def print_banner(report_file_path="Not Generated Yet"):
     print("")
     print("=" * 70)
     print("   PNWC Diagnostic Tool - AMD GPU Hardware & Load Benchmarking")
-    print("   Pacific Northwest Computers  |  support@pnwcomputers.com")
+    print("   Pacific Northwest Computers  |  pnwcomputers@pm.me")
     print("   v1.0.0 -- amdgpu sysfs telemetry variant")
     print("=" * 70)
     print("")
