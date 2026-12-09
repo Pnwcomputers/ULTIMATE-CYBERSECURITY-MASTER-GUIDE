@@ -50,6 +50,7 @@ engineering or operational lessons apply to a similar system.
 ## 📋 Table Of Contents
 
 - [Start Here](#start-here)
+- [History of Cybersecurity & Landmark Investigations](./history-of-cybersecurity.md)
 - [Attack Case Studies](#attack-case-studies-historical-references)
 - [Hardware, RFID & Embedded Security](#hardware-rfid--embedded-security)
 - [Reading The Visuals](#reading-the-visuals)
@@ -60,11 +61,11 @@ engineering or operational lessons apply to a similar system.
 
 | If You Want To Understand… | Open |
 |---|---|
+| How cybersecurity response and digital rights evolved | [History of Cybersecurity & Landmark Investigations](./history-of-cybersecurity.md) |
 | How a small accounting anomaly led to an espionage investigation | [Stalking the Wily Hacker](./stalking-the-wily-hacker.md) |
 | Worm propagation versus a ransomware payload | [WannaCry](../ENHANCED_MASTER_GUIDE.md#wannacry-breakdown) and [EternalBlue](../ENHANCED_MASTER_GUIDE.md#eternalblue-exploitation) |
 | A trusted update becoming an intrusion path | [SolarWinds](../ENHANCED_MASTER_GUIDE.md#solarwinds-attack) and [NotPetya](../ENHANCED_MASTER_GUIDE.md#notpetya-ransomware) |
-| Software changing a physical process | [Stalking the Wily Hacker (1986–1987)](./stalking-the-wily-hacker.md) | Early documented espionage investigation, anomaly detection and defensive deception · [Stoll's 1988 paper](https://doi.org/10.1145/42411.42412) |
-| [Stuxnet](../ENHANCED_MASTER_GUIDE.md#stuxnet-analysis) |
+| Software changing a physical process | [Stuxnet](../ENHANCED_MASTER_GUIDE.md#stuxnet-analysis) |
 | A technical foothold becoming financial fraud | [Carbanak](../ENHANCED_MASTER_GUIDE.md#carbanak-apt-campaign) |
 | Historical surveillance collection pathways | [Snowden disclosures](../ENHANCED_MASTER_GUIDE.md#edward-snowden-revelations) |
 | Physical interfaces and credential trust | [Onity](./hardware/onity-locks-2012.md), [Unsaflok](./hardware/unsaflok-3m-hotel-locks.md), and [DirecTV DSS](./hardware/directv-dss-smart-card-black-sunday.md) |
@@ -79,6 +80,14 @@ Incident titles open either a standalone study or an analysis in the Enhanced Ma
 
 | Incident | Type |
 |---|---|
+| [Stalking the Wily Hacker](./stalking-the-wily-hacker.md) | Anomaly detection and espionage investigation |
+| [Morris Worm](./morris-worm-1988.md) | Worm propagation and CERT/CC |
+| [Operation Sundevil](./operation-sundevil-1990.md) | Computer crime investigation and digital rights |
+| [Kevin Mitnick Investigation](./kevin-mitnick-investigation.md) | Social engineering and identity trust |
+| [Solar Sunrise](./solar-sunrise-1998.md) | Known vulnerabilities and crisis coordination |
+| [Moonlight Maze](./moonlight-maze.md) | Persistent espionage and attribution limits |
+| [Operation Aurora](./operation-aurora-2009-2010.md) | Targeted corporate intrusion |
+| [RSA SecurID Breach](./rsa-securid-breach-2011.md) | Authentication vendor trust |
 | [Stuxnet](../ENHANCED_MASTER_GUIDE.md#stuxnet-analysis) | Nation-state cyberweapon - Iranian nuclear facilities · [Technical analysis: Symantec Stuxnet dossier](https://nsarchive.gwu.edu/sites/default/files/documents/2700124/Document-44.pdf) |
 | [WannaCry](../ENHANCED_MASTER_GUIDE.md#wannacry-breakdown) | Global ransomware outbreak · [Source](https://www.cisa.gov/news-events/alerts/2017/05/12/indicators-associated-wannacry-ransomware) |
 | [EternalBlue / NSA Leak](../ENHANCED_MASTER_GUIDE.md#eternalblue-exploitation) | NSA exploit leaked by Shadow Brokers · [Source](https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/) |
