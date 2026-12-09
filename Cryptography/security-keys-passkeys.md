@@ -1,5 +1,7 @@
 # Hardware Security Keys, FIDO2, Passkeys, and Certification Levels
 
+**Historical authentication trust case:** [RSA SecurID breach (2011)](../CaseStudies/rsa-securid-breach-2011.md) explains vendor dependency and the limits of shared-secret authentication; [Mitnick investigation](../CaseStudies/kevin-mitnick-investigation.md) illustrates independent identity verification.
+
 _Last reviewed: 2026-11-20 (standards and official documentation reviewed; no device testing performed)_
 
 Part of [Cryptography](./README.md). Related: [SoloKeys hands-on guide](./solokeys-guide.md), [Encrypted Storage](./encrypted-storage.md), and [Applied Cryptography](./applied-crypto.md).
