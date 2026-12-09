@@ -2,6 +2,8 @@
 
 _Last reviewed: 2026-11-28 (provider documentation only; no tenant, account or organization was queried)_
 
+**Historical identity trust studies:** [Mitnick investigation](../../CaseStudies/kevin-mitnick-investigation.md) · [RSA SecurID breach](../../CaseStudies/rsa-securid-breach-2011.md).
+
 > [!CAUTION]
 > **Authorized use only.** These guides describe identity attack patterns, investigation and response for Microsoft Entra ID, AWS and Google Cloud / Google Workspace. Run queries and response actions only in tenants, accounts and organizations you own or are explicitly authorized to administer or assess. Some response steps (disabling accounts, revoking sessions, removing grants) interrupt users and services. See [LEGAL.md](../../LEGAL.md).
 
