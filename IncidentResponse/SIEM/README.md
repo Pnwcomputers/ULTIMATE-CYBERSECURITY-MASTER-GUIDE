@@ -20,6 +20,8 @@
 | [Awesome Detection Engineering](https://github.com/infosecB/awesome-detection-engineering) | Detection engineering resources |
 | [Curated Source Mapping](../../Documentation/awesome-hacking-collections-integration.md) | How external projects relate to local guides |
 
+**Historical detection studies:** [Moonlight Maze](../../CaseStudies/moonlight-maze.md) · [Operation Aurora](../../CaseStudies/operation-aurora-2009-2010.md). Compare long-duration correlation with targeted endpoint events.
+
 Validate source content and rules before production use.
 
 **Historical detection case:** [Stalking the Wily Hacker](../../CaseStudies/stalking-the-wily-hacker.md) illustrates accounting reconciliation, independent logging and cross-source correlation; the tabletop uses synthetic data only.
