@@ -1,5 +1,7 @@
 # 🎣 SOP: Phishing Email Analysis
 
+**Historical case:** [RSA SecurID breach](../CaseStudies/rsa-securid-breach-2011.md) illustrates phishing-related vendor risk and downstream authentication dependencies.
+
 _Last reviewed: 2026-11-17 (source review; no messages, endpoints, accounts or samples accessed)._
 
 **Severity:** Medium to High
