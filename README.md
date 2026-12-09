@@ -111,6 +111,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 |---|---|
 | [Incident Response](./IncidentResponse/README.md) | Blue Team triage and incident response |
 | [Stalking the Wily Hacker](./CaseStudies/stalking-the-wily-hacker.md) | Historical anomaly detection, espionage investigation, evidence and deception |
+| [History of Cybersecurity & Landmark Investigations](./CaseStudies/history-of-cybersecurity.md) | Eight historical studies covering incident response, digital rights and identity trust |
 | [PNWC WinPE Recovery & Triage](./IncidentResponse/Digital-Forensics/pnwc-winpe-recovery-triage.md) | Companion Windows deployment/recovery builder; preserve live evidence before reboot |
 | [Honeypot Platforms & DIY Sensors](./IncidentResponse/HoneyPot/readme.md) | Defensive deception labs and reporting |
 | [Kismet/nzyme IDS & IPS](./IncidentResponse/IDS%26IPS/readme.md) | Wireless and network intrusion detection |
