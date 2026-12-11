@@ -19,6 +19,8 @@ This section teaches programming the way a working IT and security technician us
 
 ## Start Here
 
+**[Network Device CLI Reference & Cheat Sheets](../Documentation/Network-CLI/README.md)** — OpenWrt, MikroTik RouterOS and Cisco IOS/XE commands, configuration semantics and automation.
+
 **[Software Engineering & Developer Productivity Handbook](Handbook/README.md)** — advanced patterns, Git recovery, build optimization, applied project playbooks, AI workflows and reusable templates.
 
 | Goal | Recommended Route |
