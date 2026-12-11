@@ -8,6 +8,7 @@
 
 | Period | Case | Core Lesson |
 |---|---|---|
+| 1969–2020 | [Zodiac Killer Ciphers](./zodiac-killer-ciphers.md) | Classical cryptanalysis, computing power and verifying claimed solutions |
 | 1986–1987 | [Stalking the Wily Hacker](./stalking-the-wily-hacker.md) | Anomaly detection, independent evidence and deception |
 | 1988 | [Morris Worm](./morris-worm-1988.md) | Systemic trust, propagation and coordinated incident management |
 | 1990 | [Operation Sundevil](./operation-sundevil-1990.md) | Investigative authority, evidence scope and digital rights |

@@ -52,6 +52,7 @@ engineering or operational lessons apply to a similar system.
 - [Start Here](#start-here)
 - [History of Cybersecurity & Landmark Investigations](./history-of-cybersecurity.md)
 - [Notable Hackers, Phreakers & Security Researchers](./notable-hackers-and-researchers.md)
+- [The Zodiac Killer Ciphers](./zodiac-killer-ciphers.md)
 - [Attack Case Studies](#attack-case-studies-historical-references)
 - [Hardware, RFID & Embedded Security](#hardware-rfid--embedded-security)
 - [Reading The Visuals](#reading-the-visuals)
@@ -63,6 +64,7 @@ engineering or operational lessons apply to a similar system.
 | If You Want To Understand… | Open |
 |---|---|
 | How cybersecurity response and digital rights evolved | [History of Cybersecurity & Landmark Investigations](./history-of-cybersecurity.md) |
+| How hobbyists broke a killer's ciphers, 51 years apart | [The Zodiac Killer Ciphers](./zodiac-killer-ciphers.md) |
 | Who Mitnick's contemporaries, pursuers & successors were | [Notable Hackers, Phreakers & Security Researchers](./notable-hackers-and-researchers.md) |
 | How a small accounting anomaly led to an espionage investigation | [Stalking the Wily Hacker](./stalking-the-wily-hacker.md) |
 | Worm propagation versus a ransomware payload | [WannaCry](../ENHANCED_MASTER_GUIDE.md#wannacry-breakdown) and [EternalBlue](../ENHANCED_MASTER_GUIDE.md#eternalblue-exploitation) |
@@ -83,6 +85,7 @@ Incident titles open either a standalone study or an analysis in the Enhanced Ma
 | Incident | Type |
 |---|---|
 | [Stalking the Wily Hacker](./stalking-the-wily-hacker.md) | Anomaly detection and espionage investigation |
+| [The Zodiac Killer Ciphers](./zodiac-killer-ciphers.md) | Classical cryptanalysis, crowdsourced codebreaking and verifying claimed solutions |
 | [Morris Worm](./morris-worm-1988.md) | Worm propagation and CERT/CC |
 | [Operation Sundevil](./operation-sundevil-1990.md) | Computer crime investigation and digital rights |
 | [Kevin Mitnick Investigation](./kevin-mitnick-investigation.md) | Social engineering and identity trust |
