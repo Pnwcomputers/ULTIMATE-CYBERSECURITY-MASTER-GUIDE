@@ -1,5 +1,7 @@
 # CLI Field Cheat Sheet: Devhints-Informed Quick Reference
 
+**Network device commands:** [OpenWrt, MikroTik and Cisco CLI reference library](./Network-CLI/README.md).
+
 **Development reference:** [CLI & Development Environments](../Programming/development-environment.md).
 
 
