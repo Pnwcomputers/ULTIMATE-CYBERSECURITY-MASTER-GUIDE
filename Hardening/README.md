@@ -45,6 +45,11 @@ Give a small IT team or a consultant a repeatable baseline they can apply to a n
 | [Vulnerability & Patch Management](./vulnerability-and-patch-management.md) | Asset inventory, CVSS 4.0, EPSS v4, CISA KEV, SSVC, patch timelines and the 2026 NVD changes |
 | [Windows Endpoint Hardening](./windows-endpoint-hardening.md) | Microsoft security baselines, Windows LAPS, ASR rules, BitLocker, Administrator protection and Defender |
 | [Linux & macOS Endpoint Hardening](./linux-and-macos-hardening.md) | CIS benchmarks, Ubuntu Security Guide, SSH, updates, mSCP, FileVault and Gatekeeper |
+| [Zero Trust Architecture](./zero-trust-architecture.md) | NIST SP 800-207 and SP 1800-35, CISA maturity model, a practical path for small organizations |
+| [Security Awareness & Phishing Simulation](./security-awareness-and-phishing-simulation.md) | What the evidence says, behaviors to train, simulation ethics and better metrics |
+| [Deepfake & Voice-Clone Defense](./deepfake-and-voice-clone-defense.md) | AI impersonation cases, callback and two-person controls, tabletop |
+| [Vendor & Third-Party Risk](./vendor-and-third-party-risk.md) | Tiering, evidence, contract clauses and vendor access control |
+| [Small-Business Security Program](./small-business-security-program.md) | CSF 2.0 on one page, first 30 days, insurer evidence, FTC Safeguards Rule, WA/OR breach laws |
 
 ## 🧭 Suggested Order For A New Environment
 
