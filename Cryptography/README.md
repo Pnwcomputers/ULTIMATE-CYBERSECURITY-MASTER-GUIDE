@@ -188,6 +188,7 @@ For OpenPGP key inspection, file encryption, detached signatures and verificatio
 | **[security-keys-passkeys.md](./security-keys-passkeys.md)** | FIDO2, WebAuthn, passkey types, authenticator security certification levels and audits | ✅ Reference |
 | **[solokeys-guide.md](./solokeys-guide.md)** | Solo 2 Secure/Hacker, key enrollment, verification, firmware and OpenPGP/PIV boundaries | ✅ Device guide |
 | **[Mary, Queen of Scots](./Classical/mary-queen-of-scots.md)** | Historical cipher case study, intercepted correspondence, and a worked teaching example | ✅ Complete |
+| **[The Zodiac Ciphers](./Classical/zodiac-ciphers.md)** | How Z408 and Z340 were broken (cribs; homophonic substitution + transposition with AZdecrypt), why Z13/Z32 remain unverifiable, toy demo | ✅ Complete |
 | **[Deciphering workbook](./Classical/deciphering-workbook.md)** | Cipher comparisons, worked decryption, unknown-key methods, practice exercises, and a MIT Press reading connection | ✅ Complete |
 | **[Classical/](./Classical/)** | Classical ciphers, leetspeak, Unicode alphabets and homoglyphs, cryptanalysis (frequency analysis, Kasiski, IC), and a Python toolkit | ✅ Complete |
 
