@@ -57,7 +57,7 @@ A fictional help desk receives a request to reset an engineer's account without 
 - [Report Templates](../Templates/README.md)
 - [Legal & Responsible Use](../LEGAL.md)
 
-Compare the trust and identity issues with the [RSA breach](./rsa-securid-breach-2011.md). Technical controls need independently verified recovery and administration processes.
+Compare the trust and identity issues with the [RSA breach](./rsa-securid-breach-2011.md). For Tsutomu Shimomura and other contemporaries, see [Notable Hackers, Phreakers & Security Researchers](./notable-hackers-and-researchers.md). Technical controls need independently verified recovery and administration processes.
 
 ## Sources & Further Reading
 
