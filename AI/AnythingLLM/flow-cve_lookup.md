@@ -47,7 +47,7 @@ Define these variables in the "Flow Variables" section:
 
 | Variable Name | Initial Value | Description |
 |---------------|---------------|-------------|
-| `cve_id` | CVE-2024-1234 | CVE identifier to look up; identifiers have 4 or more sequence digits |
+| `cve_id` | CVE-2021-44228 | CVE identifier to look up; identifiers have 4 or more sequence digits |
 | `system_context` | (empty) | Affected system details |
 | `nvd_data` | (empty) | Scraped NVD information |
 | `analysis` | (empty) | CVE analysis results |

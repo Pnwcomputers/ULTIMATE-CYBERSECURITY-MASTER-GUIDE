@@ -61,7 +61,7 @@ Python appears in every row because it is the common language of security toolin
 
 ### Python
 
-- **Importance:** the most widely used language in security tooling, research proof-of-concepts, data processing and automation. Python 3.15 was released on 9 October 2026, and Python 3.10 reached end of life the same month ([Python 3.15 What's New](https://docs.python.org/3.15/whatsnew/3.15.html); [status of Python versions](https://devguide.python.org/versions/)).
+- **Importance:** the most widely used language in security tooling, research proof-of-concepts, data processing and automation. Python 3.15 was released on 9 October 2026, and Python 3.10 reached end of life on 1 October 2026 ([Python 3.15 What's New](https://docs.python.org/3.15/whatsnew/3.15.html); [status of Python versions](https://devguide.python.org/versions/)).
 - **Abilities:** a large standard library (CSV, JSON, HTTP, hashing, sockets, SQLite, regular expressions, argument parsing) plus packages for almost anything: `requests`, `scapy`, `impacket`, `pandas`, `openpyxl`, `pypdf`.
 - **Defense:** log parsing, detection-rule testing, enrichment and SOAR glue, integrity checks, report generation. Example: [auth_log_triage.py](./programs/auth_log_triage.py).
 - **Offense (authorized):** protocol libraries (Impacket for Windows protocols, Scapy for packets), quick exploit proof-of-concepts, payload encoders in lab work, parsing scanner output.
