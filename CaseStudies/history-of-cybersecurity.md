@@ -19,6 +19,8 @@
 
 The time periods overlap. The order is a teaching route, not a claim that one event caused the next.
 
+For the people behind these and related events, from 1970s phone phreaks to the researchers who shaped coordinated disclosure, see [Notable Hackers, Phreakers & Security Researchers](./notable-hackers-and-researchers.md).
+
 ## Evolving Defensive Priorities
 
 ```mermaid
