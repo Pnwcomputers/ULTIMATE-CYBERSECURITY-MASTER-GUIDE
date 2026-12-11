@@ -2,7 +2,7 @@
 
 *Part of the [Cybersecurity Case Studies](./README.md) · [History of Cybersecurity & Landmark Investigations](./history-of-cybersecurity.md)*
 
-**Source review:** December 10, 2026. Each profile was checked against court records, government releases, institutional pages, the person's own publications or contemporary reporting, linked under each entry. Profiles summarize the public record; they are not biographies, endorsements or legal findings beyond what the cited sources state.
+**Source review:** December 10, 2026 (Ormandy, Tabriz & Krebs added the same day). Each profile was checked against court records, government releases, institutional pages, the person's own publications or contemporary reporting, linked under each entry. Profiles summarize the public record; they are not biographies, endorsements or legal findings beyond what the cited sources state.
 
 > [!NOTE]
 > These profiles separate **convictions and pleas** (court outcomes) from **allegations** (charges never tried) and from **self-reported or retrospective claims** (memoirs, interviews, later popular retellings). The "Status" row in each profile says which applies. Labels such as "white hat," "hero" or "whistleblower" are interpretations; this page uses them only as section groupings and describes conduct instead.
@@ -18,6 +18,7 @@ Give readers a companion to the [Kevin Mitnick Investigation](./kevin-mitnick-in
 | See who moved from intrusion to defense, and how | [The "White Hat" Pioneers](#the-white-hat-pioneers) |
 | Understand where coordinated disclosure & bug bounties came from | [Disclosure & Defensive Research Pioneers](#disclosure--defensive-research-pioneers) |
 | Learn how the telephone network was abused before the internet | [Early Phreakers & Classic Era Hackers](#early-phreakers--classic-era-hackers) |
+| See how investigative reporting exposes cybercrime | [Investigative Reporting](#investigative-reporting) |
 | Compare ideological or curiosity-driven intrusions | [Ideology, Curiosity & Disclosure Controversies](#ideology-curiosity--disclosure-controversies) |
 | Discuss juvenile offenders & rehabilitation | [Youthful Offenders & Second Acts](#youthful-offenders--second-acts) |
 | Study an insider who betrayed an investigation | [Cautionary Case: The Informant Who Ran The Ring](#cautionary-case-the-informant-who-ran-the-ring) |
@@ -35,6 +36,9 @@ Give readers a companion to the [Kevin Mitnick Investigation](./kevin-mitnick-in
 | [Barnaby Jack](#barnaby-jack) | 2010–2013 | ATM "jackpotting"; medical-device research | None |
 | [Joanna Rutkowska](#joanna-rutkowska) | 2006–present | Blue Pill; Qubes OS | None |
 | [Katie Moussouris](#katie-moussouris) | 2010–present | Microsoft bug bounties; "Hack the Pentagon" | None |
+| [Tavis Ormandy](#tavis-ormandy) | 2007–present | Cloudbleed (2017); Zenbleed (2023); disclosure-deadline disputes | None |
+| [Parisa Tabriz](#parisa-tabriz) | 2007–present | Leading Chrome security & Project Zero; HTTPS adoption, Site Isolation | None |
+| [Brian Krebs](#brian-krebs) | 1995–present | KrebsOnSecurity; naming the Mirai authors after a 620 Gbps attack on his site | None (journalist & DDoS victim) |
 | [John Draper](#john-draper-captain-crunch) | 1960s–1970s | Popularizing 2600 Hz phone phreaking | Arrested 1972 |
 | [Kevin Poulsen](#kevin-poulsen-dark-dante) | 1990–1995 | Seizing KIIS-FM's phone lines to win a Porsche | Guilty plea, 51 months |
 | [Robert Tappan Morris](#robert-tappan-morris) | 1988–1990 | The Morris Worm | First felony conviction under the CFAA |
@@ -206,6 +210,56 @@ These researchers shaped how vulnerabilities are reported, fixed and paid for. N
 **Defensive lesson.** A bug bounty is not a substitute for an internal security program. Publish a vulnerability disclosure policy first, then decide whether paid bounties fit your maturity.
 
 **Sources:** [Congressional witness biography (2021)](https://www.congress.gov/117/meeting/house/112699/witnesses/HHRG-117-SY21-Bio-MoussourisK-20210525.pdf) · [Lawfare interview on bug bounties (2024)](https://www.lawfaremedia.org/article/lawfare-daily--katie-moussouris-on-bug-bounties)
+
+### Tavis Ormandy
+
+| Field | Detail |
+|---|---|
+| Role | English vulnerability researcher at Google; longtime member of Project Zero |
+| Known for | Cloudbleed (2017); Zenbleed, CVE-2023-20593 (2023); bugs in antivirus products, LibTIFF and Windows |
+| Status | No charges |
+
+**Synopsis.** In 2010 Ormandy published a working exploit for a Windows XP Help and Support Center flaw five days after reporting it to Microsoft. Microsoft issued an advisory, and the short deadline drew criticism and helped fuel the debate over how long vendors should get. Project Zero, announced in July 2014, later formalized a fixed 90-day deadline with a public bug tracker. In February 2017 he found that a Cloudflare parser bug was leaking memory, including private messages and other sensitive data, into cached web pages ("Cloudbleed"). In 2023 he reported Zenbleed, a flaw affecting AMD Zen 2 processors that could leak register contents across processes.
+
+**Correction to common retellings.** Ormandy did not invent Project Zero's 90-day policy; he was one of its researchers. The 2010 Windows case predates it and is the one usually cited against very short deadlines.
+
+**Defensive lesson.** Memory-safety bugs in shared infrastructure (CDNs, parsers, CPUs) leak other customers' data, not only your own. Track vendor advisories for every layer you depend on.
+
+**Sources:** [eWeek on the 2010 Windows Help Center advisory](https://www.eweek.com/?p=66801) · [Ormandy, Zenbleed write-up](https://lock.cmpxchg8b.com/zenbleed.html) · [Fortune on Project Zero & Cloudbleed (2017)](https://fortune.com/2017/06/23/google-project-zero-hacker-swat-team)
+
+### Parisa Tabriz
+
+| Field | Detail |
+|---|---|
+| Role | Google security engineer from 2007; Chrome security lead from 2012; manager of Project Zero from 2016; later VP & general manager of Chrome |
+| Known for | The "Security Princess" title she chose for her business cards; driving HTTPS adoption and Site Isolation in Chrome |
+| Status | No charges |
+
+**Synopsis.** Tabriz joined Google full-time in 2007 as a "hired hacker," finding and fixing flaws in Google's web applications and training other engineers. She chose "Security Princess" over "information security engineer" because it seemed less boring. After taking over Chrome's security team in 2012, she pushed efforts such as HTTPS adoption and Site Isolation. She took over responsibility for Project Zero in 2016. Outside Google she consulted for the U.S. Digital Service and serves on the board of Code.org.
+
+**Defensive lesson.** Browser-wide defaults such as HTTPS-by-default and process isolation protect far more people than any single bug fix. Push for secure defaults in the products you control.
+
+**Sources:** [Chrome Dev Insider: "The Year That Was" (Tabriz, 2022)](https://developer.chrome.com/blog/insider-dec-22?hl=en) · [Fortune 40 Under 40 (2019)](https://fortune.com/40-under-40/2019/parisa-tabriz) · [Code.org leadership page](https://code.org/about/leadership/parisa_tabriz)
+
+---
+
+## Investigative Reporting
+
+Journalists have identified criminals that investigators had not yet charged. Their work is a form of open-source intelligence and carries legal and personal risk.
+
+### Brian Krebs
+
+| Field | Detail |
+|---|---|
+| Role | Washington Post reporter (1995–2009), author of its Security Fix blog; founder of KrebsOnSecurity (2009) |
+| Known for | Investigations of profit-driven cybercrime; identifying the likely Mirai authors after his site was hit by a record DDoS attack |
+| Status | Journalist and victim; no charges |
+
+**Synopsis.** Krebs wrote more than 1,300 Security Fix posts at the Post. In 2008 his reporting led upstream providers to cut off Intercage (Atrivo), a California host linked to cybercrime. He left the Post in December 2009 and launched KrebsOnSecurity. On September 20, 2016, his site was hit by an attack of about 620 Gbps from the Mirai IoT botnet, nearly double the largest Akamai had seen before. Akamai, which had protected him for free, dropped the site, and Google's free Project Shield took it on. In January 2017 Krebs publicly named Rutgers student Paras Jha as a likely Mirai author. Jha, Josiah White and Dalton Norman pleaded guilty in December 2017.
+
+**Defensive lesson.** Unpatched IoT devices with default credentials are a shared problem: they become the attack traffic aimed at everyone else. Change default passwords and block inbound telnet on devices you manage.
+
+**Sources:** [KrebsOnSecurity: "Hit With Record DDoS" (2016)](https://krebsonsecurity.com/2016/09/krebsonsecurity-hit-with-record-ddos/) · [KrebsOnSecurity: Project Shield (2016)](https://krebsonsecurity.com/?p=36451) · [KrebsOnSecurity: Mirai co-authors plead guilty (2017)](https://krebsonsecurity.com/2017/12/mirai-iot-botnet-co-authors-plead-guilty/) · [About the author](https://krebsonsecurity.com/about/) · [Cloudflare retrospective on Mirai](https://blog.cloudflare.com/inside-mirai-the-infamous-iot-botnet-a-retrospective-analysis)
 
 ---
 

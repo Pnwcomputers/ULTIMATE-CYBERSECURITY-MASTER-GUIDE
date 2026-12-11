@@ -86,7 +86,7 @@ Incident titles open either a standalone study or an analysis in the Enhanced Ma
 | [Morris Worm](./morris-worm-1988.md) | Worm propagation and CERT/CC |
 | [Operation Sundevil](./operation-sundevil-1990.md) | Computer crime investigation and digital rights |
 | [Kevin Mitnick Investigation](./kevin-mitnick-investigation.md) | Social engineering and identity trust |
-| [Notable Hackers, Phreakers & Security Researchers](./notable-hackers-and-researchers.md) | Sourced profiles of 18 figures, from phone phreaks to bug-bounty pioneers |
+| [Notable Hackers, Phreakers & Security Researchers](./notable-hackers-and-researchers.md) | Sourced profiles of 21 figures, from phone phreaks to bug-bounty pioneers |
 | [Solar Sunrise](./solar-sunrise-1998.md) | Known vulnerabilities and crisis coordination |
 | [Moonlight Maze](./moonlight-maze.md) | Persistent espionage and attribution limits |
 | [Operation Aurora](./operation-aurora-2009-2010.md) | Targeted corporate intrusion |
