@@ -113,7 +113,7 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 * [**Fraudguard**](https://fraudguard.io/): Obtain threat information from Fraudguard.io. *(Free tier · key)*
 * [**MalwarePatrol**](https://www.malwarepatrol.net/): Searches malwarepatrol.net's database of malicious URLs/IPs. *(Free tier · key)*
 * [**MetaDefender**](https://metadefender.opswat.com/): Search MetaDefender API for IP address and domain IP reputation. *(Free tier · key)*
-* **Threat Jammer**: IP reputation service. *(As of 2026-11-28 the threatjammer.com domain no longer serves the Threat Jammer service; do not use it until a current official source is confirmed.)*
+* **Threat Jammer**: IP reputation service. *(Discontinued: as of 2026-12-10 the threatjammer.com domain serves unrelated online-gambling content, not Threat Jammer. Do not visit it or send API keys or data to it.)*
 * [**Hybrid Analysis**](https://www.hybrid-analysis.com): Search Hybrid Analysis for domains and URLs related to the target. *(Free · key)*
 * [**Koodous**](https://koodous.com/apks/): Search Koodous for mobile apps. *(Free tier · key)*
 * [**Project Honey Pot**](https://www.projecthoneypot.org/): Query the Project Honey Pot database for IP addresses. *(Free · key)*
