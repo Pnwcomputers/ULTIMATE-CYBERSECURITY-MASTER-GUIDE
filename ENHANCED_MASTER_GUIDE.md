@@ -1575,7 +1575,7 @@ flowchart LR
     R[TA0043 Reconnaissance] --> O[OSINT and threat intelligence]
     C[TA0011 Command and Control] --> C2[C2 frameworks]
     C --> N[Network detection]
-    D[TA0005 Defense Evasion] --> E[AV/EDR recognition]
+    D[TA0005 Stealth / TA0112 Defense Impairment] --> E[AV/EDR recognition]
     D --> L[Living-off-the-land]
     X[TA0002 Execution] --> L
     M[TA0008 Lateral Movement] --> L

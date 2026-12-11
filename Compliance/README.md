@@ -137,6 +137,8 @@ cross-framework crosswalks to accelerate this.
 | **[pci-dss-scoping.md](./pci-dss-scoping.md)** | PCI DSS 4.0.1 scoping workflow, connected-to systems, segmentation evidence and third-party responsibilities | ✅ Reference guide |
 | **[pci-scope-review-template.md](./pci-scope-review-template.md)** | Blank, privacy-conscious scoping review, exclusion and shared-responsibility worksheet | ✅ Reusable template |
 | **[regulations.md](./regulations.md)** | Data-protection regulations - GDPR, HIPAA, CCPA/CPRA, and breach-notification duties | ✅ Complete |
+| **[cmmc.md](./cmmc.md)** | CMMC levels, rollout phases and the July 2026 Phase 2 suspension, small-supplier preparation | ✅ Complete |
+| **[hipaa-security-rule.md](./hipaa-security-rule.md)** | Current HIPAA Security Rule safeguards and breach notice, the January 2025 proposed overhaul (now targeted no earlier than July 2027), what to do now | ✅ Complete |
 
 ---
 

@@ -1,4 +1,7 @@
 # Process Lineage Detection Validation
+
+> [!NOTE]
+> **ATT&CK naming (v19+, April 2026):** the former *Defense Evasion* tactic (TA0005) is now split into **Stealth** (keeps TA0005) and **Defense Impairment** (TA0112). This file keeps its original name and path so existing links work. See [ATT&CK v19 release notes](https://attack.mitre.org/resources/updates/updates-april-2026/).
 _A defensive checklist for reviewing process-lineage telemetry and detection coverage. The linked material is historical context, not an implementation guide._
 
 **Purpose:** Assess whether detection logic relies too heavily on a reported parent-process field, and whether other telemetry can reveal inconsistent process lineage.

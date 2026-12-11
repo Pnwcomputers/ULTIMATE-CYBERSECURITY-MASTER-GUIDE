@@ -82,6 +82,7 @@ These playbooks serve as:
 |----------|-------------|------------|
 | **[BlueTeam_IncResp_Simple.md](./BlueTeam_IncResp_Simple.md)** | Simplified blue team incident response playbook for quick reference | Beginner-Friendly |
 | **[BlueTeam_IncResp_Enhanced.md](./BlueTeam_IncResp_Enhanced.md)** | Comprehensive blue team incident response with detailed procedures | Advanced |
+| **[Ransomware Response Playbook](./ransomware-response-playbook.md)** | Prepare, detect, contain, scope, notify (incl. CIRCIA status), ransom decision, eradicate, recover | Intermediate |
 
 ### Purple Team Operations
 

@@ -2,6 +2,8 @@
 
 _Last reviewed: 2026-11-29 (release metadata rechecked; one engine-verified lab; see its evidence section for what CI observed)_
 
+**Related:** [Threat Hunting](../threat-hunting.md) turns hunt findings into detections.
+
 **Prerequisites:** [Incident Response index](../README.md) · [Detection content validation](../SIEM/detection-content-validation.md) · [Wazuh deployment](../SIEM/wazuh.md).
 
 ## 🎯 Purpose

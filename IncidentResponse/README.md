@@ -10,6 +10,7 @@
 | [Endpoint visibility](./Endpoint-Visibility/README.md) | Host telemetry |
 | [SIEM & log analysis](./SIEM/README.md) | Centralized monitoring and detection |
 | [Detection engineering](./DetectionEngineering/README.md) | Engine-verified synthetic labs |
+| [Threat hunting](./threat-hunting.md) | PEAK hunt types, ABLE hypotheses, starter hunt library, ATT&CK v19/v20 tactic changes |
 | [IDS & IPS](./IDS%26IPS/readme.md) | Network and wireless monitoring |
 
 
