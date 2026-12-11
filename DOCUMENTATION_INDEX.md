@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**603 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**607 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -23,19 +23,19 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
 | Documentation | 70 | [Open section](#documentation) |
-| Hardening | 10 | [Open section](#hardening) |
+| Hardening | 11 | [Open section](#hardening) |
 | HardwareHacking | 18 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 5 | [Open section](#homelab) |
-| IncidentResponse | 63 | [Open section](#incidentresponse) |
+| IncidentResponse | 64 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
 | OPSEC | 11 | [Open section](#opsec) |
 | OSINT | 21 | [Open section](#osint) |
 | PDF | 1 | [Open section](#pdf) |
-| PlayBooks | 16 | [Open section](#playbooks) |
+| PlayBooks | 17 | [Open section](#playbooks) |
 | Programming | 28 | [Open section](#programming) |
 | Reports | 21 | [Open section](#reports) |
-| ReverseEngineering | 5 | [Open section](#reverseengineering) |
+| ReverseEngineering | 6 | [Open section](#reverseengineering) |
 | Rust | 7 | [Open section](#rust) |
 | SDR | 23 | [Open section](#sdr) |
 | Scripts | 8 | [Open section](#scripts) |
@@ -410,6 +410,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [deepfake-and-voice-clone-defense.md](./Hardening/deepfake-and-voice-clone-defense.md) | `Hardening/deepfake-and-voice-clone-defense.md` |
 | [email-authentication-and-bec.md](./Hardening/email-authentication-and-bec.md) | `Hardening/email-authentication-and-bec.md` |
 | [linux-and-macos-hardening.md](./Hardening/linux-and-macos-hardening.md) | `Hardening/linux-and-macos-hardening.md` |
+| [ot-ics-security.md](./Hardening/ot-ics-security.md) | `Hardening/ot-ics-security.md` |
 | [security-awareness-and-phishing-simulation.md](./Hardening/security-awareness-and-phishing-simulation.md) | `Hardening/security-awareness-and-phishing-simulation.md` |
 | [small-business-security-program.md](./Hardening/small-business-security-program.md) | `Hardening/small-business-security-program.md` |
 | [vendor-and-third-party-risk.md](./Hardening/vendor-and-third-party-risk.md) | `Hardening/vendor-and-third-party-risk.md` |
@@ -525,6 +526,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [SIEM/wazuh.md](./IncidentResponse/SIEM/wazuh.md) | `IncidentResponse/SIEM/wazuh.md` |
 | [log_agg.md](./IncidentResponse/log_agg.md) | `IncidentResponse/log_agg.md` |
 | [network_intrusion.md](./IncidentResponse/network_intrusion.md) | `IncidentResponse/network_intrusion.md` |
+| [threat-hunting.md](./IncidentResponse/threat-hunting.md) | `IncidentResponse/threat-hunting.md` |
 
 ## Mobile
 
@@ -604,6 +606,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [assessment-service-integration-map.md](./PlayBooks/assessment-service-integration-map.md) | `PlayBooks/assessment-service-integration-map.md` |
 | [cybersecurity_playbooks.md](./PlayBooks/cybersecurity_playbooks.md) | `PlayBooks/cybersecurity_playbooks.md` |
 | [purple-team-detection-validation.md](./PlayBooks/purple-team-detection-validation.md) | `PlayBooks/purple-team-detection-validation.md` |
+| [ransomware-response-playbook.md](./PlayBooks/ransomware-response-playbook.md) | `PlayBooks/ransomware-response-playbook.md` |
 | [security-training-lab-pathways.md](./PlayBooks/security-training-lab-pathways.md) | `PlayBooks/security-training-lab-pathways.md` |
 | [sop_phishing_analysis.md](./PlayBooks/sop_phishing_analysis.md) | `PlayBooks/sop_phishing_analysis.md` |
 | [unauth_access.md](./PlayBooks/unauth_access.md) | `PlayBooks/unauth_access.md` |
@@ -672,6 +675,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Document | Repository Path |
 | --- | --- |
 | [README — ReverseEngineering](./ReverseEngineering/README.md) | `ReverseEngineering/README.md` |
+| [dynamic-malware-analysis.md](./ReverseEngineering/dynamic-malware-analysis.md) | `ReverseEngineering/dynamic-malware-analysis.md` |
 | [ghidra-guide-index.md](./ReverseEngineering/ghidra-guide-index.md) | `ReverseEngineering/ghidra-guide-index.md` |
 | [remnux-malware-analysis-guide.md](./ReverseEngineering/remnux-malware-analysis-guide.md) | `ReverseEngineering/remnux-malware-analysis-guide.md` |
 | [vx-underground.md](./ReverseEngineering/vx-underground.md) | `ReverseEngineering/vx-underground.md` |

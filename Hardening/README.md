@@ -50,6 +50,7 @@ Give a small IT team or a consultant a repeatable baseline they can apply to a n
 | [Deepfake & Voice-Clone Defense](./deepfake-and-voice-clone-defense.md) | AI impersonation cases, callback and two-person controls, tabletop |
 | [Vendor & Third-Party Risk](./vendor-and-third-party-risk.md) | Tiering, evidence, contract clauses and vendor access control |
 | [Small-Business Security Program](./small-business-security-program.md) | CSF 2.0 on one page, first 30 days, insurer evidence, FTC Safeguards Rule, WA/OR breach laws |
+| [OT, ICS & SCADA Security](./ot-ics-security.md) | OT vs IT, Purdue model, NIST 800-82r3, ISA/IEC 62443, CISA's five primary OT mitigations, passive assessment |
 
 ## 🧭 Suggested Order For A New Environment
 
