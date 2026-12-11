@@ -10,7 +10,7 @@ This guide covers the parts of Rust that matter most for security work: how the 
 
 Rust compiles ahead of time to native code. It has no garbage collector and no mandatory runtime, so it fits the places C and C++ have traditionally held: kernels, firmware, parsers, network daemons and CLI tools.
 
-- **Releases:** a new stable compiler ships every six weeks ([release train](https://doc.rust-lang.org/book/appendix-07-nightly-rust.html)). At the time of writing the current release is [Rust 1.100.1](https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/) (27 November 2026).
+- **Releases:** a new stable compiler ships every six weeks ([release train](https://doc.rust-lang.org/book/appendix-07-nightly-rust.html)). When this page was last checked (10 December 2026) the newest release was [Rust 1.100.1](https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/), published 27 November 2026; check the [release notes](https://doc.rust-lang.org/releases.html) for the current version.
 - **Editions:** opt-in language revisions (2015, 2018, 2021, 2024) that a crate selects in `Cargo.toml`. Crates on different editions interoperate. The 2024 edition was stabilized in [Rust 1.85.0](https://blog.rust-lang.org/2025/02/20/Rust-1.85.0/), and it tightened several `unsafe` rules (see [Unsafe Rust](#unsafe-rust-the-escape-hatch)).
 - **Toolchain:** [rustup](https://rustup.rs/) installs and updates `rustc`, `cargo`, `clippy` (lints) and `rustfmt` (formatting).
 
