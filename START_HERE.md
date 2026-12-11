@@ -196,6 +196,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | 💻 **[Scripts](Scripts/README.md)** | Security automation; Bash, Python, PowerShell, C, Go, Ducky scripts |
 | 🦀 **[Rust For Cybersecurity](Rust/README.md)** | Memory safety and its limits, Cargo crates and supply-chain controls, secure coding, Rust tools and malware, and four tested offline labs |
 | 📋 **[Checklists](Checklists/README.md)** | Pre-engagement, testing, and post-engagement checklists |
+| 🛡️ **[Hardening & Defensive Baselines](Hardening/README.md)** | Email authentication, patch management and endpoint baselines for Windows, Linux & macOS |
 | 🔬 **[Reverse Engineering](ReverseEngineering/README.md)** | Ghidra binary analysis, scripting, headless processing, and comparison workflows |
 | 🗄️ **[Data Engineering](Data-Engineering/README.md)** | Phased learning path, ingestion, storage, orchestration, observability, testing, and recovery |
 | 📄 **[PDF Resources](PDF/README.md)** | Curated PDF references and guides |

@@ -1,5 +1,6 @@
 # ✅ Security Checklists & Assessment Templates
 
+
 <div align="center">
 
 **Comprehensive security checklists for penetration testing, security audits, and compliance assessments**
@@ -11,6 +12,9 @@
 ![Compliance](https://img.shields.io/badge/Compliance-Standards-green?style=for-the-badge)
 
 </div>
+
+**Defensive counterpart:** [Hardening & Defensive Baselines](../Hardening/README.md) covers the configurations these checklists test.
+
 
 ---
 

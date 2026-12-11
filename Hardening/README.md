@@ -1,0 +1,82 @@
+# 🛡️ Hardening & Defensive Baselines
+
+<div align="center">
+
+**Secure defaults, patching discipline and the everyday controls that stop most intrusions**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
+
+![Focus](https://img.shields.io/badge/Focus-Defensive_Baselines-blue?style=for-the-badge)
+![Audience](https://img.shields.io/badge/Audience-SMB_%7C_IT_Admins-green?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-How--To_%26_Reference-orange?style=for-the-badge)
+
+</div>
+
+---
+
+_Last reviewed: 2026-12-10_
+
+## 🎯 Purpose
+
+The defensive counterpart to [Checklists](../Checklists/README.md), which are written from the tester's side. This section covers what an administrator configures so those checks fail: email authentication, vulnerability and patch management, and endpoint baselines.
+
+## ⚙️ Function
+
+Each guide explains why a control matters, how to check its current state with built-in tools, how to roll it out without breaking production, and how to prove it works. Commands are read-only audits unless a step is clearly marked as a change.
+
+## 🏆 Goal
+
+Give a small IT team or a consultant a repeatable baseline they can apply to a new client or a new device, then measure drift against it.
+
+## 📋 When To Use
+
+- Onboarding a new client or taking over an unmanaged environment
+- Preparing for a cyber-insurance questionnaire or a compliance review
+- Turning findings from an assessment into fixes
+- Building a standard image or device-management policy
+
+---
+
+## 📑 Guides In This Section
+
+| Guide | What It Covers |
+|---|---|
+| [Email Authentication & BEC Defense](./email-authentication-and-bec.md) | SPF, DKIM, DMARC (RFC 9989), MTA-STS, bulk-sender rules and payment-change controls |
+| [Vulnerability & Patch Management](./vulnerability-and-patch-management.md) | Asset inventory, CVSS 4.0, EPSS v4, CISA KEV, SSVC, patch timelines and the 2026 NVD changes |
+| [Windows Endpoint Hardening](./windows-endpoint-hardening.md) | Microsoft security baselines, Windows LAPS, ASR rules, BitLocker, Administrator protection and Defender |
+| [Linux & macOS Endpoint Hardening](./linux-and-macos-hardening.md) | CIS benchmarks, Ubuntu Security Guide, SSH, updates, mSCP, FileVault and Gatekeeper |
+
+## 🧭 Suggested Order For A New Environment
+
+| Step | Guide / Activity |
+|---|---|
+| 1 | Build an asset inventory ([Vulnerability & Patch Management](./vulnerability-and-patch-management.md#1-know-what-you-have)) |
+| 2 | Lock down email spoofing ([Email Authentication](./email-authentication-and-bec.md)) |
+| 3 | Turn on automatic updates and a patch cadence |
+| 4 | Apply the endpoint baseline for each operating system |
+| 5 | Verify with an audit tool and record exceptions |
+
+```mermaid
+flowchart LR
+    A[Inventory] --> B[Email authentication]
+    B --> C[Patch cadence]
+    C --> D[Endpoint baselines]
+    D --> E[Audit & record exceptions]
+    E --> A
+```
+
+*Original conceptual diagram. The loop shows that a baseline is maintained, not finished.*
+
+## 🔗 Related Sections
+
+| Section | Use It For |
+|---|---|
+| [Checklists](../Checklists/README.md) | Offensive review checklists that test these controls |
+| [Cloud Identity](../Cloud/Identity/README.md) | Conditional access, phishing-resistant MFA and token theft |
+| [M365 SCuBA Assessment](../Cloud/m365-scuba-assessment.md) | CISA baselines for Microsoft 365 tenants |
+| [Incident Response Recovery](../IncidentResponse/Recovery/README.md) | Backups, isolation and restore testing |
+| [Compliance & GRC](../Compliance/README.md) | Mapping these controls to frameworks |
+
+---
+
+[⬅️ Back To Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)

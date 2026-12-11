@@ -110,6 +110,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | Resource | Description |
 |---|---|
 | [Incident Response](./IncidentResponse/README.md) | Blue Team triage and incident response |
+| [Hardening & Defensive Baselines](./Hardening/README.md) | Email authentication, vulnerability & patch management, Windows/Linux/macOS baselines |
 | [Stalking the Wily Hacker](./CaseStudies/stalking-the-wily-hacker.md) | Historical anomaly detection, espionage investigation, evidence and deception |
 | [History of Cybersecurity & Landmark Investigations](./CaseStudies/history-of-cybersecurity.md) | Eight historical studies covering incident response, digital rights and identity trust |
 | [PNWC WinPE Recovery & Triage](./IncidentResponse/Digital-Forensics/pnwc-winpe-recovery-triage.md) | Companion Windows deployment/recovery builder; preserve live evidence before reboot |
@@ -138,7 +139,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | 📰 **Press Freedom & Source Safety** | [Press Freedom](./OPSEC/press-freedom/README.md) | [Device & Mobile Protection](./OPSEC/press-freedom/device-network-protection.md) · [Data Retention](./OPSEC/press-freedom/data-retention-removal.md) · [Duress & Seizure Response](./OPSEC/press-freedom/duress-seizure-response.md) |
 | ⚖️ **Legal & Contributing** | [LEGAL.md](./LEGAL.md) | [STYLE_GUIDE.md](./STYLE_GUIDE.md) · [Contributing](./.github/CONTRIBUTING.md) · [Security Policy](./.github/SECURITY.md) |
 
-**All sections A–Z:** [AI](./AI/README.md) · [Algorithms](./Algorithms/README.md) · [Assets & Diagrams](./assets/README.md) · [Cabling](./Cabling/README.md) · [CAD](./CAD/README.md) · [Case Studies](./CaseStudies/README.md) · [Checklists](./Checklists/README.md) · [Cloud](./Cloud/README.md) · [Compliance](./Compliance/README.md) · [Container Security](./ContainerSecurity/README.md) · [Cryptography](./Cryptography/README.md) · [Cyberdeck](./Cyberdeck/README.md) · [Data Engineering](./Data-Engineering/README.md) · [Documentation](./Documentation/README.md) · [Hardware Hacking](./HardwareHacking/README.md) · [Hardware Testing](./HardwareTesting/README.md) · [Homelab](./Homelab/README.md) · [Incident Response](./IncidentResponse/README.md) · [Mobile](./Mobile/README.md) · [OPSEC](./OPSEC/README.md) · [OSINT](./OSINT/README.md) · [PDF](./PDF/README.md) · [Playbooks](./PlayBooks/README.md) · [Programming](./Programming/README.md) · [Reports](./Reports/README.md) · [Reverse Engineering](./ReverseEngineering/README.md) · [Rust](./Rust/README.md) · [Scripts](./Scripts/README.md) · [SDR](./SDR/README.md) · [Space Security](./SpaceSecurity/README.md) · [Templates](./Templates/README.md) · [Tradecraft](./Tradecraft/README.md) · [uConsole](./uConsole/README.md) · [Wardriving](./Wardriving/README.md) · [Web App Security](./WebAppSecurity/README.md)
+**All sections A–Z:** [AI](./AI/README.md) · [Algorithms](./Algorithms/README.md) · [Assets & Diagrams](./assets/README.md) · [Cabling](./Cabling/README.md) · [CAD](./CAD/README.md) · [Case Studies](./CaseStudies/README.md) · [Checklists](./Checklists/README.md) · [Cloud](./Cloud/README.md) · [Compliance](./Compliance/README.md) · [Container Security](./ContainerSecurity/README.md) · [Cryptography](./Cryptography/README.md) · [Cyberdeck](./Cyberdeck/README.md) · [Data Engineering](./Data-Engineering/README.md) · [Documentation](./Documentation/README.md) · [Hardening](./Hardening/README.md) · [Hardware Hacking](./HardwareHacking/README.md) · [Hardware Testing](./HardwareTesting/README.md) · [Homelab](./Homelab/README.md) · [Incident Response](./IncidentResponse/README.md) · [Mobile](./Mobile/README.md) · [OPSEC](./OPSEC/README.md) · [OSINT](./OSINT/README.md) · [PDF](./PDF/README.md) · [Playbooks](./PlayBooks/README.md) · [Programming](./Programming/README.md) · [Reports](./Reports/README.md) · [Reverse Engineering](./ReverseEngineering/README.md) · [Rust](./Rust/README.md) · [Scripts](./Scripts/README.md) · [SDR](./SDR/README.md) · [Space Security](./SpaceSecurity/README.md) · [Templates](./Templates/README.md) · [Tradecraft](./Tradecraft/README.md) · [uConsole](./uConsole/README.md) · [Wardriving](./Wardriving/README.md) · [Web App Security](./WebAppSecurity/README.md)
 
 ---
 
@@ -172,6 +173,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | 💻 [Programming](./Programming/README.md) | The structure and design principles shared across languages and disciplines; Bash, PowerShell, Python, Go, Rust, C and query languages compared; combining languages; defense, testing, operations and record-keeping uses; seven tested programs explained function by function; recipes, templates and an index of every script in the repository |
 | 📚 [Documentation](./Documentation/README.md) | Supplemental technical documentation, command references, and cheat sheets |
 | 💾 [Encrypted Drives & USB Storage](./Cryptography/encrypted-storage.md) | BitLocker, LUKS, VeraCrypt, DIY vaults and [PhantomDrive](./Cryptography/phantomdrive-guide.md) research |
+| 🛡️ [Hardening & Defensive Baselines](./Hardening/README.md) | Email authentication (SPF/DKIM/DMARC under RFC 9989), vulnerability & patch management (KEV, EPSS, CVSS 4.0), and Windows, Linux & macOS endpoint baselines |
 | 🥷 [Hardware Hacking](./HardwareHacking/README.md) | Physical and electronic attack techniques against embedded systems, microcontrollers, SoCs, and cryptographic hardware |
 | 🔑 [Hardware Security Keys & Passkeys](./Cryptography/security-keys-passkeys.md) | FIDO2/WebAuthn, L1-L3+ certification, [SoloKeys](./Cryptography/solokeys-guide.md), passkeys and recovery workflows |
 | 🧰 [Hardware Testing](./HardwareTesting/README.md) | Diagnostic, benchmarking, and reliability stress-testing guides and scripts for PC test benches |
@@ -535,12 +537,12 @@ For evidence standards and how to submit a correction, see the [verification pro
 | Metric | Count |
 |---|---|
 | Content sections | 34 top-level folders |
-| Markdown documents | 564 |
-| Source files | 408 (Python 236 · Shell 100 · OpenSCAD 21 · PowerShell 17 · Go 15 · Rust 9 · C 6 · JavaScript 2 · Ruby 2) |
-| Hands-on labs | 7 lab workspaces under `labs/` folders |
+| Markdown documents | 594 |
+| Source files | 410 (Python 238 · Shell 100 · OpenSCAD 21 · PowerShell 17 · Go 15 · Rust 9 · C 6 · JavaScript 2 · Ruby 2) |
+| Hands-on labs | 8 lab workspaces under `labs/` folders |
 | Original diagrams | 417 SVGs in `assets/diagrams/` |
-| Automated checks | 28 GitHub Actions workflows · 61 test modules |
-| Tracked files | 1,695 |
+| Automated checks | 28 GitHub Actions workflows · 62 test modules |
+| Tracked files | 1,727 |
 
 *Generated by `tools/update_readme_stats.py` from tracked files and refreshed by the weekly housekeeping workflow. Counts describe the repository, not how much of it has been deployment-tested.*
 
