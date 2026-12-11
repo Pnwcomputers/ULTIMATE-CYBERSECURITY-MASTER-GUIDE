@@ -201,7 +201,12 @@ These checklists serve as:
 
 ---
 
-### 5. Defense Evasion
+<a id="5-defense-evasion"></a>
+
+### 5. Defense Evasion (Stealth & Defense Impairment)
+
+> [!NOTE]
+> ATT&CK v19 (April 2026) split Defense Evasion into **Stealth** (TA0005) and **Defense Impairment** (TA0112).
 
 **Purpose**: Techniques for evading security controls and anti-malware solutions.
 

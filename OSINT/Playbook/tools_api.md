@@ -18,7 +18,7 @@ The playbook integrates the following industry-standard tools for deep reconnais
 
 ---
 
-# 🔑 Configuration & APIs
+## 🔑 Configuration & APIs
 
 For provider-specific HTTP examples, privacy warnings, access models and the current URLhaus Auth-Key caveat, see the [curated Security API Catalog](../../Documentation/security-public-api-catalog.md). This page lists OSINT services; listing a provider is not proof that the current script authenticates successfully.
 Configure keys with `bash osint_investigator.sh --config`; this writes to the private, permission-restricted `${HOME}/.config/osint-investigator/api_keys.conf`. The threat-feed checker requires separate `URLHAUS_AUTH_KEY`, `THREATFOX_AUTH_KEY`, and `MALWAREBAZAAR_AUTH_KEY` values for those feeds. Do not commit the private file. A provider listed below is not necessarily queried by the current scripts.
@@ -37,7 +37,7 @@ flowchart LR
 The diagram describes the checker’s reporting limits: a missing key, error, or empty response does not establish that an indicator is safe.
 
 
-## 1. PRIMARY INTELLIGENCE & THREAT RECON
+### 1. PRIMARY INTELLIGENCE & THREAT RECON
 * [**Shodan**](https://www.shodan.io/): IoT and Device Search
 * [**VirusTotal**](https://www.virustotal.com/): Malware and URL Intelligence
 * [**Censys**](https://censys.com/): Host & Certificate Intelligence (use the Censys Platform at platform.censys.io; Censys announced that Legacy Search would be deprecated in September 2026)
@@ -45,29 +45,29 @@ The diagram describes the checker’s reporting limits: a missing key, error, or
 * [**ZoomEye**](https://www.zoomeye.ai/): Cyberspace Search Engine
 * [**Criminal IP**](https://www.criminalip.io/): CTI & IP Scoring
 
-## 2. SCANNING & ASSET DISCOVERY
+### 2. SCANNING & ASSET DISCOVERY
 * [**FullHunt**](https://fullhunt.io/): Attack Surface Mapping
 * [**Netlas**](https://netlas.io/): Internet Scanning Data
 * [**ProjectDiscovery**](https://projectdiscovery.io/): Nuclei & Cloud Automation
 
-## 3. EMAIL, BREACH & IDENTITY
+### 3. EMAIL, BREACH & IDENTITY
 * [**HaveIBeenPwned**](https://haveibeenpwned.com/API/Key): Data Breach Intelligence
 * [**Hunter.io**](https://hunter.io/): Professional Email Discovery
 * [**EmailRep**](https://github.com/sublime-security/emailrep.io#detailed-usage): Email address reputation API documentation
 * [**Intelligence X**](https://intelx.io/): Deep Web & Archive Search
 * [**LeakLookup**](https://leak-lookup.com/): Credential Breach Search
 
-## 4. DOMAIN & INFRASTRUCTURE
+### 4. DOMAIN & INFRASTRUCTURE
 * [**WhoisXML API**](https://www.whoisxmlapi.com/): WHOIS Data & Domain Research
 * [**DNSDumpster**](https://dnsdumpster.com/): DNS Mapping
 * [**URLScan.io**](https://urlscan.io/): Website Analysis
 
-## 5. PHONE & IDENTITY VERIFICATION
+### 5. PHONE & IDENTITY VERIFICATION
 * [**Numverify**](https://numverify.com/): Phone Validation
 * [**Veriphone**](https://veriphone.io/): Global Phone Lookup
 * [**AbstractAPI**](https://www.abstractapi.com/): Identity & Location Validation
 
-## 6. BLOCKCHAIN & ABUSE TRACKING
+### 6. BLOCKCHAIN & ABUSE TRACKING
 * [**Etherscan**](https://etherscan.io/): Ethereum Explorer
 * [**BlockCypher**](https://www.blockcypher.com/): Multi-chain Crypto Data
 * [**AbuseIPDB**](https://www.abuseipdb.com/): IP Reputation & Blacklist Reporting
