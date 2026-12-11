@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**595 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**600 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -23,6 +23,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
 | Documentation | 70 | [Open section](#documentation) |
+| Hardening | 5 | [Open section](#hardening) |
 | HardwareHacking | 18 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 5 | [Open section](#homelab) |
@@ -402,6 +403,16 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [wireshark-master-filters.md](./Documentation/wireshark-master-filters.md) | `Documentation/wireshark-master-filters.md` |
 | [wireshark.md](./Documentation/wireshark.md) | `Documentation/wireshark.md` |
 | [wordlists-password-auditing.md](./Documentation/wordlists-password-auditing.md) | `Documentation/wordlists-password-auditing.md` |
+
+## Hardening
+
+| Document | Repository Path |
+| --- | --- |
+| [README — Hardening](./Hardening/README.md) | `Hardening/README.md` |
+| [email-authentication-and-bec.md](./Hardening/email-authentication-and-bec.md) | `Hardening/email-authentication-and-bec.md` |
+| [linux-and-macos-hardening.md](./Hardening/linux-and-macos-hardening.md) | `Hardening/linux-and-macos-hardening.md` |
+| [vulnerability-and-patch-management.md](./Hardening/vulnerability-and-patch-management.md) | `Hardening/vulnerability-and-patch-management.md` |
+| [windows-endpoint-hardening.md](./Hardening/windows-endpoint-hardening.md) | `Hardening/windows-endpoint-hardening.md` |
 
 ## HardwareHacking
 
