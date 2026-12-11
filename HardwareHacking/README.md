@@ -136,6 +136,13 @@ The [Case Studies Index](../CaseStudies/README.md) gives sourced reports with re
 | [DirecTV DSS Cards & Black Sunday](../CaseStudies/hardware/directv-dss-smart-card-black-sunday.md) | Smart-card authorization & countermeasure recovery | [Threat Modeling](Chapter1.md) |
 | [Xerox DocuColor Tracking Dots](../CaseStudies/hardware/xerox-docucolor-machine-identification-code.md) | Hidden physical-output metadata & privacy | [OPSEC](../OPSEC/README.md) |
 
+## Automotive & Medical Device Security
+
+| Guide | Scope |
+|---|---|
+| [Automotive & CAN Bus Security](./automotive-can-bus-security.md) | In-vehicle buses, attack surfaces, UN R155/R156, ISO/SAE 21434, the BIS connected-vehicle rule, and a virtual-CAN lab |
+| [Medical Device Security](./medical-device-security.md) | FDA Section 524B and premarket guidance, SBOMs, and protecting devices in clinics |
+
 ---
 
 ## 📂 Chapter Guides

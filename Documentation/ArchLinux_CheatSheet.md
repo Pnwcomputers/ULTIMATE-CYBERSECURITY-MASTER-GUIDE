@@ -24,7 +24,7 @@ This document serves as a quick reference for common system administration, netw
 
 ---
 
-# Arch/Manjaro Quick Reference:
+## Arch/Manjaro Quick Reference:
 
 [Arch Linux](https://archlinux.org/) replaces `apt` with [`pacman`](https://wiki.archlinux.org/title/Pacman) (official repos) and AUR helpers like [`yay`](https://aur.archlinux.org/packages/yay) or [`paru`](https://github.com/Morganamilo/paru) for community packages. Manjaro also ships [`pamac`](https://github.com/manjaro/pamac) as a GUI/CLI frontend with built-in AUR support. The [Arch User Repository (AUR)](https://aur.archlinux.org/) is Arch's killer feature — virtually any Linux software can be compiled and installed directly from community-maintained build scripts.
 
@@ -39,11 +39,11 @@ This document serves as a quick reference for common system administration, netw
 
 ---
 
-# Arch/Manjaro Reference Guide:
+## Arch/Manjaro Reference Guide:
 
 Arch uses a **rolling release** model — packages are always up-to-date rather than pinned to a release cycle. The [ArchWiki](https://wiki.archlinux.org/) is the best documentation resource in Linux. For BlackArch-specific setup (repo overlay, tool categories, keyring), see [blackarch.md](blackarch.md). For deep pacman/AUR/makepkg reference, see [ArchLinux_CheatSheet.md](ArchLinux_CheatSheet.md).
 
-## 1. SSH and File Permissions
+### 1. SSH and File Permissions
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -54,7 +54,7 @@ Arch uses a **rolling release** model — packages are always up-to-date rather 
 
 ---
 
-## 2. Package Management (`pacman`) Repairs
+### 2. Package Management (`pacman`) Repairs
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -65,7 +65,7 @@ Arch uses a **rolling release** model — packages are always up-to-date rather 
 | `sudo pacman -Sc` | **Clean Old Cache** | Removes cached package files for packages that are no longer installed. |
 | `sudo pacman -Scc` | **Clear Entire Cache** | Removes all cached packages including those currently installed. Frees maximum disk space. |
 
-### pacman Flags Reference
+#### pacman Flags Reference
 
 | Flag | Meaning |
 | :--- | :--- |
@@ -87,7 +87,7 @@ Arch uses a **rolling release** model — packages are always up-to-date rather 
 
 ---
 
-## 3. Diagnostics and System Info
+### 3. Diagnostics and System Info
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -107,7 +107,7 @@ Arch uses a **rolling release** model — packages are always up-to-date rather 
 
 ---
 
-## 4. Storage and File System Management
+### 4. Storage and File System Management
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -130,7 +130,7 @@ sudo mkfs.exfat /dev/sdb1
 
 ---
 
-## 5. Network Configuration and Scanning
+### 5. Network Configuration and Scanning
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -152,7 +152,7 @@ sudo arp-scan -l
 
 ---
 
-## 6. Wireless Adapter (Alfa/Realtek) Setup
+### 6. Wireless Adapter (Alfa/Realtek) Setup
 
 This covers installing the `rtl88xxau` or `rtl8812au` driver, often needed for high-power Wi-Fi adapters.
 
@@ -179,7 +179,7 @@ sudo make dkms_install
 
 ---
 
-## 7. System Services and Control
+### 7. System Services and Control
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -191,7 +191,7 @@ sudo make dkms_install
 
 ---
 
-## 8. Samba (Network File Sharing)
+### 8. Samba (Network File Sharing)
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -219,7 +219,7 @@ sudo systemctl enable --now smb nmb
 
 ---
 
-## 9. Application Removal
+### 9. Application Removal
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -233,7 +233,7 @@ sudo systemctl enable --now smb nmb
 
 ---
 
-## 10. System Stress and Temperature Monitoring
+### 10. System Stress and Temperature Monitoring
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -252,11 +252,11 @@ sensors               # read temps
 
 ---
 
-## 11. Fresh Install - Arch / Manjaro
+### 11. Fresh Install - Arch / Manjaro
 
 This section is for **Arch-based systems** — bare-metal, VM, or Manjaro — provisioned for security and hardware-hacking work.
 
-### 11.1 Base System Tools (One-Liner)
+#### 11.1 Base System Tools (One-Liner)
 
 A comprehensive suite of development, network, and security tools via pacman:
 
@@ -277,7 +277,7 @@ avahi nss-mdns
 
 > **Package notes:** `cpupower` is Arch's name for Debian's `linux-cpupower`; Python's `tkinter` ships in `python` and needs `tk`. `netdiscover` is AUR-only (`yay -S netdiscover`). `neofetch` is no longer in the official repositories (AUR only, unmaintained upstream); use `fastfetch`. On Manjaro many of these are pre-installed.
 
-### 11.2 Hardware Hacking & Programming Add-On (Arch)
+#### 11.2 Hardware Hacking & Programming Add-On (Arch)
 
 Adds USB serial tools, microcontroller flashers, SDR utilities, reverse engineering tools, logic analyzers, and Bluetooth hardware support:
 
@@ -313,7 +313,7 @@ stm32flash
 sudo usermod -aG uucp,wireshark $USER   # Arch has no plugdev group; uucp = serial devices
 ```
 
-### 11.3 Python Tools via pipx (Arch)
+#### 11.3 Python Tools via pipx (Arch)
 
 These tools are not in official repos or are too outdated there. Install in user space:
 
@@ -332,7 +332,7 @@ pipx install rfcat
 
 Check each project's current install instructions and pipx support before installing. To install uv, follow the [official instructions](https://docs.astral.sh/uv/getting-started/installation/) and review any installer before execution.
 
-### 11.4 Build-from-Source Tools (Arch)
+#### 11.4 Build-from-Source Tools (Arch)
 
 **`kalibrate-hackrf`** — clock calibration for HackRF (not packaged):
 ```bash
@@ -354,7 +354,7 @@ javac -version
 ```
 Download only the official `PUBLIC` archive from [NSA's release page](https://github.com/NationalSecurityAgency/ghidra/releases), and check the archive's bundled `GettingStarted.md`.
 
-### 11.5 AUR Helper Setup
+#### 11.5 AUR Helper Setup
 
 Install `yay` if not already present. First inspect the PKGBUILD and accompanying files. Build as a normal user, review the resulting package, then install it with pacman:
 
@@ -378,11 +378,11 @@ sudo pacman -U ./package-version-architecture.pkg.tar.zst
 
 ---
 
-## 12. AUR and Package Building
+### 12. AUR and Package Building
 
 The Arch User Repository contains user-submitted build scripts. These are not official repository packages and are not thoroughly vetted; inspect the PKGBUILD and all accompanying files before building.
 
-### 12.1 AUR Helper Reference
+#### 12.1 AUR Helper Reference
 
 | Task | yay | paru | pamac |
 | :--- | :--- | :--- | :--- |
@@ -394,7 +394,7 @@ The Arch User Repository contains user-submitted build scripts. These are not of
 | List AUR packages | `yay -Qm` | `paru -Qm` | `pamac list -m` |
 | Update git-tracked AUR | `yay --devel -Syu` | `paru --devel -Syu` | — |
 
-### 12.2 Manual AUR Build (makepkg)
+#### 12.2 Manual AUR Build (makepkg)
 
 ![AUR package review workflow: inspect PKGBUILD and source files, build as a normal user, then install the reviewed package](../assets/diagrams/aur-package-review-build-install.svg)
 
@@ -417,7 +417,7 @@ makepkg -c            # Clean build directory after build
 makepkg -f            # Force rebuild even if package already built
 ```
 
-### 12.3 Minimal PKGBUILD Template
+#### 12.3 Minimal PKGBUILD Template
 
 ```bash
 # Maintainer: Your Name <email>
@@ -446,7 +446,7 @@ package() {
 }
 ```
 
-### 12.4 pacman Cache and Mirror Management
+#### 12.4 pacman Cache and Mirror Management
 
 ```bash
 # Install paccache (pacman-contrib)
@@ -472,7 +472,7 @@ sudo reflector --country US --age 12 --protocol https --sort rate --save /etc/pa
 sudo systemctl enable --now reflector.timer
 ```
 
-### 12.5 Fix Broken Keyring
+#### 12.5 Fix Broken Keyring
 
 ```bash
 # First check time, trust database, repository mirror freshness, and exact errors.
@@ -486,7 +486,7 @@ sudo pacman -Syu archlinux-keyring
 # For Manjaro / BlackArch, use their distribution-specific keyring guidance.
 ```
 
-### 12.6 Kernel Management
+#### 12.6 Kernel Management
 
 ```bash
 # List installed kernels
@@ -519,11 +519,11 @@ sudo dkms autoinstall
 
 ---
 
-## 13. Hardware Hacking Toolkit Reference
+### 13. Hardware Hacking Toolkit Reference
 
 Quick descriptions of what each tool does, organized by category.
 
-### 13.1 Serial / USB Console
+#### 13.1 Serial / USB Console
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -535,7 +535,7 @@ Quick descriptions of what each tool does, organized by category.
 | `usbutils` | Provides `lsusb` for enumerating USB devices. |
 | `setserial` | Configure serial port parameters (latency, baud rate aliases). |
 
-### 13.2 Microcontroller Flashing & Debugging
+#### 13.2 Microcontroller Flashing & Debugging
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -549,7 +549,7 @@ Quick descriptions of what each tool does, organized by category.
 | `flashrom` | SPI flash chip read/write - BIOS dumps, router firmware extraction (CH341A, Bus Pirate, FT2232). |
 | `picotool` | RP2040 (Pico) inspection and flashing utility. |
 
-### 13.3 SDR / RF
+#### 13.3 SDR / RF
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -564,7 +564,7 @@ Quick descriptions of what each tool does, organized by category.
 | `multimon-ng` | Decode POCSAG, FLEX, AFSK, DTMF, AX.25 from audio streams. |
 | `kalibrate-hackrf` | GSM-based clock calibration for HackRF (build from source, or AUR `kalibrate-hackrf-git`). |
 
-### 13.4 Reverse Engineering & Firmware
+#### 13.4 Reverse Engineering & Firmware
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -577,7 +577,7 @@ Quick descriptions of what each tool does, organized by category.
 | `squashfs-tools` | Mount and extract SquashFS filesystems (common in router firmware). |
 | `cpio` / `cabextract` | Extract initramfs and Microsoft cabinet archives. |
 
-### 13.5 Logic Analysis & Protocol Decoding
+#### 13.5 Logic Analysis & Protocol Decoding
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -586,14 +586,14 @@ Quick descriptions of what each tool does, organized by category.
 | `wireshark` / `tshark` | Network packet analysis. Also reads Ubertooth and SDR captures. |
 | `tcpdump` | CLI packet capture. |
 
-### 13.6 Bluetooth / RF Sniffing
+#### 13.6 Bluetooth / RF Sniffing
 
 | Tool | Purpose |
 | :--- | :--- |
 | `ubertooth` | Ubertooth One BT classic / BLE sniffing (`ubertooth-rx`, `ubertooth-btle`). Install: `yay -S ubertooth`. |
 | `bluez` / `bluez-utils` | Linux Bluetooth stack - `bluetoothctl`, `btmgmt`. Deprecated `hcitool` (plus `hciconfig`, `rfcomm`, `sdptool`) is in the separate `bluez-deprecated-tools` package; `gatttool` is no longer packaged in the official repos (use the `gatt` menu in `bluetoothctl`). |
 
-### 13.7 Mesh Networking (LoRa / Reticulum)
+#### 13.7 Mesh Networking (LoRa / Reticulum)
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -602,7 +602,7 @@ Quick descriptions of what each tool does, organized by category.
 | `lxmf` | Lightweight Extensible Messaging Format library. |
 | `meshtastic` | Meshtastic CLI - flash, configure, message LoRa nodes. |
 
-### 13.8 Quality-of-Life Shell Tools
+#### 13.8 Quality-of-Life Shell Tools
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -618,7 +618,7 @@ Quick descriptions of what each tool does, organized by category.
 
 ---
 
-## 14. Arch Daily Workflow Cheats
+### 14. Arch Daily Workflow Cheats
 
 | Task | Command |
 | :--- | :--- |
@@ -637,7 +637,7 @@ Quick descriptions of what each tool does, organized by category.
 | Open ArchWiki quickly | `xdg-open "https://wiki.archlinux.org/title/<topic>"` |
 | Show package info | `pacman -Si <pkg>` (repo) / `pacman -Qi <pkg>` (installed) |
 
-### Arch Maintenance Checklist (Run Periodically)
+#### Arch Maintenance Checklist (Run Periodically)
 
 ```bash
 # 1. Update everything
@@ -662,7 +662,7 @@ sudo journalctl --vacuum-size=500M
 
 ---
 
-## 15. OSINT (Open Source Intelligence)
+### 15. OSINT (Open Source Intelligence)
 
 Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, and tool documentation see [`OSINT/OSINT_GUIDE.md`](../OSINT/OSINT_GUIDE.md) and [`OSINT/OSINT_CHEATSHEET.md`](../OSINT/OSINT_CHEATSHEET.md).
 
@@ -670,7 +670,7 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 
 ---
 
-### 15.1 Phase 1 - Identity & Social Hunting
+#### 15.1 Phase 1 - Identity & Social Hunting
 
 *Start when you have a username, real name, or email address.*
 
@@ -684,7 +684,7 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 
 ---
 
-### 15.2 Phase 2 - Infrastructure & Domain Recon
+#### 15.2 Phase 2 - Infrastructure & Domain Recon
 
 *Start when you have a domain, IP, or URL.*
 
@@ -710,7 +710,7 @@ site:*.example.test -www
 
 ---
 
-### 15.3 Phase 3 - Communication Intelligence
+#### 15.3 Phase 3 - Communication Intelligence
 
 *Start when you have a phone number.*
 
@@ -720,7 +720,7 @@ site:*.example.test -www
 
 ---
 
-### 15.4 Phase 4 - Analysis & Automation
+#### 15.4 Phase 4 - Analysis & Automation
 
 *Automate collection and visualize relationships.*
 
@@ -740,7 +740,7 @@ recon-ng
 
 ---
 
-### 15.5 File & Metadata Analysis
+#### 15.5 File & Metadata Analysis
 
 | Command                                              | Purpose                                         |
 | ---------------------------------------------------- | ----------------------------------------------- |
@@ -752,7 +752,7 @@ recon-ng
 
 ---
 
-### 15.6 OSINT Tool Installation on Arch (Quick Setup)
+#### 15.6 OSINT Tool Installation on Arch (Quick Setup)
 
 **pacman/AUR installs:**
 ```bash
@@ -804,7 +804,7 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ---
 
-### 15.7 OSINT Reference - Key Web Services
+#### 15.7 OSINT Reference - Key Web Services
 
 | Service                  | URL                          | Use Case                                  |
 | ------------------------ | ---------------------------- | ----------------------------------------- |
@@ -821,7 +821,7 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ---
 
-### 15.8 OSINT OPSEC Checklist
+#### 15.8 OSINT OPSEC Checklist
 
 ```
 ✅ Choose network routing and account use from the approved scope, service rules, and threat model
@@ -836,7 +836,7 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ---
 
-## Security and Ethical Considerations ⚠️
+### Security and Ethical Considerations ⚠️
 
 **IMPORTANT**: These tools are for **authorized security testing only**. Unauthorized access to networks is illegal. Always:
 - Get written permission before testing
@@ -854,7 +854,7 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ---
 
-## Related Files
+### Related Files
 - [LinuxCheatSheet.md](LinuxCheatSheet.md) - Debian/apt + Arch/pacman combined reference; WSL2 section; fresh-install one-liners
 - [blackarch.md](blackarch.md) - BlackArch repository installation, tool categories, and keyring bootstrap
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
