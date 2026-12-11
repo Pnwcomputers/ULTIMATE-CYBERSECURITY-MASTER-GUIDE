@@ -89,11 +89,13 @@ These people are best known for work that helped defenders. Only one of them, Ma
 | Known for | Registering the unregistered domain that acted as WannaCry's kill switch (May 12, 2017) |
 | Status | Pleaded guilty in 2019 to two counts tied to the Kronos and UPAS Kit malware (2012–2015); sentenced to time served & one year of supervised release |
 
-**Synopsis.** Hutchins found and registered the unregistered domain WannaCry checked, intending to sinkhole its traffic, and only afterward learned it worked as a kill switch. In August 2017 he was arrested in Las Vegas after DEF CON. He pleaded guilty to writing and helping sell the Kronos and UPAS Kit banking malware as a teenager. The judge credited him with having turned away from that conduct before he was charged. **For more details** on the outbreak and how the kill switch worked, see the [WannaCry breakdown](../ENHANCED_MASTER_GUIDE.md#wannacry-breakdown) and [EternalBlue](../ENHANCED_MASTER_GUIDE.md#eternalblue-exploitation).
+**Synopsis.** While analyzing a WannaCry sample, Hutchins noticed it queried an unregistered domain and registered it to sinkhole the traffic. He did not know beforehand that it was a kill switch. Once the domain resolved, new infections stopped running the encryption payload, which halted the outbreak's damage; other researchers, including Darien Huss, identified the same behavior that day. In August 2017 he was arrested in Las Vegas after DEF CON. He pleaded guilty to developing and conspiring to distribute banking malware as a teenager, and the judge credited him with having turned away from that conduct before he was charged.
 
-**Correction to common retellings.** The kill switch stopped the encryption payload on new infections. It did not clean machines already infected. His guilty plea covers malware written and sold years before 2017.
+**Correction to common retellings.** The kill switch stopped the ransomware from encrypting data on newly infected machines; it did not remove infections that had already happened. "Previously created Kronos" is accurate only in the sense of his guilty plea: the case covered Kronos and UPAS Kit, written and sold years before 2017.
 
-**Defensive lesson.** A kill switch only buys time; the fix is patching the exposed SMB service.
+**Defensive lesson.** Sinkholing unknown malware domains is a standard, low-cost step in triage. Treat a kill switch as a temporary reprieve, not a fix: patch the underlying SMB exposure ([EternalBlue](../ENHANCED_MASTER_GUIDE.md#eternalblue-exploitation)).
+
+**For more details** on the outbreak and how the kill switch worked, see the [WannaCry breakdown](../ENHANCED_MASTER_GUIDE.md#wannacry-breakdown) and [EternalBlue](../ENHANCED_MASTER_GUIDE.md#eternalblue-exploitation).
 
 **Sources:** [Hutchins: "How to Accidentally Stop a Global Cyber Attack"](https://malwaretech.com/2017/05/how-to-accidentally-stop-a-global-cyber-attacks.html) · [TechCrunch on the sinkhole (2019)](https://techcrunch.com/2019/07/08/the-wannacry-sinkhole/) · [Dark Reading on sentencing (2019)](https://www.darkreading.com/attacks-breaches/malware-researcher-hutchins-sentenced-to-supervised-release/d/d-id/1335363)
 
@@ -249,9 +251,13 @@ These contemporaries of Mitnick targeted the telephone network and early network
 | Known for | The Morris Worm, released from an MIT system on November 2, 1988 |
 | Status | First felony conviction under the 1986 Computer Fraud and Abuse Act (1990); three years' probation, 400 hours of community service, about $10,050 in fines & costs |
 
-**Synopsis.** Morris released the worm from an MIT system while a graduate student at Cornell. It was later reported to have slowed or disabled an estimated 6,000 machines. He was the first person convicted of a felony under the Computer Fraud and Abuse Act. He went on to co-found Viaweb and Y Combinator and became a tenured MIT professor. **For more details** on how the worm spread, the response and the defensive lessons, see the [Morris Worm case study](./morris-worm-1988.md).
+**Synopsis.** The worm spread through a sendmail debug feature, a `fingerd` buffer overflow and weak passwords. Morris has been described as trying to gauge the size of the internet. To get past machines that claimed to be infected, the worm reinfected them a fraction of the time anyway, and that design choice made it replicate far faster than intended. An estimated 6,000 of roughly 60,000 connected computers were affected within about 24 hours. The incident led directly to the creation of CERT/CC. See the standalone [Morris Worm case study](./morris-worm-1988.md).
 
-**Correction to common retellings.** The claim that he only wanted to measure the internet comes from his defense and later accounts. The court still found the release unauthorized.
+**Correction to common retellings.** The "measure the internet" motive comes from Morris's defense and later accounts; the court still found the release unauthorized. "Crashed thousands of systems" is best stated as "slowed or disabled an estimated 6,000 machines," since many were degraded rather than crashed.
+
+**Defensive lesson.** Debug features left on in production and unchecked buffers are still common footholds. Inventory and disable what you do not use.
+
+**For more details** on how the worm spread, the response and the defensive lessons, see the [Morris Worm case study](./morris-worm-1988.md).
 
 **Sources:** [FBI: "The Morris Worm: 30 Years Since First Major Attack on the Internet"](https://www.fbi.gov/news/stories/morris-worm-30-years-since-first-major-attack-on-internet-110218) · [Cornell alumni retrospective](https://alumni.cornell.edu/cornellians/morris-worm/) · [MIT CSAIL faculty page](https://www.csail.mit.edu/person/robert-morris)
 
