@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**600 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**605 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -22,7 +22,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cryptography | 17 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
-| Documentation | 70 | [Open section](#documentation) |
+| Documentation | 75 | [Open section](#documentation) |
 | Hardening | 5 | [Open section](#hardening) |
 | HardwareHacking | 18 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
@@ -378,6 +378,11 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [nemo-firmware.md](./Documentation/nemo-firmware.md) | `Documentation/nemo-firmware.md` |
 | [netalertx-device-discovery-monitoring.md](./Documentation/netalertx-device-discovery-monitoring.md) | `Documentation/netalertx-device-discovery-monitoring.md` |
 | [network-device-discovery-comparison.md](./Documentation/network-device-discovery-comparison.md) | `Documentation/network-device-discovery-comparison.md` |
+| [README.md](./Documentation/Network-CLI/README.md) | `Documentation/Network-CLI/README.md` |
+| [cheat-sheet.md](./Documentation/Network-CLI/cheat-sheet.md) | `Documentation/Network-CLI/cheat-sheet.md` |
+| [cisco-ios-xe.md](./Documentation/Network-CLI/cisco-ios-xe.md) | `Documentation/Network-CLI/cisco-ios-xe.md` |
+| [mikrotik-routeros.md](./Documentation/Network-CLI/mikrotik-routeros.md) | `Documentation/Network-CLI/mikrotik-routeros.md` |
+| [openwrt.md](./Documentation/Network-CLI/openwrt.md) | `Documentation/Network-CLI/openwrt.md` |
 | [network-segmentation-dmz-acl-vlan.md](./Documentation/network-segmentation-dmz-acl-vlan.md) | `Documentation/network-segmentation-dmz-acl-vlan.md` |
 | [network-taps-and-packet-visibility.md](./Documentation/network-taps-and-packet-visibility.md) | `Documentation/network-taps-and-packet-visibility.md` |
 | [nmap-guide.md](./Documentation/nmap-guide.md) | `Documentation/nmap-guide.md` |
