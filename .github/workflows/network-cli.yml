@@ -1,0 +1,129 @@
+name: Network CLI library (tests, filters, labs)
+
+# Checks the Network CLI library: the netkit toolkit against fixtures and mocks,
+# the generated filter catalog and printable sheets, the playbook command
+# cross-check, every display filter compiled by TShark, static lab validation,
+# and one real build of the namespace lab on the throwaway runner.
+# Nothing here contacts a network device.
+
+on:
+  pull_request:
+    paths:
+      - 'Documentation/Network-CLI/**'
+      - 'tools/check_wireshark_filters.py'
+      - '.github/workflows/network-cli.yml'
+  # No branch filter (as in secure-api-lab.yml), so feature branches get a run
+  # before a pull request exists.
+  push:
+    paths:
+      - 'Documentation/Network-CLI/**'
+      - 'tools/check_wireshark_filters.py'
+      - '.github/workflows/network-cli.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NETCLI_DIR: Documentation/Network-CLI
+
+jobs:
+  offline-checks:
+    name: Offline tests, validators and generated files
+    # Pinned like secure-api-lab.yml; ubuntu-latest no longer means 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Toolkit unit tests (fixtures and mocked collection only)
+        working-directory: ${{ env.NETCLI_DIR }}/toolkit
+        run: python -B -m unittest discover -s tests -t . -v
+      - name: Lab validator and drift lab unit tests
+        working-directory: ${{ env.NETCLI_DIR }}
+        run: python -B -m unittest discover -s labs -p 'test_*.py' -v
+      - name: Static validation of the lab definitions
+        working-directory: ${{ env.NETCLI_DIR }}/labs
+        run: python -B validate_labs.py
+      - name: Playbook command checker unit tests
+        working-directory: ${{ env.NETCLI_DIR }}/troubleshooting
+        run: python -B -m unittest discover -s . -p 'test_*.py' -v
+      - name: Every playbook command appears on its platform page
+        working-directory: ${{ env.NETCLI_DIR }}/troubleshooting
+        run: python -B check_commands.py
+      - name: Filter catalog matches the protocol pages
+        working-directory: ${{ env.NETCLI_DIR }}/protocols
+        run: python -B filter_catalog.py
+      - name: Printable sheets match sheets.json
+        working-directory: ${{ env.NETCLI_DIR }}/printables
+        run: python -B build_printables.py
+      - name: Printable sheet builder unit tests
+        working-directory: ${{ env.NETCLI_DIR }}/printables
+        run: python -B -m unittest discover -s . -p 'test_*.py' -v
+
+  display-filters:
+    name: Compile every protocol-library display filter with TShark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Validate catalog structure
+        run: python -B tools/check_wireshark_filters.py --structure-only --catalog "$NETCLI_DIR/protocols/wireshark-filters.tsv"
+      - name: Install TShark syntax validator
+        run: |
+          echo 'wireshark-common wireshark-common/install-setuid boolean false' | sudo debconf-set-selections
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark
+      - name: Compile every display filter expression
+        run: python -B tools/check_wireshark_filters.py --catalog "$NETCLI_DIR/protocols/wireshark-filters.tsv"
+
+  namespace-lab:
+    name: Build, test and remove the namespace lab
+    # A disposable GitHub-hosted runner: the lab creates three network
+    # namespaces named nclab-* and nothing in the runner's own namespace.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Shell syntax
+        run: bash -n "$NETCLI_DIR/labs/netns-routed/lab.sh"
+      - name: Host interfaces before the lab
+        run: ip -o link show | cut -d' ' -f2 | sort > "$RUNNER_TEMP/links-before.txt"
+      - name: Build the lab
+        working-directory: ${{ env.NETCLI_DIR }}/labs/netns-routed
+        run: sudo ./lab.sh up
+      - name: Run the lab's connectivity and isolation checks
+        working-directory: ${{ env.NETCLI_DIR }}/labs/netns-routed
+        run: sudo ./lab.sh test
+      - name: Lab state
+        if: always()
+        working-directory: ${{ env.NETCLI_DIR }}/labs/netns-routed
+        run: sudo ./lab.sh status
+      - name: Remove the lab
+        if: always()
+        working-directory: ${{ env.NETCLI_DIR }}/labs/netns-routed
+        run: sudo ./lab.sh down
+      - name: Nothing is left behind
+        if: always()
+        run: |
+          if sudo ip netns list | grep -q '^nclab-'; then
+            echo 'Lab namespaces remain after teardown' >&2
+            exit 1
+          fi
+          ip -o link show | cut -d' ' -f2 | sort > "$RUNNER_TEMP/links-after.txt"
+          diff -u "$RUNNER_TEMP/links-before.txt" "$RUNNER_TEMP/links-after.txt"

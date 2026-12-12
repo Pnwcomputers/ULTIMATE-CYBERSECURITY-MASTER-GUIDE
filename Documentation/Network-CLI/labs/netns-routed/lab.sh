@@ -133,7 +133,7 @@ lab_test() {
   check "pc2 reaches pc1 through r1"       ip netns exec "$NS_PC2" ping -c 2 -W 2 192.0.2.10
   check "pc1 reaches pc2 over IPv6"        ip netns exec "$NS_PC1" ping -6 -c 2 -W 2 2001:db8:2::10
   check "full-size packet passes unfragmented" \
-    ip netns exec "$NS_PC1" ping -M do -s 1472 -c 2 -W 2 198.51.100.10
+    ip netns exec "$NS_PC1" ping -M "do" -s 1472 -c 2 -W 2 198.51.100.10
   # Isolation: a host namespace must hold exactly lo and eth0, nothing else.
   check "pc1 has only lo and eth0" \
     test "$(ip -n "$NS_PC1" -o link show | wc -l)" -eq 2

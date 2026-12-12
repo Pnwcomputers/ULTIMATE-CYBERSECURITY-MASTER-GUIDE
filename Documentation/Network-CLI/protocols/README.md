@@ -7,7 +7,7 @@ _Last reviewed: 2026-12-11_
 One page per protocol family: what it does, how the header is laid out, the display filters that isolate it, and what to look for when it misbehaves. The pages are written to sit beside a capture and a [troubleshooting playbook](../troubleshooting/README.md).
 
 > [!NOTE]
-> Header diagrams follow the bit layout in the cited RFCs and IEEE summaries. The display filters were checked against the Wireshark display filter reference and are compiled by TShark in continuous integration; they have not been run against captures from production networks.
+> Header diagrams follow the bit layout in the cited RFCs and IEEE summaries. The display filters were checked against the Wireshark display filter reference and are compiled by TShark in continuous integration (all 212 compiled with TShark 4.2.2 on Ubuntu 24.04 on 2026-12-12); a filter that compiles is syntactically valid, which does not show that it matches the intended packets. They have not been run against captures from production networks.
 
 ## Pages
 

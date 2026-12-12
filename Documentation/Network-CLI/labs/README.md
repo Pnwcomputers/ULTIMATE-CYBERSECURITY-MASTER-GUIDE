@@ -13,9 +13,11 @@ Small topologies defined entirely in text files, so the same lab can be rebuilt,
 
 | Check | Status |
 |---|---|
-| Lab files pass `validate_labs.py` (isolation, address ranges, pinned images, cross-references) | Verified locally and in CI |
-| Validator catches unsafe edits (44 unit tests) | Verified locally and in CI |
-| `netns-routed` builds, passes its own connectivity checks and tears down | Executed in CI on an ephemeral GitHub-hosted Ubuntu runner; see the Network CLI workflow run for the current result |
+| Lab files pass `validate_labs.py` (isolation, address ranges, pinned images, cross-references) | Run locally on 2026-12-12 and in the `offline-checks` job of the [Network CLI workflow](../../../.github/workflows/network-cli.yml) |
+| Validator catches unsafe edits (44 unit tests) | Run locally on 2026-12-12 and in the same job |
+| `netns-routed`, IPv4 only | Run as root on 2026-12-12 in a disposable Ubuntu 24.04 container: build, the four IPv4 connectivity checks, the three isolation checks and teardown all passed. That kernel has no IPv6 support, so a copy of `lab.sh` with its IPv6 lines removed was used |
+| `netns-routed`, complete script including IPv6 | Runs in the `namespace-lab` job of the Network CLI workflow on a GitHub-hosted Ubuntu 24.04 runner (`up`, `test`, `status`, `down`, then a check that no namespace or host interface is left). The result of that job is the record; it has not been run on any other machine |
+| `containerlab-ospf` router configuration syntax | `vtysh -C` (parse only, no daemon started) accepted both `frr.conf` files with FRRouting 8.4.4 from Ubuntu 24.04 on 2026-12-12. Not checked against the pinned 10.5.1 image |
 | `kathara-routed`, `mininet-routed`, `containerlab-ospf` | **Not executed.** Written against the tools' documentation and statically validated only |
 
 Treat the three unexecuted labs as reviewed drafts: a tool version change or a typo that static checks cannot see may still need a small fix on first use.
