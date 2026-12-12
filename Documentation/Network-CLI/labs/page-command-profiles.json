@@ -1,0 +1,52 @@
+{
+  "linux": {
+    "page": "../linux-networking.md",
+    "mode": "argv",
+    "allow": [
+      "uname -a",
+      "ip (-br|-s) (link|addr)",
+      "ip (-6 )?route show table all",
+      "ip rule show",
+      "ip neigh show",
+      "ip netns list",
+      "bridge (vlan|fdb) show",
+      "ss -lntup",
+      "nft list ruleset",
+      "resolvectl status",
+      "nmcli device status",
+      "ethtool [A-Za-z0-9_.-]+"
+    ],
+    "substitutions": [["eth0", "lo"]],
+    "optional_binaries": ["nmcli", "resolvectl", "ethtool", "nft"]
+  },
+  "frrouting": {
+    "page": "../frrouting.md",
+    "mode": "single-argument",
+    "allow": ["show [A-Za-z0-9 ./:-]+"],
+    "substitutions": [["eth0", "lo"], ["NAME", "default"]],
+    "reject_output": [
+      "% Unknown command",
+      "% Command incomplete",
+      "% Ambiguous command",
+      "is not running"
+    ]
+  },
+  "open-vswitch": {
+    "page": "../open-vswitch.md",
+    "mode": "argv",
+    "allow": [
+      "ovs-vsctl --version",
+      "ovs-vsctl (show|list-br)",
+      "ovs-vsctl (list-ports|port-to-br|get-fail-mode|get-controller) [A-Za-z0-9_.-]+",
+      "ovs-vsctl list (Port|Interface) [A-Za-z0-9_.-]+",
+      "ovs-vsctl -- --columns=[a-z_,]+ list Interface",
+      "ovs-ofctl (show|dump-ports|dump-flows) [A-Za-z0-9_.-]+",
+      "ovs-appctl (version|list-commands)",
+      "ovs-appctl (bond|lacp|dpif|stp|rstp)/show",
+      "ovs-appctl fdb/show [A-Za-z0-9_.-]+",
+      "ovs-appctl dpctl/dump-(flows|conntrack)",
+      "ovs-appctl ofproto/trace [A-Za-z0-9_.-]+ [a-z_]+=[0-9a-z.:/]+(,[a-z_]+=[0-9a-z.:/]+)*"
+    ],
+    "substitutions": [["br0", "nclabbr0"], ["vnet0", "nclabp0"]]
+  }
+}
