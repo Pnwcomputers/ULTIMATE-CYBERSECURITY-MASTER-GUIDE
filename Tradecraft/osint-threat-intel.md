@@ -807,8 +807,9 @@ Maltego is one of the few OSINT tools that runs better on Windows than Linux - i
 #   HaveIBeenPwned   ← breach data lookups
 #   FullContact      ← person/email enrichment
 #   WhoisXML         ← domain registration data
-#   Passive DNS / certificate data (RiskIQ PassiveTotal was folded into Microsoft
-#   Defender Threat Intelligence; check the Transform Hub for what is currently offered)
+#   Passive DNS / certificate data (RiskIQ PassiveTotal became Microsoft Defender
+#   Threat Intelligence, whose standalone product retired August 1, 2026 into the
+#   Defender portal; check the Transform Hub for what is currently offered)
 #   GitHub           ← find repos linked to targets
  
 # Core Maltego workflow:
