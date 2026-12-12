@@ -1,0 +1,139 @@
+[
+  {
+    "ifindex": 1,
+    "ifname": "lo",
+    "flags": [
+      "LOOPBACK",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 65536,
+    "qdisc": "fq_codel",
+    "operstate": "UNKNOWN",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "link_type": "loopback",
+    "address": "00:00:00:00:00:00",
+    "stats64": {
+      "rx": {
+        "bytes": 1000,
+        "packets": 10,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 2000,
+        "packets": 20,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  {
+    "ifindex": 2,
+    "ifname": "eth0",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "qdisc": "fq_codel",
+    "operstate": "UP",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "link_type": "ether",
+    "address": "02:00:5e:00:53:02",
+    "stats64": {
+      "rx": {
+        "bytes": 2000,
+        "packets": 20,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 4000,
+        "packets": 40,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  {
+    "ifindex": 3,
+    "ifname": "eth1",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "qdisc": "fq_codel",
+    "operstate": "UP",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "link_type": "ether",
+    "address": "02:00:5e:00:53:03",
+    "stats64": {
+      "rx": {
+        "bytes": 3000,
+        "packets": 30,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 6000,
+        "packets": 60,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  {
+    "ifindex": 4,
+    "ifname": "eth2",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST"
+    ],
+    "mtu": 1500,
+    "qdisc": "fq_codel",
+    "operstate": "DOWN",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "link_type": "ether",
+    "address": "02:00:5e:00:53:04",
+    "stats64": {
+      "rx": {
+        "bytes": 4000,
+        "packets": 40,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 8000,
+        "packets": 80,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  }
+]

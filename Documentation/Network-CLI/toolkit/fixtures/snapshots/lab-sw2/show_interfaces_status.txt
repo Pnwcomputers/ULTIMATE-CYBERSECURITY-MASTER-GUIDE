@@ -1,0 +1,6 @@
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/1   LAB-CLIENT-B       connected    10         a-full a-1000 10/100/1000BaseTX
+Gi1/0/2   LAB-CLIENT-C       connected    20         a-full a-1000 10/100/1000BaseTX
+Gi1/0/3                      notconnect   1            auto   auto 10/100/1000BaseTX
+Gi1/0/24  TRUNK-LAB-SW1      connected    trunk      a-full a-1000 10/100/1000BaseTX

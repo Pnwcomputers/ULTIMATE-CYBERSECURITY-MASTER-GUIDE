@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "device": "lab-fw1",
+  "description": "Synthetic fixture for offline tests. Addresses use RFC 5737 / RFC 3849 documentation ranges and private lab space.",
+  "default_action": "deny",
+  "rules": [
+    {
+      "id": "10",
+      "action": "permit",
+      "src": "10.10.10.0/24",
+      "dst": "any",
+      "protocol": "tcp",
+      "dst_ports": "80,443",
+      "enabled": true,
+      "log": true,
+      "comment": "lab users to web"
+    },
+    {
+      "id": "20",
+      "action": "permit",
+      "src": "any",
+      "dst": "192.0.2.14/32",
+      "protocol": "tcp",
+      "dst_ports": "22",
+      "enabled": true,
+      "log": true,
+      "comment": "management SSH from anywhere (intentional finding)"
+    },
+    {
+      "id": "30",
+      "action": "deny",
+      "src": "10.10.20.0/24",
+      "dst": "any",
+      "protocol": "any",
+      "enabled": true,
+      "log": true,
+      "comment": "quarantine"
+    },
+    {
+      "id": "40",
+      "action": "permit",
+      "src": "10.10.20.0/24",
+      "dst": "10.10.10.53/32",
+      "protocol": "udp",
+      "dst_ports": "53",
+      "enabled": true,
+      "log": false,
+      "comment": "shadowed by rule 30 (intentional finding)"
+    },
+    {
+      "id": "50",
+      "action": "permit",
+      "src": "10.10.10.0/24",
+      "dst": "any",
+      "protocol": "tcp",
+      "dst_ports": "443",
+      "enabled": true,
+      "log": true,
+      "comment": "already covered by rule 10 (intentional finding)"
+    },
+    {
+      "id": "60",
+      "action": "permit",
+      "src": "10.10.10.0/24",
+      "dst": "10.99.0.0/24",
+      "protocol": "tcp",
+      "dst_ports": "23",
+      "enabled": false,
+      "log": false,
+      "comment": "disabled legacy Telnet"
+    }
+  ]
+}

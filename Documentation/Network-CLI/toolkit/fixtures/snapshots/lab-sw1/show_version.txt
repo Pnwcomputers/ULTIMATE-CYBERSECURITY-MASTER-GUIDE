@@ -1,0 +1,7 @@
+Cisco IOS XE Software, Version 17.09.04a
+Cisco IOS Software [Cupertino], Catalyst L3 Switch Software (CAT9K_IOSXE), Version 17.9.4a, RELEASE SOFTWARE (fc3)
+SYNTHETIC FIXTURE - not captured from a real device.
+
+ROM: IOS-XE ROMMON
+lab-sw1 uptime is 2 weeks, 3 days, 4 hours, 5 minutes
+System image file is "flash:packages.conf"

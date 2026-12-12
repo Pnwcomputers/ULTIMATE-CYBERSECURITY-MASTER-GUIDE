@@ -1,0 +1,9 @@
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi1/0/1   UPLINK-LAB-RTR1    connected    routed     a-full a-1000 10/100/1000BaseTX
+Gi1/0/2   LAB-CLIENT-A       connected    10         a-full a-1000 10/100/1000BaseTX
+Gi1/0/3   LAB-PRINTER        notconnect   10           auto   auto 10/100/1000BaseTX
+Gi1/0/4   LAB-QUARANTINE     err-disabled 20           auto   auto 10/100/1000BaseTX
+Gi1/0/5                      disabled     1            auto   auto 10/100/1000BaseTX
+Gi1/0/6   LAB-OLD-HUB        connected    30         a-half  a-100 10/100/1000BaseTX
+Gi1/0/24  TRUNK-LAB-SW2      connected    trunk      a-full a-1000 10/100/1000BaseTX

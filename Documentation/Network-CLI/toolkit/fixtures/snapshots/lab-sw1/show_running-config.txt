@@ -1,0 +1,18 @@
+! SYNTHETIC FIXTURE - every credential below is a made-up placeholder.
+version 17.9
+service password-encryption
+hostname lab-sw1
+enable secret 9 $9$SYNTHETIC.PLACEHOLDER.NOT.A.REAL.HASH
+username labadmin privilege 15 secret 9 $9$SYNTHETIC.PLACEHOLDER.NOT.A.REAL.HASH
+snmp-server community SYNTHETIC-PLACEHOLDER RO
+vlan 10
+ name LAB-USERS
+vlan 20
+ name LAB-QUARANTINE
+interface GigabitEthernet1/0/2
+ description LAB-CLIENT-A
+ switchport access vlan 10
+ switchport mode access
+line vty 0 4
+ transport input ssh
+end

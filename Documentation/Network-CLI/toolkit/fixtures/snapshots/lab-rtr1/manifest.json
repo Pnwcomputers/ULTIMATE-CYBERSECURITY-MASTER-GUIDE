@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "device": "lab-rtr1",
+  "platform": "linux",
+  "collected_at": "2026-12-01T18:00:00Z",
+  "complete": true,
+  "source": "synthetic fixture",
+  "outputs": {
+    "uname -sr": "uname.txt",
+    "ip -json -details -statistics link show": "ip_link.json",
+    "ip -json address show": "ip_address.json",
+    "ip -json route show": "ip_route.json",
+    "ip -json -6 route show": "ip_route6.json",
+    "bridge -json vlan show": "bridge_vlan.json"
+  }
+}
