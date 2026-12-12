@@ -5,7 +5,7 @@ _Last reviewed: 2026-12-11_
 [Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
 
 > [!NOTE]
-> Documentation review of the FRRouting user guide. Release 10.7 was current; the commands were read from the `latest` documentation, which tracks development, and were not compared line by line with the 10.7 branch. Nothing was executed.
+> Documentation review of the FRRouting user guide, read from the `latest` documentation, which tracks development; release 10.7 was current. The inspection table below is also executed: the [Network CLI workflow](../../.github/workflows/network-cli.yml) runs every command in it through `vtysh` in the `quay.io/frrouting/frr:10.5.1` container image and fails if FRRouting rejects one. On 2026-12-12 it accepted 23 of 23. That proves each command parses and runs on 10.5.1 in a small lab; it says nothing about other releases, about output on a production router, or about the commands outside that table.
 
 Scope: FRRouting on Linux, and platforms that embed it, including [SONiC](sonic.md), [VyOS](vyos.md), [Proxmox VE](proxmox-ve.md) SDN and [OPNsense](opnsense.md) or [pfSense](pfsense.md) with the FRR package. Where a platform generates the FRR configuration, change it through that platform.
 
@@ -99,7 +99,8 @@ To preview what a file would change without applying it:
 ## Not Verified
 
 - `show bgp l2vpn evpn summary` and `copy FILE running-config` semantics.
-- Differences between the `latest` documentation and the 10.7 release branch.
+- Differences between the `latest` documentation and the 10.7 release branch. The inspection table is checked on 10.5.1 only.
+- The configuration and state-changing commands on this page were not executed.
 
 ## References
 
