@@ -5,7 +5,7 @@ _Last reviewed: 2026-12-11_
 [Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
 
 > [!NOTE]
-> Documentation review against OpenBSD 8.0. The manual-page site became unreachable during the review, so most text was read from the manual sources in the official OpenBSD source mirror (the development branch) and from the FAQ. Small differences from the 8.0 release pages are possible. Nothing was executed.
+> Documentation review against OpenBSD 8.0. The manual-page site became unreachable during the review, so most text was read from the manual sources in the official OpenBSD source mirror (the development branch) and from the FAQ. Small differences from the 8.0 release pages are possible. Nothing was executed. A second pass on 2026-12-12 re-read the `pfctl`, `pf.conf`, `ifconfig`, `ipsecctl`, `ikectl`, `ospfctl`, `rcctl`, `netstart` and `sysctl` manual sources from the same mirror.
 
 Scope: OpenBSD as a router, firewall or routing daemon host: `ifconfig`, `route`, PF, and OpenBGPD and OpenOSPFD. PF rule design is covered in the [OpenBSD PF firewall guide](../../IncidentResponse/Firewalls/openbsd_pf.md). FreeBSD-based appliances have their own pages: [pfSense](pfsense.md) and [OPNsense](opnsense.md), whose PF has diverged from OpenBSD's.
 
@@ -26,23 +26,35 @@ Scope: OpenBSD as a router, firewall or routing daemon host: `ifconfig`, `route`
 | `arp -an` | ARP table without name lookups |
 | `ndp -an` | IPv6 neighbor table without name lookups |
 | `pfctl -sr` | Loaded PF ruleset |
+| `pfctl -vvsr` | Ruleset with rule numbers and per-rule evaluation, packet and byte counters |
+| `pfctl -a '*' -sr` | Ruleset including every anchor, recursively |
+| `pfctl -s Anchors` | Anchors attached to the main ruleset |
 | `pfctl -ss` | PF state table (sensitive) |
 | `pfctl -si` | PF status and counters |
 | `pfctl -s Tables` | PF tables |
 | `pfctl -t TABLE -T show` | Contents of one table |
+| `pfctl -t TABLE -T test 192.0.2.10` | Whether an address matches a table |
 | `pfctl -s memory` | PF memory limits |
 | `pfctl -nf /etc/pf.conf` | Parses the rules file and reports errors without loading it |
-| `tcpdump -n -e -ttt -i pflog0` | Live view of packets logged by PF rules |
+| `systat states` | Live PF state statistics, similar to `pfctl -s states` |
+| `tcpdump -n -e -ttt -i pflog0` | Live view of packets logged by PF rules; runs until interrupted |
 | `tcpdump -n -e -ttt -r /var/log/pflog` | Saved PF log |
-| `rcctl ls started` | Running services |
+| `rcctl ls started` | Running daemons |
 | `rcctl check bgpd` | Whether one daemon is running |
 | `dhcpleasectl -l em0` | The DHCP lease configured on an interface |
 | `bgpctl show summary` | BGP sessions |
 | `bgpctl show neighbor 192.0.2.1` | One BGP peer in detail |
-| `bgpctl show rib` | BGP routing information base |
+| `bgpctl show rib` | BGP routing information base; on an Internet router this is the whole table, so narrow it |
 | `ospfctl show neighbor` | OSPF neighbors |
 | `ospfctl show interfaces` | OSPF interfaces |
-| `sysctl net.inet.ip.forwarding` | Whether IPv4 forwarding is on |
+| `ospfctl show database` | OSPF link-state database |
+| `ospfctl show rib` | OSPF routing information base |
+| `ospfctl show fib` | Routes the OSPF daemon holds for the kernel table |
+| `ifconfig carp0` | CARP state, virtual host ID and advertisement settings of one CARP interface |
+| `ipsecctl -sa` | Loaded IPsec flows and active security associations. Do not add `-k`, which prints key material |
+| `ikectl show sa` | IKEv2 security associations held by iked |
+| `ifconfig wg0` | WireGuard interface and, for the superuser, per-peer detail |
+| `sysctl net.inet.ip.forwarding` | IPv4 forwarding: 0 is off, 1 is on, 2 forwards only traffic that IPsec has processed |
 | `sh /etc/netstart -n` | Shows what the network startup script would do, without doing it |
 
 Persistent configuration files: `/etc/hostname.IF` for each interface, `/etc/mygate` for default gateways, `/etc/pf.conf`, `/etc/sysctl.conf`, `/etc/bgpd.conf` and `/etc/ospfd.conf`.
@@ -75,14 +87,14 @@ pfctl -nf /etc/pf.conf
 |---|---|
 | `pfctl -f /etc/pf.conf` | Replaces the loaded ruleset |
 | `pfctl -d` | Disables packet filtering |
-| `pfctl -F all` | Flushes rules, states and tables |
+| `pfctl -F all` | Flushes rules, states and tables, and resets limits, timeouts and options to their defaults |
 | `ifconfig em0 down` | Takes the interface down and disables routes through it |
 | `route flush` | Deletes all gateway routes |
-| `sh /etc/netstart` | Reapplies interface configuration from the `hostname.IF` files |
+| `sh /etc/netstart` | Reapplies interface configuration from the `hostname.IF` files and sets up routes again |
 | `dhcpleasectl em0` | Without `-l`, requests a new lease |
 | `bgpctl neighbor PEER clear` | Resets a BGP session |
 | `bgpctl reload` | Reloads the BGP daemon configuration |
-| `ospfctl fib decouple` | Removes learned routes from the kernel table |
+| `ospfctl fib decouple` | Removes learned routes from the kernel table; the manual warns this can cause routing loops |
 
 ## Backup & Rollback
 
@@ -97,6 +109,7 @@ There is no configuration API. `bgpctl -j` produces JSON and `bgpctl show metric
 ## Pitfalls
 
 - In PF the **last** matching rule decides, unless a rule uses `quick`. This is the opposite of first-match firewalls and ACLs.
+- Translation is different in one respect: a `match` rule with `nat-to` or `rdr-to` rewrites the packet as soon as it matches, and the rules after it see the translated address.
 - A packet that matches no rule is passed by default. Start rulesets with an explicit default block.
 - A `sysctl` set at runtime is not permanent.
 - `rcctl disable pf` takes effect only at the next reboot.
@@ -113,6 +126,10 @@ There is no configuration API. `bgpctl -j` produces JSON and `bgpctl show metric
 - [ifconfig(8)](https://man.openbsd.org/ifconfig.8)
 - [route(8)](https://man.openbsd.org/route.8)
 - [pfctl(8)](https://man.openbsd.org/pfctl.8)
+- [pf.conf(5)](https://man.openbsd.org/pf.conf.5)
+- [ipsecctl(8)](https://man.openbsd.org/ipsecctl.8)
+- [ikectl(8)](https://man.openbsd.org/ikectl.8)
+- [ospfctl(8)](https://man.openbsd.org/ospfctl.8)
 - [hostname.if(5)](https://man.openbsd.org/hostname.if.5)
 - [bgpctl(8)](https://man.openbsd.org/bgpctl.8)
 - [OpenBSD FAQ: networking](https://www.openbsd.org/faq/faq6.html)
@@ -124,7 +141,7 @@ There is no configuration API. `bgpctl -j` produces JSON and `bgpctl show metric
 
 - [OpenBSD PF firewall guide](../../IncidentResponse/Firewalls/openbsd_pf.md)
 - [pfSense](pfsense.md) · [OPNsense](opnsense.md)
-- [NAT playbook](troubleshooting/nat.md) · [Routing playbook](troubleshooting/routing.md) · [Connectivity playbook](troubleshooting/connectivity.md)
+- [NAT playbook](troubleshooting/nat.md) · [VPN playbook](troubleshooting/vpn.md) · [Routing playbook](troubleshooting/routing.md) · [Connectivity playbook](troubleshooting/connectivity.md)
 
 ---
 [⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)

@@ -60,7 +60,7 @@ Does the host have a link-local address?
 | [MikroTik RouterOS](../mikrotik-routeros.md) | `/ipv6/address/print` | `/ipv6/neighbor/print` | `/ipv6/route/print` |
 | [TP-Link Omada](../tp-link-omada.md) switch | See the platform page | See the platform page | `show ipv6 route` |
 | [FortiOS](../fortios.md) | `get system interface` | See the platform page | `diagnose ipv6 route list` |
-| [PAN-OS](../palo-alto-pan-os.md) | `show interface all` | `show neighbor interface` | `show routing route` |
+| [PAN-OS](../palo-alto-pan-os.md) | `show interface all` | `show neighbor interface ethernet1/3` | `show routing route` |
 | [Check Point Gaia](../check-point-gaia.md) | `show interfaces all` | `show neighbor dynamic-table` | `show ipv6 route static all` |
 | [SonicWall SonicOS](../sonicwall-sonicos.md) | `show interface ipv6 X1` | `show ndp entries` | `show route-policies ipv6` |
 | [OpenBSD](../openbsd.md), [pfSense](../pfsense.md), [OPNsense](../opnsense.md) | `ifconfig` | `ndp -an` | `netstat -rn -f inet6` |
