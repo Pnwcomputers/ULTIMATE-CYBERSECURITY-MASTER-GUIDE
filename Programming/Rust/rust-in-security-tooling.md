@@ -1,11 +1,11 @@
 # 🧰 Rust In Security Tooling, Platforms & Malware
 
 > [!CAUTION]
-> **Authorized use only.** The assessment tools and malware-analysis techniques on this page are for systems you own, systems you have explicit written authorization to test, or legal lab and CTF material. Handle malware samples only in an isolated, access-controlled analysis environment. See [LEGAL.md](../LEGAL.md).
+> **Authorized use only.** The assessment tools and malware-analysis techniques on this page are for systems you own, systems you have explicit written authorization to test, or legal lab and CTF material. Handle malware samples only in an isolated, access-controlled analysis environment. See [LEGAL.md](../../LEGAL.md).
 
 *Part of the [Rust For Cybersecurity](./README.md) section.*
 
-**Prerequisites:** [Rust Fundamentals For Security](./rust-fundamentals-for-security.md). For malware work: [Reverse Engineering](../ReverseEngineering/README.md) and the [REMnux guide](../ReverseEngineering/remnux-malware-analysis-guide.md).
+**Prerequisites:** [Rust Fundamentals For Security](./rust-fundamentals-for-security.md). For malware work: [Reverse Engineering](../../ReverseEngineering/README.md) and the [REMnux guide](../../ReverseEngineering/remnux-malware-analysis-guide.md).
 
 Rust already sits inside the tools defenders run, the platforms they protect and the malware they analyze. This page maps those places, links each project to its primary source, and shows how to recognize and triage Rust binaries.
 
@@ -16,13 +16,13 @@ Rust already sits inside the tools defenders run, the platforms they protect and
 
 | Tool | What It Does | Related Guide |
 |---|---|---|
-| [YARA-X](https://github.com/VirusTotal/yara-x) | VirusTotal's Rust rewrite of the YARA pattern-matching engine; [1.0 declared stable in June 2025](https://virustotal.github.io/yara-x/blog/yara-x-is-stable/) ([docs](https://virustotal.github.io/yara-x/)) | [YARA-X Rule Lab](../ReverseEngineering/yara-x-rule-lab.md) |
-| [Hayabusa](https://github.com/Yamato-Security/hayabusa) | Windows event log timeline generator and threat-hunting tool using Sigma rules | [Velociraptor Artifact Triage](../IncidentResponse/Digital-Forensics/velociraptor-artifact-triage.md) |
-| [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw) | Fast search and hunting across Windows event logs and other forensic artifacts, with Sigma support | [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md) |
+| [YARA-X](https://github.com/VirusTotal/yara-x) | VirusTotal's Rust rewrite of the YARA pattern-matching engine; [1.0 declared stable in June 2025](https://virustotal.github.io/yara-x/blog/yara-x-is-stable/) ([docs](https://virustotal.github.io/yara-x/)) | [YARA-X Rule Lab](../../ReverseEngineering/yara-x-rule-lab.md) |
+| [Hayabusa](https://github.com/Yamato-Security/hayabusa) | Windows event log timeline generator and threat-hunting tool using Sigma rules | [Velociraptor Artifact Triage](../../IncidentResponse/Digital-Forensics/velociraptor-artifact-triage.md) |
+| [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw) | Fast search and hunting across Windows event logs and other forensic artifacts, with Sigma support | [Digital Forensics](../../IncidentResponse/Digital-Forensics/README.md) |
 | [evtx](https://github.com/omerbenamram/evtx) | Windows `.evtx` parser library and command-line dumper used by other tools | [Lab 1: SSH Log Triage](./labs/README.md#lab-1-ssh-log-triage) shows the same parse-and-correlate pattern |
-| [ripgrep](https://github.com/BurntSushi/ripgrep) | Very fast recursive text search; useful for IOC sweeps across collected logs and triage images | [Incident Response](../IncidentResponse/README.md) |
-| [Sniffnet](https://github.com/GyulyVGC/sniffnet) | Desktop application for monitoring network traffic | [Network Taps & Packet Visibility](../Documentation/network-taps-and-packet-visibility.md) |
-| [Suricata](https://docs.suricata.io/en/latest/devguide/extending/app-layer/overview.html) | The IDS/IPS engine is mostly C, but many application-layer protocol parsers are written in Rust | [Network Intrusion Response](../IncidentResponse/network_intrusion.md) |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) | Very fast recursive text search; useful for IOC sweeps across collected logs and triage images | [Incident Response](../../IncidentResponse/README.md) |
+| [Sniffnet](https://github.com/GyulyVGC/sniffnet) | Desktop application for monitoring network traffic | [Network Taps & Packet Visibility](../../Documentation/network-taps-and-packet-visibility.md) |
+| [Suricata](https://docs.suricata.io/en/latest/devguide/extending/app-layer/overview.html) | The IDS/IPS engine is mostly C, but many application-layer protocol parsers are written in Rust | [Network Intrusion Response](../../IncidentResponse/network_intrusion.md) |
 
 > [!TIP]
 > Velociraptor, often used alongside these tools, is written in Go, not Rust. Language matters less than a tool's provenance, update cadence and how you validate its output.
@@ -45,13 +45,13 @@ For defenders, this means memory-safety claims now apply to parts of the operati
 
 ## Assessment Tools
 
-Use these only within a written scope (see the [engagement plan template](../Cyberdeck/templates/ENGAGEMENT_PLAN.example.md) and the CAUTION notice above).
+Use these only within a written scope (see the [engagement plan template](../../Cyberdeck/templates/ENGAGEMENT_PLAN.example.md) and the CAUTION notice above).
 
 | Tool | What It Does | Related Guide |
 |---|---|---|
-| [RustScan](https://github.com/bee-san/RustScan) | Fast port discovery that hands open ports to Nmap for service detection | [Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) |
-| [feroxbuster](https://github.com/epi052/feroxbuster) | Recursive web content discovery (forced browsing) | [Web Application Security](../WebAppSecurity/README.md) |
-| [RustHound-CE](https://github.com/g0h4n/RustHound-CE) | Active Directory data collector for BloodHound Community Edition | [Active Directory Tradecraft](../Tradecraft/active-directory.md) |
+| [RustScan](https://github.com/bee-san/RustScan) | Fast port discovery that hands open ports to Nmap for service detection | [Network Audit Playbook](../../PlayBooks/NetworkAuditPlayBook.md) |
+| [feroxbuster](https://github.com/epi052/feroxbuster) | Recursive web content discovery (forced browsing) | [Web Application Security](../../WebAppSecurity/README.md) |
+| [RustHound-CE](https://github.com/g0h4n/RustHound-CE) | Active Directory data collector for BloodHound Community Edition | [Active Directory Tradecraft](../../Tradecraft/active-directory.md) |
 
 > [!WARNING]
 > Fast scanners generate a lot of traffic. Rate-limit them, schedule them with the system owner, and expect intrusion detection to notice. The [loopback port-check lab](./labs/README.md#lab-3-loopback-listener-audit) deliberately refuses any target other than the local machine.
@@ -79,11 +79,11 @@ Building the lab tools and extracting their strings (see [Release Hardening](./s
 
 ### Triage Workflow
 
-1. **Contain and hash** the sample, following [evidence and chain-of-custody](../Templates/evidence-and-chain-of-custody.md) practice. Record SHA-256 (the [integrity-manifest lab](./labs/README.md#lab-4-integrity-manifest) does this for a folder).
+1. **Contain and hash** the sample, following [evidence and chain-of-custody](../../Templates/evidence-and-chain-of-custody.md) practice. Record SHA-256 (the [integrity-manifest lab](./labs/README.md#lab-4-integrity-manifest) does this for a folder).
 2. **Identify the format and entropy.** The [entropy & header inspector](./labs/README.md#lab-2-entropy--header-inspector) reports PE/ELF headers and flags high-entropy regions that suggest packing or encryption.
 3. **Confirm it is Rust** with strings or the YARA-X rule below, then extract the `/rustc/<hash>/` value and crate names with versions.
 4. **Map the compiler hash to a release** by searching the hash in the [rust-lang/rust repository](https://github.com/rust-lang/rust) or comparing it with `rustc -vV` output from candidate toolchains.
-5. **Separate library code from attacker code.** Use RIFT, or build the same compiler and crate versions yourself to generate signatures, then focus on the remaining unmatched functions in [Ghidra](../ReverseEngineering/ghidra-guide-index.md).
+5. **Separate library code from attacker code.** Use RIFT, or build the same compiler and crate versions yourself to generate signatures, then focus on the remaining unmatched functions in [Ghidra](../../ReverseEngineering/ghidra-guide-index.md).
 6. **Write detections** on behavior and unique attacker strings, not on "is Rust": huge numbers of legitimate programs are Rust.
 
 ### Heuristic YARA-X Rule
@@ -119,19 +119,19 @@ ELF matching was not tested here. An author can rebuild the standard library wit
 
 | If You Work On | Rust Tools Or Topics | Start Here |
 |---|---|---|
-| Detection engineering | YARA-X, Chainsaw, Hayabusa | [YARA-X Rule Lab](../ReverseEngineering/yara-x-rule-lab.md) |
-| Incident response & forensics | Chainsaw, Hayabusa, evtx, ripgrep | [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md) |
-| Malware analysis | RIFT, Rust string artifacts, entropy | [REMnux Guide](../ReverseEngineering/remnux-malware-analysis-guide.md) |
-| Network defense | Suricata Rust parsers, Sniffnet, rustls | [Network Taps & Packet Visibility](../Documentation/network-taps-and-packet-visibility.md) |
-| Authorized testing | RustScan, feroxbuster, RustHound-CE | [Active Directory Tradecraft](../Tradecraft/active-directory.md) |
+| Detection engineering | YARA-X, Chainsaw, Hayabusa | [YARA-X Rule Lab](../../ReverseEngineering/yara-x-rule-lab.md) |
+| Incident response & forensics | Chainsaw, Hayabusa, evtx, ripgrep | [Digital Forensics](../../IncidentResponse/Digital-Forensics/README.md) |
+| Malware analysis | RIFT, Rust string artifacts, entropy | [REMnux Guide](../../ReverseEngineering/remnux-malware-analysis-guide.md) |
+| Network defense | Suricata Rust parsers, Sniffnet, rustls | [Network Taps & Packet Visibility](../../Documentation/network-taps-and-packet-visibility.md) |
+| Authorized testing | RustScan, feroxbuster, RustHound-CE | [Active Directory Tradecraft](../../Tradecraft/active-directory.md) |
 | Supply chain & AppSec | cargo-audit, cargo-deny, cargo-vet | [Cargo, Crates & Supply-Chain Security](./cargo-crates-and-supply-chain.md) |
 
 ## See Also
 
 - [Rust Security Project Ideas](./project-ideas.md): build your own versions of these tools.
 - [Hands-On Rust Security Labs](./labs/README.md)
-- [Reverse Engineering](../ReverseEngineering/README.md)
+- [Reverse Engineering](../../ReverseEngineering/README.md)
 
 ---
 
-[⬅️ Rust Section](./README.md) | [Main Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+[⬅️ Rust Section](./README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)

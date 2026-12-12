@@ -1,12 +1,12 @@
 # 🦀 Rust For Cybersecurity
 
-**Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md) · [CLI & Reproducible Development Environments](../Programming/development-environment.md) · [Program Lifecycle & Self-Cleanup](../Programming/program-lifecycle-and-cleanup.md).
+**Development resources:** [Programming Techniques & Code Lifecycle](../development-techniques.md) · [Debugging, Testing & Secure Delivery](../testing-and-delivery.md) · [CLI & Reproducible Development Environments](../development-environment.md) · [Program Lifecycle & Self-Cleanup](../program-lifecycle-and-cleanup.md).
 
 <div align="center">
 
 **Memory-Safe Systems Programming For Defenders, Tool Builders & Analysts**
 
-*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
+*Part of [Programming](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 ![Focus](https://img.shields.io/badge/Focus-Rust_%26_Memory_Safety-orange?style=for-the-badge)
 ![Type](https://img.shields.io/badge/Type-Guides_%2B_Labs-blue?style=for-the-badge)
@@ -21,7 +21,7 @@ Rust is a compiled systems language that uses [ownership and borrowing](https://
 > [!NOTE]
 > **Scope:** Rust removes whole classes of memory-safety bugs from *safe* code. It does not remove logic flaws, denial-of-service panics, supply-chain risk or bugs inside `unsafe` blocks. Treat "written in Rust" as one control among many, never as a security verdict.
 
-![Rust security map: language guarantees, toolchain and crate ecosystem feeding defensive tools, network platforms, assessment tools and adversary malware](../assets/diagrams/rust-security-ecosystem-map.svg)
+![Rust security map: language guarantees, toolchain and crate ecosystem feeding defensive tools, network platforms, assessment tools and adversary malware](../../assets/diagrams/rust-security-ecosystem-map.svg)
 
 *Original conceptual overview. Tool placement is illustrative; check each project's own documentation for its current scope and maintenance status.*
 
@@ -54,7 +54,7 @@ Readers should be able to:
 
 - Deciding whether to write a new security tool in Rust instead of Python, Go or C.
 - Reviewing or hardening Rust code, or the dependency tree of a Rust project.
-- Triaging a Rust-compiled sample during [reverse engineering](../ReverseEngineering/README.md).
+- Triaging a Rust-compiled sample during [reverse engineering](../../ReverseEngineering/README.md).
 - Evaluating Rust-based tools such as YARA-X, Hayabusa, Chainsaw or RustScan before deployment.
 - Answering memory-safety roadmap questions from leadership or auditors.
 
@@ -116,18 +116,18 @@ cargo run -p log-triage -- fixtures/synthetic-ssh-auth.txt
 | Python or Go tool author | [Fundamentals](./rust-fundamentals-for-security.md) → [Crates](./cargo-crates-and-supply-chain.md#security-relevant-crates-by-task) → [Project Ideas](./project-ideas.md) |
 | AppSec or code reviewer | [Secure Development](./secure-rust-development.md) → [Supply Chain](./cargo-crates-and-supply-chain.md) → [ANSSI Secure Rust Guidelines](https://anssi-fr.github.io/rust-guide/) |
 | SOC, DFIR or detection engineer | [Rust Tooling](./rust-in-security-tooling.md#defensive-dfir--detection-tools) → [Log Triage Lab](./labs/README.md#lab-1-ssh-log-triage) → [Project Ideas](./project-ideas.md) |
-| Malware analyst | [Rust Malware & RE](./rust-in-security-tooling.md#rust-malware--reverse-engineering) → [Entropy Lab](./labs/README.md#lab-2-entropy--header-inspector) → [REMnux Guide](../ReverseEngineering/remnux-malware-analysis-guide.md) |
+| Malware analyst | [Rust Malware & RE](./rust-in-security-tooling.md#rust-malware--reverse-engineering) → [Entropy Lab](./labs/README.md#lab-2-entropy--header-inspector) → [REMnux Guide](../../ReverseEngineering/remnux-malware-analysis-guide.md) |
 | Security leadership | [Why Rust Matters](#why-rust-matters-to-security) → [What Rust Does Not Prevent](./rust-fundamentals-for-security.md#memory-safety-what-rust-prevents--what-it-does-not) → [Supply-Chain Controls](./cargo-crates-and-supply-chain.md#supply-chain-controls) |
 
 ## Where This Fits In The Master Guide
 
 This section **complements** existing material rather than repeating it:
 
-- [Python reference](../Documentation/python.md) and [Scripts](../Scripts/README.md): quick automation.
-- [Software Supply-Chain Assessment](../ContainerSecurity/software-supply-chain-assessment.md) and [SBOM & Dependency Analysis](../ContainerSecurity/sbom-and-dependency-analysis.md): language-neutral supply-chain controls.
-- [Advanced Techniques Part 2](../advanced_techniques_part2.md): defensive memory-safety concepts.
-- [YARA-X Rule Lab](../ReverseEngineering/yara-x-rule-lab.md): a Rust-based scanner in practice.
-- [Algorithms](../Algorithms/README.md): the entropy, hashing and sliding-window ideas the labs implement.
+- [Python reference](../../Documentation/python.md) and [Scripts](../../Scripts/README.md): quick automation.
+- [Software Supply-Chain Assessment](../../ContainerSecurity/software-supply-chain-assessment.md) and [SBOM & Dependency Analysis](../../ContainerSecurity/sbom-and-dependency-analysis.md): language-neutral supply-chain controls.
+- [Advanced Techniques Part 2](../../advanced_techniques_part2.md): defensive memory-safety concepts.
+- [YARA-X Rule Lab](../../ReverseEngineering/yara-x-rule-lab.md): a Rust-based scanner in practice.
+- [Algorithms](../../Algorithms/README.md): the entropy, hashing and sliding-window ideas the labs implement.
 
 ## Learning Resources
 
@@ -146,10 +146,10 @@ This section **complements** existing material rather than repeating it:
 
 ## Validation & Contribution Notes
 
-Lab code was compiled, linted with Clippy (`-D warnings`) and tested (25 tests passing) with Rust 1.100.1 on Windows 11. `cargo-audit` and `cargo-deny` were run against the lab lockfile. Results are recorded in the [lab verification record](./labs/README.md#verification-record). The proposed [Rust labs workflow](../.github/workflows/rust-labs.yml) repeats the build on Linux.
+Lab code was compiled, linted with Clippy (`-D warnings`) and tested (25 tests passing) with Rust 1.100.1 on Windows 11. `cargo-audit` and `cargo-deny` were run against the lab lockfile. Results are recorded in the [lab verification record](./labs/README.md#verification-record). The proposed [Rust labs workflow](../../.github/workflows/rust-labs.yml) repeats the build on Linux.
 
-**Editorial preparation:** December 4, 2026. External sources were opened and checked while drafting. Tool versions and project status change quickly, so re-verify links, versions and maintenance status before relying on them. No production deployment is implied. Defined terms: [Rust & Memory-Safe Development glossary](../GLOSSARY.md#rust--memory-safe-development).
+**Editorial preparation:** December 4, 2026. External sources were opened and checked while drafting. Tool versions and project status change quickly, so re-verify links, versions and maintenance status before relying on them. No production deployment is implied. Defined terms: [Rust & Memory-Safe Development glossary](../../GLOSSARY.md#rust--memory-safe-development).
 
 ---
 
-[Main Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+[Programming Hub](../README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)

@@ -1,6 +1,6 @@
 # 🛡️ Secure Rust Development
 
-**Development reference:** [Practical Programming Techniques](../Programming/development-techniques.md).
+**Development reference:** [Practical Programming Techniques](../development-techniques.md).
 
 
 *Part of the [Rust For Cybersecurity](./README.md) section.*
@@ -359,7 +359,7 @@ Verify the result instead of assuming: run `checksec` (Linux) or inspect the PE 
 
 ## CI Example
 
-The proposed [Rust labs workflow](../.github/workflows/rust-labs.yml) applies this guide's rules on every change to `Rust/labs/`, with read-only permissions, a SHA-pinned checkout action, and no stored credentials (step names and triggers omitted here):
+The proposed [Rust labs workflow](../../.github/workflows/rust-labs.yml) applies this guide's rules on every change to `Rust/labs/`, with read-only permissions, a SHA-pinned checkout action, and no stored credentials (step names and triggers omitted here):
 
 ```yaml
 permissions:
@@ -412,4 +412,4 @@ Add `cargo audit` or `cargo deny check` as a scheduled job so new advisories are
 
 ---
 
-[⬅️ Rust Section](./README.md) | [Main Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+[⬅️ Rust Section](./README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)

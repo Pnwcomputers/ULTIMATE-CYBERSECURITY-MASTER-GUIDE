@@ -2,7 +2,7 @@
 
 *Part of the [Rust For Cybersecurity](./README.md) section.*
 
-**Prerequisites:** basic programming in any language. Byte-level ideas from [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) help with the parsing examples.
+**Prerequisites:** basic programming in any language. Byte-level ideas from [Hexadecimal & Binary Data Analysis](../../Algorithms/hexadecimal-and-binary-analysis.md) help with the parsing examples.
 
 This guide covers the parts of Rust that matter most for security work: how the ownership model removes memory-safety bugs, how types make failure explicit, and where the guarantees stop.
 
@@ -39,7 +39,7 @@ Government guidance has followed the data:
 
 ## Ownership, Borrowing & Lifetimes
 
-![Six Rust rules with examples and the bug class each prevents, plus what Rust does not prevent](../assets/diagrams/rust-ownership-borrowing-rules.svg)
+![Six Rust rules with examples and the bug class each prevents, plus what Rust does not prevent](../../assets/diagrams/rust-ownership-borrowing-rules.svg)
 
 *Original diagram. Rules apply to safe Rust; `unsafe` code must uphold them manually.*
 
@@ -226,9 +226,9 @@ On Windows, rustup prompts for the Microsoft C++ build tools on first install. T
 ## See Also
 
 - [Cargo, Crates & Supply-Chain Security](./cargo-crates-and-supply-chain.md)
-- [Advanced Techniques Part 2](../advanced_techniques_part2.md): defensive memory-safety concepts
-- [Glossary: Rust & memory-safe development terms](../GLOSSARY.md#rust--memory-safe-development)
+- [Advanced Techniques Part 2](../../advanced_techniques_part2.md): defensive memory-safety concepts
+- [Glossary: Rust & memory-safe development terms](../../GLOSSARY.md#rust--memory-safe-development)
 
 ---
 
-[⬅️ Rust Section](./README.md) | [Main Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+[⬅️ Rust Section](./README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)

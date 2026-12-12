@@ -72,4 +72,4 @@ This strict validator rejects timezone-less or malformed timestamps, mismatched 
 
 ## Related Resources
 
-[Lab/Hardware Verification Matrix](LAB-VERIFICATION-MATRIX.md) · [Wazuh Synthetic Rule Validation](WAZUH-SYNTHETIC-RULE-VALIDATION.md) · [Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Case Studies](../CaseStudies/README.md)
+[Lab/Hardware Verification Matrix](LAB-VERIFICATION-MATRIX.md) · [Wazuh Synthetic Rule Validation](WAZUH-SYNTHETIC-RULE-VALIDATION.md) · [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Case Studies](../CaseStudies/README.md)

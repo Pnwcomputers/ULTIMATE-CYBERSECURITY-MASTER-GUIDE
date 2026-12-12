@@ -2,7 +2,7 @@
 
 *Part of the [Rust For Cybersecurity](./README.md) section.*
 
-**Prerequisites:** [Rust Fundamentals For Security](./rust-fundamentals-for-security.md). For language-neutral controls, see [Software Supply-Chain Assessment](../ContainerSecurity/software-supply-chain-assessment.md) and [SBOM & Dependency Analysis](../ContainerSecurity/sbom-and-dependency-analysis.md).
+**Prerequisites:** [Rust Fundamentals For Security](./rust-fundamentals-for-security.md). For language-neutral controls, see [Software Supply-Chain Assessment](../../ContainerSecurity/software-supply-chain-assessment.md) and [SBOM & Dependency Analysis](../../ContainerSecurity/sbom-and-dependency-analysis.md).
 
 Cargo is Rust's build tool and package manager, and [crates.io](https://crates.io/) is its public registry. This guide covers how Cargo resolves and pins dependencies, which crates are worth knowing for security work, how the ecosystem has been attacked, and the controls that reduce that risk.
 
@@ -184,7 +184,7 @@ Since February 2026, crates.io removals for malware are always published as [Rus
 
 ## Supply-Chain Controls
 
-![Five-stage control flow for Rust dependencies: choose, pin, check, trust, ship](../assets/diagrams/rust-crate-supply-chain-controls.svg)
+![Five-stage control flow for Rust dependencies: choose, pin, check, trust, ship](../../assets/diagrams/rust-crate-supply-chain-controls.svg)
 
 *Original diagram summarizing the controls in the table below.*
 
@@ -270,9 +270,9 @@ If you publish your own security tools:
 
 - [Secure Rust Development](./secure-rust-development.md)
 - [Hands-On Rust Security Labs](./labs/README.md)
-- [Software Supply-Chain Assessment](../ContainerSecurity/software-supply-chain-assessment.md)
-- [Glossary: Rust & memory-safe development terms](../GLOSSARY.md#rust--memory-safe-development)
+- [Software Supply-Chain Assessment](../../ContainerSecurity/software-supply-chain-assessment.md)
+- [Glossary: Rust & memory-safe development terms](../../GLOSSARY.md#rust--memory-safe-development)
 
 ---
 
-[⬅️ Rust Section](./README.md) | [Main Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+[⬅️ Rust Section](./README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)

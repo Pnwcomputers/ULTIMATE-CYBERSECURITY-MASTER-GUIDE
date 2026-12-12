@@ -125,7 +125,7 @@ Always link to the **official homepage or official GitHub repo** - not forks, mi
 
 ---
 
-For repeatable local checks, use [Maintainer Operations](../Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) and the [Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md). Pull request checks and Markdown lint are not substitutes for source verification or safe runtime testing.
+For repeatable local checks, use [Maintainer Operations](../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) and the [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md). Pull request checks and Markdown lint are not substitutes for source verification or safe runtime testing.
 
 ## 🗂️ Where Things Go
 
@@ -163,7 +163,7 @@ Use the issue templates provided - they keep reports consistent and actionable.
 | [Outdated Content](ISSUE_TEMPLATE/outdated_content.md) | Outdated versions, links or instructions |
 | [Verification Finding](ISSUE_TEMPLATE/verification_finding.md) | Evidence-backed errors in technical claims or commands |
 
-[Complete Documentation Index](../DOCUMENTATION_INDEX.md) · [Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).
+[Complete Documentation Index](../DOCUMENTATION_INDEX.md) · [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).
 
 ---
 

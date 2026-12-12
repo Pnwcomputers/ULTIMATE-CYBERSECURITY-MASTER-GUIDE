@@ -82,4 +82,4 @@ The manifest is maintained at [archive_manifest.json](archive_manifest.json); a 
 
 ---
 
-[Archive Overview](README.md) · [Scripts Index](../README.md) · [Verification Protocol](../../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+[Archive Overview](README.md) · [Scripts Index](../README.md) · [Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)

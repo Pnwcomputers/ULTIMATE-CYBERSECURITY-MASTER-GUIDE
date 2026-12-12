@@ -92,7 +92,7 @@ For installers, check OS/architecture, dependencies, permissions and free space;
 - [SBOM & dependency analysis](../ContainerSecurity/sbom-and-dependency-analysis.md)
 - [Signing & provenance](../ContainerSecurity/signing-and-provenance.md)
 - [AI verification](../AI/verification-and-ai-audits.md)
-- [Repository verification protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+- [Repository verification protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
 - [Script templates](templates/README.md)
 
 ---

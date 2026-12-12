@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-DOCS = ROOT / "Reports" / "audits"
+DOCS = ROOT / "Repo-Reports" / "audits"
 
 
 class AuditManifestTests(unittest.TestCase):

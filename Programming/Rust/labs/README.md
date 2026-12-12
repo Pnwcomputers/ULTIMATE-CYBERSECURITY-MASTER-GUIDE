@@ -5,7 +5,7 @@
 **Prerequisites:** a Rust toolchain from [rustup](https://rustup.rs/) (Rust 1.88 or newer) and the first chapters of [Rust Fundamentals For Security](../rust-fundamentals-for-security.md).
 
 > [!NOTE]
-> **Scope:** all four tools work offline on files you supply or on your own machine's loopback interface. The sample log uses only documentation-reserved IP addresses ([RFC 5737](https://www.rfc-editor.org/rfc/rfc5737), [RFC 3849](https://www.rfc-editor.org/rfc/rfc3849)) and invented usernames. Use real logs, captures and evidence only when you are authorized to handle them; see [LEGAL.md](../../LEGAL.md).
+> **Scope:** all four tools work offline on files you supply or on your own machine's loopback interface. The sample log uses only documentation-reserved IP addresses ([RFC 5737](https://www.rfc-editor.org/rfc/rfc5737), [RFC 3849](https://www.rfc-editor.org/rfc/rfc3849)) and invented usernames. Use real logs, captures and evidence only when you are authorized to handle them; see [LEGAL.md](../../../LEGAL.md).
 
 This folder is one Cargo workspace with four small command-line tools. Each lab pairs a useful defensive task with one Rust security lesson, and each has tests you can extend.
 
@@ -189,7 +189,7 @@ unexpected argument: --target
 2. For each open port, find the owning process and decide whether it should be running.
 3. Add a `--json` flag and a test for it.
 
-To scan anything other than your own machine, use the guide's authorized network testing material instead, such as the [Network Audit Playbook](../../PlayBooks/NetworkAuditPlayBook.md).
+To scan anything other than your own machine, use the guide's authorized network testing material instead, such as the [Network Audit Playbook](../../../PlayBooks/NetworkAuditPlayBook.md).
 
 ## Lab 4: Integrity Manifest
 
@@ -235,7 +235,7 @@ UNEXPECTED  dropper.txt
 
 1. Change the hash to BLAKE3 or SHA-512 and compare speed on a large folder.
 2. Add a header with the collector's name, time and tool version, keeping `sha256sum` compatibility (lines starting with `#` are a common convention, but check your tools).
-3. Add a `--json` report and fill in the [evidence & chain-of-custody template](../../Templates/evidence-and-chain-of-custody.md) from it.
+3. Add a `--json` report and fill in the [evidence & chain-of-custody template](../../../Templates/evidence-and-chain-of-custody.md) from it.
 
 > [!WARNING]
 > A matching hash shows the bytes did not change since the manifest was made. It does not prove who made the manifest or when. Store manifests separately from the data, and sign them or record them in your case notes.
@@ -267,7 +267,7 @@ The [deny.toml](./deny.toml) policy and the recorded results are explained in [C
 
 ## Continuous Integration
 
-The [Rust labs workflow](../../.github/workflows/rust-labs.yml) runs formatting, Clippy and tests on Ubuntu whenever files under `Rust/labs/` change. It uses read-only repository permissions, a checkout action pinned to a full commit SHA, `persist-credentials: false`, and `--locked`/`--offline` builds after a single `cargo fetch`.
+The [Rust labs workflow](../../../.github/workflows/rust-labs.yml) runs formatting, Clippy and tests on Ubuntu whenever files under `Rust/labs/` change. It uses read-only repository permissions, a checkout action pinned to a full commit SHA, `persist-credentials: false`, and `--locked`/`--offline` builds after a single `cargo fetch`.
 
 ## Verification Record
 
@@ -286,4 +286,4 @@ The [Rust labs workflow](../../.github/workflows/rust-labs.yml) runs formatting,
 
 ---
 
-[⬅️ Rust Section](../README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+[⬅️ Rust Section](../README.md) | [Main Index](../../../README.md) | [Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)

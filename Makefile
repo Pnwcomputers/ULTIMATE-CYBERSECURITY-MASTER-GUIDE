@@ -41,9 +41,9 @@ stats:
 	$(PYTHON) -B tools/update_readme_stats.py
 
 rust-labs:
-	@command -v cargo >/dev/null || { echo 'Install Rust with rustup first (see Rust/README.md)' >&2; exit 2; }
-	cd Rust/labs && cargo fmt --all --check
-	cd Rust/labs && cargo clippy --workspace --all-targets --locked -- -D warnings
-	cd Rust/labs && cargo test --workspace --locked
+	@command -v cargo >/dev/null || { echo 'Install Rust with rustup first (see Programming/Rust/README.md)' >&2; exit 2; }
+	cd Programming/Rust/labs && cargo fmt --all --check
+	cd Programming/Rust/labs && cargo clippy --workspace --all-targets --locked -- -D warnings
+	cd Programming/Rust/labs && cargo test --workspace --locked
 
 verify: audit-strict docs tests

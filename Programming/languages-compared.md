@@ -81,7 +81,7 @@ Python appears in every row because it is the common language of security toolin
 
 - **Importance:** growing fast in security-sensitive software because safe Rust prevents whole classes of memory bugs (use-after-free, buffer overflows) at compile time.
 - **Abilities:** C-like performance, strong type system, excellent parsing libraries, single binary output.
-- **Defense:** parsers for untrusted files and network data, high-volume log processors. This repository's [Rust security labs](../Rust/labs/README.md) include log triage, entropy inspection and integrity manifests.
+- **Defense:** parsers for untrusted files and network data, high-volume log processors. This repository's [Rust security labs](Rust/labs/README.md) include log triage, entropy inspection and integrity manifests.
 - **Offense (authorized):** increasingly used for implants and tooling; analysts need to recognize Rust binaries during reverse engineering.
 - **Traps:** steep learning curve; memory safety does not prevent logic bugs, resource exhaustion or problems in `unsafe` blocks.
 
@@ -145,7 +145,7 @@ Ratings are relative and assume typical use, not theoretical limits.
 - [Combining Languages](./combining-languages.md): how these languages hand data to each other, and the incompatibilities to watch for
 - [Security & Operations Uses](./security-and-operations-uses.md): task-by-task language choices with repository examples
 - [Language and interoperability contract guide](../Data-Engineering/CLI-Programming/language-and-interoperability.md)
-- [Rust for cybersecurity](../Rust/README.md)
+- [Rust for cybersecurity](Rust/README.md)
 - [endoflife.date](https://endoflife.date/) for current support windows of every runtime named here
 
 ---

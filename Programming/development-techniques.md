@@ -91,7 +91,7 @@ Keep source, tests, fixtures, documentation and generated output distinct. Docum
 - [Scripts collection](../Scripts/README.md)
 
 - [CLI programming](../Data-Engineering/CLI-Programming/README.md)
-- [Secure Rust development](../Rust/secure-rust-development.md)
+- [Secure Rust development](Rust/secure-rust-development.md)
 - [Hardware and firmware context](../HardwareHacking/README.md)
 - [Cyberdeck field workflows](../Cyberdeck/README.md)
 - [Software supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md)

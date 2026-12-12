@@ -31,7 +31,7 @@ requires a separate metadata parser. Use it on systems you are authorized to exa
 
 
 
-**Compiled, memory-safe tools:** for automation that parses untrusted files or must ship as a single binary, see [Rust For Cybersecurity](../Rust/README.md) and its tested [Rust security labs](../Rust/labs/README.md) (log triage, file triage, loopback listener audit, integrity manifests).
+**Compiled, memory-safe tools:** for automation that parses untrusted files or must ship as a single binary, see [Rust For Cybersecurity](../Programming/Rust/README.md) and its tested [Rust security labs](../Programming/Rust/labs/README.md) (log triage, file triage, loopback listener audit, integrity manifests).
 
 **Documentation references:** [Curated technical docs](../Documentation/curated-technical-docs.md) links to GitHub Docs, Git tutorials, and Go by Example for script review and maintenance; prefer vendor docs for current syntax.
 
@@ -41,7 +41,7 @@ requires a separate metadata parser. Use it on systems you are authorized to exa
 |---|---|
 | [Bash Cheat Sheet](./Bash/bash_scripting_cheat-sheet.md) | Shell syntax and reusable patterns |
 | [CLI Field Commands](../Documentation/devhints-cli-field-reference.md) | Everyday command-line reference |
-| [Reviewed Reference Index](../Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | Cross-section cheat sheets |
+| [Reviewed Reference Index](../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | Cross-section cheat sheets |
 | [Tool Pinning Policy](./PINNING.md) | Version and dependency controls |
 | [Curated Rubber Ducky GitHub Projects](./Ducky/README.md#curated-github-payload-projects--popularity-compatibility--trust) | Popular official/community source libraries, GitHub popularity, firmware compatibility and code-review boundaries |
 | [Curated Bash Bunny GitHub Projects](./Bash/BashBunny/README.md#curated-github-bash-bunny-payload-collections--compatibility) | Official/legacy repositories, archived-status checks, helper compatibility and lab review workflow |

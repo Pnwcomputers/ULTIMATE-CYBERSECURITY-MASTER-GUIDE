@@ -16,8 +16,8 @@ For every script in the repository grouped by purpose and language, see the gene
 | Summarize a saved inventory export | PowerShell | [Get-BackupSummary.ps1](./Get-BackupSummary.ps1) | Alternate consumer for the same schema. Uses a literal path, not console redirection. |
 | Observe local Windows configuration | PowerShell | [system_enum.ps1](../../Scripts/PowerShell/system_enum.ps1) | Windows only; inspect current source and module assumptions first. Output includes potentially sensitive host details. |
 | Inventory Recycle Bin entries | Python | [dump_recyclebin.py](../../Scripts/Python/dump_recyclebin.py) | Windows; read-only; reports accessible entries, not their original paths or deletion times. |
-| Triage stored log lines or local file types | Rust | [Log and file labs](../../Rust/labs/README.md) | Use the synthetic fixtures; triage output is not a malware or incident verdict. |
-| Generate file-integrity manifests | Rust | [Integrity lab](../../Rust/labs/README.md) | Identify the bytes analyzed. Protect expected digests separately if you need trustworthy comparison. |
+| Triage stored log lines or local file types | Rust | [Log and file labs](../../Programming/Rust/labs/README.md) | Use the synthetic fixtures; triage output is not a malware or incident verdict. |
+| Generate file-integrity manifests | Rust | [Integrity lab](../../Programming/Rust/labs/README.md) | Identify the bytes analyzed. Protect expected digests separately if you need trustworthy comparison. |
 | Inspect language migration issues | Multi-language / archival | [Historical collection status](../../Scripts/GO/README.md) | Folder name is not language or support metadata; the archive is not a runnable Go package and is not a beginner example. |
 
 Find adjacent guidance: [Bash patterns](../../Scripts/Bash/bash_scripting_cheat-sheet.md) · [CLI field reference](../../Documentation/devhints-cli-field-reference.md) · [Security data feeds](../../Documentation/security-public-api-catalog.md) · [Supply-chain verification](../../ContainerSecurity/software-supply-chain-assessment.md).

@@ -148,7 +148,7 @@ Use a restricted account for remote development, separate CI and deployment cred
 - [Windows security workstation](../Homelab/windows-security-workstation.md)
 - [VS Code](../Documentation/vscode.md)
 
-- [Rust](../Rust/README.md)
+- [Rust](Rust/README.md)
 - [OPSEC](../OPSEC/README.md)
 - [Supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md)
 - [Circuit design](../HardwareHacking/CircuitDesign/README.md)

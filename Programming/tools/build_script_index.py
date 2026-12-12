@@ -32,7 +32,7 @@ LANG_BY_EXT = {
 # (purpose, regex on the repo-relative POSIX path). First match wins, so order matters.
 RULES: list[tuple[str, str]] = [
     ("Repository Maintenance & QA", r"^(tools/|generate_changelog\.py$|Programming/tools/)"),
-    ("Programming Section: Programs & Templates", r"^(Programming/|Data-Engineering/CLI-Programming/)"),
+    ("Programming Section: Programs & Templates", r"^(Programming/(?!Rust/)|Data-Engineering/CLI-Programming/)"),
     ("Hardware Testing & Benchmarking", r"^HardwareTesting/"),
     ("Setup, Installers & Device Builds",
      r"(^installer\.sh$|install|setup|^uConsole/|safe_install|uconsole-repair)"),
@@ -74,7 +74,7 @@ RULES: list[tuple[str, str]] = [
      r"masscan|gnmap|ip_check|lhf|exploitable|plugin\.py|sweet32|/enumeration/|transforms|"
      r"recursive_search_backup|texttable)"),
     ("Labs, Simulators & Teaching Code",
-     r"(^ContainerSecurity/|^Rust/|run_lab|gen_|simulate_|validate_plan|lab/)"),
+     r"(^ContainerSecurity/|^Programming/Rust/|run_lab|gen_|simulate_|validate_plan|lab/)"),
 ]
 RETIRED = re.compile(
     r"(retired and inert|retained as an inert notice|is an inert notice|this file is inert|"

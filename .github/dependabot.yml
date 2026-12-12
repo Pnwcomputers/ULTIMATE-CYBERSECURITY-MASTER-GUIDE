@@ -11,7 +11,7 @@ updates:
     commit-message:
       prefix: "ci"
   - package-ecosystem: "cargo"
-    directory: "/Rust/labs"
+    directory: "/Programming/Rust/labs"
     schedule:
       interval: "weekly"
     commit-message:

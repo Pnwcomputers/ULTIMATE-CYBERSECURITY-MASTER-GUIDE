@@ -1,6 +1,6 @@
 # 📖 Glossary
 
-**Reference index and audit status:** [Reviewed cheat sheets and references](./Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
+**Reference index and audit status:** [Reviewed cheat sheets and references](./Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
 _Last reviewed: 2026-12-07 (intelligence-alliance terms added; supply-chain, Kubernetes, backup and recovery, and web/API terms added 2026-11-29 from primary sources)_
 
@@ -136,17 +136,17 @@ See the [Wireshark filters](./Documentation/wireshark.md) and [deauthentication 
 
 ## Rust & Memory-Safe Development
 
-- **Borrow Checker:** The part of the Rust compiler that enforces ownership and borrowing rules: one owner per value, either many shared references or one mutable reference, and no reference outliving its value. Violations are compile errors. <https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html> · See [Rust/rust-fundamentals-for-security.md](Rust/rust-fundamentals-for-security.md).
-- **Build Script (`build.rs`):** Rust code that Cargo compiles and runs on the build machine before building a package; together with procedural macros, it is how a malicious dependency can execute code at compile time. <https://doc.rust-lang.org/cargo/reference/build-scripts.html> · See [Rust/cargo-crates-and-supply-chain.md](Rust/cargo-crates-and-supply-chain.md).
+- **Borrow Checker:** The part of the Rust compiler that enforces ownership and borrowing rules: one owner per value, either many shared references or one mutable reference, and no reference outliving its value. Violations are compile errors. <https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html> · See [Rust/rust-fundamentals-for-security.md](Programming/Rust/rust-fundamentals-for-security.md).
+- **Build Script (`build.rs`):** Rust code that Cargo compiles and runs on the build machine before building a package; together with procedural macros, it is how a malicious dependency can execute code at compile time. <https://doc.rust-lang.org/cargo/reference/build-scripts.html> · See [Rust/cargo-crates-and-supply-chain.md](Programming/Rust/cargo-crates-and-supply-chain.md).
 - **Cargo:** Rust's build tool and package manager. It resolves dependencies from `Cargo.toml`, pins exact versions and checksums in `Cargo.lock`, and builds, tests and publishes packages. <https://doc.rust-lang.org/cargo/>
 - **Crate:** The unit of Rust compilation (a library or a binary); also the unit published to the crates.io registry. <https://doc.rust-lang.org/book/ch07-01-packages-and-crates.html>
 - **FFI — Foreign Function Interface:** Calling code written in another language (usually C) from Rust, or the reverse. FFI calls are `unsafe` because the compiler cannot check the foreign code. <https://doc.rust-lang.org/nomicon/ffi.html>
-- **Memory Safety:** Freedom from bugs such as use-after-free, buffer overflows, out-of-bounds reads and data races. CISA and NSA describe memory-safe languages as removing these bug classes by design. <https://www.cisa.gov/resources-tools/resources/memory-safe-languages-reducing-vulnerabilities-modern-software-development> · See [Rust/README.md](Rust/README.md).
+- **Memory Safety:** Freedom from bugs such as use-after-free, buffer overflows, out-of-bounds reads and data races. CISA and NSA describe memory-safe languages as removing these bug classes by design. <https://www.cisa.gov/resources-tools/resources/memory-safe-languages-reducing-vulnerabilities-modern-software-development> · See [Rust/README.md](Programming/Rust/README.md).
 - **MSRV — Minimum Supported Rust Version:** The oldest compiler a package supports, declared with `rust-version` in `Cargo.toml`; Cargo's version-3 resolver prefers dependency versions compatible with it. <https://doc.rust-lang.org/cargo/reference/rust-version.html>
 - **Procedural Macro:** A Rust function that runs inside the compiler to generate code (for example `#[derive(Serialize)]`); like a build script, it executes on the build machine. <https://doc.rust-lang.org/reference/procedural-macros.html>
 - **RustSec:** The Rust Secure Code Working Group's advisory database for crates.io packages, used by cargo-audit and cargo-deny; crates removed from crates.io for malware also get a RustSec advisory. <https://rustsec.org/>
 - **UB — Undefined Behavior:** Behavior the language places no requirements on, such as reading freed memory. Safe Rust is designed to rule it out; `unsafe` code that breaks Rust's rules can cause it, and the compiler may then produce arbitrary results. <https://doc.rust-lang.org/reference/behavior-considered-undefined.html>
-- **Unsafe Rust:** Code inside `unsafe` blocks or functions, which may dereference raw pointers, call `unsafe` functions (including FFI), access mutable statics, implement `unsafe` traits and access union fields. The programmer, not the compiler, must uphold the safety rules there. <https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html> · See [Rust/secure-rust-development.md](Rust/secure-rust-development.md).
+- **Unsafe Rust:** Code inside `unsafe` blocks or functions, which may dereference raw pointers, call `unsafe` functions (including FFI), access mutable statics, implement `unsafe` traits and access union fields. The programmer, not the compiler, must uphold the safety rules there. <https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html> · See [Rust/secure-rust-development.md](Programming/Rust/secure-rust-development.md).
 
 ## Frameworks & Standards
 

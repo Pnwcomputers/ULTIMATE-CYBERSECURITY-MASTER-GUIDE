@@ -86,4 +86,4 @@ Keep all private infrastructure, real BSSIDs, customer identities, tokens and fo
 
 ---
 
-[Lab Verification Matrix](LAB-VERIFICATION-MATRIX.md) · [Documentation Index](README.md) · [Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+[Lab Verification Matrix](LAB-VERIFICATION-MATRIX.md) · [Documentation Index](README.md) · [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)

@@ -33,10 +33,9 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | OSINT | 21 | [Open section](#osint) |
 | PDF | 1 | [Open section](#pdf) |
 | PlayBooks | 17 | [Open section](#playbooks) |
-| Programming | 28 | [Open section](#programming) |
-| Reports | 21 | [Open section](#reports) |
+| Programming | 35 | [Open section](#programming) |
+| Repo-Reports | 21 | [Open section](#repo-reports) |
 | ReverseEngineering | 6 | [Open section](#reverseengineering) |
-| Rust | 7 | [Open section](#rust) |
 | SDR | 23 | [Open section](#sdr) |
 | Scripts | 8 | [Open section](#scripts) |
 | SpaceSecurity | 6 | [Open section](#spacesecurity) |
@@ -656,6 +655,13 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [Handbook/reusable-ai-development-skills.md](./Programming/Handbook/reusable-ai-development-skills.md) | `Programming/Handbook/reusable-ai-development-skills.md` |
 | [Handbook/spec-and-test-driven-ai.md](./Programming/Handbook/spec-and-test-driven-ai.md) | `Programming/Handbook/spec-and-test-driven-ai.md` |
 | [README — Programming](./Programming/README.md) | `Programming/README.md` |
+| [README — Programming/Rust](./Programming/Rust/README.md) | `Programming/Rust/README.md` |
+| [Rust/cargo-crates-and-supply-chain.md](./Programming/Rust/cargo-crates-and-supply-chain.md) | `Programming/Rust/cargo-crates-and-supply-chain.md` |
+| [README — Programming/Rust/labs](./Programming/Rust/labs/README.md) | `Programming/Rust/labs/README.md` |
+| [Rust/project-ideas.md](./Programming/Rust/project-ideas.md) | `Programming/Rust/project-ideas.md` |
+| [Rust/rust-fundamentals-for-security.md](./Programming/Rust/rust-fundamentals-for-security.md) | `Programming/Rust/rust-fundamentals-for-security.md` |
+| [Rust/rust-in-security-tooling.md](./Programming/Rust/rust-in-security-tooling.md) | `Programming/Rust/rust-in-security-tooling.md` |
+| [Rust/secure-rust-development.md](./Programming/Rust/secure-rust-development.md) | `Programming/Rust/secure-rust-development.md` |
 | [ai-assisted-development.md](./Programming/ai-assisted-development.md) | `Programming/ai-assisted-development.md` |
 | [code-recipes.md](./Programming/code-recipes.md) | `Programming/code-recipes.md` |
 | [combining-languages.md](./Programming/combining-languages.md) | `Programming/combining-languages.md` |
@@ -672,31 +678,31 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [README — Programming/templates](./Programming/templates/README.md) | `Programming/templates/README.md` |
 | [testing-and-delivery.md](./Programming/testing-and-delivery.md) | `Programming/testing-and-delivery.md` |
 
-## Reports
+## Repo-Reports
 
 | Document | Repository Path |
 | --- | --- |
-| [AUDIT_FINDINGS.md](./Reports/AUDIT_FINDINGS.md) | `Reports/AUDIT_FINDINGS.md` |
-| [AUDIT_REPORT.md](./Reports/AUDIT_REPORT.md) | `Reports/AUDIT_REPORT.md` |
-| [README — Reports](./Reports/README.md) | `Reports/README.md` |
-| [REVIEW_2026-11-19.md](./Reports/REVIEW_2026-11-19.md) | `Reports/REVIEW_2026-11-19.md` |
-| [REVIEW_2026-11-28.md](./Reports/REVIEW_2026-11-28.md) | `Reports/REVIEW_2026-11-28.md` |
-| [SECURITY_REMEDIATION_PLAN.md](./Reports/SECURITY_REMEDIATION_PLAN.md) | `Reports/SECURITY_REMEDIATION_PLAN.md` |
-| [audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md](./Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | `Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md` |
-| [audits/EXPANSION-REVIEW-2026-11-29.md](./Reports/audits/EXPANSION-REVIEW-2026-11-29.md) | `Reports/audits/EXPANSION-REVIEW-2026-11-29.md` |
-| [audits/EXTERNAL-LINK-AUDIT-2026-11-11.md](./Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md) | `Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md` |
-| [audits/EXTERNAL-LINK-RECHECK-2026-12-03.md](./Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md) | `Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md` |
-| [audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md](./Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) | `Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md` |
-| [audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md](./Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) | `Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md` |
-| [audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md](./Reports/audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md) | `Reports/audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md` |
-| [README — Reports/audits](./Reports/audits/README.md) | `Reports/audits/README.md` |
-| [audits/VISUAL-AUDIT-2026-11-02.md](./Reports/audits/VISUAL-AUDIT-2026-11-02.md) | `Reports/audits/VISUAL-AUDIT-2026-11-02.md` |
-| [maintenance/BRANCH-PROTECTION-SETUP.md](./Reports/maintenance/BRANCH-PROTECTION-SETUP.md) | `Reports/maintenance/BRANCH-PROTECTION-SETUP.md` |
-| [maintenance/HTTP-LINKS-CLASSIFICATION.md](./Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md) | `Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md` |
-| [maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md](./Reports/maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md) | `Reports/maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md` |
-| [README — Reports/maintenance](./Reports/maintenance/README.md) | `Reports/maintenance/README.md` |
-| [maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md](./Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) | `Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md` |
-| [maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md](./Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) | `Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md` |
+| [AUDIT_FINDINGS.md](./Repo-Reports/AUDIT_FINDINGS.md) | `Repo-Reports/AUDIT_FINDINGS.md` |
+| [AUDIT_REPORT.md](./Repo-Reports/AUDIT_REPORT.md) | `Repo-Reports/AUDIT_REPORT.md` |
+| [README — Repo-Reports](./Repo-Reports/README.md) | `Repo-Reports/README.md` |
+| [REVIEW_2026-11-19.md](./Repo-Reports/REVIEW_2026-11-19.md) | `Repo-Reports/REVIEW_2026-11-19.md` |
+| [REVIEW_2026-11-28.md](./Repo-Reports/REVIEW_2026-11-28.md) | `Repo-Reports/REVIEW_2026-11-28.md` |
+| [SECURITY_REMEDIATION_PLAN.md](./Repo-Reports/SECURITY_REMEDIATION_PLAN.md) | `Repo-Reports/SECURITY_REMEDIATION_PLAN.md` |
+| [audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md](./Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | `Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md` |
+| [audits/EXPANSION-REVIEW-2026-11-29.md](./Repo-Reports/audits/EXPANSION-REVIEW-2026-11-29.md) | `Repo-Reports/audits/EXPANSION-REVIEW-2026-11-29.md` |
+| [audits/EXTERNAL-LINK-AUDIT-2026-11-11.md](./Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md) | `Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md` |
+| [audits/EXTERNAL-LINK-RECHECK-2026-12-03.md](./Repo-Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md) | `Repo-Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md` |
+| [audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md](./Repo-Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) | `Repo-Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md` |
+| [audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md](./Repo-Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) | `Repo-Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md` |
+| [audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md](./Repo-Reports/audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md) | `Repo-Reports/audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md` |
+| [README — Repo-Reports/audits](./Repo-Reports/audits/README.md) | `Repo-Reports/audits/README.md` |
+| [audits/VISUAL-AUDIT-2026-11-02.md](./Repo-Reports/audits/VISUAL-AUDIT-2026-11-02.md) | `Repo-Reports/audits/VISUAL-AUDIT-2026-11-02.md` |
+| [maintenance/BRANCH-PROTECTION-SETUP.md](./Repo-Reports/maintenance/BRANCH-PROTECTION-SETUP.md) | `Repo-Reports/maintenance/BRANCH-PROTECTION-SETUP.md` |
+| [maintenance/HTTP-LINKS-CLASSIFICATION.md](./Repo-Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md) | `Repo-Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md` |
+| [maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md](./Repo-Reports/maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md) | `Repo-Reports/maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md` |
+| [README — Repo-Reports/maintenance](./Repo-Reports/maintenance/README.md) | `Repo-Reports/maintenance/README.md` |
+| [maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md](./Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) | `Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md` |
+| [maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md](./Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) | `Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md` |
 
 ## ReverseEngineering
 
@@ -708,18 +714,6 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [remnux-malware-analysis-guide.md](./ReverseEngineering/remnux-malware-analysis-guide.md) | `ReverseEngineering/remnux-malware-analysis-guide.md` |
 | [vx-underground.md](./ReverseEngineering/vx-underground.md) | `ReverseEngineering/vx-underground.md` |
 | [yara-x-rule-lab.md](./ReverseEngineering/yara-x-rule-lab.md) | `ReverseEngineering/yara-x-rule-lab.md` |
-
-## Rust
-
-| Document | Repository Path |
-| --- | --- |
-| [README — Rust](./Rust/README.md) | `Rust/README.md` |
-| [cargo-crates-and-supply-chain.md](./Rust/cargo-crates-and-supply-chain.md) | `Rust/cargo-crates-and-supply-chain.md` |
-| [README — Rust/labs](./Rust/labs/README.md) | `Rust/labs/README.md` |
-| [project-ideas.md](./Rust/project-ideas.md) | `Rust/project-ideas.md` |
-| [rust-fundamentals-for-security.md](./Rust/rust-fundamentals-for-security.md) | `Rust/rust-fundamentals-for-security.md` |
-| [rust-in-security-tooling.md](./Rust/rust-in-security-tooling.md) | `Rust/rust-in-security-tooling.md` |
-| [secure-rust-development.md](./Rust/secure-rust-development.md) | `Rust/secure-rust-development.md` |
 
 ## SDR
 
