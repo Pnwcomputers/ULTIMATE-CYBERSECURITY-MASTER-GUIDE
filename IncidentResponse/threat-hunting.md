@@ -98,6 +98,7 @@ For engine-specific, tested rules, use the repository's [Detection Engineering l
 - [Detection Engineering](./DetectionEngineering/README.md) · [Telemetry & Blind Spots](./DetectionEngineering/telemetry-and-blind-spots.md)
 - [Purple Team Detection Validation](../PlayBooks/purple-team-detection-validation.md)
 - [Ransomware Response Playbook](../PlayBooks/ransomware-response-playbook.md)
+- [Dynamic Malware Analysis](../ReverseEngineering/dynamic-malware-analysis.md), for turning a suspicious sample into new hunt hypotheses
 
 ## Sources
 

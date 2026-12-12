@@ -576,3 +576,7 @@ retired in place as inert notices, with inventories and links updated.
 | H. Style Guide | Exists (`STYLE_GUIDE.md`); reconciliation with findings tracked in report § G |
 | I. Implementation Roadmap | ✅ [AUDIT_REPORT.md](./AUDIT_REPORT.md) § I |
 | J. Proposed Changes | Findings F-01–F-06 implemented (PRs #24–#26); F-07 deferred; F-08/F-09 implemented (see summary table) |
+
+---
+
+[Reports index](README.md) · [Master Guide](../README.md)

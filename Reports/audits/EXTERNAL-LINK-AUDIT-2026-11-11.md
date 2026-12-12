@@ -39,4 +39,4 @@ Run the [Link Check workflow](../../.github/workflows/link-check.yml) using its 
 
 ---
 
-[Documentation Index](../../Documentation/README.md) · [Verification Protocol](../maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Issue #187](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/187)
+[Audits index](README.md) · [Documentation Index](../../Documentation/README.md) · [Verification Protocol](../maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Issue #187](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/187)

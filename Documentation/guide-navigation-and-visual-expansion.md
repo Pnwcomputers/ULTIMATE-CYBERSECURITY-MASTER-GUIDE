@@ -1,6 +1,6 @@
 # Guide Navigation & Visual Expansion
 
-[Start Here](../START_HERE.md) · [Full documentation index](../DOCUMENTATION_INDEX.md) · [Visual asset index](../assets/README.md) · [Verification protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+[Documentation index](README.md) · [Start Here](../START_HERE.md) · [Full documentation index](../DOCUMENTATION_INDEX.md) · [Visual asset index](../assets/README.md) · [Verification protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
 
 ## What this pass covers
 

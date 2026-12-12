@@ -812,3 +812,7 @@ the versions selected for implementation. They are not evidence that tests passe
 - Python secrets: https://docs.python.org/3/library/secrets.html
 - GitHub Actions secure use: https://docs.github.com/en/actions/reference/security/secure-use
 - NIST SP 800-61 Rev. 3: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+
+---
+
+[Reports index](README.md) · [Master Guide](../README.md)

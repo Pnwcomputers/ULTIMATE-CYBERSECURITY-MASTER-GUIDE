@@ -89,4 +89,4 @@ These refused the fetcher on December 3 and remain unverified. Other pages on se
 
 ---
 
-[November 11 Audit](EXTERNAL-LINK-AUDIT-2026-11-11.md) · [HTTP Link Classification](../maintenance/HTTP-LINKS-CLASSIFICATION.md) · [Documentation Index](../../Documentation/README.md)
+[Audits index](README.md) · [November 11 Audit](EXTERNAL-LINK-AUDIT-2026-11-11.md) · [HTTP Link Classification](../maintenance/HTTP-LINKS-CLASSIFICATION.md) · [Documentation Index](../../Documentation/README.md)

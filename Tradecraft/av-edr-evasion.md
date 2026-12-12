@@ -689,7 +689,7 @@ A complete analyst toolkit spans both platforms. The right tool depends on what 
 
 ### Windows Analysis Environment
 
-**FLARE VM** - Mandiant's Windows-based malware analysis distribution. It installs a large collection of analysis tools into a Windows VM. Treat the exact package set as release/configuration dependent rather than promising a fixed tool count.
+**FLARE VM** - Mandiant's Windows-based malware analysis distribution. It installs a large collection of analysis tools into a Windows VM. Treat the exact package set as release/configuration dependent rather than promising a fixed tool count. For the full sandbox workflow (lab isolation, REMnux, behavior capture and reporting), see [Dynamic Malware Analysis](../ReverseEngineering/dynamic-malware-analysis.md).
 
 Use only a disposable VM that meets the current upstream requirements. Take a clean snapshot first, keep the VM separated from production and personal data, and record the existing execution-policy state. Mandiant's installer requires an effective `Unrestricted` policy and may reboot while it runs. The example below pins and verifies the installer reviewed on November 28, 2026 instead of fetching mutable `main`.
 

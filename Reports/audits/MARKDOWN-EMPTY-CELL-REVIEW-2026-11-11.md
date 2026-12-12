@@ -18,4 +18,4 @@ The offline scanner is not a completeness oracle. New defects, unsupported vendo
 
 ---
 
-[Documentation Index](../../Documentation/README.md) · [Completeness Handling](../maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md) · [Lab Validation](../../Documentation/LAB-VERIFICATION-MATRIX.md)
+[Audits index](README.md) · [Documentation Index](../../Documentation/README.md) · [Completeness Handling](../maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md) · [Lab Validation](../../Documentation/LAB-VERIFICATION-MATRIX.md)

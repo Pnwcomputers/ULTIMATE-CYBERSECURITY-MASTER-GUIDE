@@ -157,6 +157,7 @@ Get-InboxRule -Mailbox user@example.com |
 - [DNS Hijacking & Secure DNS](../Documentation/dns-hijacking-secure-dns.md)
 - [M365 SCuBA Assessment](../Cloud/m365-scuba-assessment.md)
 - [Cloud Identity](../Cloud/Identity/README.md)
+- [Microsoft Exchange checklist](../Checklists/microsoft-exchange.md), historical on-premises Exchange attack paths for defensive review
 
 ## Sources
 
