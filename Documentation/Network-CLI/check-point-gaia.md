@@ -1,0 +1,137 @@
+# Check Point Gaia CLI
+
+_Last reviewed: 2026-12-11_
+
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+> [!NOTE]
+> Documentation review of the R82 Gaia Administration Guide and R82 CLI Reference Guide, with a spot check of R81.20. Commands were read in those documents and were not executed on gateways. R82.10 and R82.20 guides were not opened.
+
+Scope: Check Point Security Gateways and Management Servers running Gaia. Security policy is authored on the Management Server and installed on gateways; the gateway CLI shows what is enforced and does not edit the rulebase.
+
+## Two Shells
+
+| Shell | Entered With | Used For |
+|---|---|---|
+| Gaia Clish | Default at login | Operating-system configuration: interfaces, routes, users, backups |
+| Expert mode | `expert` | Linux shell and Check Point commands such as `fw`, `fwaccel`, `cphaprob`, `cpview` |
+
+Check Point describes Expert mode as protection against mistakes, not a security feature. Where a setting has a Clish command, running the Linux equivalent in Expert mode is not supported. A Clish command can be run from Expert mode with `clish -c "show version all"`.
+
+## Inspection Cheat Sheet
+
+Gaia Clish:
+
+| Command | Purpose |
+|---|---|
+| `show version all` | Gaia version, build and kernel |
+| `show uptime` | Time since boot |
+| `show interfaces all` | Interface settings and state |
+| `show bonding groups` | Bond interfaces and members |
+| `show route` | Routing table |
+| `show route static all` | Configured static routes |
+| `show ospf neighbors` | OSPF neighbors |
+| `show configuration` | Gaia configuration as commands (sensitive) |
+| `show config-state` | Whether there are unsaved changes |
+| `show config-lock` | Whether the configuration lock is enabled |
+| `show snapshots` | System snapshots |
+| `show backups` | Stored backups |
+| `show cluster state` | Cluster member states |
+
+Expert mode:
+
+| Command | Purpose |
+|---|---|
+| `cpstat -f policy fw` | Installed policy name, install time and counters. The guide marks `fw stat` as outdated |
+| `fw ctl pstat` | Kernel memory, connection and NAT statistics |
+| `fw getifs` | Interfaces the firewall kernel is attached to |
+| `fw ctl conntab` | Connections table, simplified |
+| `fwaccel stat` | SecureXL acceleration status |
+| `fwaccel stats` | Acceleration statistics |
+| `fw ctl multik stat` | CoreXL firewall instances and their load |
+| `cphaprob state` | Cluster state, the Expert-mode form of `show cluster state` |
+| `cphaprob -a if` | Cluster interface state |
+| `cphaprob syncstat` | State synchronization statistics |
+| `cpwd_admin list` | Check Point processes monitored by the watchdog |
+| `cplic print` | Installed licenses |
+| `vpn tu tlist` | VPN tunnels |
+| `cpview` | Interactive live view of CPU, memory, traffic and blades |
+
+## Configuration Model & Change Control
+
+Clish changes apply to the running system immediately. They survive a reboot only after `save config`. Scalable Platforms save automatically.
+
+Only one administrator holds the read/write configuration lock at a time. The lock times out after 300 seconds by default. `lock database override` takes the lock from whoever holds it, and that administrator is not notified.
+
+Security policy changes follow a different path: edit on the Management Server, publish, then install policy on the gateway.
+
+## Commands That Change State
+
+> [!CAUTION]
+> None of these belongs in a read-only review. `fw unloadlocal` leaves the gateway passing no traffic.
+
+| Command | Effect |
+|---|---|
+| `fw unloadlocal` | Removes the installed policy; the guide states this prevents all traffic from passing |
+| `cpstop` | Stops all Check Point processes |
+| `cphastop` | Stops clustering on this member |
+| `fwaccel off` | Disables SecureXL; documented for use only when Check Point Support asks |
+| `clusterXL_admin down` | Forces this cluster member down and causes a failover |
+| `lock database override` | Takes the configuration lock from another administrator |
+| `save config` | Makes Clish changes persistent |
+| `set backup restore ...`, `set snapshot-onetime revert ...` | Overwrites configuration or the whole system image |
+| `reboot`, `halt` | Restarts or powers off |
+
+## Capturing With fw monitor
+
+`fw monitor` captures inside the firewall's inspection chain, which shows whether a packet was accepted, translated or dropped between interfaces. The R82 guide adds cautions:
+
+- It shows traffic accelerated by SecureXL, but INSPECT filter expressions given with `-e` or `-f` do not apply to accelerated traffic.
+- `-p all` puts a very high load on the CPU.
+- Only one instance can run at a time.
+- Write output under `/var/log/`, and remove captures when finished. They are sensitive.
+
+A capture is an active diagnostic on a production gateway. Get approval, bound it tightly, and prefer `cpview`, logs and counters first.
+
+## Backup & Rollback
+
+- `add backup local` creates a Gaia backup; `show backups` lists them. Copy backups off the appliance.
+- Snapshots capture the whole system image. Export them, and do not rename an exported snapshot file, because a renamed image cannot be reverted to.
+- `save configuration NAME` writes the Gaia configuration as a script that can be reviewed and compared offline.
+- After reverting a gateway snapshot, plan to reinstall policy from the Management Server.
+
+## Automation
+
+- The Management API and its `mgmt_cli` client work against the Management Server and are the supported way to read rulebases and objects.
+- The Gaia API covers operating-system settings and can be reached through the Management Server as a proxy.
+- Use a read-only API administrator for collection.
+
+## Pitfalls
+
+- Forgetting `save config` loses Clish changes at the next reboot. `show config-state` tells you.
+- A zero or missing counter can mean the traffic is accelerated and bypassing the path you are looking at. Check `fwaccel stat` before concluding a rule is unused.
+- The rulebase and NAT rules are not displayed by a gateway `show` command; read them on the Management Server.
+
+## Not Verified
+
+- `cphaprob stat` as a literal command (the documented syntax is `cphaprob state`), and `fw ctl zdebug`, which does not appear in the R82 CLI Reference.
+- Options to `show route` and displaying the rulebase from the gateway.
+
+## References
+
+- [R82 Gaia Administration Guide](https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/CP_R82_Gaia_AdminGuide.pdf)
+- [R82 CLI Reference Guide](https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/CP_R82_CLI_ReferenceGuide.pdf)
+- [Gaia Clish & Expert mode](https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/Content/Topics-GAG/Gaia-Clish-Expert-Mode.htm)
+- [Configuration lock](https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/Content/Topics-GAG/Gaia-Clish-Configuration-Lock.htm)
+- [fw monitor](https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fw-monitor.htm)
+- [fwaccel stat](https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stat.htm)
+- [Support life cycle policy](https://www.checkpoint.com/support-services/support-life-cycle-policy/)
+
+## See Also
+
+- [NAT playbook](troubleshooting/nat.md) · [VPN playbook](troubleshooting/vpn.md) · [Performance playbook](troubleshooting/performance.md)
+- [Palo Alto PAN-OS](palo-alto-pan-os.md) and [FortiOS](fortios.md) for comparable firewalls
+- [Linux networking](linux-networking.md) for the tools available in Expert mode
+
+---
+[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
