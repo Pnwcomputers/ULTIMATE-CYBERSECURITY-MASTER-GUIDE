@@ -11,16 +11,22 @@ Small topologies defined entirely in text files, so the same lab can be rebuilt,
 
 ## Verification Status
 
-| Check | Status |
-|---|---|
-| Lab files pass `validate_labs.py` (isolation, address ranges, pinned images, cross-references) | Run locally on 2026-12-12 and in the `offline-checks` job of the [Network CLI workflow](../../../.github/workflows/network-cli.yml) |
-| Validator catches unsafe edits (44 unit tests) | Run locally on 2026-12-12 and in the same job |
-| `netns-routed`, IPv4 only | Run as root on 2026-12-12 in a disposable Ubuntu 24.04 container: build, the four IPv4 connectivity checks, the three isolation checks and teardown all passed. That kernel has no IPv6 support, so a copy of `lab.sh` with its IPv6 lines removed was used |
-| `netns-routed`, complete script including IPv6 | Run on 2026-12-12 by the `namespace-lab` job of the Network CLI workflow on a GitHub-hosted `ubuntu-24.04` runner (image 20261129.29.1, Actions run 48936271068): `up`, all eight checks in `test` including the IPv6 ping, `status` and `down` passed, and no namespace or host interface was left behind. The job repeats on every change to this library; it has not been run on any other machine |
-| `containerlab-ospf` router configuration syntax | `vtysh -C` (parse only, no daemon started) accepted both `frr.conf` files with FRRouting 8.4.4 from Ubuntu 24.04 on 2026-12-12. Not checked against the pinned 10.5.1 image |
-| `kathara-routed`, `mininet-routed`, `containerlab-ospf` | **Not executed.** Written against the tools' documentation and statically validated only |
+Every lab is built, tested and removed by the [Network CLI workflow](../../../.github/workflows/network-cli.yml) on each change to this library. The results below are from Actions run 48947201472 on 2026-12-12, on a GitHub-hosted `ubuntu-24.04` runner (image 20261129.29.1). No lab has been run on any other machine, and none involves vendor equipment.
 
-Treat the three unexecuted labs as reviewed drafts: a tool version change or a typo that static checks cannot see may still need a small fix on first use.
+| Check | Job | What Ran and Passed |
+|---|---|---|
+| Lab files pass `validate_labs.py` (isolation, address ranges, pinned images, cross-references) | `offline-checks` | The validator and its 44 unit tests, which confirm it catches unsafe edits |
+| `netns-routed` | `namespace-lab` | `up`, all eight checks in `test` including the IPv6 ping, `status` and `down`; no namespace or host interface was left behind |
+| `mininet-routed` | `mininet-lab` | Mininet 2.3.0 and Open vSwitch 3.3.9 from the Ubuntu 24.04 archive; `topo.py --test` delivered 6 of 6 pings; the host's links and bridges were identical before and after |
+| `kathara-routed` | `kathara-lab` | Kathará 3.9.0 installed from the hash-locked [requirements-kathara-lab.txt](requirements-kathara-lab.txt), Docker 28.0.4; pings in both directions with no loss, forwarding on in `r1`, only documentation-range addresses on every device, a ping to an address outside the lab fails, and `lclean` left no container behind |
+| `containerlab-ospf` | `containerlab-ospf-lab` | Containerlab 0.83.0 (download checked against a SHA-256) and the pinned FRRouting image, which reports itself as 10.5.1; the adjacency reached Full, each router learned the far LAN through OSPF, pings in both directions with no loss, every node had network mode `none` and no `eth0`, and `destroy --cleanup` left no container behind |
+| OSPF hello-mismatch exercise | `containerlab-ospf-lab` | After `ip ospf hello-interval 5` on r1, the adjacency dropped and did not re-form, as the exercise table says |
+| Platform-page commands on real software | `namespace-lab`, `mininet-lab`, `containerlab-ospf-lab` | [check_page_commands.py](check_page_commands.py) ran the inspection tables: [Linux](../linux-networking.md) 15 of 16 accepted (`nmcli` is not installed on the runner), [Open vSwitch](../open-vswitch.md) 24 of 24 on 3.3.9, [FRRouting](../frrouting.md) 23 of 23 on 10.5.1 |
+| `netkit collect --live` | `namespace-lab` | [collect-with-netkit.sh](netns-routed/collect-with-netkit.sh) started a throwaway OpenSSH 9.6 server inside `r1` and collected from `pc1`: the dry run wrote nothing, the live run produced a complete six-output snapshot, and a second run refused to overwrite it |
+
+Image digests recorded by that run: `quay.io/frrouting/frr@sha256:848482643a8d6f56452b659ea68f6138472bb57414a4f295a7c4107a0416269c`, `alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f` and `kathara/base@sha256:8a2e70ac8f51bb283b8549fd686f65f9a1ef4487fe2c81849cb74d301e61970b`. Kathará's lab file names no image, so it uses whatever `kathara/base` is current.
+
+What that does not cover: other distributions, other tool versions, rootless Docker, and machines without IPv6. One such machine was tried: in a container whose kernel has no IPv6, `netns-routed` passed only with its IPv6 lines removed, and Kathará refused to start.
 
 ## The Labs
 
@@ -59,7 +65,7 @@ python validate_labs.py
 python -m unittest discover -s . -p "test_*.py"
 ```
 
-Both commands only read files. The second also runs the tests for the [offline drift lab](../automation-labs.md) that lives in this directory.
+Both commands only read files. The second also runs the tests for the [offline drift lab](../automation-labs.md) and for `check_page_commands.py`, which live in this directory.
 
 ## Run: Linux Namespaces
 
@@ -85,6 +91,8 @@ kathara lclean -d kathara-routed
 
 Use `lclean` with the lab directory to stop this lab. `kathara wipe` removes every Kathará device belonging to the user, not only this lab's.
 
+A Kathará installed with `pip` has no `kathara` command; run `python -m kathara` in its place, as the workflow does. `python -m kathara lstart --print -d kathara-routed` checks the lab files without starting anything. Kathará sets IPv6 kernel settings on every device, so it needs a host kernel with IPv6.
+
 ## Run: Mininet
 
 ```bash
@@ -105,7 +113,7 @@ sudo docker exec clab-nclab_ospf-pc1 ping -c 3 198.51.100.10
 sudo containerlab destroy -t nclab-ospf.clab.yml --cleanup
 ```
 
-Allow up to a minute after deployment for the OSPF adjacency to reach Full and routes to appear. The routers bind their FRRouting configuration from the `r1` and `r2` directories; edits there take effect on the next deploy.
+Allow up to a minute after deployment for the OSPF adjacency to reach Full and routes to appear. The routers bind their FRRouting configuration from the `r1` and `r2` directories; edits there take effect on the next deploy. Each directory also holds a one-line `vtysh.conf`, which stops `vtysh` from printing a missing-file warning before every command.
 
 The images (`quay.io/frrouting/frr:10.5.1` and `alpine:3.22`) are pinned by tag. For stronger reproducibility, pull them once, record their digests, and reference the digests in your own copy.
 
@@ -127,7 +135,18 @@ Rebuild from clean after each exercise with `down` and `up`. That is the point o
 
 Capture practice: run `sudo ./lab.sh exec r1 tcpdump -n -i eth0 -c 20` while pinging, then match what you see with the [ARP](../protocols/arp.md), [IPv4 & ICMP](../protocols/ipv4-icmp.md) and [IPv6 & Neighbor Discovery](../protocols/ipv6-ndp.md) pages.
 
-Offline review practice: save the output of the read-only commands that `netkit collect` lists for Linux from inside `r1`, then run the [netkit toolkit](../toolkit/README.md) checks against the saved files.
+Offline review practice: save the output of the read-only commands that `netkit collect` lists for Linux from inside `r1`, then run the [netkit toolkit](../toolkit/README.md) checks against the saved files. With the namespace lab up, `./collect-with-netkit.sh` (run as an ordinary user with `sudo` rights, not as root) does this over a real SSH session and removes its keys and server afterwards.
+
+## Check a Page's Commands Against Real Software
+
+`check_page_commands.py` reads the inspection table of a platform page and runs each command, so a command that the installed software rejects is found by a machine and not by a reader.
+
+```bash
+python check_page_commands.py --list
+python check_page_commands.py --profile linux --runner sudo
+```
+
+Without `--profile` it runs nothing. A command runs only if it matches the read-only patterns in [page-command-profiles.json](page-command-profiles.json); anything else is reported as failed and not executed. No shell is involved. Profiles exist for Linux, FRRouting and Open vSwitch, the three platforms that can be installed on a disposable runner. Vendor platforms have no profile, because there is nothing to run them on.
 
 ## See Also
 

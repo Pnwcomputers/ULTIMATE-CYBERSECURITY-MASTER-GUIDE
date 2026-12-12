@@ -77,7 +77,7 @@ Capture on a trunk or a mirror of one. A capture on an end host usually does not
 | `vlan.id == 10` | Whether frames for the VLAN are present on this trunk at all |
 | `vlan` | Everything tagged; untagged frames on the same link belong to the native VLAN |
 | `eth.addr == 00:00:5e:00:53:10 and vlan` | Which tag one host's frames carry |
-| `vlan.etype == 0x8100` | Double-tagged frames, which are unexpected on an ordinary enterprise trunk |
+| `vlan.etype == 0x8100` | Frames with two `0x8100` tags, which are unexpected on an ordinary enterprise trunk. Provider QinQ with an outer `0x88a8` tag is not selected by this filter |
 | `arp and vlan.id == 10` | Whether ARP crosses the trunk in that VLAN in both directions |
 
 ## Changes That Need Approval

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Router &amp; Firewall Inspection Commands by Platform</title>
 <style>
-@page { size: letter landscape; margin: 0.45in; }
+@page { size: landscape; margin: 0.45in; }
 * { box-sizing: border-box; }
 html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 7.6pt; color: #000; background: #fff; }
 body { margin: 0 auto; padding: 0.45in; max-width: 11in; }
@@ -56,7 +56,7 @@ footer { border-top: 0.5pt solid #000; margin-top: 4pt; padding-top: 2pt; font-s
 <tr><td>VyOS</td><td><code>show interfaces</code></td><td><code>show arp</code></td><td><code>show ip route</code></td><td><code>show log</code></td><td><code>show configuration commands</code></td></tr>
 <tr><td>Ubiquiti EdgeOS</td><td><code>show interfaces</code></td><td><code>show arp</code></td><td><code>show ip route</code></td><td><code>show log</code></td><td><code>show configuration commands</code></td></tr>
 <tr><td>MikroTik RouterOS</td><td><code>/ip/address/print</code></td><td><code>/ip/arp/print</code></td><td><code>/ip/route/print detail</code></td><td><code>/log/print</code></td><td><code>/export</code></td></tr>
-<tr><td>FRRouting (vtysh)</td><td><code>show interface brief</code></td><td><code>show ip neighbor</code></td><td><code>show ip route</code></td><td><code>show logging</code></td><td><code>show running-config</code></td></tr>
+<tr><td>FRRouting (vtysh)</td><td><code>show interface brief</code></td><td><code>show ip neigh</code></td><td><code>show ip route</code></td><td><code>show logging</code></td><td><code>show running-config</code></td></tr>
 <tr><td>OpenBSD</td><td><code>ifconfig</code></td><td><code>arp -an</code></td><td><code>route -n show -inet</code></td><td>—</td><td>—</td></tr>
 <tr><td>pfSense, OPNsense (shell)</td><td><code>ifconfig -a</code></td><td><code>arp -an</code></td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>OpenWrt</td><td><code>ubus call network.interface dump</code></td><td><code>ip neigh show</code></td><td><code>ip route show</code></td><td><code>logread</code></td><td>—</td></tr>

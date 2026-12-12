@@ -16,11 +16,13 @@ local_notes.md
 # This reviewed, data-only manifest is intentionally version-controlled.
 !Scripts/tool_pins.conf
 # Reviewed, data-only lab definitions. Kathara requires the name lab.conf and
-# FRRouting reads frr.conf; they hold documentation-range addresses and no
+# FRRouting reads frr.conf and vtysh.conf; they hold documentation-range addresses and no
 # credentials. validate_labs.py and the Network CLI workflow check them.
 !Documentation/Network-CLI/labs/kathara-routed/lab.conf
 !Documentation/Network-CLI/labs/containerlab-ospf/r1/frr.conf
 !Documentation/Network-CLI/labs/containerlab-ospf/r2/frr.conf
+!Documentation/Network-CLI/labs/containerlab-ospf/r1/vtysh.conf
+!Documentation/Network-CLI/labs/containerlab-ospf/r2/vtysh.conf
 *.key
 *.pem
 secrets/

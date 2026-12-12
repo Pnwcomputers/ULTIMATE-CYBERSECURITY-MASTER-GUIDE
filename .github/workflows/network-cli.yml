@@ -3,8 +3,12 @@ name: Network CLI library (tests, filters, labs)
 # Checks the Network CLI library: the netkit toolkit against fixtures and mocks,
 # the generated filter catalog and printable sheets, the playbook command
 # cross-check, every display filter compiled by TShark, static lab validation,
-# and one real build of the namespace lab on the throwaway runner.
-# Nothing here contacts a network device.
+# and a real build of each practice lab on a throwaway runner: Linux
+# namespaces, Mininet, Kathara, and Containerlab with FRRouting. The lab jobs
+# also run the inspection commands from the Linux, Open vSwitch and FRRouting
+# pages against those real implementations, and point the netkit collector at
+# an OpenSSH server inside the namespace lab.
+# Nothing here contacts a network device or any address outside the labs.
 
 on:
   pull_request:
@@ -30,6 +34,9 @@ concurrency:
 
 env:
   NETCLI_DIR: Documentation/Network-CLI
+  # Containerlab release binary, checked against the project's checksums.txt.
+  CLAB_VERSION: 0.83.0
+  CLAB_SHA256: 1ee43b8fd5979d8baa205e267480d69177f7461b2d1bf512df144800c08cfe2c
 
 jobs:
   offline-checks:
@@ -62,6 +69,9 @@ jobs:
       - name: Filter catalog matches the protocol pages
         working-directory: ${{ env.NETCLI_DIR }}/protocols
         run: python -B filter_catalog.py
+      - name: Synthetic capture and recorded filter results unit tests
+        working-directory: ${{ env.NETCLI_DIR }}/protocols
+        run: python -B -m unittest discover -s . -p 'test_*.py' -v
       - name: Printable sheets match sheets.json
         working-directory: ${{ env.NETCLI_DIR }}/printables
         run: python -B build_printables.py
@@ -70,7 +80,7 @@ jobs:
         run: python -B -m unittest discover -s . -p 'test_*.py' -v
 
   display-filters:
-    name: Compile every protocol-library display filter with TShark
+    name: Compile every protocol-library display filter and run it against a synthetic capture
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -89,6 +99,9 @@ jobs:
           sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark
       - name: Compile every display filter expression
         run: python -B tools/check_wireshark_filters.py --catalog "$NETCLI_DIR/protocols/wireshark-filters.tsv"
+      - name: Every filter selects the recorded frames of the synthetic capture
+        working-directory: ${{ env.NETCLI_DIR }}/protocols
+        run: python -B capture_check.py
 
   namespace-lab:
     name: Build, test and remove the namespace lab
@@ -101,7 +114,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Shell syntax
-        run: bash -n "$NETCLI_DIR/labs/netns-routed/lab.sh"
+        run: |
+          bash -n "$NETCLI_DIR/labs/netns-routed/lab.sh"
+          bash -n "$NETCLI_DIR/labs/netns-routed/collect-with-netkit.sh"
       - name: Host interfaces before the lab
         run: ip -o link show | cut -d' ' -f2 | sort > "$RUNNER_TEMP/links-before.txt"
       - name: Build the lab
@@ -110,6 +125,21 @@ jobs:
       - name: Run the lab's connectivity and isolation checks
         working-directory: ${{ env.NETCLI_DIR }}/labs/netns-routed
         run: sudo ./lab.sh test
+      - name: Linux page inspection commands are accepted by this host
+        working-directory: ${{ env.NETCLI_DIR }}/labs
+        run: |
+          ip -V
+          python3 -B check_page_commands.py --profile linux --runner sudo
+      - name: Install an OpenSSH server for the collection test
+        run: |
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq openssh-server
+          ssh -V
+      - name: Collect a snapshot from the lab router with netkit over SSH
+        # sshd runs inside the r1 namespace on 192.0.2.1 only; the client runs
+        # inside pc1. Keys are generated for this step and deleted by it.
+        working-directory: ${{ env.NETCLI_DIR }}/labs/netns-routed
+        run: ./collect-with-netkit.sh
       - name: Lab state
         if: always()
         working-directory: ${{ env.NETCLI_DIR }}/labs/netns-routed
@@ -127,3 +157,276 @@ jobs:
           fi
           ip -o link show | cut -d' ' -f2 | sort > "$RUNNER_TEMP/links-after.txt"
           diff -u "$RUNNER_TEMP/links-before.txt" "$RUNNER_TEMP/links-after.txt"
+
+  mininet-lab:
+    name: Run the Mininet lab and the Open vSwitch page commands
+    # Mininet and Open vSwitch come from the Ubuntu 24.04 archive; the step
+    # prints the versions that were installed.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Mininet and Open vSwitch
+        run: |
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq mininet openvswitch-switch
+          sudo systemctl start openvswitch-switch
+          dpkg-query -W mininet openvswitch-switch
+          sudo ovs-vsctl --version
+      - name: Host interfaces and bridges before the lab
+        run: |
+          ip -o link show | cut -d' ' -f2 | sort > "$RUNNER_TEMP/links-before.txt"
+          sudo ovs-vsctl list-br | sort > "$RUNNER_TEMP/bridges-before.txt"
+      - name: Build the lab, ping every pair, tear down
+        working-directory: ${{ env.NETCLI_DIR }}/labs/mininet-routed
+        # The system interpreter: that is where the Ubuntu package installs
+        # the mininet module.
+        run: sudo /usr/bin/python3 topo.py --test
+      - name: Remove anything an interrupted run left
+        if: always()
+        run: sudo mn -c
+      - name: Nothing is left behind
+        if: always()
+        run: |
+          ip -o link show | cut -d' ' -f2 | sort > "$RUNNER_TEMP/links-after.txt"
+          sudo ovs-vsctl list-br | sort > "$RUNNER_TEMP/bridges-after.txt"
+          diff -u "$RUNNER_TEMP/links-before.txt" "$RUNNER_TEMP/links-after.txt"
+          diff -u "$RUNNER_TEMP/bridges-before.txt" "$RUNNER_TEMP/bridges-after.txt"
+      - name: Scratch bridge for the Open vSwitch page commands
+        # One bridge with one internal port and no physical interface.
+        run: sudo ovs-vsctl add-br nclabbr0 -- add-port nclabbr0 nclabp0 -- set Interface nclabp0 type=internal
+      - name: Open vSwitch page inspection commands are accepted by this version
+        working-directory: ${{ env.NETCLI_DIR }}/labs
+        run: /usr/bin/python3 -B check_page_commands.py --profile open-vswitch --runner sudo
+      - name: Remove the scratch bridge
+        if: always()
+        run: sudo ovs-vsctl --if-exists del-br nclabbr0
+
+  kathara-lab:
+    name: Run the Kathara lab
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install Kathara from the hash-locked requirements file
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r "$NETCLI_DIR/labs/requirements-kathara-lab.txt"
+          python -m kathara --version
+          docker version --format 'docker client {{.Client.Version}} server {{.Server.Version}}'
+      - name: Kathara accepts the lab definition (dry run)
+        run: python -m kathara lstart --print -d "$NETCLI_DIR/labs/kathara-routed"
+      - name: Start the lab
+        run: python -m kathara lstart --noterminals -d "$NETCLI_DIR/labs/kathara-routed"
+      - name: Lab state
+        run: |
+          python -m kathara linfo -d "$NETCLI_DIR/labs/kathara-routed"
+          docker ps --format '{{.Names}} {{.Image}}'
+          docker image inspect kathara/base --format '{{index .RepoDigests 0}}'
+      - name: pc1 and pc2 reach each other through r1
+        run: |
+          lab="$NETCLI_DIR/labs/kathara-routed"
+          # The startup files may still be running; retry for up to a minute.
+          for attempt in $(seq 1 30); do
+            if python -m kathara exec -d "$lab" pc1 "ping -c 1 -W 2 198.51.100.10"; then
+              break
+            fi
+            if [ "$attempt" -eq 30 ]; then
+              echo 'pc1 never reached pc2' >&2
+              exit 1
+            fi
+            sleep 2
+          done
+          python -m kathara exec -d "$lab" pc1 "ping -c 3 -W 2 198.51.100.10"
+          python -m kathara exec -d "$lab" pc2 "ping -c 3 -W 2 192.0.2.10"
+          python -m kathara exec -d "$lab" pc1 "ip route show"
+          python -m kathara exec -d "$lab" r1 "sysctl net.ipv4.ip_forward"
+      - name: No device has an address or route outside the lab
+        run: |
+          lab="$NETCLI_DIR/labs/kathara-routed"
+          for device in pc1 r1 pc2; do
+            python -m kathara exec -d "$lab" "$device" "ip -o -4 address show" | tee "$RUNNER_TEMP/$device-addresses.txt"
+            if grep -v -E 'inet (127\.|192\.0\.2\.|198\.51\.100\.)' "$RUNNER_TEMP/$device-addresses.txt" | grep -q 'inet '; then
+              echo "$device has an address outside the documentation ranges" >&2
+              exit 1
+            fi
+          done
+          # r1 has no default route, so an address outside both subnets is unreachable.
+          if python -m kathara exec -d "$lab" pc1 "ping -c 1 -W 2 203.0.113.1"; then
+            echo 'pc1 reached an address outside the lab' >&2
+            exit 1
+          fi
+      - name: Stop the lab
+        if: always()
+        run: python -m kathara lclean -d "$NETCLI_DIR/labs/kathara-routed"
+      - name: Nothing is left behind
+        if: always()
+        run: |
+          docker ps -a --format '{{.Names}}' | tee "$RUNNER_TEMP/containers-after.txt"
+          if grep -q '^kathara' "$RUNNER_TEMP/containers-after.txt"; then
+            echo 'Kathara devices remain after lclean' >&2
+            exit 1
+          fi
+
+  containerlab-ospf-lab:
+    name: Run the Containerlab OSPF lab and the FRRouting page commands
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Containerlab (SHA-256 verified)
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/containerlab.tar.gz" "https://github.com/srl-labs/containerlab/releases/download/v${CLAB_VERSION}/containerlab_${CLAB_VERSION}_linux_amd64.tar.gz"
+          echo "${CLAB_SHA256}  $RUNNER_TEMP/containerlab.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/containerlab"
+          tar -xzf "$RUNNER_TEMP/containerlab.tar.gz" -C "$RUNNER_TEMP/containerlab" containerlab
+          sudo install -m 0755 "$RUNNER_TEMP/containerlab/containerlab" /usr/local/bin/containerlab
+          containerlab version
+          docker version --format 'docker client {{.Client.Version}} server {{.Server.Version}}'
+      - name: Deploy the lab
+        working-directory: ${{ env.NETCLI_DIR }}/labs/containerlab-ospf
+        run: sudo containerlab deploy -t nclab-ospf.clab.yml
+      - name: Image digests and FRRouting version in use
+        run: |
+          docker image inspect quay.io/frrouting/frr:10.5.1 --format '{{index .RepoDigests 0}}'
+          docker image inspect alpine:3.22 --format '{{index .RepoDigests 0}}'
+          docker exec clab-nclab_ospf-r1 vtysh -c 'show version' | tee "$RUNNER_TEMP/frr-version.txt"
+          # The image reports itself as "10.5.1_git".
+          grep -q '^FRRouting 10\.5\.1' "$RUNNER_TEMP/frr-version.txt"
+      - name: Both routers loaded their configuration
+        run: |
+          for router in r1 r2; do
+            docker exec "clab-nclab_ospf-$router" vtysh -c 'show running-config' | tee "$RUNNER_TEMP/$router-running.txt"
+            grep -q '^ ip ospf area 0' "$RUNNER_TEMP/$router-running.txt"
+            grep -q '^ ospf router-id 203\.0\.113\.' "$RUNNER_TEMP/$router-running.txt"
+          done
+      - name: OSPF adjacency reaches Full
+        run: |
+          for attempt in $(seq 1 45); do
+            docker exec clab-nclab_ospf-r1 vtysh -c 'show ip ospf neighbor' > "$RUNNER_TEMP/neighbors.txt" || true
+            if grep -q 'Full' "$RUNNER_TEMP/neighbors.txt"; then
+              break
+            fi
+            if [ "$attempt" -eq 45 ]; then
+              cat "$RUNNER_TEMP/neighbors.txt"
+              echo 'No Full adjacency after 90 seconds' >&2
+              exit 1
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/neighbors.txt"
+          grep -q '203\.0\.113\.2' "$RUNNER_TEMP/neighbors.txt"
+      - name: Each router learns the far subnet through OSPF and the hosts reach each other
+        run: |
+          for attempt in $(seq 1 30); do
+            if docker exec clab-nclab_ospf-r1 vtysh -c 'show ip route ospf' | grep -q '198\.51\.100\.0/24' &&
+               docker exec clab-nclab_ospf-r2 vtysh -c 'show ip route ospf' | grep -q '192\.0\.2\.0/24'; then
+              break
+            fi
+            if [ "$attempt" -eq 30 ]; then
+              echo 'OSPF routes did not appear within 60 seconds' >&2
+              exit 1
+            fi
+            sleep 2
+          done
+          docker exec clab-nclab_ospf-r1 vtysh -c 'show ip route'
+          docker exec clab-nclab_ospf-pc1 ping -c 3 -W 2 198.51.100.10
+          docker exec clab-nclab_ospf-pc2 ping -c 3 -W 2 192.0.2.10
+      - name: No node has a management interface or a Docker network
+        run: |
+          for node in r1 r2 pc1 pc2; do
+            mode="$(docker inspect --format '{{.HostConfig.NetworkMode}}' "clab-nclab_ospf-$node")"
+            echo "$node network mode: $mode"
+            [ "$mode" = "none" ]
+            docker exec "clab-nclab_ospf-$node" ip -o link show | tee "$RUNNER_TEMP/$node-links.txt"
+            if grep -q ' eth0[@:]' "$RUNNER_TEMP/$node-links.txt"; then
+              echo "$node has an eth0 management interface" >&2
+              exit 1
+            fi
+          done
+      - name: The hello-mismatch exercise behaves as the lab guide says
+        # Exercise table in labs/README.md: a 5-second hello on one side
+        # drops the adjacency after the dead interval and it does not re-form.
+        run: |
+          docker exec clab-nclab_ospf-r1 vtysh -c 'configure terminal' -c 'interface eth2' -c 'ip ospf hello-interval 5'
+          for attempt in $(seq 1 40); do
+            docker exec clab-nclab_ospf-r1 vtysh -c 'show ip ospf neighbor' > "$RUNNER_TEMP/neighbors-after.txt"
+            if ! grep -q '203\.0\.113\.2' "$RUNNER_TEMP/neighbors-after.txt"; then
+              break
+            fi
+            if [ "$attempt" -eq 40 ]; then
+              cat "$RUNNER_TEMP/neighbors-after.txt"
+              echo 'Adjacency still present 80 seconds after the hello mismatch' >&2
+              exit 1
+            fi
+            sleep 2
+          done
+          sleep 15
+          docker exec clab-nclab_ospf-r1 vtysh -c 'show ip ospf neighbor' | tee "$RUNNER_TEMP/neighbors-later.txt"
+          if grep -q '203\.0\.113\.2' "$RUNNER_TEMP/neighbors-later.txt"; then
+            echo 'Adjacency re-formed despite the hello mismatch' >&2
+            exit 1
+          fi
+      - name: Lab state
+        if: always()
+        working-directory: ${{ env.NETCLI_DIR }}/labs/containerlab-ospf
+        run: |
+          sudo containerlab inspect -t nclab-ospf.clab.yml || true
+          docker logs --tail 50 clab-nclab_ospf-r1 || true
+      - name: Destroy the lab
+        if: always()
+        working-directory: ${{ env.NETCLI_DIR }}/labs/containerlab-ospf
+        run: sudo containerlab destroy -t nclab-ospf.clab.yml --cleanup
+      - name: Start one FRRouting 10.5.1 container with more daemons, no network
+        # The lab routers run only zebra and ospfd. The page also lists BGP,
+        # OSPFv3 and BFD commands, so this container enables those daemons.
+        run: |
+          sed -e 's/^bgpd=no/bgpd=yes/' -e 's/^ospf6d=no/ospf6d=yes/' -e 's/^bfdd=no/bfdd=yes/' \
+            "$NETCLI_DIR/labs/containerlab-ospf/r1/daemons" > "$RUNNER_TEMP/daemons"
+          grep -c '=yes' "$RUNNER_TEMP/daemons"
+          docker run -d --name nclab-frr-check --network none \
+            --cap-add NET_ADMIN --cap-add NET_RAW --cap-add SYS_ADMIN \
+            -v "$RUNNER_TEMP/daemons:/etc/frr/daemons:ro" \
+            -v "$PWD/$NETCLI_DIR/labs/containerlab-ospf/r1/vtysh.conf:/etc/frr/vtysh.conf:ro" \
+            quay.io/frrouting/frr:10.5.1
+          for attempt in $(seq 1 30); do
+            if docker exec nclab-frr-check vtysh -c 'show bfd peers brief' >/dev/null 2>&1; then
+              break
+            fi
+            if [ "$attempt" -eq 30 ]; then
+              docker logs nclab-frr-check || true
+              echo 'FRRouting daemons did not start' >&2
+              exit 1
+            fi
+            sleep 2
+          done
+          docker exec nclab-frr-check vtysh -c 'show daemons'
+      - name: FRRouting page inspection commands are accepted by 10.5.1
+        working-directory: ${{ env.NETCLI_DIR }}/labs
+        run: python3 -B check_page_commands.py --profile frrouting --runner 'docker exec nclab-frr-check vtysh -c'
+      - name: The page's notes about absent commands hold on 10.5.1
+        run: |
+          for absent in 'show ip neighbor' 'show ipv6 neighbor' 'show debugging ospf'; do
+            docker exec nclab-frr-check vtysh -c "$absent" > "$RUNNER_TEMP/absent.txt" 2>&1 || true
+            cat "$RUNNER_TEMP/absent.txt"
+            grep -q '% Unknown command' "$RUNNER_TEMP/absent.txt"
+          done
+      - name: Remove the check container
+        if: always()
+        run: docker rm -f nclab-frr-check || true
+      - name: Nothing is left behind
+        if: always()
+        run: |
+          docker ps -a --format '{{.Names}}' | tee "$RUNNER_TEMP/containers-after.txt"
+          if grep -q -E '^(clab-nclab_ospf|nclab-frr-check)' "$RUNNER_TEMP/containers-after.txt"; then
+            echo 'Lab containers remain after teardown' >&2
+            exit 1
+          fi

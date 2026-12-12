@@ -55,12 +55,12 @@ Does the host have a link-local address?
 | [Juniper Junos](../juniper-junos.md) | `show interfaces terse` | `show ipv6 neighbors` | `show route table inet6.0` |
 | [Dell OS10](../dell-os10.md) | `show ipv6 interface brief` | `show ipv6 neighbors` | `show ipv6 route` |
 | [SONiC](../sonic.md) | `show ipv6 interfaces` | `show ndp` | `show ipv6 route` |
-| [FRRouting](../frrouting.md) | `show interface brief` | `show ipv6 neighbor` | `show ipv6 route`, `show ipv6 ospf6 neighbor` |
+| [FRRouting](../frrouting.md) | `show interface brief` | `ip -6 neigh show` (Linux shell; FRR has no IPv6 neighbor command) | `show ipv6 route`, `show ipv6 ospf6 neighbor` |
 | [VyOS](../vyos.md), [EdgeOS](../edgeos.md) | `show interfaces` | See the platform page | `show ipv6 route` |
 | [MikroTik RouterOS](../mikrotik-routeros.md) | `/ipv6/address/print` | `/ipv6/neighbor/print` | `/ipv6/route/print` |
 | [TP-Link Omada](../tp-link-omada.md) switch | See the platform page | See the platform page | `show ipv6 route` |
 | [FortiOS](../fortios.md) | `get system interface` | See the platform page | `diagnose ipv6 route list` |
-| [PAN-OS](../palo-alto-pan-os.md) | `show interface all` | `show neighbor interface` | `show routing route` |
+| [PAN-OS](../palo-alto-pan-os.md) | `show interface all` | `show neighbor interface ethernet1/3` | `show routing route` |
 | [Check Point Gaia](../check-point-gaia.md) | `show interfaces all` | `show neighbor dynamic-table` | `show ipv6 route static all` |
 | [SonicWall SonicOS](../sonicwall-sonicos.md) | `show interface ipv6 X1` | `show ndp entries` | `show route-policies ipv6` |
 | [OpenBSD](../openbsd.md), [pfSense](../pfsense.md), [OPNsense](../opnsense.md) | `ifconfig` | `ndp -an` | `netstat -rn -f inet6` |

@@ -2,7 +2,7 @@
 
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
 
-Reviewed 2026-12-11; documentation review, no device execution. Scope: pfSense CE and Plus; FreeBSD/PF shell tools supplement the supported appliance UI. Features, versions, DHCP backends and filesystem layout differ.
+Reviewed 2026-12-11 and re-checked 2026-12-12; documentation review, no device execution. The re-check read the FreeBSD manual sources for `pfctl`, `pf.conf`, `carp`, `setkey` and `wg`. Scope: pfSense CE and Plus; FreeBSD/PF shell tools supplement the supported appliance UI. Features, versions, DHCP backends and filesystem layout differ.
 
 ## Access
 
@@ -27,9 +27,16 @@ Use an approved console or restricted SSH session. The console menu normally off
 | `pfctl -sn` | Active main NAT rules |
 | `pfctl -ss` | States; potentially large and sensitive |
 | `pfctl -vvsr` | Verbose rule counters |
-| `ping -c 3 192.0.2.2` | Active authorized lab probe |
+| `pfctl -a '*' -sr` | Filter rules including every anchor, recursively |
+| `sysctl net.inet.carp.demotion` | CARP demotion counter; above zero, this node is advertising itself as less preferred |
+| `swanctl --list-sas` | IPsec security associations, on releases that use strongSwan's swanctl |
+| `swanctl --list-conns` | Loaded IPsec connection definitions |
+| `wg show` | WireGuard peers, latest handshake and transfer counters |
+| `ping -c 3 192.0.2.2` | Sends traffic; an active probe for an approved lab, not an inspection command |
 
-Use the actual appliance version shown in the dashboard or console banner; /etc/version is not a cross-product guarantee. Inspect DHCP leases and DNS resolver status via the UI rather than assuming a specific backend. PF anchors and generated rules mean main rules alone are not a complete policy audit. Existing states may continue after a rule change. Do not flush state or counters to diagnose production traffic without approval.
+Use the actual appliance version shown in the dashboard or console banner; /etc/version is not a cross-product guarantee. Inspect DHCP leases and DNS resolver status via the UI rather than assuming a specific backend. PF anchors and generated rules mean main rules alone are not a complete policy audit; `pfctl -a '*' -sr` walks the anchors. On FreeBSD's PF the first matching `nat` or `rdr` rule decides the translation, while for filter rules the last match decides unless the rule uses `quick`. Rules made on the interface tabs are generated with `quick`, which is why they behave top-down; floating rules are `quick` only when that option is ticked. Existing states may continue after a rule change. Do not flush state or counters to diagnose production traffic without approval.
+
+`wg show` prints private and preshared keys as `(hidden)` unless `WG_HIDE_KEYS=never` is set, but `wg show IF dump`, `wg show IF private-key`, `wg show IF preshared-keys` and `wg showconf IF` print them. `setkey -D` lists IPsec associations and can include key material. Keep that output out of tickets.
 
 ## Configuration lifecycle
 

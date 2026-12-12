@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wireshark Display Filters for Network Troubleshooting</title>
 <style>
-@page { size: letter landscape; margin: 0.45in; }
+@page { size: landscape; margin: 0.45in; }
 * { box-sizing: border-box; }
 html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 7.6pt; color: #000; background: #fff; }
 body { margin: 0 auto; padding: 0.45in; max-width: 11in; }
@@ -49,7 +49,7 @@ footer { border-top: 0.5pt solid #000; margin-top: 4pt; padding-top: 2pt; font-s
 <tr><td><code>eth.addr == 02:00:5e:00:53:01</code></td><td>Frames to or from one MAC address</td></tr>
 <tr><td><code>eth.dst == ff:ff:ff:ff:ff:ff</code></td><td>Broadcast frames</td></tr>
 <tr><td><code>vlan.id == 10</code></td><td>Frames tagged for VLAN 10</td></tr>
-<tr><td><code>vlan.etype == 0x8100</code></td><td>Double-tagged frames (a tag inside a tag)</td></tr>
+<tr><td><code>vlan.etype == 0x8100</code></td><td>Double-tagged frames in which both tags use 0x8100, the VLAN-hopping pattern</td></tr>
 <tr><td><code>frame.len &gt; 1518 and not vlan</code></td><td>Oversize untagged frames, often capture offload artefacts or jumbo frames</td></tr>
 </tbody>
 </table>

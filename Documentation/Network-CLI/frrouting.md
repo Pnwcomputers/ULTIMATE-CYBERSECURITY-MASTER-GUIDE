@@ -5,7 +5,7 @@ _Last reviewed: 2026-12-11_
 [Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
 
 > [!NOTE]
-> Documentation review of the FRRouting user guide. Release 10.7 was current; the commands were read from the `latest` documentation, which tracks development, and were not compared line by line with the 10.7 branch. Nothing was executed.
+> Documentation review of the FRRouting user guide, read from the `latest` documentation, which tracks development; release 10.7 was current. The inspection table below is also executed: the [Network CLI workflow](../../.github/workflows/network-cli.yml) runs every command in it through `vtysh` in the `quay.io/frrouting/frr:10.5.1` container image and fails if FRRouting rejects one. On 2026-12-12 it accepted 23 of 23. That proves each command parses and runs on 10.5.1 in a small lab; it says nothing about other releases, about output on a production router, or about the commands outside that table.
 
 Scope: FRRouting on Linux, and platforms that embed it, including [SONiC](sonic.md), [VyOS](vyos.md), [Proxmox VE](proxmox-ve.md) SDN and [OPNsense](opnsense.md) or [pfSense](pfsense.md) with the FRR package. Where a platform generates the FRR configuration, change it through that platform.
 
@@ -25,8 +25,7 @@ Run inside `vtysh`, or from the shell as `vtysh -c 'COMMAND'`.
 | `show ip route summary` | Route counts per protocol |
 | `show ip route vrf NAME` | Routes in one VRF |
 | `show ip forward` | Whether IPv4 forwarding is enabled |
-| `show ip neighbor` | IPv4 neighbor table as zebra sees it |
-| `show ipv6 neighbor` | IPv6 neighbor table |
+| `show ip neigh` | Neighbor entries zebra holds: interface, address, MAC and the number of policy-routing rules using each |
 | `show ip ospf` | OSPF process and area state |
 | `show ip ospf interface` | OSPF interface state, timers and network type |
 | `show ip ospf neighbor` | OSPF neighbors and adjacency state |
@@ -38,7 +37,7 @@ Run inside `vtysh`, or from the shell as `vtysh -c 'COMMAND'`.
 | `show bgp l2vpn evpn route` | EVPN routes |
 | `show evpn vni` | VXLAN network identifiers known to zebra |
 | `show bfd peers brief` | BFD sessions |
-| `show debugging ospf` | Which OSPF debugs are on |
+| `show debugging` | Which debugs are on, for every running daemon |
 
 Most `show` commands accept a trailing `json` keyword:
 
@@ -47,6 +46,8 @@ vtysh -c 'show ip route 192.0.2.0/24 json'
 ```
 
 The user guide notes that the older `show ip bgp` command structure may be removed in future; prefer `show bgp`.
+
+Two commands that look as if they should exist do not. FRR 10.5.1 has `show ip neigh` but no `show ip neighbor` and no IPv6 form; read the kernel's neighbor cache from the shell with `ip neigh show` or `ip -6 neigh show` (see [Linux networking](linux-networking.md)). The OSPF chapter documents `show debugging ospf`, but that form belongs to the `ospfd` daemon's own terminal: `vtysh` only defines `show debugging`, which asks every daemon.
 
 ## Configuration Model & Change Control
 
@@ -98,7 +99,8 @@ To preview what a file would change without applying it:
 ## Not Verified
 
 - `show bgp l2vpn evpn summary` and `copy FILE running-config` semantics.
-- Differences between the `latest` documentation and the 10.7 release branch.
+- Differences between the `latest` documentation and the 10.7 release branch. The inspection table is checked on 10.5.1 only.
+- The configuration and state-changing commands on this page were not executed.
 
 ## References
 

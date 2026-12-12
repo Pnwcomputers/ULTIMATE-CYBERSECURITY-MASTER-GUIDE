@@ -27,7 +27,7 @@ Does a NAT rule match it?  (rule order, interface, zones, addresses, ports)
 ## Step by Step
 
 1. **Draw the flow with four addresses**: source and destination before translation, source and destination after. Most NAT faults are one of those four being different from what someone assumed.
-2. **Find the matching rule.** NAT rules are evaluated in order on almost every platform. Use a policy-test command where the platform has one; it is safer and faster than generating traffic.
+2. **Find the matching rule.** NAT rules are evaluated in order on almost every platform, and on most of them the first match wins; OpenBSD is the exception described under the table. Use a policy-test command where the platform has one; it is safer and faster than generating traffic.
 3. **Read the translation or state table** for the flow while it is being attempted.
 4. **Check which addresses the security policy expects.** Platforms differ on whether filter rules see addresses before or after translation, and it differs again between source and destination NAT. The platform page says which.
 5. **Check the return path.** The reply must pass back through the same device, or the same cluster, that created the translation. A server whose default gateway is a different router sends replies around the NAT.
@@ -37,20 +37,22 @@ Does a NAT rule match it?  (rule order, interface, zones, addresses, ports)
 | Platform | NAT Rules | Translations or States | Test Without Traffic |
 |---|---|---|---|
 | [PAN-OS](../palo-alto-pan-os.md) | `show running nat-policy` | `show session id 12345`, `show running ippool` | `test nat-policy-match`, `test security-policy-match` |
-| [FortiOS](../fortios.md) | `show firewall policy`, `show firewall central-snat-map` | `diagnose sys session stat` | See the platform page |
+| [FortiOS](../fortios.md) | `show firewall policy`, `show firewall central-snat-map` | `diagnose sys session stat`, `diagnose sys session list` | See the platform page |
 | [SonicWall SonicOS](../sonicwall-sonicos.md) | `show nat-policies` | `show firewall connection-status` | Not found in the documentation reviewed |
 | [Check Point Gaia](../check-point-gaia.md) | On the Management Server | `fw ctl conntab`, `fw ctl pstat` (Expert mode) | Not found in the documentation reviewed |
-| [Cisco ASA](../cisco-asa.md) | `show nat` | `show xlate count`, `show conn count` | See the platform page |
+| [Cisco ASA](../cisco-asa.md) | `show nat` | `show xlate count`, `show xlate`, `show conn count` | `packet-tracer` simulates a packet; it is an active test |
 | [Cisco IOS XE](../cisco-ios-xe.md) | `show running-config` | `show ip nat translations` | Not applicable |
 | [Juniper Junos](../juniper-junos.md) SRX | `show security nat source rule all` | `show security flow session summary` | See the platform page |
 | [MikroTik RouterOS](../mikrotik-routeros.md) | `/ip/firewall/nat/print stats` | See the platform page | Not applicable |
 | [EdgeOS](../edgeos.md) | `show nat rules` | See the platform page | Not applicable |
-| [OpenBSD](../openbsd.md) | `pfctl -sr` | `pfctl -ss` | `pfctl -nf /etc/pf.conf` checks syntax only |
+| [OpenBSD](../openbsd.md) | `pfctl -sr`, `pfctl -a '*' -sr` | `pfctl -ss` | `pfctl -nf /etc/pf.conf` checks syntax only |
 | [pfSense](../pfsense.md), [OPNsense](../opnsense.md) | `pfctl -sn` | `pfctl -ss` | Not applicable |
 | [Linux](../linux-networking.md), [OpenWrt](../openwrt.md) | `nft list ruleset` | `conntrack -L` where conntrack-tools is installed | Not applicable |
 | [Proxmox VE](../proxmox-ve.md) | `iptables-save` or `nft list ruleset` | As Linux | `pve-firewall compile` shows generated filter rules |
 
 On OpenBSD, translation is written as part of ordinary `pass` and `match` rules (`nat-to`, `rdr-to`), so `pfctl -sr` shows it; the FreeBSD-based appliances keep separate NAT rules shown by `pfctl -sn`.
+
+Rule order also differs. On the FreeBSD-based appliances the first matching `nat` or `rdr` rule decides. On OpenBSD the last matching `pass` rule decides unless a rule uses `quick`, and a `match` rule with `nat-to` or `rdr-to` translates as soon as it matches, so the rules after it see the translated address. Where the table below says an earlier rule matched, on OpenBSD look for a later one.
 
 ## Reading the Evidence
 

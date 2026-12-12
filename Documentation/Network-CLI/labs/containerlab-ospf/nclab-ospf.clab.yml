@@ -20,6 +20,7 @@ topology:
       binds:
         - r1/daemons:/etc/frr/daemons
         - r1/frr.conf:/etc/frr/frr.conf
+        - r1/vtysh.conf:/etc/frr/vtysh.conf
     r2:
       kind: linux
       image: quay.io/frrouting/frr:10.5.1
@@ -28,6 +29,7 @@ topology:
       binds:
         - r2/daemons:/etc/frr/daemons
         - r2/frr.conf:/etc/frr/frr.conf
+        - r2/vtysh.conf:/etc/frr/vtysh.conf
     pc1:
       kind: linux
       image: alpine:3.22

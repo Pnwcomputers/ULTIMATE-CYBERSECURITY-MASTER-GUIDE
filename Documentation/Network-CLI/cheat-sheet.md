@@ -62,8 +62,8 @@ See [UniFi](unifi.md), [EdgeOS](edgeos.md), [pfSense](pfsense.md), [OPNsense](op
 | [NX-OS](cisco-nx-os.md) | `show version` | `show interface brief` | `show ip route` |
 | [IOS XR](cisco-ios-xr.md) | `show version` | `show interfaces brief` | `show route` |
 | [ASA](cisco-asa.md) | `show version` | `show interface ip brief` | `show route`; `show access-list` |
-| [Linux](linux-networking.md) | `uname -a` | `ip -br addr` | `ip route show`; `nft list ruleset` |
-| [Windows](windows-networking.md) | `Get-ComputerInfo` | `Get-NetIPConfiguration` | `Get-NetRoute`; `Get-NetFirewallProfile` |
+| [Linux](linux-networking.md) | `uname -a` | `ip -br addr` | `ip route show table all`; `nft list ruleset` |
+| [Windows](windows-networking.md) | `Get-ComputerInfo` | `Get-NetIPConfiguration -Detailed` | `Get-NetRoute`; `Get-NetFirewallProfile` |
 | [Arista EOS](arista-eos.md) | `show version` | `show interfaces status` | `show ip route`; `show ip access-lists` |
 | [Dell OS10](dell-os10.md) | `show version` | `show interface status` | `show ip route` |
 | [Cisco Business 350 / Catalyst 1300](cisco-business.md) | `show version` | `show interfaces status` | `show ip route`; `show access-lists` |

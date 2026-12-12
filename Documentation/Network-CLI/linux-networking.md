@@ -8,6 +8,7 @@ Scope: Linux hosts with iproute2 and optional nftables, systemd-resolved, Networ
 
 | Command | Purpose |
 |---|---|
+| `uname -a` | Kernel name, release and architecture |
 | `ip -br link` | Link summary |
 | `ip -br addr` | Address summary |
 | `ip -s link` | Interface counters |

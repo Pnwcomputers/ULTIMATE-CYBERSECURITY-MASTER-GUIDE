@@ -38,16 +38,18 @@ Can the two endpoints reach each other on the outer addresses?
 | Platform | Tunnel & Association State |
 |---|---|
 | [PAN-OS](../palo-alto-pan-os.md) | `show vpn ike-sa`, `show vpn ipsec-sa`, `show vpn flow` |
-| [FortiOS](../fortios.md) | `get vpn ipsec tunnel summary` |
+| [FortiOS](../fortios.md) | `get vpn ipsec tunnel summary`, `diagnose vpn ike gateway list`, `diagnose vpn tunnel list` |
 | [SonicWall SonicOS](../sonicwall-sonicos.md) | `show vpn tunnels`, `show vpn policies` |
 | [Check Point Gaia](../check-point-gaia.md) | `vpn tu tlist` (Expert mode) |
 | [TP-Link Omada](../tp-link-omada.md) gateway | `show crypto ipsec sa map_name` |
 | [Linux](../linux-networking.md) with WireGuard | `wg show` |
 | [Linux](../linux-networking.md) with strongSwan | `swanctl --list-sas`, `ip xfrm policy` |
-| [pfSense](../pfsense.md), [OPNsense](../opnsense.md) | Status pages in the appliance interface; `ifconfig -a` for tunnel interfaces |
-| [OpenBSD](../openbsd.md), [MikroTik RouterOS](../mikrotik-routeros.md), [Cisco IOS XE](../cisco-ios-xe.md), [Cisco ASA](../cisco-asa.md), [Juniper Junos](../juniper-junos.md) | Not yet covered on the platform pages; use the vendor's IPsec reference |
+| [Cisco ASA](../cisco-asa.md) | `show crypto ikev2 sa`, `show crypto ipsec sa`, `show vpn-sessiondb` |
+| [OpenBSD](../openbsd.md) | `ipsecctl -sa`, `ikectl show sa`, `ifconfig wg0` |
+| [pfSense](../pfsense.md), [OPNsense](../opnsense.md) | Status pages in the appliance interface; `swanctl --list-sas`, `wg show`, and `ifconfig -a` for tunnel interfaces |
+| [MikroTik RouterOS](../mikrotik-routeros.md), [Cisco IOS XE](../cisco-ios-xe.md), [Juniper Junos](../juniper-junos.md) | Not yet covered on the platform pages; use the vendor's IPsec reference |
 
-`wg show` prints the latest handshake time and transfer counters per peer and hides private keys by default. `ip xfrm state` prints key material; do not capture its output into a ticket. The `wg` and `swanctl` commands are standard tools for those implementations and were not part of the vendor-documentation review.
+`wg show` prints the latest handshake time and transfer counters per peer, and prints private and preshared keys as `(hidden)` unless `WG_HIDE_KEYS=never` is set. The `dump`, `private-key` and `preshared-keys` forms of `wg show`, and `wg showconf`, print the keys. `ip xfrm state` prints key material, `ipsecctl -k` does on OpenBSD, and `setkey -D` can on FreeBSD; do not capture that output into a ticket. The `wg` and `swanctl` commands are standard tools for those implementations and were not part of the vendor-documentation review.
 
 ## Reading the Evidence
 
