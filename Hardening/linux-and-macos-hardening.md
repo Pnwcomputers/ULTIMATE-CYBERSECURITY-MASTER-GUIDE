@@ -66,7 +66,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 |---|---|
 | [macOS Security Compliance Project (mSCP)](https://github.com/usnistgov/macos_security) | Joint NIST, NASA, DISA and Los Alamos project; generates guidance, audit/fix scripts and MDM configuration profiles. Supports macOS 26 Tahoe with CIS Level 1 & 2, NIST 800-53, 800-171, CMMC and other baselines. Authoritative through [NIST SP 800-219r1](https://csrc.nist.gov/projects/macos-security) |
 | CIS Apple macOS 26 (Tahoe) Benchmark | Also produced through mSCP |
-| DISA Apple macOS 26 STIG | Final since February 2026 ([NCP](https://ncp.nist.gov/checklist/1308)) |
+| DISA Apple macOS 26 STIG | V1R1 released September 11, 2025; V1R3 (July 1, 2026) was the latest release when checked in December 2026 ([NCP](https://ncp.nist.gov/checklist/1308)) |
 
 ```bash
 # mSCP: generate a CIS Level 1 baseline (from the project's quick guide)
