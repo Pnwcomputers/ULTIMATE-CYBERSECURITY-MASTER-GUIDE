@@ -87,6 +87,7 @@ Recent attacks on water, energy and other sectors have mostly used basic weaknes
 - [Zero Trust Architecture](./zero-trust-architecture.md)
 - [Wireshark Master Filters](../Documentation/wireshark-master-filters.md) (includes Modbus filters)
 - [Vendor & Third-Party Risk](./vendor-and-third-party-risk.md), for integrator and vendor remote access
+- [Automotive & CAN Bus Security](../HardwareHacking/automotive-can-bus-security.md), another safety-critical embedded network without built-in authentication
 
 ## Sources
 

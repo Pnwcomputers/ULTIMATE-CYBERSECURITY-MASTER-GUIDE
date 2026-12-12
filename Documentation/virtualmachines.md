@@ -159,6 +159,7 @@ Use security tools only against systems you own or have explicit written authori
 - [Whonix and Kicksecure setup notes](../OPSEC/whonix-kicksecure-usb-guide.md)
 - [Docker operations and diagnostics](../ContainerSecurity/docker-cli-operations-reference.md)
 - [Homelab virtualization](../Homelab/README.md)
+- [Dynamic Malware Analysis](../ReverseEngineering/dynamic-malware-analysis.md) (isolated analysis VMs and sandboxes)
 
 ---
 

@@ -259,6 +259,7 @@ with real samples as the collection source.
 - [Reverse Engineering index](./README.md)
 - [Ghidra Master Guide](./ghidra-guide-index.md)
 - [OSINT & Threat Intelligence](../Tradecraft/osint-threat-intel.md)
+- [Dynamic Malware Analysis](./dynamic-malware-analysis.md), for detonating samples safely in an isolated lab
 - [Homelab](../Homelab/README.md)
 - [Incident Response](../IncidentResponse/README.md)
 - [GLOSSARY.md](../GLOSSARY.md)

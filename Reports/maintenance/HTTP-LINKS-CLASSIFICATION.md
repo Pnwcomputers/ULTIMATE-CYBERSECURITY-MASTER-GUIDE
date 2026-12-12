@@ -31,4 +31,4 @@ The [automated candidate triage](../../tools/maintenance_candidate_triage.py) pr
 
 ---
 
-[Documentation Index](../../Documentation/README.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md)
+[Maintenance index](README.md) · [Documentation Index](../../Documentation/README.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md)

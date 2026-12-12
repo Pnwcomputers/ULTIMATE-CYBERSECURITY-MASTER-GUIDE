@@ -95,6 +95,7 @@ Remove everything the attacker may have added. Review the full incident window, 
 - [Incident Response index](../../IncidentResponse/README.md)
 - [Detection Engineering](../../IncidentResponse/DetectionEngineering/README.md)
 - [Phishing analysis SOP](../../PlayBooks/sop_phishing_analysis.md)
+- [Microsoft Exchange checklist](../../Checklists/microsoft-exchange.md) (on-premises Exchange attack paths)
 
 ---
 

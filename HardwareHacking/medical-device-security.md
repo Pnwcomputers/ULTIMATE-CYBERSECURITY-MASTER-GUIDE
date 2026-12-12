@@ -51,6 +51,7 @@ For healthcare organizations, the practical benefit is that newer devices come w
 - [HIPAA Security Rule](../Compliance/hipaa-security-rule.md)
 - [OT, ICS & SCADA Security](../Hardening/ot-ics-security.md), which covers similar "can't patch, must stay up" constraints
 - [Ransomware Response Playbook](../PlayBooks/ransomware-response-playbook.md)
+- [Automotive & CAN Bus Security](./automotive-can-bus-security.md), the same regulator-driven secure-by-design shift in vehicles
 
 ## Sources
 

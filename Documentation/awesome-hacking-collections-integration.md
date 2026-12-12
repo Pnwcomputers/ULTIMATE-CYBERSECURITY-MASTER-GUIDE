@@ -48,4 +48,4 @@ Before using any linked project: verify the downstream owner, status, license, r
 
 If a source appears in two or more lists (e.g. SecLists, Suricata, Promptfoo, OSINT Framework), retain **one PNWC home guide** and cross-link it from other categories; do not duplicate implementation instructions. These links are **documentation integration**, not tested installations.
 
-**Related:** [Source register](upstream-security-projects-register.md) · [OSINT sources](../OSINT/awesome-osint-list-curated.md) · [Proxmox sensor visibility](../Homelab/proxmox-security-monitoring-visibility.md) · [CTF path](../PlayBooks/security-training-lab-pathways.md) · [Main README](../README.md) · [Legal](../LEGAL.md).
+**Related:** [Source register](upstream-security-projects-register.md) · [GitHub security playbooks & DevSecOps resources](../PlayBooks/GitHubPlaybooks.md) · [OSINT sources](../OSINT/awesome-osint-list-curated.md) · [Proxmox sensor visibility](../Homelab/proxmox-security-monitoring-visibility.md) · [CTF path](../PlayBooks/security-training-lab-pathways.md) · [Main README](../README.md) · [Legal](../LEGAL.md).
