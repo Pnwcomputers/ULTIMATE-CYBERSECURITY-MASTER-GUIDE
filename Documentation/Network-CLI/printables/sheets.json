@@ -1,0 +1,637 @@
+{
+ "meta": {
+  "reviewed": "2026-12-11",
+  "footer": "Network CLI library, Ultimate Cybersecurity Master Guide (CC BY 4.0). Compiled from vendor and standards documentation; not tested on live devices. Confirm against your platform and software version."
+ },
+ "sheets": [
+  {
+   "id": "troubleshooting-triage",
+   "title": "Network Troubleshooting Triage",
+   "subtitle": "Observe before changing anything. Every command on this sheet displays state unless it is marked active.",
+   "orientation": "portrait",
+   "columns": 2,
+   "blocks": [
+    {
+     "type": "list",
+     "title": "Ground Rules",
+     "ordered": true,
+     "items": ["Write down the symptom, who is affected, and when it last worked before touching a device.", "Find out what changed. Most faults follow a change.", "Use display commands first. Debugs, captures on busy links, clears and bounces need approval.", "Test one hypothesis at a time and record the result, including the ones that fail.", "Any configuration change needs a ticket, an approver and a written rollback."]
+    },
+    {
+     "type": "table",
+     "title": "Work Up the Stack",
+     "head": ["Layer", "Question", "Evidence"],
+     "rows": [
+      ["Physical", "Is the link up at the expected speed and duplex?", "Interface status, error and discard counters, optic levels"],
+      ["Data link", "Is the port in the right VLAN? Is the MAC learned where expected?", "VLAN membership, trunk allowed list, MAC table, spanning-tree state"],
+      ["Addressing", "Does the host have the right address, mask and gateway?", "Host IP configuration, DHCP lease, ARP or neighbor entry for the gateway"],
+      ["Routing", "Is there a route there, and a route back?", "Route lookup at each hop in both directions"],
+      ["Policy", "Does a firewall, ACL or NAT rule drop or rewrite it?", "Rule hit counters, session table, deny logs"],
+      ["Path size", "Do large packets pass?", "Do-not-fragment ping at full size"],
+      ["Name", "Does the name resolve to the right address?", "Query against each configured resolver"],
+      ["Service", "Is the port listening and answering?", "TCP handshake in a capture, service log"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Symptom to Playbook",
+     "head": ["Symptom", "Start With"],
+     "rows": [
+      ["Cannot reach the gateway", "Connectivity, then VLAN"],
+      ["Gateway answers, nothing beyond", "Routing, then NAT"],
+      ["One VLAN or one port affected", "VLAN, then spanning tree"],
+      ["Self-assigned address or no lease", "DNS & DHCP"],
+      ["Address works, names do not", "DNS & DHCP"],
+      ["Small packets pass, large stall", "MTU"],
+      ["Tunnel down or up with no traffic", "VPN, then routing and MTU"],
+      ["Outbound works, inbound does not", "NAT"],
+      ["Brief outages, MAC flapping", "Spanning tree"],
+      ["IPv4 works, IPv6 does not", "IPv6"],
+      ["Slow, lossy or jittery", "Performance"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Linux Host, Display Only",
+     "head": ["Need", "Command"],
+     "row_sources": [
+      ["../linux-networking.md"],
+      ["../linux-networking.md"],
+      ["../linux-networking.md"],
+      ["../linux-networking.md"],
+      ["../linux-networking.md"],
+      ["../linux-networking.md"]
+     ],
+     "rows": [
+      ["Links", "`ip -br link`"],
+      ["Addresses", "`ip -br addr`"],
+      ["Neighbors (ARP and NDP)", "`ip neigh show`"],
+      ["Routes, all tables", "`ip route show table all`"],
+      ["IPv6 routes", "`ip -6 route show table all`"],
+      ["Bridge VLANs and MACs", "`bridge vlan show`, `bridge fdb show`"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Windows Host, Display Only",
+     "head": ["Need", "Command"],
+     "row_sources": [
+      ["../windows-networking.md"],
+      ["../windows-networking.md"],
+      ["../windows-networking.md"],
+      ["../windows-networking.md"],
+      ["../windows-networking.md"]
+     ],
+     "rows": [
+      ["Full IP configuration", "`ipconfig /all`"],
+      ["Addresses", "`Get-NetIPAddress`"],
+      ["Neighbors (ARP and NDP)", "`Get-NetNeighbor`"],
+      ["Routes", "`Get-NetRoute`, `route print`"],
+      ["Resolvers", "`Get-DnsClientServerAddress`"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Active Tests (Send a Few Packets)",
+     "head": ["Test", "Command"],
+     "row_sources": [
+      ["../troubleshooting/mtu.md"],
+      ["../troubleshooting/mtu.md"],
+      ["../troubleshooting/mtu.md"],
+      ["../troubleshooting/mtu.md"]
+     ],
+     "rows": [
+      ["Full-size IPv4, Linux", "`ping -M do -s 1472 -c 3 198.51.100.20`"],
+      ["Full-size IPv6, Linux", "`ping -6 -M do -s 1452 -c 3 2001:db8::20`"],
+      ["Full-size IPv4, Windows", "`ping -f -l 1472 198.51.100.20`"],
+      ["Path MTU by hop, Linux", "`tracepath -n 198.51.100.20`"]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Needs Approval First",
+     "items": ["Clearing ARP, MAC, NAT, session or routing tables", "Shutting or bouncing an interface, tunnel or routing neighbor", "Enabling debug output or a capture on a production device", "Any configuration change, including a temporary one", "Scans, floods or throughput tests across shared links"]
+    }
+   ]
+  },
+  {
+   "id": "switch-commands",
+   "title": "Switch Inspection Commands by Platform",
+   "subtitle": "Display commands only. Each command is quoted from the platform page in this library, where its source is cited. A dash means the library has no reviewed command for that cell.",
+   "orientation": "landscape",
+   "columns": 1,
+   "blocks": [
+    {
+     "type": "table",
+     "head": ["Platform", "Version", "Port Status", "VLANs", "Trunks & Port Mode", "MAC Table", "Neighbors", "Running Configuration"],
+     "row_sources": [
+      ["../cisco-ios-xe.md"],
+      ["../cisco-nx-os.md"],
+      ["../arista-eos.md"],
+      ["../aruba-aos-cx.md"],
+      ["../juniper-junos.md"],
+      ["../dell-os10.md"],
+      ["../cisco-business.md"],
+      ["../sonic.md"],
+      ["../tp-link-omada.md"],
+      ["../mikrotik-routeros.md"],
+      ["../open-vswitch.md"],
+      ["../linux-networking.md"]
+     ],
+     "rows": [
+      ["Cisco IOS XE", "`show version`", "`show interfaces status`", "`show vlan brief`", "`show interfaces trunk`", "`show mac address-table`", "`show cdp neighbors detail`", "`show running-config`"],
+      ["Cisco NX-OS", "`show version`", "`show interface status`", "`show vlan brief`", "`show interface trunk`", "`show mac address-table`", "—", "`show running-config`"],
+      ["Arista EOS", "`show version`", "`show interfaces status`", "`show vlan`", "`show interfaces trunk`", "`show mac address-table`", "`show lldp neighbors`", "`show running-config`"],
+      ["Aruba AOS-CX", "`show version`", "`show interface brief`", "`show vlan`", "—", "`show mac-address-table`", "`show lldp neighbor-info`", "`show running-config`"],
+      ["Juniper Junos", "`show version`", "`show interfaces terse`", "`show vlans`", "—", "—", "`show lldp neighbors`", "`show configuration | display set`"],
+      ["Dell OS10", "`show version`", "`show interface status`", "`show vlan`", "`show interface switchport`", "`show mac address-table`", "`show lldp neighbors`", "`show running-configuration`"],
+      ["Cisco Business", "`show version`", "`show interfaces status`", "`show vlan`", "`show interfaces switchport gi1/0/1`", "`show mac address-table`", "`show lldp neighbors`", "`show running-config`"],
+      ["SONiC", "`show version`", "`show interfaces status`", "`show vlan brief`", "`show vlan config`", "`show mac`", "`show lldp table`", "`show runningconfiguration all`"],
+      ["TP-Link Omada switch", "—", "`show interface status`", "`show vlan brief`", "`show interface switchport`", "`show mac address-table`", "`show lldp neighbor-information interface`", "`show running-config`"],
+      ["MikroTik RouterOS", "`/system/resource/print`", "`/interface/print detail`", "`/interface/bridge/vlan/print`", "`/interface/bridge/port/print`", "`/interface/bridge/host/print`", "`/ip/neighbor/print`", "`/export`"],
+      ["Open vSwitch", "`ovs-vsctl --version`", "`ovs-vsctl show`", "`ovs-vsctl list Port vnet0`", "`ovs-vsctl list Port vnet0`", "`ovs-appctl fdb/show br0`", "—", "`ovs-vsctl show`"],
+      ["Linux bridge", "—", "`ip -br link`", "`bridge vlan show`", "`bridge vlan show`", "`bridge fdb show`", "—", "—"]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Reading the Output",
+     "items": ["A port that is up but in the wrong VLAN looks healthy. Compare the access VLAN and trunk allowed list on both ends of the link.", "The MAC table shows where the switch last saw a source address. A MAC that moves between ports is a loop, a roaming client or a duplicate.", "Neighbor tables show what is cabled to each port. Trust them over the diagram.", "On Omada, controller-managed devices take their configuration from the controller. Treat the device CLI as a view, not the source of truth.", "On Open vSwitch, `ovs-vsctl show` prints a summary of the database, not a restorable configuration. Backup is covered on the platform page."]
+    }
+   ]
+  },
+  {
+   "id": "router-firewall-commands",
+   "title": "Router & Firewall Inspection Commands by Platform",
+   "subtitle": "Display commands only. Each command is quoted from the platform page in this library, where its source is cited. A dash means the library has no reviewed command for that cell.",
+   "orientation": "landscape",
+   "columns": 1,
+   "blocks": [
+    {
+     "type": "table",
+     "head": ["Platform", "Interfaces & Addresses", "ARP", "IPv4 Routes", "Log", "Configuration"],
+     "row_sources": [
+      ["../cisco-ios-xe.md"],
+      ["../cisco-ios-xr.md"],
+      ["../cisco-asa.md"],
+      ["../juniper-junos.md"],
+      ["../fortios.md"],
+      ["../palo-alto-pan-os.md"],
+      ["../check-point-gaia.md"],
+      ["../sonicwall-sonicos.md"],
+      ["../vyos.md"],
+      ["../edgeos.md"],
+      ["../mikrotik-routeros.md"],
+      ["../frrouting.md"],
+      ["../openbsd.md"],
+      ["../pfsense.md", "../opnsense.md"],
+      ["../openwrt.md"],
+      ["../linux-networking.md"],
+      ["../windows-networking.md"]
+     ],
+     "rows": [
+      ["Cisco IOS XE", "`show ip interface brief`", "`show ip arp`", "`show ip route`", "`show logging`", "`show running-config`"],
+      ["Cisco IOS XR", "`show ipv4 interface brief`", "`show arp`", "`show route`", "`show logging`", "`show running-config`"],
+      ["Cisco ASA", "`show interface ip brief`", "`show arp`", "`show route`", "`show logging`", "`show running-config`"],
+      ["Juniper Junos", "`show interfaces terse`", "`show arp no-resolve`", "`show route`", "`show log messages | last 50`", "`show configuration | display set`"],
+      ["Fortinet FortiOS", "`get system interface`", "`get system arp`", "`get router info routing-table all`", "—", "—"],
+      ["Palo Alto PAN-OS", "`show interface all`", "`show arp all`", "`show routing route`", "`show log system`", "`show config running`"],
+      ["Check Point Gaia (Clish)", "`show interfaces all`", "`show arp dynamic all`", "`show route`", "—", "`show configuration`"],
+      ["SonicWall SonicOS", "`show interfaces`", "`show arp entries`", "`show route-policies`", "`show log view`", "`show current-config`"],
+      ["VyOS", "`show interfaces`", "`show arp`", "`show ip route`", "`show log`", "`show configuration commands`"],
+      ["Ubiquiti EdgeOS", "`show interfaces`", "`show arp`", "`show ip route`", "`show log`", "`show configuration commands`"],
+      ["MikroTik RouterOS", "`/ip/address/print`", "`/ip/arp/print`", "`/ip/route/print detail`", "`/log/print`", "`/export`"],
+      ["FRRouting (vtysh)", "`show interface brief`", "`show ip neighbor`", "`show ip route`", "`show logging`", "`show running-config`"],
+      ["OpenBSD", "`ifconfig`", "`arp -an`", "`route -n show -inet`", "—", "—"],
+      ["pfSense, OPNsense (shell)", "`ifconfig -a`", "`arp -an`", "—", "—", "—"],
+      ["OpenWrt", "`ubus call network.interface dump`", "`ip neigh show`", "`ip route show`", "`logread`", "—"],
+      ["Linux", "`ip -br addr`", "`ip neigh show`", "`ip route show table all`", "—", "—"],
+      ["Windows", "`Get-NetIPAddress`", "`Get-NetNeighbor`", "`Get-NetRoute`", "—", "—"]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Before Trusting What You See",
+     "items": ["A firewall's routing table says where a packet would go, not whether policy permits it. Check the rule and session tables as well; the platform pages list those commands.", "On PAN-OS, FortiOS, SonicOS and Gaia the running state and the saved or candidate configuration can differ. Each platform page explains its commit model.", "Configuration output contains secrets and topology. Redact before it leaves the device owner's control.", "Capture the output with a timestamp and the device name. Evidence without context cannot be compared later."]
+    }
+   ]
+  },
+  {
+   "id": "wireshark-filters",
+   "title": "Wireshark Display Filters for Network Troubleshooting",
+   "subtitle": "Two pages; print double-sided. Display filters, not capture filters. Every filter here is in the library's catalog, which CI compiles with TShark. Addresses are documentation examples; substitute your own.",
+   "orientation": "landscape",
+   "columns": 3,
+   "blocks": [
+    {
+     "type": "catalog",
+     "title": "Ethernet & VLAN",
+     "filters": ["eth.addr == 02:00:5e:00:53:01", "eth.dst == ff:ff:ff:ff:ff:ff", "vlan.id == 10", "vlan.etype == 0x8100", "frame.len > 1518 and not vlan"]
+    },
+    {
+     "type": "catalog",
+     "title": "ARP",
+     "filters": ["arp.opcode == 1", "arp.dst.proto_ipv4 == 192.0.2.1", "arp.isgratuitous == 1", "arp.duplicate-address-detected"]
+    },
+    {
+     "type": "catalog",
+     "title": "IPv4 & ICMP",
+     "filters": ["ip.addr == 192.0.2.10", "ip.src == 192.0.2.0/24 and ip.dst == 198.51.100.0/24", "ip.ttl < 5", "ip.flags.mf == 1 or ip.frag_offset > 0", "icmp.type == 3", "icmp.type == 3 and icmp.code == 4", "icmp.type == 11", "icmp.type == 5"]
+    },
+    {
+     "type": "catalog",
+     "title": "IPv6 & Neighbor Discovery",
+     "filters": ["ipv6.addr == 2001:db8::10", "icmpv6.type == 134", "icmpv6.type == 135 or icmpv6.type == 136", "icmpv6.type == 135 and ipv6.src == ::", "icmpv6.nd.ra.flag.m == 1", "icmpv6.type == 2"]
+    },
+    {
+     "type": "catalog",
+     "title": "TCP & UDP",
+     "filters": ["tcp.flags.syn == 1 and tcp.flags.ack == 0", "tcp.flags.reset == 1", "tcp.analysis.retransmission", "tcp.analysis.duplicate_ack", "tcp.analysis.zero_window", "tcp.options.mss_val < 1300", "tcp.analysis.ack_rtt > 0.2", "tcp.stream == 0", "udp.length > 1472"]
+    },
+    {
+     "type": "catalog",
+     "title": "DHCP",
+     "filters": ["dhcp.option.dhcp == 1", "dhcp.option.dhcp == 2", "dhcp.option.dhcp == 6", "dhcp.hw.mac_addr == 02:00:5e:00:53:01", "dhcp.ip.relay != 0.0.0.0", "dhcp.option.dhcp == 2 and ip.src != 192.0.2.53", "dhcpv6"]
+    },
+    {
+     "type": "catalog",
+     "title": "DNS",
+     "filters": ["dns.flags.response == 1 and dns.flags.rcode != 0", "dns.flags.rcode == 3", "dns.flags.rcode == 2", "dns.qry.name contains \"example\"", "dns.time > 0.5", "dns.flags.truncated == 1", "mdns or llmnr"]
+    },
+    {
+     "type": "catalog",
+     "title": "Spanning Tree, LLDP & LACP",
+     "filters": ["stp.flags.tc == 1", "stp.root.cost == 0", "stp.version == 0", "lldp", "cdp", "lacp.actor.state.synchronization == 0", "lacp.actor.state.defaulted == 1"]
+    },
+    {
+     "type": "catalog",
+     "title": "OSPF",
+     "filters": ["ospf.msg == 1", "ospf.hello.hello_interval != 10", "ospf.hello.router_dead_interval != 40", "ospf.db.interface_mtu != 1500", "ospf.area_id == 0.0.0.0"]
+    },
+    {
+     "type": "catalog",
+     "title": "BGP",
+     "filters": ["tcp.port == 179 and tcp.flags.syn == 1", "bgp.type == 3", "bgp.notify.major_error == 4", "bgp.notify.major_error == 6", "tcp.port == 179 and tcp.flags.reset == 1"]
+    },
+    {
+     "type": "catalog",
+     "title": "IPsec & IKE",
+     "filters": ["udp.port == 500 or udp.port == 4500", "isakmp.exchangetype == 34", "isakmp.exchangetype == 35", "isakmp.notify.msgtype == 14", "esp", "udpencap"]
+    },
+    {
+     "type": "catalog",
+     "title": "Tunnels",
+     "filters": ["gre", "vxlan.vni == 10010", "udp.port == 4789", "wg.type == 1 or wg.type == 2", "wg.type == 4"]
+    },
+    {
+     "type": "list",
+     "title": "Operators",
+     "items": ["`==` `!=` `>` `<` `>=` `<=` compare; `and` `or` `not` combine; parentheses group.", "`contains` matches a substring; `matches` takes a regular expression.", "A bare field name such as `tcp.analysis.retransmission` means the field is present.", "To exclude a host write `not ip.addr == 192.0.2.1`, which works in every version. `ip.addr != 192.0.2.1` means the same only from Wireshark 3.6; earlier versions matched when either address differed."]
+    }
+   ]
+  },
+  {
+   "id": "protocol-numbers",
+   "title": "Protocol Numbers, Ports & Addresses",
+   "subtitle": "Values assigned by IANA and IEEE unless marked as a common default. Use them to read captures, ACLs and firewall logs.",
+   "orientation": "portrait",
+   "columns": 3,
+   "blocks": [
+    {
+     "type": "table",
+     "title": "EtherTypes",
+     "head": ["Value", "Protocol"],
+     "rows": [
+      ["`0x0800`", "IPv4"],
+      ["`0x0806`", "ARP"],
+      ["`0x86dd`", "IPv6"],
+      ["`0x8100`", "802.1Q VLAN tag"],
+      ["`0x88a8`", "802.1ad service tag (QinQ)"],
+      ["`0x8809`", "Slow protocols, including LACP"],
+      ["`0x88cc`", "LLDP"],
+      ["`0x888e`", "802.1X (EAPOL)"],
+      ["`0x8847`", "MPLS unicast"],
+      ["`0x8863` / `0x8864`", "PPPoE discovery / session"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "IP Protocol Numbers",
+     "head": ["No.", "Protocol"],
+     "rows": [
+      ["1", "ICMP"],
+      ["2", "IGMP"],
+      ["6", "TCP"],
+      ["17", "UDP"],
+      ["41", "IPv6 in IPv4"],
+      ["47", "GRE"],
+      ["50", "ESP"],
+      ["51", "AH"],
+      ["58", "ICMPv6"],
+      ["89", "OSPF"],
+      ["112", "VRRP"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Ports: Network Services",
+     "head": ["Port", "Service"],
+     "rows": [
+      ["TCP 22", "SSH"],
+      ["TCP 23", "Telnet (cleartext; avoid)"],
+      ["TCP 49", "TACACS+"],
+      ["UDP/TCP 53", "DNS"],
+      ["UDP 67 / 68", "DHCPv4 server / client"],
+      ["UDP 69", "TFTP"],
+      ["UDP 123", "NTP"],
+      ["UDP 161 / 162", "SNMP / SNMP traps"],
+      ["TCP 179", "BGP"],
+      ["TCP 443", "HTTPS, including device web and REST interfaces"],
+      ["UDP 514", "Syslog"],
+      ["UDP 546 / 547", "DHCPv6 client / server"],
+      ["TCP 830", "NETCONF over SSH"],
+      ["TCP 853", "DNS over TLS"],
+      ["UDP 1812 / 1813", "RADIUS authentication / accounting"],
+      ["UDP 5353", "mDNS"],
+      ["UDP 5355", "LLMNR"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Ports: Tunnels & VPN",
+     "head": ["Port", "Service"],
+     "rows": [
+      ["UDP 500", "IKE"],
+      ["UDP 4500", "IKE and ESP with NAT traversal"],
+      ["UDP 1701", "L2TP"],
+      ["UDP 1194", "OpenVPN"],
+      ["UDP 4789", "VXLAN"],
+      ["UDP 51820", "WireGuard (common default, not assigned)"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "IPv4 Multicast & Special Addresses",
+     "head": ["Address", "Use"],
+     "rows": [
+      ["`224.0.0.1`", "All hosts on the link"],
+      ["`224.0.0.2`", "All routers on the link"],
+      ["`224.0.0.5` / `.6`", "OSPF all routers / designated routers"],
+      ["`224.0.0.18`", "VRRP"],
+      ["`224.0.0.22`", "IGMPv3"],
+      ["`224.0.0.251`", "mDNS"],
+      ["`224.0.0.252`", "LLMNR"],
+      ["`255.255.255.255`", "Limited broadcast, used by DHCP clients"],
+      ["`169.254.0.0/16`", "Link-local; a host that got no DHCP lease"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "IPv6 Multicast & Special Addresses",
+     "head": ["Address", "Use"],
+     "rows": [
+      ["`ff02::1`", "All nodes on the link"],
+      ["`ff02::2`", "All routers on the link"],
+      ["`ff02::5` / `::6`", "OSPFv3 all routers / designated routers"],
+      ["`ff02::16`", "MLDv2 reports"],
+      ["`ff02::fb`", "mDNS"],
+      ["`ff02::1:2`", "DHCPv6 servers and relays"],
+      ["`ff02::1:ffXX:XXXX`", "Solicited-node, used for neighbor resolution"],
+      ["`fe80::/10`", "Link-local"],
+      ["`fc00::/7`", "Unique local"],
+      ["`::`", "Unspecified; source of duplicate address detection"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Layer 2 Destination Addresses",
+     "head": ["MAC", "Use"],
+     "rows": [
+      ["`ff:ff:ff:ff:ff:ff`", "Broadcast"],
+      ["`01:80:c2:00:00:00`", "Spanning tree BPDUs"],
+      ["`01:80:c2:00:00:02`", "Slow protocols, including LACP"],
+      ["`01:80:c2:00:00:0e`", "LLDP"],
+      ["`01:00:0c:cc:cc:cc`", "CDP and other Cisco protocols"],
+      ["`01:00:0c:cc:cc:cd`", "Cisco per-VLAN spanning tree"],
+      ["`01:00:5e:…`", "IPv4 multicast"],
+      ["`33:33:…`", "IPv6 multicast"],
+      ["`00:00:5e:00:01:XX`", "VRRP virtual router, IPv4"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "ICMP Types Worth Knowing",
+     "head": ["Type", "Meaning"],
+     "rows": [
+      ["ICMP 8 / 0", "Echo request / reply"],
+      ["ICMP 3", "Destination unreachable: code 0 network, 1 host, 3 port, 4 fragmentation needed, 13 administratively prohibited"],
+      ["ICMP 5", "Redirect"],
+      ["ICMP 11", "Time exceeded"],
+      ["ICMPv6 128 / 129", "Echo request / reply"],
+      ["ICMPv6 1", "Destination unreachable"],
+      ["ICMPv6 2", "Packet too big"],
+      ["ICMPv6 3", "Time exceeded"],
+      ["ICMPv6 133 / 134", "Router solicitation / advertisement"],
+      ["ICMPv6 135 / 136", "Neighbor solicitation / advertisement"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "DHCPv4 Message Types (Option 53)",
+     "head": ["Value", "Message"],
+     "rows": [
+      ["1", "Discover"],
+      ["2", "Offer"],
+      ["3", "Request"],
+      ["4", "Decline"],
+      ["5", "ACK"],
+      ["6", "NAK"],
+      ["7", "Release"],
+      ["8", "Inform"]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subnet-mtu",
+   "title": "Subnetting & MTU Reference",
+   "subtitle": "Prefix arithmetic, reserved ranges and encapsulation overhead for sizing tunnels and reading sized-ping results.",
+   "orientation": "portrait",
+   "columns": 2,
+   "blocks": [
+    {
+     "type": "table",
+     "title": "IPv4 Prefixes",
+     "head": ["Prefix", "Mask", "Wildcard", "Addresses", "Usable"],
+     "rows": [
+      ["/16", "255.255.0.0", "0.0.255.255", "65,536", "65,534"],
+      ["/17", "255.255.128.0", "0.0.127.255", "32,768", "32,766"],
+      ["/18", "255.255.192.0", "0.0.63.255", "16,384", "16,382"],
+      ["/19", "255.255.224.0", "0.0.31.255", "8,192", "8,190"],
+      ["/20", "255.255.240.0", "0.0.15.255", "4,096", "4,094"],
+      ["/21", "255.255.248.0", "0.0.7.255", "2,048", "2,046"],
+      ["/22", "255.255.252.0", "0.0.3.255", "1,024", "1,022"],
+      ["/23", "255.255.254.0", "0.0.1.255", "512", "510"],
+      ["/24", "255.255.255.0", "0.0.0.255", "256", "254"],
+      ["/25", "255.255.255.128", "0.0.0.127", "128", "126"],
+      ["/26", "255.255.255.192", "0.0.0.63", "64", "62"],
+      ["/27", "255.255.255.224", "0.0.0.31", "32", "30"],
+      ["/28", "255.255.255.240", "0.0.0.15", "16", "14"],
+      ["/29", "255.255.255.248", "0.0.0.7", "8", "6"],
+      ["/30", "255.255.255.252", "0.0.0.3", "4", "2"],
+      ["/31", "255.255.255.254", "0.0.0.1", "2", "2 (point-to-point links)"],
+      ["/32", "255.255.255.255", "0.0.0.0", "1", "1 (host route)"]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Working It Out",
+     "items": ["Block size is 256 minus the interesting mask octet. A /27 mask ends in 224, so subnets start every 32 addresses: .0, .32, .64 and so on.", "The network address is the first in the block; the broadcast address is the last.", "Two hosts are on the same subnet only if both compute the same network address with their own mask. A wrong mask on one host breaks one direction.", "Summarize by finding the bits the prefixes share. Four consecutive /24 networks starting on a multiple of four make one /22."]
+    },
+    {
+     "type": "table",
+     "title": "IPv4 Reserved Ranges",
+     "head": ["Range", "Use"],
+     "rows": [
+      ["`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`", "Private"],
+      ["`100.64.0.0/10`", "Carrier-grade NAT shared space"],
+      ["`127.0.0.0/8`", "Loopback"],
+      ["`169.254.0.0/16`", "Link-local"],
+      ["`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`", "Documentation"],
+      ["`198.18.0.0/15`", "Benchmark testing"],
+      ["`224.0.0.0/4`", "Multicast"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "IPv6 Prefixes & Ranges",
+     "head": ["Prefix", "Use"],
+     "rows": [
+      ["/64", "One LAN. Required for SLAAC"],
+      ["/56, /48", "Typical site allocations: 256 or 65,536 LANs"],
+      ["/127", "Point-to-point link"],
+      ["/128", "One address, such as a loopback"],
+      ["`2000::/3`", "Global unicast"],
+      ["`fc00::/7`", "Unique local"],
+      ["`fe80::/10`", "Link-local"],
+      ["`ff00::/8`", "Multicast"],
+      ["`2001:db8::/32`", "Documentation"],
+      ["`64:ff9b::/96`", "NAT64 well-known prefix"],
+      ["`::1`", "Loopback"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Encapsulation Overhead on a 1500-Byte Path",
+     "head": ["Encapsulation", "Bytes Added (IPv4)", "Inner MTU"],
+     "rows": [
+      ["802.1Q tag", "4, on the frame", "1500 if 1522-byte frames pass"],
+      ["PPPoE", "8", "1492"],
+      ["GRE", "24", "1476"],
+      ["VXLAN", "50", "1450"],
+      ["WireGuard", "60 over IPv4, 80 over IPv6", "1420 by default"],
+      ["IPsec ESP tunnel mode", "About 50 to 73", "About 1427 to 1450; often set to 1400"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Sized Ping Arithmetic",
+     "head": ["Path MTU", "IPv4 Payload (MTU − 28)", "IPv6 Payload (MTU − 48)", "TCP MSS v4 / v6"],
+     "rows": [
+      ["1500", "1472", "1452", "1460 / 1440"],
+      ["1492", "1464", "1444", "1452 / 1432"],
+      ["1476", "1448", "1428", "1436 / 1416"],
+      ["1450", "1422", "1402", "1410 / 1390"],
+      ["1420", "1392", "1372", "1380 / 1360"],
+      ["1400", "1372", "1352", "1360 / 1340"],
+      ["1280", "1252", "1232", "1240 / 1220"]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Do-Not-Fragment Tests (Active)",
+     "head": ["Host", "Command"],
+     "row_sources": [
+      ["../troubleshooting/mtu.md"],
+      ["../troubleshooting/mtu.md"],
+      ["../troubleshooting/mtu.md"],
+      ["../troubleshooting/mtu.md"]
+     ],
+     "rows": [
+      ["Linux", "`ping -M do -s 1472 -c 3 198.51.100.20`"],
+      ["Linux, IPv6", "`ping -6 -M do -s 1452 -c 3 2001:db8::20`"],
+      ["Windows", "`ping -f -l 1472 198.51.100.20`"],
+      ["OpenBSD, pfSense, OPNsense", "`ping -D -s 1472 -c 3 198.51.100.20`"]
+     ]
+    },
+    {
+     "type": "note",
+     "text": "1280 bytes is the minimum MTU every IPv6 link must support. If the largest passing payload matches a row above, a tunnel or PPPoE segment of that size is on the path."
+    }
+   ]
+  },
+  {
+   "id": "evidence-worksheet",
+   "title": "Troubleshooting Evidence Worksheet",
+   "subtitle": "Fill this in before starting and attach it to the ticket. Record observations with the time, the device and the exact command.",
+   "orientation": "portrait",
+   "columns": 1,
+   "blocks": [
+    {
+     "type": "form",
+     "title": "The Problem",
+     "fields": [
+      ["Ticket / date / engineer", 1],
+      ["Symptom, in the reporter's words", 2],
+      ["First seen / last known good", 1],
+      ["Recent changes", 2],
+      ["Works from / fails from", 1]
+     ]
+    },
+    {
+     "type": "form",
+     "title": "The Flow",
+     "fields": [
+      ["Source (IP, MAC, VLAN, switch port)", 1],
+      ["Destination (IP, name, protocol, port)", 1],
+      ["Path, devices in order", 2]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Observations",
+     "head": ["Time", "Device", "Command or Capture", "Result"],
+     "rows": [
+      [" ", " ", " ", " "],
+      [" ", " ", " ", " "],
+      [" ", " ", " ", " "],
+      [" ", " ", " ", " "],
+      [" ", " ", " ", " "],
+      [" ", " ", " ", " "],
+      [" ", " ", " ", " "]
+     ],
+     "blank": true
+    },
+    {
+     "type": "form",
+     "title": "Reasoning",
+     "fields": [
+      ["Unknowns", 1],
+      ["Hypothesis", 2],
+      ["Test and result", 2]
+     ]
+    },
+    {
+     "type": "form",
+     "title": "Change Control",
+     "fields": [
+      ["Change made", 2],
+      ["Approver / change ticket", 1],
+      ["Rollback steps, written before the change", 2],
+      ["Verified by / how", 1]
+     ]
+    }
+   ]
+  }
+ ]
+}

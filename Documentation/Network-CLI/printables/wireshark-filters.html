@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireshark Display Filters for Network Troubleshooting</title>
+<style>
+@page { size: letter landscape; margin: 0.45in; }
+* { box-sizing: border-box; }
+html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 7.6pt; color: #000; background: #fff; }
+body { margin: 0 auto; padding: 0.45in; max-width: 11in; }
+header { border-bottom: 1.5pt solid #000; margin-bottom: 5pt; padding-bottom: 3pt; }
+h1 { font-size: 14pt; margin: 0; }
+header p { margin: 1pt 0 0; font-size: 8pt; }
+main { column-count: 3; column-gap: 12pt; }
+section { break-inside: avoid; margin: 0 0 6pt; }
+h2 { font-size: 9pt; margin: 0 0 2pt; padding: 1pt 3pt; background: #e6e6e6; border-left: 3pt solid #000; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 0.5pt solid #777; padding: 1pt 3pt; text-align: left; vertical-align: top; }
+th { background: #f2f2f2; font-weight: 600; }
+tr { break-inside: avoid; }
+code, pre { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 7pt; }
+code { white-space: nowrap; }
+td code { white-space: normal; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 3pt; border: 0.5pt solid #777; white-space: pre-wrap; }
+ul, ol { margin: 0; padding-left: 13pt; }
+li { margin: 0 0 1pt; }
+p.note { margin: 0; padding: 2pt 3pt; border: 0.5pt solid #000; }
+.field { display: flex; align-items: flex-end; gap: 5pt; height: 17.5pt; }
+.field span { font-weight: 600; font-size: 8pt; white-space: nowrap; }
+.field i { flex: 1; border-bottom: 0.5pt solid #000; }
+i.line { display: block; height: 17.5pt; border-bottom: 0.5pt solid #000; }
+section.blank td { height: 17pt; }
+footer { border-top: 0.5pt solid #000; margin-top: 4pt; padding-top: 2pt; font-size: 6.5pt; }
+@media print { body { padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Wireshark Display Filters for Network Troubleshooting</h1>
+<p>Two pages; print double-sided. Display filters, not capture filters. Every filter here is in the library&#x27;s catalog, which CI compiles with TShark. Addresses are documentation examples; substitute your own.</p>
+</header>
+<main>
+<section>
+<h2>Ethernet &amp; VLAN</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>eth.addr == 02:00:5e:00:53:01</code></td><td>Frames to or from one MAC address</td></tr>
+<tr><td><code>eth.dst == ff:ff:ff:ff:ff:ff</code></td><td>Broadcast frames</td></tr>
+<tr><td><code>vlan.id == 10</code></td><td>Frames tagged for VLAN 10</td></tr>
+<tr><td><code>vlan.etype == 0x8100</code></td><td>Double-tagged frames (a tag inside a tag)</td></tr>
+<tr><td><code>frame.len &gt; 1518 and not vlan</code></td><td>Oversize untagged frames, often capture offload artefacts or jumbo frames</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>ARP</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>arp.opcode == 1</code></td><td>Requests</td></tr>
+<tr><td><code>arp.dst.proto_ipv4 == 192.0.2.1</code></td><td>Who is asking for one address</td></tr>
+<tr><td><code>arp.isgratuitous == 1</code></td><td>Gratuitous ARP</td></tr>
+<tr><td><code>arp.duplicate-address-detected</code></td><td>Frames where Wireshark saw one IP claimed by two MAC addresses</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>IPv4 &amp; ICMP</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>ip.addr == 192.0.2.10</code></td><td>Packets to or from one address</td></tr>
+<tr><td><code>ip.src == 192.0.2.0/24 and ip.dst == 198.51.100.0/24</code></td><td>One direction between two subnets</td></tr>
+<tr><td><code>ip.ttl &lt; 5</code></td><td>Packets about to expire, a sign of a routing loop or a traceroute</td></tr>
+<tr><td><code>ip.flags.mf == 1 or ip.frag_offset &gt; 0</code></td><td>Fragments</td></tr>
+<tr><td><code>icmp.type == 3</code></td><td>All Destination Unreachable messages</td></tr>
+<tr><td><code>icmp.type == 3 and icmp.code == 4</code></td><td>Fragmentation needed: the path MTU is smaller than the packet</td></tr>
+<tr><td><code>icmp.type == 11</code></td><td>TTL exceeded</td></tr>
+<tr><td><code>icmp.type == 5</code></td><td>Redirects</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>IPv6 &amp; Neighbor Discovery</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>ipv6.addr == 2001:db8::10</code></td><td>Packets to or from one address</td></tr>
+<tr><td><code>icmpv6.type == 134</code></td><td>Router Advertisements</td></tr>
+<tr><td><code>icmpv6.type == 135 or icmpv6.type == 136</code></td><td>Neighbor Solicitations and Advertisements</td></tr>
+<tr><td><code>icmpv6.type == 135 and ipv6.src == ::</code></td><td>Duplicate address detection probes</td></tr>
+<tr><td><code>icmpv6.nd.ra.flag.m == 1</code></td><td>Router Advertisements that tell hosts to use DHCPv6 addressing</td></tr>
+<tr><td><code>icmpv6.type == 2</code></td><td>Packet Too Big</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>TCP &amp; UDP</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>tcp.flags.syn == 1 and tcp.flags.ack == 0</code></td><td>Connection attempts</td></tr>
+<tr><td><code>tcp.flags.reset == 1</code></td><td>Resets</td></tr>
+<tr><td><code>tcp.analysis.retransmission</code></td><td>Retransmitted segments</td></tr>
+<tr><td><code>tcp.analysis.duplicate_ack</code></td><td>Duplicate ACKs, a receiver reporting a gap</td></tr>
+<tr><td><code>tcp.analysis.zero_window</code></td><td>A receiver that cannot accept more data</td></tr>
+<tr><td><code>tcp.options.mss_val &lt; 1300</code></td><td>Handshakes advertising a small MSS, usually clamped for a tunnel</td></tr>
+<tr><td><code>tcp.analysis.ack_rtt &gt; 0.2</code></td><td>Segments acknowledged more than 200 ms after they were seen</td></tr>
+<tr><td><code>tcp.stream == 0</code></td><td>One conversation, by Wireshark stream index</td></tr>
+<tr><td><code>udp.length &gt; 1472</code></td><td>UDP datagrams that will not fit a 1500-byte IPv4 packet</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>DHCP</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>dhcp.option.dhcp == 1</code></td><td>Discover</td></tr>
+<tr><td><code>dhcp.option.dhcp == 2</code></td><td>Offer</td></tr>
+<tr><td><code>dhcp.option.dhcp == 6</code></td><td>NAK</td></tr>
+<tr><td><code>dhcp.hw.mac_addr == 02:00:5e:00:53:01</code></td><td>One client&#x27;s exchange</td></tr>
+<tr><td><code>dhcp.ip.relay != 0.0.0.0</code></td><td>Messages that passed through a relay agent</td></tr>
+<tr><td><code>dhcp.option.dhcp == 2 and ip.src != 192.0.2.53</code></td><td>Offers from any server other than the approved one</td></tr>
+<tr><td><code>dhcpv6</code></td><td>All DHCPv6</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>DNS</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>dns.flags.response == 1 and dns.flags.rcode != 0</code></td><td>Responses that report an error</td></tr>
+<tr><td><code>dns.flags.rcode == 3</code></td><td>NXDomain: the name does not exist</td></tr>
+<tr><td><code>dns.flags.rcode == 2</code></td><td>ServFail: the resolver could not get an answer</td></tr>
+<tr><td><code>dns.qry.name contains &quot;example&quot;</code></td><td>Names containing a string</td></tr>
+<tr><td><code>dns.time &gt; 0.5</code></td><td>Responses that took more than half a second</td></tr>
+<tr><td><code>dns.flags.truncated == 1</code></td><td>Truncated responses that force a TCP retry</td></tr>
+<tr><td><code>mdns or llmnr</code></td><td>Link-local name resolution fallbacks</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Spanning Tree, LLDP &amp; LACP</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>stp.flags.tc == 1</code></td><td>BPDUs announcing a topology change</td></tr>
+<tr><td><code>stp.root.cost == 0</code></td><td>BPDUs sent by the root itself</td></tr>
+<tr><td><code>stp.version == 0</code></td><td>Legacy 802.1D speakers that slow RSTP convergence on that link</td></tr>
+<tr><td><code>lldp</code></td><td>All LLDP</td></tr>
+<tr><td><code>cdp</code></td><td>All CDP</td></tr>
+<tr><td><code>lacp.actor.state.synchronization == 0</code></td><td>Members that are not in sync</td></tr>
+<tr><td><code>lacp.actor.state.defaulted == 1</code></td><td>Members that hear no partner</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>OSPF</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>ospf.msg == 1</code></td><td>Hello packets</td></tr>
+<tr><td><code>ospf.hello.hello_interval != 10</code></td><td>Hellos with a non-default hello interval</td></tr>
+<tr><td><code>ospf.hello.router_dead_interval != 40</code></td><td>Hellos with a non-default dead interval</td></tr>
+<tr><td><code>ospf.db.interface_mtu != 1500</code></td><td>Database Descriptions advertising a non-standard MTU</td></tr>
+<tr><td><code>ospf.area_id == 0.0.0.0</code></td><td>Backbone area packets</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>BGP</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>tcp.port == 179 and tcp.flags.syn == 1</code></td><td>Session attempts, including ones that never complete</td></tr>
+<tr><td><code>bgp.type == 3</code></td><td>NOTIFICATION, the reason a session dropped</td></tr>
+<tr><td><code>bgp.notify.major_error == 4</code></td><td>Hold timer expired</td></tr>
+<tr><td><code>bgp.notify.major_error == 6</code></td><td>Cease</td></tr>
+<tr><td><code>tcp.port == 179 and tcp.flags.reset == 1</code></td><td>Resets on the BGP port</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>IPsec &amp; IKE</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>udp.port == 500 or udp.port == 4500</code></td><td>IKE and NAT-traversal traffic even if not dissected</td></tr>
+<tr><td><code>isakmp.exchangetype == 34</code></td><td>IKE_SA_INIT</td></tr>
+<tr><td><code>isakmp.exchangetype == 35</code></td><td>IKE_AUTH</td></tr>
+<tr><td><code>isakmp.notify.msgtype == 14</code></td><td>NO_PROPOSAL_CHOSEN</td></tr>
+<tr><td><code>esp</code></td><td>ESP, native or UDP-encapsulated</td></tr>
+<tr><td><code>udpencap</code></td><td>UDP-encapsulated ESP and keepalives on UDP 4500</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Tunnels</h2>
+<table>
+<thead><tr><th>Display filter</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>gre</code></td><td>All GRE</td></tr>
+<tr><td><code>vxlan.vni == 10010</code></td><td>One VXLAN segment</td></tr>
+<tr><td><code>udp.port == 4789</code></td><td>VXLAN by port, useful when the VNI field is in doubt</td></tr>
+<tr><td><code>wg.type == 1 or wg.type == 2</code></td><td>Handshakes only, to see whether both sides take part</td></tr>
+<tr><td><code>wg.type == 4</code></td><td>Transport data</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Operators</h2>
+<ul><li><code>==</code> <code>!=</code> <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> compare; <code>and</code> <code>or</code> <code>not</code> combine; parentheses group.</li><li><code>contains</code> matches a substring; <code>matches</code> takes a regular expression.</li><li>A bare field name such as <code>tcp.analysis.retransmission</code> means the field is present.</li><li>To exclude a host write <code>not ip.addr == 192.0.2.1</code>, which works in every version. <code>ip.addr != 192.0.2.1</code> means the same only from Wireshark 3.6; earlier versions matched when either address differed.</li></ul>
+</section>
+</main>
+<footer>Network CLI library, Ultimate Cybersecurity Master Guide (CC BY 4.0). Compiled from vendor and standards documentation; not tested on live devices. Confirm against your platform and software version. Reviewed 2026-12-11. Generated from sheets.json by build_printables.py; edit the source, not this file.</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Router &amp; Firewall Inspection Commands by Platform</title>
+<style>
+@page { size: letter landscape; margin: 0.45in; }
+* { box-sizing: border-box; }
+html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 7.6pt; color: #000; background: #fff; }
+body { margin: 0 auto; padding: 0.45in; max-width: 11in; }
+header { border-bottom: 1.5pt solid #000; margin-bottom: 5pt; padding-bottom: 3pt; }
+h1 { font-size: 14pt; margin: 0; }
+header p { margin: 1pt 0 0; font-size: 8pt; }
+main { column-count: 1; column-gap: 12pt; }
+section { break-inside: avoid; margin: 0 0 6pt; }
+h2 { font-size: 9pt; margin: 0 0 2pt; padding: 1pt 3pt; background: #e6e6e6; border-left: 3pt solid #000; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 0.5pt solid #777; padding: 1pt 3pt; text-align: left; vertical-align: top; }
+th { background: #f2f2f2; font-weight: 600; }
+tr { break-inside: avoid; }
+code, pre { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 7pt; }
+code { white-space: nowrap; }
+td code { white-space: normal; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 3pt; border: 0.5pt solid #777; white-space: pre-wrap; }
+ul, ol { margin: 0; padding-left: 13pt; }
+li { margin: 0 0 1pt; }
+p.note { margin: 0; padding: 2pt 3pt; border: 0.5pt solid #000; }
+.field { display: flex; align-items: flex-end; gap: 5pt; height: 17.5pt; }
+.field span { font-weight: 600; font-size: 8pt; white-space: nowrap; }
+.field i { flex: 1; border-bottom: 0.5pt solid #000; }
+i.line { display: block; height: 17.5pt; border-bottom: 0.5pt solid #000; }
+section.blank td { height: 17pt; }
+footer { border-top: 0.5pt solid #000; margin-top: 4pt; padding-top: 2pt; font-size: 6.5pt; }
+@media print { body { padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Router &amp; Firewall Inspection Commands by Platform</h1>
+<p>Display commands only. Each command is quoted from the platform page in this library, where its source is cited. A dash means the library has no reviewed command for that cell.</p>
+</header>
+<main>
+<section>
+<table>
+<thead><tr><th>Platform</th><th>Interfaces &amp; Addresses</th><th>ARP</th><th>IPv4 Routes</th><th>Log</th><th>Configuration</th></tr></thead>
+<tbody>
+<tr><td>Cisco IOS XE</td><td><code>show ip interface brief</code></td><td><code>show ip arp</code></td><td><code>show ip route</code></td><td><code>show logging</code></td><td><code>show running-config</code></td></tr>
+<tr><td>Cisco IOS XR</td><td><code>show ipv4 interface brief</code></td><td><code>show arp</code></td><td><code>show route</code></td><td><code>show logging</code></td><td><code>show running-config</code></td></tr>
+<tr><td>Cisco ASA</td><td><code>show interface ip brief</code></td><td><code>show arp</code></td><td><code>show route</code></td><td><code>show logging</code></td><td><code>show running-config</code></td></tr>
+<tr><td>Juniper Junos</td><td><code>show interfaces terse</code></td><td><code>show arp no-resolve</code></td><td><code>show route</code></td><td><code>show log messages | last 50</code></td><td><code>show configuration | display set</code></td></tr>
+<tr><td>Fortinet FortiOS</td><td><code>get system interface</code></td><td><code>get system arp</code></td><td><code>get router info routing-table all</code></td><td>—</td><td>—</td></tr>
+<tr><td>Palo Alto PAN-OS</td><td><code>show interface all</code></td><td><code>show arp all</code></td><td><code>show routing route</code></td><td><code>show log system</code></td><td><code>show config running</code></td></tr>
+<tr><td>Check Point Gaia (Clish)</td><td><code>show interfaces all</code></td><td><code>show arp dynamic all</code></td><td><code>show route</code></td><td>—</td><td><code>show configuration</code></td></tr>
+<tr><td>SonicWall SonicOS</td><td><code>show interfaces</code></td><td><code>show arp entries</code></td><td><code>show route-policies</code></td><td><code>show log view</code></td><td><code>show current-config</code></td></tr>
+<tr><td>VyOS</td><td><code>show interfaces</code></td><td><code>show arp</code></td><td><code>show ip route</code></td><td><code>show log</code></td><td><code>show configuration commands</code></td></tr>
+<tr><td>Ubiquiti EdgeOS</td><td><code>show interfaces</code></td><td><code>show arp</code></td><td><code>show ip route</code></td><td><code>show log</code></td><td><code>show configuration commands</code></td></tr>
+<tr><td>MikroTik RouterOS</td><td><code>/ip/address/print</code></td><td><code>/ip/arp/print</code></td><td><code>/ip/route/print detail</code></td><td><code>/log/print</code></td><td><code>/export</code></td></tr>
+<tr><td>FRRouting (vtysh)</td><td><code>show interface brief</code></td><td><code>show ip neighbor</code></td><td><code>show ip route</code></td><td><code>show logging</code></td><td><code>show running-config</code></td></tr>
+<tr><td>OpenBSD</td><td><code>ifconfig</code></td><td><code>arp -an</code></td><td><code>route -n show -inet</code></td><td>—</td><td>—</td></tr>
+<tr><td>pfSense, OPNsense (shell)</td><td><code>ifconfig -a</code></td><td><code>arp -an</code></td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>OpenWrt</td><td><code>ubus call network.interface dump</code></td><td><code>ip neigh show</code></td><td><code>ip route show</code></td><td><code>logread</code></td><td>—</td></tr>
+<tr><td>Linux</td><td><code>ip -br addr</code></td><td><code>ip neigh show</code></td><td><code>ip route show table all</code></td><td>—</td><td>—</td></tr>
+<tr><td>Windows</td><td><code>Get-NetIPAddress</code></td><td><code>Get-NetNeighbor</code></td><td><code>Get-NetRoute</code></td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Before Trusting What You See</h2>
+<ul><li>A firewall&#x27;s routing table says where a packet would go, not whether policy permits it. Check the rule and session tables as well; the platform pages list those commands.</li><li>On PAN-OS, FortiOS, SonicOS and Gaia the running state and the saved or candidate configuration can differ. Each platform page explains its commit model.</li><li>Configuration output contains secrets and topology. Redact before it leaves the device owner&#x27;s control.</li><li>Capture the output with a timestamp and the device name. Evidence without context cannot be compared later.</li></ul>
+</section>
+</main>
+<footer>Network CLI library, Ultimate Cybersecurity Master Guide (CC BY 4.0). Compiled from vendor and standards documentation; not tested on live devices. Confirm against your platform and software version. Reviewed 2026-12-11. Generated from sheets.json by build_printables.py; edit the source, not this file.</footer>
+</body>
+</html>

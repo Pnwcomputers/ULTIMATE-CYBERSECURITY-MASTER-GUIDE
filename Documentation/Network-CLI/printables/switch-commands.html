@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch Inspection Commands by Platform</title>
+<style>
+@page { size: letter landscape; margin: 0.45in; }
+* { box-sizing: border-box; }
+html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 7.6pt; color: #000; background: #fff; }
+body { margin: 0 auto; padding: 0.45in; max-width: 11in; }
+header { border-bottom: 1.5pt solid #000; margin-bottom: 5pt; padding-bottom: 3pt; }
+h1 { font-size: 14pt; margin: 0; }
+header p { margin: 1pt 0 0; font-size: 8pt; }
+main { column-count: 1; column-gap: 12pt; }
+section { break-inside: avoid; margin: 0 0 6pt; }
+h2 { font-size: 9pt; margin: 0 0 2pt; padding: 1pt 3pt; background: #e6e6e6; border-left: 3pt solid #000; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 0.5pt solid #777; padding: 1pt 3pt; text-align: left; vertical-align: top; }
+th { background: #f2f2f2; font-weight: 600; }
+tr { break-inside: avoid; }
+code, pre { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 7pt; }
+code { white-space: nowrap; }
+td code { white-space: normal; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 3pt; border: 0.5pt solid #777; white-space: pre-wrap; }
+ul, ol { margin: 0; padding-left: 13pt; }
+li { margin: 0 0 1pt; }
+p.note { margin: 0; padding: 2pt 3pt; border: 0.5pt solid #000; }
+.field { display: flex; align-items: flex-end; gap: 5pt; height: 17.5pt; }
+.field span { font-weight: 600; font-size: 8pt; white-space: nowrap; }
+.field i { flex: 1; border-bottom: 0.5pt solid #000; }
+i.line { display: block; height: 17.5pt; border-bottom: 0.5pt solid #000; }
+section.blank td { height: 17pt; }
+footer { border-top: 0.5pt solid #000; margin-top: 4pt; padding-top: 2pt; font-size: 6.5pt; }
+@media print { body { padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Switch Inspection Commands by Platform</h1>
+<p>Display commands only. Each command is quoted from the platform page in this library, where its source is cited. A dash means the library has no reviewed command for that cell.</p>
+</header>
+<main>
+<section>
+<table>
+<thead><tr><th>Platform</th><th>Version</th><th>Port Status</th><th>VLANs</th><th>Trunks &amp; Port Mode</th><th>MAC Table</th><th>Neighbors</th><th>Running Configuration</th></tr></thead>
+<tbody>
+<tr><td>Cisco IOS XE</td><td><code>show version</code></td><td><code>show interfaces status</code></td><td><code>show vlan brief</code></td><td><code>show interfaces trunk</code></td><td><code>show mac address-table</code></td><td><code>show cdp neighbors detail</code></td><td><code>show running-config</code></td></tr>
+<tr><td>Cisco NX-OS</td><td><code>show version</code></td><td><code>show interface status</code></td><td><code>show vlan brief</code></td><td><code>show interface trunk</code></td><td><code>show mac address-table</code></td><td>—</td><td><code>show running-config</code></td></tr>
+<tr><td>Arista EOS</td><td><code>show version</code></td><td><code>show interfaces status</code></td><td><code>show vlan</code></td><td><code>show interfaces trunk</code></td><td><code>show mac address-table</code></td><td><code>show lldp neighbors</code></td><td><code>show running-config</code></td></tr>
+<tr><td>Aruba AOS-CX</td><td><code>show version</code></td><td><code>show interface brief</code></td><td><code>show vlan</code></td><td>—</td><td><code>show mac-address-table</code></td><td><code>show lldp neighbor-info</code></td><td><code>show running-config</code></td></tr>
+<tr><td>Juniper Junos</td><td><code>show version</code></td><td><code>show interfaces terse</code></td><td><code>show vlans</code></td><td>—</td><td>—</td><td><code>show lldp neighbors</code></td><td><code>show configuration | display set</code></td></tr>
+<tr><td>Dell OS10</td><td><code>show version</code></td><td><code>show interface status</code></td><td><code>show vlan</code></td><td><code>show interface switchport</code></td><td><code>show mac address-table</code></td><td><code>show lldp neighbors</code></td><td><code>show running-configuration</code></td></tr>
+<tr><td>Cisco Business</td><td><code>show version</code></td><td><code>show interfaces status</code></td><td><code>show vlan</code></td><td><code>show interfaces switchport gi1/0/1</code></td><td><code>show mac address-table</code></td><td><code>show lldp neighbors</code></td><td><code>show running-config</code></td></tr>
+<tr><td>SONiC</td><td><code>show version</code></td><td><code>show interfaces status</code></td><td><code>show vlan brief</code></td><td><code>show vlan config</code></td><td><code>show mac</code></td><td><code>show lldp table</code></td><td><code>show runningconfiguration all</code></td></tr>
+<tr><td>TP-Link Omada switch</td><td>—</td><td><code>show interface status</code></td><td><code>show vlan brief</code></td><td><code>show interface switchport</code></td><td><code>show mac address-table</code></td><td><code>show lldp neighbor-information interface</code></td><td><code>show running-config</code></td></tr>
+<tr><td>MikroTik RouterOS</td><td><code>/system/resource/print</code></td><td><code>/interface/print detail</code></td><td><code>/interface/bridge/vlan/print</code></td><td><code>/interface/bridge/port/print</code></td><td><code>/interface/bridge/host/print</code></td><td><code>/ip/neighbor/print</code></td><td><code>/export</code></td></tr>
+<tr><td>Open vSwitch</td><td><code>ovs-vsctl --version</code></td><td><code>ovs-vsctl show</code></td><td><code>ovs-vsctl list Port vnet0</code></td><td><code>ovs-vsctl list Port vnet0</code></td><td><code>ovs-appctl fdb/show br0</code></td><td>—</td><td><code>ovs-vsctl show</code></td></tr>
+<tr><td>Linux bridge</td><td>—</td><td><code>ip -br link</code></td><td><code>bridge vlan show</code></td><td><code>bridge vlan show</code></td><td><code>bridge fdb show</code></td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Reading the Output</h2>
+<ul><li>A port that is up but in the wrong VLAN looks healthy. Compare the access VLAN and trunk allowed list on both ends of the link.</li><li>The MAC table shows where the switch last saw a source address. A MAC that moves between ports is a loop, a roaming client or a duplicate.</li><li>Neighbor tables show what is cabled to each port. Trust them over the diagram.</li><li>On Omada, controller-managed devices take their configuration from the controller. Treat the device CLI as a view, not the source of truth.</li><li>On Open vSwitch, <code>ovs-vsctl show</code> prints a summary of the database, not a restorable configuration. Backup is covered on the platform page.</li></ul>
+</section>
+</main>
+<footer>Network CLI library, Ultimate Cybersecurity Master Guide (CC BY 4.0). Compiled from vendor and standards documentation; not tested on live devices. Confirm against your platform and software version. Reviewed 2026-12-11. Generated from sheets.json by build_printables.py; edit the source, not this file.</footer>
+</body>
+</html>

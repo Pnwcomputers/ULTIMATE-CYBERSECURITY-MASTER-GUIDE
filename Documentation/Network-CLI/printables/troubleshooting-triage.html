@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Troubleshooting Triage</title>
+<style>
+@page { size: letter portrait; margin: 0.45in; }
+* { box-sizing: border-box; }
+html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 7.6pt; color: #000; background: #fff; }
+body { margin: 0 auto; padding: 0.45in; max-width: 8.5in; }
+header { border-bottom: 1.5pt solid #000; margin-bottom: 5pt; padding-bottom: 3pt; }
+h1 { font-size: 14pt; margin: 0; }
+header p { margin: 1pt 0 0; font-size: 8pt; }
+main { column-count: 2; column-gap: 12pt; }
+section { break-inside: avoid; margin: 0 0 6pt; }
+h2 { font-size: 9pt; margin: 0 0 2pt; padding: 1pt 3pt; background: #e6e6e6; border-left: 3pt solid #000; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 0.5pt solid #777; padding: 1pt 3pt; text-align: left; vertical-align: top; }
+th { background: #f2f2f2; font-weight: 600; }
+tr { break-inside: avoid; }
+code, pre { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 7pt; }
+code { white-space: nowrap; }
+td code { white-space: normal; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 3pt; border: 0.5pt solid #777; white-space: pre-wrap; }
+ul, ol { margin: 0; padding-left: 13pt; }
+li { margin: 0 0 1pt; }
+p.note { margin: 0; padding: 2pt 3pt; border: 0.5pt solid #000; }
+.field { display: flex; align-items: flex-end; gap: 5pt; height: 17.5pt; }
+.field span { font-weight: 600; font-size: 8pt; white-space: nowrap; }
+.field i { flex: 1; border-bottom: 0.5pt solid #000; }
+i.line { display: block; height: 17.5pt; border-bottom: 0.5pt solid #000; }
+section.blank td { height: 17pt; }
+footer { border-top: 0.5pt solid #000; margin-top: 4pt; padding-top: 2pt; font-size: 6.5pt; }
+@media print { body { padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Network Troubleshooting Triage</h1>
+<p>Observe before changing anything. Every command on this sheet displays state unless it is marked active.</p>
+</header>
+<main>
+<section>
+<h2>Ground Rules</h2>
+<ol><li>Write down the symptom, who is affected, and when it last worked before touching a device.</li><li>Find out what changed. Most faults follow a change.</li><li>Use display commands first. Debugs, captures on busy links, clears and bounces need approval.</li><li>Test one hypothesis at a time and record the result, including the ones that fail.</li><li>Any configuration change needs a ticket, an approver and a written rollback.</li></ol>
+</section>
+<section>
+<h2>Work Up the Stack</h2>
+<table>
+<thead><tr><th>Layer</th><th>Question</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Physical</td><td>Is the link up at the expected speed and duplex?</td><td>Interface status, error and discard counters, optic levels</td></tr>
+<tr><td>Data link</td><td>Is the port in the right VLAN? Is the MAC learned where expected?</td><td>VLAN membership, trunk allowed list, MAC table, spanning-tree state</td></tr>
+<tr><td>Addressing</td><td>Does the host have the right address, mask and gateway?</td><td>Host IP configuration, DHCP lease, ARP or neighbor entry for the gateway</td></tr>
+<tr><td>Routing</td><td>Is there a route there, and a route back?</td><td>Route lookup at each hop in both directions</td></tr>
+<tr><td>Policy</td><td>Does a firewall, ACL or NAT rule drop or rewrite it?</td><td>Rule hit counters, session table, deny logs</td></tr>
+<tr><td>Path size</td><td>Do large packets pass?</td><td>Do-not-fragment ping at full size</td></tr>
+<tr><td>Name</td><td>Does the name resolve to the right address?</td><td>Query against each configured resolver</td></tr>
+<tr><td>Service</td><td>Is the port listening and answering?</td><td>TCP handshake in a capture, service log</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Symptom to Playbook</h2>
+<table>
+<thead><tr><th>Symptom</th><th>Start With</th></tr></thead>
+<tbody>
+<tr><td>Cannot reach the gateway</td><td>Connectivity, then VLAN</td></tr>
+<tr><td>Gateway answers, nothing beyond</td><td>Routing, then NAT</td></tr>
+<tr><td>One VLAN or one port affected</td><td>VLAN, then spanning tree</td></tr>
+<tr><td>Self-assigned address or no lease</td><td>DNS &amp; DHCP</td></tr>
+<tr><td>Address works, names do not</td><td>DNS &amp; DHCP</td></tr>
+<tr><td>Small packets pass, large stall</td><td>MTU</td></tr>
+<tr><td>Tunnel down or up with no traffic</td><td>VPN, then routing and MTU</td></tr>
+<tr><td>Outbound works, inbound does not</td><td>NAT</td></tr>
+<tr><td>Brief outages, MAC flapping</td><td>Spanning tree</td></tr>
+<tr><td>IPv4 works, IPv6 does not</td><td>IPv6</td></tr>
+<tr><td>Slow, lossy or jittery</td><td>Performance</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Linux Host, Display Only</h2>
+<table>
+<thead><tr><th>Need</th><th>Command</th></tr></thead>
+<tbody>
+<tr><td>Links</td><td><code>ip -br link</code></td></tr>
+<tr><td>Addresses</td><td><code>ip -br addr</code></td></tr>
+<tr><td>Neighbors (ARP and NDP)</td><td><code>ip neigh show</code></td></tr>
+<tr><td>Routes, all tables</td><td><code>ip route show table all</code></td></tr>
+<tr><td>IPv6 routes</td><td><code>ip -6 route show table all</code></td></tr>
+<tr><td>Bridge VLANs and MACs</td><td><code>bridge vlan show</code>, <code>bridge fdb show</code></td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Windows Host, Display Only</h2>
+<table>
+<thead><tr><th>Need</th><th>Command</th></tr></thead>
+<tbody>
+<tr><td>Full IP configuration</td><td><code>ipconfig /all</code></td></tr>
+<tr><td>Addresses</td><td><code>Get-NetIPAddress</code></td></tr>
+<tr><td>Neighbors (ARP and NDP)</td><td><code>Get-NetNeighbor</code></td></tr>
+<tr><td>Routes</td><td><code>Get-NetRoute</code>, <code>route print</code></td></tr>
+<tr><td>Resolvers</td><td><code>Get-DnsClientServerAddress</code></td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Active Tests (Send a Few Packets)</h2>
+<table>
+<thead><tr><th>Test</th><th>Command</th></tr></thead>
+<tbody>
+<tr><td>Full-size IPv4, Linux</td><td><code>ping -M do -s 1472 -c 3 198.51.100.20</code></td></tr>
+<tr><td>Full-size IPv6, Linux</td><td><code>ping -6 -M do -s 1452 -c 3 2001:db8::20</code></td></tr>
+<tr><td>Full-size IPv4, Windows</td><td><code>ping -f -l 1472 198.51.100.20</code></td></tr>
+<tr><td>Path MTU by hop, Linux</td><td><code>tracepath -n 198.51.100.20</code></td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Needs Approval First</h2>
+<ul><li>Clearing ARP, MAC, NAT, session or routing tables</li><li>Shutting or bouncing an interface, tunnel or routing neighbor</li><li>Enabling debug output or a capture on a production device</li><li>Any configuration change, including a temporary one</li><li>Scans, floods or throughput tests across shared links</li></ul>
+</section>
+</main>
+<footer>Network CLI library, Ultimate Cybersecurity Master Guide (CC BY 4.0). Compiled from vendor and standards documentation; not tested on live devices. Confirm against your platform and software version. Reviewed 2026-12-11. Generated from sheets.json by build_printables.py; edit the source, not this file.</footer>
+</body>
+</html>
