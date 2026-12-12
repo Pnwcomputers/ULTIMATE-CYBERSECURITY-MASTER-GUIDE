@@ -46,16 +46,16 @@ Together, these tools support targeted artifact triage and deeper image or logic
 Autopsy supports multiple source types, while its selected ingest modules determine which content is analyzed. Logical-file sources do not include unallocated space. See the [Autopsy data-source documentation](https://www.sleuthkit.org/autopsy/docs/user-docs/4.8.0/ds_page.html) and [ingest-module documentation](https://www.sleuthkit.org/autopsy/docs/user-docs/4.8.0/ingest_page.html).
 ---
 
-# Part A: KAPE (Kroll Artifact Parser and Extractor)
+## Part A: KAPE (Kroll Artifact Parser and Extractor)
 
-## 📋 KAPE Overview
+### 📋 KAPE Overview
 
 KAPE is a triage tool designed to:
 - **Collect** forensic artifacts from live systems or mounted images
 - **Process** collected data using various parsers
 - **Output** results in analysis-ready formats
 
-### Key Concepts
+#### Key Concepts
 
 | Term | Description |
 |------|-------------|
@@ -67,16 +67,16 @@ KAPE is a triage tool designed to:
 
 ---
 
-## 📥 KAPE Installation
+### 📥 KAPE Installation
 
-### Step 1: Confirm permission, then download KAPE
+#### Step 1: Confirm permission, then download KAPE
 
 > [!IMPORTANT]
 > **Check Kroll's current license before using KAPE.** As checked November 25, 2026, Kroll says free use is available to government agencies, for education/research, and for internal company use; it is **not available for commercial use on a third-party network or as part of a paid engagement**. If the planned use is outside those stated categories, do not proceed unless Kroll's current terms or a separate written license authorize it. This repository is not a substitute for reviewing the [current KAPE End User License Agreement](https://www.kroll.com/en/kape-license-agreement).
 
 - [Kroll KAPE usage and download page](https://www.kroll.com/en/services/cyber/reactive-services/kroll-artifact-parser-and-extractor-kape)
 
-### Step 2: Extract and Organize
+#### Step 2: Extract and Organize
 
 ```powershell
 # Extract to a dedicated folder
@@ -90,7 +90,7 @@ Expand-Archive -Path "kape.zip" -DestinationPath "C:\Tools\KAPE"
 # └── Documentation\
 ```
 
-### Step 3: Update Targets and Modules
+#### Step 3: Update Targets and Modules
 
 KAPE uses community-maintained targets and modules. The built-in way to refresh them is `kape.exe --sync` (or **Sync with GitHub** in gkape), which updates Target and Module configurations from the KapeFiles repository ([KAPE docs: Getting started](https://github.com/EricZimmerman/KapeDocs/blob/master/Pages/2.-Getting-started.md)). Manual alternative:
 
@@ -103,7 +103,7 @@ Copy-Item -Path "KapeFiles\Targets\*" -Destination "C:\Tools\KAPE\Targets" -Recu
 Copy-Item -Path "KapeFiles\Modules\*" -Destination "C:\Tools\KAPE\Modules" -Recurse -Force
 ```
 
-### Step 4: Download Module Binaries
+#### Step 4: Download Module Binaries
 
 Many modules require external tools (Eric Zimmerman tools, etc.). `--sync` updates configurations only; KAPE does **not** automatically download module binaries. Place them in `.\Modules\bin` yourself:
 
@@ -121,9 +121,9 @@ Download Eric Zimmerman tools:
 
 ---
 
-## 🎯 KAPE Targets
+### 🎯 KAPE Targets
 
-### Understanding Target Files
+#### Understanding Target Files
 
 Targets are YAML files defining what to collect:
 
@@ -142,7 +142,7 @@ Targets:
         Recursive: false
 ```
 
-### Essential Targets for IR
+#### Essential Targets for IR
 
 | Target | What It Collects |
 |--------|------------------|
@@ -161,7 +161,7 @@ Targets:
 | `SRUM` | System Resource Usage |
 | `RecycleBin` | Deleted files info |
 
-### View Available Targets
+#### View Available Targets
 
 ```powershell
 # List targets (argument: . = the Targets directory, or the name of a subfolder under Targets)
@@ -173,18 +173,18 @@ Targets:
 
 ---
 
-## 🔧 KAPE Collection Examples
+### 🔧 KAPE Collection Examples
 
 > [!CAUTION]
 > **Account for collection side effects.** Some live or remote KAPE workflows can write tool, temporary, or output files to the target, depending on the launch method and destination settings. Before collection, inspect the actual `--tdest`/`--mdest` plan and remote-collection procedure, record expected writes, and preserve an appropriate image first when unallocated space or a stable disk state matters. See the [KAPE remote collection notes](https://github.com/EricZimmerman/KapeDocs/blob/master/External/Remote_Collections_KAPE/Remote%20Collections%20with%20KAPE.md).
 
-### Basic Syntax
+#### Basic Syntax
 
 ```text
 .\kape.exe --tsource <source> --tdest <destination> --target <target_name>
 ```
 
-### Example 1: Comprehensive Triage Collection
+#### Example 1: Comprehensive Triage Collection
 
 ```powershell
 # Collect SANS triage artifacts from C: drive
@@ -194,31 +194,31 @@ Targets:
 .\kape.exe --tsource C: --tdest E:\Cases\Case001\Collection --target !SANS_Triage --vss
 ```
 
-### Example 2: Event Logs Only
+#### Example 2: Event Logs Only
 
 ```powershell
 .\kape.exe --tsource C: --tdest E:\Cases\Case001\EventLogs --target EventLogs
 ```
 
-### Example 3: Registry Hives
+#### Example 3: Registry Hives
 
 ```powershell
 .\kape.exe --tsource C: --tdest E:\Cases\Case001\Registry --target RegistryHives
 ```
 
-### Example 4: Browser Artifacts
+#### Example 4: Browser Artifacts
 
 ```powershell
 .\kape.exe --tsource C: --tdest E:\Cases\Case001\Browsers --target WebBrowsers
 ```
 
-### Example 5: Multiple Targets
+#### Example 5: Multiple Targets
 
 ```powershell
 .\kape.exe --tsource C: --tdest E:\Cases\Case001\Collection --target EventLogs,RegistryHives,Prefetch,Amcache
 ```
 
-### Example 6: Collect from Mounted Image
+#### Example 6: Collect from Mounted Image
 
 ```powershell
 # Mount forensic image as E:
@@ -226,7 +226,7 @@ Targets:
 .\kape.exe --tsource E: --tdest F:\Cases\Case001\Collection --target !SANS_Triage
 ```
 
-### Example 7: Include Volume Shadow Copies
+#### Example 7: Include Volume Shadow Copies
 
 ```powershell
 .\kape.exe --tsource C: --tdest E:\Cases\Case001\Collection --target !SANS_Triage --vss --vhdx Case001_VSS
@@ -234,9 +234,9 @@ Targets:
 
 ---
 
-## ⚙️ KAPE Modules
+### ⚙️ KAPE Modules
 
-### Understanding Modules
+#### Understanding Modules
 
 Modules process collected artifacts:
 
@@ -255,7 +255,7 @@ Processors:
         ExportFormat: csv
 ```
 
-### Essential Modules for IR
+#### Essential Modules for IR
 
 | Module | What It Processes |
 |--------|-------------------|
@@ -272,7 +272,7 @@ Processors:
 | `SrumECmd` | Parse SRUM database |
 | `SQLECmd` | Parse SQLite databases |
 
-### View Available Modules
+#### View Available Modules
 
 ```powershell
 # List modules (argument: . = the Modules directory, or the name of a subfolder under Modules)
@@ -284,33 +284,33 @@ Processors:
 
 ---
 
-## 🔄 KAPE Processing Examples
+### 🔄 KAPE Processing Examples
 
-### Basic Module Syntax
+#### Basic Module Syntax
 
 ```text
 .\kape.exe --msource <source> --mdest <destination> --module <module_name>
 ```
 
-### Example 1: Process All with EZParser
+#### Example 1: Process All with EZParser
 
 ```powershell
 .\kape.exe --msource E:\Cases\Case001\Collection --mdest E:\Cases\Case001\Parsed --module !EZParser
 ```
 
-### Example 2: Parse Event Logs
+#### Example 2: Parse Event Logs
 
 ```powershell
 .\kape.exe --msource E:\Cases\Case001\Collection --mdest E:\Cases\Case001\Parsed --module EvtxECmd
 ```
 
-### Example 3: Parse Registry
+#### Example 3: Parse Registry
 
 ```powershell
 .\kape.exe --msource E:\Cases\Case001\Collection --mdest E:\Cases\Case001\Parsed --module RECmd_AllRegExecutablesFoundOrRun
 ```
 
-### Example 4: Full Collection + Processing
+#### Example 4: Full Collection + Processing
 
 ```powershell
 # Collect AND process in one command
@@ -319,7 +319,7 @@ Processors:
 
 ---
 
-## 📊 KAPE Output Structure
+### 📊 KAPE Output Structure
 
 After running KAPE, output is organized:
 
@@ -348,7 +348,7 @@ E:\Cases\Case001\
 
 ---
 
-## 🖥️ KAPE GUI (gkape)
+### 🖥️ KAPE GUI (gkape)
 
 KAPE includes a GUI for easier use:
 
@@ -357,7 +357,7 @@ KAPE includes a GUI for easier use:
 .\gkape.exe
 ```
 
-### GUI Features
+#### GUI Features
 
 1. **Target Selection:** Browse and select targets visually
 2. **Module Selection:** Browse and select modules
@@ -366,9 +366,9 @@ KAPE includes a GUI for easier use:
 
 ---
 
-# Part B: Autopsy
+## Part B: Autopsy
 
-## 📋 Autopsy Overview
+### 📋 Autopsy Overview
 
 **Autopsy** is an open-source digital forensics platform that provides:
 - Disk image analysis
@@ -380,20 +380,20 @@ KAPE includes a GUI for easier use:
 
 ---
 
-## 📥 Autopsy Installation
+### 📥 Autopsy Installation
 
-### Step 1: Download Autopsy
+#### Step 1: Download Autopsy
 
 Download from [sleuthkit.org/autopsy](https://www.autopsy.com/download/)
 
-### Step 2: Install
+#### Step 2: Install
 
 Run the installer with default settings. Autopsy includes:
 - The Sleuth Kit (forensic tools)
 - Java Runtime (bundled)
 - Various analysis modules
 
-### Step 3: Configure Memory (Optional)
+#### Step 3: Configure Memory (Optional)
 
 For large cases, increase Java heap:
 
@@ -405,13 +405,13 @@ For large cases, increase Java heap:
 
 ---
 
-## 🆕 Creating a New Case
+### 🆕 Creating a New Case
 
-### Step 1: Start Autopsy
+#### Step 1: Start Autopsy
 
 Launch Autopsy and select **Create New Case**
 
-### Step 2: Case Information
+#### Step 2: Case Information
 
 | Field | Example |
 |-------|---------|
@@ -419,7 +419,7 @@ Launch Autopsy and select **Create New Case**
 | Base Directory | E:\Cases\ |
 | Case Type | Single-user |
 
-### Step 3: Optional Information
+#### Step 3: Optional Information
 
 | Field | Example |
 |-------|---------|
@@ -429,9 +429,9 @@ Launch Autopsy and select **Create New Case**
 
 ---
 
-## 📀 Adding Data Sources
+### 📀 Adding Data Sources
 
-### Supported Data Sources
+#### Supported Data Sources
 
 | Type | Description |
 |------|-------------|
@@ -441,14 +441,14 @@ Launch Autopsy and select **Create New Case**
 | Unallocated Space | Raw unallocated space image |
 | XRY Text Export | Mobile device export |
 
-### Add Disk Image
+#### Add Disk Image
 
 1. **Select Data Source Type:** Disk Image or VM File
 2. **Browse** to image file (E01, raw, etc.)
 3. **Configure Time Zone** (important for timeline accuracy)
 4. **Select Ingest Modules** (see below)
 
-### Add KAPE Collection (Logical Files)
+#### Add KAPE Collection (Logical Files)
 
 1. **Select Data Source Type:** Logical Files
 2. **Browse** to KAPE collection folder
@@ -456,11 +456,11 @@ Launch Autopsy and select **Create New Case**
 
 ---
 
-## 🔌 Ingest Modules
+### 🔌 Ingest Modules
 
 Ingest modules automatically analyze data as it's added.
 
-### Essential Modules for IR
+#### Essential Modules for IR
 
 | Module | Purpose | Enable? |
 |--------|---------|---------|
@@ -477,7 +477,7 @@ Ingest modules automatically analyze data as it's added.
 | **Virtual Machine Extractor** | Extract VM disk images | Optional |
 | **Data Source Integrity** | Verify image hash | ✅ |
 
-### Configure Hash Sets
+#### Configure Hash Sets
 
 1. **Tools → Options → Hash Sets**
 2. Add NSRL (known good) hash set
@@ -488,7 +488,7 @@ Ingest modules automatically analyze data as it's added.
 - [VirusShare](https://virusshare.com/) (Known bad)
 - [Malware Bazaar](https://bazaar.abuse.ch/export/) (Known bad)
 
-### Configure Keyword Lists
+#### Configure Keyword Lists
 
 1. **Tools → Options → Keyword Lists**
 2. Add custom lists for:
@@ -500,9 +500,9 @@ Ingest modules automatically analyze data as it's added.
 
 ---
 
-## 🗂️ Navigating Autopsy
+### 🗂️ Navigating Autopsy
 
-### Main Interface Areas
+#### Main Interface Areas
 
 | Area | Purpose |
 |------|---------|
@@ -510,7 +510,7 @@ Ingest modules automatically analyze data as it's added.
 | **Result Viewer (Top Right)** | List of files/items |
 | **Content Viewer (Bottom Right)** | View selected item |
 
-### Tree View Sections
+#### Tree View Sections
 
 Autopsy 4.19.0 and later (current release 4.23.1) group the tree as shown below, per the [Tree Viewer documentation](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/tree_viewer_page.html). Releases up to 4.18.0 used `Views` and `Results → Extracted Content` instead. Artifact node names come from The Sleuth Kit artifact types and only appear once ingest has produced them.
 
@@ -551,9 +551,9 @@ Autopsy 4.19.0 and later (current release 4.23.1) group the tree as shown below,
 
 ---
 
-## 🔍 Analysis Techniques
+### 🔍 Analysis Techniques
 
-### File System Analysis
+#### File System Analysis
 
 **View All Files:**
 1. Expand **Data Sources → [Image]** to browse by path, or **File Views** to browse by file type or size
@@ -567,7 +567,7 @@ Autopsy 4.19.0 and later (current release 4.23.1) group the tree as shown below,
 2. View **File Metadata** tab in Content Viewer
 3. Check: Created, Modified, Accessed, Changed times
 
-### Keyword Searching
+#### Keyword Searching
 
 **Create Search:**
 1. Click **Keyword Search** (magnifying glass icon)
@@ -582,7 +582,7 @@ Autopsy 4.19.0 and later (current release 4.23.1) group the tree as shown below,
 - IP addresses: `\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}`
 - Email: `[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}`
 
-### Timeline Analysis
+#### Timeline Analysis
 
 **Generate Timeline:**
 1. **Tools → Timeline**
@@ -600,7 +600,7 @@ Autopsy 4.19.0 and later (current release 4.23.1) group the tree as shown below,
 - Execution artifacts (prefetch) timing
 - Gaps in activity (potential log clearing)
 
-### Web Artifact Analysis
+#### Web Artifact Analysis
 
 **Browser History:**
 1. **Data Artifacts → Web History**
@@ -614,7 +614,7 @@ Autopsy 4.19.0 and later (current release 4.23.1) group the tree as shown below,
 1. **Data Artifacts → Web Cookies**
 2. Identify sites visited, session information
 
-### Registry Analysis
+#### Registry Analysis
 
 **View Registry:**
 1. **Data Artifacts → Operating System Information**
@@ -631,7 +631,7 @@ Autopsy 4.19.0 and later (current release 4.23.1) group the tree as shown below,
 | `NTUSER.DAT` | User-specific settings |
 | `UsrClass.dat` | User shell settings |
 
-### Hash Analysis
+#### Hash Analysis
 
 **View Hash Hits:**
 1. **Analysis Results → Hashset Hits**
@@ -646,9 +646,9 @@ Autopsy has no built-in "Search Online"/VirusTotal context-menu action. Copy the
 
 ---
 
-## 🏷️ Tagging and Bookmarking
+### 🏷️ Tagging and Bookmarking
 
-### Create Tags
+#### Create Tags
 
 1. Right-click item → **Add Tag**
 2. Select existing tag or create new
@@ -659,7 +659,7 @@ Autopsy has no built-in "Search Online"/VirusTotal context-menu action. Copy the
    - `Exfiltration` - Data theft indicator
    - `Persistence` - Persistence mechanism
 
-### Add Comments
+#### Add Comments
 
 1. Right-click item → **Add Comment**
 2. Enter notes about the item
@@ -667,9 +667,9 @@ Autopsy has no built-in "Search Online"/VirusTotal context-menu action. Copy the
 
 ---
 
-## 📊 Reporting
+### 📊 Reporting
 
-### Generate Report
+#### Generate Report
 
 1. **Tools → Generate Report**
 2. Select report type:
@@ -678,7 +678,7 @@ Autopsy has no built-in "Search Online"/VirusTotal context-menu action. Copy the
    - **KML Report** - For geolocation data
    - **Portable Case** - Share case with another analyst
 
-### Report Options
+#### Report Options
 
 | Option | Description |
 |--------|-------------|
@@ -686,7 +686,7 @@ Autopsy has no built-in "Search Online"/VirusTotal context-menu action. Copy the
 | All Results | Everything found |
 | Specific Data Types | Select what to include |
 
-### Export Artifacts
+#### Export Artifacts
 
 **Export Files:**
 1. Right-click file → **Extract File(s)**
@@ -699,15 +699,15 @@ Autopsy has no built-in "Search Online"/VirusTotal context-menu action. Copy the
 
 ---
 
-## 🔬 Advanced Autopsy Features
+### 🔬 Advanced Autopsy Features
 
-### Data Source Processors
+#### Data Source Processors
 
 **Add Custom Ingest Module:**
 1. **Tools → Options → Ingest**
 2. Modules can be added via plugins
 
-### Python Plugins
+#### Python Plugins
 
 Autopsy supports Python plugins for custom analysis:
 
@@ -723,7 +723,7 @@ class CustomAnalyzer(FileIngestModule):
         return IngestModule.ProcessResult.OK
 ```
 
-### Central Repository
+#### Central Repository
 
 For multi-case correlation:
 
@@ -731,7 +731,7 @@ For multi-case correlation:
 2. Enable and configure database
 3. Correlates artifacts across cases
 
-### Communication Visualization
+#### Communication Visualization
 
 1. **Tools → Communications**
 2. Visualize email, call, message relationships
@@ -739,9 +739,9 @@ For multi-case correlation:
 
 ---
 
-## 📚 Common Investigation Workflows
+### 📚 Common Investigation Workflows
 
-### Workflow 1: Malware Investigation
+#### Workflow 1: Malware Investigation
 
 ```
 1. Create case, add disk image
@@ -754,7 +754,7 @@ For multi-case correlation:
 8. Export malicious files for further analysis
 ```
 
-### Workflow 2: Data Theft Investigation
+#### Workflow 2: Data Theft Investigation
 
 ```
 1. Create case, add disk image
@@ -767,7 +767,7 @@ For multi-case correlation:
 8. Timeline analysis for data access patterns
 ```
 
-### Workflow 3: KAPE + Autopsy Combined
+#### Workflow 3: KAPE + Autopsy Combined
 
 ```
 1. Collect artifacts with KAPE (!SANS_Triage)
@@ -781,9 +781,9 @@ For multi-case correlation:
 
 ---
 
-## ❗ Troubleshooting
+### ❗ Troubleshooting
 
-### Autopsy Won't Start
+#### Autopsy Won't Start
 
 ```powershell
 # Check Java version
@@ -794,21 +794,21 @@ java -version
 Rename-Item "$env:APPDATA\autopsy" "autopsy.bak"
 ```
 
-### Slow Performance
+#### Slow Performance
 
 1. Increase **Maximum JVM Memory** (Tools → Options → Application)
 2. Disable unnecessary ingest modules
 3. Use SSD for case storage
 4. Process large images overnight
 
-### Image Won't Load
+#### Image Won't Load
 
 1. Verify image integrity (hash)
 2. Try different image format
 3. Check disk space
 4. Mount image externally and add as logical files
 
-### Missing Artifacts
+#### Missing Artifacts
 
 1. Verify ingest modules completed (check progress)
 2. Re-run specific ingest modules
@@ -817,21 +817,21 @@ Rename-Item "$env:APPDATA\autopsy" "autopsy.bak"
 
 ---
 
-## 📚 Additional Resources
+### 📚 Additional Resources
 
-### Documentation
+#### Documentation
 
 - [Autopsy User Documentation](https://sleuthkit.org/autopsy/docs/user-docs/4.19.3/)
 - [KAPE Documentation](https://ericzimmerman.github.io/KapeDocs/)
 - [SANS DFIR Courses & Resources](https://www.sans.org/cyber-security-courses/?focus-area=digital-forensics-incident-response)
 
-### Training
+#### Training
 
 - [Autopsy Training](https://www.autopsy.com/support/training/)
 - [SANS FOR500/FOR508](https://www.sans.org/cyber-security-courses/)
 - [13Cubed YouTube](https://www.youtube.com/c/13Cubed)
 
-### Tools
+#### Tools
 
 - [Eric Zimmerman Tools](https://ericzimmerman.github.io/)
 - [Arsenal Image Mounter](https://arsenalrecon.com/products/arsenal-image-mounter)
@@ -839,9 +839,9 @@ Rename-Item "$env:APPDATA\autopsy" "autopsy.bak"
 
 ---
 
-## 🗂️ Quick Reference
+### 🗂️ Quick Reference
 
-### KAPE Commands
+#### KAPE Commands
 
 | Command | Purpose |
 |---------|---------|
@@ -851,7 +851,7 @@ Rename-Item "$env:APPDATA\autopsy" "autopsy.bak"
 | `kape.exe --tsource C: --tdest E:\Out --target !SANS_Triage` | Collect triage |
 | `kape.exe --msource E:\Out --mdest E:\Parsed --module !EZParser` | Process artifacts |
 
-### KAPE Essential Targets
+#### KAPE Essential Targets
 
 | Target | Description |
 |--------|-------------|
@@ -862,7 +862,7 @@ Rename-Item "$env:APPDATA\autopsy" "autopsy.bak"
 | `WebBrowsers` | All browsers |
 | `FileSystem` | $MFT, $J, etc. |
 
-### Autopsy Keyboard Shortcuts
+#### Autopsy Keyboard Shortcuts
 
 Shortcuts defined in the Autopsy source (`Core/.../core/layer.xml`, `AddBookmarkTagAction.java`, `ExternalViewerShortcutAction.java`) and the [tagging documentation](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/tagging_page.html):
 
@@ -875,7 +875,7 @@ Shortcuts defined in the Autopsy source (`Core/.../core/layer.xml`, `AddBookmark
 
 Other actions (keyword search, tagging with other tags, report generation) are reached through the toolbar, menus or right-click; check your version's menus.
 
-### Key File Locations (Windows)
+#### Key File Locations (Windows)
 
 | Artifact | Path |
 |----------|------|
@@ -892,11 +892,11 @@ Other actions (keyword search, tagging with other tags, report generation) are r
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-## Adjacent PNWC recovery workflow — separate from forensics
+### Adjacent PNWC recovery workflow — separate from forensics
 
 [PNWC Fix-DriveAccess](https://github.com/Pnwcomputers/Fix-DriveAccess) helps technicians assess and rescue customer data from Windows volumes with orphaned file-owner SIDs and inaccessible ACLs. Its read-only assessment and copy-to-another-volume approach are useful for a **consented repair/recovery job**, but this is **not forensic acquisition**: ownership/permission repair writes metadata to the source and can alter evidence. For investigations, acquire and verify a protected image before applying any ACL changes, follow chain-of-custody procedures and never mistake NTFS permissions for BitLocker decryption.
 
-## Related Files
+### Related Files
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [../Memory/volatility_cheatsheet.md](../Memory/volatility_cheatsheet.md) - Memory forensics to pair with disk analysis
 - [../LiveData/live_data_collection.md](../LiveData/live_data_collection.md) - Live response before disk imaging

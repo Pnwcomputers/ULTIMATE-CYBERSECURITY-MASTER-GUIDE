@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**605 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**618 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -17,25 +17,25 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | CaseStudies | 18 | [Open section](#casestudies) |
 | Checklists | 18 | [Open section](#checklists) |
 | Cloud | 14 | [Open section](#cloud) |
-| Compliance | 5 | [Open section](#compliance) |
+| Compliance | 7 | [Open section](#compliance) |
 | ContainerSecurity | 13 | [Open section](#containersecurity) |
 | Cryptography | 17 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
 | Documentation | 75 | [Open section](#documentation) |
-| Hardening | 5 | [Open section](#hardening) |
-| HardwareHacking | 18 | [Open section](#hardwarehacking) |
+| Hardening | 11 | [Open section](#hardening) |
+| HardwareHacking | 20 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
 | Homelab | 5 | [Open section](#homelab) |
-| IncidentResponse | 63 | [Open section](#incidentresponse) |
+| IncidentResponse | 64 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
 | OPSEC | 11 | [Open section](#opsec) |
 | OSINT | 21 | [Open section](#osint) |
 | PDF | 1 | [Open section](#pdf) |
-| PlayBooks | 16 | [Open section](#playbooks) |
+| PlayBooks | 17 | [Open section](#playbooks) |
 | Programming | 28 | [Open section](#programming) |
 | Reports | 21 | [Open section](#reports) |
-| ReverseEngineering | 5 | [Open section](#reverseengineering) |
+| ReverseEngineering | 6 | [Open section](#reverseengineering) |
 | Rust | 7 | [Open section](#rust) |
 | SDR | 23 | [Open section](#sdr) |
 | Scripts | 8 | [Open section](#scripts) |
@@ -234,7 +234,9 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Document | Repository Path |
 | --- | --- |
 | [README — Compliance](./Compliance/README.md) | `Compliance/README.md` |
+| [cmmc.md](./Compliance/cmmc.md) | `Compliance/cmmc.md` |
 | [frameworks.md](./Compliance/frameworks.md) | `Compliance/frameworks.md` |
+| [hipaa-security-rule.md](./Compliance/hipaa-security-rule.md) | `Compliance/hipaa-security-rule.md` |
 | [pci-dss-scoping.md](./Compliance/pci-dss-scoping.md) | `Compliance/pci-dss-scoping.md` |
 | [pci-scope-review-template.md](./Compliance/pci-scope-review-template.md) | `Compliance/pci-scope-review-template.md` |
 | [regulations.md](./Compliance/regulations.md) | `Compliance/regulations.md` |
@@ -414,10 +416,16 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Document | Repository Path |
 | --- | --- |
 | [README — Hardening](./Hardening/README.md) | `Hardening/README.md` |
+| [deepfake-and-voice-clone-defense.md](./Hardening/deepfake-and-voice-clone-defense.md) | `Hardening/deepfake-and-voice-clone-defense.md` |
 | [email-authentication-and-bec.md](./Hardening/email-authentication-and-bec.md) | `Hardening/email-authentication-and-bec.md` |
 | [linux-and-macos-hardening.md](./Hardening/linux-and-macos-hardening.md) | `Hardening/linux-and-macos-hardening.md` |
+| [ot-ics-security.md](./Hardening/ot-ics-security.md) | `Hardening/ot-ics-security.md` |
+| [security-awareness-and-phishing-simulation.md](./Hardening/security-awareness-and-phishing-simulation.md) | `Hardening/security-awareness-and-phishing-simulation.md` |
+| [small-business-security-program.md](./Hardening/small-business-security-program.md) | `Hardening/small-business-security-program.md` |
+| [vendor-and-third-party-risk.md](./Hardening/vendor-and-third-party-risk.md) | `Hardening/vendor-and-third-party-risk.md` |
 | [vulnerability-and-patch-management.md](./Hardening/vulnerability-and-patch-management.md) | `Hardening/vulnerability-and-patch-management.md` |
 | [windows-endpoint-hardening.md](./Hardening/windows-endpoint-hardening.md) | `Hardening/windows-endpoint-hardening.md` |
+| [zero-trust-architecture.md](./Hardening/zero-trust-architecture.md) | `Hardening/zero-trust-architecture.md` |
 
 ## HardwareHacking
 
@@ -438,8 +446,10 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [LA1010.md](./HardwareHacking/LA1010.md) | `HardwareHacking/LA1010.md` |
 | [README — HardwareHacking](./HardwareHacking/README.md) | `HardwareHacking/README.md` |
 | [T48_TL866-3G.md](./HardwareHacking/T48_TL866-3G.md) | `HardwareHacking/T48_TL866-3G.md` |
+| [automotive-can-bus-security.md](./HardwareHacking/automotive-can-bus-security.md) | `HardwareHacking/automotive-can-bus-security.md` |
 | [esp32-bit-pirate.md](./HardwareHacking/esp32-bit-pirate.md) | `HardwareHacking/esp32-bit-pirate.md` |
 | [m5stickc-plus2-hackstarterpack.md](./HardwareHacking/m5stickc-plus2-hackstarterpack.md) | `HardwareHacking/m5stickc-plus2-hackstarterpack.md` |
+| [medical-device-security.md](./HardwareHacking/medical-device-security.md) | `HardwareHacking/medical-device-security.md` |
 | [pico-ducky-lab.md](./HardwareHacking/pico-ducky-lab.md) | `HardwareHacking/pico-ducky-lab.md` |
 
 ## HardwareTesting
@@ -527,6 +537,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [SIEM/wazuh.md](./IncidentResponse/SIEM/wazuh.md) | `IncidentResponse/SIEM/wazuh.md` |
 | [log_agg.md](./IncidentResponse/log_agg.md) | `IncidentResponse/log_agg.md` |
 | [network_intrusion.md](./IncidentResponse/network_intrusion.md) | `IncidentResponse/network_intrusion.md` |
+| [threat-hunting.md](./IncidentResponse/threat-hunting.md) | `IncidentResponse/threat-hunting.md` |
 
 ## Mobile
 
@@ -606,6 +617,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [assessment-service-integration-map.md](./PlayBooks/assessment-service-integration-map.md) | `PlayBooks/assessment-service-integration-map.md` |
 | [cybersecurity_playbooks.md](./PlayBooks/cybersecurity_playbooks.md) | `PlayBooks/cybersecurity_playbooks.md` |
 | [purple-team-detection-validation.md](./PlayBooks/purple-team-detection-validation.md) | `PlayBooks/purple-team-detection-validation.md` |
+| [ransomware-response-playbook.md](./PlayBooks/ransomware-response-playbook.md) | `PlayBooks/ransomware-response-playbook.md` |
 | [security-training-lab-pathways.md](./PlayBooks/security-training-lab-pathways.md) | `PlayBooks/security-training-lab-pathways.md` |
 | [sop_phishing_analysis.md](./PlayBooks/sop_phishing_analysis.md) | `PlayBooks/sop_phishing_analysis.md` |
 | [unauth_access.md](./PlayBooks/unauth_access.md) | `PlayBooks/unauth_access.md` |
@@ -674,6 +686,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Document | Repository Path |
 | --- | --- |
 | [README — ReverseEngineering](./ReverseEngineering/README.md) | `ReverseEngineering/README.md` |
+| [dynamic-malware-analysis.md](./ReverseEngineering/dynamic-malware-analysis.md) | `ReverseEngineering/dynamic-malware-analysis.md` |
 | [ghidra-guide-index.md](./ReverseEngineering/ghidra-guide-index.md) | `ReverseEngineering/ghidra-guide-index.md` |
 | [remnux-malware-analysis-guide.md](./ReverseEngineering/remnux-malware-analysis-guide.md) | `ReverseEngineering/remnux-malware-analysis-guide.md` |
 | [vx-underground.md](./ReverseEngineering/vx-underground.md) | `ReverseEngineering/vx-underground.md` |

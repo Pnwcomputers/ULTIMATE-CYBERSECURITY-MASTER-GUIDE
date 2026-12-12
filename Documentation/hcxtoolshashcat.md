@@ -59,7 +59,7 @@ An output file or a conversion success status does **not** establish that a vali
 
 ---
 
-# Hashcat Cracking (Mode 22000)
+## Hashcat Cracking (Mode 22000)
 
 Mode 22000 is identified by Hashcat as **WPA-PBKDF2-PMKID+EAPOL**. It consolidates legacy PBKDF2 PMKID and EAPOL formats (formerly 16800 and 2500); it is **not a generic WPA3-SAE password-recovery method**. Check the installed Hashcat release and the actual capture's key-derivation type.
 
@@ -97,7 +97,7 @@ hashcat -m 22000 hash.hc22000 --show
 
 ---
 
-# Preserve Captures & Inspect Derived Files
+## Preserve Captures & Inspect Derived Files
 
 The upstream hcxtools project warns against editing, merging, or converting PCAPNG captures because optional packet-comment metadata can be lost. It also cautions against third-party capture-cleaning tools (except Wireshark/TShark). Keep the original capture unchanged, convert each source separately, and record any transformation performed on a working copy.
 
@@ -113,11 +113,11 @@ Do not treat an unfiltered `hcxhashtool -i input -o output` invocation as a dedu
 
 ---
 
-## Related wireless assessment projects
+### Related wireless assessment projects
 
 [AngryOxide](https://github.com/Ragnt/AngryOxide) is an actively developed Rust 802.11 assessment tool that can combine surveying with **active Wi-Fi attack/capture features**. It is a distinct toolchain, not part of the `hcxdumptool`/`hcxtools` command examples above. Use a deliberately isolated, authorized RF lab, confirm adapter support and firmware before testing, and avoid active interference during ordinary [wardriving](../Wardriving/README.md).
 
-## Security and Ethical Considerations ⚠️
+### Security and Ethical Considerations ⚠️
 
 **IMPORTANT**: Use these tools only for authorized security testing. Activity outside
 your authorization may violate applicable law, contracts, or policy; requirements
@@ -135,7 +135,7 @@ scope, and see [LEGAL.md](../LEGAL.md).
 
 ---
 
-## Related Files
+### Related Files
 - [hashcat-guide.md](hashcat-guide.md) - Canonical general-purpose Hashcat setup, devices and synthetic offline audit
 - [wordlists-password-auditing.md](wordlists-password-auditing.md) - Wordlists, rules, candidate provenance and hygiene
 - [rainbow-tables-guide.md](rainbow-tables-guide.md) - Precomputed lookups vs salts and password KDFs

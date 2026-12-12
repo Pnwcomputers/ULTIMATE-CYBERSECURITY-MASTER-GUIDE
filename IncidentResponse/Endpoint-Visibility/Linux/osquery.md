@@ -851,7 +851,9 @@ SELECT * FROM processes
 WHERE name IN ('dropbox', 'onedrive', 'googledrive', 'megasync', 'rclone');
 ```
 
-### Detect Defense Evasion
+<a id="detect-defense-evasion"></a>
+
+### Detect Defense Evasion (Stealth & Defense Impairment)
 
 ```sql
 -- Processes with deleted binaries
