@@ -174,9 +174,22 @@ if netkit_in_pc1 collect --inventory "$WORK/inventory.json" --device nclab-r1 \
   exit 1
 fi
 
+netkit_check() {
+  # netkit exits 0 for no findings, 1 for warnings or failures in the evidence
+  # and 2 when it could not read or parse the evidence. Real counters can
+  # legitimately produce a warning, so only 2 or worse fails this harness.
+  local status=0
+  (cd "$TOOLKIT" && python3 -B -m netkit "$@") || status=$?
+  if [ "$status" -ge 2 ]; then
+    echo "netkit $1 could not use the collected snapshot (exit $status)" >&2
+    exit 1
+  fi
+  echo "(netkit $1 exit status $status)"
+}
+
 echo "== netkit checks on the collected snapshot"
-(cd "$TOOLKIT" && python3 -B -m netkit routes --snapshots "$WORK/snapshots" --lookup 198.51.100.10)
-(cd "$TOOLKIT" && python3 -B -m netkit interfaces --snapshots "$WORK/snapshots")
-(cd "$TOOLKIT" && python3 -B -m netkit health --inventory "$WORK/inventory.json" --snapshots "$WORK/snapshots")
+netkit_check routes --snapshots "$WORK/snapshots" --lookup 198.51.100.10
+netkit_check interfaces --snapshots "$WORK/snapshots"
+netkit_check health --inventory "$WORK/inventory.json" --snapshots "$WORK/snapshots"
 
 echo "Live collection from the lab router succeeded."

@@ -57,7 +57,8 @@ class YamlSubset(unittest.TestCase):
         self.assertEqual(topology["defaults"], {"network-mode": "none"})
         self.assertEqual(sorted(topology["nodes"]), ["pc1", "pc2", "r1", "r2"])
         self.assertEqual(topology["nodes"]["r1"]["binds"],
-                         ["r1/daemons:/etc/frr/daemons", "r1/frr.conf:/etc/frr/frr.conf"])
+                         ["r1/daemons:/etc/frr/daemons", "r1/frr.conf:/etc/frr/frr.conf",
+                          "r1/vtysh.conf:/etc/frr/vtysh.conf"])
         self.assertEqual(topology["nodes"]["r1"]["sysctls"], {"net.ipv4.ip_forward": "1"})
         self.assertEqual(len(topology["nodes"]["pc1"]["exec"]), 3)
         self.assertEqual(topology["links"][1], {"endpoints": ["r1:eth2", "r2:eth2"]})

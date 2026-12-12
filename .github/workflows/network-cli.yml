@@ -293,7 +293,8 @@ jobs:
           docker image inspect quay.io/frrouting/frr:10.5.1 --format '{{index .RepoDigests 0}}'
           docker image inspect alpine:3.22 --format '{{index .RepoDigests 0}}'
           docker exec clab-nclab_ospf-r1 vtysh -c 'show version' | tee "$RUNNER_TEMP/frr-version.txt"
-          grep -q '^FRRouting 10\.5\.1 ' "$RUNNER_TEMP/frr-version.txt"
+          # The image reports itself as "10.5.1_git".
+          grep -q '^FRRouting 10\.5\.1' "$RUNNER_TEMP/frr-version.txt"
       - name: Both routers loaded their configuration
         run: |
           for router in r1 r2; do
@@ -388,6 +389,7 @@ jobs:
           docker run -d --name nclab-frr-check --network none \
             --cap-add NET_ADMIN --cap-add NET_RAW --cap-add SYS_ADMIN \
             -v "$RUNNER_TEMP/daemons:/etc/frr/daemons:ro" \
+            -v "$PWD/$NETCLI_DIR/labs/containerlab-ospf/r1/vtysh.conf:/etc/frr/vtysh.conf:ro" \
             quay.io/frrouting/frr:10.5.1
           for attempt in $(seq 1 30); do
             if docker exec nclab-frr-check vtysh -c 'show bfd peers brief' >/dev/null 2>&1; then
