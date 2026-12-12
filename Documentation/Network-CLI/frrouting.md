@@ -25,6 +25,8 @@ Run inside `vtysh`, or from the shell as `vtysh -c 'COMMAND'`.
 | `show ip route summary` | Route counts per protocol |
 | `show ip route vrf NAME` | Routes in one VRF |
 | `show ip forward` | Whether IPv4 forwarding is enabled |
+| `show ip neighbor` | IPv4 neighbor table as zebra sees it |
+| `show ipv6 neighbor` | IPv6 neighbor table |
 | `show ip ospf` | OSPF process and area state |
 | `show ip ospf interface` | OSPF interface state, timers and network type |
 | `show ip ospf neighbor` | OSPF neighbors and adjacency state |

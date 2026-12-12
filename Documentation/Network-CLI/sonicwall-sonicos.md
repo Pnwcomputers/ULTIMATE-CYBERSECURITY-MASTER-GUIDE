@@ -15,11 +15,14 @@ Scope: SonicWall Gen 7 and Gen 8 firewalls (TZ, NSa, NSsp, NSv) running SonicOS.
 |---|---|
 | `show status` | System status; `show status system` and `show status interfaces` narrow it |
 | `show version` | Firmware version |
-| `show interfaces` | All interfaces; add `statistics` or `status` |
+| `show interfaces` | All interfaces |
+| `show interfaces statistics` | Interface counters |
 | `show interface X1` | One interface |
+| `show interface ipv6 X1` | IPv6 settings of one interface |
 | `show arp entries` | ARP entries |
 | `show ndp entries` | IPv6 neighbor entries |
-| `show route-policies` | Route policies; add `ipv4` or `ipv6` |
+| `show route-policies` | Route policies, IPv4 and IPv6 |
+| `show route-policies ipv6` | IPv6 route policies only |
 | `show routing ospf neighbor` | OSPF neighbors |
 | `show routing bgp summary` | BGP peers |
 | `show zones` | Security zones |

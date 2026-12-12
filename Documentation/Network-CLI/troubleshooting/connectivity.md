@@ -55,7 +55,7 @@ Is the host's link up, with an address in the right subnet?
 | [Cisco ASA](../cisco-asa.md) | `show interface` | `show interface ip brief`, `show arp` | `show route` |
 | [OpenBSD](../openbsd.md), [pfSense](../pfsense.md), [OPNsense](../opnsense.md) | `ifconfig`, `netstat -i` | `arp -an`, `ndp -an` | `netstat -rn` |
 | [OpenWrt](../openwrt.md) | `ip link show`, `ip -s link` | `ip addr show`, `ip neigh show` | `ip route show` |
-| [Proxmox VE](../proxmox-ve.md) | `ip -br link` | `ip -br addr`, `bridge fdb show` | `ip route get 192.0.2.10` |
+| [Proxmox VE](../proxmox-ve.md), a [Linux](../linux-networking.md) host | `ip -br link` | `ip -br addr`, `bridge fdb show` | `ip route get 192.0.2.10` |
 | [Open vSwitch](../open-vswitch.md) | `ovs-vsctl show`, `ovs-ofctl dump-ports br0` | `ovs-appctl fdb/show br0` | Not applicable (Layer 2) |
 
 **Active** tests, from an authorized host, a few packets at a time:

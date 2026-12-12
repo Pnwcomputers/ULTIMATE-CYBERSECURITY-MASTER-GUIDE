@@ -28,7 +28,9 @@ Scope: Cisco's small-business managed switches. The CLI looks like Cisco IOS, an
 | `show vlan` | VLANs and member ports |
 | `show interfaces switchport gi1/0/1` | Administrative and operational VLAN state of one port |
 | `show mac address-table` | Learned MAC addresses |
-| `show spanning-tree` | Spanning-tree state; add `detail`, `active` or `blockedports` |
+| `show spanning-tree` | Spanning-tree state |
+| `show spanning-tree detail` | Per-port detail and timers |
+| `show spanning-tree blockedports` | Ports currently blocked |
 | `show lldp neighbors` | LLDP neighbors |
 | `show cdp neighbors` | CDP neighbors |
 | `show interfaces port-channel` | Link aggregation groups |

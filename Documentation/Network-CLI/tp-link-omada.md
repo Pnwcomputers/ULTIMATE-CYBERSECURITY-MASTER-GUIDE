@@ -50,7 +50,7 @@ Scope: TP-Link Omada switches, gateways and access points, standalone or adopted
 
 | Device | Commands |
 |---|---|
-| Gateway | `show system-info`, `show interface status`, `show vlan`, `show ip route static`, `show arp`, `show access-list` |
+| Gateway | `show system-info`, `show interface status`, `show vlan`, `show ip route static`, `show arp`, `show access-list`, `show crypto ipsec sa map_name` |
 | Access point | `show version`, `show network status`, `show routing table`, `show arp table`, `show station info`, `show controller-ip` |
 
 ## Configuration Model & Change Control

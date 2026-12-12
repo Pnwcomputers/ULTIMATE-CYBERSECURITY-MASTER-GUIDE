@@ -21,6 +21,7 @@ Scope: Arista switches and routers running EOS, and cEOS-lab or vEOS-lab images 
 | `show ip interface brief` | Routed interface summary |
 | `show ip route` | IPv4 routes |
 | `show ip arp` | ARP table |
+| `show ipv6 interface` | IPv6 interface addresses and state |
 | `show ipv6 route` | IPv6 routes |
 | `show ipv6 neighbors` | IPv6 neighbor cache |
 | `show vlan` | VLANs and member ports |

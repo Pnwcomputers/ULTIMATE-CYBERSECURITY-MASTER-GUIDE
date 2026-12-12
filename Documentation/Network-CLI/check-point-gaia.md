@@ -28,8 +28,11 @@ Gaia Clish:
 | `show uptime` | Time since boot |
 | `show interfaces all` | Interface settings and state |
 | `show bonding groups` | Bond interfaces and members |
+| `show arp dynamic all` | Learned ARP entries |
+| `show neighbor dynamic-table` | IPv6 neighbor entries |
 | `show route` | Routing table |
 | `show route static all` | Configured static routes |
+| `show ipv6 route static all` | Configured IPv6 static routes |
 | `show ospf neighbors` | OSPF neighbors |
 | `show configuration` | Gaia configuration as commands (sensitive) |
 | `show config-state` | Whether there are unsaved changes |

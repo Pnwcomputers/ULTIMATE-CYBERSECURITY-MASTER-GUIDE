@@ -49,7 +49,7 @@ Does the client have an address from the expected pool?
 | [MikroTik RouterOS](../mikrotik-routeros.md) | `/ip/dhcp-server/lease/print`, `/ip/dhcp-client/print` | `/ip/dns/print` |
 | [OpenWrt](../openwrt.md) | `cat /tmp/dhcp.leases` | `uci show network` |
 | [EdgeOS](../edgeos.md) | `show dhcp leases` | `show configuration commands` |
-| [OpenBSD](../openbsd.md) | `dhcpleasectl -l em0` | `cat /etc/resolv.conf` |
+| [OpenBSD](../openbsd.md) | `dhcpleasectl -l em0` | The resolv.conf file |
 | [TP-Link Omada](../tp-link-omada.md) switch | `show ip dhcp snooping` | Not applicable |
 | [pfSense](../pfsense.md), [OPNsense](../opnsense.md), [UniFi](../unifi.md) | Leases are shown in the appliance or controller interface | Appliance or controller interface |
 

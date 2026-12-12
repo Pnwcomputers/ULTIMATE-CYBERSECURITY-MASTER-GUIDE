@@ -44,11 +44,10 @@ Can the two endpoints reach each other on the outer addresses?
 | [TP-Link Omada](../tp-link-omada.md) gateway | `show crypto ipsec sa map_name` |
 | [Linux](../linux-networking.md) with WireGuard | `wg show` |
 | [Linux](../linux-networking.md) with strongSwan | `swanctl --list-sas`, `ip xfrm policy` |
-| [OpenBSD](../openbsd.md) | `ipsecctl -sa` for IPsec flows and associations, `ifconfig wg0` for WireGuard |
-| [pfSense](../pfsense.md), [OPNsense](../opnsense.md) | Status pages in the appliance interface; `ifconfig` for tunnel interfaces |
-| [MikroTik RouterOS](../mikrotik-routeros.md), [Cisco IOS XE](../cisco-ios-xe.md), [Cisco ASA](../cisco-asa.md), [Juniper Junos](../juniper-junos.md) | Not yet covered on the platform pages; use the vendor's IPsec reference |
+| [pfSense](../pfsense.md), [OPNsense](../opnsense.md) | Status pages in the appliance interface; `ifconfig -a` for tunnel interfaces |
+| [OpenBSD](../openbsd.md), [MikroTik RouterOS](../mikrotik-routeros.md), [Cisco IOS XE](../cisco-ios-xe.md), [Cisco ASA](../cisco-asa.md), [Juniper Junos](../juniper-junos.md) | Not yet covered on the platform pages; use the vendor's IPsec reference |
 
-`wg show` prints the latest handshake time and transfer counters per peer and hides private keys by default. `ip xfrm state` prints key material; do not capture its output into a ticket. The `wg`, `swanctl` and `ipsecctl` commands are standard tools for those implementations and were not part of the vendor-documentation review.
+`wg show` prints the latest handshake time and transfer counters per peer and hides private keys by default. `ip xfrm state` prints key material; do not capture its output into a ticket. The `wg` and `swanctl` commands are standard tools for those implementations and were not part of the vendor-documentation review.
 
 ## Reading the Evidence
 

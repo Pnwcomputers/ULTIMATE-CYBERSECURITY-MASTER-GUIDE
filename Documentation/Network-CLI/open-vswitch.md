@@ -31,6 +31,7 @@ Scope: Open vSwitch on a Linux host, including hosts where a hypervisor or SDN c
 | `ovs-vsctl get-fail-mode br0` | What the bridge does when its controller is unreachable |
 | `ovs-vsctl get-controller br0` | Configured OpenFlow controller |
 | `ovs-vsctl list Port vnet0` | One port record, including `tag` and `trunks` |
+| `ovs-vsctl list Interface vnet0` | One interface record, including `mtu`, `ofport` and any `error` text |
 | `ovs-vsctl -- --columns=name,ofport list Interface` | Interface name to OpenFlow port number map |
 | `ovs-ofctl show br0` | OpenFlow ports and their state |
 | `ovs-ofctl dump-ports br0` | Per-port packet, byte, drop and error counters |
@@ -42,6 +43,7 @@ Scope: Open vSwitch on a Linux host, including hosts where a hypervisor or SDN c
 | `ovs-appctl dpctl/dump-flows` | Datapath (kernel cache) flows, which show what recent traffic actually did |
 | `ovs-appctl dpctl/dump-conntrack` | Connection-tracking entries |
 | `ovs-appctl stp/show` | Spanning-tree state where STP is enabled on a bridge |
+| `ovs-appctl rstp/show` | Rapid spanning-tree state where RSTP is enabled |
 | `ovs-appctl ofproto/trace br0 in_port=1,dl_vlan=10` | Walks a described packet through the flow tables without sending anything |
 | `ovs-appctl list-commands` | Every command this daemon supports |
 

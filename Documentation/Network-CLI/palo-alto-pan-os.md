@@ -38,6 +38,7 @@ Operational mode.
 | `show advanced-routing route` | Routing table when Advanced Routing (logical routers) is enabled |
 | `show running security-policy` | Security policy as loaded in the dataplane |
 | `show running nat-policy` | NAT policy as loaded in the dataplane |
+| `show running ippool` | NAT address-pool utilization |
 | `show session info` | Session table size and rates |
 | `show session id 12345` | One session in detail, including the matched rule and NAT |
 | `show vpn ike-sa` | IKE security associations |
@@ -54,7 +55,7 @@ Session and traffic filters accept many arguments; use `?` after `show session a
 
 ## Testing Without Sending Traffic
 
-The `test` commands ask the firewall what it would do with a described flow. They generate no packets and change nothing.
+The `test` commands (`test security-policy-match`, `test nat-policy-match` and `test routing fib-lookup`) ask the firewall what it would do with a described flow. They generate no packets and change nothing.
 
 ```text
 test security-policy-match from trust to untrust source 192.0.2.10 destination 198.51.100.20 destination-port 443 protocol 6 application ssl

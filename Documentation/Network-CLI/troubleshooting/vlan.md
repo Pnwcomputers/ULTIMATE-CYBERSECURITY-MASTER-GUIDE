@@ -49,7 +49,7 @@ Is the host's switch port in the intended VLAN, untagged?
 | [TP-Link Omada](../tp-link-omada.md) switch | `show vlan brief`, `show interface switchport` | `show interface switchport` | `show mac address-table` |
 | [MikroTik RouterOS](../mikrotik-routeros.md) | `/interface/bridge/vlan/print`, `/interface/bridge/port/print` | `/interface/bridge/vlan/print` | `/interface/bridge/host/print` |
 | [Linux](../linux-networking.md) bridge, [Proxmox VE](../proxmox-ve.md), [OpenWrt](../openwrt.md) | `bridge vlan show` | `bridge vlan show` | `bridge fdb show` |
-| [Open vSwitch](../open-vswitch.md) | `ovs-vsctl show`, `ovs-vsctl list Port vnet0` | `ovs-vsctl list Port eth1` | `ovs-appctl fdb/show br0` |
+| [Open vSwitch](../open-vswitch.md) | `ovs-vsctl show`, `ovs-vsctl list Port vnet0` | `ovs-vsctl list Port vnet0` | `ovs-appctl fdb/show br0` |
 | [UniFi](../unifi.md) | Controller port profile, then `bridge vlan show` on the device | Controller port profile | `bridge fdb show` |
 | [OpenBSD](../openbsd.md) | `ifconfig` (vlan interfaces show their parent and tag) | `ifconfig` | `ifconfig bridge0 addr` |
 

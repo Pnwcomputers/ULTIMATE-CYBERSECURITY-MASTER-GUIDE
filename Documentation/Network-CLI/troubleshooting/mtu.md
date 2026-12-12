@@ -63,7 +63,8 @@ Interface and tunnel MTU, read-only:
 |---|---|
 | [Linux](../linux-networking.md), [OpenWrt](../openwrt.md), [Proxmox VE](../proxmox-ve.md) | `ip link show` |
 | [Windows](../windows-networking.md) | `Get-NetIPInterface` |
-| [Cisco IOS XE](../cisco-ios-xe.md), [Cisco NX-OS](../cisco-nx-os.md), [Arista EOS](../arista-eos.md) | `show interfaces` (NX-OS: `show interface`) |
+| [Cisco IOS XE](../cisco-ios-xe.md) | `show interfaces` |
+| [Cisco NX-OS](../cisco-nx-os.md), [Arista EOS](../arista-eos.md) | See the platform page |
 | [Cisco Business](../cisco-business.md) | `show interfaces configuration` |
 | [Juniper Junos](../juniper-junos.md) | `show interfaces extensive` |
 | [Dell OS10](../dell-os10.md) | `show interface ethernet 1/1/1` |

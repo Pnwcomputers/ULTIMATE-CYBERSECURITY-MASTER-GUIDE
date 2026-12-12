@@ -20,7 +20,7 @@ Scope: OpenBSD as a router, firewall or routing daemon host: `ifconfig`, `route`
 | `netstat -rn` | Routing tables, numeric |
 | `route -n show -inet` | IPv4 routing table |
 | `route -n show -inet6` | IPv6 routing table |
-| `route -n get 192.0.2.1` | Which route a destination would use |
+| `route -n get 192.0.2.10` | Which route a destination would use |
 | `netstat -i` | Interface packet and error counters |
 | `netstat -s` | Per-protocol statistics |
 | `arp -an` | ARP table without name lookups |

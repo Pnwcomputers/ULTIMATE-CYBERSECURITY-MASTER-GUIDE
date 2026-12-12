@@ -57,7 +57,7 @@ Does the device have a route to the destination?
 | [OpenBSD](../openbsd.md) | `route -n show -inet`, `route -n get 192.0.2.10` | `ospfctl show neighbor` | `bgpctl show summary` |
 | [pfSense](../pfsense.md), [OPNsense](../opnsense.md) | `netstat -rn -f inet` | FRRouting package, if installed | FRRouting package, if installed |
 | [Windows](../windows-networking.md) | `Get-NetRoute`, `route print` | Not applicable | Not applicable |
-| [Proxmox VE](../proxmox-ve.md) | `ip route show table all` | FRRouting, when SDN uses it | FRRouting, when SDN uses it |
+| [Proxmox VE](../proxmox-ve.md), a [Linux](../linux-networking.md) host | `ip route show table all` | FRRouting, when SDN uses it | FRRouting, when SDN uses it |
 
 ## Reading the Evidence
 
