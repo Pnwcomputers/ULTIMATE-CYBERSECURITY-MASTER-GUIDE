@@ -1085,7 +1085,7 @@ Hardware corrections are grounded in [HackRF One specifications](https://hackrf.
 
 Other direct mentions appear in the root `README.md`, `ENHANCED_MASTER_GUIDE.md`, `START_HERE.md`, `GLOSSARY.md`, `Homelab/README.md`, `Documentation/evil_m5.md`, and `AI/OpenClaw/agent_skill_config.md`. These are primarily navigation, hardware lists, comparisons, or agent-context entries, rather than independent HackRF audit procedures.
 
-The existing `Reports/AUDIT_FINDINGS.md` records broader maintenance concerns, including SDR software compatibility. Use it as an issue-tracking reference, not as proof that an installed decoder works. No dedicated PortaPack/Mayhem operational guide was found; Section 9 supplies that workflow and links to upstream firmware documentation.
+The existing `Repo-Reports/AUDIT_FINDINGS.md` records broader maintenance concerns, including SDR software compatibility. Use it as an issue-tracking reference, not as proof that an installed decoder works. No dedicated PortaPack/Mayhem operational guide was found; Section 9 supplies that workflow and links to upstream firmware documentation.
 
 For repository integration, place this file at `PlayBooks/HackRFAuditPlayBook.md`. Add a link from `PlayBooks/README.md` and `SDR/README.md`, then optional reciprocal links from `SDR/sdr.md`, `SDR/subghz.md`, and `SDR/sdr_hacking.md`. Suggested description: **HackRF field audit playbook — spectrum surveys, IQ capture, interference analysis, protocol triage, evidence, and reporting.**
 

@@ -1,6 +1,6 @@
 # 🔍 Comprehensive OSINT Investigator Cheat Sheet
 
-**Reference index and audit status:** [Reviewed cheat sheets and references](../Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
+**Reference index and audit status:** [Reviewed cheat sheets and references](../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
 
 **Additional OSINT lookup categories:** [Awesome OSINT List curated reference](awesome-osint-list-curated.md) for ICIJ/OCCRP corporate archives, historical imagery, transit feeds and source verification. Use the case playbook for evidence collection.

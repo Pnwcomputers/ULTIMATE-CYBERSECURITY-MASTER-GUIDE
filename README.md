@@ -28,7 +28,7 @@
 **A practical cybersecurity knowledge base** for IT operations, defensive security, authorized assessment, hardware, software development and laboratory research.
 
 > [!NOTE]
-> This is a maintained reference and learning project, not a blanket claim of deployment validation. Review [Legal & Responsible Use](./LEGAL.md), the [Verification Protocol](./Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) and any guide-specific prerequisites before applying procedures.
+> This is a maintained reference and learning project, not a blanket claim of deployment validation. Review [Legal & Responsible Use](./LEGAL.md), the [Verification Protocol](./Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) and any guide-specific prerequisites before applying procedures.
 
 | Start with | Best for |
 |---|---|
@@ -134,7 +134,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | 💻 **Programming** | [Programming Hub](./Programming/README.md) | [Common Traits](./Programming/common-traits.md) · [Languages Compared](./Programming/languages-compared.md) · [Combining Languages](./Programming/combining-languages.md) · [Security & Ops Uses](./Programming/security-and-operations-uses.md) · [Complete Programs](./Programming/complete-programs.md) · [Code Recipes](./Programming/code-recipes.md) · [Templates](./Programming/templates/README.md) · [Script Index](./Programming/script-index.md)  · [Practical Programming Techniques](./Programming/development-techniques.md) · [CLI & Development Environments](./Programming/development-environment.md) · [Testing & Release Workflow](./Programming/development-workflow.md) · [AI Coding & Self-Hosted Agents](./Programming/ai-assisted-development.md) |
 | 🔌 **Cabling & Physical Layer** | [Cabling Hub](./Cabling/README.md) | [Copper & PoE](./Cabling/copper-network-cabling.md) · [Fiber & SFP](./Cabling/fiber-optics-and-transceivers.md) · [RF & Coax](./Cabling/rf-antenna-and-coax.md) · [Video, Audio & Peripheral](./Cabling/video-audio-and-peripheral-cabling.md) · [Power & Loss](./Cabling/power-signal-loss-and-amplification.md) · [Installation Environments](./Cabling/installation-environments.md) |
 | 🧮 **Algorithms & Computational Foundations** | [Algorithms](./Algorithms/README.md) | [Foundations](./Algorithms/foundations-and-complexity.md) · [Graphs & Routing](./Algorithms/graphs-and-routing.md) · [Search & Sorting](./Algorithms/search-sorting-and-indexing.md) · [Compression & Crypto](./Algorithms/compression-hashing-and-crypto.md) · [Detection & Recommendations](./Algorithms/detection-and-recommendations.md) · [Offline Labs](./Algorithms/labs.md) · [Hexadecimal](./Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII & Unicode](./Algorithms/ascii-and-character-encoding.md) |
-| 🦀 **Rust & Memory-Safe Development** | [Rust For Cybersecurity](./Rust/README.md) | [Fundamentals](./Rust/rust-fundamentals-for-security.md) · [Cargo, Crates & Supply Chain](./Rust/cargo-crates-and-supply-chain.md) · [Secure Development](./Rust/secure-rust-development.md) · [Tooling & Malware](./Rust/rust-in-security-tooling.md) · [Project Ideas](./Rust/project-ideas.md) · [Hands-On Labs](./Rust/labs/README.md) |
+| 🦀 **Rust & Memory-Safe Development** | [Rust For Cybersecurity](./Programming/Rust/README.md) | [Fundamentals](./Programming/Rust/rust-fundamentals-for-security.md) · [Cargo, Crates & Supply Chain](./Programming/Rust/cargo-crates-and-supply-chain.md) · [Secure Development](./Programming/Rust/secure-rust-development.md) · [Tooling & Malware](./Programming/Rust/rust-in-security-tooling.md) · [Project Ideas](./Programming/Rust/project-ideas.md) · [Hands-On Labs](./Programming/Rust/labs/README.md) |
 | 🔍 **OSINT & Recon** | [OSINT](./OSINT/README.md) | [Tools Catalog](./OSINT/OSINT_TOOLS_CATALOG.md) · [Tsurugi Linux OSINT](./OSINT/TSURUGI_LINUX_OSINT_GUIDE.md) · [Investigator Playbook](./OSINT/Playbook/README.md) |
 | 📍 **Wireless Surveying & Wardriving** | [Wardriving](./Wardriving/README.md) | [SigRoam](./Wardriving/sigroam-scout-lite.md) · [Marauder](./Wardriving/esp32-marauder.md) · [Biscuit](./Wardriving/biscuit.md) · [AWOK Dual C5](./Wardriving/awok-dual-c5-biscuit.md) · [Wardrive Go](./Wardriving/wardrive-go.md) · [Kismet](./Wardriving/kismet.md) · [Wireshark Filters](./Documentation/wireshark-master-filters.md) · [Deauthentication Analysis](./Documentation/wifi-deauthentication-detection.md) · [Kismet + Wazuh Lab](./IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md) · [nzyme + Wazuh](./IncidentResponse/IDS%26IPS/nzyme-wazuh-integration.md) |
 | 📡 **Specialized & Hardware** | [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | [AI](./AI/README.md) · [SDR](./SDR/README.md) · [HardwareHacking](./HardwareHacking/README.md) · [HardwareTesting](./HardwareTesting/README.md) · [SpaceSecurity](./SpaceSecurity/README.md) · [Mobile](./Mobile/README.md) · [uConsole](./uConsole/README.md) · [CAD & 3D Printing](./CAD/README.md) |
@@ -142,7 +142,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | 📰 **Press Freedom & Source Safety** | [Press Freedom](./OPSEC/press-freedom/README.md) | [Device & Mobile Protection](./OPSEC/press-freedom/device-network-protection.md) · [Data Retention](./OPSEC/press-freedom/data-retention-removal.md) · [Duress & Seizure Response](./OPSEC/press-freedom/duress-seizure-response.md) |
 | ⚖️ **Legal & Contributing** | [LEGAL.md](./LEGAL.md) | [STYLE_GUIDE.md](./STYLE_GUIDE.md) · [Contributing](./.github/CONTRIBUTING.md) · [Security Policy](./.github/SECURITY.md) |
 
-**All sections A–Z:** [AI](./AI/README.md) · [Algorithms](./Algorithms/README.md) · [Assets & Diagrams](./assets/README.md) · [Cabling](./Cabling/README.md) · [CAD](./CAD/README.md) · [Case Studies](./CaseStudies/README.md) · [Checklists](./Checklists/README.md) · [Cloud](./Cloud/README.md) · [Compliance](./Compliance/README.md) · [Container Security](./ContainerSecurity/README.md) · [Cryptography](./Cryptography/README.md) · [Cyberdeck](./Cyberdeck/README.md) · [Data Engineering](./Data-Engineering/README.md) · [Documentation](./Documentation/README.md) · [Hardening](./Hardening/README.md) · [Hardware Hacking](./HardwareHacking/README.md) · [Hardware Testing](./HardwareTesting/README.md) · [Homelab](./Homelab/README.md) · [Incident Response](./IncidentResponse/README.md) · [Mobile](./Mobile/README.md) · [OPSEC](./OPSEC/README.md) · [OSINT](./OSINT/README.md) · [PDF](./PDF/README.md) · [Playbooks](./PlayBooks/README.md) · [Programming](./Programming/README.md) · [Reports](./Reports/README.md) · [Reverse Engineering](./ReverseEngineering/README.md) · [Rust](./Rust/README.md) · [Scripts](./Scripts/README.md) · [SDR](./SDR/README.md) · [Space Security](./SpaceSecurity/README.md) · [Templates](./Templates/README.md) · [Tradecraft](./Tradecraft/README.md) · [uConsole](./uConsole/README.md) · [Wardriving](./Wardriving/README.md) · [Web App Security](./WebAppSecurity/README.md)
+**All sections A–Z:** [AI](./AI/README.md) · [Algorithms](./Algorithms/README.md) · [Assets & Diagrams](./assets/README.md) · [Cabling](./Cabling/README.md) · [CAD](./CAD/README.md) · [Case Studies](./CaseStudies/README.md) · [Checklists](./Checklists/README.md) · [Cloud](./Cloud/README.md) · [Compliance](./Compliance/README.md) · [Container Security](./ContainerSecurity/README.md) · [Cryptography](./Cryptography/README.md) · [Cyberdeck](./Cyberdeck/README.md) · [Data Engineering](./Data-Engineering/README.md) · [Documentation](./Documentation/README.md) · [Hardening](./Hardening/README.md) · [Hardware Hacking](./HardwareHacking/README.md) · [Hardware Testing](./HardwareTesting/README.md) · [Homelab](./Homelab/README.md) · [Incident Response](./IncidentResponse/README.md) · [Mobile](./Mobile/README.md) · [OPSEC](./OPSEC/README.md) · [OSINT](./OSINT/README.md) · [PDF](./PDF/README.md) · [Playbooks](./PlayBooks/README.md) · [Programming](./Programming/README.md) (incl. [Rust](./Programming/Rust/README.md)) · [Repo Reports](./Repo-Reports/README.md) · [Reverse Engineering](./ReverseEngineering/README.md) · [Scripts](./Scripts/README.md) · [SDR](./SDR/README.md) · [Space Security](./SpaceSecurity/README.md) · [Templates](./Templates/README.md) · [Tradecraft](./Tradecraft/README.md) · [uConsole](./uConsole/README.md) · [Wardriving](./Wardriving/README.md) · [Web App Security](./WebAppSecurity/README.md)
 
 ---
 
@@ -192,7 +192,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | 📚 [Playbooks Collection](./PlayBooks/README.md) | Simple, detailed, and multi-script Purple Team, Blue Team, Red Team, and incident-response exercises and procedures |
 | 📰 [Press Freedom, Source Protection & Digital Safety](./OPSEC/press-freedom/README.md) | Journalist computer, cellphone, network and confidential-source security; lawful retention and disposal; duress and device seizure preparation |
 | 🔬 [Reverse Engineering](./ReverseEngineering/README.md) | Ghidra installation, binary analysis, scripting, headless workflows, version comparison, and safe malware sourcing via vx-underground |
-| 🦀 [Rust For Cybersecurity](./Rust/README.md) | Memory-safe systems programming for security work: what Rust's ownership model prevents and what it does not, Cargo and crates with supply-chain controls (cargo-audit, cargo-deny, cargo-vet), secure-coding rules, Rust in security tools, platforms and malware, project ideas, and a tested offline [lab workspace](./Rust/labs/README.md) |
+| 🦀 [Rust For Cybersecurity](./Programming/Rust/README.md) | Memory-safe systems programming for security work: what Rust's ownership model prevents and what it does not, Cargo and crates with supply-chain controls (cargo-audit, cargo-deny, cargo-vet), secure-coding rules, Rust in security tools, platforms and malware, project ideas, and a tested offline [lab workspace](./Programming/Rust/labs/README.md) |
 | 💻 [Scripts](./Scripts/README.md) | Security automation scripts, exploitation tools, reconnaissance utilities, payloads, and general-purpose programs |
 | 📻 [SDR](./SDR/README.md) | Software Defined Radio theory, security assessment techniques, practical workflows and applications; RF, NFC/RFID, SubGhz |
 | 📊 [SIEM Deployment Guides](./IncidentResponse/SIEM/README.md) | ELK Stack, Wazuh, Splunk, and Graylog deployment, setup, and configuration guides |
@@ -230,7 +230,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | Reverse Engineering | [Ghidra Master Guide](./ReverseEngineering/ghidra-guide-index.md) | Five parts and 23 chapters; start with the section index |
 | Reverse Engineering | [REMnux Malware Analysis](./ReverseEngineering/remnux-malware-analysis-guide.md) | Isolated malware-analysis workstation, Proxmox installation, offline triage, PE/PDF and network evidence workflows |
 | Reverse Engineering | [vx-underground](./ReverseEngineering/vx-underground.md) | Malware samples, source, APT reports, and a lab-only intake workflow |
-| Rust | [Hands-On Rust Security Labs](./Rust/labs/README.md) | One Cargo workspace with four tested offline tools: SSH log triage, entropy & PE/ELF header inspection, loopback listener audit, SHA-256 integrity manifests |
+| Rust | [Hands-On Rust Security Labs](./Programming/Rust/labs/README.md) | One Cargo workspace with four tested offline tools: SSH log triage, entropy & PE/ELF header inspection, loopback listener audit, SHA-256 integrity manifests |
 | Scripts | [Bash Bunny](./Scripts/Bash/BashBunny/README.md) | Payload setup, USB device-control validation & five authorized labs |
 | Scripts | [Retired Shell and Stager Sources](./Scripts/GO/shells/README.md) | Inert historical filenames; defensive references only |
 | Scripts | [USB Rubber Ducky](./Scripts/Ducky/README.md) | DuckyScript compilation & six authorized HID assessment labs |
@@ -377,7 +377,7 @@ These are source-attributed references, not claims that every upstream tool is i
 | **[Notebooks, GPTs & Plugins](./AI/ai-workspaces-notebooks-and-assistants.md)** | Projects, notebooks, reusable assistants and integrations |
 | [Glossary](./GLOSSARY.md) | Acronyms and terms used across the repository (C2, EDR, IoC, TTP, OPSEC, SIEM, etc.) |
 | **[OWASP Cheat Sheet Series Reference](./WebAppSecurity/owasp-cheat-sheet-series.md)** | All OWASP application security cheat sheets by topic, a Top 10:2025 map, a finding → fix lookup for reports and an offline mirror |
-| **[Cheat Sheet & Reference Index](./Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md)** | Reviewed system administration, OSINT, wireless, forensics, Bash, SDR, ports and security quick references |
+| **[Cheat Sheet & Reference Index](./Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md)** | Reviewed system administration, OSINT, wireless, forensics, Bash, SDR, ports and security quick references |
 | **[PNWC Cyberdeck Public Reference](./Cyberdeck/README.md)** | Public companion to the proprietary Cyberdeck prototype: network zones, consent-first workflows, hardware status and local-only evidence hashing |
 | **[Staged Client Security Assessment Blueprint](./PlayBooks/assessment-service-integration-map.md)** | Consent, OWASP/SCuBA checks, endpoint/DFIR collection, Atomic/Sigma validation, supply-chain checks, findings and retests |
 | **[Upstream Security Project Source Register](./Documentation/upstream-security-projects-register.md)** | Verified project links, license considerations, workflow ownership, integration status and maintenance process |
@@ -401,17 +401,17 @@ These are source-attributed references, not claims that every upstream tool is i
 
 ### Maintenance & Historical Reviews
 
-**Current verification process:** [Repository Verification & Content Completeness Protocol](./Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) documents evidence grades, executable-code and dependency review, placeholder disposition, limitations of CI, and November 11, 2026 sampled findings. [Repository Maintenance, Worker Roles & Automation](./Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) explains CI runners, task lifecycle, release/review gates, monthly triage and safety boundaries. Run [offline quality inventory](./tools/repository_quality_audit.py) locally or consult the [CI inventory workflow](./.github/workflows/repository-quality-inventory.yml) for a continuously updated review queue. A passing CI job is not an end-to-end technical certification.
+**Current verification process:** [Repository Verification & Content Completeness Protocol](./Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) documents evidence grades, executable-code and dependency review, placeholder disposition, limitations of CI, and November 11, 2026 sampled findings. [Repository Maintenance, Worker Roles & Automation](./Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) explains CI runners, task lifecycle, release/review gates, monthly triage and safety boundaries. Run [offline quality inventory](./tools/repository_quality_audit.py) locally or consult the [CI inventory workflow](./.github/workflows/repository-quality-inventory.yml) for a continuously updated review queue. A passing CI job is not an end-to-end technical certification.
 
-**Current integration/CI review:** [November 3, 2026 quality report](./Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) describes the November 3 merged updates, verified checks, corrections and runtime limitations; it is not a current whole-repository audit.
+**Current integration/CI review:** [November 3, 2026 quality report](./Repo-Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) describes the November 3 merged updates, verified checks, corrections and runtime limitations; it is not a current whole-repository audit.
 
 | Resource | Purpose |
 |---|---|
-| [Repository Reports & Audit Records](./Reports/README.md) | Index of every dated audit, review and remediation record |
-| [Factual Accuracy Review (2026-11-28)](./Reports/REVIEW_2026-11-28.md) | Most recent repository-wide review |
-| [Audit Findings Register](./Reports/AUDIT_FINDINGS.md) | Historical August assessment and remediation register; read its scope notice |
-| [Repository Security Remediation & Staging Plan](./Reports/SECURITY_REMEDIATION_PLAN.md) | Historical October draft; re-verify claims and status against the current branch |
-| [Audit Report](./Reports/AUDIT_REPORT.md) | Historical planning proposals, linked to the findings register |
+| [Repository Reports & Audit Records](./Repo-Reports/README.md) | Index of every dated audit, review and remediation record |
+| [Factual Accuracy Review (2026-11-28)](./Repo-Reports/REVIEW_2026-11-28.md) | Most recent repository-wide review |
+| [Audit Findings Register](./Repo-Reports/AUDIT_FINDINGS.md) | Historical August assessment and remediation register; read its scope notice |
+| [Repository Security Remediation & Staging Plan](./Repo-Reports/SECURITY_REMEDIATION_PLAN.md) | Historical October draft; re-verify claims and status against the current branch |
+| [Audit Report](./Repo-Reports/AUDIT_REPORT.md) | Historical planning proposals, linked to the findings register |
 
 These records describe their dated review scope; they do not certify the current repository.
 
@@ -531,7 +531,7 @@ Automated maintenance uses GitHub Actions and deterministic scripts, without req
 | Content freshness | A monthly queue of missing/stale review markers and version/release candidates; full per-section JSON inventory |
 | Housekeeping | A weekly pull request that regenerates the changelog, indexes and the statistics below |
 
-For evidence standards and how to submit a correction, see the [verification protocol](./Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) and [maintenance operations](./Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md). Found something wrong or outdated? Open an [outdated content](./.github/ISSUE_TEMPLATE/outdated_content.md) or [verification finding](./.github/ISSUE_TEMPLATE/verification_finding.md) issue.
+For evidence standards and how to submit a correction, see the [verification protocol](./Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) and [maintenance operations](./Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md). Found something wrong or outdated? Open an [outdated content](./.github/ISSUE_TEMPLATE/outdated_content.md) or [verification finding](./.github/ISSUE_TEMPLATE/verification_finding.md) issue.
 
 ## 📊 Repository at a Glance
 
@@ -539,13 +539,13 @@ For evidence standards and how to submit a correction, see the [verification pro
 
 | Metric | Count |
 |---|---|
-| Content sections | 35 top-level folders |
-| Markdown documents | 619 |
-| Source files | 410 (Python 238 · Shell 100 · OpenSCAD 21 · PowerShell 17 · Go 15 · Rust 9 · C 6 · JavaScript 2 · Ruby 2) |
-| Hands-on labs | 8 lab workspaces under `labs/` folders |
+| Content sections | 36 top-level folders |
+| Markdown documents | 664 |
+| Source files | 421 (Python 240 · Shell 100 · OpenSCAD 21 · Rust 18 · PowerShell 17 · Go 15 · C 6 · JavaScript 2 · Ruby 2) |
+| Hands-on labs | 9 lab workspaces under `labs/` folders |
 | Original diagrams | 417 SVGs in `assets/diagrams/` |
-| Automated checks | 28 GitHub Actions workflows · 62 test modules |
-| Tracked files | 1,752 |
+| Automated checks | 28 GitHub Actions workflows · 63 test modules |
+| Tracked files | 1,823 |
 
 *Generated by `tools/update_readme_stats.py` from tracked files and refreshed by the weekly housekeeping workflow. Counts describe the repository, not how much of it has been deployment-tested.*
 
@@ -1078,6 +1078,6 @@ Want to help the community?
 | [Secure Data Pipelines](./Data-Engineering/data_pipelines.md) | TLS, SSH, Git, parsing, enrichment, Kafka, and Ansible |
 | [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | Third guide in the series |
 | [START_HERE.md](./START_HERE.md) | Quick navigation guide to all sections |
-| [Visual Coverage Review](./Reports/audits/VISUAL-AUDIT-2026-11-02.md) | Repository-wide image inventory, integration results, verification limits and future needs |
+| [Visual Coverage Review](./Repo-Reports/audits/VISUAL-AUDIT-2026-11-02.md) | Repository-wide image inventory, integration results, verification limits and future needs |
 
 *Main index reorganized December 7, 2026 (structure, navigation and the fact corrections listed in PR #851) · Maintained by [PNW Computers](https://pnwcomputers.com) · Vancouver, WA*

@@ -999,5 +999,5 @@ These PDFs are imported third-party reference material. The source PDFs have not
 
 The repository contains 20 PDFs, with 18 in this folder and two in `Documentation/`. The follow-up used
 embedded text for five references, OCR for the 14-page OSCP sheet, and rendered pages for the nine-page
-React sheet. Commands in the PDFs were not executed. See the [repository review log](../Reports/REVIEW_2026-11-19.md)
+React sheet. Commands in the PDFs were not executed. See the [repository review log](../Repo-Reports/REVIEW_2026-11-19.md)
 for the scope and limits of the review.

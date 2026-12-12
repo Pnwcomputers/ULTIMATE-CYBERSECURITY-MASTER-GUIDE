@@ -75,8 +75,8 @@ def exclusion(rel: str) -> str | None:
         return "generated catalog or history"
     if SKIP_DIRS.intersection(p.parts):
         return "fixture, evidence or local tooling"
-    if p.parts[0] == "Reports" and not (
-        rel in {"Reports/README.md", "Reports/audits/README.md"}
+    if p.parts[0] == "Repo-Reports" and not (
+        rel in {"Repo-Reports/README.md", "Repo-Reports/audits/README.md"}
         or len(p.parts) > 2 and p.parts[1] == "maintenance"
     ):
         return "historical audit/report record"

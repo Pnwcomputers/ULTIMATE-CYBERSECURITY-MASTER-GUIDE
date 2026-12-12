@@ -80,7 +80,7 @@ These commands are documented in the [Programming Hub](./README.md) and [Style G
 - [Container security](../ContainerSecurity/README.md)
 - [Supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md)
 - [Web application security](../WebAppSecurity/README.md)
-- [Rust](../Rust/README.md)
+- [Rust](Rust/README.md)
 - [Algorithms](../Algorithms/README.md)
 - [Cyberdeck reference](../Cyberdeck/README.md)
 

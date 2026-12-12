@@ -80,7 +80,7 @@ python3 -m pip install --require-hashes --only-binary=:all: -r tools/requirement
 
 ## Related Files
 
-- [Repository Maintenance Operations](../../Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md)
-- [Repository Verification Protocol](../../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
-- [Branch Protection Setup](../../Reports/maintenance/BRANCH-PROTECTION-SETUP.md)
+- [Repository Maintenance Operations](../../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md)
+- [Repository Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+- [Branch Protection Setup](../../Repo-Reports/maintenance/BRANCH-PROTECTION-SETUP.md)
 - [Contributing Guide](../CONTRIBUTING.md)

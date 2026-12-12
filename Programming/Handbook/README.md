@@ -61,6 +61,6 @@ Choose one measurable outcome. Inspect branch state and recent failures. Use sep
 
 ## Related domains
 
-[AI handbook](../../AI/README.md) · [CLI labs](../../Data-Engineering/CLI-Programming/README.md) · [Algorithms](../../Algorithms/README.md) · [Rust](../../Rust/README.md) · [Circuit design](../../HardwareHacking/CircuitDesign/README.md) · [Homelab](../../Homelab/README.md) · [Supply-chain assessment](../../ContainerSecurity/software-supply-chain-assessment.md) · [OPSEC](../../OPSEC/README.md)
+[AI handbook](../../AI/README.md) · [CLI labs](../../Data-Engineering/CLI-Programming/README.md) · [Algorithms](../../Algorithms/README.md) · [Rust](../Rust/README.md) · [Circuit design](../../HardwareHacking/CircuitDesign/README.md) · [Homelab](../../Homelab/README.md) · [Supply-chain assessment](../../ContainerSecurity/software-supply-chain-assessment.md) · [OPSEC](../../OPSEC/README.md)
 
 **Verification boundary:** Primary references were checked during editorial preparation. Snippets are illustrative unless explicitly marked tested. No firmware was flashed, model deployed or release published.

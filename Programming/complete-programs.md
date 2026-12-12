@@ -321,7 +321,7 @@ ok     10.0.20.5:22                 open    open      bastion SSH
 - [Code Recipes](./code-recipes.md) for the building blocks used above
 - [Script Templates](./templates/README.md) to start your own
 - [CLI Programming worked labs](../Data-Engineering/CLI-Programming/worked-labs.md) for a three-language inventory pipeline
-- [Rust security labs](../Rust/labs/README.md) for compiled versions of similar tools
+- [Rust security labs](Rust/labs/README.md) for compiled versions of similar tools
 
 ---
 [⬅️ Programming Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)

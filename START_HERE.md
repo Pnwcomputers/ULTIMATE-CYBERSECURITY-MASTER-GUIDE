@@ -40,7 +40,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | **Understand Everyday Algorithms & Their Security Uses** | [Algorithm Index](Algorithms/README.md) → [Complexity & Data Structures](Algorithms/foundations-and-complexity.md) → [Graphs & Routing](Algorithms/graphs-and-routing.md) → [Offline Labs](Algorithms/labs.md) |
 | **Read Hex, ASCII & Binary Data** | [Hexadecimal](./Algorithms/hexadecimal-and-binary-analysis.md) → [ASCII & Unicode](./Algorithms/ascii-and-character-encoding.md) → [Field Reference & Labs](./Algorithms/hex-ascii-field-reference.md) |
 | **Explore PageRank, Binary Search, Sorting & Compression** | [Search, Indexing & Ranking](Algorithms/search-sorting-and-indexing.md) → [Compression, Hashing & Cryptography](Algorithms/compression-hashing-and-crypto.md) |
-| **Learn Rust For Security Tools & Memory Safety** | [Rust For Cybersecurity](Rust/README.md) → [Fundamentals](Rust/rust-fundamentals-for-security.md) → [Hands-On Labs](Rust/labs/README.md) → [Secure Development](Rust/secure-rust-development.md) → [Project Ideas](Rust/project-ideas.md) |
+| **Learn Rust For Security Tools & Memory Safety** | [Rust For Cybersecurity](Programming/Rust/README.md) → [Fundamentals](Programming/Rust/rust-fundamentals-for-security.md) → [Hands-On Labs](Programming/Rust/labs/README.md) → [Secure Development](Programming/Rust/secure-rust-development.md) → [Project Ideas](Programming/Rust/project-ideas.md) |
 | **Understand How Cryptography Relates To Other Algorithms** | [Cryptographic Algorithmic Parallels](Algorithms/cryptography-parallels.md) → [Cryptography Reference](Cryptography/algorithms.md) → [Applied TLS, KDFs & Identity](Cryptography/applied-crypto.md) |
 | **Study historical incidents & hardware disclosures** | [Case Studies Index](./CaseStudies/README.md) → [Historical Attack Analyses](./ENHANCED_MASTER_GUIDE.md#real-world-attack-case-studies) for incident details and defensive lessons. |
 | **Need Quick Commands** | Use [Cliff Notes](cybersecurity_cliff_notes.md) for security concepts or the [CLI Field Cheat Sheet](Documentation/devhints-cli-field-reference.md) for everyday Linux, transfer, GPG, Git and Docker commands |
@@ -149,9 +149,9 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 |----------|-------------|
 | **[Image and Diagram Index](assets/README.md)** | Maps explanatory diagrams to their respective guides, including new FIDO2, encrypted-storage, and source-protection illustrations |
 | **[Glossary](GLOSSARY.md)** | Acronyms and terms used across the repository |
-| **[Repository Maintenance & Automation](Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md)** | CI workers, issues/tasks, contributor setup, periodic checks and reviewed updates |
-| **[Repository Verification Protocol](Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)** | Technical source evidence, code/links verification and honest handling of untested examples |
-| **[Cheat Sheet & Reference Index](Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md)** | One readable index for reviewed Linux/Arch, network, wireless, Bash, OSINT, IR, SDR and general reference material |
+| **[Repository Maintenance & Automation](Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md)** | CI workers, issues/tasks, contributor setup, periodic checks and reviewed updates |
+| **[Repository Verification Protocol](Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)** | Technical source evidence, code/links verification and honest handling of untested examples |
+| **[Cheat Sheet & Reference Index](Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md)** | One readable index for reviewed Linux/Arch, network, wireless, Bash, OSINT, IR, SDR and general reference material |
 | **[Cybersecurity Cliff Notes](cybersecurity_cliff_notes.md)** | Quick command reference; the essentials at a glance |
 | **[Wireshark Field Cheat Sheet](Documentation/wireshark-cheatsheet.md)** | Quick GUI/CLI packet analysis, 802.11, DNS/DHCP, TCP and TLS filter examples |
 | **[Wireshark Master Filter List](Documentation/wireshark-master-filters.md)** | Searchable reference and 133 tested display filters for detailed investigations |
@@ -194,7 +194,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | 🏠 **[Homelab Guides](Homelab/README.md)** | Building and maintaining safe, isolated labs for offensive and defensive practice |
 | 🚨 **[Incident Response](IncidentResponse/README.md)** | Blue Team operations; threat detection, log aggregation, artifact analysis, SIEM setup |
 | 💻 **[Scripts](Scripts/README.md)** | Security automation; Bash, Python, PowerShell, C, Go, Ducky scripts |
-| 🦀 **[Rust For Cybersecurity](Rust/README.md)** | Memory safety and its limits, Cargo crates and supply-chain controls, secure coding, Rust tools and malware, and four tested offline labs |
+| 🦀 **[Rust For Cybersecurity](Programming/Rust/README.md)** | Memory safety and its limits, Cargo crates and supply-chain controls, secure coding, Rust tools and malware, and four tested offline labs |
 | 📋 **[Checklists](Checklists/README.md)** | Pre-engagement, testing, and post-engagement checklists |
 | 🛡️ **[Hardening & Defensive Baselines](Hardening/README.md)** | Email authentication, patch management and endpoint baselines for Windows, Linux & macOS |
 | 🔬 **[Reverse Engineering](ReverseEngineering/README.md)** | Ghidra binary analysis, scripting, headless processing, and comparison workflows |

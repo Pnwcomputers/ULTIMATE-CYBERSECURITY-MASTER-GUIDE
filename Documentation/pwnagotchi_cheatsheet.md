@@ -93,7 +93,7 @@ destination and data handling.
 No device was flashed and no capture was produced during this review. Any
 hardware or runtime claim requires a dated record of the exact board, image,
 release, configuration and observed result, as described in the
-[Repository Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).
+[Repository Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).
 
 ## Defensive Detection, Wireshark & Portable Build Qualification
 

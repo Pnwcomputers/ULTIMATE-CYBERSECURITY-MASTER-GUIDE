@@ -66,7 +66,7 @@ DIAGRAM_GUIDES = {
         "PlayBooks/PurpleTeam_Detailed.md",
     ),
     "assets/diagrams/repository-evidence-gates.svg": (
-        "Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md",
+        "Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md",
     ),
     "assets/diagrams/osint-case-evidence-provenance.svg": (
         "OSINT/Playbook/README.md",

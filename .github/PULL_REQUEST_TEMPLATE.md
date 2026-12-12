@@ -46,4 +46,4 @@ Use **Not tested**, **Not applicable**, or **Blocked** rather than leaving the t
 
 What remains unverified? Link any follow-up issues, owned tasks and acceptance criteria.
 
-References: [Style Guide](../STYLE_GUIDE.md), [Repository Verification Protocol](../Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md), [Maintenance Operations](../Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md).
+References: [Style Guide](../STYLE_GUIDE.md), [Repository Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md), [Maintenance Operations](../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md).

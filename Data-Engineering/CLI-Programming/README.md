@@ -43,4 +43,4 @@ Repeatable scripts make it easier to show what you checked, distinguish missing 
 3. Write down your own [interchange contract](./language-and-interoperability.md#design-an-interchange-contract) before adding a second language.
 4. Add fixtures for malformed data, missing permissions, and empty input. Treat a failed job as unknown state, not zero findings.
 
-For larger systems, continue with [data pipeline foundations](../Phase1/README.md), [secure data pipelines](../data_pipelines.md), [computational foundations](../../Algorithms/README.md) and [memory-safe CLI labs](../../Rust/labs/README.md).
+For larger systems, continue with [data pipeline foundations](../Phase1/README.md), [secure data pipelines](../data_pipelines.md), [computational foundations](../../Algorithms/README.md) and [memory-safe CLI labs](../../Programming/Rust/labs/README.md).

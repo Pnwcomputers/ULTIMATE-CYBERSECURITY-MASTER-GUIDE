@@ -75,10 +75,10 @@ class ContentFreshnessTests(unittest.TestCase):
         self.assertEqual(self.run_report()[1], 1)
 
     def test_live_maintenance_documents_and_generated_exclusions(self):
-        self.write("Reports/maintenance/README.md", "# Maintenance\n")
+        self.write("Repo-Reports/maintenance/README.md", "# Maintenance\n")
         self.write("DOCUMENTATION_INDEX.md", "# Catalog\n")
         self.write("Programming/script-index.md", "# Catalog\n")
-        self.assertEqual(cfa.tracked_markdown(self.root), ["Reports/maintenance/README.md"])
+        self.assertEqual(cfa.tracked_markdown(self.root), ["Repo-Reports/maintenance/README.md"])
 
     def test_inventory_hash_layout_and_claim_text_privacy(self):
         self.write("Big/README.md", "# Title\n# Another heading\nLatest version: @someone\n" + "x" * 50000)
@@ -90,9 +90,9 @@ class ContentFreshnessTests(unittest.TestCase):
         self.assertEqual(data["pages"][0]["signals"]["undated_claim_lines"], [3])
 
     def test_historical_records_are_skipped(self):
-        self.write("Reports/AUDIT.md", "_Last reviewed: 2020-01-01_\n")
+        self.write("Repo-Reports/AUDIT.md", "_Last reviewed: 2020-01-01_\n")
         self.write("CHANGELOG.md", "current release 1.0 (2020-01-01)\n")
-        self.write("Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md", "audit 2020-01-01\n")
+        self.write("Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md", "audit 2020-01-01\n")
         self.assertEqual(cfa.tracked_markdown(self.root), [])
 
     def test_unreviewed_pages_are_listed_largest_first(self):

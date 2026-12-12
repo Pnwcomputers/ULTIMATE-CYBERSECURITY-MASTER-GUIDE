@@ -18,7 +18,7 @@ The same language skills serve four kinds of work. What changes is the **scope**
 | Task | Typical Language | Why | In This Repository |
 |---|---|---|---|
 | Triage authentication logs | Python, SIEM query | Parsing variable text into counts per source | [auth_log_triage.py](./programs/auth_log_triage.py) |
-| Detect unexpected file changes | Python, Rust, PowerShell `Get-FileHash` | Hashing and directory walking are in every standard library | [file_integrity_baseline.py](./programs/file_integrity_baseline.py), [Rust integrity lab](../Rust/labs/README.md) |
+| Detect unexpected file changes | Python, Rust, PowerShell `Get-FileHash` | Hashing and directory walking are in every standard library | [file_integrity_baseline.py](./programs/file_integrity_baseline.py), [Rust integrity lab](Rust/labs/README.md) |
 | Verify the firewall exposes only approved ports | Go, Python | Concurrency with strict limits; one binary for a jump host | [port_policy_check](./programs/port_policy_check/main.go) |
 | Windows posture checks | PowerShell | Native access to Defender, firewall, CIM, event logs | [Get-HostAuditSnapshot.ps1](./programs/Get-HostAuditSnapshot.ps1) |
 | Detection-as-code | YAML (Sigma), YARA, Suricata rules + Python test harness | Rules are data; Python replays fixtures and checks verdicts | [Detection Engineering lab](../IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md), [identity detections](../Cloud/Identity/detections/run_detections.py) |

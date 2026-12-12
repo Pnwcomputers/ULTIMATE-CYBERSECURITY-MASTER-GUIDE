@@ -83,7 +83,7 @@ python3 -m unittest discover -s Programming/programs -p 'test_*.py' -v
 4. **Copy a template**, change one thing, run it with `--help`, then with a dry run.
 5. **Learn the contract between tools:** JSON on stdout, messages on stderr, a meaningful exit code. See [Combining Languages](./combining-languages.md).
 6. **Add a test with a fixture** for each bug you fix. The tests in [`test_programs.py`](./programs/test_programs.py) show the pattern.
-7. **Graduate to compiled tools** when you need a single binary or strict memory safety: [port_policy_check](./complete-programs.md#tcp-port-policy-check-go), then the [Rust labs](../Rust/labs/README.md).
+7. **Graduate to compiled tools** when you need a single binary or strict memory safety: [port_policy_check](./complete-programs.md#tcp-port-policy-check-go), then the [Rust labs](Rust/labs/README.md).
 
 ## Rules Every Program Here Follows
 
@@ -101,7 +101,7 @@ python3 -m unittest discover -s Programming/programs -p 'test_*.py' -v
 
 - [CLI Programming & Automation labs](../Data-Engineering/CLI-Programming/README.md): interchange contracts and a three-language pipeline
 - [Bash cheat sheet](../Scripts/Bash/bash_scripting_cheat-sheet.md) and [CLI field reference](../Documentation/devhints-cli-field-reference.md)
-- [Rust for cybersecurity](../Rust/README.md) and the [Rust security labs](../Rust/labs/README.md)
+- [Rust for cybersecurity](Rust/README.md) and the [Rust security labs](Rust/labs/README.md)
 - [Algorithms for security](../Algorithms/README.md): hashing, search and detection logic behind many of these tools
 - [Software supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md): pinning and scanning the dependencies your scripts pull in
 - [Glossary](../GLOSSARY.md)

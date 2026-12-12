@@ -72,7 +72,7 @@ A temporary release flag needs an owner, expiry or migration milestone, acceptan
 
 [Go defer](https://go.dev/blog/defer-panic-and-recover) · [Rust ownership](https://doc.rust-lang.org/stable/book/ch04-01-what-is-ownership.html) · [Issue-to-release workflow](development-workflow.md)
 
-[Python tempfile](https://docs.python.org/3/library/tempfile.html) · [Python atexit](https://docs.python.org/3/library/atexit.html) · [NIST SSDF](https://csrc.nist.gov/projects/ssdf) · [Digital forensics](../IncidentResponse/Digital-Forensics/README.md) · [Reverse engineering](../ReverseEngineering/README.md) · [OPSEC](../OPSEC/README.md) · [Rust](../Rust/README.md) · [Templates](templates/README.md)
+[Python tempfile](https://docs.python.org/3/library/tempfile.html) · [Python atexit](https://docs.python.org/3/library/atexit.html) · [NIST SSDF](https://csrc.nist.gov/projects/ssdf) · [Digital forensics](../IncidentResponse/Digital-Forensics/README.md) · [Reverse engineering](../ReverseEngineering/README.md) · [OPSEC](../OPSEC/README.md) · [Rust](Rust/README.md) · [Templates](templates/README.md)
 
 ---
 

@@ -3,11 +3,11 @@ name: Rust security labs
 on:
   push:
     paths:
-      - 'Rust/labs/**'
+      - 'Programming/Rust/labs/**'
       - '.github/workflows/rust-labs.yml'
   pull_request:
     paths:
-      - 'Rust/labs/**'
+      - 'Programming/Rust/labs/**'
       - '.github/workflows/rust-labs.yml'
   workflow_dispatch:
 
@@ -20,12 +20,12 @@ concurrency:
 
 jobs:
   labs:
-    name: Format, lint & test (Rust/labs)
+    name: Format, lint & test (Programming/Rust/labs)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: Rust/labs
+        working-directory: Programming/Rust/labs
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
