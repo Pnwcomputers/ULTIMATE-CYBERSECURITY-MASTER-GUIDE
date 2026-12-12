@@ -11,7 +11,13 @@ Reviewed: 2026-12-11. Vendor-documentation review; no live device execution.
 | OpenWrt | [OpenWrt CLI](openwrt.md) | BusyBox, UCI, ubus, firewall4; 24.10 and 25.12 package differences |
 | MikroTik | [RouterOS CLI](mikrotik-routeros.md) | RouterOS v7 routers and switches, not SwOS |
 | Cisco | [Cisco IOS and IOS XE CLI](cisco-ios-xe.md) | IOS-style routers and Catalyst switches; feature availability varies |
-| All three | [Cross-vendor cheat sheet](cheat-sheet.md) | Fast task-to-command lookup |
+| Ubiquiti UniFi | [UniFi CLI](unifi.md) | Cloud Gateway, adopted devices, official API |
+| Ubiquiti EdgeRouter | [EdgeOS CLI](edgeos.md) | Operational and candidate modes |
+| Netgate pfSense | [pfSense CLI](pfsense.md) | CE/Plus, FreeBSD and PF |
+| OPNsense | [OPNsense CLI](opnsense.md) | PF, configd, API |
+| Juniper | [Junos CLI](juniper-junos.md) | Junos routers, switches and SRX |
+| Automation | [Python network automation](python-network-automation.md) | Netmiko, NAPALM, Ansible and Nornir |
+| All platforms | [Cross-vendor cheat sheet](cheat-sheet.md) | Fast task-to-command lookup |
 
 ## Safe operational workflow
 
@@ -28,6 +34,11 @@ Reviewed: 2026-12-11. Vendor-documentation review; no live device execution.
 | RouterOS | Changes normally apply and persist immediately. Safe Mode can undo eligible changes on abnormal disconnect; it is not a universal transaction. |
 | Cisco IOS/XE | Configuration commands change running state immediately; saving copies running to startup configuration. Replacing or merging configuration are distinct operations. |
 
+| UniFi | Controller/application is authoritative; use supported UI/API and backups. |
+| EdgeOS | Candidate changes require commit to apply, then save to persist. |
+| pfSense / OPNsense | Appliance configuration generates PF and services; use supported UI/API where available. |
+| Junos | Candidate changes activate on commit; confirmed commit can roll back on timeout. |
+
 Use SSH with verified host keys, least-privilege accounts, and management VLAN/VPN access. Serial settings depend on hardware; check the vendor manual. Avoid Telnet. Configurations, serial numbers, logs, DHCP leases, VPN details and packet captures may contain secrets or customer identifiers; keep them encrypted and redact before publishing.
 
 ## Troubleshooting sequence
@@ -41,9 +52,11 @@ Check both directions. Counters may not represent hardware-offloaded, FastTrack 
 
 Use a known inventory of approved targets. OpenWrt: SSH plus ubus JSON; RouterOS: authenticated API/REST where supported or SSH; IOS XE: NETCONF/RESTCONF with supported YANG models or SSH. Prefer structured output, pinned dependencies, verified host keys and read-only commands. Never interpolate untrusted values into device CLI. Record device version, timestamp, command, exit/transport errors, output completeness and redacted results. A failed or unsupported command means unknown state, not a clean audit. Test changes in a disposable lab, not a production fleet.
 
+See [Python network automation](python-network-automation.md) for a dry-run-first example and tooling comparison.
+
 ## Practice labs
 
-Use an OpenWrt VM, MikroTik CHR (license and features vary) and Cisco Modeling Labs or Packet Tracer (simulator coverage varies). Build an isolated two-client topology with separate management access. Record initial state, introduce a benign description change, verify it, revert it; then test VLAN membership, routing and approved firewall policy in separate exercises. Never connect an unreviewed lab image to production.
+Use disposable pfSense or OPNsense VMs, a licensed/supported Junos virtual lab, an approved spare UniFi or EdgeRouter device, an OpenWrt VM, MikroTik CHR (license and features vary) and Cisco Modeling Labs or Packet Tracer (simulator coverage varies). Build an isolated two-client topology with separate management access. Record initial state, introduce a benign description change, verify it, revert it; then test VLAN membership, routing and approved firewall policy in separate exercises. Never connect an unreviewed lab image to production.
 
 ## Related reading
 

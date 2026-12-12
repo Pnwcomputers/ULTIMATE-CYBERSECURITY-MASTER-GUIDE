@@ -21,6 +21,8 @@ This section teaches programming the way a working IT and security technician us
 
 **[Network Device CLI Reference & Cheat Sheets](../Documentation/Network-CLI/README.md)** — OpenWrt, MikroTik RouterOS and Cisco IOS/XE commands, configuration semantics and automation.
 
+**[Python Network Automation](../Documentation/Network-CLI/python-network-automation.md)** — Netmiko, NAPALM, Ansible, Nornir and vendor APIs.
+
 **[Software Engineering & Developer Productivity Handbook](Handbook/README.md)** — advanced patterns, Git recovery, build optimization, applied project playbooks, AI workflows and reusable templates.
 
 | Goal | Recommended Route |

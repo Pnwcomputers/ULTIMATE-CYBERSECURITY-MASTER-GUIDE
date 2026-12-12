@@ -13,6 +13,8 @@
 
 **[Network Device CLI Reference & Cheat Sheets](../../Documentation/Network-CLI/README.md)** — vendor-specific commands, safe inspection and network automation boundaries.
 
+**[Python Network Automation](../../Documentation/Network-CLI/python-network-automation.md)** — Netmiko, NAPALM, Ansible, Nornir and vendor APIs.
+
 | I want to… | Start with |
 |---|---|
 | Pick a language or make different tools work together | [Language and interoperability guide](./language-and-interoperability.md) |
