@@ -1,6 +1,6 @@
 # Network Device CLI — Cross-Vendor Field Cheat Sheet
 
-[Library](README.md) · [OpenWrt](openwrt.md) · [MikroTik](mikrotik-routeros.md) · [Cisco](cisco-ios-xe.md)
+[Library](README.md) · [OpenWrt](openwrt.md) · [MikroTik](mikrotik-routeros.md) · [Cisco](cisco-ios-xe.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md) · [Printable sheets](printables/README.md)
 
 Read-only inspection unless labeled otherwise. Cisco examples target IOS/IOS XE; switch features are Catalyst-specific. OpenWrt utilities may need packages. RouterOS paths target v7. Use real device/interface names. See individual guides for version and privilege notes.
 
@@ -64,6 +64,18 @@ See [UniFi](unifi.md), [EdgeOS](edgeos.md), [pfSense](pfsense.md), [OPNsense](op
 | [ASA](cisco-asa.md) | `show version` | `show interface ip brief` | `show route`; `show access-list` |
 | [Linux](linux-networking.md) | `uname -a` | `ip -br addr` | `ip route show`; `nft list ruleset` |
 | [Windows](windows-networking.md) | `Get-ComputerInfo` | `Get-NetIPConfiguration` | `Get-NetRoute`; `Get-NetFirewallProfile` |
+| [Arista EOS](arista-eos.md) | `show version` | `show interfaces status` | `show ip route`; `show ip access-lists` |
+| [Dell OS10](dell-os10.md) | `show version` | `show interface status` | `show ip route` |
+| [Cisco Business 350 / Catalyst 1300](cisco-business.md) | `show version` | `show interfaces status` | `show ip route`; `show access-lists` |
+| [SONiC](sonic.md) | `show version` | `show interfaces status` | `show ip route`; `show acl table` |
+| [TP-Link Omada](tp-link-omada.md) (switch) | `show system-info` | `show interface status` | `show ip route`; `show access-list bind` |
+| [PAN-OS](palo-alto-pan-os.md) | `show system info` | `show interface all` | `show routing route`; `show running security-policy` |
+| [Check Point Gaia](check-point-gaia.md) | `show version all` | `show interfaces all` | `show route`; `cpstat -f policy fw` (expert mode) |
+| [SonicOS](sonicwall-sonicos.md) | `show version` | `show interfaces` | `show route-policies`; `show access-rules` |
+| [Open vSwitch](open-vswitch.md) | `ovs-vsctl --version` | `ovs-vsctl show` | `ovs-ofctl dump-flows br0` (OpenFlow entries, not IP routes) |
+| [Proxmox VE](proxmox-ve.md) | `pveversion -v` | `pvesh get /nodes/NODE/network` | `pve-firewall status` (firewall state; routes come from the [Linux](linux-networking.md) host) |
+| [FRRouting](frrouting.md) | `show version` | `show interface brief` | `show ip route` |
+| [OpenBSD](openbsd.md) | — | `ifconfig` | `route -n show -inet`; `pfctl -sr` |
 
 ## Change-control reminders
 

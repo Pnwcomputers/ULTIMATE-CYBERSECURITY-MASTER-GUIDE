@@ -51,7 +51,7 @@ Avoid directly deploying internet-wide exposure until you have isolated outbound
 
 ## Cross-links
 
-[Wazuh Reporting](./wazuh-honeypot-integration.md) · [T-Pot](./tpot.md) · [OpenCanary](./opencanary.md) · [Cowrie](./cowrie.md) · [Kismet + Wazuh](../IDS%26IPS/kismet-wazuh-wireless-lab.md) · [nzyme + Wazuh](../IDS%26IPS/nzyme-wazuh-integration.md) · [Homelab](../../Homelab/README.md)
+[Wazuh Reporting](./wazuh-honeypot-integration.md) · [T-Pot](./tpot.md) · [OpenCanary](./opencanary.md) · [Cowrie](./cowrie.md) · [Kismet + Wazuh](../IDS%26IPS/kismet-wazuh-wireless-lab.md) · [nzyme + Wazuh](../IDS%26IPS/nzyme-wazuh-integration.md) · [Homelab](../../Homelab/README.md) · [Proxmox VE networking CLI](../../Documentation/Network-CLI/proxmox-ve.md) · [Open vSwitch CLI](../../Documentation/Network-CLI/open-vswitch.md)
 
 ---
 

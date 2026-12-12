@@ -156,6 +156,7 @@ Use security tools only against systems you own or have explicit written authori
 - [Documentation index](README.md)
 - [Tor Browser guide](TOR.md)
 - [VPN guide](VPN.md)
+- [Isolated network practice labs](Network-CLI/labs/README.md) and [network lab platforms compared](Network-CLI/labs/lab-platforms.md)
 - [Whonix and Kicksecure setup notes](../OPSEC/whonix-kicksecure-usb-guide.md)
 - [Docker operations and diagnostics](../ContainerSecurity/docker-cli-operations-reference.md)
 - [Homelab virtualization](../Homelab/README.md)

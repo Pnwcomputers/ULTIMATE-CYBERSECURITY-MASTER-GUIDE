@@ -5,7 +5,9 @@
 | Resource | Best for |
 |---|---|
 | [Find every reference](../DOCUMENTATION_INDEX.md) | Complete documentation catalog |
-| [Network device CLI reference](./Network-CLI/README.md) | OpenWrt, MikroTik, Cisco, UniFi, EdgeOS, pfSense, OPNsense and Junos commands and cheat sheets |
+| [Network device CLI reference](./Network-CLI/README.md) | OpenWrt, MikroTik, Cisco, UniFi, EdgeOS, pfSense, OPNsense and Junos commands and cheat sheets, plus Arista EOS, Dell OS10, Cisco Business, SONiC, TP-Link Omada, PAN-OS, Check Point Gaia, SonicOS, Open vSwitch, Proxmox VE, FRRouting and OpenBSD |
+| [Network troubleshooting playbooks](./Network-CLI/troubleshooting/README.md) · [Protocol library](./Network-CLI/protocols/README.md) | Step-by-step multivendor fault diagnosis; packet diagrams and Wireshark display filters |
+| [netkit toolkit](./Network-CLI/toolkit/README.md) · [Practice labs](./Network-CLI/labs/README.md) · [Printable sheets](./Network-CLI/printables/README.md) | Offline review of saved device output, isolated text-defined labs and US Letter reference sheets |
 | [CLI field commands](./devhints-cli-field-reference.md) | Command-line and operations reference |
 | [Portable device guides](./portable-device-checkouts.md) | Hardware selection and checkouts |
 | [Check lab evidence](./LAB-VERIFICATION-MATRIX.md) | Scope and verification limitations |

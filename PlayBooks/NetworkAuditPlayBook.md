@@ -983,6 +983,8 @@ For questions or suggestions, contact: [Your Contact Information]
 - [../Tradecraft/metasploit-framework-guide.md](../Tradecraft/metasploit-framework-guide.md) - Metasploit module research, lab workflow and defensive validation
 - [../Mobile/mobile_pentest_sop.md](../Mobile/mobile_pentest_sop.md) - Mobile platform variant of this SOP (NetHunter as primary attack platform)
 - [../Mobile/OnePlus_A6003/Nethunter_SOP.md](../Mobile/OnePlus_A6003/Nethunter_SOP.md) - Per-module NetHunter field procedures
+- [../Documentation/Network-CLI/troubleshooting/README.md](../Documentation/Network-CLI/troubleshooting/README.md) - Multivendor network troubleshooting playbooks built on read-only device commands
+- [../Documentation/Network-CLI/toolkit/README.md](../Documentation/Network-CLI/toolkit/README.md) - netkit, an offline-first toolkit for reviewing saved device output
 
 ---
 

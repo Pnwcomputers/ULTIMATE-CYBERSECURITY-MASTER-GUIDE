@@ -84,7 +84,9 @@ A work-in-progress public reference for portable assessments, network segmentati
 | Find an existing script by purpose & language | [Script & Program Index](./Programming/script-index.md) |
 | Detect network configuration drift | [Configuration Management & Drift](./Documentation/Network-CLI/configuration-management.md) · [Offline lab](./Documentation/Network-CLI/automation-labs.md) |
 | Automate network device inventory with Python | [Multivendor Network Automation](./Documentation/Network-CLI/python-network-automation.md) |
-| Find router and switch CLI commands | [Network Device CLI Reference & Cheat Sheets](./Documentation/Network-CLI/README.md) |
+| Find router, switch and firewall CLI commands | [Network Device CLI Reference & Cheat Sheets](./Documentation/Network-CLI/README.md): platform references that now include Arista EOS, Dell OS10, Cisco Business, SONiC, TP-Link Omada, PAN-OS, Check Point Gaia, SonicOS, Open vSwitch, Proxmox VE, FRRouting and OpenBSD |
+| Troubleshoot a network fault across vendors | [Multivendor Troubleshooting Playbooks](./Documentation/Network-CLI/troubleshooting/README.md) · [Protocol Library: packet diagrams & Wireshark filters](./Documentation/Network-CLI/protocols/README.md) · [Printable reference sheets](./Documentation/Network-CLI/printables/README.md) |
+| Practice networking or review saved device output offline | [Isolated practice labs](./Documentation/Network-CLI/labs/README.md) · [Lab platforms compared](./Documentation/Network-CLI/labs/lab-platforms.md) · [netkit offline-first toolkit](./Documentation/Network-CLI/toolkit/README.md) |
 | Build or reuse CLI automation | [CLI Programming & Automation](./Data-Engineering/CLI-Programming/README.md) |
 | Choose or troubleshoot a cable run | [Cable Selection & Signal Integrity](./HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) |
 | Learn cable types, connectors, lengths & loss | [Cabling Hub](./Cabling/README.md): copper, fiber/SFP, RF coax, AV, power |

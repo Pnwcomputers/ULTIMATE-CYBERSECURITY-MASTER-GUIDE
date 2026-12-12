@@ -238,6 +238,8 @@ Leak tests are useful observations, not a guarantee. Run them only on a device a
 - [TOR.md](TOR.md) — Tor Browser and daemon guidance
 - [Proxy types and DNS leak limitations](../OPSEC/proxy-reference-froxy.md)
 - [Virtual machines](virtualmachines.md) — isolation options that may suit a task better than a VPN
+- [VPN troubleshooting playbook](Network-CLI/troubleshooting/vpn.md) and [MTU & fragmentation playbook](Network-CLI/troubleshooting/mtu.md) — tunnels on network devices you administer, not consumer VPN apps
+- [IPsec protocol page](Network-CLI/protocols/ipsec-ike.md) and [GRE, VXLAN & WireGuard protocol page](Network-CLI/protocols/tunnels.md) — packet layouts, overhead and display filters
 
 ---
 

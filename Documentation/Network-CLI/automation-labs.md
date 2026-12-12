@@ -1,6 +1,6 @@
 # Network Automation — Offline Drift Lab
 
-[Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+[Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Practice labs](labs/README.md) · [Legal notice](../../LEGAL.md)
 
 This lab uses synthetic files and Python's standard library. It does not connect to devices, invoke a shell, deploy configuration or store credentials.
 
@@ -12,6 +12,8 @@ From the Network-CLI directory, run:
 python -m unittest discover -s labs -p "test_*.py"
 python labs/config_drift.py labs/fixtures/intended.txt labs/fixtures/observed.txt
 ```
+
+The first command discovers every `test_*.py` file in `labs/`, so it now also runs the validator tests for the [reproducible isolated practice labs](labs/README.md) that share the directory. Those tests only read the lab definition files; they do not build a lab.
 
 Python 3.10+ recommended. The example emits a JSON status: 0 means identical, 1 means drift detected, 2 means input unavailable. It reports hashes and line counts but does not print configuration text. This is exact text comparison, not semantic policy validation. Identical input can still describe an unsafe or incorrect configuration.
 

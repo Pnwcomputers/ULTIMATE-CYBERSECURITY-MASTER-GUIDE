@@ -746,6 +746,8 @@ Tips, caveats, hardware requirements
 - [python.md](python.md) - Python Scapy scripts generate traffic that Wireshark can inspect and validate
 - [../Mobile/mobile_pentest_sop.md](../Mobile/mobile_pentest_sop.md) - Mobile pentest SOP (Wardriving and BadUSB MITM captures analyzed in Wireshark/KeX)
 - [../Mobile/OnePlus_A6003/Nethunter_SOP.md](../Mobile/OnePlus_A6003/Nethunter_SOP.md) - NetHunter KeX section runs Wireshark GUI on the phone over VNC
+- [Network-CLI/protocols/README.md](Network-CLI/protocols/README.md) - Protocol library with packet diagrams and per-protocol display filters
+- [Network-CLI/printables/README.md](Network-CLI/printables/README.md) - Printable US Letter Wireshark display-filter sheet
 
 ---
 
