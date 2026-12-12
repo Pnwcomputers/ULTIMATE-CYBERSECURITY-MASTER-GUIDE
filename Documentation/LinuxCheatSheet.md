@@ -23,7 +23,7 @@ Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for secur
 
 ---
 
-# Arch Linux Quick Reference:
+## Arch Linux Quick Reference:
 [Arch](https://archlinux.org/) Linux uses [`pacman`](https://wiki.archlinux.org/title/Pacman) for its official repositories; Manjaro also provides [`pamac`](https://github.com/manjaro/pamac), which can access the [Arch User Repository (AUR)](https://aur.archlinux.org/). The AUR is a community-maintained collection of build descriptions (`PKGBUILD`s), not an official repository or a guarantee that every Linux program is available. AUR helpers such as [yay](https://aur.archlinux.org/packages/yay) and [paru](https://github.com/Morganamilo/paru) automate package preparation, but they do not make build scripts trustworthy. Inspect the `PKGBUILD` and referenced files before building, and use official distribution packages when suitable.
 
 | Command | Purpose | Explanation |
@@ -37,11 +37,11 @@ Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for secur
 
 ---
 
-# Debian/General Linux Reference Guide:
+## Debian/General Linux Reference Guide:
 
 [Debian](https://www.debian.org/) Linux maintains massive, heavily vetted official [repositories](https://github.com/InfoSecWarrior/Linux-Essentials/blob/main/Package-Management/Understanding-Repositories.md). If a piece of software isn't in the official repos (short for repositories), check package availability and distribution support before adding any third-party repositories or PPAs [(Personal Package Archives)](https://documentation.ubuntu.com/launchpad/user/reference/packaging/ppas/ppa/). Debian Linux uses [`apt`](https://linuxize.com/post/how-to-use-apt-command/) for its package installation and management. For a graphical interface, users can also use the [Synaptic Package Manager](https://www.nongnu.org/synaptic/) to easily find and install applications on their system.
 
-## 1. SSH and File Permissions
+### 1. SSH and File Permissions
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -52,7 +52,7 @@ Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for secur
 
 ---
 
-## 2. Package Management (`apt`) Repairs
+### 2. Package Management (`apt`) Repairs
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -63,7 +63,7 @@ Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for secur
 
 ---
 
-## 3. Diagnostics and System Info
+### 3. Diagnostics and System Info
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -82,7 +82,7 @@ Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for secur
 
 ---
 
-## 4. Storage and File System Management
+### 4. Storage and File System Management
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -93,7 +93,7 @@ Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for secur
 
 ---
 
-## 5. Network Configuration and Scanning
+### 5. Network Configuration and Scanning
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -116,7 +116,7 @@ sudo arp-scan -l
 
 ---
 
-## 6. Wireless Adapter (Alfa/Realtek) Setup
+### 6. Wireless Adapter (Alfa/Realtek) Setup
 
 This covers installing the `rtl88xxau` or `rtl8812au` driver, often needed for high-power Wi-Fi adapters.
 
@@ -137,7 +137,7 @@ sudo make dkms_install
 
 ---
 
-## 7. System Services and Control
+### 7. System Services and Control
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -149,7 +149,7 @@ sudo make dkms_install
 
 ---
 
-## 8. Samba (Network File Sharing)
+### 8. Samba (Network File Sharing)
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -160,7 +160,7 @@ sudo make dkms_install
 
 ---
 
-## 9. Application Removal
+### 9. Application Removal
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -168,7 +168,7 @@ sudo make dkms_install
 
 ---
 
-## 10. System Stress and Temperature Monitoring
+### 10. System Stress and Temperature Monitoring
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -179,11 +179,11 @@ sudo make dkms_install
 
 ---
 
-## 11. Fresh Install - Bare-Metal / VM / Container Linux
+### 11. Fresh Install - Bare-Metal / VM / Container Linux
 
 This section is for **standard Linux installs** - desktops, servers, VMs, LXC containers, Raspberry Pi, etc. - *not* WSL. For WSL, see Section 12.
 
-### 11.1 Base System Tools (One-Liner)
+#### 11.1 Base System Tools (One-Liner)
 
 This script installs a comprehensive suite of development, network, and security tools.
 
@@ -208,7 +208,7 @@ avahi-daemon
 sudo apt-get install screen tmux
 ```
 
-### 11.2 Hardware Hacking & Programming Add-On (Bare-Metal)
+#### 11.2 Hardware Hacking & Programming Add-On (Bare-Metal)
 
 This adds USB serial tools, microcontroller flashers, SDR utilities, reverse engineering tools, logic analyzers, and Bluetooth hardware support. Bare-metal Linux has full access to USB devices, kernel modules, and Wi-Fi monitor mode - none of the WSL workarounds in Section 12 are needed.
 
@@ -236,7 +236,7 @@ gh pandoc imagemagick ffmpeg
 sudo usermod -aG plugdev,dialout,wireshark,tty,uucp $USER
 ```
 
-### 11.3 Python Tools via pipx (Bare-Metal)
+#### 11.3 Python Tools via pipx (Bare-Metal)
 
 These tools are not in apt or are too out-of-date there. Install in user space:
 
@@ -253,7 +253,7 @@ pipx install unblob
 pipx install rfcat
 ```
 
-### 11.4 Build-from-Source Tools (Bare-Metal)
+#### 11.4 Build-from-Source Tools (Bare-Metal)
 
 **`kalibrate-hackrf`** - clock calibration for HackRF (not packaged):
 ```bash
@@ -272,11 +272,11 @@ Follow [Adoptium's signed Linux package instructions](https://adoptium.net/insta
 
 ---
 
-## 12. Fresh Install - WSL2 (Windows Subsystem for Linux)
+### 12. Fresh Install - WSL2 (Windows Subsystem for Linux)
 
 WSL2 has some critical differences from bare-metal Linux that affect hardware hacking workflows. This section covers the Windows-side prerequisites, WSL configuration changes, and the corrected install commands that account for what does and doesn't work under WSL.
 
-### 12.1 What's Different Under WSL
+#### 12.1 What's Different Under WSL
 
 | Capability | Bare-Metal Linux | WSL2 |
 | :--- | :--- | :--- |
@@ -289,7 +289,7 @@ WSL2 has some critical differences from bare-metal Linux that affect hardware ha
 | GUI apps (PulseView, Gqrx) | ✅ Native | ✅ Via WSLg (Win11/recent Win10) |
 | GPU passthrough (hashcat) | ✅ Native | ⚠️ Limited - use Windows-native hashcat |
 
-### 12.2 Windows-Side Prerequisites
+#### 12.2 Windows-Side Prerequisites
 
 **Install `usbipd-win` from an admin PowerShell:**
 ```powershell
@@ -309,7 +309,7 @@ usbipd attach --wsl --busid $usbBusId
 
 When finished, release the device with `usbipd detach --busid $usbBusId`.
 
-### 12.3 Enable systemd in WSL
+#### 12.3 Enable systemd in WSL
 
 systemd is required for `udev` rules to fire properly - without it, HackRF, Ubertooth, RTL-SDR, and most USB tools demand `sudo` for everything.
 
@@ -325,7 +325,7 @@ EOF
 
 Then from PowerShell: `wsl --shutdown`, and reopen your WSL terminal.
 
-### 12.4 Base System Tools for WSL (One-Liner)
+#### 12.4 Base System Tools for WSL (One-Liner)
 
 This is the bare-metal one-liner from Section 11.1, **adjusted for WSL**:
 - `linux-cpupower` removed (no kernel support)
@@ -348,7 +348,7 @@ psmisc moreutils figlet lolcat screenfetch
 
 > **Note:** `aircrack-ng` and `hashcat` install fine and are useful for working with capture files (`.pcap`, `.hccapx`) - they just can't capture live traffic without a passed-through Wi-Fi adapter.
 
-### 12.5 Hardware Hacking & Programming Add-On (WSL)
+#### 12.5 Hardware Hacking & Programming Add-On (WSL)
 
 This is the bare-metal hardware add-on from Section 11.2, **adjusted for WSL**:
 - `usbip` replaced with `linux-tools-generic` (the userspace client ships there on **Ubuntu**; on Debian/Kali WSL keep the `usbip` package instead - `linux-tools-generic` does not exist there)
@@ -379,7 +379,7 @@ linux-tools-generic hwdata
 sudo usermod -aG plugdev,dialout,wireshark,tty,uucp $USER
 ```
 
-### 12.6 Register the WSL `usbip` Client
+#### 12.6 Register the WSL `usbip` Client
 
 The `usbip` binary lives in a kernel-version-specific path. Register it as an alternative:
 
@@ -390,7 +390,7 @@ sudo update-alternatives --install /usr/local/bin/usbip usbip \
 
 > Most of the time you won't need this - `usbipd attach --wsl` from the Windows side handles the Linux end automatically. Only needed if attaching to a remote `usbipd` host manually.
 
-### 12.7 Python Tools via pipx (WSL)
+#### 12.7 Python Tools via pipx (WSL)
 
 Same as bare-metal - these are user-space and work identically:
 
@@ -407,7 +407,7 @@ pipx install unblob
 pipx install rfcat
 ```
 
-### 12.8 Build-from-Source for WSL
+#### 12.8 Build-from-Source for WSL
 
 **`kalibrate-hackrf`** (not packaged):
 ```bash
@@ -420,11 +420,11 @@ cd kalibrate-hackrf && ./bootstrap && ./configure && make && sudo make install
 
 ---
 
-## 13. Hardware Hacking Toolkit Reference
+### 13. Hardware Hacking Toolkit Reference
 
 Quick descriptions of what each tool does, organized by category.
 
-### 13.1 Serial / USB Console
+#### 13.1 Serial / USB Console
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -436,7 +436,7 @@ Quick descriptions of what each tool does, organized by category.
 | `usbutils` | Provides `lsusb` for enumerating USB devices. |
 | `setserial` | Configure serial port parameters (latency, baud rate aliases). |
 
-### 13.2 Microcontroller Flashing & Debugging
+#### 13.2 Microcontroller Flashing & Debugging
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -450,7 +450,7 @@ Quick descriptions of what each tool does, organized by category.
 | `flashrom` | SPI flash chip read/write - BIOS dumps, router firmware extraction (CH341A, Bus Pirate, FT2232). |
 | `picotool` | RP2040 (Pico) inspection and flashing utility. |
 
-### 13.3 SDR / RF
+#### 13.3 SDR / RF
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -465,7 +465,7 @@ Quick descriptions of what each tool does, organized by category.
 | `multimon-ng` | Decode POCSAG, FLEX, AFSK, DTMF, AX.25 from audio streams. |
 | `kalibrate-hackrf` | GSM-based clock calibration for HackRF. |
 
-### 13.4 Reverse Engineering & Firmware
+#### 13.4 Reverse Engineering & Firmware
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -478,7 +478,7 @@ Quick descriptions of what each tool does, organized by category.
 | `squashfs-tools` | Mount and extract SquashFS filesystems (common in router firmware). |
 | `cpio` / `cabextract` | Extract initramfs and Microsoft cabinet archives. |
 
-### 13.5 Logic Analysis & Protocol Decoding
+#### 13.5 Logic Analysis & Protocol Decoding
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -487,14 +487,14 @@ Quick descriptions of what each tool does, organized by category.
 | `wireshark` / `tshark` | Network packet analysis. Also reads Ubertooth and SDR captures. |
 | `tcpdump` | CLI packet capture. |
 
-### 13.6 Bluetooth / RF Sniffing
+#### 13.6 Bluetooth / RF Sniffing
 
 | Tool | Purpose |
 | :--- | :--- |
 | `ubertooth` | Ubertooth One BT classic / BLE sniffing (`ubertooth-rx`, `ubertooth-btle`). |
 | `bluez` / `bluez-tools` | Linux Bluetooth stack - `bluetoothctl`, `btmgmt`. Legacy `hcitool`/`hciconfig` are deprecated upstream; current Debian/Kali `bluez` (5.88) no longer ships `gatttool`. |
 
-### 13.7 Mesh Networking (LoRa / Reticulum)
+#### 13.7 Mesh Networking (LoRa / Reticulum)
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -503,7 +503,7 @@ Quick descriptions of what each tool does, organized by category.
 | `lxmf` | Lightweight Extensible Messaging Format library. |
 | `meshtastic` | Meshtastic CLI - flash, configure, message LoRa nodes. |
 
-### 13.8 Quality-of-Life Shell Tools
+#### 13.8 Quality-of-Life Shell Tools
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -519,7 +519,7 @@ Quick descriptions of what each tool does, organized by category.
 
 ---
 
-## 14. WSL-Specific Daily Workflow Cheats
+### 14. WSL-Specific Daily Workflow Cheats
 
 | Task | Command |
 | :--- | :--- |
@@ -535,7 +535,7 @@ Quick descriptions of what each tool does, organized by category.
 
 ---
 
-## 15. OSINT (Open Source Intelligence)
+### 15. OSINT (Open Source Intelligence)
 
 Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, and tool documentation see [`OSINT/OSINT_GUIDE.md`](../OSINT/OSINT_GUIDE.md) and [`OSINT/OSINT_CHEATSHEET.md`](../OSINT/OSINT_CHEATSHEET.md).
 
@@ -543,7 +543,7 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 
 ---
 
-### 15.1 Phase 1 - Identity & Social Hunting
+#### 15.1 Phase 1 - Identity & Social Hunting
 
 *Start when you have a username, real name, or email address.*
 
@@ -557,7 +557,7 @@ Quick-reference for Linux-based OSINT tooling. For full methodology, workflows, 
 
 ---
 
-### 15.2 Phase 2 - Infrastructure & Domain Recon
+#### 15.2 Phase 2 - Infrastructure & Domain Recon
 
 *Start when you have a domain, IP, or URL.*
 
@@ -583,7 +583,7 @@ site:*.example.test -www
 
 ---
 
-### 15.3 Phase 3 - Communication Intelligence
+#### 15.3 Phase 3 - Communication Intelligence
 
 *Start when you have a phone number.*
 
@@ -593,7 +593,7 @@ site:*.example.test -www
 
 ---
 
-### 15.4 Phase 4 - Analysis & Automation
+#### 15.4 Phase 4 - Analysis & Automation
 
 *Automate collection and visualize relationships.*
 
@@ -613,7 +613,7 @@ recon-ng
 
 ---
 
-### 15.5 File & Metadata Analysis
+#### 15.5 File & Metadata Analysis
 
 | Command                                              | Purpose                                         |
 | ---------------------------------------------------- | ----------------------------------------------- |
@@ -625,7 +625,7 @@ recon-ng
 
 ---
 
-### 15.6 OSINT Tool Installation (Quick Setup)
+#### 15.6 OSINT Tool Installation (Quick Setup)
 
 **Python CLI installs:**
 
@@ -672,7 +672,7 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ---
 
-### 15.7 OSINT Reference - Key Web Services
+#### 15.7 OSINT Reference - Key Web Services
 
 | Service                  | URL                          | Use Case                                  |
 | ------------------------ | ---------------------------- | ----------------------------------------- |
@@ -689,7 +689,7 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ---
 
-### 15.8 OSINT OPSEC Checklist
+#### 15.8 OSINT OPSEC Checklist
 
 ![Scope-based OSINT operational security decision flow](../assets/diagrams/osint-opsec-scope-decision.svg)
 
@@ -706,7 +706,7 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ---
 
-## Security and Ethical Considerations ⚠️
+### Security and Ethical Considerations ⚠️
 
 **IMPORTANT**: Use these tools within applicable authority and scope. Before active testing, confirm target ownership/authorization, permitted methods, data handling, and stop conditions; document the scope where law, policy, contract, or engagement requirements call for it.
 - Only test networks you own or have explicit authorization to test
@@ -723,7 +723,7 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ---
 
-## Related Files
+### Related Files
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [python.md](python.md) - Python scripting for security: socket programming, Scapy, ctypes/WinAPI automation
 - [wireshark.md](wireshark.md) - Wireshark filter reference for the network traffic you'll be capturing on Linux

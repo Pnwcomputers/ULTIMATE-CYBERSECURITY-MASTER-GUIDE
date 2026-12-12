@@ -82,6 +82,7 @@ Practice only in an isolated lab: [Homelab](../Homelab/).
 | If you need… | Open |
 | --- | --- |
 | Build a malware-analysis and DFIR lab with REMnux | [REMnux Malware Analysis Guide](./remnux-malware-analysis-guide.md) |
+| Run samples safely and watch their behavior (FLARE-VM, Procmon, x64dbg, CAPE) | [Dynamic Malware Analysis](./dynamic-malware-analysis.md) |
 | The full standalone guide | [ghidra-guide-index.md](./ghidra-guide-index.md) |
 | Official release zip only | [Ghidra Releases](https://github.com/NationalSecurityAgency/ghidra/releases) (`ghidra_<version>_PUBLIC_<date>.zip`) |
 | Current JDK / launch / server notes | [GettingStarted.md](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md) |

@@ -23,7 +23,7 @@ Plan a repeatable research environment with explicit host, network, identity, an
 
 ---
 
-# Table of Contents
+## Table of Contents
 1. [Executive Overview](#executive-overview)
 2. [Host OS Setup](#host-os-setup)
 3. [Host and Hypervisor Selection](#choose-a-host-os-and-hypervisor)
@@ -38,7 +38,7 @@ Plan a repeatable research environment with explicit host, network, identity, an
 
 ---
 
-# Executive Overview
+## Executive Overview
 
 This guide outlines workload separation for a cybersecurity environment. Suitability depends on the host, hypervisor, routing, and handling procedures; VM labels alone do not enforce separation. This is a planning reference, not a validated host configuration. Workloads include:
 
@@ -56,11 +56,11 @@ Two modes are provided:
 
 ---
 
-# Host OS Setup
+## Host OS Setup
 
 Your host operating system and hypervisor are part of the trusted control plane. A compromised host can undermine every guest; higher-risk malware work may require a separate physical machine.
 
-## Choose a host OS and hypervisor
+### Choose a host OS and hypervisor
 
 The host OS, firmware, hypervisor, and management network are part of the trusted control plane. A guest compromise may affect shared services, devices, or data; a host or hypervisor compromise can undermine every guest. For malware work with consequential risk, consider a dedicated physical analysis host and specialist review.
 
@@ -79,9 +79,9 @@ For multi-VM platforms, protect the management plane separately from guest and a
 
 ---
 
-# Network Architecture
+## Network Architecture
 
-## Baseline Routing Model
+### Baseline Routing Model
 
 ```
 Research VM → virtual NAT → host routing/firewall → optional VPN → destination
@@ -97,9 +97,9 @@ Research VM → virtual NAT → host routing/firewall → optional VPN → desti
 
 *Networking comparison: [VMware's network definitions](https://knowledge.broadcom.com/external/article?legacyId=1006480) explain why NAT and host-only are not synonyms for an isolated malware network. Other hypervisors have different names and defaults; inspect actual adapters, forwarding, and firewall rules.*
 
-# VM Architecture
+## VM Architecture
 
-## Recommended VM Set
+### Recommended VM Set
 
 | Category | VM | Purpose |
 |---------|----|---------|
@@ -113,9 +113,9 @@ Research VM → virtual NAT → host routing/firewall → optional VPN → desti
 
 ---
 
-# OPSEC Rules
+## OPSEC Rules
 
-## Critical VM Configuration Rules
+### Critical VM Configuration Rules
 
 - **Clipboard sharing: OFF**  
 - **Drag-and-drop: OFF**  
@@ -127,7 +127,7 @@ Research VM → virtual NAT → host routing/firewall → optional VPN → desti
 
 **Whonix exception:** Workstation must use only the supplied private network to Gateway; do not apply the generic NAT/bridged advice to it. Use the [Whonix + Kicksecure guide](./whonix-kicksecure-usb-guide.md#hypervisor-selection) for the VirtualBox baseline and the separate KVM/libvirt installation route.
 
-## Network OPSEC
+### Network OPSEC
 
 Choose a network route from written scope and the task's threat model. A host VPN is optional and can change the source address, resolver path, and client allowlist behavior. See the [VPN guide](../Documentation/VPN.md) for trust-boundary limits.
 
@@ -135,7 +135,7 @@ For Whonix, keep the Workstation attached only to the supported private network 
 
 Compartmentalization can reduce accidental cross-use. Personal logins, browser behavior, shared files, endpoint telemetry, timing, and provider records can still link activity. Neither Tor nor a VPN guarantees anonymity.
 
-## Identity Separation
+### Identity Separation
 
 - Define the identities and data that must be separated before choosing controls.
 - Use distinct accounts, browser profiles, devices, or VMs only where the workflow requires them; sharing a host does not create independent identities.
@@ -145,9 +145,9 @@ Compartmentalization can reduce accidental cross-use. Personal logins, browser b
 
 ---
 
-# High Security Configurations
+## High Security Configurations
 
-## Malware Lab Isolation (Proxmox)
+### Malware Lab Isolation (Proxmox)
 
 ![Offline malware segment with a sample guest and simulated services, separate from the management plane](../assets/diagrams/opsec-malware-lab-boundaries.svg)
 
@@ -163,11 +163,11 @@ Rules:
 
 ---
 
-# Field Edition (Portable OPSEC)
+## Field Edition (Portable OPSEC)
 
 This mode is for **authorized work on the go**, at client sites, or during travel. Encryption and an ephemeral guest do not guarantee deniability or removal of host, provider, or service records.
 
-## Principles
+### Principles
 
 - Store sensitive working data in an encrypted volume; keep separately protected recovery material and backups  
 - Use a patched laptop and a supported, installed hypervisor; an external VM image does not make the hypervisor portable  
@@ -175,20 +175,20 @@ This mode is for **authorized work on the go**, at client sites, or during trave
 - Use approved research identities without mixing personal accounts or credentials  
 - Restrict LAN access explicitly; a VPN may retain local routes or bypass paths  
 
-## Setup
+### Setup
 
-### Host:
+#### Host:
 - A currently supported operating system with policy-approved storage encryption and recovery procedures.
 - Verify the selected hypervisor and VPN against current host security features and policy.
 - Restrict management access and document which local networks are reachable.  
 
-### VMs:
+#### VMs:
 - 1 × OSINT VM (Debian minimal)  
 - 1 × Kali/Parrot  
 - 1 × Whonix-Gateway **and** 1 × Whonix-Workstation (LXQt build flavors: `whonix-gateway-lxqt` and `whonix-workstation-lxqt`); see [installation and naming](./whonix-kicksecure-usb-guide.md#guest-names).
 - (Optional) 1 × Windows Malware VM  
 
-### Storage:
+#### Storage:
 
 An encrypted container protects stored contents while locked, within its threat model. Mounted data, RAM, swap, hibernation, host logs, and backups may remain exposed. Follow [VeraCrypt's security requirements](https://veracrypt.io/en/Security%20Requirements%20and%20Precautions.html); container use alone does not establish deniability.
 
@@ -196,25 +196,25 @@ An encrypted container protects stored contents while locked, within its threat 
 - Minimize unnecessary personal data; retain the logs and evidence required by the engagement  
 - Preserve necessary results, then restore a known-clean guest state; rollback does not erase external records  
 
-### Do Not:
+#### Do Not:
 - Execute malware on a shared field laptop; use a dedicated lab and verify containment before any execution  
 - Mix personal accounts, shared browser synchronization, or personal credentials into research guests  
 - Use bridged networking  
 
 ---
 
-# Home Lab Edition (Persistent Setup)
+## Home Lab Edition (Persistent Setup)
 
 This mode is for **full home lab deployments**, learning, testing networks, SOC practice, and running a personal cyber range.
 
-## Example Architecture
+### Example Architecture
 
-### Proxmox Node
+#### Proxmox Node
 - Confirm current Proxmox VE hardware and firmware requirements from upstream documentation.
 - Size CPU, memory, and storage for the selected guest count, packet-capture volume, and analysis tools; leave capacity for the host.
 - Select a supported storage layout and keep separate protected backups; ZFS is one option, not a universal requirement.
 
-### VM Layout
+#### VM Layout
 
 ```
 /proxmox
@@ -226,7 +226,7 @@ This mode is for **full home lab deployments**, learning, testing networks, SOC 
  └── shared-images/
 ```
 
-### Networking
+#### Networking
 
 These are **roles**, not security properties of bridge names. A Linux bridge behaves like a virtual switch; review physical ports, host addresses, VLAN tags, guest adapters, and forwarding rules. See the [Proxmox network documentation source](https://github.com/proxmox/pve-docs/blob/master/pve-network.adoc).
 
@@ -235,44 +235,44 @@ These are **roles**, not security properties of bridge names. A Linux bridge beh
 - Example role: isolated malware segment with no physical uplink or unapproved routing  
 - Example role: blue-team test segment with deliberately configured routing and monitoring  
 
-### Defensive Stack VMs:
+#### Defensive Stack VMs:
 - Zeek sensor  
 - Suricata IDS (inline or monitor mode)  
 - Wazuh Manager  
 - Elastic Stack (SIEM)  
 - pfSense router/firewall  
 
-### Offensive Stack VMs:
+#### Offensive Stack VMs:
 - Kali, Parrot, CommandoVM  
 - Sliver / Cobalt Strike lab  
 - AD attack lab with Windows DC + clients  
 
 ---
 
-# Recommended Tools
+## Recommended Tools
 
-## Host Tools
+### Host Tools
 - A VPN service only when required by policy or threat model; compare current provider claims and trust boundaries in the [VPN guide](../Documentation/VPN.md).
 - [VeraCrypt](https://veracrypt.io/en/)
 - [KeepassXC](https://keepassxc.org/)
 - USB data-blocking adapters (check the exact connector and power/data behavior; these do not secure the endpoint)
 - [Wireshark](https://www.wireshark.org/faq) — capture only at approved interfaces and account for host traffic visibility.
 
-## Offensive Tools
+### Offensive Tools
 - [Kali Linux tools](https://www.kali.org/tools/)
 - [ParrotOS tools](https://parrotsec.org/docs/tools/)
 - [Proxychains-ng](https://github.com/rofl0r/proxychains-ng)
 - [Evilginx](https://evilginx.com/) / [Responder](https://github.com/SpiderLabs/Responder) / [Impacket](https://github.com/fortra/impacket)  
 - [Sliver C2](https://github.com/BishopFox/sliver)
 
-## Defensive Tools
+### Defensive Tools
 - [Wazuh](https://wazuh.com/)
 - [Zeek](https://zeek.org/)
 - [Suricata](https://suricata.io/)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 - [ELK Stack](https://www.elastic.co/elastic-stack)
 
-## Malware Tools
+### Malware Tools
 - [REMnux](https://remnux.org/)
 - [Flare-VM](https://github.com/mandiant/flare-vm)
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
@@ -280,7 +280,7 @@ These are **roles**, not security properties of bridge names. A Linux bridge beh
 
 ---
 
-# Appendix: VM Folder Structure
+## Appendix: VM Folder Structure
 
 ```
 /VMs
@@ -306,7 +306,7 @@ These are **roles**, not security properties of bridge names. A Linux bridge beh
 ```
 
 
-## Sources and review limits
+### Sources and review limits
 
 - [Microsoft: memory integrity and VBS](https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity)
 - [Broadcom: hosted VM networking types](https://knowledge.broadcom.com/external/article?legacyId=1006480)
@@ -317,7 +317,7 @@ These are **roles**, not security properties of bridge names. A Linux bridge beh
 
 This revision checks documentation and explains trust boundaries. It does not certify a host, prove anonymity, or validate a running malware lab.
 
-## Related Files
+### Related Files
 - [README.md](README.md) - OPSEC section index
 - [../Documentation/VPN.md](../Documentation/VPN.md) - VPN trust boundaries and task-dependent routing
 - [../Documentation/TOR.md](../Documentation/TOR.md) - Tor Browser, explicit app routing, and anonymity limits

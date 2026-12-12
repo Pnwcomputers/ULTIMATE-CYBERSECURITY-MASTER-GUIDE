@@ -126,6 +126,8 @@ by organizational risk profile and resources. IG2 includes IG1; IG3 includes all
 - **Use them for:** US government systems, federal contracting, and the defense
   industrial base.
 
+See [CMMC](./cmmc.md) for levels, rollout phases and current status.
+
 ---
 
 ## How They Relate

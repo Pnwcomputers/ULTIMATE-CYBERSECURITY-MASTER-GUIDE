@@ -20,7 +20,7 @@ Give defenders a complete technical understanding of evasion techniques so they 
 
 > **Scope:** How attackers evade antivirus and endpoint detection/response solutions - technique concepts, how each works, what artifacts it leaves, and how defenders detect, hunt, and harden against it. Structured for blue team and purple team practitioners.
 
-✅ **Quick-reference checklists:** [Defense Evasion](../Checklists/Defense-Evasion.md) · [AppLocker Bypass](../Checklists/AppLocker.md)
+✅ **Quick-reference checklists:** [Defense Evasion / Stealth & Defense Impairment](../Checklists/Defense-Evasion.md) · [AppLocker Bypass](../Checklists/AppLocker.md)
 
 ---
 
@@ -1046,7 +1046,7 @@ Memory forensics on acquired dump?
 - [Bitdefender: What Is Native API Abuse?](https://techzone.bitdefender.com/en/tech-explainers/what-is-native-api-abuse.html) — syscall-address and call-stack detection signals and their limits.
 - [Elastic: A Taxonomy of Endpoint Security Detection Bypasses](https://www.elastic.co/blog/edr-bypass-taxonomy) — user-mode hooks, kernel callbacks and ETW coverage.
 
-- [MITRE ATT&CK: Defense Evasion (TA0005)](https://attack.mitre.org/tactics/TA0005/)
+- [MITRE ATT&CK: Stealth (TA0005, formerly Defense Evasion)](https://attack.mitre.org/tactics/TA0005/) · [Defense Impairment (TA0112)](https://attack.mitre.org/tactics/TA0112/), split in ATT&CK v19 (April 2026)
 - [PE-sieve - memory scanner](https://github.com/hasherezade/pe-sieve)
 - [Moneta - in-memory IOC scanner](https://github.com/forrest-orr/moneta)
 - [FLARE VM - Windows malware analysis distro](https://github.com/mandiant/flare-vm)
