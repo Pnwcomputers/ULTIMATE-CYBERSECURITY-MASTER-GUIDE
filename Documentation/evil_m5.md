@@ -262,7 +262,7 @@ Procedure:
    ```
 7. **Run the deauth prerequisites script** in `utilities/deauth_prerequisites/`. The README describes this as bypassing a check in the Arduino-ESP32 library that would otherwise block raw 802.11 management frames; in practice it patches the relevant library file(s) so deauth and beacon-spam frames can be transmitted. Without running this script, those modules will compile but their frame-injection calls will be silently dropped.
 8. For BadUSB, install the libraries described in `utilities/Bad_Usb_Lib/README.md`.
-9. Open `Evil-Cardputer-v1-5-1.ino` (or whatever the current release file is named) in the Arduino IDE.
+9. Open the release's `Evil-Cardputer-v<version>.ino` file (for example `Evil-Cardputer-v1-5-1.ino`; the project's feature table listed Evil-Cardputer v1.5.4 as of December 2026) in the Arduino IDE.
 10. Configure board settings under **Tools**:
     - **Board:** M5Cardputer
     - **USB CDC On Boot:** Enabled

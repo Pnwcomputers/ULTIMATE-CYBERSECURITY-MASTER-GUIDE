@@ -512,7 +512,7 @@ Ingest modules automatically analyze data as it's added.
 
 #### Tree View Sections
 
-Autopsy 4.19.0 and later (current release 4.23.1) group the tree as shown below, per the [Tree Viewer documentation](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/tree_viewer_page.html). Releases up to 4.18.0 used `Views` and `Results → Extracted Content` instead. Artifact node names come from The Sleuth Kit artifact types and only appear once ingest has produced them.
+Autopsy 4.19.0 and later (4.23.1, released May 7, 2026, was the latest release as of December 2026) group the tree as shown below, per the [Tree Viewer documentation](https://sleuthkit.org/autopsy/docs/user-docs/4.23.0/tree_viewer_page.html). Releases up to 4.18.0 used `Views` and `Results → Extracted Content` instead. Artifact node names come from The Sleuth Kit artifact types and only appear once ingest has produced them.
 
 ```
 ├── Persons / Hosts / Data Sources
