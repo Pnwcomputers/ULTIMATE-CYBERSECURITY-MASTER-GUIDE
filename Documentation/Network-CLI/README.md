@@ -48,7 +48,6 @@ Reviewed: 2026-12-11. Vendor-documentation review; no live device execution.
 | EdgeOS | Candidate changes require commit to apply, then save to persist. |
 | pfSense / OPNsense | Appliance configuration generates PF and services; use supported UI/API where available. |
 | Junos | Candidate changes activate on commit; confirmed commit can roll back on timeout. |
-
 | FortiOS | Save mode and VDOM/HA context determine change behavior. |
 | AOS-CX / NX-OS | Running changes and explicit save; platform checkpoints where supported. |
 | AOS-8 | Hierarchical management node and inherited settings; use supported management workflows. |
