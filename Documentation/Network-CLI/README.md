@@ -33,7 +33,6 @@ Reviewed: 2026-12-11. Vendor-documentation review; no live device execution.
 | OpenWrt | UCI edits are staged; commit writes to disk, service reload applies relevant settings. Some files and runtime settings are outside UCI. |
 | RouterOS | Changes normally apply and persist immediately. Safe Mode can undo eligible changes on abnormal disconnect; it is not a universal transaction. |
 | Cisco IOS/XE | Configuration commands change running state immediately; saving copies running to startup configuration. Replacing or merging configuration are distinct operations. |
-
 | UniFi | Controller/application is authoritative; use supported UI/API and backups. |
 | EdgeOS | Candidate changes require commit to apply, then save to persist. |
 | pfSense / OPNsense | Appliance configuration generates PF and services; use supported UI/API where available. |
