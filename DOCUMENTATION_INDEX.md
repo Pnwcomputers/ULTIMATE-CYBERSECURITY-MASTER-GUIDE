@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**613 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**618 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -22,7 +22,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cryptography | 17 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
-| Documentation | 70 | [Open section](#documentation) |
+| Documentation | 75 | [Open section](#documentation) |
 | Hardening | 11 | [Open section](#hardening) |
 | HardwareHacking | 20 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
@@ -341,6 +341,11 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [LAB-VERIFICATION-MATRIX.md](./Documentation/LAB-VERIFICATION-MATRIX.md) | `Documentation/LAB-VERIFICATION-MATRIX.md` |
 | [LinuxCheatSheet.md](./Documentation/LinuxCheatSheet.md) | `Documentation/LinuxCheatSheet.md` |
 | [Locksport.md](./Documentation/Locksport.md) | `Documentation/Locksport.md` |
+| [README — Documentation/Network-CLI](./Documentation/Network-CLI/README.md) | `Documentation/Network-CLI/README.md` |
+| [Network-CLI/cheat-sheet.md](./Documentation/Network-CLI/cheat-sheet.md) | `Documentation/Network-CLI/cheat-sheet.md` |
+| [Network-CLI/cisco-ios-xe.md](./Documentation/Network-CLI/cisco-ios-xe.md) | `Documentation/Network-CLI/cisco-ios-xe.md` |
+| [Network-CLI/mikrotik-routeros.md](./Documentation/Network-CLI/mikrotik-routeros.md) | `Documentation/Network-CLI/mikrotik-routeros.md` |
+| [Network-CLI/openwrt.md](./Documentation/Network-CLI/openwrt.md) | `Documentation/Network-CLI/openwrt.md` |
 | [README — Documentation](./Documentation/README.md) | `Documentation/README.md` |
 | [TOR.md](./Documentation/TOR.md) | `Documentation/TOR.md` |
 | [VPN.md](./Documentation/VPN.md) | `Documentation/VPN.md` |

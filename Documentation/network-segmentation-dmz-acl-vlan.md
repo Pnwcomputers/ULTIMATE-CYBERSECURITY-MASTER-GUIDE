@@ -5,6 +5,8 @@ _Reviewed: 2026-11-24. The configurations below are vendor-neutral illustrations
 > [!CAUTION]
 > **Configuration-change safety.** Switching an access port to a trunk, changing a native VLAN or firewall rule, or enabling a SPAN session can interrupt service and expose traffic. Use configuration backups, an out-of-band management path, change control, staged tests and an explicit rollback plan. See [Legal Notice](../LEGAL.md).
 
+**Vendor CLI companion:** [OpenWrt, MikroTik and Cisco command references](./Network-CLI/README.md) and [cross-vendor cheat sheet](./Network-CLI/cheat-sheet.md).
+
 ## Purpose & Architecture
 
 **Segmentation is the separation of assets into security zones with explicit allowed paths.** A VLAN creates a Layer-2 broadcast-domain boundary; a routed interface, firewall or ACL determines **who may communicate between VLANs**. Simply tagging devices does **not** guarantee that users or malware cannot reach another subnet.

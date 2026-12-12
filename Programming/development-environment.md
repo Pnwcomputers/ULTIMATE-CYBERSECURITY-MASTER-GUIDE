@@ -8,6 +8,8 @@ Set up productive development workstations without mixing dependencies, administ
 
 [Programming Hub](./README.md) · [Development Techniques](./development-techniques.md) · [Testing & Delivery](./testing-and-delivery.md) · [AI Coding](./ai-assisted-development.md)
 
+**Network equipment CLI:** [OpenWrt, MikroTik and Cisco reference library](../Documentation/Network-CLI/README.md).
+
 ## Workstation Profiles
 
 | Profile | Starting stack | Boundary |
