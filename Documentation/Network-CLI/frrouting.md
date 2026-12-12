@@ -25,8 +25,7 @@ Run inside `vtysh`, or from the shell as `vtysh -c 'COMMAND'`.
 | `show ip route summary` | Route counts per protocol |
 | `show ip route vrf NAME` | Routes in one VRF |
 | `show ip forward` | Whether IPv4 forwarding is enabled |
-| `show ip neighbor` | IPv4 neighbor table as zebra sees it |
-| `show ipv6 neighbor` | IPv6 neighbor table |
+| `show ip neigh` | Neighbor entries zebra holds: interface, address, MAC and the number of policy-routing rules using each |
 | `show ip ospf` | OSPF process and area state |
 | `show ip ospf interface` | OSPF interface state, timers and network type |
 | `show ip ospf neighbor` | OSPF neighbors and adjacency state |
@@ -38,7 +37,7 @@ Run inside `vtysh`, or from the shell as `vtysh -c 'COMMAND'`.
 | `show bgp l2vpn evpn route` | EVPN routes |
 | `show evpn vni` | VXLAN network identifiers known to zebra |
 | `show bfd peers brief` | BFD sessions |
-| `show debugging ospf` | Which OSPF debugs are on |
+| `show debugging` | Which debugs are on, for every running daemon |
 
 Most `show` commands accept a trailing `json` keyword:
 
@@ -47,6 +46,8 @@ vtysh -c 'show ip route 192.0.2.0/24 json'
 ```
 
 The user guide notes that the older `show ip bgp` command structure may be removed in future; prefer `show bgp`.
+
+Two commands that look as if they should exist do not. FRR 10.5.1 has `show ip neigh` but no `show ip neighbor` and no IPv6 form; read the kernel's neighbor cache from the shell with `ip neigh show` or `ip -6 neigh show` (see [Linux networking](linux-networking.md)). The OSPF chapter documents `show debugging ospf`, but that form belongs to the `ospfd` daemon's own terminal: `vtysh` only defines `show debugging`, which asks every daemon.
 
 ## Configuration Model & Change Control
 

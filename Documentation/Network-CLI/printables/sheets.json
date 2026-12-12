@@ -201,7 +201,7 @@
       ["VyOS", "`show interfaces`", "`show arp`", "`show ip route`", "`show log`", "`show configuration commands`"],
       ["Ubiquiti EdgeOS", "`show interfaces`", "`show arp`", "`show ip route`", "`show log`", "`show configuration commands`"],
       ["MikroTik RouterOS", "`/ip/address/print`", "`/ip/arp/print`", "`/ip/route/print detail`", "`/log/print`", "`/export`"],
-      ["FRRouting (vtysh)", "`show interface brief`", "`show ip neighbor`", "`show ip route`", "`show logging`", "`show running-config`"],
+      ["FRRouting (vtysh)", "`show interface brief`", "`show ip neigh`", "`show ip route`", "`show logging`", "`show running-config`"],
       ["OpenBSD", "`ifconfig`", "`arp -an`", "`route -n show -inet`", "—", "—"],
       ["pfSense, OPNsense (shell)", "`ifconfig -a`", "`arp -an`", "—", "—", "—"],
       ["OpenWrt", "`ubus call network.interface dump`", "`ip neigh show`", "`ip route show`", "`logread`", "—"],
