@@ -126,7 +126,7 @@ firmware and release. Confirm those details before selecting a workflow.
 - Packet capture to PCAP  
 - GPS-tagged wardrive logs + **POI markers** (1.8.x)  
 
-> **Historical v1.8.9 note:** AirTag Monitor (with Last-Seen timer) and on-device `.bin` selection were described in that release; check current release notes and target-specific support. As of late October 2026 the latest release was [v1.20.0](https://github.com/justcallmekoko/ESP32Marauder/releases) (October 28, 2026).
+> **Historical v1.8.9 note:** AirTag Monitor (with Last-Seen timer) and on-device `.bin` selection were described in that release; check current release notes and target-specific support. As of December 2026 the latest release was [v1.21.0](https://github.com/justcallmekoko/ESP32Marauder/releases) (November 20, 2026).
 
 ### Legal & Ethical Framework
 
