@@ -7,7 +7,7 @@ _Last reviewed: 2026-12-11_
 One page per protocol family: what it does, how the header is laid out, the display filters that isolate it, and what to look for when it misbehaves. The pages are written to sit beside a capture and a [troubleshooting playbook](../troubleshooting/README.md).
 
 > [!NOTE]
-> Header diagrams follow the bit layout in the cited RFCs and IEEE summaries. The display filters were checked against the Wireshark display filter reference and are compiled by TShark in continuous integration (all 212 compiled with TShark 4.2.2 on Ubuntu 24.04 on 2026-12-12); a filter that compiles is syntactically valid, which does not show that it matches the intended packets. They have not been run against captures from production networks.
+> Header diagrams follow the bit layout in the cited RFCs and IEEE summaries. The display filters were checked against the Wireshark display filter reference and are compiled by TShark in continuous integration (all 212 compiled with TShark 4.2.2 on Ubuntu 24.04 on 2026-12-12); a filter that compiles is syntactically valid, which does not show that it matches the intended packets. For that, each of the 163 distinct filters is also run against a 103-frame synthetic capture built by [synthetic_capture.py](synthetic_capture.py), and must select exactly the frames recorded in [filter-matches.json](filter-matches.json); that list was reviewed by hand, and the first run corrected the description of `vlan.etype == 0x8100`. The capture is assembled from the protocol layouts, not recorded from a network, so it shows what each filter selects among well-formed textbook packets. The filters have not been run against captures from production networks, where vendor quirks, offloading and encryption change what is visible.
 
 ## Pages
 
@@ -50,9 +50,12 @@ Each row is 32 bits wide, and the ruler at the top counts bits from 0 to 31, mos
 python filter_catalog.py --write
 python filter_catalog.py
 python ../../../tools/check_wireshark_filters.py --catalog wireshark-filters.tsv
+python capture_check.py
 ```
 
-The last command needs TShark. It compiles each expression against an empty capture file, so no traffic is read.
+The last two commands need TShark. The first compiles each expression against an empty capture file. The second builds the synthetic capture in a temporary directory, runs every filter against it and compares the frames selected with `filter-matches.json`; no traffic is read or sent by either. `python capture_check.py --show "arp.opcode == 1"` prints what one filter selects, and `python synthetic_capture.py --out lab.pcap` writes the capture so it can be opened in Wireshark.
+
+After adding a filter, add a frame for it to `synthetic_capture.py` if nothing in the capture would match, run `python capture_check.py --write`, and read the change to `filter-matches.json` before committing it. The recorded results belong to the TShark release named in that file; a different release can legitimately differ.
 
 ## Capture Safely
 

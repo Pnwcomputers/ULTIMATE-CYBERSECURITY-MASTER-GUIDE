@@ -5,7 +5,7 @@ _Last reviewed: 2026-12-11_
 [Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
 
 > [!NOTE]
-> Documentation review of the SonicOS/X 7 E-CLI Reference Guide (2021) and the SonicOS Command Line Interface Reference Guide (December 2024), against SonicOS 7.3 and 8.2 release notes. Commands were read in those PDFs and were not executed on firewalls. The older guide is the source for most syntax below; confirm with `?` on current firmware.
+> Documentation review of the SonicOS/X 7 E-CLI Reference Guide (2021) and the SonicOS Command Line Interface Reference Guide (December 2024), against SonicOS 7.3 and 8.2 release notes. Commands were read in those PDFs and were not executed on firewalls. The older guide is the source for most syntax below; confirm with `?` on current firmware. A second pass on 2026-12-12 could not open the PDFs and used search-engine extracts of the vendor's administration guides and knowledge base.
 
 Scope: SonicWall Gen 7 and Gen 8 firewalls (TZ, NSa, NSsp, NSv) running SonicOS. The web interface and Network Security Manager are the usual management paths; the CLI is most useful for inspection, export and recovery.
 
@@ -78,19 +78,21 @@ The REST API follows the same staged model: changes sit in a pending configurati
 
 ## Automation
 
-The SonicOS API is REST over HTTPS. It is enabled under `administration` then `sonicos-api`, followed by `commit`. Authentication uses `/api/sonicos/auth`; staged changes are committed with a POST to `/api/sonicos/config/pending` and cancelled with a DELETE. For a read-only review, use GET requests only and an account with read-only privileges.
+The SonicOS API is REST over HTTPS. It is enabled in configuration mode with `administration`, `sonicos-api`, `enable` and then `commit`; one vendor article says it is already enabled by default on SonicOS 7. Authentication uses `/api/sonicos/auth`; staged changes are committed with a POST to `/api/sonicos/config/pending` and cancelled with a DELETE. For a read-only review, use GET requests only and an account with read-only privileges.
 
 ## Pitfalls
 
 - A `commit` inside a submode is partial. Staged changes elsewhere remain pending and can be committed later by someone else.
 - Another administrator can preempt a configuration session; the preempted administrator is moved to non-configuration mode or logged out.
-- The guide states there is no CLI lockout after failed logins. Restrict management access by source address and interface.
+- The 2021 CLI guide states there is no CLI lockout after failed logins. The SonicOS 7.0, 7.3 and 8 administration guides document a "Max login attempts through CLI" setting (default 5, range 3 to 15), so treat the older statement as superseded and check that setting. Restrict management access by source address and interface either way.
 - Commands and conventions differ between appliance families and firmware generations.
 
 ## Not Verified
 
 - Any policy-match or packet-test command, and any MAC or bridge table command.
 - Which SonicOS release the 2024 guide targets, and the 8.x `boot` syntax.
+- These commands were read in the 2021 PDF and could not be found again in the 2026-12-12 search extracts: `local-backup create retain comment TEXT`, `show firewall connection-status`, `show security-policies`, `show status system`, `show status interfaces` and `show user status active`. That is weaker evidence, not proof they are wrong.
+- The interface shutdown form. One extract suggests a `shutdown-port` keyword on some releases instead of `shutdown X2`.
 
 ## References
 

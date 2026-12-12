@@ -2,16 +2,16 @@
 
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
 
-Reviewed 2026-12-11; documentation review, no device execution. Scope: OPNsense community and business installations; verify actual release and installed plugins. Do not assume pfSense's PHP developer shell, console numbering or API compatibility.
+Reviewed 2026-12-11 and re-checked 2026-12-12; documentation review, no device execution. The re-check read the console menu script and the configd action definitions in the public opnsense/core repository (development branch) and the FreeBSD manual sources; a given release can differ. Scope: OPNsense community and business installations; verify actual release and installed plugins. Do not assume pfSense's PHP developer shell, console numbering or API compatibility.
 
 ## Access and inspection
 
-Use the local console or approved SSH access. Choose the shell option from the displayed menu, and use the web UI for normal persistent changes. The following FreeBSD/PF commands are inspection-oriented.
+Use the local console or approved SSH access. Choose the shell option from the displayed menu, and use the web UI for normal persistent changes. In the console menu source read for this review, 8 is Shell, 9 is pfTop, 10 is Firewall log and 13 is Restore a backup; read the displayed menu rather than relying on the numbers. The following FreeBSD/PF commands are inspection-oriented, except `ping`, which sends traffic.
 
 | Command | Purpose |
 |---|---|
 | `uname -a` | Underlying kernel, not appliance release |
-| `cat /etc/version` | Not a reliable OPNsense version source; prefer the next command |
+| `cat /etc/version` | Not a reliable OPNsense version source; use `opnsense-version` |
 | `uptime` | System uptime and load |
 | `df -h` | Filesystem capacity |
 | `ifconfig -a` | Interfaces, VLAN devices and addresses |
@@ -25,7 +25,11 @@ Use the local console or approved SSH access. Choose the shell option from the d
 | `pfctl -sn` | Active main NAT rules |
 | `pfctl -ss` | States; potentially large and sensitive |
 | `pfctl -vvsr` | Verbose rule counters |
-| `ping -c 3 192.0.2.2` | Active authorized lab probe |
+| `pfctl -a '*' -sr` | Filter rules including every anchor, recursively |
+| `sysctl net.inet.carp.demotion` | CARP demotion counter; above zero, this node is advertising itself as less preferred |
+| `swanctl --list-sas` | IPsec security associations, on releases that use strongSwan's swanctl |
+| `wg show` | WireGuard peers, latest handshake and transfer counters; keys print as `(hidden)` unless `WG_HIDE_KEYS=never` is set |
+| `ping -c 3 192.0.2.2` | Sends traffic; an active probe for an approved lab, not an inspection command |
 | `opnsense-version` | OPNsense release information |
 
 The Firewall > Diagnostics pages expose rule statistics, states and other PF observations. Main rules and states alone do not establish the complete intended policy. DHCP service and lease location depend on backend. Review actual service configuration in the UI.
@@ -33,6 +37,21 @@ The Firewall > Diagnostics pages expose rule statistics, states and other PF obs
 ## configd, configctl and supported APIs
 
 configd is OPNsense's service/action and template-generation backend. configctl invokes registered actions; some restart services or regenerate configuration. Check the installed action definition and official documentation before invocation, and never treat an arbitrary configctl command as read-only.
+
+Actions that only report, as defined in the repository files read for this review:
+
+| Command | Reports |
+|---|---|
+| `configctl configd actions` | The actions registered on this installation |
+| `configctl filter rule stats` | Per-rule PF statistics |
+| `configctl ipsec list status` | IPsec status |
+| `configctl ipsec list sad` | IPsec security association database entries |
+| `configctl ipsec list spd` | IPsec security policy database entries |
+| `configctl wireguard showhandshake` | Latest WireGuard handshake per peer; it runs `wg show all latest-handshakes` |
+| `configctl interface list arp` | ARP table |
+| `configctl interface list ndp` | IPv6 neighbor table |
+
+The same files define actions that change state, including `configctl filter flush states`, `configctl filter kill states`, `configctl ipsec connect`, `configctl ipsec disconnect`, `configctl ipsec saddelete` and `configctl ipsec spddelete`. Run `configctl configd actions` on the installed release before trusting any name from this page.
 
 OPNsense API uses key/secret credentials tied to local user privileges. Consult the version-specific module/controller/command documentation and HTTP method. Some read searches use POST; do not infer safety from the method alone. Use a scoped service identity, verified TLS and timeouts. Do not disable certificate verification.
 

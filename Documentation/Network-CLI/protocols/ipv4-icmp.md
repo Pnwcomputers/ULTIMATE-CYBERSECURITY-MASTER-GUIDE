@@ -99,6 +99,8 @@ Destination Unreachable, Fragmentation Needed (RFC 1191)
 | `icmp.type == 11` | TTL exceeded |
 | `icmp.type == 5` | Redirects |
 
+An ICMP error quotes the header of the packet that caused it, and Wireshark applies `ip.` fields to the quoted header as well. A filter on addresses or TTL therefore also selects the ICMP errors about the packets it matches. `ip.ttl < 5` also selects protocols that send TTL 1 on purpose, such as OSPF and LLMNR.
+
 ## What To Check
 
 - No reply to ping does not prove a host is down. ICMP echo is often filtered while the service still works.

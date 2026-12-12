@@ -1,0 +1,938 @@
+{
+  "tshark": "TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).",
+  "frames": 103,
+  "filters": {
+    "arp": [
+      "arp_request",
+      "arp_reply",
+      "arp_probe",
+      "arp_gratuitous",
+      "arp_conflict",
+      "vlan10_arp_request"
+    ],
+    "arp and vlan.id == 10": [
+      "vlan10_arp_request"
+    ],
+    "arp.dst.proto_ipv4 == 192.0.2.1": [
+      "arp_request",
+      "arp_gratuitous",
+      "vlan10_arp_request"
+    ],
+    "arp.duplicate-address-detected": [
+      "arp_conflict"
+    ],
+    "arp.isgratuitous == 1": [
+      "arp_gratuitous"
+    ],
+    "arp.opcode == 1": [
+      "arp_request",
+      "arp_probe",
+      "arp_gratuitous",
+      "vlan10_arp_request"
+    ],
+    "arp.opcode == 1 and arp.dst.proto_ipv4 == 192.0.2.1": [
+      "arp_request",
+      "arp_gratuitous",
+      "vlan10_arp_request"
+    ],
+    "arp.opcode == 1 and arp.src.proto_ipv4 == 0.0.0.0": [
+      "arp_probe"
+    ],
+    "arp.opcode == 2": [
+      "arp_reply",
+      "arp_conflict"
+    ],
+    "arp.src.hw_mac == 02:00:5e:00:53:01": [
+      "arp_reply",
+      "arp_gratuitous"
+    ],
+    "arp.src.proto_ipv4 == 192.0.2.1": [
+      "arp_reply",
+      "arp_gratuitous",
+      "arp_conflict"
+    ],
+    "bgp": [
+      "bgp_open_as64512_hold20",
+      "bgp_open_as64513",
+      "bgp_keepalive_1",
+      "bgp_keepalive_2",
+      "bgp_update_end_of_rib",
+      "bgp_notify_cease",
+      "bgp_notify_hold"
+    ],
+    "bgp.notify.major_error == 4": [
+      "bgp_notify_hold"
+    ],
+    "bgp.notify.major_error == 6": [
+      "bgp_notify_cease"
+    ],
+    "bgp.open.holdtime < 30": [
+      "bgp_open_as64512_hold20"
+    ],
+    "bgp.open.myas == 64512": [
+      "bgp_open_as64512_hold20"
+    ],
+    "bgp.type == 1": [
+      "bgp_open_as64512_hold20",
+      "bgp_open_as64513"
+    ],
+    "bgp.type == 2": [
+      "bgp_update_end_of_rib"
+    ],
+    "bgp.type == 3": [
+      "bgp_notify_cease",
+      "bgp_notify_hold"
+    ],
+    "bgp.type == 4": [
+      "bgp_keepalive_1",
+      "bgp_keepalive_2"
+    ],
+    "cdp": [
+      "cdp_advert"
+    ],
+    "cdp.deviceid contains \"lab\"": [
+      "cdp_advert"
+    ],
+    "dhcp": [
+      "dhcp_discover",
+      "dhcp_offer",
+      "dhcp_offer_rogue",
+      "dhcp_request",
+      "dhcp_ack",
+      "dhcp_nak",
+      "dhcp_decline_other_client",
+      "dhcp_discover_relayed"
+    ],
+    "dhcp.hw.mac_addr == 00:00:5e:00:53:10": [
+      "dhcp_discover",
+      "dhcp_offer",
+      "dhcp_offer_rogue",
+      "dhcp_request",
+      "dhcp_ack",
+      "dhcp_nak"
+    ],
+    "dhcp.hw.mac_addr == 02:00:5e:00:53:01": [
+      "dhcp_decline_other_client"
+    ],
+    "dhcp.id == 0x1a2b3c4d": [
+      "dhcp_discover",
+      "dhcp_offer",
+      "dhcp_offer_rogue",
+      "dhcp_request",
+      "dhcp_ack",
+      "dhcp_nak"
+    ],
+    "dhcp.ip.relay != 0.0.0.0": [
+      "dhcp_discover_relayed"
+    ],
+    "dhcp.option.dhcp == 1": [
+      "dhcp_discover",
+      "dhcp_discover_relayed"
+    ],
+    "dhcp.option.dhcp == 2": [
+      "dhcp_offer",
+      "dhcp_offer_rogue"
+    ],
+    "dhcp.option.dhcp == 2 and ip.src != 192.0.2.53": [
+      "dhcp_offer_rogue"
+    ],
+    "dhcp.option.dhcp == 3": [
+      "dhcp_request"
+    ],
+    "dhcp.option.dhcp == 4": [
+      "dhcp_decline_other_client"
+    ],
+    "dhcp.option.dhcp == 5": [
+      "dhcp_ack"
+    ],
+    "dhcp.option.dhcp == 6": [
+      "dhcp_nak"
+    ],
+    "dhcpv6": [
+      "dhcpv6_solicit"
+    ],
+    "dhcpv6.msgtype == 1": [
+      "dhcpv6_solicit"
+    ],
+    "dns": [
+      "dns_query_www_a",
+      "dns_response_www_a_slow",
+      "dns_query_missing_aaaa",
+      "dns_response_nxdomain_very_slow",
+      "dns_query_missing_a",
+      "dns_response_servfail",
+      "dns_query_www_a_again",
+      "dns_response_truncated",
+      "tcp_dns_query"
+    ],
+    "dns and tcp": [
+      "tcp_dns_query"
+    ],
+    "dns.flags.rcode != 0": [
+      "dns_response_nxdomain_very_slow",
+      "dns_response_servfail"
+    ],
+    "dns.flags.rcode == 2": [
+      "dns_response_servfail"
+    ],
+    "dns.flags.rcode == 3": [
+      "dns_response_nxdomain_very_slow"
+    ],
+    "dns.flags.response == 0": [
+      "dns_query_www_a",
+      "dns_query_missing_aaaa",
+      "dns_query_missing_a",
+      "dns_query_www_a_again",
+      "tcp_dns_query",
+      "mdns_query",
+      "llmnr_query"
+    ],
+    "dns.flags.response == 0 and dns.qry.name == \"www.example.com\"": [
+      "dns_query_www_a",
+      "dns_query_www_a_again",
+      "tcp_dns_query"
+    ],
+    "dns.flags.response == 1 and dns.count.answers == 0": [
+      "dns_response_nxdomain_very_slow",
+      "dns_response_servfail",
+      "dns_response_truncated"
+    ],
+    "dns.flags.response == 1 and dns.flags.rcode != 0": [
+      "dns_response_nxdomain_very_slow",
+      "dns_response_servfail"
+    ],
+    "dns.flags.truncated == 1": [
+      "dns_response_truncated"
+    ],
+    "dns.qry.name == \"www.example.com\"": [
+      "dns_query_www_a",
+      "dns_response_www_a_slow",
+      "dns_query_www_a_again",
+      "dns_response_truncated",
+      "tcp_dns_query"
+    ],
+    "dns.qry.name contains \"example\"": [
+      "dns_query_www_a",
+      "dns_response_www_a_slow",
+      "dns_query_missing_aaaa",
+      "dns_response_nxdomain_very_slow",
+      "dns_query_missing_a",
+      "dns_response_servfail",
+      "dns_query_www_a_again",
+      "dns_response_truncated",
+      "tcp_dns_query"
+    ],
+    "dns.qry.type == 28": [
+      "dns_query_missing_aaaa",
+      "dns_response_nxdomain_very_slow"
+    ],
+    "dns.time > 0.5": [
+      "dns_response_www_a_slow",
+      "dns_response_nxdomain_very_slow"
+    ],
+    "dns.time > 1": [
+      "dns_response_nxdomain_very_slow"
+    ],
+    "esp": [
+      "esp_native",
+      "esp_in_udp"
+    ],
+    "esp.spi == 0xc0ffee01": [
+      "esp_native"
+    ],
+    "eth.addr == 00:00:5e:00:53:10 and vlan": [
+      "vlan10_arp_request",
+      "vlan20_priority5_voice"
+    ],
+    "eth.addr == 02:00:5e:00:53:01": [
+      "tcp_syn",
+      "tcp_synack",
+      "tcp_ack",
+      "tcp_data_1",
+      "tcp_data_2_window_full",
+      "tcp_ack_slow_zero_window",
+      "tcp_window_update",
+      "tcp_data_3",
+      "tcp_data_5_after_gap",
+      "tcp_ack_3",
+      "tcp_dup_ack_1",
+      "tcp_dup_ack_2",
+      "tcp_fast_retransmit_4",
+      "tcp_retransmit_5",
+      "tcp_reset",
+      "arp_reply",
+      "arp_gratuitous",
+      "qinq_outer100_inner10",
+      "icmp_echo",
+      "icmp_echo_reply",
+      "udp_probe_ttl1",
+      "icmp_time_exceeded",
+      "icmp_frag_needed",
+      "icmp_port_unreachable",
+      "icmp_redirect",
+      "ip_fragment_first",
+      "ip_fragment_last",
+      "udp_jumbo_df",
+      "dhcp_decline_other_client",
+      "dhcp_discover_relayed",
+      "nd_router_advert_managed",
+      "nd_neighbor_solicit",
+      "nd_neighbor_advert",
+      "udp6_probe_hlim1",
+      "icmpv6_unreachable",
+      "icmpv6_packet_too_big",
+      "ipv6_fragment_first",
+      "stp_config_root",
+      "pvst_plus",
+      "lldp_advert",
+      "cdp_advert",
+      "lacp_healthy",
+      "ospf_hello_r1",
+      "ospf_dbd_mtu1500",
+      "ospf_dbd_mtu1400",
+      "ospf_ls_update",
+      "bgp_syn",
+      "bgp_syn_retransmit",
+      "bgp_synack_small_mss",
+      "bgp_ack",
+      "bgp_open_as64512_hold20",
+      "bgp_open_as64513",
+      "bgp_keepalive_1",
+      "bgp_keepalive_2",
+      "bgp_update_end_of_rib",
+      "bgp_notify_cease",
+      "bgp_reset",
+      "bgp_notify_hold",
+      "ike_sa_init",
+      "ike_sa_init_no_proposal",
+      "ike_auth",
+      "ike_auth_resp_notify",
+      "ike_informational",
+      "esp_native",
+      "esp_in_udp",
+      "nat_keepalive",
+      "gre_key100",
+      "vxlan_vni10010",
+      "wg_handshake_initiation",
+      "wg_handshake_response",
+      "wg_transport_data"
+    ],
+    "eth.dst == 01:00:0c:cc:cc:cd": [
+      "pvst_plus"
+    ],
+    "eth.dst == ff:ff:ff:ff:ff:ff": [
+      "arp_request",
+      "arp_probe",
+      "arp_gratuitous",
+      "vlan10_arp_request",
+      "dhcp_discover",
+      "dhcp_offer",
+      "dhcp_offer_rogue",
+      "dhcp_request",
+      "dhcp_ack",
+      "dhcp_nak",
+      "dhcp_decline_other_client"
+    ],
+    "eth.dst.ig == 1": [
+      "arp_request",
+      "arp_probe",
+      "arp_gratuitous",
+      "vlan10_arp_request",
+      "mdns_query",
+      "llmnr_query",
+      "dhcp_discover",
+      "dhcp_offer",
+      "dhcp_offer_rogue",
+      "dhcp_request",
+      "dhcp_ack",
+      "dhcp_nak",
+      "dhcp_decline_other_client",
+      "dhcpv6_solicit",
+      "nd_router_solicit",
+      "nd_router_advert_managed",
+      "nd_dad_probe",
+      "nd_neighbor_solicit",
+      "stp_config_root",
+      "stp_config_tc",
+      "rstp_proposal",
+      "stp_tcn",
+      "pvst_plus",
+      "lldp_advert",
+      "lldp_shutdown",
+      "cdp_advert",
+      "lacp_healthy",
+      "lacp_passive_defaulted_expired",
+      "ospf_hello_r1",
+      "ospf_hello_r2_timers",
+      "ospf_ls_update"
+    ],
+    "eth.type == 0x0806": [
+      "arp_request",
+      "arp_reply",
+      "arp_probe",
+      "arp_gratuitous",
+      "arp_conflict"
+    ],
+    "eth.type == 0x8809": [
+      "lacp_healthy",
+      "lacp_passive_defaulted_expired"
+    ],
+    "eth.type == 0x88a8": [
+      "qinq_outer100_inner10"
+    ],
+    "frame.len > 1518 and not vlan": [
+      "udp_jumbo_df"
+    ],
+    "gre": [
+      "gre_key100"
+    ],
+    "gre.key == 100": [
+      "gre_key100"
+    ],
+    "gre.proto == 0x0800": [
+      "gre_key100"
+    ],
+    "icmp.type == 11": [
+      "icmp_time_exceeded"
+    ],
+    "icmp.type == 3": [
+      "icmp_frag_needed",
+      "icmp_port_unreachable"
+    ],
+    "icmp.type == 3 and icmp.code == 4": [
+      "icmp_frag_needed"
+    ],
+    "icmp.type == 5": [
+      "icmp_redirect"
+    ],
+    "icmp.type == 8 or icmp.type == 0": [
+      "icmp_echo",
+      "icmp_echo_reply"
+    ],
+    "icmpv6.nd.ns.target_address == 2001:db8::10": [
+      "nd_dad_probe",
+      "nd_neighbor_solicit"
+    ],
+    "icmpv6.nd.ra.flag.m == 1": [
+      "nd_router_advert_managed"
+    ],
+    "icmpv6.type == 1": [
+      "icmpv6_unreachable"
+    ],
+    "icmpv6.type == 133": [
+      "nd_router_solicit"
+    ],
+    "icmpv6.type == 134": [
+      "nd_router_advert_managed"
+    ],
+    "icmpv6.type == 135 and ipv6.src == ::": [
+      "nd_dad_probe"
+    ],
+    "icmpv6.type == 135 or icmpv6.type == 136": [
+      "nd_dad_probe",
+      "nd_neighbor_solicit",
+      "nd_neighbor_advert"
+    ],
+    "icmpv6.type == 2": [
+      "icmpv6_packet_too_big"
+    ],
+    "ip.addr == 192.0.2.10": [
+      "tcp_syn",
+      "tcp_synack",
+      "tcp_ack",
+      "tcp_data_1",
+      "tcp_data_2_window_full",
+      "tcp_ack_slow_zero_window",
+      "tcp_window_update",
+      "tcp_data_3",
+      "tcp_data_5_after_gap",
+      "tcp_ack_3",
+      "tcp_dup_ack_1",
+      "tcp_dup_ack_2",
+      "tcp_fast_retransmit_4",
+      "tcp_retransmit_5",
+      "tcp_reset",
+      "icmp_echo",
+      "icmp_echo_reply",
+      "udp_probe_ttl1",
+      "icmp_time_exceeded",
+      "icmp_frag_needed",
+      "icmp_port_unreachable",
+      "icmp_redirect",
+      "ip_fragment_first",
+      "ip_fragment_last",
+      "udp_jumbo_df",
+      "dns_query_www_a",
+      "dns_response_www_a_slow",
+      "dns_query_missing_aaaa",
+      "dns_response_nxdomain_very_slow",
+      "dns_query_missing_a",
+      "dns_response_servfail",
+      "dns_query_www_a_again",
+      "dns_response_truncated",
+      "tcp_dns_query",
+      "mdns_query",
+      "llmnr_query"
+    ],
+    "ip.addr == 198.51.100.20 and tcp.port == 443": [
+      "tcp_syn",
+      "tcp_synack",
+      "tcp_ack",
+      "tcp_data_1",
+      "tcp_data_2_window_full",
+      "tcp_ack_slow_zero_window",
+      "tcp_window_update",
+      "tcp_data_3",
+      "tcp_data_5_after_gap",
+      "tcp_ack_3",
+      "tcp_dup_ack_1",
+      "tcp_dup_ack_2",
+      "tcp_fast_retransmit_4",
+      "tcp_retransmit_5",
+      "tcp_reset"
+    ],
+    "ip.dsfield.dscp != 0": [
+      "vlan20_priority5_voice"
+    ],
+    "ip.dsfield.dscp == 46": [
+      "vlan20_priority5_voice"
+    ],
+    "ip.flags.df == 1": [
+      "tcp_syn",
+      "tcp_synack",
+      "tcp_ack",
+      "tcp_data_1",
+      "tcp_data_2_window_full",
+      "tcp_ack_slow_zero_window",
+      "tcp_window_update",
+      "tcp_data_3",
+      "tcp_data_5_after_gap",
+      "tcp_ack_3",
+      "tcp_dup_ack_1",
+      "tcp_dup_ack_2",
+      "tcp_fast_retransmit_4",
+      "tcp_retransmit_5",
+      "tcp_reset",
+      "vlan20_priority5_voice",
+      "qinq_outer100_inner10",
+      "double_tag_8100_outer1_inner30",
+      "icmp_echo",
+      "icmp_echo_reply",
+      "icmp_frag_needed",
+      "icmp_port_unreachable",
+      "icmp_redirect",
+      "udp_jumbo_df",
+      "dns_query_www_a",
+      "dns_response_www_a_slow",
+      "dns_query_missing_aaaa",
+      "dns_response_nxdomain_very_slow",
+      "dns_query_missing_a",
+      "dns_response_servfail",
+      "dns_query_www_a_again",
+      "dns_response_truncated",
+      "tcp_dns_query",
+      "bgp_syn",
+      "bgp_syn_retransmit",
+      "bgp_synack_small_mss",
+      "bgp_ack",
+      "bgp_open_as64512_hold20",
+      "bgp_open_as64513",
+      "bgp_keepalive_1",
+      "bgp_keepalive_2",
+      "bgp_update_end_of_rib",
+      "bgp_notify_cease",
+      "bgp_reset",
+      "bgp_notify_hold",
+      "gre_key100",
+      "vxlan_vni10010"
+    ],
+    "ip.flags.df == 1 and frame.len > 1400": [
+      "tcp_data_1",
+      "tcp_data_2_window_full",
+      "tcp_data_3",
+      "tcp_data_5_after_gap",
+      "tcp_fast_retransmit_4",
+      "tcp_retransmit_5",
+      "udp_jumbo_df"
+    ],
+    "ip.flags.mf == 1 or ip.frag_offset > 0": [
+      "ip_fragment_first",
+      "ip_fragment_last"
+    ],
+    "ip.proto == 47": [
+      "gre_key100"
+    ],
+    "ip.proto == 50": [
+      "esp_native"
+    ],
+    "ip.proto == 89 and ip.dst == 224.0.0.5": [
+      "ospf_hello_r1",
+      "ospf_hello_r2_timers",
+      "ospf_ls_update"
+    ],
+    "ip.src == 192.0.2.0/24 and ip.dst == 198.51.100.0/24": [
+      "tcp_syn",
+      "tcp_ack",
+      "tcp_data_1",
+      "tcp_data_2_window_full",
+      "tcp_data_3",
+      "tcp_data_5_after_gap",
+      "tcp_fast_retransmit_4",
+      "tcp_retransmit_5",
+      "icmp_echo",
+      "udp_probe_ttl1",
+      "icmp_time_exceeded",
+      "icmp_frag_needed",
+      "icmp_port_unreachable",
+      "icmp_redirect",
+      "ip_fragment_first",
+      "ip_fragment_last",
+      "udp_jumbo_df",
+      "ike_sa_init",
+      "ike_auth",
+      "ike_informational",
+      "esp_native",
+      "esp_in_udp",
+      "nat_keepalive",
+      "gre_key100",
+      "vxlan_vni10010",
+      "wg_handshake_initiation",
+      "wg_transport_data"
+    ],
+    "ip.ttl < 5": [
+      "udp_probe_ttl1",
+      "icmp_time_exceeded",
+      "llmnr_query",
+      "ospf_hello_r1",
+      "ospf_hello_r2_timers",
+      "ospf_dbd_mtu1500",
+      "ospf_dbd_mtu1400",
+      "ospf_ls_update"
+    ],
+    "ipv6.addr == 2001:db8::10": [
+      "nd_neighbor_advert",
+      "udp6_probe_hlim1",
+      "icmpv6_unreachable",
+      "icmpv6_packet_too_big",
+      "ipv6_fragment_first"
+    ],
+    "ipv6.hlim < 5": [
+      "dhcpv6_solicit",
+      "udp6_probe_hlim1"
+    ],
+    "ipv6.nxt == 44": [
+      "ipv6_fragment_first"
+    ],
+    "ipv6.src == fe80::/10": [
+      "dhcpv6_solicit",
+      "nd_router_solicit",
+      "nd_router_advert_managed"
+    ],
+    "ipv6.src == fe80::/10 and icmpv6.type == 134": [
+      "nd_router_advert_managed"
+    ],
+    "isakmp": [
+      "ike_sa_init",
+      "ike_sa_init_no_proposal",
+      "ike_auth",
+      "ike_auth_resp_notify",
+      "ike_informational"
+    ],
+    "isakmp.exchangetype == 34": [
+      "ike_sa_init",
+      "ike_sa_init_no_proposal"
+    ],
+    "isakmp.exchangetype == 35": [
+      "ike_auth",
+      "ike_auth_resp_notify"
+    ],
+    "isakmp.exchangetype == 37": [
+      "ike_informational"
+    ],
+    "isakmp.notify.msgtype == 14": [
+      "ike_sa_init_no_proposal"
+    ],
+    "isakmp.notify.msgtype == 24": [
+      "ike_auth_resp_notify"
+    ],
+    "lacp": [
+      "lacp_healthy",
+      "lacp_passive_defaulted_expired"
+    ],
+    "lacp.actor.state.activity == 0": [
+      "lacp_passive_defaulted_expired"
+    ],
+    "lacp.actor.state.defaulted == 1": [
+      "lacp_passive_defaulted_expired"
+    ],
+    "lacp.actor.state.expired == 1": [
+      "lacp_passive_defaulted_expired"
+    ],
+    "lacp.actor.state.synchronization == 0": [
+      "lacp_passive_defaulted_expired"
+    ],
+    "lldp": [
+      "lldp_advert",
+      "lldp_shutdown"
+    ],
+    "lldp.time_to_live == 0": [
+      "lldp_shutdown"
+    ],
+    "lldp.tlv.system.name == \"lab-sw1\"": [
+      "lldp_advert"
+    ],
+    "mdns or llmnr": [
+      "mdns_query",
+      "llmnr_query"
+    ],
+    "ospf": [
+      "ospf_hello_r1",
+      "ospf_hello_r2_timers",
+      "ospf_dbd_mtu1500",
+      "ospf_dbd_mtu1400",
+      "ospf_ls_update"
+    ],
+    "ospf.area_id == 0.0.0.0": [
+      "ospf_hello_r1",
+      "ospf_hello_r2_timers",
+      "ospf_dbd_mtu1500",
+      "ospf_dbd_mtu1400",
+      "ospf_ls_update"
+    ],
+    "ospf.db.interface_mtu != 1500": [
+      "ospf_dbd_mtu1400"
+    ],
+    "ospf.hello.designated_router == 0.0.0.0": [
+      "ospf_hello_r1"
+    ],
+    "ospf.hello.hello_interval != 10": [
+      "ospf_hello_r2_timers"
+    ],
+    "ospf.hello.router_dead_interval != 40": [
+      "ospf_hello_r2_timers"
+    ],
+    "ospf.msg == 1": [
+      "ospf_hello_r1",
+      "ospf_hello_r2_timers"
+    ],
+    "ospf.msg == 2": [
+      "ospf_dbd_mtu1500",
+      "ospf_dbd_mtu1400"
+    ],
+    "ospf.msg == 4": [
+      "ospf_ls_update"
+    ],
+    "ospf.srcrouter == 192.0.2.1": [
+      "ospf_hello_r1",
+      "ospf_dbd_mtu1500",
+      "ospf_ls_update"
+    ],
+    "stp": [
+      "stp_config_root",
+      "stp_config_tc",
+      "rstp_proposal",
+      "stp_tcn",
+      "pvst_plus"
+    ],
+    "stp.bridge.hw == 02:00:5e:00:53:02": [
+      "stp_config_tc",
+      "rstp_proposal"
+    ],
+    "stp.flags.proposal == 1": [
+      "rstp_proposal"
+    ],
+    "stp.flags.tc == 1": [
+      "stp_config_tc"
+    ],
+    "stp.root.cost == 0": [
+      "stp_config_root",
+      "pvst_plus"
+    ],
+    "stp.root.hw == 02:00:5e:00:53:01": [
+      "stp_config_root",
+      "stp_config_tc",
+      "rstp_proposal",
+      "pvst_plus"
+    ],
+    "stp.type == 0x80": [
+      "stp_tcn"
+    ],
+    "stp.version == 0": [
+      "stp_config_root",
+      "stp_config_tc",
+      "stp_tcn",
+      "pvst_plus"
+    ],
+    "tcp.analysis.ack_rtt > 0.2": [
+      "tcp_ack_slow_zero_window",
+      "tcp_reset",
+      "bgp_synack_small_mss"
+    ],
+    "tcp.analysis.duplicate_ack": [
+      "tcp_dup_ack_1",
+      "tcp_dup_ack_2"
+    ],
+    "tcp.analysis.fast_retransmission": [
+      "tcp_fast_retransmit_4"
+    ],
+    "tcp.analysis.lost_segment": [
+      "tcp_data_5_after_gap"
+    ],
+    "tcp.analysis.retransmission": [
+      "tcp_fast_retransmit_4",
+      "tcp_retransmit_5",
+      "bgp_syn_retransmit"
+    ],
+    "tcp.analysis.retransmission and frame.len > 1400": [
+      "tcp_fast_retransmit_4",
+      "tcp_retransmit_5"
+    ],
+    "tcp.analysis.window_full": [
+      "tcp_data_2_window_full",
+      "tcp_retransmit_5"
+    ],
+    "tcp.analysis.zero_window": [
+      "tcp_ack_slow_zero_window"
+    ],
+    "tcp.flags.reset == 1": [
+      "tcp_reset",
+      "bgp_reset"
+    ],
+    "tcp.flags.syn == 1 and tcp.flags.ack == 0": [
+      "tcp_syn",
+      "bgp_syn",
+      "bgp_syn_retransmit"
+    ],
+    "tcp.flags.syn == 1 and tcp.flags.ack == 0 and tcp.port == 443": [
+      "tcp_syn"
+    ],
+    "tcp.flags.syn == 1 and tcp.flags.ack == 1": [
+      "tcp_synack",
+      "bgp_synack_small_mss"
+    ],
+    "tcp.flags.syn == 1 and tcp.options.mss_val < 1460": [
+      "bgp_synack_small_mss"
+    ],
+    "tcp.options.mss_val < 1300": [
+      "bgp_synack_small_mss"
+    ],
+    "tcp.port == 179 and tcp.analysis.retransmission": [
+      "bgp_syn_retransmit"
+    ],
+    "tcp.port == 179 and tcp.flags.reset == 1": [
+      "bgp_reset"
+    ],
+    "tcp.port == 179 and tcp.flags.syn == 1": [
+      "bgp_syn",
+      "bgp_syn_retransmit",
+      "bgp_synack_small_mss"
+    ],
+    "tcp.port == 443": [
+      "tcp_syn",
+      "tcp_synack",
+      "tcp_ack",
+      "tcp_data_1",
+      "tcp_data_2_window_full",
+      "tcp_ack_slow_zero_window",
+      "tcp_window_update",
+      "tcp_data_3",
+      "tcp_data_5_after_gap",
+      "tcp_ack_3",
+      "tcp_dup_ack_1",
+      "tcp_dup_ack_2",
+      "tcp_fast_retransmit_4",
+      "tcp_retransmit_5",
+      "tcp_reset"
+    ],
+    "tcp.stream == 0": [
+      "tcp_syn",
+      "tcp_synack",
+      "tcp_ack",
+      "tcp_data_1",
+      "tcp_data_2_window_full",
+      "tcp_ack_slow_zero_window",
+      "tcp_window_update",
+      "tcp_data_3",
+      "tcp_data_5_after_gap",
+      "tcp_ack_3",
+      "tcp_dup_ack_1",
+      "tcp_dup_ack_2",
+      "tcp_fast_retransmit_4",
+      "tcp_retransmit_5",
+      "tcp_reset"
+    ],
+    "udp.length > 1472": [
+      "ip_fragment_last",
+      "udp_jumbo_df"
+    ],
+    "udp.port == 4789": [
+      "vxlan_vni10010"
+    ],
+    "udp.port == 500 or udp.port == 4500": [
+      "ike_sa_init",
+      "ike_sa_init_no_proposal",
+      "ike_auth",
+      "ike_auth_resp_notify",
+      "ike_informational",
+      "esp_in_udp",
+      "nat_keepalive"
+    ],
+    "udp.port == 53": [
+      "dns_query_www_a",
+      "dns_response_www_a_slow",
+      "dns_query_missing_aaaa",
+      "dns_response_nxdomain_very_slow",
+      "dns_query_missing_a",
+      "dns_response_servfail",
+      "dns_query_www_a_again",
+      "dns_response_truncated"
+    ],
+    "udpencap": [
+      "ike_auth",
+      "ike_auth_resp_notify",
+      "ike_informational",
+      "esp_in_udp",
+      "nat_keepalive"
+    ],
+    "vlan": [
+      "vlan10_arp_request",
+      "vlan20_priority5_voice",
+      "qinq_outer100_inner10",
+      "double_tag_8100_outer1_inner30"
+    ],
+    "vlan.etype == 0x8100": [
+      "double_tag_8100_outer1_inner30"
+    ],
+    "vlan.id == 10": [
+      "vlan10_arp_request",
+      "qinq_outer100_inner10"
+    ],
+    "vlan.priority >= 5": [
+      "vlan20_priority5_voice"
+    ],
+    "vxlan": [
+      "vxlan_vni10010"
+    ],
+    "vxlan.vni == 10010": [
+      "vxlan_vni10010"
+    ],
+    "wg": [
+      "wg_handshake_initiation",
+      "wg_handshake_response",
+      "wg_transport_data"
+    ],
+    "wg.type == 1": [
+      "wg_handshake_initiation"
+    ],
+    "wg.type == 1 or wg.type == 2": [
+      "wg_handshake_initiation",
+      "wg_handshake_response"
+    ],
+    "wg.type == 2": [
+      "wg_handshake_response"
+    ],
+    "wg.type == 4": [
+      "wg_transport_data"
+    ]
+  }
+}

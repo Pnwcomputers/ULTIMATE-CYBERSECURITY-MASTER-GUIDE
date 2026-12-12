@@ -7,17 +7,17 @@ _Last reviewed: 2026-12-11_
 Seven ways to build a practice network, compared on the points that decide which one fits: what it actually runs, what it costs, where the device images come from, and how it connects to the outside world.
 
 > [!NOTE]
-> Compiled from each project's own documentation and release pages on 2026-12-11. Versions, prices and limits change; check the linked source before relying on a figure. None of the platforms was installed or run for this comparison. Cisco Modeling Labs details and two GNS3 pages were read through a summarizing fetch and are less certain than the rest.
+> Compiled from each project's own documentation and release pages on 2026-12-11. Versions, prices and limits change; check the linked source before relying on a figure. None of the platforms was installed or run for this comparison. Cisco Modeling Labs details and two GNS3 pages were read through a summarizing fetch and are less certain than the rest. A second pass on 2026-12-12 filled some gaps for EVE-NG, Packet Tracer and Cisco Modeling Labs from search-engine extracts of the vendors' pages and cookbooks; those items are marked in the last section.
 
 ## At a Glance
 
 | Platform | What It Runs | Cost | Device Images | Topology as Text |
 |---|---|---|---|---|
 | [GNS3](https://docs.gns3.com/docs) | Real images in emulators (Dynamips, QEMU, Docker) plus a few built-in simulated devices | Free, GPL-3.0 | You supply vendor images | `.gns3` JSON project; REST API |
-| [EVE-NG](https://www.eve-ng.net/index.php/features-compare/) | Real images under KVM/QEMU, IOL, Dynamips, Docker | Free "Freemium" tier with node limits; paid Base and corporate tiers. Community edition reached end of life in June 2026 | Not provided | XML lab files; API |
+| [EVE-NG](https://www.eve-ng.net/index.php/features-compare/) | Real images under KVM/QEMU, IOL, Dynamips, Docker | Free "Freemium" tier limited to 7 nodes per EVE-NG instance; paid Base and corporate tiers. Community edition reached end of life in June 2026 | Not provided | XML lab files; API |
 | [Containerlab](https://containerlab.dev/) | Containers, and virtual-machine images wrapped in containers | Free, BSD-3-Clause | Open images are pulled; vendor images you load yourself | `*.clab.yml` YAML with a JSON schema |
 | [Cisco Modeling Labs](https://developer.cisco.com/docs/modeling-labs/cml-free/) | Real Cisco images as virtual machines | Free tier with 5 network and 5 auxiliary nodes; paid Personal and Enterprise tiers | Cisco reference images included for the tier | YAML lab export; REST API and Python client |
-| [Cisco Packet Tracer](https://www.netacad.com/cisco-packet-tracer) | A simulation. No real device images | Free with a Networking Academy account | Not applicable | Not verified |
+| [Cisco Packet Tracer](https://www.netacad.com/cisco-packet-tracer) | A simulation. No real device images | Free with a Networking Academy account | Not applicable | None found. Networks are saved as `.pkt` files and graded activities as `.pka` files |
 | [Mininet](https://mininet.org/walkthrough/) | Linux network namespaces and software switches on one kernel | Free, BSD-3-Clause | None needed | Python API and the `mn` command |
 | [Kathará](https://www.kathara.org/) | Docker containers on virtual collision domains; Kubernetes for large labs | Free, GPL-3.0 | `kathara/*` images provided | `lab.conf` directory; Python API |
 
@@ -45,11 +45,11 @@ This is the property to check first. A lab that can reach your real network can 
 
 | Platform | Default | How a Lab Reaches Outside |
 |---|---|---|
-| GNS3 | Topologies have no outside link until one is added | NAT node (outbound only, through the GNS3 VM or libvirt) or Cloud node (bridges to a host interface) |
-| EVE-NG | Lab networks are internal until a cloud network is attached | NAT cloud, or management and bridged cloud networks tied to host interfaces |
+| GNS3 | Topologies have no outside link until one is added | NAT node (outbound only: the topology cannot be reached from the LAN or the internet; needs the GNS3 VM or a Linux host with libvirt) or Cloud node (bridges to a host interface) |
+| EVE-NG | Lab networks are internal until a cloud network is attached | NAT cloud, or a bridged cloud network. Cloud0 is the management bridge `pnet0` on the server's first interface; Cloud1 to Cloud9 are `pnet1` to `pnet9` on further interfaces |
 | Containerlab | **Not isolated.** Every node gets a management interface on a Docker bridge with outbound access, and Containerlab opens host access to it | Management network by default; `host`, `macvlan` and bridge endpoints for data links |
-| Cisco Modeling Labs | No outside link until an External Connector is added | External Connector node, in NAT mode by default or bridged to the server's interface |
-| Packet Tracer | Not verified | Not verified |
+| Cisco Modeling Labs | No outside link until an External Connector is added | External Connector node. A new one is in NAT mode on the server's `virbr0` bridge; it can be switched to bridge mode on the server's interface |
+| Packet Tracer | A simulation inside one application | No way to attach a simulated network to a real one was found in Cisco's pages. The Multiuser feature links Packet Tracer instances to each other over TCP |
 | Mininet | Isolated from the LAN and the internet | `NAT` node or `--nat`, or adding a hardware interface to a switch |
 | Kathará | Isolated collision domains | `bridged` option on a device (NAT to the host), or `lab.links` with `external` |
 
@@ -76,19 +76,19 @@ For Containerlab, set `network-mode: none` as a topology default to remove the m
 
 ## Not Verified
 
-- EVE-NG: which free-tier node limit applies in practice (the comparison page lists both a per-instance and a per-lab figure), the billing period for paid tiers, and how cloud networks map to host interfaces.
-- Packet Tracer: file format, API, external connectivity and command coverage. Only its description as a simulation tool and its availability terms were read from Cisco's pages.
-- Cisco Modeling Labs: exact patch version and Enterprise pricing.
-- GNS3: whether the documentation site reflects the 3.x series.
+- EVE-NG: the comparison page lists both a 7-node per-instance and a 63-node per-lab figure for the free tier. The 2026 Professional cookbook and the 7.0 release notes both say 7 nodes per instance, which is the figure used above. The billing period for paid tiers was not found. The cloud-to-interface mapping comes from search extracts of the cookbooks, not a full reading.
+- Packet Tracer: any API, and command coverage. The file types and the Multiuser feature come from search extracts of Networking Academy pages. That no bridge to a real network was found is an absence in those extracts, not a statement by Cisco.
+- Cisco Modeling Labs: exact patch version (the documentation found was titled for 2.11) and Enterprise pricing.
+- GNS3: whether the documentation site reflects the 3.x series. No 3.x-specific page was found on 2026-12-12.
 - The "Default" entries for GNS3, EVE-NG and Cisco Modeling Labs in the outside-connectivity table are inferred from how their connector nodes are documented. None of the pages read states outright that a lab without a connector is isolated.
 
 ## References
 
-- [GNS3 documentation](https://docs.gns3.com/docs) and [NAT node](https://docs.gns3.com/docs/using-gns3/advanced/the-nat-node)
-- [EVE-NG feature comparison](https://www.eve-ng.net/index.php/features-compare/), [Community edition status](https://www.eve-ng.net/index.php/community/) and [supported systems](https://www.eve-ng.net/index.php/supported-hardware-and-software-systems/)
+- [GNS3 documentation](https://docs.gns3.com/docs), [NAT node](https://docs.gns3.com/docs/using-gns3/advanced/the-nat-node) and [connecting to the internet](https://docs.gns3.com/docs/using-gns3/advanced/connect-gns3-internet)
+- [EVE-NG feature comparison](https://www.eve-ng.net/index.php/features-compare/), [Community edition status](https://www.eve-ng.net/index.php/community/), [supported systems](https://www.eve-ng.net/index.php/supported-hardware-and-software-systems/), [release notes](https://www.eve-ng.net/index.php/documentation/release-notes/) and [Professional cookbook, 2026 edition](https://www.eve-ng.net/wp-content/uploads/2026/09/EVE-PE-BOOK-7.9-2026.pdf)
 - [Containerlab topology definition](https://containerlab.dev/manual/topo-def-file/), [network wiring](https://containerlab.dev/manual/network/) and [installation](https://containerlab.dev/install/)
 - [Cisco Modeling Labs free tier](https://developer.cisco.com/docs/modeling-labs/cml-free/), [external connectors](https://developer.cisco.com/docs/modeling-labs/networking-external-connectors/) and [system requirements](https://developer.cisco.com/docs/modeling-labs/system-requirements/)
-- [Cisco Packet Tracer](https://www.netacad.com/cisco-packet-tracer)
+- [Cisco Packet Tracer](https://www.netacad.com/cisco-packet-tracer) and its [frequently asked questions](https://prelogin-deploy.netacad.com/courses/packet-tracer/faq)
 - [Mininet walkthrough](https://mininet.org/walkthrough/) and [introduction](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet)
 - [Kathará lab.conf](https://www.kathara.org/man-pages/kathara-lab.conf.5.html) and [lab.links](https://www.kathara.org/man-pages/kathara-lab.links.5.html)
 - [ip-netns(8)](https://man7.org/linux/man-pages/man8/ip-netns.8.html) and [ip-link(8)](https://man7.org/linux/man-pages/man8/ip-link.8.html)

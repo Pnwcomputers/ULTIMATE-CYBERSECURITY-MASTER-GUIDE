@@ -8,6 +8,7 @@ Scope: Windows 11 and Windows Server with inbox networking modules; check instal
 
 | Command | Purpose |
 |---|---|
+| `Get-ComputerInfo` | Operating system, version and hardware properties; slow, so narrow it with `-Property` |
 | `Get-NetAdapter` | Adapter status |
 | `Get-NetAdapterStatistics` | Interface counters |
 | `Get-NetIPConfiguration -Detailed` | IP configuration |

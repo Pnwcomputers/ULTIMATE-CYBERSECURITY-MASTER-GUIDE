@@ -33,9 +33,9 @@ class Shipped(unittest.TestCase):
     def test_no_orphan_html(self) -> None:
         self.assertEqual(sorted(p.name for p in HERE.glob("*.html")), sorted(self.outputs))
 
-    def test_every_sheet_is_us_letter_and_self_contained(self) -> None:
+    def test_every_sheet_sets_orientation_only_and_is_self_contained(self) -> None:
         for name, content in self.outputs.items():
-            self.assertRegex(content, r"@page \{ size: letter (portrait|landscape);", name)
+            self.assertRegex(content, r"@page \{ size: (portrait|landscape); margin: 0\.45in; \}", name)
             for forbidden in ("<script", "<link", "<img", "http://", "https://", "url(", "@import"):
                 self.assertNotIn(forbidden, content, f"{name} contains {forbidden}")
 

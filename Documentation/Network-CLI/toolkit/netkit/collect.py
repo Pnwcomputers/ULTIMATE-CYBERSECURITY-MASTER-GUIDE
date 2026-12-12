@@ -11,7 +11,9 @@ Safety properties, all covered by mocked tests:
 * configuration text is collected only with an explicit opt-in;
 * a failed command marks the snapshot incomplete instead of looking healthy.
 
-This path has not been exercised against real equipment by the maintainers.
+This path has been exercised against one real target, an OpenSSH server on
+Linux in the namespace lab (labs/netns-routed/collect-with-netkit.sh), and
+against no vendor equipment.
 """
 from __future__ import annotations
 

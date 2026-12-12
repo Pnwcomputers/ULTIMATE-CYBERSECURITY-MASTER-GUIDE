@@ -7,7 +7,7 @@ _Last reviewed: 2026-12-11_
 Netkit reviews saved network evidence: inventories, command output, configuration text and rule exports that are already on disk. It uses only the Python standard library, changes nothing on any device and treats missing evidence as unknown instead of healthy.
 
 > [!WARNING]
-> Verified with 71 offline unit tests against synthetic fixtures only. It has not been run against production equipment, and its text parsers cover a small set of output layouts. Use it on systems you administer or are authorized to assess.
+> Verified with 71 offline unit tests against synthetic fixtures. The collector and the Linux parsers have also run against one real target: an OpenSSH server in the Linux namespace lab, in the `namespace-lab` job of the Network CLI workflow. It has not been run against any vendor device or production equipment, and its text parsers cover a small set of output layouts. Use it on systems you administer or are authorized to assess.
 
 ## Quick Start
 
@@ -131,7 +131,9 @@ Netkit does not restore configurations. Restoring is a platform-specific change 
 | Configuration text | Skipped unless `--include-config` is given. |
 | Failures | Any command that fails marks the snapshot `"complete": false`. Existing snapshot directories are never overwritten. |
 
-The collector is covered by mocked tests only. Before relying on it, test it in an isolated lab against the exact platform and release, with a least-privilege read-only account.
+The collector is covered by mocked tests and by one end-to-end run: [collect-with-netkit.sh](../labs/netns-routed/collect-with-netkit.sh) collects from the router of the [namespace lab](../labs/README.md) over a real OpenSSH session with host-key checking on, and confirms the snapshot is complete and is not overwritten. That exercises the Linux command plan only. Before relying on the collector for another platform, test it in an isolated lab against the exact platform and release, with a least-privilege read-only account.
+
+On that real router, `netkit interfaces` and `netkit health` exit 1 because the lab's interfaces carry a small number of dropped packets. That is a finding, not a failure; exit 2 is the code for evidence the toolkit could not read.
 
 ## Limits & Verification Status
 

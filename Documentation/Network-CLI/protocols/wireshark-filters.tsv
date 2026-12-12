@@ -49,12 +49,12 @@ DNS — Domain Name System	Link-local name resolution fallbacks	mdns or llmnr	pr
 Ethernet II & IEEE 802.1Q VLAN Tagging	Frames to or from one MAC address	eth.addr == 02:00:5e:00:53:01	protocols/ethernet-vlan.md
 Ethernet II & IEEE 802.1Q VLAN Tagging	Broadcast frames	eth.dst == ff:ff:ff:ff:ff:ff	protocols/ethernet-vlan.md
 Ethernet II & IEEE 802.1Q VLAN Tagging	Broadcast and multicast frames (group bit set)	eth.dst.ig == 1	protocols/ethernet-vlan.md
-Ethernet II & IEEE 802.1Q VLAN Tagging	Frames by EtherType, here ARP	eth.type == 0x0806	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Frames by outer EtherType, here untagged ARP. A tagged ARP frame has the outer type 0x8100; arp finds both	eth.type == 0x0806	protocols/ethernet-vlan.md
 Ethernet II & IEEE 802.1Q VLAN Tagging	Frames that carry an 802.1Q tag	vlan	protocols/ethernet-vlan.md
 Ethernet II & IEEE 802.1Q VLAN Tagging	Frames tagged for VLAN 10	vlan.id == 10	protocols/ethernet-vlan.md
 Ethernet II & IEEE 802.1Q VLAN Tagging	Frames marked with high 802.1p priority	vlan.priority >= 5	protocols/ethernet-vlan.md
-Ethernet II & IEEE 802.1Q VLAN Tagging	Double-tagged frames (a tag inside a tag)	vlan.etype == 0x8100	protocols/ethernet-vlan.md
-Ethernet II & IEEE 802.1Q VLAN Tagging	802.1ad service-tagged frames	eth.type == 0x88a8	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Double-tagged frames in which both tags use 0x8100, the VLAN-hopping pattern	vlan.etype == 0x8100	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	802.1ad service-tagged (QinQ) frames. Wireshark dissects that outer tag as ieee8021ad, so vlan.etype does not see it	eth.type == 0x88a8	protocols/ethernet-vlan.md
 Ethernet II & IEEE 802.1Q VLAN Tagging	Oversize untagged frames, often capture offload artefacts or jumbo frames	frame.len > 1518 and not vlan	protocols/ethernet-vlan.md
 IPsec — IKEv2, ESP & NAT Traversal	All IKE, versions 1 and 2	isakmp	protocols/ipsec-ike.md
 IPsec — IKEv2, ESP & NAT Traversal	IKE and NAT-traversal traffic even if not dissected	udp.port == 500 or udp.port == 4500	protocols/ipsec-ike.md
@@ -202,7 +202,7 @@ Spanning Tree Troubleshooting Playbook	Broadcast and multicast frames; an extrem
 VLAN Troubleshooting Playbook	Whether frames for the VLAN are present on this trunk at all	vlan.id == 10	troubleshooting/vlan.md
 VLAN Troubleshooting Playbook	Everything tagged; untagged frames on the same link belong to the native VLAN	vlan	troubleshooting/vlan.md
 VLAN Troubleshooting Playbook	Which tag one host's frames carry	eth.addr == 00:00:5e:00:53:10 and vlan	troubleshooting/vlan.md
-VLAN Troubleshooting Playbook	Double-tagged frames, which are unexpected on an ordinary enterprise trunk	vlan.etype == 0x8100	troubleshooting/vlan.md
+VLAN Troubleshooting Playbook	Frames with two 0x8100 tags, which are unexpected on an ordinary enterprise trunk. Provider QinQ with an outer 0x88a8 tag is not selected by this filter	vlan.etype == 0x8100	troubleshooting/vlan.md
 VLAN Troubleshooting Playbook	Whether ARP crosses the trunk in that VLAN in both directions	arp and vlan.id == 10	troubleshooting/vlan.md
 VPN Troubleshooting Playbook	Whether negotiation packets flow in both directions	udp.port == 500 or udp.port == 4500	troubleshooting/vpn.md
 VPN Troubleshooting Playbook	IKE_SA_INIT, the unencrypted first exchange, with both sides' proposals	isakmp.exchangetype == 34	troubleshooting/vpn.md
