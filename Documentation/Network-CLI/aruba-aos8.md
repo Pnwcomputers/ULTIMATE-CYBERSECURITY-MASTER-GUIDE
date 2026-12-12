@@ -1,0 +1,27 @@
+# HPE Aruba Networking AOS-8 — Wireless Controller CLI
+
+[Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+Scope: ArubaOS 8 Mobility Conductor and managed devices; AOS-10 Central and Instant have separate workflows. Documentation-based reference, reviewed 2026-12-11; not executed on devices. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.
+
+## Inspection cheat sheet
+
+| Command | Purpose |
+|---|---|
+| `show version` | Image version |
+| `show switches` | Managed device inventory on Conductor |
+| `show ap database` | Registered access points |
+| `show ap active` | Active APs and radio information |
+| `show ap radio-database` | Radio and channel inventory |
+
+## Wireless controller operations
+
+Select the correct management node and distinguish inherited settings from local configuration. AOS-8 uses hierarchical configuration, so a parent-node change can affect many devices. Use the supported configuration backup and restore procedure; preserve node context and confirm the intended scope before applying changes. Client and AP outputs can include sensitive identifiers; redact them.
+
+Lab: compare expected lab AP count with the registered and active AP tables. An AP registered in the database may not be active. Verify channel, uptime and expected SSID from the management interface and a test endpoint. For AOS-10 use Central's supported workflows rather than assuming AOS-8 command compatibility.
+
+## References
+
+- [AP database](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Command%20Line%20Interface%20Guide/s/show-ap-database.html)
+- [Active APs](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Command%20Line%20Interface%20Guide/s/show-ap-active.html)
+- [Managed devices](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Command%20Line%20Interface%20Guide/s/show-switches.html)

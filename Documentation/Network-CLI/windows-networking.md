@@ -1,0 +1,37 @@
+# Windows Networking — PowerShell and CMD
+
+[Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+Scope: Windows 11 and Windows Server with inbox networking modules; check installed cmdlet availability. Documentation-based reference, reviewed 2026-12-11; not executed on devices. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.
+
+## Inspection cheat sheet
+
+| Command | Purpose |
+|---|---|
+| `Get-NetAdapter` | Adapter status |
+| `Get-NetAdapterStatistics` | Interface counters |
+| `Get-NetIPConfiguration -Detailed` | IP configuration |
+| `Get-NetIPAddress` | IPv4 and IPv6 addresses |
+| `Get-NetRoute` | Route inventory |
+| `Get-NetNeighbor` | Neighbor cache |
+| `Get-DnsClientServerAddress` | DNS servers |
+| `Get-NetConnectionProfile` | Network category |
+| `Get-NetTCPConnection -State Listen` | Listening TCP sockets |
+| `Get-NetUDPEndpoint` | UDP endpoints |
+| `Get-NetFirewallProfile` | Firewall profile settings |
+| `Get-NetFirewallRule -PolicyStore ActiveStore` | Effective firewall rule inventory |
+| `Resolve-DnsName example.com` | Active DNS query |
+| `Test-NetConnection 192.0.2.2 -Port 443` | Active authorized connectivity check |
+| `ipconfig /all` | CMD-compatible adapter details |
+| `route print` | CMD-compatible routes |
+
+## Object-oriented inspection
+
+PowerShell returns objects: filter using Where-Object, select named properties and export approved data with ConvertTo-Json or Export-Csv. Do not parse formatted tables as a stable data contract. Rule port/address conditions live in associated filter objects; rule name alone does not establish actual traffic behavior. Check active profile, policy source, VPN and Hyper-V context.
+
+Lab: take a read-only snapshot with Get-NetIPConfiguration, Get-NetRoute and Get-NetFirewallProfile. Test one known lab endpoint and compare DNS, route and firewall behavior. Do not reset Winsock, change addresses, disable firewalls or flush DNS as default troubleshooting; use approved change control and a rollback plan.
+
+## References
+
+- [NetTCPIP module](https://learn.microsoft.com/en-us/powershell/module/nettcpip/?view=windowsserver2025-ps)
+- [Firewall profile command](https://learn.microsoft.com/en-us/powershell/module/netsecurity/get-netfirewallprofile)
