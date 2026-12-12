@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Build or check the printable US Letter reference sheets.
+"""Build or check the printable reference sheets (US Letter, also fits A4).
 
 Content lives in sheets.json. Each sheet becomes one self-contained HTML
-file with print styles for US Letter paper: no scripts, no fonts or images
-loaded from anywhere, so it prints the same offline.
+file with print styles laid out for US Letter paper that also fit A4: no
+scripts, no fonts or images loaded from anywhere, so it prints the same
+offline. The styles set orientation and margins and leave the paper size to
+the print dialog.
 
 Two guards keep the sheets honest:
 
@@ -33,7 +35,7 @@ CATALOG = HERE.parent / "protocols" / "wireshark-filters.tsv"
 CODE = re.compile(r"`([^`]+)`")
 
 CSS = """
-@page { size: letter %(orientation)s; margin: 0.45in; }
+@page { size: %(orientation)s; margin: 0.45in; }
 * { box-sizing: border-box; }
 html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 7.6pt; color: #000; background: #fff; }
 body { margin: 0 auto; padding: 0.45in; max-width: %(width)s; }
