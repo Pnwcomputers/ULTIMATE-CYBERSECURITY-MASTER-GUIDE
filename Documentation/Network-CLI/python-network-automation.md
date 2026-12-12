@@ -94,6 +94,10 @@ Start with python inventory_read.py 192.0.2.10 cisco --username lab-auditor. Thi
 
 NAPALM's get_facts and get_interfaces can normalize supported platforms. Check each getter in the support matrix; configure driver-specific host-key validation before opening connections. Always close sessions and distinguish unavailable from empty data. For Ansible, select the vendor collection and appropriate connection plugin, verify inventory with ansible-inventory --graph, and constrain execution with --limit. Use command or facts modules for inspection; do not presume check mode makes an arbitrary task harmless. For Nornir, begin with a single host and serial runner; increase concurrency only after observing load and error behavior.
 
+## Offline practice
+
+Use the [executable configuration drift lab](automation-labs.md) and [configuration management guide](configuration-management.md) before connecting to hardware.
+
 ## Verification plan
 
 - Offline: test argument validation, dry-run JSON, unsupported platforms and fixed command selection.

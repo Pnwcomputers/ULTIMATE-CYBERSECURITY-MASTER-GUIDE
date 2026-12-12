@@ -82,6 +82,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | Learn programming for security & IT work | [Programming Hub](./Programming/README.md): languages, recipes, templates and complete programs |
 | Develop, test and ship maintainable software | [Software Engineering & Developer Productivity Handbook](./Programming/Handbook/README.md) |
 | Find an existing script by purpose & language | [Script & Program Index](./Programming/script-index.md) |
+| Detect network configuration drift | [Configuration Management & Drift](./Documentation/Network-CLI/configuration-management.md) · [Offline lab](./Documentation/Network-CLI/automation-labs.md) |
 | Automate network device inventory with Python | [Multivendor Network Automation](./Documentation/Network-CLI/python-network-automation.md) |
 | Find router and switch CLI commands | [Network Device CLI Reference & Cheat Sheets](./Documentation/Network-CLI/README.md) |
 | Build or reuse CLI automation | [CLI Programming & Automation](./Data-Engineering/CLI-Programming/README.md) |

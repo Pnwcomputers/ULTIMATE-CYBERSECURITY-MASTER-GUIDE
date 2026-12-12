@@ -1,0 +1,37 @@
+# HPE Aruba Networking AOS-CX — Switch CLI
+
+[Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+Scope: AOS-CX 10.x, not AOS-Switch/ProCurve or wireless AOS-8. Documentation-based reference, reviewed 2026-12-11; not executed on devices. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.
+
+## Inspection cheat sheet
+
+| Command | Purpose |
+|---|---|
+| `show version` | Software release |
+| `show system` | System information |
+| `show interface brief` | Link status |
+| `show interface 1/1/1` | Example physical interface |
+| `show vlan` | VLAN inventory |
+| `show mac-address-table` | MAC forwarding table |
+| `show lldp neighbor-info` | Discovery neighbors |
+| `show spanning-tree` | STP state |
+| `show lacp interfaces` | Link aggregation |
+| `show ip interface brief` | L3 interface summary, model dependent |
+| `show ip route` | Routing table |
+| `show arp` | ARP cache |
+| `show access-list` | ACL information |
+| `show running-config` | Sensitive current configuration |
+| `show checkpoint` | Checkpoint list |
+| `show logging` | Event logs |
+
+## Modes and persistence
+
+Use privileged manager mode to inspect and configure terminal for configuration. Changes generally apply to running configuration; copy running-config startup-config persists all running changes. Check Central ownership before editing locally. Port numbering and supported routing features vary.
+
+AOS-CX checkpoints support restoration of known configurations. In an isolated lab create a named checkpoint using the model-specific reference, verify it exists with show checkpoint, change an unused port description, verify, and restore the original description. checkpoint rollback NAME is a state-changing recovery operation; it can undo other changes and disrupt management. Review configuration differences and test recovery before use.
+
+## References
+
+- [6300/6400 checkpoint command reference](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/CLI_6300-6400/checkpoint-commands/checkpoint-commands.html)
+- [6300/6400 rollback](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/CLI_6300-6400/checkpoint-commands/checkpoint-rollback.html)

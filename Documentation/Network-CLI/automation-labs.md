@@ -1,0 +1,26 @@
+# Network Automation — Offline Drift Lab
+
+[Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+This lab uses synthetic files and Python's standard library. It does not connect to devices, invoke a shell, deploy configuration or store credentials.
+
+## Run
+
+From the Network-CLI directory, run:
+
+```sh
+python -m unittest discover -s labs -p "test_*.py"
+python labs/config_drift.py labs/fixtures/intended.txt labs/fixtures/observed.txt
+```
+
+Python 3.10+ recommended. The example emits a JSON status: 0 means identical, 1 means drift detected, 2 means input unavailable. It reports hashes and line counts but does not print configuration text. This is exact text comparison, not semantic policy validation. Identical input can still describe an unsafe or incorrect configuration.
+
+## Exercise
+
+Copy the two synthetic files into a temporary directory, change a description, and rerun. Verify that drift is detected. Then compare identical files and verify exit 0. Finally pass a missing file and verify exit 2. Inspect test cases for order changes, empty input and invalid encoding.
+
+In a real workflow, first validate data provenance, completeness, device identity and collection time. An empty collection is not a clean result. Never auto-remediate based on this script. See [configuration management](configuration-management.md) for the production lifecycle.
+
+## Verification status
+
+Offline tests are included for CI or local execution; no live equipment is required. Device-specific collection and parsing are out of scope.

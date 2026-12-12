@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**624 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**635 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -22,7 +22,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cryptography | 17 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
-| Documentation | 81 | [Open section](#documentation) |
+| Documentation | 92 | [Open section](#documentation) |
 | Hardening | 11 | [Open section](#hardening) |
 | HardwareHacking | 20 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
@@ -342,16 +342,27 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [LinuxCheatSheet.md](./Documentation/LinuxCheatSheet.md) | `Documentation/LinuxCheatSheet.md` |
 | [Locksport.md](./Documentation/Locksport.md) | `Documentation/Locksport.md` |
 | [README — Documentation/Network-CLI](./Documentation/Network-CLI/README.md) | `Documentation/Network-CLI/README.md` |
+| [Network-CLI/aruba-aos-cx.md](./Documentation/Network-CLI/aruba-aos-cx.md) | `Documentation/Network-CLI/aruba-aos-cx.md` |
+| [Network-CLI/aruba-aos8.md](./Documentation/Network-CLI/aruba-aos8.md) | `Documentation/Network-CLI/aruba-aos8.md` |
+| [Network-CLI/automation-labs.md](./Documentation/Network-CLI/automation-labs.md) | `Documentation/Network-CLI/automation-labs.md` |
 | [Network-CLI/cheat-sheet.md](./Documentation/Network-CLI/cheat-sheet.md) | `Documentation/Network-CLI/cheat-sheet.md` |
+| [Network-CLI/cisco-asa.md](./Documentation/Network-CLI/cisco-asa.md) | `Documentation/Network-CLI/cisco-asa.md` |
 | [Network-CLI/cisco-ios-xe.md](./Documentation/Network-CLI/cisco-ios-xe.md) | `Documentation/Network-CLI/cisco-ios-xe.md` |
+| [Network-CLI/cisco-ios-xr.md](./Documentation/Network-CLI/cisco-ios-xr.md) | `Documentation/Network-CLI/cisco-ios-xr.md` |
+| [Network-CLI/cisco-nx-os.md](./Documentation/Network-CLI/cisco-nx-os.md) | `Documentation/Network-CLI/cisco-nx-os.md` |
+| [Network-CLI/configuration-management.md](./Documentation/Network-CLI/configuration-management.md) | `Documentation/Network-CLI/configuration-management.md` |
 | [Network-CLI/edgeos.md](./Documentation/Network-CLI/edgeos.md) | `Documentation/Network-CLI/edgeos.md` |
+| [Network-CLI/fortios.md](./Documentation/Network-CLI/fortios.md) | `Documentation/Network-CLI/fortios.md` |
 | [Network-CLI/juniper-junos.md](./Documentation/Network-CLI/juniper-junos.md) | `Documentation/Network-CLI/juniper-junos.md` |
+| [Network-CLI/linux-networking.md](./Documentation/Network-CLI/linux-networking.md) | `Documentation/Network-CLI/linux-networking.md` |
 | [Network-CLI/mikrotik-routeros.md](./Documentation/Network-CLI/mikrotik-routeros.md) | `Documentation/Network-CLI/mikrotik-routeros.md` |
 | [Network-CLI/openwrt.md](./Documentation/Network-CLI/openwrt.md) | `Documentation/Network-CLI/openwrt.md` |
 | [Network-CLI/opnsense.md](./Documentation/Network-CLI/opnsense.md) | `Documentation/Network-CLI/opnsense.md` |
 | [Network-CLI/pfsense.md](./Documentation/Network-CLI/pfsense.md) | `Documentation/Network-CLI/pfsense.md` |
 | [Network-CLI/python-network-automation.md](./Documentation/Network-CLI/python-network-automation.md) | `Documentation/Network-CLI/python-network-automation.md` |
 | [Network-CLI/unifi.md](./Documentation/Network-CLI/unifi.md) | `Documentation/Network-CLI/unifi.md` |
+| [Network-CLI/vyos.md](./Documentation/Network-CLI/vyos.md) | `Documentation/Network-CLI/vyos.md` |
+| [Network-CLI/windows-networking.md](./Documentation/Network-CLI/windows-networking.md) | `Documentation/Network-CLI/windows-networking.md` |
 | [README — Documentation](./Documentation/README.md) | `Documentation/README.md` |
 | [TOR.md](./Documentation/TOR.md) | `Documentation/TOR.md` |
 | [VPN.md](./Documentation/VPN.md) | `Documentation/VPN.md` |

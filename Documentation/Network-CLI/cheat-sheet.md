@@ -51,6 +51,20 @@ Read-only inspection unless labeled otherwise. Cisco examples target IOS/IOS XE;
 
 See [UniFi](unifi.md), [EdgeOS](edgeos.md), [pfSense](pfsense.md), [OPNsense](opnsense.md), [Junos](juniper-junos.md) and [Python automation](python-network-automation.md) for platform boundaries and sources.
 
+## Enterprise and host CLI quick reference
+
+| Platform | Version / status | Interfaces | Routes / policy |
+|---|---|---|---|
+| [FortiOS](fortios.md) | `get system status` | `get system interface` | `get router info routing-table all`; `show firewall policy` |
+| [AOS-CX](aruba-aos-cx.md) | `show version` | `show interface brief` | `show ip route`; `show access-list` |
+| [AOS-8](aruba-aos8.md) | `show version` | `show ap active` | `show ap database` (AP inventory, not routing) |
+| [VyOS](vyos.md) | `show version` | `show interfaces` | `show ip route` |
+| [NX-OS](cisco-nx-os.md) | `show version` | `show interface brief` | `show ip route` |
+| [IOS XR](cisco-ios-xr.md) | `show version` | `show interfaces brief` | `show route` |
+| [ASA](cisco-asa.md) | `show version` | `show interface ip brief` | `show route`; `show access-list` |
+| [Linux](linux-networking.md) | `uname -a` | `ip -br addr` | `ip route show`; `nft list ruleset` |
+| [Windows](windows-networking.md) | `Get-ComputerInfo` | `Get-NetIPConfiguration` | `Get-NetRoute`; `Get-NetFirewallProfile` |
+
 ## Change-control reminders
 
 | Task (state-changing or sensitive) | OpenWrt | RouterOS | IOS/XE |
