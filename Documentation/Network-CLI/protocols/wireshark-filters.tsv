@@ -1,0 +1,213 @@
+category	name	display_filter	notes
+ARP — Address Resolution Protocol	All ARP	arp	protocols/arp.md
+ARP — Address Resolution Protocol	Requests	arp.opcode == 1	protocols/arp.md
+ARP — Address Resolution Protocol	Replies	arp.opcode == 2	protocols/arp.md
+ARP — Address Resolution Protocol	Who is asking for one address	arp.dst.proto_ipv4 == 192.0.2.1	protocols/arp.md
+ARP — Address Resolution Protocol	What one address claims as its MAC	arp.src.proto_ipv4 == 192.0.2.1	protocols/arp.md
+ARP — Address Resolution Protocol	ARP sent by one MAC address	arp.src.hw_mac == 02:00:5e:00:53:01	protocols/arp.md
+ARP — Address Resolution Protocol	Gratuitous ARP	arp.isgratuitous == 1	protocols/arp.md
+ARP — Address Resolution Protocol	Frames where Wireshark saw one IP claimed by two MAC addresses	arp.duplicate-address-detected	protocols/arp.md
+ARP — Address Resolution Protocol	ARP probes	arp.opcode == 1 and arp.src.proto_ipv4 == 0.0.0.0	protocols/arp.md
+BGP — Border Gateway Protocol	All BGP messages	bgp	protocols/bgp.md
+BGP — Border Gateway Protocol	Session attempts, including ones that never complete	tcp.port == 179 and tcp.flags.syn == 1	protocols/bgp.md
+BGP — Border Gateway Protocol	OPEN	bgp.type == 1	protocols/bgp.md
+BGP — Border Gateway Protocol	UPDATE	bgp.type == 2	protocols/bgp.md
+BGP — Border Gateway Protocol	NOTIFICATION, the reason a session dropped	bgp.type == 3	protocols/bgp.md
+BGP — Border Gateway Protocol	KEEPALIVE	bgp.type == 4	protocols/bgp.md
+BGP — Border Gateway Protocol	OPEN messages from one AS	bgp.open.myas == 64512	protocols/bgp.md
+BGP — Border Gateway Protocol	Peers offering an aggressive hold time	bgp.open.holdtime < 30	protocols/bgp.md
+BGP — Border Gateway Protocol	Hold timer expired	bgp.notify.major_error == 4	protocols/bgp.md
+BGP — Border Gateway Protocol	Cease	bgp.notify.major_error == 6	protocols/bgp.md
+BGP — Border Gateway Protocol	Resets on the BGP port	tcp.port == 179 and tcp.flags.reset == 1	protocols/bgp.md
+BGP — Border Gateway Protocol	Loss on the session itself	tcp.port == 179 and tcp.analysis.retransmission	protocols/bgp.md
+DHCP — Dynamic Host Configuration Protocol	All DHCPv4	dhcp	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	Discover	dhcp.option.dhcp == 1	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	Offer	dhcp.option.dhcp == 2	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	Request	dhcp.option.dhcp == 3	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	ACK	dhcp.option.dhcp == 5	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	NAK	dhcp.option.dhcp == 6	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	Decline	dhcp.option.dhcp == 4	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	One client's exchange	dhcp.hw.mac_addr == 02:00:5e:00:53:01	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	One transaction	dhcp.id == 0x1a2b3c4d	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	Messages that passed through a relay agent	dhcp.ip.relay != 0.0.0.0	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	Offers from any server other than the approved one	dhcp.option.dhcp == 2 and ip.src != 192.0.2.53	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	All DHCPv6	dhcpv6	protocols/dhcp.md
+DHCP — Dynamic Host Configuration Protocol	DHCPv6 Solicit	dhcpv6.msgtype == 1	protocols/dhcp.md
+DNS — Domain Name System	All DNS on standard ports	dns	protocols/dns.md
+DNS — Domain Name System	Queries	dns.flags.response == 0	protocols/dns.md
+DNS — Domain Name System	Responses that report an error	dns.flags.response == 1 and dns.flags.rcode != 0	protocols/dns.md
+DNS — Domain Name System	NXDomain: the name does not exist	dns.flags.rcode == 3	protocols/dns.md
+DNS — Domain Name System	ServFail: the resolver could not get an answer	dns.flags.rcode == 2	protocols/dns.md
+DNS — Domain Name System	Queries and responses for one exact name	dns.qry.name == "www.example.com"	protocols/dns.md
+DNS — Domain Name System	Names containing a string	dns.qry.name contains "example"	protocols/dns.md
+DNS — Domain Name System	AAAA lookups	dns.qry.type == 28	protocols/dns.md
+DNS — Domain Name System	Responses that took more than half a second	dns.time > 0.5	protocols/dns.md
+DNS — Domain Name System	Truncated responses that force a TCP retry	dns.flags.truncated == 1	protocols/dns.md
+DNS — Domain Name System	Responses with no answer records	dns.flags.response == 1 and dns.count.answers == 0	protocols/dns.md
+DNS — Domain Name System	DNS carried over TCP	dns and tcp	protocols/dns.md
+DNS — Domain Name System	Link-local name resolution fallbacks	mdns or llmnr	protocols/dns.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Frames to or from one MAC address	eth.addr == 02:00:5e:00:53:01	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Broadcast frames	eth.dst == ff:ff:ff:ff:ff:ff	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Broadcast and multicast frames (group bit set)	eth.dst.ig == 1	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Frames by EtherType, here ARP	eth.type == 0x0806	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Frames that carry an 802.1Q tag	vlan	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Frames tagged for VLAN 10	vlan.id == 10	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Frames marked with high 802.1p priority	vlan.priority >= 5	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Double-tagged frames (a tag inside a tag)	vlan.etype == 0x8100	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	802.1ad service-tagged frames	eth.type == 0x88a8	protocols/ethernet-vlan.md
+Ethernet II & IEEE 802.1Q VLAN Tagging	Oversize untagged frames, often capture offload artefacts or jumbo frames	frame.len > 1518 and not vlan	protocols/ethernet-vlan.md
+IPsec — IKEv2, ESP & NAT Traversal	All IKE, versions 1 and 2	isakmp	protocols/ipsec-ike.md
+IPsec — IKEv2, ESP & NAT Traversal	IKE and NAT-traversal traffic even if not dissected	udp.port == 500 or udp.port == 4500	protocols/ipsec-ike.md
+IPsec — IKEv2, ESP & NAT Traversal	IKE_SA_INIT	isakmp.exchangetype == 34	protocols/ipsec-ike.md
+IPsec — IKEv2, ESP & NAT Traversal	IKE_AUTH	isakmp.exchangetype == 35	protocols/ipsec-ike.md
+IPsec — IKEv2, ESP & NAT Traversal	INFORMATIONAL, including deletes and dead peer detection	isakmp.exchangetype == 37	protocols/ipsec-ike.md
+IPsec — IKEv2, ESP & NAT Traversal	NO_PROPOSAL_CHOSEN	isakmp.notify.msgtype == 14	protocols/ipsec-ike.md
+IPsec — IKEv2, ESP & NAT Traversal	AUTHENTICATION_FAILED (visible only when the payload is unencrypted or decrypted)	isakmp.notify.msgtype == 24	protocols/ipsec-ike.md
+IPsec — IKEv2, ESP & NAT Traversal	ESP, native or UDP-encapsulated	esp	protocols/ipsec-ike.md
+IPsec — IKEv2, ESP & NAT Traversal	One direction of one child SA	esp.spi == 0xc0ffee01	protocols/ipsec-ike.md
+IPsec — IKEv2, ESP & NAT Traversal	Native ESP without relying on the dissector	ip.proto == 50	protocols/ipsec-ike.md
+IPsec — IKEv2, ESP & NAT Traversal	UDP-encapsulated ESP and keepalives on UDP 4500	udpencap	protocols/ipsec-ike.md
+IPv4 & ICMP	Packets to or from one address	ip.addr == 192.0.2.10	protocols/ipv4-icmp.md
+IPv4 & ICMP	One direction between two subnets	ip.src == 192.0.2.0/24 and ip.dst == 198.51.100.0/24	protocols/ipv4-icmp.md
+IPv4 & ICMP	Packets about to expire, a sign of a routing loop or a traceroute	ip.ttl < 5	protocols/ipv4-icmp.md
+IPv4 & ICMP	Packets that routers may not fragment	ip.flags.df == 1	protocols/ipv4-icmp.md
+IPv4 & ICMP	Fragments	ip.flags.mf == 1 or ip.frag_offset > 0	protocols/ipv4-icmp.md
+IPv4 & ICMP	Packets marked Expedited Forwarding	ip.dsfield.dscp == 46	protocols/ipv4-icmp.md
+IPv4 & ICMP	Ping requests and replies	icmp.type == 8 or icmp.type == 0	protocols/ipv4-icmp.md
+IPv4 & ICMP	All Destination Unreachable messages	icmp.type == 3	protocols/ipv4-icmp.md
+IPv4 & ICMP	Fragmentation needed: the path MTU is smaller than the packet	icmp.type == 3 and icmp.code == 4	protocols/ipv4-icmp.md
+IPv4 & ICMP	TTL exceeded	icmp.type == 11	protocols/ipv4-icmp.md
+IPv4 & ICMP	Redirects	icmp.type == 5	protocols/ipv4-icmp.md
+IPv6, ICMPv6 & Neighbor Discovery	Packets to or from one address	ipv6.addr == 2001:db8::10	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Packets sourced from link-local addresses	ipv6.src == fe80::/10	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Packets about to expire	ipv6.hlim < 5	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Packets with a Fragment header first	ipv6.nxt == 44	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Router Advertisements	icmpv6.type == 134	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Router Solicitations	icmpv6.type == 133	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Neighbor Solicitations and Advertisements	icmpv6.type == 135 or icmpv6.type == 136	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Who is resolving one address	icmpv6.nd.ns.target_address == 2001:db8::10	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Duplicate address detection probes	icmpv6.type == 135 and ipv6.src == ::	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Router Advertisements that tell hosts to use DHCPv6 addressing	icmpv6.nd.ra.flag.m == 1	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Packet Too Big	icmpv6.type == 2	protocols/ipv6-ndp.md
+IPv6, ICMPv6 & Neighbor Discovery	Destination Unreachable	icmpv6.type == 1	protocols/ipv6-ndp.md
+LLDP, CDP & LACP	All LLDP	lldp	protocols/lldp-lacp.md
+LLDP, CDP & LACP	Advertisements from one named system	lldp.tlv.system.name == "lab-sw1"	protocols/lldp-lacp.md
+LLDP, CDP & LACP	Shutdown advertisements	lldp.time_to_live == 0	protocols/lldp-lacp.md
+LLDP, CDP & LACP	All CDP	cdp	protocols/lldp-lacp.md
+LLDP, CDP & LACP	CDP from devices whose ID contains a string	cdp.deviceid contains "lab"	protocols/lldp-lacp.md
+LLDP, CDP & LACP	All LACP	lacp	protocols/lldp-lacp.md
+LLDP, CDP & LACP	Members that are not in sync	lacp.actor.state.synchronization == 0	protocols/lldp-lacp.md
+LLDP, CDP & LACP	Members that hear no partner	lacp.actor.state.defaulted == 1	protocols/lldp-lacp.md
+LLDP, CDP & LACP	Members whose partner information timed out	lacp.actor.state.expired == 1	protocols/lldp-lacp.md
+LLDP, CDP & LACP	Passive-mode senders	lacp.actor.state.activity == 0	protocols/lldp-lacp.md
+LLDP, CDP & LACP	Slow protocols frames, in case the dissector is not applied	eth.type == 0x8809	protocols/lldp-lacp.md
+OSPF — Open Shortest Path First	All OSPF	ospf	protocols/ospf.md
+OSPF — Open Shortest Path First	Hello packets	ospf.msg == 1	protocols/ospf.md
+OSPF — Open Shortest Path First	Database Description packets	ospf.msg == 2	protocols/ospf.md
+OSPF — Open Shortest Path First	Link State Updates	ospf.msg == 4	protocols/ospf.md
+OSPF — Open Shortest Path First	Packets from one router ID	ospf.srcrouter == 192.0.2.1	protocols/ospf.md
+OSPF — Open Shortest Path First	Backbone area packets	ospf.area_id == 0.0.0.0	protocols/ospf.md
+OSPF — Open Shortest Path First	Hellos with a non-default dead interval	ospf.hello.router_dead_interval != 40	protocols/ospf.md
+OSPF — Open Shortest Path First	Hellos with a non-default hello interval	ospf.hello.hello_interval != 10	protocols/ospf.md
+OSPF — Open Shortest Path First	Database Descriptions advertising a non-standard MTU	ospf.db.interface_mtu != 1500	protocols/ospf.md
+OSPF — Open Shortest Path First	Hellos sent before a designated router is elected	ospf.hello.designated_router == 0.0.0.0	protocols/ospf.md
+OSPF — Open Shortest Path First	OSPF multicast, useful when the dissector is not applied	ip.proto == 89 and ip.dst == 224.0.0.5	protocols/ospf.md
+Spanning Tree — STP, RSTP & MSTP	All spanning tree BPDUs	stp	protocols/stp.md
+Spanning Tree — STP, RSTP & MSTP	BPDUs announcing a topology change	stp.flags.tc == 1	protocols/stp.md
+Spanning Tree — STP, RSTP & MSTP	Classic topology change notification BPDUs	stp.type == 0x80	protocols/stp.md
+Spanning Tree — STP, RSTP & MSTP	BPDUs naming one switch as root	stp.root.hw == 02:00:5e:00:53:01	protocols/stp.md
+Spanning Tree — STP, RSTP & MSTP	BPDUs sent by one switch	stp.bridge.hw == 02:00:5e:00:53:02	protocols/stp.md
+Spanning Tree — STP, RSTP & MSTP	BPDUs sent by the root itself	stp.root.cost == 0	protocols/stp.md
+Spanning Tree — STP, RSTP & MSTP	Legacy 802.1D speakers that slow RSTP convergence on that link	stp.version == 0	protocols/stp.md
+Spanning Tree — STP, RSTP & MSTP	RSTP proposals during rapid transition	stp.flags.proposal == 1	protocols/stp.md
+Spanning Tree — STP, RSTP & MSTP	Cisco per-VLAN spanning tree BPDUs	eth.dst == 01:00:0c:cc:cc:cd	protocols/stp.md
+TCP & UDP	TCP to or from a port	tcp.port == 443	protocols/tcp-udp.md
+TCP & UDP	Connection attempts	tcp.flags.syn == 1 and tcp.flags.ack == 0	protocols/tcp-udp.md
+TCP & UDP	Accepted connections	tcp.flags.syn == 1 and tcp.flags.ack == 1	protocols/tcp-udp.md
+TCP & UDP	Resets	tcp.flags.reset == 1	protocols/tcp-udp.md
+TCP & UDP	Retransmitted segments	tcp.analysis.retransmission	protocols/tcp-udp.md
+TCP & UDP	Retransmissions triggered by duplicate ACKs	tcp.analysis.fast_retransmission	protocols/tcp-udp.md
+TCP & UDP	Duplicate ACKs, a receiver reporting a gap	tcp.analysis.duplicate_ack	protocols/tcp-udp.md
+TCP & UDP	Gaps where the capture, or the network, missed a segment	tcp.analysis.lost_segment	protocols/tcp-udp.md
+TCP & UDP	A receiver that cannot accept more data	tcp.analysis.zero_window	protocols/tcp-udp.md
+TCP & UDP	A sender that has filled the receiver's window	tcp.analysis.window_full	protocols/tcp-udp.md
+TCP & UDP	Handshakes advertising a small MSS, usually clamped for a tunnel	tcp.options.mss_val < 1300	protocols/tcp-udp.md
+TCP & UDP	Segments acknowledged more than 200 ms after they were seen	tcp.analysis.ack_rtt > 0.2	protocols/tcp-udp.md
+TCP & UDP	One conversation, by Wireshark stream index	tcp.stream == 0	protocols/tcp-udp.md
+TCP & UDP	UDP to or from a port	udp.port == 53	protocols/tcp-udp.md
+TCP & UDP	UDP datagrams that will not fit a 1500-byte IPv4 packet	udp.length > 1472	protocols/tcp-udp.md
+Tunnels — GRE, VXLAN & WireGuard	All GRE	gre	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	GRE by IP protocol number	ip.proto == 47	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	GRE carrying IPv4	gre.proto == 0x0800	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	One keyed GRE tunnel	gre.key == 100	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	All VXLAN on the standard port	vxlan	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	One VXLAN segment	vxlan.vni == 10010	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	VXLAN by port, useful when the VNI field is in doubt	udp.port == 4789	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	All WireGuard	wg	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	Handshake initiations	wg.type == 1	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	Handshake responses	wg.type == 2	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	Transport data	wg.type == 4	protocols/tunnels.md
+Tunnels — GRE, VXLAN & WireGuard	Handshakes only, to see whether both sides take part	wg.type == 1 or wg.type == 2	protocols/tunnels.md
+Connectivity Troubleshooting Playbook	Whether the host is asking for its gateway and getting no reply	arp.opcode == 1 and arp.dst.proto_ipv4 == 192.0.2.1	troubleshooting/connectivity.md
+Connectivity Troubleshooting Playbook	A device on the path is reporting unreachable; the code says why	icmp.type == 3	troubleshooting/connectivity.md
+Connectivity Troubleshooting Playbook	Time exceeded: a routing loop or a trace in progress	icmp.type == 11	troubleshooting/connectivity.md
+Connectivity Troubleshooting Playbook	Connection attempts; repeated ones with no answer mean a silent drop	tcp.flags.syn == 1 and tcp.flags.ack == 0	troubleshooting/connectivity.md
+Connectivity Troubleshooting Playbook	Something actively refused or tore down the connection	tcp.flags.reset == 1	troubleshooting/connectivity.md
+DNS & DHCP Troubleshooting Playbook	The whole exchange for one client: which of the four messages is missing	dhcp.hw.mac_addr == 00:00:5e:00:53:10	troubleshooting/dns-dhcp.md
+DNS & DHCP Troubleshooting Playbook	Offers, and from which servers	dhcp.option.dhcp == 2	troubleshooting/dns-dhcp.md
+DNS & DHCP Troubleshooting Playbook	Servers refusing a request (NAK), typical after a subnet move	dhcp.option.dhcp == 6	troubleshooting/dns-dhcp.md
+DNS & DHCP Troubleshooting Playbook	Relayed messages and the relay address the server will reply to	dhcp.ip.relay != 0.0.0.0	troubleshooting/dns-dhcp.md
+DNS & DHCP Troubleshooting Playbook	Queries for the failing name and where they are sent	dns.flags.response == 0 and dns.qry.name == "www.example.com"	troubleshooting/dns-dhcp.md
+DNS & DHCP Troubleshooting Playbook	Error responses of any kind	dns.flags.rcode != 0	troubleshooting/dns-dhcp.md
+DNS & DHCP Troubleshooting Playbook	Truncated answers that should be followed by a TCP retry	dns.flags.truncated == 1	troubleshooting/dns-dhcp.md
+DNS & DHCP Troubleshooting Playbook	Responses that took more than a second	dns.time > 1	troubleshooting/dns-dhcp.md
+IPv6 Troubleshooting Playbook	Router advertisements: who is sending them, which prefix, which flags	icmpv6.type == 134	troubleshooting/ipv6.md
+IPv6 Troubleshooting Playbook	Router solicitations from hosts asking for an RA	icmpv6.type == 133	troubleshooting/ipv6.md
+IPv6 Troubleshooting Playbook	Neighbor solicitations and advertisements, the equivalent of ARP	icmpv6.type == 135 or icmpv6.type == 136	troubleshooting/ipv6.md
+IPv6 Troubleshooting Playbook	RAs telling hosts to use DHCPv6 for addresses	icmpv6.nd.ra.flag.m == 1	troubleshooting/ipv6.md
+IPv6 Troubleshooting Playbook	Whether DHCPv6 is in use and answered	dhcpv6	troubleshooting/ipv6.md
+IPv6 Troubleshooting Playbook	Destination unreachable, with a code naming the reason	icmpv6.type == 1	troubleshooting/ipv6.md
+IPv6 Troubleshooting Playbook	Packet too big	icmpv6.type == 2	troubleshooting/ipv6.md
+IPv6 Troubleshooting Playbook	RAs, which must come from a link-local source; one from an unexpected MAC is a rogue router	ipv6.src == fe80::/10 and icmpv6.type == 134	troubleshooting/ipv6.md
+MTU & Fragmentation Troubleshooting Playbook	"Fragmentation needed" arriving; the message names the next-hop MTU	icmp.type == 3 and icmp.code == 4	troubleshooting/mtu.md
+MTU & Fragmentation Troubleshooting Playbook	"Packet too big" for IPv6	icmpv6.type == 2	troubleshooting/mtu.md
+MTU & Fragmentation Troubleshooting Playbook	Large packets sent with do-not-fragment set	ip.flags.df == 1 and frame.len > 1400	troubleshooting/mtu.md
+MTU & Fragmentation Troubleshooting Playbook	Fragments, which many firewalls drop	ip.flags.mf == 1 or ip.frag_offset > 0	troubleshooting/mtu.md
+MTU & Fragmentation Troubleshooting Playbook	Connections where a device has clamped the MSS	tcp.flags.syn == 1 and tcp.options.mss_val < 1460	troubleshooting/mtu.md
+MTU & Fragmentation Troubleshooting Playbook	Full-size segments being retransmitted while small ones get through	tcp.analysis.retransmission and frame.len > 1400	troubleshooting/mtu.md
+NAT Troubleshooting Playbook	New connection attempts; compare inside and outside captures to see the translation	tcp.flags.syn == 1 and tcp.flags.ack == 0 and tcp.port == 443	troubleshooting/nat.md
+NAT Troubleshooting Playbook	Whether the server's reply reaches the outside interface	tcp.flags.syn == 1 and tcp.flags.ack == 1	troubleshooting/nat.md
+NAT Troubleshooting Playbook	A reset from the server, or from a device that has no state for the reply	tcp.flags.reset == 1	troubleshooting/nat.md
+NAT Troubleshooting Playbook	Unreachable messages, often from the device that had no translation	icmp.type == 3	troubleshooting/nat.md
+NAT Troubleshooting Playbook	One published service, to follow a single flow end to end	ip.addr == 198.51.100.20 and tcp.port == 443	troubleshooting/nat.md
+Network Performance Troubleshooting Playbook	Segments sent again: loss somewhere after the sender	tcp.analysis.retransmission	troubleshooting/performance.md
+Network Performance Troubleshooting Playbook	Loss detected by duplicate acknowledgments, typical of occasional drops	tcp.analysis.fast_retransmission	troubleshooting/performance.md
+Network Performance Troubleshooting Playbook	The receiver signalling a gap	tcp.analysis.duplicate_ack	troubleshooting/performance.md
+Network Performance Troubleshooting Playbook	The receiver's buffer is full: the receiving application is the bottleneck	tcp.analysis.zero_window	troubleshooting/performance.md
+Network Performance Troubleshooting Playbook	The sender has filled the receiver's advertised window	tcp.analysis.window_full	troubleshooting/performance.md
+Network Performance Troubleshooting Playbook	Acknowledgments that took more than 200 ms	tcp.analysis.ack_rtt > 0.2	troubleshooting/performance.md
+Network Performance Troubleshooting Playbook	Slow name resolution	dns.time > 1	troubleshooting/performance.md
+Network Performance Troubleshooting Playbook	Whether traffic carries the QoS marking the design expects	ip.dsfield.dscp != 0	troubleshooting/performance.md
+Routing Troubleshooting Playbook	Hellos: compare area, intervals and the neighbor list each side reports	ospf.msg == 1	troubleshooting/routing.md
+Routing Troubleshooting Playbook	Database description packets, including the interface MTU each side advertises	ospf.msg == 2	troubleshooting/routing.md
+Routing Troubleshooting Playbook	OPEN messages: autonomous system, hold time and capabilities	bgp.type == 1	troubleshooting/routing.md
+Routing Troubleshooting Playbook	NOTIFICATION messages: the error code names the reason for a reset	bgp.type == 3	troubleshooting/routing.md
+Routing Troubleshooting Playbook	Whether the BGP connection attempt leaves and is answered	tcp.port == 179 and tcp.flags.syn == 1	troubleshooting/routing.md
+Routing Troubleshooting Playbook	Redirects, which reveal a router sending hosts to a better next hop	icmp.type == 5	troubleshooting/routing.md
+Spanning Tree Troubleshooting Playbook	Whether BPDUs are present on this link at all, and from which bridge	stp	troubleshooting/stp.md
+Spanning Tree Troubleshooting Playbook	Topology-change BPDUs and where they enter	stp.flags.tc == 1	troubleshooting/stp.md
+Spanning Tree Troubleshooting Playbook	Legacy topology change notifications, a sign of classic STP in the path	stp.type == 0x80	troubleshooting/stp.md
+Spanning Tree Troubleshooting Playbook	Classic STP speakers that force neighbors to fall back	stp.version == 0	troubleshooting/stp.md
+Spanning Tree Troubleshooting Playbook	Broadcast and multicast frames; an extreme rate confirms a storm	eth.dst.ig == 1	troubleshooting/stp.md
+VLAN Troubleshooting Playbook	Whether frames for the VLAN are present on this trunk at all	vlan.id == 10	troubleshooting/vlan.md
+VLAN Troubleshooting Playbook	Everything tagged; untagged frames on the same link belong to the native VLAN	vlan	troubleshooting/vlan.md
+VLAN Troubleshooting Playbook	Which tag one host's frames carry	eth.addr == 00:00:5e:00:53:10 and vlan	troubleshooting/vlan.md
+VLAN Troubleshooting Playbook	Double-tagged frames, which are unexpected on an ordinary enterprise trunk	vlan.etype == 0x8100	troubleshooting/vlan.md
+VLAN Troubleshooting Playbook	Whether ARP crosses the trunk in that VLAN in both directions	arp and vlan.id == 10	troubleshooting/vlan.md
+VPN Troubleshooting Playbook	Whether negotiation packets flow in both directions	udp.port == 500 or udp.port == 4500	troubleshooting/vpn.md
+VPN Troubleshooting Playbook	IKE_SA_INIT, the unencrypted first exchange, with both sides' proposals	isakmp.exchangetype == 34	troubleshooting/vpn.md
+VPN Troubleshooting Playbook	NO_PROPOSAL_CHOSEN	isakmp.notify.msgtype == 14	troubleshooting/vpn.md
+VPN Troubleshooting Playbook	Whether protected traffic flows, and in which direction	esp	troubleshooting/vpn.md
+VPN Troubleshooting Playbook	Native ESP, when there is no NAT traversal	ip.proto == 50	troubleshooting/vpn.md
+VPN Troubleshooting Playbook	WireGuard handshake initiations and responses	wg.type == 1 or wg.type == 2	troubleshooting/vpn.md
+VPN Troubleshooting Playbook	"Fragmentation needed" messages that must reach the sender for path MTU discovery to work	icmp.type == 3 and icmp.code == 4	troubleshooting/vpn.md
