@@ -21,7 +21,7 @@ This catalog groups project-maintained operating systems and lab environments by
 | Penetration-test lab | [Kali](https://www.kali.org/get-kali/), [Parrot](https://parrotsec.org/download/) | Tools do not grant authorization; isolate vulnerable targets and keep target egress scoped. |
 | Forensics | [SIFT Workstation](https://www.sans.org/tools/sift-workstation/), [CAINE](https://www.caine-live.net/), [CSI Linux](https://csilinux.com/) | Preserve originals and use write-blocking/acquisition procedures appropriate to the evidence. |
 | Malware analysis | [REMnux](https://remnux.org/), [FLARE-VM](https://github.com/mandiant/flare-vm) | An analysis guest can still reach the host, LAN, or internet unless networking and shared features are controlled. |
-| Network monitoring | [Security Onion](https://docs.securityonion.net/en/2.4/) | A sensor needs an intentional traffic feed; a VM on an ordinary virtual switch may see only its own traffic. |
+| Network monitoring | [Security Onion](https://docs.securityonion.net/en/3/main/) | A sensor needs an intentional traffic feed; a VM on an ordinary virtual switch may see only its own traffic. |
 
 Other projects such as BlackArch, BackBox, Commando VM, CAINE, and other community images may be useful in a specific workflow. Check each project’s current release and provenance before use. Older catalog entries such as Buscador, RedHunt-OS, and ThreatPursuit VM should be treated as historical or availability-unverified until their upstream release and maintenance status are confirmed. Do not use old download instructions that embed credentials in URLs.
 
@@ -77,7 +77,7 @@ For forensic acquisition, do not boot or update the evidence image unless the co
 
 - **SIFT Workstation**, **CAINE**, and **CSI Linux** are candidate forensic environments. Confirm version, acquisition support, and evidence-handling procedures from each project before use.
 - **REMnux** and **FLARE-VM** provide malware-analysis tooling. For live samples, disable shared folders and clipboard as appropriate, snapshot the environment, and use a controlled network with explicit DNS, egress, and sinkhole behavior.
-- **Security Onion** is a monitoring platform, not a generic desktop VM. Follow its current [installation and verification documentation](https://docs.securityonion.net/en/2.4/).
+- **Security Onion** is a monitoring platform, not a generic desktop VM. Follow its current [installation and verification documentation](https://docs.securityonion.net/en/3/main/).
 
 ---
 
@@ -147,7 +147,7 @@ Use security tools only against systems you own or have explicit written authori
 - [Tails downloads and documentation](https://tails.net/)
 - [Trace Labs OSINT VM](https://github.com/tracelabs/tlosint-vm)
 - [Kali downloads and verification](https://www.kali.org/get-kali/)
-- [Security Onion installation](https://docs.securityonion.net/en/2.4/)
+- [Security Onion installation](https://docs.securityonion.net/en/3/main/)
 - [Docker bridge networking](https://docs.docker.com/engine/network/drivers/bridge/)
 - [Docker container security](https://docs.docker.com/engine/security/)
 
