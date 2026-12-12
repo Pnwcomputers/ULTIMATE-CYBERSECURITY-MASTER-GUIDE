@@ -869,6 +869,8 @@ We welcome contributions from security professionals to improve and expand this 
 - [🔍 OSINT Resources](../OSINT/README.md)
 - [✅ Security Checklists](../Checklists/README.md)
 - [📚 Documentation](../Documentation/README.md)
+- [🌐 Network Troubleshooting Playbooks](../Documentation/Network-CLI/troubleshooting/README.md)
+- [🧰 netkit Offline Network Review Toolkit](../Documentation/Network-CLI/toolkit/README.md)
 - [🔒 OPSEC Guidelines](../OPSEC/README.md)
 - [📄 PDF Library](../PDF/README.md)
 

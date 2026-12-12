@@ -212,6 +212,7 @@ The example capture is not included. Use benign test flows between **two owned e
 - [Wireshark Master Filters](./wireshark-master-filters.md)
 - [LAN TAPs, SPAN & Visibility](./network-taps-and-packet-visibility.md)
 - [Proxmox Security Monitoring Visibility](../Homelab/proxmox-security-monitoring-visibility.md)
+- [VLAN Troubleshooting Playbook](./Network-CLI/troubleshooting/vlan.md) and the [Ethernet & 802.1Q VLAN protocol page](./Network-CLI/protocols/ethernet-vlan.md) (multivendor read-only checks, tag layout and display filters)
 - [Cisco 802.1Q & VLAN Overview](https://www.cisco.com/c/en/us/solutions/small-business/resource-center/networking/how-to-set-up-vlan.html)
 - [Wireshark VLAN Field Reference](https://www.wireshark.org/docs/dfref/v/vlan.html) and [DHCP display-filter fields](https://www.wireshark.org/docs/dfref/d/dhcp.html)
 - [Cisco SPAN behavior and limits](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/span.html)

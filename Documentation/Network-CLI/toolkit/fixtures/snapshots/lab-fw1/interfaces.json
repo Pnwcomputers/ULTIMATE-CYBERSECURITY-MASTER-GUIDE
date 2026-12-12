@@ -1,0 +1,30 @@
+[
+  {
+    "name": "wan",
+    "description": "SYNTHETIC-UPSTREAM",
+    "status": "up",
+    "admin_up": true,
+    "oper_up": true,
+    "vlan": "-",
+    "duplex": "full",
+    "speed": "1000",
+    "errors": {
+      "rx_errors": 0,
+      "tx_errors": 0
+    }
+  },
+  {
+    "name": "lan",
+    "description": "LAB-INSIDE",
+    "status": "up",
+    "admin_up": true,
+    "oper_up": true,
+    "vlan": "-",
+    "duplex": "full",
+    "speed": "1000",
+    "errors": {
+      "rx_errors": 0,
+      "tx_errors": 0
+    }
+  }
+]

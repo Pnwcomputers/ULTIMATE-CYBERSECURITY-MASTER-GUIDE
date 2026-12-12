@@ -1,0 +1,19 @@
+------------------------------------------------
+Local Intf: Gi1/0/24
+Chassis id: 0200.5e00.5300
+Port id: Gi1/0/24
+Port Description: synthetic-link
+System Name: lab-sw1
+
+System Description:
+Synthetic lab neighbor
+
+Time remaining: 101 seconds
+System Capabilities: B,R
+Enabled Capabilities: B
+Management Addresses:
+    IP: 192.0.2.11
+Auto Negotiation - not supported
+Vlan ID: - not advertised
+
+Total entries displayed: 1

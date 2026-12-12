@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "description": "Synthetic fixture for offline tests. Addresses use RFC 5737 / RFC 3849 documentation ranges and private lab space.",
+  "devices": [
+    {
+      "name": "lab-sw1",
+      "platform": "cisco_ios",
+      "mgmt_address": "192.0.2.11",
+      "site": "lab",
+      "role": "access-switch",
+      "collection": "offline"
+    },
+    {
+      "name": "lab-sw2",
+      "platform": "cisco_ios",
+      "mgmt_address": "192.0.2.12",
+      "site": "lab",
+      "role": "access-switch",
+      "collection": "offline"
+    },
+    {
+      "name": "lab-rtr1",
+      "platform": "linux",
+      "mgmt_address": "192.0.2.1",
+      "site": "lab",
+      "role": "router",
+      "collection": "offline"
+    },
+    {
+      "name": "lab-fw1",
+      "platform": "normalized",
+      "mgmt_address": "192.0.2.14",
+      "site": "lab",
+      "role": "firewall",
+      "collection": "offline"
+    },
+    {
+      "name": "lab-ap1",
+      "platform": "normalized",
+      "mgmt_address": "192.0.2.21",
+      "site": "lab",
+      "role": "access-point",
+      "collection": "offline",
+      "notes": "Intentionally has no snapshot so the review shows an unknown result."
+    }
+  ]
+}

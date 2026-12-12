@@ -936,6 +936,7 @@ Prefer these primary sources over any third-party blog (this one included), and 
 - [../IncidentResponse/network_intrusion.md](../network_intrusion.md) - PF is the enforcement layer for the wireless/rogue-AP response procedures
 - [../Documentation/wireshark.md](../../Documentation/wireshark.md) - Analyze the pcap that pflog0 produces
 - [../Homelab/](../../Homelab) - Where to build and break these configurations before production
+- [../Documentation/Network-CLI/openbsd.md](../../Documentation/Network-CLI/openbsd.md) - OpenBSD networking CLI reference: ifconfig, route, PF inspection and the base routing daemons
 
 ---
 

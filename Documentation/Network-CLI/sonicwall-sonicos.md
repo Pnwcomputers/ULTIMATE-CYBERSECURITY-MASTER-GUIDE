@@ -1,0 +1,111 @@
+# SonicWall SonicOS CLI
+
+_Last reviewed: 2026-12-11_
+
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+> [!NOTE]
+> Documentation review of the SonicOS/X 7 E-CLI Reference Guide (2021) and the SonicOS Command Line Interface Reference Guide (December 2024), against SonicOS 7.3 and 8.2 release notes. Commands were read in those PDFs and were not executed on firewalls. The older guide is the source for most syntax below; confirm with `?` on current firmware.
+
+Scope: SonicWall Gen 7 and Gen 8 firewalls (TZ, NSa, NSsp, NSv) running SonicOS. The web interface and Network Security Manager are the usual management paths; the CLI is most useful for inspection, export and recovery.
+
+## Inspection Cheat Sheet
+
+| Command | Purpose |
+|---|---|
+| `show status` | System status; `show status system` and `show status interfaces` narrow it |
+| `show version` | Firmware version |
+| `show interfaces` | All interfaces |
+| `show interfaces statistics` | Interface counters |
+| `show interface X1` | One interface |
+| `show interface ipv6 X1` | IPv6 settings of one interface |
+| `show arp entries` | ARP entries |
+| `show ndp entries` | IPv6 neighbor entries |
+| `show route-policies` | Route policies, IPv4 and IPv6 |
+| `show route-policies ipv6` | IPv6 route policies only |
+| `show routing ospf neighbor` | OSPF neighbors |
+| `show routing bgp summary` | BGP peers |
+| `show zones` | Security zones |
+| `show access-rules` | Access rules; `from ZONE to ZONE` narrows the list |
+| `show security-policies` | Security policies on policy-mode firmware |
+| `show nat-policies` | NAT policies; add `statistics` |
+| `show firewall connection-status` | Connection counts |
+| `show user status active` | Authenticated users |
+| `show vpn tunnels` | VPN tunnel state |
+| `show vpn policies` | VPN policy definitions |
+| `show high-availability status` | High-availability role and state |
+| `show failover-lb status` | WAN failover and load-balancing state |
+| `show log view` | Event log |
+| `show current-config` | Running configuration (sensitive) |
+| `show pending-config` | Changes staged and not yet committed |
+| `show tech-support-report` | Diagnostic bundle (sensitive) |
+
+The 2024 guide adds `match WORD` and `except WORD` output filters to most `show` commands.
+
+## Configuration Model & Change Control
+
+`configure` enters configuration mode. Changes are staged and take effect only after an explicit `commit`.
+
+| Command | Effect |
+|---|---|
+| `show pending-config` | Lists staged changes |
+| `commit` | Applies staged changes. Inside a submode it applies only that submode's changes; run it from the top configuration level to apply everything |
+| `cancel` | Discards the current changes and returns to the previous mode |
+
+The REST API follows the same staged model: changes sit in a pending configuration until committed, and are discarded when the API session ends.
+
+## Commands That Change State
+
+> [!CAUTION]
+> None of these belongs in a read-only review. `restore-defaults` erases all settings.
+
+| Command | Effect |
+|---|---|
+| `commit` | Applies staged configuration |
+| `restart` | Restarts SonicOS |
+| `restore-defaults` | Returns the firewall to factory defaults |
+| `safemode` | Restarts into SafeMode, where the CLI is not available |
+| `boot ...` | Boots a chosen firmware image or backup, optionally with factory settings |
+| `shutdown X2` in configuration mode | Shuts down an interface |
+| `clear log` | Deletes all log entries |
+| `clear arp cache entries` | Clears learned ARP entries |
+
+## Backup & Rollback
+
+- `export current-config cli scp URL` or `export current-config exp scp URL` sends the configuration to a server. The `exp` form is the firewall's native settings file. Use SCP, not FTP, and store the file as sensitive.
+- `local-backup create retain comment TEXT` stores a backup on the appliance; rolling back means booting with that backup.
+- Take the export before `commit`, and keep the web interface or console reachable for the first commit of a change.
+
+## Automation
+
+The SonicOS API is REST over HTTPS. It is enabled under `administration` then `sonicos-api`, followed by `commit`. Authentication uses `/api/sonicos/auth`; staged changes are committed with a POST to `/api/sonicos/config/pending` and cancelled with a DELETE. For a read-only review, use GET requests only and an account with read-only privileges.
+
+## Pitfalls
+
+- A `commit` inside a submode is partial. Staged changes elsewhere remain pending and can be committed later by someone else.
+- Another administrator can preempt a configuration session; the preempted administrator is moved to non-configuration mode or logged out.
+- The guide states there is no CLI lockout after failed logins. Restrict management access by source address and interface.
+- Commands and conventions differ between appliance families and firmware generations.
+
+## Not Verified
+
+- Any policy-match or packet-test command, and any MAC or bridge table command.
+- Which SonicOS release the 2024 guide targets, and the 8.x `boot` syntax.
+
+## References
+
+- [SonicOS/X 7 E-CLI Reference Guide](https://www.sonicwall.com/techdocs/pdf/sonicosx-7-command-line-interface-reference-guide.pdf)
+- [SonicOS Command Line Interface Reference Guide (2024)](https://assets-cms.sonicwall.com/technical-documentation/pdf/232-006169-00_RevA_SonicOS_CommandLineInterface_ReferenceGuide/232-006169-00_RevA_SonicOS_CommandLineInterface_ReferenceGuide.pdf)
+- [SonicOS API guide](https://assets-cms.sonicwall.com/technical-documentation/pdf/sonicos-7-0-0-0-api/sonicos-7-0-0-0-api.pdf)
+- [Enabling the API through the CLI](https://www.sonicwall.com/support/technical-documentation/docs/sonicos-7-0-0-0-api/Content/SonicOS_API_Guide/About_SonicOS_API/enabling-through-the-cli.htm)
+- [SonicOS 8.2.3 release notes](https://www.sonicwall.com/support/technical-documentation/docs/sonicos8-release_notes/Content/SonicOS-8-2-3-8015.htm)
+- [SonicOS 7.3.4 release notes](https://www.sonicwall.com/support/technical-documentation/docs/sonicos-7.3-release_notes/Content/sonicos-7-3-4-7015.htm)
+
+## See Also
+
+- [NAT playbook](troubleshooting/nat.md) · [VPN playbook](troubleshooting/vpn.md) · [Connectivity playbook](troubleshooting/connectivity.md)
+- [IPsec — IKEv2, ESP & NAT traversal](protocols/ipsec-ike.md)
+- [Netkit firewall review](toolkit/README.md) for offline rule review of exported, normalized policy
+
+---
+[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)

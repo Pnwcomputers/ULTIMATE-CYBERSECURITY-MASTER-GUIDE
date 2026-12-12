@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subnetting &amp; MTU Reference</title>
+<style>
+@page { size: letter portrait; margin: 0.45in; }
+* { box-sizing: border-box; }
+html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 7.6pt; color: #000; background: #fff; }
+body { margin: 0 auto; padding: 0.45in; max-width: 8.5in; }
+header { border-bottom: 1.5pt solid #000; margin-bottom: 5pt; padding-bottom: 3pt; }
+h1 { font-size: 14pt; margin: 0; }
+header p { margin: 1pt 0 0; font-size: 8pt; }
+main { column-count: 2; column-gap: 12pt; }
+section { break-inside: avoid; margin: 0 0 6pt; }
+h2 { font-size: 9pt; margin: 0 0 2pt; padding: 1pt 3pt; background: #e6e6e6; border-left: 3pt solid #000; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 0.5pt solid #777; padding: 1pt 3pt; text-align: left; vertical-align: top; }
+th { background: #f2f2f2; font-weight: 600; }
+tr { break-inside: avoid; }
+code, pre { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 7pt; }
+code { white-space: nowrap; }
+td code { white-space: normal; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 3pt; border: 0.5pt solid #777; white-space: pre-wrap; }
+ul, ol { margin: 0; padding-left: 13pt; }
+li { margin: 0 0 1pt; }
+p.note { margin: 0; padding: 2pt 3pt; border: 0.5pt solid #000; }
+.field { display: flex; align-items: flex-end; gap: 5pt; height: 17.5pt; }
+.field span { font-weight: 600; font-size: 8pt; white-space: nowrap; }
+.field i { flex: 1; border-bottom: 0.5pt solid #000; }
+i.line { display: block; height: 17.5pt; border-bottom: 0.5pt solid #000; }
+section.blank td { height: 17pt; }
+footer { border-top: 0.5pt solid #000; margin-top: 4pt; padding-top: 2pt; font-size: 6.5pt; }
+@media print { body { padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Subnetting &amp; MTU Reference</h1>
+<p>Prefix arithmetic, reserved ranges and encapsulation overhead for sizing tunnels and reading sized-ping results.</p>
+</header>
+<main>
+<section>
+<h2>IPv4 Prefixes</h2>
+<table>
+<thead><tr><th>Prefix</th><th>Mask</th><th>Wildcard</th><th>Addresses</th><th>Usable</th></tr></thead>
+<tbody>
+<tr><td>/16</td><td>255.255.0.0</td><td>0.0.255.255</td><td>65,536</td><td>65,534</td></tr>
+<tr><td>/17</td><td>255.255.128.0</td><td>0.0.127.255</td><td>32,768</td><td>32,766</td></tr>
+<tr><td>/18</td><td>255.255.192.0</td><td>0.0.63.255</td><td>16,384</td><td>16,382</td></tr>
+<tr><td>/19</td><td>255.255.224.0</td><td>0.0.31.255</td><td>8,192</td><td>8,190</td></tr>
+<tr><td>/20</td><td>255.255.240.0</td><td>0.0.15.255</td><td>4,096</td><td>4,094</td></tr>
+<tr><td>/21</td><td>255.255.248.0</td><td>0.0.7.255</td><td>2,048</td><td>2,046</td></tr>
+<tr><td>/22</td><td>255.255.252.0</td><td>0.0.3.255</td><td>1,024</td><td>1,022</td></tr>
+<tr><td>/23</td><td>255.255.254.0</td><td>0.0.1.255</td><td>512</td><td>510</td></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td>0.0.0.255</td><td>256</td><td>254</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td>0.0.0.127</td><td>128</td><td>126</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>0.0.0.63</td><td>64</td><td>62</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>0.0.0.31</td><td>32</td><td>30</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>0.0.0.15</td><td>16</td><td>14</td></tr>
+<tr><td>/29</td><td>255.255.255.248</td><td>0.0.0.7</td><td>8</td><td>6</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>0.0.0.3</td><td>4</td><td>2</td></tr>
+<tr><td>/31</td><td>255.255.255.254</td><td>0.0.0.1</td><td>2</td><td>2 (point-to-point links)</td></tr>
+<tr><td>/32</td><td>255.255.255.255</td><td>0.0.0.0</td><td>1</td><td>1 (host route)</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Working It Out</h2>
+<ul><li>Block size is 256 minus the interesting mask octet. A /27 mask ends in 224, so subnets start every 32 addresses: .0, .32, .64 and so on.</li><li>The network address is the first in the block; the broadcast address is the last.</li><li>Two hosts are on the same subnet only if both compute the same network address with their own mask. A wrong mask on one host breaks one direction.</li><li>Summarize by finding the bits the prefixes share. Four consecutive /24 networks starting on a multiple of four make one /22.</li></ul>
+</section>
+<section>
+<h2>IPv4 Reserved Ranges</h2>
+<table>
+<thead><tr><th>Range</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code></td><td>Private</td></tr>
+<tr><td><code>100.64.0.0/10</code></td><td>Carrier-grade NAT shared space</td></tr>
+<tr><td><code>127.0.0.0/8</code></td><td>Loopback</td></tr>
+<tr><td><code>169.254.0.0/16</code></td><td>Link-local</td></tr>
+<tr><td><code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code></td><td>Documentation</td></tr>
+<tr><td><code>198.18.0.0/15</code></td><td>Benchmark testing</td></tr>
+<tr><td><code>224.0.0.0/4</code></td><td>Multicast</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>IPv6 Prefixes &amp; Ranges</h2>
+<table>
+<thead><tr><th>Prefix</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>/64</td><td>One LAN. Required for SLAAC</td></tr>
+<tr><td>/56, /48</td><td>Typical site allocations: 256 or 65,536 LANs</td></tr>
+<tr><td>/127</td><td>Point-to-point link</td></tr>
+<tr><td>/128</td><td>One address, such as a loopback</td></tr>
+<tr><td><code>2000::/3</code></td><td>Global unicast</td></tr>
+<tr><td><code>fc00::/7</code></td><td>Unique local</td></tr>
+<tr><td><code>fe80::/10</code></td><td>Link-local</td></tr>
+<tr><td><code>ff00::/8</code></td><td>Multicast</td></tr>
+<tr><td><code>2001:db8::/32</code></td><td>Documentation</td></tr>
+<tr><td><code>64:ff9b::/96</code></td><td>NAT64 well-known prefix</td></tr>
+<tr><td><code>::1</code></td><td>Loopback</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Encapsulation Overhead on a 1500-Byte Path</h2>
+<table>
+<thead><tr><th>Encapsulation</th><th>Bytes Added (IPv4)</th><th>Inner MTU</th></tr></thead>
+<tbody>
+<tr><td>802.1Q tag</td><td>4, on the frame</td><td>1500 if 1522-byte frames pass</td></tr>
+<tr><td>PPPoE</td><td>8</td><td>1492</td></tr>
+<tr><td>GRE</td><td>24</td><td>1476</td></tr>
+<tr><td>VXLAN</td><td>50</td><td>1450</td></tr>
+<tr><td>WireGuard</td><td>60 over IPv4, 80 over IPv6</td><td>1420 by default</td></tr>
+<tr><td>IPsec ESP tunnel mode</td><td>About 50 to 73</td><td>About 1427 to 1450; often set to 1400</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Sized Ping Arithmetic</h2>
+<table>
+<thead><tr><th>Path MTU</th><th>IPv4 Payload (MTU − 28)</th><th>IPv6 Payload (MTU − 48)</th><th>TCP MSS v4 / v6</th></tr></thead>
+<tbody>
+<tr><td>1500</td><td>1472</td><td>1452</td><td>1460 / 1440</td></tr>
+<tr><td>1492</td><td>1464</td><td>1444</td><td>1452 / 1432</td></tr>
+<tr><td>1476</td><td>1448</td><td>1428</td><td>1436 / 1416</td></tr>
+<tr><td>1450</td><td>1422</td><td>1402</td><td>1410 / 1390</td></tr>
+<tr><td>1420</td><td>1392</td><td>1372</td><td>1380 / 1360</td></tr>
+<tr><td>1400</td><td>1372</td><td>1352</td><td>1360 / 1340</td></tr>
+<tr><td>1280</td><td>1252</td><td>1232</td><td>1240 / 1220</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Do-Not-Fragment Tests (Active)</h2>
+<table>
+<thead><tr><th>Host</th><th>Command</th></tr></thead>
+<tbody>
+<tr><td>Linux</td><td><code>ping -M do -s 1472 -c 3 198.51.100.20</code></td></tr>
+<tr><td>Linux, IPv6</td><td><code>ping -6 -M do -s 1452 -c 3 2001:db8::20</code></td></tr>
+<tr><td>Windows</td><td><code>ping -f -l 1472 198.51.100.20</code></td></tr>
+<tr><td>OpenBSD, pfSense, OPNsense</td><td><code>ping -D -s 1472 -c 3 198.51.100.20</code></td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<p class="note">1280 bytes is the minimum MTU every IPv6 link must support. If the largest passing payload matches a row above, a tunnel or PPPoE segment of that size is on the path.</p>
+</section>
+</main>
+<footer>Network CLI library, Ultimate Cybersecurity Master Guide (CC BY 4.0). Compiled from vendor and standards documentation; not tested on live devices. Confirm against your platform and software version. Reviewed 2026-12-11. Generated from sheets.json by build_printables.py; edit the source, not this file.</footer>
+</body>
+</html>

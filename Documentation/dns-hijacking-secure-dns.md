@@ -110,11 +110,11 @@ On Windows, review `Get-DnsClientServerAddress` and enforced browser DNS policy;
 | Classic DNS | `dns` | DoH/DoT encrypted contents are not ordinarily dissected as DNS |
 | DNS response | `dns.flags.response == 1` | DNS error or alternate answer is not necessarily malicious |
 | Suspected DNS server | `ip.addr == 192.0.2.53 && dns` | Replace placeholder with approved resolver IP |
-| DHCP server/options | `dhcp || bootp` | Determine offered vs accepted configuration, client and relay |
+| DHCP server/options | `dhcp \|\| bootp` | Determine offered vs accepted configuration, client and relay |
 | IPv6 RA | `icmpv6.type == 134` | RA Guard visibility depends on where packet captured |
 | ARP | `arp` | Gateway MAC changes require comparison with switch/AP logs |
-| DoT/DoQ candidate endpoint | `tcp.port == 853 || udp.port == 853` | Port use alone does not prove DNS protocol or intent |
-| HTTPS/DoH candidate transport | `tls || quic` | Port 443 is general web traffic; do not infer DoH from this alone |
+| DoT/DoQ candidate endpoint | `tcp.port == 853 \|\| udp.port == 853` | Port use alone does not prove DNS protocol or intent |
+| HTTPS/DoH candidate transport | `tls \|\| quic` | Port 443 is general web traffic; do not infer DoH from this alone |
 | TLS certificate errors | Review TLS handshake & client/OS logs | Failure may happen above capture visibility |
 
 ### Offline, Reproducible PCAP Review
@@ -169,6 +169,7 @@ Do not publish a customer DNS query history; domain names can reveal medical, bu
 - [Counter-Surveillance & Wireless Threats](./counter-surveillance-wireless-threats.md)
 - [LAN TAPs & Packet Visibility](./network-taps-and-packet-visibility.md)
 - [Wireshark Master Filter Reference](./wireshark-master-filters.md)
+- [DNS & DHCP Troubleshooting Playbook](./Network-CLI/troubleshooting/dns-dhcp.md) and [DNS protocol page](./Network-CLI/protocols/dns.md)
 - [DNSSEC Validation Fundamentals](https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en)
 - [DoH RFC 8484](https://www.rfc-editor.org/rfc/rfc8484) | [DoT RFC 7858](https://www.rfc-editor.org/rfc/rfc7858)
 

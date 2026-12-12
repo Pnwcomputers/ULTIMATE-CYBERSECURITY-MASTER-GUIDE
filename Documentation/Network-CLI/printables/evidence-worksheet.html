@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting Evidence Worksheet</title>
+<style>
+@page { size: letter portrait; margin: 0.45in; }
+* { box-sizing: border-box; }
+html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 7.6pt; color: #000; background: #fff; }
+body { margin: 0 auto; padding: 0.45in; max-width: 8.5in; }
+header { border-bottom: 1.5pt solid #000; margin-bottom: 5pt; padding-bottom: 3pt; }
+h1 { font-size: 14pt; margin: 0; }
+header p { margin: 1pt 0 0; font-size: 8pt; }
+main { column-count: 1; column-gap: 12pt; }
+section { break-inside: avoid; margin: 0 0 6pt; }
+h2 { font-size: 9pt; margin: 0 0 2pt; padding: 1pt 3pt; background: #e6e6e6; border-left: 3pt solid #000; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 0.5pt solid #777; padding: 1pt 3pt; text-align: left; vertical-align: top; }
+th { background: #f2f2f2; font-weight: 600; }
+tr { break-inside: avoid; }
+code, pre { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 7pt; }
+code { white-space: nowrap; }
+td code { white-space: normal; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 3pt; border: 0.5pt solid #777; white-space: pre-wrap; }
+ul, ol { margin: 0; padding-left: 13pt; }
+li { margin: 0 0 1pt; }
+p.note { margin: 0; padding: 2pt 3pt; border: 0.5pt solid #000; }
+.field { display: flex; align-items: flex-end; gap: 5pt; height: 17.5pt; }
+.field span { font-weight: 600; font-size: 8pt; white-space: nowrap; }
+.field i { flex: 1; border-bottom: 0.5pt solid #000; }
+i.line { display: block; height: 17.5pt; border-bottom: 0.5pt solid #000; }
+section.blank td { height: 17pt; }
+footer { border-top: 0.5pt solid #000; margin-top: 4pt; padding-top: 2pt; font-size: 6.5pt; }
+@media print { body { padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Troubleshooting Evidence Worksheet</h1>
+<p>Fill this in before starting and attach it to the ticket. Record observations with the time, the device and the exact command.</p>
+</header>
+<main>
+<section>
+<h2>The Problem</h2>
+<div class="field"><span>Ticket / date / engineer</span><i></i></div>
+<div class="field"><span>Symptom, in the reporter&#x27;s words</span><i></i></div><i class="line"></i>
+<div class="field"><span>First seen / last known good</span><i></i></div>
+<div class="field"><span>Recent changes</span><i></i></div><i class="line"></i>
+<div class="field"><span>Works from / fails from</span><i></i></div>
+</section>
+<section>
+<h2>The Flow</h2>
+<div class="field"><span>Source (IP, MAC, VLAN, switch port)</span><i></i></div>
+<div class="field"><span>Destination (IP, name, protocol, port)</span><i></i></div>
+<div class="field"><span>Path, devices in order</span><i></i></div><i class="line"></i>
+</section>
+<section class="blank">
+<h2>Observations</h2>
+<table>
+<thead><tr><th>Time</th><th>Device</th><th>Command or Capture</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td> </td><td> </td><td> </td><td> </td></tr>
+<tr><td> </td><td> </td><td> </td><td> </td></tr>
+<tr><td> </td><td> </td><td> </td><td> </td></tr>
+<tr><td> </td><td> </td><td> </td><td> </td></tr>
+<tr><td> </td><td> </td><td> </td><td> </td></tr>
+<tr><td> </td><td> </td><td> </td><td> </td></tr>
+<tr><td> </td><td> </td><td> </td><td> </td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Reasoning</h2>
+<div class="field"><span>Unknowns</span><i></i></div>
+<div class="field"><span>Hypothesis</span><i></i></div><i class="line"></i>
+<div class="field"><span>Test and result</span><i></i></div><i class="line"></i>
+</section>
+<section>
+<h2>Change Control</h2>
+<div class="field"><span>Change made</span><i></i></div><i class="line"></i>
+<div class="field"><span>Approver / change ticket</span><i></i></div>
+<div class="field"><span>Rollback steps, written before the change</span><i></i></div><i class="line"></i>
+<div class="field"><span>Verified by / how</span><i></i></div>
+</section>
+</main>
+<footer>Network CLI library, Ultimate Cybersecurity Master Guide (CC BY 4.0). Compiled from vendor and standards documentation; not tested on live devices. Confirm against your platform and software version. Reviewed 2026-12-11. Generated from sheets.json by build_printables.py; edit the source, not this file.</footer>
+</body>
+</html>

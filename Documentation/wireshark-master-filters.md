@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | See web-port TCP | `tcp.port == 443` | `tcp port 443` |
 | One IPv4 host | `ip.addr == 192.0.2.10` | `host 192.0.2.10` |
-| DNS on traditional ports | `udp.port == 53 || tcp.port == 53` | `port 53` |
+| DNS on traditional ports | `udp.port == 53 \|\| tcp.port == 53` | `port 53` |
 | IP network | `ip.addr == 10.0.0.0/8` | `net 10.0.0.0/8` |
 | Exclude SSH management during remote capture | `!(tcp.port == 22)` | `not tcp port 22` |
 
@@ -85,7 +85,7 @@ check each capture's drop statistics before assigning loss. [Wireshark TCP analy
 | DHCPv4 discovery | `dhcp.option.dhcp == 1` | DHCP Discover |
 | DHCPv4 server offer | `dhcp.option.dhcp == 2` | DHCP Offer |
 | DHCPv4 request | `dhcp.option.dhcp == 3` | DHCP Request |
-| DHCPv4 ACK / NAK | `dhcp.option.dhcp == 5 || dhcp.option.dhcp == 6` | Check server and client sequence |
+| DHCPv4 ACK / NAK | `dhcp.option.dhcp == 5 \|\| dhcp.option.dhcp == 6` | Check server and client sequence |
 | DNS queries | `dns.flags.response == 0` | Only decoded DNS |
 | DNS failures | `dns.flags.response == 1 && dns.flags.rcode != 0` | Many benign reasons |
 | NXDOMAIN | `dns.flags.rcode == 3` | Nonexistent names may be ordinary |
@@ -127,7 +127,7 @@ Never present a single SSH connection, Kerberos ticket, RDP flow, POST request, 
 | Authentication | `wlan.fc.type_subtype == 0x0b` | 802.11 authentication subtype |
 | Disassociation | `wlan.fc.type_subtype == 0x0a` | Legitimate or forged |
 | Deauthentication | `wlan.fc.type_subtype == 0x0c` | Legitimate or forged |
-| Both disconnect subtypes | `wlan.fc.type_subtype == 0x0a || wlan.fc.type_subtype == 0x0c` | No verdict from count alone |
+| Both disconnect subtypes | `wlan.fc.type_subtype == 0x0a \|\| wlan.fc.type_subtype == 0x0c` | No verdict from count alone |
 | Claimed BSSID | `wlan.bssid == aa:bb:cc:dd:ee:ff` | Verify against trusted AP/controller |
 | EAPOL exchange | `eapol` | Not a deauth packet |
 | BLE | `btle` | Requires appropriate capture hardware |
@@ -229,6 +229,7 @@ These **case guides** interpret observations and avoid duplicating the canonical
 - [802.11 deauthentication and PMF guide](./wifi-deauthentication-detection.md)
 - [Kismet/Wazuh wireless lab](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md)
 - [Snort guide](../IncidentResponse/IDS%26IPS/snort.md) · [Suricata + Zeek](../IncidentResponse/IDS%26IPS/suricata+zeek.md) · [Honeypots](../IncidentResponse/HoneyPot/readme.md)
+- [Protocol Library](./Network-CLI/protocols/README.md) (packet diagrams and per-protocol display filters) · [Printable Wireshark display-filter sheet](./Network-CLI/printables/README.md)
 - [Legal and scope requirements](../LEGAL.md)
 
 *Version and validation note: filter syntax and fields are checked against the installed TShark version in CI; hardware captures, decryption, and incident interpretations require separate, real-world validation.*

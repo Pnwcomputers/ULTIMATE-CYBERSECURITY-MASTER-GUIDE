@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | TCP 443 | `tcp.port == 443` | `tcp port 443` |
 | One host | `ip.addr == 192.0.2.10` | `host 192.0.2.10` |
-| DNS port | `udp.port == 53 || tcp.port == 53` | `port 53` |
+| DNS port | `udp.port == 53 \|\| tcp.port == 53` | `port 53` |
 | All traffic in subnet | `ip.addr == 10.0.0.0/8` | `net 10.0.0.0/8` |
 | Exclude SSH | `!(tcp.port == 22)` | `not tcp port 22` |
 
@@ -21,7 +21,7 @@
 | Investigating | Expression |
 | --- | --- |
 | All TCP / UDP | `tcp` / `udp` |
-| All ICMP / ARP | `icmp || icmpv6` / `arp` |
+| All ICMP / ARP | `icmp \|\| icmpv6` / `arp` |
 | Device by IPv4 | `ip.addr == 192.0.2.10` |
 | Two IPv4 endpoints | `ip.addr == 192.0.2.10 && ip.addr == 198.51.100.20` |
 | IPv6 device | `ipv6.addr == 2001:db8::1` |
@@ -51,13 +51,13 @@
 | Windows file shares | `smb2` |
 | Kerberos / LDAP | `kerberos` / `ldap` |
 | SSH / RDP default TCP port | `tcp.port == 22` / `tcp.port == 3389` |
-| Local discovery | `mdns || llmnr || ssdp || nbns` |
+| Local discovery | `mdns \|\| llmnr \|\| ssdp \|\| nbns` |
 | MQTT / CoAP | `mqtt` / `coap` |
 | Wi-Fi management frames | `wlan.fc.type == 0` |
 | Wi-Fi beacons | `wlan.fc.type_subtype == 0x08` |
 | Wi-Fi deauthentication | `wlan.fc.type_subtype == 0x0c` |
 | Wi-Fi disassociation | `wlan.fc.type_subtype == 0x0a` |
-| Both wireless disconnect types | `wlan.fc.type_subtype == 0x0c || wlan.fc.type_subtype == 0x0a` |
+| Both wireless disconnect types | `wlan.fc.type_subtype == 0x0c \|\| wlan.fc.type_subtype == 0x0a` |
 | EAPOL | `eapol` |
 | BLE / Zigbee | `btle` / `zbee_nwk` |
 
@@ -110,5 +110,10 @@ python3 tools/check_wireshark_filters.py
 ~~~
 
 **Scope/privacy:** Capture only authorized networks and data, protect original PCAP/PCAPNG files, and preserve timestamps/interface information. A display filter does not sanitize a capture. SPAN/TAP or suitable AP/radio telemetry is essential for network-wide visibility; promiscuous mode alone is insufficient on a switched network.
+
+## See Also
+
+- [Protocol Library](./Network-CLI/protocols/README.md): packet diagrams and per-protocol display filters for thirteen protocol families
+- [Printable Wireshark display-filter sheet](./Network-CLI/printables/README.md): a two-page US Letter sheet generated from the protocol library
 
 [Official display grammar](https://www.wireshark.org/docs/man-pages/wireshark-filter) · [Official field reference](https://www.wireshark.org/docs/dfref/) · [Capture/BPF reference](https://wiki.wireshark.org/CaptureFilters) · [Legal guidance](../LEGAL.md)

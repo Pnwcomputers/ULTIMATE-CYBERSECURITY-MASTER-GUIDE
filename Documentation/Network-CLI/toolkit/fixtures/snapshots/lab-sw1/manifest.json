@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "device": "lab-sw1",
+  "platform": "cisco_ios",
+  "collected_at": "2026-12-01T18:00:00Z",
+  "complete": true,
+  "source": "synthetic fixture",
+  "outputs": {
+    "show version": "show_version.txt",
+    "show interfaces status": "show_interfaces_status.txt",
+    "show interfaces counters errors": "show_interfaces_counters_errors.txt",
+    "show vlan brief": "show_vlan_brief.txt",
+    "show ip route": "show_ip_route.txt",
+    "show lldp neighbors detail": "show_lldp_neighbors_detail.txt",
+    "show running-config": "show_running-config.txt"
+  }
+}

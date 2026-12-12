@@ -1,0 +1,55 @@
+------------------------------------------------
+Local Intf: Gi1/0/1
+Chassis id: 0200.5e00.5300
+Port id: eth1
+Port Description: synthetic-link
+System Name: lab-rtr1
+
+System Description:
+Synthetic lab neighbor
+
+Time remaining: 101 seconds
+System Capabilities: B,R
+Enabled Capabilities: B
+Management Addresses:
+    IP: 192.0.2.1
+Auto Negotiation - not supported
+Vlan ID: - not advertised
+
+------------------------------------------------
+Local Intf: Gi1/0/24
+Chassis id: 0200.5e00.5301
+Port id: Gi1/0/24
+Port Description: synthetic-link
+System Name: lab-sw2
+
+System Description:
+Synthetic lab neighbor
+
+Time remaining: 101 seconds
+System Capabilities: B,R
+Enabled Capabilities: B
+Management Addresses:
+    IP: 192.0.2.12
+Auto Negotiation - not supported
+Vlan ID: - not advertised
+
+------------------------------------------------
+Local Intf: Gi1/0/2
+Chassis id: 0200.5e00.5302
+Port id: eth0
+Port Description: synthetic-link
+System Name: unlisted-host
+
+System Description:
+Synthetic lab neighbor
+
+Time remaining: 101 seconds
+System Capabilities: B,R
+Enabled Capabilities: B
+Management Addresses:
+    IP: 10.10.10.50
+Auto Negotiation - not supported
+Vlan ID: - not advertised
+
+Total entries displayed: 3

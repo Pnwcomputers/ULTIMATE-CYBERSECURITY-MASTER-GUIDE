@@ -276,6 +276,17 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | 3 | [Firmware & Hardware Compatibility](firmware-hardware-compatibility.md) |
 | 4 | Get hardware tools (Flipper Zero, WiFi Pineapple, HackRF, etc.) |
 | 5 | Practice: Firmware extraction, programming, reverse engineering |
+
+### 🌐 Network Engineer & Troubleshooting Path
+
+| Step | Guide / Activity |
+|---|---|
+| 1 | [Network Device CLI Library](Documentation/Network-CLI/README.md); Find your platform, now including Arista EOS, Dell OS10, Cisco Business, SONiC, TP-Link Omada, PAN-OS, Check Point Gaia, SonicOS, Open vSwitch, Proxmox VE, FRRouting and OpenBSD · [Cross-vendor cheat sheet](Documentation/Network-CLI/cheat-sheet.md) |
+| 2 | [Protocol Library](Documentation/Network-CLI/protocols/README.md); Packet diagrams, failure signatures and Wireshark display filters |
+| 3 | [Troubleshooting Playbooks](Documentation/Network-CLI/troubleshooting/README.md); Ten multivendor playbooks that start with read-only checks |
+| 4 | [Practice Labs](Documentation/Network-CLI/labs/README.md); Isolated, text-defined topologies · [Lab platforms compared](Documentation/Network-CLI/labs/lab-platforms.md) |
+| 5 | [netkit Toolkit](Documentation/Network-CLI/toolkit/README.md); Review saved device output offline before touching a device |
+| 6 | [Printable Sheets](Documentation/Network-CLI/printables/README.md); US Letter references for the bench or the field |
 ---
 
 ## 🏆 What You'll Learn

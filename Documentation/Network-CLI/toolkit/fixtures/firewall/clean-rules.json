@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "device": "lab-fw2",
+  "description": "Synthetic fixture for offline tests. Addresses use RFC 5737 / RFC 3849 documentation ranges and private lab space.",
+  "default_action": "deny",
+  "rules": [
+    {
+      "id": "10",
+      "action": "permit",
+      "src": "10.10.10.0/24",
+      "dst": "any",
+      "protocol": "tcp",
+      "dst_ports": "443",
+      "enabled": true,
+      "log": true
+    },
+    {
+      "id": "20",
+      "action": "permit",
+      "src": "10.10.10.0/24",
+      "dst": "10.10.30.53/32",
+      "protocol": "udp",
+      "dst_ports": "53",
+      "enabled": true,
+      "log": true
+    }
+  ]
+}

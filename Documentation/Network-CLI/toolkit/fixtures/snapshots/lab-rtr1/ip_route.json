@@ -1,0 +1,39 @@
+[
+  {
+    "dst": "default",
+    "gateway": "198.51.100.1",
+    "dev": "eth0",
+    "protocol": "static",
+    "flags": []
+  },
+  {
+    "dst": "10.10.10.0/24",
+    "gateway": "192.0.2.11",
+    "dev": "eth1",
+    "protocol": "static",
+    "flags": []
+  },
+  {
+    "dst": "10.10.20.0/24",
+    "gateway": "192.0.2.11",
+    "dev": "eth1",
+    "protocol": "static",
+    "flags": []
+  },
+  {
+    "dst": "192.0.2.0/28",
+    "dev": "eth1",
+    "protocol": "kernel",
+    "scope": "link",
+    "prefsrc": "192.0.2.1",
+    "flags": []
+  },
+  {
+    "dst": "198.51.100.0/30",
+    "dev": "eth0",
+    "protocol": "kernel",
+    "scope": "link",
+    "prefsrc": "198.51.100.2",
+    "flags": []
+  }
+]

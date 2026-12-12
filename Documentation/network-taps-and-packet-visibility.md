@@ -208,6 +208,7 @@ Before installing: identify link endpoints, scheduled maintenance, service owner
 - [Cisco IOS XE 17: SPAN and port mirroring](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/span.html)
 - [Network Detection](../Tradecraft/network-detection.md)
 - [Wireshark](./wireshark.md) & [Wireshark Capture / Display Filter Guide](./wireshark-master-filters.md)
+- [Protocol Library](./Network-CLI/protocols/README.md) (what to look for once the capture exists) & [Network Performance Troubleshooting Playbook](./Network-CLI/troubleshooting/performance.md)
 - [Homelab: Proxmox Security Visibility](../Homelab/proxmox-security-monitoring-visibility.md)
 - [IDS/IPS](../IncidentResponse/IDS%26IPS/readme.md)
 - [Cyberdeck Portable Device Architecture](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md)

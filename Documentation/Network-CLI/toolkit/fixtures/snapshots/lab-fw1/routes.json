@@ -1,0 +1,42 @@
+[
+  {
+    "prefix": "0.0.0.0/0",
+    "protocol": "static",
+    "next_hops": [
+      {
+        "via": "203.0.113.1",
+        "interface": "wan"
+      }
+    ]
+  },
+  {
+    "prefix": "203.0.113.0/30",
+    "protocol": "connected",
+    "next_hops": [
+      {
+        "via": null,
+        "interface": "wan"
+      }
+    ]
+  },
+  {
+    "prefix": "198.51.100.0/30",
+    "protocol": "connected",
+    "next_hops": [
+      {
+        "via": null,
+        "interface": "lan"
+      }
+    ]
+  },
+  {
+    "prefix": "10.10.0.0/16",
+    "protocol": "static",
+    "next_hops": [
+      {
+        "via": "198.51.100.2",
+        "interface": "lan"
+      }
+    ]
+  }
+]

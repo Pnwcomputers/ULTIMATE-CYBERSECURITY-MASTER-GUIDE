@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol Numbers, Ports &amp; Addresses</title>
+<style>
+@page { size: letter portrait; margin: 0.45in; }
+* { box-sizing: border-box; }
+html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 7.6pt; color: #000; background: #fff; }
+body { margin: 0 auto; padding: 0.45in; max-width: 8.5in; }
+header { border-bottom: 1.5pt solid #000; margin-bottom: 5pt; padding-bottom: 3pt; }
+h1 { font-size: 14pt; margin: 0; }
+header p { margin: 1pt 0 0; font-size: 8pt; }
+main { column-count: 3; column-gap: 12pt; }
+section { break-inside: avoid; margin: 0 0 6pt; }
+h2 { font-size: 9pt; margin: 0 0 2pt; padding: 1pt 3pt; background: #e6e6e6; border-left: 3pt solid #000; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 0.5pt solid #777; padding: 1pt 3pt; text-align: left; vertical-align: top; }
+th { background: #f2f2f2; font-weight: 600; }
+tr { break-inside: avoid; }
+code, pre { font-family: Consolas, "DejaVu Sans Mono", Menlo, monospace; font-size: 7pt; }
+code { white-space: nowrap; }
+td code { white-space: normal; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 3pt; border: 0.5pt solid #777; white-space: pre-wrap; }
+ul, ol { margin: 0; padding-left: 13pt; }
+li { margin: 0 0 1pt; }
+p.note { margin: 0; padding: 2pt 3pt; border: 0.5pt solid #000; }
+.field { display: flex; align-items: flex-end; gap: 5pt; height: 17.5pt; }
+.field span { font-weight: 600; font-size: 8pt; white-space: nowrap; }
+.field i { flex: 1; border-bottom: 0.5pt solid #000; }
+i.line { display: block; height: 17.5pt; border-bottom: 0.5pt solid #000; }
+section.blank td { height: 17pt; }
+footer { border-top: 0.5pt solid #000; margin-top: 4pt; padding-top: 2pt; font-size: 6.5pt; }
+@media print { body { padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Protocol Numbers, Ports &amp; Addresses</h1>
+<p>Values assigned by IANA and IEEE unless marked as a common default. Use them to read captures, ACLs and firewall logs.</p>
+</header>
+<main>
+<section>
+<h2>EtherTypes</h2>
+<table>
+<thead><tr><th>Value</th><th>Protocol</th></tr></thead>
+<tbody>
+<tr><td><code>0x0800</code></td><td>IPv4</td></tr>
+<tr><td><code>0x0806</code></td><td>ARP</td></tr>
+<tr><td><code>0x86dd</code></td><td>IPv6</td></tr>
+<tr><td><code>0x8100</code></td><td>802.1Q VLAN tag</td></tr>
+<tr><td><code>0x88a8</code></td><td>802.1ad service tag (QinQ)</td></tr>
+<tr><td><code>0x8809</code></td><td>Slow protocols, including LACP</td></tr>
+<tr><td><code>0x88cc</code></td><td>LLDP</td></tr>
+<tr><td><code>0x888e</code></td><td>802.1X (EAPOL)</td></tr>
+<tr><td><code>0x8847</code></td><td>MPLS unicast</td></tr>
+<tr><td><code>0x8863</code> / <code>0x8864</code></td><td>PPPoE discovery / session</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>IP Protocol Numbers</h2>
+<table>
+<thead><tr><th>No.</th><th>Protocol</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ICMP</td></tr>
+<tr><td>2</td><td>IGMP</td></tr>
+<tr><td>6</td><td>TCP</td></tr>
+<tr><td>17</td><td>UDP</td></tr>
+<tr><td>41</td><td>IPv6 in IPv4</td></tr>
+<tr><td>47</td><td>GRE</td></tr>
+<tr><td>50</td><td>ESP</td></tr>
+<tr><td>51</td><td>AH</td></tr>
+<tr><td>58</td><td>ICMPv6</td></tr>
+<tr><td>89</td><td>OSPF</td></tr>
+<tr><td>112</td><td>VRRP</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Ports: Network Services</h2>
+<table>
+<thead><tr><th>Port</th><th>Service</th></tr></thead>
+<tbody>
+<tr><td>TCP 22</td><td>SSH</td></tr>
+<tr><td>TCP 23</td><td>Telnet (cleartext; avoid)</td></tr>
+<tr><td>TCP 49</td><td>TACACS+</td></tr>
+<tr><td>UDP/TCP 53</td><td>DNS</td></tr>
+<tr><td>UDP 67 / 68</td><td>DHCPv4 server / client</td></tr>
+<tr><td>UDP 69</td><td>TFTP</td></tr>
+<tr><td>UDP 123</td><td>NTP</td></tr>
+<tr><td>UDP 161 / 162</td><td>SNMP / SNMP traps</td></tr>
+<tr><td>TCP 179</td><td>BGP</td></tr>
+<tr><td>TCP 443</td><td>HTTPS, including device web and REST interfaces</td></tr>
+<tr><td>UDP 514</td><td>Syslog</td></tr>
+<tr><td>UDP 546 / 547</td><td>DHCPv6 client / server</td></tr>
+<tr><td>TCP 830</td><td>NETCONF over SSH</td></tr>
+<tr><td>TCP 853</td><td>DNS over TLS</td></tr>
+<tr><td>UDP 1812 / 1813</td><td>RADIUS authentication / accounting</td></tr>
+<tr><td>UDP 5353</td><td>mDNS</td></tr>
+<tr><td>UDP 5355</td><td>LLMNR</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Ports: Tunnels &amp; VPN</h2>
+<table>
+<thead><tr><th>Port</th><th>Service</th></tr></thead>
+<tbody>
+<tr><td>UDP 500</td><td>IKE</td></tr>
+<tr><td>UDP 4500</td><td>IKE and ESP with NAT traversal</td></tr>
+<tr><td>UDP 1701</td><td>L2TP</td></tr>
+<tr><td>UDP 1194</td><td>OpenVPN</td></tr>
+<tr><td>UDP 4789</td><td>VXLAN</td></tr>
+<tr><td>UDP 51820</td><td>WireGuard (common default, not assigned)</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>IPv4 Multicast &amp; Special Addresses</h2>
+<table>
+<thead><tr><th>Address</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><code>224.0.0.1</code></td><td>All hosts on the link</td></tr>
+<tr><td><code>224.0.0.2</code></td><td>All routers on the link</td></tr>
+<tr><td><code>224.0.0.5</code> / <code>.6</code></td><td>OSPF all routers / designated routers</td></tr>
+<tr><td><code>224.0.0.18</code></td><td>VRRP</td></tr>
+<tr><td><code>224.0.0.22</code></td><td>IGMPv3</td></tr>
+<tr><td><code>224.0.0.251</code></td><td>mDNS</td></tr>
+<tr><td><code>224.0.0.252</code></td><td>LLMNR</td></tr>
+<tr><td><code>255.255.255.255</code></td><td>Limited broadcast, used by DHCP clients</td></tr>
+<tr><td><code>169.254.0.0/16</code></td><td>Link-local; a host that got no DHCP lease</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>IPv6 Multicast &amp; Special Addresses</h2>
+<table>
+<thead><tr><th>Address</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><code>ff02::1</code></td><td>All nodes on the link</td></tr>
+<tr><td><code>ff02::2</code></td><td>All routers on the link</td></tr>
+<tr><td><code>ff02::5</code> / <code>::6</code></td><td>OSPFv3 all routers / designated routers</td></tr>
+<tr><td><code>ff02::16</code></td><td>MLDv2 reports</td></tr>
+<tr><td><code>ff02::fb</code></td><td>mDNS</td></tr>
+<tr><td><code>ff02::1:2</code></td><td>DHCPv6 servers and relays</td></tr>
+<tr><td><code>ff02::1:ffXX:XXXX</code></td><td>Solicited-node, used for neighbor resolution</td></tr>
+<tr><td><code>fe80::/10</code></td><td>Link-local</td></tr>
+<tr><td><code>fc00::/7</code></td><td>Unique local</td></tr>
+<tr><td><code>::</code></td><td>Unspecified; source of duplicate address detection</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Layer 2 Destination Addresses</h2>
+<table>
+<thead><tr><th>MAC</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><code>ff:ff:ff:ff:ff:ff</code></td><td>Broadcast</td></tr>
+<tr><td><code>01:80:c2:00:00:00</code></td><td>Spanning tree BPDUs</td></tr>
+<tr><td><code>01:80:c2:00:00:02</code></td><td>Slow protocols, including LACP</td></tr>
+<tr><td><code>01:80:c2:00:00:0e</code></td><td>LLDP</td></tr>
+<tr><td><code>01:00:0c:cc:cc:cc</code></td><td>CDP and other Cisco protocols</td></tr>
+<tr><td><code>01:00:0c:cc:cc:cd</code></td><td>Cisco per-VLAN spanning tree</td></tr>
+<tr><td><code>01:00:5e:…</code></td><td>IPv4 multicast</td></tr>
+<tr><td><code>33:33:…</code></td><td>IPv6 multicast</td></tr>
+<tr><td><code>00:00:5e:00:01:XX</code></td><td>VRRP virtual router, IPv4</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>ICMP Types Worth Knowing</h2>
+<table>
+<thead><tr><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>ICMP 8 / 0</td><td>Echo request / reply</td></tr>
+<tr><td>ICMP 3</td><td>Destination unreachable: code 0 network, 1 host, 3 port, 4 fragmentation needed, 13 administratively prohibited</td></tr>
+<tr><td>ICMP 5</td><td>Redirect</td></tr>
+<tr><td>ICMP 11</td><td>Time exceeded</td></tr>
+<tr><td>ICMPv6 128 / 129</td><td>Echo request / reply</td></tr>
+<tr><td>ICMPv6 1</td><td>Destination unreachable</td></tr>
+<tr><td>ICMPv6 2</td><td>Packet too big</td></tr>
+<tr><td>ICMPv6 3</td><td>Time exceeded</td></tr>
+<tr><td>ICMPv6 133 / 134</td><td>Router solicitation / advertisement</td></tr>
+<tr><td>ICMPv6 135 / 136</td><td>Neighbor solicitation / advertisement</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>DHCPv4 Message Types (Option 53)</h2>
+<table>
+<thead><tr><th>Value</th><th>Message</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Discover</td></tr>
+<tr><td>2</td><td>Offer</td></tr>
+<tr><td>3</td><td>Request</td></tr>
+<tr><td>4</td><td>Decline</td></tr>
+<tr><td>5</td><td>ACK</td></tr>
+<tr><td>6</td><td>NAK</td></tr>
+<tr><td>7</td><td>Release</td></tr>
+<tr><td>8</td><td>Inform</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+<footer>Network CLI library, Ultimate Cybersecurity Master Guide (CC BY 4.0). Compiled from vendor and standards documentation; not tested on live devices. Confirm against your platform and software version. Reviewed 2026-12-11. Generated from sheets.json by build_printables.py; edit the source, not this file.</footer>
+</body>
+</html>

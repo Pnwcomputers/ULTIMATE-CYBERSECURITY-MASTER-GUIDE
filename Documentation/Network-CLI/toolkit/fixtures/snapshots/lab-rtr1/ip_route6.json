@@ -1,0 +1,27 @@
+[
+  {
+    "dst": "2001:db8:0:1::/64",
+    "dev": "eth0",
+    "protocol": "kernel",
+    "metric": 256,
+    "flags": [],
+    "pref": "medium"
+  },
+  {
+    "dst": "2001:db8:0:2::/64",
+    "dev": "eth1",
+    "protocol": "kernel",
+    "metric": 256,
+    "flags": [],
+    "pref": "medium"
+  },
+  {
+    "dst": "default",
+    "gateway": "2001:db8:0:1::1",
+    "dev": "eth0",
+    "protocol": "static",
+    "metric": 1024,
+    "flags": [],
+    "pref": "medium"
+  }
+]

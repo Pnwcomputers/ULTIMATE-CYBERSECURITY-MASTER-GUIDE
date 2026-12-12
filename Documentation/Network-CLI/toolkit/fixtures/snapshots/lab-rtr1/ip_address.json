@@ -1,0 +1,61 @@
+[
+  {
+    "ifindex": 1,
+    "ifname": "lo",
+    "addr_info": [
+      {
+        "family": "inet",
+        "local": "127.0.0.1",
+        "prefixlen": 8,
+        "scope": "global"
+      },
+      {
+        "family": "inet6",
+        "local": "::1",
+        "prefixlen": 128,
+        "scope": "global"
+      }
+    ]
+  },
+  {
+    "ifindex": 2,
+    "ifname": "eth0",
+    "addr_info": [
+      {
+        "family": "inet",
+        "local": "198.51.100.2",
+        "prefixlen": 30,
+        "scope": "global"
+      },
+      {
+        "family": "inet6",
+        "local": "2001:db8:0:1::2",
+        "prefixlen": 64,
+        "scope": "global"
+      }
+    ]
+  },
+  {
+    "ifindex": 3,
+    "ifname": "eth1",
+    "addr_info": [
+      {
+        "family": "inet",
+        "local": "192.0.2.1",
+        "prefixlen": 28,
+        "scope": "global"
+      },
+      {
+        "family": "inet6",
+        "local": "2001:db8:0:2::1",
+        "prefixlen": 64,
+        "scope": "global"
+      }
+    ]
+  },
+  {
+    "ifindex": 4,
+    "ifname": "eth2",
+    "addr_info": []
+  }
+]

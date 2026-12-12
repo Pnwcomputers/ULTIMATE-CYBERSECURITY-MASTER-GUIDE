@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**635 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**676 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -22,7 +22,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cryptography | 17 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
-| Documentation | 92 | [Open section](#documentation) |
+| Documentation | 133 | [Open section](#documentation) |
 | Hardening | 11 | [Open section](#hardening) |
 | HardwareHacking | 20 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
@@ -341,24 +341,65 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [LinuxCheatSheet.md](./Documentation/LinuxCheatSheet.md) | `Documentation/LinuxCheatSheet.md` |
 | [Locksport.md](./Documentation/Locksport.md) | `Documentation/Locksport.md` |
 | [README — Documentation/Network-CLI](./Documentation/Network-CLI/README.md) | `Documentation/Network-CLI/README.md` |
+| [Network-CLI/arista-eos.md](./Documentation/Network-CLI/arista-eos.md) | `Documentation/Network-CLI/arista-eos.md` |
 | [Network-CLI/aruba-aos-cx.md](./Documentation/Network-CLI/aruba-aos-cx.md) | `Documentation/Network-CLI/aruba-aos-cx.md` |
 | [Network-CLI/aruba-aos8.md](./Documentation/Network-CLI/aruba-aos8.md) | `Documentation/Network-CLI/aruba-aos8.md` |
 | [Network-CLI/automation-labs.md](./Documentation/Network-CLI/automation-labs.md) | `Documentation/Network-CLI/automation-labs.md` |
 | [Network-CLI/cheat-sheet.md](./Documentation/Network-CLI/cheat-sheet.md) | `Documentation/Network-CLI/cheat-sheet.md` |
+| [Network-CLI/check-point-gaia.md](./Documentation/Network-CLI/check-point-gaia.md) | `Documentation/Network-CLI/check-point-gaia.md` |
 | [Network-CLI/cisco-asa.md](./Documentation/Network-CLI/cisco-asa.md) | `Documentation/Network-CLI/cisco-asa.md` |
+| [Network-CLI/cisco-business.md](./Documentation/Network-CLI/cisco-business.md) | `Documentation/Network-CLI/cisco-business.md` |
 | [Network-CLI/cisco-ios-xe.md](./Documentation/Network-CLI/cisco-ios-xe.md) | `Documentation/Network-CLI/cisco-ios-xe.md` |
 | [Network-CLI/cisco-ios-xr.md](./Documentation/Network-CLI/cisco-ios-xr.md) | `Documentation/Network-CLI/cisco-ios-xr.md` |
 | [Network-CLI/cisco-nx-os.md](./Documentation/Network-CLI/cisco-nx-os.md) | `Documentation/Network-CLI/cisco-nx-os.md` |
 | [Network-CLI/configuration-management.md](./Documentation/Network-CLI/configuration-management.md) | `Documentation/Network-CLI/configuration-management.md` |
+| [Network-CLI/dell-os10.md](./Documentation/Network-CLI/dell-os10.md) | `Documentation/Network-CLI/dell-os10.md` |
 | [Network-CLI/edgeos.md](./Documentation/Network-CLI/edgeos.md) | `Documentation/Network-CLI/edgeos.md` |
 | [Network-CLI/fortios.md](./Documentation/Network-CLI/fortios.md) | `Documentation/Network-CLI/fortios.md` |
+| [Network-CLI/frrouting.md](./Documentation/Network-CLI/frrouting.md) | `Documentation/Network-CLI/frrouting.md` |
 | [Network-CLI/juniper-junos.md](./Documentation/Network-CLI/juniper-junos.md) | `Documentation/Network-CLI/juniper-junos.md` |
+| [README — Documentation/Network-CLI/labs](./Documentation/Network-CLI/labs/README.md) | `Documentation/Network-CLI/labs/README.md` |
+| [Network-CLI/labs/lab-platforms.md](./Documentation/Network-CLI/labs/lab-platforms.md) | `Documentation/Network-CLI/labs/lab-platforms.md` |
 | [Network-CLI/linux-networking.md](./Documentation/Network-CLI/linux-networking.md) | `Documentation/Network-CLI/linux-networking.md` |
 | [Network-CLI/mikrotik-routeros.md](./Documentation/Network-CLI/mikrotik-routeros.md) | `Documentation/Network-CLI/mikrotik-routeros.md` |
+| [Network-CLI/open-vswitch.md](./Documentation/Network-CLI/open-vswitch.md) | `Documentation/Network-CLI/open-vswitch.md` |
+| [Network-CLI/openbsd.md](./Documentation/Network-CLI/openbsd.md) | `Documentation/Network-CLI/openbsd.md` |
 | [Network-CLI/openwrt.md](./Documentation/Network-CLI/openwrt.md) | `Documentation/Network-CLI/openwrt.md` |
 | [Network-CLI/opnsense.md](./Documentation/Network-CLI/opnsense.md) | `Documentation/Network-CLI/opnsense.md` |
+| [Network-CLI/palo-alto-pan-os.md](./Documentation/Network-CLI/palo-alto-pan-os.md) | `Documentation/Network-CLI/palo-alto-pan-os.md` |
 | [Network-CLI/pfsense.md](./Documentation/Network-CLI/pfsense.md) | `Documentation/Network-CLI/pfsense.md` |
+| [README — Documentation/Network-CLI/printables](./Documentation/Network-CLI/printables/README.md) | `Documentation/Network-CLI/printables/README.md` |
+| [README — Documentation/Network-CLI/protocols](./Documentation/Network-CLI/protocols/README.md) | `Documentation/Network-CLI/protocols/README.md` |
+| [Network-CLI/protocols/arp.md](./Documentation/Network-CLI/protocols/arp.md) | `Documentation/Network-CLI/protocols/arp.md` |
+| [Network-CLI/protocols/bgp.md](./Documentation/Network-CLI/protocols/bgp.md) | `Documentation/Network-CLI/protocols/bgp.md` |
+| [Network-CLI/protocols/dhcp.md](./Documentation/Network-CLI/protocols/dhcp.md) | `Documentation/Network-CLI/protocols/dhcp.md` |
+| [Network-CLI/protocols/dns.md](./Documentation/Network-CLI/protocols/dns.md) | `Documentation/Network-CLI/protocols/dns.md` |
+| [Network-CLI/protocols/ethernet-vlan.md](./Documentation/Network-CLI/protocols/ethernet-vlan.md) | `Documentation/Network-CLI/protocols/ethernet-vlan.md` |
+| [Network-CLI/protocols/ipsec-ike.md](./Documentation/Network-CLI/protocols/ipsec-ike.md) | `Documentation/Network-CLI/protocols/ipsec-ike.md` |
+| [Network-CLI/protocols/ipv4-icmp.md](./Documentation/Network-CLI/protocols/ipv4-icmp.md) | `Documentation/Network-CLI/protocols/ipv4-icmp.md` |
+| [Network-CLI/protocols/ipv6-ndp.md](./Documentation/Network-CLI/protocols/ipv6-ndp.md) | `Documentation/Network-CLI/protocols/ipv6-ndp.md` |
+| [Network-CLI/protocols/lldp-lacp.md](./Documentation/Network-CLI/protocols/lldp-lacp.md) | `Documentation/Network-CLI/protocols/lldp-lacp.md` |
+| [Network-CLI/protocols/ospf.md](./Documentation/Network-CLI/protocols/ospf.md) | `Documentation/Network-CLI/protocols/ospf.md` |
+| [Network-CLI/protocols/stp.md](./Documentation/Network-CLI/protocols/stp.md) | `Documentation/Network-CLI/protocols/stp.md` |
+| [Network-CLI/protocols/tcp-udp.md](./Documentation/Network-CLI/protocols/tcp-udp.md) | `Documentation/Network-CLI/protocols/tcp-udp.md` |
+| [Network-CLI/protocols/tunnels.md](./Documentation/Network-CLI/protocols/tunnels.md) | `Documentation/Network-CLI/protocols/tunnels.md` |
+| [Network-CLI/proxmox-ve.md](./Documentation/Network-CLI/proxmox-ve.md) | `Documentation/Network-CLI/proxmox-ve.md` |
 | [Network-CLI/python-network-automation.md](./Documentation/Network-CLI/python-network-automation.md) | `Documentation/Network-CLI/python-network-automation.md` |
+| [Network-CLI/sonic.md](./Documentation/Network-CLI/sonic.md) | `Documentation/Network-CLI/sonic.md` |
+| [Network-CLI/sonicwall-sonicos.md](./Documentation/Network-CLI/sonicwall-sonicos.md) | `Documentation/Network-CLI/sonicwall-sonicos.md` |
+| [README — Documentation/Network-CLI/toolkit](./Documentation/Network-CLI/toolkit/README.md) | `Documentation/Network-CLI/toolkit/README.md` |
+| [Network-CLI/tp-link-omada.md](./Documentation/Network-CLI/tp-link-omada.md) | `Documentation/Network-CLI/tp-link-omada.md` |
+| [README — Documentation/Network-CLI/troubleshooting](./Documentation/Network-CLI/troubleshooting/README.md) | `Documentation/Network-CLI/troubleshooting/README.md` |
+| [Network-CLI/troubleshooting/connectivity.md](./Documentation/Network-CLI/troubleshooting/connectivity.md) | `Documentation/Network-CLI/troubleshooting/connectivity.md` |
+| [Network-CLI/troubleshooting/dns-dhcp.md](./Documentation/Network-CLI/troubleshooting/dns-dhcp.md) | `Documentation/Network-CLI/troubleshooting/dns-dhcp.md` |
+| [Network-CLI/troubleshooting/ipv6.md](./Documentation/Network-CLI/troubleshooting/ipv6.md) | `Documentation/Network-CLI/troubleshooting/ipv6.md` |
+| [Network-CLI/troubleshooting/mtu.md](./Documentation/Network-CLI/troubleshooting/mtu.md) | `Documentation/Network-CLI/troubleshooting/mtu.md` |
+| [Network-CLI/troubleshooting/nat.md](./Documentation/Network-CLI/troubleshooting/nat.md) | `Documentation/Network-CLI/troubleshooting/nat.md` |
+| [Network-CLI/troubleshooting/performance.md](./Documentation/Network-CLI/troubleshooting/performance.md) | `Documentation/Network-CLI/troubleshooting/performance.md` |
+| [Network-CLI/troubleshooting/routing.md](./Documentation/Network-CLI/troubleshooting/routing.md) | `Documentation/Network-CLI/troubleshooting/routing.md` |
+| [Network-CLI/troubleshooting/stp.md](./Documentation/Network-CLI/troubleshooting/stp.md) | `Documentation/Network-CLI/troubleshooting/stp.md` |
+| [Network-CLI/troubleshooting/vlan.md](./Documentation/Network-CLI/troubleshooting/vlan.md) | `Documentation/Network-CLI/troubleshooting/vlan.md` |
+| [Network-CLI/troubleshooting/vpn.md](./Documentation/Network-CLI/troubleshooting/vpn.md) | `Documentation/Network-CLI/troubleshooting/vpn.md` |
 | [Network-CLI/unifi.md](./Documentation/Network-CLI/unifi.md) | `Documentation/Network-CLI/unifi.md` |
 | [Network-CLI/vyos.md](./Documentation/Network-CLI/vyos.md) | `Documentation/Network-CLI/vyos.md` |
 | [Network-CLI/windows-networking.md](./Documentation/Network-CLI/windows-networking.md) | `Documentation/Network-CLI/windows-networking.md` |

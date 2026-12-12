@@ -49,6 +49,7 @@ These run real tools against synthetic fixtures so the guides' claims are reprod
 | [rust-labs.yml](./rust-labs.yml) | Rust lab workspace: fmt, Clippy and tests |
 | [cad-mechanisms.yml](./cad-mechanisms.yml) | OpenSCAD renders, exports and clash checks |
 | [wids-lab-tests.yml](./wids-lab-tests.yml) · [wireshark-filters.yml](./wireshark-filters.yml) | Wireless IDS fixtures and the Wireshark filter catalog |
+| [network-cli.yml](./network-cli.yml) | Network CLI library: toolkit tests on fixtures and mocks, protocol-library display filters compiled by TShark, static lab validation and one run of the Linux namespace lab on the runner |
 | [cyberdeck-public.yml](./cyberdeck-public.yml) · [cm5-parrot-checks.yml](./cm5-parrot-checks.yml) | Cyberdeck public reference and uConsole setup scripts |
 
 ## Scheduled maintenance workers

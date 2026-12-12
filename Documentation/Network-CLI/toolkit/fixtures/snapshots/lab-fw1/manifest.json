@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "device": "lab-fw1",
+  "platform": "normalized",
+  "collected_at": "2026-12-01T18:00:00Z",
+  "complete": true,
+  "source": "synthetic fixture",
+  "outputs": {
+    "version": "version.json",
+    "interfaces": "interfaces.json",
+    "vlans": "vlans.json",
+    "routes": "routes.json",
+    "neighbors": "neighbors.json"
+  }
+}
