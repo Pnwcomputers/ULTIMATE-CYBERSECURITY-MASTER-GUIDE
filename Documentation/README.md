@@ -5,7 +5,7 @@
 | Resource | Best for |
 |---|---|
 | [Find every reference](../DOCUMENTATION_INDEX.md) | Complete documentation catalog |
-| [Network device CLI reference](./Network-CLI/README.md) | OpenWrt, MikroTik RouterOS and Cisco commands and cheat sheets |
+| [Network device CLI reference](./Network-CLI/README.md) | OpenWrt, MikroTik, Cisco, UniFi, EdgeOS, pfSense, OPNsense and Junos commands and cheat sheets |
 | [CLI field commands](./devhints-cli-field-reference.md) | Command-line and operations reference |
 | [Portable device guides](./portable-device-checkouts.md) | Hardware selection and checkouts |
 | [Check lab evidence](./LAB-VERIFICATION-MATRIX.md) | Scope and verification limitations |

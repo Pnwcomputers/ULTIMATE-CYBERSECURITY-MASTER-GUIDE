@@ -25,6 +25,32 @@ Read-only inspection unless labeled otherwise. Cisco examples target IOS/IOS XE;
 | Config change review | `uci changes` | `/system/history/print` | Compare running and startup configs securely |
 | Active lab ping | `ping -c 3 192.0.2.2` | `/ping 192.0.2.2 count=3` | `ping 192.0.2.2` |
 
+## Additional platforms — operational inspection
+
+| Task | UniFi Linux shell (if available) | EdgeOS operational mode | Junos operational mode |
+|---|---|---|---|
+| Version | Controller device details | `show version` | `show version` |
+| Link state | `ip link show` | `show interfaces` | `show interfaces terse` |
+| Routes | `ip route show` | `show ip route` | `show route` |
+| Neighbors | `ip neigh show` | `show arp` | `show arp no-resolve` |
+| VLANs | Controller and `bridge vlan show` | Configuration and interface status | `show vlans` (switches) |
+| Firewall | Controller policy | `show firewall` | `show firewall`; SRX `show security policies` |
+| Configuration | Controller backup | `show configuration commands` | `show configuration` |
+| Logs | Controller or supported device log utility | `show log` | `show log messages` |
+
+| Task | pfSense / OPNsense FreeBSD shell |
+|---|---|
+| Interfaces | `ifconfig -a` |
+| IPv4 routes | `netstat -rn -f inet` |
+| IPv6 routes | `netstat -rn -f inet6` |
+| ARP / NDP | `arp -an`, `ndp -an` |
+| PF status | `pfctl -si` |
+| Filter rules / NAT | `pfctl -sr`, `pfctl -sn` |
+| States | `pfctl -ss` (sensitive) |
+| Listening sockets | `sockstat -46l` |
+
+See [UniFi](unifi.md), [EdgeOS](edgeos.md), [pfSense](pfsense.md), [OPNsense](opnsense.md), [Junos](juniper-junos.md) and [Python automation](python-network-automation.md) for platform boundaries and sources.
+
 ## Change-control reminders
 
 | Task (state-changing or sensitive) | OpenWrt | RouterOS | IOS/XE |
@@ -33,6 +59,13 @@ Read-only inspection unless labeled otherwise. Cisco examples target IOS/IOS XE;
 | Apply | Commit specific UCI package and reload relevant service | Immediate | Immediate running state |
 | Persist | `uci commit PACKAGE` | Normally automatic | `copy running-config startup-config` |
 | Roll back | Revert uncommitted edit or restore previous committed values | Safe Mode or documented restore | Supported configure replace or inverse change |
+
+| Platform | Apply and persist | Recovery |
+|---|---|---|
+| UniFi | Supported controller UI/API | System/Network backup and approved inverse change |
+| EdgeOS | Candidate commit, then save | Discard staged edits; documented restore for applied changes |
+| pfSense / OPNsense | Supported appliance configuration workflow | Protected configuration backup and documented restore |
+| Junos | Candidate commit; confirmed commit where appropriate | Rollback timer or selected prior configuration plus commit |
 
 Do not execute a save, reload, reset, restore, package install, firewall modification or VLAN change without explicit scope, backups and recovery access. Config exports and logs may expose secrets. Verify with independent authorized endpoint tests, not counters alone.
 
