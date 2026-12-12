@@ -69,6 +69,9 @@ jobs:
       - name: Filter catalog matches the protocol pages
         working-directory: ${{ env.NETCLI_DIR }}/protocols
         run: python -B filter_catalog.py
+      - name: Synthetic capture and recorded filter results unit tests
+        working-directory: ${{ env.NETCLI_DIR }}/protocols
+        run: python -B -m unittest discover -s . -p 'test_*.py' -v
       - name: Printable sheets match sheets.json
         working-directory: ${{ env.NETCLI_DIR }}/printables
         run: python -B build_printables.py
@@ -77,7 +80,7 @@ jobs:
         run: python -B -m unittest discover -s . -p 'test_*.py' -v
 
   display-filters:
-    name: Compile every protocol-library display filter with TShark
+    name: Compile every protocol-library display filter and run it against a synthetic capture
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -96,6 +99,9 @@ jobs:
           sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark
       - name: Compile every display filter expression
         run: python -B tools/check_wireshark_filters.py --catalog "$NETCLI_DIR/protocols/wireshark-filters.tsv"
+      - name: Every filter selects the recorded frames of the synthetic capture
+        working-directory: ${{ env.NETCLI_DIR }}/protocols
+        run: python -B capture_check.py
 
   namespace-lab:
     name: Build, test and remove the namespace lab

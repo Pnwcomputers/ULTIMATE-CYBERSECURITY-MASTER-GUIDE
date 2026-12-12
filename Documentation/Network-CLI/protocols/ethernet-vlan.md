@@ -56,12 +56,12 @@ Preamble and start-of-frame delimiter are not shown and are not captured. Most c
 | `eth.addr == 02:00:5e:00:53:01` | Frames to or from one MAC address |
 | `eth.dst == ff:ff:ff:ff:ff:ff` | Broadcast frames |
 | `eth.dst.ig == 1` | Broadcast and multicast frames (group bit set) |
-| `eth.type == 0x0806` | Frames by EtherType, here ARP |
+| `eth.type == 0x0806` | Frames by outer EtherType, here untagged ARP. A tagged ARP frame has the outer type `0x8100`; `arp` finds both |
 | `vlan` | Frames that carry an 802.1Q tag |
 | `vlan.id == 10` | Frames tagged for VLAN 10 |
 | `vlan.priority >= 5` | Frames marked with high 802.1p priority |
-| `vlan.etype == 0x8100` | Double-tagged frames (a tag inside a tag) |
-| `eth.type == 0x88a8` | 802.1ad service-tagged frames |
+| `vlan.etype == 0x8100` | Double-tagged frames in which both tags use `0x8100`, the VLAN-hopping pattern |
+| `eth.type == 0x88a8` | 802.1ad service-tagged (QinQ) frames. Wireshark dissects that outer tag as `ieee8021ad`, so `vlan.etype` does not see it |
 | `frame.len > 1518 and not vlan` | Oversize untagged frames, often capture offload artefacts or jumbo frames |
 
 A capture taken on an access port, or on a host whose driver strips tags, shows no VLAN tags even when the trunk carries them. Capture on the trunk or a SPAN/TAP that preserves tags before concluding a tag is missing. See [network TAPs and SPAN](../../network-taps-and-packet-visibility.md).
