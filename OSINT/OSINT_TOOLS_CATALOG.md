@@ -43,6 +43,7 @@ The catalog lists the following tools for manual selection and review. Their pre
 | :--- | :--- | :--- |
 | [**theHarvester**](https://github.com/laramies/theHarvester) | Recon | Email, subdomain, and host harvesting. |
 | [**Sherlock**](https://github.com/sherlock-project/sherlock) | Social | Username search across configured services; results require independent identity verification. |
+| [**UserSearch**](https://usersearch.com/) (Analytix Labs Ltd) | Hosted OSINT | Web-based research service; vendor lists free username and email searches with an account, and paid plans/credits for premium sources. Review provider privacy terms, use within lawful scope, and independently corroborate results. |
 | [**Xquik**](https://github.com/Xquik-dev/x-twitter-scraper) | Social | X/Twitter search, profile lookup, follower export, and monitoring. |
 | [**Recon-ng**](https://github.com/lanmaster53/recon-ng) | Framework | Modular web-reconnaissance and data management. |
 | [**Amass**](https://github.com/owasp-amass/amass) | Infrastructure | In-depth DNS enumeration and attack surface mapping. |
