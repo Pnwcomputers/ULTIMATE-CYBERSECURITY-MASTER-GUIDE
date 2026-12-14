@@ -33,7 +33,7 @@
 | Start with | Best for |
 |---|---|
 | [Start Here](./START_HERE.md) | Role-based learning and practical starting points |
-| [Browse by area](#-navigate-by-area) | Topic hubs and related guides |
+| [Browse By Area](#-navigate-by-area) | Topic hubs and related guides |
 | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) | Every indexed Markdown page |
 | [Programming Hub](./Programming/README.md) | Scripts, development environments, AI coding and testing |
 | [Project Wiki](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/wiki) | Readable online reference |
