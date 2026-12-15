@@ -28,8 +28,10 @@ Include:
 - Steps to reproduce if applicable
 - Your assessment of severity
 
-You'll receive a response within **72 hours**. If the issue is confirmed, it will be addressed
-and you'll be credited in the fix commit (unless you prefer anonymity).
+This guide is maintained by one person at Pacific Northwest Computers. Reports are read and
+handled as quickly as possible, but there is no guaranteed response time. If the issue is
+confirmed, it will be addressed and you'll be credited in the fix commit (unless you prefer
+anonymity).
 
 ---
 
