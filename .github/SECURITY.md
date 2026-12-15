@@ -19,8 +19,7 @@ Security concerns fall into two categories:
 If you find something in this repo that poses a genuine security risk - a script behaving
 dangerously, accidentally committed sensitive data, or similar - please report it privately:
 
-**Preferred:** open a [GitHub Security Advisory](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/security/advisories/new) on this repo (private to maintainers).
-**Alternative:** email the address listed on the maintainer's GitHub profile ([@Pnwcomputers](https://github.com/Pnwcomputers)).
+**Email:** **pnwcomputers@pm.me**
 **Subject line:** `[SECURITY] ULTIMATE-CYBERSECURITY-MASTER-GUIDE - brief description`
 
 Include:
@@ -58,4 +57,5 @@ The following are **not** security vulnerabilities in this repo:
 ## 📬 Contact
 
 **Pacific Northwest Computers (PNWC)**  
+Email: pnwcomputers@pm.me  
 GitHub: [@Pnwcomputers](https://github.com/Pnwcomputers)
