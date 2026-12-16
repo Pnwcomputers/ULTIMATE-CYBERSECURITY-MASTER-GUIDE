@@ -1,5 +1,7 @@
 # 🔐 Cryptography
 
+**Historical reading companion:** [Security principles revisited](../CaseStudies/Stealing-the-Network/laws-of-security.md) distinguishes encoding, encryption, authenticated key exchange and credential storage.
+
 <div align="center">
 
 **Practical Cryptography Reference: Algorithms, Applied Use, and What to Avoid**
