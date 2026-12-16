@@ -1,5 +1,7 @@
 # 🛡️ Hardening & Defensive Baselines
 
+**Security engineering principles:** [Stealing the Network — Laws of Security revisited](../CaseStudies/Stealing-the-Network/laws-of-security.md) translates historical propositions into modern control verification.
+
 <div align="center">
 
 **Secure defaults, patching discipline and the everyday controls that stop most intrusions**
