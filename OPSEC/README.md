@@ -1,5 +1,9 @@
 # 🔒 OPSEC (Operational Security)
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Fictional identity and investigation study:** [Stealing the Network defensive controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) emphasizes privacy, corroboration and identity verification.
 
 **Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md) · [Program lifecycle & self-cleanup](../Programming/program-lifecycle-and-cleanup.md).
@@ -532,4 +536,8 @@ Neither is a substitute for Whonix/Tails identity separation, nor does encryptio
 
 _Whonix/Tails comparison reviewed: 2026-09-30. Off-grid project references checked: 2026-10-26. Hardware installation and isolation tests were not performed for this README update._
 
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

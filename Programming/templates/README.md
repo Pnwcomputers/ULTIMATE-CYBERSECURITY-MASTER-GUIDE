@@ -1,5 +1,20 @@
 # Script Templates: Safe Starting Points
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Programming-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Handbook/README.md) · [Applied reference](../Handbook/project-templates.md).
 
 **Development resources:** [CLI & development environment setup](../development-environment.md) · [Program lifecycle & self-cleanup](../program-lifecycle-and-cleanup.md).
@@ -72,3 +87,9 @@ Invoke-ScriptAnalyzer -Path .\Programming -Recurse -Severity Warning,Error
 
 ---
 [⬅️ Programming Hub](../README.md) | [Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->
