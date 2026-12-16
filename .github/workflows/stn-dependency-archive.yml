@@ -1,0 +1,108 @@
+name: STN dependency archive and offline restore (explicit run)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  LAB: CaseStudies/Stealing-the-Network/labs/expanded-evidence
+  WAZUH: wazuh/wazuh-manager:4.14.11@sha256:3d0e5752ea98cb3b036530074cd9851dce6ab1fa01122e0d939226b766389a6d
+  ZEEK: zeek/zeek:9.0.2@sha256:3e411089767bdcb3c5e6c07c1326d8bbad95a7a5515c7fc345ca48373ca66366
+  SNORT: ciscotalos/snort3@sha256:f15f714fd61ade114b1039687dd43352cae26cd6401b89f2b03404e0d21e322f
+
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build reviewed runtime and save full image layers
+        run: |
+          set -euo pipefail
+          config="$(mktemp -d "$RUNNER_TEMP/stn-docker-config.XXXXXX")"
+          printf '%s\n' '{"auths":{"https://index.docker.io/v1/":{}}}' > "$config/config.json"
+          export DOCKER_CONFIG="$config"
+          ctx="$(mktemp -d)"
+          cp "$LAB/archive-runtime.Dockerfile" "$ctx/Dockerfile"
+          cp IncidentResponse/DetectionEngineering/labs/wazuh-suricata/requirements-lab.txt "$ctx/"
+          docker build --platform linux/amd64 -t pnwc-stn-archive/runtime:locked "$ctx"
+          dest="$RUNNER_TEMP/stn-archive"
+          mkdir "$dest"
+          printf 'alias\tsource\timage_id\n' > "$dest/images.tsv"
+          for pair in "wazuh|$WAZUH" "zeek|$ZEEK" "snort|$SNORT"; do
+            name="${pair%%|*}"
+            source="${pair#*|}"
+            alias="pnwc-stn-archive/$name:locked"
+            docker pull --platform linux/amd64 "$source"
+            docker tag "$source" "$alias"
+            printf '%s\t%s\t%s\n' "$alias" "$source" "$(docker image inspect "$source" --format '{{.Id}}')" >> "$dest/images.tsv"
+          done
+          runtime=pnwc-stn-archive/runtime:locked
+          printf '%s\t%s\t%s\n' "$runtime" "build:$GITHUB_SHA" "$(docker image inspect "$runtime" --format '{{.Id}}')" >> "$dest/images.tsv"
+          docker run --rm --pull never --network none --entrypoint cat "$runtime" /opt/evidence/dpkg.tsv > "$dest/dpkg.tsv"
+          docker run --rm --pull never --network none --entrypoint cat "$runtime" /opt/evidence/python-freeze.txt > "$dest/python-freeze.txt"
+          docker version > "$dest/docker-version.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$dest/source-commit.txt"
+          docker save "$runtime" pnwc-stn-archive/wazuh:locked pnwc-stn-archive/zeek:locked pnwc-stn-archive/snort:locked | gzip -1 > "$dest/images.tar.gz"
+          (cd "$dest" && sha256sum -- images.tar.gz images.tsv dpkg.tsv python-freeze.txt docker-version.txt source-commit.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stn-runtime-archive-${{ github.run_id }}
+          path: ${{ runner.temp }}/stn-archive/
+          compression-level: 0
+          retention-days: 30
+  restore:
+    needs: archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Download archive and verify clean-runner restoration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/stn-archive"
+          gh run download "$GITHUB_RUN_ID" --name "stn-runtime-archive-$GITHUB_RUN_ID" --dir "$dest"
+          (cd "$dest" && sha256sum --check --strict SHA256SUMS)
+          test "$(cat "$dest/source-commit.txt")" = "$GITHUB_SHA"
+          while IFS=$'\t' read -r alias source id; do
+            test "$alias" = alias && continue
+            if docker image inspect "$alias" >/dev/null 2>&1 || docker image inspect "$id" >/dev/null 2>&1; then
+              echo "Expected a clean runner, image already present: $alias" >&2
+              exit 1
+            fi
+          done < "$dest/images.tsv"
+          docker load -i "$dest/images.tar.gz"
+          while IFS=$'\t' read -r alias source id; do
+            test "$alias" = alias && continue
+            test "$(docker image inspect "$alias" --format '{{.Id}}')" = "$id"
+          done < "$dest/images.tsv"
+          mkdir "$RUNNER_TEMP/stn-restored"
+          docker run --rm --pull never --network none --cap-drop ALL \
+            -v "$PWD:/repo:ro" -v "$RUNNER_TEMP/stn-restored:/evidence" \
+            --workdir "/repo/$LAB" pnwc-stn-archive/runtime:locked \
+            python -B verify_tsk.py /evidence/tsk.json
+          docker run --rm --pull never --network none --cap-drop ALL \
+            --entrypoint bash pnwc-stn-archive/runtime:locked -ec \
+            'cd /opt/evidence/wheels && sha256sum -c ../wheel-sha256.txt && python -m venv /tmp/restore && /tmp/restore/bin/python -m pip install --no-index --find-links=. -r ../requirements-lab.txt pySigma-backend-sqlite==2.1.1 volatility3==2.28.2 && /tmp/restore/bin/python -m pip check && /tmp/restore/bin/python -m pip freeze | diff - /opt/evidence/python-freeze.txt'
+          docker run --rm --pull never --network none --cap-drop ALL --entrypoint /usr/local/zeek/bin/zeek pnwc-stn-archive/zeek:locked --version
+          docker run --rm --pull never --network none --cap-drop ALL --entrypoint /bin/sh pnwc-stn-archive/snort:locked -ec 'snort -V'
+          docker run --rm --pull never --network none --entrypoint /var/ossec/bin/wazuh-control pnwc-stn-archive/wazuh:locked info
+          cp "$dest/images.tsv" "$RUNNER_TEMP/stn-restored/"
+          printf 'Archive SHA-256 and image IDs verified; wheelhouse reinstalled offline; TSK recovery and vendor version checks passed. Full restored multi-engine replay is not established by this check.\n' > "$RUNNER_TEMP/stn-restored/scope.txt"
+      - name: Upload restored runtime evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stn-restore-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/stn-restored/
+          if-no-files-found: warn
+          retention-days: 30
