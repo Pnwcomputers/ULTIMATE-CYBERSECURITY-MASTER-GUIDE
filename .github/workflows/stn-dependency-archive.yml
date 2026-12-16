@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Build reviewed runtime and save full image layers
@@ -50,7 +50,7 @@ jobs:
           printf '%s\n' "$GITHUB_SHA" > "$dest/source-commit.txt"
           docker save "$runtime" pnwc-stn-archive/wazuh:locked pnwc-stn-archive/zeek:locked pnwc-stn-archive/snort:locked | gzip -1 > "$dest/images.tar.gz"
           (cd "$dest" && sha256sum -- images.tar.gz images.tsv dpkg.tsv python-freeze.txt docker-version.txt source-commit.txt > SHA256SUMS)
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: stn-runtime-archive-${{ github.run_id }}
           path: ${{ runner.temp }}/stn-archive/
@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Download archive and verify clean-runner restoration
@@ -73,7 +73,7 @@ jobs:
           gh run download "$GITHUB_RUN_ID" --name "stn-runtime-archive-$GITHUB_RUN_ID" --dir "$dest"
           (cd "$dest" && sha256sum --check --strict SHA256SUMS)
           test "$(cat "$dest/source-commit.txt")" = "$GITHUB_SHA"
-          while IFS=$'\t' read -r alias source id; do
+          while IFS=$'\t' read -r alias _source id; do
             test "$alias" = alias && continue
             if docker image inspect "$alias" >/dev/null 2>&1 || docker image inspect "$id" >/dev/null 2>&1; then
               echo "Expected a clean runner, image already present: $alias" >&2
@@ -81,7 +81,7 @@ jobs:
             fi
           done < "$dest/images.tsv"
           docker load -i "$dest/images.tar.gz"
-          while IFS=$'\t' read -r alias source id; do
+          while IFS=$'\t' read -r alias _source id; do
             test "$alias" = alias && continue
             test "$(docker image inspect "$alias" --format '{{.Id}}')" = "$id"
           done < "$dest/images.tsv"
@@ -94,13 +94,13 @@ jobs:
             --entrypoint bash pnwc-stn-archive/runtime:locked -ec \
             'cd /opt/evidence/wheels && sha256sum -c ../wheel-sha256.txt && python -m venv /tmp/restore && /tmp/restore/bin/python -m pip install --no-index --find-links=. -r ../requirements-lab.txt pySigma-backend-sqlite==2.1.1 volatility3==2.28.2 && /tmp/restore/bin/python -m pip check && /tmp/restore/bin/python -m pip freeze | diff - /opt/evidence/python-freeze.txt'
           docker run --rm --pull never --network none --cap-drop ALL --entrypoint /usr/local/zeek/bin/zeek pnwc-stn-archive/zeek:locked --version
-          docker run --rm --pull never --network none --cap-drop ALL --entrypoint /bin/sh pnwc-stn-archive/snort:locked -ec 'snort -V'
+          docker run --rm --pull never --network none --cap-drop ALL --entrypoint /bin/sh pnwc-stn-archive/snort:locked -ec '/home/snorty/snort3/bin/snort -V'
           docker run --rm --pull never --network none --entrypoint /var/ossec/bin/wazuh-control pnwc-stn-archive/wazuh:locked info
           cp "$dest/images.tsv" "$RUNNER_TEMP/stn-restored/"
           printf 'Archive SHA-256 and image IDs verified; wheelhouse reinstalled offline; TSK recovery and vendor version checks passed. Full restored multi-engine replay is not established by this check.\n' > "$RUNNER_TEMP/stn-restored/scope.txt"
       - name: Upload restored runtime evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: stn-restore-evidence-${{ github.run_id }}
           path: ${{ runner.temp }}/stn-restored/
