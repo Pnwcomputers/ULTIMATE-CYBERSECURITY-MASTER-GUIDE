@@ -41,13 +41,13 @@ tshark -n -r expanded-output/wireless.pcap -Y 'wlan.fc.type_subtype == 8' -T fie
 
 ## Zeek Automation
 
-[Custom Zeek policy](./labs/expanded-evidence/rules/stn-dns.zeek) uses the documented Zeek 8.0.9 DNS request event and emits one benign marker for the original DNS-positive fixture; the near miss and ordinary query should emit none. The runner checks the query names and joins DNS rows to conn.log by uid within each replay. These are expected results, not observed Zeek results.
+[Custom Zeek policy](./labs/expanded-evidence/rules/stn-dns.zeek) uses the documented Zeek 9.0.2 DNS request event and emits one benign marker for the original DNS-positive fixture; the near miss and ordinary query should emit none. The runner checks the query names and joins DNS rows to conn.log by uid within each replay. These are expected results, not observed Zeek results.
 
 ```bash
 python -B CaseStudies/Stealing-the-Network/labs/expanded-evidence/run_expanded.py --zeek --evidence zeek-evidence.json
 ```
 
-Install a supported Zeek version separately; this is a required check when the flag is selected, not an automatic skip if unavailable. Record the version and inspect changes before upgrading. Reference: [Zeek 8.0.9 DNS events](https://docs.zeek.org/en/v8.0.9/scripts/base/bif/plugins/Zeek_DNS.events.bif.zeek.html#id-dns_request).
+The separate CI job runs the official Zeek 9.0.2 image pinned to index digest `sha256:3e411089767bdcb3c5e6c07c1326d8bbad95a7a5515c7fc345ca48373ca66366` ([official image metadata](https://hub.docker.com/layers/zeek/zeek/9.0.2/images/sha256-72ce114e08861889004732ca3f65744eb9b5b6ac69940e9633c58a496eb0f320)). For local native runs install a supported Zeek version separately; this is a required check when selected, not an automatic skip if unavailable. Record the version and inspect changes before upgrading. Reference: [Zeek 8.0.9 DNS events](https://docs.zeek.org/en/v9.0.2/scripts/base/bif/plugins/Zeek_DNS.events.bif.zeek.html#id-dns_request).
 
 ## Complementary Detection Suite
 
@@ -69,7 +69,7 @@ The existing [detection workflow](../../.github/workflows/detection-lab.yml) is 
 python -B CaseStudies/Stealing-the-Network/labs/expanded-evidence/run_expanded.py --snort-config /path/to/snort.lua --evidence snort-evidence.json
 ```
 
-The runner uses the Snort 3 alert_fast stdout format; configure the disposable instance accordingly. Zeek and Snort are not provisioned by this CI workflow. References: [Snort 3 offline rules](https://docs.snort.org/start/rules), [Snort dsize](https://docs.snort.org/rules/options/payload/dsize), [Suricata rule guide](https://docs.suricata.io/en/suricata-8.0.9/rules/), [canonical detection lab](../../IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md).
+The runner uses the Snort 3 alert_fast stdout format; configure the disposable instance accordingly. Zeek is provisioned in a separate digest-pinned, network-disabled CI job. Snort is not provisioned by this CI workflow. References: [Snort 3 offline rules](https://docs.snort.org/start/rules), [Snort dsize](https://docs.snort.org/rules/options/payload/dsize), [Suricata rule guide](https://docs.suricata.io/en/suricata-8.0.9/rules/), [canonical detection lab](../../IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md).
 
 ## Digital Forensics: Disk, File Recovery and Memory
 
@@ -103,7 +103,8 @@ Python 3.13.5: six tests passed (repeatability, active/deleted content, realloca
 | New FAT12 and byte-buffer fixture tests | 6 passed locally |
 | Expanded capture regression tests | CI configured; not yet observed |
 | New Sigma, YARA-X, Suricata, Wazuh, TShark checks | CI configured; not yet observed |
-| New Snort and Zeek tests | Implemented, not run; installed engines required |
+| New Zeek tests | Separate pinned CI job configured; not yet observed |
+| New Snort tests | Implemented, not run; installed Snort 3 required |
 | Real disk acquisition, kernel memory analysis, live sensors or wireless hardware | Not run |
 
 Use the [purple-team scorecard](./purple-team-exercise.md) for assessment, response, mitigation, recovery and retesting. Record test version, expected and observed results, exact evidence hashes, operator and custody record; a hash alone does not establish provenance.
