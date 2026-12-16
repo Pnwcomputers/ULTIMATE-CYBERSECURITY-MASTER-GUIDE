@@ -2,6 +2,10 @@
 
 _Last reviewed: 2026-11-28 (20 of 20 fixtures matched in CI run 46219831976; synthetic canaries only)_
 
+**CI dependency update (2026-12-16):** [Suricata 8.0.9](https://suricata.io/2026/12/15/suricata-8-0-9-released/) was released December 15. The 8.0.8 PPA package was unavailable in run 49857126645 (APT exit 100). The workflow now pins upstream 8.0.9, requires exactly one matching package revision from the signed OISF PPA index, installs that exact revision and checks the engine version. Fresh native-engine results are pending; the November 29 historical evidence below remains 8.0.8.
+
+**Companion extension:** [STN packet and detection lab](../../../../CaseStudies/Stealing-the-Network/packet-detection-lab.md) uses this workflow's pinned manager and detection tools with a separate rule file, fixture set and evidence artifact. Existing 20-case results below do not establish the new lab's engine behavior.
+
 **Prerequisites:** [Detection Engineering index](../../README.md) · [Wazuh deployment](../../../SIEM/wazuh.md) · [Suricata + Zeek](../../../IDS%26IPS/suricata+zeek.md) · Python 3.12, Docker and Ubuntu 24.04 for a local engine run.
 
 ## Purpose
@@ -36,7 +40,7 @@ This lab gives each engine detection content and synthetic fixtures, then checks
 
 1. Run the offline contract tests and generate the PCAPs with `gen_pcaps.py`.
 2. Start `wazuh/wazuh-manager:4.14.11` pinned by index digest `sha256:3d0e5752…389a6d`. The lab rule file is mounted at `/wazuh-config-mount/etc/rules/`, which the image's `0-wazuh-init` script copies into `/var/ossec/etc/rules/`.
-3. Install `suricata=1:8.0.8-0ubuntu0` from `ppa:oisf/suricata-stable`, plus the pinned Python packages.
+3. Install the exact available Suricata 8.0.9 package revision from `ppa:oisf/suricata-stable` (see workflow), plus the pinned Python packages.
 4. Run `run_lab.py --require-complete` and upload `detection-lab-evidence.json` as an artifact.
 
 ## Run Locally
@@ -50,7 +54,7 @@ pip install -r requirements-lab.txt
 python3 run_lab.py --engines sigma,yara_x --evidence /tmp/lab-evidence.json
 ```
 
-For the full run, install Suricata 8.0.8 and start the container the way the workflow does, with no `-p` port flags. Then run `python3 run_lab.py --require-complete --evidence /tmp/full-evidence.json`. The runner refuses to overwrite an existing evidence file.
+For the full run, install Suricata 8.0.9 and start the container the way the workflow does, with no `-p` port flags. Then run `python3 run_lab.py --require-complete --evidence /tmp/full-evidence.json`. The runner refuses to overwrite an existing evidence file.
 
 ## Expected Results
 
@@ -134,7 +138,7 @@ What this run also showed:
 
 - Wazuh is exercised through `wazuh-logtest` only. Agents, `<localfile>` collection, Filebeat, the indexer and the dashboard are not part of the lab.
 - Sigma is checked by validation and conversion only. No Splunk instance runs the converted query, so Sigma has no event-level positive or negative match.
-- The Suricata PPA publishes only its latest build. When OISF replaces 8.0.8, the pinned install step fails loudly instead of silently testing a different version.
+- The Suricata PPA publishes only its latest build. When OISF replaces the required upstream release, the pinned install step fails loudly instead of silently testing a different version.
 - The Python packages are pinned by version, not by hash.
 - One malformed case per engine is covered, not every parser failure mode.
 
