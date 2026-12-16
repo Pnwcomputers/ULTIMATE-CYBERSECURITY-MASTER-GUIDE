@@ -2,6 +2,8 @@
 
 _Reviewed: 2026-12-16. Original benign canary exercise plan and scorecard; live purple-team execution NOT_RUN._
 
+**Additional evidence:** [Expanded protocol, detection and forensic labs](./expanded-evidence-labs.md) provides additional inputs for the same scorecard.
+
 [Packet and detection lab](./packet-detection-lab.md) · [Canonical purple-team validation playbook](../../PlayBooks/purple-team-detection-validation.md)
 
 ## Goal & Roles
