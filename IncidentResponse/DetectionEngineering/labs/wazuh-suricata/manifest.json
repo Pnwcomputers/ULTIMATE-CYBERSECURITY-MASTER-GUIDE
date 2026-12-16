@@ -3,8 +3,8 @@
   "lab": "pnwc-detection-lab-wazuh-suricata",
   "engines": {
     "suricata": {
-      "version": "8.0.8",
-      "apt_package": "suricata=1:8.0.8-0ubuntu0",
+      "version": "8.0.9",
+      "apt_package": "suricata (exact 8.0.9 upstream version; Debian revision resolved from signed PPA index in CI)",
       "apt_source": "ppa:oisf/suricata-stable",
       "replay_flags": [
         "-r",
