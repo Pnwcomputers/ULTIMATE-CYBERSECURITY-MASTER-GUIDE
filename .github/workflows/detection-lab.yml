@@ -5,6 +5,8 @@ on:
     paths:
       - 'IncidentResponse/DetectionEngineering/labs/**'
       - 'CaseStudies/Stealing-the-Network/labs/packet-detection/**'
+      - 'CaseStudies/Stealing-the-Network/labs/expanded-evidence/**'
+      - 'Documentation/Network-CLI/protocols/synthetic_capture.py'
       - 'tools/tests/test_detection_lab.py'
       - '.github/workflows/detection-lab.yml'
   push:
@@ -12,6 +14,8 @@ on:
     paths:
       - 'IncidentResponse/DetectionEngineering/labs/**'
       - 'CaseStudies/Stealing-the-Network/labs/packet-detection/**'
+      - 'CaseStudies/Stealing-the-Network/labs/expanded-evidence/**'
+      - 'Documentation/Network-CLI/protocols/synthetic_capture.py'
       - 'tools/tests/test_detection_lab.py'
       - '.github/workflows/detection-lab.yml'
   workflow_dispatch:
@@ -26,6 +30,7 @@ concurrency:
 env:
   LAB_DIR: IncidentResponse/DetectionEngineering/labs/wazuh-suricata
   STN_DIR: CaseStudies/Stealing-the-Network/labs/packet-detection
+  EXPANDED_DIR: CaseStudies/Stealing-the-Network/labs/expanded-evidence
   WAZUH_IMAGE: wazuh/wazuh-manager:4.14.11@sha256:3d0e5752ea98cb3b036530074cd9851dce6ab1fa01122e0d939226b766389a6d
   SURICATA_VERSION: '8.0.9'
 
@@ -50,6 +55,9 @@ jobs:
           python3 -B "$LAB_DIR/tools/gen_pcaps.py"
           python3 -B "$STN_DIR/verify_fixtures.py"
           python3 -B "$STN_DIR/fixtures.py" "$RUNNER_TEMP/stn-fixtures"
+          python3 -B "$EXPANDED_DIR/test_capture_library.py"
+          python3 -B "$EXPANDED_DIR/capture_library.py" "$RUNNER_TEMP/stn-expanded"
+          python3 -B "$EXPANDED_DIR/forensic_fixtures.py" --test "$RUNNER_TEMP/stn-forensics"
       - name: Start pinned Wazuh manager (no published ports)
         run: |
           docker pull "$WAZUH_IMAGE"
@@ -57,6 +65,7 @@ jobs:
           docker run -d --name pnwc-wazuh-lab --network none \
             -v "$PWD/$LAB_DIR/rules/wazuh/pnwc_detection_lab_rules.xml:/wazuh-config-mount/etc/rules/pnwc_detection_lab_rules.xml:ro" \
             -v "$PWD/$STN_DIR/rules/stn-wazuh.xml:/wazuh-config-mount/etc/rules/stn-wazuh.xml:ro" \
+            -v "$PWD/$EXPANDED_DIR/rules/health-wazuh.xml:/wazuh-config-mount/etc/rules/health-wazuh.xml:ro" \
             "$WAZUH_IMAGE"
       - name: Install pinned Suricata (OISF stable PPA)
         run: |
@@ -84,6 +93,17 @@ jobs:
         run: |
           python3 -m pip install --disable-pip-version-check -r "$LAB_DIR/requirements-lab.txt" pySigma-backend-sqlite==2.1.1
           python3 -m pip freeze | grep -i -E '^(sigma-cli|pysigma|yara-x)' || true
+      - name: Record dependency inventory and retain direct package archives
+        run: |
+          dest="$RUNNER_TEMP/stn-dependencies"
+          mkdir -p "$dest"
+          dpkg-query -W > "$dest/dpkg-inventory.tsv"
+          python3 -m pip freeze > "$dest/python-freeze.txt"
+          apt-cache policy suricata tshark > "$dest/apt-policy.txt"
+          docker image inspect "$WAZUH_IMAGE" --format '{{json .RepoDigests}}' > "$dest/wazuh-digests.json"
+          cd "$dest"
+          apt-get download "suricata=$(dpkg-query -W -f='${Version}' suricata)" "tshark=$(dpkg-query -W -f='${Version}' tshark)"
+          sha256sum -- *.deb > deb-sha256.txt
       - name: Run lab and write evidence manifest
         run: |
           python3 -B "$LAB_DIR/run_lab.py" --require-complete --suricata-sudo \
@@ -93,6 +113,10 @@ jobs:
         run: |
           python3 -B "$STN_DIR/run_engines.py" --engines --tshark --suricata-sudo \
             --evidence "$RUNNER_TEMP/stn-detection-evidence.json"
+      - name: Run expanded protocol and health marker tests
+        run: |
+          python3 -B "$EXPANDED_DIR/run_expanded.py" --core --tshark --suricata-sudo \
+            --evidence "$RUNNER_TEMP/stn-expanded-evidence.json"
       - name: Evidence summary
         if: always()
         run: |
@@ -121,6 +145,18 @@ jobs:
           path: |
             ${{ runner.temp }}/stn-fixtures/
             ${{ runner.temp }}/stn-detection-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload expanded fixtures, evidence and dependency inventory
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stn-expanded-evidence-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/stn-expanded/
+            ${{ runner.temp }}/stn-forensics/
+            ${{ runner.temp }}/stn-expanded-evidence.json
+            ${{ runner.temp }}/stn-dependencies/
           if-no-files-found: warn
           retention-days: 30
       - name: Stop Wazuh container
