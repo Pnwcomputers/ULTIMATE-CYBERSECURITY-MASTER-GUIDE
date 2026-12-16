@@ -123,9 +123,11 @@ out = Path("demo-run")
 assert not out.exists(), "Choose a fresh output directory"
 base = Path(os.environ["MODEL_DIR"])
 assert base.is_dir(), "Review and download the checkpoint first"
+assert (base / "config.json").is_file(), "Missing reviewed config"
+assert any(base.glob("*.safetensors")), "Missing reviewed safetensors weights"
 model, tokenizer = FastLanguageModel.from_pretrained(
     model_name=str(base.resolve()), max_seq_length=512,
-    load_in_4bit=True, trust_remote_code=False,
+    load_in_4bit=True, trust_remote_code=False, local_files_only=True,
 )
 model = FastLanguageModel.get_peft_model(
     model, r=8, lora_alpha=16, lora_dropout=0,
@@ -197,9 +199,12 @@ print("ADAPTED:", answer(probe))
 
 ~~~bash
 export MODEL_DIR="$PWD/models/reviewed-qwen"
+export HF_HUB_OFFLINE=1
 python -m py_compile train_demo.py
 python train_demo.py
 ~~~
+
+Run with the reviewed files in an egress-restricted environment. Local-only loader options and the Hub offline setting help limit lookups, but do not sandbox library code or other network paths. The installed Unsloth release must support these options; stop on a compatibility error rather than disabling safety controls.
 
 Expected evidence (not observed): successful model load, trainable adapters, correct supervised label masking, three optimizer steps, finite training and evaluation loss, adapter files and recorded before/after output. The masking assertions are coarse; inspect decoded labels to verify the prompt really is excluded. For rigorous baseline evaluation load the untouched original separately. Repeat with an independent test set; the three steps do not establish improved quality.
 
@@ -262,6 +267,12 @@ Compare inference with the baseline and unexported adapter. Keep the previous ap
 ## 9. Release manifest and security
 
 Record model ID and immutable revision, original license, dataset provenance and split hashes, dependency lock, environment, training settings, evaluation results, export format, file hashes, limitations and rollback procedure. Keep adapters private until licensing and privacy review; weights can memorize examples. Do not publish customer material or sensitive traces. A local runtime can still call remote tools; use least privilege, egress controls and explicit approvals. Do not delegate incident containment or destructive operations to an untrusted model.
+
+## December 15 source and environment review
+
+The [versioned TRL 0.23.1 documentation](https://huggingface.co/docs/trl/v0.23.1/en/sft_trainer) confirms prompt/completion loss masking and the Qwen EOS example; the [Unsloth model card](https://huggingface.co/unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit) identifies the quantized checkpoint and Apache-2.0 license. The [upstream loader source](https://github.com/unslothai/unsloth/blob/main/unsloth/models/loader.py) exposes local-files-only handling; this moving source is not an exact-release compatibility guarantee. The companion acquisition guide records a corrected CLI option and a mocked argument-forwarding test.
+
+The available checking environment reported Python 3.13.5, PyTorch 2.10.0+cpu, no CUDA GPU, and no installed Transformers, Datasets, PEFT, TRL or Unsloth. Consequently no compatible training stack, immutable checkpoint, actual label mask, adapter, evaluation or export has been validated here. Track the remaining runtime evidence in [issue #894](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/894). Do not interpret source review as a successful run.
 
 ## Related guides and primary sources
 
