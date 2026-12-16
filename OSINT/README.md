@@ -1,5 +1,7 @@
 # 🔍 OSINT (Open Source Intelligence) Resources
 
+**Historical security literature:** [Stealing the Network — historical and modern tools](../CaseStudies/Stealing-the-Network/tools-and-technologies.md) relates public information and corroboration to authorized defensive research.
+
 **Start here**
 
 | Resource | Best for |
