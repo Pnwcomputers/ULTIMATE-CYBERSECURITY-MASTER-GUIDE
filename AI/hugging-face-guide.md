@@ -98,10 +98,11 @@ MODEL_ID="unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit"
 REVISION="<approved-full-commit-sha>"
 hf download "$MODEL_ID" --revision "$REVISION" \
   --local-dir ./models/reviewed-qwen \
-  --include "*.safetensors" "*.json" "*.txt" "*.jinja" "README.md" "LICENSE*"
+  --include "*.safetensors" --include "*.json" --include "*.txt" \
+  --include "*.jinja" --include "README.md" --include "LICENSE*"
 ~~~
 
-The allowlist is for this example, not a universal set of required model files. Review the selected revision's inventory; additional tokenizer files or shard indexes may be required by other models. Do not silently fall back to pickle weights. On Linux, record downloaded file hashes:
+Use a fresh destination directory for each reviewed revision; do not download into a directory that already contains another checkpoint or executable files. Repeat the `--include` flag for each glob in the Typer-based CLI (see the [CLI reference](https://huggingface.co/docs/huggingface_hub/en/package_reference/cli)). Verify the full commit SHA and inventory before running the command. The allowlist is for this example, not a universal set of required model files. Review the selected revision's inventory; additional tokenizer files or shard indexes may be required by other models. Do not silently fall back to pickle weights. On Linux, record downloaded file hashes:
 
 ~~~bash
 find ./models/reviewed-qwen -type f ! -path '*/.cache/*' -print0 \
@@ -113,7 +114,7 @@ This locally generated manifest detects subsequent changes; it does not prove au
 
 ## 5. Local inference with Transformers
 
-This separate example uses the reviewed full-precision [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), not the quantized Unsloth training checkpoint. Download the reviewed revision using the procedure above and store it at models/reviewed-base. Install a compatible PyTorch and Transformers release in an isolated environment. The example uses CPU for portability; it can be slow and requires sufficient system memory.
+This separate example uses the reviewed non-quantized [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), not the quantized Unsloth training checkpoint. Download the reviewed revision using the procedure above and store it at models/reviewed-base. Install a compatible PyTorch and Transformers release in an isolated environment. The example uses CPU for portability; it can be slow and requires sufficient system memory.
 
 ~~~python
 from pathlib import Path
@@ -203,6 +204,10 @@ Use a new repository and review its privacy and inventory after upload. The allo
 - [ ] Model compared to baseline using independent benign and security fixtures.
 - [ ] Data provenance, output limitations and human approval recorded.
 - [ ] Publication private by default and explicitly approved; rollback documented.
+
+## December 15 acquisition review
+
+The installed `huggingface_hub 1.16.1` CLI was checked using a mocked snapshot downloader (no network request). The old single `--include` followed by six values forwarded only five filename patterns, dropping the safetensors glob and emitting a warning. Repeating the option forwarded all six intended patterns without that warning. Two argument-forwarding assertions passed. The test runner reported an `Exit(0)` exception for both invocations, so this is not an end-to-end CLI exit-status test. No checkpoint download, upload or actual inference was executed. The [download API reference](https://huggingface.co/docs/huggingface_hub/package_reference/file_download) provides a programmatic alternative with explicit `allow_patterns`.
 
 ## Primary references
 
