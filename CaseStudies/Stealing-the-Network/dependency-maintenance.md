@@ -8,6 +8,10 @@ Run 49857126645 for PR #904 failed before engine tests because the OISF stable P
 
 OISF documents that the [stable PPA](https://docs.suricata.io/en/suricata-8.0.9/install/ubuntu.html) tracks the latest stable release. Consequently a version pin is an integrity constraint, not an availability guarantee.
 
+## Registry Authentication Failure (PR #905)
+
+Run 49902428264 failed at both public Docker Hub image pulls, initially with `unauthorized: incorrect username or password`; the retry returned `toomanyrequests: too many failed login attempts for username or IP address`. Neither attempt reached native detection execution. The workflow now creates a job-local Docker client configuration with an explicit empty public Hub authentication entry, avoiding inherited credential helpers, and pulls only the existing pinned digests. Offline containers use `--pull never` after the explicit pull. No credentials are added to the repository and no engine tests are skipped. This addresses a possible stale-credential cause; a registry-side IP restriction can still prevent anonymous downloads. Successful remediation requires a fresh CI result. If access remains blocked, use a reviewed authenticated or digest-preserving mirror workflow rather than repeated failed logins or floating tags. See [Docker CLI configuration](https://docs.docker.com/reference/cli/docker/) and [Docker login](https://docs.docker.com/reference/cli/docker/login/).
+
 ## Current Controls
 
 | Dependency | Policy |
