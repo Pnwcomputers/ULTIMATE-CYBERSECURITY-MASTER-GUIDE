@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**678 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**685 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -22,7 +22,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cryptography | 17 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
-| Documentation | 133 | [Open section](#documentation) |
+| Documentation | 140 | [Open section](#documentation) |
 | Hardening | 11 | [Open section](#hardening) |
 | HardwareHacking | 20 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
@@ -342,6 +342,12 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [LAB-VERIFICATION-MATRIX.md](./Documentation/LAB-VERIFICATION-MATRIX.md) | `Documentation/LAB-VERIFICATION-MATRIX.md` |
 | [LinuxCheatSheet.md](./Documentation/LinuxCheatSheet.md) | `Documentation/LinuxCheatSheet.md` |
 | [Locksport.md](./Documentation/Locksport.md) | `Documentation/Locksport.md` |
+| [README — Documentation/Network-Architecture](./Documentation/Network-Architecture/README.md) | `Documentation/Network-Architecture/README.md` |
+| [Network-Architecture/configuration-workbook.md](./Documentation/Network-Architecture/configuration-workbook.md) | `Documentation/Network-Architecture/configuration-workbook.md` |
+| [Network-Architecture/corporate.md](./Documentation/Network-Architecture/corporate.md) | `Documentation/Network-Architecture/corporate.md` |
+| [Network-Architecture/large.md](./Documentation/Network-Architecture/large.md) | `Documentation/Network-Architecture/large.md` |
+| [Network-Architecture/medium.md](./Documentation/Network-Architecture/medium.md) | `Documentation/Network-Architecture/medium.md` |
+| [Network-Architecture/small.md](./Documentation/Network-Architecture/small.md) | `Documentation/Network-Architecture/small.md` |
 | [README — Documentation/Network-CLI](./Documentation/Network-CLI/README.md) | `Documentation/Network-CLI/README.md` |
 | [Network-CLI/arista-eos.md](./Documentation/Network-CLI/arista-eos.md) | `Documentation/Network-CLI/arista-eos.md` |
 | [Network-CLI/aruba-aos-cx.md](./Documentation/Network-CLI/aruba-aos-cx.md) | `Documentation/Network-CLI/aruba-aos-cx.md` |
@@ -453,6 +459,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [pwnagotchi_cheatsheet.md](./Documentation/pwnagotchi_cheatsheet.md) | `Documentation/pwnagotchi_cheatsheet.md` |
 | [python.md](./Documentation/python.md) | `Documentation/python.md` |
 | [rainbow-tables-guide.md](./Documentation/rainbow-tables-guide.md) | `Documentation/rainbow-tables-guide.md` |
+| [redundant-network-architecture.md](./Documentation/redundant-network-architecture.md) | `Documentation/redundant-network-architecture.md` |
 | [references.md](./Documentation/references.md) | `Documentation/references.md` |
 | [sbc-radio-addon-compatibility.md](./Documentation/sbc-radio-addon-compatibility.md) | `Documentation/sbc-radio-addon-compatibility.md` |
 | [security-public-api-catalog.md](./Documentation/security-public-api-catalog.md) | `Documentation/security-public-api-catalog.md` |
