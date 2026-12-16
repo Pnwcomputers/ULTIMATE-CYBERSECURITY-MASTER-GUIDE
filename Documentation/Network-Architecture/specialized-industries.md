@@ -81,7 +81,7 @@ Use 802.1X/RADIUS where supported, scoped exceptions for legacy endpoints, class
 
 **Acceptance:** classroom capacity and roaming, authentication, student-to-admin denial, guest isolation, district WAN outage behavior and restoration. Schedule tests outside instructional or exam windows.
 
-Sources: [Cisco campus design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html), [CISA K–12 cybersecurity resources](https://www.cisa.gov/topics/cybersecurity-best-practices/education).
+Sources: [Cisco campus design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html), [CISA K–12 cybersecurity resources](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/344a1c8).
 
 ![Industrial IT/OT DMZ, fiber ISP PON and wireless ISP routed-backhaul architectures](../../assets/diagrams/network-industry-provider-ot.svg)
 
