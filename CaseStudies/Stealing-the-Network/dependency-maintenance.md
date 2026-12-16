@@ -18,7 +18,8 @@ OISF documents that the [stable PPA](https://docs.suricata.io/en/suricata-8.0.9/
 | Suricata | Exact upstream 8.0.9; one matching signed APT package revision, explicit install and version check |
 | Python engines | Existing explicit top-level version requirements and SQLite backend pin |
 | TShark | Ubuntu package; record observed version |
-| Zeek and Snort | Separately installed supported version; optional explicit native regression commands |
+| Zeek | Official 9.0.2 image pinned by index digest; separate offline replay CI job |
+| Snort | Separately installed supported Snort 3 version; explicit native regression command |
 
 The updated [workflow](../../.github/workflows/detection-lab.yml) retains the installed dpkg inventory, pip freeze, APT policy, Wazuh image digest, the exact direct Suricata and TShark .deb archives and their SHA-256 list. Artifact retention is 30 days. This is not a complete dependency lock or permanent mirror; transitive packages, Python wheels and container layers are not all archived.
 
