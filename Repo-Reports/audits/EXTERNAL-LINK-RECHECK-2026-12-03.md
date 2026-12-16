@@ -87,6 +87,20 @@ These refused the fetcher on December 3 and remain unverified. Other pages on se
 | `https://www.qdkingst.com/en/download`, `https://www.beidou.gov.cn/`, `https://www.xgecu.com/EN/`, `https://www.xgecu.com/MiniPro/T48_List.txt` | Unreachable from the checking environment; may be regional or network filtering. Check by hand. |
 | Three Washington Post articles in `ENHANCED_MASTER_GUIDE.md` | Refused the automated fetcher (lychee had reported an HTTP/2 protocol error). Check by hand. |
 
+## December 15 Follow-up (Scoped)
+
+Three findings above were revisited against public primary-source content. The historical December 3 observations are retained unchanged.
+
+| Finding | December 15 observation and disposition |
+|---|---|
+| Withdrawn ISO edition | [ISO/IEC 15693-3:2026](https://www.iso.org/standard/90286.html) identifies itself as edition 4, published May 2026, and lists the 2019 edition as withdrawn. Updated the RFID reference to part 3 specifically. Full normative text and device compliance were not evaluated. |
+| Arm SWD redirect | Direct access to the replacement Arm support page returned no readable content in the checking tool. Arm's [Pico learning example](https://learn.arm.com/learning-paths/embedded-and-microcontrollers/rpi_pico/debug/) loaded and identifies SWCLK, SWDIO and ground. Replaced the two guide references with this clearly scoped example and corrected the signal name; no generic pinout or hardware validation inferred. |
+| Document estimate attribution | The official [February 11, 2014 Senate hearing](https://www.govinfo.gov/content/pkg/CHRG-113shrg93412/html/CHRG-113shrg93412.htm) contains Clapper's distinction between documents looked at and the unknown number taken. Replaced the misleading DIA link label and clarified the estimate. Direct DIA retrieval remained unavailable. |
+| ISO 27001 reference | The [publisher's ISO/IEC 27001 page](https://www.iso.org/standard/27001) loaded and identifies the 2022 ISMS requirements edition. No replacement needed; this does not verify every clause, amendment or compliance claim. |
+| Remaining refused links | Direct retrieval of the two GNU Bash manual URLs and the OHCHR Berkeley Protocol page still failed in this checking environment. No dead-link conclusion or replacement without evidence. |
+
+This was a targeted content review, not a new full online link scan. No claim that issue #187 is resolved or that all external references are live. Do not bypass access restrictions; retain inaccessible references for authorized manual review.
+
 ---
 
 [Audits index](README.md) · [November 11 Audit](EXTERNAL-LINK-AUDIT-2026-11-11.md) · [HTTP Link Classification](../maintenance/HTTP-LINKS-CLASSIFICATION.md) · [Documentation Index](../../Documentation/README.md)
