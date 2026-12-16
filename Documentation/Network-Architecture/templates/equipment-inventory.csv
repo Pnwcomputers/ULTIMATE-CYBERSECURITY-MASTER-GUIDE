@@ -1,0 +1,3 @@
+"asset_id","site_id","room","rack_id","u_top","u_bottom","role","manufacturer","model","serial_ref","firmware","management_ref","power_feed_a","power_feed_b","measured_w","support_end","backup_ref","owner","status"
+"SW01","EXAMPLE","MDF","R01","10","10","PoE access switch","TBD","TBD","","TBD","RESTRICTED","PDU-A","","","TBD","PENDING","Network team","PLANNED"
+"FW01","EXAMPLE","MDF","R01","9","9","Firewall","TBD","TBD","","TBD","RESTRICTED","PDU-A","","","TBD","PENDING","Network team","PLANNED"
