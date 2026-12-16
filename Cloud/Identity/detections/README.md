@@ -1,5 +1,20 @@
 # Identity Detections for Entra ID, AWS & Google Cloud
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Cloud-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 **Related reading:** [Cloud identity incident response](../identity-incident-response.md)
 
 **Section index:** [Cloud Identity Security](../README.md)
@@ -193,3 +208,9 @@ Evidence: [`evidence/ci-run-46223278498.json`](./evidence/ci-run-46223278498.jso
 ---
 
 [⬅️ Cloud index](../../README.md) | [Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->

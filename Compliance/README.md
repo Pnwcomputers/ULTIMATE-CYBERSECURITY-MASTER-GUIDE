@@ -1,5 +1,9 @@
 # 📋 Compliance & GRC
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Governance, Risk, and Compliance - frameworks, regulations, and control mapping**
@@ -184,3 +188,9 @@ cross-framework crosswalks to accelerate this.
 
 ---
 | [⬅️ Back to Master Index](../README.md) |
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

@@ -1,5 +1,20 @@
 # 🗝️ Classical Ciphers, Leetspeak & Alternative Alphabets
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Cryptography-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-20_
 
 *Part of the [Cryptography](../README.md) section of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
@@ -107,5 +122,7 @@ ct.ic_scan(ciphertext, max_len=12)     # [(key_len, avg_ic), ...]
 - [../applied-crypto.md](../applied-crypto.md) - applied cryptography
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
 
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

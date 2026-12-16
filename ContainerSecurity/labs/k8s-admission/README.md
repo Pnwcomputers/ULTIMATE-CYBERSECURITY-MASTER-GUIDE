@@ -1,5 +1,20 @@
 # Kubernetes Admission, RBAC & NetworkPolicy Lab
 
+<!-- section-navigation -->
+[Parent Section](../../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-ContainerSecurity-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-28 (24 of 24 cases passed in CI run 46226561778; synthetic workloads on a disposable kind cluster only)_
 
 **Prerequisites:** [Kubernetes security](../../kubernetes.md) · [Container security index](../../README.md) · Docker, plus the pinned kind and kubectl binaries, for a local run.
@@ -174,3 +189,9 @@ Evidence: [`evidence/ci-run-46226561778.json`](./evidence/ci-run-46226561778.jso
 ---
 
 [⬅️ Container Security index](../../README.md) | [Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->
