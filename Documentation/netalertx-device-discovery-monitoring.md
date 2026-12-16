@@ -1,5 +1,9 @@
 # NetAlertX: Network Device Discovery, Inventory & Change Monitoring
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
+<!-- /networking-navigation -->
+
 _Last source review: 2026-11-24. Official NetAlertX documentation was consulted; no container was installed, subnet scanned, or alert delivered._
 
 > [!CAUTION]

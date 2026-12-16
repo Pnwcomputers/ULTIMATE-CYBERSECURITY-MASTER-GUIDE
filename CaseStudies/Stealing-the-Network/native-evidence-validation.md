@@ -1,5 +1,9 @@
 # Native Evidence Validation and Offline Restoration
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](./README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-12-16. Native checks added; new run evidence pending. PR #905 was merged and all 11 workflows on corrected head ac3908866d31070574f0c32f17cf87fc8037ef1b passed, including its two detection jobs. That prior evidence does not certify the additional checks here._
 
 ## Native Snort 3 and Expanded Detection Regressions

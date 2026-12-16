@@ -1,5 +1,9 @@
 # Purple Team Detection Validation: Atomic Red Team, Sigma and Wazuh
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
+<!-- /networking-navigation -->
+
 _Last reviewed: 2026-11-02 (references only; no attack simulations run)_
 
 > [!CAUTION]

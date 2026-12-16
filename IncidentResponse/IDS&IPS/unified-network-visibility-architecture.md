@@ -1,5 +1,9 @@
 # Unified Network Visibility: Wazuh, Snort 3, nzyme, NetAlertX, Kismet & Wireshark
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](./readme.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-11-24. Reference architecture and synthetic test plan only. No deployment or live alarm delivery has been verified._
 
 > [!CAUTION]
