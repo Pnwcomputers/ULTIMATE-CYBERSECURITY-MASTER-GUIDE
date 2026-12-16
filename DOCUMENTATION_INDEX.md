@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**700 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**702 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -14,7 +14,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Algorithms | 11 | [Open section](#algorithms) |
 | CAD | 11 | [Open section](#cad) |
 | Cabling | 7 | [Open section](#cabling) |
-| CaseStudies | 29 | [Open section](#casestudies) |
+| CaseStudies | 31 | [Open section](#casestudies) |
 | Checklists | 18 | [Open section](#checklists) |
 | Cloud | 14 | [Open section](#cloud) |
 | Compliance | 7 | [Open section](#compliance) |
@@ -173,6 +173,8 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [README — CaseStudies/Stealing-the-Network](./CaseStudies/Stealing-the-Network/README.md) | `CaseStudies/Stealing-the-Network/README.md` |
 | [Stealing-the-Network/chapter-reading-matrix.md](./CaseStudies/Stealing-the-Network/chapter-reading-matrix.md) | `CaseStudies/Stealing-the-Network/chapter-reading-matrix.md` |
 | [Stealing-the-Network/defensive-labs.md](./CaseStudies/Stealing-the-Network/defensive-labs.md) | `CaseStudies/Stealing-the-Network/defensive-labs.md` |
+| [Stealing-the-Network/dependency-maintenance.md](./CaseStudies/Stealing-the-Network/dependency-maintenance.md) | `CaseStudies/Stealing-the-Network/dependency-maintenance.md` |
+| [Stealing-the-Network/expanded-evidence-labs.md](./CaseStudies/Stealing-the-Network/expanded-evidence-labs.md) | `CaseStudies/Stealing-the-Network/expanded-evidence-labs.md` |
 | [Stealing-the-Network/foundational-reading-and-incidents.md](./CaseStudies/Stealing-the-Network/foundational-reading-and-incidents.md) | `CaseStudies/Stealing-the-Network/foundational-reading-and-incidents.md` |
 | [Stealing-the-Network/historical-tool-verification.md](./CaseStudies/Stealing-the-Network/historical-tool-verification.md) | `CaseStudies/Stealing-the-Network/historical-tool-verification.md` |
 | [Stealing-the-Network/laws-of-security.md](./CaseStudies/Stealing-the-Network/laws-of-security.md) | `CaseStudies/Stealing-the-Network/laws-of-security.md` |
