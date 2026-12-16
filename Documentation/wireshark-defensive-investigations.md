@@ -1,5 +1,9 @@
 # Wireshark Defensive Investigations: Wireless, MITM, DNS, VLANs & TAPs
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-11-24. This is a case-oriented companion to the repository's existing Wireshark master filters, not a second competing filter catalog._
 
 > [!CAUTION]
