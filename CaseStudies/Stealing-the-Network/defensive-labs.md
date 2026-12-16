@@ -2,6 +2,8 @@
 
 _Reviewed: 2026-12-15. Original exercises; tabletop and test specifications, not executed or verified hardware labs._
 
+**Runnable supplement:** [Reproducible offline defensive labs](./reproducible-labs.md) includes twelve executed synthetic Python tests and a version/hash evidence record. The six tabletop exercises below remain unexecuted.
+
 These exercises translate the series' themes into measurable defensive outcomes. Use fictional identities, inert files, sanitized logs or isolated systems you administer. No public scanning, credential collection, badge cloning, malware deployment or connection to third-party systems is required.
 
 ## Lab Boundary and Stop Conditions

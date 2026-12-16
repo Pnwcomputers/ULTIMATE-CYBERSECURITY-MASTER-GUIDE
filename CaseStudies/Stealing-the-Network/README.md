@@ -13,6 +13,9 @@ Ryan Russell, Johnny Long and Timothy Mullen are credited on the Syngress collec
 | [Tactics, techniques and defensive controls](./tactics-and-controls.md) | Modern ATT&CK crosswalk, architecture, identity, physical and network risks |
 | [Security principles revisited](./laws-of-security.md) | Interpret the historical appendix against contemporary security engineering |
 | [Authorized practice and response labs](./defensive-labs.md) | Offline exercises, telemetry, containment, recovery and evidence |
+| [Historical tool verification & lineage](./historical-tool-verification.md) | Dated release evidence, direct project renames and functional alternatives |
+| [Reproducible offline labs](./reproducible-labs.md) | Twelve executed synthetic policy, identity, inventory, evidence and recovery tests |
+| [Foundational books & incident comparisons](./foundational-reading-and-incidents.md) | Five book references, six documented incidents, comparative evidence workflow |
 
 > [!IMPORTANT]
 > Public publisher descriptions, tables of contents and selected excerpts are the historical evidence available for this companion. Full chapter bodies and DVD contents were not available for review. A chapter title or topic is not proof that a particular tool, technique, configuration or outcome appears in its text. No fictional event is treated as a real incident.

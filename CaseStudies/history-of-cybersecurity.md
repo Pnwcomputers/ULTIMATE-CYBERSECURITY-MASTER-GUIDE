@@ -4,6 +4,8 @@
 
 **Collection review:** December 8, 2026. Original publications, institutional accounts, public records and contemporary reporting are distinguished from retrospective interpretation. This is a selected learning path, not a complete chronology of computer security.
 
+**Comparative reading:** [Stealing the Network — foundational books & incidents](./Stealing-the-Network/foundational-reading-and-incidents.md) distinguishes fictional scenarios from documented incident evidence and modern control testing.
+
 ## Chronological Learning Path
 
 | Period | Case | Core Lesson |
