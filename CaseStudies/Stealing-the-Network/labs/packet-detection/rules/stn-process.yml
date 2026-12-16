@@ -1,0 +1,17 @@
+title: PNWC STN Synthetic Process Marker
+id: 3bf359f0-b657-454e-a392-456539deba12
+status: test
+description: Matches a fictional Windows process event with an explicit lab marker.
+author: PNWC detection lab
+date: 2026-12-16
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image: 'C:\Lab\stn-canary.exe'
+        CommandLine: 'stn-canary.exe PNWC-STN-LAB-42'
+    condition: selection
+falsepositives:
+    - Authorized synthetic lab event
+level: low
