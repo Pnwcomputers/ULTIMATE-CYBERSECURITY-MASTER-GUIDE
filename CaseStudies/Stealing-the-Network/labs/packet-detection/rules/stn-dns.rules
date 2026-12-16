@@ -1,0 +1,2 @@
+# Benign offline lab only. Local SID; check uniqueness before use.
+alert dns any any -> any any (msg:"PNWC STN lab DNS marker"; dns.query; content:"stn-lab-42.example.test"; nocase; startswith; endswith; sid:1007101; rev:1;)
