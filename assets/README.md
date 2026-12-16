@@ -26,6 +26,12 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Large network topology examples](./diagrams/network-architecture-large.svg) | [Large network profiles](../Documentation/Network-Architecture/large.md) |
 | [Corporate network topology examples](./diagrams/network-architecture-corporate.svg) | [Corporate network profiles](../Documentation/Network-Architecture/corporate.md) |
 | [Design & deployment workflow](./diagrams/network-architecture-workflow.svg) | [Configuration workbook](../Documentation/Network-Architecture/configuration-workbook.md) |
+| [12U & 24U rack elevations](./diagrams/network-rack-elevations.svg) | [Physical infrastructure](../Documentation/Network-Architecture/physical-infrastructure.md) |
+| [Copper patch panel & port map](./diagrams/network-copper-patching.svg) | [Physical infrastructure](../Documentation/Network-Architecture/physical-infrastructure.md) |
+| [MDF / IDF fiber backbone](./diagrams/network-fiber-backbone.svg) | [Physical infrastructure](../Documentation/Network-Architecture/physical-infrastructure.md) |
+| [A/B UPS & PDU power](./diagrams/network-rack-power.svg) | [Physical infrastructure](../Documentation/Network-Architecture/physical-infrastructure.md) |
+| [Hotel, healthcare & education networks](./diagrams/network-industry-institutional.svg) | [Specialized industry networks](../Documentation/Network-Architecture/specialized-industries.md) |
+| [Industrial OT, fiber ISP & WISP](./diagrams/network-industry-provider-ot.svg) | [Specialized industry networks](../Documentation/Network-Architecture/specialized-industries.md) |
 
 ## Portable Device & Privacy Diagrams
 
