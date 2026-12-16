@@ -10,8 +10,7 @@
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
 
-![Section](https://img.shields.io/badge/Section-Templates-blue?style=for-the-badge)
-![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+**Section:** Templates · **Type:** Reference
 
 </div>
 
