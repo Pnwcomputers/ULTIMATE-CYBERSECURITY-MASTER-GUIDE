@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - 'IncidentResponse/DetectionEngineering/labs/**'
+      - 'CaseStudies/Stealing-the-Network/labs/packet-detection/**'
       - 'tools/tests/test_detection_lab.py'
       - '.github/workflows/detection-lab.yml'
   push:
     branches: [main]
     paths:
       - 'IncidentResponse/DetectionEngineering/labs/**'
+      - 'CaseStudies/Stealing-the-Network/labs/packet-detection/**'
       - 'tools/tests/test_detection_lab.py'
       - '.github/workflows/detection-lab.yml'
   workflow_dispatch:
@@ -23,6 +25,7 @@ concurrency:
 
 env:
   LAB_DIR: IncidentResponse/DetectionEngineering/labs/wazuh-suricata
+  STN_DIR: CaseStudies/Stealing-the-Network/labs/packet-detection
   WAZUH_IMAGE: wazuh/wazuh-manager:4.14.11@sha256:3d0e5752ea98cb3b036530074cd9851dce6ab1fa01122e0d939226b766389a6d
   SURICATA_PKG: suricata=1:8.0.8-0ubuntu0
 
@@ -45,12 +48,15 @@ jobs:
         run: |
           PNWC_LAB_PRODUCING_EVIDENCE=1 python3 -B -m unittest discover -s tools/tests -p 'test_detection_lab.py' -v
           python3 -B "$LAB_DIR/tools/gen_pcaps.py"
+          python3 -B "$STN_DIR/verify_fixtures.py"
+          python3 -B "$STN_DIR/fixtures.py" "$RUNNER_TEMP/stn-fixtures"
       - name: Start pinned Wazuh manager (no published ports)
         run: |
           docker pull "$WAZUH_IMAGE"
           # No network: logtest is driven only through docker exec.
           docker run -d --name pnwc-wazuh-lab --network none \
             -v "$PWD/$LAB_DIR/rules/wazuh/pnwc_detection_lab_rules.xml:/wazuh-config-mount/etc/rules/pnwc_detection_lab_rules.xml:ro" \
+            -v "$PWD/$STN_DIR/rules/stn-wazuh.xml:/wazuh-config-mount/etc/rules/stn-wazuh.xml:ro" \
             "$WAZUH_IMAGE"
       - name: Install pinned Suricata (OISF stable PPA)
         run: |
@@ -60,15 +66,22 @@ jobs:
           sudo apt-get update -qq
           sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$SURICATA_PKG"
           suricata -V
+          echo 'wireshark-common wireshark-common/install-setuid boolean false' | sudo debconf-set-selections
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark
+          tshark --version
       - name: Install pinned Sigma and YARA-X
         run: |
-          python3 -m pip install --disable-pip-version-check -r "$LAB_DIR/requirements-lab.txt"
+          python3 -m pip install --disable-pip-version-check -r "$LAB_DIR/requirements-lab.txt" pySigma-backend-sqlite==2.1.1
           python3 -m pip freeze | grep -i -E '^(sigma-cli|pysigma|yara-x)' || true
       - name: Run lab and write evidence manifest
         run: |
           python3 -B "$LAB_DIR/run_lab.py" --require-complete --suricata-sudo \
             --wazuh-container pnwc-wazuh-lab \
             --evidence "$RUNNER_TEMP/detection-lab-evidence.json"
+      - name: Run STN synthetic packet and complementary detection tests
+        run: |
+          python3 -B "$STN_DIR/run_engines.py" --engines --tshark --suricata-sudo \
+            --evidence "$RUNNER_TEMP/stn-detection-evidence.json"
       - name: Evidence summary
         if: always()
         run: |
@@ -87,6 +100,16 @@ jobs:
         with:
           name: detection-lab-evidence-${{ github.run_id }}
           path: ${{ runner.temp }}/detection-lab-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload STN generated captures and separate evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stn-packet-detection-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/stn-fixtures/
+            ${{ runner.temp }}/stn-detection-evidence.json
           if-no-files-found: warn
           retention-days: 30
       - name: Stop Wazuh container
