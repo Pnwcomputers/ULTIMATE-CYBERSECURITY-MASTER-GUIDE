@@ -41,13 +41,16 @@ def snort(work):
             "--mount", f"type=bind,src={work},dst=/input,readonly",
             "--mount", f"type=bind,src={RULES},dst=/rules,readonly",
             "--entrypoint", "/bin/sh", SNORT_IMAGE, "-ec"]
-    shell = ('for c in /usr/local/etc/snort/snort.lua /etc/snort/snort.lua; do '
+    shell = ('export PATH="/home/snorty/snort3/bin:$PATH"; '
+             'export LD_LIBRARY_PATH="/home/snorty/snort3/lib:/home/snorty/snort3/lib64:${LD_LIBRARY_PATH:-}"; '
+             'for c in /home/snorty/snort3/etc/snort/snort.lua /home/snorty/snort3/etc/snort.lua '
+             '/usr/local/etc/snort/snort.lua /etc/snort/snort.lua; do '
              'if [ -r "$c" ]; then config="$c"; break; fi; done; '
              'test -n "$config"; cd "$(dirname "$config")"; '
-             'exec snort -q -c "$config" -r "$1" -R /rules/health-snort.rules '
+             'exec /home/snorty/snort3/bin/snort -q -c "$config" -r "$1" -R /rules/health-snort.rules '
              '-A alert_fast --lua "alert_fast = {file = false}"')
     result = {}
-    version = native.run(base + ["snort -V"]).strip()
+    version = native.run(base + ['export LD_LIBRARY_PATH="/home/snorty/snort3/lib:/home/snorty/snort3/lib64:${LD_LIBRARY_PATH:-}"; /home/snorty/snort3/bin/snort -V']).strip()
     native.require(re.search(r"\b3\.\d+\.\d+", version), "not a Snort 3 binary")
     for name in EXPECTED:
         out = native.run(base + [shell, "snort-lab", "/input/"+name+".pcap"])
