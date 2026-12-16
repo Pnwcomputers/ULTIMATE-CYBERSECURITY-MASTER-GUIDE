@@ -162,3 +162,29 @@ jobs:
       - name: Stop Wazuh container
         if: always()
         run: docker rm -f pnwc-wazuh-lab || true
+  zeek-regression:
+    name: Zeek DNS policy and log correlation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ZEEK_IMAGE: zeek/zeek:9.0.2@sha256:3e411089767bdcb3c5e6c07c1326d8bbad95a7a5515c7fc345ca48373ca66366
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Pull exact official Zeek image and run without network
+        run: |
+          docker pull "$ZEEK_IMAGE"
+          python3 -B "$EXPANDED_DIR/run_expanded.py" --zeek-image "$ZEEK_IMAGE" \
+            --evidence "$RUNNER_TEMP/stn-zeek-evidence.json"
+      - name: Upload Zeek evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stn-zeek-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/stn-zeek-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
