@@ -103,8 +103,14 @@ jobs:
           PNWC_POWERSHELL: ${{ matrix.executable }}
         run: python -B -m unittest discover -s Data-Engineering/CLI-Programming -p test_powershell_summary.py -v
       - name: Loopback-only TCP listener contract
-        shell: ${{ matrix.executable }}
+        shell: pwsh
+        env:
+          PNWC_POWERSHELL: ${{ matrix.executable }}
         run: |
+          $ErrorActionPreference = 'Stop'
+          $fixture = Join-Path $env:RUNNER_TEMP ('pnwc-loopback-' + [Guid]::NewGuid().ToString('N') + '.ps1')
+          try {
+              @'
           $ErrorActionPreference = 'Stop'
           Write-Host "PowerShell version: $($PSVersionTable.PSVersion)"
           $script = (Resolve-Path 'Scripts/PowerShell/port_scanner.ps1').Path
@@ -152,3 +158,9 @@ jobs:
           }
           if (-not $rejected) { throw 'Invalid port bound was not rejected' }
           Write-Host 'PASS: invalid port bound rejected'
+          '@ | Set-Content -LiteralPath $fixture -Encoding ASCII
+              & $env:PNWC_POWERSHELL -NoLogo -NoProfile -NonInteractive -File $fixture
+              if ($LASTEXITCODE -ne 0) { throw "Loopback fixture failed: $LASTEXITCODE" }
+          } finally {
+              Remove-Item -LiteralPath $fixture -Force -ErrorAction SilentlyContinue
+          }
