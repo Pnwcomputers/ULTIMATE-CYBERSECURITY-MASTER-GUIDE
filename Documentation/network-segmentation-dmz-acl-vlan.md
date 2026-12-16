@@ -6,6 +6,8 @@ _Reviewed: 2026-11-24. The configurations below are vendor-neutral illustrations
 > **Configuration-change safety.** Switching an access port to a trunk, changing a native VLAN or firewall rule, or enabling a SPAN session can interrupt service and expose traffic. Use configuration backups, an out-of-band management path, change control, staged tests and an explicit rollback plan. See [Legal Notice](../LEGAL.md).
 
 **Vendor CLI companion:** [OpenWrt, MikroTik and Cisco command references](./Network-CLI/README.md) and [cross-vendor cheat sheet](./Network-CLI/cheat-sheet.md).
+**Availability companion:** [Redundant network architecture, WAN failover & 5G](./redundant-network-architecture.md) explains how to preserve zone policy across alternate WAN, firewall and switching paths.
+
 
 ## Purpose & Architecture
 
