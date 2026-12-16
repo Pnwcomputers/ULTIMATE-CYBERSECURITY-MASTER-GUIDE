@@ -107,6 +107,8 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 | Learning Stage | Detailed Guide | What You Will Build or Verify |
 |---|---|---|
 | **1. Foundations** | [Context Engineering & Memory Management](context-engineering-and-memory.md) | Trusted source hierarchy, durable notes, retrieval budgets, safe context compaction, session resume and memory-poisoning defenses |
+| **1. Foundations** | [Hugging Face Hub & Model Security](hugging-face-guide.md) | Model and dataset discovery, safe downloads, licenses, tokens, local inference and publication |
+| **1. Foundations** | [Unsloth & Training Your Own AI](unsloth-model-training.md) | SFT, LoRA/QLoRA, dataset preparation, local training lab, evaluation and deployment |
 | **1. Foundations** | [RAG & Knowledge Engineering](rag-and-knowledge-engineering.md) | Authorized ingestion, semantic/keyword retrieval, versioned chunks, ACL-aware search, citation checking and freshness testing |
 | **2. Agent Execution** | [MCP, Tool Integration & Secure Permissions](mcp-tooling-and-permissions.md) | Tool/server contracts, OAuth and credentials, approval gates, least privilege, denied-call tests and safe integrations |
 | **2. Agent Execution** | [Structured Outputs & Data Contracts](structured-outputs-and-data-contracts.md) | JSON Schema, typed tool requests, versioned payloads, independent server-side authorization and readback |
@@ -154,6 +156,8 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 
 | File/Folder | Description |
 |-------------|-------------|
+| **[hugging-face-guide.md](hugging-face-guide.md)** | Model/dataset registry, secure acquisition, local inference and responsible publishing |
+| **[unsloth-model-training.md](unsloth-model-training.md)** | Fine-tune a local language model, evaluate and export an adapter |
 | **[offline-llm.md](offline-llm.md)** | Create a completely offline LLM system - hardware selection, model deployment, air-gapped setup, and operational security for sensitive environments |
 | **[ai_prompts.md](ai_prompts.md)** | Master resource and cheat sheet for high-performance AI prompting - templates, patterns, and techniques for security and IT workflows |
 | **[AnythingLLM/](AnythingLLM/)** | Generative AI configuration and AgentFlows for automating incident response, OSINT data collection, and security audits using a self-hosted AnythingLLM instance |

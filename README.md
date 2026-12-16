@@ -367,6 +367,8 @@ These are source-attributed references, not claims that every upstream tool is i
 
 | Resource | Description |
 |---|---|
+| **[Hugging Face Hub & Model Security](./AI/hugging-face-guide.md)** | Discover, review, download and publish AI models and datasets securely |
+| **[Unsloth & Training Your Own AI](./AI/unsloth-model-training.md)** | Local fine-tuning, LoRA/QLoRA, dataset preparation, evaluation and model deployment |
 | **[AI Engineering & Agent Operations Handbook](./AI/README.md#ai-engineering--agent-operations-handbook)** | Organized learning path through 10 comprehensive architecture, tooling, security, testing, and operations guides |
 | **[Authorized AI Security Operations](./AI/ai-security-operations-workflows.md)** | Wazuh-style lab workflow with written scope, event intake, least-privilege agents, verification, human approval and reporting |
 | **[MCP & Secure Agent Tooling](./AI/mcp-tooling-and-permissions.md)** | Tool integration, scopes, OAuth, host permissions, consent and safe execution contracts |

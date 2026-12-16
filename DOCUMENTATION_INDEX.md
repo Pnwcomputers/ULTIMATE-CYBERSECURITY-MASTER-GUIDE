@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**676 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**678 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -10,7 +10,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | --- | ---: | --- |
 | Root Guides & Repository Documents | 14 | [Open section](#root-guides--repository-documents) |
 | .github | 8 | [Open section](#github) |
-| AI | 36 | [Open section](#ai) |
+| AI | 38 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
 | CAD | 11 | [Open section](#cad) |
 | Cabling | 7 | [Open section](#cabling) |
@@ -107,6 +107,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [ai-workspaces-notebooks-and-assistants.md](./AI/ai-workspaces-notebooks-and-assistants.md) | `AI/ai-workspaces-notebooks-and-assistants.md` |
 | [ai_prompts.md](./AI/ai_prompts.md) | `AI/ai_prompts.md` |
 | [context-engineering-and-memory.md](./AI/context-engineering-and-memory.md) | `AI/context-engineering-and-memory.md` |
+| [hugging-face-guide.md](./AI/hugging-face-guide.md) | `AI/hugging-face-guide.md` |
 | [llm-security-evaluation-promptfoo.md](./AI/llm-security-evaluation-promptfoo.md) | `AI/llm-security-evaluation-promptfoo.md` |
 | [mcp-tooling-and-permissions.md](./AI/mcp-tooling-and-permissions.md) | `AI/mcp-tooling-and-permissions.md` |
 | [milestones-and-acceptance-criteria.md](./AI/milestones-and-acceptance-criteria.md) | `AI/milestones-and-acceptance-criteria.md` |
@@ -117,6 +118,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [offline-llm.md](./AI/offline-llm.md) | `AI/offline-llm.md` |
 | [rag-and-knowledge-engineering.md](./AI/rag-and-knowledge-engineering.md) | `AI/rag-and-knowledge-engineering.md` |
 | [structured-outputs-and-data-contracts.md](./AI/structured-outputs-and-data-contracts.md) | `AI/structured-outputs-and-data-contracts.md` |
+| [unsloth-model-training.md](./AI/unsloth-model-training.md) | `AI/unsloth-model-training.md` |
 | [verification-and-ai-audits.md](./AI/verification-and-ai-audits.md) | `AI/verification-and-ai-audits.md` |
 
 ## Algorithms
