@@ -145,6 +145,8 @@ Prompt instructions alone cannot reliably enforce security. Use OS and repositor
 A useful first agent exercise is the [offline lifecycle lab](./labs/README.md): ask an agent to explain the invariant, review the code, run the existing tests and propose one additional test without changing behavior. Keep edits in a reviewed worktree and verify the actual test output.
 
 ## Related Guides
+- [Unsloth model training](../AI/unsloth-model-training.md) — fine-tuning versus retrieval, evaluation and export
+- [Hugging Face model acquisition and safety](../AI/hugging-face-guide.md) — inspect artifacts before using them in local coding workflows
 
 - [Issue-to-release workflow](./development-workflow.md)
 - [AI verification and audits](../AI/verification-and-ai-audits.md)
