@@ -93,7 +93,7 @@ The Sigma and YARA fixtures are separate evidence channels, not real endpoint ev
 
 ### Native Engine Execution
 
-The [existing pinned CI workflow](../../.github/workflows/detection-lab.yml) starts a disposable manager with no network and no published ports; it installs Suricata 8.0.8, sigma-cli 4.0.1, pySigma 2.1.2, SQLite backend 2.1.1, YARA-X 1.25.0 and Ubuntu 24.04's TShark package. The TShark package version is recorded at run time, not pinned. It runs the existing engine suite first, then the new [runner](./labs/packet-detection/run_engines.py). No historical evidence is overwritten.
+The [existing pinned CI workflow](../../.github/workflows/detection-lab.yml) starts a disposable manager with no network and no published ports; it requires Suricata 8.0.9 (updated December 16 after the stable PPA removed the 8.0.8 package), sigma-cli 4.0.1, pySigma 2.1.2, SQLite backend 2.1.1, YARA-X 1.25.0 and Ubuntu 24.04's TShark package. The exact Suricata Debian package revision is resolved from the signed OISF PPA index, logged and explicitly installed; the engine version is checked. The TShark package version is recorded at run time, not pinned. Prior 8.0.8 engine results remain historical; the 8.0.9 rerun has not yet been observed. It runs the existing engine suite first, then the new [runner](./labs/packet-detection/run_engines.py). No historical evidence is overwritten.
 
 For local engine runs, use the same package versions and disposable container configuration in the [canonical canary lab](../../IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md) and workflow; include the additional STN rule mount and run the canonical runner first so the logtest client is available. From the repository root:
 
@@ -103,7 +103,7 @@ python -B CaseStudies/Stealing-the-Network/labs/packet-detection/run_engines.py 
 
 Omit the sudo flag when the Suricata config and log directory are readable without it. The runner exits nonzero on error or unexpected matches, writes a separate evidence manifest (including versions, input hashes, observed selections and unrun tools), and does not overwrite an existing record. It uses temporary directories and the canonical container, which the workflow removes. Add the Zeek flag only when Zeek is installed; absence or failure must not be silently interpreted as a pass.
 
-Primary references: [Sigma specification](https://sigmahq.io/sigma-specification/specification/sigma-rules-specification.html), [YARA rules](https://yara.readthedocs.io/en/stable/writingrules.html), [Suricata 8.0.8 payload keywords](https://docs.suricata.io/en/suricata-8.0.8/rules/payload-keywords.html), [Suricata 8.0.8 rules](https://docs.suricata.io/en/suricata-8.0.8/rules/), [Wazuh JSON decoder](https://documentation.wazuh.com/current/user-manual/ruleset/decoders/json-decoder.html), [Wazuh logtest](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-logtest.html).
+Primary references: [Sigma specification](https://sigmahq.io/sigma-specification/specification/sigma-rules-specification.html), [YARA rules](https://yara.readthedocs.io/en/stable/writingrules.html), [Suricata 8.0.9 payload keywords](https://docs.suricata.io/en/suricata-8.0.9/rules/payload-keywords.html), [Suricata 8.0.9 rules](https://docs.suricata.io/en/suricata-8.0.9/rules/), [Wazuh JSON decoder](https://documentation.wazuh.com/current/user-manual/ruleset/decoders/json-decoder.html), [Wazuh logtest](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-logtest.html).
 
 ## Evidence & Limitations
 
