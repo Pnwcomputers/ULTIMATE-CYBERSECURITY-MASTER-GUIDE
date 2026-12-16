@@ -140,7 +140,7 @@ def zeek(work, image=None):
         capture = out / "input.pcap"
         capture.write_bytes(module.evidence()[name+".pcap"])
         if image:
-            output = run(["docker", "run", "--rm", "--network", "none", "--cap-drop", "ALL",
+            output = run(["docker", "run", "--pull", "never", "--rm", "--network", "none", "--cap-drop", "ALL",
                           "--user", f"{os.getuid()}:{os.getgid()}", "--workdir", "/work",
                           "--mount", f"type=bind,src={out},dst=/work",
                           "--mount", f"type=bind,src={RULES},dst=/rules,readonly",
@@ -158,7 +158,7 @@ def zeek(work, image=None):
                 "Zeek DNS query mismatch")
         results[name] = {"matches": count, "queries": names, "joined_rows": len(rows),
                          "pcap_sha256": hashlib.sha256(capture.read_bytes()).hexdigest()}
-    version_cmd = (["docker", "run", "--rm", "--network", "none", "--cap-drop", "ALL",
+    version_cmd = (["docker", "run", "--pull", "never", "--rm", "--network", "none", "--cap-drop", "ALL",
                     "--entrypoint", "/usr/local/zeek/bin/zeek", image, "--version"]
                    if image else ["zeek", "--version"])
     return {"results": results, "version": run(version_cmd).strip(), "image": image}
