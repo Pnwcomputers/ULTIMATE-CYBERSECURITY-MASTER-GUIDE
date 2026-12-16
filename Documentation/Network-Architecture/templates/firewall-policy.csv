@@ -1,0 +1,4 @@
+"rule_id","site_id","priority","source_zone","destination_zone","source_object","destination_object","address_family","protocol","destination_port","action","logging","business_owner","approval_ref","review_date","expiry","status","test_ref"
+"POL-001","EXAMPLE","100","Staff","Servers","Staff subnet","Approved app","IPv4/IPv6","TCP","443","allow","yes","App owner","PENDING","","","PLANNED","TEST-01"
+"POL-002","EXAMPLE","200","Guest","Internal","Guest subnet","Internal networks","IPv4/IPv6","any","any","deny","selective","Network team","PENDING","","","PLANNED","TEST-02"
+"POL-003","EXAMPLE","900","Any inter-zone","Any inter-zone","Any","Any","IPv4/IPv6","any","any","deny","selective","Security team","PENDING","","","PLANNED","TEST-03"
