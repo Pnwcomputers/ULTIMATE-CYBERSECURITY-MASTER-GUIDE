@@ -1,0 +1,3 @@
+"circuit_id","site_id","role","transport","provider_ref","handoff","addressing","monitor_ref","capacity_down_mbps","capacity_up_mbps","data_cap_gb","power_feed","failure_domain","support_ref","status"
+"WAN1","EXAMPLE","primary","fiber","RESTRICTED","Ethernet","TBD","PENDING","","","","A","PATH-A","RESTRICTED","PLANNED"
+"WAN2","EXAMPLE","backup","5G","RESTRICTED","Ethernet","TBD","PENDING","","","","A","PATH-CELL","RESTRICTED","PLANNED"

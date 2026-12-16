@@ -1,0 +1,5 @@
+"test_id","site_id","change_ref","test_description","expected_result","observed_result","status","timestamp_utc","tester","evidence_ref","rollback_trigger","rollback_outcome","owner_signoff"
+"TEST-01","EXAMPLE","PENDING","Staff to approved app","HTTPS allowed","","NOT_RUN","","","","Approved flow unavailable","",""
+"TEST-02","EXAMPLE","PENDING","Guest to internal networks","IPv4 and IPv6 blocked","","NOT_RUN","","","","Unauthorized reachability","",""
+"TEST-03","EXAMPLE","PENDING","Unapproved inter-zone flow","Denied and logged as specified","","NOT_RUN","","","","Policy bypass","",""
+"TEST-04","EXAMPLE","PENDING","Primary WAN upstream failure","Eligible new sessions restored via backup","","NOT_RUN","","","","Recovery exceeds agreed target","",""

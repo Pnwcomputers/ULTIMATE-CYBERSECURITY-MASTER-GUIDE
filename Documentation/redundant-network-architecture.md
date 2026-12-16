@@ -11,6 +11,9 @@ _Reviewed: 2026-12-15. Primary-source documentation review; conceptual diagrams 
 
 **Architecture companion:** [Network Architecture & Configuration Handbook](./Network-Architecture/README.md) expands this design into sixteen small, medium, large and corporate network profiles, with an illustrated configuration workbook.
 
+**Physical deployment:** [Rack, cabling, fiber & power](./Network-Architecture/physical-infrastructure.md) explains physical failure domains; [industry profiles](./Network-Architecture/specialized-industries.md) and [deployment templates](./Network-Architecture/deployment-templates.md) support site-specific planning.
+
+
 
 A resilient network keeps essential services reachable when an internet circuit, router, switch, cable or power source fails. **Redundancy** provides alternatives; **high availability (HA)** is the coordinated design that detects failures and uses those alternatives. Neither is a guarantee of zero downtime.
 

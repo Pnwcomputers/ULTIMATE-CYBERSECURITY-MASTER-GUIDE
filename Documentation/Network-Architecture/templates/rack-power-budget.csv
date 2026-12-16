@@ -1,0 +1,4 @@
+"asset_id","rack_id","feed","pdu_outlet","measured_w","estimated_va","poe_included","redundancy_mode","critical","runtime_target_min","manufacturer_runtime_ref","status"
+"FW01","R01","A","A-01","45","","no","single","yes","120","","PLANNED"
+"SW01","R01","A","A-02","135","","yes","single","yes","120","","PLANNED"
+"ONT01","R01","A","A-03","25","","no","single","yes","120","","PLANNED"

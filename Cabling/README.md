@@ -27,6 +27,7 @@ Cabling is the physical layer of security. A mislabeled patch cord, an unshielde
 | [Video, Audio & Peripheral Cabling](./video-audio-and-peripheral-cabling.md) | HDMI and DisplayPort certification tiers, USB-C, HDBaseT, SDI, XLR/TRS/RCA/Speakon, digital audio, USB and serial lengths |
 | [Power, Signal Loss & Amplification](./power-signal-loss-and-amplification.md) | Voltage drop by gauge, PoE budgets, decibels, link budgets, amplifiers, repeaters, extenders and when not to use them |
 | [Installation Environments](./installation-environments.md) | Residential, commercial and server-room practices: pathways, ratings, separation, labeling, bonding, documentation |
+| [Physical Network Infrastructure](../Documentation/Network-Architecture/physical-infrastructure.md) | Rack elevations, patch panels, fiber backbone, cable management, UPS and A/B power with acceptance evidence |
 
 ## Quick Reference: Which Cable For Which Job
 

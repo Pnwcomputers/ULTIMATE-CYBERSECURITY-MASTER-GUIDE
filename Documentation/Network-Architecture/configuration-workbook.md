@@ -4,6 +4,8 @@ _Reviewed: 2026-12-15. Illustrative configuration worksheets and calculations; n
 
 [Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [CLI reference](../Network-CLI/README.md)
 
+**Editable worksheets:** [Downloadable deployment templates](./deployment-templates.md) provide CSV files for address, port, policy, inventory, power, cable, WAN and acceptance records. See [physical infrastructure](./physical-infrastructure.md) for rack and cabling drawings.
+
 > [!CAUTION]
 > Do not apply these example addresses or policies blindly. Check overlaps, existing devices, IPv6, services, model capabilities, backups and local recovery. Obtain approval before any production change.
 

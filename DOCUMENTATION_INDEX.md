@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**685 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**689 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -22,7 +22,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cryptography | 17 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
-| Documentation | 140 | [Open section](#documentation) |
+| Documentation | 144 | [Open section](#documentation) |
 | Hardening | 11 | [Open section](#hardening) |
 | HardwareHacking | 20 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
@@ -345,9 +345,13 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [README — Documentation/Network-Architecture](./Documentation/Network-Architecture/README.md) | `Documentation/Network-Architecture/README.md` |
 | [Network-Architecture/configuration-workbook.md](./Documentation/Network-Architecture/configuration-workbook.md) | `Documentation/Network-Architecture/configuration-workbook.md` |
 | [Network-Architecture/corporate.md](./Documentation/Network-Architecture/corporate.md) | `Documentation/Network-Architecture/corporate.md` |
+| [Network-Architecture/deployment-templates.md](./Documentation/Network-Architecture/deployment-templates.md) | `Documentation/Network-Architecture/deployment-templates.md` |
 | [Network-Architecture/large.md](./Documentation/Network-Architecture/large.md) | `Documentation/Network-Architecture/large.md` |
 | [Network-Architecture/medium.md](./Documentation/Network-Architecture/medium.md) | `Documentation/Network-Architecture/medium.md` |
+| [Network-Architecture/physical-infrastructure.md](./Documentation/Network-Architecture/physical-infrastructure.md) | `Documentation/Network-Architecture/physical-infrastructure.md` |
 | [Network-Architecture/small.md](./Documentation/Network-Architecture/small.md) | `Documentation/Network-Architecture/small.md` |
+| [Network-Architecture/specialized-industries.md](./Documentation/Network-Architecture/specialized-industries.md) | `Documentation/Network-Architecture/specialized-industries.md` |
+| [Network-Architecture/templates/network-handoff.md](./Documentation/Network-Architecture/templates/network-handoff.md) | `Documentation/Network-Architecture/templates/network-handoff.md` |
 | [README — Documentation/Network-CLI](./Documentation/Network-CLI/README.md) | `Documentation/Network-CLI/README.md` |
 | [Network-CLI/arista-eos.md](./Documentation/Network-CLI/arista-eos.md) | `Documentation/Network-CLI/arista-eos.md` |
 | [Network-CLI/aruba-aos-cx.md](./Documentation/Network-CLI/aruba-aos-cx.md) | `Documentation/Network-CLI/aruba-aos-cx.md` |

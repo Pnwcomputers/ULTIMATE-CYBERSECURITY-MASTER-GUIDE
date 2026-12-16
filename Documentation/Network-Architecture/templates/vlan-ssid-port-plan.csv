@@ -1,0 +1,4 @@
+"site_id","device_id","interface","mode","untagged_vlan","tagged_vlans","ssid","role","peer_or_jack","poe_requirement_w","policy_ref","status"
+"EXAMPLE","SW01","12","access","10","","","Staff","J012","0","POL-001","PLANNED"
+"EXAMPLE","SW01","13","trunk","99","10;30","Staff;Guest","AP uplink","J013","20","POL-002","PLANNED"
+"EXAMPLE","SW01","24","disabled","","","","Unused","","0","","PLANNED"

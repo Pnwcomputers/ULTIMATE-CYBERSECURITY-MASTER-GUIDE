@@ -1,0 +1,3 @@
+"cable_id","site_id","media","from_room","from_rack","panel_port_a","switch_port_a","to_room","panel_or_jack_b","switch_or_device_b","path_id","length_m","test_standard","test_result","evidence_ref","status"
+"C012","EXAMPLE","Cat6A","MDF","R01","PP01-12","SW01-12","Office","J012","Workstation","PATH-A","","TBD","PENDING","","PLANNED"
+"F001","EXAMPLE","OS2 duplex","MDF","R01","ODF-A-01/02","CORE-A-U1","IDF1","ODF-A-01/02","SW02-U1","PATH-F-A","","TBD","PENDING","","PLANNED"
