@@ -639,8 +639,8 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 ## Networking
 
-| Document | Path |
-|---|---|
+| Document | Repository Path |
+| --- | --- |
 | [README — Networking](./Networking/README.md) | `Networking/README.md` |
 
 ## OPSEC
