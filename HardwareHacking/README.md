@@ -1,5 +1,7 @@
 # 🔧 Hardware Hacking
 
+**Physical trust reading:** [Stealing the Network defensive controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) connects RFID, device trust and badge lifecycle to evidence and authorized audits.
+
 **Start here**
 
 | Resource | Best for |

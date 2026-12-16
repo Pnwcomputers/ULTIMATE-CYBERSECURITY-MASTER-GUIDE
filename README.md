@@ -117,6 +117,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | [Incident Response](./IncidentResponse/README.md) | Blue Team triage and incident response |
 | [Hardening & Defensive Baselines](./Hardening/README.md) | Email authentication, patching, endpoint baselines, zero trust, vendor risk and small-business programs |
 | [Stalking the Wily Hacker](./CaseStudies/stalking-the-wily-hacker.md) | Historical anomaly detection, espionage investigation, evidence and deception |
+| [Stealing the Network — Study Companion](./CaseStudies/Stealing-the-Network/README.md) | Fictional security scenarios, historical tools, 42 chapter reading prompts, defensive controls and offline exercises |
 | [History of Cybersecurity & Landmark Investigations](./CaseStudies/history-of-cybersecurity.md) | Nine historical studies covering incident response, digital rights, identity trust and classical cryptanalysis (including the Zodiac ciphers) |
 | [PNWC WinPE Recovery & Triage](./IncidentResponse/Digital-Forensics/pnwc-winpe-recovery-triage.md) | Companion Windows deployment/recovery builder; preserve live evidence before reboot |
 | [Honeypot Platforms & DIY Sensors](./IncidentResponse/HoneyPot/readme.md) | Defensive deception labs and reporting |

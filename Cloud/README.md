@@ -1,4 +1,7 @@
 # ☁️ Cloud Security
+
+**Identity and trust reading:** [Stealing the Network controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) connects historical identity risk to modern access management and trust boundaries.
+
 **PCI payment workloads:** [PCI DSS Scoping & Segmentation Field Guide](../Compliance/pci-dss-scoping.md#segmentation--modern-architecture) covers cloud/hybrid CDE reachability, management-plane impact, microsegmentation and service-provider evidence. A VPC/VNet alone does not establish scope exclusion.
 
 **Historical cloud reference:** [Cypherpunk Symposium toolkit review](../Documentation/cypherpunk-pentesting-toolkit-review.md) distinguishes archived IAM/Kubernetes tips from current provider controls and maintained tools.

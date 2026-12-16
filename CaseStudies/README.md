@@ -1,5 +1,7 @@
 # 🧩 Cybersecurity Case Studies
 
+**Fictional security literature:** [Stealing the Network study companion](./Stealing-the-Network/README.md) distinguishes fictional narratives from documented incidents, maps historical topics to modern defensive controls and supplies original reading prompts.
+
 <div align="center">
 
 **Historical incidents and security research, explained through evidence and diagrams**

@@ -1,5 +1,7 @@
 # 🔬 Reverse Engineering
 
+**Historical malware and software context:** [Stealing the Network tools and technologies](../CaseStudies/Stealing-the-Network/tools-and-technologies.md) distinguishes historical references from modern authorized analysis tools.
+
 **Development resources:** [Program lifecycle & self-cleanup](../Programming/program-lifecycle-and-cleanup.md).
 **Historical x86/CTF source:** [Cypherpunk Symposium curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) routes its older debugger and assembly notes into current Ghidra/binary-analysis references and documents decompilation limitations.
 

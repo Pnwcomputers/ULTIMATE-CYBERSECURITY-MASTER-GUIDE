@@ -17,6 +17,12 @@ Return to [the main guide](../README.md) or [the visual reference notes](./image
 
 This folder stores diagrams as shared assets. Embed them in the **topic guide where they clarify a specific procedure** rather than repeating the same figure across multiple unrelated README pages. Captions should identify a diagram as conceptual when it does not describe a validated PNWC deployment.
 
+## Historical Security Literature Visuals
+
+| Diagram | Embedded Guide |
+|---|---|
+| [Independent security controls & evidence](./diagrams/stealing-network-defense-in-depth.svg) | [Stealing the Network tactics & controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) |
+
 ## Network Architecture & Configuration Visuals
 
 | Diagram | Embedded Guide |

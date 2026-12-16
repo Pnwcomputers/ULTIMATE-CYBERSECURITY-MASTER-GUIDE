@@ -6,6 +6,7 @@
 |---|---|
 | [Digital forensics](./Digital-Forensics/README.md) | Evidence acquisition and triage |
 | [Stalking the Wily Hacker](../CaseStudies/stalking-the-wily-hacker.md) | Historical incident analysis and offline response tabletop |
+| [Stealing the Network defensive exercises](../CaseStudies/Stealing-the-Network/defensive-labs.md) | Fictional event correlation, evidence limits and response tabletop |
 | [Historical Investigations](../CaseStudies/history-of-cybersecurity.md) | Compare worm outbreaks, espionage, coordinated response and vendor breaches |
 | [Endpoint visibility](./Endpoint-Visibility/README.md) | Host telemetry |
 | [SIEM & log analysis](./SIEM/README.md) | Centralized monitoring and detection |

@@ -1,0 +1,61 @@
+# Stealing the Network — Cybersecurity Study Companion
+
+_Reviewed: 2026-12-15. Independent commentary on fictional scenarios and historical technology; not a documented incident, complete text review or reproduction of the books._
+
+Ryan Russell, Johnny Long and Timothy Mullen are credited on the Syngress collector's edition, published April 10, 2009 (ISBN 9781597492997). The edition collects four earlier volumes, a concluding chapter and behind-the-scenes DVD material. The stories are fiction, even where the underlying technologies and vulnerabilities are real.
+
+## Reading Path
+
+| Companion | Purpose |
+|---|---|
+| [Series and chapter reading matrix](./chapter-reading-matrix.md) | Four volumes, 42 numbered chapters, evidence status and study questions |
+| [Historical and modern tools](./tools-and-technologies.md) | Distinguish indexed historical technology from current study options |
+| [Tactics, techniques and defensive controls](./tactics-and-controls.md) | Modern ATT&CK crosswalk, architecture, identity, physical and network risks |
+| [Security principles revisited](./laws-of-security.md) | Interpret the historical appendix against contemporary security engineering |
+| [Authorized practice and response labs](./defensive-labs.md) | Offline exercises, telemetry, containment, recovery and evidence |
+
+> [!IMPORTANT]
+> Public publisher descriptions, tables of contents and selected excerpts are the historical evidence available for this companion. Full chapter bodies and DVD contents were not available for review. A chapter title or topic is not proof that a particular tool, technique, configuration or outcome appears in its text. No fictional event is treated as a real incident.
+
+## Four Volumes, One Learning Journey
+
+| Original Volume | Collector's Chapters | Study Emphasis |
+|---|---|---|
+| How to Own the Box | 1–10 | System and network exposure; public headings identify scanning, DNS, VPN, worms, human trust and reverse engineering |
+| How to Own a Continent | 11–20 | Interconnected infrastructure and organizational risk; use as a dependency and resilience reading lens |
+| How to Own an Identity | 21–33 | Identity theft and trust; includes behind-the-scenes material |
+| How to Own a Shadow | 34–41 | Investigative and device-security perspectives; public headings identify rootkits, HTTP cookies and RFID |
+| Collector's conclusion | 42 | Narrative resolution; no unsupported technical claims |
+
+## Where This Connects To The Guide
+
+| Subject | Canonical Resource |
+|---|---|
+| Physical, logical and redundant networks | [Network architecture handbook](../../Documentation/Network-Architecture/README.md) |
+| VLANs, ACLs, DMZs | [Network segmentation](../../Documentation/network-segmentation-dmz-acl-vlan.md) |
+| Device inspection and protocol troubleshooting | [Network CLI](../../Documentation/Network-CLI/README.md) |
+| Public information and source verification | [OSINT](../../OSINT/README.md) |
+| Identity, trust and secure administration | [Cloud security](../../Cloud/README.md), [Hardening](../../Hardening/README.md) |
+| HTTP and browser trust | [Web application security](../../WebAppSecurity/README.md) |
+| Physical devices and RFID | [Hardware hacking](../../HardwareHacking/README.md) |
+| Cryptographic assurance | [Cryptography](../../Cryptography/README.md) |
+| Malware and binary analysis | [Reverse engineering](../../ReverseEngineering/README.md) |
+| Privacy and information handling | [OPSEC](../../OPSEC/README.md) |
+| Evidence, detection and incident response | [Incident response](../../IncidentResponse/README.md) |
+| Operational procedures | [Security playbooks](../../PlayBooks/README.md) |
+| Real historical investigation comparison | [Stalking the Wily Hacker](../stalking-the-wily-hacker.md) |
+
+Read a story, identify its trust boundaries, record only supported claims, map the controls that should prevent or detect the weakness, and verify those controls in an authorized lab. See [Legal Notice](../../LEGAL.md). This companion is not an intrusion playbook or a substitute for the copyrighted books.
+
+## Primary Reading Sources
+
+- [Elsevier collector's edition](https://shop.elsevier.com/books/stealing-the-network-the-complete-series-collectors-edition-final-chapter-and-dvd/russell/978-1-59749-299-7)
+- [O'Reilly collector's edition contents](https://www.oreilly.com/library/view/stealing-the-network/9781597492997/toc.xhtml)
+- [Original Box volume contents](https://www.oreilly.com/library/view/stealing-the-network/9781931836876/OEBPS/9780080481111_toc.htm)
+- [Continent contents (licensed reference listing)](https://www.globalspec.com/reference/46609/203279/stealing-the-network-how-to-own-a-continent)
+- [Identity volume](https://www.oreilly.com/library/view/stealing-the-network/9781597490061/)
+- [Shadow volume contents](https://www.oreilly.com/library/view/stealing-the-network/9781597490818/xhtml/9780080517759_toc.htm)
+
+---
+
+[Case Studies](../README.md) · [Master Guide](../../README.md)

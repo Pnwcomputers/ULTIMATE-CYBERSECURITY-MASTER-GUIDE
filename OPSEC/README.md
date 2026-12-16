@@ -1,5 +1,7 @@
 # 🔒 OPSEC (Operational Security)
 
+**Fictional identity and investigation study:** [Stealing the Network defensive controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) emphasizes privacy, corroboration and identity verification.
+
 **Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md) · [Program lifecycle & self-cleanup](../Programming/program-lifecycle-and-cleanup.md).
 
 <div align="center">
