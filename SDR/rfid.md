@@ -445,7 +445,7 @@ This guide is an educational reference, not a certification of device compatibil
 ### Legal & Standards
 
 - **ISO/IEC 14443**: [Proximity card standard (HF)](https://www.iso.org/standard/73596.html)
-- **ISO/IEC 15693**: [Vicinity card standard (HF)](https://www.iso.org/standard/73602.html)
+- **ISO/IEC 15693-3:2026**: [Vicinity card anticollision and transmission protocol (HF)](https://www.iso.org/standard/90286.html), fourth edition, published May 2026; replaces the withdrawn 2019 edition. This is part 3 of the series, not the entire standard family. Consult the device's implemented revision for compatibility.
 - **NIST SP 800-116**: [PIV in Physical Access Control](https://csrc.nist.gov/publications/detail/sp/800-116/rev-1/final)
 
 ### Learning RFID & NFC
