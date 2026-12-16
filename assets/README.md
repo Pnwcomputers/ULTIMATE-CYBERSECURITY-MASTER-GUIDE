@@ -22,6 +22,8 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | Diagram | Embedded Guide |
 |---|---|
 | [Independent security controls & evidence](./diagrams/stealing-network-defense-in-depth.svg) | [Stealing the Network tactics & controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) |
+| [Explicit trust-boundary policy model](./diagrams/stn-trust-boundaries.svg) | [Reproducible offline labs](../CaseStudies/Stealing-the-Network/reproducible-labs.md) |
+| [Comparative evidence workflow](./diagrams/stn-evidence-comparison.svg) | [Foundational reading & incidents](../CaseStudies/Stealing-the-Network/foundational-reading-and-incidents.md) |
 
 ## Network Architecture & Configuration Visuals
 
