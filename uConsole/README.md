@@ -1,5 +1,9 @@
 # 🛠️ uConsole: Setup & Deployment Guides
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Complete build guides for the ClockworkPi uConsole with HackerGadgets AIO v2 board - SDR, LoRa, GPS, and pentesting in your pocket**
@@ -404,3 +408,9 @@ To contribute to the uConsole section:
 - [../SDR/sdr.md](../SDR/sdr.md) - SDR fundamentals for the RTL-SDR built into the uConsole
 - [../Documentation/blackarch.md](../Documentation/blackarch.md) - BlackArch repo for additional pentesting tools on the uConsole
 - [../CAD/README.md](../CAD/README.md) - CAD & 3D printing: design printed mounts, antenna brackets, port covers and carry accessories for the uConsole; [mechanical movements](../CAD/OpenSCAD/07-mechanical-movements.md) for sliding covers, latches and antenna positioners
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

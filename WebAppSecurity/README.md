@@ -1,5 +1,9 @@
 # 🕸️ Web Application Security
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Historical browser and session context:** [Stealing the Network study companion](../CaseStudies/Stealing-the-Network/README.md) connects browser trust, cookies and independent server-side authorization to contemporary controls.
 
 **Historical client-side exposure:** [Operation Aurora](../CaseStudies/operation-aurora-2009-2010.md) discusses browser vulnerabilities and defensive remediation. It is not a server-side web application intrusion tutorial.
@@ -206,3 +210,9 @@ A web assessment generally proceeds in phases (detailed in
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Vulnerable vs fixed API lab with CI evidence
 - [../GLOSSARY.md](../GLOSSARY.md) - Acronyms and terms (OWASP, CWE, SSRF, XSS…)
 - [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->
