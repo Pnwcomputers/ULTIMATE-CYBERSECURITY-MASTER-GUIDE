@@ -1,5 +1,8 @@
 # 📘 Security Playbooks & Procedures
 
+**Training tabletop:** [Stealing the Network defensive exercises](../CaseStudies/Stealing-the-Network/defensive-labs.md) provides six original exercises and an evidence worksheet.
+
+
 <div align="center">
 
 **Operational playbooks for incident response, security operations, and team collaboration**
