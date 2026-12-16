@@ -934,7 +934,7 @@ For a tabletop, use synthetic records only. Discuss detection of unexpected raw-
 
 **Discloser:** Edward Snowden, an NSA contractor  
 **Public disclosures began:** June 2013  
-**Document count:** U.S. government estimates ranged as high as 1.7 million files; Snowden disputed that figure, and “accessed,” “removed,” and “published” are different counts. The exact number is uncertain.
+**Document count:** In February 2014, Director of National Intelligence James Clapper described 1.77 million as an estimate of documents Snowden had looked at, explicitly distinguishing it from the unknown number actually taken. “Accessed,” “removed,” and “published” are different counts; the exact number taken remains uncertain.
 
 ### Programs and Collection Pathways
 
@@ -972,7 +972,7 @@ The exact number and scope of files remain disputed. Treat official damage estim
 - [The Washington Post — MYSTIC and RETRO reporting](https://www.washingtonpost.com/world/national-security/nsa-surveillance-program-reaches-into-the-past-to-retrieve-replay-phone-calls/2014/03/18/226d2646-ade9-11e3-a49e-76adc9210f19_story.html).
 - [The Washington Post — later reporting that WikiLeaks identified the initially unnamed MYSTIC country as Afghanistan](https://www.washingtonpost.com/world/national-security/top-spy-bemoans-loss-of-key-intelligence-program/2015/09/09/a214bda4-5717-11e5-abe9-27d53f250b11_story.html).
 - [NIST — Cryptographic standards and the Dual_EC_DRBG controversy](https://csrc.nist.gov/nist-cyber-history/cryptography/chapter).
-- [DIA Director — 1.7 million document estimate](https://www.dia.mil/Articles/Speeches-and-Testimonies/Article/567078/dia-director-flynn-unauthorized-disclosures-have-caused-grave-damage-to-our-nat/).
+- [Senate Armed Services Committee hearing, February 11, 2014 — Clapper's clarification of the 1.77 million estimate](https://www.govinfo.gov/content/pkg/CHRG-113shrg93412/html/CHRG-113shrg93412.htm).
 
 [Return to Table of Contents](#table-of-contents---enhanced-edition)
 

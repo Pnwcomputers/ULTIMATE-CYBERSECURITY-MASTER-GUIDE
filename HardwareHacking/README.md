@@ -305,7 +305,7 @@ For ChipWhisperer examples, see the [capture API](https://chipwhisperer.readthed
 |-----------|-------|-------------|-------------|
 | **[UART](https://learn.sparkfun.com/tutorials/serial-communication/all)** | TX, RX, GND | Boot logs or console only if exposed and enabled; console access does not itself imply a shell | USB-UART adapter and logic analyzer |
 | **[JTAG](https://en.wikipedia.org/wiki/JTAG)** | TCK, TMS, TDI, TDO, TRST | Debug access only where exposed, enabled and authorized; attachment may alter target state | Supported J-Link, OpenOCD, or [JTAGulator](./JTAGulator.md) |
-| **[SWD](https://developer.arm.com/documentation/101416/0100/Debug-ports/Serial-Wire-Debug)** | SWDCLK, SWDIO | ARM two-wire debug; distinct from JTAG and subject to target access controls | Supported probe and CMSIS-DAP/OpenOCD tooling |
+| **[SWD](https://learn.arm.com/learning-paths/embedded-and-microcontrollers/rpi_pico/debug/)** | SWCLK, SWDIO | ARM two-wire debug; distinct from JTAG and subject to target access controls | Supported probe and CMSIS-DAP/OpenOCD tooling |
 | **[SPI](https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all)** | SCLK, MOSI, MISO, CS | Access depends on the connected peripheral, protection state and electrical compatibility | flashrom, [Bus Pirate](./BusPirate.md), supported programmer |
 | **[I²C](https://learn.sparkfun.com/tutorials/i2c/all)** | SDA, SCL | Access depends on attached device, bus topology, voltage and authorization | i2ctools, [Bus Pirate](./BusPirate.md) |
 

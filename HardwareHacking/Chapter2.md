@@ -190,7 +190,7 @@ Debug-lock enforcement and recovery behavior are device-specific. Do not assume 
 
 #### SWD (Serial Wire Debug)
 
-ARM's two-wire debug protocol (SWDCLK and SWDIO, plus a ground reference). It is distinct from JTAG; available CoreSight features and access depend on the exact Cortex-M device, board, and debug-security configuration. See [Arm's SWD documentation](https://developer.arm.com/documentation/101416/0100/Debug-ports/Serial-Wire-Debug).
+Arm's two-wire debug protocol (SWCLK and SWDIO, plus a ground reference). It is distinct from JTAG; available CoreSight features and access depend on the exact Cortex-M device, board, and debug-security configuration. See [Arm's Raspberry Pi Pico SWD example](https://learn.arm.com/learning-paths/embedded-and-microcontrollers/rpi_pico/debug/) for a concrete signal-name reference; consult your target's own manual for electrical and access requirements.
 
 ```bash
 # TEMPLATE ONLY: use an owned/authorized target and its verified adapter/target configuration.
