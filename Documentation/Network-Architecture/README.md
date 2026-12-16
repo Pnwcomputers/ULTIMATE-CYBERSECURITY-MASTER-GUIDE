@@ -13,6 +13,9 @@ Learn how to design, configure, document and troubleshoot networks from a home o
 | [Large networks](./large.md) | Three-tier campus, multi-building fiber, data center leaf-spine, regional WAN |
 | [Corporate & enterprise networks](./corporate.md) | Hybrid cloud, mission-critical HA/2N, zero trust, retail fleet |
 | [Configuration design workbook](./configuration-workbook.md) | Address plans, VLANs, access policy, uplink and PoE sizing, traffic paths, deployment and evidence |
+| [Physical infrastructure & structured cabling](./physical-infrastructure.md) | Rack elevations, patch panels, cable management, MDF/IDF fiber, UPS and A/B power |
+| [Specialized industry architectures](./specialized-industries.md) | Hotels, hospitals, schools, OT/ICS, fiber ISPs and wireless ISPs |
+| [Downloadable deployment templates](./deployment-templates.md) | Eight CSV worksheets and a Markdown as-built handoff template |
 | [Redundant WAN, 5G & campus design](../redundant-network-architecture.md) | WAN failover, firewall HA, MC-LAG, vendor selection and fault testing |
 
 These are sixteen representative architectures, not a survey-based ranking. Size is a planning shorthand: a five-person company may have demanding continuity or privacy needs, while a large cloud-first office may have a straightforward LAN. Select for geography, endpoint count, workload, support, recovery goals and regulatory requirements.
