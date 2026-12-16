@@ -1,5 +1,9 @@
 # Network Configuration Management and Drift Detection
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
 
 Reviewed 2026-12-11. Distinguish intended configuration, collected running state, startup configuration and verified forwarding behavior.
