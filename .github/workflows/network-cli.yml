@@ -222,8 +222,20 @@ jobs:
           docker version --format 'docker client {{.Client.Version}} server {{.Server.Version}}'
       - name: Kathara accepts the lab definition (dry run)
         run: python -m kathara lstart --print -d "$NETCLI_DIR/labs/kathara-routed"
+      - name: Isolate Docker Hub public pull configuration
+        # Use fresh anonymous registry credentials for this disposable runner.
+        run: |
+          config="$(mktemp -d "$RUNNER_TEMP/netcli-docker-config.XXXXXX")"
+          chmod 700 "$config"
+          printf '%s\n' '{"auths":{"https://index.docker.io/v1/":{}}}' > "$config/config.json"
+          chmod 600 "$config/config.json"
+          printf 'DOCKER_CONFIG=%s\n' "$config" >> "$GITHUB_ENV"
       - name: Start the lab
-        run: python -m kathara lstart --noterminals -d "$NETCLI_DIR/labs/kathara-routed"
+        run: |
+          # Explicitly install the same VDE plugin Kathara would auto-install.
+          docker plugin install --grant-all-permissions kathara/katharanp_vde:amd64
+          docker pull kathara/base
+          python -m kathara lstart --noterminals -d "$NETCLI_DIR/labs/kathara-routed"
       - name: Lab state
         run: |
           python -m kathara linfo -d "$NETCLI_DIR/labs/kathara-routed"
@@ -291,9 +303,20 @@ jobs:
           sudo install -m 0755 "$RUNNER_TEMP/containerlab/containerlab" /usr/local/bin/containerlab
           containerlab version
           docker version --format 'docker client {{.Client.Version}} server {{.Server.Version}}'
+      - name: Isolate Docker Hub public pull configuration
+        # Use fresh anonymous registry credentials for this disposable runner.
+        run: |
+          config="$(mktemp -d "$RUNNER_TEMP/netcli-docker-config.XXXXXX")"
+          chmod 700 "$config"
+          printf '%s\n' '{"auths":{"https://index.docker.io/v1/":{}}}' > "$config/config.json"
+          chmod 600 "$config/config.json"
+          printf 'DOCKER_CONFIG=%s\n' "$config" >> "$GITHUB_ENV"
       - name: Deploy the lab
         working-directory: ${{ env.NETCLI_DIR }}/labs/containerlab-ospf
-        run: sudo containerlab deploy -t nclab-ospf.clab.yml
+        run: |
+          docker pull alpine:3.22
+          docker pull quay.io/frrouting/frr:10.5.1
+          sudo --preserve-env=DOCKER_CONFIG containerlab deploy -t nclab-ospf.clab.yml
       - name: Image digests and FRRouting version in use
         run: |
           docker image inspect quay.io/frrouting/frr:10.5.1 --format '{{index .RepoDigests 0}}'

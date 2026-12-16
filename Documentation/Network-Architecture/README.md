@@ -1,5 +1,7 @@
 # Network Architecture & Configuration Handbook
 
+**Root subject hub:** [Networking & Network Engineering](../../Networking/README.md) connects this handbook to protocols, multivendor CLI, security and reproducible practice.
+
 **Historical security companion:** [Stealing the Network — defensive controls](../../CaseStudies/Stealing-the-Network/tactics-and-controls.md) relates configuration, segmentation, remote access and service dependencies to defensive verification.
 
 

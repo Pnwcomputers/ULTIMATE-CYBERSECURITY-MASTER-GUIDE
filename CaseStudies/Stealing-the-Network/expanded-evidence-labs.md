@@ -2,6 +2,8 @@
 
 _Reviewed: 2026-12-16. Local forensic fixture tests passed; expanded capture and native engine checks are implemented but not yet observed in CI._
 
+**Further validation:** [Native evidence validation and offline restoration](./native-evidence-validation.md) adds new Snort CI, duplicate/negative checks, TSK recovery and an opt-in genuine memory workflow. Earlier statements below describe the original PR #905 scope.
+
 [Companion index](./README.md) · [Original packet lab](./packet-detection-lab.md) · [Purple team exercise](./purple-team-exercise.md) · [Dependency maintenance](./dependency-maintenance.md)
 
 ## Safety and Scope

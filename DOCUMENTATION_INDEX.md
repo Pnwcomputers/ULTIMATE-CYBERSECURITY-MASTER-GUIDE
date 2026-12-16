@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**702 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**704 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -14,7 +14,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Algorithms | 11 | [Open section](#algorithms) |
 | CAD | 11 | [Open section](#cad) |
 | Cabling | 7 | [Open section](#cabling) |
-| CaseStudies | 31 | [Open section](#casestudies) |
+| CaseStudies | 32 | [Open section](#casestudies) |
 | Checklists | 18 | [Open section](#checklists) |
 | Cloud | 14 | [Open section](#cloud) |
 | Compliance | 7 | [Open section](#compliance) |
@@ -29,6 +29,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Homelab | 5 | [Open section](#homelab) |
 | IncidentResponse | 64 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
+| Networking | 1 | [Open section](#networking) |
 | OPSEC | 11 | [Open section](#opsec) |
 | OSINT | 21 | [Open section](#osint) |
 | PDF | 1 | [Open section](#pdf) |
@@ -178,6 +179,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [Stealing-the-Network/foundational-reading-and-incidents.md](./CaseStudies/Stealing-the-Network/foundational-reading-and-incidents.md) | `CaseStudies/Stealing-the-Network/foundational-reading-and-incidents.md` |
 | [Stealing-the-Network/historical-tool-verification.md](./CaseStudies/Stealing-the-Network/historical-tool-verification.md) | `CaseStudies/Stealing-the-Network/historical-tool-verification.md` |
 | [Stealing-the-Network/laws-of-security.md](./CaseStudies/Stealing-the-Network/laws-of-security.md) | `CaseStudies/Stealing-the-Network/laws-of-security.md` |
+| [Stealing-the-Network/native-evidence-validation.md](./CaseStudies/Stealing-the-Network/native-evidence-validation.md) | `CaseStudies/Stealing-the-Network/native-evidence-validation.md` |
 | [Stealing-the-Network/packet-detection-lab.md](./CaseStudies/Stealing-the-Network/packet-detection-lab.md) | `CaseStudies/Stealing-the-Network/packet-detection-lab.md` |
 | [Stealing-the-Network/purple-team-exercise.md](./CaseStudies/Stealing-the-Network/purple-team-exercise.md) | `CaseStudies/Stealing-the-Network/purple-team-exercise.md` |
 | [Stealing-the-Network/reproducible-labs.md](./CaseStudies/Stealing-the-Network/reproducible-labs.md) | `CaseStudies/Stealing-the-Network/reproducible-labs.md` |
@@ -634,6 +636,12 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [UserLAnd/readme.md](./Mobile/UserLAnd/readme.md) | `Mobile/UserLAnd/readme.md` |
 | [mobile_pentest_sop.md](./Mobile/mobile_pentest_sop.md) | `Mobile/mobile_pentest_sop.md` |
 | [mvt-forensic-triage.md](./Mobile/mvt-forensic-triage.md) | `Mobile/mvt-forensic-triage.md` |
+
+## Networking
+
+| Document | Repository Path |
+| --- | --- |
+| [README — Networking](./Networking/README.md) | `Networking/README.md` |
 
 ## OPSEC
 

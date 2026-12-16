@@ -1,5 +1,7 @@
 # Network Device CLI Reference & Cheat Sheets
 
+**Root subject hub:** [Networking & Network Engineering](../../Networking/README.md) provides a learning path across architecture, troubleshooting, physical networks, protocol analysis and security.
+
 Reviewed: 2026-12-11. Vendor-documentation review; no live device execution.
 
 [Documentation](../README.md) · [Programming](../../Programming/README.md) · [CLI Automation](../../Data-Engineering/CLI-Programming/README.md) · [Master Guide](../../README.md)

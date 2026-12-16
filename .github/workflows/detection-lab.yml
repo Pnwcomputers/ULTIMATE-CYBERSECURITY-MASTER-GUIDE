@@ -127,6 +127,10 @@ jobs:
         run: |
           python3 -B "$EXPANDED_DIR/run_expanded.py" --core --tshark --suricata-sudo \
             --evidence "$RUNNER_TEMP/stn-expanded-evidence.json"
+      - name: Additional malformed, duplicate and negative regression tests
+        run: |
+          python3 -B "$EXPANDED_DIR/regression_cases.py" --core --suricata-sudo \
+            --evidence "$RUNNER_TEMP/stn-regression-evidence.json"
       - name: Evidence summary
         if: always()
         run: |
@@ -166,6 +170,7 @@ jobs:
             ${{ runner.temp }}/stn-expanded/
             ${{ runner.temp }}/stn-forensics/
             ${{ runner.temp }}/stn-expanded-evidence.json
+            ${{ runner.temp }}/stn-regression-evidence.json
             ${{ runner.temp }}/stn-dependencies/
           if-no-files-found: warn
           retention-days: 30
@@ -206,5 +211,60 @@ jobs:
         with:
           name: stn-zeek-evidence-${{ github.run_id }}
           path: ${{ runner.temp }}/stn-zeek-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
+  snort-regression:
+    name: Native Snort 3 regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SNORT_IMAGE: ciscotalos/snort3@sha256:f15f714fd61ade114b1039687dd43352cae26cd6401b89f2b03404e0d21e322f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run digest-pinned Snort training image offline
+        run: |
+          config="$(mktemp -d "$RUNNER_TEMP/stn-docker-config.XXXXXX")"
+          printf '%s\n' '{"auths":{"https://index.docker.io/v1/":{}}}' > "$config/config.json"
+          export DOCKER_CONFIG="$config"
+          docker pull "$SNORT_IMAGE"
+          docker image inspect "$SNORT_IMAGE" --format '{{json .RepoDigests}}'
+          python3 -B "$EXPANDED_DIR/regression_cases.py" --snort \
+            --evidence "$RUNNER_TEMP/stn-snort-evidence.json"
+      - name: Upload Snort evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stn-snort-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/stn-snort-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
+  filesystem-regression:
+    name: Native Sleuth Kit FAT12 recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install distribution Sleuth Kit and verify recovery
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq sleuthkit
+          dpkg-query -W sleuthkit
+          python3 -B "$EXPANDED_DIR/verify_tsk.py" "$RUNNER_TEMP/stn-tsk-evidence.json"
+      - name: Upload native recovery evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stn-tsk-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/stn-tsk-evidence.json
           if-no-files-found: warn
           retention-days: 30

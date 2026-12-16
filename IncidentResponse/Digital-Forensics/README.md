@@ -4,6 +4,8 @@
 
 **Reproducible synthetic evidence:** [FAT12 recovery and memory-buffer lab](../../CaseStudies/Stealing-the-Network/expanded-evidence-labs.md#digital-forensics-disk-file-recovery-and-memory) includes generated images, marker offsets, hashes and recovery regression tests.
 
+**Native verification:** [Sleuth Kit, Autopsy and genuine memory exercises](../../CaseStudies/Stealing-the-Network/native-evidence-validation.md) distinguishes automatic TSK validation from manual GUI and hash-gated genuine image testing.
+
 **Further historical evidence studies:** [Operation Sundevil](../../CaseStudies/operation-sundevil-1990.md) · [Mitnick](../../CaseStudies/kevin-mitnick-investigation.md) · [Moonlight Maze](../../CaseStudies/moonlight-maze.md).
 
 **Development resources:** [Program lifecycle & self-cleanup](../../Programming/program-lifecycle-and-cleanup.md).

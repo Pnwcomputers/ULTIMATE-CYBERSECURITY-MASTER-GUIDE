@@ -2,6 +2,8 @@
 
 _Reviewed: 2026-12-16. Artifact retention implemented in CI; durable offline restore has not been tested._
 
+**Further development:** [Native evidence and offline restoration](./native-evidence-validation.md#archive-and-restore) adds a manual full installed-runtime image archive and separate clean-runner restore workflow. The new workflow has not yet been executed; earlier inventory limitations below refer to PR #905.
+
 ## Why the Previous Check Failed
 
 Run 49857126645 for PR #904 failed before engine tests because the OISF stable PPA no longer offered the pinned Suricata 8.0.8 package. The corrected PR selected upstream 8.0.9 and resolved its exact Debian revision from the signed package index. All 11 checks on that corrected head passed. The historical 8.0.8 and newer observations remain tied to their own run, not retroactively relabeled.
