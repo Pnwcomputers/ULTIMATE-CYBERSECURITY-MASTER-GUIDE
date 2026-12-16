@@ -3,6 +3,10 @@
 <a id="-s1pdiff--touchstone-sweep-analysis-and-baseline-comparison"></a>
 # 🧰 S1pdiff — Touchstone Sweep Analysis & Baseline Comparison
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Command-line analysis and comparison of one-port NanoVNA sweep records**
@@ -269,3 +273,9 @@ Nonfinite measurements, duplicate frequencies, invalid reference impedance, and
 malformed data rows are rejected with exit code 3. Unordered unique frequencies
 are sorted before interpolation. JSON uses `null` for unbounded derived RF
 quantities (such as open-circuit VSWR), never `Infinity` or `NaN`.
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->

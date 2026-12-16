@@ -1,5 +1,9 @@
 # 📻 Software Defined Radio (SDR), RF, NFC/RFID, Sub-GHz Security
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Guides for signal capture, protocol analysis, wireless security research, and authorized RF/contactless assessments**
@@ -433,4 +437,6 @@ Contributions should be reproducible, properly sourced, and suitable for educati
 
 ---
 
-[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

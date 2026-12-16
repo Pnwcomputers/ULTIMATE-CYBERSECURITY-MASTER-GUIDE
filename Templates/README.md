@@ -1,5 +1,22 @@
 # 🗂️ Report Templates
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+**Assessment reports, evidence worksheets and operational templates**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Templates-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-29_
 
 **Prerequisites:** [Assessment findings lifecycle](../PlayBooks/assessment-findings-lifecycle.md) · [Network audit playbook, Section 7](../PlayBooks/NetworkAuditPlayBook.md#section-7-post-testing-analysis--reporting) · [Lab verification matrix](../Documentation/LAB-VERIFICATION-MATRIX.md).
@@ -156,4 +173,6 @@ The [guide tests workflow](../.github/workflows/guide-tests.yml) runs both on ev
 
 ---
 
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

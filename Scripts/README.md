@@ -1,5 +1,20 @@
 # 💻 Security Scripts & Tools
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Scripts-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/project-playbooks.md).
 
 **Start here**
@@ -692,3 +707,9 @@ source /opt/pnwc-tools/venv/bin/activate
 On Arch-family systems, complete `sudo pacman -Syu` before starting the installer.
 The installer asks you to confirm that step and does not refresh package metadata
 separately. An unattended run without confirmation stops before installing tools.
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->
