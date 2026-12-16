@@ -102,3 +102,53 @@ jobs:
         env:
           PNWC_POWERSHELL: ${{ matrix.executable }}
         run: python -B -m unittest discover -s Data-Engineering/CLI-Programming -p test_powershell_summary.py -v
+      - name: Loopback-only TCP listener contract
+        shell: ${{ matrix.executable }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Write-Host "PowerShell version: $($PSVersionTable.PSVersion)"
+          $script = (Resolve-Path 'Scripts/PowerShell/port_scanner.ps1').Path
+          # Use only a disposable listener on the IPv4 loopback interface.
+          $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 0)
+          try {
+              $listener.Start()
+              $port = ([System.Net.IPEndPoint]$listener.LocalEndpoint).Port
+              $result = (& $script -Target '127.0.0.1' -StartPort $port -EndPort $port -Timeout 1000 6>&1 | Out-String)
+              if ($result -notmatch 'Found 1 open ports' -or $result -notmatch "Port $port is OPEN") {
+                  throw "Expected open loopback listener not reported"
+              }
+              Write-Host 'PASS: one open loopback listener'
+          } finally {
+              $listener.Stop()
+          }
+          # Reserve a local port without listening; avoid an unowned target or a port selection race.
+          $socket = [System.Net.Sockets.Socket]::new([System.Net.Sockets.AddressFamily]::InterNetwork, [System.Net.Sockets.SocketType]::Stream, [System.Net.Sockets.ProtocolType]::Tcp)
+          try {
+              $socket.ExclusiveAddressUse = $true
+              $socket.Bind([System.Net.IPEndPoint]::new([System.Net.IPAddress]::Loopback, 0))
+              $port = ([System.Net.IPEndPoint]$socket.LocalEndPoint).Port
+              $result = (& $script -Target '127.0.0.1' -StartPort $port -EndPort $port -Timeout 1000 6>&1 | Out-String)
+              if ($result -notmatch 'Found 0 open ports' -or $result -match 'is OPEN') {
+                  throw "Unexpected open result for non-listening socket"
+              }
+              Write-Host 'PASS: non-listening loopback socket not reported open'
+          } finally {
+              $socket.Dispose()
+          }
+          $rejected = $false
+          try {
+              & $script -Target '127.0.0.1' -StartPort 2 -EndPort 1
+          } catch {
+              if ($_.Exception.Message -notmatch 'StartPort must be less than or equal to EndPort') { throw }
+              $rejected = $true
+          }
+          if (-not $rejected) { throw 'Reversed range was not rejected' }
+          Write-Host 'PASS: reversed range rejected'
+          $rejected = $false
+          try {
+              & $script -Target '127.0.0.1' -StartPort 0 -EndPort 0
+          } catch [System.Management.Automation.ParameterBindingException] {
+              $rejected = $true
+          }
+          if (-not $rejected) { throw 'Invalid port bound was not rejected' }
+          Write-Host 'PASS: invalid port bound rejected'
