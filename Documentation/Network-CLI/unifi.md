@@ -1,5 +1,9 @@
 # Ubiquiti UniFi — Gateway and Device CLI Reference
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
 
 Reviewed 2026-12-11; documentation review, not device-tested. Scope: modern UniFi Cloud Gateways (including UCG-Max and Dream Machine families), adopted switches and access points. Legacy USG and EdgeRouter are different environments. A CloudKey is a management console, not a router.

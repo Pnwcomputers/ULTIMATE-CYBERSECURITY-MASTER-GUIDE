@@ -1,5 +1,9 @@
 # WiFi Marauder Guide
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Device Setup & Defensive Checkout](./portable-device-checkouts.md#marauder-v8) · [SD Card Data & Resources](./portable-device-sd-data.md)
 
 **PNWC Cyberdeck field operations:** [Standalone/Flipper Marauder, Bruce & Pineapple integration](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md) distinguishes radios, FAP controllers, logs, scope and safe manual import.

@@ -1,5 +1,9 @@
 # ⚡ WiFi Marauder (Firmware-Dependent) Cheat Sheet 📡
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 **Reference index and audit status:** [Reviewed cheat sheets and references](../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
 > [!NOTE]

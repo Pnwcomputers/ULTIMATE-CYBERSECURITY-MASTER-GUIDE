@@ -1,5 +1,9 @@
 # Passive Bluetooth & BLE Scanning, Packet Sniffing & Privacy
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-11-21. Commands are local-tool examples, not evidence of a completed hardware test._
 
 > [!CAUTION]
