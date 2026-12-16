@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - '**/*.md'
+      - 'tools/check_section_navigation.py'
+      - '.github/workflows/link-check.yml'
   schedule:
     # Weekly full (online) sweep, Mondays 07:00 UTC
     - cron: '0 7 * * 1'
@@ -29,6 +31,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Validate section navigation and Networking backlinks
+        run: python3 tools/check_section_navigation.py
       - name: Check relative/anchor links only
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:

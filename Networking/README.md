@@ -51,6 +51,7 @@ Help technicians, students and security practitioners understand how traffic mov
 |---|---|
 | Learning routes | [Learning Path](#learning-path) |
 | Canonical guide collection | [Reference Library](#reference-library) |
+| Related subject indexes | [Related Sections](#related-sections) |
 | Placement and compatibility | [Organization Policy](#organization-policy) |
 | Verification and authorization | [Validation & Responsible Use](#validation--responsible-use) |
 
@@ -80,6 +81,23 @@ Help technicians, students and security practitioners understand how traffic mov
 | Monitoring | [TAPs and SPAN](../Documentation/network-taps-and-packet-visibility.md), [Discovery and inventory](../Documentation/network-device-discovery-comparison.md), [Unified visibility](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md) |
 | Defense and investigations | [Detection engineering](../IncidentResponse/DetectionEngineering/README.md), [Wireshark investigations](../Documentation/wireshark-defensive-investigations.md), [Purple team](../PlayBooks/purple-team-detection-validation.md) |
 | Virtual and cloud networks | [Cloud security](../Cloud/README.md), [Container security](../ContainerSecurity/README.md), [Homelab](../Homelab/README.md) |
+
+## Related Sections
+
+| Section | Connection to Networking |
+|---|---|
+| [Algorithms](../Algorithms/README.md) · [Cabling](../Cabling/README.md) | Routing models, physical media and connectivity |
+| [Technical Documentation](../Documentation/README.md) · [Programming](../Programming/README.md) | Canonical references, scripts and network automation |
+| [Cloud Security](../Cloud/README.md) · [Container Security](../ContainerSecurity/README.md) | Virtual networks, workload boundaries and service connectivity |
+| [Data Engineering](../Data-Engineering/README.md) · [Homelab](../Homelab/README.md) | Telemetry pipelines and isolated lab infrastructure |
+| [Hardware Hacking](../HardwareHacking/README.md) · [Cyberdeck](../Cyberdeck/README.md) | Physical interfaces and portable assessment environments |
+| [Wireless Surveying](../Wardriving/README.md) · [SDR](../SDR/README.md) | Wireless visibility, RF context and collection limitations |
+| [Hardening](../Hardening/README.md) · [Incident Response](../IncidentResponse/README.md) | Defensive baselines and response procedures |
+| [IDS & IPS](../IncidentResponse/IDS%26IPS/readme.md) · [SIEM](../IncidentResponse/SIEM/README.md) | Packet monitoring and event correlation |
+| [Detection Engineering](../IncidentResponse/DetectionEngineering/README.md) · [Engine-verified canary lab](../IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md) | Native detection tests and independent evidence records |
+| [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md) · [Case Studies](../CaseStudies/README.md) | Evidence interpretation and documented security lessons |
+| [Stealing the Network companion](../CaseStudies/Stealing-the-Network/README.md) | Historical network-security literature and reproducible exercises |
+| [Playbooks](../PlayBooks/README.md) · [Templates](../Templates/README.md) | Authorized assessments, controlled changes and evidence handoff |
 
 ## Organization Policy
 
