@@ -1,0 +1,8 @@
+{
+  "negative.json": "7540a0f0253e7ff97c2ae4e64032cdc09fab826cb08052acbaf0a8f4830944a6",
+  "negative.pcap": "2d30775922c2e7d89a55175e539e7877b92d8b67e26ab6c45f891acec5fffb4a",
+  "negative.txt": "4598ddc31bf25ad0ebc2439cec4a54d3ac623d689e58a406013959981647370b",
+  "positive.json": "eca5c6f01f8c3cde7a2fed34faf0c34dfe01393b43e51372c077f17930dea31b",
+  "positive.pcap": "9add899409071308ba943bb5ade498ef52e4b5b2916a552a68dabd1d3720e40c",
+  "positive.txt": "5ae74ddb07b0278edd7e772efd4b0588cbff1d8ef3e94272c33d9de6a16a5268"
+}
