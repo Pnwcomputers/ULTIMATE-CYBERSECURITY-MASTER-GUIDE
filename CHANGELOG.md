@@ -1,2282 +1,2881 @@
-# 🔄 Change Log - December 07, 2026
+# 🔄 Change Log - December 15, 2026
 
 ## 📊 Quick Stats
-- **Commits Analyzed**: 2252
-- **Files Modified**: 4982
-- **New Files**: 1808
-- **Deleted Files**: 124
+- **Commits Analyzed**: 2291
+- **Files Modified**: 5544
+- **New Files**: 2047
+- **Deleted Files**: 136
 
 ## 📝 Detailed Changes
 
 ### ✨ New Content
-- Cyberdeck: add generic threat-intel, orchestrated-run and update/operations references (#849) (`96426d1`)
-- Add runnable PowerShell inventory lab and Windows fixtures (#845) (`bcf67ae`)
-- Add cross-language Common Traits guide and Five/Nine/Fourteen Eyes OPSEC guide (#848) (`190b2a5`)
-- Add Programming and Cabling sections with tested programs and diagrams (#846) (`ec42e0a`)
-- Add CLI programming and cabling guides with verified cross-links (#843) (`df254e8`)
-- feat: add Rust for cybersecurity section, hands-on labs and CI (#841) (`3b20007`)
-- Add centered banner to WinPE recovery guide (#820) (`386f5ce`)
-- feat: add validated recovery dependency planning (#818) (`18fb944`)
-- Audit expanded security guides and add executable-example checks (#815) (`d0e2f0f`)
-- Add linked author artwork to the main README (#809) (`217f40c`)
-- Add wiring, network connectors and data cable selection guide (#807) (`1d1f6b7`)
-- Add CardputerZero and portable security device field guides (#795) (`5085150`)
-- Add circuit design and device engineering subsection (#800) (`03a8f5f`)
-- docs: add curated collection evaluation diagram (`99d888c`)
-- Add authorized Hashcat audit workflow diagram (#777) (`c72df13`)
-- Add rainbow-table time-memory tradeoff diagram (#776) (`b0608f3`)
-- Qualify locksport legal guidance and add statutes (#774) (`e1d4af2`)
-- Add bounded validation workflow diagram to Nmap guide (#773) (`e646c82`)
-- docs: add WinPE recovery decision diagram (#749) (`7668abe`)
-- Add Cyberdeck implementation roadmap diagram (`29e2ba4`)
-- Add Data Engineering Phase 3 operations loop (`1b9a7d2`)
-- Fix Data Engineering index and add lifecycle diagram (`1c77ada`)
-- Add Unicode byte and code point diagram (`cd3457f`)
-- Reject non-finite values in token-bucket lab (`7284312`)
-- Add hex offset and endianness diagram (`e2e1f23`)
-- Add algorithm selection flow diagram (`351e990`)
-- docs: add hexadecimal, ASCII & byte-level cybersecurity foundations (#740) (`0b3c183`)
-- Add isolated SQLMap lab diagram (#738) (`c2293a9`)
-- Flag newer dormakaba hotel lock advisories (#737) (`85e0c50`)
-- Add RF analysis workflow and PN532 status (#701) (`b888f20`)
-- Add SDR instrument selection diagram (`f5a7a93`)
-- Add Pico-Ducky safe validation flow (#690) (`8eb61ec`)
-- Add Wi-Fi adapter qualification flow (#688) (`76b8d30`)
-- Add OWASP Agent Control Standard review guidance (#654) (`6b89029`)
-- docs: add current Unsaflok vendor mitigation guidance (#650) (`335b818`)
-- Add GitHub search navigation (`3dc7b05`)
-- docs: compare LAN TAP options and add selection diagram (#629) (`8e8449a`)
-- feat: add local repository documentation search (#628) (`867aaef`)
-- docs(bash-bunny): add defensive policy review visual (#622) (`3bdd0ea`)
-- docs: add canonical guides for Nmap, Hydra, sqlmap, Sherlock, Zphisher, Seeker, RouterSploit & Metasploit (#583) (`27dfbab`)
-- Add OWASP A01 authorization decision diagram (#552) (`1036c60`)
-- Clarify supply chain risk and add review diagram (#544) (`cea66da`)
-- Add GCP assessment evidence workflow diagram (#542) (`24bc9c8`)
-- Add scoped Azure assessment workflow and diagram (#541) (`4dd3d3f`)
-- Add defensive Active Directory lateral-movement guidance (#525) (`75d0fcd`)
-- Correct Kerberos guidance and add protocol flow (#523) (`103566f`)
-- Correct AMSI interpretation and add safe analysis workflow (#517) (`6e6b8b2`)
-- Clarify tradecraft scope and add ATT&CK index diagram (#515) (`25c45b7`)
-- Correct blue-team analytics and metric definitions (#507) (`070e48e`)
-- Add alphabet design workflow diagram (#490) (`ec89152`)
-- Fix leetspeak examples and add overview (#488) (`0f8aece`)
-- Add a deciphering workflow overview (#484) (`f5ad1c6`)
-- Clarify CAD fit claims and add design loop visual (#448) (`ee70c69`)
-- Add scope and stop gates to Offensive AI engagement guidance (`468c467`)
-- Add AI prompt-to-evidence workflow diagram (`5c00d0d`)
-- Add HIBP breach metadata privacy diagram (`218460c`)
-- Add UserLAnd and ESP32 UART safety diagrams (#412) (`7970ad4`)
-- Add current PQC transition context (`27a7468`)
-- Continue whole-repo review and add diagrams (`0c7eea8`)
-- Add safer forensic acquisition and disk-formatting guidance (#397) (`f2838b5`)
-- Add CC1101 SPI profile comparison diagram (#383) (`5cf7f3c`)
-- Add Cyberdeck bring-up and closeout diagram (#382) (`05a2885`)
-- Add fit-check and GPS cradle diagrams (#380) (`f784498`)
-- fix: correct WinRM/SMB Purple Team evidence and add CTI safety diagram (#344) (`7ae92ff`)
-- docs: add PCI DSS 4.0.1 scope guidance and integrate visual index (#341) (`fe34c67`)
-- docs: add conceptual diagrams for purple team, evidence, cyberdeck and packet capture (#340) (`9497c48`)
-- Add AI threat-modeling lifecycle diagram (#326) (`4b63214`)
-- Correct LA1010 sampling limits and add channel-rate chart (#316) (`ba860ff`)
-- Correct HiLetgo logic-analyzer assumptions and add capture diagram (#315) (`9debe4b`)
-- Correct Bus Pirate SPI workflow and add wiring diagram (#313) (`9a73fd1`)
-- Correct fault injection guidance and add evidence flow (#309) (`4ecc41c`)
-- Add oscilloscope selection diagram (`cc1f5c1`)
-- Add target-dependent shunt measurement diagram (`32bd313`)
-- Add hardware security bench workflow diagram (`68d94c8`)
-- Correct Tradecraft index and add scope diagram (`fbdfda4`)
-- Add scoped tradecraft learning-loop diagram (`7d068eb`)
-- Add seizure response flow to journalist safety guide (`678700a`)
-- Add journalist seizure response diagram (`94e59b8`)
-- Add journalist data boundary diagram (`78b23f7`)
-- Add journalist device and account boundary diagram (`84ab266`)
-- Add proxy route visibility diagram (`8f77901`)
-- Add Whonix USB boundary diagram (`fbf5fb1`)
-- Add Tails session and network boundary diagram (#295) (`08cb94b`)
-- Refresh Tor guidance and add circuit visibility diagram (#292) (`394f355`)
-- Refresh VPN guide, remove unsafe firewall recipes, and add trust diagram (#291) (`a209b27`)
-- Add nzyme tap architecture diagram (`8af31c5`)
-- Add nzyme Wazuh event ingestion diagram (`7a16217`)
-- Add nzyme Wazuh ingestion flow (`3c64730`)
-- Add Kismet Wazuh lab flow diagram (`617da46`)
-- Clarify optional PCAP tooling and add flow visual (`1b40326`)
-- Add Security Onion data flow diagram (`60b7e02`)
-- Add Snort generation and traffic mode diagram (`5323723`)
-- Add Snort generation and traffic diagram (`1f3dc93`)
-- Add Fail2Ban event flow diagram (`c1d69c0`)
-- docs: correct assessment phase order and add evidence gates (`930e5fd`)
-- docs: add assessment integration evidence diagram (`59df6af`)
-- docs: correct assessment phase order and add evidence gates (`ea7fdff`)
-- docs: clarify Linux audit rule loading and add event flow diagram (`e85e1e9`)
-- docs: add Linux audit event flow diagram (`5d855c5`)
-- docs: clarify OWASP WSTG release status and add diagram (`99c86a0`)
-- docs: add web assessment evidence flow diagram (`fa8855a`)
-- docs: clarify Velociraptor collection permissions and add flow diagram (`ee22aa9`)
-- docs: add Velociraptor triage flow diagram (`28a29c3`)
-- docs: correct Sysmon deployment and add telemetry diagram (`dbf2a6d`)
-- docs: add Sysmon telemetry coverage diagram (`e58100b`)
-- docs: clarify Windows build review and add evidence diagram (#268) (`f35cd48`)
-- docs: clarify schema compatibility and add validation diagram (#272) (`4e7cea1`)
-- docs: clarify mobile testing scope and add workflow diagrams (#271) (`280ab85`)
-- docs: clarify MVT forensic triage and add diagrams (#267) (`09529cc`)
-- docs: add RFID and NFC explanatory diagrams with evidence limits (#237) (`fe29fd3`)
-- Add files via upload (`459e5b9`)
-- docs: add DSS smart-card and Xerox MIC case studies (#232) (`71faf95`)
-- Fix automatic wiki links and add complete repository file navigation (#230) (`1f71333`)
-- docs: add Black Wire hardware and SBC references (#228) (`08f3504`)
-- ci: bump peter-evans/create-pull-request from 8.1.2 to 8.1.3 (#227) (`151fb62`)
-- Create CAD/OpenSCAD/README.md (`0efcd05`)
-- Update README.md with new header and image (`abc86c1`)
-- Add files via upload (`9003b93`)
-- docs: Add consistent badges to Cyberdeck README (#215) (`5150016`)
-- docs: Add public PNWC Cyberdeck reference edition (#207) (`3ef5ae3`)
-- lab: validate synthetic detection evidence and add sourced hardware case studies (#196) (`be29a98`)
-- Enhance hardware arsenal documentation with new devices (`c7362b1`)
-- ci: bump peter-evans/create-pull-request from 8.1.1 to 8.1.2 (#181) (`4c342da`)
-- docs: expand firmware catalog and add device references in Documentation (#179) (`1d8d1c8`)
-- docs: add firmware setup labs and update related platform guides (#178) (`324963d`)
-- docs: add verified ESP32 firmware catalog and web flasher references (#176) (`db6c28a`)
-- docs: add Beautiful Docs, Froxy proxy research, Docker reference and README citations (#158) (`a2567c7`)
-- docs: add Devhints-informed cybersecurity CLI field cheat sheet (#156) (`8e1c33e`)
-- docs: remove all detected same-page duplicate sections and add CI guard (#152) (`243220c`)
-- Add files via upload (`36e5777`)
-- Create imageplacement.md (`0dab94c`)
-- Add files via upload (`d990c88`)
-- docs(DFIR): add Tsurugi Bento portable toolkit setup and live-response procedures (#135) (`bfcb5c8`)
-- docs: add Pentoo Linux and REMnux platform-specific field guides (#134) (`769adf8`)
-- docs(OSINT): add Tsurugi Linux 26.03 deployment and practical investigation guide (#133) (`3af3e34`)
-- docs: add Wardriving hub with SigRoam, Marauder, Biscuit, AWOK, Wardrive Go and Kismet (#128) (`1948c94`)
-- ci: bump peter-evans/create-pull-request from 7.0.11 to 8.1.1 (#118) (`7fe93dd`)
-- docs: add security remediation and staging plan (#111) (`628803a`)
-- Add sanitized OSINT investigation toolkit to OSINT/Playbook (#109) (`b53d445`)
-- Add sanitized OSINT investigation toolkit to OSINT/Playbook (#107) (`ebdaea4`)
-- Add OPSEC anonymity-layering guide for OSINT & active engagements (`c0f2da9`)
-- Add vx-underground malware research library guide (#104) (`757cf17`)
-- Expand cipher deciphering guides and add Mary Queen of Scots case study (#103) (`efed4ef`)
-- Add Classical ciphers, leetspeak & alternative alphabets section (#99) (`dd07a7f`)
-- Create talis-usb-setup-guide.md (`6c2364b`)
-- Create whonix-kicksecure-usb-guide.md (`916ed02`)
-- Add Reverse Engineering section and standalone Ghidra master guide (`2b4ce0f`)
-- Add DarkWeb navigation guide to README (`2bc91d6`)
-- Update README with new resource links (`d259fcc`)
-- Update README with new resource links (`872da1b`)
-- Add files via upload (`c0d2a71`)
-- Create README.md (`e9e3bda`)
-- Add files via upload (`52d8919`)
-- Add HackRF section to README (`041e725`)
-- Create hackrf.md (`ee07399`)
-- Add ParrotOS guide for Raspberry Pi CM5 setup (`9df27af`)
-- Add ParrotOS Guide link to README (`fb079ef`)
-- Add experimental Parrot CM5 post-flash setup with package plan guards (#79) (`3e09b79`)
-- Create README.md (`26eee93`)
-- Add files via upload (`e9b2be5`)
-- Add Phase 2 documentation for Storage & Integration (`dfd3a63`)
-- Add files via upload (`e75996d`)
-- Create README.md (`1ca9887`)
-- Create sql_data_modeling.md with extensive SQL guide (`9f3c8e3`)
-- Create python_data_processing.md guide (`e080d0e`)
-- Create etl_elt_pipeline_design.md (`b86e627`)
-- Create sql_data_modeling.md (`1651d03`)
-- Create python_data_processing.md (`d097458`)
-- Add data_engineering_fundamentals.md file (`4c785ae`)
-- Create readme.md (`c615123`)
-- Create readme.md (`2b82d86`)
-- Create readme.md (`a180cec`)
-- fix(cm5): preserve Rex desktop and add display recovery guidance (#77) (`dbd8f40`)
-- Create README.md for Data Engineering section (`880fc9d`)
-- Create data_pipelines.md (`ff648ea`)
-- Create Practical PF Firewall Guide (`59f58bf`)
-- Create evasion.md (`ea30a21`)
-- Update CHANGELOG with new content and fixes (`f4ab212`)
-- Update IDS & IPS readme with new guides (`04f9ea9`)
-- Create Fail2Ban deployment guide (`f9af876`)
-- Create Security Onion deployment guide (`b3597ee`)
-- Create Snort deployment guide in snort.md (`6d037f3`)
-- Add HoneyPi documentation for internal honeypot setup (`f435106`)
-- Add documentation for Dionaea honeypot (`d37db78`)
-- Add Cowrie documentation for SSH/Telnet honeypot (`4e0bedd`)
-- Add T-Pot documentation for multi-honeypot platform (`5101bec`)
-- Update honeypot definition for clarity (`81ab3e8`)
-- Create readme.md for honeypot deployment guides (`860c549`)
-- Create opencanary.md (`8f8519d`)
-- Add IDS & IPS deployment guides to readme (`8ec3004`)
-- Create readme.md (`f5c3c62`)
-- Create Suricata and Zeek IDS/IPS deployment guide (`63dff56`)
-- Create nzyme WIDS deployment guide (`bd3daec`)
-- Create nzymewids.md (`d87d399`)
-- Add files via upload (`9929945`)
-- Create alpinelinux.md (`0542665`)
-- Create readme.md (`09b4f9f`)
-- Add RFID section to README (`9c781b2`)
-- Revise RFID guide with new procedures and warnings (`aad9fe1`)
-- Create rfid.md (`0cc2700`)
-- Revise README for SDR section and add new manual (`3100212`)
-- Create subghz.md (`758355b`)
-- feat: add "Navigate by Area" grouped index to README (deliverable F, Phase 1) (#72) (`c7880f6`)
-- Add microcontroller WiFi testing reference to README (`543ed1c`)
-- Add back navigation link to Master Index in README (`453c718`)
-- Add navigation links to README (`e8d6a32`)
-- Add navigation links to Compliance README (`2d923e5`)
-- Add navigation links to README (`d971042`)
-- Add section on Hardware Security Keys to applied-crypto.md (`7f2f1c0`)
-- feat: add Cryptography section (final deliverable G gap) (#64) (`22e7532`)
-- Add Microcontroller WiFi Testing Lab Workflow documentation (`9ae3847`)
-- feat: add Container & Kubernetes Security section (deliverable G gap) (#62) (`8ad050f`)
-- feat: add Compliance & GRC section (deliverable G gap) (#60) (`505f0bd`)
-- feat: add Cloud Security section (deliverable G gap) (#58) (`7901b9f`)
-- feat: add Web Application Security section (deliverable G, top gap) (#56) (`1a2b920`)
-- fix(F-08): add canonical cross-links for duplicated topics (#36) (`86974b0`)
-- docs: add Audit Report (deliverables A, E, F, G, I) + findings F-08/F-09 (#30) (`ef9f61e`)
-- docs: add Audit Findings Register (deliverable C) (#23) (`f9e583b`)
-- docs: add Endpoint-Visibility and Digital-Forensics section READMEs (#19) (`5a96542`)
-- Add links to OSINT tools in social media documentation (`d53f10a`)
-- Create OSINT_socialmedia.md (`fd7700b`)
-- Add files via upload (`120483a`)
-- Add files via upload (`bea4105`)
-- docs: add SIEM section README (folder index) (#18) (`f6255b7`)
-- Add tool ecosystem link to README (`9f5ab34`)
-- Add OSINT Cheat Sheet to documentation (`09fe03c`)
-- Fix 6 errors in new ArchLinux_CheatSheet.md and blackarch.md (`6a8eba5`)
-- Expand blackarch.md + add ArchLinux_CheatSheet.md (`c1a7f72`)
-- Add Mobile section cross-links across repo (`4bd67e8`)
-- Add Nethunter SOP for OnePlus 6 to README (`ed1eb2b`)
-- Add Mobile/mobile_pentest_sop.md - engagement-level pentesting SOP (`e5cd2a0`)
-- Add closing legal footer to Mobile/README.md (`d649295`)
-- Add Mobile/README.md and update OnePlus A3006 guides (`ff9f352`)
-- Create Nethunter_SOP.md (`760b42a`)
-- Add link to OnePlus 6 A3006 rooting guide (`e993f7d`)
-- Create Rooting.md (`9f973b3`)
-- Add Kali NetHunter documentation for OnePlus A3006 (`97b2366`)
-- Create Kali NetHunter setup guide for OnePlus 6 (`ac3d5e1`)
-- AI/AnythingLLM/flow-github_secrets.md: add 4-header pattern and Related Files (`f18c4b3`)
-- Root-level files: add 4-header pattern and Related Files to 11 files (`2b7ad52`)
-- Homelab/workflows/ and PDF/: add 4-header pattern and Related Files (`680fcd8`)
-- OSINT/ and HardwareTesting/: add 4-header pattern and Related Files (`9e1f372`)
-- IncidentResponse/: add 4-header pattern and Related Files to 10 files (`c407e7a`)
-- OPSEC/ and Scripts/: add 4-header pattern and Related Files (`fcb7e00`)
-- uConsole/ and Tradecraft/: add 4-header pattern and Related Files (`5363ed7`)
-- AI/ folder: add 4-header pattern and Related Files to all 17 files (`a29e96f`)
-- Add section README backlinks to IncidentResponse and Homelab files (`fe44c43`)
-- Add Documentation/README.md backlinks to all tool guide files (`0178210`)
-- Add missing bidirectional backlinks to section READMEs (`37188e0`)
-- Remove osint/ nested repo from index; add to .gitignore (`48449ff`)
-- Fix mismatched disclaimer and add cross-references in Scripts/ (`00f4c09`)
-- Add standard sections; fix filename bug; flag aspirational content in OSINT/Playbook/README.md (`4370391`)
-- Add missing Related Files cross-references to AI/ standalone files (`9a3b3b6`)
-- Add PDF/ cross-references to wireshark.md and Aircrack-ng_Commands.md (`66bb979`)
-- Add standard sections to Tradecraft/active-directory.md, fix dead Microsoft docs link (`44600dd`)
-- Add standard sections to Tradecraft/lolbins-lolbas.md (`31df8cc`)
-- Add standard sections to Tradecraft/c2-frameworks.md (`780bfd0`)
-- Add standard sections to Tradecraft/README.md (`6f46ae1`)
-- Add standard sections to Scripts/Ducky/README.md, remove dead duckencoder.jar references (`d261061`)
-- Add standard sections to Scripts/Bash/bash_scripting_cheat-sheet.md (`102a1c2`)
-- Add standard sections to Scripts/Bash/BashBunny/README.md (`a321882`)
-- Add standard sections to Scripts/README.md (`8e8d4f9`)
-- Add standard sections to ENHANCED_MASTER_GUIDE.md, fix dead/stale links (`e43e9f0`)
-- Add standard sections to SPECIALIZED_TOPICS_GUIDE.md (`7e5798f`)
-- Add standard sections to FIRMWARE&HARDWARE_COMPATIBILITY.md (`cce2d48`)
-- Add standard sections to advanced_techniques_part2.md (`12878e2`)
-- Add standard sections to advanced_techniques_supplement.md (`0238ca0`)
-- Add standard sections to cybersecurity_cliff_notes.md (`78d947a`)
-- Add standard sections to ultimate_cybersecurity_master_guide.md, fix dead REMnux install URL (`d4edbf8`)
-- Add standard sections to LEGAL.md (`9356ead`)
-- Add standard sections to CHANGELOG.md (`0b2bbc6`)
-- Add standard sections to START_HERE.md (`b32e195`)
-- Add standard sections to root README.md, fix dead CISA WannaCry link (`e49abd7`)
-- Add standard sections to uConsole CM4/CM5 setup guides (`a911111`)
-- Add standard sections to uConsole README and scripts README (`7ec99ef`)
-- Add standard sections to OSINT_GUIDE.md + fix 6 stale/dead references (`f24dc9a`)
-- Add standard sections to OSINT investigation scripts (`fbc1f33`)
-- Add standard sections to OSINT_TOOLS_CATALOG.md + fix dead ZoomEye domain (`554c5e4`)
-- Add standard sections + fix wrong clone URL, incomplete deps, dead Etherscan v1 API (`b0d8419`)
-- Add standard sections to OSINT README/cheatsheet + fix broken markdown links (`8442cb1`)
-- Add standard sections to OpenClaw guides, completing AI/ folder (`a377e8b`)
-- Add standard sections to AnythingLLM AgentFlow docs + fix dead subdomain API (`0feaca5`)
-- Add standard sections to AI/ root files + fix dead NIST link, missing index entry (`c4178ef`)
-- Add standard sections to Digital-Forensics guides and Homelab workflow playbook (`3095f18`)
-- Add standard sections to Endpoint-Visibility guides + fix deprecated apt-key usage (`72cbc66`)
-- Add standard sections to SIEM guides + fix dead Splunk download links (`3ccc65a`)
-- Enhance WiFi Marauder Guide with new sections (`11d534a`)
-- Enhance VS Code setup guide with new sections (`2d6d268`)
-- Add link to Checklists section in README (`9069dc8`)
-- Add internal links to additional resources (`62bc5f7`)
-- Add quick-reference checklist to README (`ad1f02a`)
-- Add quick-reference checklists to README (`a62d58f`)
-- Enhance cybersecurity playbooks with new sections (`1fb51fc`)
-- Enhance Network Audit Playbook with new sections (`91aa104`)
-- Revise VoIP Checklist with additional context and warnings (`8d01a7d`)
-- Enhance Initial Access documentation with new techniques (`d954260`)
-- Add PDF reference to Linux Privilege Escalation checklist (`4c24e28`)
-- Add PDF references to Domain Escalation checklist (`8d5c3fd`)
-- Add search-ms URI Handler technique to Initial Access (`5c804a8`)
-- Add lateral movement techniques table (`2507097`)
-- Enhance Lateral Movement checklist with additional resources (`84daa47`)
-- Add deep-dive link for C2 frameworks (`5e2f8d9`)
-- Add deep-dive link for AV/EDR evasion techniques (`0bec583`)
-- Add link to Tradecraft LOLBins documentation (`a304134`)
-- Add companion link to LOLBins/LOLScripts (`627a20f`)
-- Add blue-team companion link to Initial Access checklist (`85c466c`)
-- Update Initial-Access.md (`abb1dc0`)
-- Revise Android Applications Checklist with new links (`13fb5f4`)
-- Revise lateral movement techniques and add disclaimers (`0d17642`)
-- Update Initial-Access.md (`af4bf00`)
-- Revise Diamond Ticket link and add usage warnings (`3b24a93`)
-- Add description for Active Directory attack techniques (`6ffabf5`)
-- Add MANUAL_TOOLS category; fix pwndbg with pip3 fallback (`127b6dd`)
-- Fix pipx package name: python3-pipx -> pipx (apt), add pip fallback (`b336fc1`)
-- Add SPECIALIZED_TOPICS_GUIDE.md — third guide in the master series (`3dbcb08`)
-- Add automation script callout to CM4 and CM5 guides (`5f400cb`)
-- uconsole-repair.sh v1.2: add libxcb-cursor0 and PolKit detectors (`9b0620f`)
-- Revise README with new setup sequence and automation details (`6769d3f`)
-- Add rtkit to LightDM installation command (`74f5897`)
-- Add newline at end of uconsole-cm4-setup.sh (`e269222`)
-- Create uconsole-repair.sh (`6a49356`)
-- Create uconsole-cm5-setup.sh (`6a36adb`)
-- Add uconsole-cm4-setup.sh for automated setup (`dc77150`)
-- Add README for uConsole CM4 setup script (`aea8c75`)
-- Update uConsole setup guide with new date (`bf5ef3b`)
-- Add Mark Twain quote to README (`ed57260`)
-- Add quote by Mark Twain to README (`aaf67b7`)
-- Add links to SDR devices and tools in README (`9351c9d`)
-- Create README.md (`7a9487d`)
-- Add device setup and usage guides section (`68faab8`)
-- Add documentation for HiLetgo USB Logic Analyzer (`08abaae`)
-- Add documentation for T48 TL866-3G IC programmer (`4b56f94`)
-- Create documentation for Innomaker LA1010 Logic Analyzer (`0f5efda`)
-- Create BitPirate.md with usage instructions (`f492082`)
-- Add JTAGulator documentation (`2003502`)
-- Create GreatFET One documentation (`c1d5acf`)
-- Create BusPirate.md (`d17dfcd`)
-- Add links to ClockworkPi in uConsole section (`4547916`)
-- Add uConsole Field Guide and portable operations section (`6783425`)
-- Add Chapter 4: Timing and Power Analysis Attacks (`14c5bdc`)
-- Add Chapter 2: Electrical Fundamentals (`6a6c200`)
-- Add Chapter 1 on Threat Modeling for Hardware Security (`c1a0446`)
-- Create Chapter5.md (`57c398b`)
-- Create Chapter4.md (`431fb5d`)
-- Create Chapter3.md (`25e7d86`)
-- Create Chapter2.md (`b76deb0`)
-- Create Chapter1.md (`a99d65a`)
-- Create Appendices.md (`1f8c2b7`)
-- Create PartIV.md (`87a7ccf`)
-- Create PartIII.md (`6ba9fc6`)
-- Create PartII.md (`578ab0a`)
-- Create PartI.md (`d3c8dd8`)
-- Create CM5-SETUP.md (`bd9d7aa`)
-- Add NVMe Battery Board Setup instructions to README (`4d4bb57`)
-- Create uconsole.md (`aa66d5f`)
-- Add Xquik to OSINT tools catalog (#8) (`bbc846e`)
-- Add hardware test bench tool installer script (`a9beb12`)
-- Create standalone_gpu_tester.py (`e3dc522`)
-- Create full_hw_suite.py (`3482c79`)
-- Create standalone_ram_tester.py (`dd752ce`)
-- Create nvidia_gpu_test.md (`52fcb86`)
-- Refactor banner and add streaming output capture (`d77065e`)
-- Create amd_gpu_tester.py (`b45a24b`)
-- Add files via upload (`c559096`)
-- Update README with new hardware and space security sections (`7b4564e`)
-- Create sdr_hacking.md (`96df755`)
-- Create Hardware Hacking/hardware_hacking.md (`dc48cd0`)
-- Create SDR/sdr.md (`a8b0051`)
-- Create Space Security/space_securiy.md (`8a603ba`)
-- Create hardware_hacking.md (`91ee4fb`)
-- Create Locksport.md (`ee1830c`)
-- Create offensive_ai.md (`fe89fee`)
-- Create README.md (`b0d2fce`)
-- Create README.md (`a7c5adb`)
-- Create stress_soak.py (`432d49a`)
-- Create standalone_ram_tester.py (`09d8745`)
-- Create standalone_gpu_tester.py (`be952c3`)
-- Add full hardware diagnostic and benchmark suite (`9b6e0a5`)
-- Add last updated date to Manjaro_TestBench.md (`18538d5`)
-- Add Manjaro Linux Hardware Testing Cheat Sheet (`2f233a6`)
-- Add links to OSINT tools in cheatsheet (`925da6a`)
-- Add reference guide for quick-reference tables (`82d02f5`)
-- Add Security & Networking Reference Guide (`01d8fef`)
-- Add Documentation directory to README (`bd37ef3`)
-- Add OSINT tools and methodologies section (`a9e0be2`)
-- Create av-edr-evasion.md (`ead59eb`)
-- Create osint-threat-intel.md (`1373832`)
-- Create active-directory.md (`22533c5`)
-- Create network-detection.md (`47c7c59`)
-- Create lolbins-lolbas.md (`3b8c96b`)
-- Create c2-frameworks.md (`0e44d0b`)
-- Create Tradecraft/README.md (`b29714c`)
-- Revise playbook descriptions and add team sections (`17c8a7e`)
-- Add workflow to auto-generate CHANGELOG.md (`3200911`)
-- Create content suggestion issue template (`d87aef1`)
-- Create bug report template for issue tracking (`3bb7b24`)
-- Add SECURITY.md for reporting security issues (`7b2b511`)
-- Create CONTRIBUTING.md for contribution guidelines (`4cc2515`)
-- Add PNWC Ultimate Cybersecurity Tool Installer script (`7646c6e`)
-- Update subdomains list with new entries (`f675770`)
-- Create vscode.md (`65fb019`)
-- Add Arduino IDE setup guide to README (`f178d25`)
-- Add Arduino IDE multi-platform setup guide (`080fa6a`)
-- Enhance reader prerequisites with additional resources (`8a6e53d`)
-- Create evil_m5.md (`8dc91c2`)
-- Update README with new directory links and formatting (`22738eb`)
-- Create argus-osint.md (`c22bb37`)
-- Add files via upload (`b3614dc`)
-- Create md (`5051e17`)
-- Add badges to README for documentation and categories (`fb04339`)
-- Create Wireshark Filters Reference Document (`a58a78b`)
-- Create wireshark.md (`1690bce`)
-- Update README with additional supporting guides (`537d8ab`)
-- Add AI-Powered Security guide to START_HERE.md (`924403c`)
-- Update README with AI resources and new additions section (`a00d2a9`)
-- Revise README with new AI frameworks and resources (`df4d64f`)
-- Revise README content and add new badges (`a887fb5`)
-- Create use_cases.md (`30ecfa7`)
-- Create README.md (`4c58901`)
-- Create .gitignore (`ef308cf`)
-- Add badges for automation and maintenance status (`a9b6d1f`)
-- Add guide for Wireless Intrusion & Unauthorized Access (`e22cd12`)
-- Add Unauthorized Access Investigation Playbook (`b5c9b35`)
-- Create disk forensics guide for Autopsy and KAPE (`40496fc`)
-- Create autopsy_kape.md (`2202eed`)
-- Create osquery.md (`b2ec6dc`)
-- Add auditd_syslog.md for endpoint visibility (`f9c5825`)
-- Create syslog.md (`3627fe9`)
-- Create auditd.md (`afa7103`)
-- Add Graylog SIEM Deployment Guide (`85b5357`)
-- Create splunk.md (`f19590b`)
-- Create elk_stack.md (`b047deb`)
-- Add Log Aggregation & Visibility Guide (`dfebacc`)
-- Create Volatility 3 Cheatsheet for memory analysis (`88527b0`)
-- Add SOP for Phishing Email Analysis (`3bd353f`)
-- Add Windows Sysmon configuration documentation (`eac5999`)
-- Add Wazuh setup guide to README (`476ed93`)
-- Add incident response guide for wireless intrusions (`739e3ad`)
-- Add README for Incident Response section (`9ad876e`)
-- Update README with additional resource links (`ae90cfa`)
-- Add README for Cybersecurity Homelab section (`fb0ce7a`)
-- Add Appendix C with lab stability pro-tips (`c3ecdbb`)
-- Add self-hosted wireless lab security assessment playbook (`327b0f5`)
-- Create CHANGELOG.md (`1cce1a7`)
-- Create DRAFT_CHANGELOG.md (`4f32cbf`)
-- Create generate_changelog.py (`bcada85`)
-- Create ai_prompts.md (`ecbe1e7`)
-- Create sys_prof.txt (`a311f9b`)
-- Add credential harvester script for Windows (`aff56d5`)
-- Add network reconnaissance script for Bash Bunny (`0e443fe`)
-- Add Windows Migration Data Collection script (`56ba738`)
-- Add Bash Bunny Payload Setup Guide (`8d97139`)
-- Add USB Rubber Ducky Script Compilation Guide (`78eae3a`)
-- Create exfil_windowsPC.txt (`7ae4bd3`)
-- Create Phone_OSINT.md (`4a2e4dc`)
-- Create Domain_IP_Recon.md (`b834edb`)
-- Create Email_OSINT.md (`1773885`)
-- Create OSINT_CHEATSHEET.md (`6887648`)
-- Create OSINT_TOOLS_CATALOG.md (`f80d4e2`)
-- Create README.md (`32e0f4e`)
-- Create api_keys.conf (`e1fcdfc`)
-- Create install_dependencies.sh (`4076b2f`)
-- Create investigation_guide.md (`0e2ad4e`)
-- Create osint_investigator.sh (`7afb97e`)
-- Create blackarch.md with setup instructions (`92f575d`)
-- Create LEGAL.md (`ab90db9`)
-- Create README.md (`af0d95f`)
-- Create README.md (`86f971b`)
-- Create README.md (`a4c330b`)
-- Create README.md (`b69e892`)
-- Create README.md (`2ebcb89`)
-- Create README.md (`30f8377`)
-- Create README.md (`3152183`)
-- Create README.md (`ae2fa15`)
-- Create osint_guide.md (`c9cedc4`)
-- Create OPSEC_Setup.md (`a30f243`)
-- Create offline-llm.md (`26f1a57`)
-- Create README.md (`d3ce76a`)
-- Create flow-threat_intel.md (`766991d`)
-- Create flow-vulnreport_gen.md (`b8f5a0b`)
-- Create flow-cve_lookup.md (`b712ee8`)
-- Create flow-nmap_analyzer.md (`20fc6f1`)
-- Create flow-breacher_check.md (`b7ac2f6`)
-- Create flow-Github_secrets.md (`ee59171`)
-- Create flow-emailOSINT.md (`e3b024d`)
-- Create flow-DomainRecon.md (`52acba7`)
-- Create flow-CompanyOSINT.md (`0e44a87`)
-- Create anything_llm_agentflows,md (`b63f8f7`)
-- Add files via upload (`99f7aa8`)
-- Add files via upload (`72c981d`)
-- Add files via upload (`a6a47b8`)
-- Delete Scripts/wordpress_add_admin (`2fd134b`)
-- Add files via upload (`434005b`)
-- Add files via upload (`4f71601`)
-- Add files via upload (`42bccee`)
-- Create .gitirnore (`484cd8c`)
-- Add files via upload (`30d3d26`)
-- Create Active_Directory.md (`a58f059`)
-- Add files via upload (`67a8141`)
-- Add files via upload (`8556837`)
-- Add files via upload (`cb2498e`)
-- Add files via upload (`276a353`)
-- Create brute_http_basic.go (`039ab61`)
-- Add files via upload (`7cd8122`)
-- Add files via upload (`ecc8440`)
-- Add files via upload (`2e1d75e`)
-- Create subdomains.txt (`5200465`)
-- Add files via upload (`96897a3`)
-- Add files via upload (`3f7a984`)
-- Add files via upload (`947a1f3`)
-- Add files via upload (`db48d35`)
-- Create wordpress_add_admin.sql (`8e7ec77`)
-- Create add_wordpress_admin.sql (`3f6aafa`)
-- Add files via upload (`107bb3a`)
-- Add files via upload (`457a380`)
-- Rename Wordpress_Add_Admin to wordpress_add_admin (`3543b75`)
-- Rename IPAddressCheck.sh to ip_check.sh (`1c0a604`)
-- Create file_search.py (`5c31028`)
-- Create string_compare.sh (`3b64357`)
-- Create integer_compare.sh (`e419847`)
-- Create local_scope.sh (`e92dd29`)
-- Create while_loop.sh (`063b271`)
-- Create until_loop.sh (`a4d82fa`)
-- Create if_else.sh (`599469e`)
-- Create user_input.sh (`4430899`)
-- Create port_scanner.py (`7cdb041`)
-- Create simple_file_fuzzer.py (`b00ef4f`)
-- Create shellcode_inj.py (`e327166`)
-- Create dll_Inject.py (`c58de0f`)
-- Create web_shell_http_client.sh (`d774366`)
-- Create recursive_search_backup.sh (`0710b33`)
-- Create file_search.sh (`40cfdde`)
-- Create string_compare.sh (`06c7fa4`)
-- Create rev_shell.ps1 (`b1af36e`)
-- Create cred_hunt.ps1 (`4de521c`)
-- Create port_scanner.ps1 (`d89f37d`)
-- Create System_enum.ps1 (`0c0e415`)
-- Create OS_command_inj.sh (`70e96cb`)
-- Create http_status_code.sh (`4e0ea73`)
-- Create webshell_check.py (`e3a93d7`)
-- Create Web_Shell_Inj.py (`074f2eb`)
-- Create Bash_Scripting_Cheat-Sheet.md (`6637c7b`)
-- Create rev_shell_state_mon.sh (`f6559e5`)
-- Create port_hopper.sh (`7419d07`)
-- Create ssh_brute.sh (`5f40a31`)
-- Create Wordpress_Add_Admin (`8a7367f`)
-- Create curl_banner_grab,sh (`6416523`)
-- Create nuclei_web_scanner.sh (`5dfd57c`)
-- Create GITfinder (`e01158d`)
-- Create server_site_DIR_scan.sh (`fbdb633`)
-- Create robottxtfetch.sh (`c2df2ff`)
-- Create systemsleep.c (`e021830`)
-- Create binary_name_rotate.sh (`6de762f`)
-- Create profile_hook.sh (`a4d4aba`)
-- Create fake_sudo.sh (`3379836`)
-- Create local_user_brute.sh (`52f1f43`)
-- Create gtfobins_search.sh (`d275f04`)
-- Create gnupg_brute.sh (`4e00003`)
-- Create Get_User.c (`cc39399`)
-- Create check_root_user.sh (`eb36bfd`)
-- Create home_DIR_accesschk.sh (`fdb6e82`)
-- Create os_detect_local.sh (`d1647f2`)
-- Create nmap_OS_detect.sh (`443c198`)
-- Create nmap_to_profile.sh (`c84f43b`)
-- Create Banner_Grab.sh (`799ced2`)
-- Create Host_Notify.sh (`97fc8ae`)
-- Create PortandServiceScan.sh (`a1d5328`)
-- Create NetworkPortWatch.sh (`2d7b6e8`)
-- Create IPAddressCheck.sh (`fd3df26`)
-- Create MultiHost_Ping.sh (`3b3d522`)
-- Create Ping_w_Argument.sh (`6f568ac`)
-- Create python.md (`88bd8e6`)
-- Create cybersecurity_playbook.md (`4aa9af9`)
-- Create BlueTeam_IncResp_Enhanced (`5fa8fe4`)
-- Create BlueTeam_IncidentResponse.md (`3f67c0a`)
-- Create PurpleTeam_Playbook_Detailed.md (`7659e42`)
-- Create PurpleTeamPlaybook_Multi-Scripting (`7ca0b26`)
-- Create PurpleTeam_Simple.md (`ccc62cc`)
-- Create virtualmachines.md (`3ac2ebc`)
-- Create GitHubPlaybooks.md (`8eb8488`)
-- Create TOR.md (`74e5daa`)
-- Create VPN.md (`d7131ab`)
-- Create hcxtoolshashcat.md (`fc6f199`)
-- Create MarauderCheatSheet.md (`727d65f`)
-- Create WiFiMarauderGuide.md (`98f804f`)
-- Create HomeLab.md (`0656588`)
-- Add files via upload (`835d599`)
-- Create Aircrack-ng_Commands.md (`c2e2b8f`)
-- Create pwnagotchi_cheatsheet.md (`2fc237d`)
-- Create pwnagotchi_cheatsheet.md (`9afad76`)
-- Create Aircrack-ng_Commands.md (`376c272`)
-- Add Linux Command Cheat Sheet link to README (`11fee0e`)
-- Add Linux Command Cheat Sheet and Reference (`96c80a5`)
-- Add new resources for network audit and pen testing (`2e327a0`)
-- Create firmware and hardware compatibility chart (`6efcc17`)
-- Create NetworkAuditPlayBook.md (`bf205cf`)
-- Add files via upload (`4b2312e`)
-- Add files via upload (`7ada93d`)
-- Create ENHANCED CYBERSECURITY MASTER GUIDE.md (`c88ad6a`)
-- Add files via upload (`9dfd79f`)
-- Add files via upload (`20c9377`)
-- Create .gitignore (`385b0f2`)
-- Create The Ultimate Cybersecurity Master Guide.md (`ab59e5e`)
-- Create START HERE.md (`c61e351`)
-- Create Advanced Cybersecurity Techniques - Part 2.md (`7d6f7cc`)
-- Create Advanced Cybersecurity Techniques - Part 1.md (`70e1512`)
-- Create Cybersecurity Comprehensive Cliff Notes.md (`7abb857`)
-- Create Cybersecurity Operational Playbooks.md (`5417905`)
-- Initial commit (`29ba5d2`)
+- docs: add UserSearch to the manual OSINT tool catalog (#889) (`12e67ab3`)
+- Cross-link weakly connected pages and add missing index back-links (#880) (`834a6d9c`)
+- Add OpenWrt, MikroTik and Cisco network device CLI reference library (#876) (`6698f890`)
+- Fix verified facts and add fact-verification prompt (#874) (`11059f1c`)
+- Add Hardening section: email auth, patch management, endpoint baselines (#868) (`5e8e3653`)
+- Add Zodiac ciphers case study and classical cryptanalysis page (#870) (`a3d770dc`)
+- Add Ormandy, Tabriz & Krebs to notable hackers & researchers (#867) (`5983fd3b`)
+- docs(cabling): add worked fiber acceptance record (#865) (`e056a405`)
+- Add sourced profiles of notable hackers, phreakers & researchers (#866) (`357087c5`)
+- Add seven landmark cybersecurity investigations and historical learning path (#864) (`2bf9dfe7`)
+- Add Stalking the Wily Hacker historical case study (#863) (`cee7e8e3`)
+- Add Software Engineering & Developer Productivity Handbook (#861) (`20bd1731`)
+- chore: add CC BY 4.0 + MIT licensing, PDF source register, move audit records (#852) (`349301b1`)
+- Cyberdeck: add generic threat-intel, orchestrated-run and update/operations references (#849) (`96426d1b`)
+- Add runnable PowerShell inventory lab and Windows fixtures (#845) (`bcf67aec`)
+- Add cross-language Common Traits guide and Five/Nine/Fourteen Eyes OPSEC guide (#848) (`190b2a53`)
+- Add Programming and Cabling sections with tested programs and diagrams (#846) (`ec42e0a7`)
+- Add CLI programming and cabling guides with verified cross-links (#843) (`df254e80`)
+- feat: add Rust for cybersecurity section, hands-on labs and CI (#841) (`3b200071`)
+- Add centered banner to WinPE recovery guide (#820) (`386f5ceb`)
+- feat: add validated recovery dependency planning (#818) (`18fb9442`)
+- Audit expanded security guides and add executable-example checks (#815) (`d0e2f0f2`)
+- Add linked author artwork to the main README (#809) (`217f40ca`)
+- Add wiring, network connectors and data cable selection guide (#807) (`1d1f6b7d`)
+- Add CardputerZero and portable security device field guides (#795) (`5085150a`)
+- Add circuit design and device engineering subsection (#800) (`03a8f5f7`)
+- docs: add curated collection evaluation diagram (`99d888c4`)
+- Add authorized Hashcat audit workflow diagram (#777) (`c72df13c`)
+- Add rainbow-table time-memory tradeoff diagram (#776) (`b0608f30`)
+- Qualify locksport legal guidance and add statutes (#774) (`e1d4af24`)
+- Add bounded validation workflow diagram to Nmap guide (#773) (`e646c820`)
+- docs: add WinPE recovery decision diagram (#749) (`7668abe0`)
+- Add Cyberdeck implementation roadmap diagram (`29e2ba4a`)
+- Add Data Engineering Phase 3 operations loop (`1b9a7d29`)
+- Fix Data Engineering index and add lifecycle diagram (`1c77adaa`)
+- Add Unicode byte and code point diagram (`cd3457fb`)
+- Reject non-finite values in token-bucket lab (`72843122`)
+- Add hex offset and endianness diagram (`e2e1f233`)
+- Add algorithm selection flow diagram (`351e9908`)
+- docs: add hexadecimal, ASCII & byte-level cybersecurity foundations (#740) (`0b3c1830`)
+- Add isolated SQLMap lab diagram (#738) (`c2293a99`)
+- Flag newer dormakaba hotel lock advisories (#737) (`85e0c50e`)
+- Add RF analysis workflow and PN532 status (#701) (`b888f20a`)
+- Add SDR instrument selection diagram (`f5a7a932`)
+- Add Pico-Ducky safe validation flow (#690) (`8eb61ecc`)
+- Add Wi-Fi adapter qualification flow (#688) (`76b8d30e`)
+- Add OWASP Agent Control Standard review guidance (#654) (`6b890290`)
+- docs: add current Unsaflok vendor mitigation guidance (#650) (`335b8187`)
+- Add GitHub search navigation (`3dc7b05a`)
+- docs: compare LAN TAP options and add selection diagram (#629) (`8e8449a1`)
+- feat: add local repository documentation search (#628) (`867aaef2`)
+- docs(bash-bunny): add defensive policy review visual (#622) (`3bdd0eac`)
+- docs: add canonical guides for Nmap, Hydra, sqlmap, Sherlock, Zphisher, Seeker, RouterSploit & Metasploit (#583) (`27dfbaba`)
+- Add OWASP A01 authorization decision diagram (#552) (`1036c60b`)
+- Clarify supply chain risk and add review diagram (#544) (`cea66dab`)
+- Add GCP assessment evidence workflow diagram (#542) (`24bc9c86`)
+- Add scoped Azure assessment workflow and diagram (#541) (`4dd3d3fb`)
+- Add defensive Active Directory lateral-movement guidance (#525) (`75d0fcde`)
+- Correct Kerberos guidance and add protocol flow (#523) (`103566f5`)
+- Correct AMSI interpretation and add safe analysis workflow (#517) (`6e6b8b20`)
+- Clarify tradecraft scope and add ATT&CK index diagram (#515) (`25c45b7b`)
+- Correct blue-team analytics and metric definitions (#507) (`070e48ef`)
+- Add alphabet design workflow diagram (#490) (`ec891522`)
+- Fix leetspeak examples and add overview (#488) (`0f8aece9`)
+- Add a deciphering workflow overview (#484) (`f5ad1c68`)
+- Clarify CAD fit claims and add design loop visual (#448) (`ee70c690`)
+- Add scope and stop gates to Offensive AI engagement guidance (`468c467a`)
+- Add AI prompt-to-evidence workflow diagram (`5c00d0d1`)
+- Add HIBP breach metadata privacy diagram (`218460cc`)
+- Add UserLAnd and ESP32 UART safety diagrams (#412) (`7970ad46`)
+- Add current PQC transition context (`27a74682`)
+- Continue whole-repo review and add diagrams (`0c7eea85`)
+- Add safer forensic acquisition and disk-formatting guidance (#397) (`f2838b52`)
+- Add CC1101 SPI profile comparison diagram (#383) (`5cf7f3c5`)
+- Add Cyberdeck bring-up and closeout diagram (#382) (`05a2885a`)
+- Add fit-check and GPS cradle diagrams (#380) (`f784498f`)
+- fix: correct WinRM/SMB Purple Team evidence and add CTI safety diagram (#344) (`7ae92ff1`)
+- docs: add PCI DSS 4.0.1 scope guidance and integrate visual index (#341) (`fe34c672`)
+- docs: add conceptual diagrams for purple team, evidence, cyberdeck and packet capture (#340) (`9497c488`)
+- Add AI threat-modeling lifecycle diagram (#326) (`4b63214c`)
+- Correct LA1010 sampling limits and add channel-rate chart (#316) (`ba860ffa`)
+- Correct HiLetgo logic-analyzer assumptions and add capture diagram (#315) (`9debe4b1`)
+- Correct Bus Pirate SPI workflow and add wiring diagram (#313) (`9a73fd19`)
+- Correct fault injection guidance and add evidence flow (#309) (`4ecc41c3`)
+- Add oscilloscope selection diagram (`cc1f5c15`)
+- Add target-dependent shunt measurement diagram (`32bd3131`)
+- Add hardware security bench workflow diagram (`68d94c8b`)
+- Correct Tradecraft index and add scope diagram (`fbdfda43`)
+- Add scoped tradecraft learning-loop diagram (`7d068eb7`)
+- Add seizure response flow to journalist safety guide (`678700a0`)
+- Add journalist seizure response diagram (`94e59b84`)
+- Add journalist data boundary diagram (`78b23f7b`)
+- Add journalist device and account boundary diagram (`84ab2666`)
+- Add proxy route visibility diagram (`8f77901c`)
+- Add Whonix USB boundary diagram (`fbf5fb19`)
+- Add Tails session and network boundary diagram (#295) (`08cb94be`)
+- Refresh Tor guidance and add circuit visibility diagram (#292) (`394f355e`)
+- Refresh VPN guide, remove unsafe firewall recipes, and add trust diagram (#291) (`a209b27d`)
+- Add nzyme tap architecture diagram (`8af31c54`)
+- Add nzyme Wazuh event ingestion diagram (`7a16217c`)
+- Add nzyme Wazuh ingestion flow (`3c647302`)
+- Add Kismet Wazuh lab flow diagram (`617da461`)
+- Clarify optional PCAP tooling and add flow visual (`1b40326c`)
+- Add Security Onion data flow diagram (`60b7e021`)
+- Add Snort generation and traffic mode diagram (`53237237`)
+- Add Snort generation and traffic diagram (`1f3dc933`)
+- Add Fail2Ban event flow diagram (`c1d69c03`)
+- docs: correct assessment phase order and add evidence gates (`930e5fd3`)
+- docs: add assessment integration evidence diagram (`59df6afb`)
+- docs: correct assessment phase order and add evidence gates (`ea7fdfff`)
+- docs: clarify Linux audit rule loading and add event flow diagram (`e85e1e93`)
+- docs: add Linux audit event flow diagram (`5d855c54`)
+- docs: clarify OWASP WSTG release status and add diagram (`99c86a00`)
+- docs: add web assessment evidence flow diagram (`fa8855a4`)
+- docs: clarify Velociraptor collection permissions and add flow diagram (`ee22aa91`)
+- docs: add Velociraptor triage flow diagram (`28a29c37`)
+- docs: correct Sysmon deployment and add telemetry diagram (`dbf2a6d4`)
+- docs: add Sysmon telemetry coverage diagram (`e58100b7`)
+- docs: clarify Windows build review and add evidence diagram (#268) (`f35cd487`)
+- docs: clarify schema compatibility and add validation diagram (#272) (`4e7cea1e`)
+- docs: clarify mobile testing scope and add workflow diagrams (#271) (`280ab85a`)
+- docs: clarify MVT forensic triage and add diagrams (#267) (`09529cca`)
+- docs: add RFID and NFC explanatory diagrams with evidence limits (#237) (`fe29fd3d`)
+- Add files via upload (`459e5b96`)
+- docs: add DSS smart-card and Xerox MIC case studies (#232) (`71faf95f`)
+- Fix automatic wiki links and add complete repository file navigation (#230) (`1f713331`)
+- docs: add Black Wire hardware and SBC references (#228) (`08f35040`)
+- ci: bump peter-evans/create-pull-request from 8.1.2 to 8.1.3 (#227) (`151fb62a`)
+- Create CAD/OpenSCAD/README.md (`0efcd05f`)
+- Update README.md with new header and image (`abc86c13`)
+- Add files via upload (`9003b93f`)
+- docs: Add consistent badges to Cyberdeck README (#215) (`51500165`)
+- docs: Add public PNWC Cyberdeck reference edition (#207) (`3ef5ae33`)
+- lab: validate synthetic detection evidence and add sourced hardware case studies (#196) (`be29a98c`)
+- Enhance hardware arsenal documentation with new devices (`c7362b13`)
+- ci: bump peter-evans/create-pull-request from 8.1.1 to 8.1.2 (#181) (`4c342da9`)
+- docs: expand firmware catalog and add device references in Documentation (#179) (`1d8d1c86`)
+- docs: add firmware setup labs and update related platform guides (#178) (`324963df`)
+- docs: add verified ESP32 firmware catalog and web flasher references (#176) (`db6c28a9`)
+- docs: add Beautiful Docs, Froxy proxy research, Docker reference and README citations (#158) (`a2567c79`)
+- docs: add Devhints-informed cybersecurity CLI field cheat sheet (#156) (`8e1c33e2`)
+- docs: remove all detected same-page duplicate sections and add CI guard (#152) (`243220cb`)
+- Add files via upload (`36e57779`)
+- Create imageplacement.md (`0dab94c2`)
+- Add files via upload (`d990c88a`)
+- docs(DFIR): add Tsurugi Bento portable toolkit setup and live-response procedures (#135) (`bfcb5c8f`)
+- docs: add Pentoo Linux and REMnux platform-specific field guides (#134) (`769adf85`)
+- docs(OSINT): add Tsurugi Linux 26.03 deployment and practical investigation guide (#133) (`3af3e341`)
+- docs: add Wardriving hub with SigRoam, Marauder, Biscuit, AWOK, Wardrive Go and Kismet (#128) (`1948c94e`)
+- ci: bump peter-evans/create-pull-request from 7.0.11 to 8.1.1 (#118) (`7fe93dd3`)
+- docs: add security remediation and staging plan (#111) (`628803a2`)
+- Add sanitized OSINT investigation toolkit to OSINT/Playbook (#109) (`b53d4456`)
+- Add sanitized OSINT investigation toolkit to OSINT/Playbook (#107) (`ebdaea4f`)
+- Add OPSEC anonymity-layering guide for OSINT & active engagements (`c0f2da99`)
+- Add vx-underground malware research library guide (#104) (`757cf177`)
+- Expand cipher deciphering guides and add Mary Queen of Scots case study (#103) (`efed4ef6`)
+- Add Classical ciphers, leetspeak & alternative alphabets section (#99) (`dd07a7fd`)
+- Create talis-usb-setup-guide.md (`6c2364b9`)
+- Create whonix-kicksecure-usb-guide.md (`916ed02b`)
+- Add Reverse Engineering section and standalone Ghidra master guide (`2b4ce0f1`)
+- Add DarkWeb navigation guide to README (`2bc91d66`)
+- Update README with new resource links (`d259fcc3`)
+- Update README with new resource links (`872da1bc`)
+- Add files via upload (`c0d2a711`)
+- Create README.md (`e9e3bda4`)
+- Add files via upload (`52d89196`)
+- Add HackRF section to README (`041e725f`)
+- Create hackrf.md (`ee073997`)
+- Add ParrotOS guide for Raspberry Pi CM5 setup (`9df27af1`)
+- Add ParrotOS Guide link to README (`fb079ef9`)
+- Add experimental Parrot CM5 post-flash setup with package plan guards (#79) (`3e09b799`)
+- Create README.md (`26eee93f`)
+- Add files via upload (`e9b2be5c`)
+- Add Phase 2 documentation for Storage & Integration (`dfd3a637`)
+- Add files via upload (`e75996de`)
+- Create README.md (`1ca9887b`)
+- Create sql_data_modeling.md with extensive SQL guide (`9f3c8e36`)
+- Create python_data_processing.md guide (`e080d0e9`)
+- Create etl_elt_pipeline_design.md (`b86e6270`)
+- Create sql_data_modeling.md (`1651d037`)
+- Create python_data_processing.md (`d0974583`)
+- Add data_engineering_fundamentals.md file (`4c785ae8`)
+- Create readme.md (`c615123a`)
+- Create readme.md (`2b82d867`)
+- Create readme.md (`a180cec7`)
+- fix(cm5): preserve Rex desktop and add display recovery guidance (#77) (`dbd8f400`)
+- Create README.md for Data Engineering section (`880fc9de`)
+- Create data_pipelines.md (`ff648eaa`)
+- Create Practical PF Firewall Guide (`59f58bf1`)
+- Create evasion.md (`ea30a214`)
+- Update CHANGELOG with new content and fixes (`f4ab2126`)
+- Update IDS & IPS readme with new guides (`04f9ea99`)
+- Create Fail2Ban deployment guide (`f9af8769`)
+- Create Security Onion deployment guide (`b3597eed`)
+- Create Snort deployment guide in snort.md (`6d037f30`)
+- Add HoneyPi documentation for internal honeypot setup (`f435106c`)
+- Add documentation for Dionaea honeypot (`d37db78f`)
+- Add Cowrie documentation for SSH/Telnet honeypot (`4e0bedd0`)
+- Add T-Pot documentation for multi-honeypot platform (`5101bec5`)
+- Update honeypot definition for clarity (`81ab3e85`)
+- Create readme.md for honeypot deployment guides (`860c5496`)
+- Create opencanary.md (`8f8519d7`)
+- Add IDS & IPS deployment guides to readme (`8ec3004d`)
+- Create readme.md (`f5c3c629`)
+- Create Suricata and Zeek IDS/IPS deployment guide (`63dff563`)
+- Create nzyme WIDS deployment guide (`bd3daece`)
+- Create nzymewids.md (`d87d399b`)
+- Add files via upload (`9929945b`)
+- Create alpinelinux.md (`05426653`)
+- Create readme.md (`09b4f9f4`)
+- Add RFID section to README (`9c781b2d`)
+- Revise RFID guide with new procedures and warnings (`aad9fe1c`)
+- Create rfid.md (`0cc2700b`)
+- Revise README for SDR section and add new manual (`3100212f`)
+- Create subghz.md (`758355b6`)
+- feat: add "Navigate by Area" grouped index to README (deliverable F, Phase 1) (#72) (`c7880f69`)
+- Add microcontroller WiFi testing reference to README (`543ed1cc`)
+- Add back navigation link to Master Index in README (`453c7182`)
+- Add navigation links to README (`e8d6a32a`)
+- Add navigation links to Compliance README (`2d923e54`)
+- Add navigation links to README (`d9710422`)
+- Add section on Hardware Security Keys to applied-crypto.md (`7f2f1c01`)
+- feat: add Cryptography section (final deliverable G gap) (#64) (`22e75325`)
+- Add Microcontroller WiFi Testing Lab Workflow documentation (`9ae3847e`)
+- feat: add Container & Kubernetes Security section (deliverable G gap) (#62) (`8ad050ff`)
+- feat: add Compliance & GRC section (deliverable G gap) (#60) (`505f0bd4`)
+- feat: add Cloud Security section (deliverable G gap) (#58) (`7901b9f4`)
+- feat: add Web Application Security section (deliverable G, top gap) (#56) (`1a2b920e`)
+- fix(F-08): add canonical cross-links for duplicated topics (#36) (`86974b08`)
+- docs: add Audit Report (deliverables A, E, F, G, I) + findings F-08/F-09 (#30) (`ef9f61ef`)
+- docs: add Audit Findings Register (deliverable C) (#23) (`f9e583be`)
+- docs: add Endpoint-Visibility and Digital-Forensics section READMEs (#19) (`5a96542d`)
+- Add links to OSINT tools in social media documentation (`d53f10ab`)
+- Create OSINT_socialmedia.md (`fd7700b8`)
+- Add files via upload (`120483a6`)
+- Add files via upload (`bea41053`)
+- docs: add SIEM section README (folder index) (#18) (`f6255b75`)
+- Add tool ecosystem link to README (`9f5ab341`)
+- Add OSINT Cheat Sheet to documentation (`09fe03c2`)
+- Fix 6 errors in new ArchLinux_CheatSheet.md and blackarch.md (`6a8eba5a`)
+- Expand blackarch.md + add ArchLinux_CheatSheet.md (`c1a7f724`)
+- Add Mobile section cross-links across repo (`4bd67e83`)
+- Add Nethunter SOP for OnePlus 6 to README (`ed1eb2b8`)
+- Add Mobile/mobile_pentest_sop.md - engagement-level pentesting SOP (`e5cd2a09`)
+- Add closing legal footer to Mobile/README.md (`d6492959`)
+- Add Mobile/README.md and update OnePlus A3006 guides (`ff9f3521`)
+- Create Nethunter_SOP.md (`760b42a7`)
+- Add link to OnePlus 6 A3006 rooting guide (`e993f7de`)
+- Create Rooting.md (`9f973b33`)
+- Add Kali NetHunter documentation for OnePlus A3006 (`97b2366b`)
+- Create Kali NetHunter setup guide for OnePlus 6 (`ac3d5e16`)
+- AI/AnythingLLM/flow-github_secrets.md: add 4-header pattern and Related Files (`f18c4b3e`)
+- Root-level files: add 4-header pattern and Related Files to 11 files (`2b7ad520`)
+- Homelab/workflows/ and PDF/: add 4-header pattern and Related Files (`680fcd89`)
+- OSINT/ and HardwareTesting/: add 4-header pattern and Related Files (`9e1f3720`)
+- IncidentResponse/: add 4-header pattern and Related Files to 10 files (`c407e7a7`)
+- OPSEC/ and Scripts/: add 4-header pattern and Related Files (`fcb7e00e`)
+- uConsole/ and Tradecraft/: add 4-header pattern and Related Files (`5363ed73`)
+- AI/ folder: add 4-header pattern and Related Files to all 17 files (`a29e96ff`)
+- Add section README backlinks to IncidentResponse and Homelab files (`fe44c438`)
+- Add Documentation/README.md backlinks to all tool guide files (`0178210e`)
+- Add missing bidirectional backlinks to section READMEs (`37188e04`)
+- Remove osint/ nested repo from index; add to .gitignore (`48449ffc`)
+- Fix mismatched disclaimer and add cross-references in Scripts/ (`00f4c09d`)
+- Add standard sections; fix filename bug; flag aspirational content in OSINT/Playbook/README.md (`43703914`)
+- Add missing Related Files cross-references to AI/ standalone files (`9a3b3b6f`)
+- Add PDF/ cross-references to wireshark.md and Aircrack-ng_Commands.md (`66bb9798`)
+- Add standard sections to Tradecraft/active-directory.md, fix dead Microsoft docs link (`44600dd3`)
+- Add standard sections to Tradecraft/lolbins-lolbas.md (`31df8ccd`)
+- Add standard sections to Tradecraft/c2-frameworks.md (`780bfd09`)
+- Add standard sections to Tradecraft/README.md (`6f46ae14`)
+- Add standard sections to Scripts/Ducky/README.md, remove dead duckencoder.jar references (`d2610618`)
+- Add standard sections to Scripts/Bash/bash_scripting_cheat-sheet.md (`102a1c25`)
+- Add standard sections to Scripts/Bash/BashBunny/README.md (`a3218824`)
+- Add standard sections to Scripts/README.md (`8e8d4f90`)
+- Add standard sections to ENHANCED_MASTER_GUIDE.md, fix dead/stale links (`e43e9f08`)
+- Add standard sections to SPECIALIZED_TOPICS_GUIDE.md (`7e5798f3`)
+- Add standard sections to FIRMWARE&HARDWARE_COMPATIBILITY.md (`cce2d48c`)
+- Add standard sections to advanced_techniques_part2.md (`12878e2e`)
+- Add standard sections to advanced_techniques_supplement.md (`0238ca06`)
+- Add standard sections to cybersecurity_cliff_notes.md (`78d947a5`)
+- Add standard sections to ultimate_cybersecurity_master_guide.md, fix dead REMnux install URL (`d4edbf8c`)
+- Add standard sections to LEGAL.md (`9356ead3`)
+- Add standard sections to CHANGELOG.md (`0b2bbc60`)
+- Add standard sections to START_HERE.md (`b32e195f`)
+- Add standard sections to root README.md, fix dead CISA WannaCry link (`e49abd75`)
+- Add standard sections to uConsole CM4/CM5 setup guides (`a911111c`)
+- Add standard sections to uConsole README and scripts README (`7ec99eff`)
+- Add standard sections to OSINT_GUIDE.md + fix 6 stale/dead references (`f24dc9a7`)
+- Add standard sections to OSINT investigation scripts (`fbc1f33b`)
+- Add standard sections to OSINT_TOOLS_CATALOG.md + fix dead ZoomEye domain (`554c5e49`)
+- Add standard sections + fix wrong clone URL, incomplete deps, dead Etherscan v1 API (`b0d8419e`)
+- Add standard sections to OSINT README/cheatsheet + fix broken markdown links (`8442cb19`)
+- Add standard sections to OpenClaw guides, completing AI/ folder (`a377e8ba`)
+- Add standard sections to AnythingLLM AgentFlow docs + fix dead subdomain API (`0feaca5d`)
+- Add standard sections to AI/ root files + fix dead NIST link, missing index entry (`c4178ef5`)
+- Add standard sections to Digital-Forensics guides and Homelab workflow playbook (`3095f18a`)
+- Add standard sections to Endpoint-Visibility guides + fix deprecated apt-key usage (`72cbc660`)
+- Add standard sections to SIEM guides + fix dead Splunk download links (`3ccc65a6`)
+- Enhance WiFi Marauder Guide with new sections (`11d534a1`)
+- Enhance VS Code setup guide with new sections (`2d6d2681`)
+- Add link to Checklists section in README (`9069dc8d`)
+- Add internal links to additional resources (`62bc5f75`)
+- Add quick-reference checklist to README (`ad1f02ae`)
+- Add quick-reference checklists to README (`a62d58f2`)
+- Enhance cybersecurity playbooks with new sections (`1fb51fc4`)
+- Enhance Network Audit Playbook with new sections (`91aa104e`)
+- Revise VoIP Checklist with additional context and warnings (`8d01a7db`)
+- Enhance Initial Access documentation with new techniques (`d9542605`)
+- Add PDF reference to Linux Privilege Escalation checklist (`4c24e280`)
+- Add PDF references to Domain Escalation checklist (`8d5c3fde`)
+- Add search-ms URI Handler technique to Initial Access (`5c804a88`)
+- Add lateral movement techniques table (`2507097f`)
+- Enhance Lateral Movement checklist with additional resources (`84daa47b`)
+- Add deep-dive link for C2 frameworks (`5e2f8d9c`)
+- Add deep-dive link for AV/EDR evasion techniques (`0bec583b`)
+- Add link to Tradecraft LOLBins documentation (`a3041343`)
+- Add companion link to LOLBins/LOLScripts (`627a20f8`)
+- Add blue-team companion link to Initial Access checklist (`85c466ce`)
+- Update Initial-Access.md (`abb1dc0d`)
+- Revise Android Applications Checklist with new links (`13fb5f44`)
+- Revise lateral movement techniques and add disclaimers (`0d176429`)
+- Update Initial-Access.md (`af4bf00e`)
+- Revise Diamond Ticket link and add usage warnings (`3b24a935`)
+- Add description for Active Directory attack techniques (`6ffabf5c`)
+- Add MANUAL_TOOLS category; fix pwndbg with pip3 fallback (`127b6dd8`)
+- Fix pipx package name: python3-pipx -> pipx (apt), add pip fallback (`b336fc10`)
+- Add SPECIALIZED_TOPICS_GUIDE.md — third guide in the master series (`3dbcb087`)
+- Add automation script callout to CM4 and CM5 guides (`5f400cbd`)
+- uconsole-repair.sh v1.2: add libxcb-cursor0 and PolKit detectors (`9b0620fa`)
+- Revise README with new setup sequence and automation details (`6769d3ff`)
+- Add rtkit to LightDM installation command (`74f58972`)
+- Add newline at end of uconsole-cm4-setup.sh (`e2692223`)
+- Create uconsole-repair.sh (`6a49356e`)
+- Create uconsole-cm5-setup.sh (`6a36adb6`)
+- Add uconsole-cm4-setup.sh for automated setup (`dc771505`)
+- Add README for uConsole CM4 setup script (`aea8c757`)
+- Update uConsole setup guide with new date (`bf5ef3b3`)
+- Add Mark Twain quote to README (`ed572606`)
+- Add quote by Mark Twain to README (`aaf67b79`)
+- Add links to SDR devices and tools in README (`9351c9d1`)
+- Create README.md (`7a9487dd`)
+- Add device setup and usage guides section (`68faab84`)
+- Add documentation for HiLetgo USB Logic Analyzer (`08abaae1`)
+- Add documentation for T48 TL866-3G IC programmer (`4b56f948`)
+- Create documentation for Innomaker LA1010 Logic Analyzer (`0f5efdab`)
+- Create BitPirate.md with usage instructions (`f492082a`)
+- Add JTAGulator documentation (`20035020`)
+- Create GreatFET One documentation (`c1d5acf4`)
+- Create BusPirate.md (`d17dfcdf`)
+- Add links to ClockworkPi in uConsole section (`45479160`)
+- Add uConsole Field Guide and portable operations section (`67834257`)
+- Add Chapter 4: Timing and Power Analysis Attacks (`14c5bdc2`)
+- Add Chapter 2: Electrical Fundamentals (`6a6c2007`)
+- Add Chapter 1 on Threat Modeling for Hardware Security (`c1a0446e`)
+- Create Chapter5.md (`57c398b4`)
+- Create Chapter4.md (`431fb5dd`)
+- Create Chapter3.md (`25e7d86f`)
+- Create Chapter2.md (`b76deb04`)
+- Create Chapter1.md (`a99d65a5`)
+- Create Appendices.md (`1f8c2b74`)
+- Create PartIV.md (`87a7ccfc`)
+- Create PartIII.md (`6ba9fc60`)
+- Create PartII.md (`578ab0a2`)
+- Create PartI.md (`d3c8dd81`)
+- Create CM5-SETUP.md (`bd9d7aa9`)
+- Add NVMe Battery Board Setup instructions to README (`4d4bb57a`)
+- Create uconsole.md (`aa66d5f0`)
+- Add Xquik to OSINT tools catalog (#8) (`bbc846e8`)
+- Add hardware test bench tool installer script (`a9beb122`)
+- Create standalone_gpu_tester.py (`e3dc522e`)
+- Create full_hw_suite.py (`3482c793`)
+- Create standalone_ram_tester.py (`dd752ce7`)
+- Create nvidia_gpu_test.md (`52fcb867`)
+- Refactor banner and add streaming output capture (`d77065ea`)
+- Create amd_gpu_tester.py (`b45a24bb`)
+- Add files via upload (`c5590966`)
+- Update README with new hardware and space security sections (`7b4564ea`)
+- Create sdr_hacking.md (`96df755e`)
+- Create Hardware Hacking/hardware_hacking.md (`dc48cd03`)
+- Create SDR/sdr.md (`a8b0051c`)
+- Create Space Security/space_securiy.md (`8a603bac`)
+- Create hardware_hacking.md (`91ee4fb1`)
+- Create Locksport.md (`ee1830cb`)
+- Create offensive_ai.md (`fe89feef`)
+- Create README.md (`b0d2fcee`)
+- Create README.md (`a7c5adb3`)
+- Create stress_soak.py (`432d49a7`)
+- Create standalone_ram_tester.py (`09d8745b`)
+- Create standalone_gpu_tester.py (`be952c3a`)
+- Add full hardware diagnostic and benchmark suite (`9b6e0a54`)
+- Add last updated date to Manjaro_TestBench.md (`18538d5f`)
+- Add Manjaro Linux Hardware Testing Cheat Sheet (`2f233a65`)
+- Add links to OSINT tools in cheatsheet (`925da6a4`)
+- Add reference guide for quick-reference tables (`82d02f50`)
+- Add Security & Networking Reference Guide (`01d8fefd`)
+- Add Documentation directory to README (`bd37ef34`)
+- Add OSINT tools and methodologies section (`a9e0be2e`)
+- Create av-edr-evasion.md (`ead59eb8`)
+- Create osint-threat-intel.md (`13738323`)
+- Create active-directory.md (`22533c55`)
+- Create network-detection.md (`47c7c598`)
+- Create lolbins-lolbas.md (`3b8c96b1`)
+- Create c2-frameworks.md (`0e44d0bd`)
+- Create Tradecraft/README.md (`b29714ca`)
+- Revise playbook descriptions and add team sections (`17c8a7e1`)
+- Add workflow to auto-generate CHANGELOG.md (`32009114`)
+- Create content suggestion issue template (`d87aef1e`)
+- Create bug report template for issue tracking (`3bb7b245`)
+- Add SECURITY.md for reporting security issues (`7b2b5112`)
+- Create CONTRIBUTING.md for contribution guidelines (`4cc25159`)
+- Add PNWC Ultimate Cybersecurity Tool Installer script (`7646c6e6`)
+- Update subdomains list with new entries (`f6757703`)
+- Create vscode.md (`65fb019e`)
+- Add Arduino IDE setup guide to README (`f178d258`)
+- Add Arduino IDE multi-platform setup guide (`080fa6a0`)
+- Enhance reader prerequisites with additional resources (`8a6e53d1`)
+- Create evil_m5.md (`8dc91c2f`)
+- Update README with new directory links and formatting (`22738ebf`)
+- Create argus-osint.md (`c22bb37e`)
+- Add files via upload (`b3614dc8`)
+- Create md (`5051e177`)
+- Add badges to README for documentation and categories (`fb043392`)
+- Create Wireshark Filters Reference Document (`a58a78bf`)
+- Create wireshark.md (`1690bcef`)
+- Update README with additional supporting guides (`537d8ab2`)
+- Add AI-Powered Security guide to START_HERE.md (`924403c6`)
+- Update README with AI resources and new additions section (`a00d2a93`)
+- Revise README with new AI frameworks and resources (`df4d64f1`)
+- Revise README content and add new badges (`a887fb5d`)
+- Create use_cases.md (`30ecfa71`)
+- Create README.md (`4c589018`)
+- Create .gitignore (`ef308cf6`)
+- Add badges for automation and maintenance status (`a9b6d1f4`)
+- Add guide for Wireless Intrusion & Unauthorized Access (`e22cd120`)
+- Add Unauthorized Access Investigation Playbook (`b5c9b358`)
+- Create disk forensics guide for Autopsy and KAPE (`40496fcd`)
+- Create autopsy_kape.md (`2202eed8`)
+- Create osquery.md (`b2ec6dc4`)
+- Add auditd_syslog.md for endpoint visibility (`f9c58252`)
+- Create syslog.md (`3627fe91`)
+- Create auditd.md (`afa71035`)
+- Add Graylog SIEM Deployment Guide (`85b53578`)
+- Create splunk.md (`f19590b8`)
+- Create elk_stack.md (`b047deb2`)
+- Add Log Aggregation & Visibility Guide (`dfebaccc`)
+- Create Volatility 3 Cheatsheet for memory analysis (`88527b0f`)
+- Add SOP for Phishing Email Analysis (`3bd353fc`)
+- Add Windows Sysmon configuration documentation (`eac59991`)
+- Add Wazuh setup guide to README (`476ed930`)
+- Add incident response guide for wireless intrusions (`739e3adc`)
+- Add README for Incident Response section (`9ad876e1`)
+- Update README with additional resource links (`ae90cfa1`)
+- Add README for Cybersecurity Homelab section (`fb0ce7a4`)
+- Add Appendix C with lab stability pro-tips (`c3ecdbb7`)
+- Add self-hosted wireless lab security assessment playbook (`327b0f58`)
+- Create CHANGELOG.md (`1cce1a72`)
+- Create DRAFT_CHANGELOG.md (`4f32cbf2`)
+- Create generate_changelog.py (`bcada857`)
+- Create ai_prompts.md (`ecbe1e77`)
+- Create sys_prof.txt (`a311f9b3`)
+- Add credential harvester script for Windows (`aff56d52`)
+- Add network reconnaissance script for Bash Bunny (`0e443fe7`)
+- Add Windows Migration Data Collection script (`56ba738e`)
+- Add Bash Bunny Payload Setup Guide (`8d971399`)
+- Add USB Rubber Ducky Script Compilation Guide (`78eae3a9`)
+- Create exfil_windowsPC.txt (`7ae4bd3d`)
+- Create Phone_OSINT.md (`4a2e4dc5`)
+- Create Domain_IP_Recon.md (`b834edb1`)
+- Create Email_OSINT.md (`17738852`)
+- Create OSINT_CHEATSHEET.md (`68876485`)
+- Create OSINT_TOOLS_CATALOG.md (`f80d4e2d`)
+- Create README.md (`32e0f4e6`)
+- Create api_keys.conf (`e1fcdfcf`)
+- Create install_dependencies.sh (`4076b2f0`)
+- Create investigation_guide.md (`0e2ad4ec`)
+- Create osint_investigator.sh (`7afb97e9`)
+- Create blackarch.md with setup instructions (`92f575de`)
+- Create LEGAL.md (`ab90db95`)
+- Create README.md (`af0d95f3`)
+- Create README.md (`86f971b8`)
+- Create README.md (`a4c330b1`)
+- Create README.md (`b69e8928`)
+- Create README.md (`2ebcb89b`)
+- Create README.md (`30f8377b`)
+- Create README.md (`3152183e`)
+- Create README.md (`ae2fa157`)
+- Create osint_guide.md (`c9cedc4c`)
+- Create OPSEC_Setup.md (`a30f243a`)
+- Create offline-llm.md (`26f1a57f`)
+- Create README.md (`d3ce76a1`)
+- Create flow-threat_intel.md (`766991d1`)
+- Create flow-vulnreport_gen.md (`b8f5a0b4`)
+- Create flow-cve_lookup.md (`b712ee8f`)
+- Create flow-nmap_analyzer.md (`20fc6f1f`)
+- Create flow-breacher_check.md (`b7ac2f6c`)
+- Create flow-Github_secrets.md (`ee591715`)
+- Create flow-emailOSINT.md (`e3b024d8`)
+- Create flow-DomainRecon.md (`52acba79`)
+- Create flow-CompanyOSINT.md (`0e44a87b`)
+- Create anything_llm_agentflows,md (`b63f8f7c`)
+- Add files via upload (`99f7aa88`)
+- Add files via upload (`72c981da`)
+- Add files via upload (`a6a47b81`)
+- Delete Scripts/wordpress_add_admin (`2fd134be`)
+- Add files via upload (`434005b3`)
+- Add files via upload (`4f716019`)
+- Add files via upload (`42bcceeb`)
+- Create .gitirnore (`484cd8c6`)
+- Add files via upload (`30d3d261`)
+- Create Active_Directory.md (`a58f059a`)
+- Add files via upload (`67a8141d`)
+- Add files via upload (`8556837b`)
+- Add files via upload (`cb2498e7`)
+- Add files via upload (`276a3539`)
+- Create brute_http_basic.go (`039ab616`)
+- Add files via upload (`7cd81224`)
+- Add files via upload (`ecc8440f`)
+- Add files via upload (`2e1d75e2`)
+- Create subdomains.txt (`5200465c`)
+- Add files via upload (`96897a38`)
+- Add files via upload (`3f7a9843`)
+- Add files via upload (`947a1f34`)
+- Add files via upload (`db48d359`)
+- Create wordpress_add_admin.sql (`8e7ec77a`)
+- Create add_wordpress_admin.sql (`3f6aafa0`)
+- Add files via upload (`107bb3a4`)
+- Add files via upload (`457a3803`)
+- Rename Wordpress_Add_Admin to wordpress_add_admin (`3543b754`)
+- Rename IPAddressCheck.sh to ip_check.sh (`1c0a6045`)
+- Create file_search.py (`5c310288`)
+- Create string_compare.sh (`3b643572`)
+- Create integer_compare.sh (`e4198472`)
+- Create local_scope.sh (`e92dd290`)
+- Create while_loop.sh (`063b2717`)
+- Create until_loop.sh (`a4d82fa4`)
+- Create if_else.sh (`599469e8`)
+- Create user_input.sh (`44308996`)
+- Create port_scanner.py (`7cdb0416`)
+- Create simple_file_fuzzer.py (`b00ef4fa`)
+- Create shellcode_inj.py (`e327166b`)
+- Create dll_Inject.py (`c58de0fd`)
+- Create web_shell_http_client.sh (`d774366f`)
+- Create recursive_search_backup.sh (`0710b335`)
+- Create file_search.sh (`40cfdde0`)
+- Create string_compare.sh (`06c7fa45`)
+- Create rev_shell.ps1 (`b1af36e1`)
+- Create cred_hunt.ps1 (`4de521c0`)
+- Create port_scanner.ps1 (`d89f37d4`)
+- Create System_enum.ps1 (`0c0e4151`)
+- Create OS_command_inj.sh (`70e96cb5`)
+- Create http_status_code.sh (`4e0ea735`)
+- Create webshell_check.py (`e3a93d7b`)
+- Create Web_Shell_Inj.py (`074f2eb8`)
+- Create Bash_Scripting_Cheat-Sheet.md (`6637c7bf`)
+- Create rev_shell_state_mon.sh (`f6559e53`)
+- Create port_hopper.sh (`7419d07e`)
+- Create ssh_brute.sh (`5f40a31e`)
+- Create Wordpress_Add_Admin (`8a7367f5`)
+- Create curl_banner_grab,sh (`6416523d`)
+- Create nuclei_web_scanner.sh (`5dfd57ce`)
+- Create GITfinder (`e01158da`)
+- Create server_site_DIR_scan.sh (`fbdb633d`)
+- Create robottxtfetch.sh (`c2df2fff`)
+- Create systemsleep.c (`e0218305`)
+- Create binary_name_rotate.sh (`6de762fd`)
+- Create profile_hook.sh (`a4d4aba3`)
+- Create fake_sudo.sh (`33798362`)
+- Create local_user_brute.sh (`52f1f432`)
+- Create gtfobins_search.sh (`d275f048`)
+- Create gnupg_brute.sh (`4e00003c`)
+- Create Get_User.c (`cc39399a`)
+- Create check_root_user.sh (`eb36bfd8`)
+- Create home_DIR_accesschk.sh (`fdb6e821`)
+- Create os_detect_local.sh (`d1647f28`)
+- Create nmap_OS_detect.sh (`443c1982`)
+- Create nmap_to_profile.sh (`c84f43bc`)
+- Create Banner_Grab.sh (`799ced2d`)
+- Create Host_Notify.sh (`97fc8ae8`)
+- Create PortandServiceScan.sh (`a1d5328d`)
+- Create NetworkPortWatch.sh (`2d7b6e82`)
+- Create IPAddressCheck.sh (`fd3df267`)
+- Create MultiHost_Ping.sh (`3b3d522d`)
+- Create Ping_w_Argument.sh (`6f568ac7`)
+- Create python.md (`88bd8e69`)
+- Create cybersecurity_playbook.md (`4aa9af94`)
+- Create BlueTeam_IncResp_Enhanced (`5fa8fe49`)
+- Create BlueTeam_IncidentResponse.md (`3f67c0a1`)
+- Create PurpleTeam_Playbook_Detailed.md (`7659e427`)
+- Create PurpleTeamPlaybook_Multi-Scripting (`7ca0b26c`)
+- Create PurpleTeam_Simple.md (`ccc62ccf`)
+- Create virtualmachines.md (`3ac2ebcc`)
+- Create GitHubPlaybooks.md (`8eb84881`)
+- Create TOR.md (`74e5daad`)
+- Create VPN.md (`d7131ab9`)
+- Create hcxtoolshashcat.md (`fc6f199a`)
+- Create MarauderCheatSheet.md (`727d65f2`)
+- Create WiFiMarauderGuide.md (`98f804fc`)
+- Create HomeLab.md (`0656588e`)
+- Add files via upload (`835d599c`)
+- Create Aircrack-ng_Commands.md (`c2e2b8f9`)
+- Create pwnagotchi_cheatsheet.md (`2fc237de`)
+- Create pwnagotchi_cheatsheet.md (`9afad766`)
+- Create Aircrack-ng_Commands.md (`376c272e`)
+- Add Linux Command Cheat Sheet link to README (`11fee0e1`)
+- Add Linux Command Cheat Sheet and Reference (`96c80a52`)
+- Add new resources for network audit and pen testing (`2e327a04`)
+- Create firmware and hardware compatibility chart (`6efcc179`)
+- Create NetworkAuditPlayBook.md (`bf205cf5`)
+- Add files via upload (`4b2312e3`)
+- Add files via upload (`7ada93dc`)
+- Create ENHANCED CYBERSECURITY MASTER GUIDE.md (`c88ad6ae`)
+- Add files via upload (`9dfd79f6`)
+- Add files via upload (`20c93771`)
+- Create .gitignore (`385b0f26`)
+- Create The Ultimate Cybersecurity Master Guide.md (`ab59e5ef`)
+- Create START HERE.md (`c61e3511`)
+- Create Advanced Cybersecurity Techniques - Part 2.md (`7d6f7cca`)
+- Create Advanced Cybersecurity Techniques - Part 1.md (`70e1512c`)
+- Create Cybersecurity Comprehensive Cliff Notes.md (`7abb8571`)
+- Create Cybersecurity Operational Playbooks.md (`5417905b`)
+- Initial commit (`29ba5d28`)
 
 ### 🐛 Fixes
-- Audit queue honors reviewed lines; fix dead links from Nov 30 sweep (#833) (`812106a`)
-- fix: bind lab verification labels to recorded evidence scope (#832) (`56548f5`)
-- fix: preserve escaped table pipes and real blanks in audit reports (#829) (`ae5ab34`)
-- fix: refresh installers and enforce source verification (#826) (`8ed5976`)
-- feat: Web & API Security Engineering with a vulnerable-vs-fixed secure-API lab (#811) (`e45c58a`)
-- docs: fix 35 TOC anchors that were broken on GitHub (#803) (`c0ea578`)
-- fix: correct audited cybersecurity guidance (`76e8eb6`)
-- docs: correct C2 detection examples (#794) (`dd4d1d2`)
-- docs: correct network detection examples (#793) (`f661232`)
-- Fix formatting in README.md for Operational Sections (`15209cf`)
-- Fix formatting of featured project section in README (`ed38bd9`)
-- docs(bruce): correct legal scope and release notes (#787) (`7a43ee1`)
-- docs(forensics): correct WinPmem CLI and signing guidance (#786) (`a66495c`)
-- docs(mobile): correct NetHunter Pro installation model (#783) (`c059edf`)
-- fix(incident-response): update AVML acquisition commands (#782) (`5a703bd`)
-- fix(scripts): bound scanner work and disable Nuclei OAST (#781) (`f20a634`)
-- Correct FCC radio-law guidance in Bruce firmware guide (#769) (`6ae0329`)
-- fix: correct installer architecture and hardware guide commands (#760) (`c68b98e`)
-- docs: correct master guide OPSEC and setup guidance (#761) (`8daf852`)
-- docs: correct AD escalation and C2 checklist guidance (#753) (`3672e2f`)
-- Fix Splunk Linux resource limit and THP steps (#736) (`f732364`)
-- Correct Splunk audit trail configuration guidance (#735) (`baa4fbb`)
-- Fix Splunk index setup credential examples (#731) (`95b4dd3`)
-- docs: fix Windows forwarder download and installation steps (#730) (`8c5ecaa`)
-- Correct Graylog Winlogbeat stream and field examples (#728) (`f5e3a12`)
-- docs: fix log reception verification command flow (#726) (`eb97ef8`)
-- Fix Linux auditd and log forwarding guidance (`70a822a`)
-- Correct Suricata platform and rules guidance (#721) (`fc0c939`)
-- Correct Security Onion deployment and sizing guidance (#720) (`0171cda`)
-- Fix nzyme-to-Wazuh event log access (#715) (`00f98b3`)
-- Fix unified visibility guide formatting (#714) (`93977b7`)
-- Correct GreatFET One I2C pin mapping (`44fd829`)
-- Correct SDR index inventory and frequency guide instructions (#702) (`d4e2f12`)
-- Correct Ghidra release, JDK and installer pins (`7ef2c9a`)
-- Correct Bjorn legal claims and scope wording (#685) (`07793b3`)
-- Correct Marauder Evil Portal capabilities (#683) (`72fa218`)
-- Correct wireless platform comparison (#681) (`178a705`)
-- docs(wifi): correct capture analysis guidance (#680) (`ef323a7`)
-- Fix stale and misleading osquery guide examples (#679) (`9ef55ca`)
-- Fix Ollama runtime flags and model sizing examples (#678) (`120d203`)
-- Correct local LLM FAQ licensing and cost claims (#676) (`44bfc9a`)
-- Correct local model hardware sizing guidance (#672) (`f730471`)
-- Correct AI provider availability and privacy claims (#670) (`84926ed`)
-- Correct NetHunter root and legal scope guidance (`487d8f8`)
-- Correct Wireshark capture visibility guidance (`6e798f2`)
-- Fix formatting and improve README navigation instructions (`028a780`)
-- Resolve publisher references and retired services from link backlog (#613) (`cf51785`)
-- Resolve tracked public-HTTP review candidates (#606) (`161ab20`)
-- Correct defensive command and configuration examples (#599) (`83e1d08`)
-- Repair publisher references and use offline IDS verification (#598) (`c6d3549`)
-- Resolve six recorded publisher link failures (#595) (`ee9f10d`)
-- Illustrate resolver trust, TAP capacity and VLAN policy boundaries (#590) (`f4df595`)
-- Correct NanoVNA calibration verification and feedline loss (#569) (`338b434`)
-- Repair publisher links after full sweep and illustrate Tor verification (#576) (`13b663d`)
-- Make authorization testing fixture-based and evidence-driven (#556) (`0cc96a8`)
-- Correct Active Directory detection guidance (#527) (`1ca132d`)
-- Correct LOLBin claims and ASR guidance (#518) (`807d0e2`)
-- Correct SIEM ingestion guidance and diagram (#509) (`94d6578`)
-- Correct NotPetya comparison and response guidance (#502) (`f7cefac`)
-- Correct SolarWinds timeline and detection guidance (#500) (`1d298cb`)
-- Correct EternalBlue vulnerability details (#499) (`9eaa679`)
-- Fix Index of Coincidence examples (#491) (`08ba695`)
-- Fix Unicode security Hashcat example (#486) (`217a527`)
-- Correct SOC 2 and PCI DSS assurance terminology (#465) (`e61f81c`)
-- Correct Space Security foundations incident claims (#453) (`f803de9`)
-- Correct Space Security overview and authorization boundaries (#452) (`757e185`)
-- fix(uconsole): CM5 AIO v2 / NVMe / battery setup corrections + read-only --hw-check (v1.5) (#419) (`bacb5f0`)
-- Correct OpenClaw agent configuration guidance (#426) (`803b967`)
-- docs(audit): correct Windows Python examples, incident GDPR language & four diagrams (#420) (`b78c9a1`)
-- Improve defensive guidance and correct security examples (#393) (`fe513b7`)
-- Retire unsafe legacy utilities and correct install guidance (#389) (`483b583`)
-- Correct README, domain recovery, and changelog workflow guidance (#392) (`a3246a6`)
-- Correct legal notices and jurisdiction-specific warnings (#385) (`8f4313d`)
-- Fix unsafe scanner and SSH guessing scripts (#384) (`1c44c10`)
-- Correct BlackArch, RFID, and Ghidra guidance (#376) (`a70e790`)
-- Correct T48 programmer support and safe read workflow (#369) (`f9d9f01`)
-- Correct USB UART adapter scope and wiring (#368) (`2252e91`)
-- Correct homelab firewall and isolation guidance (#367) (`8792695`)
-- Correct Linux command and OSINT guidance (#366) (`5b73f09`)
-- Correct Arch package and OSINT guidance (#363) (`ee074a3`)
-- docs(visuals): embed NanoVNA, T-Pot & Tsurugi diagrams with measured corrections (#355) (`638efd7`)
-- audit: enforce whole-repository visual census and correct technical reference errors (#345) (`67ebb3a`)
-- fix: validate canary telemetry windows and illustrate AI SOC approval gates (#342) (`20fff91`)
-- Correct mobile authorization and legal guidance (#339) (`ea5a8e9`)
-- Correct checklist legal and persistence guidance (#338) (`974d8f9`)
-- Correct Scripts legal warnings and authorization guidance (#335) (`54f7960`)
-- Correct GreatFET I2C scan and read examples (#334) (`6ba6395`)
-- Correct Unicode IDN spoofing guidance (#332) (`18f8a19`)
-- Correct HackRF One duplex specification (#327) (`ca12667`)
-- Correct GNSS authentication and integrity guidance (#325) (`11f07f5`)
-- Correct Android and iOS proxy CA trust guidance (#317) (`b818afa`)
-- Correct JTAGulator voltage and scan guidance (#314) (`082af83`)
-- Correct practical power analysis setup guidance (#311) (`b9a33d7`)
-- Correct side channel analysis explanations (#310) (`5e519a6`)
-- Correct analyzer and signal integrity guidance (#308) (`6983b3a`)
-- Replace fixed scope rules with signal-based guidance (`9f9307e`)
-- Correct logic levels and qualify interface guidance (`3ce7694`)
-- Clarify shunt selection and replace fixed-value figure (`903fb51`)
-- Fix Tradecraft asset index line break (`584ddee`)
-- Correct nzyme channel and band-split guidance (`ba51e99`)
-- docs: fix nested Velociraptor diagram link (`1045934`)
-- docs: correct Sysmon support and event handling guidance (`3517f56`)
-- docs: narrow schema-contract review to verified fixes (#273) (`1ad3dd4`)
-- docs: illustrate security-key recovery and correct protocol assumptions (#258) (`d3c67d0`)
-- docs: illustrate OPSEC lab boundaries and correct isolation claims (#259) (`ef245be`)
-- docs: illustrate framework evidence reuse and correct scope assumptions (#260) (`3f59157`)
-- docs: illustrate applied cryptography and correct authentication and key-lifecycle guidance (#261) (`666026d`)
-- docs: illustrate log ingestion and correct collection and transport guidance (#262) (`b617a19`)
-- docs: illustrate OSINT investigation and correct tool and evidence guidance (#263) (`94ba8d1`)
-- docs: illustrate agent security boundaries and correct evaluation guarantees (#265) (`27c5300`)
-- docs: illustrate YARA-X rule validation and correct result interpretation (#266) (`ed54076`)
-- docs: illustrate phishing response and correct containment and submission guidance (#264) (`342532f`)
-- docs: illustrate intrusion evidence and correct containment assumptions (#252) (`04abc35`)
-- docs: illustrate cryptographic roles and correct algorithm guidance (#254) (`18b5669`)
-- docs: illustrate storage recovery and correct protection-state assumptions (#255) (`58d1b30`)
-- docs: illustrate Docker operation boundaries and correct lifecycle guidance (#256) (`f0df774`)
-- docs: illustrate Argus setup and correct repository and environment guidance (#257) (`b5d39dc`)
-- docs: illustrate rtl_433 telemetry and correct synthetic evidence claims (#241) (`6d40771`)
-- docs: illustrate AWS controls and correct permission assumptions (#242) (`82db2c1`)
-- docs: illustrate HackRF observations and correct integrated guide references (#243) (`38716b1`)
-- docs: illustrate Azure roles, scopes, logging and correct access claims (#246) (`200fdcb`)
-- docs: illustrate SDR fundamentals and correct receiver examples (#247) (`0f54ba4`)
-- docs: illustrate GCP identity routes and correct access and logging claims (#248) (`d14309c`)
-- docs: illustrate container trust boundaries and correct runtime guarantees (#249) (`205fd79`)
-- docs: illustrate Kubernetes controls and correct policy assumptions (#250) (`c4229df`)
-- docs: illustrate Sub-GHz analysis and correct RF guidance (#239) (`3f216c9`)
-- Fix formatting issues in README.md (`b2c0e79`)
-- Fix wording in PNWC Cyberdeck project description (`2adfcdf`)
-- docs: expand existing Bash Bunny, USB Rubber Ducky & WiFi Pineapple workflows; fix duplicate sections (#199) (`e2ff4eb`)
-- docs: correct unsupported firmware and repository claims (#197) (`4e8d83e`)
-- audit: complete blank-cell triage, repair link references & Wazuh rule contracts (#195) (`9b38540`)
-- chore: refresh CHANGELOG for November 11 audit and CI fix (#192) (`84acfb4`)
-- fix(ci): preserve historical CRLF and changelog PR generation (#191) (`2286cd2`)
-- audit: technical corrections and repository maintenance automation (#185) (`9731173`)
-- Fix formatting and update section headers in README (`4607f1e`)
-- fix(docs): correct numbered Part navigation across master guides and repo (#155) (`f678e1d`)
-- fix(uConsole): safe CM4 installer, current hardware guides and regression checks (#147) (`dbf870f`)
-- fix(supply-chain): restore verified installer pin manifest (closes #142) (#144) (`57f8d74`)
-- Fix duplicate Wardriving entry in README (`7bc176c`)
-- fix(readme): repair broken Markdown tables and normalize list spacing (#132) (`eadd029`)
-- fix(installers): bump Ghidra pin from 11.1.2 to latest (12.1.4) (#125) (`a0486df`)
-- fix(osint): toolkit_integration.sh wrappers no longer report success on failure (R8) (#123) (`bb2a6d0`)
-- Security/fix review findings (#113) (`2bff323`)
-- Fix Sherlock package name in install_dependencies.sh (`88489db`)
-- docs: fix deleted review references and stale section anchors (#96) (`7020111`)
-- docs: correct Whonix installer, flavor naming and KVM guidance (#94) (`aea16e4`)
-- Fix filename reference for Tails USB setup guide (`fad81c4`)
-- Fix wording in DarkWeb guide description (`e5048bf`)
-- fix: remediate 2026-09-21 review findings (R01–R12) (#86) (`de8f587`)
-- Fix formatting in NanoVNA README header (`07fe6ca`)
-- Correct README formatting for NanoVNA-H (`f94c3a1`)
-- Fix formatting of touchscreen size in README.md (`d0d1e57`)
-- Fix capitalization in README hardware note (`44efe05`)
-- Fix formatting of ongoing work in progress header (`b78d3c5`)
-- Fix link path for HackRFAuditPlayBook in README (`efaa948`)
-- Fix link to HackRFAuditPlayBook.md in README (`ee8d34d`)
-- Fix link formatting and update ParrotOS guide description (`f0f3bf5`)
-- Fix formatting of experimental warning in documentation (`b15915e`)
-- Fix links in Phase 2 section of README.md (`e8ef223`)
-- Fix links and paths in data_quality_schema_contracts.md (`d5f5f8d`)
-- Fix relative links in ETL & ELT pipeline design (`98d2442`)
-- Fix links in python_data_processing.md (`a6f3db8`)
-- Fix links in data_engineering_fundamentals.md (`27f031a`)
-- Fix title formatting in PF.md (`df76219`)
-- Fix links to Honeypot README and tpot files (`0fb6784`)
-- Fix markdown links and formatting in fail2ban.md (`f05756d`)
-- Fix typo in Honeypots link in README.md (`0de663d`)
-- Correct capitalization of 'Nzyme' in markdown (`5b65fe2`)
-- Fix typo in IDS/IPS document title (`e9fe7a2`)
-- Fix header formatting in security-onion.md (`f2ea134`)
-- Correct capitalization in IDS & IPS section header (`d7e4a36`)
-- Fix formatting and wording in Honeypot readme (`c3af95d`)
-- Fix capitalization in nzyme_wids.md (`a255925`)
-- Correct capitalization of 'Nzyme' in documentation (`a2a39e8`)
-- Fix formatting in README for subghz.md entry (`6c6890c`)
-- docs: cross-link microcontroller guide + fix broken section-README nav paths (#70) (`07856a1`)
-- audit(scope 11): resolve deprecated-tool contradictions (F-11) (#54) (`bde051d`)
-- audit(scope 2/4): Mobile domain review — fix OnePlus 6 model number (A3006->A6003) (#50) (`2117fab`)
-- fix(F-09): standardize the offensive-content safety header (#34) (`3206566`)
-- fix(F-10): repair dead/retired external links (scope 10 sweep) (#32) (`70a8386`)
-- fix(F-01+F-04): repair 198 broken TOC anchors and enable the CI anchor guard (#24) (`722c70f`)
-- fix(F-05): upgrade external links to HTTPS where supported (#25) (`07632fc`)
-- fix(F-02/F-03): link orphaned wireless-lab playbook; verify index coverage (#26) (`ba1e314`)
-- docs: fix broken Social_Media_OSINT.md links in OSINT README (#20) (`060c7f2`)
-- Fix formatting of Bellingcat's Online Investigation Toolkit link (`a4172c1`)
-- Mobile audit + markdownlint config fix (repo now lint-clean) (#15) (`356c7cb`)
-- Repo audit: cleanup, link fixes, currency, glossary & CI (#12) (`466fb8a`)
-- Fix formatting in LinuxCheatSheet title (`782c4b9`)
-- Fix formatting of security section links in README (`e927e64`)
-- Fix formatting in README for User section (`cbcfe9c`)
-- Fix grammar in README.md description of START_HERE.md (`01f82d6`)
-- Fix grammar and update Master Guides section (`e12f50e`)
-- Fix wording in README for clarity (`badca51`)
-- Fix formatting and clarify START_HERE.md references (`1a4d06a`)
-- Fix formatting of README entry point section (`d050cf1`)
-- Fix typo in Debian Linux Command Cheat Sheet link (`e70d70c`)
-- Fix header formatting in README.md (`9e59458`)
-- Fix duplicate Related Files sections in Scripts/ sub-READMEs (`aa10e41`)
-- Fix 12 deferred errors from accuracy review (batch 3) (`7ed4fec`)
-- Fix 37 technical errors across repo (accuracy review batch 2) (`2751bea`)
-- Fix 6 technical errors in Documentation/ (accuracy review) (`fbed23f`)
-- Fix em-dash in mobile_pentest_sop.md introduced by web edit (`4a3c131`)
-- Fix duplicate div block in Mobile/README.md from merge conflict (`44b33ef`)
-- Fix Mobile/README.md badge placement - move to top after H1 (`9a95b3f`)
-- Fix link format in Kali_NetHunter.md (`f64a5ea`)
-- Fix link to Rooting Guide in Kali NetHunter documentation (`615e687`)
-- Fix capitalization in Kali NetHunter guide title (`50b2528`)
-- Fix accuracy bugs, broken links, and missing backlinks (full repo review) (`469a367`)
-- Fix 53 broken external links and update 34 redirected domain URLs (`98dea9e`)
-- Fix URL encoding for filenames with special characters in links (`5094062`)
-- Tradecraft: fix 4 dead reference links (verified replacements) (`8a33b08`)
-- Fix 2 dead links found in independent link re-audit (`253545b`)
-- Fix dead citations, a renamed repo, and a deprecated command (audit sweep) (`fe31b5d`)
-- IncidentResponse: fix 6 dead/stale download & reference links (`1c91fa7`)
-- Documentation: fix dead DNS-leak API call and stale Censys domain (`3caf4df`)
-- Correct bibliography count reference to 78 entries; restore cliff notes (`dc0f4aa`)
-- Fix dead dolphin2.5-mixtral Ollama tag in AI/offline-llm.md (`fa072b7`)
-- Fix mischaracterized CVE-2018-16528 description in SpaceSecurity/PartIII.md (`5bda4b0`)
-- Fix dead Airspy SpyServer link in SDR/README.md (`0f06127`)
-- Fix more dead hardcoded download URLs in HomeLab_Setup.md (`b4870e6`)
-- Fix dead hardcoded Kali/Parrot ISO version pins in HomeLab_Setup.md (`9b53e9d`)
-- Fix 2 more dead links in IncidentResponse/ found by full link audit (`85f0932`)
-- Fix broken image paths and a dead Wikipedia link in HardwareHacking/ (`c9a3255`)
-- Fix broken pwnagotchi install command (wildcard glob doesn't work over wget) (`32c1b8a`)
-- Fix duplicated standard-section headers in Documentation/ from merge (`97a42e7`)
-- Fix remaining verified bugs missed by the parallel Documentation pass (`6af1561`)
-- Docs batch 3: pwnagotchi, WifiMarauder, WiFiMarauder_Guide + bugfixes (`ceddbce`)
-- Docs batch 1: hcxtoolshashcat + Aircrack-ng — headers, deprecations fixed (`9eeff50`)
-- Fix grammar and clarity in bjorn_pi.md (`b04f23e`)
-- Fix link path for install_testbench_tools.sh in README (`3dbc315`)
-- Fix title formatting in Command & Control checklist (`ae282ca`)
-- Fix header formatting in Command&Control.md (`1e2e685`)
-- Fix formatting issues in Android checklist (`8e056be`)
-- Fix formatting of checklist reference note (`56e1a0a`)
-- Fix formatting of related scripts section in markdown (`ee9f141`)
-- Fix header formatting for related scripts section (`8497485`)
-- Correct punctuation in C2 deep-dive description (`1bff9b9`)
-- Fix download links for LinPEAS and WinPEAS (`1dc62fc`)
-- Fix links for BloodHound, PEASS-ng, and AutoRecon (`0e7e3f0`)
-- Fix formatting of Sliver Wiki reference (`a200bc1`)
-- Fix link for H8mail in OSINT tools catalog (`e56da3f`)
-- Correct HTML closing tag in privilege escalation checklist (`d2edd3a`)
-- Fix HTML entity encoding in Microsoft Exchange checklist (`d7848fb`)
-- Correct closing div tag in Lateral-Movement.md (`61f3fef`)
-- Fix closing div tag in Domain-Escalation.md (`4619189`)
-- Correct closing div tag in Defense-Evasion.md (`30a5efd`)
-- Fix HTML closing tag in Credential-Access.md (`e4b857b`)
-- Fix formatting in Active Directory checklist (`608a320`)
-- Fix pwndbg and zeek appearing in SKIPPED when install succeeds (`4b32f62`)
-- Fix NetExec, zeek, volatility3, pwndbg on Kali/Debian (`4d2ee71`)
-- Fix pwndbg, NetExec, and volatility3 install logic for apt and pacman (`555c708`)
-- Fix NetExec, volatility3, pwndbg, zeek, Empire, ossec-hids (`5b8a259`)
-- Fix NetExec, volatility3, dex2jar, bless, pwndbg installs (`52e092a`)
-- Fix 23 audit findings in pnwc_install_tools.sh (`bdb43aa`)
-- Fix metagoofil, phoneinfoga URL, NetExec, Empire, zeek, ossec-hids (`070ca6f`)
-- Fix maigret, osrframework, bluepy, chipwhisperer, zeek, ossec-hids, wazuh, gqrx, Empire installs (`b154c31`)
-- Fix strings, volatility3, bless, pwndbg, photorec installs in pnwc_install_tools.sh (`4c38b06`)
-- Fix Empire and Mentalist installs in pnwc_install_tools.sh (`9f7ebca`)
-- Fix pwntools install failures in pnwc_install_tools.sh (`488ca0f`)
-- Fix feroxbuster and whatweb installs in pnwc_install_tools.sh (`592cb04`)
-- Fix 6 broken installs in pnwc_install_tools.sh (`58bbedc`)
-- Fix 12 bugs in pnwc_install_tools.sh (`a833018`)
-- Fix errors across 17 files — typos, deprecated commands, outdated tools, artifacts (`934448f`)
-- Fix errors and clean up LinuxCheatSheet.md (`c1d2ff8`)
-- Fix broken links, typos, and content artifacts across repo (`8e499ca`)
-- Fix capitalization in README setup guides (`372ce17`)
-- v1.2: fix aiov2_ctl GUI, PolKit conflict, libxcb-cursor0 (`e546b5d`)
-- Fix capitalization in README purpose section (`146d8d8`)
-- Fix typo in uconsole-repair.sh state description (`479da49`)
-- Fix aiov2_ctl installation path check (`dfe1e9b`)
-- Upgrade uconsole-repair.sh to version 1.1 (`a4a0c6c`)
-- Document uconsole-repair.sh functionality and usage (`d471bdb`)
-- Fix formatting in Step 2 header for clarity (`9bc8143`)
-- Fix formatting issues in README quotes (`bb0bdc1`)
-- Fix formatting of quote by Mark Twain in README (`8219a7c`)
-- Fix links in README for incident response and hardware sections (`a009d12`)
-- Fix links in README for Incident Response section (`d129597`)
-- Fix link formatting for uConsole section in README (`17d20f7`)
-- Fix formatting and punctuation in README.md (`e1a3b35`)
-- Fix grammar in README overview section (`fb95d32`)
-- Fix link to install_testbench_tools.sh in README (`f5d88bc`)
-- Fix formatting issue in Manjaro Intel TestBench document (`36a9fd9`)
-- Fix formatting in nvidia_gpu_tester.py documentation (`699fb70`)
-- Fix formatting in nvidia_gpu_tester.py docstring (`f2dc80e`)
-- Fix image path in README.md for hardware hacking (`23ae98a`)
-- Fix duplicate Incident Response entry in README (`a82bc1b`)
-- Fix punctuation in Manjaro Intel Test Bench documentation (`ef3c8dd`)
-- Fix heading formatting for Arch Linux section (`fe874eb`)
-- Fix grammatical error in Debian section (`3fb9a87`)
-- Rename ISSUE_TEMPLATE/bug_report.md to .github/ISSUE_TEMPLATE/bug_report.md (`be76b92`)
-- Fix bjorn_pi.md entry in README (`f2addf7`)
-- Fix punctuation and formatting in evil_m5.md (`c2074f0`)
-- Correct author name in Argus installation guide (`4371461`)
-- Fix link formatting in README.md (`8bf84ff`)
-- Fix link formatting for Argus OSINT utility (`99eea3e`)
-- Fix grammatical error in installation guide (`c98abfa`)
-- Fix link in Argus OSINT Toolkit installation guide (`99a6cee`)
-- Fix typo in firmware comparison section title (`af3f8a5`)
-- Fix links in AI/README.md (`3a8400d`)
-- Fix formatting for agent_skill_config.md link (`7f97874`)
-- Fix link to agen_skill_config.md in README (`c03a5ca`)
-- Fix links in README for Lab Setup and Provisioning (`13bdb9b`)
-- Correct link formatting for ESP32-S2 section (`89aebe1`)
+- Fix capitalization in 'Browse By Area' section (`f365eddc`)
+- Network CLI: execute the labs, test filters against packets, correct the firewall references (#888) (`a73b77d9`)
+- Correct DISA macOS 26 STIG release dates (#883) (`292a0b69`)
+- Full-repository fact-check fixes + passive-by-default scammer_audit.sh (#855) (`39d605ac`)
+- fix: redraw remaining inaccurate AI figures as code-generated SVGs (#854) (`5525ea05`)
+- fix: replace inaccurate AI-generated interface figures; mark AI images (#853) (`d9658646`)
+- Repository review: front-door cleanup, maintenance automation and fact fixes (#851) (`d0d16807`)
+- Audit queue honors reviewed lines; fix dead links from Nov 30 sweep (#833) (`812106a3`)
+- fix: bind lab verification labels to recorded evidence scope (#832) (`56548f55`)
+- fix: preserve escaped table pipes and real blanks in audit reports (#829) (`ae5ab34d`)
+- fix: refresh installers and enforce source verification (#826) (`8ed5976e`)
+- feat: Web & API Security Engineering with a vulnerable-vs-fixed secure-API lab (#811) (`e45c58a3`)
+- docs: fix 35 TOC anchors that were broken on GitHub (#803) (`c0ea578d`)
+- fix: correct audited cybersecurity guidance (`76e8eb61`)
+- docs: correct C2 detection examples (#794) (`dd4d1d28`)
+- docs: correct network detection examples (#793) (`f6612325`)
+- Fix formatting in README.md for Operational Sections (`15209cf8`)
+- Fix formatting of featured project section in README (`ed38bd9e`)
+- docs(bruce): correct legal scope and release notes (#787) (`7a43ee1b`)
+- docs(forensics): correct WinPmem CLI and signing guidance (#786) (`a66495c5`)
+- docs(mobile): correct NetHunter Pro installation model (#783) (`c059edf6`)
+- fix(incident-response): update AVML acquisition commands (#782) (`5a703bd6`)
+- fix(scripts): bound scanner work and disable Nuclei OAST (#781) (`f20a6341`)
+- Correct FCC radio-law guidance in Bruce firmware guide (#769) (`6ae03292`)
+- fix: correct installer architecture and hardware guide commands (#760) (`c68b98ef`)
+- docs: correct master guide OPSEC and setup guidance (#761) (`8daf852b`)
+- docs: correct AD escalation and C2 checklist guidance (#753) (`3672e2f3`)
+- Fix Splunk Linux resource limit and THP steps (#736) (`f732364f`)
+- Correct Splunk audit trail configuration guidance (#735) (`baa4fbbf`)
+- Fix Splunk index setup credential examples (#731) (`95b4dd3a`)
+- docs: fix Windows forwarder download and installation steps (#730) (`8c5ecaa1`)
+- Correct Graylog Winlogbeat stream and field examples (#728) (`f5e3a124`)
+- docs: fix log reception verification command flow (#726) (`eb97ef8e`)
+- Fix Linux auditd and log forwarding guidance (`70a822ab`)
+- Correct Suricata platform and rules guidance (#721) (`fc0c939e`)
+- Correct Security Onion deployment and sizing guidance (#720) (`0171cda6`)
+- Fix nzyme-to-Wazuh event log access (#715) (`00f98b37`)
+- Fix unified visibility guide formatting (#714) (`93977b74`)
+- Correct GreatFET One I2C pin mapping (`44fd8292`)
+- Correct SDR index inventory and frequency guide instructions (#702) (`d4e2f120`)
+- Correct Ghidra release, JDK and installer pins (`7ef2c9ab`)
+- Correct Bjorn legal claims and scope wording (#685) (`07793b3d`)
+- Correct Marauder Evil Portal capabilities (#683) (`72fa2185`)
+- Correct wireless platform comparison (#681) (`178a7057`)
+- docs(wifi): correct capture analysis guidance (#680) (`ef323a75`)
+- Fix stale and misleading osquery guide examples (#679) (`9ef55cab`)
+- Fix Ollama runtime flags and model sizing examples (#678) (`120d2033`)
+- Correct local LLM FAQ licensing and cost claims (#676) (`44bfc9a1`)
+- Correct local model hardware sizing guidance (#672) (`f730471a`)
+- Correct AI provider availability and privacy claims (#670) (`84926edb`)
+- Correct NetHunter root and legal scope guidance (`487d8f8e`)
+- Correct Wireshark capture visibility guidance (`6e798f28`)
+- Fix formatting and improve README navigation instructions (`028a7800`)
+- Resolve publisher references and retired services from link backlog (#613) (`cf51785c`)
+- Resolve tracked public-HTTP review candidates (#606) (`161ab20d`)
+- Correct defensive command and configuration examples (#599) (`83e1d08e`)
+- Repair publisher references and use offline IDS verification (#598) (`c6d35492`)
+- Resolve six recorded publisher link failures (#595) (`ee9f10dd`)
+- Illustrate resolver trust, TAP capacity and VLAN policy boundaries (#590) (`f4df595c`)
+- Correct NanoVNA calibration verification and feedline loss (#569) (`338b434b`)
+- Repair publisher links after full sweep and illustrate Tor verification (#576) (`13b663d2`)
+- Make authorization testing fixture-based and evidence-driven (#556) (`0cc96a8a`)
+- Correct Active Directory detection guidance (#527) (`1ca132d9`)
+- Correct LOLBin claims and ASR guidance (#518) (`807d0e2e`)
+- Correct SIEM ingestion guidance and diagram (#509) (`94d6578a`)
+- Correct NotPetya comparison and response guidance (#502) (`f7cefac2`)
+- Correct SolarWinds timeline and detection guidance (#500) (`1d298cb0`)
+- Correct EternalBlue vulnerability details (#499) (`9eaa6793`)
+- Fix Index of Coincidence examples (#491) (`08ba6950`)
+- Fix Unicode security Hashcat example (#486) (`217a527e`)
+- Correct SOC 2 and PCI DSS assurance terminology (#465) (`e61f81c7`)
+- Correct Space Security foundations incident claims (#453) (`f803de95`)
+- Correct Space Security overview and authorization boundaries (#452) (`757e1852`)
+- fix(uconsole): CM5 AIO v2 / NVMe / battery setup corrections + read-only --hw-check (v1.5) (#419) (`bacb5f04`)
+- Correct OpenClaw agent configuration guidance (#426) (`803b967f`)
+- docs(audit): correct Windows Python examples, incident GDPR language & four diagrams (#420) (`b78c9a15`)
+- Improve defensive guidance and correct security examples (#393) (`fe513b72`)
+- Retire unsafe legacy utilities and correct install guidance (#389) (`483b583e`)
+- Correct README, domain recovery, and changelog workflow guidance (#392) (`a3246a62`)
+- Correct legal notices and jurisdiction-specific warnings (#385) (`8f4313dc`)
+- Fix unsafe scanner and SSH guessing scripts (#384) (`1c44c10a`)
+- Correct BlackArch, RFID, and Ghidra guidance (#376) (`a70e7906`)
+- Correct T48 programmer support and safe read workflow (#369) (`f9d9f01d`)
+- Correct USB UART adapter scope and wiring (#368) (`2252e91b`)
+- Correct homelab firewall and isolation guidance (#367) (`8792695f`)
+- Correct Linux command and OSINT guidance (#366) (`5b73f09a`)
+- Correct Arch package and OSINT guidance (#363) (`ee074a38`)
+- docs(visuals): embed NanoVNA, T-Pot & Tsurugi diagrams with measured corrections (#355) (`638efd72`)
+- audit: enforce whole-repository visual census and correct technical reference errors (#345) (`67ebb3a4`)
+- fix: validate canary telemetry windows and illustrate AI SOC approval gates (#342) (`20fff912`)
+- Correct mobile authorization and legal guidance (#339) (`ea5a8e93`)
+- Correct checklist legal and persistence guidance (#338) (`974d8f9d`)
+- Correct Scripts legal warnings and authorization guidance (#335) (`54f7960d`)
+- Correct GreatFET I2C scan and read examples (#334) (`6ba63958`)
+- Correct Unicode IDN spoofing guidance (#332) (`18f8a197`)
+- Correct HackRF One duplex specification (#327) (`ca12667b`)
+- Correct GNSS authentication and integrity guidance (#325) (`11f07f54`)
+- Correct Android and iOS proxy CA trust guidance (#317) (`b818afa5`)
+- Correct JTAGulator voltage and scan guidance (#314) (`082af838`)
+- Correct practical power analysis setup guidance (#311) (`b9a33d70`)
+- Correct side channel analysis explanations (#310) (`5e519a6b`)
+- Correct analyzer and signal integrity guidance (#308) (`6983b3a3`)
+- Replace fixed scope rules with signal-based guidance (`9f9307eb`)
+- Correct logic levels and qualify interface guidance (`3ce76949`)
+- Clarify shunt selection and replace fixed-value figure (`903fb51c`)
+- Fix Tradecraft asset index line break (`584ddee2`)
+- Correct nzyme channel and band-split guidance (`ba51e99c`)
+- docs: fix nested Velociraptor diagram link (`1045934c`)
+- docs: correct Sysmon support and event handling guidance (`3517f565`)
+- docs: narrow schema-contract review to verified fixes (#273) (`1ad3dd4d`)
+- docs: illustrate security-key recovery and correct protocol assumptions (#258) (`d3c67d0d`)
+- docs: illustrate OPSEC lab boundaries and correct isolation claims (#259) (`ef245be7`)
+- docs: illustrate framework evidence reuse and correct scope assumptions (#260) (`3f591578`)
+- docs: illustrate applied cryptography and correct authentication and key-lifecycle guidance (#261) (`666026dc`)
+- docs: illustrate log ingestion and correct collection and transport guidance (#262) (`b617a192`)
+- docs: illustrate OSINT investigation and correct tool and evidence guidance (#263) (`94ba8d11`)
+- docs: illustrate agent security boundaries and correct evaluation guarantees (#265) (`27c5300a`)
+- docs: illustrate YARA-X rule validation and correct result interpretation (#266) (`ed540762`)
+- docs: illustrate phishing response and correct containment and submission guidance (#264) (`342532f5`)
+- docs: illustrate intrusion evidence and correct containment assumptions (#252) (`04abc35d`)
+- docs: illustrate cryptographic roles and correct algorithm guidance (#254) (`18b56696`)
+- docs: illustrate storage recovery and correct protection-state assumptions (#255) (`58d1b304`)
+- docs: illustrate Docker operation boundaries and correct lifecycle guidance (#256) (`f0df7744`)
+- docs: illustrate Argus setup and correct repository and environment guidance (#257) (`b5d39dce`)
+- docs: illustrate rtl_433 telemetry and correct synthetic evidence claims (#241) (`6d40771c`)
+- docs: illustrate AWS controls and correct permission assumptions (#242) (`82db2c18`)
+- docs: illustrate HackRF observations and correct integrated guide references (#243) (`38716b13`)
+- docs: illustrate Azure roles, scopes, logging and correct access claims (#246) (`200fdcb4`)
+- docs: illustrate SDR fundamentals and correct receiver examples (#247) (`0f54ba47`)
+- docs: illustrate GCP identity routes and correct access and logging claims (#248) (`d14309cb`)
+- docs: illustrate container trust boundaries and correct runtime guarantees (#249) (`205fd79c`)
+- docs: illustrate Kubernetes controls and correct policy assumptions (#250) (`c4229dfb`)
+- docs: illustrate Sub-GHz analysis and correct RF guidance (#239) (`3f216c95`)
+- Fix formatting issues in README.md (`b2c0e79c`)
+- Fix wording in PNWC Cyberdeck project description (`2adfcdf2`)
+- docs: expand existing Bash Bunny, USB Rubber Ducky & WiFi Pineapple workflows; fix duplicate sections (#199) (`e2ff4eb0`)
+- docs: correct unsupported firmware and repository claims (#197) (`4e8d83e5`)
+- audit: complete blank-cell triage, repair link references & Wazuh rule contracts (#195) (`9b38540f`)
+- chore: refresh CHANGELOG for November 11 audit and CI fix (#192) (`84acfb45`)
+- fix(ci): preserve historical CRLF and changelog PR generation (#191) (`2286cd20`)
+- audit: technical corrections and repository maintenance automation (#185) (`97311737`)
+- Fix formatting and update section headers in README (`4607f1ed`)
+- fix(docs): correct numbered Part navigation across master guides and repo (#155) (`f678e1de`)
+- fix(uConsole): safe CM4 installer, current hardware guides and regression checks (#147) (`dbf870f6`)
+- fix(supply-chain): restore verified installer pin manifest (closes #142) (#144) (`57f8d74d`)
+- Fix duplicate Wardriving entry in README (`7bc176cb`)
+- fix(readme): repair broken Markdown tables and normalize list spacing (#132) (`eadd029f`)
+- fix(installers): bump Ghidra pin from 11.1.2 to latest (12.1.4) (#125) (`a0486df1`)
+- fix(osint): toolkit_integration.sh wrappers no longer report success on failure (R8) (#123) (`bb2a6d02`)
+- Security/fix review findings (#113) (`2bff323a`)
+- Fix Sherlock package name in install_dependencies.sh (`88489db0`)
+- docs: fix deleted review references and stale section anchors (#96) (`70201116`)
+- docs: correct Whonix installer, flavor naming and KVM guidance (#94) (`aea16e4a`)
+- Fix filename reference for Tails USB setup guide (`fad81c40`)
+- Fix wording in DarkWeb guide description (`e5048bf0`)
+- fix: remediate 2026-09-21 review findings (R01–R12) (#86) (`de8f5879`)
+- Fix formatting in NanoVNA README header (`07fe6ca4`)
+- Correct README formatting for NanoVNA-H (`f94c3a1e`)
+- Fix formatting of touchscreen size in README.md (`d0d1e572`)
+- Fix capitalization in README hardware note (`44efe054`)
+- Fix formatting of ongoing work in progress header (`b78d3c5b`)
+- Fix link path for HackRFAuditPlayBook in README (`efaa9489`)
+- Fix link to HackRFAuditPlayBook.md in README (`ee8d34d2`)
+- Fix link formatting and update ParrotOS guide description (`f0f3bf50`)
+- Fix formatting of experimental warning in documentation (`b15915e0`)
+- Fix links in Phase 2 section of README.md (`e8ef2236`)
+- Fix links and paths in data_quality_schema_contracts.md (`d5f5f8d9`)
+- Fix relative links in ETL & ELT pipeline design (`98d24423`)
+- Fix links in python_data_processing.md (`a6f3db85`)
+- Fix links in data_engineering_fundamentals.md (`27f031a2`)
+- Fix title formatting in PF.md (`df762198`)
+- Fix links to Honeypot README and tpot files (`0fb67840`)
+- Fix markdown links and formatting in fail2ban.md (`f05756d9`)
+- Fix typo in Honeypots link in README.md (`0de663d1`)
+- Correct capitalization of 'Nzyme' in markdown (`5b65fe20`)
+- Fix typo in IDS/IPS document title (`e9fe7a21`)
+- Fix header formatting in security-onion.md (`f2ea134f`)
+- Correct capitalization in IDS & IPS section header (`d7e4a369`)
+- Fix formatting and wording in Honeypot readme (`c3af95d1`)
+- Fix capitalization in nzyme_wids.md (`a255925d`)
+- Correct capitalization of 'Nzyme' in documentation (`a2a39e8d`)
+- Fix formatting in README for subghz.md entry (`6c6890c7`)
+- docs: cross-link microcontroller guide + fix broken section-README nav paths (#70) (`07856a1f`)
+- audit(scope 11): resolve deprecated-tool contradictions (F-11) (#54) (`bde051db`)
+- audit(scope 2/4): Mobile domain review — fix OnePlus 6 model number (A3006->A6003) (#50) (`2117fab7`)
+- fix(F-09): standardize the offensive-content safety header (#34) (`32065662`)
+- fix(F-10): repair dead/retired external links (scope 10 sweep) (#32) (`70a83864`)
+- fix(F-01+F-04): repair 198 broken TOC anchors and enable the CI anchor guard (#24) (`722c70f4`)
+- fix(F-05): upgrade external links to HTTPS where supported (#25) (`07632fce`)
+- fix(F-02/F-03): link orphaned wireless-lab playbook; verify index coverage (#26) (`ba1e3147`)
+- docs: fix broken Social_Media_OSINT.md links in OSINT README (#20) (`060c7f24`)
+- Fix formatting of Bellingcat's Online Investigation Toolkit link (`a4172c12`)
+- Mobile audit + markdownlint config fix (repo now lint-clean) (#15) (`356c7cb1`)
+- Repo audit: cleanup, link fixes, currency, glossary & CI (#12) (`466fb8a7`)
+- Fix formatting in LinuxCheatSheet title (`782c4b9b`)
+- Fix formatting of security section links in README (`e927e643`)
+- Fix formatting in README for User section (`cbcfe9c4`)
+- Fix grammar in README.md description of START_HERE.md (`01f82d6d`)
+- Fix grammar and update Master Guides section (`e12f50ec`)
+- Fix wording in README for clarity (`badca51a`)
+- Fix formatting and clarify START_HERE.md references (`1a4d06aa`)
+- Fix formatting of README entry point section (`d050cf1e`)
+- Fix typo in Debian Linux Command Cheat Sheet link (`e70d70c2`)
+- Fix header formatting in README.md (`9e594583`)
+- Fix duplicate Related Files sections in Scripts/ sub-READMEs (`aa10e413`)
+- Fix 12 deferred errors from accuracy review (batch 3) (`7ed4fec9`)
+- Fix 37 technical errors across repo (accuracy review batch 2) (`2751beab`)
+- Fix 6 technical errors in Documentation/ (accuracy review) (`fbed23f2`)
+- Fix em-dash in mobile_pentest_sop.md introduced by web edit (`4a3c1318`)
+- Fix duplicate div block in Mobile/README.md from merge conflict (`44b33ef2`)
+- Fix Mobile/README.md badge placement - move to top after H1 (`9a95b3f9`)
+- Fix link format in Kali_NetHunter.md (`f64a5eaf`)
+- Fix link to Rooting Guide in Kali NetHunter documentation (`615e6874`)
+- Fix capitalization in Kali NetHunter guide title (`50b2528a`)
+- Fix accuracy bugs, broken links, and missing backlinks (full repo review) (`469a3670`)
+- Fix 53 broken external links and update 34 redirected domain URLs (`98dea9e8`)
+- Fix URL encoding for filenames with special characters in links (`5094062d`)
+- Tradecraft: fix 4 dead reference links (verified replacements) (`8a33b089`)
+- Fix 2 dead links found in independent link re-audit (`253545b9`)
+- Fix dead citations, a renamed repo, and a deprecated command (audit sweep) (`fe31b5d7`)
+- IncidentResponse: fix 6 dead/stale download & reference links (`1c91fa78`)
+- Documentation: fix dead DNS-leak API call and stale Censys domain (`3caf4df2`)
+- Correct bibliography count reference to 78 entries; restore cliff notes (`dc0f4aac`)
+- Fix dead dolphin2.5-mixtral Ollama tag in AI/offline-llm.md (`fa072b78`)
+- Fix mischaracterized CVE-2018-16528 description in SpaceSecurity/PartIII.md (`5bda4b09`)
+- Fix dead Airspy SpyServer link in SDR/README.md (`0f06127a`)
+- Fix more dead hardcoded download URLs in HomeLab_Setup.md (`b4870e68`)
+- Fix dead hardcoded Kali/Parrot ISO version pins in HomeLab_Setup.md (`9b53e9de`)
+- Fix 2 more dead links in IncidentResponse/ found by full link audit (`85f09328`)
+- Fix broken image paths and a dead Wikipedia link in HardwareHacking/ (`c9a3255a`)
+- Fix broken pwnagotchi install command (wildcard glob doesn't work over wget) (`32c1b8a2`)
+- Fix duplicated standard-section headers in Documentation/ from merge (`97a42e75`)
+- Fix remaining verified bugs missed by the parallel Documentation pass (`6af15610`)
+- Docs batch 3: pwnagotchi, WifiMarauder, WiFiMarauder_Guide + bugfixes (`ceddbce7`)
+- Docs batch 1: hcxtoolshashcat + Aircrack-ng — headers, deprecations fixed (`9eeff505`)
+- Fix grammar and clarity in bjorn_pi.md (`b04f23ea`)
+- Fix link path for install_testbench_tools.sh in README (`3dbc3157`)
+- Fix title formatting in Command & Control checklist (`ae282ca9`)
+- Fix header formatting in Command&Control.md (`1e2e685e`)
+- Fix formatting issues in Android checklist (`8e056be9`)
+- Fix formatting of checklist reference note (`56e1a0af`)
+- Fix formatting of related scripts section in markdown (`ee9f1412`)
+- Fix header formatting for related scripts section (`8497485b`)
+- Correct punctuation in C2 deep-dive description (`1bff9b9a`)
+- Fix download links for LinPEAS and WinPEAS (`1dc62fc0`)
+- Fix links for BloodHound, PEASS-ng, and AutoRecon (`0e7e3f00`)
+- Fix formatting of Sliver Wiki reference (`a200bc1f`)
+- Fix link for H8mail in OSINT tools catalog (`e56da3f5`)
+- Correct HTML closing tag in privilege escalation checklist (`d2edd3a3`)
+- Fix HTML entity encoding in Microsoft Exchange checklist (`d7848fbb`)
+- Correct closing div tag in Lateral-Movement.md (`61f3fefe`)
+- Fix closing div tag in Domain-Escalation.md (`46191897`)
+- Correct closing div tag in Defense-Evasion.md (`30a5efd7`)
+- Fix HTML closing tag in Credential-Access.md (`e4b857ba`)
+- Fix formatting in Active Directory checklist (`608a320e`)
+- Fix pwndbg and zeek appearing in SKIPPED when install succeeds (`4b32f621`)
+- Fix NetExec, zeek, volatility3, pwndbg on Kali/Debian (`4d2ee715`)
+- Fix pwndbg, NetExec, and volatility3 install logic for apt and pacman (`555c708d`)
+- Fix NetExec, volatility3, pwndbg, zeek, Empire, ossec-hids (`5b8a259a`)
+- Fix NetExec, volatility3, dex2jar, bless, pwndbg installs (`52e092ac`)
+- Fix 23 audit findings in pnwc_install_tools.sh (`bdb43aac`)
+- Fix metagoofil, phoneinfoga URL, NetExec, Empire, zeek, ossec-hids (`070ca6f1`)
+- Fix maigret, osrframework, bluepy, chipwhisperer, zeek, ossec-hids, wazuh, gqrx, Empire installs (`b154c315`)
+- Fix strings, volatility3, bless, pwndbg, photorec installs in pnwc_install_tools.sh (`4c38b061`)
+- Fix Empire and Mentalist installs in pnwc_install_tools.sh (`9f7ebcad`)
+- Fix pwntools install failures in pnwc_install_tools.sh (`488ca0f1`)
+- Fix feroxbuster and whatweb installs in pnwc_install_tools.sh (`592cb04b`)
+- Fix 6 broken installs in pnwc_install_tools.sh (`58bbedce`)
+- Fix 12 bugs in pnwc_install_tools.sh (`a8330189`)
+- Fix errors across 17 files — typos, deprecated commands, outdated tools, artifacts (`934448fe`)
+- Fix errors and clean up LinuxCheatSheet.md (`c1d2ff86`)
+- Fix broken links, typos, and content artifacts across repo (`8e499ca3`)
+- Fix capitalization in README setup guides (`372ce17f`)
+- v1.2: fix aiov2_ctl GUI, PolKit conflict, libxcb-cursor0 (`e546b5d8`)
+- Fix capitalization in README purpose section (`146d8d84`)
+- Fix typo in uconsole-repair.sh state description (`479da492`)
+- Fix aiov2_ctl installation path check (`dfe1e9bc`)
+- Upgrade uconsole-repair.sh to version 1.1 (`a4a0c6cc`)
+- Document uconsole-repair.sh functionality and usage (`d471bdb8`)
+- Fix formatting in Step 2 header for clarity (`9bc81438`)
+- Fix formatting issues in README quotes (`bb0bdc11`)
+- Fix formatting of quote by Mark Twain in README (`8219a7c4`)
+- Fix links in README for incident response and hardware sections (`a009d129`)
+- Fix links in README for Incident Response section (`d1295975`)
+- Fix link formatting for uConsole section in README (`17d20f7e`)
+- Fix formatting and punctuation in README.md (`e1a3b358`)
+- Fix grammar in README overview section (`fb95d328`)
+- Fix link to install_testbench_tools.sh in README (`f5d88bcb`)
+- Fix formatting issue in Manjaro Intel TestBench document (`36a9fd9e`)
+- Fix formatting in nvidia_gpu_tester.py documentation (`699fb705`)
+- Fix formatting in nvidia_gpu_tester.py docstring (`f2dc80ec`)
+- Fix image path in README.md for hardware hacking (`23ae98a4`)
+- Fix duplicate Incident Response entry in README (`a82bc1b5`)
+- Fix punctuation in Manjaro Intel Test Bench documentation (`ef3c8dda`)
+- Fix heading formatting for Arch Linux section (`fe874eb7`)
+- Fix grammatical error in Debian section (`3fb9a876`)
+- Rename ISSUE_TEMPLATE/bug_report.md to .github/ISSUE_TEMPLATE/bug_report.md (`be76b92b`)
+- Fix bjorn_pi.md entry in README (`f2addf7a`)
+- Fix punctuation and formatting in evil_m5.md (`c2074f0d`)
+- Correct author name in Argus installation guide (`4371461d`)
+- Fix link formatting in README.md (`8bf84ffb`)
+- Fix link formatting for Argus OSINT utility (`99eea3ea`)
+- Fix grammatical error in installation guide (`c98abfa9`)
+- Fix link in Argus OSINT Toolkit installation guide (`99a6ceef`)
+- Fix typo in firmware comparison section title (`af3f8a52`)
+- Fix links in AI/README.md (`3a8400d8`)
+- Fix formatting for agent_skill_config.md link (`7f97874f`)
+- Fix link to agen_skill_config.md in README (`c03a5cad`)
+- Fix links in README for Lab Setup and Provisioning (`13bdb9b1`)
+- Correct link formatting for ESP32-S2 section (`89aebe1d`)
 
 ### ♻️ Updates & Refactors
-- Update README.md (`dc868ee`)
-- Remove Destiny Verify section; its link no longer matches (#834) (`5aeb6b0`)
-- chore: move audit and review reports into Reports/ (#817) (`a61337a`)
-- feat(cad): parametric OpenSCAD mechanisms after Brown's 507 Mechanical Movements (#816) (`3279415`)
-- Update README.md (`31f98e5`)
-- Update README.md (`a9ec69d`)
-- docs: clarify Snowden MYSTIC attribution and update PCLOB source (#791) (`0fa4028`)
-- Update header for Operational Sections in README (`2193de9`)
-- Update README with operational sections description (`f55d949`)
-- Update README to remove outdated links (`e0f72fe`)
-- Update README for consistency in search instructions (`32758a1`)
-- Update README.md (`04f11cd`)
-- docs: remove placeholder ATT&CK links from checklists (#759) (`7c85646`)
-- Remove inline password from Splunk app install command (#733) (`0733214`)
-- Remove inline password from Linux forwarder example (#732) (`70c172f`)
-- Clarify structured output schema compatibility (#663) (`0e88e81`)
-- Diagram structured event parsing and quarantine (#567) (`bd0cb85`)
-- Update Tradecraft index usage guidance (#532) (`a1a188a`)
-- Update framework assurance terminology and ISO amendment (#466) (`989a687`)
-- Clarify IMDS scope and remove destructive disk demo (#395) (`ca25bed`)
-- Remove sensational legal claims from Scripts index (#386) (`88c5083`)
-- Scope wireless testing and update OWASP guidance (#371) (`bfaa1de`)
-- Update GDPR fines and incident response references (#370) (`3278212`)
-- Update Marauder release and board guidance (#365) (`74ff0d8`)
-- Update OWASP Top 10 to final 2025 edition (#331) (`279dbac`)
-- Refresh VM catalog and remove unsafe setup scripts (#293) (`539c27a`)
-- Align Snort guide overview with updated scope (`121d94b`)
-- Update section heading for project wiki link (`defe6ca`)
-- Update README.md (`1b4fb39`)
-- Update README.md (`7306538`)
-- Update README.md (`8b650fc`)
-- Update README.md (`a8c3d55`)
-- Update README.md (`323b3e6`)
-- Update README.md (`34db5de`)
-- Update README.md (`fb563c8`)
-- Update README.md (`d808c03`)
-- Update README.md (`449be1d`)
-- Update README.md (`de6ab25`)
-- Publish an automatically updated GitHub Wiki for the guide collection (#222) (`a1c3a6a`)
-- Update image path in README.md (`3412683`)
-- Update README.md (`7c7846a`)
-- docs: move historical case study references into CaseStudies index (#218) (`9ea62eb`)
-- Update title in README.md (`ea68a5b`)
-- Update README title formatting (`41f2f16`)
-- Update title in README for Cyberdeck project (`746fefb`)
-- Update project status wording in README (`caf0b5f`)
-- Update project status in README (`e1d090f`)
-- Update PNWC Cyberdeck project description (#213) (`691f0d8`)
-- Update PNWC Cyberdeck project description (`5192c6f`)
-- Update PNWC Cyberdeck project description (`c3f593c`)
-- Update title in README to 'Reference Edition' (`2df3179`)
-- Update README.md (`d65f75f`)
-- Refactor DIY hardware references and remove duplicates (`2f211cf`)
-- Update README.md (`7833c9b`)
-- Update section title for hardware reference (`dbb3c35`)
-- Update README.md (`ad09bf9`)
-- Refactor table of contents in README.md (`910944f`)
-- Update README.md (`9fa0007`)
-- Update README.md (`532df28`)
-- Update section title for defensive security paths (`5d49af5`)
-- docs(reference): audit and update cheat sheets, command safety and navigation (#146) (`cdea87d`)
-- docs(navigation): reader-first README links and clean section indexes (#143) (`5957ff9`)
-- Update README.md (`b50865a`)
-- Update elk_stack.md (`a89caab`)
-- Update BlueTeam_IncResp_Enhanced.md (`f7f9032`)
-- Update .gitignore (`df022c5`)
-- Update README.md (`dab4ccf`)
-- Update README.md (`026a287`)
-- docs: clarify Whonix guest update sequence and session privileges (`eddee5a`)
-- Update whonix-kicksecure-usb-guide.md (`c76bec6`)
-- Rename talis-usb-setup-guide.md to tails-usb-setup-guide.md (`171ad1c`)
-- Update README.md (`05a18ed`)
-- Update README.md (`6bc74e4`)
-- Update README.md (`e4e4afb`)
-- Update whonix-kicksecure-usb-guide.md (`152667c`)
-- Update README title with emoji (`3184e49`)
-- Update ghidra-guide-index.md (`9fff798`)
-- Update README.md (`47061a3`)
-- Remove duplicate entry in README (`015ee56`)
-- Update README.md (`b6afbe6`)
-- Update README for NanoVNA with improved formatting (`b8565ea`)
-- Update README.md (`f6af76b`)
-- Update README to remove hardware version reference (`ba10728`)
-- Update README.md (`625cb80`)
-- Update target frequencies protocols to indicate WIP (`dc2f532`)
-- Update target frequencies protocols header formatting (`c8d6d6b`)
-- Update target_frequencies_protocols.md (`f414d6c`)
-- Rename hackrfauditplaybook.md to HackRFAuditPlayBook.md (`e2a8a5d`)
-- Update print statement from 'Hello' to 'Goodbye' (`4592a3f`)
-- Revise HackRF playbook with updates and links (`9963cdf`)
-- Update README for better structure and clarity (`986c00c`)
-- Update README.md (`ded716c`)
-- Update OS information in README (`fa82754`)
-- Rename OS Options section to Kali OS Options (`aa86dd8`)
-- Update wording in OS Options section (`65002c5`)
-- Update ParrotOS Guide link with warning note (`1321f43`)
-- Update header formatting in PARROT-CM5.md (`8bb98fb`)
-- Update title to indicate experimental use (`1d8edcf`)
-- Rename uConsole/scripts/PARROT-CM5.md to uConsole/PARROT-CM5.md (`e754d01`)
-- Revise README for learning path and phase updates (`f4db3a1`)
-- Update and rename readme.md to README.md (`a862787`)
-- Update Phase 2 status from Proposed to Published (`46a9eb1`)
-- Rename readme.md to README.md (`9689c07`)
-- Update links to README and related guides (`5d81099`)
-- Update README.md (`1e78cc2`)
-- Update etl_elt_pipeline_design.md (`989f811`)
-- Update data_engineering_fundamentals.md (`8b33899`)
-- Remove data_quality_schema_contracts.md file (`30a706c`)
-- Revise README for improved navigation and updates (`77bff3c`)
-- Rename IncidentResponse/Data-Engineering/data_pipelines.md to Data-Engineering/data_pipelines.md (`3226969`)
-- Update print statement from 'Hello' to 'Goodbye' (`0b18a0b`)
-- Rename openbsd_pf.md to openbsd_pf.md (`10cc94c`)
-- Rename PF.md to openbsd_pf.md (`72c59de`)
-- Update print statement from 'Hello' to 'Goodbye' (`39dee3a`)
-- Update CHANGELOG.md to remove manual note (`cfd297d`)
-- Update CHANGELOG.md (`5ad7d14`)
-- Refactor headings in Suricata and Zeek documentation (`3322c5b`)
-- Update heading style in Honeypot readme (`01a7539`)
-- Rename nzyme_wids.md to nzyme_wids.md (`f4fa800`)
-- Rename nzyme_wids.md to nzyme_wids.md (`4f33014`)
-- Update links in nzyme_wids.md to point to GitHub (`bffd5d1`)
-- Update warning and repository information in rfid.md (`420f84a`)
-- Update README to include NFC/RFID in title (`1acfa0c`)
-- Update target frequencies section title in README (`5b1d389`)
-- Update title of SubGhz RF Exploration manual (`84a0893`)
-- Update subghz.md (`4889bf2`)
-- Revise SubGhz RF Manual with legal updates and formatting (`b4dddc3`)
-- Update title of SubGhz RF exploration manual (`6244ab1`)
-- Update Compliance README links (`09669f7`)
-- Update README to remove Role Navigation link (`162904e`)
-- Remove duplicate entry for Hardware Security Keys (`e56262d`)
-- Update applied-crypto.md (`25d0f48`)
-- Enhance documentation with updated tool links (`4242af2`)
-- Update microcontroller_wifi_testing.md (`2e38125`)
-- Update microcontroller_wifi_testing.md (`304c081`)
-- Rename Microcontroller_Wifi_Testing.md to microcontroller_wifi_testing.md (`c6e86ca`)
-- docs: update Audit Findings Register statuses to reflect resolutions (#28) (`b8c4d76`)
-- Update OSINT_TOOLS_CATALOG.md (`dfca57d`)
-- Update OSINT_TOOLS_CATALOG.md (`0eb63a9`)
-- Revise OSINT README for clarity and updates (`d385d25`)
-- Revise OSINT README for clarity and updates (`98355d9`)
-- Remove purpose and function sections from README (`3cf4d85`)
-- Update README.md (`b295a11`)
-- Refactor OSINT README for social media focus (`3ca5801`)
-- Revise OSINT README introduction and remove sections (`58afbf2`)
-- Update OSINT_socialmedia.md (`7caa534`)
-- docs: rename Azure AD -> Microsoft Entra ID and refresh product names (#13) (`a5a2e0a`)
-- Update purpose section for clarity on Debian reference (`6371d73`)
-- Update LinuxCheatSheet.md for clarity on references (`d57f7f9`)
-- Update LinuxCheatSheet.md (`f2853d8`)
-- Refactor Purpose section formatting in README (`f4eb6a4`)
-- Update README.md (`400f0c5`)
-- Enhance README with updated regulatory links (`d0e6248`)
-- Update links in Space Security README (`32b0826`)
-- Update links in Space Security README section (`bc6de4f`)
-- Update README.md (`1bb63fb`)
-- Update README.md (`9ab2885`)
-- Update README.md for clarity on guides (`b22d516`)
-- Refactor README.md for clarity and consistency (`e419385`)
-- Update README.md (`c8a21ad`)
-- Update README for clarity and structure (`3d7f81c`)
-- Revise README for improved structure and readability (`aa2eb4f`)
-- Update Linux command cheat sheets in README (`c9ea6df`)
-- Update Linux command cheat sheet descriptions (`000ac4f`)
-- Update README entry point usage instructions (`4c96559`)
-- Refactor README sections for clarity and organization (`d8cadc0`)
-- Update blackarch.md (`57b511a`)
-- Restructure Arch docs: rewrite ArchLinux_CheatSheet to mirror LinuxCheatSheet, expand blackarch.md (`214acef`)
-- Update mobile_pentest_sop.md (`351bbb2`)
-- Update README.md (`6da4be0`)
-- update (`5943fa9`)
-- update (`5a3b2ae`)
-- Revise Locksport.md for clarity and updates (`6169609`)
-- Update disclaimer for authorized use (`1e68eac`)
-- Update bruce_firmware.md (`9149755`)
-- Update bjorn_pi.md (`8bc9de8`)
-- Update title formatting in cheatsheet (`fc75060`)
-- Update GitHub extension link in vscode.md (`4d21b13`)
-- Update README.md (`65460ef`)
-- Update network-detection.md with related checklists (`edbee1b`)
-- Update README.md (`03834cd`)
-- Update clone instructions in README.md (`80a09f0`)
-- Update BlueTeam_IncResp_Enhanced.md (`e0e15eb`)
-- Revise Incident Response Playbook structure and content (`4c1c73b`)
-- Update README with quick-reference checklists (`83d5f86`)
-- Update README.md (`8595cc0`)
-- Rename Environment Breakout Checklist to Environment Breakout (`e95bba3`)
-- Update Android-Applications-Checklist.md (`2746fda`)
-- Revise VoIP checklist for clarity and structure (`b46d19d`)
-- Update Microsoft Exchange checklist usage guidelines (`aa07937`)
-- Enhance Lateral Movement checklist with details and guidance (`a67ce90`)
-- Update heading level for companion deep-dive link (`e95b926`)
-- Update Windows Privilege Escalation checklist with scripts (`f2199a4`)
-- Update Credential Access checklist with related scripts (`63cda9b`)
-- Update formatting for references in Domain Escalation (`6bdefab`)
-- Update ActiveDirectory.md (`0d86d23`)
-- Update Domain-Escalation.md (`c2fd9b0`)
-- Update Domain-Persistence.md (`38907e5`)
-- Update section header for clarity and consistency (`933bad7`)
-- Update Defense Evasion checklist formatting (`db6c816`)
-- Update heading format for Command and Control section (`8d151e2`)
-- Update Command and Control checklist with deep-dive link (`8399b68`)
-- Update LiME repository URL in cheatsheet (`649dc97`)
-- Update LiME repository URL in live data collection (`1b3d45a`)
-- Update ENHANCED_MASTER_GUIDE.md (`0481ac0`)
-- Update BloodHound reference link (`81ad250`)
-- Update sdr.md (`bd929c0`)
-- Update README.md (`4b33fbd`)
-- Update Environment Breakout Checklist with disclaimers (`f95343d`)
-- Update link for Diamond Ticket entry (`69cd2fd`)
-- Update AppLocker.md (`154d7dc`)
-- Update Microsoft Exchange checklist with ethical guidelines (`4afc55e`)
-- Update Domain Escalation checklist with usage guidelines (`170da83`)
-- Update Credential-Access.md (`6e48a16`)
-- Update ActiveDirectory.md (`8524ec9`)
-- Update Windows Privilege Escalation checklist with disclaimers (`df3cb3e`)
-- Refactor warning section in ActiveDirectory checklist (`6b48c9f`)
-- Update description formatting in ActiveDirectory.md (`8d81f5a`)
-- Update description formatting in ActiveDirectory.md (`00e2a11`)
-- Update ENHANCED_MASTER_GUIDE.md (`d4c4e78`)
-- Move pwndbg to MANUAL_TOOLS — consistent with zeek/ossec-hids treatment (`4b3a1b2`)
-- Move zeek to MANUAL_TOOLS — too unreliable to auto-install (`8263d0f`)
-- Remove stale zeek OpenSUSE apt source left by prior script versions (`d80dd36`)
-- Remove pipx from pkg_install lists — install via pip fallback only (`da7881e`)
-- Update READMEs for v1.2 script changes (`c41be65`)
-- Refactor CM5-SETUP.md for clarity and formatting (`2dffd60`)
-- Update CM5-SETUP.md (`73319ad`)
-- Update CM4-SETUP.md (`9ceca51`)
-- Update CM4-SETUP.md (`be6e1d3`)
-- Update README.md for script state file descriptions (`2fca979`)
-- Update README.md (`c98f06f`)
-- Update uconsole-cm5-setup.sh (`1565af5`)
-- Refactor AIO board installation and dependency checks (`113857d`)
-- Update uconsole-cm5-setup.sh (`d65197a`)
-- Rename script for CM5 setup and update references (`4c59f44`)
-- Rename setup script from CM5 to CM4 (`c080e27`)
-- Bump version to 1.1 and update changelog (`2cd7458`)
-- Update print statement from 'Hello' to 'Goodbye' (`eecbd94`)
-- Update print statement from 'Hello' to 'Goodbye' (`f3da60c`)
-- Update CM4-SETUP.md (`b02107c`)
-- Remove quote by Mark Twain from README (`a6fde19`)
-- Update links and formatting in README.md (`6e029aa`)
-- Remove quote by Mark Twain from README (`33d0f17`)
-- Update README.md (`b42f5e9`)
-- Update header formatting in CM4 setup guide (`3102c94`)
-- Update title of CM5 setup guide (`897823a`)
-- Update title of CM4 setup guide (`19dd55b`)
-- Update CM5 references in setup guide (`71715dd`)
-- Update CM4-SETUP.md (`532eb83`)
-- Update CM4-SETUP.md (`5458b48`)
-- Rename README.md to README.md (`f9baf56`)
-- Rename log_agg.md to log_agg.md (`af3c601`)
-- Rename network_intrusion.md to network_intrusion.md (`8521a5d`)
-- Rename autopsy_kape.md to autopsy_kape.md (`deec200`)
-- Rename live_data_collection.md to live_data_collection.md (`f750efb`)
-- Rename volatility_cheatsheet.md to volatility_cheatsheet.md (`0dfc0ac`)
-- Rename osquery.md to osquery.md (`b5d2eec`)
-- Rename auditd_syslog.md to auditd_syslog.md (`92a758a`)
-- Rename sysmon.md to sysmon.md (`dc5177b`)
-- Rename elk_stack.md to elk_stack.md (`b32bf60`)
-- Rename graylog.md to graylog.md (`2a0f4fd`)
-- Rename splunk.md to splunk.md (`472988e`)
-- Rename wazuh.md to wazuh.md (`41040bc`)
-- Rename stress_soak.py to stress_soak.py (`9db0bd2`)
-- Rename standalone_ram_tester.py to standalone_ram_tester.py (`238cb40`)
-- Rename standalone_gpu_tester.py to standalone_gpu_tester.py (`1ff3866`)
-- Rename nvidia_gpu_tester.py to nvidia_gpu_tester.py (`7acb6a8`)
-- Rename full_hw_suite.py to full_hw_suite.py (`5563916`)
-- Rename amd_gpu_tester.py to amd_gpu_tester.py (`fdf2ab9`)
-- Rename stress_soak.py to stress_soak.py (`9eddb43`)
-- Rename standalone_ram_tester.py to standalone_ram_tester.py (`4680469`)
-- Rename standalone_gpu_tester.py to standalone_gpu_tester.py (`8a33b73`)
-- Rename nvidia_gpu_tester.py to nvidia_gpu_tester.py (`d8c6fff`)
-- Rename full_hw_suite.py to full_hw_suite.py (`0a6a1b6`)
-- Rename amd_gpu_tester.py to amd_gpu_tester.py (`81480cf`)
-- Update README.md for Hardware Testing (`775642a`)
-- Rename README.md to README.md (`e519c41`)
-- Rename install_testbench_tools.sh to install_testbench_tools.sh (`44ac759`)
-- Rename Manjaro_Intel_TestBench.md to Manjaro_Intel_TestBench.md (`504aa15`)
-- Update README.md (`c6d3b52`)
-- Update BusPirate.md (`59cc213`)
-- Update README.md (`0c49e1f`)
-- Update README.md (`1c6f05b`)
-- Update Chapter5.md (`aad601d`)
-- Update Chapter3.md (`07cfe6b`)
-- Rename README.md to README.md (`873a81d`)
-- Update README.md (`fa4ecb5`)
-- Update tool links in README for SDR and RF analysis (`0f14650`)
-- Update appendices description in README.md (`ce17be4`)
-- Update README.md (`c9ac25e`)
-- Update PartIII.md (`6117bcc`)
-- Update PartI.md (`2a34310`)
-- Rename README.md to README.md (`6e70bfc`)
-- Update README title format (`c96a59b`)
-- Rename cm4.md to CM4-SETUP.md (`6e84f38`)
-- Update README title and pluralize guides (`b709659`)
-- Revise uConsole README for clarity and structure (`8c09752`)
-- Update README.md (`39fa338`)
-- Update print statement from 'Hello' to 'Goodbye' (`cdee35c`)
-- Update README.md (`c705294`)
-- Update README.md (`506481b`)
-- Update README.md (`30bda54`)
-- Refactor README.md for improved formatting (`526adf6`)
-- Update README.md (`47f0d75`)
-- Refactor README headings for consistency (`b86180c`)
-- Update README.md (`fab661e`)
-- Update README.md (`72dfd59`)
-- Rename README.md to README.md (`b031027`)
-- Update and rename uconsole.md to README.md (`eab4cec`)
-- Update README with improved overview description (`f9c9a15`)
-- Update README.md (`cd54235`)
-- Update README.md (`a8ae4f7`)
-- Update README.md (`723dfe9`)
-- Update nvidia_gpu_tester.py (`ba07ded`)
-- Update fmt.Println message from 'Hello' to 'Goodbye' (`2eb40c5`)
-- Update NVIDIA GPU Tester to version 2.3.1 (`728957f`)
-- Update nvidia_gpu_tester.py (`80aa552`)
-- Update nvidia_gpu_tester.py (`a3481e6`)
-- Update install_testbench_tools.sh (`3ab7288`)
-- Update install_testbench_tools.sh (`c90cc0f`)
-- Update install_testbench_tools.sh (`ddd9b8d`)
-- Update install_testbench_tools.sh (`ea24ed9`)
-- Remove code block formatting from install script (`9bf6fb0`)
-- Update Manjaro_Intel_TestBench.md (`0ac8b26`)
-- Update README.md (`5af57f7`)
-- Update formatting and headings in Manjaro test bench doc (`0d647ed`)
-- Update formatting and headers in test bench documentation (`35706bc`)
-- Update Manjaro_Intel_TestBench.md (`adc71bb`)
-- Clean up README.md by removing empty code block (`11c84e5`)
-- Update README.md (`a292d66`)
-- Enhance README with updated installation and build steps (`9699214`)
-- Update Manjaro Intel TestBench documentation (`6a1c09d`)
-- Update README.md (`9517fc7`)
-- Update README.md (`ca45482`)
-- Update Manjaro_Intel_TestBench.md (`a6e7d67`)
-- Update README.md (`3fb77b0`)
-- Rename Hardware Testing/py/standalone_gpu_tester.py to Hardware Testing/py/old/standalone_gpu_tester.py (`51e6229`)
-- Rename Hardware Testing/py/full_hw_suite.py to Hardware Testing/py/old/full_hw_suite.py (`b01c10d`)
-- Rename Hardware Testing/py/standalone_ram_tester.py to Hardware Testing/py/old/standalone_ram_tester.py (`418a6c9`)
-- Update fmt.Println message from 'Hello' to 'Goodbye' (`4094274`)
-- Rename Hardware Testing/py/stress_soak.py to Hardware Testing/py/old/stress_soak.py (`65f71f6`)
-- Update Manjaro_Intel_TestBench.md (`02a700d`)
-- Update fmt.Println message from 'Hello' to 'Goodbye' (`3676ba8`)
-- Rename amd_gpu_tester.py to old directory (`5fd0877`)
-- Update nvidia_gpu_tester.py (`62fbd03`)
-- Rename nvidia_gpu_tester.md to nvidia_gpu_tester.py (`b8a41b7`)
-- Rename nvidia_gpu_test.md to nvidia_gpu_tester.md (`657a50f`)
-- Rename Hardware Testing/py/nvidia_gpu_tester.py to Hardware Testing/py/old/nvidia_gpu_tester.py (`a3dd86d`)
-- Update nvidia_gpu_tester.py (`618fbdf`)
-- Update version in NVIDIA GPU testing script (`38afbd2`)
-- Update nvidia_gpu_tester.py (`b9a50e7`)
-- Update image paths in README.md (`195b251`)
-- Update README.md (`434c23a`)
-- Rename Electromagnetic Fault Injection.jpg to ElectromagneticFaultInjection.jpg (`21c80ba`)
-- Rename Laser Fault Injection.jpg to LaserFaultInjection.jpg (`0f4e583`)
-- Rename SPA on RSA.jpg to SPAonRSA.jpg (`a4eb437`)
-- Rename Shunt Setup.jpg to ShuntSetup.jpg (`afe2099`)
-- Rename Collapsing the Trust Boundary.jpg to CollapsingtheTrustBoundary.jpg (`589ed18`)
-- Rename Clock vs Voltage.jpg to ClockvsVoltage.jpg (`afb86fc`)
-- Rename CPA Correlation Process.jpg to CPACorrelationProcess.jpg (`aa222eb`)
-- Update README.md (`17636b4`)
-- Update README.md (`444a9a3`)
-- Rename hardware_hacking.md to README.md (`5717c7a`)
-- Rename space_securiy.md to README.md (`e62b8ac`)
-- Rename stress_soak.py to stress_soak.py (`9c2c324`)
-- Rename standalone_ram_tester.py to standalone_ram_tester.py (`c0665c4`)
-- Rename standalone_gpu_tester.py to standalone_gpu_tester.py (`36de696`)
-- Rename full_hw_suite.py to full_hw_suite.py (`7e6ebd0`)
-- Update README.md for hardware testing (`f0df124`)
-- Rename Manjaro_Intel_TestBench.md to Manjaro_Intel_TestBench.md (`767fe6d`)
-- Rename README.md to README.md (`beac912`)
-- Update offensive_ai.md (`d37733c`)
-- Update sdr_hacking.md (`d23ee08`)
-- Update sdr_hacking.md (`2c0378c`)
-- Update Manjaro_Intel_TestBench.md (`1ceb82a`)
-- Update README with nvidia-utils package (`c91bb7f`)
-- Update README.md (`e67d17d`)
-- Update Manjaro_Intel_TestBench.md (`268c2e5`)
-- Update Manjaro_Intel_TestBench.md (`c6f0d0c`)
-- Update GPU tools instructions in test bench (`16a83c8`)
-- Update README for clarity and formatting (`c3d254f`)
-- Update REPORT_DIR to current working directory (`910514e`)
-- Update standalone_ram_tester.py (`3aa7fcf`)
-- Update REPORT_DIR to use current working directory (`9e9b9c5`)
-- Refactor _fmt_s for better time formatting (`7d17e78`)
-- Update title to include Intel CPU specification (`6307e0c`)
-- Rename Manjaro_TestBench.md to Manjaro_Intel_TestBench.md (`5bf0e6e`)
-- Rename HardwareTesting/standalone_ram_tester.py to HardwareTesting/py/standalone_ram_tester.py (`498fe2b`)
-- Rename HardwareTesting/standalone_gpu_tester.py to HardwareTesting/py/standalone_gpu_tester.py (`3c996a1`)
-- Rename HardwareTesting/full_hw_suite.py to HardwareTesting/py/full_hw_suite.py (`135401c`)
-- Update Manjaro_TestBench.md (`a48fcf3`)
-- Rename Manjaro_TestBench.md to Manjaro_TestBench.md (`2ae1188`)
-- Update README.md (`3d0b0d4`)
-- Update README.md (`bc743d4`)
-- Update README.md (`240be83`)
-- Update Manjaro_TestBench.md (`6e66939`)
-- Update LinuxCheatSheet.md (`8042a97`)
-- Update last updated date in Linux cheat sheet (`fdc3911`)
-- Update LinuxCheatSheet.md (`7121328`)
-- Update LinuxCheatSheet.md (`57c816b`)
-- Update LinuxCheatSheet.md (`fd04e52`)
-- Update LinuxCheatSheet.md (`10bb6fb`)
-- Update Manjaro TestBench documentation for clarity (`5c78ebd`)
-- Update Manjaro_TestBench.md (`5c6aeee`)
-- Update Manjaro_TestBench.md (`e16cf18`)
-- Remove duplicate thermal paste/mounts advice (`a340f1f`)
-- Update Manjaro_TestBench.md (`f54b710`)
-- Update Manjaro_TestBench.md (`1178103`)
-- Update OSINT_CHEATSHEET.md (`bb274cf`)
-- Revise OSINT guide structure and content (`c4ad8d6`)
-- Update last updated date in README (`5cfaaa8`)
-- Rename refrence_guide.md to refrences.md (`3adbb87`)
-- Remove Documentation directory reference from README (`24dba84`)
-- Update LEGAL.md (`e9bd494`)
-- Update START_HERE.md (`933d781`)
-- Update README.md (`e0be7d1`)
-- Update ultimate_cybersecurity_master_guide.md (`4dc00e3`)
-- Update ultimate_cybersecurity_master_guide.md (`2540227`)
-- Update ENHANCED_MASTER_GUIDE.md (`4cd99e9`)
-- Update README.md (`775a631`)
-- Update README.md (`0000435`)
-- Update README.md (`71b1463`)
-- Update README.md (`5012153`)
-- Update README.md (`1f7c435`)
-- Update README.md (`403a5ce`)
-- Update README.md (`07732fe`)
-- Update README.md (`6e7d05e`)
-- Update osint-threat-intel.md (`c942804`)
-- Update network-detection.md (`05e15d0`)
-- Update av-edr-evasion.md (`ddcfff5`)
-- Update README.md (`90accdc`)
-- Update README.md (`a5a4869`)
-- Update README.md (`827872e`)
-- Update osint-threat-intel.md (`3073506`)
-- Update osint-threat-intel.md (`37a40e1`)
-- Update OSINT_GUIDE.md (`98dc944`)
-- Update OSINT_GUIDE.md (`fdedfe0`)
-- Rename osint-threat-intel.md to osint-threat-intel.md (`a570292`)
-- Update generate_changelog.py (`088f462`)
-- Update CHANGELOG with January 20, 2026 changes (`967290f`)
-- Update auto_changelog.yml (`3330d63`)
-- Update auto_changelog.yml (`fb7e94a`)
-- Update auto_changelog.yml (`3d3bf17`)
-- Rename ISSUE_TEMPLATE/content_suggestion.md to .github/ISSUE_TEMPLATE/content_suggestion.md (`4944d8a`)
-- Rename workflows/auto_changelog.yml to .github/workflows/auto_changelog.yml (`b95884c`)
-- Update README.md (`0096b21`)
-- Update auto_changelog.yml (`2899060`)
-- Update README.md (`10b9015`)
-- Rename pnwc_install_tools.sh to Scripts/pnwc_install_tools.sh (`1c1ae1a`)
-- Update fmt.Println message from 'Hello' to 'Goodbye' (`c01529e`)
-- Update subdomains.txt (`ac46bf2`)
-- Update file descriptions in README.md (`8b8d512`)
-- Update vscode.md (`f618058`)
-- Update Arduino IDE 2.x section with link (`6922b6e`)
-- Update README.md (`f8697e2`)
-- Update README.md (`860dd80`)
-- Update README.md (`70100ff`)
-- Update print statement from 'Hello' to 'Goodbye' (`572fe43`)
-- Update print statement from 'Hello' to 'Goodbye' (`6931013`)
-- Update title to include Linux penguin emoji (`03f965d`)
-- Update LinuxCheatSheet.md (`5d8eb0e`)
-- Remove Home Lab section from OSINT README (`bf5ca23`)
-- Update description for argus_osint.md in README (`cd54208`)
-- Rename argus-osint.md to argus_osint.md (`c0be314`)
-- Update flipper_zero_guide.md (`4e53f20`)
-- Update flipper_zero_guide.md (`afcfaa9`)
-- Update flipper_zero_guide.md (`5f974f9`)
-- Update flipper_zero_guide.md (`4defeb3`)
-- Update print statement from 'Hello' to 'Goodbye' (`ba8f9b4`)
-- Update project title to 'Professional Cybersecurity Knowledge Base' (`943b3d7`)
-- Clean up formatting in README.md (`9a1aea8`)
-- Update README.md (`722127e`)
-- Update fmt.Println message from 'Hello' to 'Goodbye' (`75978e6`)
-- Update link for Cybersecurity Operational Playbooks (`a9bec38`)
-- Update START_HERE.md (`5a47714`)
-- Update README.md (`e7a9aaf`)
-- Update README to clarify API key information (`e4a7b16`)
-- Update README.md (`ca2ef91`)
-- Rename agen_skill_config.md to agent_skill_config.md (`9caa0d6`)
-- Update print statement from 'Hello' to 'Goodbye' (`ff82761`)
-- Update README.md (`272dcac`)
-- Update README.md (`e762ac5`)
-- Update .gitignore to include security and clutter ignores (`53340ab`)
-- Remove Automation badge from README (`ffe7b55`)
-- Update links in README for Incident Response (`56a7b39`)
-- Update README.md (`ca81d7e`)
-- Update links in Incident Response README (`863db54`)
-- Update fmt.Println message from 'Hello' to 'Goodbye' (`25c8e60`)
-- Move volatility cheatsheet to Memory directory (`e4a8105`)
-- Rename Volatility-Cheatsheet.md to volatility_cheatsheet.md (`818c2fe`)
-- Rename Homelab/self-hosted_network_attacks.md to Homelab/workflows/self-hosted_network_attacks.md (`95900a1`)
-- Update README with improved guide details and links (`22a600a`)
-- Rename HomeLab_Setup.md to HomeLab_Setup.md (`4f49244`)
-- Revise document structure and update device inventory (`2cbde16`)
-- Rename self-hosted_network_attacks.md to self-hosted_network_attacks.md (`b3c6cf5`)
-- Update and rename self-hosted_network_attacks.md to self-hosted_network_attacks.md (`c3ac4d4`)
-- Update and rename self-hosted_SBC_attacks.md to self-hosted_network_attacks.md (`3a0fbce`)
-- Update description of offline-llm.md (`0f8d75c`)
-- Update descriptions in README.md for clarity (`20a9217`)
-- Update README.md (`42bfb30`)
-- Update README.md (`8efb3fb`)
-- Update OSINT_TOOLS_CATALOG.md (`87016b3`)
-- Update OSINT_TOOLS_CATALOG.md (`50cf5e9`)
-- Update README.md (`2b81249`)
-- Update README.md (`cdb2073`)
-- Update README.md (`50cc738`)
-- Update README.md (`1d81c73`)
-- Update README.md (`a5bdd55`)
-- Rename osint_guide.md to OSINT_GUIDE.md (`36b37b2`)
-- Update osint_investigator.sh (`9f2c4d1`)
-- Update osint_investigator.sh (`1299308`)
-- Update README.md (`77bdf9a`)
-- Update blackarch.md with network and package instructions (`2c62df4`)
-- Update blackarch.md (`84439b7`)
-- Update README.md (`56f1ff8`)
-- Update README.md (`c3ef8ef`)
-- Update START_HERE.md (`eaa905c`)
-- Update LEGAL.md (`1f18e47`)
-- Update README.md (`35af105`)
-- Update README.md (`01d1b6a`)
-- Update README.md (`4245879`)
-- Update README.md (`80edfa7`)
-- Update README.md (`ffd59e9`)
-- Update README.md (`5a19da7`)
-- Update README.md (`53465fc`)
-- Update OPSEC_guide.md (`e933017`)
-- Rename OPSEC_Setup.md to OPSEC_guide.md (`4409cd3`)
-- Update offline-llm.md (`1d3d4ef`)
-- Update offline-llm.md (`679ae9a`)
-- Update README.md (`503077c`)
-- Update README.md (`e46fdaa`)
-- Rename flow-Github_secrets.md to flow-github_secrets.md (`e0de238`)
-- Rename flow-CompanyOSINT.md to flow-company_osint.md (`6b1eff4`)
-- Rename flow-emailOSINT.md to flow-email_osint.md (`868efa3`)
-- Rename flow-DomainRecon.md to flow-domain_recon.md (`20751ea`)
-- Rename anything_llm_agentflows,md to anything_llm_agentflows.md (`c9220e6`)
-- Rename git_finder to git_finder.yaml (`b530e55`)
-- Rename GITfinder to git_finder (`16539e2`)
-- Rename Get_User.c to get_user.c (`823d4ad`)
-- Rename Banner_Grab.sh to banner_grab.sh (`17d3927`)
-- Rename Bash_Scripting_Cheat-Sheet.md to bash_scripting_cheat-sheet.md (`49e2bb7`)
-- Rename Host_Notify.sh to host_notify.sh (`8db9863`)
-- Rename MultiHost_Ping.sh to multi-host_ping.sh (`2b94250`)
-- Rename NetworkPortWatch.sh to network_port_watch.sh (`28cafd7`)
-- Rename OS_command_inj.sh to os_command_inj.sh (`8ab1529`)
-- Rename Ping_w_Argument.sh to ping_w_argument.sh (`9b999eb`)
-- Rename PortandServiceScan.sh to port_services_scan.sh (`b4eda13`)
-- Rename file_search.py to file_search.sh (`7ee2f1b`)
-- Rename Web_Shell_Inj.py to web_shell_inj.py (`fccb730`)
-- Rename System_enum.ps1 to system_enum.ps1 (`531c698`)
-- Update Bash_Scripting_Cheat-Sheet.md (`a8058b7`)
-- Rename Get_User.c to Get_User.c (`17ef788`)
-- Rename systemsleep.c to systemsleep.c (`d5e2cff`)
-- Rename python.md to Documentation/python.md (`d2e0d15`)
-- Update README.md (`f488a8b`)
-- Update README.md (`aa7cb17`)
-- Rename LinuxCheatSheet.md to Documentation/LinuxCheatSheet.md (`40653f1`)
-- Update README.md (`be6cc09`)
-- Update README.md (`60c1683`)
-- Update README.md (`3b147e0`)
-- Rename cybersecurity_playbook.md to cybersecurity_playbooks.md (`99dfb99`)
-- Rename NetworkAuditPlayBook.md to PlayBooks/NetworkAuditPlayBook.md (`ab34bf4`)
-- Update PurpleTeam_Detailed.md (`a14a9af`)
-- Update GitHubPlaybooks.md (`e6d07f5`)
-- Update BlueTeam_IncResp_Simple.md (`3eba958`)
-- Update BlueTeam_IncResp_Enhanced.md (`78c9706`)
-- Update PurpleTeam_Simple.md (`a47ae93`)
-- Update PurpleTeam_Multi-Scrip.md (`17d3874`)
-- Update PurpleTeam_Detailed.md (`177d9f3`)
-- Update GitHubPlaybooks.md (`8492fe1`)
-- Update BlueTeam_IncResp_Simple.md (`89412fa`)
-- Update BlueTeam_IncResp_Enhanced.md (`09f6403`)
-- Update PurpleTeam_Simple.md (`7063441`)
-- Rename BlueTeam_IncResp_Enhanced to BlueTeam_IncResp_Enhanced.md (`5cf9cf7`)
-- Rename BlueTeam_IncResp_Simple to BlueTeam_IncResp_Simple.md (`a78494f`)
-- Rename PurpleTeam_Multi-Scripting to PurpleTeam_Multi-Scrip.md (`356edd8`)
-- Rename BlueTeam_IncidentResponse.md to BlueTeam_IncResp_Simple (`b552db3`)
-- Rename GitHubPlaybooks.md to GitHubPlaybooks.md (`b9b6142`)
-- Rename PurpleTeamPlaybook_Multi-Scripting to PurpleTeam_Multi-Scripting (`7f4d636`)
-- Rename PurpleTeam_Playbook_Detailed.md to PurpleTeam_Detailed.md (`6e91fd5`)
-- Update virtualmachines.md (`6053e85`)
-- Update GitHubPlaybooks.md (`78e5691`)
-- Update VPN.md (`229a1d6`)
-- Rename HomeLabSetup.md to HomeLab_Setup.md (`273eb79`)
-- Rename WiFiMarauderGuide.md to WiFiMarauder_Guide.md (`cbc2419`)
-- Rename WifiMarauderCheatSheet.md to WifiMarauder_CheatSheet.md (`e52799b`)
-- Update HomeLabSetup.md (`591b11f`)
-- Update pwnagotchi_cheatsheet.md (`c3d26ce`)
-- Update hcxtoolshashcat.md (`cdca5a8`)
-- Update WifiMarauderCheatSheet.md (`107f308`)
-- Update WiFiMarauderGuide.md (`938635a`)
-- Update HomeLabSetup.md (`a874f9b`)
-- Update Aircrack-ng_Commands.md (`3f1dfab`)
-- Update WifiMarauderCheatSheet.md (`6969216`)
-- Update hcxtoolshashcat.md (`09c266c`)
-- Update and rename MarauderCheatSheet.md to WifiMarauderCheatSheet.md (`f521aa2`)
-- Update WiFiMarauderGuide.md (`deb882f`)
-- Update hcxtoolshashcat.md (`fdff36f`)
-- Rename hcxtoolshashcat.md. to hcxtoolshashcat.md (`e6a3423`)
-- Rename hcxtoolshashcat.md to Documentation/hcxtoolshashcat.md. (`652a7d5`)
-- Update WiFiMarauderGuide.md (`32ca3c7`)
-- Update WiFiMarauderGuide.md (`03603c5`)
-- Update WiFiMarauderGuide.md (`b2e46d6`)
-- Update WiFiMarauderGuide.md (`bbe0132`)
-- Update WiFiMarauderGuide.md (`fec4972`)
-- Update HomeLabSetup.md (`d962a0c`)
-- Update HomeLabSetup.md (`6b240df`)
-- Rename HomeLab.md to HomeLabSetup.md (`549796c`)
-- Update README.md (`2d607e6`)
-- Update Aircrack-ng_Commands.md (`e48826d`)
-- Update pwnagotchi_cheatsheet.md (`3f69b7d`)
-- Update Aircrack-ng_Commands.md (`c3c0560`)
-- Update LinuxCheatSheet.md (`551755c`)
-- Update LinuxCheatSheet.md (`d7ca2cb`)
-- Update README.md (`4aa7e84`)
-- Update README.md (`29e4088`)
-- Update README.md (`8b51e0b`)
-- Update Aircrack-ng_Commands.md (`9d8a6cd`)
-- Update pwnagotchi_cheatsheet.md (`8d88a2b`)
-- Update pwnagotchi_cheatsheet.md (`c002c1e`)
-- Update Aircrack-ng_Commands.md (`87ead3b`)
-- Update LinuxCheatSheet.md (`9e354ef`)
-- Update README.md (`1bd5426`)
-- Update FIRMWARE&HARDWARE_COMPATIBILITY.md (`d3001dc`)
-- Update FIRMWARE&HARDWARE_COMPATIBILITY.md (`8554eb9`)
-- Update hardware compatibility and firmware details (`f106dd6`)
-- Update section headers and table of contents (`edb2d15`)
-- Update README.md (`cf3f6ab`)
-- Update README.md (`f1ee9f6`)
-- Update START_HERE.md (`5ad4cb0`)
-- Update START_HERE.md (`69249f5`)
-- Update START_HERE.md (`bdd86ff`)
-- Update START_HERE.md (`26b2cbe`)
-- Update START_HERE.md (`c1c5841`)
-- Update START_HERE.md (`3515b6e`)
-- Update README.md (`77ec804`)
-- Update advanced_techniques_part2.md (`c8a698f`)
-- Update advanced_techniques_supplement.md (`350727f`)
-- Update ultimate_cybersecurity_master_guide.md (`c259933`)
-- Update README.md (`2024298`)
-- Update ENHANCED_MASTER_GUIDE.md (`6bad443`)
-- Update ENHANCED_MASTER_GUIDE.md (`815ae06`)
-- Update ENHANCED_MASTER_GUIDE.md (`3aba16a`)
-- Update README.md (`d2f1668`)
-- Update README.md (`5f001a2`)
-- Update README.md (`70c41f0`)
-- Update README.md (`63bfdeb`)
-- Update README.md (`8ab051d`)
-- Update README.md (`ee5f700`)
-- Update README.md (`2acd04e`)
-- Update README.md (`9bee6b8`)
-- Update README.md (`9b8fee6`)
-- Update ENHANCED_MASTER_GUIDE.md (`f2d4bb9`)
-- Update ENHANCED_MASTER_GUIDE.md (`72b3096`)
-- Update ENHANCED_MASTER_GUIDE.md (`aa477d8`)
-- Update ENHANCED_MASTER_GUIDE.md (`444bfed`)
-- Update ultimate_cybersecurity_master_guide.md (`ba77562`)
-- Update README.md (`211fbf6`)
-- Update README.md (`87c683a`)
-- Update README.md (`d4c11ee`)
-- Update README.md (`27272fc`)
-- Update README.md (`231e8ee`)
-- Rename ENHANCED CYBERSECURITY MASTER GUIDE.md to ENHANCED_MASTER_GUIDE.md (`771b3c9`)
-- Rename START HERE.md to START_HERE.md (`9d28827`)
-- Update README.md (`afb7ace`)
-- Update START HERE.md (`0b7efe7`)
-- Update advanced_techniques_part2.md (`1f4130e`)
-- Update cybersecurity_playbooks.md (`c8e4aff`)
-- Update cybersecurity_cliff_notes.md (`c96f973`)
-- Update START HERE.md (`f97474d`)
-- Update advanced_techniques_supplement.md (`dbd9c8f`)
-- Update ultimate_cybersecurity_master_guide.md (`c4921c7`)
-- Update START HERE.md (`1f22029`)
-- Update START HERE.md (`b950c8a`)
-- Rename Advanced Cybersecurity Techniques - Part 2.md to advanced_techniques_part2.md (`fed2164`)
-- Rename Advanced Cybersecurity Techniques - Part 1.md to advanced_techniques_supplement.md (`77dc178`)
-- Rename Cybersecurity Operational Playbooks.md to cybersecurity_playbooks.md (`eb0454d`)
-- Rename Cybersecurity Comprehensive Cliff Notes.md to cybersecurity_cliff_notes.md (`ea98b67`)
-- Rename ultimate_cybersecurity_master_guide.md.md to ultimate_cybersecurity_master_guide.md (`6c4d5bc`)
-- Rename The_Ultimate_Cybersecurity_Master_Guide.md to ultimate_cybersecurity_master_guide.md.md (`e8708cc`)
-- Rename The Ultimate Cybersecurity Master Guide.md to The_Ultimate_Cybersecurity_Master_Guide.md (`ca47ca5`)
-- Update README.md (`4270f6a`)
-- Update README.md (`9cdc395`)
-- Update README.md (`02e685b`)
-- Update README.md (`5cf4204`)
-- Update README.md (`c8e58fc`)
+- Update custom GPT retirement status and Marauder release note (#884) (`9956015b`)
+- Move Rust/ under Programming/ and rename Reports/ to Repo-Reports/ (#881) (`05b65898`)
+- Update contact email to pnwcomputers@pm.me (`1c1ff759`)
+- Update README.md (`dc868ee4`)
+- Remove Destiny Verify section; its link no longer matches (#834) (`5aeb6b0b`)
+- chore: move audit and review reports into Reports/ (#817) (`a61337a8`)
+- feat(cad): parametric OpenSCAD mechanisms after Brown's 507 Mechanical Movements (#816) (`32794155`)
+- Update README.md (`31f98e55`)
+- Update README.md (`a9ec69d1`)
+- docs: clarify Snowden MYSTIC attribution and update PCLOB source (#791) (`0fa40280`)
+- Update header for Operational Sections in README (`2193de97`)
+- Update README with operational sections description (`f55d9492`)
+- Update README to remove outdated links (`e0f72fee`)
+- Update README for consistency in search instructions (`32758a15`)
+- Update README.md (`04f11cd0`)
+- docs: remove placeholder ATT&CK links from checklists (#759) (`7c856463`)
+- Remove inline password from Splunk app install command (#733) (`07332144`)
+- Remove inline password from Linux forwarder example (#732) (`70c172f7`)
+- Clarify structured output schema compatibility (#663) (`0e88e812`)
+- Diagram structured event parsing and quarantine (#567) (`bd0cb859`)
+- Update Tradecraft index usage guidance (#532) (`a1a188a2`)
+- Update framework assurance terminology and ISO amendment (#466) (`989a6878`)
+- Clarify IMDS scope and remove destructive disk demo (#395) (`ca25bedc`)
+- Remove sensational legal claims from Scripts index (#386) (`88c50836`)
+- Scope wireless testing and update OWASP guidance (#371) (`bfaa1de6`)
+- Update GDPR fines and incident response references (#370) (`32782123`)
+- Update Marauder release and board guidance (#365) (`74ff0d8f`)
+- Update OWASP Top 10 to final 2025 edition (#331) (`279dbac1`)
+- Refresh VM catalog and remove unsafe setup scripts (#293) (`539c27a5`)
+- Align Snort guide overview with updated scope (`121d94b8`)
+- Update section heading for project wiki link (`defe6ca0`)
+- Update README.md (`1b4fb39b`)
+- Update README.md (`73065381`)
+- Update README.md (`8b650fc2`)
+- Update README.md (`a8c3d55e`)
+- Update README.md (`323b3e6b`)
+- Update README.md (`34db5de4`)
+- Update README.md (`fb563c8c`)
+- Update README.md (`d808c035`)
+- Update README.md (`449be1db`)
+- Update README.md (`de6ab253`)
+- Publish an automatically updated GitHub Wiki for the guide collection (#222) (`a1c3a6aa`)
+- Update image path in README.md (`34126835`)
+- Update README.md (`7c7846a2`)
+- docs: move historical case study references into CaseStudies index (#218) (`9ea62ebf`)
+- Update title in README.md (`ea68a5b9`)
+- Update README title formatting (`41f2f165`)
+- Update title in README for Cyberdeck project (`746fefb3`)
+- Update project status wording in README (`caf0b5fd`)
+- Update project status in README (`e1d090f5`)
+- Update PNWC Cyberdeck project description (#213) (`691f0d88`)
+- Update PNWC Cyberdeck project description (`5192c6f1`)
+- Update PNWC Cyberdeck project description (`c3f593c8`)
+- Update title in README to 'Reference Edition' (`2df31798`)
+- Update README.md (`d65f75f6`)
+- Refactor DIY hardware references and remove duplicates (`2f211cfa`)
+- Update README.md (`7833c9bc`)
+- Update section title for hardware reference (`dbb3c35b`)
+- Update README.md (`ad09bf9a`)
+- Refactor table of contents in README.md (`910944f0`)
+- Update README.md (`9fa00078`)
+- Update README.md (`532df28b`)
+- Update section title for defensive security paths (`5d49af59`)
+- docs(reference): audit and update cheat sheets, command safety and navigation (#146) (`cdea87d5`)
+- docs(navigation): reader-first README links and clean section indexes (#143) (`5957ff99`)
+- Update README.md (`b50865ab`)
+- Update elk_stack.md (`a89caabb`)
+- Update BlueTeam_IncResp_Enhanced.md (`f7f90326`)
+- Update .gitignore (`df022c50`)
+- Update README.md (`dab4ccfd`)
+- Update README.md (`026a2878`)
+- docs: clarify Whonix guest update sequence and session privileges (`eddee5a7`)
+- Update whonix-kicksecure-usb-guide.md (`c76bec6a`)
+- Rename talis-usb-setup-guide.md to tails-usb-setup-guide.md (`171ad1c3`)
+- Update README.md (`05a18ed0`)
+- Update README.md (`6bc74e47`)
+- Update README.md (`e4e4afba`)
+- Update whonix-kicksecure-usb-guide.md (`152667cc`)
+- Update README title with emoji (`3184e49f`)
+- Update ghidra-guide-index.md (`9fff7982`)
+- Update README.md (`47061a3e`)
+- Remove duplicate entry in README (`015ee567`)
+- Update README.md (`b6afbe64`)
+- Update README for NanoVNA with improved formatting (`b8565ea5`)
+- Update README.md (`f6af76b6`)
+- Update README to remove hardware version reference (`ba107282`)
+- Update README.md (`625cb800`)
+- Update target frequencies protocols to indicate WIP (`dc2f532c`)
+- Update target frequencies protocols header formatting (`c8d6d6b9`)
+- Update target_frequencies_protocols.md (`f414d6cc`)
+- Rename hackrfauditplaybook.md to HackRFAuditPlayBook.md (`e2a8a5d6`)
+- Update print statement from 'Hello' to 'Goodbye' (`4592a3ff`)
+- Revise HackRF playbook with updates and links (`9963cdfe`)
+- Update README for better structure and clarity (`986c00ce`)
+- Update README.md (`ded716c3`)
+- Update OS information in README (`fa827544`)
+- Rename OS Options section to Kali OS Options (`aa86dd8f`)
+- Update wording in OS Options section (`65002c55`)
+- Update ParrotOS Guide link with warning note (`1321f437`)
+- Update header formatting in PARROT-CM5.md (`8bb98fb0`)
+- Update title to indicate experimental use (`1d8edcf9`)
+- Rename uConsole/scripts/PARROT-CM5.md to uConsole/PARROT-CM5.md (`e754d011`)
+- Revise README for learning path and phase updates (`f4db3a13`)
+- Update and rename readme.md to README.md (`a8627871`)
+- Update Phase 2 status from Proposed to Published (`46a9eb1c`)
+- Rename readme.md to README.md (`9689c070`)
+- Update links to README and related guides (`5d810990`)
+- Update README.md (`1e78cc28`)
+- Update etl_elt_pipeline_design.md (`989f8111`)
+- Update data_engineering_fundamentals.md (`8b33899f`)
+- Remove data_quality_schema_contracts.md file (`30a706c6`)
+- Revise README for improved navigation and updates (`77bff3c1`)
+- Rename IncidentResponse/Data-Engineering/data_pipelines.md to Data-Engineering/data_pipelines.md (`32269697`)
+- Update print statement from 'Hello' to 'Goodbye' (`0b18a0ba`)
+- Rename openbsd_pf.md to openbsd_pf.md (`10cc94c3`)
+- Rename PF.md to openbsd_pf.md (`72c59de1`)
+- Update print statement from 'Hello' to 'Goodbye' (`39dee3a3`)
+- Update CHANGELOG.md to remove manual note (`cfd297de`)
+- Update CHANGELOG.md (`5ad7d140`)
+- Refactor headings in Suricata and Zeek documentation (`3322c5ba`)
+- Update heading style in Honeypot readme (`01a75393`)
+- Rename nzyme_wids.md to nzyme_wids.md (`f4fa8006`)
+- Rename nzyme_wids.md to nzyme_wids.md (`4f33014b`)
+- Update links in nzyme_wids.md to point to GitHub (`bffd5d19`)
+- Update warning and repository information in rfid.md (`420f84ad`)
+- Update README to include NFC/RFID in title (`1acfa0c6`)
+- Update target frequencies section title in README (`5b1d3896`)
+- Update title of SubGhz RF Exploration manual (`84a08939`)
+- Update subghz.md (`4889bf20`)
+- Revise SubGhz RF Manual with legal updates and formatting (`b4dddc3d`)
+- Update title of SubGhz RF exploration manual (`6244ab12`)
+- Update Compliance README links (`09669f7f`)
+- Update README to remove Role Navigation link (`162904eb`)
+- Remove duplicate entry for Hardware Security Keys (`e56262d6`)
+- Update applied-crypto.md (`25d0f48b`)
+- Enhance documentation with updated tool links (`4242af22`)
+- Update microcontroller_wifi_testing.md (`2e381252`)
+- Update microcontroller_wifi_testing.md (`304c081e`)
+- Rename Microcontroller_Wifi_Testing.md to microcontroller_wifi_testing.md (`c6e86ca1`)
+- docs: update Audit Findings Register statuses to reflect resolutions (#28) (`b8c4d768`)
+- Update OSINT_TOOLS_CATALOG.md (`dfca57d9`)
+- Update OSINT_TOOLS_CATALOG.md (`0eb63a91`)
+- Revise OSINT README for clarity and updates (`d385d25d`)
+- Revise OSINT README for clarity and updates (`98355d91`)
+- Remove purpose and function sections from README (`3cf4d856`)
+- Update README.md (`b295a117`)
+- Refactor OSINT README for social media focus (`3ca58013`)
+- Revise OSINT README introduction and remove sections (`58afbf25`)
+- Update OSINT_socialmedia.md (`7caa534e`)
+- docs: rename Azure AD -> Microsoft Entra ID and refresh product names (#13) (`a5a2e0a0`)
+- Update purpose section for clarity on Debian reference (`6371d736`)
+- Update LinuxCheatSheet.md for clarity on references (`d57f7f92`)
+- Update LinuxCheatSheet.md (`f2853d81`)
+- Refactor Purpose section formatting in README (`f4eb6a40`)
+- Update README.md (`400f0c5b`)
+- Enhance README with updated regulatory links (`d0e6248a`)
+- Update links in Space Security README (`32b08260`)
+- Update links in Space Security README section (`bc6de4f0`)
+- Update README.md (`1bb63fb1`)
+- Update README.md (`9ab2885e`)
+- Update README.md for clarity on guides (`b22d516d`)
+- Refactor README.md for clarity and consistency (`e4193852`)
+- Update README.md (`c8a21adf`)
+- Update README for clarity and structure (`3d7f81cc`)
+- Revise README for improved structure and readability (`aa2eb4fa`)
+- Update Linux command cheat sheets in README (`c9ea6df8`)
+- Update Linux command cheat sheet descriptions (`000ac4f9`)
+- Update README entry point usage instructions (`4c965591`)
+- Refactor README sections for clarity and organization (`d8cadc0b`)
+- Update blackarch.md (`57b511ab`)
+- Restructure Arch docs: rewrite ArchLinux_CheatSheet to mirror LinuxCheatSheet, expand blackarch.md (`214acef8`)
+- Update mobile_pentest_sop.md (`351bbb2c`)
+- Update README.md (`6da4be04`)
+- update (`5943fa92`)
+- update (`5a3b2aee`)
+- Revise Locksport.md for clarity and updates (`61696091`)
+- Update disclaimer for authorized use (`1e68eacd`)
+- Update bruce_firmware.md (`91497558`)
+- Update bjorn_pi.md (`8bc9de81`)
+- Update title formatting in cheatsheet (`fc75060a`)
+- Update GitHub extension link in vscode.md (`4d21b135`)
+- Update README.md (`65460eff`)
+- Update network-detection.md with related checklists (`edbee1b5`)
+- Update README.md (`03834cdd`)
+- Update clone instructions in README.md (`80a09f09`)
+- Update BlueTeam_IncResp_Enhanced.md (`e0e15eb9`)
+- Revise Incident Response Playbook structure and content (`4c1c73b5`)
+- Update README with quick-reference checklists (`83d5f868`)
+- Update README.md (`8595cc02`)
+- Rename Environment Breakout Checklist to Environment Breakout (`e95bba3d`)
+- Update Android-Applications-Checklist.md (`2746fda9`)
+- Revise VoIP checklist for clarity and structure (`b46d19d2`)
+- Update Microsoft Exchange checklist usage guidelines (`aa079373`)
+- Enhance Lateral Movement checklist with details and guidance (`a67ce906`)
+- Update heading level for companion deep-dive link (`e95b926d`)
+- Update Windows Privilege Escalation checklist with scripts (`f2199a4e`)
+- Update Credential Access checklist with related scripts (`63cda9b7`)
+- Update formatting for references in Domain Escalation (`6bdefab9`)
+- Update ActiveDirectory.md (`0d86d23f`)
+- Update Domain-Escalation.md (`c2fd9b00`)
+- Update Domain-Persistence.md (`38907e58`)
+- Update section header for clarity and consistency (`933bad78`)
+- Update Defense Evasion checklist formatting (`db6c8165`)
+- Update heading format for Command and Control section (`8d151e24`)
+- Update Command and Control checklist with deep-dive link (`8399b68f`)
+- Update LiME repository URL in cheatsheet (`649dc975`)
+- Update LiME repository URL in live data collection (`1b3d45af`)
+- Update ENHANCED_MASTER_GUIDE.md (`0481ac07`)
+- Update BloodHound reference link (`81ad2500`)
+- Update sdr.md (`bd929c07`)
+- Update README.md (`4b33fbd2`)
+- Update Environment Breakout Checklist with disclaimers (`f95343dd`)
+- Update link for Diamond Ticket entry (`69cd2fd6`)
+- Update AppLocker.md (`154d7dc6`)
+- Update Microsoft Exchange checklist with ethical guidelines (`4afc55e1`)
+- Update Domain Escalation checklist with usage guidelines (`170da832`)
+- Update Credential-Access.md (`6e48a162`)
+- Update ActiveDirectory.md (`8524ec91`)
+- Update Windows Privilege Escalation checklist with disclaimers (`df3cb3ee`)
+- Refactor warning section in ActiveDirectory checklist (`6b48c9f8`)
+- Update description formatting in ActiveDirectory.md (`8d81f5a0`)
+- Update description formatting in ActiveDirectory.md (`00e2a112`)
+- Update ENHANCED_MASTER_GUIDE.md (`d4c4e786`)
+- Move pwndbg to MANUAL_TOOLS — consistent with zeek/ossec-hids treatment (`4b3a1b27`)
+- Move zeek to MANUAL_TOOLS — too unreliable to auto-install (`8263d0f5`)
+- Remove stale zeek OpenSUSE apt source left by prior script versions (`d80dd360`)
+- Remove pipx from pkg_install lists — install via pip fallback only (`da7881ec`)
+- Update READMEs for v1.2 script changes (`c41be65e`)
+- Refactor CM5-SETUP.md for clarity and formatting (`2dffd603`)
+- Update CM5-SETUP.md (`73319adb`)
+- Update CM4-SETUP.md (`9ceca517`)
+- Update CM4-SETUP.md (`be6e1d39`)
+- Update README.md for script state file descriptions (`2fca9792`)
+- Update README.md (`c98f06fd`)
+- Update uconsole-cm5-setup.sh (`1565af5b`)
+- Refactor AIO board installation and dependency checks (`113857dd`)
+- Update uconsole-cm5-setup.sh (`d65197a8`)
+- Rename script for CM5 setup and update references (`4c59f446`)
+- Rename setup script from CM5 to CM4 (`c080e277`)
+- Bump version to 1.1 and update changelog (`2cd74582`)
+- Update print statement from 'Hello' to 'Goodbye' (`eecbd947`)
+- Update print statement from 'Hello' to 'Goodbye' (`f3da60c6`)
+- Update CM4-SETUP.md (`b02107ce`)
+- Remove quote by Mark Twain from README (`a6fde195`)
+- Update links and formatting in README.md (`6e029aa2`)
+- Remove quote by Mark Twain from README (`33d0f17c`)
+- Update README.md (`b42f5e9f`)
+- Update header formatting in CM4 setup guide (`3102c941`)
+- Update title of CM5 setup guide (`897823ae`)
+- Update title of CM4 setup guide (`19dd55b4`)
+- Update CM5 references in setup guide (`71715dd5`)
+- Update CM4-SETUP.md (`532eb839`)
+- Update CM4-SETUP.md (`5458b48b`)
+- Rename README.md to README.md (`f9baf562`)
+- Rename log_agg.md to log_agg.md (`af3c601c`)
+- Rename network_intrusion.md to network_intrusion.md (`8521a5df`)
+- Rename autopsy_kape.md to autopsy_kape.md (`deec200e`)
+- Rename live_data_collection.md to live_data_collection.md (`f750efb2`)
+- Rename volatility_cheatsheet.md to volatility_cheatsheet.md (`0dfc0ac5`)
+- Rename osquery.md to osquery.md (`b5d2eecd`)
+- Rename auditd_syslog.md to auditd_syslog.md (`92a758a5`)
+- Rename sysmon.md to sysmon.md (`dc5177bf`)
+- Rename elk_stack.md to elk_stack.md (`b32bf607`)
+- Rename graylog.md to graylog.md (`2a0f4fdf`)
+- Rename splunk.md to splunk.md (`472988eb`)
+- Rename wazuh.md to wazuh.md (`41040bca`)
+- Rename stress_soak.py to stress_soak.py (`9db0bd23`)
+- Rename standalone_ram_tester.py to standalone_ram_tester.py (`238cb408`)
+- Rename standalone_gpu_tester.py to standalone_gpu_tester.py (`1ff3866f`)
+- Rename nvidia_gpu_tester.py to nvidia_gpu_tester.py (`7acb6a8a`)
+- Rename full_hw_suite.py to full_hw_suite.py (`55639160`)
+- Rename amd_gpu_tester.py to amd_gpu_tester.py (`fdf2ab99`)
+- Rename stress_soak.py to stress_soak.py (`9eddb438`)
+- Rename standalone_ram_tester.py to standalone_ram_tester.py (`4680469c`)
+- Rename standalone_gpu_tester.py to standalone_gpu_tester.py (`8a33b731`)
+- Rename nvidia_gpu_tester.py to nvidia_gpu_tester.py (`d8c6fffc`)
+- Rename full_hw_suite.py to full_hw_suite.py (`0a6a1b66`)
+- Rename amd_gpu_tester.py to amd_gpu_tester.py (`81480cf2`)
+- Update README.md for Hardware Testing (`775642a0`)
+- Rename README.md to README.md (`e519c417`)
+- Rename install_testbench_tools.sh to install_testbench_tools.sh (`44ac7592`)
+- Rename Manjaro_Intel_TestBench.md to Manjaro_Intel_TestBench.md (`504aa153`)
+- Update README.md (`c6d3b526`)
+- Update BusPirate.md (`59cc2130`)
+- Update README.md (`0c49e1f5`)
+- Update README.md (`1c6f05b7`)
+- Update Chapter5.md (`aad601d5`)
+- Update Chapter3.md (`07cfe6b0`)
+- Rename README.md to README.md (`873a81dc`)
+- Update README.md (`fa4ecb58`)
+- Update tool links in README for SDR and RF analysis (`0f14650b`)
+- Update appendices description in README.md (`ce17be40`)
+- Update README.md (`c9ac25eb`)
+- Update PartIII.md (`6117bcce`)
+- Update PartI.md (`2a343106`)
+- Rename README.md to README.md (`6e70bfc3`)
+- Update README title format (`c96a59b0`)
+- Rename cm4.md to CM4-SETUP.md (`6e84f382`)
+- Update README title and pluralize guides (`b709659e`)
+- Revise uConsole README for clarity and structure (`8c097525`)
+- Update README.md (`39fa3385`)
+- Update print statement from 'Hello' to 'Goodbye' (`cdee35c2`)
+- Update README.md (`c705294b`)
+- Update README.md (`506481bd`)
+- Update README.md (`30bda543`)
+- Refactor README.md for improved formatting (`526adf6c`)
+- Update README.md (`47f0d750`)
+- Refactor README headings for consistency (`b86180ce`)
+- Update README.md (`fab661e5`)
+- Update README.md (`72dfd596`)
+- Rename README.md to README.md (`b0310279`)
+- Update and rename uconsole.md to README.md (`eab4cecb`)
+- Update README with improved overview description (`f9c9a15d`)
+- Update README.md (`cd54235a`)
+- Update README.md (`a8ae4f7b`)
+- Update README.md (`723dfe9e`)
+- Update nvidia_gpu_tester.py (`ba07ded8`)
+- Update fmt.Println message from 'Hello' to 'Goodbye' (`2eb40c5c`)
+- Update NVIDIA GPU Tester to version 2.3.1 (`728957f7`)
+- Update nvidia_gpu_tester.py (`80aa5526`)
+- Update nvidia_gpu_tester.py (`a3481e60`)
+- Update install_testbench_tools.sh (`3ab72886`)
+- Update install_testbench_tools.sh (`c90cc0f3`)
+- Update install_testbench_tools.sh (`ddd9b8dd`)
+- Update install_testbench_tools.sh (`ea24ed94`)
+- Remove code block formatting from install script (`9bf6fb00`)
+- Update Manjaro_Intel_TestBench.md (`0ac8b26f`)
+- Update README.md (`5af57f74`)
+- Update formatting and headings in Manjaro test bench doc (`0d647ede`)
+- Update formatting and headers in test bench documentation (`35706bcd`)
+- Update Manjaro_Intel_TestBench.md (`adc71bbb`)
+- Clean up README.md by removing empty code block (`11c84e55`)
+- Update README.md (`a292d663`)
+- Enhance README with updated installation and build steps (`96992145`)
+- Update Manjaro Intel TestBench documentation (`6a1c09df`)
+- Update README.md (`9517fc7f`)
+- Update README.md (`ca454824`)
+- Update Manjaro_Intel_TestBench.md (`a6e7d674`)
+- Update README.md (`3fb77b0f`)
+- Rename Hardware Testing/py/standalone_gpu_tester.py to Hardware Testing/py/old/standalone_gpu_tester.py (`51e6229c`)
+- Rename Hardware Testing/py/full_hw_suite.py to Hardware Testing/py/old/full_hw_suite.py (`b01c10d1`)
+- Rename Hardware Testing/py/standalone_ram_tester.py to Hardware Testing/py/old/standalone_ram_tester.py (`418a6c92`)
+- Update fmt.Println message from 'Hello' to 'Goodbye' (`40942748`)
+- Rename Hardware Testing/py/stress_soak.py to Hardware Testing/py/old/stress_soak.py (`65f71f63`)
+- Update Manjaro_Intel_TestBench.md (`02a700d1`)
+- Update fmt.Println message from 'Hello' to 'Goodbye' (`3676ba8f`)
+- Rename amd_gpu_tester.py to old directory (`5fd0877e`)
+- Update nvidia_gpu_tester.py (`62fbd03c`)
+- Rename nvidia_gpu_tester.md to nvidia_gpu_tester.py (`b8a41b72`)
+- Rename nvidia_gpu_test.md to nvidia_gpu_tester.md (`657a50f6`)
+- Rename Hardware Testing/py/nvidia_gpu_tester.py to Hardware Testing/py/old/nvidia_gpu_tester.py (`a3dd86d8`)
+- Update nvidia_gpu_tester.py (`618fbdf6`)
+- Update version in NVIDIA GPU testing script (`38afbd23`)
+- Update nvidia_gpu_tester.py (`b9a50e72`)
+- Update image paths in README.md (`195b251f`)
+- Update README.md (`434c23a7`)
+- Rename Electromagnetic Fault Injection.jpg to ElectromagneticFaultInjection.jpg (`21c80ba9`)
+- Rename Laser Fault Injection.jpg to LaserFaultInjection.jpg (`0f4e5830`)
+- Rename SPA on RSA.jpg to SPAonRSA.jpg (`a4eb4376`)
+- Rename Shunt Setup.jpg to ShuntSetup.jpg (`afe20990`)
+- Rename Collapsing the Trust Boundary.jpg to CollapsingtheTrustBoundary.jpg (`589ed188`)
+- Rename Clock vs Voltage.jpg to ClockvsVoltage.jpg (`afb86fc8`)
+- Rename CPA Correlation Process.jpg to CPACorrelationProcess.jpg (`aa222eb8`)
+- Update README.md (`17636b4c`)
+- Update README.md (`444a9a3d`)
+- Rename hardware_hacking.md to README.md (`5717c7a1`)
+- Rename space_securiy.md to README.md (`e62b8acc`)
+- Rename stress_soak.py to stress_soak.py (`9c2c324a`)
+- Rename standalone_ram_tester.py to standalone_ram_tester.py (`c0665c43`)
+- Rename standalone_gpu_tester.py to standalone_gpu_tester.py (`36de6964`)
+- Rename full_hw_suite.py to full_hw_suite.py (`7e6ebd01`)
+- Update README.md for hardware testing (`f0df124e`)
+- Rename Manjaro_Intel_TestBench.md to Manjaro_Intel_TestBench.md (`767fe6d7`)
+- Rename README.md to README.md (`beac912b`)
+- Update offensive_ai.md (`d37733c1`)
+- Update sdr_hacking.md (`d23ee085`)
+- Update sdr_hacking.md (`2c0378c6`)
+- Update Manjaro_Intel_TestBench.md (`1ceb82a0`)
+- Update README with nvidia-utils package (`c91bb7f3`)
+- Update README.md (`e67d17db`)
+- Update Manjaro_Intel_TestBench.md (`268c2e5e`)
+- Update Manjaro_Intel_TestBench.md (`c6f0d0cb`)
+- Update GPU tools instructions in test bench (`16a83c88`)
+- Update README for clarity and formatting (`c3d254fa`)
+- Update REPORT_DIR to current working directory (`910514ea`)
+- Update standalone_ram_tester.py (`3aa7fcf2`)
+- Update REPORT_DIR to use current working directory (`9e9b9c57`)
+- Refactor _fmt_s for better time formatting (`7d17e78e`)
+- Update title to include Intel CPU specification (`6307e0c3`)
+- Rename Manjaro_TestBench.md to Manjaro_Intel_TestBench.md (`5bf0e6e4`)
+- Rename HardwareTesting/standalone_ram_tester.py to HardwareTesting/py/standalone_ram_tester.py (`498fe2bf`)
+- Rename HardwareTesting/standalone_gpu_tester.py to HardwareTesting/py/standalone_gpu_tester.py (`3c996a1c`)
+- Rename HardwareTesting/full_hw_suite.py to HardwareTesting/py/full_hw_suite.py (`135401ce`)
+- Update Manjaro_TestBench.md (`a48fcf34`)
+- Rename Manjaro_TestBench.md to Manjaro_TestBench.md (`2ae11889`)
+- Update README.md (`3d0b0d43`)
+- Update README.md (`bc743d4f`)
+- Update README.md (`240be833`)
+- Update Manjaro_TestBench.md (`6e669393`)
+- Update LinuxCheatSheet.md (`8042a970`)
+- Update last updated date in Linux cheat sheet (`fdc39114`)
+- Update LinuxCheatSheet.md (`7121328b`)
+- Update LinuxCheatSheet.md (`57c816b6`)
+- Update LinuxCheatSheet.md (`fd04e528`)
+- Update LinuxCheatSheet.md (`10bb6fb9`)
+- Update Manjaro TestBench documentation for clarity (`5c78ebd8`)
+- Update Manjaro_TestBench.md (`5c6aeee4`)
+- Update Manjaro_TestBench.md (`e16cf18c`)
+- Remove duplicate thermal paste/mounts advice (`a340f1f3`)
+- Update Manjaro_TestBench.md (`f54b7102`)
+- Update Manjaro_TestBench.md (`11781035`)
+- Update OSINT_CHEATSHEET.md (`bb274cfd`)
+- Revise OSINT guide structure and content (`c4ad8d65`)
+- Update last updated date in README (`5cfaaa80`)
+- Rename refrence_guide.md to refrences.md (`3adbb87b`)
+- Remove Documentation directory reference from README (`24dba84e`)
+- Update LEGAL.md (`e9bd4948`)
+- Update START_HERE.md (`933d7817`)
+- Update README.md (`e0be7d1d`)
+- Update ultimate_cybersecurity_master_guide.md (`4dc00e34`)
+- Update ultimate_cybersecurity_master_guide.md (`2540227f`)
+- Update ENHANCED_MASTER_GUIDE.md (`4cd99e9d`)
+- Update README.md (`775a6314`)
+- Update README.md (`00004354`)
+- Update README.md (`71b1463a`)
+- Update README.md (`50121530`)
+- Update README.md (`1f7c435b`)
+- Update README.md (`403a5ce0`)
+- Update README.md (`07732fe1`)
+- Update README.md (`6e7d05e0`)
+- Update osint-threat-intel.md (`c942804b`)
+- Update network-detection.md (`05e15d0c`)
+- Update av-edr-evasion.md (`ddcfff5b`)
+- Update README.md (`90accdce`)
+- Update README.md (`a5a48695`)
+- Update README.md (`827872ee`)
+- Update osint-threat-intel.md (`30735069`)
+- Update osint-threat-intel.md (`37a40e1a`)
+- Update OSINT_GUIDE.md (`98dc9440`)
+- Update OSINT_GUIDE.md (`fdedfe0c`)
+- Rename osint-threat-intel.md to osint-threat-intel.md (`a570292c`)
+- Update generate_changelog.py (`088f462b`)
+- Update CHANGELOG with January 20, 2026 changes (`967290f8`)
+- Update auto_changelog.yml (`3330d632`)
+- Update auto_changelog.yml (`fb7e94a9`)
+- Update auto_changelog.yml (`3d3bf170`)
+- Rename ISSUE_TEMPLATE/content_suggestion.md to .github/ISSUE_TEMPLATE/content_suggestion.md (`4944d8a6`)
+- Rename workflows/auto_changelog.yml to .github/workflows/auto_changelog.yml (`b95884c8`)
+- Update README.md (`0096b211`)
+- Update auto_changelog.yml (`2899060d`)
+- Update README.md (`10b90158`)
+- Rename pnwc_install_tools.sh to Scripts/pnwc_install_tools.sh (`1c1ae1a0`)
+- Update fmt.Println message from 'Hello' to 'Goodbye' (`c01529ed`)
+- Update subdomains.txt (`ac46bf2c`)
+- Update file descriptions in README.md (`8b8d512b`)
+- Update vscode.md (`f618058c`)
+- Update Arduino IDE 2.x section with link (`6922b6ef`)
+- Update README.md (`f8697e28`)
+- Update README.md (`860dd80c`)
+- Update README.md (`70100ff7`)
+- Update print statement from 'Hello' to 'Goodbye' (`572fe432`)
+- Update print statement from 'Hello' to 'Goodbye' (`69310139`)
+- Update title to include Linux penguin emoji (`03f965d4`)
+- Update LinuxCheatSheet.md (`5d8eb0e1`)
+- Remove Home Lab section from OSINT README (`bf5ca234`)
+- Update description for argus_osint.md in README (`cd54208d`)
+- Rename argus-osint.md to argus_osint.md (`c0be3146`)
+- Update flipper_zero_guide.md (`4e53f20e`)
+- Update flipper_zero_guide.md (`afcfaa96`)
+- Update flipper_zero_guide.md (`5f974f9c`)
+- Update flipper_zero_guide.md (`4defeb34`)
+- Update print statement from 'Hello' to 'Goodbye' (`ba8f9b4c`)
+- Update project title to 'Professional Cybersecurity Knowledge Base' (`943b3d72`)
+- Clean up formatting in README.md (`9a1aea81`)
+- Update README.md (`722127e4`)
+- Update fmt.Println message from 'Hello' to 'Goodbye' (`75978e6d`)
+- Update link for Cybersecurity Operational Playbooks (`a9bec383`)
+- Update START_HERE.md (`5a47714c`)
+- Update README.md (`e7a9aafd`)
+- Update README to clarify API key information (`e4a7b164`)
+- Update README.md (`ca2ef91c`)
+- Rename agen_skill_config.md to agent_skill_config.md (`9caa0d6d`)
+- Update print statement from 'Hello' to 'Goodbye' (`ff82761f`)
+- Update README.md (`272dcac4`)
+- Update README.md (`e762ac51`)
+- Update .gitignore to include security and clutter ignores (`53340abe`)
+- Remove Automation badge from README (`ffe7b55e`)
+- Update links in README for Incident Response (`56a7b39d`)
+- Update README.md (`ca81d7ef`)
+- Update links in Incident Response README (`863db548`)
+- Update fmt.Println message from 'Hello' to 'Goodbye' (`25c8e60c`)
+- Move volatility cheatsheet to Memory directory (`e4a8105c`)
+- Rename Volatility-Cheatsheet.md to volatility_cheatsheet.md (`818c2fe6`)
+- Rename Homelab/self-hosted_network_attacks.md to Homelab/workflows/self-hosted_network_attacks.md (`95900a14`)
+- Update README with improved guide details and links (`22a600af`)
+- Rename HomeLab_Setup.md to HomeLab_Setup.md (`4f492445`)
+- Revise document structure and update device inventory (`2cbde16b`)
+- Rename self-hosted_network_attacks.md to self-hosted_network_attacks.md (`b3c6cf5e`)
+- Update and rename self-hosted_network_attacks.md to self-hosted_network_attacks.md (`c3ac4d4a`)
+- Update and rename self-hosted_SBC_attacks.md to self-hosted_network_attacks.md (`3a0fbced`)
+- Update description of offline-llm.md (`0f8d75c7`)
+- Update descriptions in README.md for clarity (`20a92171`)
+- Update README.md (`42bfb309`)
+- Update README.md (`8efb3fb0`)
+- Update OSINT_TOOLS_CATALOG.md (`87016b3b`)
+- Update OSINT_TOOLS_CATALOG.md (`50cf5e99`)
+- Update README.md (`2b812490`)
+- Update README.md (`cdb2073a`)
+- Update README.md (`50cc7389`)
+- Update README.md (`1d81c73e`)
+- Update README.md (`a5bdd550`)
+- Rename osint_guide.md to OSINT_GUIDE.md (`36b37b21`)
+- Update osint_investigator.sh (`9f2c4d1c`)
+- Update osint_investigator.sh (`12993083`)
+- Update README.md (`77bdf9ae`)
+- Update blackarch.md with network and package instructions (`2c62df41`)
+- Update blackarch.md (`84439b74`)
+- Update README.md (`56f1ff87`)
+- Update README.md (`c3ef8ef3`)
+- Update START_HERE.md (`eaa905cf`)
+- Update LEGAL.md (`1f18e479`)
+- Update README.md (`35af1050`)
+- Update README.md (`01d1b6aa`)
+- Update README.md (`42458794`)
+- Update README.md (`80edfa73`)
+- Update README.md (`ffd59e91`)
+- Update README.md (`5a19da78`)
+- Update README.md (`53465fce`)
+- Update OPSEC_guide.md (`e9330172`)
+- Rename OPSEC_Setup.md to OPSEC_guide.md (`4409cd36`)
+- Update offline-llm.md (`1d3d4ef7`)
+- Update offline-llm.md (`679ae9ad`)
+- Update README.md (`503077cf`)
+- Update README.md (`e46fdaaf`)
+- Rename flow-Github_secrets.md to flow-github_secrets.md (`e0de238e`)
+- Rename flow-CompanyOSINT.md to flow-company_osint.md (`6b1eff45`)
+- Rename flow-emailOSINT.md to flow-email_osint.md (`868efa31`)
+- Rename flow-DomainRecon.md to flow-domain_recon.md (`20751ea2`)
+- Rename anything_llm_agentflows,md to anything_llm_agentflows.md (`c9220e64`)
+- Rename git_finder to git_finder.yaml (`b530e558`)
+- Rename GITfinder to git_finder (`16539e2e`)
+- Rename Get_User.c to get_user.c (`823d4ad9`)
+- Rename Banner_Grab.sh to banner_grab.sh (`17d39273`)
+- Rename Bash_Scripting_Cheat-Sheet.md to bash_scripting_cheat-sheet.md (`49e2bb7f`)
+- Rename Host_Notify.sh to host_notify.sh (`8db9863c`)
+- Rename MultiHost_Ping.sh to multi-host_ping.sh (`2b942505`)
+- Rename NetworkPortWatch.sh to network_port_watch.sh (`28cafd72`)
+- Rename OS_command_inj.sh to os_command_inj.sh (`8ab1529b`)
+- Rename Ping_w_Argument.sh to ping_w_argument.sh (`9b999eb7`)
+- Rename PortandServiceScan.sh to port_services_scan.sh (`b4eda13b`)
+- Rename file_search.py to file_search.sh (`7ee2f1b8`)
+- Rename Web_Shell_Inj.py to web_shell_inj.py (`fccb730a`)
+- Rename System_enum.ps1 to system_enum.ps1 (`531c698b`)
+- Update Bash_Scripting_Cheat-Sheet.md (`a8058b7e`)
+- Rename Get_User.c to Get_User.c (`17ef788c`)
+- Rename systemsleep.c to systemsleep.c (`d5e2cfff`)
+- Rename python.md to Documentation/python.md (`d2e0d154`)
+- Update README.md (`f488a8b2`)
+- Update README.md (`aa7cb174`)
+- Rename LinuxCheatSheet.md to Documentation/LinuxCheatSheet.md (`40653f1f`)
+- Update README.md (`be6cc09a`)
+- Update README.md (`60c1683c`)
+- Update README.md (`3b147e0c`)
+- Rename cybersecurity_playbook.md to cybersecurity_playbooks.md (`99dfb993`)
+- Rename NetworkAuditPlayBook.md to PlayBooks/NetworkAuditPlayBook.md (`ab34bf45`)
+- Update PurpleTeam_Detailed.md (`a14a9af6`)
+- Update GitHubPlaybooks.md (`e6d07f5b`)
+- Update BlueTeam_IncResp_Simple.md (`3eba9587`)
+- Update BlueTeam_IncResp_Enhanced.md (`78c9706d`)
+- Update PurpleTeam_Simple.md (`a47ae938`)
+- Update PurpleTeam_Multi-Scrip.md (`17d3874a`)
+- Update PurpleTeam_Detailed.md (`177d9f30`)
+- Update GitHubPlaybooks.md (`8492fe1b`)
+- Update BlueTeam_IncResp_Simple.md (`89412fa9`)
+- Update BlueTeam_IncResp_Enhanced.md (`09f64035`)
+- Update PurpleTeam_Simple.md (`7063441f`)
+- Rename BlueTeam_IncResp_Enhanced to BlueTeam_IncResp_Enhanced.md (`5cf9cf7f`)
+- Rename BlueTeam_IncResp_Simple to BlueTeam_IncResp_Simple.md (`a78494f0`)
+- Rename PurpleTeam_Multi-Scripting to PurpleTeam_Multi-Scrip.md (`356edd85`)
+- Rename BlueTeam_IncidentResponse.md to BlueTeam_IncResp_Simple (`b552db35`)
+- Rename GitHubPlaybooks.md to GitHubPlaybooks.md (`b9b6142f`)
+- Rename PurpleTeamPlaybook_Multi-Scripting to PurpleTeam_Multi-Scripting (`7f4d6364`)
+- Rename PurpleTeam_Playbook_Detailed.md to PurpleTeam_Detailed.md (`6e91fd52`)
+- Update virtualmachines.md (`6053e850`)
+- Update GitHubPlaybooks.md (`78e5691b`)
+- Update VPN.md (`229a1d6c`)
+- Rename HomeLabSetup.md to HomeLab_Setup.md (`273eb79a`)
+- Rename WiFiMarauderGuide.md to WiFiMarauder_Guide.md (`cbc2419a`)
+- Rename WifiMarauderCheatSheet.md to WifiMarauder_CheatSheet.md (`e52799b0`)
+- Update HomeLabSetup.md (`591b11f2`)
+- Update pwnagotchi_cheatsheet.md (`c3d26cee`)
+- Update hcxtoolshashcat.md (`cdca5a8f`)
+- Update WifiMarauderCheatSheet.md (`107f308d`)
+- Update WiFiMarauderGuide.md (`938635ab`)
+- Update HomeLabSetup.md (`a874f9b7`)
+- Update Aircrack-ng_Commands.md (`3f1dfabb`)
+- Update WifiMarauderCheatSheet.md (`69692162`)
+- Update hcxtoolshashcat.md (`09c266c8`)
+- Update and rename MarauderCheatSheet.md to WifiMarauderCheatSheet.md (`f521aa2e`)
+- Update WiFiMarauderGuide.md (`deb882fd`)
+- Update hcxtoolshashcat.md (`fdff36f8`)
+- Rename hcxtoolshashcat.md. to hcxtoolshashcat.md (`e6a34233`)
+- Rename hcxtoolshashcat.md to Documentation/hcxtoolshashcat.md. (`652a7d5f`)
+- Update WiFiMarauderGuide.md (`32ca3c73`)
+- Update WiFiMarauderGuide.md (`03603c54`)
+- Update WiFiMarauderGuide.md (`b2e46d64`)
+- Update WiFiMarauderGuide.md (`bbe01320`)
+- Update WiFiMarauderGuide.md (`fec4972c`)
+- Update HomeLabSetup.md (`d962a0c0`)
+- Update HomeLabSetup.md (`6b240dfd`)
+- Rename HomeLab.md to HomeLabSetup.md (`549796c2`)
+- Update README.md (`2d607e6c`)
+- Update Aircrack-ng_Commands.md (`e48826db`)
+- Update pwnagotchi_cheatsheet.md (`3f69b7dc`)
+- Update Aircrack-ng_Commands.md (`c3c05609`)
+- Update LinuxCheatSheet.md (`551755c2`)
+- Update LinuxCheatSheet.md (`d7ca2cb7`)
+- Update README.md (`4aa7e84f`)
+- Update README.md (`29e4088f`)
+- Update README.md (`8b51e0b1`)
+- Update Aircrack-ng_Commands.md (`9d8a6cd3`)
+- Update pwnagotchi_cheatsheet.md (`8d88a2b3`)
+- Update pwnagotchi_cheatsheet.md (`c002c1e4`)
+- Update Aircrack-ng_Commands.md (`87ead3bc`)
+- Update LinuxCheatSheet.md (`9e354efd`)
+- Update README.md (`1bd54260`)
+- Update FIRMWARE&HARDWARE_COMPATIBILITY.md (`d3001dca`)
+- Update FIRMWARE&HARDWARE_COMPATIBILITY.md (`8554eb91`)
+- Update hardware compatibility and firmware details (`f106dd6d`)
+- Update section headers and table of contents (`edb2d155`)
+- Update README.md (`cf3f6abc`)
+- Update README.md (`f1ee9f6b`)
+- Update START_HERE.md (`5ad4cb0e`)
+- Update START_HERE.md (`69249f55`)
+- Update START_HERE.md (`bdd86ff7`)
+- Update START_HERE.md (`26b2cbe9`)
+- Update START_HERE.md (`c1c58413`)
+- Update START_HERE.md (`3515b6ec`)
+- Update README.md (`77ec8047`)
+- Update advanced_techniques_part2.md (`c8a698fc`)
+- Update advanced_techniques_supplement.md (`350727f1`)
+- Update ultimate_cybersecurity_master_guide.md (`c2599334`)
+- Update README.md (`2024298a`)
+- Update ENHANCED_MASTER_GUIDE.md (`6bad443b`)
+- Update ENHANCED_MASTER_GUIDE.md (`815ae062`)
+- Update ENHANCED_MASTER_GUIDE.md (`3aba16aa`)
+- Update README.md (`d2f1668b`)
+- Update README.md (`5f001a29`)
+- Update README.md (`70c41f07`)
+- Update README.md (`63bfdeb0`)
+- Update README.md (`8ab051d8`)
+- Update README.md (`ee5f7009`)
+- Update README.md (`2acd04eb`)
+- Update README.md (`9bee6b8f`)
+- Update README.md (`9b8fee61`)
+- Update ENHANCED_MASTER_GUIDE.md (`f2d4bb96`)
+- Update ENHANCED_MASTER_GUIDE.md (`72b30967`)
+- Update ENHANCED_MASTER_GUIDE.md (`aa477d89`)
+- Update ENHANCED_MASTER_GUIDE.md (`444bfed3`)
+- Update ultimate_cybersecurity_master_guide.md (`ba77562a`)
+- Update README.md (`211fbf60`)
+- Update README.md (`87c683a7`)
+- Update README.md (`d4c11eee`)
+- Update README.md (`27272fc1`)
+- Update README.md (`231e8ee5`)
+- Rename ENHANCED CYBERSECURITY MASTER GUIDE.md to ENHANCED_MASTER_GUIDE.md (`771b3c9b`)
+- Rename START HERE.md to START_HERE.md (`9d28827f`)
+- Update README.md (`afb7ace8`)
+- Update START HERE.md (`0b7efe78`)
+- Update advanced_techniques_part2.md (`1f4130e7`)
+- Update cybersecurity_playbooks.md (`c8e4aff9`)
+- Update cybersecurity_cliff_notes.md (`c96f973b`)
+- Update START HERE.md (`f97474d4`)
+- Update advanced_techniques_supplement.md (`dbd9c8f3`)
+- Update ultimate_cybersecurity_master_guide.md (`c4921c75`)
+- Update START HERE.md (`1f220297`)
+- Update START HERE.md (`b950c8a6`)
+- Rename Advanced Cybersecurity Techniques - Part 2.md to advanced_techniques_part2.md (`fed21644`)
+- Rename Advanced Cybersecurity Techniques - Part 1.md to advanced_techniques_supplement.md (`77dc178d`)
+- Rename Cybersecurity Operational Playbooks.md to cybersecurity_playbooks.md (`eb0454d3`)
+- Rename Cybersecurity Comprehensive Cliff Notes.md to cybersecurity_cliff_notes.md (`ea98b675`)
+- Rename ultimate_cybersecurity_master_guide.md.md to ultimate_cybersecurity_master_guide.md (`6c4d5bc1`)
+- Rename The_Ultimate_Cybersecurity_Master_Guide.md to ultimate_cybersecurity_master_guide.md.md (`e8708ccb`)
+- Rename The Ultimate Cybersecurity Master Guide.md to The_Ultimate_Cybersecurity_Master_Guide.md (`ca47ca5a`)
+- Update README.md (`4270f6af`)
+- Update README.md (`9cdc395d`)
+- Update README.md (`02e685b4`)
+- Update README.md (`5cf42048`)
+- Update README.md (`c8e58fce`)
 
 ### 📚 Documentation
-- docs(webappsec): fact-check OWASP cheat sheet reference and crosslink repo-wide (#847) (`a7aaa7b`)
-- docs(webappsec): integrate OWASP Cheat Sheet Series reference (#842) (`cdf0333`)
-- feat: Windows security workstation guide with bare-metal & VM winget installers (#839) (`fc54c81`)
-- docs: regenerate documentation index total (#824) (`9475392`)
-- Document Destiny Verify as an optional audit tool (#822) (`43d651c`)
-- Alphabetize standalone README reference tables (#810) (`5025ac1`)
-- Improve repository-wide section and related-guide navigation (#808) (`40c6eca`)
-- docs: establish canonical sources for duplicated master-guide topics (#799) (`f1eb2f7`)
-- docs: full factual accuracy audit (2026-11-28) (#797) (`96af6d5`)
-- docs: refresh malware-analysis tooling guidance (#792) (`5d328b1`)
-- docs: qualify Carbanak impact estimate (`9a92719`)
-- docs: clarify SolarWinds exposure counts (`d29bd61`)
-- Change heading from '###' to '##' in README.md (`2e72312`)
-- Enhance README with routing and repository map sections (`adee48e`)
-- Enhance README with operational sections and indexes (`d293af4`)
-- docs: qualify radio rules and hardware soak verdicts (#785) (`b73b7a3`)
-- docs(flipper): qualify legal warning and cite statutes (#780) (`3a845b9`)
-- docs(opsec): make VPN use optional and threat-model driven (#779) (`43170e0`)
-- Qualify CFAA technique warnings in PDF guide (#778) (`c4de994`)
-- Clarify legal framework in master guide (#771) (`a7e7e5d`)
-- docs: qualify legal notices in tool guides (#768) (`843d6af`)
-- docs: qualify local LLM privacy and isolation claims (#767) (`5d87839`)
-- docs: align authorization wording across guides (#766) (`e1d921e`)
-- docs: diagram the HackRF audit evidence workflow (#765) (`684b98b`)
-- docs: qualify syscall detection visibility (#764) (`a321f3a`)
-- docs: diagram Biscuit and Scout Lite wardriving flows (#762) (`d8931d9`)
-- docs: diagram ESP32 honeypot trust boundaries (#758) (`7b598af`)
-- docs: map microcontroller wireless tool roles (#756) (`32e4317`)
-- docs: diagram Bluetooth adapter capture boundaries (#757) (`d655474`)
-- docs: qualify OPSEC authorization language (#755) (`31b9f53`)
-- docs: diagram Evil Crow RF V2 radio paths (#752) (`a1fd3cb`)
-- docs: pin OWASP testing guide references (#751) (`ae75098`)
-- docs: improve OSINT evidence guidance and tool selection (#750) (`bb77f60`)
-- docs: clarify Graylog TLS certificate requirements (#729) (`03337c6`)
-- docs: clarify KQL baseline exclusion syntax (#727) (`958382f`)
-- docs(case-studies): qualify current Saflok mitigation guidance (#703) (`3b20967`)
-- Document external radio module distinctions (`7bf0ddd`)
-- Refresh multi-agent guide review date (#664) (`d9d9119`)
-- docs: clarify Onity remediation history (#651) (`adc807c`)
-- docs: clarify EUCLEAK credential prerequisites (#649) (`5a39795`)
-- Refresh README claims and explain search routes (#647) (`03ddbef`)
-- docs: replace invalid Sigma beacon example (#645) (`b7f952b`)
-- docs: distinguish 5 GHz DFS and 6 GHz rules (#644) (`6acbffd`)
-- docs: link upstream Awesome-Hacking and h4cker collections (#627) (`a31d7ed`)
-- docs: embed charging, Mac reset, PC maintenance and CC1101 reference sheets (#625) (`e919c66`)
-- Improve formatting and clarity in README.md (`138376d`)
-- docs: connect PNWC WinPE recovery builder to DFIR workflows (#624) (`8fe6de8`)
-- docs(pdf): illustrate safe use of archived references (#623) (`7205cc9`)
-- docs(ducky): visualize safe HID marker validation (#621) (`955cb7f`)
-- docs(cad): illustrate OpenSCAD modeling fundamentals (#620) (`188726e`)
-- docs: Algorithms, Cryptography Parallels & Visual Learning Guides (#616) (`ff7b620`)
-- Use supported Docker manifest inspection guidance (#472) (`e586bbc`)
-- docs: improve Hardware Hacking index safety and guidance (#459) (`feef232`)
-- docs: finish Homelab isolation and accuracy review (#458) (`fbd0400`)
-- docs(hardware testing): link Python guide to safety workflow (#430) (`79e4481`)
-- docs(space security): illustrate spacecraft bus and payload architectures (#428) (`d38c4cb`)
-- Illustrate how to document PCI DSS scoping evidence (#416) (`fa5f5f9`)
-- docs(audit): NIST 800-61r3, contact safety, Bash & five diagrams (#418) (`1726f33`)
-- docs(visuals): validate Ghidra, REMnux, Kismet, identity alerts & cyberdeck (#417) (`1c4f806`)
-- Repository-wide safety and documentation review (#400) (`908e3a9`)
-- Repo-wide security and documentation review (`f8ebe5a`)
-- Refocus advanced exploit guide on defensive controls (#391) (`0045108`)
-- docs(visuals): embed SIP/RTP, Linux patch, Arduino & CTI provenance diagrams (#361) (`7cfc4ad`)
-- docs(visuals): embed sensor topology, locksport cutaway, WPA scope, C5 modes & bench safety (#360) (`1d31ec8`)
-- docs(visuals): embed 6 verified wireless, BLE, AD, Android, OSINT & CM5 diagrams (#359) (`9ccc7d6`)
-- docs(visuals): embed multi-agent, project handoff, DAG & API ingestion diagrams (#358) (`fb9e94c`)
-- docs(visuals): embed Elastic SIEM, cFS flight stack, UserLAnd & ETL/ELT diagrams (#357) (`03f8f16`)
-- docs(visuals): source-checked Splunk, spacecraft, NanoVNA calibration & HTTP decoy diagrams (#356) (`6618cc5`)
-- docs(visuals): embed RAG trust, AI action, retry & data observability diagrams (#354) (`501e851`)
-- docs(visuals): embed Proxmox honeynet, osquery telemetry & data-lineage diagrams (#353) (`779bba9`)
-- docs(visuals): embed honeypot telemetry, CDC, recovery and authorization diagrams (#351) (`23de826`)
-- docs(visuals): embed Graylog data-flow and live-response evidence diagrams (#350) (`9c971df`)
-- docs(visuals): illustrate AI notes/hooks, milestone gates, fraud OSINT & wireless field quality (#349) (`97d4aae`)
-- docs(visuals): implement 4 source-checked firmware, portable-device & VM architecture diagrams (#348) (`4f6f292`)
-- docs(visuals): embed 10 reviewed diagrams across OSINT, wireless, AI, Cyberdeck, uConsole, cryptography & homelab (#347) (`4bc7940`)
-- Link T48 guide to supported device list (`8d880ae`)
-- Align OPSEC guide with current VPN and VM guidance (#294) (`1d914a9`)
-- Align IDS and IPS index with current guides (`7529139`)
-- Index Snort guide diagram (`c34ba57`)
-- docs: index assessment integration diagram (`3438f48`)
-- docs: restore the missing README shields (`4e2a332`)
-- docs: restore repository README shields (`5f426a3`)
-- docs: index Linux audit event flow diagram (`fd0f53a`)
-- docs: clarify audit rule replacement and forwarding checks (`15b8e09`)
-- docs: index web assessment evidence diagram (`b9b84be`)
-- docs: clarify OWASP WSTG release status and assessment flow (`47c73c6`)
-- docs: index Velociraptor triage diagram (`a674a44`)
-- docs: clarify Velociraptor artifact permissions and flow status (`21aa077`)
-- docs: index Sysmon telemetry diagram (`cea9cc6`)
-- docs: clarify Suricata and Zeek sensor behavior (#275) (`c52b2bd`)
-- docs: illustrate Proxmox sensor visibility and tighten validation (#269) (`7584c77`)
-- docs: illustrate supply-chain evidence and clarify signature checks (#251) (`d4c381c`)
-- docs: illustrate source provenance and clarify OSINT evidence limits (#253) (`f858832`)
-- docs: illustrate ScubaGear assessment and finding decisions (#244) (`0b19630`)
-- docs: illustrate advanced SDR and replace invalid research sketches (#245) (`28dc4d6`)
-- docs: illustrate remaining case studies and standardize section README (#235) (`357b2db`)
-- docs: illustrate Xerox MIC case study with supplied images and decoding diagrams (#234) (`be9c28d`)
-- docs: cross-link CAD & 3D Printing guide from related sections (#226) (`95b44c9`)
-- docs(CAD): OpenSCAD design & prototyping guide, GPS cradle tutorial and shortcut cheat sheet (#225) (`6799e6d`)
-- Publish every guide as its own wiki page with an Evil-M5-style Home (#224) (`5f2a7dc`)
-- docs: complete case study navigation and analysis crosslinks (#220) (`f120fed`)
-- docs: Integrate portable wireless field devices into Cyberdeck (#217) (`8c3d602`)
-- docs: Link official Cyberdeck device and software references (#216) (`d0de8f8`)
-- docs: Make Cyberdeck and all documentation readily discoverable (#209) (`a31c891`)
-- docs: curate popular Rubber Ducky & Bash Bunny GitHub payload resources in existing guides (#205) (`5c960e9`)
-- docs: expand existing Pineapple Pager payloads, Mark VII campaign runbooks & Hak5 device workflows (#204) (`dc9efed`)
-- docs: expand Evil-M5 & LAB5 MonsterC5 JanOS field assessments in existing guides (#203) (`ee1618f`)
-- docs: expand existing Flipper Zero guide with CC1101, nRF24, AWOK, BW16 & Poltergeist labs (#202) (`456c31e`)
-- docs: expand existing Biscuit & AWOK guides, integrate portable firmware navigation (#201) (`9e37250`)
-- docs: fill missing tool notes and Wi-Fi adapter references (`59249bb`)
-- Revise M5StickC Plus2 lab entry format in README (`3f40e56`)
-- docs(ai): Complete AI Engineering, Agents, Security & Operations Handbook (#182) (`820c5a9`)
-- docs(nav): goal-based routes, reading paths and consistent README navigation (#174) (`90a5a46`)
-- docs: improve reader navigation with route & contents tables (#173) (`2e72247`)
-- docs: standardize README navigation tables & heading styles (#172) (`dd2f680`)
-- docs: standardize README navigation tables, titles and links (#170) (`5fded87`)
-- docs(ai): display practical usage guides in folder-style table (#168) (`79ce937`)
-- docs(ai): practical usage, project/agent lanes, verification and notebooks (#166) (`b38d466`)
-- docs: consolidate M5StickC Plus2, OSINT and curated cybersecurity sources (#165) (`a656d90`)
-- docs: integrate curated security assessment, detection, DFIR and supply-chain projects (#160) (`c60ce2c`)
-- docs: integrate curated Public APIs across security guides (#157) (`200f544`)
-- docs: synchronize three master guides with current security and field modules (#153) (`43eff93`)
-- docs(visuals): repository-wide diagram expansion and image coverage audit (#151) (`d1f8a3c`)
-- docs: encrypted drives, FIDO2/SoloKeys, press freedom and source protection (#149) (`9b64eb5`)
-- docs(wireshark): master filter library, field cheat sheet and TShark validation (#145) (`a0ffb56`)
-- docs(wifi): interpret deauthentication frames and detect suspicious disconnects (#139) (`1dd5996`)
-- docs: weave selected starred cybersecurity projects into existing guides (#130) (`28a545b`)
-- Cross-link Classical crypto section across related guides (#101) (`44d9f93`)
-- docs: connect unindexed guides and strengthen navigation conventions (#97) (`e4dfdb3`)
-- Enhance Ghidra guide title and purpose sections (`f25cc79`)
-- Enhance README.md with emoji headers (`8cc59d0`)
-- Rewrite ReverseEngineering README as a working section hub (`31ee04a`)
-- docs: align NanoVNA guides with SDR section formatting (#84) (`54e80a6`)
-- Enhance README section headers with emojis (`c10e6eb`)
-- Enhance ParrotOS Guide description in README (`518bf40`)
-- Delete uConsole/ParrotOS/README.md (`87df2bc`)
-- Revise data pipelines documentation for clarity (`5365b6c`)
-- Refine Fail2Ban documentation for clarity (`c6ff91d`)
-- Refine language and formatting in Suricata and Zeek guide (`07bd336`)
-- Revise section headers in Suricata and Zeek documentation (`1a65fe3`)
-- Document pfSense Suricata setup differences (`8c09438`)
-- Revise Snort documentation for clarity (`1bc8e2d`)
-- Enhance Defensive & Incident Response section in README (`3a2ddf8`)
-- Improve clarity in readme.md function section (`a5401ff`)
-- Improve clarity in Honeypot readme (`94b1959`)
-- Revise README for SDR, RF, and NFC/RFID clarity (`8e3beb4`)
-- Revise SDR section description in README.md (`3404e01`)
-- Revise README title and description for clarity (`63fc014`)
-- Enhance RFID documentation with transponder security details (`4f1ad92`)
-- Enhance RFID/NFC access control guide content (`fa38952`)
-- Revise operational sections in README (`d283127`)
-- Enhance Wi-Fi testing documentation with tool links (`d87217f`)
-- audit(scope 2/4): IncidentResponse forensics review — Volatility guide (#38) (`4ab34af`)
-- Revise OSINT README by removing detailed sections (`2b3e266`)
-- Revise Social Media OSINT documentation for clarity (`5b499b1`)
-- docs: note meek-azure Tor bridge fronting is deprecated (#17) (`cf37959`)
-- docs: note gr-gsm is unmaintained upstream (GNU Radio 3.10+) (#16) (`8deec8c`)
-- docs: note deprecated tooling (CrackMapExec->NetExec, twint) (#14) (`c12405c`)
-- Standardize formatting in SpaceSecurity README (`0b444e6`)
-- Improve formatting of Purpose section in README (`06d0947`)
-- Enhance README formatting for clarity (`f76e0fb`)
-- Clarify tool ecosystem reference in README (`ed5cd32`)
-- Change 'Master Guides' header to H3 (`cf5bc47`)
-- Improve README clarity and formatting (`6b96f4f`)
-- Revise wording for clarity in README section (`2111849`)
-- Revise README entry point and overview sections (`07835fe`)
-- Complete WiFi Attack Techniques section in WiFiMarauder_Guide.md (`aa2a71b`)
-- Revise core references in README.md (`26ffdd0`)
-- Enhance README with a thank you message and IT manual link (`bfa4842`)
-- Simplify README by removing excess information (`5f4a0d4`)
-- Change headers from h4 to h3 in README.md (`29f815e`)
-- Clarify repository index description in README (`b55d3be`)
-- Standardize OSINT, SDR, SpaceSecurity, Tradecraft, uConsole, Homelab, HardwareTesting, OPSEC READMEs to gold standard (`2d9838b`)
-- Standardize AI, Documentation, HardwareHacking, IncidentResponse READMEs (`a3259d3`)
-- Streamline README by removing detailed sections (`b6d1abe`)
-- Enhance Mobile README with contribution guidelines (`ecd608f`)
-- Expand Mobile/README.md to match section README standard (`788038a`)
-- Revise README for clarity on hardware testing importance (`564459c`)
-- SpaceSecurity batch: README, PartI-IV, Appendices (`e770773`)
-- SDR batch: README, sdr, sdr_hacking (`962a07d`)
-- Homelab batch: HomeLab_Setup, README (`bd7ef46`)
-- IncidentResponse batch: README, network_intrusion, log_agg (`df22045`)
-- HardwareHacking batch 2: Chapter1-5 and README (`c6de354`)
-- Docs batch 7: Locksport, bruce_firmware (`3402603`)
-- Docs batch 8: references, Documentation README (`24e9876`)
-- Docs batch 6: blackarch, vscode, arduinoIDE (`6e39729`)
-- Docs batch 5: LinuxCheatSheet, python, wireshark (`c2fc9be`)
-- Docs batch 4: TOR, VPN, virtualmachines (`6b9effd`)
-- Docs batch 2: flipper_zero_guide, evil_m5, bjorn_pi (`372e757`)
-- Expand Flipper Zero guide with purpose and usage details (`9303a43`)
-- Enhance documentation for Evil-M5 project (`68424e8`)
-- Revise section title for Bjorn documentation (`f75c76f`)
-- Expand Bjorn documentation with purpose and usage details (`499bdda`)
-- Revise Aircrack-ng Commands documentation (`880c147`)
-- Enhance Arduino IDE guide with purpose and usage details (`05b07e8`)
-- Enhance LOLBins documentation with quick-reference checklists (`b750b05`)
-- Enhance AV/EDR Evasion document with checklists (`e4118c3`)
-- Enhance Domain Escalation documentation with techniques (`b60a6e3`)
-- Enhance Defense Evasion documentation with details (`26eac70`)
-- Enhance Credential Access documentation with details (`0cbdfbf`)
-- Enhance AppLocker bypass documentation (`e3b9daa`)
-- Revise ethical guidelines and repository details (`a77a579`)
-- Expand Defense Evasion checklist with usage guidelines (`7374b04`)
-- Include usage guidelines and repository details (`78f7af1`)
-- Enhance CM4 setup guide description (`8bbba29`)
-- Enhance README with recent script improvements (`1cf0f68`)
-- Enhance README with CM4/CM5 script details (`d4d4639`)
-- Revise README for uConsole setup scripts (`e7bca01`)
-- Revise setup guide for HackerGadgets AIO board (`fdc56e2`)
-- Enhance README with detailed IR and Forensics content (`04a628f`)
-- Format title for CM5 setup guide (`9d736e7`)
-- Revise title for CM4 setup guide (`e8afb08`)
-- Revise title for CM5 setup guide (`5b7631f`)
-- Refine language in README for clarity (`e660a6e`)
-- Revise GreatFET One documentation and usage example (`dba3d59`)
-- Revise title for uConsole setup guide (`747f125`)
-- Modify installation command in README (`5aa93a4`)
-- Revise README for hardware testing instructions (`6a35dfb`)
-- Enhance script documentation and requirements (`e4d238b`)
-- Clarify NVIDIA installation steps in README (`8d2a8eb`)
-- Revise Manjaro Intel Test Bench documentation (`97cc861`)
-- Revise GPU tools installation instructions in README (`efc0a0a`)
-- Improve README formatting and language (`6ac1ed1`)
-- Enhance package management documentation for Manjaro (`450f662`)
-- Refine documentation descriptions and statistics (`a0f35f8`)
-- Revise VPN Security Guide for clarity and detail (`7a9d677`)
-- Revise and enhance Tor Browser guide (`b58202c`)
-- Revise playbooks section in README (`779a325`)
-- Enhance documentation with hyperlinks for references (`d4feb91`)
-- Enhance README with image and maintenance badge (`fb8df0d`)
-- Revise folder contents section in README.md (`794328c`)
-- Enhance README.md formatting and content clarity (`9fccfd6`)
-- Revise Companion Documents section in README (`733f839`)
-- Enhance README formatting and document descriptions (`eac9cb1`)
-- Enhance README with resource links (`8567e9a`)
-- Revise and expand Volatility 3 memory forensics guide (`e0f6ea0`)
-- Revise Windows Sysmon documentation for deployment guide (`31660f4`)
-- Revise Wazuh setup guide for Docker and agents (`9980edd`)
-- Expand README with SOPs and lab maintenance guides (`b38ddd7`)
-- Expand self-hosted network attacks documentation (`637b332`)
-- Revise AI prompts document for 2026 edition (`d24c509`)
-- Revise entries in README for clarity (`f727804`)
+- Point Security Onion links at the version 3 docs (#885) (`ae6f8593`)
+- Note Defender TI retirement in the Maltego passive-DNS comment (#882) (`0452990a`)
+- Expand developer handbook with six advanced engineering and AI guides (#862) (`36cdd7b3`)
+- docs: restore six missing README header badges (`84effe05`)
+- docs(webappsec): fact-check OWASP cheat sheet reference and crosslink repo-wide (#847) (`a7aaa7b6`)
+- docs(webappsec): integrate OWASP Cheat Sheet Series reference (#842) (`cdf03331`)
+- feat: Windows security workstation guide with bare-metal & VM winget installers (#839) (`fc54c814`)
+- docs: regenerate documentation index total (#824) (`9475392d`)
+- Document Destiny Verify as an optional audit tool (#822) (`43d651c4`)
+- Alphabetize standalone README reference tables (#810) (`5025ac1d`)
+- Improve repository-wide section and related-guide navigation (#808) (`40c6eca4`)
+- docs: establish canonical sources for duplicated master-guide topics (#799) (`f1eb2f75`)
+- docs: full factual accuracy audit (2026-11-28) (#797) (`96af6d56`)
+- docs: refresh malware-analysis tooling guidance (#792) (`5d328b13`)
+- docs: qualify Carbanak impact estimate (`9a927193`)
+- docs: clarify SolarWinds exposure counts (`d29bd611`)
+- Change heading from '###' to '##' in README.md (`2e72312a`)
+- Enhance README with routing and repository map sections (`adee48e1`)
+- Enhance README with operational sections and indexes (`d293af4b`)
+- docs: qualify radio rules and hardware soak verdicts (#785) (`b73b7a36`)
+- docs(flipper): qualify legal warning and cite statutes (#780) (`3a845b95`)
+- docs(opsec): make VPN use optional and threat-model driven (#779) (`43170e07`)
+- Qualify CFAA technique warnings in PDF guide (#778) (`c4de9944`)
+- Clarify legal framework in master guide (#771) (`a7e7e5df`)
+- docs: qualify legal notices in tool guides (#768) (`843d6af6`)
+- docs: qualify local LLM privacy and isolation claims (#767) (`5d87839a`)
+- docs: align authorization wording across guides (#766) (`e1d921e6`)
+- docs: diagram the HackRF audit evidence workflow (#765) (`684b98b4`)
+- docs: qualify syscall detection visibility (#764) (`a321f3a6`)
+- docs: diagram Biscuit and Scout Lite wardriving flows (#762) (`d8931d98`)
+- docs: diagram ESP32 honeypot trust boundaries (#758) (`7b598af7`)
+- docs: map microcontroller wireless tool roles (#756) (`32e4317b`)
+- docs: diagram Bluetooth adapter capture boundaries (#757) (`d655474a`)
+- docs: qualify OPSEC authorization language (#755) (`31b9f532`)
+- docs: diagram Evil Crow RF V2 radio paths (#752) (`a1fd3cbc`)
+- docs: pin OWASP testing guide references (#751) (`ae750981`)
+- docs: improve OSINT evidence guidance and tool selection (#750) (`bb77f60c`)
+- docs: clarify Graylog TLS certificate requirements (#729) (`03337c62`)
+- docs: clarify KQL baseline exclusion syntax (#727) (`958382f0`)
+- docs(case-studies): qualify current Saflok mitigation guidance (#703) (`3b209677`)
+- Document external radio module distinctions (`7bf0ddd1`)
+- Refresh multi-agent guide review date (#664) (`d9d9119d`)
+- docs: clarify Onity remediation history (#651) (`adc807c4`)
+- docs: clarify EUCLEAK credential prerequisites (#649) (`5a39795d`)
+- Refresh README claims and explain search routes (#647) (`03ddbef7`)
+- docs: replace invalid Sigma beacon example (#645) (`b7f952bf`)
+- docs: distinguish 5 GHz DFS and 6 GHz rules (#644) (`6acbffdc`)
+- docs: link upstream Awesome-Hacking and h4cker collections (#627) (`a31d7ed3`)
+- docs: embed charging, Mac reset, PC maintenance and CC1101 reference sheets (#625) (`e919c661`)
+- Improve formatting and clarity in README.md (`138376d5`)
+- docs: connect PNWC WinPE recovery builder to DFIR workflows (#624) (`8fe6de87`)
+- docs(pdf): illustrate safe use of archived references (#623) (`7205cc94`)
+- docs(ducky): visualize safe HID marker validation (#621) (`955cb7f9`)
+- docs(cad): illustrate OpenSCAD modeling fundamentals (#620) (`188726e3`)
+- docs: Algorithms, Cryptography Parallels & Visual Learning Guides (#616) (`ff7b620b`)
+- Use supported Docker manifest inspection guidance (#472) (`e586bbce`)
+- docs: improve Hardware Hacking index safety and guidance (#459) (`feef2323`)
+- docs: finish Homelab isolation and accuracy review (#458) (`fbd0400c`)
+- docs(hardware testing): link Python guide to safety workflow (#430) (`79e44817`)
+- docs(space security): illustrate spacecraft bus and payload architectures (#428) (`d38c4cb3`)
+- Illustrate how to document PCI DSS scoping evidence (#416) (`fa5f5f95`)
+- docs(audit): NIST 800-61r3, contact safety, Bash & five diagrams (#418) (`1726f33c`)
+- docs(visuals): validate Ghidra, REMnux, Kismet, identity alerts & cyberdeck (#417) (`1c4f8061`)
+- Repository-wide safety and documentation review (#400) (`908e3a98`)
+- Repo-wide security and documentation review (`f8ebe5a1`)
+- Refocus advanced exploit guide on defensive controls (#391) (`00451084`)
+- docs(visuals): embed SIP/RTP, Linux patch, Arduino & CTI provenance diagrams (#361) (`7cfc4ad0`)
+- docs(visuals): embed sensor topology, locksport cutaway, WPA scope, C5 modes & bench safety (#360) (`1d31ec8d`)
+- docs(visuals): embed 6 verified wireless, BLE, AD, Android, OSINT & CM5 diagrams (#359) (`9ccc7d65`)
+- docs(visuals): embed multi-agent, project handoff, DAG & API ingestion diagrams (#358) (`fb9e94c5`)
+- docs(visuals): embed Elastic SIEM, cFS flight stack, UserLAnd & ETL/ELT diagrams (#357) (`03f8f16a`)
+- docs(visuals): source-checked Splunk, spacecraft, NanoVNA calibration & HTTP decoy diagrams (#356) (`6618cc5b`)
+- docs(visuals): embed RAG trust, AI action, retry & data observability diagrams (#354) (`501e8514`)
+- docs(visuals): embed Proxmox honeynet, osquery telemetry & data-lineage diagrams (#353) (`779bba9e`)
+- docs(visuals): embed honeypot telemetry, CDC, recovery and authorization diagrams (#351) (`23de8269`)
+- docs(visuals): embed Graylog data-flow and live-response evidence diagrams (#350) (`9c971df4`)
+- docs(visuals): illustrate AI notes/hooks, milestone gates, fraud OSINT & wireless field quality (#349) (`97d4aae2`)
+- docs(visuals): implement 4 source-checked firmware, portable-device & VM architecture diagrams (#348) (`4f6f2927`)
+- docs(visuals): embed 10 reviewed diagrams across OSINT, wireless, AI, Cyberdeck, uConsole, cryptography & homelab (#347) (`4bc79404`)
+- Link T48 guide to supported device list (`8d880aee`)
+- Align OPSEC guide with current VPN and VM guidance (#294) (`1d914a92`)
+- Align IDS and IPS index with current guides (`75291399`)
+- Index Snort guide diagram (`c34ba571`)
+- docs: index assessment integration diagram (`3438f487`)
+- docs: restore the missing README shields (`4e2a3329`)
+- docs: restore repository README shields (`5f426a3c`)
+- docs: index Linux audit event flow diagram (`fd0f53a7`)
+- docs: clarify audit rule replacement and forwarding checks (`15b8e096`)
+- docs: index web assessment evidence diagram (`b9b84be2`)
+- docs: clarify OWASP WSTG release status and assessment flow (`47c73c68`)
+- docs: index Velociraptor triage diagram (`a674a44c`)
+- docs: clarify Velociraptor artifact permissions and flow status (`21aa077a`)
+- docs: index Sysmon telemetry diagram (`cea9cc64`)
+- docs: clarify Suricata and Zeek sensor behavior (#275) (`c52b2bd1`)
+- docs: illustrate Proxmox sensor visibility and tighten validation (#269) (`7584c779`)
+- docs: illustrate supply-chain evidence and clarify signature checks (#251) (`d4c381c2`)
+- docs: illustrate source provenance and clarify OSINT evidence limits (#253) (`f8588329`)
+- docs: illustrate ScubaGear assessment and finding decisions (#244) (`0b196302`)
+- docs: illustrate advanced SDR and replace invalid research sketches (#245) (`28dc4d6a`)
+- docs: illustrate remaining case studies and standardize section README (#235) (`357b2dbd`)
+- docs: illustrate Xerox MIC case study with supplied images and decoding diagrams (#234) (`be9c28dd`)
+- docs: cross-link CAD & 3D Printing guide from related sections (#226) (`95b44c90`)
+- docs(CAD): OpenSCAD design & prototyping guide, GPS cradle tutorial and shortcut cheat sheet (#225) (`6799e6d9`)
+- Publish every guide as its own wiki page with an Evil-M5-style Home (#224) (`5f2a7dc7`)
+- docs: complete case study navigation and analysis crosslinks (#220) (`f120fedb`)
+- docs: Integrate portable wireless field devices into Cyberdeck (#217) (`8c3d602a`)
+- docs: Link official Cyberdeck device and software references (#216) (`d0de8f88`)
+- docs: Make Cyberdeck and all documentation readily discoverable (#209) (`a31c891e`)
+- docs: curate popular Rubber Ducky & Bash Bunny GitHub payload resources in existing guides (#205) (`5c960e9e`)
+- docs: expand existing Pineapple Pager payloads, Mark VII campaign runbooks & Hak5 device workflows (#204) (`dc9efede`)
+- docs: expand Evil-M5 & LAB5 MonsterC5 JanOS field assessments in existing guides (#203) (`ee1618fe`)
+- docs: expand existing Flipper Zero guide with CC1101, nRF24, AWOK, BW16 & Poltergeist labs (#202) (`456c31e8`)
+- docs: expand existing Biscuit & AWOK guides, integrate portable firmware navigation (#201) (`9e37250d`)
+- docs: fill missing tool notes and Wi-Fi adapter references (`59249bb8`)
+- Revise M5StickC Plus2 lab entry format in README (`3f40e56e`)
+- docs(ai): Complete AI Engineering, Agents, Security & Operations Handbook (#182) (`820c5a98`)
+- docs(nav): goal-based routes, reading paths and consistent README navigation (#174) (`90a5a464`)
+- docs: improve reader navigation with route & contents tables (#173) (`2e722471`)
+- docs: standardize README navigation tables & heading styles (#172) (`dd2f6805`)
+- docs: standardize README navigation tables, titles and links (#170) (`5fded87b`)
+- docs(ai): display practical usage guides in folder-style table (#168) (`79ce9371`)
+- docs(ai): practical usage, project/agent lanes, verification and notebooks (#166) (`b38d4662`)
+- docs: consolidate M5StickC Plus2, OSINT and curated cybersecurity sources (#165) (`a656d90a`)
+- docs: integrate curated security assessment, detection, DFIR and supply-chain projects (#160) (`c60ce2c3`)
+- docs: integrate curated Public APIs across security guides (#157) (`200f5442`)
+- docs: synchronize three master guides with current security and field modules (#153) (`43eff938`)
+- docs(visuals): repository-wide diagram expansion and image coverage audit (#151) (`d1f8a3c9`)
+- docs: encrypted drives, FIDO2/SoloKeys, press freedom and source protection (#149) (`9b64eb51`)
+- docs(wireshark): master filter library, field cheat sheet and TShark validation (#145) (`a0ffb565`)
+- docs(wifi): interpret deauthentication frames and detect suspicious disconnects (#139) (`1dd59969`)
+- docs: weave selected starred cybersecurity projects into existing guides (#130) (`28a545bd`)
+- Cross-link Classical crypto section across related guides (#101) (`44d9f935`)
+- docs: connect unindexed guides and strengthen navigation conventions (#97) (`e4dfdb3a`)
+- Enhance Ghidra guide title and purpose sections (`f25cc793`)
+- Enhance README.md with emoji headers (`8cc59d0a`)
+- Rewrite ReverseEngineering README as a working section hub (`31ee04a8`)
+- docs: align NanoVNA guides with SDR section formatting (#84) (`54e80a61`)
+- Enhance README section headers with emojis (`c10e6eb9`)
+- Enhance ParrotOS Guide description in README (`518bf408`)
+- Delete uConsole/ParrotOS/README.md (`87df2bcb`)
+- Revise data pipelines documentation for clarity (`5365b6ce`)
+- Refine Fail2Ban documentation for clarity (`c6ff91d1`)
+- Refine language and formatting in Suricata and Zeek guide (`07bd3368`)
+- Revise section headers in Suricata and Zeek documentation (`1a65fe36`)
+- Document pfSense Suricata setup differences (`8c094385`)
+- Revise Snort documentation for clarity (`1bc8e2d1`)
+- Enhance Defensive & Incident Response section in README (`3a2ddf89`)
+- Improve clarity in readme.md function section (`a5401ff5`)
+- Improve clarity in Honeypot readme (`94b19595`)
+- Revise README for SDR, RF, and NFC/RFID clarity (`8e3beb4a`)
+- Revise SDR section description in README.md (`3404e01a`)
+- Revise README title and description for clarity (`63fc014d`)
+- Enhance RFID documentation with transponder security details (`4f1ad928`)
+- Enhance RFID/NFC access control guide content (`fa389523`)
+- Revise operational sections in README (`d2831271`)
+- Enhance Wi-Fi testing documentation with tool links (`d87217f6`)
+- audit(scope 2/4): IncidentResponse forensics review — Volatility guide (#38) (`4ab34aff`)
+- Revise OSINT README by removing detailed sections (`2b3e266f`)
+- Revise Social Media OSINT documentation for clarity (`5b499b1a`)
+- docs: note meek-azure Tor bridge fronting is deprecated (#17) (`cf379593`)
+- docs: note gr-gsm is unmaintained upstream (GNU Radio 3.10+) (#16) (`8deec8c1`)
+- docs: note deprecated tooling (CrackMapExec->NetExec, twint) (#14) (`c12405c2`)
+- Standardize formatting in SpaceSecurity README (`0b444e63`)
+- Improve formatting of Purpose section in README (`06d09478`)
+- Enhance README formatting for clarity (`f76e0fbe`)
+- Clarify tool ecosystem reference in README (`ed5cd323`)
+- Change 'Master Guides' header to H3 (`cf5bc471`)
+- Improve README clarity and formatting (`6b96f4f8`)
+- Revise wording for clarity in README section (`2111849b`)
+- Revise README entry point and overview sections (`07835fe2`)
+- Complete WiFi Attack Techniques section in WiFiMarauder_Guide.md (`aa2a71b6`)
+- Revise core references in README.md (`26ffdd04`)
+- Enhance README with a thank you message and IT manual link (`bfa4842d`)
+- Simplify README by removing excess information (`5f4a0d48`)
+- Change headers from h4 to h3 in README.md (`29f815ed`)
+- Clarify repository index description in README (`b55d3bec`)
+- Standardize OSINT, SDR, SpaceSecurity, Tradecraft, uConsole, Homelab, HardwareTesting, OPSEC READMEs to gold standard (`2d9838b7`)
+- Standardize AI, Documentation, HardwareHacking, IncidentResponse READMEs (`a3259d39`)
+- Streamline README by removing detailed sections (`b6d1abe0`)
+- Enhance Mobile README with contribution guidelines (`ecd608f2`)
+- Expand Mobile/README.md to match section README standard (`788038a4`)
+- Revise README for clarity on hardware testing importance (`564459c3`)
+- SpaceSecurity batch: README, PartI-IV, Appendices (`e7707732`)
+- SDR batch: README, sdr, sdr_hacking (`962a07d4`)
+- Homelab batch: HomeLab_Setup, README (`bd7ef462`)
+- IncidentResponse batch: README, network_intrusion, log_agg (`df22045a`)
+- HardwareHacking batch 2: Chapter1-5 and README (`c6de354e`)
+- Docs batch 7: Locksport, bruce_firmware (`34026034`)
+- Docs batch 8: references, Documentation README (`24e98767`)
+- Docs batch 6: blackarch, vscode, arduinoIDE (`6e397294`)
+- Docs batch 5: LinuxCheatSheet, python, wireshark (`c2fc9bea`)
+- Docs batch 4: TOR, VPN, virtualmachines (`6b9effdf`)
+- Docs batch 2: flipper_zero_guide, evil_m5, bjorn_pi (`372e757c`)
+- Expand Flipper Zero guide with purpose and usage details (`9303a433`)
+- Enhance documentation for Evil-M5 project (`68424e8d`)
+- Revise section title for Bjorn documentation (`f75c76fb`)
+- Expand Bjorn documentation with purpose and usage details (`499bdda5`)
+- Revise Aircrack-ng Commands documentation (`880c1474`)
+- Enhance Arduino IDE guide with purpose and usage details (`05b07e89`)
+- Enhance LOLBins documentation with quick-reference checklists (`b750b057`)
+- Enhance AV/EDR Evasion document with checklists (`e4118c3b`)
+- Enhance Domain Escalation documentation with techniques (`b60a6e33`)
+- Enhance Defense Evasion documentation with details (`26eac70b`)
+- Enhance Credential Access documentation with details (`0cbdfbf1`)
+- Enhance AppLocker bypass documentation (`e3b9daa4`)
+- Revise ethical guidelines and repository details (`a77a579b`)
+- Expand Defense Evasion checklist with usage guidelines (`7374b049`)
+- Include usage guidelines and repository details (`78f7af1a`)
+- Enhance CM4 setup guide description (`8bbba29e`)
+- Enhance README with recent script improvements (`1cf0f68f`)
+- Enhance README with CM4/CM5 script details (`d4d4639d`)
+- Revise README for uConsole setup scripts (`e7bca01f`)
+- Revise setup guide for HackerGadgets AIO board (`fdc56e25`)
+- Enhance README with detailed IR and Forensics content (`04a628ff`)
+- Format title for CM5 setup guide (`9d736e73`)
+- Revise title for CM4 setup guide (`e8afb084`)
+- Revise title for CM5 setup guide (`5b7631f1`)
+- Refine language in README for clarity (`e660a6e3`)
+- Revise GreatFET One documentation and usage example (`dba3d593`)
+- Revise title for uConsole setup guide (`747f125e`)
+- Modify installation command in README (`5aa93a41`)
+- Revise README for hardware testing instructions (`6a35dfb3`)
+- Enhance script documentation and requirements (`e4d238b2`)
+- Clarify NVIDIA installation steps in README (`8d2a8eb3`)
+- Revise Manjaro Intel Test Bench documentation (`97cc861c`)
+- Revise GPU tools installation instructions in README (`efc0a0a6`)
+- Improve README formatting and language (`6ac1ed1d`)
+- Enhance package management documentation for Manjaro (`450f6626`)
+- Refine documentation descriptions and statistics (`a0f35f8a`)
+- Revise VPN Security Guide for clarity and detail (`7a9d677b`)
+- Revise and enhance Tor Browser guide (`b58202c0`)
+- Revise playbooks section in README (`779a3252`)
+- Enhance documentation with hyperlinks for references (`d4feb91b`)
+- Enhance README with image and maintenance badge (`fb8df0df`)
+- Revise folder contents section in README.md (`794328c6`)
+- Enhance README.md formatting and content clarity (`9fccfd68`)
+- Revise Companion Documents section in README (`733f839e`)
+- Enhance README formatting and document descriptions (`eac9cb1d`)
+- Enhance README with resource links (`8567e9a7`)
+- Revise and expand Volatility 3 memory forensics guide (`e0f6ea08`)
+- Revise Windows Sysmon documentation for deployment guide (`31660f43`)
+- Revise Wazuh setup guide for Docker and agents (`9980edde`)
+- Expand README with SOPs and lab maintenance guides (`b38ddd75`)
+- Expand self-hosted network attacks documentation (`637b3327`)
+- Revise AI prompts document for 2026 edition (`d24c5098`)
+- Revise entries in README for clarity (`f727804a`)
 
 ### 🗑️ Removals
-- Delete REVIEW_2026-09-21.md (`99da19d`)
-- Delete hardware_hacking.md (`17e7d94`)
-- Delete DRAFT_CHANGELOG.md (`0419ea9`)
-- Delete Incident Response/Endpoint-Visibility/Linux/syslog.md (`71a9452`)
-- Delete Checklists/Active_Directory.md (`4f0b16c`)
-- Delete Scripts/Bash/admin-panel-finder.sh (`ac11329`)
-- Delete Scripts/GO/brute_http_basic.go (`38387d6`)
-- Delete Scripts/Bash/string_compare.sh (`8ad2180`)
-- Delete Scripts/Bash/file_search.sh (`91498ef`)
-- Delete cybersecurity_playbooks.md (`778b002`)
-- Delete SAST.Scanners.-.We.Hack.Purple.Cheat.Sheet.pdf (`53f0176`)
-- Delete Ethical.Hacking.MindMap.pdf (`9160055`)
-- Delete Aircrack-ng_Commands.md (`6167d8c`)
-- Delete pwnagotchi_cheatsheet.md (`e227803`)
-- Delete Books/010SessionHijacking.pdf (`cd01e59`)
-- Delete Books/005Metasploit.Framework.pdf (`71dd6a1`)
-- Delete Books/001Introduction.To.Ethical.Hacking.pdf (`27ed806`)
-- Delete Deep_learning_with_python--develop_deep.pdf (`60cac26`)
+- Delete REVIEW_2026-09-21.md (`99da19d0`)
+- Delete hardware_hacking.md (`17e7d94b`)
+- Delete DRAFT_CHANGELOG.md (`0419ea95`)
+- Delete Incident Response/Endpoint-Visibility/Linux/syslog.md (`71a94524`)
+- Delete Checklists/Active_Directory.md (`4f0b16ca`)
+- Delete Scripts/Bash/admin-panel-finder.sh (`ac113291`)
+- Delete Scripts/GO/brute_http_basic.go (`38387d69`)
+- Delete Scripts/Bash/string_compare.sh (`8ad21804`)
+- Delete Scripts/Bash/file_search.sh (`91498ef4`)
+- Delete cybersecurity_playbooks.md (`778b0025`)
+- Delete SAST.Scanners.-.We.Hack.Purple.Cheat.Sheet.pdf (`53f0176f`)
+- Delete Ethical.Hacking.MindMap.pdf (`91600555`)
+- Delete Aircrack-ng_Commands.md (`6167d8ce`)
+- Delete pwnagotchi_cheatsheet.md (`e2278036`)
+- Delete Books/010SessionHijacking.pdf (`cd01e591`)
+- Delete Books/005Metasploit.Framework.pdf (`71dd6a14`)
+- Delete Books/001Introduction.To.Ethical.Hacking.pdf (`27ed8063`)
+- Delete Deep_learning_with_python--develop_deep.pdf (`60cac26f`)
 
 ### ⚡ Other Changes
-- Record December 3 recheck of 403/429 and Washington Post links (#837) (`43026d1`)
-- test(labs): guard matrix evidence against manifest drift (#830) (`166611c`)
-- ci: bump DavidAnson/markdownlint-cli2-action from 25.0.0 to 25.1.0 (#823) (`ae970c7`)
-- feat: Incident Recovery & Ransomware section with a CI-verified backup/restore lab (#813) (`3a08c5e`)
-- feat: professional security report templates with validated examples (#812) (`9c357a3`)
-- feat: supply-chain, CI/CD and Kubernetes security with CI-verified labs (#806) (`cba9a2d`)
-- feat: Identity & Cloud Security section with CI-validated Sigma detections (#805) (`3042912`)
-- Illustrate circuit design and handheld device workflows (#801) (`9f060ed`)
-- feat: Detection Engineering section with CI engine-verified Wazuh/Suricata lab (#802) (`3a6d7db`)
-- Restore grouped map of the whole repository (`de68fe4`)
-- Clarify Cliff Notes assessment lifecycle and non-repudiation (#775) (`fd62fb1`)
-- Import shutil in file organization example (#772) (`fa12a5b`)
-- Qualify packet capture legal guidance (#770) (`b25c2eb`)
-- Clarify Unicode confusable skeleton handling (`b8ff608`)
-- Make the classical testing warning jurisdiction-aware (`25208ae`)
-- Clarify Splunk Web TLS certificate requirements (#734) (`a003622`)
-- Complete osquery Fleet TLS endpoint guidance (`7ebd30c`)
-- Clarify Sysmon deployment and configuration guidance (`f0b98ad`)
-- Align IDS index with acceptance and access guidance (#722) (`1181873`)
-- Make Fail2Ban examples portable across distributions (#719) (`b0716c1`)
-- Clarify Nzyme tap TLS trust and config (#718) (`2b391d8`)
-- Qualify IDS engine and deployment guidance (#717) (`c6631f8`)
-- Make Kismet Wazuh event logs readable (#716) (`d48eb4b`)
-- Clarify VLAN enforcement and monitoring paths (#713) (`8c80dda`)
-- Clarify Wireshark capture and filter evidence (#712) (`b0646ae`)
-- Clarify NetAlertX discovery boundaries (#711) (`aa5026b`)
-- Clarify network discovery evidence limits (#710) (`ab31b82`)
-- Keep Nmap flow context minimized and consistent (#709) (`7d8dd5e`)
-- Make threat intelligence triage evidence-led (#708) (`ee31eed`)
-- Clarify AnythingLLM flow scope and data handoffs (#707) (`f50ff41`)
-- Improve CVE lookup flow evidence and remediation guidance (#706) (`92f8078`)
-- Clarify local AI data paths and OpenClaw trust boundaries (#705) (`6e226a6`)
-- Clarify RFID reader component roles (`4b56d38`)
-- Link LoRa hardware compatibility (`f0a7caa`)
-- Clarify CC1101 versus HackRF capabilities (`149be34`)
-- Clarify ESP32 Bluetooth chip capabilities (`35226ef`)
-- Clarify ESP32 USB HID compatibility (`7321f78`)
-- Clarify ESP32 Wi-Fi band compatibility (`4ec88bd`)
-- Clarify firmware images and controller apps (`7495977`)
-- Record November 24 review follow-up (#689) (`fcd4538`)
-- Clarify historical AirTag monitor limits (#687) (`34860af`)
-- Refresh Marauder release snapshot (#686) (`fd5e9f4`)
-- Clarify Marauder beacon and probe behavior (#684) (`a62df3d`)
-- Clarify Marauder capture modes and formats (#682) (`395fdd5`)
-- Qualify local and hosted AI comparison (#677) (`bcc5b7e`)
-- Reframe model refusal behavior as a safety property (#675) (`84f5d9f`)
-- Refresh Dolphin model examples and tags (#674) (`d3aa0ba`)
-- Replace unsupported local inference benchmarks (#673) (`954ea0a`)
-- Refresh OpenClaw provider and recovery guidance (#671) (`2cfcf9f`)
-- Refresh AI workspace GPT policy reference (#669) (`bbd0ce5`)
-- Refresh AI usage source review (#668) (`b4e5dd7`)
-- Improve hook verification guidance (#667) (`6279f6a`)
-- Clarify GitHub milestone progress limits (#666) (`387bbb5`)
-- Refresh project workflow review date (#665) (`dbd5ae9`)
-- Refresh RAG source review (#662) (`4a65b1e`)
-- Refresh context engineering source review (#661) (`a136784`)
-- Clarify cached token cost accounting (#660) (`8e18225`)
-- Refresh AI operations source review (#659) (`6b23cd2`)
-- Clarify AI trace privacy controls (#658) (`effdd53`)
-- Refresh AI evaluation guidance source review (#657) (`591b3a2`)
-- Prevent replay of ambiguous agent operations (#656) (`67788ef`)
-- Clarify MCP protocol lifecycle eras (#655) (`7f4fca9`)
-- Refresh DirecTV case evidence review date (#653) (`9d71fe8`)
-- Clarify Tesla Model S fob remediation history (#652) (`b7655a2`)
-- Clarify current case-study review scope (#648) (`608b96a`)
-- Fail closed on malformed installer pins (#646) (`7726a8a`)
-- Clarify Wi-Fi capture modes and PMKID behavior (#643) (`6ee05df`)
-- Clarify OSINT catalog scope and review dates (#642) (`0d6bc04`)
-- Clarify software supply-chain attestations (#640) (`c4db693`)
-- Improve SIEM detection validation guidance (#641) (`5770788`)
-- Refresh visual asset index description (`cf2b98a`)
-- Clarify service-specific PCI provider scope (`b8b8e20`)
-- Improve Stuxnet and NotPetya case references (`ad01e04`)
-- Map DNS resolution trust boundaries (`deeb8ce`)
-- Clarify MITM Wi-Fi and TLS trust boundaries (`5949b62`)
-- Clarify Sysmon event interpretation (`4d02719`)
-- Protect manually maintained wiki pages from publication (#619) (`a0852f5`)
-- Replace unavailable references with verified project sources (#618) (`f5e151a`)
-- Preserve wireless evidence and validate serial records (#617) (`d900f26`)
-- Cross-check provider references and command labels (#615) (`aee86fe`)
-- Preserve input sweeps and previous NanoVNA reports (#614) (`59c8588`)
-- Honor hardware diagnostics CLI and preserve reports (#612) (`dcd1d61`)
-- Reconcile lab verification evidence and upstream references (#611) (`723f33a`)
-- Verify GNU Radio receiver signal paths and source references (#610) (`2ad69da`)
-- Verify uConsole EEPROM reporting and NVMe boot guidance (#609) (`7e65b50`)
-- Restore publisher references from online link audit (#608) (`6a41ce1`)
-- Verify measurement exercises and example descriptions (#607) (`ac56c46`)
-- Preserve source evidence in the canary validator (#605) (`b7e2575`)
-- Verify mobile toolchain and container exposure assumptions (#604) (`9b418dc`)
-- Restore GNU and Commerce OIG publisher references (#603) (`bcf993b`)
-- Review remaining flagged command and reference blocks (#602) (`f998807`)
-- Preserve current assets when older observations replay (#601) (`1b77cc9`)
-- Verify forensic, honeypot and lab instructions (#600) (`96b872a`)
-- Make local data lab validation portable and assertion-safe (#597) (`5800da6`)
-- Verify Wazuh 4.14 deployment and endpoint instructions (#596) (`95d2aba`)
-- Illustrate BLE scan modes and Wazuh validation stages (#594) (`6c993db`)
-- Illustrate sampling, memory bounds and honeypot evidence (#593) (`b379eb0`)
-- Illustrate Smith charts, processing cadence and retest decisions (#592) (`3cdda64`)
-- Illustrate live response media, telemetry sources and CI promotion (#591) (`2b7b1ba`)
-- Illustrate Parrot, OpenClaw and Cyberdeck qualification checks (#589) (`1371e30`)
-- Illustrate AI flow readiness and audit retention boundaries (#585) (`1bc2c82`)
-- Visualize the Cyberdeck public release boundary (#586) (`30aec40`)
-- Illustrate storage benchmark safeguards and thermal evidence (#584) (`832be7a`)
-- Illustrate CSF profile gaps and PCI DSS provider evidence (#587) (`c9034a5`)
-- Illustrate NanoVNA cable distance and SWR references (#581) (`edde769`)
-- Fail GPS cradle exports on warnings and verify slicer handoff (#570) (`c875f1c`)
-- Illustrate TCP reply evidence and independent UserLAnd exports (#582) (`4d4cdf7`)
-- Illustrate endpoint telemetry and OpenBSD PF rule evaluation (#580) (`3e973fe`)
-- Illustrate SQL join grain and complete dataset publication (#579) (`d6209e8`)
-- Illustrate CM4 image preservation and Bash pipeline exit status (#578) (`64fea86`)
-- Verify OpenCanary alert delivery and filter numeric log types (#577) (`94f49ab`)
-- Handle inaccessible Windows Recycle Bin folders during inventory (#575) (`d6d1f50`)
-- Index the 17 missing SVGs and enforce asset index coverage (#574) (`8f2e3b9`)
-- Record repository review evidence and screen remaining PDF references (#573) (`8ab116f`)
-- Finish Kafka and deployment sections of the secure pipeline review (#571) (`eedf88d`)
-- Diagram cache enrichment and unknown-result handling (#568) (`177d8da`)
-- Diagram Git review, deployment, and rollback flow (#566) (`62a9937`)
-- Diagram SSH server and user identity checks (#565) (`30a11fa`)
-- Visualize security API enrichment and review flow (#564) (`4d49c8f`)
-- Harden Burp workflow and tool-scope guidance (#563) (`2604531`)
-- Make web reconnaissance scope-first and evidence-based (#562) (`4992901`)
-- Clarify authorization boundaries before web testing (#561) (`a020936`)
-- Clarify secure evidence and retest reporting (#560) (`65791b2`)
-- Clarify scoped API and GraphQL assessment (#559) (`cfefb6c`)
-- Make business logic tests bounded and state-aware (#558) (`dc993ea`)
-- Make injection testing context-specific and controlled (#557) (`dcf443c`)
-- Clarify web configuration assessment behavior (#555) (`04e53f9`)
-- Align web authentication testing with A07 guidance (#554) (`9219d90`)
-- Clarify OWASP A02 effective configuration review (#553) (`9e930eb`)
-- Clarify OWASP A10 exceptional condition handling (#551) (`099dfe4`)
-- Clarify OWASP A09 logging and alerting workflow (#550) (`ae0b3b7`)
-- Clarify OWASP A08 integrity verification boundaries (#549) (`007e01c`)
-- Clarify OWASP A07 authentication lifecycle (#548) (`3757cc3`)
-- Clarify OWASP A06 secure design workflow (#547) (`036b391`)
-- Clarify OWASP A05 interpreter-specific defenses (#546) (`ece62cc`)
-- Clarify OWASP A04 cryptographic failure guidance (#545) (`a88055d`)
-- Clarify scope of OWASP AppSec references (#543) (`a59e3cd`)
-- Clarify S3 access and data protection controls (#540) (`49d230f`)
-- Make AWS assessment guidance scoped and evidence based (#539) (`7cf0993`)
-- Clarify cloud assessment tooling and data handling (#538) (`8f42c3a`)
-- Clarify authorization and rules of engagement checklist (#537) (`1870909`)
-- Clarify audit checklist evidence and scope guidance (#536) (`30a669e`)
-- Clarify blue team detection validation workflow (#535) (`58bad3b`)
-- Make red team checklist guidance rules of engagement based (#534) (`9bada63`)
-- Make checklist assessor workflow scope and evidence based (#533) (`cfabc90`)
-- Clarify Active Directory architecture and trust model (#531) (`3ba300d`)
-- Reframe AD enumeration as controlled inventory (#530) (`f4fc260`)
-- Make AD assessment checklist evidence-based (#529) (`5b80bf5`)
-- Make AD hardening guidance staged and version-aware (#528) (`3d5dc3f`)
-- Clarify Active Directory persistence defenses (#526) (`9f426c6`)
-- Make Active Directory privilege-path guidance defensive (#524) (`b769c6c`)
-- Reframe AD credential abuse for defenders (#522) (`eda7ebc`)
-- Map Active Directory risks to defensive controls (#521) (`41dcbc4`)
-- Improve network detection evidence guidance (#520) (`ea5ecb9`)
-- Clarify OSINT and IOC workflows with diagrams (#519) (`5570b5e`)
-- Replace C2 operator details with defensive detection guidance (#516) (`02b7233`)
-- Replace risky PowerShell toolkit with scoped inventory guidance (#514) (`211c28e`)
-- Replace unsafe toolkit with scoped assessment workflow (#513) (`a80925d`)
-- Replace one-size-fits-all hardening script with staged guidance (#512) (`103577f`)
-- Replace unscoped scanner with evidence-based network mapping (#511) (`8282f42`)
-- Replace unsafe lab setup with isolation design (#510) (`0258681`)
-- Improve detection rule pipeline guidance and diagram (#508) (`5f52bd1`)
-- Replace generic blue-team shell checks with review flow (#506) (`ec8d306`)
-- Replace purple-team attack steps with synthetic exercise (#505) (`6110d18`)
-- Replace live purple-team scan with safe workflow (#504) (`c8c62b1`)
-- Clarify Snowden surveillance program scope (#503) (`22c5b40`)
-- Clarify Carbanak impact and RDP role (#501) (`3092c19`)
-- Replace WannaCry exploit block with defensive guidance (#498) (`ea0c3d3`)
-- Clarify Stuxnet ingress and payload claims (#497) (`d5e9dec`)
-- Clarify Xerox MIC serial field variants (#496) (`4807d60`)
-- Clarify Tesla key-fob research scope (#495) (`74913cc`)
-- Clarify Onity lock demonstration reliability (#494) (`5750a73`)
-- Complete EUCLEAK affected-device guidance (#493) (`756c057`)
-- Clarify Unsaflok case study scope and timeline (#492) (`ea3a265`)
-- Match cipher toolkit small-caps fallback (#489) (`f4a22d6`)
-- Explain Unicode normalization and confusables (#487) (`cb5e08b`)
-- Verify classical cipher history and OTP guidance (#485) (`f2c2ec3`)
-- Separate Mary Stuart cipher timelines (#483) (`2a06d47`)
-- Clarify Solo 2 firmware trust and Linux setup (#482) (`ed9d7e4`)
-- Clarify PhantomDrive unlock and secret input (#481) (`156088a`)
-- Clarify current NIST XTS revision status (#479) (`db2ed06`)
-- Refresh security-key certification review (#477) (`a6eff34`)
-- Clarify restricted SMS and voice MFA guidance (#476) (`69494ef`)
-- Clarify TLS certificate security-strength guidance (#475) (`9c48a8d`)
-- State NIST SHA-1 transition date in algorithm reference (#474) (`588ea44`)
-- Clarify cryptography standards and transition guidance (#473) (`07f1cbf`)
-- Clarify dependency version evidence in SBOM workflow (#471) (`3bd7cb0`)
-- Clarify Kubernetes authorization scope and PSA modes (#470) (`1a28fdd`)
-- Clarify Trivy container scan scope and exit behavior (#469) (`28590f6`)
-- Clarify Container Security index tool status and scope (#468) (`0e4c00c`)
-- Clarify HIPAA scope and California privacy deadlines (#467) (`216343b`)
-- Clarify current ScubaGear execution prerequisites (#464) (`0eef16e`)
-- Clarify Google Cloud audit-log defaults and costs (#463) (`34e2594`)
-- Clarify Microsoft Entra log retention guidance (#462) (`6361132`)
-- Tighten AWS IAM, metadata, and network guidance (#461) (`d810c5d`)
-- Clarify cloud audit logging defaults and coverage (#460) (`b8c1c23`)
-- Review Space Security user-segment guidance (#457) (`de15cc2`)
-- Review Space Security appendices and references (#456) (`7b056ac`)
-- Review Space Security flight-software guidance (#455) (`3d34d09`)
-- Review Space Security ground segment guidance (#454) (`d269a11`)
-- Refresh CM5 recovery review status (#451) (`8e1e188`)
-- Mark retired mobile scripts as inert (#450) (`cc5f2ac`)
-- Restrict the MobSF example to localhost (#449) (`3bbd021`)
-- Clarify vx-underground malware intake isolation (#447) (`eb3fffe`)
-- Clarify Promptfoo evaluation data paths (`76759c6`)
-- Illustrate context authority and freshness boundaries (`89192c8`)
-- Ground prompt engineering guidance in evaluation (`ac400bc`)
-- Clarify AI workspace trust boundaries (`11efe3e`)
-- Refresh OpenClaw use cases and safety guidance (`fd45545`)
-- Clarify DomainRecon scope and evidence limits (`b205266`)
-- Make vulnerability reports evidence-led drafts (`e041e24`)
-- Clarify GitHub secret alert handling and response (`b26cdb4`)
-- Record review for OpenClaw PR 423 (`1667b81`)
-- Make CompanyOSINT source-led and scope bounded (`1025aab`)
-- Clarify authorization in email exposure review (`e909f59`)
-- Improve Nmap Analyzer evidence and scope guidance (`41adec9`)
-- Clarify OpenSCAD release and reference attribution (#427) (`309126f`)
-- Illustrate OpenSCAD transform order (#424) (`16d9ab1`)
-- Audit CloudTrail coverage and Tails backup verification (#422) (`986f175`)
-- Audit Compose change previews, SQLite recovery and CCSDS links (#421) (`1006413`)
-- Illustrate memory evidence validation before Volatility triage (#415) (`63e5186`)
-- Chart a reproducible classical cipher period example (#414) (`6af931f`)
-- Illustrate AI routing and OpenSCAD export decisions (#413) (`392f9ed`)
-- Clarify Pwnagotchi capture retrieval and interface naming (`4fd3bd2`)
-- Keep GPU test build within supported compiler bounds (`fc95126`)
-- Complete WebAppSecurity index and clarify use notice (`7207aa5`)
-- Clarify phased CCPA rule deadlines (`2f6e013`)
-- Clarify Compliance framework versions and evidence scope (`032f434`)
-- Review AppLocker and Exchange checklists (`a319ce0`)
-- Refresh incident response Wazuh guidance (`a051bc4`)
-- Replace Carbanak script with synthetic tabletop (#396) (`7654da3`)
-- Make mobile and evasion guidance defensive (#394) (`f3f94b7`)
-- Refocus advanced techniques supplement on defense (#390) (`ae2ec7f`)
-- Retire unsafe shell and proxy examples (#388) (`d91024a`)
-- Use the virtual environment without system package override (#387) (`29ea2d1`)
-- Refresh homelab CUDA installation guidance (#381) (`ee1cec8`)
-- Qualify checklist legal warnings and CFAA penalties (#379) (`e624fea`)
-- Qualify space security and GNSS legal warnings (#378) (`3162318`)
-- Isolate Python tools and verify OSINT installers (#377) (`8380493`)
-- Clarify tradecraft authorization and DNS detection claims (#375) (`42ee40a`)
-- Clarify local LLM privacy and offline setup (#373) (`364dbc6`)
-- Qualify onboard Wi-Fi support for uConsole CM4 and CM5 (#374) (`53eadaf`)
-- Disable unsafe credential and command execution demos (#372) (`e062dba`)
-- Clarify PCI DSS scope and validation (#362) (`790474a`)
-- Clarify space security RF and legal scope (#337) (`c48c832`)
-- Separate passive wireless survey from active testing (#336) (`db54b37`)
-- Replace blanket OSINT OPSEC recommendations (#333) (`fea4da8`)
-- Qualify OSINT legal scope and penalty claims (#330) (`1ade8d0`)
-- Clarify OSINT evidence capture and public archive disclosure (#329) (`35038ed`)
-- Clarify Suricata NFQUEUE scope and failure behavior (#328) (`5fa8fc6`)
-- Separate SSH tunnel setup and health checks (#324) (`d7a0f10`)
-- Separate container exposure from escape claims (#323) (`6c462f2`)
-- Separate privacy breach notification triggers (#322) (`faf2258`)
-- Clarify Autopsy and KAPE evidence coverage (#321) (`838fc26`)
-- Clarify Burp scope safeguards and authorization (#320) (`ad9594b`)
-- Clarify cloud shared responsibility boundaries (#319) (`ef1cd00`)
-- Scope ETL reconciliation claims and clarify overlap limits (#318) (`165b0d5`)
-- Make hardware threat modeling target-specific (#312) (`5489d2b`)
-- Index oscilloscope selection visual (`81374ed`)
-- Qualify boundary scan capabilities (`44179b3`)
-- Tighten protocol connection and access cautions (`2598281`)
-- Index shunt current measurement diagram (`79a6dfd`)
-- Qualify hardware equipment budget estimates (`0a81eff`)
-- Qualify hardware side-channel and interface claims (`2abd6be`)
-- Index hardware security workflow diagram (`4c56b38`)
-- Embed hardware security bench overview (`938ceff`)
-- Restore repository shields in case studies index (`26d46c6`)
-- Index Tradecraft scope-to-detection diagram (`fd0eac8`)
-- Qualify legal notice and review Tradecraft references (`64bf791`)
-- Index journalist seizure response visual (`ba5bbdf`)
-- Clarify VPN tunnel label (`caa24af`)
-- Index journalist device boundary diagram (`f4e785d`)
-- Embed source data lifecycle figure (`01cb227`)
-- Clarify OPSEC egress guidance (`d91658e`)
-- Index nzyme tap architecture diagram (`1719dba`)
-- Index nzyme Wazuh integration diagram (`008d24f`)
-- Index Kismet Wazuh lab diagram (`5c4419c`)
-- Clarify endpoint log collection path (`1b6a1c2`)
-- Index Security Onion data flow diagram (`e6615a0`)
-- Clarify Security Onion components and data flow (`b718dc1`)
-- Clarify Snort 3 inline mode in diagram (`7b9000d`)
-- Separate Snort 2 and Snort 3 instructions (`ee97da2`)
-- Index Fail2Ban event flow diagram (`2793098`)
-- Clarify Fail2Ban scope and backend behavior (`75ab300`)
-- Expand Cyberdeck build guidance and private implementation roadmap (`e7a8fba`)
-- audit: improve legacy script triage, link safety and lab review workflows (#193) (`c0fe77c`)
-- Restore DIY Hardware & Firmware Quick Reference section (`486f900`)
-- ci: bump DavidAnson/markdownlint-cli2-action from 24.2.0 to 25.0.0 (#154) (`70fe614`)
-- feat(blue-team): Kismet, nzyme and DIY honeypots reporting to Wazuh (#141) (`2c0582d`)
-- OSINT catalog: replace the defunct ZoneFile.io entry with NetAPI (its successor) (#127) (`1c4c92a`)
-- ci: bump actions/setup-python from 7.0.0 to 7.1.0 (#131) (`503834e`)
-- ci: bump DavidAnson/markdownlint-cli2-action from 20.0.0 to 24.2.0 (#120) (`4eaf794`)
-- ci: bump actions/setup-python from 5.6.0 to 7.0.0 (#121) (`0278b13`)
-- ci: bump actions/checkout from 4.4.0 to 7.0.1 (#119) (`dd0043c`)
-- Security/r8 remaining (#122) (`88e157c`)
-- Security/complete hardening (#116) (`a90a7b9`)
-- Security/followup hardening (#114) (`9fd362d`)
-- Revise defense and validation sections in OWASP top 10 (#112) (`6a7d341`)
-- Revise authorization defense and validation details (`278846e`)
-- Expand ReverseEngineering section index, part hub, and IDA appendix (`7bea757`)
-- Enhance Purpose section header with emoji (`56f17e3`)
-- Revise HackRF Audit Playbook references and date (`8a862f9`)
-- Revise header in PARROT-CM5.md (`56ce545`)
-- Replace 'Hello World' with 'Goodbye World' (`e1cf8ca`)
-- Refine language and punctuation in openbsd_pf.md (`b1f6c89`)
-- Enhance OSSEC section with Wazuh details (`5c5b16e`)
-- Refine punctuation in HoneyPi and T-Pot descriptions (`646721d`)
-- Enhance description for Nzyme WiFi IDS (`f97602e`)
-- Enhance SDR section with more application details (`bfe42cb`)
-- Revise focus areas in subghz.md and rfid.md (`a4278da`)
-- Revise description in subghz.md (`cc5f6f7`)
-- audit(scope 2/4): HardwareHacking, AI + remaining domains — review complete (#52) (`89111d2`)
-- audit(scope 2/4): SDR/RF domain review (#48) (`f580e0b`)
-- audit(scope 2/4): OSINT domain review + repo-wide SANS link sweep (#46) (`9594d01`)
-- audit(scope 2/4): Tradecraft domain review (#44) (`30a649e`)
-- audit(scope 2/4): IncidentResponse SIEM + log aggregation review (#42) (`fef43f7`)
-- audit(scope 2/4): IncidentResponse Endpoint-Visibility review (#40) (`e51cedc`)
-- ci: open a PR for CHANGELOG.md instead of pushing to main (#21) (`81ab594`)
-- Clarify BinaryEdge description in OSINT tools catalog (`439acd6`)
-- Reorder OSINT tools in the catalog (`a500657`)
-- Revise legal references and enhance toolkit links (`b51c1bf`)
-- Revise playbook section titles and descriptions (`a4a14c4`)
-- Modify title of Linux cheat sheet for clarity (`0883e2c`)
-- Clarify Debian reference in Linux cheat sheet (`9dd3da8`)
-- Simplify OSINT Cheat Sheet description (`e77c822`)
-- Refine title and emphasize verification note (`72ce063`)
-- Replace em-dashes reintroduced by remote merge (42 files) (`f5a910e`)
-- Replace all em-dashes (—) with hyphens (-) across entire repo (`a338554`)
-- HardwareHacking: point XGecu link at the actual download page + mirror (`df2ff71`)
-- Flag stale major-version pins in elk_stack.md and graylog.md (`73c6bf4`)
-- HardwareHacking batch 1: 7 hardware tool files (`512b546`)
-- Enhance Python cheat sheet with detailed sections (`4b0d94c`)
-- Enhance LinuxCheatSheet with detailed sections (`cb357f8`)
-- Enhance Pwnagotchi cheatsheet with detailed sections (`5d25aea`)
-- Revise WiFi Marauder Cheat Sheet for v1.8.9+ (`a2e452d`)
-- Revise HCXTools & Hashcat cheat sheet for clarity (`2cf20cb`)
-- Revise BlackArch post-install setup instructions (`725500d`)
-- Enhance c2-frameworks.md with checklist (`7db24a3`)
-- Enhance active-directory.md with quick-reference checklists (`8db6387`)
-- Enhance Purple Team Playbook with detailed sections (`b4c7c2e`)
-- Enhance Purple Team Playbook with detailed sections (`7d9b46e`)
-- Revise purpose and scope in PurpleTeam_Simple.md (`3f7d0b9`)
-- Enhance unauthorized access investigation playbook (`e89ed5c`)
-- Enhance SOP for phishing email analysis (`5ef5d0f`)
-- Enhance GitHubPlaybooks.md with introduction and goals (`e1ee2de`)
-- Enhance Windows Privilege Escalation checklist content (`fee7d28`)
-- Revise Windows Build Review Checklist content (`08f3b2f`)
-- Enhance Windows Build Review Checklist with details (`661800f`)
-- Enhance Windows persistence checklist with details (`1d9ef4b`)
-- Enhance Microsoft Exchange checklist with detailed context (`b779eb7`)
-- Enhance Linux Privilege Escalation checklist details (`45e0d3d`)
-- Enhance Environment Breakout Checklist details (`18c1fc5`)
-- Revise checklist for Domain Persistence techniques (`1bdfc9b`)
-- Change header format for LOLBins deep-dive link (`472de62`)
-- Enhance Command and Control checklist details (`ff3f42c`)
-- Enhance Active Directory checklist with detailed sections (`8e1f205`)
-- Enhance Android Applications Checklist details (`9e2bcae`)
-- Improve formatting of Android applications checklist (`fa19701`)
-- Format references as subheadings in Active Directory.md (`fb63e68`)
-- Format AppLocker markdown header for consistency (`2b98855`)
-- Format companion deep-dive section header (`e625f37`)
-- Format blue-team companion section with heading (`6de2b88`)
-- Format deep-dive links into bullet points (`83dc033`)
-- Format the deep-dive link in Command and Control (`f0cdea3`)
-- Change repository clone and directory for quick start (`ead027a`)
-- Revise Windows Build Review Checklist with links and disclaimers (`c4fd301`)
-- Revise VoIP Checklist with links and usage warnings (`67c3272`)
-- Enhance Persistence.md with links and usage warnings (`19c0414`)
-- Enhance Linux Privilege Escalation checklist with links (`fe75066`)
-- Enhance Command and Control checklist with links (`6e87dca`)
-- Revise AppLocker Bypass checklist for clarity (`4f8ce0f`)
-- Include responsible use disclaimer in AppLocker.md (`0f5899f`)
-- Self-heal dpkg/apt state at start of phase_aio (`a78892f`)
-- Fail fast in phase_aio when hackergadgets-uconsole-aio-board is missing (v1.3) (`1d40fe7`)
-- Enhance meshtastic-mui installation with recovery steps (`bb2f71c`)
-- Implement ADS-B Tracking installation in setup script (`14719d0`)
-- Implement ADS-B Tracking installation in setup script (`1bf1d14`)
-- Expand Part IV with SATCOM and GNSS security details (`ea092df`)
-- Expand Part II with ground segment details and security (`1826580`)
-- Revise installation instructions for Kali tools (`09fa0da`)
-- Refine script header in nvidia_gpu_tester.py (`4540b8b`)
-- Enhance install_testbench_tools.sh with error handling (`4ea366e`)
-- Implement banner display for GPU diagnostics (`347b9d9`)
-- Implement nvidia_gpu_tester.py for GPU testing (`954c24e`)
-- Replace 'nvidia-smi' with 'nvidia-utils' in package list (`febc514`)
-- Modify GPU tools section and sensor detection instructions (`73113be`)
-- Revise installation instructions in Manjaro test bench (`df7141a`)
-- Change report directory to current working directory (`1f8e813`)
-- Improve description of references.txt (`cc79a1b`)
-- Enhance changelog generator functionality (`96fcea6`)
-- Enhance Volatility 3 cheatsheet with detailed commands (`9d315ad`)
-- Refine DIY PenTesting hardware description (`a66a1fe`)
-- removing books (`1d64fdb`)
-- PDF Books (`27e0360`)
+- Security policy: no guaranteed response time (#891) (`05bad4d5`)
+- Security policy: email as the report channel (#890) (`c82444f8`)
+- Mark Censys Legacy Search as decommissioned (#886) (`06eac8b0`)
+- Expand the Network CLI library: playbooks, platforms, protocols, toolkit, labs, printables (#887) (`f8a6f904`)
+- Date the version claims that name a specific release (#879) (`1d03a0fa`)
+- Expand Network CLI handbook with enterprise platforms, host networking and drift lab (#878) (`73f2a51b`)
+- Expand network CLI library with UniFi, EdgeOS, PF firewalls, Junos and Python automation (#877) (`ed949727`)
+- Batches 2–5: Hardening, OT/ICS, IR, compliance, automotive/medical, maintenance (#875) (`5f210b5b`)
+- Integrate tested programming lifecycle lab and reciprocal development links (#860) (`352d7412`)
+- Professional navigation and evidence-first repository maintenance (#859) (`b2944e3f`)
+- Consolidate programming techniques, lifecycle, CLI, AI coding and secure delivery (#858) (`79dfa75b`)
+- Expand programming techniques, CLI development and self-hosted AI coding (#856) (`6c786d98`)
+- Record December 3 recheck of 403/429 and Washington Post links (#837) (`43026d13`)
+- test(labs): guard matrix evidence against manifest drift (#830) (`166611c0`)
+- ci: bump DavidAnson/markdownlint-cli2-action from 25.0.0 to 25.1.0 (#823) (`ae970c71`)
+- feat: Incident Recovery & Ransomware section with a CI-verified backup/restore lab (#813) (`3a08c5ea`)
+- feat: professional security report templates with validated examples (#812) (`9c357a30`)
+- feat: supply-chain, CI/CD and Kubernetes security with CI-verified labs (#806) (`cba9a2d7`)
+- feat: Identity & Cloud Security section with CI-validated Sigma detections (#805) (`30429123`)
+- Illustrate circuit design and handheld device workflows (#801) (`9f060edb`)
+- feat: Detection Engineering section with CI engine-verified Wazuh/Suricata lab (#802) (`3a6d7db2`)
+- Restore grouped map of the whole repository (`de68fe47`)
+- Clarify Cliff Notes assessment lifecycle and non-repudiation (#775) (`fd62fb13`)
+- Import shutil in file organization example (#772) (`fa12a5bb`)
+- Qualify packet capture legal guidance (#770) (`b25c2ebf`)
+- Clarify Unicode confusable skeleton handling (`b8ff608b`)
+- Make the classical testing warning jurisdiction-aware (`25208aea`)
+- Clarify Splunk Web TLS certificate requirements (#734) (`a0036228`)
+- Complete osquery Fleet TLS endpoint guidance (`7ebd30c9`)
+- Clarify Sysmon deployment and configuration guidance (`f0b98ad2`)
+- Align IDS index with acceptance and access guidance (#722) (`11818735`)
+- Make Fail2Ban examples portable across distributions (#719) (`b0716c13`)
+- Clarify Nzyme tap TLS trust and config (#718) (`2b391d8e`)
+- Qualify IDS engine and deployment guidance (#717) (`c6631f80`)
+- Make Kismet Wazuh event logs readable (#716) (`d48eb4be`)
+- Clarify VLAN enforcement and monitoring paths (#713) (`8c80dda7`)
+- Clarify Wireshark capture and filter evidence (#712) (`b0646ae0`)
+- Clarify NetAlertX discovery boundaries (#711) (`aa5026b6`)
+- Clarify network discovery evidence limits (#710) (`ab31b826`)
+- Keep Nmap flow context minimized and consistent (#709) (`7d8dd5ef`)
+- Make threat intelligence triage evidence-led (#708) (`ee31eedc`)
+- Clarify AnythingLLM flow scope and data handoffs (#707) (`f50ff41e`)
+- Improve CVE lookup flow evidence and remediation guidance (#706) (`92f80781`)
+- Clarify local AI data paths and OpenClaw trust boundaries (#705) (`6e226a67`)
+- Clarify RFID reader component roles (`4b56d385`)
+- Link LoRa hardware compatibility (`f0a7caa4`)
+- Clarify CC1101 versus HackRF capabilities (`149be346`)
+- Clarify ESP32 Bluetooth chip capabilities (`35226ef1`)
+- Clarify ESP32 USB HID compatibility (`7321f785`)
+- Clarify ESP32 Wi-Fi band compatibility (`4ec88bd5`)
+- Clarify firmware images and controller apps (`74959774`)
+- Record November 24 review follow-up (#689) (`fcd45385`)
+- Clarify historical AirTag monitor limits (#687) (`34860afb`)
+- Refresh Marauder release snapshot (#686) (`fd5e9f4c`)
+- Clarify Marauder beacon and probe behavior (#684) (`a62df3de`)
+- Clarify Marauder capture modes and formats (#682) (`395fdd53`)
+- Qualify local and hosted AI comparison (#677) (`bcc5b7e0`)
+- Reframe model refusal behavior as a safety property (#675) (`84f5d9fc`)
+- Refresh Dolphin model examples and tags (#674) (`d3aa0bae`)
+- Replace unsupported local inference benchmarks (#673) (`954ea0a5`)
+- Refresh OpenClaw provider and recovery guidance (#671) (`2cfcf9f8`)
+- Refresh AI workspace GPT policy reference (#669) (`bbd0ce59`)
+- Refresh AI usage source review (#668) (`b4e5dd72`)
+- Improve hook verification guidance (#667) (`6279f6a6`)
+- Clarify GitHub milestone progress limits (#666) (`387bbb50`)
+- Refresh project workflow review date (#665) (`dbd5ae9f`)
+- Refresh RAG source review (#662) (`4a65b1e2`)
+- Refresh context engineering source review (#661) (`a1367840`)
+- Clarify cached token cost accounting (#660) (`8e18225e`)
+- Refresh AI operations source review (#659) (`6b23cd28`)
+- Clarify AI trace privacy controls (#658) (`effdd535`)
+- Refresh AI evaluation guidance source review (#657) (`591b3a2e`)
+- Prevent replay of ambiguous agent operations (#656) (`67788efd`)
+- Clarify MCP protocol lifecycle eras (#655) (`7f4fca96`)
+- Refresh DirecTV case evidence review date (#653) (`9d71fe8a`)
+- Clarify Tesla Model S fob remediation history (#652) (`b7655a28`)
+- Clarify current case-study review scope (#648) (`608b96a3`)
+- Fail closed on malformed installer pins (#646) (`7726a8af`)
+- Clarify Wi-Fi capture modes and PMKID behavior (#643) (`6ee05dfb`)
+- Clarify OSINT catalog scope and review dates (#642) (`0d6bc047`)
+- Clarify software supply-chain attestations (#640) (`c4db6931`)
+- Improve SIEM detection validation guidance (#641) (`57707886`)
+- Refresh visual asset index description (`cf2b98a0`)
+- Clarify service-specific PCI provider scope (`b8b8e200`)
+- Improve Stuxnet and NotPetya case references (`ad01e043`)
+- Map DNS resolution trust boundaries (`deeb8ced`)
+- Clarify MITM Wi-Fi and TLS trust boundaries (`5949b62e`)
+- Clarify Sysmon event interpretation (`4d02719d`)
+- Protect manually maintained wiki pages from publication (#619) (`a0852f5b`)
+- Replace unavailable references with verified project sources (#618) (`f5e151a2`)
+- Preserve wireless evidence and validate serial records (#617) (`d900f269`)
+- Cross-check provider references and command labels (#615) (`aee86fe7`)
+- Preserve input sweeps and previous NanoVNA reports (#614) (`59c8588b`)
+- Honor hardware diagnostics CLI and preserve reports (#612) (`dcd1d614`)
+- Reconcile lab verification evidence and upstream references (#611) (`723f33ac`)
+- Verify GNU Radio receiver signal paths and source references (#610) (`2ad69da2`)
+- Verify uConsole EEPROM reporting and NVMe boot guidance (#609) (`7e65b509`)
+- Restore publisher references from online link audit (#608) (`6a41ce16`)
+- Verify measurement exercises and example descriptions (#607) (`ac56c469`)
+- Preserve source evidence in the canary validator (#605) (`b7e2575b`)
+- Verify mobile toolchain and container exposure assumptions (#604) (`9b418dcb`)
+- Restore GNU and Commerce OIG publisher references (#603) (`bcf993be`)
+- Review remaining flagged command and reference blocks (#602) (`f9988077`)
+- Preserve current assets when older observations replay (#601) (`1b77cc9d`)
+- Verify forensic, honeypot and lab instructions (#600) (`96b872a1`)
+- Make local data lab validation portable and assertion-safe (#597) (`5800da66`)
+- Verify Wazuh 4.14 deployment and endpoint instructions (#596) (`95d2abaa`)
+- Illustrate BLE scan modes and Wazuh validation stages (#594) (`6c993db5`)
+- Illustrate sampling, memory bounds and honeypot evidence (#593) (`b379eb0e`)
+- Illustrate Smith charts, processing cadence and retest decisions (#592) (`3cdda648`)
+- Illustrate live response media, telemetry sources and CI promotion (#591) (`2b7b1ba2`)
+- Illustrate Parrot, OpenClaw and Cyberdeck qualification checks (#589) (`1371e300`)
+- Illustrate AI flow readiness and audit retention boundaries (#585) (`1bc2c822`)
+- Visualize the Cyberdeck public release boundary (#586) (`30aec401`)
+- Illustrate storage benchmark safeguards and thermal evidence (#584) (`832be7ac`)
+- Illustrate CSF profile gaps and PCI DSS provider evidence (#587) (`c9034a53`)
+- Illustrate NanoVNA cable distance and SWR references (#581) (`edde7693`)
+- Fail GPS cradle exports on warnings and verify slicer handoff (#570) (`c875f1cf`)
+- Illustrate TCP reply evidence and independent UserLAnd exports (#582) (`4d4cdf75`)
+- Illustrate endpoint telemetry and OpenBSD PF rule evaluation (#580) (`3e973fe4`)
+- Illustrate SQL join grain and complete dataset publication (#579) (`d6209e8e`)
+- Illustrate CM4 image preservation and Bash pipeline exit status (#578) (`64fea862`)
+- Verify OpenCanary alert delivery and filter numeric log types (#577) (`94f49ab4`)
+- Handle inaccessible Windows Recycle Bin folders during inventory (#575) (`d6d1f505`)
+- Index the 17 missing SVGs and enforce asset index coverage (#574) (`8f2e3b9e`)
+- Record repository review evidence and screen remaining PDF references (#573) (`8ab116f1`)
+- Finish Kafka and deployment sections of the secure pipeline review (#571) (`eedf88d2`)
+- Diagram cache enrichment and unknown-result handling (#568) (`177d8dae`)
+- Diagram Git review, deployment, and rollback flow (#566) (`62a9937d`)
+- Diagram SSH server and user identity checks (#565) (`30a11fa8`)
+- Visualize security API enrichment and review flow (#564) (`4d49c8f9`)
+- Harden Burp workflow and tool-scope guidance (#563) (`2604531f`)
+- Make web reconnaissance scope-first and evidence-based (#562) (`49929019`)
+- Clarify authorization boundaries before web testing (#561) (`a020936f`)
+- Clarify secure evidence and retest reporting (#560) (`65791b20`)
+- Clarify scoped API and GraphQL assessment (#559) (`cfefb6c9`)
+- Make business logic tests bounded and state-aware (#558) (`dc993eae`)
+- Make injection testing context-specific and controlled (#557) (`dcf443c3`)
+- Clarify web configuration assessment behavior (#555) (`04e53f9c`)
+- Align web authentication testing with A07 guidance (#554) (`9219d904`)
+- Clarify OWASP A02 effective configuration review (#553) (`9e930eb4`)
+- Clarify OWASP A10 exceptional condition handling (#551) (`099dfe48`)
+- Clarify OWASP A09 logging and alerting workflow (#550) (`ae0b3b77`)
+- Clarify OWASP A08 integrity verification boundaries (#549) (`007e01cd`)
+- Clarify OWASP A07 authentication lifecycle (#548) (`3757cc38`)
+- Clarify OWASP A06 secure design workflow (#547) (`036b3915`)
+- Clarify OWASP A05 interpreter-specific defenses (#546) (`ece62ccd`)
+- Clarify OWASP A04 cryptographic failure guidance (#545) (`a88055d0`)
+- Clarify scope of OWASP AppSec references (#543) (`a59e3cda`)
+- Clarify S3 access and data protection controls (#540) (`49d230f9`)
+- Make AWS assessment guidance scoped and evidence based (#539) (`7cf0993b`)
+- Clarify cloud assessment tooling and data handling (#538) (`8f42c3a3`)
+- Clarify authorization and rules of engagement checklist (#537) (`1870909d`)
+- Clarify audit checklist evidence and scope guidance (#536) (`30a669ec`)
+- Clarify blue team detection validation workflow (#535) (`58bad3b7`)
+- Make red team checklist guidance rules of engagement based (#534) (`9bada633`)
+- Make checklist assessor workflow scope and evidence based (#533) (`cfabc90e`)
+- Clarify Active Directory architecture and trust model (#531) (`3ba300dc`)
+- Reframe AD enumeration as controlled inventory (#530) (`f4fc260d`)
+- Make AD assessment checklist evidence-based (#529) (`5b80bf5e`)
+- Make AD hardening guidance staged and version-aware (#528) (`3d5dc3f0`)
+- Clarify Active Directory persistence defenses (#526) (`9f426c64`)
+- Make Active Directory privilege-path guidance defensive (#524) (`b769c6c1`)
+- Reframe AD credential abuse for defenders (#522) (`eda7ebc7`)
+- Map Active Directory risks to defensive controls (#521) (`41dcbc42`)
+- Improve network detection evidence guidance (#520) (`ea5ecb98`)
+- Clarify OSINT and IOC workflows with diagrams (#519) (`5570b5ed`)
+- Replace C2 operator details with defensive detection guidance (#516) (`02b7233c`)
+- Replace risky PowerShell toolkit with scoped inventory guidance (#514) (`211c28ef`)
+- Replace unsafe toolkit with scoped assessment workflow (#513) (`a80925d5`)
+- Replace one-size-fits-all hardening script with staged guidance (#512) (`103577f5`)
+- Replace unscoped scanner with evidence-based network mapping (#511) (`8282f428`)
+- Replace unsafe lab setup with isolation design (#510) (`0258681d`)
+- Improve detection rule pipeline guidance and diagram (#508) (`5f52bd16`)
+- Replace generic blue-team shell checks with review flow (#506) (`ec8d3064`)
+- Replace purple-team attack steps with synthetic exercise (#505) (`6110d18d`)
+- Replace live purple-team scan with safe workflow (#504) (`c8c62b10`)
+- Clarify Snowden surveillance program scope (#503) (`22c5b406`)
+- Clarify Carbanak impact and RDP role (#501) (`3092c199`)
+- Replace WannaCry exploit block with defensive guidance (#498) (`ea0c3d3b`)
+- Clarify Stuxnet ingress and payload claims (#497) (`d5e9dec9`)
+- Clarify Xerox MIC serial field variants (#496) (`4807d605`)
+- Clarify Tesla key-fob research scope (#495) (`74913cc8`)
+- Clarify Onity lock demonstration reliability (#494) (`5750a73d`)
+- Complete EUCLEAK affected-device guidance (#493) (`756c0579`)
+- Clarify Unsaflok case study scope and timeline (#492) (`ea3a265c`)
+- Match cipher toolkit small-caps fallback (#489) (`f4a22d6c`)
+- Explain Unicode normalization and confusables (#487) (`cb5e08b4`)
+- Verify classical cipher history and OTP guidance (#485) (`f2c2ec3a`)
+- Separate Mary Stuart cipher timelines (#483) (`2a06d47c`)
+- Clarify Solo 2 firmware trust and Linux setup (#482) (`ed9d7e49`)
+- Clarify PhantomDrive unlock and secret input (#481) (`156088a7`)
+- Clarify current NIST XTS revision status (#479) (`db2ed06e`)
+- Refresh security-key certification review (#477) (`a6eff34a`)
+- Clarify restricted SMS and voice MFA guidance (#476) (`69494ef0`)
+- Clarify TLS certificate security-strength guidance (#475) (`9c48a8db`)
+- State NIST SHA-1 transition date in algorithm reference (#474) (`588ea441`)
+- Clarify cryptography standards and transition guidance (#473) (`07f1cbf2`)
+- Clarify dependency version evidence in SBOM workflow (#471) (`3bd7cb09`)
+- Clarify Kubernetes authorization scope and PSA modes (#470) (`1a28fdd2`)
+- Clarify Trivy container scan scope and exit behavior (#469) (`28590f60`)
+- Clarify Container Security index tool status and scope (#468) (`0e4c00cf`)
+- Clarify HIPAA scope and California privacy deadlines (#467) (`216343bc`)
+- Clarify current ScubaGear execution prerequisites (#464) (`0eef16eb`)
+- Clarify Google Cloud audit-log defaults and costs (#463) (`34e25940`)
+- Clarify Microsoft Entra log retention guidance (#462) (`6361132b`)
+- Tighten AWS IAM, metadata, and network guidance (#461) (`d810c5d7`)
+- Clarify cloud audit logging defaults and coverage (#460) (`b8c1c231`)
+- Review Space Security user-segment guidance (#457) (`de15cc29`)
+- Review Space Security appendices and references (#456) (`7b056aca`)
+- Review Space Security flight-software guidance (#455) (`3d34d092`)
+- Review Space Security ground segment guidance (#454) (`d269a11b`)
+- Refresh CM5 recovery review status (#451) (`8e1e1887`)
+- Mark retired mobile scripts as inert (#450) (`cc5f2ac8`)
+- Restrict the MobSF example to localhost (#449) (`3bbd0214`)
+- Clarify vx-underground malware intake isolation (#447) (`eb3fffe8`)
+- Clarify Promptfoo evaluation data paths (`76759c6d`)
+- Illustrate context authority and freshness boundaries (`89192c8e`)
+- Ground prompt engineering guidance in evaluation (`ac400bc1`)
+- Clarify AI workspace trust boundaries (`11efe3e3`)
+- Refresh OpenClaw use cases and safety guidance (`fd455459`)
+- Clarify DomainRecon scope and evidence limits (`b205266c`)
+- Make vulnerability reports evidence-led drafts (`e041e249`)
+- Clarify GitHub secret alert handling and response (`b26cdb47`)
+- Record review for OpenClaw PR 423 (`1667b81d`)
+- Make CompanyOSINT source-led and scope bounded (`1025aabd`)
+- Clarify authorization in email exposure review (`e909f59c`)
+- Improve Nmap Analyzer evidence and scope guidance (`41adec94`)
+- Clarify OpenSCAD release and reference attribution (#427) (`309126f0`)
+- Illustrate OpenSCAD transform order (#424) (`16d9ab13`)
+- Audit CloudTrail coverage and Tails backup verification (#422) (`986f1758`)
+- Audit Compose change previews, SQLite recovery and CCSDS links (#421) (`10064134`)
+- Illustrate memory evidence validation before Volatility triage (#415) (`63e5186a`)
+- Chart a reproducible classical cipher period example (#414) (`6af931f3`)
+- Illustrate AI routing and OpenSCAD export decisions (#413) (`392f9edc`)
+- Clarify Pwnagotchi capture retrieval and interface naming (`4fd3bd28`)
+- Keep GPU test build within supported compiler bounds (`fc95126a`)
+- Complete WebAppSecurity index and clarify use notice (`7207aa5a`)
+- Clarify phased CCPA rule deadlines (`2f6e013e`)
+- Clarify Compliance framework versions and evidence scope (`032f434f`)
+- Review AppLocker and Exchange checklists (`a319ce08`)
+- Refresh incident response Wazuh guidance (`a051bc47`)
+- Replace Carbanak script with synthetic tabletop (#396) (`7654da3a`)
+- Make mobile and evasion guidance defensive (#394) (`f3f94b76`)
+- Refocus advanced techniques supplement on defense (#390) (`ae2ec7f1`)
+- Retire unsafe shell and proxy examples (#388) (`d91024a0`)
+- Use the virtual environment without system package override (#387) (`29ea2d17`)
+- Refresh homelab CUDA installation guidance (#381) (`ee1cec8d`)
+- Qualify checklist legal warnings and CFAA penalties (#379) (`e624fea6`)
+- Qualify space security and GNSS legal warnings (#378) (`3162318a`)
+- Isolate Python tools and verify OSINT installers (#377) (`8380493a`)
+- Clarify tradecraft authorization and DNS detection claims (#375) (`42ee40ab`)
+- Clarify local LLM privacy and offline setup (#373) (`364dbc6a`)
+- Qualify onboard Wi-Fi support for uConsole CM4 and CM5 (#374) (`53eadafe`)
+- Disable unsafe credential and command execution demos (#372) (`e062dba2`)
+- Clarify PCI DSS scope and validation (#362) (`790474a3`)
+- Clarify space security RF and legal scope (#337) (`c48c8324`)
+- Separate passive wireless survey from active testing (#336) (`db54b376`)
+- Replace blanket OSINT OPSEC recommendations (#333) (`fea4da87`)
+- Qualify OSINT legal scope and penalty claims (#330) (`1ade8d06`)
+- Clarify OSINT evidence capture and public archive disclosure (#329) (`35038ed7`)
+- Clarify Suricata NFQUEUE scope and failure behavior (#328) (`5fa8fc6b`)
+- Separate SSH tunnel setup and health checks (#324) (`d7a0f107`)
+- Separate container exposure from escape claims (#323) (`6c462f2b`)
+- Separate privacy breach notification triggers (#322) (`faf22589`)
+- Clarify Autopsy and KAPE evidence coverage (#321) (`838fc26c`)
+- Clarify Burp scope safeguards and authorization (#320) (`ad9594be`)
+- Clarify cloud shared responsibility boundaries (#319) (`ef1cd007`)
+- Scope ETL reconciliation claims and clarify overlap limits (#318) (`165b0d5c`)
+- Make hardware threat modeling target-specific (#312) (`5489d2ba`)
+- Index oscilloscope selection visual (`81374ed0`)
+- Qualify boundary scan capabilities (`44179b30`)
+- Tighten protocol connection and access cautions (`2598281e`)
+- Index shunt current measurement diagram (`79a6dfde`)
+- Qualify hardware equipment budget estimates (`0a81effa`)
+- Qualify hardware side-channel and interface claims (`2abd6beb`)
+- Index hardware security workflow diagram (`4c56b386`)
+- Embed hardware security bench overview (`938ceff0`)
+- Restore repository shields in case studies index (`26d46c6f`)
+- Index Tradecraft scope-to-detection diagram (`fd0eac86`)
+- Qualify legal notice and review Tradecraft references (`64bf7916`)
+- Index journalist seizure response visual (`ba5bbdf2`)
+- Clarify VPN tunnel label (`caa24af3`)
+- Index journalist device boundary diagram (`f4e785d6`)
+- Embed source data lifecycle figure (`01cb2279`)
+- Clarify OPSEC egress guidance (`d91658e9`)
+- Index nzyme tap architecture diagram (`1719dbaf`)
+- Index nzyme Wazuh integration diagram (`008d24f0`)
+- Index Kismet Wazuh lab diagram (`5c4419c4`)
+- Clarify endpoint log collection path (`1b6a1c29`)
+- Index Security Onion data flow diagram (`e6615a0a`)
+- Clarify Security Onion components and data flow (`b718dc1c`)
+- Clarify Snort 3 inline mode in diagram (`7b9000dc`)
+- Separate Snort 2 and Snort 3 instructions (`ee97da23`)
+- Index Fail2Ban event flow diagram (`2793098d`)
+- Clarify Fail2Ban scope and backend behavior (`75ab3008`)
+- Expand Cyberdeck build guidance and private implementation roadmap (`e7a8fba2`)
+- audit: improve legacy script triage, link safety and lab review workflows (#193) (`c0fe77c3`)
+- Restore DIY Hardware & Firmware Quick Reference section (`486f9009`)
+- ci: bump DavidAnson/markdownlint-cli2-action from 24.2.0 to 25.0.0 (#154) (`70fe6144`)
+- feat(blue-team): Kismet, nzyme and DIY honeypots reporting to Wazuh (#141) (`2c0582d4`)
+- OSINT catalog: replace the defunct ZoneFile.io entry with NetAPI (its successor) (#127) (`1c4c92ad`)
+- ci: bump actions/setup-python from 7.0.0 to 7.1.0 (#131) (`503834ea`)
+- ci: bump DavidAnson/markdownlint-cli2-action from 20.0.0 to 24.2.0 (#120) (`4eaf7949`)
+- ci: bump actions/setup-python from 5.6.0 to 7.0.0 (#121) (`0278b133`)
+- ci: bump actions/checkout from 4.4.0 to 7.0.1 (#119) (`dd0043cb`)
+- Security/r8 remaining (#122) (`88e157cd`)
+- Security/complete hardening (#116) (`a90a7b92`)
+- Security/followup hardening (#114) (`9fd362dd`)
+- Revise defense and validation sections in OWASP top 10 (#112) (`6a7d3418`)
+- Revise authorization defense and validation details (`278846ef`)
+- Expand ReverseEngineering section index, part hub, and IDA appendix (`7bea757a`)
+- Enhance Purpose section header with emoji (`56f17e3d`)
+- Revise HackRF Audit Playbook references and date (`8a862f93`)
+- Revise header in PARROT-CM5.md (`56ce5458`)
+- Replace 'Hello World' with 'Goodbye World' (`e1cf8ca1`)
+- Refine language and punctuation in openbsd_pf.md (`b1f6c893`)
+- Enhance OSSEC section with Wazuh details (`5c5b16e7`)
+- Refine punctuation in HoneyPi and T-Pot descriptions (`646721d0`)
+- Enhance description for Nzyme WiFi IDS (`f97602e9`)
+- Enhance SDR section with more application details (`bfe42cb7`)
+- Revise focus areas in subghz.md and rfid.md (`a4278dab`)
+- Revise description in subghz.md (`cc5f6f72`)
+- audit(scope 2/4): HardwareHacking, AI + remaining domains — review complete (#52) (`89111d20`)
+- audit(scope 2/4): SDR/RF domain review (#48) (`f580e0bb`)
+- audit(scope 2/4): OSINT domain review + repo-wide SANS link sweep (#46) (`9594d01a`)
+- audit(scope 2/4): Tradecraft domain review (#44) (`30a649ef`)
+- audit(scope 2/4): IncidentResponse SIEM + log aggregation review (#42) (`fef43f76`)
+- audit(scope 2/4): IncidentResponse Endpoint-Visibility review (#40) (`e51cedc4`)
+- ci: open a PR for CHANGELOG.md instead of pushing to main (#21) (`81ab5949`)
+- Clarify BinaryEdge description in OSINT tools catalog (`439acd61`)
+- Reorder OSINT tools in the catalog (`a500657c`)
+- Revise legal references and enhance toolkit links (`b51c1bf5`)
+- Revise playbook section titles and descriptions (`a4a14c40`)
+- Modify title of Linux cheat sheet for clarity (`0883e2ca`)
+- Clarify Debian reference in Linux cheat sheet (`9dd3da89`)
+- Simplify OSINT Cheat Sheet description (`e77c822a`)
+- Refine title and emphasize verification note (`72ce0633`)
+- Replace em-dashes reintroduced by remote merge (42 files) (`f5a910e9`)
+- Replace all em-dashes (—) with hyphens (-) across entire repo (`a338554b`)
+- HardwareHacking: point XGecu link at the actual download page + mirror (`df2ff718`)
+- Flag stale major-version pins in elk_stack.md and graylog.md (`73c6bf4a`)
+- HardwareHacking batch 1: 7 hardware tool files (`512b5467`)
+- Enhance Python cheat sheet with detailed sections (`4b0d94c0`)
+- Enhance LinuxCheatSheet with detailed sections (`cb357f8f`)
+- Enhance Pwnagotchi cheatsheet with detailed sections (`5d25aeaf`)
+- Revise WiFi Marauder Cheat Sheet for v1.8.9+ (`a2e452d7`)
+- Revise HCXTools & Hashcat cheat sheet for clarity (`2cf20cb2`)
+- Revise BlackArch post-install setup instructions (`725500d4`)
+- Enhance c2-frameworks.md with checklist (`7db24a3f`)
+- Enhance active-directory.md with quick-reference checklists (`8db63876`)
+- Enhance Purple Team Playbook with detailed sections (`b4c7c2e0`)
+- Enhance Purple Team Playbook with detailed sections (`7d9b46ea`)
+- Revise purpose and scope in PurpleTeam_Simple.md (`3f7d0b94`)
+- Enhance unauthorized access investigation playbook (`e89ed5cc`)
+- Enhance SOP for phishing email analysis (`5ef5d0fb`)
+- Enhance GitHubPlaybooks.md with introduction and goals (`e1ee2deb`)
+- Enhance Windows Privilege Escalation checklist content (`fee7d28b`)
+- Revise Windows Build Review Checklist content (`08f3b2f1`)
+- Enhance Windows Build Review Checklist with details (`661800f6`)
+- Enhance Windows persistence checklist with details (`1d9ef4b9`)
+- Enhance Microsoft Exchange checklist with detailed context (`b779eb7a`)
+- Enhance Linux Privilege Escalation checklist details (`45e0d3d4`)
+- Enhance Environment Breakout Checklist details (`18c1fc5a`)
+- Revise checklist for Domain Persistence techniques (`1bdfc9b3`)
+- Change header format for LOLBins deep-dive link (`472de62a`)
+- Enhance Command and Control checklist details (`ff3f42c6`)
+- Enhance Active Directory checklist with detailed sections (`8e1f205e`)
+- Enhance Android Applications Checklist details (`9e2bcae8`)
+- Improve formatting of Android applications checklist (`fa19701b`)
+- Format references as subheadings in Active Directory.md (`fb63e681`)
+- Format AppLocker markdown header for consistency (`2b98855b`)
+- Format companion deep-dive section header (`e625f373`)
+- Format blue-team companion section with heading (`6de2b880`)
+- Format deep-dive links into bullet points (`83dc033f`)
+- Format the deep-dive link in Command and Control (`f0cdea3e`)
+- Change repository clone and directory for quick start (`ead027ab`)
+- Revise Windows Build Review Checklist with links and disclaimers (`c4fd301c`)
+- Revise VoIP Checklist with links and usage warnings (`67c32729`)
+- Enhance Persistence.md with links and usage warnings (`19c0414e`)
+- Enhance Linux Privilege Escalation checklist with links (`fe75066a`)
+- Enhance Command and Control checklist with links (`6e87dcac`)
+- Revise AppLocker Bypass checklist for clarity (`4f8ce0fe`)
+- Include responsible use disclaimer in AppLocker.md (`0f5899f7`)
+- Self-heal dpkg/apt state at start of phase_aio (`a78892fd`)
+- Fail fast in phase_aio when hackergadgets-uconsole-aio-board is missing (v1.3) (`1d40fe7e`)
+- Enhance meshtastic-mui installation with recovery steps (`bb2f71ce`)
+- Implement ADS-B Tracking installation in setup script (`14719d01`)
+- Implement ADS-B Tracking installation in setup script (`1bf1d14f`)
+- Expand Part IV with SATCOM and GNSS security details (`ea092df2`)
+- Expand Part II with ground segment details and security (`18265806`)
+- Revise installation instructions for Kali tools (`09fa0da5`)
+- Refine script header in nvidia_gpu_tester.py (`4540b8b5`)
+- Enhance install_testbench_tools.sh with error handling (`4ea366ec`)
+- Implement banner display for GPU diagnostics (`347b9d9e`)
+- Implement nvidia_gpu_tester.py for GPU testing (`954c24e5`)
+- Replace 'nvidia-smi' with 'nvidia-utils' in package list (`febc514b`)
+- Modify GPU tools section and sensor detection instructions (`73113be1`)
+- Revise installation instructions in Manjaro test bench (`df7141a5`)
+- Change report directory to current working directory (`1f8e8139`)
+- Improve description of references.txt (`cc79a1b4`)
+- Enhance changelog generator functionality (`96fcea69`)
+- Enhance Volatility 3 cheatsheet with detailed commands (`9d315ad9`)
+- Refine DIY PenTesting hardware description (`a66a1fe4`)
+- removing books (`1d64fdb4`)
+- PDF Books (`27e0360b`)
 
 ## 📂 Files Touched
 <details>
 <summary>Click to view full file list</summary>
 
+- `.github/SECURITY.md`
+- `README.md`
+- `OSINT/OSINT_TOOLS_CATALOG.md`
+- `.github/workflows/network-cli.yml`
+- `.gitignore`
+- `Documentation/Network-CLI/cheat-sheet.md`
+- `Documentation/Network-CLI/check-point-gaia.md`
+- `Documentation/Network-CLI/cisco-asa.md`
+- `Documentation/Network-CLI/fortios.md`
+- `Documentation/Network-CLI/frrouting.md`
+- `Documentation/Network-CLI/labs/README.md`
+- `Documentation/Network-CLI/labs/check_page_commands.py`
+- `Documentation/Network-CLI/labs/containerlab-ospf/nclab-ospf.clab.yml`
+- `Documentation/Network-CLI/labs/containerlab-ospf/r1/vtysh.conf`
+- `Documentation/Network-CLI/labs/containerlab-ospf/r2/vtysh.conf`
+- `Documentation/Network-CLI/labs/lab-platforms.md`
+- `Documentation/Network-CLI/labs/netns-routed/collect-with-netkit.sh`
+- `Documentation/Network-CLI/labs/page-command-profiles.json`
+- `Documentation/Network-CLI/labs/requirements-kathara-lab.txt`
+- `Documentation/Network-CLI/labs/test_check_page_commands.py`
+- `Documentation/Network-CLI/labs/test_validate_labs.py`
+- `Documentation/Network-CLI/linux-networking.md`
+- `Documentation/Network-CLI/openbsd.md`
+- `Documentation/Network-CLI/opnsense.md`
+- `Documentation/Network-CLI/palo-alto-pan-os.md`
+- `Documentation/Network-CLI/pfsense.md`
+- `Documentation/Network-CLI/printables/README.md`
+- `Documentation/Network-CLI/printables/build_printables.py`
+- `Documentation/Network-CLI/printables/evidence-worksheet.html`
+- `Documentation/Network-CLI/printables/protocol-numbers.html`
+- `Documentation/Network-CLI/printables/router-firewall-commands.html`
+- `Documentation/Network-CLI/printables/sheets.json`
+- `Documentation/Network-CLI/printables/subnet-mtu.html`
+- `Documentation/Network-CLI/printables/switch-commands.html`
+- `Documentation/Network-CLI/printables/test_build_printables.py`
+- `Documentation/Network-CLI/printables/troubleshooting-triage.html`
+- `Documentation/Network-CLI/printables/wireshark-filters.html`
+- `Documentation/Network-CLI/protocols/README.md`
+- `Documentation/Network-CLI/protocols/capture_check.py`
+- `Documentation/Network-CLI/protocols/ethernet-vlan.md`
+- `Documentation/Network-CLI/protocols/filter-matches.json`
+- `Documentation/Network-CLI/protocols/ipv4-icmp.md`
+- `Documentation/Network-CLI/protocols/synthetic_capture.py`
+- `Documentation/Network-CLI/protocols/test_synthetic_capture.py`
+- `Documentation/Network-CLI/protocols/wireshark-filters.tsv`
+- `Documentation/Network-CLI/sonicwall-sonicos.md`
+- `Documentation/Network-CLI/toolkit/README.md`
+- `Documentation/Network-CLI/toolkit/netkit/collect.py`
+- `Documentation/Network-CLI/troubleshooting/ipv6.md`
+- `Documentation/Network-CLI/troubleshooting/nat.md`
+- `Documentation/Network-CLI/troubleshooting/vlan.md`
+- `Documentation/Network-CLI/troubleshooting/vpn.md`
+- `Documentation/Network-CLI/windows-networking.md`
+- `OSINT/Playbook/tools_api.md`
+- `OSINT/awesome-osint-list-curated.md`
+- `.github/workflows/README.md`
+- `DOCUMENTATION_INDEX.md`
+- `Documentation/Network-CLI/README.md`
+- `Documentation/Network-CLI/arista-eos.md`
+- `Documentation/Network-CLI/automation-labs.md`
+- `Documentation/Network-CLI/cisco-business.md`
+- `Documentation/Network-CLI/dell-os10.md`
+- `Documentation/Network-CLI/labs/containerlab-ospf/r1/daemons`
+- `Documentation/Network-CLI/labs/containerlab-ospf/r1/frr.conf`
+- `Documentation/Network-CLI/labs/containerlab-ospf/r2/daemons`
+- `Documentation/Network-CLI/labs/containerlab-ospf/r2/frr.conf`
+- `Documentation/Network-CLI/labs/kathara-routed/lab.conf`
+- `Documentation/Network-CLI/labs/kathara-routed/pc1.startup`
+- `Documentation/Network-CLI/labs/kathara-routed/pc2.startup`
+- `Documentation/Network-CLI/labs/kathara-routed/r1.startup`
+- `Documentation/Network-CLI/labs/mininet-routed/topo.py`
+- `Documentation/Network-CLI/labs/netns-routed/lab.sh`
+- `Documentation/Network-CLI/labs/validate_labs.py`
+- `Documentation/Network-CLI/open-vswitch.md`
+- `Documentation/Network-CLI/protocols/arp.md`
+- `Documentation/Network-CLI/protocols/bgp.md`
+- `Documentation/Network-CLI/protocols/dhcp.md`
+- `Documentation/Network-CLI/protocols/dns.md`
+- `Documentation/Network-CLI/protocols/filter_catalog.py`
+- `Documentation/Network-CLI/protocols/ipsec-ike.md`
+- `Documentation/Network-CLI/protocols/ipv6-ndp.md`
+- `Documentation/Network-CLI/protocols/lldp-lacp.md`
+- `Documentation/Network-CLI/protocols/ospf.md`
+- `Documentation/Network-CLI/protocols/stp.md`
+- `Documentation/Network-CLI/protocols/tcp-udp.md`
+- `Documentation/Network-CLI/protocols/tunnels.md`
+- `Documentation/Network-CLI/proxmox-ve.md`
+- `Documentation/Network-CLI/sonic.md`
+- `Documentation/Network-CLI/toolkit/fixtures/firewall/clean-rules.json`
+- `Documentation/Network-CLI/toolkit/fixtures/firewall/lab-fw1-rules.json`
+- `Documentation/Network-CLI/toolkit/fixtures/inventory.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-fw1/interfaces.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-fw1/manifest.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-fw1/neighbors.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-fw1/routes.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-fw1/version.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-fw1/vlans.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-rtr1/bridge_vlan.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-rtr1/ip_address.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-rtr1/ip_link.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-rtr1/ip_route.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-rtr1/ip_route6.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-rtr1/manifest.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-rtr1/uname.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw1/manifest.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw1/show_interfaces_counters_errors.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw1/show_interfaces_status.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw1/show_ip_route.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw1/show_lldp_neighbors_detail.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw1/show_running-config.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw1/show_version.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw1/show_vlan_brief.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw2/manifest.json`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw2/show_interfaces_counters_errors.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw2/show_interfaces_status.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw2/show_ip_route.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw2/show_lldp_neighbors_detail.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw2/show_running-config.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw2/show_version.txt`
+- `Documentation/Network-CLI/toolkit/fixtures/snapshots/lab-sw2/show_vlan_brief.txt`
+- `Documentation/Network-CLI/toolkit/netkit/__init__.py`
+- `Documentation/Network-CLI/toolkit/netkit/__main__.py`
+- `Documentation/Network-CLI/toolkit/netkit/backups.py`
+- `Documentation/Network-CLI/toolkit/netkit/checks.py`
+- `Documentation/Network-CLI/toolkit/netkit/cli.py`
+- `Documentation/Network-CLI/toolkit/netkit/firewall.py`
+- `Documentation/Network-CLI/toolkit/netkit/health.py`
+- `Documentation/Network-CLI/toolkit/netkit/inventory.py`
+- `Documentation/Network-CLI/toolkit/netkit/parse_ios.py`
+- `Documentation/Network-CLI/toolkit/netkit/parse_linux.py`
+- `Documentation/Network-CLI/toolkit/netkit/platforms.py`
+- `Documentation/Network-CLI/toolkit/netkit/redact.py`
+- `Documentation/Network-CLI/toolkit/netkit/report.py`
+- `Documentation/Network-CLI/toolkit/netkit/snapshots.py`
+- `Documentation/Network-CLI/toolkit/netkit/topology.py`
+- `Documentation/Network-CLI/toolkit/netkit/util.py`
+- `Documentation/Network-CLI/toolkit/tests/__init__.py`
+- `Documentation/Network-CLI/toolkit/tests/helpers.py`
+- `Documentation/Network-CLI/toolkit/tests/test_backups.py`
+- `Documentation/Network-CLI/toolkit/tests/test_cli.py`
+- `Documentation/Network-CLI/toolkit/tests/test_collect.py`
+- `Documentation/Network-CLI/toolkit/tests/test_inventory.py`
+- `Documentation/Network-CLI/toolkit/tests/test_parsers.py`
+- `Documentation/Network-CLI/toolkit/tests/test_snapshots_checks.py`
+- `Documentation/Network-CLI/toolkit/tests/test_topology_firewall.py`
+- `Documentation/Network-CLI/tp-link-omada.md`
+- `Documentation/Network-CLI/troubleshooting/README.md`
+- `Documentation/Network-CLI/troubleshooting/check_commands.py`
+- `Documentation/Network-CLI/troubleshooting/connectivity.md`
+- `Documentation/Network-CLI/troubleshooting/dns-dhcp.md`
+- `Documentation/Network-CLI/troubleshooting/mtu.md`
+- `Documentation/Network-CLI/troubleshooting/performance.md`
+- `Documentation/Network-CLI/troubleshooting/routing.md`
+- `Documentation/Network-CLI/troubleshooting/stp.md`
+- `Documentation/Network-CLI/troubleshooting/test_check_commands.py`
+- `Documentation/README.md`
+- `Documentation/VPN.md`
+- `Documentation/dns-hijacking-secure-dns.md`
+- `Documentation/mitm-detection-prevention.md`
+- `Documentation/network-segmentation-dmz-acl-vlan.md`
+- `Documentation/network-taps-and-packet-visibility.md`
+- `Documentation/virtualmachines.md`
+- `Documentation/wireshark-cheatsheet.md`
+- `Documentation/wireshark-master-filters.md`
+- `Documentation/wireshark.md`
+- `Homelab/proxmox-security-monitoring-visibility.md`
+- `IncidentResponse/Firewalls/openbsd_pf.md`
+- `IncidentResponse/HoneyPot/proxmox-vm-honeynet.md`
+- `PlayBooks/NetworkAuditPlayBook.md`
+- `PlayBooks/README.md`
+- `START_HERE.md`
+- `Homelab/README.md`
+- `AI/ai-workspaces-notebooks-and-assistants.md`
+- `Documentation/WiFiMarauder_Guide.md`
+- `Hardening/linux-and-macos-hardening.md`
+- `Tradecraft/osint-threat-intel.md`
+- `.github/CONTRIBUTING.md`
+- `.github/ISSUE_TEMPLATE/verification_finding.md`
+- `.github/PULL_REQUEST_TEMPLATE.md`
+- `.github/dependabot.yml`
+- `.github/workflows/content-freshness.yml`
+- `.github/workflows/maintenance-triage.yml`
+- `.github/workflows/rust-labs.yml`
+- `AI/AnythingLLM/flow-cve_lookup.md`
+- `AI/README.md`
+- `Data-Engineering/CLI-Programming/README.md`
+- `Data-Engineering/CLI-Programming/language-and-interoperability.md`
+- `Data-Engineering/CLI-Programming/recipes-and-templates.md`
+- `Data-Engineering/CLI-Programming/script-map.md`
+- `Documentation/Aircrack-ng_Commands.md`
+- `Documentation/ArchLinux_CheatSheet.md`
+- `Documentation/CANARY-DETECTION-VALIDATOR.md`
+- `Documentation/LAB-VERIFICATION-MATRIX.md`
+- `Documentation/LinuxCheatSheet.md`
+- `Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md`
+- `Documentation/WifiMarauder_CheatSheet.md`
+- `Documentation/devhints-cli-field-reference.md`
+- `Documentation/guide-navigation-and-visual-expansion.md`
+- `Documentation/pwnagotchi_cheatsheet.md`
+- `Documentation/references.md`
+- `GLOSSARY.md`
+- `IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md`
+- `IncidentResponse/Digital-Forensics/README.md`
+- `IncidentResponse/Digital-Forensics/pnwc-winpe-recovery-triage.md`
+- `IncidentResponse/Recovery/labs/dependency-plan/README.md`
+- `Makefile`
+- `OSINT/OSINT_CHEATSHEET.md`
+- `OSINT/Playbook/README.md`
+- `OSINT/README.md`
+- `OSINT/docs/FAQ.md`
+- `OSINT/docs/TROUBLESHOOTING.md`
+- `PDF/README.md`
+- `PlayBooks/HackRFAuditPlayBook.md`
+- `Programming/Handbook/README.md`
+- `Programming/Handbook/compiler-optimization-and-caching.md`
+- `Programming/README.md`
+- `Programming/Rust/README.md`
+- `Programming/Rust/cargo-crates-and-supply-chain.md`
+- `Programming/Rust/labs/.gitignore`
+- `Programming/Rust/labs/Cargo.lock`
+- `Programming/Rust/labs/Cargo.toml`
+- `Programming/Rust/labs/README.md`
+- `Programming/Rust/labs/clippy.toml`
+- `Programming/Rust/labs/crates/entropy-inspector/Cargo.toml`
+- `Programming/Rust/labs/crates/entropy-inspector/src/lib.rs`
+- `Programming/Rust/labs/crates/entropy-inspector/src/main.rs`
+- `Programming/Rust/labs/crates/integrity-manifest/Cargo.toml`
+- `Programming/Rust/labs/crates/integrity-manifest/src/lib.rs`
+- `Programming/Rust/labs/crates/integrity-manifest/src/main.rs`
+- `Programming/Rust/labs/crates/log-triage/Cargo.toml`
+- `Programming/Rust/labs/crates/log-triage/src/lib.rs`
+- `Programming/Rust/labs/crates/log-triage/src/main.rs`
+- `Programming/Rust/labs/crates/log-triage/tests/fixture.rs`
+- `Programming/Rust/labs/crates/loopback-port-check/Cargo.toml`
+- `Programming/Rust/labs/crates/loopback-port-check/src/lib.rs`
+- `Programming/Rust/labs/crates/loopback-port-check/src/main.rs`
+- `Programming/Rust/labs/deny.toml`
+- `Programming/Rust/labs/fixtures/synthetic-ssh-auth.txt`
+- `Programming/Rust/project-ideas.md`
+- `Programming/Rust/rust-fundamentals-for-security.md`
+- `Programming/Rust/rust-in-security-tooling.md`
+- `Programming/Rust/secure-rust-development.md`
+- `Programming/complete-programs.md`
+- `Programming/development-environment.md`
+- `Programming/development-techniques.md`
+- `Programming/development-workflow.md`
+- `Programming/languages-compared.md`
+- `Programming/program-lifecycle-and-cleanup.md`
+- `Programming/script-index.md`
+- `Programming/security-and-operations-uses.md`
+- `Programming/testing-and-delivery.md`
+- `Programming/tools/build_script_index.py`
+- `Repo-Reports/AUDIT_FINDINGS.md`
+- `Repo-Reports/AUDIT_REPORT.md`
+- `Repo-Reports/README.md`
+- `Repo-Reports/REVIEW_2026-11-19.md`
+- `Repo-Reports/REVIEW_2026-11-28.md`
+- `Repo-Reports/SECURITY_REMEDIATION_PLAN.md`
+- `Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md`
+- `Repo-Reports/audits/EXPANSION-REVIEW-2026-11-29.md`
+- `Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.json`
+- `Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md`
+- `Repo-Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md`
+- `Repo-Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md`
+- `Repo-Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json`
+- `Repo-Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md`
+- `Repo-Reports/audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md`
+- `Repo-Reports/audits/README.md`
+- `Repo-Reports/audits/VISUAL-AUDIT-2026-11-02.md`
+- `Repo-Reports/maintenance/AUDIT-QUEUE-DISPOSITIONS.json`
+- `Repo-Reports/maintenance/BRANCH-PROTECTION-SETUP.md`
+- `Repo-Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md`
+- `Repo-Reports/maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md`
+- `Repo-Reports/maintenance/README.md`
+- `Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md`
+- `Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md`
+- `ReverseEngineering/README.md`
+- `SDR/hackrf.md`
+- `SDR/nanovna/07-quick-reference.md`
+- `SDR/nanovna/README.md`
+- `STYLE_GUIDE.md`
+- `Scripts/Bash/bash_scripting_cheat-sheet.md`
+- `Scripts/GO/ARCHIVE-INVENTORY.md`
+- `Scripts/GO/README.md`
+- `Scripts/README.md`
+- `assets/README.md`
+- `cybersecurity_cliff_notes.md`
+- `firmware-hardware-compatibility.md`
+- `tools/content_freshness_audit.py`
+- `tools/repository_quality_audit.py`
+- `tools/tests/test_audit_manifests.py`
+- `tools/tests/test_content_freshness.py`
+- `tools/tests/test_repository_quality_audit.py`
+- `tools/tests/test_visual_guides.py`
+- `Cloud/Identity/identity-incident-response.md`
+- `Documentation/awesome-hacking-collections-integration.md`
+- `Hardening/email-authentication-and-bec.md`
+- `Hardening/ot-ics-security.md`
+- `HardwareHacking/medical-device-security.md`
+- `IncidentResponse/threat-hunting.md`
+- `Mobile/README.md`
+- `Reports/AUDIT_FINDINGS.md`
+- `Reports/REVIEW_2026-11-19.md`
+- `Reports/REVIEW_2026-11-28.md`
+- `Reports/SECURITY_REMEDIATION_PLAN.md`
+- `Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md`
+- `Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md`
+- `Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md`
+- `Reports/maintenance/HTTP-LINKS-CLASSIFICATION.md`
+- `Reports/maintenance/MARKDOWN-COMPLETENESS-DISPOSITIONS.md`
+- `ReverseEngineering/vx-underground.md`
+- `Tradecraft/av-edr-evasion.md`
+- `Documentation/evil_m5.md`
+- `IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md`
+- `Documentation/Network-CLI/aruba-aos-cx.md`
+- `Documentation/Network-CLI/aruba-aos8.md`
+- `Documentation/Network-CLI/cisco-ios-xr.md`
+- `Documentation/Network-CLI/cisco-nx-os.md`
+- `Documentation/Network-CLI/configuration-management.md`
+- `Documentation/Network-CLI/labs/config_drift.py`
+- `Documentation/Network-CLI/labs/fixtures/intended.txt`
+- `Documentation/Network-CLI/labs/fixtures/observed.txt`
+- `Documentation/Network-CLI/labs/test_config_drift.py`
+- `Documentation/Network-CLI/python-network-automation.md`
+- `Documentation/Network-CLI/vyos.md`
+- `Documentation/Network-CLI/edgeos.md`
+- `Documentation/Network-CLI/juniper-junos.md`
+- `Documentation/Network-CLI/unifi.md`
+- `Documentation/Network-CLI/cisco-ios-xe.md`
+- `Documentation/Network-CLI/mikrotik-routeros.md`
+- `Documentation/Network-CLI/openwrt.md`
+- `Checklists/Defense-Evasion.md`
+- `Checklists/README.md`
+- `Compliance/README.md`
+- `Compliance/cmmc.md`
+- `Compliance/frameworks.md`
+- `Compliance/hipaa-security-rule.md`
+- `Documentation/hcxtoolshashcat.md`
+- `ENHANCED_MASTER_GUIDE.md`
+- `Hardening/README.md`
+- `Hardening/deepfake-and-voice-clone-defense.md`
+- `Hardening/security-awareness-and-phishing-simulation.md`
+- `Hardening/small-business-security-program.md`
+- `Hardening/vendor-and-third-party-risk.md`
+- `Hardening/zero-trust-architecture.md`
+- `HardwareHacking/README.md`
+- `HardwareHacking/automotive-can-bus-security.md`
+- `Homelab/workflows/self-hosted_network_attacks.md`
+- `IncidentResponse/DetectionEngineering/README.md`
+- `IncidentResponse/Endpoint-Visibility/Linux/osquery.md`
+- `IncidentResponse/README.md`
+- `OPSEC/OPSEC_guide.md`
+- `PlayBooks/ransomware-response-playbook.md`
+- `ReverseEngineering/dynamic-malware-analysis.md`
+- `AI/verification-and-ai-audits.md`
+- `Rust/rust-fundamentals-for-security.md`
+- `Hardening/vulnerability-and-patch-management.md`
+- `Hardening/windows-endpoint-hardening.md`
+- `CaseStudies/README.md`
+- `CaseStudies/history-of-cybersecurity.md`
+- `CaseStudies/zodiac-killer-ciphers.md`
+- `Cryptography/Classical/README.md`
+- `Cryptography/Classical/zodiac-ciphers.md`
+- `Cryptography/README.md`
+- `CaseStudies/notable-hackers-and-researchers.md`
+- `Cabling/fiber-optics-and-transceivers.md`
+- `Cabling/installation-environments.md`
+- `CaseStudies/kevin-mitnick-investigation.md`
+- `HardwareTesting/py/amd_gpu_tester.py`
+- `HardwareTesting/py/nvidia_gpu_tester.py`
+- `HardwareTesting/py/old/nvidia_gpu_tester.py`
+- `HardwareTesting/py/standalone_gpu_tester.py`
+- `CaseStudies/moonlight-maze.md`
+- `CaseStudies/morris-worm-1988.md`
+- `CaseStudies/operation-aurora-2009-2010.md`
+- `CaseStudies/operation-sundevil-1990.md`
+- `CaseStudies/rsa-securid-breach-2011.md`
+- `CaseStudies/solar-sunrise-1998.md`
+- `CaseStudies/stalking-the-wily-hacker.md`
+- `Cloud/Identity/README.md`
+- `Cryptography/security-keys-passkeys.md`
+- `IncidentResponse/Endpoint-Visibility/README.md`
+- `IncidentResponse/IDS&IPS/readme.md`
+- `IncidentResponse/SIEM/README.md`
+- `OPSEC/press-freedom/README.md`
+- `PlayBooks/sop_phishing_analysis.md`
+- `WebAppSecurity/README.md`
+- `IncidentResponse/HoneyPot/readme.md`
+- `AI/ai-evaluation-and-regression-testing.md`
+- `AI/milestones-and-acceptance-criteria.md`
+- `AI/multi-agent-orchestration.md`
+- `AI/notes-hooks-and-automation.md`
+- `AI/offline-llm.md`
+- `ContainerSecurity/ci-cd-threat-model-and-github-actions.md`
+- `ContainerSecurity/signing-and-provenance.md`
+- `HardwareHacking/CircuitDesign/README.md`
+- `Programming/Handbook/ai-development-operating-model.md`
+- `Programming/Handbook/code-intelligence-and-builds.md`
+- `Programming/Handbook/local-ai-coding-benchmarks.md`
+- `Programming/Handbook/multi-agent-development.md`
+- `Programming/Handbook/project-playbooks.md`
+- `Programming/Handbook/project-templates.md`
+- `Programming/Handbook/release-engineering.md`
+- `Programming/Handbook/reusable-ai-development-skills.md`
+- `Programming/Handbook/spec-and-test-driven-ai.md`
+- `Programming/ai-assisted-development.md`
+- `AI/agent-project-workflows.md`
+- `Algorithms/README.md`
+- `ContainerSecurity/software-supply-chain-assessment.md`
 - `Cyberdeck/README.md`
+- `HardwareTesting/README.md`
+- `Programming/Handbook/advanced-patterns.md`
+- `Programming/templates/README.md`
+- `Programming/labs/README.md`
+- `Programming/programs/lab_lifecycle.py`
+- `Programming/programs/test_lab_lifecycle.py`
+- `Reports/audits/PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md`
+- `Reports/audits/README.md`
+- `Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md`
+- `Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md`
+- `Rust/README.md`
+- `ContainerSecurity/README.md`
+- `OPSEC/README.md`
+- `Programming/code-recipes.md`
+- `Programming/common-traits.md`
+- `AI/AnythingLLM/README.md`
+- `AI/AnythingLLM/anything_llm_agentflows.md`
+- `CAD/OpenSCAD/01-fundamentals.md`
+- `Checklists/Linux-Privilege-Escalation.md`
+- `Checklists/Persistence.md`
+- `Checklists/Windows-Privilege-Escalation.md`
+- `Checklists/command-and-control.md`
+- `Cloud/azure.md`
+- `Data-Engineering/Phase1/README.md`
+- `Data-Engineering/Phase1/etl_elt_pipeline_design.md`
+- `Data-Engineering/Phase1/sql_data_modeling.md`
+- `Documentation/Locksport.md`
+- `Documentation/arduinoIDE.md`
+- `Documentation/bjorn_pi.md`
+- `Documentation/blackarch.md`
+- `Documentation/bruce_firmware.md`
+- `Documentation/flipper_zero_guide.md`
+- `Documentation/vscode.md`
+- `HardwareTesting/py/README.md`
+- `Homelab/HomeLab_Setup.md`
+- `IncidentResponse/Endpoint-Visibility/Linux/auditd_syslog.md`
+- `IncidentResponse/Endpoint-Visibility/Windows/sysmon.md`
+- `IncidentResponse/IDS&IPS/snort.md`
+- `IncidentResponse/SIEM/elk_stack.md`
+- `IncidentResponse/SIEM/splunk.md`
+- `IncidentResponse/log_agg.md`
+- `OSINT/OSINT_GUIDE.md`
+- `OSINT/Playbook/investigation_guide.md`
+- `OSINT/Playbook/scripts/README.md`
+- `OSINT/Playbook/scripts/scammer_audit.sh`
+- `OSINT/TSURUGI_LINUX_OSINT_GUIDE.md`
+- `OSINT/docs/COMPATIBILITY.md`
+- `OSINT/scripts/Domain_IP_Recon.md`
+- `OSINT/scripts/Email_OSINT.md`
+- `OSINT/scripts/Phone_OSINT.md`
+- `PlayBooks/BlueTeam_IncResp_Enhanced.md`
+- `PlayBooks/PurpleTeam_Detailed.md`
+- `PlayBooks/PurpleTeam_Multi-Scrip.md`
+- `PlayBooks/cybersecurity_playbooks.md`
+- `PlayBooks/unauth_access.md`
+- `SDR/nanovna/01-hardware-and-setup.md`
+- `SDR/nanovna/04-antenna-testing.md`
+- `SDR/nanovna/05-antenna-tuning.md`
+- `SDR/nanovna/06-cables-filters-other-uses.md`
+- `SDR/nanovna/09-worked-examples-by-band.md`
+- `SDR/sdr.md`
+- `SPECIALIZED_TOPICS_GUIDE.md`
+- `SpaceSecurity/Appendices.md`
+- `SpaceSecurity/PartI.md`
+- `SpaceSecurity/PartII.md`
+- `SpaceSecurity/README.md`
+- `assets/imageplacement.md`
+- `uConsole/CM4-SETUP.md`
+- `uConsole/CM5-SETUP.md`
+- `uConsole/README.md`
+- `ultimate_cybersecurity_master_guide.md`
+- `AI/mcp-tooling-and-permissions.md`
+- `Homelab/windows-security-workstation.md`
+- `Rust/secure-rust-development.md`
+- `Documentation/sbc-radio-addon-compatibility.md`
+- `HardwareHacking/Chapter4.md`
+- `HardwareHacking/Chapter5.md`
+- `Tradecraft/active-directory.md`
+- `assets/CPACorrelationProcess.jpg`
+- `assets/SPAonRSA.jpg`
+- `assets/ad_attack_paths.png`
+- `assets/cc1101-reference-cheatsheet.jpg`
+- `assets/diagrams/cc1101-quick-reference.svg`
+- `assets/diagrams/cpa-correlation-power-analysis-flow.svg`
+- `assets/diagrams/kerberos-attack-paths.svg`
+- `assets/diagrams/spa-square-and-multiply-trace.svg`
+- `HardwareHacking/Chapter2.md`
+- `NOTICE.md`
+- `assets/JTAG.jpg`
+- `assets/SPI.jpg`
+- `assets/ShuntSetup.jpg`
+- `assets/UART.jpg`
+- `assets/diagrams/i2c-write-address-0x50.svg`
+- `assets/diagrams/jtag-tap-state-machine.svg`
+- `assets/diagrams/spi-modes-cpol-cpha.svg`
+- `assets/diagrams/uart-8n1-frame-0x55.svg`
+- `assets/i2c.jpg`
+- `Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md`
+- `LEGAL.md`
+- `LICENSE`
+- `LICENSE-CODE`
+- `Reports/README.md`
+- `Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md`
+- `Reports/audits/EXPANSION-REVIEW-2026-11-29.md`
+- `Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.json`
+- `Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md`
+- `Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json`
+- `Reports/audits/VISUAL-AUDIT-2026-11-02.md`
+- `Reports/maintenance/AUDIT-QUEUE-DISPOSITIONS.json`
+- `Reports/maintenance/BRANCH-PROTECTION-SETUP.md`
+- `Reports/maintenance/README.md`
+- `assets/VISUAL-AUDIT-2026-11-02.md`
+- `.github/workflows/auto_changelog.yml`
+- `.github/workflows/cad-mechanisms.yml`
+- `.github/workflows/cm5-parrot-checks.yml`
+- `.github/workflows/code-quality.yml`
+- `.github/workflows/cyberdeck-public.yml`
+- `.github/workflows/detection-lab.yml`
+- `.github/workflows/documentation-discoverability.yml`
+- `.github/workflows/duplicate-sections.yml`
+- `.github/workflows/guide-tests.yml`
+- `.github/workflows/housekeeping.yml`
+- `.github/workflows/identity-detections.yml`
+- `.github/workflows/k8s-admission-lab.yml`
+- `.github/workflows/link-check.yml`
+- `.github/workflows/markdown-numbered-lists.yml`
+- `.github/workflows/markdownlint.yml`
+- `.github/workflows/programming-section.yml`
+- `.github/workflows/recovery-dependency-plan.yml`
+- `.github/workflows/recovery-lab.yml`
+- `.github/workflows/repository-quality-inventory.yml`
+- `.github/workflows/repository-static-syntax.yml`
+- `.github/workflows/secure-api-lab.yml`
+- `.github/workflows/supply-chain-lab.yml`
+- `.github/workflows/visual-coverage.yml`
+- `.github/workflows/wids-lab-tests.yml`
+- `.github/workflows/wireshark-filters.yml`
+- `Documentation/REPOSITORY-MAINTENANCE-OPERATIONS.md`
+- `Scripts/Bash/netdiscover.sh`
+- `Scripts/Bash/start-mon.sh`
+- `Scripts/Bash/wpscan.sh`
+- `Scripts/Python/port_scanner.py`
+- `tests/hardening/test_installer_checks.py`
+- `tests/hardening/test_metadata_stripper.py`
+- `tests/hardening/test_osint_state_evidence.py`
+- `tests/hardening/test_toolkit_integration.py`
+- `tools/requirements-code-quality.txt`
+- `tools/tests/test_recovery_lab.py`
+- `tools/tests/test_secure_api_lab.py`
+- `tools/update_readme_stats.py`
+- `CHANGELOG.md`
 - `Cyberdeck/docs/ACCEPTANCE_TESTS.md`
 - `Cyberdeck/docs/BUILD_AND_OPERATIONS.md`
 - `Cyberdeck/docs/HARDWARE_AND_STATUS.md`
@@ -2284,43 +2883,20 @@
 - `Cyberdeck/docs/ORCHESTRATED_RUNS.md`
 - `Cyberdeck/docs/THREAT_INTEL_INTEGRATION.md`
 - `Cyberdeck/docs/UPDATES_AND_OPERATIONS.md`
-- `DOCUMENTATION_INDEX.md`
-- `CHANGELOG.md`
-- `.github/workflows/guide-tests.yml`
 - `Data-Engineering/CLI-Programming/Get-BackupSummary.ps1`
-- `Data-Engineering/CLI-Programming/README.md`
-- `Data-Engineering/CLI-Programming/language-and-interoperability.md`
-- `Data-Engineering/CLI-Programming/script-map.md`
 - `Data-Engineering/CLI-Programming/test_powershell_summary.py`
 - `Data-Engineering/CLI-Programming/worked-labs.md`
 - `CAD/OpenSCAD/02-project-structure.md`
-- `Documentation/VPN.md`
-- `GLOSSARY.md`
-- `OPSEC/README.md`
 - `OPSEC/anonymity-layering.md`
 - `OPSEC/five-nine-fourteen-eyes.md`
-- `OPSEC/press-freedom/README.md`
-- `Programming/README.md`
-- `Programming/common-traits.md`
-- `Programming/complete-programs.md`
-- `Programming/languages-compared.md`
-- `Programming/templates/README.md`
-- `README.md`
-- `assets/README.md`
 - `assets/diagrams/opsec-five-nine-fourteen-eyes.svg`
 - `assets/diagrams/programming-common-anatomy.svg`
-- `.github/workflows/programming-section.yml`
-- `.gitignore`
 - `Cabling/README.md`
 - `Cabling/copper-network-cabling.md`
-- `Cabling/fiber-optics-and-transceivers.md`
-- `Cabling/installation-environments.md`
 - `Cabling/power-signal-loss-and-amplification.md`
 - `Cabling/rf-antenna-and-coax.md`
 - `Cabling/video-audio-and-peripheral-cabling.md`
 - `HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md`
-- `Makefile`
-- `Programming/code-recipes.md`
 - `Programming/combining-languages.md`
 - `Programming/programs/Get-HostAuditSnapshot.ps1`
 - `Programming/programs/auth_log_triage.py`
@@ -2336,16 +2912,11 @@
 - `Programming/programs/port_policy_check/main_test.go`
 - `Programming/programs/test_programs.py`
 - `Programming/programs/tidy_folder.py`
-- `Programming/script-index.md`
-- `Programming/security-and-operations-uses.md`
 - `Programming/templates/Invoke-Template.ps1`
 - `Programming/templates/bash_template.sh`
 - `Programming/templates/go_cli_template/go.mod`
 - `Programming/templates/go_cli_template/main.go`
 - `Programming/templates/python_cli_template.py`
-- `Programming/tools/build_script_index.py`
-- `START_HERE.md`
-- `Scripts/README.md`
 - `assets/diagrams/cabling-amplifier-placement.svg`
 - `assets/diagrams/cabling-av-connectors.svg`
 - `assets/diagrams/cabling-coax-anatomy.svg`
@@ -2366,22 +2937,12 @@
 - `assets/diagrams/programming-language-choice.svg`
 - `assets/diagrams/programming-language-landscape.svg`
 - `assets/diagrams/programming-security-uses-map.svg`
-- `AI/README.md`
 - `AI/agent-threat-modeling-and-security.md`
-- `AI/mcp-tooling-and-permissions.md`
 - `Cloud/README.md`
-- `ContainerSecurity/README.md`
-- `ContainerSecurity/ci-cd-threat-model-and-github-actions.md`
-- `ContainerSecurity/software-supply-chain-assessment.md`
-- `Cryptography/README.md`
 - `Cryptography/applied-crypto.md`
-- `Documentation/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md`
 - `Documentation/wordlists-password-auditing.md`
-- `IncidentResponse/DetectionEngineering/README.md`
-- `Mobile/README.md`
 - `PlayBooks/assessment-findings-lifecycle.md`
 - `Templates/README.md`
-- `WebAppSecurity/README.md`
 - `WebAppSecurity/api-authorization.md`
 - `WebAppSecurity/api-threat-modeling.md`
 - `WebAppSecurity/file-upload-and-parser-boundaries.md`
@@ -2394,7 +2955,6 @@
 - `WebAppSecurity/session-and-token-lifecycle.md`
 - `WebAppSecurity/sqlmap-guide.md`
 - `WebAppSecurity/webhooks-graphql-and-grpc.md`
-- `cybersecurity_cliff_notes.md`
 - `Documentation/upstream-security-projects-register.md`
 - `WebAppSecurity/owasp-assessment-and-nuclei.md`
 - `WebAppSecurity/owasp-top-10.md`
@@ -2405,24 +2965,13 @@
 - `Data-Engineering/CLI-Programming/fixtures/inventory.csv`
 - `Data-Engineering/CLI-Programming/fixtures/sample.html`
 - `Data-Engineering/CLI-Programming/offline_records.py`
-- `Data-Engineering/CLI-Programming/recipes-and-templates.md`
 - `Data-Engineering/CLI-Programming/review_template.py`
 - `Data-Engineering/CLI-Programming/run_inventory.sh`
 - `Data-Engineering/CLI-Programming/test_workflow.py`
 - `Data-Engineering/README.md`
-- `Documentation/README.md`
-- `Documentation/devhints-cli-field-reference.md`
-- `Documentation/guide-navigation-and-visual-expansion.md`
 - `Documentation/network-device-discovery-comparison.md`
-- `Documentation/network-taps-and-packet-visibility.md`
 - `Documentation/python.md`
-- `HardwareHacking/CircuitDesign/README.md`
-- `HardwareHacking/README.md`
-- `HardwareTesting/README.md`
-- `Homelab/windows-security-workstation.md`
 - `SDR/README.md`
-- `STYLE_GUIDE.md`
-- `Scripts/Bash/bash_scripting_cheat-sheet.md`
 - `assets/diagrams/cable-ethernet-channel.svg`
 - `assets/diagrams/cable-media-selection.svg`
 - `assets/diagrams/cable-optical-budget.svg`
@@ -2430,10 +2979,6 @@
 - `assets/diagrams/cli-automation-contract.svg`
 - `assets/diagrams/identity-logs-coverage-readback.svg`
 - `assets/diagrams/windows-workstation-tool-placement.svg`
-- `.github/dependabot.yml`
-- `.github/workflows/rust-labs.yml`
-- `ReverseEngineering/README.md`
-- `Rust/README.md`
 - `Rust/cargo-crates-and-supply-chain.md`
 - `Rust/labs/.gitignore`
 - `Rust/labs/Cargo.lock`
@@ -2456,37 +3001,24 @@
 - `Rust/labs/deny.toml`
 - `Rust/labs/fixtures/synthetic-ssh-auth.txt`
 - `Rust/project-ideas.md`
-- `Rust/rust-fundamentals-for-security.md`
 - `Rust/rust-in-security-tooling.md`
-- `Rust/secure-rust-development.md`
 - `assets/diagrams/rust-crate-supply-chain-controls.svg`
 - `assets/diagrams/rust-ownership-borrowing-rules.svg`
 - `assets/diagrams/rust-security-ecosystem-map.svg`
-- `Homelab/README.md`
 - `Scripts/PowerShell/install-windows-host-toolkit.ps1`
 - `Scripts/PowerShell/install-windows-vm-toolkit.ps1`
 - `Documentation/EXTERNAL-LINK-RECHECK-2026-12-03.md`
-- `Compliance/README.md`
-- `PDF/README.md`
-- `.github/workflows/maintenance-triage.yml`
 - `Algorithms/hexadecimal-and-binary-analysis.md`
-- `Checklists/Linux-Privilege-Escalation.md`
 - `Documentation/AUDIT-QUEUE-DISPOSITIONS.json`
 - `Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.md`
 - `Documentation/esp32-security-firmware-catalog.md`
-- `ENHANCED_MASTER_GUIDE.md`
 - `IncidentResponse/DetectionEngineering/rule-conversion-and-field-mapping.md`
-- `SPECIALIZED_TOPICS_GUIDE.md`
-- `tools/repository_quality_audit.py`
-- `tools/tests/test_repository_quality_audit.py`
-- `Documentation/LAB-VERIFICATION-MATRIX.md`
 - `tools/tests/test_lab_matrix.py`
 - `tools/validate_lab_matrix.py`
 - `Documentation/REPOSITORY-VERIFICATION-PROTOCOL.md`
 - `tools/maintenance_candidate_triage.py`
 - `tools/markdown_table_candidates.py`
 - `tools/tests/test_markdown_table_candidates.py`
-- `AI/AnythingLLM/README.md`
 - `OSINT/Playbook/install_dependencies.sh`
 - `Scripts/PINNING.md`
 - `Scripts/lib/safe_install.sh`
@@ -2495,13 +3027,9 @@
 - `installer.sh`
 - `tests/hardening/test_installer_refresh.py`
 - `tools/tests/test_anythingllm_installer.py`
-- `.github/workflows/markdownlint.yml`
-- `IncidentResponse/Digital-Forensics/pnwc-winpe-recovery-triage.md`
 - `assets/pnwc-winpe-builder-header.webp`
-- `.github/workflows/recovery-dependency-plan.yml`
 - `ContainerSecurity/workload-identity-and-secrets.md`
 - `IncidentResponse/Recovery/README.md`
-- `IncidentResponse/Recovery/labs/dependency-plan/README.md`
 - `IncidentResponse/Recovery/labs/dependency-plan/evidence/example-plan-report.json`
 - `IncidentResponse/Recovery/labs/dependency-plan/plan.example.json`
 - `IncidentResponse/Recovery/labs/dependency-plan/validate_plan.py`
@@ -2509,17 +3037,7 @@
 - `assets/diagrams/kubernetes-external-secret-delivery-paths.svg`
 - `assets/diagrams/recovery-dependency-plan-waves.svg`
 - `tools/tests/test_recovery_dependency_plan.py`
-- `tools/tests/test_visual_guides.py`
-- `PlayBooks/HackRFAuditPlayBook.md`
-- `Reports/AUDIT_FINDINGS.md`
 - `Reports/AUDIT_REPORT.md`
-- `Reports/README.md`
-- `Reports/REVIEW_2026-11-19.md`
-- `Reports/REVIEW_2026-11-28.md`
-- `Reports/SECURITY_REMEDIATION_PLAN.md`
-- `SDR/hackrf.md`
-- `.github/workflows/cad-mechanisms.yml`
-- `CAD/OpenSCAD/01-fundamentals.md`
 - `CAD/OpenSCAD/03-mockups-and-fit-checks.md`
 - `CAD/OpenSCAD/04-tutorial-gps-cradle.md`
 - `CAD/OpenSCAD/05-design-for-printing.md`
@@ -2561,25 +3079,18 @@
 - `CAD/OpenSCAD/images/mechanisms/toggle_clamp.png`
 - `CAD/OpenSCAD/images/mechanisms/worm_positioner.png`
 - `CAD/README.md`
-- `Documentation/Locksport.md`
 - `tools/check_mechanisms_math.py`
 - `tools/tests/test_mechanical_movements.py`
-- `uConsole/README.md`
 - `ContainerSecurity/container-runtime-detection.md`
 - `ContainerSecurity/kubernetes-admission-rbac-and-network-policy.md`
 - `Documentation/EXPANSION-REVIEW-2026-11-29.md`
-- `Homelab/HomeLab_Setup.md`
-- `PlayBooks/cybersecurity_playbooks.md`
 - `assets/diagrams/identity-token-revocation-boundaries.svg`
 - `tools/check_markdown_code_blocks.py`
 - `tools/tests/test_markdown_code_blocks.py`
-- `.github/workflows/secure-api-lab.yml`
 - `AUDIT_REPORT.md`
 - `Cloud/Identity/oauth-consent-and-app-investigation.md`
 - `Data-Engineering/Phase2/api_file_ingestion.md`
 - `Documentation/curated-technical-docs.md`
-- `Documentation/mitm-detection-prevention.md`
-- `Documentation/references.md`
 - `Documentation/security-public-api-catalog.md`
 - `Tradecraft/hydra-guide.md`
 - `WebAppSecurity/labs/secure-api/evidence/ci-run-46241150192.json`
@@ -2591,10 +3102,6 @@
 - `WebAppSecurity/labs/secure-api/run_lab.py`
 - `advanced_techniques_part2.md`
 - `advanced_techniques_supplement.md`
-- `tools/tests/test_secure_api_lab.py`
-- `ultimate_cybersecurity_master_guide.md`
-- `.github/workflows/recovery-lab.yml`
-- `IncidentResponse/README.md`
 - `IncidentResponse/Recovery/backup-isolation-and-restore-testing.md`
 - `IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md`
 - `IncidentResponse/Recovery/destructive-event-evidence-collection.md`
@@ -2617,11 +3124,8 @@
 - `IncidentResponse/Recovery/labs/backup-restore/run_lab.py`
 - `IncidentResponse/Recovery/labs/backup-restore/simulate_destructive_event.py`
 - `IncidentResponse/Recovery/rpo-rto-validation.md`
-- `PlayBooks/BlueTeam_IncResp_Enhanced.md`
 - `PlayBooks/BlueTeam_IncResp_Simple.md`
-- `tools/tests/test_recovery_lab.py`
 - `Cloud/m365-scuba-assessment.md`
-- `PlayBooks/NetworkAuditPlayBook.md`
 - `Templates/cloud-configuration-assessment.md`
 - `Templates/detection-validation-report.md`
 - `Templates/evidence-and-chain-of-custody.md`
@@ -2662,51 +3166,30 @@
 - `Cyberdeck/templates/QUALIFICATION_RECORD.example.md`
 - `Data-Engineering/Phase1/data_engineering_fundamentals.md`
 - `Data-Engineering/Phase1/data_quality_schema_contracts.md`
-- `Data-Engineering/Phase1/etl_elt_pipeline_design.md`
 - `Data-Engineering/Phase1/python_data_processing.md`
-- `Data-Engineering/Phase1/sql_data_modeling.md`
 - `Documentation/BRANCH-PROTECTION-SETUP.md`
-- `Documentation/CANARY-DETECTION-VALIDATOR.md`
 - `Documentation/cypherpunk-pentesting-toolkit-review.md`
-- `Documentation/evil_m5.md`
 - `Documentation/firmware-web-flashers.md`
 - `Documentation/flipper-firmware-comparison.md`
 - `Documentation/microcontroller_wifi_testing.md`
 - `Documentation/portable-device-checkouts.md`
 - `Documentation/portable-device-sd-data.md`
-- `Documentation/wireshark.md`
 - `IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md`
 - `IncidentResponse/Digital-Forensics/LiveData/live_data_collection.md`
-- `IncidentResponse/Endpoint-Visibility/Linux/auditd_syslog.md`
-- `IncidentResponse/Endpoint-Visibility/Linux/osquery.md`
-- `IncidentResponse/Endpoint-Visibility/Windows/sysmon.md`
-- `IncidentResponse/Firewalls/openbsd_pf.md`
 - `IncidentResponse/IDS&IPS/nzyme_wids.md`
 - `IncidentResponse/IDS&IPS/suricata+zeek.md`
-- `IncidentResponse/SIEM/elk_stack.md`
 - `IncidentResponse/SIEM/graylog.md`
-- `IncidentResponse/SIEM/splunk.md`
 - `IncidentResponse/SIEM/wazuh.md`
 - `Mobile/UserLAnd/alpinelinux.md`
-- `OSINT/Playbook/scripts/README.md`
-- `OSINT/Playbook/tools_api.md`
-- `OSINT/docs/COMPATIBILITY.md`
 - `OSINT/docs/INSTALLATION.md`
-- `OSINT/scripts/Domain_IP_Recon.md`
-- `OSINT/scripts/Email_OSINT.md`
-- `OSINT/scripts/Phone_OSINT.md`
 - `SDR/rfid.md`
 - `SDR/subghz.md`
 - `Scripts/GO/shells/README.md`
 - `Tradecraft/evasion.md`
 - `Cyberdeck/docs/CARDPUTERZERO.md`
 - `Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md`
-- `IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md`
-- `IncidentResponse/Digital-Forensics/README.md`
 - `assets/diagrams/drive-assessment-paths.svg`
 - `assets/diagrams/usb-blocker-data-paths.svg`
-- `.github/workflows/k8s-admission-lab.yml`
-- `.github/workflows/supply-chain-lab.yml`
 - `Cloud/Identity/conditional-access-and-workload-identities.md`
 - `ContainerSecurity/containers.md`
 - `ContainerSecurity/docker-cli-operations-reference.md`
@@ -2746,13 +3229,10 @@
 - `ContainerSecurity/labs/supply-chain/requirements-supply-chain.txt`
 - `ContainerSecurity/labs/supply-chain/run_lab.py`
 - `ContainerSecurity/sbom-and-dependency-analysis.md`
-- `ContainerSecurity/signing-and-provenance.md`
 - `Data-Engineering/Phase3/pipeline_testing_cicd.md`
 - `PlayBooks/assessment-service-integration-map.md`
 - `tools/tests/test_k8s_admission_lab.py`
 - `tools/tests/test_supply_chain_lab.py`
-- `.github/workflows/identity-detections.yml`
-- `Cloud/Identity/README.md`
 - `Cloud/Identity/detections/events/aws_cloudtrail_assume_role_web_identity_unexpected_subject.jsonl`
 - `Cloud/Identity/detections/events/aws_cloudtrail_create_access_key_for_other_user.jsonl`
 - `Cloud/Identity/detections/events/aws_cloudtrail_root_console_login.jsonl`
@@ -2807,17 +3287,11 @@
 - `Cloud/Identity/detections/rules/gcp/gcp_audit_resource_manager_set_iam_policy.yml`
 - `Cloud/Identity/detections/rules/gcp/gcp_audit_service_account_key_created.yml`
 - `Cloud/Identity/detections/run_detections.py`
-- `Cloud/Identity/identity-incident-response.md`
 - `Cloud/Identity/identity-lifecycle-and-privileged-access.md`
 - `Cloud/Identity/phishing-resistant-authentication.md`
 - `Cloud/aws.md`
-- `Cloud/azure.md`
 - `Cloud/gcp.md`
-- `PlayBooks/unauth_access.md`
-- `Tradecraft/active-directory.md`
 - `tools/tests/test_identity_detections.py`
-- `.github/workflows/link-check.yml`
-- `Compliance/frameworks.md`
 - `Compliance/regulations.md`
 - `IncidentResponse/HoneyPot/cowrie.md`
 - `IncidentResponse/HoneyPot/dionaea.md`
@@ -2825,14 +3299,11 @@
 - `IncidentResponse/HoneyPot/opencanary.md`
 - `IncidentResponse/HoneyPot/tpot.md`
 - `IncidentResponse/IDS&IPS/security-onion.md`
-- `IncidentResponse/IDS&IPS/snort.md`
 - `uConsole/CM5-DISPLAY-RECOVERY.md`
 - `assets/diagrams/adc-battery-sense.svg`
 - `assets/diagrams/kicad-assembly-file-handoff.svg`
 - `assets/diagrams/kicad-logger-board-partition.svg`
 - `assets/diagrams/logger-power-path-probe-points.svg`
-- `.github/workflows/detection-lab.yml`
-- `Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md`
 - `IncidentResponse/DetectionEngineering/alert-to-case-correlation.md`
 - `IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md`
 - `IncidentResponse/DetectionEngineering/labs/wazuh-suricata/evidence/ci-run-46219831976.json`
@@ -2865,15 +3336,9 @@
 - `tools/tests/test_wazuh_rule_contracts.py`
 - `Cyberdeck/docs/ASSESSMENT_WORKFLOW.md`
 - `Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md`
-- `Documentation/WiFiMarauder_Guide.md`
-- `Documentation/bjorn_pi.md`
-- `Documentation/bruce_firmware.md`
 - `Documentation/counter-surveillance-wireless-threats.md`
 - `Documentation/device-firmware-list.md`
 - `Documentation/fancygotchi-pwnagotchi.md`
-- `Documentation/flipper_zero_guide.md`
-- `Documentation/wireshark-master-filters.md`
-- `Homelab/workflows/self-hosted_network_attacks.md`
 - `Wardriving/README.md`
 - `Wardriving/awok-dual-c5-biscuit.md`
 - `Wardriving/biscuit.md`
@@ -2884,65 +3349,39 @@
 - `assets/diagrams/flipper-firmware-migration.svg`
 - `assets/diagrams/portable-device-data-paths.svg`
 - `AUDIT_FINDINGS.md`
-- `HardwareHacking/Chapter2.md`
-- `OSINT/OSINT_GUIDE.md`
-- `OSINT/README.md`
 - `SDR/rtl433-passive-telemetry-lab.md`
-- `SDR/sdr.md`
 - `SDR/sdr_hacking.md`
 - `Tradecraft/metasploit-framework-guide.md`
-- `AI/AnythingLLM/flow-cve_lookup.md`
 - `AI/OpenClaw/README.md`
-- `AI/ai-evaluation-and-regression-testing.md`
 - `AI/ai-usage-interaction-guide.md`
 - `AI/offensive_ai.md`
-- `AI/offline-llm.md`
 - `AI/rag-and-knowledge-engineering.md`
 - `Compliance/pci-dss-scoping.md`
 - `Data-Engineering/data_pipelines.md`
-- `Documentation/Aircrack-ng_Commands.md`
-- `Documentation/ArchLinux_CheatSheet.md`
-- `Documentation/LinuxCheatSheet.md`
-- `Documentation/WifiMarauder_CheatSheet.md`
-- `Documentation/blackarch.md`
 - `Documentation/nmap-guide.md`
 - `HardwareHacking/BusPirate.md`
 - `HardwareTesting/Manjaro_Intel_TestBench.md`
 - `HardwareTesting/install_testbench_tools.sh`
-- `HardwareTesting/py/README.md`
-- `HardwareTesting/py/amd_gpu_tester.py`
-- `HardwareTesting/py/nvidia_gpu_tester.py`
 - `HardwareTesting/py/stress_soak.py`
-- `IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md`
 - `IncidentResponse/HoneyPot/esp32-s3-honeypots.md`
 - `IncidentResponse/HoneyPot/raspberry-pi-honeypot-lab.md`
 - `IncidentResponse/IDS&IPS/fail2ban.md`
 - `IncidentResponse/IDS&IPS/kismet-wazuh-wireless-lab.md`
-- `IncidentResponse/SIEM/README.md`
-- `IncidentResponse/log_agg.md`
 - `Mobile/OnePlus_A6003/Kali_NetHunter.md`
 - `Mobile/OnePlus_A6003/Rooting.md`
-- `OSINT/OSINT_CHEATSHEET.md`
-- `OSINT/OSINT_TOOLS_CATALOG.md`
 - `OSINT/OSINT_socialmedia.md`
 - `OSINT/Playbook/abuse_report_generator.sh`
-- `OSINT/Playbook/investigation_guide.md`
 - `OSINT/Playbook/osint_investigator.sh`
 - `OSINT/Playbook/scripts/crypto_audit.sh`
 - `OSINT/Playbook/scripts/email_audit.sh`
 - `OSINT/Playbook/scripts/phone_audit.sh`
-- `OSINT/Playbook/scripts/scammer_audit.sh`
 - `OSINT/Playbook/scripts/threat_feed_check.sh`
 - `OSINT/Playbook/scripts/username_audit.sh`
 - `OSINT/Playbook/toolkit_integration.sh`
-- `OSINT/awesome-osint-list-curated.md`
 - `PlayBooks/GitHubPlaybooks.md`
 - `PlayBooks/PurpleTeam_Simple.md`
 - `REVIEW_2026-11-28.md`
 - `ReverseEngineering/ghidra-guide-index.md`
-- `ReverseEngineering/vx-underground.md`
-- `SDR/nanovna/01-hardware-and-setup.md`
-- `SDR/nanovna/06-cables-filters-other-uses.md`
 - `SDR/nanovna/08-pc-software-and-firmware.md`
 - `Scripts/Bash/curl_fetch_robots_txt.sh`
 - `Scripts/Bash/gtfobins_search.sh`
@@ -2971,26 +3410,18 @@
 - `Scripts/Python/twitter_interests.py`
 - `Scripts/Python/twitter_recon.py`
 - `Scripts/Python/virus_check.py`
-- `SpaceSecurity/README.md`
-- `Tradecraft/av-edr-evasion.md`
 - `Tradecraft/c2-frameworks.md`
 - `Tradecraft/lolbins-lolbas.md`
 - `Tradecraft/network-detection.md`
-- `Tradecraft/osint-threat-intel.md`
 - `Wardriving/sigroam-scout-lite.md`
-- `uConsole/CM4-SETUP.md`
-- `uConsole/CM5-SETUP.md`
-- `AI/AnythingLLM/anything_llm_agentflows.md`
 - `Documentation/HTTP-LINKS-CLASSIFICATION.md`
 - `tools/tests/test_documentation_accuracy.py`
-- `Documentation/awesome-hacking-collections-integration.md`
 - `assets/diagrams/curated-security-collection-evaluation.svg`
 - `REVIEW_2026-11-19.md`
 - `assets/diagrams/bruce-radio-authorization-check.svg`
 - `assets/diagrams/uconsole-radio-compliance-preflight.svg`
 - `assets/diagrams/nethunter-android-vs-pro-install-model.svg`
 - `Scripts/Bash/nuclei_web_scanner.sh`
-- `Scripts/Python/port_scanner.py`
 - `assets/diagrams/nuclei-oast-traffic-boundary.svg`
 - `Documentation/hashcat-guide.md`
 - `assets/diagrams/hashcat-authorized-audit-workflow.svg`
@@ -2998,11 +3429,7 @@
 - `assets/diagrams/rainbow-chain-time-memory-tradeoff.svg`
 - `assets/diagrams/authorized-assessment-lifecycle.svg`
 - `assets/diagrams/nmap-bounded-validation-workflow.svg`
-- `Documentation/hcxtoolshashcat.md`
-- `PlayBooks/PurpleTeam_Multi-Scrip.md`
-- `LEGAL.md`
 - `Scripts/Ducky/README.md`
-- `SpaceSecurity/PartII.md`
 - `SpaceSecurity/PartIII.md`
 - `SpaceSecurity/PartIV.md`
 - `assets/diagrams/hackrf-audit-evidence-workflow.svg`
@@ -3011,26 +3438,21 @@
 - `HardwareHacking/BitPirate.md`
 - `HardwareHacking/GreatFETone.md`
 - `Checklists/Domain-Escalation.md`
-- `Checklists/Windows-Privilege-Escalation.md`
 - `Documentation/bluetooth-radio-adapter-guide.md`
-- `Checklists/command-and-control.md`
 - `SDR/evil-crow-rf-v2.md`
 - `Data-Engineering/Phase3/README.md`
 - `Algorithms/ascii-and-character-encoding.md`
 - `Algorithms/labs/algorithm_lab.py`
 - `Algorithms/foundations-and-complexity.md`
 - `Cryptography/Classical/alphabets.md`
-- `Algorithms/README.md`
 - `Algorithms/hex-ascii-field-reference.md`
 - `Cryptography/Classical/security.md`
 - `CaseStudies/hardware/unsaflok-3m-hotel-locks.md`
 - `IncidentResponse/network_intrusion.md`
-- `IncidentResponse/IDS&IPS/readme.md`
 - `IncidentResponse/IDS&IPS/kismet-wazuh/kismet-wazuh-bridge.service`
 - `IncidentResponse/IDS&IPS/nzyme-wazuh-integration.md`
 - `IncidentResponse/IDS&IPS/nzyme-wazuh/nzyme-wazuh-bridge.service`
 - `IncidentResponse/IDS&IPS/unified-network-visibility-architecture.md`
-- `Documentation/network-segmentation-dmz-acl-vlan.md`
 - `assets/diagrams/network-segmentation-enforcement-and-visibility.svg`
 - `Documentation/netalertx-device-discovery-monitoring.md`
 - `Documentation/wireshark-defensive-investigations.md`
@@ -3045,11 +3467,6 @@
 - `SDR/target_frequencies_protocols.md`
 - `HardwareHacking/pico-ducky-lab.md`
 - `Documentation/wifi-adapter-selection-guide.md`
-- `AI/ai-workspaces-notebooks-and-assistants.md`
-- `AI/notes-hooks-and-automation.md`
-- `AI/milestones-and-acceptance-criteria.md`
-- `AI/agent-project-workflows.md`
-- `AI/multi-agent-orchestration.md`
 - `AI/structured-outputs-and-data-contracts.md`
 - `AI/context-engineering-and-memory.md`
 - `AI/model-routing-and-cost-management.md`
@@ -3061,7 +3478,6 @@
 - `CaseStudies/hardware/tesla-model-s-key-fob-2018.md`
 - `CaseStudies/hardware/onity-locks-2012.md`
 - `CaseStudies/hardware/eucleak-yubikey-2024.md`
-- `CaseStudies/README.md`
 - `CaseStudies/hardware/xerox-docucolor-machine-identification-code.md`
 - `assets/diagrams/repository-search-paths.svg`
 - `assets/diagrams/script-pin-validation-flow.svg`
@@ -3069,13 +3485,10 @@
 - `assets/diagrams/supply-chain-attestation-layers.svg`
 - `assets/diagrams/detection-evidence-verification-gates.svg`
 - `Mobile/mobile_pentest_sop.md`
-- `Documentation/dns-hijacking-secure-dns.md`
 - `assets/diagrams/dns-resolution-trust-path.svg`
 - `assets/diagrams/mitm-path-and-tls-boundaries.svg`
 - `assets/diagrams/tap-observation-method-selection.svg`
 - `tools/search_docs.py`
-- `Documentation/sbc-radio-addon-compatibility.md`
-- `assets/cc1101-reference-cheatsheet.jpg`
 - `assets/charging-diagnostics-power-reference.jpg`
 - `assets/mac-startup-reset-cheatsheet.png`
 - `assets/pc-mac-maintenance-guide.jpg`
@@ -3104,12 +3517,10 @@
 - `IncidentResponse/HoneyPot/lab/test_honeypot.py`
 - `IncidentResponse/IDS&IPS/kismet-wazuh/correlate_offline.py`
 - `IncidentResponse/IDS&IPS/kismet-wazuh/test_detection.py`
-- `Documentation/virtualmachines.md`
 - `SDR/nanovna/tools/README.md`
 - `SDR/nanovna/tools/s1pdiff.py`
 - `tools/tests/test_review_fixes.py`
 - `Cyberdeck/docs/ARCHITECTURE.md`
-- `PlayBooks/README.md`
 - `HardwareTesting/py/full_hw_suite.py`
 - `Data-Engineering/Phase3/pipeline_observability.md`
 - `uConsole/CM4-SAFETY-REVIEW.md`
@@ -3119,17 +3530,13 @@
 - `SDR/nanovna/11-worksheet-and-exercises.md`
 - `Documentation/bluemaho-guide.md`
 - `Documentation/spooftooph-guide.md`
-- `OSINT/Playbook/README.md`
 - `tools/lab_detection_validator.py`
 - `tools/tests/test_lab_detection_validator.py`
-- `SpaceSecurity/PartI.md`
 - `SDR/nanovna/03-calibration.md`
-- `SDR/nanovna/05-antenna-tuning.md`
 - `tools/run_data_labs.py`
 - `Documentation/bluetooth-passive-scanning-sniffing.md`
 - `assets/diagrams/ble-passive-and-active-scan-evidence.svg`
 - `assets/diagrams/wazuh-synthetic-rule-validation-stages.svg`
-- `assets/VISUAL-AUDIT-2026-11-02.md`
 - `assets/diagrams/dionaea-event-and-sample-boundaries.svg`
 - `assets/diagrams/nanovna-segmented-sweep-sampling.svg`
 - `assets/diagrams/python-processing-memory-bounds.svg`
@@ -3161,16 +3568,11 @@
 - `assets/diagrams/nanovna-tdr-reflection-distance.svg`
 - `CAD/OpenSCAD/examples/gps-cradle/check.sh`
 - `assets/diagrams/openscad-slicer-fit-verification.svg`
-- `SDR/nanovna/07-quick-reference.md`
-- `SDR/nanovna/09-worked-examples-by-band.md`
 - `assets/diagrams/nanovna-feedline-return-loss.svg`
 - `Documentation/fern-wifi-cracker-guide.md`
 - `Documentation/pixiewps-guide.md`
-- `Documentation/pwnagotchi_cheatsheet.md`
 - `Documentation/wifi-deauthentication-detection.md`
 - `Documentation/wifite-guide.md`
-- `Documentation/wireshark-cheatsheet.md`
-- `Homelab/proxmox-security-monitoring-visibility.md`
 - `OSINT/sherlock-guide.md`
 - `Tradecraft/README.md`
 - `Tradecraft/routersploit-guide.md`
@@ -3180,7 +3582,6 @@
 - `Mobile/UserLAnd/readme.md`
 - `assets/diagrams/userland-independent-file-export.svg`
 - `assets/diagrams/wireshark-tcp-reply-two-capture-points.svg`
-- `IncidentResponse/Endpoint-Visibility/README.md`
 - `assets/diagrams/endpoint-telemetry-query-paths.svg`
 - `assets/diagrams/openbsd-pf-state-and-rule-flow.svg`
 - `Data-Engineering/Phase2/data_storage_file_formats.md`
@@ -3197,8 +3598,6 @@
 - `assets/diagrams/secure-pipeline-ansible-canary.svg`
 - `assets/diagrams/secure-pipeline-event-readback.svg`
 - `assets/diagrams/secure-pipeline-kafka-offset-commit.svg`
-- `Checklists/README.md`
-- `Cryptography/Classical/README.md`
 - `Cryptography/Classical/build-your-own.md`
 - `Cryptography/Classical/cipher_toolkit.py`
 - `Cryptography/Classical/leetspeak.md`
@@ -3207,8 +3606,6 @@
 - `Cryptography/Classical/mary-queen-of-scots.md`
 - `Cryptography/solokeys-guide.md`
 - `Cryptography/phantomdrive-guide.md`
-- `Cryptography/security-keys-passkeys.md`
-- `SpaceSecurity/Appendices.md`
 - `assets/diagrams/cad-design-to-fit-verification-loop.svg`
 - `assets/diagrams/offensive-ai-authorized-engagement-gates.svg`
 - `AI/llm-security-evaluation-promptfoo.md`
@@ -3250,7 +3647,6 @@
 - `assets/diagrams/vigenere-candidate-periods.svg`
 - `assets/diagrams/ai-model-routing-policy.svg`
 - `assets/diagrams/openscad-preset-to-export.svg`
-- `AI/verification-and-ai-audits.md`
 - `assets/diagrams/ai-audit-claims-tools-and-outcomes.svg`
 - `assets/diagrams/bash-script-input-validation-and-dry-run-gates.svg`
 - `assets/diagrams/classical-cipher-frequency-vigenere-ic-analysis.svg`
@@ -3264,7 +3660,6 @@
 - `assets/diagrams/remnux-malware-analysis-network-isolation.svg`
 - `Checklists/AppLocker.md`
 - `OSINT/Playbook/api_keys.conf`
-- `OSINT/docs/FAQ.md`
 - `Scripts/Bash/admin-panel-sniffer.sh`
 - `Scripts/Bash/arp-spoofing-detect.sh`
 - `Scripts/Bash/attack.sh`
@@ -3283,8 +3678,6 @@
 - `Scripts/Bash/start-capture.sh`
 - `Scripts/Bash/start-wlan.sh`
 - `Scripts/Bash/xss-vulnerability-finder.sh`
-- `Scripts/GO/ARCHIVE-INVENTORY.md`
-- `Scripts/GO/README.md`
 - `Scripts/GO/archive_manifest.json`
 - `Scripts/GO/bruteforce/brute_http_basic.go`
 - `Scripts/GO/bruteforce/brute_http_basic.py`
@@ -3317,14 +3710,10 @@
 - `Scripts/Python/ssh_pxssh_command.py`
 - `Scripts/Python/zip_crack.py`
 - `tools/tests/test_legacy_archive_manifest.py`
-- `.github/CONTRIBUTING.md`
-- `.github/SECURITY.md`
-- `Checklists/Defense-Evasion.md`
 - `Checklists/Environment-Breakout-Checklist.md`
 - `Checklists/Initial-Access.md`
 - `Cyberdeck/tools/evidence_manifest.py`
 - `HardwareHacking/Chapter3.md`
-- `HardwareTesting/py/standalone_gpu_tester.py`
 - `Scripts/Bash/BashBunny/cred_harv.txt`
 - `Scripts/Bash/BashBunny/network_recon.txt`
 - `Scripts/Bash/BashBunny/sys_prof.txt`
@@ -3368,7 +3757,6 @@
 - `Scripts/GO/shells/shell.py`
 - `Scripts/Python/conficker.py`
 - `Scripts/Python/webshell_check.py`
-- `.github/workflows/auto_changelog.yml`
 - `Checklists/Domain-Persistence.md`
 - `Scripts/GO/scan/do_proxy_chains.py`
 - `Scripts/Bash/ssh_brute.sh`
@@ -3390,7 +3778,6 @@
 - `assets/diagrams/marauder-firmware-selection.svg`
 - `assets/diagrams/aur-package-review-build-install.svg`
 - `assets/diagrams/pci-dss-scope-and-validation.svg`
-- `Documentation/arduinoIDE.md`
 - `assets/diagrams/arduino-ide-board-port-bootloader-diagnostics.svg`
 - `assets/diagrams/linux-privilege-risk-and-vendor-patch-triage.svg`
 - `assets/diagrams/osint-cti-source-quality-to-detection.svg`
@@ -3424,7 +3811,6 @@
 - `assets/diagrams/nanovna-s11-s21-calibration-plane.svg`
 - `assets/diagrams/space-ground-command-telemetry-trust-boundaries.svg`
 - `assets/diagrams/splunk-forwarder-indexer-search-head-data-flow.svg`
-- `OSINT/TSURUGI_LINUX_OSINT_GUIDE.md`
 - `assets/diagrams/nanovna-s11-resonance-vs-match.svg`
 - `assets/diagrams/tpot-hive-sensor-management-boundaries.svg`
 - `assets/diagrams/tsurugi-osint-image-provenance-case-flow.svg`
@@ -3433,7 +3819,6 @@
 - `assets/diagrams/pipeline-observability-reconciliation-slo.svg`
 - `assets/diagrams/rag-ingestion-retrieval-permission-boundaries.svg`
 - `Data-Engineering/Phase3/data_governance_lineage.md`
-- `IncidentResponse/HoneyPot/proxmox-vm-honeynet.md`
 - `assets/diagrams/data-lineage-job-run-access-boundaries.svg`
 - `assets/diagrams/osquery-interactive-scheduled-siem-flow.svg`
 - `assets/diagrams/proxmox-honeynet-vm-trust-boundaries.svg`
@@ -3466,15 +3851,11 @@
 - `assets/diagrams/uconsole-hardware-os-preflight-paths.svg`
 - `assets/diagrams/wardrive-go-platform-collection-boundaries.svg`
 - `assets/diagrams/wardriving-survey-data-privacy-gates.svg`
-- `.github/workflows/repository-static-syntax.yml`
-- `.github/workflows/visual-coverage.yml`
 - `CAD/OpenSCAD/images/openscad-shortcuts-cheatsheet.svg`
 - `assets/diagrams/repository-evidence-gates.svg`
 - `assets/diagrams/tradecraft-scope-to-detection-loop.svg`
-- `assets/imageplacement.md`
 - `tools/audit_source_formats.py`
 - `tools/tests/test_source_formats.py`
-- `PlayBooks/PurpleTeam_Detailed.md`
 - `assets/diagrams/cti-to-approved-emulation-gates.svg`
 - `tools/tests/test_purple_playbook_mapping.py`
 - `assets/diagrams/ai-soc-trust-and-approval-boundaries.svg`
@@ -3483,7 +3864,6 @@
 - `assets/diagrams/cyberdeck-policy-zones.svg`
 - `assets/diagrams/purple-team-emulation-detection-loop.svg`
 - `assets/diagrams/wireshark-capture-display-boundaries.svg`
-- `Checklists/Persistence.md`
 - `assets/diagrams/authorized-persistence-validation.svg`
 - `assets/diagrams/space-rf-transmission-authorization-flow.svg`
 - `assets/diagrams/wireless-passive-active-boundary.svg`
@@ -3511,9 +3891,7 @@
 - `assets/diagrams/buspirate-spi-signal-mapping.svg`
 - `HardwareHacking/Chapter1.md`
 - `assets/diagrams/hardware-threat-model-capability-flow.svg`
-- `HardwareHacking/Chapter5.md`
 - `assets/diagrams/power-analysis-measurement-evidence-flow.svg`
-- `HardwareHacking/Chapter4.md`
 - `assets/diagrams/side-channel-evidence-analysis.svg`
 - `assets/diagrams/fault-injection-evaluation-flow.svg`
 - `assets/diagrams/oscilloscope-bandwidth-sampling-record-length.svg`
@@ -3530,7 +3908,6 @@
 - `OPSEC/whonix-kicksecure-usb-guide.md`
 - `assets/diagrams/whonix-kicksecure-usb-boundaries.svg`
 - `assets/diagrams/tails-storage-and-network-boundaries.svg`
-- `OPSEC/OPSEC_guide.md`
 - `assets/diagrams/black-hat-bash-lab-boundaries.svg`
 - `assets/diagrams/vm-network-isolation-modes.svg`
 - `assets/diagrams/tor-circuit-visibility.svg`
@@ -3580,7 +3957,6 @@
 - `ReverseEngineering/yara-x-rule-lab.md`
 - `assets/diagrams/yara-rule-detection-interpretation.svg`
 - `assets/diagrams/yara-rule-lifecycle.svg`
-- `PlayBooks/sop_phishing_analysis.md`
 - `assets/diagrams/phishing-response-control-boundaries.svg`
 - `assets/diagrams/phishing-response-triage.svg`
 - `assets/diagrams/supply-chain-complementary-evidence.svg`
@@ -3660,7 +4036,6 @@
 - `assets/diagrams/xerox-docucolor-grid.svg`
 - `assets/printerdots.jpg`
 - `assets/printerdotsbasic breakdown.jpg`
-- `.github/workflows/documentation-discoverability.yml`
 - `CAD/OpenSCAD/examples/gps-cradle/README.md`
 - `CAD/OpenSCAD/examples/gps-cradle/gps_cradle.json`
 - `CAD/OpenSCAD/examples/gps-cradle/gps_cradle.scad`
@@ -3686,35 +4061,25 @@
 - `assets/cyberdeckandgear.png`
 - `Cyberdeck/tests/test_verify_manifest.py`
 - `Cyberdeck/tools/verify_manifest.py`
-- `OSINT/docs/TROUBLESHOOTING.md`
 - `SECURITY_REMEDIATION_PLAN.md`
 - `tools/audit_documentation_reachability.py`
 - `tools/generate_documentation_index.py`
-- `.github/workflows/cyberdeck-public.yml`
 - `Cyberdeck/examples/synthetic-evidence/synthetic_observation.txt`
 - `Cyberdeck/templates/EVIDENCE_RECORD.example.json`
 - `Cyberdeck/tests/test_evidence_manifest.py`
-- `firmware-hardware-compatibility.md`
 - `Documentation/fixtures/lab-canary-cases.jsonl`
 - `Documentation/fixtures/lab-canary-observations.jsonl`
-- `.github/workflows/repository-quality-inventory.yml`
 - `Documentation/EXTERNAL-LINK-AUDIT-2026-11-11.json`
 - `Documentation/MARKDOWN-COMPLETENESS-DISPOSITIONS.md`
 - `Documentation/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json`
 - `Documentation/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md`
 - `IncidentResponse/HoneyPot/lab/honeypot_rules.xml`
 - `IncidentResponse/IDS&IPS/kismet-wazuh/kismet_wids_rules.xml`
-- `tools/tests/test_audit_manifests.py`
-- `.github/workflows/duplicate-sections.yml`
-- `.github/workflows/markdown-numbered-lists.yml`
 - `tools/tests/test_maintenance_candidate_triage.py`
 - `.gitattributes`
 - `.editorconfig`
 - `.github/CODEOWNERS`
-- `.github/ISSUE_TEMPLATE/verification_finding.md`
-- `.github/PULL_REQUEST_TEMPLATE.md`
 - `Data-Engineering/Phase2/README.md`
-- `Documentation/REPOSITORY-MAINTENANCE-OPERATIONS.md`
 - `Scripts/PowerShell/port_scanner.ps1`
 - `tests/hardening/test_osint_investigator.py`
 - `Documentation/chimerable.md`
@@ -3726,13 +4091,9 @@
 - `HardwareHacking/esp32-security-firmware-catalog.md`
 - `HardwareHacking/firmware-catalog-verification.json`
 - `HardwareHacking/firmware-web-flashers.md`
-- `Data-Engineering/Phase1/README.md`
-- `IncidentResponse/HoneyPot/readme.md`
-- `SDR/nanovna/README.md`
 - `Documentation/INTEGRATION-QUALITY-REVIEW-2026-11-03.md`
 - `PlayBooks/security-training-lab-pathways.md`
 - `tools/check_markdown_numbered_lists.py`
-- `Documentation/vscode.md`
 - `tools/check_duplicate_sections.py`
 - `assets/diagrams/checklist-assessment-quality.svg`
 - `assets/diagrams/container-security-boundaries.svg`
@@ -3756,7 +4117,6 @@
 - `assets/fido2-passkey-authentication-flow.svg`
 - `assets/journalist-source-data-lifecycle.svg`
 - `assets/advnacedflows.jpg`
-- `assets/ad_attack_paths.png`
 - `assets/ai_agent_arch.png`
 - `assets/hardware_diagnostics.png`
 - `assets/jwrapper_attack.png`
@@ -3765,16 +4125,13 @@
 - `assets/ram_vs_storage.png`
 - `assets/vm_compartmentalization.png`
 - `assets/wireless_auditing.png`
-- `.github/workflows/cm5-parrot-checks.yml`
 - `uConsole/scripts/uconsole-cm4-setup.sh`
 - `uConsole/scripts/uconsole-repair.sh`
 - `uConsole/tests/test_cm4_setup.py`
 - `uConsole/tests/test_repair_safety.py`
-- `.github/workflows/wireshark-filters.yml`
 - `Documentation/wireshark-filter-catalog.tsv`
 - `tools/check_wireshark_filters.py`
 - `tests/hardening/test_pins_file.py`
-- `.github/workflows/wids-lab-tests.yml`
 - `IncidentResponse/HoneyPot/REVIEW-2026-10-31.md`
 - `IncidentResponse/HoneyPot/lab/diy_http_decoy.py`
 - `IncidentResponse/HoneyPot/lab/synthetic-events.jsonl`
@@ -3785,7 +4142,6 @@
 - `IncidentResponse/IDS&IPS/nzyme-wazuh/nzyme_wids_rules.xml`
 - `IncidentResponse/IDS&IPS/nzyme-wazuh/synthetic-events.jsonl`
 - `IncidentResponse/IDS&IPS/nzyme-wazuh/test_nzyme_webhook.py`
-- `tests/hardening/test_toolkit_integration.py`
 - `.github/ISSUE_TEMPLATE/bug_report.md`
 - `OSINT/Playbook/scripts/case_report_generator.sh`
 - `OSINT/Playbook/scripts/domain_monitor.sh`
@@ -3793,13 +4149,11 @@
 - `OSINT/Playbook/scripts/screenshot_archive.sh`
 - `OSINT/Playbook/scripts/ssl_cert_audit.sh`
 - `OSINT/Playbook/scripts/whois_bulk.sh`
-- `tests/hardening/test_metadata_stripper.py`
 - `tests/hardening/test_phone_audit.py`
 - `tests/hardening/test_scammer_crypto_threat_apis.py`
 - `tests/hardening/test_scan_evidence.py`
 - `tests/hardening/test_collector_failures.py`
 - `tests/hardening/test_domain_monitor.py`
-- `tests/hardening/test_installer_checks.py`
 - `tests/hardening/test_osint_installer.py`
 - `tests/hardening/test_ssl_cert_audit.py`
 - `tests/hardening/test_workflow_pins.py`
@@ -3808,12 +4162,10 @@
 - `tests/hardening/test_osint_consumers.py`
 - `OSINT/Playbook/lib/case_state.py`
 - `OSINT/Playbook/lib/collect_evidence.py`
-- `tests/hardening/test_osint_state_evidence.py`
 - `tests/hardening/test_safe_install.py`
 - `OSINT/Playbook/branding.conf.example`
 - `OPSEC/talis-usb-setup-guide.md`
 - `REVIEW_2026-09-21.md`
-- `SDR/nanovna/04-antenna-testing.md`
 - `SDR/nanovna/12-sources-and-scope.md`
 - `SDR/nanovna/testdata/base_2m.s1p`
 - `SDR/nanovna/testdata/base_2m_ma.s1p`
@@ -3862,7 +4214,6 @@
 - `Scripts/GO/shells/ishell.exe`
 - `Scripts/Python/python-webshell-check.py`
 - `Scripts/SQL/wordpress_add_admin.sql`
-- `assets/i2c.jpg`
 - `assets/md`
 - `Checklists/Command&Control.md`
 - `Scripts/Python/vuln_scanner.py`
@@ -3875,7 +4226,6 @@
 - `osint`
 - `.github/ISSUE_TEMPLATE/content_suggestion.md`
 - `HardwareTesting/py/old/standalone_gpu_tester.py`
-- `HardwareTesting/py/old/nvidia_gpu_tester.py`
 - `HardwareTesting/py/old/amd_gpu_tester.py`
 - `HardwareTesting/py/standalone_ram_tester.py`
 - `uConsole/cm4.md`
@@ -3902,22 +4252,16 @@
 - `Hardware Hacking/README.md`
 - `assets/ElectromagneticFaultInjection.jpg`
 - `assets/LaserFaultInjection.jpg`
-- `assets/SPAonRSA.jpg`
-- `assets/ShuntSetup.jpg`
 - `assets/CollapsingtheTrustBoundary.jpg`
 - `assets/ClockvsVoltage.jpg`
-- `assets/CPACorrelationProcess.jpg`
 - `assets/CPA Correlation Process.jpg`
 - `assets/Clock vs Voltage.jpg`
 - `assets/Collapsing the Trust Boundary.jpg`
 - `assets/Electromagnetic Fault Injection.jpg`
 - `"assets/I\302\262C.jpg"`
-- `assets/JTAG.jpg`
 - `assets/Laser Fault Injection.jpg`
 - `assets/SPA on RSA.jpg`
-- `assets/SPI.jpg`
 - `assets/Shunt Setup.jpg`
-- `assets/UART.jpg`
 - `Space Security/README.md`
 - `Hardware Hacking/hardware_hacking.md`
 - `Documentation/hardware_hacking.md`
@@ -4010,7 +4354,6 @@
 - `Scripts/wordpress_add_admin`
 - `Scripts/Bash/anon.sh`
 - `Scripts/Bash/scan.sh`
-- `Scripts/Bash/start-mon.sh`
 - `PDF/AD_Attacks_.pdf`
 - `PDF/AD_Post_Exploitation.pdf`
 - `PDF/Docker pen test.pdf`
@@ -4077,8 +4420,6 @@
 - `Scripts/Bash/directory_indexing_scanner.sh`
 - `Scripts/Bash/exercise_solution.sh`
 - `Scripts/C/system_sleep.c`
-- `Scripts/Bash/netdiscover.sh`
-- `Scripts/Bash/wpscan.sh`
 - `Scripts/GIT/git_finder`
 - `Scripts/Bash/ip_check.sh`
 - `Scripts/Bash/multi-host_ping.sh`
