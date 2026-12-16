@@ -1,5 +1,7 @@
 # 🕸️ Web Application Security
 
+**Historical browser and session context:** [Stealing the Network study companion](../CaseStudies/Stealing-the-Network/README.md) connects browser trust, cookies and independent server-side authorization to contemporary controls.
+
 **Historical client-side exposure:** [Operation Aurora](../CaseStudies/operation-aurora-2009-2010.md) discusses browser vulnerabilities and defensive remediation. It is not a server-side web application intrusion tutorial.
 
 **Development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md) · [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [CLI & Reproducible Development Environments](../Programming/development-environment.md).
