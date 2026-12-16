@@ -1,5 +1,9 @@
 # 📱 Mobile Security
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Mobile penetration testing, device security, forensics, and authorized attack platforms**
@@ -451,3 +455,9 @@ Mobile security testing intersects multiple legal frameworks:
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

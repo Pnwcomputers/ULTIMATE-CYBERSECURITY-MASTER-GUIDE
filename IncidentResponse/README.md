@@ -1,5 +1,9 @@
 # 🚨 Incident Response & Log Aggregation
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Start here**
 
 | Resource | Best for |
@@ -368,4 +372,6 @@ We welcome contributions from SOC Analysts, Threat Hunters, and Incident Respond
 
 ---
 
-[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

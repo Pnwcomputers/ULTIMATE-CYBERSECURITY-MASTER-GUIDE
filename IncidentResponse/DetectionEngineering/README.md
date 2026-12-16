@@ -1,5 +1,20 @@
 # 🧪 Detection Engineering
 
+<!-- section-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-IncidentResponse-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-29 (release metadata rechecked; one engine-verified lab; see its evidence section for what CI observed)_
 
 **Related:** [Threat Hunting](../threat-hunting.md) turns hunt findings into detections.
@@ -116,3 +131,9 @@ A lab result here means the engines produced the recorded output for synthetic c
 ---
 
 [⬅️ Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Networking Hub](../../Networking/README.md) | [Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

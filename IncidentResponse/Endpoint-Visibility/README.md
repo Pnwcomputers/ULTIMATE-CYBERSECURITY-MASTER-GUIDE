@@ -1,5 +1,9 @@
 # 👁️ Endpoint Visibility (Edr / Telemetry)
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
 **Historical endpoint detection case:** [Operation Aurora](../../CaseStudies/operation-aurora-2009-2010.md) connects client software exposure with endpoint visibility and post-patch investigation.
 
 <div align="center">
@@ -173,4 +177,7 @@ Contributions from detection engineers and SOC analysts are welcome.
 </div>
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

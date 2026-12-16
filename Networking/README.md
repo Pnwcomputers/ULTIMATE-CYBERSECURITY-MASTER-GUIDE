@@ -2,6 +2,10 @@
 
 # 🌐 Networking & Network Engineering
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 _Last reviewed: 2026-12-16 (navigation and documentation organization; technical verification remains guide-specific)._
 
 <div align="center">
@@ -87,3 +91,9 @@ This hub owns discovery, not duplicate technical content. Network-CLI and Networ
 > A diagram or synthetic packet capture does not establish that a network is deployed or that a production configuration works. Review the evidence in each guide, record exact versions, obtain approved scope, and verify expected and observed results and rollback before making changes.
 
 See [Legal Notice](../LEGAL.md), the [repository verification protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) and the [lab verification matrix](../Documentation/LAB-VERIFICATION-MATRIX.md).
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->
