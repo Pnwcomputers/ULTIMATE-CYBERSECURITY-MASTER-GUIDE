@@ -43,6 +43,16 @@ Recognize expected fields and identify evidence relevant to a network symptom.
 
 Reading packet captures, learning protocol fundamentals or reviewing filter behavior.
 
+## 📋 Table Of Contents
+
+| Section | Open |
+|---|---|
+| Pages | [Pages](#pages) |
+| How To Read the Diagrams | [How To Read the Diagrams](#how-to-read-the-diagrams) |
+| Using the Filters | [Using the Filters](#using-the-filters) |
+| Capture Safely | [Capture Safely](#capture-safely) |
+| See Also | [See Also](#see-also) |
+
 ## Pages
 
 | Layer | Page | Covers |

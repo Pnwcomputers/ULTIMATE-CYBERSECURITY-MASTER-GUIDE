@@ -45,6 +45,22 @@ Practice routing, switching and diagnosis without connecting the lab to a produc
 
 Learning network behavior or reproducing a fault in an authorized disposable environment.
 
+## 📋 Table Of Contents
+
+| Section | Open |
+|---|---|
+| Verification Status | [Verification Status](#verification-status) |
+| The Labs | [The Labs](#the-labs) |
+| How the Labs Stay Isolated | [How the Labs Stay Isolated](#how-the-labs-stay-isolated) |
+| Validate Before Running | [Validate Before Running](#validate-before-running) |
+| Run: Linux Namespaces | [Run: Linux Namespaces](#run-linux-namespaces) |
+| Run: Kathará | [Run: Kathará](#run-kathará) |
+| Run: Mininet | [Run: Mininet](#run-mininet) |
+| Run: Containerlab With OSPF | [Run: Containerlab With OSPF](#run-containerlab-with-ospf) |
+| Exercises | [Exercises](#exercises) |
+| Check a Page's Commands Against Real Software | [Check a Page's Commands Against Real Software](#check-a-pages-commands-against-real-software) |
+| See Also | [See Also](#see-also) |
+
 ## Verification Status
 
 Every lab is built, tested and removed by the [Network CLI workflow](../../../.github/workflows/network-cli.yml) on each change to this library. The results below are from Actions run 48947201472 on 2026-12-12, on a GitHub-hosted `ubuntu-24.04` runner (image 20261129.29.1). No lab has been run on any other machine, and none involves vendor equipment.

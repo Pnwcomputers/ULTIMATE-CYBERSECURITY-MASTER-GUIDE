@@ -43,6 +43,21 @@ Turn saved evidence into reviewable facts without treating missing information a
 
 Reviewing snapshots, inventory, routes, VLANs or configuration drift.
 
+## 📋 Table Of Contents
+
+| Section | Open |
+|---|---|
+| Quick Start | [Quick Start](#quick-start) |
+| Commands | [Commands](#commands) |
+| Exit Codes | [Exit Codes](#exit-codes) |
+| Snapshot Format | [Snapshot Format](#snapshot-format) |
+| Normalized Facts | [Normalized Facts](#normalized-facts) |
+| Firewall Rule Export | [Firewall Rule Export](#firewall-rule-export) |
+| Backups | [Backups](#backups) |
+| Optional Live Collection | [Optional Live Collection](#optional-live-collection) |
+| Limits & Verification Status | [Limits & Verification Status](#limits--verification-status) |
+| See Also | [See Also](#see-also) |
+
 ## Quick Start
 
 Run from this `toolkit` directory with Python 3.10 or later. No packages are installed.

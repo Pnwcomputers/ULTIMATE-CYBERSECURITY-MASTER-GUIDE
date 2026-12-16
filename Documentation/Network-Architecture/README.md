@@ -43,6 +43,17 @@ Translate a network plan into a reviewable, recoverable implementation.
 
 Planning new sites, replacing equipment, evaluating resilience or documenting as-built networks.
 
+## 📋 Table Of Contents
+
+| Section | Open |
+|---|---|
+| Choose Your Starting Architecture | [Choose Your Starting Architecture](#choose-your-starting-architecture) |
+| Architecture Selection Matrix | [Architecture Selection Matrix](#architecture-selection-matrix) |
+| Understand the Building Blocks | [Understand the Building Blocks](#understand-the-building-blocks) |
+| DIY & Turnkey Platform Routes | [DIY & Turnkey Platform Routes](#diy--turnkey-platform-routes) |
+| Reference Designs & Standards | [Reference Designs & Standards](#reference-designs--standards) |
+| See Also | [See Also](#see-also) |
+
 ## Choose Your Starting Architecture
 
 | Resource | What It Covers |

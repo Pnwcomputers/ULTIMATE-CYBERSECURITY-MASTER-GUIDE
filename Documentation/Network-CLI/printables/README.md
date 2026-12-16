@@ -43,6 +43,16 @@ Keep concise troubleshooting and protocol references at hand without relying on 
 
 Preparing a field kit, study desk or technician reference binder.
 
+## 📋 Table Of Contents
+
+| Section | Open |
+|---|---|
+| The Sheets | [The Sheets](#the-sheets) |
+| How to Print | [How to Print](#how-to-print) |
+| How the Sheets Are Built | [How the Sheets Are Built](#how-the-sheets-are-built) |
+| What the Sheets Leave Out | [What the Sheets Leave Out](#what-the-sheets-leave-out) |
+| See Also | [See Also](#see-also) |
+
 ## The Sheets
 
 | Sheet | Orientation | Pages, Letter and A4 | What It Covers |

@@ -43,6 +43,17 @@ Locate the cause of a fault before proposing a controlled change.
 
 Investigating connectivity, routing, DNS, VLAN, VPN, MTU or performance problems.
 
+## 📋 Table Of Contents
+
+| Section | Open |
+|---|---|
+| Playbooks | [Playbooks](#playbooks) |
+| Method | [Method](#method) |
+| Rules for Every Playbook | [Rules for Every Playbook](#rules-for-every-playbook) |
+| Evidence Record | [Evidence Record](#evidence-record) |
+| Tools That Support the Playbooks | [Tools That Support the Playbooks](#tools-that-support-the-playbooks) |
+| See Also | [See Also](#see-also) |
+
 ## Playbooks
 
 | Symptom | Playbook | Starts At |

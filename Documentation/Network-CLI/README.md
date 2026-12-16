@@ -40,6 +40,18 @@ Find the right command and verify it against the device version before applying 
 
 Inspecting network devices, comparing vendor commands or planning authorized configuration changes.
 
+## 📋 Table Of Contents
+
+| Section | Open |
+|---|---|
+| Platform guides | [Platform guides](#platform-guides) |
+| Working material | [Working material](#working-material) |
+| Safe operational workflow | [Safe operational workflow](#safe-operational-workflow) |
+| Troubleshooting sequence | [Troubleshooting sequence](#troubleshooting-sequence) |
+| Automation | [Automation](#automation) |
+| Practice labs | [Practice labs](#practice-labs) |
+| Related reading | [Related reading](#related-reading) |
+
 ## Platform guides
 
 | Platform | Detailed instructions | Scope |
