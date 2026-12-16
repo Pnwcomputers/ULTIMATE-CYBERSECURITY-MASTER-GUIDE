@@ -1,0 +1,2 @@
+# Benign fixture only; local-use SID.
+alert udp any any -> any 40420 (msg:"PNWC STN health marker"; dsize:18; content:"PNWC-STN-HEALTH-01"; sid:1007201; rev:1;)
