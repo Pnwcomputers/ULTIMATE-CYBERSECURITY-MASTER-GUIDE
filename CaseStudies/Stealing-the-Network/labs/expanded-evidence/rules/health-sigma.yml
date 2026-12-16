@@ -1,0 +1,17 @@
+title: PNWC STN Synthetic Health Process
+id: d50e9f11-454f-40b6-9ac0-9db8d63a2371
+status: test
+description: Matches the exact fictional lab process record.
+author: PNWC detection lab
+date: 2026-12-16
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image: 'C:\Lab\health.exe'
+        CommandLine: 'health.exe PNWC-STN-HEALTH-01'
+    condition: selection
+falsepositives:
+    - Authorized synthetic lab event
+level: low

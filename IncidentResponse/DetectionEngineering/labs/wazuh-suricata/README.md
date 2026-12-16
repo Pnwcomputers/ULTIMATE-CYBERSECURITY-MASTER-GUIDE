@@ -6,6 +6,8 @@ _Last reviewed: 2026-11-28 (20 of 20 fixtures matched in CI run 46219831976; syn
 
 **Companion extension:** [STN packet and detection lab](../../../../CaseStudies/Stealing-the-Network/packet-detection-lab.md) uses this workflow's pinned manager and detection tools with a separate rule file, fixture set and evidence artifact. Existing 20-case results below do not establish the new lab's engine behavior.
 
+**Dependency maintenance:** [Version constraints and retained archives](../../../../CaseStudies/Stealing-the-Network/dependency-maintenance.md) explains the updated workflow, inventory and remaining offline restore requirements.
+
 **Prerequisites:** [Detection Engineering index](../../README.md) · [Wazuh deployment](../../../SIEM/wazuh.md) · [Suricata + Zeek](../../../IDS%26IPS/suricata+zeek.md) · Python 3.12, Docker and Ubuntu 24.04 for a local engine run.
 
 ## Purpose
