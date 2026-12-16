@@ -2,6 +2,8 @@
 
 _Last reviewed: 2026-12-11_
 
+**Offline companion:** [Stealing the Network defensive model tests](../../../CaseStudies/Stealing-the-Network/reproducible-labs.md) provides dependency-free synthetic policy, drift and evidence assertions. These are separate from the live isolated networking labs below.
+
 [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Protocol library](../protocols/README.md) · [Lab platforms compared](lab-platforms.md)
 
 Small topologies defined entirely in text files, so the same lab can be rebuilt, broken and repaired as often as needed. Each lab uses documentation-range addresses and has no connection to a real network.
