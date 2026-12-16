@@ -1,5 +1,9 @@
 # Corporate & Enterprise Networks — Architecture & Configuration Profiles
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-12-15. Design references reviewed; examples are illustrative and not executed on hardware._
 
 [Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Segmentation](../network-segmentation-dmz-acl-vlan.md)

@@ -1,5 +1,9 @@
 # Network Device CLI — Cross-Vendor Field Cheat Sheet
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [OpenWrt](openwrt.md) · [MikroTik](mikrotik-routeros.md) · [Cisco](cisco-ios-xe.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md) · [Printable sheets](printables/README.md)
 
 Read-only inspection unless labeled otherwise. Cisco examples target IOS/IOS XE; switch features are Catalyst-specific. OpenWrt utilities may need packages. RouterOS paths target v7. Use real device/interface names. See individual guides for version and privilege notes.

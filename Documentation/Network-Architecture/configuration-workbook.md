@@ -1,5 +1,9 @@
 # Network Configuration Design Workbook
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-12-15. Illustrative configuration worksheets and calculations; no hardware execution._
 
 [Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [CLI reference](../Network-CLI/README.md)

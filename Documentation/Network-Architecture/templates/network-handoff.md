@@ -1,5 +1,9 @@
 # Network As-Built & Handoff Template
 
+<!-- networking-navigation -->
+[Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md)
+<!-- /networking-navigation -->
+
 _Copy into a restricted customer or project workspace. Replace all placeholders; do not publish populated records. This is a template, not a validated deployment._
 
 ## Project & Ownership
