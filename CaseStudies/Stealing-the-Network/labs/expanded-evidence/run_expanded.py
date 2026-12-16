@@ -126,7 +126,7 @@ def snort(work, config):
     return {"matches": matches, "version": run(["snort", "-V"]).strip()}
 
 
-def zeek(work):
+def zeek(work, image=None):
     # Use the prior deterministic DNS fixture pair, not the new UDP health marker.
     import importlib.util
     source = HERE.parent / "packet-detection" / "fixtures.py"
@@ -139,7 +139,15 @@ def zeek(work):
         out.mkdir()
         capture = out / "input.pcap"
         capture.write_bytes(module.evidence()[name+".pcap"])
-        output = run(["zeek", "-r", capture, "LogAscii::use_json=T", RULES / "stn-dns.zeek"], cwd=out)
+        if image:
+            output = run(["docker", "run", "--rm", "--network", "none", "--cap-drop", "ALL",
+                          "--user", f"{os.getuid()}:{os.getgid()}", "--workdir", "/work",
+                          "--mount", f"type=bind,src={out},dst=/work",
+                          "--mount", f"type=bind,src={RULES},dst=/rules,readonly",
+                          "--entrypoint", "/usr/local/zeek/bin/zeek", image,
+                          "-r", "/work/input.pcap", "LogAscii::use_json=T", "/rules/stn-dns.zeek"])
+        else:
+            output = run(["zeek", "-r", capture, "LogAscii::use_json=T", RULES / "stn-dns.zeek"], cwd=out)
         count = output.splitlines().count("PNWC_STN_DNS_MATCH")
         rows = read_jsonl(out / "dns.log")
         conns = {row["uid"] for row in read_jsonl(out / "conn.log")}
@@ -150,7 +158,10 @@ def zeek(work):
                 "Zeek DNS query mismatch")
         results[name] = {"matches": count, "queries": names, "joined_rows": len(rows),
                          "pcap_sha256": hashlib.sha256(capture.read_bytes()).hexdigest()}
-    return {"results": results, "version": run(["zeek", "--version"]).strip()}
+    version_cmd = (["docker", "run", "--rm", "--network", "none", "--cap-drop", "ALL",
+                    "--entrypoint", "/usr/local/zeek/bin/zeek", image, "--version"]
+                   if image else ["zeek", "--version"])
+    return {"results": results, "version": run(version_cmd).strip(), "image": image}
 
 
 def main():
@@ -161,8 +172,9 @@ def main():
     parser.add_argument("--tshark", action="store_true")
     parser.add_argument("--snort-config", type=Path)
     parser.add_argument("--zeek", action="store_true")
+    parser.add_argument("--zeek-image", choices=["zeek/zeek:9.0.2@sha256:3e411089767bdcb3c5e6c07c1326d8bbad95a7a5515c7fc345ca48373ca66366"])
     args = parser.parse_args()
-    if not any((args.core, args.tshark, args.snort_config, args.zeek)):
+    if not any((args.core, args.tshark, args.snort_config, args.zeek, args.zeek_image)):
         parser.error("select at least one engine group")
     with args.evidence.open("x", encoding="utf-8") as handle:
         record = {"github_sha": os.getenv("GITHUB_SHA"), "status": "error", "results": {},
@@ -183,8 +195,8 @@ def main():
                     record["results"]["tshark"] = tshark(work)
                 if args.snort_config:
                     record["results"]["snort"] = snort(work, args.snort_config.resolve())
-                if args.zeek:
-                    record["results"]["zeek"] = zeek(work)
+                if args.zeek or args.zeek_image:
+                    record["results"]["zeek"] = zeek(work, args.zeek_image)
                 record["status"] = "pass"
         except Exception as exc:
             record["error"] = str(exc)
