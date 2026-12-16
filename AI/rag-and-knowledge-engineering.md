@@ -1,5 +1,7 @@
 # Retrieval-Augmented Generation (RAG) & Knowledge Engineering
 
+**Related:** [Unsloth fine-tuning versus retrieval](unsloth-model-training.md) · [Hugging Face dataset and model safety](hugging-face-guide.md).
+
 _Last reviewed: 2026-11-24_
 
 Retrieval-augmented generation (RAG) provides a model with **relevant source material at answer time** rather than relying only on training or long conversation history. Good retrieval is not merely adding a vector database; it is a pipeline involving data governance, ingestion, chunking, indexing, retrieval, evidence validation and freshness.
