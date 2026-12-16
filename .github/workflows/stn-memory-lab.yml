@@ -1,0 +1,71 @@
+name: Genuine memory image lab (explicit run)
+
+on:
+  workflow_dispatch:
+    inputs:
+      compressed_sha256:
+        description: Reviewed SHA-256 of upstream Windows 10 compressed image
+        required: true
+        type: string
+      symbols_sha256:
+        description: Reviewed SHA-256 of matching upstream Windows 10 symbol archive
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install reviewed Volatility release
+        run: python -m pip install volatility3==2.28.2
+      - name: Fetch and hash-check upstream genuine test image and symbols
+        env:
+          IMAGE_SHA: ${{ inputs.compressed_sha256 }}
+          SYMBOL_SHA: ${{ inputs.symbols_sha256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$IMAGE_SHA" =~ ^[a-fA-F0-9]{64}$ && "$SYMBOL_SHA" =~ ^[a-fA-F0-9]{64}$ ]]
+          mkdir "$RUNNER_TEMP/volatility-input"
+          cd "$RUNNER_TEMP/volatility-input"
+          base=https://github.com/volatilityfoundation/volatility3-test-data/releases/download/v0.0.1
+          curl --fail --location --proto '=https' --proto-redir '=https' --output memory.gz "$base/win-10_19041-2025_03.dmp.gz"
+          curl --fail --location --proto '=https' --proto-redir '=https' --output symbols.zip "$base/symbols_win-10_19041-2025_03.zip"
+          printf '%s  memory.gz\n%s  symbols.zip\n' "${IMAGE_SHA,,}" "${SYMBOL_SHA,,}" | sha256sum --check --strict
+          gzip -dc memory.gz > memory.dmp
+          mkdir symbols
+          unzip -q symbols.zip -d symbols
+          chmod a-w memory.dmp
+      - name: Offline process and kernel inspection
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/volatility-input"
+          digest="$(sha256sum "$dir/memory.dmp" | cut -d' ' -f1)"
+          python -B CaseStudies/Stealing-the-Network/labs/expanded-evidence/verify_memory.py \
+            "$dir/memory.dmp" --sha256 "$digest" --symbols "$dir/symbols" \
+            --output "$RUNNER_TEMP/volatility-output"
+          mkdir "$RUNNER_TEMP/volatility-summary"
+          cp "$RUNNER_TEMP/volatility-output/evidence.json" "$RUNNER_TEMP/volatility-summary/"
+          (cd "$dir" && sha256sum memory.gz symbols.zip memory.dmp) > "$RUNNER_TEMP/volatility-summary/input-sha256.txt"
+          python -m pip freeze > "$RUNNER_TEMP/volatility-summary/python-freeze.txt"
+      - name: Upload redacted evidence summary only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stn-volatility-summary-${{ github.run_id }}
+          path: ${{ runner.temp }}/volatility-summary/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Remove image, symbols and detailed plugin output
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/volatility-input" "$RUNNER_TEMP/volatility-output"
