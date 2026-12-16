@@ -1,5 +1,9 @@
 # Man-in-the-Middle Detection, Prevention & Packet-Analysis Playbook
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-11-24. All exercises use authorized, synthetic evidence or configuration reviews, not interception of production sessions._
 
 > [!CAUTION]

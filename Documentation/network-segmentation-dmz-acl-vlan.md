@@ -1,5 +1,9 @@
 # Network DMZs, VLANs, ACLs, 802.1Q Tagging, Port Mirroring & Segmentation
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-11-24. The configurations below are vendor-neutral illustrations, **not** production-ready switch/firewall commands._
 
 > [!CAUTION]

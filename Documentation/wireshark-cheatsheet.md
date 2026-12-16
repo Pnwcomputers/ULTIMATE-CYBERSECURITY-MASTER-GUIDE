@@ -1,5 +1,9 @@
 # Wireshark Field Cheat Sheet
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 *Reviewed: October 31, 2026 · For Wireshark/TShark 4.x*
 
 [**Master guide**](./wireshark-master-filters.md) · [133 searchable display filters (TSV)](./wireshark-filter-catalog.tsv) · [Advanced captures](./wireshark.md) · [PDF reference (legacy)](../PDF/Wireshark_Cheat_Sheet.pdf) · [Documentation index](./README.md)

@@ -1,5 +1,9 @@
 # Redundant Network Architecture, WAN Failover & 5G Backup
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-12-15. Primary-source documentation review; conceptual diagrams and deployment plans, not hardware-tested configurations._
 
 **Prerequisites:** [Network segmentation](./network-segmentation-dmz-acl-vlan.md), [multivendor CLI reference](./Network-CLI/README.md), [cabling and physical layer](../Cabling/README.md).

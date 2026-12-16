@@ -1,5 +1,9 @@
 # Network Device Discovery, Asset Tracking & Visibility Platform Comparison
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Last source review: 2026-11-24. Feature descriptions follow official project material; specific releases, licenses and integrations must be validated before deployment._
 
 > [!CAUTION]

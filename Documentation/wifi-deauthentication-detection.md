@@ -1,5 +1,9 @@
 # Wi-Fi Deauthentication and Disassociation: Protocol Analysis and Defensive Detection
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Last reviewed: 2026-10-31 · IEEE 802.11 · Blue Team / wireless forensics_
 
 > [!CAUTION]

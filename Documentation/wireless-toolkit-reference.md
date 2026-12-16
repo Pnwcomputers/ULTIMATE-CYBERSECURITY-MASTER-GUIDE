@@ -1,5 +1,9 @@
 # Wireless Security Tools: Wi-Fi, Bluetooth, BLE & Sub-GHz Reference
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reference research: 2026-11-21. This is an index and tool-selection guide. Existing canonical Aircrack-ng, Kismet, Wazuh and HCX guides remain authoritative._
 
 > [!CAUTION]
