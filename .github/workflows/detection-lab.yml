@@ -58,11 +58,21 @@ jobs:
           python3 -B "$EXPANDED_DIR/test_capture_library.py"
           python3 -B "$EXPANDED_DIR/capture_library.py" "$RUNNER_TEMP/stn-expanded"
           python3 -B "$EXPANDED_DIR/forensic_fixtures.py" --test "$RUNNER_TEMP/stn-forensics"
+      - name: Isolate Docker Hub public pull configuration
+        # Avoid inherited credential stores or stale login entries on the runner.
+        # An explicit empty Hub auth entry prevents auto-discovery of a credential helper.
+        run: |
+          config="$(mktemp -d "$RUNNER_TEMP/stn-docker-config.XXXXXX")"
+          chmod 700 "$config"
+          printf '%s\n' '{"auths":{"https://index.docker.io/v1/":{}}}' > "$config/config.json"
+          chmod 600 "$config/config.json"
+          printf 'DOCKER_CONFIG=%s\n' "$config" >> "$GITHUB_ENV"
       - name: Start pinned Wazuh manager (no published ports)
         run: |
           docker pull "$WAZUH_IMAGE"
+          docker image inspect "$WAZUH_IMAGE" --format '{{json .RepoDigests}}'
           # No network: logtest is driven only through docker exec.
-          docker run -d --name pnwc-wazuh-lab --network none \
+          docker run --pull never -d --name pnwc-wazuh-lab --network none \
             -v "$PWD/$LAB_DIR/rules/wazuh/pnwc_detection_lab_rules.xml:/wazuh-config-mount/etc/rules/pnwc_detection_lab_rules.xml:ro" \
             -v "$PWD/$STN_DIR/rules/stn-wazuh.xml:/wazuh-config-mount/etc/rules/stn-wazuh.xml:ro" \
             -v "$PWD/$EXPANDED_DIR/rules/health-wazuh.xml:/wazuh-config-mount/etc/rules/health-wazuh.xml:ro" \
@@ -175,9 +185,19 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Isolate Docker Hub public pull configuration
+        # Avoid inherited credential stores or stale login entries on the runner.
+        # An explicit empty Hub auth entry prevents auto-discovery of a credential helper.
+        run: |
+          config="$(mktemp -d "$RUNNER_TEMP/stn-docker-config.XXXXXX")"
+          chmod 700 "$config"
+          printf '%s\n' '{"auths":{"https://index.docker.io/v1/":{}}}' > "$config/config.json"
+          chmod 600 "$config/config.json"
+          printf 'DOCKER_CONFIG=%s\n' "$config" >> "$GITHUB_ENV"
       - name: Pull exact official Zeek image and run without network
         run: |
           docker pull "$ZEEK_IMAGE"
+          docker image inspect "$ZEEK_IMAGE" --format '{{json .RepoDigests}}'
           python3 -B "$EXPANDED_DIR/run_expanded.py" --zeek-image "$ZEEK_IMAGE" \
             --evidence "$RUNNER_TEMP/stn-zeek-evidence.json"
       - name: Upload Zeek evidence
