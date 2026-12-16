@@ -1,5 +1,9 @@
 # 🤖 AI Cybersecurity Resources
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Advanced developer handbook:** [Local AI coding benchmarks](../Programming/Handbook/local-ai-coding-benchmarks.md) · [Multi-agent development](../Programming/Handbook/multi-agent-development.md) · [Specification & test-driven AI](../Programming/Handbook/spec-and-test-driven-ai.md) · [Reusable AI skills & instructions](../Programming/Handbook/reusable-ai-development-skills.md).
 
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/ai-development-operating-model.md).
@@ -397,3 +401,9 @@ Provider model availability, context limits, quotas, pricing and data-use terms 
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

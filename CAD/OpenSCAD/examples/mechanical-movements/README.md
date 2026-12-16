@@ -1,5 +1,20 @@
 # ⚙️ Example: Mechanical Movements for Security Hardware
 
+<!-- section-navigation -->
+[Parent Section](../../README.md) · [Master Index](../../../../README.md) · [Start Here](../../../../START_HERE.md) · [Documentation Index](../../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-CAD-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-29_
 
 *Part of the [OpenSCAD Design & Prototyping Guide](../../README.md) · [CAD & 3D Printing](../../../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
@@ -89,4 +104,7 @@ Results go to `out/` (ignored by git); `out/summary.tsv` feeds the Python checke
 Evidence: [`evidence/ci-run-46311702157.json`](./evidence/ci-run-46311702157.json) from [CI run 46311702157](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46311702157) (Ubuntu 24.04, `openscad` 2021.01-6build4). All 17 configurations passed their design checks and matched the independent formulas, 25 printable parts exported, 39 of 39 clash checks across the seven swept demos were empty (the mangle shuttle has none; its evidence row reads `not-modeled`) and 3 of 3 negative controls detected their deliberate interference. The idealized formulas, the worm's self-locking rule in particular, are not a brake or a strength rating. See the [Verification Record](../../07-mechanical-movements.md#verification-record) for the echoed values. Preview images in [`../../images/mechanisms/`](../../images/mechanisms/) were rendered in that run.
 
 ---
-[⬅️ Back to Master Index](../../../../README.md) | [🎯 Role Navigation](../../../../START_HERE.md) | [Legal Notice](../../../../LEGAL.md)
+
+<!-- section-footer -->
+[Parent Section](../../README.md) | [Master Index](../../../../README.md) | [Start Here](../../../../START_HERE.md) | [Documentation Index](../../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../../LEGAL.md)
+<!-- /section-footer -->

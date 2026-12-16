@@ -1,5 +1,9 @@
 # 🧩 Cybersecurity Case Studies
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Fictional security literature:** [Stealing the Network study companion](./Stealing-the-Network/README.md) distinguishes fictional narratives from documented incidents, maps historical topics to modern defensive controls and supplies original reading prompts.
 
 <div align="center">
@@ -155,4 +159,6 @@ vendor advisories, court records, and later reporting.
 
 ---
 
-[⬅️ Back To Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

@@ -1,5 +1,20 @@
 # Stealing the Network — Cybersecurity Study Companion
 
+<!-- section-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-CaseStudies-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Reviewed: 2026-12-15. Independent commentary on fictional scenarios and historical technology; not a documented incident, complete text review or reproduction of the books._
 
 Ryan Russell, Johnny Long and Timothy Mullen are credited on the Syngress collector's edition, published April 10, 2009 (ISBN 9781597492997). The edition collects four earlier volumes, a concluding chapter and behind-the-scenes DVD material. The stories are fiction, even where the underlying technologies and vulnerabilities are real.
@@ -67,3 +82,9 @@ Read a story, identify its trust boundaries, record only supported claims, map t
 ---
 
 [Case Studies](../README.md) · [Master Guide](../../README.md)
+
+---
+
+<!-- section-footer -->
+[Networking Hub](../../Networking/README.md) | [Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

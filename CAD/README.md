@@ -1,5 +1,9 @@
 # 🛠️ CAD & 3D Printing for Security Hardware
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 _Last reviewed: 2026-11-14_
 
 <div align="center">
@@ -86,4 +90,7 @@ A 3D printer on its own mostly prints other people's files. Pair it with the abi
 - [Bruce firmware (T-Embed CC1101)](../Documentation/bruce_firmware.md) · [Wi-Fi Marauder](../Documentation/WiFiMarauder_Guide.md) · [Bjorn on Raspberry Pi](../Documentation/bjorn_pi.md) · [NanoVNA antenna tuning](../SDR/nanovna/05-antenna-tuning.md)
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->
