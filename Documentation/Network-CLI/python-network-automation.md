@@ -1,5 +1,9 @@
 # Python Network Automation — Multivendor Operations
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Legal Notice](../../LEGAL.md)
 
 Reviewed 2026-12-11; library documentation reviewed. Examples are illustrative; no live device or dependency execution.

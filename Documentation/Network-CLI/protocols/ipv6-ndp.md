@@ -1,5 +1,9 @@
 # IPv6, ICMPv6 & Neighbor Discovery
 
+<!-- networking-navigation -->
+[Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Last reviewed: 2026-12-11_
 
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
