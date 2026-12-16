@@ -294,6 +294,8 @@ A work-in-progress public reference for portable assessments, network segmentati
 | [MITM Detection & Prevention](./Documentation/mitm-detection-prevention.md) | ARP/DHCP/IPv6, TLS, evil twins, endpoint and switch controls |
 | [DNS Hijacking, DNSSEC, DoH, DoT & Protective DNS](./Documentation/dns-hijacking-secure-dns.md) | Modern resolver architecture, monitoring, policy and privacy |
 | [DMZs, VLANs, ACLs, 802.1Q & Port Mirroring](./Documentation/network-segmentation-dmz-acl-vlan.md) | Network zones, tagging, NAC, SPAN/RSPAN/ERSPAN, firewall policy |
+| [Redundant Network Architecture, WAN Failover & 5G](./Documentation/redundant-network-architecture.md) | DIY and turnkey dual-WAN, firewall HA, MC-LAG, campus topologies and acceptance testing |
+| [Network Architecture & Configuration Handbook](./Documentation/Network-Architecture/README.md) | Sixteen small, medium, large and enterprise design profiles; illustrated topologies, configuration workbook and deployment tests |
 | [Wireshark Defensive Investigations](./Documentation/wireshark-defensive-investigations.md) | Cross-domain packet capture, display filters, source visibility & corroboration |
 
 ### Network Device Inventory & Integrated Detection

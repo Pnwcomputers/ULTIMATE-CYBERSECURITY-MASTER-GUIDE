@@ -17,6 +17,16 @@ Return to [the main guide](../README.md) or [the visual reference notes](./image
 
 This folder stores diagrams as shared assets. Embed them in the **topic guide where they clarify a specific procedure** rather than repeating the same figure across multiple unrelated README pages. Captions should identify a diagram as conceptual when it does not describe a validated PNWC deployment.
 
+## Network Architecture & Configuration Visuals
+
+| Diagram | Embedded Guide |
+|---|---|
+| [Small network topology examples](./diagrams/network-architecture-small.svg) | [Small network profiles](../Documentation/Network-Architecture/small.md) |
+| [Medium network topology examples](./diagrams/network-architecture-medium.svg) | [Medium network profiles](../Documentation/Network-Architecture/medium.md) |
+| [Large network topology examples](./diagrams/network-architecture-large.svg) | [Large network profiles](../Documentation/Network-Architecture/large.md) |
+| [Corporate network topology examples](./diagrams/network-architecture-corporate.svg) | [Corporate network profiles](../Documentation/Network-Architecture/corporate.md) |
+| [Design & deployment workflow](./diagrams/network-architecture-workflow.svg) | [Configuration workbook](../Documentation/Network-Architecture/configuration-workbook.md) |
+
 ## Portable Device & Privacy Diagrams
 
 | Guide | Diagram | Focus |

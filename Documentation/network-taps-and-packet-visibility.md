@@ -1,6 +1,8 @@
 # LAN TAPs, Passive & Active Network Taps, SPAN & Packet Visibility
 
 **Related reading:** [VLAN and segment boundaries](network-segmentation-dmz-acl-vlan.md)
+**Resilient network design:** [Redundant network architecture, WAN failover & 5G](./redundant-network-architecture.md) covers monitoring both forwarding paths and inline IPS failure policy.
+
 
 Use the [Wiring, Network Connectors & Data Cables guide](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) to verify copper category, optical media and polarity before selecting a TAP. Use [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) to check whether the live optical link has enough margin for the splitter before scheduling an insertion.
 

@@ -165,6 +165,8 @@ This directory contains comprehensive technical documentation, operational proce
 | [MITM Detection & Prevention](./mitm-detection-prevention.md) | ARP, DHCP, IPv6 RA, rogue AP, TLS and proxy; Wireshark validation | Defensive playbook |
 | [DNS Hijacking & Secure DNS](./dns-hijacking-secure-dns.md) | DNSSEC, DoH, DoT, DoQ, ODoH, protective DNS, incident response | Architecture guide |
 | [Network Segmentation, DMZ, ACLs & VLANs](./network-segmentation-dmz-acl-vlan.md) | 802.1Q tagging, guest/IoT isolation, NAC, SPAN/RSPAN/ERSPAN, policy matrix | Network guide |
+| [Redundant Network Architecture, WAN Failover & 5G](./redundant-network-architecture.md) | From single-gateway cellular backup to firewall HA, MC-LAG, campus topologies and multivendor deployment | Network guide |
+| [Network Architecture & Configuration Handbook](./Network-Architecture/README.md) | Sixteen illustrated design profiles, IP/VLAN/policy examples, sizing and acceptance tests | Network guide |
 | [Wireshark Defensive Investigations](./wireshark-defensive-investigations.md) | Deauth, MITM, DNS, VLAN, BLE & TAP case workflows and evidence handling | Capture playbook |
 
 **Existing comprehensive pages retained:** [Pwnagotchi](./pwnagotchi_cheatsheet.md), [FancyGotchi](./fancygotchi-pwnagotchi.md), [Bjorn](./bjorn_pi.md), [Evil-M5](./evil_m5.md), [Piglet Wardriver](../Wardriving/piglet.md), [Aircrack-ng](./Aircrack-ng_Commands.md), [Wireshark](./wireshark.md) and [802.11 Deauth](./wifi-deauthentication-detection.md).
