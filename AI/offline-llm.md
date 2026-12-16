@@ -1,5 +1,7 @@
 # Build a Local LLM System with Dolphin, Ollama, and AnythingLLM
 
+**Related:** [Hugging Face model acquisition and safety](hugging-face-guide.md) · [Unsloth fine-tuning and export](unsloth-model-training.md).
+
 **Advanced developer handbook:** [Local AI coding benchmarks](../Programming/Handbook/local-ai-coding-benchmarks.md).
 
 **Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
