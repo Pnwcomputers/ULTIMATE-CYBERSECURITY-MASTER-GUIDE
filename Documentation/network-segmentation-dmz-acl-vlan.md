@@ -8,6 +8,9 @@ _Reviewed: 2026-11-24. The configurations below are vendor-neutral illustrations
 **Vendor CLI companion:** [OpenWrt, MikroTik and Cisco command references](./Network-CLI/README.md) and [cross-vendor cheat sheet](./Network-CLI/cheat-sheet.md).
 **Availability companion:** [Redundant network architecture, WAN failover & 5G](./redundant-network-architecture.md) explains how to preserve zone policy across alternate WAN, firewall and switching paths.
 
+**Design companion:** [Network Architecture & Configuration Handbook](./Network-Architecture/README.md) includes worked addressing, role-based policy and deployment profiles.
+
+
 
 ## Purpose & Architecture
 
