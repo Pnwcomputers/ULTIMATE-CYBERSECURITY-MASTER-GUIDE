@@ -1,5 +1,9 @@
 # Network Device CLI Reference & Cheat Sheets
 
+<!-- section-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Multivendor network administration, configuration and command references**
@@ -163,3 +167,9 @@ For labs that need no vendor image, the [practice labs](labs/README.md) define o
 - [Virtual machines](../virtualmachines.md)
 - [Proxmox security monitoring and visibility](../../Homelab/proxmox-security-monitoring-visibility.md)
 - [OpenBSD PF firewall](../../IncidentResponse/Firewalls/openbsd_pf.md)
+
+---
+
+<!-- section-footer -->
+[Networking Hub](../../Networking/README.md) | [Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

@@ -1,5 +1,9 @@
 # 🔧 Hardware Hacking
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Physical trust reading:** [Stealing the Network defensive controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) connects RFID, device trust and badge lifecycle to evidence and authorized audits.
 
 **Start here**
@@ -574,3 +578,9 @@ Reviewed: November 2026
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

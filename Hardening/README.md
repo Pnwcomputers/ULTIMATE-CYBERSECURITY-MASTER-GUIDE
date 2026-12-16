@@ -1,5 +1,9 @@
 # 🛡️ Hardening & Defensive Baselines
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Security engineering principles:** [Stealing the Network — Laws of Security revisited](../CaseStudies/Stealing-the-Network/laws-of-security.md) translates historical propositions into modern control verification.
 
 <div align="center">
@@ -87,4 +91,6 @@ flowchart LR
 
 ---
 
-[⬅️ Back To Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

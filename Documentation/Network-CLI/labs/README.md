@@ -1,5 +1,9 @@
 # Reproducible Isolated Network Labs
 
+<!-- section-navigation -->
+[Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Reproducible isolated networking practice and validation**
@@ -188,4 +192,7 @@ Without `--profile` it runs nothing. A command runs only if it matches the read-
 - [Virtual machines](../../virtualmachines.md) for building a disposable lab host
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- section-footer -->
+[Networking Hub](../../../Networking/README.md) | [Parent Section](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->

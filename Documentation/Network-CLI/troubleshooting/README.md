@@ -1,5 +1,9 @@
 # Multivendor Network Troubleshooting Playbooks
 
+<!-- section-navigation -->
+[Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Symptom-driven multivendor diagnosis and evidence collection**
@@ -115,4 +119,7 @@ Copy this into the ticket before starting. Filling it in is half of the diagnosi
 - [Security playbooks](../../../PlayBooks/README.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- section-footer -->
+[Networking Hub](../../../Networking/README.md) | [Parent Section](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->

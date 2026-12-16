@@ -1,5 +1,9 @@
 # Protocol Library — Packet Diagrams & Wireshark Filters
 
+<!-- section-navigation -->
+[Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Packet layouts, protocol behavior and verified Wireshark filters**
@@ -106,4 +110,7 @@ After adding a filter, add a frame for it to `synthetic_capture.py` if nothing i
 - [Printable references](../printables/README.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- section-footer -->
+[Networking Hub](../../../Networking/README.md) | [Parent Section](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->
