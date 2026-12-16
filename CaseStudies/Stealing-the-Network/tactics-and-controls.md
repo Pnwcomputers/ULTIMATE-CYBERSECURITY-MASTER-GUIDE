@@ -2,6 +2,8 @@
 
 _Reviewed: 2026-12-15. Independent contemporary interpretation, not a verified chapter-by-chapter attack reconstruction._
 
+**Control verification:** [Explicit trust-boundary model and reproducible tests](./reproducible-labs.md) and [comparative incident evidence](./foundational-reading-and-incidents.md) provide independent exercises and illustrations.
+
 ## A Framework for Reading Fiction Critically
 
 ![Conceptual defense-in-depth model linking exposed information, configuration weaknesses and trust-boundary failures to independent preventive and detective controls and recovery evidence](../../assets/diagrams/stealing-network-defense-in-depth.svg)
