@@ -47,6 +47,7 @@ Reviewed: 2026-12-11. Vendor-documentation review; no live device execution.
 | Need | Go to | What is there |
 |---|---|---|
 | Diagnose a fault step by step | [Troubleshooting playbooks](troubleshooting/README.md) | Ten multivendor playbooks: connectivity, VLAN, DNS and DHCP, routing, VPN, NAT, spanning tree, MTU, IPv6, performance |
+| Design a resilient network | [Redundant network architecture & 5G](../redundant-network-architecture.md) | WAN failover, gateway HA, switching redundancy, deployment profiles and acceptance tests |
 | Read a protocol in a capture | [Protocol library](protocols/README.md) | Header diagrams, failure signatures and Wireshark display filters for thirteen protocol families |
 | Review saved device output offline | [netkit toolkit](toolkit/README.md) | Inventory, backups, interfaces, VLANs, routes, health, topology, firewall review and reports; read-only by default, tested against fixtures |
 | Practise on a disposable network | [Practice labs](labs/README.md) | Four isolated, text-defined labs and a [lab platform comparison](labs/lab-platforms.md) |
