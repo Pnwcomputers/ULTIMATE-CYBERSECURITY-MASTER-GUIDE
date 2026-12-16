@@ -167,6 +167,7 @@ This directory contains comprehensive technical documentation, operational proce
 | [Network Segmentation, DMZ, ACLs & VLANs](./network-segmentation-dmz-acl-vlan.md) | 802.1Q tagging, guest/IoT isolation, NAC, SPAN/RSPAN/ERSPAN, policy matrix | Network guide |
 | [Redundant Network Architecture, WAN Failover & 5G](./redundant-network-architecture.md) | From single-gateway cellular backup to firewall HA, MC-LAG, campus topologies and multivendor deployment | Network guide |
 | [Network Architecture & Configuration Handbook](./Network-Architecture/README.md) | Sixteen illustrated design profiles, IP/VLAN/policy examples, sizing and acceptance tests | Network guide |
+| [Physical Infrastructure, Industry Networks & Templates](./Network-Architecture/physical-infrastructure.md) | [Industry designs](./Network-Architecture/specialized-industries.md) · [Downloadable worksheets](./Network-Architecture/deployment-templates.md) | Network guide |
 | [Wireshark Defensive Investigations](./wireshark-defensive-investigations.md) | Deauth, MITM, DNS, VLAN, BLE & TAP case workflows and evidence handling | Capture playbook |
 
 **Existing comprehensive pages retained:** [Pwnagotchi](./pwnagotchi_cheatsheet.md), [FancyGotchi](./fancygotchi-pwnagotchi.md), [Bjorn](./bjorn_pi.md), [Evil-M5](./evil_m5.md), [Piglet Wardriver](../Wardriving/piglet.md), [Aircrack-ng](./Aircrack-ng_Commands.md), [Wireshark](./wireshark.md) and [802.11 Deauth](./wifi-deauthentication-detection.md).
