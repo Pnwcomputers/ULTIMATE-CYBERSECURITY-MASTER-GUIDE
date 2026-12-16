@@ -1,0 +1,7 @@
+<group name="pnwc_stn_health,suricata,">
+  <rule id="100621" level="5">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^1007201$</field>
+    <description>PNWC STN synthetic health marker</description>
+  </rule>
+</group>
