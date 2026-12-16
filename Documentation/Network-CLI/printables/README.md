@@ -1,5 +1,19 @@
 # Printable Network References
 
+<div align="center">
+
+**Offline field references, command sheets and evidence worksheets**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md) · [Networking & Network Engineering](../../../Networking/README.md)*
+
+![Focus](https://img.shields.io/badge/Focus-Printable_References-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Practical_Reference-green?style=for-the-badge)
+![Use](https://img.shields.io/badge/Use-Authorized_Only-orange?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-12-11_
 
 [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Protocol library](../protocols/README.md) · [Practice labs](../labs/README.md)
@@ -8,6 +22,22 @@ Seven reference sheets laid out for US Letter paper, which also fit A4. Each is 
 
 > [!NOTE]
 > The sheets are compiled from this library's pages, which are documentation reviews, not tests on live devices. Confirm a command against your platform and software version before relying on it.
+
+## 🎯 Purpose
+
+Provide printable quick references derived from the canonical network guides.
+
+## ⚙️ Function
+
+Index locally viewable HTML sheets and explain how to print and regenerate them.
+
+## 🏆 Goal
+
+Keep concise troubleshooting and protocol references at hand without relying on connectivity.
+
+## 📋 When To Use
+
+Preparing a field kit, study desk or technician reference binder.
 
 ## The Sheets
 

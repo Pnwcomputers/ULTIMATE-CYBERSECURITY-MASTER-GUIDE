@@ -1,10 +1,40 @@
 # Network Device CLI Reference & Cheat Sheets
 
+<div align="center">
+
+**Multivendor network administration, configuration and command references**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md) · [Networking & Network Engineering](../../Networking/README.md)*
+
+![Focus](https://img.shields.io/badge/Focus-Network_CLI-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Practical_Reference-green?style=for-the-badge)
+![Use](https://img.shields.io/badge/Use-Authorized_Only-orange?style=for-the-badge)
+
+</div>
+
+---
+
 **Root subject hub:** [Networking & Network Engineering](../../Networking/README.md) provides a learning path across architecture, troubleshooting, physical networks, protocol analysis and security.
 
 Reviewed: 2026-12-11. Vendor-documentation review; no live device execution.
 
 [Documentation](../README.md) · [Programming](../../Programming/README.md) · [CLI Automation](../../Data-Engineering/CLI-Programming/README.md) · [Master Guide](../../README.md)
+
+## 🎯 Purpose
+
+Provide a central device CLI reference for supported platforms.
+
+## ⚙️ Function
+
+Connect platform guides, read-only inspection commands, troubleshooting, automation and practice labs.
+
+## 🏆 Goal
+
+Find the right command and verify it against the device version before applying changes.
+
+## 📋 When To Use
+
+Inspecting network devices, comparing vendor commands or planning authorized configuration changes.
 
 ## Platform guides
 

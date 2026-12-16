@@ -1,5 +1,19 @@
 # Protocol Library — Packet Diagrams & Wireshark Filters
 
+<div align="center">
+
+**Packet layouts, protocol behavior and verified Wireshark filters**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md) · [Networking & Network Engineering](../../../Networking/README.md)*
+
+![Focus](https://img.shields.io/badge/Focus-Protocol_Library-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Practical_Reference-green?style=for-the-badge)
+![Use](https://img.shields.io/badge/Use-Authorized_Only-orange?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-12-11_
 
 [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Practice labs](../labs/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
@@ -8,6 +22,22 @@ One page per protocol family: what it does, how the header is laid out, the disp
 
 > [!NOTE]
 > Header diagrams follow the bit layout in the cited RFCs and IEEE summaries. The display filters were checked against the Wireshark display filter reference and are compiled by TShark in continuous integration (all 212 compiled with TShark 4.2.2 on Ubuntu 24.04 on 2026-12-12); a filter that compiles is syntactically valid, which does not show that it matches the intended packets. For that, each of the 163 distinct filters is also run against a 103-frame synthetic capture built by [synthetic_capture.py](synthetic_capture.py), and must select exactly the frames recorded in [filter-matches.json](filter-matches.json); that list was reviewed by hand, and the first run corrected the description of `vlan.etype == 0x8100`. The capture is assembled from the protocol layouts, not recorded from a network, so it shows what each filter selects among well-formed textbook packets. The filters have not been run against captures from production networks, where vendor quirks, offloading and encryption change what is visible.
+
+## 🎯 Purpose
+
+Explain common protocols through packet structure, diagrams and display filters.
+
+## ⚙️ Function
+
+Link protocol families to troubleshooting, source references and synthetic-capture filter checks.
+
+## 🏆 Goal
+
+Recognize expected fields and identify evidence relevant to a network symptom.
+
+## 📋 When To Use
+
+Reading packet captures, learning protocol fundamentals or reviewing filter behavior.
 
 ## Pages
 

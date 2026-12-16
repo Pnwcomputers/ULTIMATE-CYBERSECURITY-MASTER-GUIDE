@@ -1,5 +1,19 @@
 # Netkit — Offline-First Network Review Toolkit
 
+<div align="center">
+
+**Offline-first review of saved network evidence**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md) · [Networking & Network Engineering](../../../Networking/README.md)*
+
+![Focus](https://img.shields.io/badge/Focus-Netkit-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Practical_Reference-green?style=for-the-badge)
+![Use](https://img.shields.io/badge/Use-Authorized_Only-orange?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-12-11_
 
 [Library](../README.md) · [Offline drift lab](../automation-labs.md) · [Python automation](../python-network-automation.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Legal notice](../../../LEGAL.md)
@@ -8,6 +22,22 @@ Netkit reviews saved network evidence: inventories, command output, configuratio
 
 > [!WARNING]
 > Verified with 71 offline unit tests against synthetic fixtures. The collector and the Linux parsers have also run against one real target: an OpenSSH server in the Linux namespace lab, in the `namespace-lab` job of the Network CLI workflow. It has not been run against any vendor device or production equipment, and its text parsers cover a small set of output layouts. Use it on systems you administer or are authorized to assess.
+
+## 🎯 Purpose
+
+Provide a standard-library toolkit for reviewing saved network configuration and telemetry.
+
+## ⚙️ Function
+
+Document inputs, commands, outputs and the scope of fixture and lab testing.
+
+## 🏆 Goal
+
+Turn saved evidence into reviewable facts without treating missing information as healthy.
+
+## 📋 When To Use
+
+Reviewing snapshots, inventory, routes, VLANs or configuration drift.
 
 ## Quick Start
 

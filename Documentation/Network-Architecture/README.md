@@ -1,5 +1,19 @@
 # Network Architecture & Configuration Handbook
 
+<div align="center">
+
+**Design & configure networks from small offices to enterprise environments**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md) · [Networking & Network Engineering](../../Networking/README.md)*
+
+![Focus](https://img.shields.io/badge/Focus-Network_Architecture-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Practical_Reference-green?style=for-the-badge)
+![Use](https://img.shields.io/badge/Use-Authorized_Only-orange?style=for-the-badge)
+
+</div>
+
+---
+
 **Root subject hub:** [Networking & Network Engineering](../../Networking/README.md) connects this handbook to protocols, multivendor CLI, security and reproducible practice.
 
 **Historical security companion:** [Stealing the Network — defensive controls](../../CaseStudies/Stealing-the-Network/tactics-and-controls.md) relates configuration, segmentation, remote access and service dependencies to defensive verification.
@@ -8,6 +22,22 @@
 _Reviewed: 2026-12-15. Primary-source architecture references reviewed. Example plans and drawings are conceptual; no production configuration or hardware validation._
 
 Learn how to design, configure, document and troubleshoot networks from a home office to an enterprise. Use this handbook to choose a starting pattern, then use the [multivendor CLI library](../Network-CLI/README.md) and installed-version documentation for actual device configuration.
+
+## 🎯 Purpose
+
+Compare representative architectures, choose the right building blocks and document requirements.
+
+## ⚙️ Function
+
+Route readers to design profiles, deployment templates, physical infrastructure and acceptance checks.
+
+## 🏆 Goal
+
+Translate a network plan into a reviewable, recoverable implementation.
+
+## 📋 When To Use
+
+Planning new sites, replacing equipment, evaluating resilience or documenting as-built networks.
 
 ## Choose Your Starting Architecture
 

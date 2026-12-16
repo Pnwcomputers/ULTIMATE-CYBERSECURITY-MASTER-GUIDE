@@ -1,5 +1,19 @@
 # Multivendor Network Troubleshooting Playbooks
 
+<div align="center">
+
+**Symptom-driven multivendor diagnosis and evidence collection**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md) · [Networking & Network Engineering](../../../Networking/README.md)*
+
+![Focus](https://img.shields.io/badge/Focus-Troubleshooting-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Practical_Reference-green?style=for-the-badge)
+![Use](https://img.shields.io/badge/Use-Authorized_Only-orange?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-12-11_
 
 [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md) · [Practice labs](../labs/README.md)
@@ -8,6 +22,22 @@ Ten symptom-driven playbooks. Each one gives a decision path, the read-only comm
 
 > [!NOTE]
 > The playbooks are a documentation review. Vendor commands are taken from the platform pages in this library, each of which cites the vendor documentation it was checked against and states its version scope. Nothing here was executed on production devices. Host commands for Linux and Windows are standard operating-system tools.
+
+## 🎯 Purpose
+
+Organize repeatable network troubleshooting by symptom.
+
+## ⚙️ Function
+
+Connect diagnostic playbooks to protocol references, platform commands and evidence records.
+
+## 🏆 Goal
+
+Locate the cause of a fault before proposing a controlled change.
+
+## 📋 When To Use
+
+Investigating connectivity, routing, DNS, VLAN, VPN, MTU or performance problems.
 
 ## Playbooks
 
