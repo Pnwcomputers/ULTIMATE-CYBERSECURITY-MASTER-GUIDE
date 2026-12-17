@@ -1,5 +1,9 @@
 # 📶 NanoVNA Vector Network Analysis — Antennas, Feedlines & RF Measurement
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Field manual for SEESII NanoVNA-H (HW3.7) and NanoVNA-H4 (V4.4): 
@@ -285,3 +289,9 @@ Contributions should be reproducible, sourced, and suitable for education or aut
 [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE) · [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
 </div>
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

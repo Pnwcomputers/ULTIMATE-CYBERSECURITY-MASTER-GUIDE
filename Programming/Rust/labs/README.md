@@ -1,5 +1,20 @@
 # 🧪 Hands-On Rust Security Labs
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Programming-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 *Part of the [Rust For Cybersecurity](../README.md) section.*
 
 **Prerequisites:** a Rust toolchain from [rustup](https://rustup.rs/) (Rust 1.88 or newer) and the first chapters of [Rust Fundamentals For Security](../rust-fundamentals-for-security.md).
@@ -287,3 +302,9 @@ The [Rust labs workflow](../../../.github/workflows/rust-labs.yml) runs formatti
 ---
 
 [⬅️ Rust Section](../README.md) | [Main Index](../../../README.md) | [Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->

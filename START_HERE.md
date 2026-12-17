@@ -33,6 +33,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 
 | Goal | Recommended Route |
 |---|---|
+| **Learn networking & network engineering** | [Networking Hub](./Networking/README.md) → [Protocol Library](./Documentation/Network-CLI/protocols/README.md) → [Architecture Handbook](./Documentation/Network-Architecture/README.md) → [Isolated Network Labs](./Documentation/Network-CLI/labs/README.md) |
 | **Learn programming for security & IT** | [Programming Hub](Programming/README.md) → [Languages Compared](Programming/languages-compared.md) → [Complete Programs](Programming/complete-programs.md) → [Script & Program Index](Programming/script-index.md) |
 | **Set up an efficient development workflow** | [Practical Programming Techniques](./Programming/development-techniques.md) → [CLI & Development Environments](./Programming/development-environment.md) → [Testing & Release Workflow](./Programming/development-workflow.md) → [AI Coding & Self-Hosted Agents](./Programming/ai-assisted-development.md) |
 | **Write or reuse CLI automation** | [CLI Programming & Automation](Data-Engineering/CLI-Programming/README.md) → [Scripts inventory](Scripts/README.md) → [Data pipeline guidance](Data-Engineering/data_pipelines.md). |

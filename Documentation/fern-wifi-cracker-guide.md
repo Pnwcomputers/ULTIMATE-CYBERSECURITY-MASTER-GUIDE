@@ -1,5 +1,9 @@
 # Fern WiFi Cracker: GUI Wireless Auditing & Risk Assessment
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Upstream and Kali package references reviewed: 2026-11-21. No active wireless testing was performed._
 
 > [!CAUTION]

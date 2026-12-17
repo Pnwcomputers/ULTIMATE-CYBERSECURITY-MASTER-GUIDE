@@ -1,5 +1,20 @@
 # Secure API Lab: Vulnerable vs Fixed
 
+<!-- section-navigation -->
+[Parent Section](../../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-WebAppSecurity-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-28 (67 of 67 cases passed in CI run 46241150192; synthetic, illustrative teaching code only)_
 
 **Prerequisites:** [Web application testing methodology](../../methodology.md) · [OWASP Top 10 overview](../../owasp-top-10.md) · [Web application security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
@@ -263,3 +278,9 @@ Evidence: [`evidence/ci-run-46241150192.json`](./evidence/ci-run-46241150192.jso
 ---
 
 [⬅️ Web Application Security index](../../README.md) | [Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->

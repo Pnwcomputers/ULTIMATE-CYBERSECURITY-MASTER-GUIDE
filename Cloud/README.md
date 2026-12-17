@@ -1,5 +1,9 @@
 # ☁️ Cloud Security
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Identity and trust reading:** [Stealing the Network controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) connects historical identity risk to modern access management and trust boundaries.
 
 **PCI payment workloads:** [PCI DSS Scoping & Segmentation Field Guide](../Compliance/pci-dss-scoping.md#segmentation--modern-architecture) covers cloud/hybrid CDE reachability, management-plane impact, microsegmentation and service-provider evidence. A VPC/VNet alone does not establish scope exclusion.
@@ -279,3 +283,9 @@ Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/g
 
 ---
 | [⬅️ Back to Master Index](../README.md) |
+
+---
+
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

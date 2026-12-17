@@ -1,5 +1,9 @@
 # 🦞 OpenClaw On Truenas Scale - Complete Setup Guide
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Self-hosted AI agent framework with multi-provider LLM routing, homelab integration, and cybersecurity workflows**
@@ -564,3 +568,9 @@ The OpenClaw guides contain historical, environment-specific commands. **Inspect
 - [agent_skill_config.md](agent_skill_config.md) - Pre-built agent personas and skill configs
 - [../offline-llm.md](../offline-llm.md) - Setting up the Ollama backend that OpenClaw routes to
 - [../../Homelab/HomeLab_Setup.md](../../Homelab/HomeLab_Setup.md) - TrueNAS SCALE homelab context where OpenClaw runs
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

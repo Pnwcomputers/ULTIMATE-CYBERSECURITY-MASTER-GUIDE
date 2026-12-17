@@ -1,4 +1,9 @@
 # WIRELESS & NETWORK SECURITY AUDIT PLAYBOOK
+
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
+<!-- /networking-navigation -->
+
 ## Professional Penetration Testing Procedures
 
 **Version 1.1**  

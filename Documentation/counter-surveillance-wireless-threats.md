@@ -1,5 +1,9 @@
 # Counter-Surveillance, Rogue Wireless Devices & Defensive Field Tactics
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-11-21. This is a defensive threat-model and lab-validation guide, not evidence that a given device or network is compromised._
 
 > [!CAUTION]

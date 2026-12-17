@@ -1,6 +1,10 @@
 
 # 🦈 Wireshark Advanced Capture & Protocol Reference
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 **Section index:** [Technical Documentation](README.md)
 
 > [!IMPORTANT]

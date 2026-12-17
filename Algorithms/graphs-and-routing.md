@@ -1,5 +1,9 @@
 # Pathfinding, Routing & Graph Algorithms
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
+<!-- /networking-navigation -->
+
 [Algorithm Index](./README.md) | [Foundations](./foundations-and-complexity.md) | [Offline Labs](./labs.md)
 
 ## Why Routes Are Graph Problems

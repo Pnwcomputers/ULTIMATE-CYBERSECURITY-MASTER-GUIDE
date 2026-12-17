@@ -82,11 +82,21 @@ boundary near the top. It **adds** context; it never replaces or removes content
 - **Anchor Compatibility:** If renaming a heading changes the GitHub-generated fragment, preserve old incoming links with a unique explicit `<a id="old-fragment"></a>` anchor and update local table-of-contents text and targets.
 - **Navigation QA:** Run `python tools/audit_documentation_reachability.py --require-discovery` for reachability and review the pull request’s **Internal links (offline)** check for paths and fragments. These checks are complementary: a reachable page can still contain a broken fragment. For emoji headings, copy the fragment from the GitHub-rendered heading link; emoji such as ⚠️ may leave an invisible variation selector in the rendered fragment.
 - **Useful Backlinks:** A topic page should link to a prerequisite or next practical step where it helps a reader decide what to do. Add a return link from the related guide when the relationship is useful in both directions. Avoid bulk keyword-based crosslinks.
-- **Navigation Footer:** Long guides should end with a standard navigation footer:
+- **Section landing-page layout:** Use the existing section-title and centered subject-banner pattern, with concise badges, a purpose statement, function, goal, when-to-use guidance, and a task-oriented guide index where useful. Keep existing heading anchors, technical content, review metadata and diagrams intact. For all section/subsection README files, add a marked navigation line immediately below the title and a marked footer at the end. Include the nearest parent section where applicable. For the networking reference library, include a direct Networking Hub return link. Keep utility indexes compact and do not invent verification claims for badges.
+- **Navigation Markers:** The following example is for a root-level section directory. Adjust relative depth for nested files. Existing local navigation may remain where it adds distinct topic links.
+  ```markdown
+  <!-- section-navigation -->
+  [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+  <!-- /section-navigation -->
+  ```
+- **Navigation Footer:** Long guides should end with a standard navigation footer. Section/subsection README files use the marked variant and the same destinations as their header:
   ```markdown
   ---
-  [⬅️ Back to Master Index](README.md) | [🎯 Role Navigation](START_HERE.md) | [Legal Notice](LEGAL.md)
+  <!-- section-footer -->
+  [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+  <!-- /section-footer -->
   ```
+- **Networking Navigation:** The [Networking Hub](./Networking/README.md) is the root subject index. The network CLI and architecture directories retain their canonical locations. Add marked `networking-navigation` return links to these guides and to specifically selected network references, not to unrelated documents based on keyword matches. Validate the header/footer and return links with `python tools/check_section_navigation.py` in addition to the full offline link and discoverability checks.
 - **Index Coverage:** New guides need a clickable link from their nearest section index. New sections need a route from the root README and a relevant START_HERE.md entry. Keep related-guide links useful and include a return route to the section index.
 - **Moved Content:** Update referring links and the moved document's own relative paths; verify that links labeled as the master index actually target the root README.
 - **Authoritative Sources:** When citing CVEs, standards, or vendor documentation, provide direct reference URLs (NIST, CISA, OWASP, MITRE ATT&CK).

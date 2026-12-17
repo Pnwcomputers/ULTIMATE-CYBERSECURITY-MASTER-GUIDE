@@ -1,5 +1,9 @@
 # OPNsense — CLI, PF and API Reference
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
 
 Reviewed 2026-12-11 and re-checked 2026-12-12; documentation review, no device execution. The re-check read the console menu script and the configd action definitions in the public opnsense/core repository (development branch) and the FreeBSD manual sources; a given release can differ. Scope: OPNsense community and business installations; verify actual release and installed plugins. Do not assume pfSense's PHP developer shell, console numbering or API compatibility.

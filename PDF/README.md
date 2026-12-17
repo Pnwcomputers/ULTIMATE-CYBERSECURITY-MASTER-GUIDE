@@ -1,5 +1,9 @@
 # 📄 PDF Reference Library
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 ## 🎯 Purpose
 Index of the PDF reference library - curated security PDFs, cheat sheets, and reference guides organized by topic for offline access during engagements, training, and research.
 
@@ -1001,3 +1005,9 @@ The repository contains 20 PDFs, with 18 in this folder and two in `Documentatio
 embedded text for five references, OCR for the 14-page OSCP sheet, and rendered pages for the nine-page
 React sheet. Commands in the PDFs were not executed. See the [repository review log](../Repo-Reports/REVIEW_2026-11-19.md)
 for the scope and limits of the review.
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

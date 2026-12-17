@@ -1,5 +1,9 @@
 # Cisco ASA — Security Appliance CLI
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
 
 Scope: ASA software, following the current Cisco Secure Firewall ASA Series Command Reference, which is not tied to one release; FTD managed by FMC/FDM uses a different configuration authority. Documentation-based reference, reviewed 2026-12-11 and re-checked 2026-12-12; not executed on devices. The re-check used search-engine extracts of Cisco's command reference because the vendor site could not be opened directly. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.

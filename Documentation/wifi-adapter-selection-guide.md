@@ -1,5 +1,9 @@
 # Wi-Fi Adapters: Chipsets, Drivers, Monitor Mode & Compatibility
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reference research: 2026-11-24. This matrix is a **documentation-based comparison**, not a hands-on certification of every adapter and firmware revision._
 
 > [!CAUTION]

@@ -1,5 +1,9 @@
 # Physical Network Infrastructure & Structured Cabling
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-12-15. Conceptual elevations and installation planning examples; no physical installation or electrical inspection performed._
 
 [Architecture handbook](./README.md) · [Cabling hub](../../Cabling/README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Downloadable worksheets](./deployment-templates.md)

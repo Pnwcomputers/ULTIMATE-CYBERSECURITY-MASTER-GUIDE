@@ -1,5 +1,23 @@
 # Reproducible Isolated Network Labs
 
+<!-- section-navigation -->
+[Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+**Reproducible isolated networking practice and validation**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md) · [Networking & Network Engineering](../../../Networking/README.md)*
+
+![Focus](https://img.shields.io/badge/Focus-Network_Labs-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Practical_Reference-green?style=for-the-badge)
+![Use](https://img.shields.io/badge/Use-Authorized_Only-orange?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-12-11_
 
 **Offline companion:** [Stealing the Network defensive model tests](../../../CaseStudies/Stealing-the-Network/reproducible-labs.md) provides dependency-free synthetic policy, drift and evidence assertions. These are separate from the live isolated networking labs below.
@@ -10,6 +28,38 @@ Small topologies defined entirely in text files, so the same lab can be rebuilt,
 
 > [!WARNING]
 > Run these labs only on a machine you own or administer, preferably a disposable virtual machine. They need root, and the container-based labs pull images from public registries. Never attach a lab to a production network or reuse production addresses, names or credentials in one.
+
+## 🎯 Purpose
+
+Provide small text-defined network topologies that can be rebuilt and tested.
+
+## ⚙️ Function
+
+Index isolation checks, platform-specific lab instructions and reproducible evidence.
+
+## 🏆 Goal
+
+Practice routing, switching and diagnosis without connecting the lab to a production network.
+
+## 📋 When To Use
+
+Learning network behavior or reproducing a fault in an authorized disposable environment.
+
+## 📋 Table Of Contents
+
+| Section | Open |
+|---|---|
+| Verification Status | [Verification Status](#verification-status) |
+| The Labs | [The Labs](#the-labs) |
+| How the Labs Stay Isolated | [How the Labs Stay Isolated](#how-the-labs-stay-isolated) |
+| Validate Before Running | [Validate Before Running](#validate-before-running) |
+| Run: Linux Namespaces | [Run: Linux Namespaces](#run-linux-namespaces) |
+| Run: Kathará | [Run: Kathará](#run-kathará) |
+| Run: Mininet | [Run: Mininet](#run-mininet) |
+| Run: Containerlab With OSPF | [Run: Containerlab With OSPF](#run-containerlab-with-ospf) |
+| Exercises | [Exercises](#exercises) |
+| Check a Page's Commands Against Real Software | [Check a Page's Commands Against Real Software](#check-a-pages-commands-against-real-software) |
+| See Also | [See Also](#see-also) |
 
 ## Verification Status
 
@@ -158,4 +208,7 @@ Without `--profile` it runs nothing. A command runs only if it matches the read-
 - [Virtual machines](../../virtualmachines.md) for building a disposable lab host
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- section-footer -->
+[Networking Hub](../../../Networking/README.md) | [Parent Section](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->

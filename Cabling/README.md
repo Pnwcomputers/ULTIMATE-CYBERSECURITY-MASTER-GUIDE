@@ -1,5 +1,22 @@
 # 🔌 Cabling: Network, Fiber, RF, Video, Audio & Power
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+**Physical connectivity, cabling selection, testing and installation**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Cabling-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-12-06_
 
 **Identify, choose, run and troubleshoot the cables behind every network, radio and AV system, from a home office to a server room.**
@@ -70,4 +87,7 @@ Cabling is the physical layer of security. A mislabeled patch cord, an unshielde
 - [Glossary](../GLOSSARY.md)
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

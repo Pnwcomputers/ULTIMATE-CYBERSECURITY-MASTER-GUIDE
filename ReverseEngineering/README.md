@@ -1,5 +1,22 @@
 # 🔬 Reverse Engineering
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+**Authorized software analysis, reverse engineering and defensive research**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
+
+![Section](https://img.shields.io/badge/Section-ReverseEngineering-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 **Historical malware and software context:** [Stealing the Network tools and technologies](../CaseStudies/Stealing-the-Network/tools-and-technologies.md) distinguishes historical references from modern authorized analysis tools.
 
 **Development resources:** [Program lifecycle & self-cleanup](../Programming/program-lifecycle-and-cleanup.md).
@@ -150,4 +167,7 @@ Need a pipeline, not a GUI?
 - [START_HERE.md](../START_HERE.md)
 
 ---
-[Back to Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

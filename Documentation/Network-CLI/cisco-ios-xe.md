@@ -1,5 +1,9 @@
 # Cisco IOS & IOS XE CLI Instructions & Reference
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
  [Library](README.md) · [Master Guide](../../README.md) · [Legal Notice](../../LEGAL.md)
 
 Scope: common IOS/IOS XE routing and Catalyst switching. Model, license and release matter; Catalyst examples are not universal IOS router commands. IOS XR, NX-OS, ASA/FTD, Meraki and Cisco Business switches have separate command references. Determine actual OS with show version.

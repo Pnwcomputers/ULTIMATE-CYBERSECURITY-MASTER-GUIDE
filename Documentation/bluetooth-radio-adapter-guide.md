@@ -1,5 +1,9 @@
 # Bluetooth, BLE & Adjacent RF Hardware: Adapter Comparison & Compatibility
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reference research: 2026-11-21. This is a sourced **capability and platform comparison**, not a hands-on certification of every firmware and board revision._
 
 > [!CAUTION]

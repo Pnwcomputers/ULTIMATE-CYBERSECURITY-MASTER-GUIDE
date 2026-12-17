@@ -1,5 +1,20 @@
 # Recovery Dependency Plan Lab
 
+<!-- section-navigation -->
+[Parent Section](../../README.md) · [Master Index](../../../../README.md) · [Start Here](../../../../START_HERE.md) · [Documentation Index](../../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-IncidentResponse-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-29 (stdlib validator and synthetic example executed locally; no infrastructure, backup, identity provider, DNS service, or production system was contacted)_
 
 ## Purpose
@@ -93,3 +108,9 @@ python3 -B -m unittest tools.tests.test_recovery_dependency_plan -v
 ---
 
 [Recovery dependency mapping](../../recovery-dependency-mapping.md) · [Recovery index](../../README.md) · [Verification protocol](../../../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../../README.md) | [Master Index](../../../../README.md) | [Start Here](../../../../START_HERE.md) | [Documentation Index](../../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../../LEGAL.md)
+<!-- /section-footer -->

@@ -1,5 +1,9 @@
 # Network Automation — Offline Drift Lab
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Practice labs](labs/README.md) · [Legal notice](../../LEGAL.md)
 
 This lab uses synthetic files and Python's standard library. It does not connect to devices, invoke a shell, deploy configuration or store credentials.

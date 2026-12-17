@@ -1,5 +1,9 @@
 # 📡 Microcontroller-Assisted Wireless Assessment Workflow
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 **Section index:** [Technical Documentation](README.md)
 
 [Device Setup & Defensive Checkout](./portable-device-checkouts.md#oui-spy-unified-blue) · [SD Card Data & Resources](./portable-device-sd-data.md)

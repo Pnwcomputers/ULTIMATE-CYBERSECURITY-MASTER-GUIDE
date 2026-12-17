@@ -1,5 +1,9 @@
 # 🧱 Phase 1: Data Engineering Foundations
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Build reliable data pipelines with Python, SQL, repeatable loads, and explicit data contracts**
@@ -226,3 +230,9 @@ Useful contributions include clearer explanations, corrected examples, reproduci
 ---
 
 **[⬆ Back to Contents](#contents) · [← Data Engineering Overview](../README.md)**
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

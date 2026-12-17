@@ -1,5 +1,9 @@
 # Ubiquiti EdgeRouter — EdgeOS CLI Reference
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
 
 Reviewed 2026-12-11; documentation review, no device execution. Scope: EdgeRouter EdgeOS, not EdgeSwitch, UISP Router firmware or UniFi OS. Verify installed release, support status and hardware offload features.

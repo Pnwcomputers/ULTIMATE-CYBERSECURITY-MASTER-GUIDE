@@ -1,5 +1,9 @@
 # Juniper Junos OS — CLI Reference
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
 
 Reviewed 2026-12-11; vendor documentation reviewed, no live tests. Scope: Junos OS routers, EX/QFX switches and SRX firewalls; Junos OS Evolved and non-ELS switching can differ. Use model-specific command references.

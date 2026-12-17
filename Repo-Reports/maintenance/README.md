@@ -1,5 +1,20 @@
 # 🛠️ Maintainer Process
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Repo_Reports-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 > Part of [Repository Reports & Audit Records](../README.md). How this repository is verified and
 > maintained, and the recorded decisions the automated checks rely on.
 
@@ -19,3 +34,9 @@ See also the [workflow catalog](../../.github/workflows/README.md) and the [lice
 ## Related Files
 
 - [Repository Reports & Audit Records](../README.md) · [Dated Audit Records](../audits/README.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

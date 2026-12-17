@@ -1,5 +1,20 @@
 # Backup & Restore Recovery Lab
 
+<!-- section-navigation -->
+[Parent Section](../../README.md) · [Master Index](../../../../README.md) · [Start Here](../../../../START_HERE.md) · [Documentation Index](../../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-IncidentResponse-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-29 (18 of 18 cases passed in CI run 46244151474; synthetic, illustrative files only)_
 
 **Prerequisites:** [Incident Response index](../../../README.md) · [Cybersecurity playbooks: ransomware incident](../../../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · Linux with `unshare` and Python 3.12 for a local run.
@@ -169,3 +184,9 @@ Evidence: [`evidence/ci-run-46244151474.json`](./evidence/ci-run-46244151474.jso
 ---
 
 [⬅️ Incident Response index](../../../README.md) | [Master Index](../../../../README.md) | [🎯 Role Navigation](../../../../START_HERE.md) | [Legal Notice](../../../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../../README.md) | [Master Index](../../../../README.md) | [Start Here](../../../../START_HERE.md) | [Documentation Index](../../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../../LEGAL.md)
+<!-- /section-footer -->

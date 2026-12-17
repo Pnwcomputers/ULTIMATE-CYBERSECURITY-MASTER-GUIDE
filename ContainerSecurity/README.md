@@ -1,5 +1,9 @@
 # 📦 Container & Kubernetes Security
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Additional development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md) · [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md).
 
 **Development reference:** [CLI & Development Environments](../Programming/development-environment.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
@@ -191,4 +195,7 @@ Each lab README lists its exact pins, the per-case observations and its limitati
 - [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

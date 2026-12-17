@@ -1,5 +1,9 @@
 # Synthetic Packet Capture & Complementary Detection Lab
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](./README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-12-16. Five offline fixture tests executed; native engine checks are configured in CI but have not yet been observed for this new lab._
 
 **Expanded lab:** [Protocol, detection & forensic evidence](./expanded-evidence-labs.md) adds protocol capture subsets, TLS and wireless fixtures, Zeek policy and a second complementary rule suite.

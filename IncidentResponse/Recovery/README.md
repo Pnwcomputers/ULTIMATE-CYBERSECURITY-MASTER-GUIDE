@@ -1,5 +1,20 @@
 # 🔁 Incident Recovery & Ransomware Resilience
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-IncidentResponse-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-29 (sources checked against the primary documents listed below; the backup/restore lab and offline dependency-plan validator have automated tests)_
 
 **Prerequisites:** [Incident Response index](../README.md) · [Cybersecurity playbooks: ransomware incident](../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · [Blue Team incident response (enhanced)](../../PlayBooks/BlueTeam_IncResp_Enhanced.md)
@@ -88,3 +103,9 @@ The NIST Cybersecurity Framework 2.0 ([NIST CSWP 29](https://nvlpubs.nist.gov/ni
 ---
 
 [⬅️ Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

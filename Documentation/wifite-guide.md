@@ -1,5 +1,9 @@
 # Wifite2 & Wifite3: Wireless Audit Automation & Safe Tool Selection
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Upstream repository guidance reviewed: 2026-11-21. No scans or attacks were executed._
 
 > [!CAUTION]

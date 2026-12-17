@@ -1,5 +1,9 @@
 # OpenWrt CLI Instructions & Reference
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
  [Library](README.md) · [Master Guide](../../README.md) · [Legal Notice](../../LEGAL.md)
 
 Scope: OpenWrt 24.10/25.12, typical Linux/BusyBox shell, netifd, UCI and firewall4. Board, image, installed packages and interface names vary. Older firewall3/iptables and swconfig devices require their own references.

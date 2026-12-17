@@ -1,5 +1,20 @@
 # 🪪 Cloud Identity Security
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Cloud-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-28 (provider documentation only; no tenant, account or organization was queried)_
 
 **Historical identity trust studies:** [Mitnick investigation](../../CaseStudies/kevin-mitnick-investigation.md) · [RSA SecurID breach](../../CaseStudies/rsa-securid-breach-2011.md).
@@ -109,3 +124,9 @@ These guides follow the evidence vocabulary used by the [Detection Engineering s
 
 ---
 [⬅️ Cloud index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

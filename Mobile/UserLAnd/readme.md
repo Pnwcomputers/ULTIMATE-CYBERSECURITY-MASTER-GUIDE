@@ -1,5 +1,9 @@
 # 📱 Userland - Linux On Android
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Portable Linux environments, administration, scripting, and authorized security auditing on Android**
@@ -384,3 +388,9 @@ Protect any collected credentials, logs, and packet captures. Share only the evi
 **Maintained by:** [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
 </div>
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

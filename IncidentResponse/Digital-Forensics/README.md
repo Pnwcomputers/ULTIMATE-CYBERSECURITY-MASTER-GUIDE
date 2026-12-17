@@ -1,5 +1,9 @@
 # 🔎 Digital Forensics (DFIR)
 
+<!-- section-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
 **Historical evidence case:** [Stalking the Wily Hacker](../../CaseStudies/stalking-the-wily-hacker.md) examines independent records, investigator notes, timelines and attribution limits.
 
 **Reproducible synthetic evidence:** [FAT12 recovery and memory-buffer lab](../../CaseStudies/Stealing-the-Network/expanded-evidence-labs.md#digital-forensics-disk-file-recovery-and-memory) includes generated images, marker offsets, hashes and recovery regression tests.
@@ -223,4 +227,7 @@ Contributions from DFIR analysts are welcome.
 </div>
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- section-footer -->
+[Networking Hub](../../Networking/README.md) | [Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

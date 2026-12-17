@@ -1,5 +1,20 @@
 # USB Rubber Ducky Script Compilation Guide
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Scripts-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 > **Defensive lab guide:** `exfil_windowsPC.txt` in this repository has been retired and replaced with an inert notice. This guide’s exercises use fixed text in an offline blank editor; they do not collect credentials, launch shells, or transfer files.
 
 
@@ -395,3 +410,9 @@ When submitting payloads to this repository:
 ---
 
 [Section Index](../README.md) | [Master Index](../../README.md) | [Legal Notice](../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

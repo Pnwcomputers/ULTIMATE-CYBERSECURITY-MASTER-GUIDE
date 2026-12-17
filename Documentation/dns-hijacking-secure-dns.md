@@ -1,5 +1,9 @@
 # DNS Hijacking, Secure DNS, DNSSEC, DoH, DoT & Resolver Defense
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-11-24. Commands demonstrate observation of approved client configuration or harmless public DNS diagnostics; no DNS service was reconfigured._
 
 > [!CAUTION]

@@ -1,5 +1,20 @@
 # 🛠️ Software Engineering & Developer Productivity Handbook
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Programming-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 **Build dependable software, work efficiently, and turn ideas into maintainable releases.**
 
 [Programming Hub](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Legal Notice](../../LEGAL.md)
@@ -64,3 +79,9 @@ Choose one measurable outcome. Inspect branch state and recent failures. Use sep
 [AI handbook](../../AI/README.md) · [CLI labs](../../Data-Engineering/CLI-Programming/README.md) · [Algorithms](../../Algorithms/README.md) · [Rust](../Rust/README.md) · [Circuit design](../../HardwareHacking/CircuitDesign/README.md) · [Homelab](../../Homelab/README.md) · [Supply-chain assessment](../../ContainerSecurity/software-supply-chain-assessment.md) · [OPSEC](../../OPSEC/README.md)
 
 **Verification boundary:** Primary references were checked during editorial preparation. Snippets are illustrative unless explicitly marked tested. No firmware was flashed, model deployed or release published.
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

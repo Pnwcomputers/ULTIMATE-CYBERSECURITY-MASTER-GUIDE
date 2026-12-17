@@ -1,5 +1,9 @@
 # 🗄️ Phase 2: Storage & Integration
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Store data deliberately, ingest it reliably, coordinate the work, and consume changes safely**
@@ -158,3 +162,9 @@ Contribute reproducible corrections with synthetic inputs, runtime versions, exp
 Apply these patterns to [Secure Data Pipelines & Security Automation](../data_pipelines.md), or return to the [Data Engineering overview](../README.md) for the broader roadmap. The parent index now links all three published phases; verify cross-links whenever a phase guide changes.
 
 **[⬆ Back to Contents](#contents) · [← Data Engineering Overview](../README.md) · [Repository Home](../../README.md)**
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

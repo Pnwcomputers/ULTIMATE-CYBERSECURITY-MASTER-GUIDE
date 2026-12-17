@@ -1,5 +1,20 @@
 # OSINT Investigator Playbook — Case Management & Evidence Collection
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-OSINT-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Reviewed: 2026-11-11 against the repository source and regression-test fixtures. **Third-party lookups, installed tool versions, and a full live case were not exercised in this review.**_
 
 ## Purpose & Scope
@@ -78,3 +93,9 @@ Priorities for actual new development: replace/report unfinished report-menu act
 ---
 
 [Manual Investigation Workflow](investigation_guide.md) · [OSINT Index](../README.md) · [Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Main Index](../../README.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

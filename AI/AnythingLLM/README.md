@@ -1,5 +1,9 @@
 # 🧠 AnythingLLM Agentflow Documentation
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Custom AgentFlow configurations for cybersecurity assessments, penetration testing, and security automation**
@@ -358,3 +362,9 @@ When modifying flows:
 - [flow-threat_intel.md](flow-threat_intel.md) - Threat intelligence lookup flow
 - [flow-vulnreport_gen.md](flow-vulnreport_gen.md) - Vulnerability report generation flow
 - [../offline-llm.md](../offline-llm.md) - Offline LLM backend that AnythingLLM can use
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

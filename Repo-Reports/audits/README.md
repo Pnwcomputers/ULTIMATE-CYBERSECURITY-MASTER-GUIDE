@@ -1,5 +1,20 @@
 # 🗓️ Dated Audit Records
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Repo_Reports-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 > Part of [Repository Reports & Audit Records](../README.md). Each file records one dated review of
 > this repository. They are history, not current certifications.
 
@@ -21,3 +36,9 @@ The JSON manifests are read by `tools/tests/test_audit_manifests.py`; keep their
 ## Related Files
 
 - [Repository Reports & Audit Records](../README.md) · [Maintainer Process](../maintenance/README.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

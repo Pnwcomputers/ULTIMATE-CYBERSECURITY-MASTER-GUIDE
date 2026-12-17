@@ -1,5 +1,20 @@
 # 💻 CLI Programming & Automation
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Data_Engineering-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../../Programming/Handbook/README.md) · [Applied reference](../../Programming/Handbook/project-playbooks.md).
 
 **Development reference:** [Practical Programming Techniques](../../Programming/development-techniques.md) · [CLI & Development Environments](../../Programming/development-environment.md).
@@ -44,3 +59,9 @@ Repeatable scripts make it easier to show what you checked, distinguish missing 
 4. Add fixtures for malformed data, missing permissions, and empty input. Treat a failed job as unknown state, not zero findings.
 
 For larger systems, continue with [data pipeline foundations](../Phase1/README.md), [secure data pipelines](../data_pipelines.md), [computational foundations](../../Algorithms/README.md) and [memory-safe CLI labs](../../Programming/Rust/labs/README.md).
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

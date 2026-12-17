@@ -1,5 +1,9 @@
 # 📘 Security Playbooks & Procedures
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Training tabletop:** [Stealing the Network defensive exercises](../CaseStudies/Stealing-the-Network/defensive-labs.md) provides six original exercises and an evidence worksheet.
 
 
@@ -978,3 +982,9 @@ This folder includes playbooks, workflows, and templates. Use the table of conte
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

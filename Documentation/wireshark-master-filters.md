@@ -1,5 +1,9 @@
 # Wireshark Master Filter List — Display, Capture and TShark
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 *Reviewed: October 31, 2026 · Target: Wireshark/TShark 4.x · Passive authorized analysis*
 
 [**One-page field cheat sheet**](./wireshark-cheatsheet.md) · [**133-entry filter catalog (TSV)**](./wireshark-filter-catalog.tsv) · [Advanced Wireshark/capture guide](./wireshark.md) · [Documentation index](./README.md) · [Main repository](../README.md)

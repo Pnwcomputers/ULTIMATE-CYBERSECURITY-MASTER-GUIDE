@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc">
+<title id="title">Networking and network engineering reference map</title>
+<desc id="desc">Six related disciplines: physical infrastructure and addressing, switching and routing, architecture and services, security and monitoring, automation and troubleshooting, and isolated practice. Each contributes to evidence-based network operation.</desc>
+<rect width="960" height="440" rx="15" fill="#f6f9fc"/>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<text x="30" y="43" font-size="26" font-weight="700" fill="#13283c">Networking &amp; network engineering</text>
+<text x="30" y="71" font-size="15" fill="#315370">Understand the path. Design the boundaries. Verify the evidence.</text>
+<rect x="30" y="94" width="286" height="128" rx="10" fill="#fff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M30 104 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#2b5d8a"/>
+<text x="44" y="117" font-size="17" font-weight="700" fill="#fff">Foundations</text>
+<text x="44" y="152" font-size="14" fill="#13283c">Cabling • Ethernet • addressing</text>
+<text x="44" y="175" font-size="14" fill="#13283c">ARP • DNS • DHCP • TCP/IP</text>
+<text x="44" y="198" font-size="14" fill="#13283c">Understand how traffic moves</text>
+<rect x="337" y="94" width="286" height="128" rx="10" fill="#fff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M337 104 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#19716a"/>
+<text x="351" y="117" font-size="17" font-weight="700" fill="#fff">Administration</text>
+<text x="351" y="152" font-size="14" fill="#13283c">Switching • routing • vendor CLI</text>
+<text x="351" y="175" font-size="14" fill="#13283c">VLANs • interfaces • services</text>
+<text x="351" y="198" font-size="14" fill="#13283c">Inspect before changing</text>
+<rect x="644" y="94" width="286" height="128" rx="10" fill="#fff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M644 104 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#7a5a12"/>
+<text x="658" y="117" font-size="17" font-weight="700" fill="#fff">Architecture</text>
+<text x="658" y="152" font-size="14" fill="#13283c">Site design • WAN • redundancy</text>
+<text x="658" y="175" font-size="14" fill="#13283c">Racks • segmentation • cloud</text>
+<text x="658" y="198" font-size="14" fill="#13283c">Plan capacity and recovery</text>
+<rect x="30" y="238" width="286" height="128" rx="10" fill="#fff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M30 248 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#8b4052"/>
+<text x="44" y="261" font-size="17" font-weight="700" fill="#fff">Security</text>
+<text x="44" y="296" font-size="14" fill="#13283c">Firewalls • wireless • visibility</text>
+<text x="44" y="319" font-size="14" fill="#13283c">IDS/IPS • inventory • PCAP</text>
+<text x="44" y="342" font-size="14" fill="#13283c">Corroborate observed evidence</text>
+<rect x="337" y="238" width="286" height="128" rx="10" fill="#fff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M337 248 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#465b86"/>
+<text x="351" y="261" font-size="17" font-weight="700" fill="#fff">Engineering</text>
+<text x="351" y="296" font-size="14" fill="#13283c">Automation • drift • troubleshooting</text>
+<text x="351" y="319" font-size="14" fill="#13283c">Configuration and acceptance tests</text>
+<text x="351" y="342" font-size="14" fill="#13283c">Document and validate changes</text>
+<rect x="644" y="238" width="286" height="128" rx="10" fill="#fff" stroke="#9cb7d0" stroke-width="1.4"/>
+<path d="M644 248 a10 10 0 0 1 10 -10 h266 a10 10 0 0 1 10 10 v24 h-286 z" fill="#236858"/>
+<text x="658" y="261" font-size="17" font-weight="700" fill="#fff">Practice</text>
+<text x="658" y="296" font-size="14" fill="#13283c">Isolated labs • synthetic captures</text>
+<text x="658" y="319" font-size="14" fill="#13283c">Native detection and replay</text>
+<text x="658" y="342" font-size="14" fill="#13283c">Record scope and test results</text>
+<rect x="30" y="384" width="900" height="35" rx="7" fill="#e3eef7"/>
+<text x="480" y="406" text-anchor="middle" font-size="15" font-weight="700" fill="#315370">Approved scope → Baseline → Observation → Controlled change → Retest</text>
+</g>
+</svg>

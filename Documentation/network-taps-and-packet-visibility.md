@@ -1,5 +1,9 @@
 # LAN TAPs, Passive & Active Network Taps, SPAN & Packet Visibility
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 **Related reading:** [VLAN and segment boundaries](network-segmentation-dmz-acl-vlan.md)
 **Resilient network design:** [Redundant network architecture, WAN failover & 5G](./redundant-network-architecture.md) covers monitoring both forwarding paths and inline IPS failure policy.
 

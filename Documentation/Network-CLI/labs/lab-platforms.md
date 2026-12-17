@@ -1,5 +1,9 @@
 # Network Lab Platforms Compared
 
+<!-- networking-navigation -->
+[Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Last reviewed: 2026-12-11_
 
 [Practice labs](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md)

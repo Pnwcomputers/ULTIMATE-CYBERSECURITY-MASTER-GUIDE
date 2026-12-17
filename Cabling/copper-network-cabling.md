@@ -1,5 +1,9 @@
 # Copper Network Cabling: Categories, Pinouts, Shielding & PoE
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
+<!-- /networking-navigation -->
+
 _Last reviewed: 2026-12-06_
 
 [Cabling Hub](./README.md) · [Fiber & Transceivers](./fiber-optics-and-transceivers.md) · [Power & Loss](./power-signal-loss-and-amplification.md) · [Installation Environments](./installation-environments.md)

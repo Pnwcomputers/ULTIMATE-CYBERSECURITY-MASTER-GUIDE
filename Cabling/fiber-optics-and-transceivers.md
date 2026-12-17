@@ -1,5 +1,9 @@
 # Fiber Optics & Transceivers: OM/OS Types, Connectors, SFP Families & Loss Budgets
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
+<!-- /networking-navigation -->
+
 _Last reviewed: 2026-12-06_
 
 [Cabling Hub](./README.md) · [Copper Network Cabling](./copper-network-cabling.md) · [Power & Loss](./power-signal-loss-and-amplification.md) · [Installation Environments](./installation-environments.md)

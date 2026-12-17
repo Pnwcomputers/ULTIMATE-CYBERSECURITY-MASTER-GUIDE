@@ -4,6 +4,10 @@
 
 # 🧳 Field/OTG CybSec Audit Cyberdeck: Reference Edition
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/project-playbooks.md).
 
 **Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
@@ -160,3 +164,9 @@ Never put client data, case folders, credentials, signed authorization forms or 
 | Operating and legal terms for the parent guide | [Legal Terms](../LEGAL.md) |
 
 Copyright © 2026 Pacific Northwest Computers. This public reference has **no separately granted open-source license**; visibility on GitHub must not be mistaken for permission to redistribute proprietary private project materials. See [publication notes](docs/PUBLISHING_AND_RELEASE.md).
+
+---
+
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

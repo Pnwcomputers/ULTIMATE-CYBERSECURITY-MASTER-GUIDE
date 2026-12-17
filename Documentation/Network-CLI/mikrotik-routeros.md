@@ -1,5 +1,9 @@
 # MikroTik RouterOS v7 CLI Instructions & Reference
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
  [Library](README.md) · [Master Guide](../../README.md) · [Legal Notice](../../LEGAL.md)
 
 Scope: RouterOS v7, including CHR and RouterBOARD hardware. SwOS is not RouterOS. Wireless packages, switch-chip offload, features and menus vary. Older v6 routing syntax is not assumed.

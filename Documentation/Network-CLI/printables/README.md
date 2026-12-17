@@ -1,5 +1,23 @@
 # Printable Network References
 
+<!-- section-navigation -->
+[Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+**Offline field references, command sheets and evidence worksheets**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md) · [Networking & Network Engineering](../../../Networking/README.md)*
+
+![Focus](https://img.shields.io/badge/Focus-Printable_References-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Practical_Reference-green?style=for-the-badge)
+![Use](https://img.shields.io/badge/Use-Authorized_Only-orange?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-12-11_
 
 [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Protocol library](../protocols/README.md) · [Practice labs](../labs/README.md)
@@ -8,6 +26,32 @@ Seven reference sheets laid out for US Letter paper, which also fit A4. Each is 
 
 > [!NOTE]
 > The sheets are compiled from this library's pages, which are documentation reviews, not tests on live devices. Confirm a command against your platform and software version before relying on it.
+
+## 🎯 Purpose
+
+Provide printable quick references derived from the canonical network guides.
+
+## ⚙️ Function
+
+Index locally viewable HTML sheets and explain how to print and regenerate them.
+
+## 🏆 Goal
+
+Keep concise troubleshooting and protocol references at hand without relying on connectivity.
+
+## 📋 When To Use
+
+Preparing a field kit, study desk or technician reference binder.
+
+## 📋 Table Of Contents
+
+| Section | Open |
+|---|---|
+| The Sheets | [The Sheets](#the-sheets) |
+| How to Print | [How to Print](#how-to-print) |
+| How the Sheets Are Built | [How the Sheets Are Built](#how-the-sheets-are-built) |
+| What the Sheets Leave Out | [What the Sheets Leave Out](#what-the-sheets-leave-out) |
+| See Also | [See Also](#see-also) |
 
 ## The Sheets
 
@@ -64,4 +108,7 @@ Edit `sheets.json`, never the HTML. CI fails when the two disagree.
 - [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- section-footer -->
+[Networking Hub](../../../Networking/README.md) | [Parent Section](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->

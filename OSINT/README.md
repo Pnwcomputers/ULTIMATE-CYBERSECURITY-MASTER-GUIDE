@@ -1,5 +1,9 @@
 # 🔍 OSINT (Open Source Intelligence) Resources
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Historical security literature:** [Stealing the Network — historical and modern tools](../CaseStudies/Stealing-the-Network/tools-and-technologies.md) relates public information and corroboration to authorized defensive research.
 
 **Start here**
@@ -826,3 +830,9 @@ This OSINT resource collection has **zero tolerance** for misuse. We strongly co
 - [Playbook/README.md](Playbook/README.md) - OSINT Investigator Playbook for fraud investigations
 - [../Tradecraft/osint-threat-intel.md](../Tradecraft/osint-threat-intel.md) - Advanced OSINT and threat intelligence techniques
 - [../Cryptography/Classical/](../Cryptography/Classical/) - Decoding leetspeak, homoglyphs, Morse, and classical ciphers found during investigations
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

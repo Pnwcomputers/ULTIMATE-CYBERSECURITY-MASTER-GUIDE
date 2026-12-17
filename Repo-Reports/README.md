@@ -1,5 +1,22 @@
 # 📑 Repository Reports & Audit Records
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+**Repository audits, verification and maintenance records**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Repo_Reports-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 > Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md). Dated audit, review and remediation records for the repository itself, plus the maintainer process documents, kept apart from the reader guides.
 
 ## 🎯 Purpose
@@ -46,3 +63,9 @@ Make past review decisions traceable while making clear which document is curren
 - [Lab, SIEM/EDR & Hardware Verification Matrix](../Documentation/LAB-VERIFICATION-MATRIX.md)
 - [CHANGELOG](../CHANGELOG.md)
 - [Documentation Index](../DOCUMENTATION_INDEX.md)
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

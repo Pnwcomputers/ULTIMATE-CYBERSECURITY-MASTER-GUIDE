@@ -1,5 +1,9 @@
 # RF, Antenna & Coaxial Cabling: Coax Types, Connectors, Loss & Matching
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
+<!-- /networking-navigation -->
+
 _Last reviewed: 2026-12-06_
 
 [Cabling Hub](./README.md) · [Power, Signal Loss & Amplification](./power-signal-loss-and-amplification.md) · [NanoVNA Bench Guide](../SDR/nanovna/README.md) · [SDR](../SDR/sdr.md)

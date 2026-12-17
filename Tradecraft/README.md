@@ -1,4 +1,9 @@
 # 🗡️ Tradecraft
+
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Historical tradecraft and CTF perspective:** [Cypherpunk Symposium source review](../Documentation/cypherpunk-pentesting-toolkit-review.md) preserves educational context while excluding unverified exploitation and botnet tooling.
 
 
@@ -137,3 +142,9 @@ ATT&CK is a living knowledge base. Its tactics and technique relationships chang
 - [network-detection.md](network-detection.md) - Network traffic analysis and threat detection
 - [osint-threat-intel.md](osint-threat-intel.md) - OSINT methodology and threat intelligence platforms
 - [../Checklists/README.md](../Checklists/README.md) - Operational checklists that implement these techniques
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

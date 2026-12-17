@@ -1,5 +1,9 @@
 # 🗄️ Data Engineering & Pipeline Infrastructure
 
+<!-- section-navigation -->
+[Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 <div align="center">
 
 **Data ingestion, transformation, storage, streaming, quality, and repeatable infrastructure**
@@ -464,3 +468,9 @@ From the repository root, run `python3 -B tools/run_data_labs.py` (or `py -3 -B 
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- section-footer -->
+[Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

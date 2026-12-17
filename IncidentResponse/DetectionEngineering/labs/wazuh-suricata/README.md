@@ -1,5 +1,20 @@
 # Wazuh & Suricata Canary Detection Lab
 
+<!-- section-navigation -->
+[Networking Hub](../../../../Networking/README.md) · [Parent Section](../../README.md) · [Master Index](../../../../README.md) · [Start Here](../../../../START_HERE.md) · [Documentation Index](../../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-IncidentResponse-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-28 (20 of 20 fixtures matched in CI run 46219831976; synthetic canaries only)_
 
 **CI dependency update (2026-12-16):** [Suricata 8.0.9](https://suricata.io/2026/12/15/suricata-8-0-9-released/) was released December 15. The 8.0.8 PPA package was unavailable in run 49857126645 (APT exit 100). The workflow now pins upstream 8.0.9, requires exactly one matching package revision from the signed OISF PPA index, installs that exact revision and checks the engine version. Fresh native-engine results are pending; the November 29 historical evidence below remains 8.0.8.
@@ -153,3 +168,9 @@ What this run also showed:
 ---
 
 [Detection Engineering index](../../README.md) · [Main guide](../../../../README.md) · [Legal terms](../../../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Networking Hub](../../../../Networking/README.md) | [Parent Section](../../README.md) | [Master Index](../../../../README.md) | [Start Here](../../../../START_HERE.md) | [Documentation Index](../../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../../LEGAL.md)
+<!-- /section-footer -->

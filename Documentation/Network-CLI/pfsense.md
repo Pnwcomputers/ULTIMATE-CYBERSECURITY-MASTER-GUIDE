@@ -1,5 +1,9 @@
 # Netgate pfSense — CE and Plus CLI Reference
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
 
 Reviewed 2026-12-11 and re-checked 2026-12-12; documentation review, no device execution. The re-check read the FreeBSD manual sources for `pfctl`, `pf.conf`, `carp`, `setkey` and `wg`. Scope: pfSense CE and Plus; FreeBSD/PF shell tools supplement the supported appliance UI. Features, versions, DHCP backends and filesystem layout differ.

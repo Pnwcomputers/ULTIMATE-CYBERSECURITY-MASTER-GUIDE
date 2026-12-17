@@ -1,5 +1,9 @@
 # Workflow Catalog
 
+<!-- section-navigation -->
+[Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
 Every automated check and maintenance worker in this repository, grouped by purpose. All of
 them run on GitHub-hosted runners with plain GitHub Actions; none depends on an AI coding
 assistant.
@@ -85,3 +89,9 @@ python3 -m pip install --require-hashes --only-binary=:all: -r tools/requirement
 - [Repository Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
 - [Branch Protection Setup](../../Repo-Reports/maintenance/BRANCH-PROTECTION-SETUP.md)
 - [Contributing Guide](../CONTRIBUTING.md)
+
+---
+
+<!-- section-footer -->
+[Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

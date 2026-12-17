@@ -1,5 +1,9 @@
 # 🔥 OpenBSD PF Firewall: The Practical Guide
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](../README.md)
+<!-- /networking-navigation -->
+
 **Section index:** [Incident Response & Log Aggregation](../README.md)
 
 <div align="center">

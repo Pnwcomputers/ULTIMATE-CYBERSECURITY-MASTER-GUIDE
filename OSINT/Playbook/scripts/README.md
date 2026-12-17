@@ -1,5 +1,20 @@
 # Scripts Directory
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-OSINT-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 **Related reading:** [Tool and API configuration](../tools_api.md)
 
 **Navigate:** [OSINT Playbook](../README.md) · [OSINT Section](../../README.md) · [Main Guide](../../../README.md).
@@ -102,3 +117,9 @@ Required for full functionality:
 - `URLHAUS_AUTH_KEY` (required for URLhaus lookups)
 - `THREATFOX_AUTH_KEY` (required for ThreatFox lookups)
 - `MALWAREBAZAAR_AUTH_KEY` (required for MalwareBazaar lookups)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /section-footer -->

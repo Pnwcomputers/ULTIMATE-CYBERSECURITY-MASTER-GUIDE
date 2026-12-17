@@ -1,5 +1,9 @@
 # Specialized Industry Network Architectures
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-12-15. Reference architecture synthesis; no live deployment, compliance assessment, medical or safety-system testing._
 
 [Architecture handbook](./README.md) · [Physical infrastructure](./physical-infrastructure.md) · [Configuration workbook](./configuration-workbook.md) · [Deployment templates](./deployment-templates.md)

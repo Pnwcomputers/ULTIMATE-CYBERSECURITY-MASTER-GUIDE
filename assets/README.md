@@ -1,6 +1,23 @@
 <a id="diagram-and-image-asset-index"></a>
 # Diagram & Image Asset Index
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+**Diagrams, illustrations and visual placement references**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
+
+![Section](https://img.shields.io/badge/Section-assets-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 **Start here**
 
 | Resource | Best for |
@@ -29,6 +46,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 
 | Diagram | Embedded Guide |
 |---|---|
+| [Networking reference map](./diagrams/networking-reference-map.svg) | [Networking hub](../Networking/README.md) |
 | [Small network topology examples](./diagrams/network-architecture-small.svg) | [Small network profiles](../Documentation/Network-Architecture/small.md) |
 | [Medium network topology examples](./diagrams/network-architecture-medium.svg) | [Medium network profiles](../Documentation/Network-Architecture/medium.md) |
 | [Large network topology examples](./diagrams/network-architecture-large.svg) | [Large network profiles](../Documentation/Network-Architecture/large.md) |
@@ -1414,3 +1432,9 @@ These three original SVG diagrams support the [Rust For Cybersecurity](../Progra
 | [Rust security ecosystem map](./diagrams/rust-security-ecosystem-map.svg) | [Rust For Cybersecurity](../Programming/Rust/README.md) | Language guarantees, toolchain and crate ecosystem feeding defensive tools, platforms, assessment tools and adversary malware |
 | [Ownership & borrowing rules](./diagrams/rust-ownership-borrowing-rules.svg) | [Rust fundamentals](../Programming/Rust/rust-fundamentals-for-security.md#ownership-borrowing--lifetimes) | Six compiler-enforced rules, the bug class each prevents, and what Rust does not prevent |
 | [Crate supply-chain controls](./diagrams/rust-crate-supply-chain-controls.svg) | [Cargo, crates & supply chain](../Programming/Rust/cargo-crates-and-supply-chain.md#supply-chain-controls) | Choose, pin, check, trust and ship stages, build-time code execution and real crates.io incidents |
+
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

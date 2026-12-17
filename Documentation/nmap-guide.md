@@ -1,5 +1,9 @@
 # Nmap: Network Discovery, Service Inventory & Defensive Validation
 
+<!-- networking-navigation -->
+[Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
+<!-- /networking-navigation -->
+
 _Upstream documentation reviewed: 2026-11-21. Examples are illustrative; no live scan was executed for this guide._
 
 > [!CAUTION]

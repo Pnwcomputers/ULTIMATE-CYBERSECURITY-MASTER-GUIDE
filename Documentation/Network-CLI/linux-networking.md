@@ -1,5 +1,9 @@
 # Linux Networking — iproute2, nftables and Namespaces
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
 
 Scope: Linux hosts with iproute2 and optional nftables, systemd-resolved, NetworkManager and ethtool; installed utilities vary. Documentation-based reference, reviewed 2026-12-11; not executed on devices. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.

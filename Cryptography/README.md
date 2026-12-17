@@ -1,5 +1,9 @@
 # 🔐 Cryptography
 
+<!-- section-navigation -->
+[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
+<!-- /section-navigation -->
+
 **Historical reading companion:** [Security principles revisited](../CaseStudies/Stealing-the-Network/laws-of-security.md) distinguishes encoding, encryption, authenticated key exchange and credential storage.
 
 <div align="center">
@@ -243,3 +247,8 @@ For OpenPGP key inspection, file encryption, detached signatures and verificatio
 ---
 [⬅️ Back to Master Index](../README.md) |
 
+---
+
+<!-- section-footer -->
+[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /section-footer -->

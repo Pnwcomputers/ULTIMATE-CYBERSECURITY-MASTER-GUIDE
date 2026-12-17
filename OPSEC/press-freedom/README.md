@@ -1,6 +1,21 @@
 <a id="press-freedom-journalist-safety-source-protection-and-digital-security"></a>
 # Press Freedom, Journalist Safety, Source Protection & Digital Security
 
+<!-- section-navigation -->
+[Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-OPSEC-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-01 (documentation and primary-source review; not a legal opinion or hands-on device audit)_
 
 Part of [OPSEC](../README.md) and the [Ultimate Cybersecurity Master Guide](../../README.md).
@@ -105,3 +120,9 @@ Protecting journalism and sources is an important purpose, but this guide **does
 ---
 
 [OPSEC Index](../README.md) | [Master Index](../../README.md) | [Legal Notice](../../LEGAL.md)
+
+---
+
+<!-- section-footer -->
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /section-footer -->

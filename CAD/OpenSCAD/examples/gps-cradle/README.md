@@ -1,5 +1,20 @@
 # 🛰️ Example: T-Embed CC1101 Sleeve With GT-U7 GPS Pod
 
+<!-- section-navigation -->
+[Parent Section](../../README.md) · [Master Index](../../../../README.md) · [Start Here](../../../../START_HERE.md) · [Documentation Index](../../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../../LEGAL.md)
+<!-- /section-navigation -->
+
+<div align="center">
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-CAD-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
 _Last reviewed: 2026-11-14_
 
 *Part of the [OpenSCAD Design & Prototyping Guide](../../README.md) · [CAD & 3D Printing](../../../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
@@ -51,4 +66,7 @@ Verified on OpenSCAD 2021.01 (2026-11-14): all parts render and export, all thre
 > Software-verified only. Port position, GT-U7 outline and SMA hole size are vendor or estimated values: measure your hardware, print `gauge` and `sma_gauge` first, and check the GT-U7's supply voltage and UART pin assignment before wiring it to the QWIIC port.
 
 ---
-[⬅️ Back to Master Index](../../../../README.md) | [🎯 Role Navigation](../../../../START_HERE.md) | [Legal Notice](../../../../LEGAL.md)
+
+<!-- section-footer -->
+[Parent Section](../../README.md) | [Master Index](../../../../README.md) | [Start Here](../../../../START_HERE.md) | [Documentation Index](../../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../../LEGAL.md)
+<!-- /section-footer -->

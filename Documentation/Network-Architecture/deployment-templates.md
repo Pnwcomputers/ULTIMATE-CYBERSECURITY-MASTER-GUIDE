@@ -1,5 +1,9 @@
 # Network Deployment Templates & Documentation Pack
 
+<!-- networking-navigation -->
+[Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
+<!-- /networking-navigation -->
+
 _Reviewed: 2026-12-15. Editable planning templates with fictional data, not deployable configuration files._
 
 [Architecture handbook](./README.md) · [Physical infrastructure](./physical-infrastructure.md) · [Configuration workbook](./configuration-workbook.md)
