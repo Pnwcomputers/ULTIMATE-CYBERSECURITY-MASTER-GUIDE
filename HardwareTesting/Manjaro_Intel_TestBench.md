@@ -116,7 +116,7 @@ Memory and storage problems can mimic CPU, GPU, or OS instability. Validate RAM 
 
 | Command                                                                                                                                                           | Purpose                | Explanation                                                                                        |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------- | :------------------------------------------------------------------------------------------------- |
-| `sudo python3 py/standalone_ram_tester.py`                                                                         | Automated RAM report   | Records DMI topology, `sysbench` bandwidth, and a `memtester` run. The committed v2.0 script takes no CLI options: it prompts for the client name and uses the `MEMTESTER_SIZE`/`MEMTESTER_PASSES` constants (default 1G × 1 pass). Edit them for a longer run and leave headroom for the OS and active workloads. |
+| `sudo python3 py/standalone_ram_tester.py`                                                                         | Automated RAM report   | Records DIMM inventory, `sysbench` bandwidth, and a `memtester` run with a PASS/FAIL/REVIEW verdict. Defaults to 1G × 1 pass; `--size auto --passes 2` tests most of the free RAM in parallel jobs while leaving headroom for the OS. |
 | `sudo nvme smart-log /dev/nvme0n1`                                                                                                                                | NVMe health            | Shows NVMe temperature, media errors, percentage used, unsafe shutdowns, and data written/read.    |
 | `sudo smartctl -a /dev/sda`                                                                                                                                       | SATA SMART data        | SMART report for SATA SSDs and HDDs.                                                               |
 | `sudo smartctl -a /dev/nvme0n1`                                                                                                                                   | SMART via smartctl     | Alternate SMART view for NVMe devices through `smartmontools`.                                     |
@@ -490,7 +490,39 @@ The Python scripts are located in the [`py/`](./py/) subdirectory. They orchestr
 
 Run the following commands from the repository’s `Hardware Testing` directory unless otherwise noted.
 
-### 13.1 Unified Hardware Test Suite (`full_hw_suite.py`)
+### 13.0 Menu Console (`bench_menu.py`)
+
+For hands-on work, `bench_menu.py` puts every test behind a menu: run one test, several in sequence or several at the same time, run the whole-system stress (CPU, RAM, storage and GPU loaded together), then export a findings report with recommended actions as Markdown and printable HTML. Instructions for a desktop shortcut are in [`py/README.md`](./py/README.md#desktop-shortcut).
+
+```bash
+sudo python3 py/bench_menu.py
+```
+
+The unattended runner below runs the same tests and writes the same session format.
+
+### 13.1 Staged Bench Runner (`bench_run.py`)
+
+The recommended entry point. It runs inventory → SMART health → CPU → RAM → GPU → combined soak as one unattended session, stops at the first failed CPU, RAM or GPU stage, and writes every report plus a combined `SUMMARY.md` into `bench_sessions/<timestamp>_<client>/`.
+
+```bash
+sudo python3 py/bench_run.py --profile quick --client "Client Name"     # ~20 min smoke test
+sudo python3 py/bench_run.py --client "Client Name"                     # standard, ~1.5-2 h
+sudo python3 py/bench_run.py --profile burnin --client "Client Name"    # ~8 h burn-in
+```
+
+Run it with `sudo` from a desktop terminal; the GPU stage is handed back to the desktop user so the benchmarks can reach the display. Useful options: `--stages cpu,ram`, `--skip soak`, `--keep-going`, and `--resume <session folder>` to rerun only the stages that did not pass. The SMART stage is read-only and never writes to a drive.
+
+The Intel CPU stage is `intel_cpu_tester.py`, which can also be run on its own:
+
+```bash
+sudo python3 py/intel_cpu_tester.py --client "Client Name"
+```
+
+It runs verified `stress-ng` loads (all-core mixed, all-core matrix/FPU, then P-cores and E-cores separately on hybrid CPUs), checks that a single P-core reaches its rated turbo clock, and logs temperature, per-cluster clock, package power and thermal-throttle counters. Reaching TjMax is reported as REVIEW unless `--throttle-fail` is given.
+
+---
+
+### 13.2 Unified Hardware Test Suite (`full_hw_suite.py`)
 
 Runs a full sequential diagnostic pass:
 
@@ -506,7 +538,7 @@ sudo python3 py/full_hw_suite.py --client "Client Name"
 
 ---
 
-### 13.2 Universal Standalone GPU Tester (`standalone_gpu_tester.py`)
+### 13.3 Universal Standalone GPU Tester (`standalone_gpu_tester.py`)
 
 General first-pass GPU validation for Intel, AMD, and NVIDIA GPUs.
 
@@ -538,7 +570,7 @@ python3 py/standalone_gpu_tester.py --no-memtest --no-vkmark --client "Client Na
 
 ---
 
-### 13.3 AMD GPU Diagnostic Script (`amd_gpu_tester.py`)
+### 13.4 AMD GPU Diagnostic Script (`amd_gpu_tester.py`)
 
 Dedicated diagnostic path for Radeon GPUs.
 
@@ -572,7 +604,7 @@ python3 py/amd_gpu_tester.py --client "Client Name" --furmark
 
 ---
 
-### 13.4 NVIDIA GPU Diagnostic Script (`nvidia_gpu_tester.py`)
+### 13.5 NVIDIA GPU Diagnostic Script (`nvidia_gpu_tester.py`)
 
 Dedicated diagnostic path for GeForce, Quadro, RTX, and other NVIDIA GPUs.
 
@@ -613,29 +645,30 @@ python3 py/nvidia_gpu_tester.py --client "Client Name" --furmark
 
 ---
 
-### 13.5 Standalone RAM Tester (`standalone_ram_tester.py`)
+### 13.6 Standalone RAM Tester (`standalone_ram_tester.py`)
 
-Tests RAM in isolation.
+Tests RAM in isolation and produces a PASS/FAIL/REVIEW verdict.
 
-Reads hardware topology from `dmidecode`, runs `sysbench` memory bandwidth, then runs `memtester` for bit-pattern stability validation. Output streams live.
+Reads the DIMM inventory from `dmidecode` (including rated versus running speed, so an inactive XMP/EXPO profile is visible), runs `sysbench` memory bandwidth, then runs `memtester` for bit-pattern stability and scans the kernel log for machine-check, EDAC and out-of-memory events. Output streams live.
 
 Requires `sudo`.
 
 ```bash
-sudo python3 py/standalone_ram_tester.py
+sudo python3 py/standalone_ram_tester.py --client "Client Name"
+sudo python3 py/standalone_ram_tester.py --size auto --passes 2 --vm-stress 600 --client "Client Name"
 ```
 
-The committed v2.0 script takes no command-line options (it prompts for the client name at the end). The `memtester` size and pass count are the `MEMTESTER_SIZE` and `MEMTESTER_PASSES` constants at the top of the script (default `1G`, 1 pass); edit them for a longer run and leave headroom for the OS. It does not auto-size the allocation or scan kernel logs.
+The default is `1G`, 1 pass. `--size auto` tests most of the free RAM, leaving headroom for the OS, split across parallel `memtester` jobs. `--vm-stress SECONDS` adds a verified `stress-ng --vm` load. An in-OS test cannot reach memory the kernel is using; boot `memtest86+` for full coverage.
 
 ---
 
-### 13.6 Stress Soak Reliability Tester (`stress_soak.py`)
+### 13.7 Stress Soak Reliability Tester (`stress_soak.py`)
 
 Purpose-built for reliability validation.
 
 Unlike the diagnostic scripts, this runs CPU, RAM, storage, and GPU load simultaneously for longer periods. It is designed to expose issues that quick sequential tests can miss, such as thermal soak, marginal cooler mounts, combined-load PSU issues, VRM thermal limits, and XMP/EXPO instability.
 
-Requires `sudo`. Run from a desktop terminal for GPU stress, or use `--skip-gpu` for headless testing.
+Requires `sudo`. On NVIDIA cards with `gpu-burn` installed the GPU load is CUDA and needs no display; otherwise run it from a desktop terminal for the `glmark2` load, or use `--skip-gpu` for headless testing.
 
 ```bash
 sudo python3 py/stress_soak.py --mode standard --client "Client Name"

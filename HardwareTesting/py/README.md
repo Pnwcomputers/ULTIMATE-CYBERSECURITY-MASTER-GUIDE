@@ -42,12 +42,15 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 
 | Script | Purpose | Requires sudo |
 | :--- | :--- | :---: |
+| [`bench_menu.py`](#bench_menupy-v10---menu-console) | **Menu console** - pick tests to run singly, in sequence or at the same time, run the whole-system stress, and export a findings report | ✅ |
+| [`bench_run.py`](#bench_runpy-v10---staged-runner) | **Staged runner** - inventory, SMART, CPU, RAM, GPU and soak in one gated, unattended session with a combined summary | ✅ |
+| [`intel_cpu_tester.py`](#intel_cpu_testerpy-v10) | Intel CPU staged diagnostic - verified load, boost check, P/E-core clusters, thermal and power telemetry | ✅ |
 | [`full_hw_suite.py`](#full_hw_suitepy-v20) | Full diagnostic pass - system info, CPU, RAM, storage, GPU | ✅ |
 | [`standalone_gpu_tester.py`](#standalone_gpu_testerpy-v21) | Universal GPU benchmark (OpenGL/Vulkan validation, memtest, kernel fault scanning) | ❌ |
 | [`amd_gpu_tester.py`](#vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy) | AMD Radeon GPU diagnostic with amdgpu telemetry & Vulkan/OpenGL testing | ❌ |
 | [`nvidia_gpu_tester.py`](#vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy) | NVIDIA GPU diagnostic with nvidia-smi telemetry & Vulkan/OpenGL testing | ❌ |
-| [`standalone_ram_tester.py`](#standalone_ram_testerpy-v20) | RAM-only - bandwidth (sysbench) + stability (memtester) | ✅ |
-| [`stress_soak.py`](#stress_soakpy-v11) | Reliability burn-in - simultaneous CPU+RAM+storage+GPU stress with continuous thermal logging | ✅ |
+| [`standalone_ram_tester.py`](#standalone_ram_testerpy-v30) | RAM-only - DIMM inventory, bandwidth (sysbench), parallel memtester, optional verified VM load | ✅ |
+| [`stress_soak.py`](#stress_soakpy-v13) | Reliability burn-in - simultaneous CPU+RAM+storage+GPU stress with continuous thermal logging | ✅ |
 
 > **GPU-only scripts run as your normal desktop user - not `sudo`.** Launching the GUI benchmarks (`glmark2`, `vkmark`) under `sudo` can block access to the display server. Their kernel-fault scan needs read access to the kernel journal, so run as a user in the `systemd-journal` group (or as root in a session where the display is reachable); otherwise that one check is reported as **REVIEW** rather than PASS. The full-suite, RAM, and soak scripts do need `sudo` and internally route the GPU workload back to the desktop user.
 
@@ -123,6 +126,162 @@ Any `❌ NOT FOUND` line means that tool needs to be installed before running th
 
 ---
 
+## `bench_menu.py` (V1.0) - Menu Console
+
+Menu-driven front end for everything below. Start it, enter the job details (client, ticket, device, technician), then pick what to run:
+
+| Menu option | What it does |
+| :--- | :--- |
+| Run a single test | One of: inventory, drive health (SMART), CPU, RAM, GPU full test, GPU VRAM test only, GPU CUDA stress only, whole-system stress |
+| Run tests in sequence | Any tests in the order you type them; asks before continuing after a failed part |
+| Run tests at the same time | For example RAM + GPU, or CPU + GPU, with a live temperature line; one GPU test at a time |
+| Whole-system stress test | `stress_soak.py`: a `memtester` pass, then CPU + RAM + storage + GPU loaded together |
+| Quick full check | Every test in order with the current profile |
+| Export findings report | `FINDINGS_REPORT.md` and a printable `FINDINGS_REPORT.html` |
+
+```bash
+sudo python3 bench_menu.py                                  # asks for the job details first
+sudo python3 bench_menu.py --client "Client Name" --profile quick
+sudo python3 bench_menu.py --session ~/Documents/bench_sessions/20260101_120000_client-name   # reopen a job
+```
+
+Sessions are saved in `~/Documents/bench_sessions/<timestamp>_<client>/` in the same format as `bench_run.py`, so `--resume` and `SUMMARY.md` work on them too. **Settings** sets the profile (quick, standard or burn-in), the VRAM and CUDA test lengths, and the whole-system stress length (15 min to 24 h). **Open a previous session** reopens an earlier job to add tests or re-export.
+
+The findings report holds the job details, an overall result, a table of results by test, every FAIL and REVIEW item with its evidence and a recommended action, technician notes, the system tested (board, BIOS, CPU, memory, graphics, drives) and every check of every test. To make a PDF, open the HTML file in the browser and use **Print > Save as PDF**.
+
+Tests run at the same time share heat and power, so CPU clock and temperature checks are stricter in that mode; the report lists which tests ran together.
+
+### Desktop Shortcut
+
+A launcher that opens the console in a terminal and asks for the `sudo` password:
+
+```bash
+mkdir -p ~/.local/bin ~/.local/share/applications
+cat > ~/.local/bin/pnwc-bench <<'LAUNCHER'
+#!/usr/bin/env bash
+MENU="$HOME/Projects/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/HardwareTesting/py/bench_menu.py"
+cd "$HOME/Documents" || exit 1
+sudo python3 "$MENU" "$@"
+read -rp "Bench console closed. Press Enter to close this window..." _
+LAUNCHER
+chmod 755 ~/.local/bin/pnwc-bench
+cat > ~/.local/share/applications/pnwc-bench.desktop <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=PNWC Bench Console
+Exec=xfce4-terminal --title="PNWC Bench Console" --maximize -x $HOME/.local/bin/pnwc-bench
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;
+DESKTOP
+cp ~/.local/share/applications/pnwc-bench.desktop ~/Desktop/ && chmod 755 ~/Desktop/pnwc-bench.desktop
+```
+
+Change `MENU` if the repository is cloned somewhere else, and `xfce4-terminal` if the desktop is not Xfce (for example `konsole -e` or `gnome-terminal --`). Xfce asks once whether to trust a new desktop launcher.
+
+### Retesting VRAM
+
+From the menu use **GPU VRAM test only** and set its length in **Settings**. From the command line:
+
+```bash
+# VRAM only, 30 minutes (memtest_vulkan); benchmarks skipped
+python3 nvidia_gpu_tester.py --skip-vkmark --skip-glmark2 --memtest-duration 1800 --client "Client Name"
+
+# CUDA compute + VRAM compare under full load (gpu-burn), 15 minutes
+python3 nvidia_gpu_tester.py --skip-memtest --skip-vkmark --skip-glmark2 --gpu-burn --gpu-burn-duration 900
+
+# memtest_vulkan on its own: runs until Ctrl+C, prints NO ERRORS or the failing addresses
+memtest_vulkan
+```
+
+A VRAM fault is worth confirming twice: once cold and once after 10-15 minutes of load, because some faults appear only when the memory is hot. On a desktop session, the kernel log fills with `NV_ERR_NO_MEMORY` messages while `memtest_vulkan` deliberately fills VRAM; those are expected and the script ignores them.
+
+---
+
+## `bench_run.py` (V1.0) - Staged Runner
+
+Runs the bench scripts as one unattended, gated sequence and collects everything in a single session folder. This is the normal way to test a machine; the individual scripts remain available for targeted reruns.
+
+```bash
+# Standard acceptance test (~1.5-2 h)
+sudo python3 bench_run.py --client "Client Name"
+
+# Quick smoke test (~20 min)
+sudo python3 bench_run.py --profile quick --client "Client Name"
+
+# Burn-in before returning hardware (~8 h, includes a 4 h combined soak)
+sudo python3 bench_run.py --profile burnin --client "Client Name"
+
+# Only some stages, or continue a session after fixing a failed part
+sudo python3 bench_run.py --stages cpu,ram --client "Client Name"
+sudo python3 bench_run.py --resume bench_sessions/20260101_120000_client-name
+```
+
+| Stage | What runs | Stops the run on FAIL |
+| :--- | :--- | :---: |
+| `inventory` | Board/BIOS, `inxi`, drives, GPU list, and a check that each stage's tools are installed | ❌ |
+| `storage` | Read-only SMART health of every fixed drive (media errors, reallocated/pending sectors, spare, wear) | ❌ |
+| `cpu` | `intel_cpu_tester.py` | ✅ |
+| `ram` | `standalone_ram_tester.py` | ✅ |
+| `gpu` | `nvidia_gpu_tester.py` when an NVIDIA GPU is present, otherwise `standalone_gpu_tester.py` | ✅ |
+| `soak` | `stress_soak.py` (standard and burn-in profiles) | - |
+
+| Profile | CPU | RAM | NVIDIA GPU | Soak |
+| :--- | :--- | :--- | :--- | :--- |
+| `quick` | quick stages | 2G x 1 pass | 2 min VRAM test, short vkmark/glmark2 | none |
+| `standard` | standard stages | most free RAM x 1 pass + 5 min verified VM load | full defaults + 5 min `gpu-burn` | quick (15 min) |
+| `burnin` | extended stages + 15 min `mprime` | most free RAM x 2 passes + 15 min VM load | 15 min VRAM test, 15 min glmark2 loop, 15 min `gpu-burn` | standard (4 h) |
+
+- A FAIL in `cpu`, `ram` or `gpu` stops the run so a faulty part is not pushed into longer combined-load stages. `--keep-going` runs everything regardless.
+- Run it with `sudo` from a desktop terminal. The GPU stage is handed back to the desktop user so `vkmark`/`glmark2` can reach the display.
+- `--soak-mode` overrides the soak length (`none` disables it); `--skip` leaves stages out.
+- The system is held awake for the duration (`systemd-inhibit`).
+
+**Output:** `bench_sessions/<timestamp>_<client>/` containing every stage report, telemetry CSV, `log_<stage>.txt`, `result_<stage>.json`, `session.json`, and a combined **`SUMMARY.md`** with the overall verdict and every FAIL/REVIEW finding. Exit code: 0 PASS, 1 FAIL, 2 REVIEW/INCOMPLETE, 3 could not run.
+
+### Result Files And Exit Codes
+
+`intel_cpu_tester.py`, `standalone_ram_tester.py`, `nvidia_gpu_tester.py` and `stress_soak.py` each accept `--non-interactive` (never prompt) and `--json-out PATH`, write a JSON result (`pnwc-bench-result/1`: verdict, checks, metrics, artifact paths), and exit 0 PASS, 1 FAIL, 2 REVIEW/INCOMPLETE, 3 could not run. `bench_common.py` holds the helpers shared by the runner, CPU and RAM scripts. Scripts without a JSON result are read by the runner through the `Overall Verdict` line of their report.
+
+---
+
+## `intel_cpu_tester.py` (V1.0)
+
+Staged Intel CPU diagnostic with per-stage telemetry and a PASS / FAIL / REVIEW verdict.
+
+```bash
+sudo python3 intel_cpu_tester.py --client "Client Name"
+sudo python3 intel_cpu_tester.py --profile extended --mprime 900 --client "Client Name"
+```
+
+| Stage | Purpose |
+| :--- | :--- |
+| Idle baseline | Reference temperature and clocks |
+| Single-thread boost | One P-core under load: does it reach its rated turbo clock? |
+| All-core mixed load | `stress-ng --cpu N --cpu-method all --verify` |
+| All-core matrix/FPU load | `stress-ng --matrix N --verify`, the highest sustained power draw |
+| P-cores only / E-cores only | Hybrid CPUs: each cluster loaded separately with `taskset` |
+| `mprime` torture test | Optional, `--mprime SECONDS` |
+| Cooldown | Recovery after load |
+
+Every load stage uses `stress-ng --verify`, so a failure is a wrong computation result rather than only a crash. Package and core temperature, per-cluster clock, package power (RAPL) and the thermal-throttle counters are sampled every 2 seconds to `cpu_telemetry_*.csv`, and the kernel log is scanned for machine-check and hardware-error events.
+
+| Check | FAIL | REVIEW |
+| :--- | :--- | :--- |
+| Computation Stability | A verified stage returned an error | No load stage completed |
+| Kernel Hardware Errors | MCE / hardware error logged | Journal not readable |
+| Peak Temperature | Held at the limit and the stage was stopped | Reached TjMax, or within 5 C of it |
+| Thermal Throttling | With `--throttle-fail` | Throttle counters increased |
+| Single-Thread Boost | - | Peak clock below 90% of the rated maximum |
+| All-Core Sustained Clock | - | P-core average below base frequency under load |
+| Microcode | - | Raptor Lake-S desktop CPU older than `0x12B` |
+
+Reaching TjMax is reported as REVIEW by default because it usually points at cooling or BIOS power limits, not a defective CPU. Use `--throttle-fail` when the unit must not throttle. Without `sudo` the test still runs, but package power is not recorded.
+
+**Output:** `CPU_Report_*.md`, `cpu_telemetry_*.csv` and a JSON result in the current working directory.
+
+---
+
 ## `full_hw_suite.py` (V2.0)
 
 Runs a sequential system, CPU, RAM, storage, and `glmark2` GPU diagnostic and writes a Markdown report. The source identifies this script as v2.0; its behavior should not be confused with the separate standalone GPU, RAM, or stress-soak testers.
@@ -186,7 +345,7 @@ python3 standalone_gpu_tester.py --no-memtest --no-vkmark --client "Client Name"
 Dedicated, vendor-specific diagnostic paths for deep GPU telemetry.
 
 - **AMD** - `amd_gpu_tester.py` (**v1.0.0**): reads the `amdgpu` kernel driver's sysfs/hwmon interface directly (edge/junction/memory temps, power, clocks, fan, VRAM, PCIe link), with optional `rocm-smi`/`amdgpu_top` for richer product/VBIOS context. The script calls `rocm-smi`, not `amd-smi`; ROCm SMI is deprecated by AMD in favor of AMD SMI and as of ROCm 10.0 is no longer included in TheRock builds (it can still be built from source), but Arch/Manjaro still ship it as `rocm-smi-lib` (the `amdsmi` package installed above provides `amd-smi` only).
-- **NVIDIA** - `nvidia_gpu_tester.py` (**v2.3.2**): dynamic `nvidia-smi` field probing for per-second telemetry, with the `clocks_throttle_reasons.*` → `clocks_event_reasons.*` throttle-field rename (already present in R535-branch drivers) handled, hardened `gpu-burn` result parsing (`gpu-burn` is run from a directory containing its `compare.fatbin` kernel, e.g. `/usr/local/share/gpu-burn` as installed by `install_testbench_tools.sh`), a kernel-journal access probe, and hybrid/Optimus OpenGL routing.
+- **NVIDIA** - `nvidia_gpu_tester.py` (**v2.4.1**): dynamic `nvidia-smi` field probing for per-second telemetry, with the `clocks_throttle_reasons.*` → `clocks_event_reasons.*` throttle-field rename (already present in R535-branch drivers) handled, hardened `gpu-burn` result parsing (`gpu-burn` is run from a directory containing its `compare.fatbin` kernel, e.g. `/usr/local/share/gpu-burn` as installed by `install_testbench_tools.sh`), a kernel-journal access probe, and hybrid/Optimus OpenGL routing.
 
 Run from a desktop session as your normal user (see the sudo note near the top):
 
@@ -214,21 +373,28 @@ python3 amd_gpu_tester.py --list-gpus
 
 ---
 
-## `standalone_ram_tester.py` (V2.0)
+## `standalone_ram_tester.py` (V3.0)
 
-Tests RAM only. Reads hardware topology from `dmidecode`, runs `sysbench` memory bandwidth, then `memtester` for bit-pattern stability. Output streams live so you can watch for `FAILED` lines in real time.
+Tests RAM only, with a PASS / FAIL / REVIEW verdict.
 
 ```bash
-sudo python3 standalone_ram_tester.py
+sudo python3 standalone_ram_tester.py --client "Client Name"                     # 1G x 1 pass
+sudo python3 standalone_ram_tester.py --size auto --passes 2 --vm-stress 600     # full validation
 ```
 
-The committed script (v2.0) takes **no command-line options**: it prompts for the client name at the end of the run, and the `memtester` size/pass count come from the `MEMTESTER_SIZE` (default `1G`) and `MEMTESTER_PASSES` (default `1`) constants at the top of the file. Edit those constants (and `MEMTESTER_TIMEOUT`) for a longer run, leaving headroom for the OS.
+1. **DIMM inventory** from `dmidecode`: slot, size, manufacturer, part number, and rated versus running speed. Mixed modules are flagged for review, and the report states whether the XMP/EXPO profile appears active.
+2. **Bandwidth** with `sysbench memory`.
+3. **Pattern test** with `memtester`. `--size auto` tests most of the free RAM (leaving headroom for the OS) split across up to four parallel `memtester` jobs, so a large test finishes in reasonable time. `--size 2G`, `--passes N` and `--jobs N` set it explicitly.
+4. **Optional verified load**: `--vm-stress SECONDS` runs `stress-ng --vm ... --verify` on 70% of RAM.
+5. **Kernel log scan** for machine-check, EDAC and out-of-memory events during the run.
 
-**Output:** `RAM_Report_YYYYMMDD_HHMMSS.md` in the current working directory, with the streamed `memtester` output embedded in the report. The v2.0 script does not check available memory, watch kernel logs, or compute a PASS/FAIL verdict table.
+The verdict is based on the memory `memtester` actually locked and tested, not the amount requested: if it had to shrink the allocation, the check is REVIEW. Any `FAILURE` line is a FAIL.
+
+**Output:** `RAM_Report_YYYYMMDD_HHMMSS.md` and a JSON result in the current working directory. An in-OS test cannot reach memory the kernel itself is using; run `memtest86+` from the boot menu for full coverage.
 
 ---
 
-## `stress_soak.py` (V1.1)
+## `stress_soak.py` (V1.3)
 
 Reliability burn-in tester. Fundamentally different from the diagnostic scripts - it exists to answer the question *"will this machine hold up under real sustained load?"* not just *"is this machine functional right now?"*
 
@@ -263,7 +429,19 @@ sudo python3 stress_soak.py --mode overnight --client "Client Name"
 
 # Skip GPU stress (headless, or CPU/RAM focus only)
 sudo python3 stress_soak.py --mode standard --client "Client Name" --skip-gpu
+
+# Choose the GPU load: auto (gpu-burn on NVIDIA, else glmark2), gpu-burn, glmark2 or none
+sudo python3 stress_soak.py --mode short --client "Client Name" --gpu-load gpu-burn
+
+# Put the storage load on a specific drive
+sudo python3 stress_soak.py --mode standard --client "Client Name" --fio-dir /mnt/target/tmp
 ```
+
+> **v1.2:** the `fio` storage load now runs in `/var/tmp` (or `--fio-dir DIR`) instead of `/tmp`. On distributions where `/tmp` is a RAM-backed tmpfs, including Manjaro, the old location loaded memory rather than a drive. The script warns if the chosen directory is RAM-backed. v1.2 also adds `--non-interactive`, `--json-out` and a verdict-based exit code.
+>
+> **v1.3:** throttle events are now counted from the CPU's own sysfs counters as well as the kernel log; current kernels rarely log each throttle event, so v1.2 could report 0 on a CPU that was throttling hard. Workloads stopped by the thermal cutoff are reported as INFO instead of as separate failures, because the CPU Temperature check already carries the FAIL. The `memtester` progress spinner is stripped from the report.
+>
+> v1.3 also adds `--gpu-load`. On NVIDIA cards with `gpu-burn` installed the GPU is now loaded with CUDA compute, which needs no display and checks every result for errors, instead of `glmark2`. A `glmark2` run that produced too few scene scores to judge is reported as INFO instead of a pass.
 
 ### Duration Modes
 

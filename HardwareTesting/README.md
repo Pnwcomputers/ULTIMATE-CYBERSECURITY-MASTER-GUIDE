@@ -151,7 +151,10 @@ Modular Python scripts that orchestrate CLI tools, stream output live, and compi
 | `standalone_gpu_tester.py` | Universal GPU first-pass benchmark - Vulkan/OpenGL validation, VRAM testing, kernel fault scanning |   ❌  |
 | `amd_gpu_tester.py`        | Dedicated AMD Radeon GPU diagnostic with amdgpu telemetry and rigorous load testing                |   ❌  |
 | `nvidia_gpu_tester.py`     | Dedicated NVIDIA GPU diagnostic with `nvidia-smi` telemetry and rigorous load testing              |   ❌  |
-| `standalone_ram_tester.py` | RAM bandwidth and multi-pass stability testing                                                     |   ✅  |
+| `standalone_ram_tester.py` | RAM inventory, bandwidth and parallel multi-pass stability testing with a verdict                  |   ✅  |
+| `intel_cpu_tester.py`      | Intel CPU staged diagnostic - verified load, boost check, P/E-core clusters, thermal telemetry     |   ✅  |
+| `bench_menu.py`            | Menu console - run tests singly, in sequence or together, whole-system stress, findings report     |   ✅  |
+| `bench_run.py`             | Staged runner - inventory, SMART, CPU, RAM, GPU and soak in one gated, unattended session          |   ✅  |
 | `stress_soak.py`           | Reliability burn-in - simultaneous CPU/RAM/storage/GPU load with continuous thermal logging        |   ✅  |
 
 See [`py/README.md`](./py/README.md) for full installation instructions, usage, and per-script documentation.
@@ -349,6 +352,24 @@ Optional NVIDIA CUDA stress path:
 python3 py/nvidia_gpu_tester.py --client "Client Name" --gpu-burn
 ```
 
+### Menu Console
+
+```bash
+sudo python3 py/bench_menu.py
+```
+
+Pick tests from menus, run them one at a time, in sequence or together, run the whole-system stress, and export a findings report (Markdown and printable HTML). See [`py/README.md`](./py/README.md#bench_menupy-v10---menu-console) for the desktop shortcut.
+
+### Staged Bench Run (Unattended)
+
+```bash
+sudo python3 py/bench_run.py --profile quick --client "Client Name"     # ~20 min
+sudo python3 py/bench_run.py --client "Client Name"                     # standard, ~1.5-2 h
+sudo python3 py/bench_run.py --profile burnin --client "Client Name"    # ~8 h
+```
+
+Stops at the first failed CPU, RAM or GPU stage and writes every report plus a combined `SUMMARY.md` to `bench_sessions/<timestamp>_<client>/`.
+
 ### Full System Diagnostic
 
 ```bash
@@ -358,7 +379,13 @@ sudo python3 py/full_hw_suite.py --client "Client Name"
 ### RAM-only Diagnostic
 
 ```bash
-sudo python3 py/standalone_ram_tester.py   # v2.0: no CLI options; prompts for client name, size/passes set by constants in the script
+sudo python3 py/standalone_ram_tester.py --size auto --passes 2 --client "Client Name"
+```
+
+### Intel CPU Diagnostic
+
+```bash
+sudo python3 py/intel_cpu_tester.py --client "Client Name"
 ```
 
 ### Reliability Soak Before Returning Hardware To A Client
