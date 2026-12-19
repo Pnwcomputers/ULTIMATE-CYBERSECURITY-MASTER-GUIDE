@@ -43,6 +43,7 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 | Script | Purpose | Requires sudo |
 | :--- | :--- | :---: |
 | [`bench_menu.py`](#bench_menupy-v10---menu-console) | **Menu console** - pick tests to run singly, in sequence or at the same time, run the whole-system stress, and export a findings report | ✅ |
+| `bench_monitor.py` | **Live monitor** - full-screen temperatures, load, clocks, power, VRAM, drive throughput and test progress | ❌ |
 | [`bench_run.py`](#bench_runpy-v10---staged-runner) | **Staged runner** - inventory, SMART, CPU, RAM, GPU and soak in one gated, unattended session with a combined summary | ✅ |
 | [`intel_cpu_tester.py`](#intel_cpu_testerpy-v10) | Intel CPU staged diagnostic - verified load, boost check, P/E-core clusters, thermal and power telemetry | ✅ |
 | [`full_hw_suite.py`](#full_hw_suitepy-v20) | Full diagnostic pass - system info, CPU, RAM, storage, GPU | ✅ |
@@ -148,6 +149,18 @@ sudo python3 bench_menu.py --session ~/Documents/bench_sessions/20260101_120000_
 Sessions are saved in `~/Documents/bench_sessions/<timestamp>_<client>/` in the same format as `bench_run.py`, so `--resume` and `SUMMARY.md` work on them too. **Settings** sets the profile (quick, standard or burn-in), the VRAM and CUDA test lengths, and the whole-system stress length (15 min to 24 h). **Open a previous session** reopens an earlier job to add tests or re-export.
 
 The findings report holds the job details, an overall result, a table of results by test, every FAIL and REVIEW item with its evidence and a recommended action, technician notes, the system tested (board, BIOS, CPU, memory, graphics, drives) and every check of every test. To make a PDF, open the HTML file in the browser and use **Print > Save as PDF**.
+
+### Live Progress And Stats
+
+While a test runs, the console prints a block every 15 seconds with a progress bar for the current test and for the whole run (estimated from the test's settings), the phase the test is in, and live CPU (temperature, load, clocks, throttling), RAM, GPU (temperature, load, clocks, power, VRAM, fan) and drive throughput. `bench_run.py` prints the same block.
+
+For a full-screen view, `bench_monitor.py` refreshes every 2 seconds with per-core temperatures, GPU power against its limit, and peak values. The menu opens it in its own window when tests start (**Settings > Live monitor window**, or **M** in the main menu). It can also run on its own:
+
+```bash
+python3 bench_monitor.py            # follows the newest session
+```
+
+CPU package power is shown only when the monitor runs as root.
 
 Tests run at the same time share heat and power, so CPU clock and temperature checks are stricter in that mode; the report lists which tests ran together.
 

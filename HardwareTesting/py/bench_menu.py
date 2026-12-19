@@ -44,6 +44,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bench_common as bc  # noqa: E402
+import bench_live as bl  # noqa: E402
 import bench_run as br  # noqa: E402
 
 SCRIPT = "bench_menu.py v1.0"
@@ -117,8 +118,10 @@ def ask(prompt: str, default: str = "") -> str:
     try:
         val = input(f"{prompt}{suffix}: ").strip()
     except EOFError:
+        # Input closed (terminal gone or piped input used up): leave cleanly
+        # instead of looping on the default answer forever.
         print()
-        return default
+        raise KeyboardInterrupt from None
     return val or default
 
 
@@ -247,7 +250,7 @@ def new_state(client: str = "") -> dict:
 
 # ── Running tests ──────────────────────────────────────────────────────────────
 
-def build_cmd(key: str, json_path: str) -> tuple[list[str], bool] | None:
+def build_cmd(key: str, json_path: str, quiet: bool = False) -> tuple[list[str], bool] | None:
     py = sys.executable
     client = STATE["job"].get("client", "")
     common = ["--client", client] if client else []
@@ -268,7 +271,8 @@ def build_cmd(key: str, json_path: str) -> tuple[list[str], bool] | None:
         return br.as_desktop_user(cmd, USER), False
     if key == "gpuburn":
         if not nvidia or not bc.tool_exists("gpu-burn"):
-            print("[!] The CUDA stress test needs an NVIDIA GPU and gpu-burn installed.")
+            if not quiet:
+                print("[!] The CUDA stress test needs an NVIDIA GPU and gpu-burn installed.")
             return None
         cmd = [py, os.path.join(HERE, "nvidia_gpu_tester.py"), "--skip-memtest", "--skip-vkmark", "--skip-glmark2",
                "--gpu-burn", "--gpu-burn-duration", str(S["burn_s"]), *tail]
@@ -300,8 +304,15 @@ def record(key: str, result: dict, mode: str, started: str, together: list[str] 
     save()
 
 
-def run_one(key: str, planned: list[str]) -> dict | None:
-    """Run one test in the foreground, streaming its output."""
+def estimate(key: str) -> int:
+    if key in ("inventory", "storage"):
+        return 10
+    spec = build_cmd(key, "x.json", quiet=True)
+    return bl.estimate_s(key, spec[0] if spec else None)
+
+
+def run_one(key: str, planned: list[str], prog: bl.Progress | None = None) -> dict | None:
+    """Run one test in the foreground, streaming its output with live progress and stats."""
     json_path = os.path.join(SESSION, f"result_{key}.json")
     if os.path.exists(json_path):
         os.remove(json_path)
@@ -314,7 +325,8 @@ def run_one(key: str, planned: list[str]) -> dict | None:
         spec = build_cmd(key, json_path)
         if spec is None:
             return None
-        result = br.run_script_stage(key, spec[0], spec[1], SESSION, json_path)
+        prog = prog or bl.Progress(TESTS[key][0], bl.estimate_s(key, spec[0]))
+        result = br.run_script_stage(key, spec[0], spec[1], SESSION, json_path, prog)
     result["duration_s"] = round(time.time() - t0)
     return result
 
@@ -357,16 +369,23 @@ def run_sequence(keys: list[str], mode: str = "sequence") -> None:
         return
     ensure_session()
     print(f"\nRunning in order: {' -> '.join(TESTS[k][0] for k in keys)}")
-    print("Ctrl+C stops the current test; its report is still written.\n")
+    print("Ctrl+C stops the current test; its report is still written.")
+    ests = {k: estimate(k) for k in keys}
+    print(f"Estimated total: ~{bl.fmt_s(sum(ests.values()) + br.SETTLE_S * max(0, len(keys) - 1))}. "
+          f"A progress and stats block prints every {br.LIVE_EVERY_S}s.\n")
+    maybe_open_monitor()
+    done_s = 0.0
     with RunGuard():
         for n, key in enumerate(keys, 1):
             if br._interrupted:
                 break
-            print(f"\n{'━' * 70}\n[{n}/{len(keys)}] {TESTS[key][0]}\n{'━' * 70}", flush=True)
+            print(f"\n{'━' * 70}\n[{n}/{len(keys)}] {TESTS[key][0]}  (~{bl.fmt_s(ests[key])})\n{'━' * 70}", flush=True)
             started = f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S}"
-            result = run_one(key, keys)
+            prog = bl.Progress(TESTS[key][0], ests[key], n, len(keys), done_s, sum(ests[k] for k in keys[n:]))
+            result = run_one(key, keys, prog)
             if result is None:
                 continue
+            done_s += result.get("duration_s") or 0
             record(key, result, mode, started)
             show_result(key, result)
             if (result["verdict"] in ("FAIL", "ERROR") and key in GATING and n < len(keys)
@@ -378,21 +397,51 @@ def run_sequence(keys: list[str], mode: str = "sequence") -> None:
                 time.sleep(br.SETTLE_S)
 
 
-def _cpu_temp() -> str:
-    d = bc.coretemp_dir()
-    raw = bc.read_int(f"{d}/temp1_input") if d else None
-    return f"{raw / 1000:.0f}C" if raw else "?"
+def _feed_from_log(p: dict) -> None:
+    """Pick up the latest phase header from a background test's log file."""
+    try:
+        with open(p["log_path"], errors="replace") as fh:
+            fh.seek(p.get("pos", 0))
+            chunk = fh.read()
+            p["pos"] = fh.tell()
+    except OSError:
+        return
+    for line in chunk.splitlines():
+        p["prog"].phases.feed(line)
 
 
-def _gpu_temp() -> str:
-    if not bc.tool_exists("nvidia-smi"):
-        return "?"
-    rc, out = bc.run_capture(["nvidia-smi", "--query-gpu=temperature.gpu,utilization.gpu",
-                              "--format=csv,noheader,nounits"], timeout=10)
-    if rc != 0 or not out.strip():
-        return "?"
-    t, u = (out.splitlines()[0].split(",") + ["?"])[:2]
-    return f"{t.strip()}C/{u.strip()}%"
+# ── Live monitor window ────────────────────────────────────────────────────────
+
+_monitor: subprocess.Popen | None = None
+TERMINALS = [("xfce4-terminal", ["--title=PNWC Live Monitor", "--geometry=110x40", "-x"]),
+             ("konsole", ["-e"]), ("gnome-terminal", ["--"]), ("xterm", ["-geometry", "110x40", "-e"])]
+
+
+def monitor_available() -> bool:
+    return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")) and \
+        any(bc.tool_exists(t) for t, _ in TERMINALS)
+
+
+def open_monitor() -> None:
+    global _monitor
+    if _monitor is not None and _monitor.poll() is None:
+        print("  The live monitor window is already open.")
+        return
+    term = next(((t, a) for t, a in TERMINALS if bc.tool_exists(t)), None)
+    if term is None or not monitor_available():
+        print("  No desktop terminal found. In another terminal run:  python3 " + os.path.join(HERE, "bench_monitor.py"))
+        return
+    cmd = [term[0], *term[1], sys.executable, os.path.join(HERE, "bench_monitor.py")]
+    if SESSION:
+        cmd += ["--session", SESSION]
+    _monitor = subprocess.Popen(br.as_desktop_user(cmd, USER), stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL, start_new_session=True)
+    print("  Opened the live monitor window.")
+
+
+def maybe_open_monitor() -> None:
+    if S.get("monitor_window") and monitor_available():
+        open_monitor()
 
 
 def run_concurrent(keys: list[str]) -> None:
@@ -449,20 +498,25 @@ def run_concurrent(keys: list[str]) -> None:
         signal.signal(signal.SIGINT, _stop_all)
         signal.signal(signal.SIGTERM, _stop_all)
 
-        t0 = time.time()
+        stats = bl.LiveStats()
+        for key, p in procs.items():
+            p["prog"] = bl.Progress(TESTS[key][0], bl.estimate_s(key, build_cmd(key, "x.json", quiet=True)[0]))
+        maybe_open_monitor()
+        last = 0.0
         while any(p["proc"].poll() is None for p in procs.values()):
-            parts = []
             for key, p in procs.items():
-                rc = p["proc"].poll()
-                if rc is not None and "t1" not in p:
+                if p["proc"].poll() is not None and "t1" not in p:
                     p["t1"] = time.time()
-                parts.append(f"{key}:{'run' if rc is None else 'done'}")
-            line = (f"  {bc.fmt_duration(time.time() - t0):>8}  CPU {_cpu_temp():>5}  GPU {_gpu_temp():>9}  "
-                    + "  ".join(parts))
-            sys.stdout.write("\r" + line[:150].ljust(150))
-            sys.stdout.flush()
-            time.sleep(5)
-        print()
+                    print(f"  ✔ {TESTS[key][0]} finished after {bl.fmt_s(p['t1'] - p['t0'])}", flush=True)
+                _feed_from_log(p)
+            running = [p["prog"] for p in procs.values() if "t1" not in p]
+            bl.write_live(SESSION, [r.as_dict() for r in running])
+            if time.time() - last >= br.LIVE_EVERY_S:
+                last = time.time()
+                sys.stdout.write(bl.status_block(running, stats.sample()))
+                sys.stdout.flush()
+            time.sleep(2)
+        bl.clear_live(SESSION)
 
         others_prefix = ("CPU_", "RAM_", "NVIDIA_", "Soak_", "Inventory", "Storage_", "SUMMARY", "FINDINGS")
         for key, p in procs.items():
@@ -805,6 +859,7 @@ def settings_menu() -> None:
         print(f"   3) CUDA stress length ...... {bc.fmt_duration(S['burn_s'])}")
         print(f"   4) Whole-system stress ..... {S['soak_mode']} ({SOAK_LABELS[S['soak_mode']]})")
         print(f"   5) After a failed part ..... {'keep going' if S['keep_going'] else 'ask before continuing'}")
+        print(f"   6) Live monitor window ..... {'opens when tests start' if S['monitor_window'] else 'off'}")
         print("   0) Back")
         c = ask("\nChoose")
         if c == "1":
@@ -823,6 +878,8 @@ def settings_menu() -> None:
                 S["soak_mode"] = m
         elif c == "5":
             S["keep_going"] = not S["keep_going"]
+        elif c == "6":
+            S["monitor_window"] = not S["monitor_window"]
         elif c in ("0", "", "q"):
             save()
             return
@@ -895,7 +952,8 @@ def main_menu() -> None:
    7) View results
    8) Export findings report (Markdown + printable HTML)
    9) Technician notes
-   S) Settings (profile, test lengths)
+   M) Open the live monitor window (temperatures, load, clocks, progress)
+   S) Settings (profile, test lengths, monitor window)
    P) Open a previous session
    N) Start a new job / session
    Q) Quit
@@ -950,6 +1008,9 @@ def main_menu() -> None:
             export_report()
         elif c == "9":
             edit_notes()
+        elif c == "m":
+            open_monitor()
+            time.sleep(1)
         elif c == "s":
             settings_menu()
         elif c == "p":
@@ -974,7 +1035,8 @@ def main() -> int:
     ap.add_argument("--session", default="", metavar="DIR", help="Open an existing session folder")
     args = ap.parse_args()
 
-    S.update({"profile": args.profile, "keep_going": False, **DEFAULTS[args.profile]})
+    S.update({"profile": args.profile, "keep_going": False, "monitor_window": monitor_available(),
+              **DEFAULTS[args.profile]})
     STATE = new_state(args.client)
     if args.session and not load_session(args.session):
         return 3
