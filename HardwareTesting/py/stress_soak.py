@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-stress_soak.py — PNWC Hardware Stress & Reliability Soak Tester v1.1
+stress_soak.py — PNWC Hardware Stress & Reliability Soak Tester v1.3
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 What this does that the diagnostic scripts do NOT:
   • Hammers CPU + RAM + storage + GPU simultaneously (not sequentially)
@@ -30,6 +30,7 @@ import csv
 import datetime
 import json
 import os
+import pathlib
 import re
 import shutil
 import signal
@@ -83,6 +84,38 @@ REPORT_DIR         = os.getcwd()   # save reports next to wherever the script is
 _active_procs: list[subprocess.Popen] = []
 _procs_lock  = threading.Lock()
 _interrupted = False
+_last_result: dict = {}   # verdict + checks from the most recent write_report()
+FIO_DIR      = "/tmp"   # replaced in main(); must be a disk-backed filesystem
+GPU_LOAD     = "auto"   # replaced in main(): auto | gpu-burn | glmark2 | none
+
+EXIT_CODES = {"PASS": 0, "FAIL": 1, "REVIEW": 2, "INCOMPLETE": 2, "ERROR": 3}
+
+
+def write_result_json(path, script, verdict, checks, client="", metrics=None, artifacts=None):
+    """Machine-readable result for bench_run.py (schema pnwc-bench-result/1)."""
+    payload = {
+        "schema": "pnwc-bench-result/1", "script": script, "verdict": verdict,
+        "exit_code": EXIT_CODES.get(verdict, 3), "client": client,
+        "finished": datetime.datetime.now().isoformat(timespec="seconds"),
+        "checks": checks, "metrics": metrics or {}, "artifacts": artifacts or {},
+    }
+    with open(path, "w") as fh:
+        json.dump(payload, fh, indent=2, default=str)
+        fh.write("\n")
+
+
+def _fs_type(path: str) -> str:
+    out = _run(f"findmnt -no FSTYPE -T {path}", timeout=10) if shutil.which("findmnt") else ""
+    return out.strip().splitlines()[0] if out.strip() else "unknown"
+
+
+def default_fio_dir() -> str:
+    """Pick a disk-backed directory: /tmp is RAM (tmpfs) on many distros."""
+    for cand in ("/var/tmp", "/tmp"):
+        if os.path.isdir(cand) and _fs_type(cand) not in ("tmpfs", "ramfs"):
+            return cand
+    return "/var/tmp"
+
 
 
 def _register(proc: subprocess.Popen) -> subprocess.Popen:
@@ -378,8 +411,14 @@ class KernelWatcher:
         re.IGNORECASE
     )
 
+    _CPU_ROOT = "/sys/devices/system/cpu"
+
     def __init__(self, start_epoch: int):
         self._start_epoch   = start_epoch
+        # Modern kernels no longer log each throttle event, so the kernel log
+        # alone reads 0 on a CPU that is throttling hard. The per-CPU sysfs
+        # counters are the reliable source; snapshot them at start.
+        self._sysfs_base    = self._read_sysfs_throttle()
         self._seen          = set()          # deduplicate by message body
         self.throttle_events: list[str] = []
         self.hw_errors:       list[str] = []
@@ -428,9 +467,53 @@ class KernelWatcher:
         if self._thread:
             self._thread.join(timeout=KERNEL_POLL_S + 5)
 
+    @classmethod
+    def _read_sysfs_throttle(cls) -> tuple[int, int] | None:
+        """Return (sum of per-core throttle counts, package count), or None."""
+        root = cls._CPU_ROOT
+        core_total, seen, pkg = 0, set(), None
+        try:
+            cpus = sorted(int(d[3:]) for d in os.listdir(root)
+                          if d.startswith("cpu") and d[3:].isdigit())
+        except OSError:
+            return None
+        found = False
+        for c in cpus:
+            base = f"{root}/cpu{c}"
+            try:
+                key = tuple(pathlib.Path(f"{base}/topology/{n}").read_text().strip()
+                            for n in ("physical_package_id", "core_id"))
+            except OSError:
+                key = ("", str(c))
+            try:
+                with open(f"{base}/thermal_throttle/core_throttle_count") as f:
+                    val = int(f.read().strip())
+            except (OSError, ValueError):
+                continue
+            found = True
+            if key not in seen:
+                seen.add(key)
+                core_total += val
+            if pkg is None:
+                try:
+                    with open(f"{base}/thermal_throttle/package_throttle_count") as f:
+                        pkg = int(f.read().strip())
+                except (OSError, ValueError):
+                    pkg = 0
+        return (core_total, pkg or 0) if found else None
+
+    def sysfs_throttle_delta(self) -> tuple[int, int] | None:
+        """Core and package throttle events counted by the CPU since start."""
+        now = self._read_sysfs_throttle()
+        if now is None or self._sysfs_base is None:
+            return None
+        return (max(0, now[0] - self._sysfs_base[0]), max(0, now[1] - self._sysfs_base[1]))
+
     def throttle_count(self) -> int:
         with self._lock:
-            return len(self.throttle_events)
+            n = len(self.throttle_events)
+        delta = self.sysfs_throttle_delta()
+        return n + (delta[0] + delta[1] if delta else 0)
 
     def hw_error_count(self) -> int:
         with self._lock:
@@ -471,7 +554,7 @@ def run_memtester(gb: int, passes: int, poller: SensorPoller) -> dict:
         def _reader():
             nonlocal failed_detected
             for raw in proc.stdout:
-                line = raw.rstrip()
+                line = _clean_memtester(raw)
                 lines.append(line)
                 # Print everything so operator can watch
                 if any(k in line for k in
@@ -522,6 +605,40 @@ def run_memtester(gb: int, passes: int, poller: SensorPoller) -> dict:
     return result
 
 
+def _gpu_burn_dir() -> str | None:
+    """Directory holding gpu-burn's compare.fatbin, if gpu-burn and an NVIDIA GPU are present."""
+    burn = shutil.which("gpu-burn")
+    if not burn or not shutil.which("nvidia-smi"):
+        return None
+    if "GPU" not in (_run("nvidia-smi -L 2>/dev/null", timeout=20) or ""):
+        return None
+    candidates = ["/usr/local/share/gpu-burn", os.path.dirname(os.path.realpath(burn))]
+    home = os.path.expanduser("~" + (os.environ.get("SUDO_USER") or ""))
+    candidates.append(os.path.join(home, "src", "gpu-burn"))
+    return next((d for d in candidates if os.path.isfile(os.path.join(d, "compare.fatbin"))), None)
+
+
+def _classify_gpu_burn(lines: list[str]) -> tuple[bool, list[str]]:
+    """gpu-burn prints 'errors: 0' when healthy; only FAULTY or a nonzero count is a fault."""
+    hard = re.compile(r"(FAULTY|device lost|Xid|NV_ERR|segmentation fault)", re.I)
+    counts = [re.compile(r"errors?\s*[:=]?\s*(\d+)", re.I), re.compile(r"(\d+)\s+errors?\b", re.I)]
+    bad = []
+    for line in lines:
+        if hard.search(line) or any((m := rx.search(line)) and int(m.group(1)) > 0 for rx in counts):
+            bad.append(line.strip())
+    return bool(bad), bad
+
+
+_MT_NOISE = re.compile(r"(?:[\\|/-]{2,})|(?:(?:setting|testing)\s+\d+\s*)+")
+
+
+def _clean_memtester(raw: str) -> str:
+    """Drop memtester's backspace progress spinner so reports stay readable."""
+    line = raw.replace("\b", "").rstrip()
+    line = _MT_NOISE.sub(" ", line)
+    return re.sub(r"\s{2,}", " ", line).rstrip()
+
+
 # ── Phase 2: combined stress ───────────────────────────────────────────────────
 
 def run_combined_stress(stress_s: int, poller: SensorPoller,
@@ -536,19 +653,26 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
     print(f"  Stressors: CPU (all methods) + RAM (vm workers) + Storage (fio)")
 
     # ── Display/GPU detection ────────────────────────────────────────────────
+    # gpu-burn (CUDA) is the heavier, error-checking load and needs no display,
+    # so it is preferred on NVIDIA cards. glmark2 is the fallback for others.
+    burn_dir = _gpu_burn_dir() if GPU_LOAD in ("auto", "gpu-burn") else None
+    if GPU_LOAD == "gpu-burn" and burn_dir is None:
+        print("  [!] --gpu-load gpu-burn requested but gpu-burn, an NVIDIA GPU or compare.fatbin is missing.")
     display = os.environ.get("WAYLAND_DISPLAY") and "wayland" or \
               (os.environ.get("DISPLAY") and "x11") or None
     glmark2_bin = None
-    if display:
+    if display and burn_dir is None and GPU_LOAD in ("auto", "glmark2"):
         prefs = (["glmark2-wayland", "glmark2-es2-wayland", "glmark2-es2", "glmark2"]
                  if display == "wayland"
                  else ["glmark2", "glmark2-es2"])
         glmark2_bin = next((b for b in prefs if _which(b)), None)
 
-    if glmark2_bin:
+    if burn_dir is not None:
+        print(f"  GPU:       gpu-burn CUDA stress + compute error check ({_fmt_s(stress_s)})")
+    elif glmark2_bin:
         print(f"  GPU:       {glmark2_bin} --run-forever ({display.upper()})")
     else:
-        print(f"  GPU:       skipped — no display or glmark2 not installed")
+        print("  GPU:       skipped — no gpu-burn/NVIDIA, and no display or glmark2")
     print(f"{'─'*60}\n")
 
     result = {
@@ -556,6 +680,7 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
         "fio_ok":       False,
         "gpu_fps":      [],        # list of (scene, fps) tuples
         "gpu_ok":       None,      # None = not tested
+        "gpu_tool":     "gpu-burn" if burn_dir is not None else ("glmark2" if glmark2_bin else None),
         "stress_ng_log": "",
         "fio_iops":     "",
         "thermal_cutoff": False,
@@ -574,7 +699,10 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
 
     # tempfile creates a private (mode 0700) directory, preventing other local
     # users from pre-placing symlinks at the root-run fio target or log paths.
-    fio_tmpdir = tempfile.mkdtemp(prefix="pnwc-stress-soak-", dir="/tmp")
+    fio_tmpdir = tempfile.mkdtemp(prefix="pnwc-stress-soak-", dir=FIO_DIR)
+    result["fio_dir"] = FIO_DIR
+    result["fio_fs"] = _fs_type(FIO_DIR)
+    print(f"  fio target: {FIO_DIR} ({result['fio_fs']})")
     os.chmod(fio_tmpdir, 0o700)
     fio_testfile = os.path.join(fio_tmpdir, "fio-target.bin")
     fio_log = os.path.join(fio_tmpdir, "fio.log")
@@ -625,12 +753,15 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
     gpu_lines: list[str] = []
     gpu_thread = None
 
-    if glmark2_bin:
-        result["gpu_ok"] = True   # assume pass until FPS drop detected
-        gpu_cmd = [glmark2_bin, "-s", "1920x1080", "--run-forever"]
+    if burn_dir is not None or glmark2_bin:
+        result["gpu_ok"] = True   # assume pass until FPS drop / compute errors detected
+        if burn_dir is not None:
+            gpu_cmd, gpu_cwd = ["gpu-burn", str(stress_s)], burn_dir
+        else:
+            gpu_cmd, gpu_cwd = [glmark2_bin, "-s", "1920x1080", "--run-forever"], None
         try:
             gpu_proc = _register(subprocess.Popen(
-                gpu_cmd,
+                gpu_cmd, cwd=gpu_cwd,
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                 text=True, bufsize=1,
             ))
@@ -690,10 +821,10 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
     # process that remains. On thermal cutoff or interruption, stop promptly.
     if (time.time() >= deadline and not _interrupted
             and not result.get("thermal_cutoff")):
-        for proc in (stress_proc, fio_proc):
+        for proc in (stress_proc, fio_proc, gpu_proc if burn_dir is not None else None):
             if proc is not None:
                 try:
-                    proc.wait(timeout=10)
+                    proc.wait(timeout=30 if proc is gpu_proc else 10)
                 except subprocess.TimeoutExpired:
                     pass
                 except Exception:
@@ -753,8 +884,16 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
         stress_out = ""
     result["stress_ng_log"] = stress_out[:3000]
 
-    # ── Parse GPU FPS for degradation ────────────────────────────────────────
-    if gpu_proc is not None and gpu_lines:
+    # ── Parse GPU results ────────────────────────────────────────────────────
+    if gpu_proc is not None and burn_dir is not None:
+        faulty, bad = _classify_gpu_burn(gpu_lines)
+        result["gpu_ok"] = not faulty
+        result["gpu_fault_lines"] = bad[:12]
+        result["gpu_burn_tail"] = [ln for ln in gpu_lines if ln.strip()][-15:]
+        if not gpu_lines:
+            result["gpu_ok"] = None
+            result["gpu_unmeasured"] = "gpu-burn produced no output"
+    elif gpu_proc is not None and gpu_lines:
         fps_re = re.compile(r'^\[(.+?)\].+?FPS:\s+(\d+)', re.MULTILINE)
         scores = [(m.group(1), int(m.group(2))) for m in
                   fps_re.finditer("\n".join(gpu_lines))]
@@ -768,6 +907,14 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
                 result["gpu_degrade_pct"] = drop_pct
             else:
                 result["gpu_degrade_pct"] = drop_pct
+        else:
+            # Too few scenes to compare: not evidence of a stable GPU.
+            result["gpu_ok"] = None
+            result["gpu_unmeasured"] = (f"glmark2 reported only {len(scores)} scene score(s); "
+                                        "GPU load not confirmed (no display access?)")
+    elif gpu_proc is not None:
+        result["gpu_ok"] = None
+        result["gpu_unmeasured"] = "glmark2 produced no output; GPU load not confirmed (no display access?)"
 
     # Remove the private directory only after every workload has been stopped
     # and its output has been collected.
@@ -812,7 +959,7 @@ def write_report(
 ) -> str:
 
     # ── Verdict ───────────────────────────────────────────────────────────────
-    checks: list[tuple[str, bool, str]] = []   # (check_name, passed, detail)
+    checks: list[tuple[str, bool | None, str]] = []   # (check_name, passed, detail); None = INFO
 
     # RAM
     ram_pass = mt_result.get("passed", True) and mt_result.get("ran", True)
@@ -829,12 +976,12 @@ def write_report(
     temp_detail = (
         f"Peak {peak_t:.1f}°C (limit {CPU_TEMP_FAIL}°C)"
         if temp_pass else
-        f"Peak {peak_t:.1f}°C EXCEEDED {CPU_TEMP_FAIL}°C — cooler issue"
+        f"Peak {peak_t:.1f}°C reached the {CPU_TEMP_FAIL}°C limit — check cooler and BIOS power limits"
     )
     checks.append(("CPU Temperature", temp_pass, temp_detail))
     checks.append((
         "Thermal monitor",
-        bool(stress_result.get("thermal_monitor_ok", True)),
+        None if stress_result.get("thermal_cutoff") else bool(stress_result.get("thermal_monitor_ok", True)),
         stress_result.get("thermal_monitor_message", "No combined-stress thermal status recorded."),
     ))
 
@@ -850,10 +997,13 @@ def write_report(
     # Throttle events
     throt     = watcher.throttle_count()
     throt_pass = throt < THROTTLE_FAIL
+    delta = watcher.sysfs_throttle_delta()
+    src = (f"{delta[0]} core + {delta[1]} package from CPU counters, "
+           f"{len(watcher.throttle_events)} from kernel log" if delta else "kernel log only")
     checks.append((
         "CPU Throttle Events",
         throt_pass,
-        f"{throt} event(s) detected (threshold: {THROTTLE_FAIL})"
+        f"{throt} event(s) detected ({src}; threshold: {THROTTLE_FAIL})"
     ))
 
     # Hardware errors
@@ -866,25 +1016,32 @@ def write_report(
     ))
 
     # Workload processes must complete successfully, not merely launch.
-    stress_pass = stress_result.get("stress_ng_ok") is True
-    stress_rc = stress_result.get("stress_ng_returncode")
-    checks.append((
-        "stress-ng Stability",
-        stress_pass,
-        "Completed full duration (exit 0)" if stress_pass
-        else f"Did not complete successfully (exit {stress_rc})"
-    ))
-    fio_pass = stress_result.get("fio_ok") is True
-    fio_rc = stress_result.get("fio_returncode")
-    checks.append((
-        "fio Storage Workload",
-        fio_pass,
-        "Completed full duration (exit 0)" if fio_pass
-        else f"Did not complete successfully (exit {fio_rc})"
-    ))
+    # A workload stopped by the soak's own thermal cutoff did not fail on its
+    # own; the cutoff is already reported by the CPU Temperature check.
+    cutoff = bool(stress_result.get("thermal_cutoff"))
+    for label, ok_key, rc_key in (("stress-ng Stability", "stress_ng_ok", "stress_ng_returncode"),
+                                  ("fio Storage Workload", "fio_ok", "fio_returncode")):
+        ok = stress_result.get(ok_key) is True
+        rc = stress_result.get(rc_key)
+        if ok:
+            checks.append((label, True, "Completed full duration (exit 0)"))
+        elif cutoff:
+            checks.append((label, None, f"Stopped early by the thermal cutoff (exit {rc}); not judged"))
+        else:
+            checks.append((label, False, f"Did not complete successfully (exit {rc})"))
 
     # GPU
-    if stress_result.get("gpu_ok") is not None:
+    if stress_result.get("gpu_unmeasured"):
+        checks.append(("GPU Load", None, stress_result["gpu_unmeasured"]))
+    elif stress_result.get("gpu_ok") is not None and stress_result.get("gpu_tool") == "gpu-burn":
+        ok = bool(stress_result["gpu_ok"])
+        if not ok and stress_result.get("thermal_cutoff") and not stress_result.get("gpu_fault_lines"):
+            checks.append(("GPU Stability (gpu-burn)", None, "Stopped early by the thermal cutoff; not judged"))
+        else:
+            checks.append(("GPU Stability (gpu-burn)", ok,
+                           "No compute errors under full-system load" if ok
+                           else "gpu-burn reported FAULTY results or compute errors under load"))
+    elif stress_result.get("gpu_ok") is not None:
         gpu_pass    = bool(stress_result["gpu_ok"])
         drop        = stress_result.get("gpu_degrade_pct", 0)
         gpu_detail  = (
@@ -894,10 +1051,17 @@ def write_report(
         )
         checks.append(("GPU Stability (glmark2)", gpu_pass, gpu_detail))
 
-    overall_pass = all(c[1] for c in checks)
+    overall_pass = all(c[1] is not False for c in checks)
     verdict_str  = "✅ PASS" if overall_pass else "❌ FAIL"
     if interrupted:
         verdict_str = "⚠️ INCOMPLETE (interrupted)"
+    _last_result.clear()
+    _last_result["verdict"] = "INCOMPLETE" if interrupted else ("PASS" if overall_pass else "FAIL")
+    _last_result["checks"] = [
+        {"name": name, "status": "INFO" if passed is None else ("PASS" if passed else "FAIL"),
+         "detail": detail}
+        for name, passed, detail in checks
+    ]
 
     # ── Build report string ───────────────────────────────────────────────────
     cb          = "```"
@@ -908,7 +1072,7 @@ def write_report(
     # Verdict table
     verdict_rows = ""
     for name, passed, detail in checks:
-        icon = "✅" if passed else "❌"
+        icon = "ℹ️" if passed is None else ("✅" if passed else "❌")
         verdict_rows += f"| {icon} | {name} | {detail} |\n"
 
     # Temperature summary table
@@ -962,8 +1126,14 @@ def write_report(
 | # | Scene | FPS |
 | :--- | :--- | :--- |
 {fps_rows}"""
+    elif stress_result.get("gpu_tool") == "gpu-burn":
+        tail = "\n".join(stress_result.get("gpu_burn_tail") or ["No output captured."])
+        faults = "\n".join(stress_result.get("gpu_fault_lines") or ["None"])
+        gpu_section = (f"\n## 6. GPU Stress (gpu-burn CUDA)\n\n### Fault lines\n```text\n{faults}\n```\n\n"
+                       f"### Last lines of output\n```text\n{tail}\n```\n")
     elif stress_result.get("gpu_ok") is None:
-        gpu_section = "\n## 6. GPU Stress\n\nSkipped — no display or glmark2 not installed.\n"
+        gpu_section = ("\n## 6. GPU Stress\n\n"
+                       + (stress_result.get("gpu_unmeasured") or "Skipped — no GPU load tool available.") + "\n")
 
     # stress-ng metrics
     stress_log_block = (
@@ -1056,7 +1226,7 @@ Full CSV: `{csv_path}`*
 {cb}
 {gpu_section}
 ---
-*Generated by PNWC stress_soak.py v1.1*
+*Generated by PNWC stress_soak.py v1.3*
 """
 
     ts_file  = start_dt.strftime("%Y%m%d_%H%M%S")
@@ -1071,7 +1241,7 @@ Full CSV: `{csv_path}`*
 
 def main():
     parser = argparse.ArgumentParser(
-        description="PNWC Hardware Stress & Reliability Soak Tester v1.1"
+        description="PNWC Hardware Stress & Reliability Soak Tester v1.3"
     )
     parser.add_argument(
         "--mode", choices=list(MODES.keys()), default="standard",
@@ -1083,9 +1253,36 @@ def main():
     )
     parser.add_argument(
         "--skip-gpu", action="store_true",
-        help="Skip GPU stress even if glmark2 is available",
+        help="Skip GPU stress (same as --gpu-load none)",
+    )
+    parser.add_argument(
+        "--gpu-load", choices=["auto", "gpu-burn", "glmark2", "none"], default="auto",
+        help="GPU workload during the combined soak. auto = gpu-burn on NVIDIA when installed "
+             "(CUDA + compute error check, no display needed), else glmark2",
+    )
+    parser.add_argument(
+        "--fio-dir", default="", metavar="DIR",
+        help="Directory for the fio storage-load file. Default: /var/tmp, or /tmp "
+             "when it is disk-backed. A tmpfs target would load RAM, not storage.",
+    )
+    parser.add_argument(
+        "--non-interactive", action="store_true",
+        help="Never prompt (for bench_run.py and unattended runs)",
+    )
+    parser.add_argument(
+        "--json-out", default="", metavar="PATH",
+        help="Path for the machine-readable result file",
     )
     args = parser.parse_args()
+
+    global FIO_DIR
+    FIO_DIR = os.path.abspath(args.fio_dir) if args.fio_dir else default_fio_dir()
+    if not os.path.isdir(FIO_DIR):
+        print(f"❌  --fio-dir {FIO_DIR} is not a directory.")
+        sys.exit(EXIT_CODES["ERROR"])
+    if _fs_type(FIO_DIR) in ("tmpfs", "ramfs"):
+        print(f"⚠️   {FIO_DIR} is RAM-backed (tmpfs): the fio stage will load memory, not a disk.")
+        print("     Pass --fio-dir with a directory on the drive you want exercised.")
 
     if os.geteuid() != 0:
         print("❌  Must be run with sudo (memtester requires root).")
@@ -1094,7 +1291,7 @@ def main():
     mode_cfg = MODES[args.mode]
 
     print("=" * 60)
-    print(f"  PNWC Stress & Reliability Soak Tester v1.1")
+    print(f"  PNWC Stress & Reliability Soak Tester v1.3")
     print(f"  Mode    : {mode_cfg['label']}")
     print(f"  memtest : {mode_cfg['mt_gb']}G × {mode_cfg['mt_passes']} pass(es)")
     print(f"  Stress  : {_fmt_s(mode_cfg['stress_s'])} combined load")
@@ -1109,7 +1306,9 @@ def main():
         print(f"    sudo pacman -S --needed {' '.join(missing)}")
         sys.exit(1)
 
-    if args.skip_gpu:
+    global GPU_LOAD
+    GPU_LOAD = "none" if args.skip_gpu else args.gpu_load
+    if GPU_LOAD == "none":
         os.environ.pop("DISPLAY", None)
         os.environ.pop("WAYLAND_DISPLAY", None)
 
@@ -1186,7 +1385,9 @@ def main():
     print(f"\n\n  Soak complete — elapsed {_fmt_s(int((end_dt - start_dt).total_seconds()))}")
     print("  Compiling report...")
 
-    client = args.client or input("Client name (Enter to skip): ").strip()
+    client = args.client
+    if not client and not args.non_interactive and sys.stdin.isatty():
+        client = input("Client name (Enter to skip): ").strip()
 
     report_path = write_report(
         mode_cfg=mode_cfg,
@@ -1202,8 +1403,19 @@ def main():
         interrupted=_interrupted,
     )
 
+    verdict = _last_result.get("verdict", "ERROR")
+    json_path = args.json_out or os.path.splitext(report_path)[0] + ".json"
+    write_result_json(
+        json_path, "stress_soak.py v1.3", verdict, _last_result.get("checks", []), client=client,
+        metrics={"mode": args.mode, "fio_dir": FIO_DIR, "fio_fs": stress_result.get("fio_fs"),
+                 "elapsed_s": int((end_dt - start_dt).total_seconds()),
+                 "memtester": {k: mt_result.get(k) for k in ("ran", "passed")}},
+        artifacts={"report": report_path, "telemetry_csv": csv_path},
+    )
     print(f"\n✅  Report → {report_path}")
     print(f"    Temps  → {csv_path}")
+    print(f"    Result → {json_path}  ({verdict})")
+    sys.exit(EXIT_CODES.get(verdict, 3))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PNWC NVIDIA GPU Diagnostic & Benchmark Tool v2.3.2
+PNWC NVIDIA GPU Diagnostic & Benchmark Tool v2.4.1
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 What this script DOES:
   • Polls nvidia-smi every second during the full GPU test window
@@ -18,6 +18,20 @@ What this script DOES:
     PCIe AER, and related GPU fault events
   • Detects likely software rendering / wrong renderer paths
   • Writes a timestamped Markdown report and telemetry CSV
+
+Changes in v2.4.1:
+  • VRAM (memtest_vulkan) and CUDA (gpu-burn) results are named checks in the
+    verdict table and result JSON, so a VRAM failure is listed as a finding.
+
+Changes in v2.4.0:
+  • Driver VRAM-allocation messages (mmuWalkMap / dmaAllocMapping /
+    NV_ERR_NO_MEMORY) logged while memtest_vulkan fills VRAM are no longer
+    counted as GPU faults: the open kernel module emits thousands of them on
+    a healthy card. Outside the memtest window they are reported as REVIEW.
+  • --non-interactive never prompts; --json-out PATH (default: next to the
+    report) writes a machine-readable result for bench_run.py.
+  • Exit code now reflects the verdict: 0 PASS, 1 FAIL, 2 REVIEW, 3 could
+    not run (previously always 0 once the report was written).
 
 Changes in v2.3.2:
   • gpu-burn result parsing no longer false-fails on the literal word
@@ -58,6 +72,7 @@ import argparse
 import csv
 import datetime
 import getpass
+import json
 import os
 from pathlib import Path
 import platform
@@ -105,9 +120,21 @@ HIGH_CONFIDENCE_GPU_FAULT_PATTERNS = [
     r"fallen off the bus",
     r"PCIe Bus Error",
     r"AER:",
-    r"mmuWalkMap",
-    r"dmaAllocMapping",
 ]
+
+# Driver messages logged when a process asks for more VRAM / GPU address space
+# than is free. memtest_vulkan does this on purpose (it allocates until the
+# driver refuses), so the NVIDIA open kernel module logs thousands of these on
+# a healthy card. Inside the memtest_vulkan window they are expected and are not
+# counted as faults; outside it they are reported as REVIEW. A line that also
+# carries an Xid is always a fault.
+VRAM_ALLOC_NOISE_RE = re.compile(
+    r"NVRM:.*(mmuWalkMap|dmaAllocMapping|virt_mem_allocator|mmu_walk|gpu_vaspace|"
+    r"NV_ERR_NO_MEMORY|Out of memory|last print repeated)",
+    re.IGNORECASE,
+)
+ALLOC_WINDOW_MARGIN_S = 15
+MONOTONIC_RE = re.compile(r"^\[\s*(\d+\.\d+)\]")
 
 KERNEL_PATTERNS = [
     r"NVRM",
@@ -200,6 +227,22 @@ ECC_FIELDS_DESIRED = [
 ]
 
 
+EXIT_CODES = {"PASS": 0, "FAIL": 1, "REVIEW": 2, "INCOMPLETE": 2, "ERROR": 3}
+
+
+def write_result_json(path, script, verdict, checks, client="", metrics=None, artifacts=None):
+    """Machine-readable result for bench_run.py (schema pnwc-bench-result/1)."""
+    payload = {
+        "schema": "pnwc-bench-result/1", "script": script, "verdict": verdict,
+        "exit_code": EXIT_CODES.get(verdict, 3), "client": client,
+        "finished": datetime.datetime.now().isoformat(timespec="seconds"),
+        "checks": checks, "metrics": metrics or {}, "artifacts": artifacts or {},
+    }
+    with open(path, "w") as fh:
+        json.dump(payload, fh, indent=2, default=str)
+        fh.write("\n")
+
+
 def timestamp_file() -> str:
     return datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
 
@@ -236,9 +279,9 @@ def trim_block(text: str, max_chars: int = 4000) -> str:
 def print_banner(report_file_path="Not Generated Yet"):
     """Render the PNWC toolkit ASCII banner to the terminal window."""
     if platform.system() == "Windows":
-        os.system("title PNWC NVIDIA GPU Diagnostic v2.3.2")
+        os.system("title PNWC NVIDIA GPU Diagnostic v2.4.1")
     else:
-        print("\033]0;PNWC NVIDIA GPU Diagnostic v2.3.2\a", end="")
+        print("\033]0;PNWC NVIDIA GPU Diagnostic v2.4.1\a", end="")
 
     os.system('cls' if os.name == 'nt' else 'clear')
 
@@ -252,12 +295,12 @@ def print_banner(report_file_path="Not Generated Yet"):
     print("  ##       ##  ##   ##    ##   ######")
     print("")
     print("  Pacific Northwest Computers")
-    print("  NVIDIA GPU Testing & Benchmark Script v2.3.2")
+    print("  NVIDIA GPU Testing & Benchmark Script v2.4.1")
     print("")
     print("=" * 70)
     print("   PNWC Diagnostic Tool - NVIDIA GPU Hardware & Load Benchmarking")
     print("   Pacific Northwest Computers  |  pnwcomputers@pm.me")
-    print("   v2.3.2 -- Robust Classification Variant")
+    print("   v2.4.1 -- Robust Classification Variant")
     print("=" * 70)
     print("")
     print(f"  Started  : {formatted_time}")
@@ -379,6 +422,25 @@ class KernelFaultWatcher:
         self._thread = None
         self._seen = set()
         self._lock = threading.Lock()
+        self.alloc_noise: list = []          # (monotonic_seconds or None, line)
+        self.expected_windows: list = []     # (start, end) monotonic seconds
+        self._noise_announced = False
+
+    def expect_alloc_noise(self, start: float, end: float):
+        """Mark a monotonic-time window in which VRAM-exhaustion messages are expected."""
+        self.expected_windows.append((start - ALLOC_WINDOW_MARGIN_S, end + ALLOC_WINDOW_MARGIN_S))
+
+    def alloc_noise_counts(self) -> tuple:
+        """Return (expected, unexpected) counts of driver VRAM-allocation messages."""
+        expected = unexpected = 0
+        with self._lock:
+            noise = list(self.alloc_noise)
+        for ts, _ in noise:
+            if ts is not None and any(a <= ts <= b for a, b in self.expected_windows):
+                expected += 1
+            else:
+                unexpected += 1
+        return expected, unexpected
 
     def probe_access(self) -> bool:
         """Verify the kernel journal is readable before relying on a clean run.
@@ -430,6 +492,17 @@ class KernelFaultWatcher:
         for line in out.splitlines():
             if any(p.search(line) for p in self.patterns):
                 sig = line.strip()
+                if VRAM_ALLOC_NOISE_RE.search(sig) and "xid" not in sig.lower():
+                    if sig not in self._seen:
+                        self._seen.add(sig)
+                        m = MONOTONIC_RE.match(sig)
+                        with self._lock:
+                            self.alloc_noise.append((float(m.group(1)) if m else None, sig))
+                        if not self._noise_announced:
+                            self._noise_announced = True
+                            print("\n  [i] Driver VRAM-allocation messages in the kernel log "
+                                  "(expected while memtest_vulkan fills VRAM; counted separately).")
+                    continue
                 if sig not in self._seen:
                     self._seen.add(sig)
                     with self._lock:
@@ -454,6 +527,12 @@ class KernelFaultWatcher:
         self._poll()
         if self.count() > 0:
             self.errors.append(f"{self.count()} NVIDIA/kernel GPU fault event(s) detected during testing.")
+        expected, unexpected = self.alloc_noise_counts()
+        if unexpected:
+            self.warnings.append(
+                f"{unexpected} driver VRAM-allocation message(s) were logged outside the memtest_vulkan "
+                "window; review the kernel log (possible VRAM exhaustion by another workload or a driver issue)."
+            )
 
     def count(self) -> int:
         with self._lock:
@@ -890,9 +969,12 @@ class NvidiaGPUTester:
             self.data["warnings"].append("memtest_vulkan not installed; VRAM-specific Vulkan memory test skipped.")
             return
         env = self._nvidia_vulkan_env()
+        _alloc_t0 = time.monotonic()
         lines, timed_out, rc = self.runner.run_streaming(
             ["memtest_vulkan"], timeout=duration, label="memtest_vulkan", env=env, allow_fail=True
         )
+        if getattr(self, '_watcher', None) is not None:
+            self._watcher.expect_alloc_noise(_alloc_t0, time.monotonic())
         text = "\n".join(lines)
         classification, bad_lines = self._classify_memtest_vulkan_lines(lines)
         if classification == "FAIL":
@@ -1076,6 +1158,7 @@ class NvidiaGPUTester:
             self.data["warnings"].append(f"FurMark peak {t[2]:.0f}C >= {TEMP_FAIL_C}C - check cooling.")
 
     def run_test_suite(self, args, display, monitor: NvidiaMonitor, watcher: KernelFaultWatcher):
+        self._watcher = watcher
         monitor.start()
         watcher.start()
         try:
@@ -1099,6 +1182,7 @@ class NvidiaGPUTester:
         self.data["load_summary"] = monitor.summary()
         self.data["kernel_events"] = watcher.snapshot()
         self.data["kernel_monitored"] = watcher.accessible
+        self.data["alloc_noise_expected"], self.data["alloc_noise_unexpected"] = watcher.alloc_noise_counts()
 
     def build_report(self, client: str = "") -> str:
         print("\n[REPORT] Compiling PNWC NVIDIA diagnostic report...")
@@ -1137,12 +1221,35 @@ class NvidiaGPUTester:
                 hw_th = ls.get("hw_thermal", 0)
                 checks.append(("Thermal Throttling", "PASS" if not (THERMAL_SLOWDOWN_FAIL and hw_th > 0) else "FAIL",
                                f"{hw_th} HW thermal slowdown sample(s)"))
+        # Name the VRAM and CUDA results so a failure shows up as its own finding,
+        # not only as an unnamed entry in the error list.
+        mt = (self.data["tests"].get("memtest_vulkan") or "").split("\n", 1)[0]
+        if mt and not mt.startswith("SKIPPED"):
+            if mt.startswith("FAILED"):
+                checks.append(("VRAM Test (memtest_vulkan)", "FAIL",
+                               "memtest_vulkan reported memory errors or device loss - see the report"))
+            elif mt.startswith("COMPLETED with rc="):
+                checks.append(("VRAM Test (memtest_vulkan)", "REVIEW", mt))
+            else:
+                checks.append(("VRAM Test (memtest_vulkan)", "PASS", "no VRAM errors reported"))
+        gb = (self.data["tests"].get("gpu_burn") or "").split("\n", 1)[0]
+        if gb and not gb.startswith("SKIPPED"):
+            faulty = "FAULTY" in gb
+            checks.append(("CUDA Stress (gpu-burn)", "FAIL" if faulty else "PASS",
+                           "gpu-burn reported FAULTY results or compute errors" if faulty
+                           else "no compute errors reported"))
         if not self.data.get("kernel_monitored", True):
             checks.append(("Kernel GPU Faults", "REVIEW", "kernel journal not accessible - NOT monitored (run as root / add to systemd-journal)"))
         elif self.data["kernel_events"]:
             checks.append(("Kernel GPU Faults", "FAIL", f"{len(self.data['kernel_events'])} event(s) detected"))
         else:
-            checks.append(("Kernel GPU Faults", "PASS", "No NVIDIA/Xid/PCIe fault events detected during run"))
+            ignored = self.data.get("alloc_noise_expected", 0)
+            note = (f" ({ignored} driver VRAM-allocation message(s) during memtest_vulkan ignored: expected when it fills VRAM)"
+                    if ignored else "")
+            checks.append(("Kernel GPU Faults", "PASS", "No NVIDIA/Xid/PCIe fault events detected during run" + note))
+        if self.data.get("alloc_noise_unexpected", 0):
+            checks.append(("Driver Allocation Messages", "REVIEW",
+                           f"{self.data['alloc_noise_unexpected']} VRAM-allocation message(s) outside the memtest_vulkan window"))
         if self.data["ecc"]:
             ecc_ok = "Uncorrected: 0" in self.data["ecc"] or "Not supported" in self.data["ecc"] or "N/A" in self.data["ecc"]
             checks.append(("ECC Memory", "PASS" if ecc_ok else "FAIL", self.data["ecc"]))
@@ -1160,6 +1267,8 @@ class NvidiaGPUTester:
             verdict = "PASS"
 
         verdict_rows = "".join(f"| {status} | {name} | {detail} |\n" for name, status, detail in checks) or "| - | No checks performed | - |\n"
+        self.data["verdict"] = verdict
+        self.data["checks"] = [{"name": n, "status": s, "detail": d} for n, s, d in checks]
 
         static_block = "nvidia-smi static query unavailable."
         if si:
@@ -1318,17 +1427,40 @@ glxinfo -B:
 {diag}
 ---
 *Per-second monitoring log: {self.data['csv_path']}*  
-*Generated by PNWC nvidia_gpu_tester.py v2.3.2*
+*Generated by PNWC nvidia_gpu_tester.py v2.4.1*
 """
         fname = os.path.join(REPORT_DIR, f"NVIDIA_GPU_Report_{ts_file}.md")
         with open(fname, "w") as fh:
             fh.write(report)
         print(f"\n[OK] Report -> {fname}")
+        self.data["report_path"] = fname
         return fname
+
+    def write_result(self, json_out: str, client: str = "") -> int:
+        """Write the JSON result next to the report (or to json_out); return the exit code."""
+        verdict = self.data.get("verdict", "ERROR")
+        report = self.data.get("report_path", "")
+        path = json_out or (os.path.splitext(report)[0] + ".json" if report else
+                            os.path.join(REPORT_DIR, f"NVIDIA_GPU_Report_{timestamp_file()}.json"))
+        checks = list(self.data.get("checks", []))
+        for err in self.data.get("errors", []):
+            checks.append({"name": "Error", "status": "FAIL", "detail": str(err)[:300]})
+        si = self.data.get("static_info") or {}
+        ls = self.data.get("load_summary") or {}
+        write_result_json(
+            path, "nvidia_gpu_tester.py v2.4.1", verdict, checks, client=client,
+            metrics={"gpu": si.get("name"), "driver": si.get("driver_version"),
+                     "vbios": si.get("vbios_version"), "load_summary": ls,
+                     "kernel_events": len(self.data.get("kernel_events", [])),
+                     "warnings": self.data.get("warnings", [])},
+            artifacts={"report": report, "telemetry_csv": self.data.get("csv_path", "")},
+        )
+        print(f"[OK] Result -> {path}  ({verdict})")
+        return EXIT_CODES.get(verdict, 3)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="PNWC NVIDIA GPU Tester v2.3.2")
+    ap = argparse.ArgumentParser(description="PNWC NVIDIA GPU Tester v2.4.1")
     ap.add_argument("--client", default="", help="Client name for the report")
     ap.add_argument("--gpu-index", type=int, default=0, help="nvidia-smi GPU index to test")
     ap.add_argument("--skip-memtest", action="store_true", help="Skip memtest_vulkan")
@@ -1341,6 +1473,8 @@ def main():
     ap.add_argument("--gpu-burn", action="store_true", help="Run gpu-burn CUDA stress if installed")
     ap.add_argument("--gpu-burn-duration", type=int, default=GPUBURN_DURATION, help="gpu-burn duration seconds")
     ap.add_argument("--furmark", action="store_true", help="Also run legacy FurMark/GpuTest torture")
+    ap.add_argument("--non-interactive", action="store_true", help="Never prompt (for bench_run.py and unattended runs)")
+    ap.add_argument("--json-out", default="", help="Path for the machine-readable result file")
     args = ap.parse_args()
 
     csv_report_name = os.path.join(REPORT_DIR, f"nvidia_load_{timestamp_file()}.csv")
@@ -1352,7 +1486,11 @@ def main():
     if not tester.gather_static():
         print("\n[!] Diagnostic aborted. Static gathering failed (check nvidia-smi / driver).")
         tester.build_report(client=args.client)
-        sys.exit(1)
+        tester.data["verdict"] = "ERROR"
+        tester.data.setdefault("checks", []).append(
+            {"name": "Static Query", "status": "FAIL", "detail": "nvidia-smi static query failed - driver not loaded?"})
+        tester.write_result(args.json_out, client=args.client)
+        sys.exit(EXIT_CODES["ERROR"])
 
     display_server = tester._detect_display()
     if display_server is None:
@@ -1374,8 +1512,11 @@ def main():
     print(f"    Total data samples   : {monitor.samples()}")
     print(f"    Kernel fault events  : {len(tester.data['kernel_events'])}")
 
-    client = args.client or input("\nClient name (Enter to skip): ").strip()
+    client = args.client
+    if not client and not args.non_interactive and sys.stdin.isatty():
+        client = input("\nClient name (Enter to skip): ").strip()
     tester.build_report(client=client)
+    sys.exit(tester.write_result(args.json_out, client=client))
 
 
 if __name__ == "__main__":
