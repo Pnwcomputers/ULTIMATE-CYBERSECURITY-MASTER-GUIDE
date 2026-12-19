@@ -40,11 +40,15 @@ import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bench_common as bc  # noqa: E402
+import bench_live as bl  # noqa: E402
+
+LIVE_EVERY_S = 15   # how often the live status block is printed during a test
 
 SCRIPT = "bench_run.py v1.0"
 STAGE_ORDER = ["inventory", "storage", "cpu", "ram", "gpu", "soak"]
@@ -117,6 +121,7 @@ def as_desktop_user(cmd: list[str], user: pwd.struct_passwd | None) -> list[str]
     env = {
         "HOME": user.pw_dir, "USER": user.pw_name, "LOGNAME": user.pw_name,
         "XDG_RUNTIME_DIR": runtime, "PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
+        "PYTHONUNBUFFERED": "1",
         "DISPLAY": os.environ.get("DISPLAY") or ":0",
         "XAUTHORITY": os.environ.get("XAUTHORITY") or os.path.join(user.pw_dir, ".Xauthority"),
     }
@@ -321,25 +326,52 @@ def stage_command(stage: str, profile: dict, client: str, json_path: str, soak_m
     return None
 
 
-def run_script_stage(stage: str, cmd: list[str], json_supported: bool, session: str, json_path: str) -> dict:
+def run_script_stage(stage: str, cmd: list[str], json_supported: bool, session: str, json_path: str,
+                     progress: bl.Progress | None = None) -> dict:
+    """Run a tester, stream its output, and print a live progress/stats block every LIVE_EVERY_S."""
     global _current
     log_path = os.path.join(session, f"log_{stage}.txt")
     before = set(os.listdir(session))
+    progress = progress or bl.Progress(stage, bl.estimate_s(stage, cmd))
     print(f"    $ {' '.join(cmd[-12:]) if len(cmd) > 14 else ' '.join(cmd)}\n", flush=True)
+    lock = threading.Lock()
+    stop = threading.Event()
+    stats = bl.LiveStats()
+
+    def ticker():
+        while not stop.wait(LIVE_EVERY_S):
+            block = bl.status_block([progress], stats.sample())
+            bl.write_live(session, [progress.as_dict()])
+            with lock:
+                sys.stdout.write(block)
+                sys.stdout.flush()
+
+    env = {**os.environ, "PYTHONUNBUFFERED": "1"}
     with open(log_path, "w") as log:
         try:
             proc = subprocess.Popen(cmd, cwd=session, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                    text=True, bufsize=1, start_new_session=True)
+                                    text=True, bufsize=1, start_new_session=True, env=env)
         except OSError as exc:
             return {"verdict": "ERROR", "checks": [bc.check("Launch", "FAIL", str(exc))],
                     "artifacts": {"log": log_path}, "metrics": {}}
         _current = proc
-        for line in proc.stdout:
-            sys.stdout.write("  | " + line)
-            sys.stdout.flush()
-            log.write(line)
-        rc = proc.wait()
-        _current = None
+        bl.write_live(session, [progress.as_dict()])
+        tick = threading.Thread(target=ticker, daemon=True)
+        tick.start()
+        try:
+            for line in proc.stdout:
+                progress.phases.feed(line)
+                with lock:
+                    sys.stdout.write("  | " + line)
+                    sys.stdout.flush()
+                log.write(line)
+                log.flush()
+            rc = proc.wait()
+        finally:
+            stop.set()
+            tick.join(timeout=5)
+            _current = None
+            bl.clear_live(session)
     return collect_result(stage, rc, json_supported, session, json_path, before, log_path)
 
 
@@ -373,6 +405,17 @@ def collect_result(stage: str, rc: int | None, json_supported: bool, session: st
     result.setdefault("artifacts", {})["log"] = log_path
     result["exit_code"] = rc
     return result
+
+
+def overall_progress(stage: str, planned: list[str], profile: dict, client: str, soak_mode: str | None,
+                     user, done_s: float) -> bl.Progress:
+    """Progress for one stage, with the whole run's estimate behind it."""
+    def est(s):
+        spec = stage_command(s, profile, client, "x.json", soak_mode, user)
+        return bl.estimate_s(s, spec[0] if spec else None)
+    idx = planned.index(stage)
+    after = sum(est(s) for s in planned[idx + 1:])
+    return bl.Progress(stage, est(stage), idx + 1, len(planned), done_s, after)
 
 
 # ── Session handling ───────────────────────────────────────────────────────────
@@ -528,6 +571,7 @@ def main() -> int:
     print(f"  Session: {session}")
     print("=" * 64)
 
+    done_s = 0.0
     try:
         for n, stage in enumerate(planned, 1):
             if _interrupted:
@@ -549,8 +593,10 @@ def main() -> int:
                 spec = stage_command(stage, profile, args.client, json_path, soak_mode, user)
                 if spec is None:
                     continue
-                result = run_script_stage(stage, spec[0], spec[1], session, json_path)
+                prog = overall_progress(stage, planned, profile, args.client, soak_mode, user, done_s)
+                result = run_script_stage(stage, spec[0], spec[1], session, json_path, prog)
             result["duration_s"] = round(time.time() - t0)
+            done_s += result["duration_s"]
             state["stages"][stage] = {k: result.get(k) for k in
                                       ("verdict", "exit_code", "duration_s", "checks", "artifacts", "metrics")}
             save_state(session, state)
