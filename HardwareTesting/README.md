@@ -151,6 +151,7 @@ Modular Python scripts that orchestrate CLI tools, stream output live, and compi
 | `standalone_gpu_tester.py` | Universal GPU first-pass benchmark - Vulkan/OpenGL validation, VRAM testing, kernel fault scanning |   ❌  |
 | `amd_gpu_tester.py`        | Dedicated AMD Radeon GPU diagnostic with amdgpu telemetry and rigorous load testing                |   ❌  |
 | `nvidia_gpu_tester.py`     | Dedicated NVIDIA GPU diagnostic with `nvidia-smi` telemetry and rigorous load testing              |   ❌  |
+| `gpu_fan_test.py`          | NVIDIA automatic-vs-max fan comparison - shows whether a GPU fault is heat-related                 |   ✅  |
 | `standalone_ram_tester.py` | RAM inventory, bandwidth and parallel multi-pass stability testing with a verdict                  |   ✅  |
 | `intel_cpu_tester.py`      | Intel CPU staged diagnostic - verified load, boost check, P/E-core clusters, thermal telemetry     |   ✅  |
 | `bench_menu.py`            | Menu console - run tests singly, in sequence or together, whole-system stress, findings report     |   ✅  |

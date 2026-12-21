@@ -63,11 +63,12 @@ TESTS = {
     "gpu": ("GPU full test", "VRAM test, benchmarks, telemetry (+ CUDA burn on standard/burn-in)", False),
     "vram": ("GPU VRAM test only", "memtest_vulkan for the set time", False),
     "gpuburn": ("GPU CUDA stress only", "gpu-burn compute load with error check (NVIDIA)", False),
+    "gpufan": ("GPU max fan test", "same GPU load on automatic fan, then max fan: is it heat? (NVIDIA)", True),
     "soak": ("Whole-system stress", "memtester, then CPU + RAM + storage + GPU all loaded together", True),
 }
 ORDER = list(TESTS)
-GATING = {"cpu", "ram", "gpu", "vram", "gpuburn"}
-GPU_KEYS = {"gpu", "vram", "gpuburn"}
+GATING = {"cpu", "ram", "gpu", "vram", "gpuburn", "gpufan"}
+GPU_KEYS = {"gpu", "vram", "gpuburn", "gpufan"}
 
 # Per-profile defaults for the menu-only tests and the whole-system stress.
 DEFAULTS = {
@@ -96,6 +97,13 @@ ADVICE = [
      "Memory errors: retest with XMP/EXPO off, then test one DIMM at a time to find the faulty module and replace it."),
     (r"ram", r"speed|usable", {"REVIEW"},
      "Memory configuration: check that every DIMM is detected and that XMP/EXPO is set as the customer expects."),
+    (r"gpufan", r"heat diagnosis|automatic fan control", {"REVIEW"},
+     "Follow the diagnosis in this finding, then run the GPU max fan test again to confirm the repair."),
+    (r"gpufan", r"fan response", {"FAIL", "REVIEW"},
+     "A card fan is not following its speed setting: check for blocked blades and a loose fan connector, and replace "
+     "the fan if it still does not respond."),
+    (r"gpufan", r"fan restored", {"FAIL"},
+     "Reboot, or run gpu_fan_test.py --restore with sudo, before using or returning the card."),
     (r"gpu|vram|gpuburn|soak", r"vram|memtest|gpu-burn|cuda|gpu stability", {"FAIL"},
      "Graphics card errors under load: retest at stock clocks with a clean driver install. Errors that persist "
      "mean the card needs repair or RMA."),
@@ -266,6 +274,12 @@ def build_cmd(key: str, json_path: str, quiet: bool = False) -> tuple[list[str],
     if key == "soak":
         return [py, os.path.join(HERE, "stress_soak.py"), "--mode", S["soak_mode"], *tail], True
     nvidia = br.has_nvidia()
+    if key == "gpufan":
+        if not nvidia:
+            if not quiet:
+                print("[!] The max fan test needs an NVIDIA GPU.")
+            return None
+        return [py, os.path.join(HERE, "gpu_fan_test.py"), "--duration", str(S["burn_s"]), *tail], True
     if key == "vram":
         if nvidia:
             cmd = [py, os.path.join(HERE, "nvidia_gpu_tester.py"), "--skip-vkmark", "--skip-glmark2",
@@ -454,6 +468,9 @@ def run_concurrent(keys: list[str]) -> None:
     if "soak" in keys:
         print("\n[!] The whole-system stress already loads every part at once; run it on its own.")
         keys.remove("soak")
+    if "gpufan" in keys:
+        print("\n[!] The max fan test compares temperatures, so it has to run on its own.")
+        keys.remove("gpufan")
     gpu = [k for k in keys if k in GPU_KEYS]
     if len(gpu) > 1:
         print(f"\n[!] Only one GPU test can run at a time; keeping {TESTS[gpu[0]][0]}.")
@@ -926,7 +943,7 @@ def settings_menu() -> None:
         header("Settings")
         print(f"   1) Test profile ............ {S['profile']}  ({br.PROFILES[S['profile']]['about']})")
         print(f"   2) VRAM test length ........ {bc.fmt_duration(S['vram_s'])}")
-        print(f"   3) CUDA stress length ...... {bc.fmt_duration(S['burn_s'])}")
+        print(f"   3) CUDA stress length ...... {bc.fmt_duration(S['burn_s'])}  (also each max fan test run)")
         print(f"   4) Whole-system stress ..... {S['soak_mode']} ({SOAK_LABELS[S['soak_mode']]})")
         print(f"   5) After a failed part ..... {'keep going' if S['keep_going'] else 'ask before continuing'}")
         print(f"   6) Live monitor window ..... {'opens when tests start' if S['monitor_window'] else 'off'}")
@@ -1055,7 +1072,7 @@ def main_menu() -> None:
         elif c == "4":
             header("Run tests at the same time")
             print("  Good pairs: RAM + GPU, CPU + GPU, CPU + RAM. One GPU test at a time.\n")
-            keys = pick_many([k for k in ORDER if k != "soak"], "Tests to run together")
+            keys = pick_many([k for k in ORDER if k not in ("soak", "gpufan")], "Tests to run together")
             if keys:
                 run_concurrent(keys)
                 auto_email(" + ".join(TESTS[k][0] for k in keys) + " (together)")
