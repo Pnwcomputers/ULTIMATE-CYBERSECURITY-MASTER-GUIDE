@@ -42,5 +42,6 @@ For version-specific setup, read the [Proxmox network configuration](https://pve
 
 - [Proxmox VE networking CLI](../Documentation/Network-CLI/proxmox-ve.md): host bridges, VLAN-aware bridges, SDN and firewall inspection
 - [Open vSwitch CLI](../Documentation/Network-CLI/open-vswitch.md): bridges, ports, OpenFlow and tracing
+- [Raspberry Pi Network Monitoring Terminal](./raspberry-pi-network-monitoring-terminal.md): a physical SPAN sensor build with measured drops, coverage gaps and a reboot test
 
 [Additional curated sources](../Documentation/awesome-hacking-collections-integration.md) · [WIDS lab](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md) · [Main README](../README.md).
