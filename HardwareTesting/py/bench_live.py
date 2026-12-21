@@ -337,6 +337,9 @@ def estimate_s(stage: str, cmd: list[str] | None) -> int:
             if "--no-glmark2" not in cmd:
                 total += min(int(_arg(cmd, "--glmark2-timeout", 600)), 300)
             return total
+        if script == "gpu_fan_test.py":
+            run = int(_arg(cmd, "--duration", 600))
+            return 2 * (run + min(run, 300) + 35) + 120
         if script == "stress_soak.py":
             mode = {"quick": (2, 1, 540, 180), "short": (4, 2, 2700, 300), "standard": (8, 3, 10800, 900),
                     "extended": (16, 5, 25200, 1800), "overnight": (16, 10, 82800, 3600)}[_arg(cmd, "--mode", "standard")]

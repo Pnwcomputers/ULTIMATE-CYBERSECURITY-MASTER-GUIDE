@@ -52,6 +52,7 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 | [`amd_gpu_tester.py`](#vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy) | AMD Radeon GPU diagnostic with amdgpu telemetry & Vulkan/OpenGL testing | ❌ |
 | [`nvidia_gpu_tester.py`](#vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy) | NVIDIA GPU diagnostic with nvidia-smi telemetry & Vulkan/OpenGL testing | ❌ |
 | [`standalone_ram_tester.py`](#standalone_ram_testerpy-v30) | RAM-only - DIMM inventory, bandwidth (sysbench), parallel memtester, optional verified VM load | ✅ |
+| [`gpu_fan_test.py`](#gpu_fan_testpy-v10---max-fan-comparison) | **GPU max fan test** - same load on automatic fan, then max fan, to show whether a GPU fault is heat-related (NVIDIA) | ✅ |
 | [`stress_soak.py`](#stress_soakpy-v13) | Reliability burn-in - simultaneous CPU+RAM+storage+GPU stress with continuous thermal logging | ✅ |
 
 > **GPU-only scripts run as your normal desktop user - not `sudo`.** Launching the GUI benchmarks (`glmark2`, `vkmark`) under `sudo` can block access to the display server. Their kernel-fault scan needs read access to the kernel journal, so run as a user in the `systemd-journal` group (or as root in a session where the display is reachable); otherwise that one check is reported as **REVIEW** rather than PASS. The full-suite, RAM, and soak scripts do need `sudo` and internally route the GPU workload back to the desktop user.
@@ -134,7 +135,7 @@ Menu-driven front end for everything below. Start it, enter the job details (cli
 
 | Menu option | What it does |
 | :--- | :--- |
-| Run a single test | One of: inventory, drive health (SMART), CPU, RAM, GPU full test, GPU VRAM test only, GPU CUDA stress only, whole-system stress |
+| Run a single test | One of: inventory, drive health (SMART), CPU, RAM, GPU full test, GPU VRAM test only, GPU CUDA stress only, GPU max fan test, whole-system stress |
 | Run tests in sequence | Any tests in the order you type them; asks before continuing after a failed part |
 | Run tests at the same time | For example RAM + GPU, or CPU + GPU, with a live temperature line; one GPU test at a time |
 | Whole-system stress test | `stress_soak.py`: a `memtester` pass, then CPU + RAM + storage + GPU loaded together |
@@ -151,6 +152,26 @@ sudo python3 bench_menu.py --session ~/Documents/bench_sessions/20260101_120000_
 Sessions are saved in `~/Documents/bench_sessions/<timestamp>_<client>/` in the same format as `bench_run.py`, so `--resume` and `SUMMARY.md` work on them too. **Settings** sets the profile (quick, standard or burn-in), the VRAM and CUDA test lengths, and the whole-system stress length (15 min to 24 h). **Open a previous session** reopens an earlier job to add tests or re-export.
 
 The findings report holds the job details, an overall result, a table of results by test, every FAIL and REVIEW item with its evidence and a recommended action, technician notes, the system tested (board, BIOS, CPU, memory, graphics, drives) and every check of every test. To make a PDF, open the HTML file in the browser and use **Print > Save as PDF**.
+
+### `gpu_fan_test.py` (V1.0) - Max Fan Comparison
+
+**GPU max fan test** in the menu runs the same load twice, first on automatic fan control and then with every fan at maximum, to show whether a GPU fault depends on heat. Each run is a VRAM test (up to 5 min) followed by `gpu-burn` for the CUDA stress length from **Settings** (`glmark2` if `gpu-burn` is not installed). The card cools down between the runs.
+
+| Result at max fan | Likely meaning |
+| :--- | :--- |
+| Fault clears and the card runs cooler | Heat-related: fan curve, dust, or worn paste or pads |
+| Card is still hot | Clogged fins, poor heatsink contact, or dried paste |
+| Card is cool but still fails | Probably not core heat: VRAM, power delivery, PSU or driver |
+| Fan does not speed up | Bad fan, fan connector or fan controller |
+
+A card that passes only at max fan does **not** pass, because the client will use it on automatic. Only the GPU core temperature is measured, so a cool core does not rule out hot VRAM or VRMs.
+
+The fans go back to automatic when the test ends or is stopped, and a guard process restores them if the script is killed. The test replaces any manual fan setting; close tools such as LACT first, because they can take the fan back during the test. NVIDIA only (Maxwell or newer).
+
+```bash
+sudo python3 gpu_fan_test.py --client "Client Name" --duration 300   # on its own, 5 min main load per run
+sudo python3 gpu_fan_test.py --restore                               # put the fans back on automatic
+```
 
 ### Live Progress And Stats
 
