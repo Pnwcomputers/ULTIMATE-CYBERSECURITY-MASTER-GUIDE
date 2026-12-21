@@ -15,6 +15,10 @@ writes FINDINGS_REPORT.md and a printable FINDINGS_REPORT.html (use the
 browser's Print > Save as PDF) with the job details, verdicts, findings,
 recommended actions and technician notes.
 
+When email is set up (Settings > Email, or bench_mail.py --setup), each
+finished run is emailed with its reports attached, and "Email the report"
+sends the session on demand.
+
   sudo python3 bench_menu.py
   sudo python3 bench_menu.py --client "Jane Doe" --profile quick
   sudo python3 bench_menu.py --session ~/Documents/bench_sessions/<folder>
@@ -44,6 +48,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bench_common as bc  # noqa: E402
+import bench_mail as bm  # noqa: E402
 import bench_live as bl  # noqa: E402
 import bench_run as br  # noqa: E402
 
@@ -812,10 +817,75 @@ def export_report() -> None:
     print(f"\n  Overall result: {verdict}")
     print(f"  Markdown : {md_path}")
     print(f"  HTML     : {html_path}   (open it and use Print > Save as PDF for a PDF)")
+    mail = bm.load_config()
+    if bm.configured(mail) and yes(f"\nEmail the report to {mail['to']} now?", True):
+        bm.send_session(SESSION, "Findings report exported.", mail)
     if bc.tool_exists("xdg-open") and yes("\nOpen the HTML report in the browser now?", True):
         subprocess.Popen(br.as_desktop_user(["xdg-open", html_path], USER), stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, start_new_session=True)
     pause()
+
+
+# ── Email ──────────────────────────────────────────────────────────────────────
+
+def auto_email(what: str) -> None:
+    """After a run: email the session if email is set up and auto-send is on."""
+    if not SESSION or not STATE.get("stages"):
+        return
+    mail = bm.load_config()
+    if not (bm.configured(mail) and mail.get("auto_send")):
+        return
+    print(f"\n  Emailing the results to {mail['to']}...")
+    bm.send_session(SESSION, f"Sent automatically after: {what}.", mail)
+
+
+def email_report() -> None:
+    if not SESSION or not STATE.get("stages"):
+        print("\nNothing to email yet: run at least one test first.")
+        pause()
+        return
+    mail = bm.load_config()
+    if not bm.configured(mail):
+        print("\nEmail is not set up yet.")
+        if not yes("Set it up now?", True):
+            return
+        mail = bm.setup()
+    finish()
+    if not os.path.exists(os.path.join(SESSION, "FINDINGS_REPORT.md")):
+        print("  Tip: export the findings report first (menu 8) to include it.")
+    note = ask("Note for the message (optional)")
+    bm.send_session(SESSION, note, mail)
+    pause()
+
+
+def email_settings() -> None:
+    while True:
+        mail = bm.load_config()
+        header("Email settings")
+        if bm.configured(mail):
+            print(f"   From {mail['from']}  to {mail['to']}  via {mail['host']}:{mail['port']} ({mail['security']})")
+        else:
+            print("   Not set up yet.")
+        print("\n   1) Set up sender, recipient and server")
+        print(f"   2) Email after each run ....... {'on' if mail.get('auto_send') else 'off'}")
+        print(f"   3) Attach a zip of the session  {'on' if mail.get('attach_zip', True) else 'off'}")
+        print("   4) Send a test message")
+        print("   0) Back")
+        c = ask("\nChoose")
+        if c == "1":
+            bm.setup()
+            pause()
+        elif c == "2":
+            mail["auto_send"] = not mail.get("auto_send")
+            bm.save_config(mail)
+        elif c == "3":
+            mail["attach_zip"] = not mail.get("attach_zip", True)
+            bm.save_config(mail)
+        elif c == "4":
+            bm.send_test(mail)
+            pause()
+        elif c in ("0", "", "q"):
+            return
 
 
 # ── Menus ──────────────────────────────────────────────────────────────────────
@@ -860,6 +930,10 @@ def settings_menu() -> None:
         print(f"   4) Whole-system stress ..... {S['soak_mode']} ({SOAK_LABELS[S['soak_mode']]})")
         print(f"   5) After a failed part ..... {'keep going' if S['keep_going'] else 'ask before continuing'}")
         print(f"   6) Live monitor window ..... {'opens when tests start' if S['monitor_window'] else 'off'}")
+        mail = bm.load_config()
+        mail_txt = (f"to {mail['to']}, {'after each run' if mail.get('auto_send') else 'on demand'}"
+                    if bm.configured(mail) else "not set up")
+        print(f"   7) Email reports ........... {mail_txt}")
         print("   0) Back")
         c = ask("\nChoose")
         if c == "1":
@@ -880,6 +954,8 @@ def settings_menu() -> None:
             S["keep_going"] = not S["keep_going"]
         elif c == "6":
             S["monitor_window"] = not S["monitor_window"]
+        elif c == "7":
+            email_settings()
         elif c in ("0", "", "q"):
             save()
             return
@@ -952,8 +1028,9 @@ def main_menu() -> None:
    7) View results
    8) Export findings report (Markdown + printable HTML)
    9) Technician notes
+   E) Email the report (summary + reports + session zip)
    M) Open the live monitor window (temperatures, load, clocks, progress)
-   S) Settings (profile, test lengths, monitor window)
+   S) Settings (profile, test lengths, monitor window, email)
    P) Open a previous session
    N) Start a new job / session
    Q) Quit
@@ -966,12 +1043,14 @@ def main_menu() -> None:
             keys = pick_many(ORDER, "Test to run")
             if keys:
                 run_sequence(keys[:1])
+                auto_email(TESTS[keys[0]][0])
                 pause()
         elif c == "3":
             header("Run tests in sequence")
             keys = pick_many(ORDER, "Tests to run, in the order typed")
             if keys:
                 run_sequence(keys)
+                auto_email(", ".join(TESTS[k][0] for k in keys))
                 pause()
         elif c == "4":
             header("Run tests at the same time")
@@ -979,6 +1058,7 @@ def main_menu() -> None:
             keys = pick_many([k for k in ORDER if k != "soak"], "Tests to run together")
             if keys:
                 run_concurrent(keys)
+                auto_email(" + ".join(TESTS[k][0] for k in keys) + " (together)")
                 pause()
         elif c == "5":
             header("Whole-system stress test")
@@ -993,6 +1073,7 @@ def main_menu() -> None:
 """)
             if yes("Start it?", True):
                 run_sequence(["soak"], mode="whole-system")
+                auto_email("whole-system stress test")
                 pause()
         elif c == "6":
             keys = ["inventory", "storage", "cpu", "ram", "gpu", "soak"]
@@ -1001,6 +1082,7 @@ def main_menu() -> None:
                   f"whole-system stress {SOAK_LABELS[S['soak_mode']]})")
             if yes("\nStart?", True):
                 run_sequence(keys, mode="full check")
+                auto_email("quick full check")
                 pause()
         elif c == "7":
             results_menu()
@@ -1008,6 +1090,8 @@ def main_menu() -> None:
             export_report()
         elif c == "9":
             edit_notes()
+        elif c == "e":
+            email_report()
         elif c == "m":
             open_monitor()
             time.sleep(1)

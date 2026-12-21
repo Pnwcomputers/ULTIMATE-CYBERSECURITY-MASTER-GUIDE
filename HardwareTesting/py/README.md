@@ -43,6 +43,7 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 | Script | Purpose | Requires sudo |
 | :--- | :--- | :---: |
 | [`bench_menu.py`](#bench_menupy-v10---menu-console) | **Menu console** - pick tests to run singly, in sequence or at the same time, run the whole-system stress, and export a findings report | ✅ |
+| [`bench_mail.py`](#emailing-reports) | **Report mailer** - emails a finished session (summary, reports and a zip of the session) through Proton Mail Bridge or any SMTP server | ❌ |
 | `bench_monitor.py` | **Live monitor** - full-screen temperatures, load, clocks, power, VRAM, drive throughput and test progress | ❌ |
 | [`bench_run.py`](#bench_runpy-v10---staged-runner) | **Staged runner** - inventory, SMART, CPU, RAM, GPU and soak in one gated, unattended session with a combined summary | ✅ |
 | [`intel_cpu_tester.py`](#intel_cpu_testerpy-v10) | Intel CPU staged diagnostic - verified load, boost check, P/E-core clusters, thermal and power telemetry | ✅ |
@@ -139,6 +140,7 @@ Menu-driven front end for everything below. Start it, enter the job details (cli
 | Whole-system stress test | `stress_soak.py`: a `memtester` pass, then CPU + RAM + storage + GPU loaded together |
 | Quick full check | Every test in order with the current profile |
 | Export findings report | `FINDINGS_REPORT.md` and a printable `FINDINGS_REPORT.html` |
+| Email the report | Emails the session: summary in the message, reports and a session zip attached (see [Emailing Reports](#emailing-reports)) |
 
 ```bash
 sudo python3 bench_menu.py                                  # asks for the job details first
@@ -163,6 +165,30 @@ python3 bench_monitor.py            # follows the newest session
 CPU package power is shown only when the monitor runs as root.
 
 Tests run at the same time share heat and power, so CPU clock and temperature checks are stricter in that mode; the report lists which tests ran together.
+
+### Emailing Reports
+
+`bench_mail.py` sends a finished session by email. The message body holds the job details, the overall verdict and the findings report (or `SUMMARY.md` if no findings report was exported). The `SUMMARY`, `FINDINGS_REPORT` and per-test reports are attached, plus a zip of the whole session folder (logs and telemetry CSVs) when everything fits under 20 MB.
+
+When email is set up, the menu emails the session after every run (single, sequence, together, whole-system and quick full check), offers to send it after **Export findings report**, and **E** sends it on demand. Turn the automatic email off in **Settings > Email reports**. A failed send only prints a warning; the bench keeps going.
+
+**Sending from a Proton Mail address** needs Proton Mail Bridge (paid Proton plans), which gives local IMAP and SMTP servers on this PC:
+
+```bash
+sudo pacman -S protonmail-bridge     # Arch / Manjaro (extra repository)
+protonmail-bridge &                  # sign in, then turn on "Open on startup" in Settings
+```
+
+In Bridge, open the account and copy the **Bridge password** from the mailbox details. Then set up the mailer as your normal user:
+
+```bash
+python3 bench_mail.py --setup        # from: your Proton address; host 127.0.0.1, port 1025, starttls; Bridge password
+python3 bench_mail.py --test         # sends a test message
+python3 bench_mail.py --send-latest  # emails the newest session
+python3 bench_mail.py --send ~/Documents/bench_sessions/<folder> --note "Ready for pickup"
+```
+
+Bridge must be running and signed in when a report is sent. The connection to Bridge stays on `127.0.0.1`, so the mailer accepts Bridge's self-signed certificate there only; any other host gets full certificate checks. Settings are saved in `~/.config/pnwc-bench/mail.json` with mode 600 (the Bridge password works only against the local Bridge). Any other provider works too: give its SMTP host, port 587 with `starttls` or 465 with `ssl`, and an app password.
 
 ### Desktop Shortcut
 
