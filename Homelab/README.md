@@ -43,6 +43,7 @@ Help practitioners build a carefully segmented, recoverable lab that reduces the
 |---|---|
 | [LAN TAPs & SPAN](../Documentation/network-taps-and-packet-visibility.md) | Passive 10/100 Throwing Star, active gigabit/fiber, breakout/aggregation, Snort/Zeek visibility |
 | [Proxmox Security Sensor Visibility](./proxmox-security-monitoring-visibility.md) | Traffic actually available through vSwitch, switch SPAN or physical TAP |
+| [Raspberry Pi Network Monitoring Terminal](./raspberry-pi-network-monitoring-terminal.md) | Pi 4 mirror-port sensor: Suricata, Zeek, ntopng, Homepage dashboard and NOC kiosk |
 | [SBC & Radio Add-On Compatibility](../Documentation/sbc-radio-addon-compatibility.md) | Pi/uConsole/x86 USB Wi-Fi/BLE, GPS, CC1101/NFC, HATs and power |
 | [Passive Bluetooth Sniffing](../Documentation/bluetooth-passive-scanning-sniffing.md) | BlueZ HCI versus Nordic over-the-air BLE capture |
 
@@ -129,6 +130,7 @@ The routing, switching, and boundary protection of the lab.
 |-------------|------------|-------------|
 | **[PNWC Cyberdeck Public Reference](../Cyberdeck/README.md)** | Portable Field Assessment | Hardware roles, segmented topology, staged procedures and evidence handling (private portal not included). |
 | **[Lab Setup & Maintenance](./HomeLab_Setup.md)** | Architecture | Core procedures for architecting, deploying, and maintaining homelab environments. |
+| **[Raspberry Pi Network Monitoring Terminal](./raspberry-pi-network-monitoring-terminal.md)** | Passive Sensor & NOC | Build order, pitfalls and reboot test for a Pi mirror-port IDS/NSM sensor, jump box and kiosk display. |
 | **[Windows Security Workstation](./windows-security-workstation.md)** | Bare Metal & VM Tooling | Which Windows security tools belong on the host and which belong in VMs, with winget installers for each half. |
 | **[Provisioning Workflows](./workflows/)** | Automation | Step-by-step guides for deployment workflows (Ansible/Terraform) and automation playbooks. |
 | **[Wireless Lab Security Assessment](./workflows/self-hosted_network_attacks.md)** | Authorized Testing | Master playbook with [RaspyJack Pi deployment & six labs](./workflows/self-hosted_network_attacks.md#raspyjack--raspberry-pi-portable-assessment-workflow), network isolation and defensive validation. |
@@ -277,6 +279,7 @@ To contribute to the Homelab section:
 
 ## Related Files
 - [HomeLab_Setup.md](HomeLab_Setup.md) - Reference guide: capacity planning, network boundaries, hypervisors, and example lab exercises
+- [raspberry-pi-network-monitoring-terminal.md](raspberry-pi-network-monitoring-terminal.md) - Raspberry Pi mirror-port sensor, jump box, dashboard and NOC display build
 - [../Documentation/virtualmachines.md](../Documentation/virtualmachines.md) - VM catalog and related deployment notes; confirm current status and scope before use
 - [../IncidentResponse/](../IncidentResponse/) - Incident response guides and related monitoring references
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark for monitoring the lab's network traffic

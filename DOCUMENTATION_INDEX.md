@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**704 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**705 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -26,7 +26,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Hardening | 11 | [Open section](#hardening) |
 | HardwareHacking | 20 | [Open section](#hardwarehacking) |
 | HardwareTesting | 3 | [Open section](#hardwaretesting) |
-| Homelab | 5 | [Open section](#homelab) |
+| Homelab | 6 | [Open section](#homelab) |
 | IncidentResponse | 64 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
 | Networking | 1 | [Open section](#networking) |
@@ -552,6 +552,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [HomeLab_Setup.md](./Homelab/HomeLab_Setup.md) | `Homelab/HomeLab_Setup.md` |
 | [README — Homelab](./Homelab/README.md) | `Homelab/README.md` |
 | [proxmox-security-monitoring-visibility.md](./Homelab/proxmox-security-monitoring-visibility.md) | `Homelab/proxmox-security-monitoring-visibility.md` |
+| [raspberry-pi-network-monitoring-terminal.md](./Homelab/raspberry-pi-network-monitoring-terminal.md) | `Homelab/raspberry-pi-network-monitoring-terminal.md` |
 | [windows-security-workstation.md](./Homelab/windows-security-workstation.md) | `Homelab/windows-security-workstation.md` |
 | [workflows/self-hosted_network_attacks.md](./Homelab/workflows/self-hosted_network_attacks.md) | `Homelab/workflows/self-hosted_network_attacks.md` |
 
