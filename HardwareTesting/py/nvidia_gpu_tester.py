@@ -1234,7 +1234,8 @@ class NvidiaGPUTester:
                 checks.append(("VRAM Test (memtest_vulkan)", "PASS", "no VRAM errors reported"))
         gb = (self.data["tests"].get("gpu_burn") or "").split("\n", 1)[0]
         if gb and not gb.startswith("SKIPPED"):
-            faulty = "FAULTY" in gb
+            # Match the failure text only: the healthy result says "No FAULTY verdict ...".
+            faulty = "FAULTY/errors detected" in gb
             checks.append(("CUDA Stress (gpu-burn)", "FAIL" if faulty else "PASS",
                            "gpu-burn reported FAULTY results or compute errors" if faulty
                            else "no compute errors reported"))
