@@ -361,7 +361,7 @@ python3 py/nvidia_gpu_tester.py --client "Client Name" --gpu-burn
 sudo python3 py/bench_menu.py
 ```
 
-Pick tests from menus, run them one at a time, in sequence or together, run the whole-system stress, and export a findings report (Markdown and printable HTML). See [`py/README.md`](./py/README.md#bench_menupy-v10---menu-console) for the desktop shortcut.
+Pick tests from menus, run them one at a time, in sequence or together, run the whole-system stress, and export a findings report (Markdown and printable HTML). See [`py/README.md`](./py/README.md#bench_menupy-v11---menu-console) for the desktop shortcut.
 
 ### Data Recovery Console
 

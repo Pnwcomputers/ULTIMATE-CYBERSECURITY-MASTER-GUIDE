@@ -10,7 +10,7 @@
 Menu-driven data recovery for customer drives from Windows, macOS, Linux and cameras, on a Manjaro bench PC.
 
 ## ⚙️ Function
-Wraps GNU ddrescue, The Sleuth Kit, TestDisk/PhotoRec, cryptsetup and rsync in one console that works like the [Bench Console](../py/README.md#bench_menupy-v10---menu-console): one session per job, a findings report, and email.
+Wraps GNU ddrescue, The Sleuth Kit, TestDisk/PhotoRec, cryptsetup and rsync in one console that works like the [Bench Console](../py/README.md#bench_menupy-v11---menu-console): one session per job, a findings report, and email.
 
 ## 🏆 Goal
 Get the readable data off a drive without making its condition worse, and record what was and was not recovered.
