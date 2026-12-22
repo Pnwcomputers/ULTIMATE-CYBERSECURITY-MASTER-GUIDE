@@ -45,6 +45,7 @@ The catalog lists the following tools for manual selection and review. Their pre
 | [**Sherlock**](https://github.com/sherlock-project/sherlock) | Social | Username search across configured services; results require independent identity verification. |
 | [**UserSearch**](https://usersearch.com/) (Analytix Labs Ltd) | Hosted OSINT | Web-based research service; vendor lists free username and email searches with an account, and paid plans/credits for premium sources. Review provider privacy terms, use within lawful scope, and independently corroborate results. |
 | [**Xquik**](https://github.com/Xquik-dev/x-twitter-scraper) | Social | X/Twitter search, profile lookup, follower export, and monitoring. |
+| [**twtData Bot Detector**](https://twtdata.com/bot-detector/) (twtData) | Social | Paid X/Twitter follower audit: scores every follower 0-100 from public profile signals (account age, photo, posting history, follow ratio), gives the reason for each flag and a CSV of flagged accounts; a full sample report is viewable before buying. |
 | [**Recon-ng**](https://github.com/lanmaster53/recon-ng) | Framework | Modular web-reconnaissance and data management. |
 | [**Amass**](https://github.com/owasp-amass/amass) | Infrastructure | In-depth DNS enumeration and attack surface mapping. |
 | [**SpiderFoot**](https://github.com/smicallef/spiderfoot) | Automation | Automated OSINT collection using configured modules and sources; coverage changes with module and provider availability. |
