@@ -44,7 +44,7 @@ Use device identification and existing error logs first. On a stable device, `sm
 
 On Linux, `lsblk -o NAME,MODEL,SERIAL,TRAN,SIZE,LOG-SEC,RO` helps identify the source. The `RO` field reports the OS view and cannot independently validate a hardware blocker. Review the system log for resets and I/O errors. For unstable readable media, GNU ddrescue can recover easy regions first and resume with its mapfile. Use a separate healthy destination, confirm the source by serial and capacity, save the mapfile outside the source, and preserve it with the image. Use the same source and image when resuming. Limit retries based on symptoms, recovery value and whether the device is degrading. A rescued image with gaps is a partial acquisition and needs a record of those gaps.
 
-[GNU ddrescue manual](https://www.gnu.org/software/ddrescue/manual/ddrescue_manual.html) · [smartmontools](https://www.smartmontools.org/) · [PNWC WinPE recovery triage](../pnwc-winpe-recovery-triage.md)
+[GNU ddrescue manual](https://www.gnu.org/software/ddrescue/manual/ddrescue_manual.html) · [smartmontools](https://www.smartmontools.org/) · [PNWC WinPE recovery triage](../pnwc-winpe-recovery-triage.md) · [PNWC Recovery Console](../../../HardwareTesting/recovery/README.md)
 
 ## Equipment & Software
 

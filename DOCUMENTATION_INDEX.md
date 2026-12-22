@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**705 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**706 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -25,7 +25,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Documentation | 144 | [Open section](#documentation) |
 | Hardening | 11 | [Open section](#hardening) |
 | HardwareHacking | 20 | [Open section](#hardwarehacking) |
-| HardwareTesting | 3 | [Open section](#hardwaretesting) |
+| HardwareTesting | 4 | [Open section](#hardwaretesting) |
 | Homelab | 6 | [Open section](#homelab) |
 | IncidentResponse | 64 | [Open section](#incidentresponse) |
 | Mobile | 8 | [Open section](#mobile) |
@@ -544,6 +544,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [Manjaro_Intel_TestBench.md](./HardwareTesting/Manjaro_Intel_TestBench.md) | `HardwareTesting/Manjaro_Intel_TestBench.md` |
 | [README — HardwareTesting](./HardwareTesting/README.md) | `HardwareTesting/README.md` |
 | [README — HardwareTesting/py](./HardwareTesting/py/README.md) | `HardwareTesting/py/README.md` |
+| [README — HardwareTesting/recovery](./HardwareTesting/recovery/README.md) | `HardwareTesting/recovery/README.md` |
 
 ## Homelab
 
