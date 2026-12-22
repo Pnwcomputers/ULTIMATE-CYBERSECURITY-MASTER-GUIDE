@@ -100,5 +100,5 @@ Storage needs free space for the whole drive plus the recovered files. Use a hea
 ---
 
 <!-- section-footer -->
-[Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+[Parent Section](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
 <!-- /section-footer -->
