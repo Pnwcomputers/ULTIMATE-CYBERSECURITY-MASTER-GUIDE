@@ -42,7 +42,7 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 
 | Script | Purpose | Requires sudo |
 | :--- | :--- | :---: |
-| [`bench_menu.py`](#bench_menupy-v10---menu-console) | **Menu console** - pick tests to run singly, in sequence or at the same time, run the whole-system stress, and export a findings report | ✅ |
+| [`bench_menu.py`](#bench_menupy-v11---menu-console) | **Menu console** - pick tests to run singly, in sequence or at the same time, run the whole-system stress, and export a findings report | ✅ |
 | [`bench_mail.py`](#emailing-reports) | **Report mailer** - emails a finished session (summary, reports and a zip of the session) through Proton Mail Bridge or any SMTP server | ❌ |
 | `bench_monitor.py` | **Live monitor** - full-screen temperatures, load, clocks, power, VRAM, drive throughput and test progress | ❌ |
 | [`bench_run.py`](#bench_runpy-v10---staged-runner) | **Staged runner** - inventory, SMART, CPU, RAM, GPU and soak in one gated, unattended session with a combined summary | ✅ |
@@ -52,6 +52,8 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 | [`amd_gpu_tester.py`](#vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy) | AMD Radeon GPU diagnostic with amdgpu telemetry & Vulkan/OpenGL testing | ❌ |
 | [`nvidia_gpu_tester.py`](#vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy) | NVIDIA GPU diagnostic with nvidia-smi telemetry & Vulkan/OpenGL testing | ❌ |
 | [`standalone_ram_tester.py`](#standalone_ram_testerpy-v30) | RAM-only - DIMM inventory, bandwidth (sysbench), parallel memtester, optional verified VM load | ✅ |
+| [`cpu_deep_tester.py`](#cpu_deep_testerpy-v10) | **CPU deep tests** - per-core cycling, load swings, vector math, caches, same-answer check, speed history, power limits, torture | ✅ |
+| [`ram_deep_tester.py`](#ram_deep_testerpy-v10) | **RAM deep tests** - SPD readout, channel check, `stressapptest`, pattern sweep, retention, hot memory, memory controller | ✅ |
 | [`gpu_fan_test.py`](#gpu_fan_testpy-v10---max-fan-comparison) | **GPU max fan test** - same load on automatic fan, then max fan, to show whether a GPU fault is heat-related (NVIDIA) | ✅ |
 | [`stress_soak.py`](#stress_soakpy-v13) | Reliability burn-in - simultaneous CPU+RAM+storage+GPU stress with continuous thermal logging | ✅ |
 
@@ -72,7 +74,7 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 ```bash
 sudo pacman -Syu --needed \
   base-devel git python \
-  stress-ng fio memtester sysbench \
+  stress-ng fio memtester sysbench libaio 7zip openssl \
   inxi dmidecode smartmontools nvme-cli pciutils usbutils \
   lm_sensors intel-gpu-tools \
   vulkan-tools mesa-utils vkmark glmark2 \
@@ -88,6 +90,8 @@ Notes:
 ### Or Install Everything At Once
 
 You can install the full AMD + NVIDIA + Intel tool set in one shot using the [`install_testbench_tools.sh`](../install_testbench_tools.sh) script.
+
+`stressapptest` (RAM deep tests) is not in the official repos; the script builds it from a pinned commit. `mprime` (CPU deep tests, burn-in) comes from the AUR package `mprime-bin`. Tests that need a missing tool say so, or use `stress-ng` instead.
 
 ### Step 2 - Sensor Detection (Run Once After Install)
 
@@ -129,17 +133,20 @@ Any `❌ NOT FOUND` line means that tool needs to be installed before running th
 
 ---
 
-## `bench_menu.py` (V1.0) - Menu Console
+## `bench_menu.py` (V1.1) - Menu Console
 
 Menu-driven front end for everything below. Start it, enter the job details (client, ticket, device, technician), then pick what to run:
 
 | Menu option | What it does |
 | :--- | :--- |
-| Run a single test | One of: inventory, drive health (SMART), CPU, RAM, GPU full test, GPU VRAM test only, GPU CUDA stress only, GPU max fan test, whole-system stress |
+| Run a single test | One of: inventory, drive health (SMART), CPU, 8 CPU deep tests, RAM, 7 RAM deep tests, GPU full test, GPU VRAM test only, GPU CUDA stress only, GPU max fan test, whole-system stress |
 | Run tests in sequence | Any tests in the order you type them; asks before continuing after a failed part |
 | Run tests at the same time | For example RAM + GPU, or CPU + GPU, with a live temperature line; one GPU test at a time |
 | Whole-system stress test | `stress_soak.py`: a `memtester` pass, then CPU + RAM + storage + GPU loaded together |
-| Quick full check | Every test in order with the current profile |
+| Quick full check | Every main test in order with the current profile |
+| Test groups | Ready-made sets such as **CPU deep test** or **Random crash hunt**, plus your own (see [Test Groups](#test-groups)) |
+| RAM fault finder | Works out which stick, slot or setting causes RAM errors (see [RAM Fault Finder](#ram-fault-finder)) |
+| memtest86+ boot test | Steps for the boot test, and a form to add its result to the report |
 | Export findings report | `FINDINGS_REPORT.md` and a printable `FINDINGS_REPORT.html` |
 | Email the report | Emails the session: summary in the message, reports and a session zip attached (see [Emailing Reports](#emailing-reports)) |
 
@@ -152,6 +159,30 @@ sudo python3 bench_menu.py --session ~/Documents/bench_sessions/20260101_120000_
 Sessions are saved in `~/Documents/bench_sessions/<timestamp>_<client>/` in the same format as `bench_run.py`, so `--resume` and `SUMMARY.md` work on them too. **Settings** sets the profile (quick, standard or burn-in), the VRAM and CUDA test lengths, and the whole-system stress length (15 min to 24 h). **Open a previous session** reopens an earlier job to add tests or re-export.
 
 The findings report holds the job details, an overall result, a table of results by test, every FAIL and REVIEW item with its evidence and a recommended action, technician notes, the system tested (board, BIOS, CPU, memory, graphics, drives) and every check of every test. To make a PDF, open the HTML file in the browser and use **Print > Save as PDF**.
+
+### Test Groups
+
+Pick **G** in the main menu. Each test keeps its own result, so a failure names the test that found it. Times are estimates for a 16-core i9-12900K with 16 GB of RAM; more cores or RAM take longer.
+
+| Group | Tests | Quick | Standard | Burn-in |
+| :--- | :--- | ---: | ---: | ---: |
+| CPU quick screen | Same-answer check, per-core cycling, speed | 10 min | 24 min | 2 h |
+| CPU deep test | The main CPU test and all 8 deep tests | 35 min | 1 h 50 m | 7 h 45 m |
+| 13th/14th Gen instability check | Same-answer check, per-core cycling, load swings, vector math, main CPU test (includes microcode) | 23 min | 1 h 10 m | 5 h |
+| RAM quick screen | SPD readout, bandwidth, controller traffic | 4 min | 17 min | 1 h 30 m |
+| RAM deep test | The main RAM test and all 7 deep tests | 24 min | 1 h 25 m | 6 h |
+| XMP / overclock stability | SPD, bandwidth, controller traffic, memory controller, vector math, caches, load swings | 19 min | 1 h 10 m | 5 h 20 m |
+| Random crash hunt | Inventory, SMART, same-answer check, per-core cycling, load swings, SPD, controller traffic, retention | 17 min | 54 min | 4 h 35 m |
+| Used parts intake | Inventory, SMART, SPD, bandwidth, same-answer check, speed, power | 7 min | 11 min | 29 min |
+| CPU + RAM deep test | Every CPU and RAM deep test | 47 min | 2 h 40 m | 11 h 45 m |
+| CPU cache + RAM traffic together | Both at the same time | 2 min | 15 min | 1 h 30 m |
+| RAM traffic + GPU VRAM together | Both at the same time | 20 min | 20 min | 1 h 30 m |
+
+**Create a group** saves your own set in `~/.config/pnwc-bench/groups.json`. When tests run at the same time, the console leaves out tests that a second load would spoil (speed, bandwidth, per-core clocks, load swings, power, hot memory) and allows only one test that fills the RAM.
+
+### RAM Fault Finder
+
+Pick **F** in the main menu. Each round tests the sticks installed at that moment and records the slots, the XMP/EXPO setting and the result, then says what to change next. The evidence is saved in the session, so shut down, unplug the PC, move the sticks, and reopen the job with **Open a previous session**. It can end with a faulty stick, a faulty slot, an unstable XMP/EXPO profile, sticks that do not work together, or a fault in the CPU or board. After a repair, clear the runs and test again.
 
 ### `gpu_fan_test.py` (V1.0) - Max Fan Comparison
 
@@ -334,11 +365,61 @@ Every load stage uses `stress-ng --verify`, so a failure is a wrong computation 
 | Thermal Throttling | With `--throttle-fail` | Throttle counters increased |
 | Single-Thread Boost | - | Peak clock below 90% of the rated maximum |
 | All-Core Sustained Clock | - | P-core average below base frequency under load |
-| Microcode | - | Raptor Lake-S desktop CPU older than `0x12B` |
+| Microcode | - | Raptor Lake-S desktop CPU older than `0x12F` |
 
 Reaching TjMax is reported as REVIEW by default because it usually points at cooling or BIOS power limits, not a defective CPU. Use `--throttle-fail` when the unit must not throttle. Without `sudo` the test still runs, but package power is not recorded.
 
 **Output:** `CPU_Report_*.md`, `cpu_telemetry_*.csv` and a JSON result in the current working directory.
+
+---
+
+## `cpu_deep_tester.py` (V1.0)
+
+Targeted CPU tests for faults that an all-core load can miss. The console runs them one at a time or in groups; the script also runs on its own.
+
+```bash
+sudo python3 cpu_deep_tester.py --tests cores --level quick
+sudo python3 cpu_deep_tester.py --tests cores,swing,verify --client "Client Name"
+sudo python3 cpu_deep_tester.py --tests all --level burnin
+```
+
+| Test | What it does | What it finds |
+| :--- | :--- | :--- |
+| `cores` | Loads each physical core alone (`stress-ng`, plus `mprime` on standard and burn-in) and records its peak clock | One weak core that only fails at full boost |
+| `swing` | Pauses and resumes an all-core load every 0.5, 2 and 5 s, then runs short bursts on random cores | Voltage faults: VRM, PSU, undervolt, degraded CPU |
+| `vector` | `mprime` at FFT sizes for L1, L2, L3 and memory, with and without AVX, then `stress-ng` vector stages | Vector unit and data path errors |
+| `cache` | L1, L2, L3, core-to-core coherency, shared memory contention, TLB | Cache and ring errors |
+| `verify` | Same hashes, compression, AES and math on every CPU, alone and together; answers are compared | Silent wrong results, with the CPU number |
+| `bench` | 7-Zip, `sysbench` and OpenSSL speed against earlier results | A stable but slow CPU (REVIEW below 90% of the median) |
+| `power` | Power limits, average load power, and time in sleep states | Whether heat or a power limit holds the clocks back |
+| `torture` | `mprime` blend on every thread and about 60% of free RAM | Long-run instability |
+
+Speed results are stored per CPU model in `~/.config/pnwc-bench/baselines.json`. The first result only sets the reference, and results flagged REVIEW are not stored. Clear an entry after changing the cooler or BIOS power limits, because old results may have been slowed by heat.
+
+---
+
+## `ram_deep_tester.py` (V1.0)
+
+Targeted memory tests beyond the `memtester` pass in `standalone_ram_tester.py`.
+
+```bash
+sudo python3 ram_deep_tester.py --tests spd,bandwidth
+sudo python3 ram_deep_tester.py --tests all --level burnin --client "Client Name"
+```
+
+| Test | What it does | What it finds |
+| :--- | :--- | :--- |
+| `spd` | Reads each stick's SPD: chips, ranks, timings, XMP/EXPO, serial, checksum | Mixed kits, relabeled or cloned sticks |
+| `bandwidth` | Compares measured bandwidth with what the sticks allow | Single-channel operation, wrong slots |
+| `sat` | `stressapptest` copy traffic on most of the RAM (`stress-ng` if not installed) | Memory controller, bus and timing errors |
+| `patterns` | 17 `stress-ng` patterns one by one, Row Hammer judged separately | Names the failing pattern |
+| `retention` | Fills RAM five ways, waits, then reads it back | Weak cells, with physical addresses for comparing retests |
+| `hot` | Same check cold, then with GPU and memory heat | Faults that only appear warm |
+| `imc` | `mprime` large FFTs across most of the free RAM | CPU memory controller and XMP margin |
+
+DDR4 SPD data is decoded in full, including XMP 2.0. For DDR5 the JEDEC data is decoded and XMP 3.0 or EXPO is only reported as present. SPD reading needs the kernel driver (`ee1004` or `spd5118`) to find the stick; some boards block it, which is reported as INFO.
+
+No test inside Linux can reach memory the kernel is using. Boot `memtest86+` for full coverage.
 
 ---
 
