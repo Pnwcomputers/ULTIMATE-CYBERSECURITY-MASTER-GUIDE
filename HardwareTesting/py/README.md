@@ -166,17 +166,17 @@ Pick **G** in the main menu. Each test keeps its own result, so a failure names 
 
 | Group | Tests | Quick | Standard | Burn-in |
 | :--- | :--- | ---: | ---: | ---: |
-| CPU quick screen | Same-answer check, per-core cycling, speed | 10 min | 24 min | 2 h |
-| CPU deep test | The main CPU test and all 8 deep tests | 35 min | 1 h 50 m | 7 h 45 m |
-| 13th/14th Gen instability check | Same-answer check, per-core cycling, load swings, vector math, main CPU test (includes microcode) | 23 min | 1 h 10 m | 5 h |
+| CPU quick screen | Same-answer check, per-core cycling, speed | 10 min | 32 min | 2 h |
+| CPU deep test | The main CPU test and all 8 deep tests | 40 min | 2 h | 7 h 45 m |
+| 13th/14th Gen instability check | Same-answer check, per-core cycling, load swings, vector math, main CPU test (includes microcode) | 29 min | 1 h 15 m | 5 h |
 | RAM quick screen | SPD readout, bandwidth, controller traffic | 4 min | 17 min | 1 h 30 m |
 | RAM deep test | The main RAM test and all 7 deep tests | 24 min | 1 h 25 m | 6 h |
-| XMP / overclock stability | SPD, bandwidth, controller traffic, memory controller, vector math, caches, load swings | 19 min | 1 h 10 m | 5 h 20 m |
-| Random crash hunt | Inventory, SMART, same-answer check, per-core cycling, load swings, SPD, controller traffic, retention | 17 min | 54 min | 4 h 35 m |
+| XMP / overclock stability | SPD, bandwidth, controller traffic, memory controller, vector math, caches, load swings | 25 min | 1 h 10 m | 5 h 20 m |
+| Random crash hunt | Inventory, SMART, same-answer check, per-core cycling, load swings, SPD, controller traffic, retention | 17 min | 1 h | 4 h 35 m |
 | Used parts intake | Inventory, SMART, SPD, bandwidth, same-answer check, speed, power | 7 min | 11 min | 29 min |
-| CPU + RAM deep test | Every CPU and RAM deep test | 47 min | 2 h 40 m | 11 h 45 m |
+| CPU + RAM deep test | Every CPU and RAM deep test | 52 min | 2 h 45 m | 11 h 45 m |
 | CPU cache + RAM traffic together | Both at the same time | 2 min | 15 min | 1 h 30 m |
-| RAM traffic + GPU VRAM together | Both at the same time | 20 min | 20 min | 1 h 30 m |
+| RAM traffic + GPU VRAM together | Both at the same time | 5 min | 20 min | 1 h 30 m |
 
 **Create a group** saves your own set in `~/.config/pnwc-bench/groups.json`. When tests run at the same time, the console leaves out tests that a second load would spoil (speed, bandwidth, per-core clocks, load swings, power, hot memory) and allows only one test that fills the RAM.
 
@@ -393,6 +393,8 @@ sudo python3 cpu_deep_tester.py --tests all --level burnin
 | `bench` | 7-Zip, `sysbench` and OpenSSL speed against earlier results | A stable but slow CPU (REVIEW below 90% of the median) |
 | `power` | Power limits, average load power, and time in sleep states | Whether heat or a power limit holds the clocks back |
 | `torture` | `mprime` blend on every thread and about 60% of free RAM | Long-run instability |
+
+On standard, slower E-cores may not finish an `mprime` self-test in their slot. The report shows the count per core; burn-in gives each core 6 minutes.
 
 Speed results are stored per CPU model in `~/.config/pnwc-bench/baselines.json`. The first result only sets the reference, and results flagged REVIEW are not stored. Clear an entry after changing the cooler or BIOS power limits, because old results may have been slowed by heat.
 

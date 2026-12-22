@@ -236,10 +236,12 @@ class Context:
             results = (bc.read_text(os.path.join(work, "results.txt")) or "").splitlines()
         fails = [ln for ln in [*results, *lines] if MPRIME_BAD.search(ln)]
         passed = sum(1 for ln in results if re.search(r"Self-test \S+ passed", ln))
+        finished = sum(1 for ln in lines if re.search(r"completed [1-9]\d* tests", ln))
         stats = self.monitor.stage_stats(key)
         # mprime runs until it is killed, so reaching the time limit is the normal outcome.
         stage = {"key": key, "title": title, "seconds": seconds, "kind": "load", "rc": rc, "timed_out": False,
                  "ok": timed_out and not fails, "fail_lines": fails[:10], "self_tests_passed": passed,
+                 "workers": len(cores) * (2 if smt else 1), "workers_finished": finished,
                  "bogo_ops_per_s": None, "interrupted": self.stop.is_set(),
                  "thermal_abort": self.runner.thermal_abort, **stats}
         self.runner.stages.append(stage)
@@ -251,8 +253,13 @@ class Context:
             self.check(name, "REVIEW", f"no errors in {bc.fmt_duration(stage['seconds'])}, but no self-test had time "
                                        "to finish: use a longer profile")
             return
-        n = stage["self_tests_passed"] if stage else 0
-        self.judge(name, stage, f"{n} FFT self-test(s) passed in {bc.fmt_duration(stage['seconds']) if stage else 0}")
+        good = ""
+        if stage:
+            good = f"{stage['self_tests_passed']} FFT self-test(s) passed in {bc.fmt_duration(stage['seconds'])}"
+            if stage["workers_finished"] < stage["workers"]:
+                good += (f"; {stage['workers_finished']} of {stage['workers']} workers finished one, the rest ran without "
+                         "errors (a longer profile completes more)")
+        self.judge(name, stage, good)
 
 
 # ── Common checks, report and entry point ──────────────────────────────────────

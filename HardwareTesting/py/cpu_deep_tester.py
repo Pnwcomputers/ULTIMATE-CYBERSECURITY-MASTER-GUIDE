@@ -48,10 +48,10 @@ import intel_cpu_tester as ict  # noqa: E402
 
 SCRIPT = "cpu_deep_tester.py v1.0"
 CORE_BOOST_REVIEW = 0.90      # REVIEW a core that never reaches this share of its rated clock
-CORE_SECONDS = {"quick": 20, "standard": 60, "burnin": 360}
+CORE_SECONDS = {"quick": 20, "standard": 90, "burnin": 360}
 STAGE_SECONDS = {             # seconds per stage of each multi-stage test
     "swing": {"quick": 30, "standard": 120, "burnin": 600},
-    "vector": {"quick": 60, "standard": 150, "burnin": 600},
+    "vector": {"quick": 120, "standard": 150, "burnin": 600},
     "cache": {"quick": 20, "standard": 90, "burnin": 420},
     "verify": {"quick": 45, "standard": 240, "burnin": 1200},
     "torture": {"quick": 300, "standard": 1800, "burnin": 7200},
@@ -88,7 +88,7 @@ def test_cores(ctx: dc.Context) -> None:
                              ["--cpu", "1", "--cpu-method", "all"], cpus=[core["cpu"]])]
         if use_mprime:
             stages.append(ctx.mprime(f"core{core['cpu']}p", f"Core {n}/{len(ctx.cores)}: {label} FFT",
-                                     slot - first, [core], 4, 36))
+                                     slot - first, [core], 36, 160))
         done.set()
         sampler.join(timeout=2)
         run = [s for s in stages if s]
@@ -102,18 +102,21 @@ def test_cores(ctx: dc.Context) -> None:
         elif peak and rated and peak < rated * CORE_BOOST_REVIEW:
             slow.append(f"{label} {peak:.0f} of {rated:.0f} MHz")
         temp = max((s["temp_peak_c"] or 0 for s in run), default=0)
-        rows.append([label, "❌" if fails or crashed else "✅", ict.fmt(round(peak) if peak else None),
+        ffts = sum(s.get("self_tests_passed") or 0 for s in run)
+        rows.append([label, "❌" if fails or crashed else "✅", str(ffts) if use_mprime else "-", ict.fmt(round(peak) if peak else None),
                      ict.fmt(round(rated) if rated else None), f"{temp:.0f}"])
     ctx.metrics["cores"] = rows
-    ctx.sections.append(("Per-Core Results", "| Core | Result | Peak MHz | Rated MHz | Peak °C |\n"
-                         "| :--- | :---: | ---: | ---: | ---: |\n" + "\n".join(f"| {' | '.join(r)} |" for r in rows)))
+    ctx.sections.append(("Per-Core Results", "| Core | Result | FFT self-tests | Peak MHz | Rated MHz | Peak °C |\n"
+                         "| :--- | :---: | ---: | ---: | ---: | ---: |\n" + "\n".join(f"| {' | '.join(r)} |" for r in rows)))
     tested = f"{len(rows)} of {len(ctx.cores)} cores"
     if bad:
         ctx.check("Per-Core Stability", "FAIL", f"errors on {', '.join(bad)}; {tested} tested")
     elif len(rows) < len(ctx.cores) or ctx.halted:
         ctx.check("Per-Core Stability", "REVIEW", f"stopped early: {tested} tested, no errors so far")
     else:
-        ctx.check("Per-Core Stability", "PASS", f"{tested} passed on their own for {bc.fmt_duration(slot)} each")
+        none = sum(1 for r in rows if r[2] == "0")
+        ctx.check("Per-Core Stability", "PASS", f"{tested} passed on their own for {bc.fmt_duration(slot)} each"
+                  + (f"; {none} had no time to finish an FFT self-test (use the burn-in profile)" if none else ""))
     if slow:
         ctx.check("Per-Core Boost", "REVIEW", "below rated clock: " + "; ".join(slow))
     elif rows:

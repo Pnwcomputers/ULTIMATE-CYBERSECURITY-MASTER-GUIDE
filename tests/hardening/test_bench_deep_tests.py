@@ -178,6 +178,29 @@ class Cpu(unittest.TestCase):
         self.assertEqual(self.judged(rc=3, ok=False), "INFO")
 
 
+class Mprime(unittest.TestCase):
+    def run_stage(self, lines, results, timed_out=True):
+        ctx = dc.Context("quick", os.devnull)
+
+        def fake(cmd, timeout, cwd, **_kw):
+            self.assertEqual(cmd[0], "taskset")
+            Path(cwd, "results.txt").write_text("\n".join(results))
+            self.conf = Path(cwd, "prime.txt").read_text()
+            return lines, 0, timed_out
+        with mock.patch.object(dc.bc, "run_stream", fake), contextlib.redirect_stdout(io.StringIO()):
+            ctx.judge_mprime("m", ctx.mprime("k", "t", 60, ctx.cores[:1], 4, 32))
+        return ctx.checks[0]
+
+    def test_verdicts(self):
+        done = "[Worker] Torture Test completed {} tests in 1 minutes - {} errors, 0 warnings."
+        ok = self.run_stage([done.format(2, 0)], ["Self-test 4K passed!", "Self-test 5K passed!"])
+        self.assertEqual((ok["status"], ok["detail"]), ("PASS", "2 FFT self-test(s) passed in 1m 00s"))
+        self.assertIn("EnableSetAffinity=0", self.conf)
+        self.assertEqual(self.run_stage([done.format(0, 0)], [])["status"], "REVIEW")
+        self.assertEqual(self.run_stage([done.format(1, 1)], ["Self-test 4K passed!", "FATAL ERROR: Rounding was 0.5"])["status"], "FAIL")
+        self.assertEqual(self.run_stage(["Segmentation fault"], ["Self-test 4K passed!"], timed_out=False)["status"], "FAIL")
+
+
 class Baselines(unittest.TestCase):
     def test_slow_results_are_flagged_and_not_stored(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"PNWC_BASELINES": os.path.join(tmp, "b.json")}):
