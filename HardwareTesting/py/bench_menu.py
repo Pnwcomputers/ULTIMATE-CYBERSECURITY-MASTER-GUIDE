@@ -51,8 +51,9 @@ import bench_common as bc  # noqa: E402
 import bench_mail as bm  # noqa: E402
 import bench_live as bl  # noqa: E402
 import bench_run as br  # noqa: E402
+import ram_fault_finder as rff  # noqa: E402
 
-SCRIPT = "bench_menu.py v1.0"
+SCRIPT = "bench_menu.py v1.1"
 
 # key: (menu title, description, needs root)
 TESTS = {
@@ -65,9 +66,66 @@ TESTS = {
     "gpuburn": ("GPU CUDA stress only", "gpu-burn compute load with error check (NVIDIA)", False),
     "gpufan": ("GPU max fan test", "same GPU load on automatic fan, then max fan: is it heat? (NVIDIA)", True),
     "soak": ("Whole-system stress", "memtester, then CPU + RAM + storage + GPU all loaded together", True),
+    # CPU deep tests (cpu_deep_tester.py)
+    "cpucores": ("CPU per-core cycling", "each core alone at full boost: finds one weak core", False),
+    "cpuswing": ("CPU load swings", "idle-to-full jumps and light bursts: voltage faults", False),
+    "cpuvector": ("CPU vector math", "SSE / AVX / FMA sized for L1, L2, L3 and memory", False),
+    "cpucache": ("CPU cache & coherency", "L1, L2, L3, core-to-core and TLB", False),
+    "cpuverify": ("CPU same-answer check", "hashes, compression, AES and math compared on every core", False),
+    "cpubench": ("CPU speed vs. earlier", "7-Zip, sysbench and AES against past results", False),
+    "cpupower": ("CPU power & sleep states", "power limits, what limits the clocks, idle C-states", False),
+    "cputorture": ("CPU mprime torture", "long blend on every core and most of the RAM", False),
+    # RAM deep tests (ram_deep_tester.py)
+    "ramspd": ("RAM SPD readout", "chips, timings, XMP/EXPO, mismatched or relabeled sticks", True),
+    "rambw": ("RAM bandwidth & channels", "measured vs. possible: single channel or wrong slots", True),
+    "ramsat": ("RAM controller traffic", "stressapptest on most of the RAM", True),
+    "rampatterns": ("RAM pattern sweep", "17 patterns one by one, names the failing one", True),
+    "ramretention": ("RAM data retention", "fill, wait, read back: finds leaky cells", True),
+    "ramhot": ("RAM hot test", "same check cold, then with GPU heat", True),
+    "ramimc": ("RAM memory controller", "mprime large FFTs across most of the RAM", True),
+    # Results entered or worked out by the technician, never started from the test lists
+    "ramfinder": ("RAM fault finder", "which stick, slot or setting is at fault", True),
+    "memtest86": ("memtest86+ (boot test)", "result typed in after a boot test", False),
 }
 ORDER = list(TESTS)
-GATING = {"cpu", "ram", "gpu", "vram", "gpuburn", "gpufan"}
+MANUAL = {"ramfinder", "memtest86"}
+PICKABLE = [k for k in ORDER if k not in MANUAL]
+CPU_DEEP = {"cpucores": "cores", "cpuswing": "swing", "cpuvector": "vector", "cpucache": "cache", "cpuverify": "verify",
+            "cpubench": "bench", "cpupower": "power", "cputorture": "torture"}
+RAM_DEEP = {"ramspd": "spd", "rambw": "bandwidth", "ramsat": "sat", "rampatterns": "patterns", "ramretention": "retention",
+            "ramhot": "hot", "ramimc": "imc"}
+SECTIONS = [("General", ["inventory", "storage", "soak"]), ("CPU", ["cpu", *CPU_DEEP]), ("RAM", ["ram", *RAM_DEEP]),
+            ("GPU", ["gpu", "vram", "gpuburn", "gpufan"])]
+GATING = {"cpu", "ram", "gpu", "vram", "gpuburn", "gpufan", *CPU_DEEP, *RAM_DEEP}
+# Tests that measure timing, clocks or temperature, so a second load would spoil the result.
+SOLO = {"soak", "gpufan", "cpucores", "cpuswing", "cpubench", "cpupower", "rambw", "ramhot"}
+# Tests that each claim most of the free RAM: two at once would run the PC out of memory.
+RAM_HOGS = {"ram", "ramsat", "rampatterns", "ramretention", "ramimc", "cputorture"}
+
+# Built-in groups: key -> (title, what it is for, tests, how: "sequence" or "together")
+GROUPS = {
+    "cpuquick": ("CPU quick screen", "fast check of a used or suspect CPU", ["cpuverify", "cpucores", "cpubench"], "sequence"),
+    "cpudeep": ("CPU deep test", "every CPU test", ["cpu", *CPU_DEEP], "sequence"),
+    "gen1314": ("13th/14th Gen instability check", "microcode, single cores, voltage swings, decompression",
+                ["cpuverify", "cpucores", "cpuswing", "cpuvector", "cpu"], "sequence"),
+    "ramquick": ("RAM quick screen", "identify the sticks, check channels, first error pass",
+                 ["ramspd", "rambw", "ramsat"], "sequence"),
+    "ramdeep": ("RAM deep test", "every RAM test", ["ramspd", "rambw", "ram", "ramsat", "rampatterns", "ramretention",
+                                                    "ramimc", "ramhot"], "sequence"),
+    "xmp": ("XMP / overclock stability", "is this memory or CPU tuning really stable?",
+            ["ramspd", "rambw", "ramsat", "ramimc", "cpuvector", "cpucache", "cpuswing"], "sequence"),
+    "crash": ("Random crash hunt", "short passes at the usual causes of freezes and blue screens",
+              ["inventory", "storage", "cpuverify", "cpucores", "cpuswing", "ramspd", "ramsat", "ramretention"], "sequence"),
+    "intake": ("Used parts intake", "identify, compare and screen before buying or reselling",
+               ["inventory", "storage", "ramspd", "rambw", "cpuverify", "cpubench", "cpupower"], "sequence"),
+    "cpuram": ("CPU + RAM deep test", "every CPU and RAM test; long",
+               ["ramspd", "rambw", "cpupower", "cpubench", "cpuverify", "cpucores", "cpuswing", "cpuvector", "cpucache",
+                "ramsat", "rampatterns", "ramretention", "ramimc", "ramhot", "cputorture"], "sequence"),
+    "together1": ("CPU cache + RAM traffic together", "both sides of the memory controller at once",
+                  ["cpucache", "ramsat"], "together"),
+    "together2": ("RAM traffic + GPU VRAM together", "PSU and case heat with error checking on both",
+                  ["ramsat", "vram"], "together"),
+}
 GPU_KEYS = {"gpu", "vram", "gpuburn", "gpufan"}
 
 # Per-profile defaults for the menu-only tests and the whole-system stress.
@@ -88,6 +146,35 @@ ADVICE = [
     (r"cpu|soak", r"temperature|throttl|thermal", {"FAIL", "REVIEW"},
      "Cooling is not keeping up: check cooler mounting, thermal paste, pump and fans, and the BIOS power limits, "
      "then retest."),
+    (r"cpucores", r"per-core stability", {"FAIL"},
+     "Named cores give wrong answers on their own: load BIOS defaults, update BIOS and microcode, and retest those "
+     "cores. If they still fail, replace the CPU."),
+    (r"cpuswing", r"swing|burst", {"FAIL"},
+     "Fails when the load changes: remove any undervolt, update the BIOS, use Intel default power settings, and try "
+     "another PSU. If it still fails, suspect the CPU or the board's VRM."),
+    (r"cpubench", r"speed", {"REVIEW"},
+     "Slower than earlier results for this CPU: check temperature, power limits, background load and RAM speed, then retest."),
+    (r"cpupower", r"sleep|turbo", {"REVIEW"},
+     "Check the C-state and turbo settings in the BIOS, and close background programs before retesting."),
+    (r"cpu", r"clock limiting", {"REVIEW"},
+     "Heat is holding the clocks back: check cooler mounting, paste, pump and fans, and the BIOS power limits."),
+    (r"ramspd", r".", {"REVIEW"},
+     "Compare the stick labels with the SPD readout. Use a matched kit, and treat cloned or rewritten SPD data as a "
+     "possible counterfeit."),
+    (r"rambw", r"bandwidth", {"REVIEW"},
+     "Check that the sticks are in the slots the board manual gives for dual channel, and that XMP/EXPO is set as expected."),
+    (r"ramhot", r"hot memory", {"FAIL"},
+     "Improve airflow over the RAM and retest. If it still fails hot, lower the memory speed or replace the stick."),
+    (r"rampatterns", r"row hammer", {"REVIEW"},
+     "Update the BIOS and retest. Bits that flip again mean the sticks are vulnerable to Rowhammer; consider replacing them."),
+    (r"ramfinder", r".", {"FAIL", "REVIEW"}, "Follow the next step given in this finding."),
+    (r"memtest86", r".", {"FAIL"},
+     "Memory errors outside the operating system: use the RAM fault finder to find the stick, slot or setting."),
+    (r"^ram(sat|patterns|retention|imc)$", r"traffic|pattern sweep|retention|mprime", {"FAIL"},
+     "Memory errors: retest with XMP/EXPO off, then use the RAM fault finder to find the stick, slot or setting."),
+    (r"^cpu", r"mprime|cache|coherency|contention|tlb|vector|floating|multiply|comparison|sustained", {"FAIL"},
+     "Wrong results or a crash under load: load BIOS defaults, update BIOS and microcode, and retest with XMP/EXPO off. "
+     "Errors that persist at stock settings point to the CPU or board."),
     (r"cpu", r"computation|stability|kernel", {"FAIL"},
      "CPU errors under load: load BIOS defaults (no overclock or undervolt), update BIOS and microcode, and retest. "
      "Errors that persist at stock settings point to a faulty CPU or board."),
@@ -161,13 +248,24 @@ def header(title: str) -> None:
 
 
 def pick_many(keys: list[str], prompt: str) -> list[str]:
-    """Numbered multi-select. Returns the chosen keys in the order typed."""
+    """Numbered multi-select under section headings. Returns the chosen keys in the order typed."""
+    heads = {}
+    if len(keys) > 9:
+        ordered = []
+        for name, members in SECTIONS:
+            here = [k for k in members if k in keys]
+            if here:
+                heads[here[0]] = name
+                ordered += here
+        keys = ordered + [k for k in keys if k not in ordered]
     for n, key in enumerate(keys, 1):
+        if key in heads:
+            print(f"  {heads[key]}")
         title, about, root = TESTS[key]
         flag = "  [needs sudo]" if root and os.geteuid() != 0 else ""
         last = STATE.get("stages", {}).get(key, {}).get("verdict")
         last = f"  (last: {last})" if last else ""
-        print(f"   {n}) {title:<24} {about}{flag}{last}")
+        print(f"  {n:>3}) {title:<25} {about}{flag}{last}")
     raw = ask(f"\n{prompt} (numbers separated by spaces, 'all', or Enter to cancel)")
     if not raw:
         return []
@@ -271,6 +369,10 @@ def build_cmd(key: str, json_path: str, quiet: bool = False) -> tuple[list[str],
     profile = br.PROFILES[S["profile"]]
     if key in ("cpu", "ram", "gpu"):
         return br.stage_command(key, profile, client, json_path, None, USER)
+    if key in CPU_DEEP:
+        return [py, os.path.join(HERE, "cpu_deep_tester.py"), "--tests", CPU_DEEP[key], "--level", S["profile"], *tail], True
+    if key in RAM_DEEP:
+        return [py, os.path.join(HERE, "ram_deep_tester.py"), "--tests", RAM_DEEP[key], "--level", S["profile"], *tail], True
     if key == "soak":
         return [py, os.path.join(HERE, "stress_soak.py"), "--mode", S["soak_mode"], *tail], True
     nvidia = br.has_nvidia()
@@ -324,7 +426,7 @@ def record(key: str, result: dict, mode: str, started: str, together: list[str] 
 
 
 def estimate(key: str) -> int:
-    if key in ("inventory", "storage"):
+    if key in ("inventory", "storage", *MANUAL):
         return 10
     spec = build_cmd(key, "x.json", quiet=True)
     return bl.estimate_s(key, spec[0] if spec else None)
@@ -465,12 +567,15 @@ def maybe_open_monitor() -> None:
 
 def run_concurrent(keys: list[str]) -> None:
     keys = runnable(keys)
-    if "soak" in keys:
-        print("\n[!] The whole-system stress already loads every part at once; run it on its own.")
-        keys.remove("soak")
-    if "gpufan" in keys:
-        print("\n[!] The max fan test compares temperatures, so it has to run on its own.")
-        keys.remove("gpufan")
+    solo = [k for k in keys if k in SOLO]
+    if solo:
+        print(f"\n[!] Left out, because another load would spoil the result: {', '.join(TESTS[k][0] for k in solo)}. "
+              "Run them on their own.")
+        keys = [k for k in keys if k not in SOLO]
+    hogs = [k for k in keys if k in RAM_HOGS]
+    if len(hogs) > 1:
+        print(f"\n[!] Only one test that fills the RAM can run at a time; keeping {TESTS[hogs[0]][0]}.")
+        keys = [k for k in keys if k not in RAM_HOGS or k == hogs[0]]
     gpu = [k for k in keys if k in GPU_KEYS]
     if len(gpu) > 1:
         print(f"\n[!] Only one GPU test can run at a time; keeping {TESTS[gpu[0]][0]}.")
@@ -1031,6 +1136,213 @@ def sessions_menu() -> None:
             time.sleep(1)
 
 
+# ── Test groups ────────────────────────────────────────────────────────────────
+
+def groups_path() -> str:
+    home = USER.pw_dir if USER else os.path.expanduser("~")
+    return os.path.join(home, ".config", "pnwc-bench", "groups.json")
+
+
+def load_groups() -> dict[str, dict]:
+    """Groups saved by the technician: name -> {"tests": [...], "how": "sequence" | "together"}."""
+    try:
+        with open(groups_path()) as fh:
+            data = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    out = {}
+    for name, g in (data.items() if isinstance(data, dict) else []):
+        tests = [k for k in g.get("tests", []) if k in PICKABLE] if isinstance(g, dict) else []
+        if tests:
+            out[name] = {"tests": tests, "how": "together" if g.get("how") == "together" else "sequence"}
+    return out
+
+
+def save_groups(groups: dict[str, dict]) -> None:
+    path = groups_path()
+    folder = os.path.dirname(path)
+    os.makedirs(folder, exist_ok=True)
+    with open(path + ".tmp", "w") as fh:
+        json.dump(groups, fh, indent=2)
+        fh.write("\n")
+    os.replace(path + ".tmp", path)
+    if USER is not None:
+        for p in (folder, path):
+            shutil.chown(p, USER.pw_name, USER.pw_gid)
+
+
+def group_time(tests: list[str], how: str) -> int:
+    ests = [estimate(k) for k in tests]
+    return max(ests) if how == "together" else sum(ests) + br.SETTLE_S * (len(ests) - 1)
+
+
+def groups_menu() -> None:
+    while True:
+        header("Test groups")
+        own = load_groups()
+        items = [(t, about, tests, how) for t, about, tests, how in GROUPS.values()]
+        items += [(name, "your group", g["tests"], g["how"]) for name, g in own.items()]
+        for n, (title, about, tests, how) in enumerate(items, 1):
+            print(f"  {n:>3}) {title:<34} ~{bl.fmt_s(group_time(tests, how)):<7} {about}")
+        print(f"\n   Times are for the {S['profile']} profile (change it in Settings).")
+        print("   C) Create a group     D) Delete one of your groups     0) Back")
+        c = ask("\nChoose").lower()
+        if c in ("", "0", "q"):
+            return
+        if c == "c":
+            header("Create a test group")
+            tests = pick_many(PICKABLE, "Tests in the group, in the order typed")
+            name = ask("Name for the group") if tests else ""
+            if name:
+                how = "together" if len(tests) > 1 and yes("Run them at the same time?") else "sequence"
+                own[name] = {"tests": tests, "how": how}
+                save_groups(own)
+        elif c == "d":
+            name = ask("Name of the group to delete")
+            if name in own and yes(f"Delete '{name}'?"):
+                del own[name]
+                save_groups(own)
+        elif c.isdigit() and 1 <= int(c) <= len(items):
+            title, _about, tests, how = items[int(c) - 1]
+            print(f"\n  {title} ({'all at once' if how == 'together' else 'one after another'}):")
+            for k in tests:
+                print(f"    - {TESTS[k][0]} (~{bl.fmt_s(estimate(k))})")
+            if yes("\nStart?", True):
+                (run_concurrent if how == "together" else run_sequence)(list(tests))
+                auto_email(title)
+                pause()
+
+
+# ── RAM fault finder and memtest86+ ────────────────────────────────────────────
+
+def installed_sticks() -> list[dict]:
+    """Slot and a recognizable identity for every stick the BIOS reports."""
+    rc, out = bc.run_capture(["dmidecode", "-t", "memory"], timeout=20)
+    sticks = []
+    for block in re.split(r"\n\s*\n", out if rc == 0 else ""):
+        f = dict(re.findall(r"^\s*([^:\n]+):[ \t]*(.*)$", block, re.M))
+        if "Memory Device" not in block or not re.match(r"\d", f.get("Size", "")):
+            continue
+        serial = f.get("Serial Number", "").strip()
+        usable = bool(serial.strip("0Ff ")) and "not specified" not in serial.lower() and "unknown" not in serial.lower()
+        sticks.append({"slot": f.get("Locator", "?").strip(), "serial": serial if usable else "",
+                       "part": f.get("Part Number", "?").strip()})
+    return sticks
+
+
+def save_finder(started: str) -> None:
+    result = rff.diagnose(STATE.get("ram_finder", []))
+    checks = [bc.check("Cause", result["status"], f"{result['finding']}. Next: {result['next']}")]
+    checks += [bc.check(f"Run {n}", "INFO", rff.describe(r)) for n, r in enumerate(STATE["ram_finder"], 1)]
+    record("ramfinder", {"verdict": result["status"], "checks": checks, "artifacts": {}, "metrics": {}, "duration_s": 0,
+                         "exit_code": None}, "fault finder", started)
+    finish()
+
+
+def fault_finder_menu() -> None:
+    while True:
+        header("RAM fault finder")
+        runs = STATE.setdefault("ram_finder", [])
+        print("""
+  Finds which stick, slot or setting causes RAM errors. Each round tests the
+  sticks that are installed now, then says what to change. Shut the PC down
+  and unplug it before moving a stick, then reopen this job with
+  P) Open a previous session.
+""")
+        for n, r in enumerate(runs, 1):
+            print(f"   Run {n}: {rff.describe(r)}")
+        if runs:
+            d = rff.diagnose(runs)
+            print(f"\n   {bc.ICONS.get(d['status'], '')} {d['finding']}\n   Next: {d['next']}")
+        print("\n   T) Test the sticks installed now    U) Undo the last run\n   C) Clear all runs (after a repair)   0) Back")
+        c = ask("\nChoose").lower()
+        if c in ("", "0", "q"):
+            return
+        if c == "u" and runs and yes(f"Remove run {len(runs)}?"):
+            runs.pop()
+            if runs:
+                save_finder(f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S}")
+            else:
+                STATE["stages"].pop("ramfinder", None)
+                finish()
+        elif c == "c" and runs and yes("Clear every run? Do this after the faulty part is replaced."):
+            runs.clear()
+            STATE["stages"].pop("ramfinder", None)
+            finish()
+        elif c == "t":
+            if os.geteuid() != 0:
+                print("  This needs sudo. Restart with: sudo python3 bench_menu.py")
+                pause()
+                continue
+            sticks = installed_sticks()
+            if not sticks:
+                print("  The BIOS lists no sticks, so runs cannot be compared.")
+                pause()
+                continue
+            print("\n  Give each stick a label you can write on it, such as 'stick 1'. Use the same label every time.")
+            known = STATE.setdefault("ram_labels", {})
+            used: list[dict] = []
+            for s in sticks:
+                guess = known.get(s["serial"], "") if s["serial"] else ""
+                label = ""
+                while not label or label in [u["id"] for u in used]:
+                    label = ask(f"  {s['slot']}: {s['part']} {s['serial'] or '(no serial)'} - label", guess)
+                    guess = ""
+                if s["serial"]:
+                    known[s["serial"]] = label
+                used.append({"slot": s["slot"], "id": label})
+            xmp = yes("  Is XMP/EXPO on in the BIOS?")
+            test = "ramsat" if not yes("  Use the longer memtester test instead of controller traffic?") else "ram"
+            started = f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S}"
+            old = STATE["stages"].get(test, {}).get("started")
+            run_sequence([test], mode="fault finder")
+            stage = STATE["stages"].get(test, {})
+            if not stage or stage.get("started") == old:
+                pause()
+                continue
+            # A run without a FAIL on memory itself counts as clean: heat or speed notes are not RAM errors.
+            memory = [k for k in stage.get("checks", []) if re.search(r"traffic|memtester|vm load|memory/hardware|kernel hardware", k["name"], re.I)]
+            verdict = ("FAIL" if any(k["status"] == "FAIL" for k in memory) else
+                       "PASS" if memory and all(k["status"] in ("PASS", "INFO") for k in memory) else "INCOMPLETE")
+            runs.append({"sticks": used, "xmp": xmp, "verdict": verdict, "started": started, "test": test})
+            save_finder(started)
+            pause()
+
+
+def memtest86_menu() -> None:
+    header("memtest86+ (boot test)")
+    present = any(os.path.exists(p) for p in ("/boot/memtest86+/memtest86x64.efi", "/boot/memtest86+/memtest.efi",
+                                              "/boot/memtest86+/memtest.bin"))
+    print(f"""
+  Tests all of the RAM, including the part Linux is using. It runs before
+  the operating system starts, so this console cannot start it or read its result.
+
+   1. Save your work and restart the PC.
+   2. In the boot menu choose the memtest86+ entry. Turn Secure Boot off if it will not start.
+   3. Let it finish at least one full pass; four or more for an intermittent fault.
+   4. Come back here, reopen this job, and enter the pass and error counts.
+
+  memtest86+ on this PC: {'installed' if present else 'NOT found (sudo pacman -S memtest86+-efi, then sudo update-grub)'}
+""")
+    if not yes("Enter a result now?"):
+        return
+    passes, errors = ask("Full passes completed"), ask("Errors shown")
+    if not passes.isdigit() or not errors.isdigit():
+        print("  Both must be whole numbers; nothing was saved.")
+        pause()
+        return
+    where = ask("Failing address or test number (Enter to skip)") if int(errors) else ""
+    status = "FAIL" if int(errors) else ("PASS" if int(passes) else "REVIEW")
+    detail = f"{errors} error(s) in {passes} full pass(es), entered by the technician" + (f"; {where}" if where else "")
+    ensure_session()
+    record("memtest86", {"verdict": status, "checks": [bc.check("Boot Memory Test", status, detail)], "artifacts": {},
+                         "metrics": {}, "duration_s": 0, "exit_code": None}, "boot test",
+           f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S}")
+    finish()
+    print("  Saved.")
+    pause()
+
+
 def main_menu() -> None:
     global SESSION, STATE
     while True:
@@ -1041,7 +1353,10 @@ def main_menu() -> None:
    3) Run tests in sequence
    4) Run tests at the same time
    5) Whole-system stress test (CPU + RAM + storage + GPU together)
-   6) Quick full check (every test in order with the current profile)
+   6) Quick full check (every main test in order with the current profile)
+   G) Test groups (CPU deep, RAM deep, crash hunt, XMP stability, your own...)
+   F) RAM fault finder (which stick, slot or setting is bad)
+   B) memtest86+ boot test (instructions and result)
    7) View results
    8) Export findings report (Markdown + printable HTML)
    9) Technician notes
@@ -1057,22 +1372,22 @@ def main_menu() -> None:
             edit_job()
         elif c == "2":
             header("Run a single test")
-            keys = pick_many(ORDER, "Test to run")
+            keys = pick_many(PICKABLE, "Test to run")
             if keys:
                 run_sequence(keys[:1])
                 auto_email(TESTS[keys[0]][0])
                 pause()
         elif c == "3":
             header("Run tests in sequence")
-            keys = pick_many(ORDER, "Tests to run, in the order typed")
+            keys = pick_many(PICKABLE, "Tests to run, in the order typed")
             if keys:
                 run_sequence(keys)
                 auto_email(", ".join(TESTS[k][0] for k in keys))
                 pause()
         elif c == "4":
             header("Run tests at the same time")
-            print("  Good pairs: RAM + GPU, CPU + GPU, CPU + RAM. One GPU test at a time.\n")
-            keys = pick_many([k for k in ORDER if k not in ("soak", "gpufan")], "Tests to run together")
+            print("  Good pairs: RAM + GPU, CPU + GPU, CPU + RAM. One GPU test and one RAM-filling test at a time.\n")
+            keys = pick_many([k for k in PICKABLE if k not in SOLO], "Tests to run together")
             if keys:
                 run_concurrent(keys)
                 auto_email(" + ".join(TESTS[k][0] for k in keys) + " (together)")
@@ -1101,6 +1416,12 @@ def main_menu() -> None:
                 run_sequence(keys, mode="full check")
                 auto_email("quick full check")
                 pause()
+        elif c == "g":
+            groups_menu()
+        elif c == "f":
+            fault_finder_menu()
+        elif c == "b":
+            memtest86_menu()
         elif c == "7":
             results_menu()
         elif c == "8":

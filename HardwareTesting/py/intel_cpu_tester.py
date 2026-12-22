@@ -54,9 +54,9 @@ PROFILES = {
 TEMP_REVIEW_MARGIN_C = 5      # REVIEW when the peak is within this many C of TjMax
 BOOST_MIN_FRACTION = 0.90     # single-thread peak clock must reach this share of the rated max
 # Raptor Lake-S desktop (family 6, model 183): Intel's instability mitigations
-# shipped in microcode 0x129 / 0x12B; older revisions should be updated first.
+# shipped in microcode 0x129, 0x12B and 0x12F; older revisions should be updated first.
 RPL_S_MODEL = 183
-RPL_S_MIN_MICROCODE = 0x12B
+RPL_S_MIN_MICROCODE = 0x12F
 
 CPU_ROOT = "/sys/devices/system/cpu"
 RAPL_PKG = "/sys/class/powercap/intel-rapl:0"

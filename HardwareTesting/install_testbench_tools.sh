@@ -20,6 +20,8 @@ MEMTEST_VULKAN_REPO="https://github.com/GpuZelenograd/memtest_vulkan.git"
 MEMTEST_VULKAN_COMMIT="fd9ff59cde85cf11e25263e3f32d7adae0ba5e3b"
 GPU_BURN_REPO="https://github.com/wilicc/gpu-burn.git"
 GPU_BURN_COMMIT="0d19c94dcb2e9b6858b7586a4c327674cd67113b"
+STRESSAPPTEST_REPO="https://github.com/stressapptest/stressapptest.git"
+STRESSAPPTEST_COMMIT="73b9df227e89cd52b09852056843610722b7b7ae"
 
 checkout_pinned_source() {
   local source_dir="$1"
@@ -156,20 +158,20 @@ patch_gpu_burn_makefile_if_needed() {
   printf "%s\n" "$preview" | grep -E 'nvcc|std=c\+\+|allow-unsupported|I/' | head -10 || true
 }
 echo
-echo "[1/7] Updating package database and installing core tools..."
+echo "[1/8] Updating package database and installing core tools..."
 sudo pacman -Syu --needed
 
 sudo pacman -S --needed \
   base-devel git make gcc cmake ninja pkgconf rust cargo curl unzip jq \
   python python-pip \
-  stress-ng fio memtester sysbench \
+  stress-ng fio memtester sysbench libaio 7zip openssl \
   inxi dmidecode smartmontools nvme-cli pciutils usbutils \
   lm_sensors lshw hwinfo util-linux \
   vulkan-tools mesa-utils vkmark glmark2 \
   intel-gpu-tools nvtop
 
 echo
-echo "[2/7] Installing AMD Radeon diagnostic tools..."
+echo "[2/8] Installing AMD Radeon diagnostic tools..."
 if ! sudo pacman -S --needed \
   mesa vulkan-radeon \
   amdsmi amdgpu_top radeontop; then
@@ -178,7 +180,7 @@ if ! sudo pacman -S --needed \
 fi
 
 echo
-echo "[3/7] Installing NVIDIA diagnostic tools..."
+echo "[3/8] Installing NVIDIA diagnostic tools..."
 if ! sudo pacman -S --needed \
   nvidia-utils cuda opencl-nvidia; then
   echo "WARN: One or more NVIDIA/CUDA packages failed to install."
@@ -194,7 +196,7 @@ else
 fi
 
 echo
-echo "[4/7] Building and installing memtest_vulkan..."
+echo "[4/8] Building and installing memtest_vulkan..."
 mkdir -p "$PNWC_SRC_DIR"
 cd "$PNWC_SRC_DIR"
 
@@ -205,7 +207,7 @@ cargo build --release
 sudo install -m 755 target/release/memtest_vulkan /usr/local/bin/memtest_vulkan
 
 echo
-echo "[5/7] Building and installing gpu-burn..."
+echo "[5/8] Building and installing gpu-burn..."
 
 mkdir -p "$PNWC_SRC_DIR"
 
@@ -289,19 +291,34 @@ else
 fi
 
 echo
-echo "[6/7] Sensor detection reminder..."
+echo "[6/8] Building and installing stressapptest..."
+# Used by ram_deep_tester.py. Built outside the checkout so the pinned source stays clean.
+if checkout_pinned_source "$PNWC_SRC_DIR/stressapptest" \
+     "$STRESSAPPTEST_REPO" "$STRESSAPPTEST_COMMIT" \
+   && mkdir -p "$PNWC_SRC_DIR/stressapptest-build" \
+   && cd "$PNWC_SRC_DIR/stressapptest-build" \
+   && ../stressapptest/configure \
+   && make -j"$(nproc)"; then
+  sudo install -m 755 src/stressapptest /usr/local/bin/stressapptest
+else
+  echo "WARN: stressapptest was not built. The RAM controller traffic test will use stress-ng instead."
+fi
+cd "$PNWC_SRC_DIR"
+
+echo
+echo "[7/8] Sensor detection reminder..."
 echo "Run this once interactively if sensors are missing or incomplete:"
 echo "  sudo sensors-detect --auto"
 echo "Then verify:"
 echo "  sensors"
 
 echo
-echo "[7/7] Tool verification..."
+echo "[8/8] Tool verification..."
 echo
 echo "== Core tools =="
 for bin in \
   python git make gcc cmake ninja cargo rustc curl jq unzip \
-  inxi dmidecode sysbench memtester fio stress-ng \
+  inxi dmidecode sysbench memtester fio stress-ng 7z openssl \
   smartctl nvme sensors lspci lsusb lshw hwinfo \
   glmark2 vkmark vulkaninfo glxinfo intel_gpu_top nvtop; do
   printf "%-22s %s\n" "$bin" "$(command -v "$bin" || echo '❌ NOT FOUND')"
@@ -337,7 +354,7 @@ done
 
 echo
 echo "== Optional/manual tools =="
-for bin in mprime kdiskmark phoronix-test-suite GpuTest s-tui turbostat; do
+for bin in stressapptest mprime kdiskmark phoronix-test-suite GpuTest s-tui turbostat; do
   printf "%-22s %s\n" "$bin" "$(command -v "$bin" || echo 'optional / not installed')"
 done
 

@@ -498,7 +498,9 @@ For hands-on work, `bench_menu.py` puts every test behind a menu: run one test, 
 sudo python3 py/bench_menu.py
 ```
 
-The unattended runner below runs the same tests and writes the same session format.
+It also has ready-made test groups (CPU deep, RAM deep, crash hunt, XMP stability and more), your own saved groups, and a RAM fault finder that tracks stick and slot swaps. See [Test Groups](./py/README.md#test-groups).
+
+The unattended runner below covers the main tests and writes the same session format. The CPU and RAM deep tests run from the console or their own scripts.
 
 ### 13.1 Staged Bench Runner (`bench_run.py`)
 

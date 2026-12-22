@@ -141,8 +141,16 @@ REQUIRED_TOOLS = {
     "gpu": ["glmark2", "vkmark", "vulkaninfo", "glxinfo", "memtest_vulkan"],
     "storage": ["smartctl", "lsblk"],
     "soak": ["stress-ng", "fio", "memtester", "sensors"],
+    **{k: ["stress-ng", "taskset"] for k in ("cpucores", "cpuswing", "cpucache")},
+    "cpuverify": ["stress-ng", "openssl"],
+    "cpuvector": ["stress-ng", "mprime"],
+    "cputorture": ["mprime"],
+    "cpubench": ["7z", "sysbench", "openssl"],
+    **{k: ["stress-ng", "dmidecode"] for k in ("ramspd", "rambw", "rampatterns", "ramretention", "ramhot")},
+    "ramsat": ["stress-ng", "stressapptest"],
+    "ramimc": ["mprime"],
 }
-OPTIONAL_TOOLS = ["mprime", "gpu-burn", "nvidia-smi", "inxi", "turbostat", "nvtop"]
+OPTIONAL_TOOLS = ["mprime", "stressapptest", "7z", "gpu-burn", "nvidia-smi", "inxi", "turbostat", "nvtop"]
 
 
 def stage_inventory(session: str, stages: list[str]) -> dict:

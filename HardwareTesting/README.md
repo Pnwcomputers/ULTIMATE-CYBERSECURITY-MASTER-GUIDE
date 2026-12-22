@@ -153,8 +153,10 @@ Modular Python scripts that orchestrate CLI tools, stream output live, and compi
 | `nvidia_gpu_tester.py`     | Dedicated NVIDIA GPU diagnostic with `nvidia-smi` telemetry and rigorous load testing              |   ❌  |
 | `gpu_fan_test.py`          | NVIDIA automatic-vs-max fan comparison - shows whether a GPU fault is heat-related                 |   ✅  |
 | `standalone_ram_tester.py` | RAM inventory, bandwidth and parallel multi-pass stability testing with a verdict                  |   ✅  |
+| `cpu_deep_tester.py`       | CPU deep tests - per-core cycling, load swings, vector math, caches, same-answer check, speed, power |   ✅  |
+| `ram_deep_tester.py`       | RAM deep tests - SPD readout, channel check, `stressapptest`, patterns, retention, hot memory      |   ✅  |
 | `intel_cpu_tester.py`      | Intel CPU staged diagnostic - verified load, boost check, P/E-core clusters, thermal telemetry     |   ✅  |
-| `bench_menu.py`            | Menu console - run tests singly, in sequence or together, whole-system stress, findings report     |   ✅  |
+| `bench_menu.py`            | Menu console - run tests singly, in groups or together, RAM fault finder, findings report          |   ✅  |
 | `bench_run.py`             | Staged runner - inventory, SMART, CPU, RAM, GPU and soak in one gated, unattended session          |   ✅  |
 | `stress_soak.py`           | Reliability burn-in - simultaneous CPU/RAM/storage/GPU load with continuous thermal logging        |   ✅  |
 
@@ -359,7 +361,7 @@ python3 py/nvidia_gpu_tester.py --client "Client Name" --gpu-burn
 sudo python3 py/bench_menu.py
 ```
 
-Pick tests from menus, run them one at a time, in sequence or together, run the whole-system stress, and export a findings report (Markdown and printable HTML). See [`py/README.md`](./py/README.md#bench_menupy-v10---menu-console) for the desktop shortcut.
+Pick tests from menus, run them one at a time, in sequence or together, run the whole-system stress, and export a findings report (Markdown and printable HTML). See [`py/README.md`](./py/README.md#bench_menupy-v11---menu-console) for the desktop shortcut.
 
 ### Data Recovery Console
 

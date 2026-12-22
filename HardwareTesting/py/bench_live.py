@@ -302,6 +302,12 @@ def estimate_s(stage: str, cmd: list[str] | None) -> int:
                     "extended": (60, 60, 1800, 900, 600, 120)}[_arg(cmd, "--profile", "standard")]
             idle, single, mixed, matrix, cluster, cool = prof
             return idle + single + mixed + matrix + 2 * cluster + cool + int(_arg(cmd, "--mprime", 0)) + 30
+        if script in ("cpu_deep_tester.py", "ram_deep_tester.py"):
+            # Imported here: only these two need it, and they load the whole test engine.
+            import importlib
+            import deep_common
+            mod = importlib.import_module(script[:-3])
+            return deep_common.estimate(mod.durations(), _arg(cmd, "--tests", "").split(","), _arg(cmd, "--level", "standard"))
         if script == "standalone_ram_tester.py":
             size = _arg(cmd, "--size", "auto")
             passes = int(_arg(cmd, "--passes", 1))
