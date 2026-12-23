@@ -634,7 +634,7 @@ sudo python3 stress_soak.py --mode standard --client "Client Name" --fio-dir /mn
 ### What IT Tests & How (V1.1 Improvements)
 
 **Phase 1 - RAM validation (memtester)**
-Runs first with dedicated RAM. Any `FAILED` line is flagged immediately. If `memtester` finds errors, you know within the first few minutes rather than at the end of a 4-hour run.
+Runs first with dedicated RAM. Any `FAILURE` line is flagged immediately. If `memtester` finds errors, you know within the first few minutes rather than at the end of a 4-hour run.
 
 **Phase 2 - Combined stress soak (stress-ng + fio + glmark2)**
 - `stress-ng --cpu N --cpu-method all` - cycles every stressor method across all threads.
@@ -667,7 +667,7 @@ The report opens with a verdict table - one row per check. A single ❌ flags th
 
 | Result | Check | Detail |
 | :--- | :--- | :--- |
-| ✅ | RAM (memtester) | No FAILED lines detected |
+| ✅ | RAM (memtester) | No FAILURE lines detected |
 | ✅ | CPU Temperature | Peak 74.2°C (limit 100°C) |
 | ❌ | CPU Throttle Events | 12 events detected (threshold: 5) |
 | ✅ | Hardware Errors | None detected |
