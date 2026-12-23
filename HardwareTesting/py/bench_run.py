@@ -51,7 +51,7 @@ import bench_power as bp  # noqa: E402
 
 LIVE_EVERY_S = 15   # how often the live status block is printed during a test
 
-SCRIPT = "bench_run.py v1.1"
+SCRIPT = "bench_run.py v1.2"
 STAGE_ORDER = ["inventory", "storage", "cpu", "ram", "gpu", "soak"]
 GATING = {"cpu", "ram", "gpu"}
 NEEDS_ROOT = {"storage", "ram", "soak"}
@@ -345,7 +345,7 @@ def run_script_stage(stage: str, cmd: list[str], json_supported: bool, session: 
     print(f"    $ {' '.join(cmd[-12:]) if len(cmd) > 14 else ' '.join(cmd)}\n", flush=True)
     lock = threading.Lock()
     stop = threading.Event()
-    power = bp.start_recorder(session, stage)
+    power = bp.start_recorder(session, stage, lambda: progress.phases.main)
     stats = bl.LiveStats(power)
 
     def ticker():
@@ -373,6 +373,8 @@ def run_script_stage(stage: str, cmd: list[str], json_supported: bool, session: 
         try:
             for line in proc.stdout:
                 progress.phases.feed(line)
+                if power:
+                    power.feed_line(line)
                 with lock:
                     sys.stdout.write("  | " + line)
                     sys.stdout.flush()
@@ -480,6 +482,9 @@ def write_summary(session: str, state: dict, planned: list[str], verdict: str) -
         warn = [f"- {w}" for w in bp.report_warnings({s: state["stages"].get(s) for s in planned})]
         power_md = "\n## PSU Power\n\n" + "\n".join("| " + " | ".join(r) + " |" for r in table) + \
                    f"\n\n{bp.REPORT_NOTE}\n" + ("\n" + "\n".join(warn) + "\n" if warn else "")
+    for heading, head, detail, note in bp.detail_tables({s: state["stages"].get(s) for s in planned}):
+        table = [head, [":---"] * len(head), *[[str(c).replace("|", "/") for c in r] for r in detail]]
+        power_md += f"\n### {heading}\n\n" + "\n".join("| " + " | ".join(r) + " |" for r in table) + f"\n\n{note}\n"
     client_line = f"**Prepared For:** {state['client']}\n" if state.get("client") else ""
     stopped = ""
     if state.get("stopped_after"):

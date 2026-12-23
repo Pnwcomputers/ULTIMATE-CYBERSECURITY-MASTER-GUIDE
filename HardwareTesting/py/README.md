@@ -42,11 +42,11 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 
 | Script | Purpose | Requires sudo |
 | :--- | :--- | :---: |
-| [`bench_menu.py`](#bench_menupy-v12---menu-console) | **Menu console** - pick tests to run singly, in sequence or at the same time, run the whole-system stress, and export a findings report | ✅ |
+| [`bench_menu.py`](#bench_menupy-v13---menu-console) | **Menu console** - pick tests to run singly, in sequence or at the same time, run the whole-system stress, and export a findings report | ✅ |
 | [`bench_mail.py`](#emailing-reports) | **Report mailer** - emails a finished session (summary, reports and a zip of the session) through Proton Mail Bridge or any SMTP server | ❌ |
 | `bench_monitor.py` | **Live monitor** - full-screen temperatures, load, clocks, power, VRAM, drive throughput and test progress | ❌ |
 | [`bench_power.py`](#psu-power-meter-elmorlabs-pmd2) | **PSU power meter** - live and logged voltage, current and power on every PSU cable, from an ElmorLabs PMD2 on USB | ❌ |
-| [`bench_run.py`](#bench_runpy-v11---staged-runner) | **Staged runner** - inventory, SMART, CPU, RAM, GPU and soak in one gated, unattended session with a combined summary | ✅ |
+| [`bench_run.py`](#bench_runpy-v12---staged-runner) | **Staged runner** - inventory, SMART, CPU, RAM, GPU and soak in one gated, unattended session with a combined summary | ✅ |
 | [`intel_cpu_tester.py`](#intel_cpu_testerpy-v10) | Intel CPU staged diagnostic - verified load, boost check, P/E-core clusters, thermal and power telemetry | ✅ |
 | [`full_hw_suite.py`](#full_hw_suitepy-v20) | Full diagnostic pass - system info, CPU, RAM, storage, GPU | ✅ |
 | [`standalone_gpu_tester.py`](#standalone_gpu_testerpy-v21) | Universal GPU benchmark (OpenGL/Vulkan validation, memtest, kernel fault scanning) | ❌ |
@@ -134,7 +134,7 @@ Any `❌ NOT FOUND` line means that tool needs to be installed before running th
 
 ---
 
-## `bench_menu.py` (V1.2) - Menu Console
+## `bench_menu.py` (V1.3) - Menu Console
 
 Menu-driven front end for everything below. Start it, enter the job details (client, ticket, device, technician), then pick what to run:
 
@@ -227,6 +227,9 @@ If an [ElmorLabs PMD2](https://elmorlabs.com/product/elmorlabs-pmd2/) sits betwe
 - log one row per second to `power_<test>.csv` in the session folder, built from about 50 readings a second
 - add average and peak watts and the lowest voltages to `SUMMARY.md` and the findings report
 
+- split those figures by test phase, such as idle, single-core and all-core load
+- keep the readings from the 10 seconds before any error a tool or the kernel reports, with the phase it happened in
+
 Without a meter, everything runs as before.
 
 A normal user needs access to the serial port. On Manjaro or Arch run this once, then log out and back in (on Debian or Ubuntu the group is `dialout`):
@@ -249,6 +252,16 @@ How to read the figures:
 - **Anything with its own PSU cable** that bypasses the meter, such as SATA drives or fans, is not counted.
 - **"Not in use"** means an input never passed 0.05 A.
 - A voltage outside the ATX ±5 % range is listed as a warning. It **does not change a test's PASS, REVIEW or FAIL result**: these are quick readings from a bench meter, so confirm a suspect rail with a multimeter or oscilloscope before condemning a PSU.
+
+How to use the error snapshots:
+
+- They are taken when `memtester`, `stressapptest`, `memtest_vulkan`, `gpu-burn`, `mprime` or `stress-ng` prints a real error, or when the kernel logs a hardware error, crash or NVIDIA Xid. Repeats within 10 seconds count as one event.
+- **A voltage out of range** just before the error points to the PSU or its cables. Check those first.
+- **Voltages in range** make a PSU fault less likely but do not rule it out: about 50 readings a second can miss very short dips.
+- The time shown is when the error was **reported**. Some tools report late, so look at the rows around it in `power_<test>.csv` too.
+- Failures that are only worked out at the end of a test, such as a score or temperature limit, get no snapshot. Use the phase table for those.
+- If the PC switches off suddenly there is no report, but the CSV is saved to disk every 5 seconds, so its last rows show the power draw shortly before.
+- When tests run together, the phase column lists what each test was doing. One meter cannot split the power between them.
 
 The script only sends read commands and never changes the meter's calibration or settings. The PMD2X uses a different data format and is not supported.
 
@@ -323,7 +336,7 @@ A VRAM fault is worth confirming twice: once cold and once after 10-15 minutes o
 
 ---
 
-## `bench_run.py` (V1.1) - Staged Runner
+## `bench_run.py` (V1.2) - Staged Runner
 
 Runs the bench scripts as one unattended, gated sequence and collects everything in a single session folder. This is the normal way to test a machine; the individual scripts remain available for targeted reruns.
 
@@ -634,7 +647,7 @@ sudo python3 stress_soak.py --mode standard --client "Client Name" --fio-dir /mn
 ### What IT Tests & How (V1.1 Improvements)
 
 **Phase 1 - RAM validation (memtester)**
-Runs first with dedicated RAM. Any `FAILED` line is flagged immediately. If `memtester` finds errors, you know within the first few minutes rather than at the end of a 4-hour run.
+Runs first with dedicated RAM. Any `FAILURE` line is flagged immediately. If `memtester` finds errors, you know within the first few minutes rather than at the end of a 4-hour run.
 
 **Phase 2 - Combined stress soak (stress-ng + fio + glmark2)**
 - `stress-ng --cpu N --cpu-method all` - cycles every stressor method across all threads.
@@ -667,7 +680,7 @@ The report opens with a verdict table - one row per check. A single ❌ flags th
 
 | Result | Check | Detail |
 | :--- | :--- | :--- |
-| ✅ | RAM (memtester) | No FAILED lines detected |
+| ✅ | RAM (memtester) | No FAILURE lines detected |
 | ✅ | CPU Temperature | Peak 74.2°C (limit 100°C) |
 | ❌ | CPU Throttle Events | 12 events detected (threshold: 5) |
 | ✅ | Hardware Errors | None detected |

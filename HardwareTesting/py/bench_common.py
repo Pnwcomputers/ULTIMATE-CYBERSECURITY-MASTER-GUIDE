@@ -144,6 +144,18 @@ def run_capture(cmd, timeout: int = 30, env: dict | None = None) -> tuple[int | 
 
 
 _children: list[subprocess.Popen] = []
+# Output lines that mean a workload just reported a real error. These are the exact forms each tool
+# prints, so healthy lines ("errors: 0", "failed: 0") and instructions that mention failures do not match.
+ERROR_LINE_RE = re.compile("|".join((
+    r"FAILURE: (0x)?[0-9a-f]+ != ",                                  # memtester
+    r"Error found\. Mode",                                           # memtest_vulkan
+    r"\bGPU \d+: *FAULTY", r"proc'd:.*\berrors: *[1-9]",             # gpu-burn
+    r"FATAL ERROR:", r"Hardware failure detected", r"Possible hardware failure",   # mprime
+    r"Report Error: ", r"Hardware Error: miscompare",                # stressapptest
+    r"stress-ng: fail:", r"VK_ERROR_DEVICE_LOST",
+)), re.IGNORECASE)
+HIDDEN_ERROR_LINES = 20     # error lines printed even when a tester filters its output
+
 _children_lock = threading.Lock()
 
 
@@ -176,7 +188,7 @@ def run_stream(cmd: list[str], timeout: float, label: str = "", echo=None,
     Run a long command, streaming its output. Returns (lines, returncode, timed_out).
 
     echo: None prints every line; a tuple prints only lines containing one of
-    its substrings; False prints nothing. The child gets its own process group
+    its substrings; False prints nothing. Real error lines are always shown. The child gets its own process group
     so a timeout or stop_event kills the whole tree.
     """
     lines: list[str] = []
@@ -190,14 +202,19 @@ def run_stream(cmd: list[str], timeout: float, label: str = "", echo=None,
         _children.append(proc)
 
     prefix = f"    [{label}] " if label else "    "
+    hidden = 0
 
     def _reader():
+        nonlocal hidden
         for raw in proc.stdout:
             line = raw.rstrip()
             lines.append(line)
-            if echo is False or not line.strip():
+            if not line.strip():
                 continue
-            if echo is None or any(k in line for k in echo):
+            if echo is None or (echo and any(k in line for k in echo)):
+                print(prefix + line, flush=True)
+            elif hidden < HIDDEN_ERROR_LINES and ERROR_LINE_RE.search(line):
+                hidden += 1             # shown as it happens, so the bench console can time it
                 print(prefix + line, flush=True)
 
     reader = threading.Thread(target=_reader, daemon=True)

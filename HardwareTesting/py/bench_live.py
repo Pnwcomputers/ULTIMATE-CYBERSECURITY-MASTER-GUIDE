@@ -274,13 +274,41 @@ _PHASE_RE = re.compile(r"^\s*(?:\|\s*)?\[(?!OK\]|!\]|REPORT\]|\d+/\d+\]\s*$)([^\
 _PHASE_ALT = re.compile(r"^\s*(PHASE \d+\s*[—-].{0,60}|STAGE: .{0,40})")
 
 
+_MAIN_RE = re.compile(r"^\[(?!OK\]|!\]|i\]|\+\])([^\]]{1,80})\]\s*(.*)")     # testers start real headers in column 0
+_TRAILING = re.compile(r"\s*\((?:start )?\d[^)]*\)\s*$|\.\.\.\s*$")          # "(9m 00s)", "(start 27C, ...)", "..."
+
+
 class PhaseTracker:
-    """Remembers the most recent phase header a tester printed, e.g. '[2/6] Vulkan VRAM test'."""
+    """
+    Follows the phase headers a tester prints. ``phase`` is the latest header-like line, for display.
+    ``main`` is the test phase proper, without tool chatter such as '[texture] ...', for grouping results.
+    """
 
     def __init__(self):
         self.phase = ""
+        self.main = ""
+        self._outer = ""
+
+    def _feed_main(self, line: str) -> None:
+        m = _PHASE_ALT.match(line)
+        if m:
+            self.main = _TRAILING.sub("", m.group(1).strip())
+            self._outer = self.main if line[:1].strip() else ""      # the fan test nests a whole tester in each PHASE
+            return
+        m = _MAIN_RE.match(line)
+        if not m:
+            return
+        title, rest = m.group(1).strip(), m.group(2)
+        if title == "REPORT":
+            name = "Writing the report"
+        elif re.fullmatch(r"\d+(/\d+)?", title):
+            name = _TRAILING.sub("", rest) or title
+        else:
+            name = title
+        self.main = (f"{self._outer} > {name}" if self._outer else name)[:90]
 
     def feed(self, line: str) -> None:
+        self._feed_main(line)
         m = _PHASE_RE.match(line)
         if m:
             self.phase = f"[{m.group(1)}] {m.group(2)}".strip()[:72]

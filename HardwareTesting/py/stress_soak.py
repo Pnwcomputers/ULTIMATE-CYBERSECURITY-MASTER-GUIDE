@@ -524,14 +524,14 @@ class KernelWatcher:
 
 def run_memtester(gb: int, passes: int, poller: SensorPoller) -> dict:
     """
-    Run memtester for RAM validation. Streams output live so FAILED lines
+    Run memtester for RAM validation. Streams output live so FAILURE lines
     are visible immediately. Returns result dict.
     """
     print(f"\n{'─'*60}")
     print(f"  PHASE 1 — RAM Validation")
     print(f"  memtester {gb}G × {passes} pass(es)")
     print(f"  Every test line ending with 'ok' is good.")
-    print(f"  Any 'FAILED' line = bad RAM or unstable XMP/EXPO.")
+    print(f"  Any 'FAILURE' line = bad RAM or unstable XMP/EXPO.")
     print(f"{'─'*60}\n")
 
     result = {
@@ -558,10 +558,10 @@ def run_memtester(gb: int, passes: int, poller: SensorPoller) -> dict:
                 lines.append(line)
                 # Print everything so operator can watch
                 if any(k in line for k in
-                       ["Loop", "Test", " ok", "FAILED", "Done",
+                       ["Loop", "Test", " ok", "FAILURE", "FAILED", "Done",
                         "memtester", "Memtester", "got"]):
                     print(f"  {line}")
-                if "FAILED" in line:
+                if "FAILURE" in line or "FAILED" in line:   # memtester prints "FAILURE: 0x... != 0x..."
                     failed_detected = True
                     result["failed_lines"].append(line)
 
@@ -964,9 +964,9 @@ def write_report(
     # RAM
     ram_pass = mt_result.get("passed", True) and mt_result.get("ran", True)
     ram_detail = (
-        "No FAILED lines detected"
+        "No FAILURE lines detected"
         if ram_pass else
-        f"{len(mt_result.get('failed_lines', []))} FAILED line(s) — bad stick or unstable XMP"
+        f"{len(mt_result.get('failed_lines', []))} FAILURE line(s) — bad stick or unstable XMP"
     )
     checks.append(("RAM (memtester)", ram_pass, ram_detail))
 
@@ -1201,7 +1201,7 @@ Full CSV: `{csv_path}`*
 
 **Result:** {'✅ PASSED — no bit errors detected' if mt_result.get('passed') else '❌ FAILED — bit errors detected'}
 
-### FAILED lines (if any)
+### FAILURE lines (if any)
 {cb}text
 {mt_failed}
 {cb}
