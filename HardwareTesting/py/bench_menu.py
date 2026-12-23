@@ -54,7 +54,7 @@ import bench_power as bp  # noqa: E402
 import bench_run as br  # noqa: E402
 import ram_fault_finder as rff  # noqa: E402
 
-SCRIPT = "bench_menu.py v1.2"
+SCRIPT = "bench_menu.py v1.3"
 
 # key: (menu title, description, needs root)
 TESTS = {
@@ -519,8 +519,8 @@ def run_sequence(keys: list[str], mode: str = "sequence") -> None:
                 time.sleep(br.SETTLE_S)
 
 
-def _feed_from_log(p: dict) -> None:
-    """Pick up the latest phase header from a background test's log file."""
+def _feed_from_log(p: dict, power: bp.PowerRecorder | None = None, source: str = "") -> None:
+    """Pick up phase headers and error lines from a background test's log file."""
     try:
         with open(p["log_path"], errors="replace") as fh:
             fh.seek(p.get("pos", 0))
@@ -528,8 +528,11 @@ def _feed_from_log(p: dict) -> None:
             p["pos"] = fh.tell()
     except OSError:
         return
-    for line in chunk.splitlines():
+    *lines, p["tail"] = (p.get("tail", "") + chunk).split("\n")      # keep a half-written line for next time
+    for line in lines:
         p["prog"].phases.feed(line)
+        if power:
+            power.feed_line(line, source)
 
 
 # ── Live monitor window ────────────────────────────────────────────────────────
@@ -626,7 +629,11 @@ def run_concurrent(keys: list[str]) -> None:
         signal.signal(signal.SIGINT, _stop_all)
         signal.signal(signal.SIGTERM, _stop_all)
 
-        power = bp.start_recorder(SESSION, "+".join(procs)) if procs else None
+
+        def phases_now() -> str:
+            return "; ".join(f"{TESTS[k][0]}: {p['prog'].phases.main or 'starting'}" for k, p in procs.items()
+                             if "prog" in p and "t1" not in p)
+        power = bp.start_recorder(SESSION, "+".join(procs), phases_now) if procs else None
         stats = bl.LiveStats(power)
         for key, p in procs.items():
             p["prog"] = bl.Progress(TESTS[key][0], bl.estimate_s(key, build_cmd(key, "x.json", quiet=True)[0]))
@@ -637,7 +644,7 @@ def run_concurrent(keys: list[str]) -> None:
                 if p["proc"].poll() is not None and "t1" not in p:
                     p["t1"] = time.time()
                     print(f"  ✔ {TESTS[key][0]} finished after {bl.fmt_s(p['t1'] - p['t0'])}", flush=True)
-                _feed_from_log(p)
+                _feed_from_log(p, power, TESTS[key][0])
             running = [p["prog"] for p in procs.values() if "t1" not in p]
             bl.write_live(SESSION, [r.as_dict() for r in running])
             if time.time() - last >= br.LIVE_EVERY_S:
@@ -645,6 +652,8 @@ def run_concurrent(keys: list[str]) -> None:
                 sys.stdout.write(bl.status_block(running, stats.sample()))
                 sys.stdout.flush()
             time.sleep(2)
+        for key, p in procs.items():        # whatever was written after the last look
+            _feed_from_log(p, power, TESTS[key][0])
         bl.clear_live(SESSION)
         power_summary = power.stop() if power else None
 
@@ -786,6 +795,10 @@ def build_report_blocks() -> tuple[list, str]:
         warnings = bp.report_warnings(stages, titles)
         if warnings:
             blocks.append(("ul", warnings))
+        for heading, head, rows, note in bp.detail_tables(stages, titles):
+            blocks.append(("h3", heading))
+            blocks.append(("table", head, rows))
+            blocks.append(("p", note))
 
     if job.get("notes"):
         blocks.append(("h2", "Technician notes"))
@@ -1124,6 +1137,10 @@ def results_menu() -> None:
                 print(f"   {label}: {path}")
         if st.get("power"):
             print("\n   PSU power (PMD2):\n      " + "\n      ".join(bp.summary_lines(st["power"])))
+            for heading, head, rows, _note in bp.detail_tables({key: st}, {key: TESTS[key][0]}):
+                print(f"\n   {heading}:")
+                for row in rows:
+                    print("      " + "; ".join(f"{h}: {c}" for h, c in zip(head[1:], row[1:]) if c != "-"))
         pause()
 
 

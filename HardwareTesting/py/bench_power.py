@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-bench_power.py — ElmorLabs PMD2 power meter support for the PNWC bench v1.0
+bench_power.py — ElmorLabs PMD2 power meter support for the PNWC bench v1.1
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Reads voltage, current and power on every PSU cable that passes through an
 ElmorLabs PMD2 connected to this PC by USB.
@@ -11,7 +11,9 @@ ElmorLabs PMD2 connected to this PC by USB.
 
 bench_menu.py and bench_run.py use PowerRecorder to log power during each
 test, and bench_monitor.py uses it for the live view. With no PMD2 plugged in
-they carry on without it.
+they carry on without it. During a test it also splits the figures by test phase,
+and when a tool or the kernel reports an error it keeps the readings from the
+seconds just before, to help tell a power problem from a bad part.
 
 The port is opened with a lock held for each request, so the monitor window
 and a running test can read the meter at the same time. Only read commands are
@@ -28,11 +30,13 @@ Standard library only (no pyserial).
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
 import errno
 import fcntl
 import glob
 import os
+import re
 import select
 import struct
 import sys
@@ -40,6 +44,9 @@ import termios
 import threading
 import time
 import tty
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bench_common as bc  # noqa: E402
 
 USB_ID = ("0483", "5740")               # generic STM32 serial ID, shared with other gadgets...
 USB_PRODUCT = "STM32 Virtual ComPort"   # ...so match the product name as well before sending anything
@@ -50,6 +57,12 @@ REPLY_TIMEOUT_S = 0.1
 LOCK_TIMEOUT_S = 0.5
 RETRY_OPEN_S = 5.0
 LOG_HZ = 50        # polling flat out drops replies; 50/s was reliable on the bench
+SNAPSHOT_S = 10    # readings kept from before a reported error
+RING_S = 40        # how far back an error noticed late can still be looked up
+KERNEL_POLL_S = 5
+MAX_EVENTS = 20    # error snapshots kept per test
+MAX_PHASES = 60
+MIN_PHASE_S = 1.0  # shorter phases are left out of the reports
 IDLE_A = 0.05      # an input that never passes this current is reported as not in use
 RAIL_TOLERANCE = 0.05   # ATX design guide: +/-5 % on the main rails
 
@@ -219,12 +232,13 @@ class _Totals:
             self.watts[g]["sum"] += w
             self.watts[g]["max"] = max(self.watts[g]["max"], w)
 
-    def summary(self) -> dict:
+    def summary(self, in_use: set[str] | None = None) -> dict:
+        """in_use: inputs known to carry load, so one that has lost its current is still judged."""
         n = max(self.n, 1)
         rails = {}
         for key, label, _group, nominal in RAILS:
             r = self.rails[key]
-            used = r["a_max"] >= IDLE_A
+            used = self.n > 0 and (key in in_use if in_use is not None else r["a_max"] >= IDLE_A)
             low, high = nominal * (1 - RAIL_TOLERANCE), nominal * (1 + RAIL_TOLERANCE)
             rails[key] = {"label": label, "in_use": used, "v_min": r["v_min"], "v_max": r["v_max"],
                           "v_avg": round(r["v_sum"] / n, 3), "a_avg": round(r["a_sum"] / n, 3),
@@ -235,14 +249,40 @@ class _Totals:
                           for g, t in self.watts.items()}}
 
 
-CSV_FIELDS = ["time", "samples", *[f"{g}_w_{s}" for g in ("total", *GROUPS) for s in ("avg", "max")],
+KERNEL_RE = re.compile("|".join(f"(?:{p})" for p in (
+    *bc.HW_FAULT_PATTERNS, *bc.INSTABILITY_PATTERNS, r"NVRM: Xid", r"amdgpu.*(ring .* timeout|GPU reset)")), re.IGNORECASE)
+KERNEL_IGNORE_RE = re.compile("|".join(bc.THROTTLE_PATTERNS), re.IGNORECASE)
+
+
+def kernel_errors(since: float) -> list[tuple[float, str]]:
+    """(time, message) of kernel hardware or crash messages after ``since``; empty if the journal is unreadable."""
+    rc, out = bc.run_capture(["journalctl", "-k", "--no-pager", "-o", "short-unix", "--since", f"@{int(since)}"], timeout=15)
+    found = []
+    for line in out.splitlines() if rc == 0 else []:
+        stamp, _, rest = line.partition(" ")
+        try:
+            when = float(stamp)
+        except ValueError:
+            continue
+        if when > since and KERNEL_RE.search(rest) and not KERNEL_IGNORE_RE.search(rest):
+            found.append((when, rest.partition("kernel: ")[2] or rest))
+    return found
+
+
+CSV_FIELDS = ["time", "phase", "samples", *[f"{g}_w_{s}" for g in ("total", *GROUPS) for s in ("avg", "max")],
               *[f"{k}_{s}" for k, *_rest in RAILS for s in ("v_min", "a_avg", "w_avg")]]
 
 
 class PowerRecorder:
     """Polls the meter in the background; keeps run totals and, optionally, a per-second CSV."""
 
-    def __init__(self, hz: float = LOG_HZ, csv_path: str = "", port: str = ""):
+    def __init__(self, hz: float = LOG_HZ, csv_path: str = "", port: str = "", phase_of=None, watch_kernel: bool = False):
+        self._phase_of = phase_of or (lambda: "")
+        self._phases: dict[str, list] = {}          # name -> [_Totals, seconds]
+        self._ring = collections.deque(maxlen=int(RING_S * hz))     # (wall clock, phase, reading)
+        self._events: list[dict] = []
+        self._watch_kernel, self._kernel_seen = watch_kernel, time.time()
+        self._watcher: threading.Thread | None = None
         self.hz, self.csv_path, self.port = hz, csv_path, port
         self.error = ""
         self.dropped = 0
@@ -273,7 +313,59 @@ class PowerRecorder:
         self._started = time.monotonic()
         self._thread = threading.Thread(target=self._loop, daemon=True)
         self._thread.start()
+        if self._watch_kernel:
+            self._watcher = threading.Thread(target=self._watch, daemon=True)
+            self._watcher.start()
         return True
+
+    # Errors
+    def _poll_kernel(self) -> None:
+        for when, text in kernel_errors(self._kernel_seen):
+            self._kernel_seen = max(self._kernel_seen, when)
+            self.mark(text, "kernel", when)
+
+    def _watch(self) -> None:
+        while not self._stop.wait(KERNEL_POLL_S):
+            self._poll_kernel()
+            if self._csv is not None:
+                try:
+                    os.fsync(self._csv_fh.fileno())     # so the log survives a sudden power-off
+                except (OSError, ValueError):
+                    pass
+
+    def feed_line(self, line: str, source: str = "") -> None:
+        """Take a snapshot if this line of test output reports a real error."""
+        if bc.ERROR_LINE_RE.search(line):
+            self.mark(line.strip(), source or "test")
+
+    def mark(self, text: str, source: str, when: float | None = None) -> None:
+        """Keep the readings from just before an error. A burst from one source counts as one event."""
+        when = when or time.time()
+        with self._lock:
+            for ev in reversed(self._events):
+                if ev["source"] == source and abs(when - ev["last"]) <= SNAPSHOT_S:
+                    ev["last"], ev["count"] = max(ev["last"], when), ev["count"] + 1
+                    return
+            if len(self._events) >= MAX_EVENTS:
+                return
+            window = [(t, phase, r) for t, phase, r in self._ring if when - SNAPSHOT_S <= t <= when]
+            totals = _Totals()
+            for _t, _phase, reading in window:
+                totals.add(reading)
+            self._events.append({"when": when, "last": when, "count": 1, "source": source, "text": text[:200],
+                                 "phase": window[-1][1] if window else self._phase_of(), "totals": totals})
+
+    def _event_summaries(self) -> list[dict]:
+        out = []
+        in_use = {k for k, r in self._run.rails.items() if r["a_max"] >= IDLE_A}
+        for ev in sorted(self._events, key=lambda e: e["when"]):
+            out.append({"time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ev["when"])), "source": ev["source"],
+                        "text": ev["text"], "count": ev["count"], "phase": ev["phase"], **ev["totals"].summary(in_use)})
+        return out
+
+    def _phase_summaries(self) -> list[dict]:
+        return [{"name": name or "Starting", "seconds": round(secs), **totals.summary()}
+                for name, (totals, secs) in self._phases.items() if secs >= MIN_PHASE_S]
 
     def _loop(self) -> None:
         second, sec_start = _Totals(), time.monotonic()
@@ -293,10 +385,17 @@ class PowerRecorder:
             try:
                 reading = self._meter.read()
                 now = time.monotonic()
+                step = 0.0 if prev is None else min(now - prev, 0.5)     # a long gap counts as uncovered time
+                phase = self._phase_of()
                 with self._lock:
                     self._run.add(reading)
-                    if prev is not None:        # a long gap counts as uncovered time
-                        self._covered += min(now - prev, 0.5)
+                    self._covered += step
+                    self._ring.append((time.time(), phase, reading))
+                    if phase not in self._phases and len(self._phases) >= MAX_PHASES:
+                        phase = "Other phases"
+                    entry = self._phases.setdefault(phase, [_Totals(), 0.0])
+                    entry[0].add(reading)
+                    entry[1] += step
                 prev = now
                 second.add(reading)
             except MeterError:
@@ -319,7 +418,7 @@ class PowerRecorder:
             self._last = (time.monotonic(), s)
         if self._csv is None:
             return
-        row = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "samples": s["samples"]}
+        row = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "phase": self._phase_of(), "samples": s["samples"]}
         for g, w in s["watts"].items():
             row[f"{g}_w_avg"], row[f"{g}_w_max"] = w["avg"], w["max"]
         for k, r in s["rails"].items():
@@ -342,6 +441,9 @@ class PowerRecorder:
         self._stop.set()
         if self._thread is not None:
             self._thread.join(timeout=3)
+        if self._watcher is not None:
+            self._watcher.join(timeout=16)
+            self._poll_kernel()
         elapsed = time.monotonic() - self._started
         if self._meter is not None:
             self._meter.close()
@@ -352,12 +454,13 @@ class PowerRecorder:
             return None
         return {"meter": "ElmorLabs PMD2", **self._run.summary(), "seconds": round(elapsed),
                 "dropped": self.dropped, "coverage_pct": round(min(100.0, 100 * self._covered / max(elapsed, 0.1))),
-                "csv": os.path.basename(self.csv_path) if self._csv_fh is not None else "", "note": self.error}
+                "csv": os.path.basename(self.csv_path) if self._csv_fh is not None else "", "note": self.error,
+                "phases": self._phase_summaries(), "errors": self._event_summaries()}
 
 
-def start_recorder(session: str, name: str) -> PowerRecorder | None:
+def start_recorder(session: str, name: str, phase_of=None) -> PowerRecorder | None:
     """Recorder for a test run, or None when there is no usable meter (the reason is printed if one is plugged in)."""
-    rec = PowerRecorder(csv_path=os.path.join(session, f"power_{name}.csv"))
+    rec = PowerRecorder(csv_path=os.path.join(session, f"power_{name}.csv"), phase_of=phase_of, watch_kernel=True)
     if rec.start():
         print("    Power meter: logging PSU power (PMD2)", flush=True)
         return rec
@@ -378,27 +481,68 @@ def low_rails(p: dict) -> list[str]:
     return [f"{r['label']} {r['v_min']:.2f}-{r['v_max']:.2f} V" for r in p["rails"].values() if r["in_spec"] is False]
 
 
-def report_rows(stages: dict, titles: dict | None = None) -> list[list[str]]:
-    """One row per power log: tests run together share a log, so they share a row."""
+def _logs(stages: dict, titles: dict | None) -> list[tuple[str, dict]]:
+    """(test names, power summary) per log: tests run together share a log, so they share an entry."""
     logs: dict[tuple, list] = {}
     for key, st in stages.items():
         p = (st or {}).get("power")
         if p:
             logs.setdefault((p.get("csv") or key, st.get("started")), [[], p])[0].append((titles or {}).get(key, key))
-    rows = []
-    for names, p in logs.values():
-        w = p["watts"]
-        cells = [f"{w[g]['avg']:.0f} / {w[g]['max']:.0f}" for g in ("total", "cpu", "gpu", "board")]
-        volts = [f"{p['rails'][k]['v_min']:.2f}" if p["rails"][k]["in_use"] else "-" for k in ("atx12v", "atx5v", "atx3v3")]
-        cpu = [p["rails"][k]["v_min"] for k in ("eps1", "eps2") if p["rails"][k]["in_use"]]
-        gpu = [p["rails"][k]["v_min"] for k in ("hpwr", "pcie1", "pcie2", "pcie3") if p["rails"][k]["in_use"]]
-        volts += [f"{min(v):.2f}" if v else "-" for v in (cpu, gpu)]
-        rows.append([" + ".join(names), *cells, *volts])
-    return rows
+    return [(" + ".join(names), p) for names, p in logs.values()]
 
 
-REPORT_HEAD = ["Test", "Total W", "CPU cables W", "GPU cables W", "24-pin W",
-               "Min 12V", "Min 5V", "Min 3.3V", "Min CPU 12V", "Min GPU 12V"]
+def _cells(p: dict) -> list[str]:
+    """Watts (average / peak) and lowest voltages, matching FIGURES_HEAD."""
+    w = p["watts"]
+    cells = [f"{w[g]['avg']:.0f} / {w[g]['max']:.0f}" for g in ("total", "cpu", "gpu", "board")]
+    rails = p["rails"]
+
+    def lowest(*keys):
+        volts = [rails[k]["v_min"] for k in keys if rails[k]["in_use"]]
+        return f"{min(volts):.2f}" if volts else "-"
+    return cells + [lowest("atx12v"), lowest("atx5v"), lowest("atx3v3"), lowest("eps1", "eps2"),
+                    lowest("hpwr", "pcie1", "pcie2", "pcie3")]
+
+
+def report_rows(stages: dict, titles: dict | None = None) -> list[list[str]]:
+    return [[name, *_cells(p)] for name, p in _logs(stages, titles)]
+
+
+def error_reading(ev: dict) -> str:
+    """What the meter says about the seconds before an error, without claiming more than it can show."""
+    if not ev["samples"]:
+        return "No meter readings from just before this error."
+    if low_rails(ev):
+        return f"Voltage out of range: {', '.join(low_rails(ev))}. Check the PSU and its cables first."
+    return "Voltages were in range at the meter. This does not rule out dips too short for it to catch."
+
+
+FIGURES_HEAD = ["Total W", "CPU cables W", "GPU cables W", "24-pin W",
+                "Min 12V", "Min 5V", "Min 3.3V", "Min CPU 12V", "Min GPU 12V"]
+REPORT_HEAD = ["Test", *FIGURES_HEAD]
+
+
+def detail_tables(stages: dict, titles: dict | None = None) -> list[tuple[str, list[str], list[list[str]], str]]:
+    """(heading, columns, rows, note) for power by phase and power before errors; only tables with content."""
+    phases, errors = [], []
+    for name, p in _logs(stages, titles):
+        if len(p.get("phases") or []) > 1:
+            phases += [[name, ph["name"], bc.fmt_duration(ph["seconds"]), *_cells(ph)] for ph in p["phases"]]
+        for ev in p.get("errors") or []:
+            text = ev["text"][:120] + (f" (+{ev['count'] - 1} more)" if ev["count"] > 1 else "")
+            errors.append([name, ev["time"], ev["phase"] or "-", f"{ev['source']}: {text}",
+                           *(_cells(ev) if ev["samples"] else ["-"] * len(FIGURES_HEAD)), error_reading(ev)])
+    out = []
+    if errors:
+        out.append(("Power just before errors", ["Test", "Reported at", "Phase", "Error", *FIGURES_HEAD, "Meter reading"], errors,
+                    f"Figures cover the {SNAPSHOT_S} s before each error was reported. Some tools report an error a while "
+                    "after it happened, so check the power log around that time as well."))
+    if phases:
+        out.append(("Power by test phase", ["Test", "Phase", "Time", *FIGURES_HEAD], phases,
+                    "A phase lasts until the next one starts, so it includes any cooldown or setup in between."))
+    return out
+
+
 REPORT_NOTE = ("Measured at the PSU cables with an ElmorLabs PMD2. Watts are average / peak; volts are the lowest "
                "reading. A graphics card also draws power through its slot, which is counted under the 24-pin. "
                "These readings do not change a test's result.")
