@@ -47,10 +47,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bench_common as bc  # noqa: E402
 import bench_live as bl  # noqa: E402
+import bench_power as bp  # noqa: E402
 
 LIVE_EVERY_S = 15   # how often the live status block is printed during a test
 
-SCRIPT = "bench_run.py v1.0"
+SCRIPT = "bench_run.py v1.1"
 STAGE_ORDER = ["inventory", "storage", "cpu", "ram", "gpu", "soak"]
 GATING = {"cpu", "ram", "gpu"}
 NEEDS_ROOT = {"storage", "ram", "soak"}
@@ -344,7 +345,8 @@ def run_script_stage(stage: str, cmd: list[str], json_supported: bool, session: 
     print(f"    $ {' '.join(cmd[-12:]) if len(cmd) > 14 else ' '.join(cmd)}\n", flush=True)
     lock = threading.Lock()
     stop = threading.Event()
-    stats = bl.LiveStats()
+    power = bp.start_recorder(session, stage)
+    stats = bl.LiveStats(power)
 
     def ticker():
         while not stop.wait(LIVE_EVERY_S):
@@ -360,6 +362,8 @@ def run_script_stage(stage: str, cmd: list[str], json_supported: bool, session: 
             proc = subprocess.Popen(cmd, cwd=session, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                     text=True, bufsize=1, start_new_session=True, env=env)
         except OSError as exc:
+            if power:
+                power.stop()
             return {"verdict": "ERROR", "checks": [bc.check("Launch", "FAIL", str(exc))],
                     "artifacts": {"log": log_path}, "metrics": {}}
         _current = proc
@@ -380,7 +384,10 @@ def run_script_stage(stage: str, cmd: list[str], json_supported: bool, session: 
             tick.join(timeout=5)
             _current = None
             bl.clear_live(session)
-    return collect_result(stage, rc, json_supported, session, json_path, before, log_path)
+            power_summary = power.stop() if power else None
+    result = collect_result(stage, rc, json_supported, session, json_path, before, log_path)
+    result["power"] = power_summary
+    return result
 
 
 def collect_result(stage: str, rc: int | None, json_supported: bool, session: str, json_path: str,
@@ -466,6 +473,13 @@ def write_summary(session: str, state: dict, planned: list[str], verdict: str) -
         for c in st.get("checks", []):
             if c["status"] in ("FAIL", "REVIEW"):
                 findings.append(f"- **{s} / {c['name']}** - {c['status']}: {c['detail']}")
+    power_md = ""
+    power_rows = bp.report_rows({s: state["stages"].get(s) for s in planned})
+    if power_rows:
+        table = [bp.REPORT_HEAD, [":---"] + ["---:"] * (len(bp.REPORT_HEAD) - 1), *power_rows]
+        warn = [f"- {w}" for w in bp.report_warnings({s: state["stages"].get(s) for s in planned})]
+        power_md = "\n## PSU Power\n\n" + "\n".join("| " + " | ".join(r) + " |" for r in table) + \
+                   f"\n\n{bp.REPORT_NOTE}\n" + ("\n" + "\n".join(warn) + "\n" if warn else "")
     client_line = f"**Prepared For:** {state['client']}\n" if state.get("client") else ""
     stopped = ""
     if state.get("stopped_after"):
@@ -485,7 +499,7 @@ def write_summary(session: str, state: dict, planned: list[str], verdict: str) -
 ## Findings To Review
 
 {chr(10).join(findings) if findings else 'No FAIL or REVIEW findings.'}
-
+{power_md}
 ## Verdict Meanings
 
 - **PASS** - every check in the stage passed.
@@ -606,7 +620,7 @@ def main() -> int:
             result["duration_s"] = round(time.time() - t0)
             done_s += result["duration_s"]
             state["stages"][stage] = {k: result.get(k) for k in
-                                      ("verdict", "exit_code", "duration_s", "checks", "artifacts", "metrics")}
+                                      ("verdict", "exit_code", "duration_s", "checks", "artifacts", "metrics", "power")}
             save_state(session, state)
             v = result["verdict"]
             print(f"\n  {bc.ICONS.get(v, '')}  {stage}: {v}  ({bc.fmt_duration(result['duration_s'])})", flush=True)

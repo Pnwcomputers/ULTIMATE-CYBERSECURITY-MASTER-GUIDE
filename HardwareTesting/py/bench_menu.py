@@ -50,10 +50,11 @@ sys.path.insert(0, HERE)
 import bench_common as bc  # noqa: E402
 import bench_mail as bm  # noqa: E402
 import bench_live as bl  # noqa: E402
+import bench_power as bp  # noqa: E402
 import bench_run as br  # noqa: E402
 import ram_fault_finder as rff  # noqa: E402
 
-SCRIPT = "bench_menu.py v1.1"
+SCRIPT = "bench_menu.py v1.2"
 
 # key: (menu title, description, needs root)
 TESTS = {
@@ -412,7 +413,7 @@ def stage_names(keys: list[str]) -> list[str]:
 
 
 def record(key: str, result: dict, mode: str, started: str, together: list[str] | None = None) -> None:
-    entry = {k: result.get(k) for k in ("verdict", "exit_code", "duration_s", "checks", "artifacts", "metrics")}
+    entry = {k: result.get(k) for k in ("verdict", "exit_code", "duration_s", "checks", "artifacts", "metrics", "power")}
     entry.update({"started": started, "mode": mode})
     if together:
         entry["run_with"] = together
@@ -625,7 +626,8 @@ def run_concurrent(keys: list[str]) -> None:
         signal.signal(signal.SIGINT, _stop_all)
         signal.signal(signal.SIGTERM, _stop_all)
 
-        stats = bl.LiveStats()
+        power = bp.start_recorder(SESSION, "+".join(procs)) if procs else None
+        stats = bl.LiveStats(power)
         for key, p in procs.items():
             p["prog"] = bl.Progress(TESTS[key][0], bl.estimate_s(key, build_cmd(key, "x.json", quiet=True)[0]))
         maybe_open_monitor()
@@ -644,6 +646,7 @@ def run_concurrent(keys: list[str]) -> None:
                 sys.stdout.flush()
             time.sleep(2)
         bl.clear_live(SESSION)
+        power_summary = power.stop() if power else None
 
         others_prefix = ("CPU_", "RAM_", "NVIDIA_", "Soak_", "Inventory", "Storage_", "SUMMARY", "FINDINGS")
         for key, p in procs.items():
@@ -655,6 +658,7 @@ def run_concurrent(keys: list[str]) -> None:
             result = br.collect_result(key, p["proc"].returncode, p["json_ok"], SESSION, p["json"], before,
                                        p["log_path"], interrupted=br._interrupted)
             result["duration_s"] = round(p.get("t1", time.time()) - p["t0"])
+            result["power"] = power_summary     # one meter: tests run together share its log
             record(key, result, "concurrent", started, [k for k in procs if k != key])
             show_result(key, result)
 
@@ -771,6 +775,17 @@ def build_report_blocks() -> tuple[list, str]:
         blocks.append(("h2", "Findings and recommended actions"))
         for n, (key, c) in enumerate(findings, 1):
             blocks.append(("finding", n, c["status"], f"{TESTS[key][0]}: {c['name']}", c["detail"], advice_for(key, c)))
+
+    stages = {k: STATE["stages"][k] for k in planned}
+    titles = {k: TESTS[k][0] for k in planned}
+    power_rows = bp.report_rows(stages, titles)
+    if power_rows:
+        blocks.append(("h2", "PSU power"))
+        blocks.append(("table", bp.REPORT_HEAD, power_rows))
+        blocks.append(("p", bp.REPORT_NOTE))
+        warnings = bp.report_warnings(stages, titles)
+        if warnings:
+            blocks.append(("ul", warnings))
 
     if job.get("notes"):
         blocks.append(("h2", "Technician notes"))
@@ -1107,6 +1122,8 @@ def results_menu() -> None:
         for label, path in (st.get("artifacts") or {}).items():
             if path:
                 print(f"   {label}: {path}")
+        if st.get("power"):
+            print("\n   PSU power (PMD2):\n      " + "\n      ".join(bp.summary_lines(st["power"])))
         pause()
 
 
