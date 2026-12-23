@@ -1,4 +1,4 @@
-"""The soak's RAM phase must fail on memtester's real error text ("FAILURE: 0x... != 0x...")."""
+"""The soak and full-suite RAM tests must fail on memtester's real error text ("FAILURE: 0x... != 0x...")."""
 import contextlib
 import io
 import os
@@ -10,6 +10,7 @@ from unittest import mock
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "HardwareTesting" / "py"))
+import full_hw_suite as suite  # noqa: E402
 import stress_soak as soak  # noqa: E402
 
 BAD = "FAILURE: 0x00000000ffffffff != 0x00000000fffffffb at physical address 0x0000000012345678."
@@ -37,6 +38,14 @@ class MemtesterPhaseTests(unittest.TestCase):
     def test_clean_run_passes(self):
         result, _ = self.run_phase("echo '  Compare XOR         : ok'\necho 'Done.'\n")
         self.assertTrue(result["passed"])
+
+    def test_full_suite_reports_a_failure_line(self):
+        for lines, errors in (([BAD], 1), (["  Compare XOR         : ok"], 0)):
+            ram = suite.RAMTest()
+            with mock.patch.object(ram, "run_cmd", return_value=""), contextlib.redirect_stdout(io.StringIO()), \
+                    mock.patch.object(ram, "run_streaming", return_value=(lines, 0)):
+                ram.run()
+            self.assertEqual(len(ram.data["errors"]), errors)
 
 
 if __name__ == "__main__":

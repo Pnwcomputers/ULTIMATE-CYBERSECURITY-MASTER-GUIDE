@@ -225,19 +225,19 @@ class RAMTest(HardwareTester):
         self.bw = "\n".join(parsed_bw) or "RAM bandwidth test failed."
 
         print(f"    Stability test (memtester {self.mt_size}, {self.passes} pass)...")
-        print(f"       [streaming — watching for FAILED lines]")
+        print(f"       [streaming — watching for FAILURE lines]")
         # Use run_streaming so the operator sees progress instead of a frozen terminal.
         # memtester output is line-buffered and a 1G/1-pass run takes 3-8 minutes.
         mt_lines, _ = self.run_streaming(
             f"memtester {self.mt_size} {self.passes}",
             timeout=900,
-            echo_filter=("Loop", "Test", "ok", "FAILED", "Done", "Memtester",
+            echo_filter=("Loop", "Test", "ok", "FAILURE", "Done", "Memtester",
                          "memtester"),
         )
-        failed = any("FAILED" in l for l in mt_lines)
+        failed = any("FAILURE" in l for l in mt_lines)      # memtester prints "FAILURE: 0x... != 0x..."
         summary = [l for l in mt_lines
                    if any(k in l.lower() for k in
-                          ["ok", "failed", "done", "loop", "memtester"])]
+                          ["ok", "failure", "failed", "done", "loop", "memtester"])]
         self.stab = "\n".join(summary[-15:]) or "Memtester produced no output."
         if failed:
             self.data["errors"].append(
