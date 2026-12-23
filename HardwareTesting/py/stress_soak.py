@@ -890,9 +890,12 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
         result["gpu_ok"] = not faulty
         result["gpu_fault_lines"] = bad[:12]
         result["gpu_burn_tail"] = [ln for ln in gpu_lines if ln.strip()][-15:]
-        if not gpu_lines:
+        # gpu-burn prints a "proc'd" line per finished batch. Without one it never
+        # got past its setup, so the absence of errors proves nothing.
+        if not faulty and not any("proc'd" in ln for ln in gpu_lines):
             result["gpu_ok"] = None
-            result["gpu_unmeasured"] = "gpu-burn produced no output"
+            result["gpu_unmeasured"] = ("gpu-burn produced no output" if not gpu_lines else
+                                        "gpu-burn finished no work before it was stopped; not judged")
     elif gpu_proc is not None and gpu_lines:
         fps_re = re.compile(r'^\[(.+?)\].+?FPS:\s+(\d+)', re.MULTILINE)
         scores = [(m.group(1), int(m.group(2))) for m in
@@ -1035,8 +1038,9 @@ def write_report(
         checks.append(("GPU Load", None, stress_result["gpu_unmeasured"]))
     elif stress_result.get("gpu_ok") is not None and stress_result.get("gpu_tool") == "gpu-burn":
         ok = bool(stress_result["gpu_ok"])
-        if not ok and stress_result.get("thermal_cutoff") and not stress_result.get("gpu_fault_lines"):
-            checks.append(("GPU Stability (gpu-burn)", None, "Stopped early by the thermal cutoff; not judged"))
+        if cutoff and not stress_result.get("gpu_fault_lines"):
+            checks.append(("GPU Stability (gpu-burn)", None,
+                           "Stopped early by the thermal cutoff; no compute errors up to then, not judged"))
         else:
             checks.append(("GPU Stability (gpu-burn)", ok,
                            "No compute errors under full-system load" if ok
@@ -1049,6 +1053,8 @@ def write_report(
             if not gpu_pass else
             f"FPS stable (max drop: {drop:.1f}%)"
         )
+        if cutoff and gpu_pass:
+            gpu_pass, gpu_detail = None, "Stopped early by the thermal cutoff; not judged"
         checks.append(("GPU Stability (glmark2)", gpu_pass, gpu_detail))
 
     overall_pass = all(c[1] is not False for c in checks)

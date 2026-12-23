@@ -64,6 +64,7 @@ MAX_EVENTS = 20    # error snapshots kept per test
 MAX_PHASES = 60
 MIN_PHASE_S = 1.0  # shorter phases are left out of the reports
 IDLE_A = 0.05      # an input that never passes this current is reported as not in use
+LIVE_V = 0.5       # nor is one that never reaches this share of its nominal voltage (sensor noise, nothing connected)
 RAIL_TOLERANCE = 0.05   # ATX design guide: +/-5 % on the main rails
 
 # (key, label, group, nominal volts), in the order the PMD2 sends them
@@ -209,6 +210,11 @@ def open_meter(port: str = "") -> PMD2:
 
 # ── Statistics ─────────────────────────────────────────────────────────────────
 
+def _carries_load(rail: dict, nominal: float) -> bool:
+    """True if an input was powered and passed current; noise on an empty connector does not count."""
+    return rail["a_max"] >= IDLE_A and (rail["v_max"] or 0.0) >= nominal * LIVE_V
+
+
 class _Totals:
     """Running figures for a set of readings."""
 
@@ -238,7 +244,7 @@ class _Totals:
         rails = {}
         for key, label, _group, nominal in RAILS:
             r = self.rails[key]
-            used = self.n > 0 and (key in in_use if in_use is not None else r["a_max"] >= IDLE_A)
+            used = self.n > 0 and (key in in_use if in_use is not None else _carries_load(r, nominal))
             low, high = nominal * (1 - RAIL_TOLERANCE), nominal * (1 + RAIL_TOLERANCE)
             rails[key] = {"label": label, "in_use": used, "v_min": r["v_min"], "v_max": r["v_max"],
                           "v_avg": round(r["v_sum"] / n, 3), "a_avg": round(r["a_sum"] / n, 3),
@@ -357,7 +363,7 @@ class PowerRecorder:
 
     def _event_summaries(self) -> list[dict]:
         out = []
-        in_use = {k for k, r in self._run.rails.items() if r["a_max"] >= IDLE_A}
+        in_use = {k for k, _label, _group, nominal in RAILS if _carries_load(self._run.rails[k], nominal)}
         for ev in sorted(self._events, key=lambda e: e["when"]):
             out.append({"time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ev["when"])), "source": ev["source"],
                         "text": ev["text"], "count": ev["count"], "phase": ev["phase"], **ev["totals"].summary(in_use)})
