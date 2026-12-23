@@ -42,10 +42,11 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 
 | Script | Purpose | Requires sudo |
 | :--- | :--- | :---: |
-| [`bench_menu.py`](#bench_menupy-v11---menu-console) | **Menu console** - pick tests to run singly, in sequence or at the same time, run the whole-system stress, and export a findings report | ✅ |
+| [`bench_menu.py`](#bench_menupy-v12---menu-console) | **Menu console** - pick tests to run singly, in sequence or at the same time, run the whole-system stress, and export a findings report | ✅ |
 | [`bench_mail.py`](#emailing-reports) | **Report mailer** - emails a finished session (summary, reports and a zip of the session) through Proton Mail Bridge or any SMTP server | ❌ |
 | `bench_monitor.py` | **Live monitor** - full-screen temperatures, load, clocks, power, VRAM, drive throughput and test progress | ❌ |
-| [`bench_run.py`](#bench_runpy-v10---staged-runner) | **Staged runner** - inventory, SMART, CPU, RAM, GPU and soak in one gated, unattended session with a combined summary | ✅ |
+| [`bench_power.py`](#psu-power-meter-elmorlabs-pmd2) | **PSU power meter** - live and logged voltage, current and power on every PSU cable, from an ElmorLabs PMD2 on USB | ❌ |
+| [`bench_run.py`](#bench_runpy-v11---staged-runner) | **Staged runner** - inventory, SMART, CPU, RAM, GPU and soak in one gated, unattended session with a combined summary | ✅ |
 | [`intel_cpu_tester.py`](#intel_cpu_testerpy-v10) | Intel CPU staged diagnostic - verified load, boost check, P/E-core clusters, thermal and power telemetry | ✅ |
 | [`full_hw_suite.py`](#full_hw_suitepy-v20) | Full diagnostic pass - system info, CPU, RAM, storage, GPU | ✅ |
 | [`standalone_gpu_tester.py`](#standalone_gpu_testerpy-v21) | Universal GPU benchmark (OpenGL/Vulkan validation, memtest, kernel fault scanning) | ❌ |
@@ -133,7 +134,7 @@ Any `❌ NOT FOUND` line means that tool needs to be installed before running th
 
 ---
 
-## `bench_menu.py` (V1.1) - Menu Console
+## `bench_menu.py` (V1.2) - Menu Console
 
 Menu-driven front end for everything below. Start it, enter the job details (client, ticket, device, technician), then pick what to run:
 
@@ -218,6 +219,39 @@ CPU package power is shown only when the monitor runs as root.
 
 Tests run at the same time share heat and power, so CPU clock and temperature checks are stricter in that mode; the report lists which tests ran together.
 
+### PSU Power Meter (ElmorLabs PMD2)
+
+If an [ElmorLabs PMD2](https://elmorlabs.com/product/elmorlabs-pmd2/) sits between the PSU and the system, connect its USB-C port to this PC with a data cable. `bench_menu.py` and `bench_run.py` then find it by themselves and, for every test except the inventory and drive health checks:
+
+- show total, CPU cable, GPU cable and 24-pin watts in the live block and the monitor window
+- log one row per second to `power_<test>.csv` in the session folder, built from about 50 readings a second
+- add average and peak watts and the lowest voltages to `SUMMARY.md` and the findings report
+
+Without a meter, everything runs as before.
+
+A normal user needs access to the serial port. On Manjaro or Arch run this once, then log out and back in (on Debian or Ubuntu the group is `dialout`):
+
+```bash
+sudo usermod -aG uucp "$USER"
+```
+
+To check the meter on its own:
+
+```bash
+python3 bench_power.py                  # live readings, Ctrl+C prints a summary
+python3 bench_power.py --seconds 30 --csv power.csv
+```
+
+How to read the figures:
+
+- **Watts are measured at the cables**, so CPU cable power includes losses in the motherboard's voltage regulators and reads higher than the CPU's own figure.
+- **A graphics card also draws power through its slot**, which is counted under the 24-pin. Its GPU cable figure is therefore lower than the power `nvidia-smi` reports.
+- **Anything with its own PSU cable** that bypasses the meter, such as SATA drives or fans, is not counted.
+- **"Not in use"** means an input never passed 0.05 A.
+- A voltage outside the ATX ±5 % range is listed as a warning. It **does not change a test's PASS, REVIEW or FAIL result**: these are quick readings from a bench meter, so confirm a suspect rail with a multimeter or oscilloscope before condemning a PSU.
+
+The script only sends read commands and never changes the meter's calibration or settings. The PMD2X uses a different data format and is not supported.
+
 ### Emailing Reports
 
 `bench_mail.py` sends a finished session by email. The message body holds the job details, the overall verdict and the findings report (or `SUMMARY.md` if no findings report was exported). The `SUMMARY`, `FINDINGS_REPORT` and per-test reports are attached, plus a zip of the whole session folder (logs and telemetry CSVs) when everything fits under 20 MB.
@@ -289,7 +323,7 @@ A VRAM fault is worth confirming twice: once cold and once after 10-15 minutes o
 
 ---
 
-## `bench_run.py` (V1.0) - Staged Runner
+## `bench_run.py` (V1.1) - Staged Runner
 
 Runs the bench scripts as one unattended, gated sequence and collects everything in a single session folder. This is the normal way to test a machine; the individual scripts remain available for targeted reruns.
 

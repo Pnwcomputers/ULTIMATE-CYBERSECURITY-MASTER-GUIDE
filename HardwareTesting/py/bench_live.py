@@ -21,7 +21,11 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bench_power as bp  # noqa: E402
 
 CPU_ROOT = "/sys/devices/system/cpu"
 HWMON = "/sys/class/hwmon"
@@ -63,7 +67,8 @@ def bar(fraction: float, width: int = 24) -> str:
 class LiveStats:
     """Point-in-time system readings; rates are measured between calls to sample()."""
 
-    def __init__(self):
+    def __init__(self, power=None):
+        self.power = power       # a running bench_power.PowerRecorder, or None
         self._cpu_prev = self._cpu_times()
         self._disk_prev = (time.monotonic(), self._disk_sectors())
         self._rapl_prev = (time.monotonic(), _int(RAPL))
@@ -222,7 +227,8 @@ class LiveStats:
         return rates
 
     def sample(self) -> dict:
-        snap = {"cpu": self.cpu(), "ram": self.ram(), "gpu": self.gpu(), "disks": self.disks(), "t": time.time()}
+        snap = {"cpu": self.cpu(), "ram": self.ram(), "gpu": self.gpu(), "disks": self.disks(),
+                "power": self.power.latest() if self.power else None, "t": time.time()}
         for key, val in (("cpu_temp", snap["cpu"]["temp"]), ("cpu_util", snap["cpu"]["util"]),
                          ("cpu_watts", snap["cpu"]["watts"]), ("ram_used", snap["ram"]["used"]),
                          ("gpu_temp", (snap["gpu"] or {}).get("temp")), ("gpu_watts", (snap["gpu"] or {}).get("watts")),
@@ -254,6 +260,8 @@ def stats_lines(s: dict) -> list[str]:
         if g.get("fan") is not None:
             gl += f"  fan {g['fan']:.0f}%"
         lines.append(gl)
+    if s.get("power"):
+        lines.append(bp.live_line(s["power"]))
     busy = sorted(((d, rw) for d, rw in s["disks"].items() if rw[0] + rw[1] >= 0.5), key=lambda x: -(x[1][0] + x[1][1]))
     if busy:
         lines.append("DISK " + "  ".join(f"{d} r {rw[0]:.0f} / w {rw[1]:.0f} MB/s" for d, rw in busy[:3]))

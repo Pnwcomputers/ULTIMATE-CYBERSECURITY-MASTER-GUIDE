@@ -11,6 +11,7 @@ Full-screen view of what the bench is doing, refreshed every 2 seconds:
     power (root only) and throttle events since the monitor started
   * RAM and swap use
   * GPU: temperature, load, clocks, power against its limit, VRAM, fan
+  * PSU cable power and voltages, when an ElmorLabs PMD2 is plugged in by USB
   * drive read/write throughput
   * peak values since the monitor started
 
@@ -35,6 +36,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bench_live as bl  # noqa: E402
+import bench_power as bp  # noqa: E402
 
 BOLD, DIM, RED, YEL, GRN, RST = "\033[1m", "\033[2m", "\033[31m", "\033[33m", "\033[32m", "\033[0m"
 
@@ -99,7 +101,21 @@ def progress_lines(tests: list[dict]) -> list[str]:
     return out
 
 
-def render(stats: bl.LiveStats, session: str | None, started: float) -> str:
+def power_lines(p: dict | None, error: str = "") -> list[str]:
+    if p is None:
+        return [f"{BOLD}PSU {RST} {YEL}{error}{RST}"] if error else []
+    out = [f"{BOLD}{bp.live_line(p).replace('PSU  ', f'PSU {RST} ', 1)}"]
+    cells = []
+    for r in p["rails"].values():
+        if r["in_use"]:
+            c = GRN if r["in_spec"] else RED
+            cells.append(f"{r['label']} {c}{r['v_avg']:.2f} V{RST} {r['a_avg']:.1f} A")
+    for i in range(0, len(cells), 4):
+        out.append("      " + "   ".join(cells[i:i + 4]))
+    return out
+
+
+def render(stats: bl.LiveStats, session: str | None, started: float, power_error: str = "") -> str:
     s = stats.sample()
     c, r, g, pk = s["cpu"], s["ram"], s["gpu"], s["peak"]
     cols = shutil.get_terminal_size((110, 40)).columns
@@ -137,6 +153,7 @@ def render(stats: bl.LiveStats, session: str | None, started: float) -> str:
         L.append(f"      power {pw}{fan}  VRAM {meter(vfrac, 20)} {g['vram_used']:.1f} / {g['vram_total']:.1f} GiB")
     else:
         L.append(f"{BOLD}GPU {RST} {DIM}no NVIDIA or AMD telemetry available{RST}")
+    L += power_lines(s["power"], power_error)
     # Disks
     disks = s["disks"]
     if disks:
@@ -156,13 +173,17 @@ def main() -> int:
     ap.add_argument("--interval", type=float, default=2.0, help="Refresh seconds (default 2)")
     ap.add_argument("--once", action="store_true", help="Print one frame and exit")
     args = ap.parse_args()
-    stats = bl.LiveStats()
+    power = bp.PowerRecorder(hz=10)
+    recording = power.start()
+    # No meter plugged in is normal; a meter that cannot be read is worth a line on screen.
+    problem = "" if recording or not bp.find_ports() else f"power meter: {power.error}"
+    stats = bl.LiveStats(power if recording else None)
     started = time.time()
-    time.sleep(0.5)
+    time.sleep(1.3 if recording else 0.5)
     try:
         while True:
             session = args.session or newest_session()
-            frame = render(stats, session, started)
+            frame = render(stats, session, started, problem or (power.error if recording else ""))
             if args.once:
                 print(frame)
                 return 0
