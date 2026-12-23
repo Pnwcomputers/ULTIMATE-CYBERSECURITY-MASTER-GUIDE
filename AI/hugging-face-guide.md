@@ -6,6 +6,8 @@
 
 **Evidence status:** Official Hub and library documentation consulted 2026-12-15. CLI and Python snippets are instructional, not runtime-tested in this contribution. Use the installed release's help and documentation; hosted features, quotas and pricing may change.
 
+**Hermes Agent integration:** [Hermes Agent Learning & Weight Training](hermes-agent-learning-and-training.md) connects agent skills and memory to approved trajectory datasets, Unsloth/TRL fine-tuning, model provenance and held-out evaluation.
+
 ## 1. What is Hugging Face?
 
 Hugging Face is an AI platform and software ecosystem. Its Hub hosts versioned repositories for models, datasets and applications (Spaces). It also maintains libraries used to download, train, evaluate and serve models. Think of the Hub as an AI artifact registry with discovery and collaboration features, not as one particular AI model.

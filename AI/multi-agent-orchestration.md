@@ -26,6 +26,8 @@ Multi-agent systems can split work into specialist roles, but create new failure
 
 Use **one orchestrator, separate scoped workers, an evidence verifier, and a human owner for sensitive decisions**. The orchestrator owns the dependency graph and integrated status, not unlimited system permissions.
 
+When roles use models of different capabilities, compare strong-first, lightweight-first cascades and policy-based hybrid routing in [Model Orchestration Patterns](model-routing-and-cost-management.md#model-orchestration-patterns). A formatting worker must not become the authority for technical facts or release approval.
+
 ## 2. Define a Task Contract Before Delegation
 
 ```yaml

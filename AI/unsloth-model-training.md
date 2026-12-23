@@ -6,6 +6,8 @@
 
 **Evidence status:** Primary documentation consulted 2026-12-15. The Python and export examples are source-reviewed instructional examples, not GPU-tested or certified configurations. The package combination is not pinned or validated; record a compatible environment before a reproducible run.
 
+**Hermes Agent integration:** [Hermes Agent Learning, Model Routing & Weight Training](hermes-agent-learning-and-training.md) explains how to use /learn, /refine and reviewed skills without changing weights, curate safe Hermes trajectories for external fine-tuning, and evaluate a trained adapter before selecting the served model in Hermes.
+
 ## 1. Choose the right kind of training
 
 | Method | What changes | When to use |
