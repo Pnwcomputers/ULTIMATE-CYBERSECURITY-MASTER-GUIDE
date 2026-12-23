@@ -105,7 +105,7 @@ This directory contains **resources, configurations, guides, and methodologies**
 
 ## AI Development & Model Engineering Roadmap
 
-**Planned work:** [Track the phased handbook expansion and runtime validation in issue #894](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/894). Begin with the published [Unsloth training guide](unsloth-model-training.md) and [Hugging Face guide](hugging-face-guide.md). The roadmap covers validation of those examples, model foundations, dataset engineering, training and optimization, security evaluation, serving and lifecycle management, and end-to-end defensive IT projects. Planned items are not implemented or validated until their acceptance evidence is recorded in the issue.
+**Planned work:** [Track the phased handbook expansion and runtime validation in issue #894](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/894). Begin with the published [Unsloth training guide](unsloth-model-training.md), [Hugging Face guide](hugging-face-guide.md) and [Hermes Agent learning guide](hermes-agent-learning-and-training.md). The roadmap covers validation of those examples, model foundations, dataset engineering, training and optimization, security evaluation, serving and lifecycle management, and end-to-end defensive IT projects. Planned items are not implemented or validated until their acceptance evidence is recorded in the issue.
 
 ## AI Engineering & Agent Operations Handbook
 
@@ -118,6 +118,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 | **1. Foundations** | [Context Engineering & Memory Management](context-engineering-and-memory.md) | Trusted source hierarchy, durable notes, retrieval budgets, safe context compaction, session resume and memory-poisoning defenses |
 | **1. Foundations** | [Hugging Face Hub & Model Security](hugging-face-guide.md) | Model and dataset discovery, safe downloads, licenses, tokens, local inference and publication |
 | **1. Foundations** | [Unsloth & Training Your Own AI](unsloth-model-training.md) | SFT, LoRA/QLoRA, dataset preparation, local training lab, evaluation and deployment |
+| **2. Agent Execution** | [Hermes Agent Learning & Weight Training](hermes-agent-learning-and-training.md) | /learn, /refine, skills, memory, model routing, reviewed learning prompts, trajectories and external fine-tuning |
 | **1. Foundations** | [RAG & Knowledge Engineering](rag-and-knowledge-engineering.md) | Authorized ingestion, semantic/keyword retrieval, versioned chunks, ACL-aware search, citation checking and freshness testing |
 | **2. Agent Execution** | [MCP, Tool Integration & Secure Permissions](mcp-tooling-and-permissions.md) | Tool/server contracts, OAuth and credentials, approval gates, least privilege, denied-call tests and safe integrations |
 | **2. Agent Execution** | [Structured Outputs & Data Contracts](structured-outputs-and-data-contracts.md) | JSON Schema, typed tool requests, versioned payloads, independent server-side authorization and readback |
@@ -126,7 +127,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 | **3. Verification & Security** | [AI Evaluation, Regression Testing & Quality Gates](ai-evaluation-and-regression-testing.md) | Versioned fixtures, pass/fail scoring, security test cases, trace grading, CI release gates and test coverage |
 | **3. Verification & Security** | [AI Agent Threat Modeling & Security](agent-threat-modeling-and-security.md) | Prompt-injection defense, identity boundaries, memory poisoning, tool misuse prevention and incident response |
 | **3. Verification & Security** | [AI Observability, Tracing & Auditing](ai-observability-and-auditing.md) | Structured traces, evidence records, metrics, privacy-safe telemetry and Wazuh/SIEM detection integration |
-| **4. Deployment & Operations** | [Model Selection, Routing & Cost Management](model-routing-and-cost-management.md) | Local vs cloud selection, privacy-safe fallback, quality benchmarks, usage measurement and cost per accepted task |
+| **4. Deployment & Operations** | [Model Selection, Routing & Cost Management](model-routing-and-cost-management.md) | Local vs cloud selection, [top-down, bottom-up & hybrid orchestration](model-routing-and-cost-management.md#model-orchestration-patterns), privacy-safe fallback, quality benchmarks and cost per accepted task |
 | **4. Deployment & Operations** | [AI-Augmented Security Operations](ai-security-operations-workflows.md) | Complete authorized Wazuh-style intake → source-linked triage → evaluation → human approval → reporting → handoff workflow |
 
 ### How to Apply the Handbook

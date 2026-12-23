@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 713" role="img" aria-labelledby="title desc">
+  <title id="title">Compare model orchestration patterns</title>
+  <desc id="desc">Top-down chooses a capable planner first, then a scoped executor and verified formatting. Bottom-up attempts a lightweight model and escalates only when its quality gate fails. Hybrid routes by policy and task to an eligible model and verifies output. Each route needs safety and validation.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#44728a"/></marker>
+    <marker id="warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a25216"/></marker>
+  </defs>
+  <rect width="720" height="713" rx="18" fill="#eef4fa"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="26" y="46" font-size="31" font-weight="700" text-anchor="start" fill="#17334a">Compare Model Orchestration</text>
+    <text x="26" y="78" font-size="21" font-weight="400" text-anchor="start" fill="#17334a">Capability is measured per task, not by size alone.</text>
+    <rect x="24" y="105" width="672" height="184" rx="12" fill="#fff" stroke="#b4c8d7" stroke-width="1.6"/>
+    <text x="42" y="139" font-size="25" font-weight="700" text-anchor="start" fill="#17334a">Top-Down · Strong First</text>
+    <text x="42" y="166" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Complex work with clear delegated roles</text>
+    <rect x="42" y="181" width="196" height="65" rx="12" fill="#e8e1fa" stroke="#9274c2" stroke-width="1.6"/>
+    <text x="140" y="207" font-size="21" font-weight="650" text-anchor="middle" fill="#17334a">Capable</text>
+    <text x="140" y="231" font-size="20" font-weight="500" text-anchor="middle" fill="#17334a">planner</text>
+    <path d="M240 214H260" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <rect x="262" y="181" width="196" height="65" rx="12" fill="#e8e1fa" stroke="#9274c2" stroke-width="1.6"/>
+    <text x="360" y="207" font-size="21" font-weight="650" text-anchor="middle" fill="#17334a">Scoped</text>
+    <text x="360" y="231" font-size="20" font-weight="500" text-anchor="middle" fill="#17334a">executor</text>
+    <path d="M460 214H480" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <rect x="482" y="181" width="196" height="65" rx="12" fill="#e8e1fa" stroke="#9274c2" stroke-width="1.6"/>
+    <text x="580" y="207" font-size="21" font-weight="650" text-anchor="middle" fill="#17334a">Format</text>
+    <text x="580" y="231" font-size="20" font-weight="500" text-anchor="middle" fill="#17334a">&amp; verify</text>
+    <text x="42" y="273" font-size="19" font-weight="500" text-anchor="start" fill="#17334a">Preserve constraints and verified facts at every handoff.</text>
+    <rect x="24" y="306" width="672" height="184" rx="12" fill="#fff" stroke="#b4c8d7" stroke-width="1.6"/>
+    <text x="42" y="340" font-size="25" font-weight="700" text-anchor="start" fill="#17334a">Bottom-Up · Cascade</text>
+    <text x="42" y="367" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Routine work with an objective quality gate</text>
+    <rect x="42" y="382" width="196" height="65" rx="12" fill="#e1f3eb" stroke="#469875" stroke-width="1.6"/>
+    <text x="140" y="408" font-size="21" font-weight="650" text-anchor="middle" fill="#17334a">Lightweight</text>
+    <text x="140" y="432" font-size="20" font-weight="500" text-anchor="middle" fill="#17334a">attempt</text>
+    <path d="M240 415H260" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <rect x="262" y="382" width="196" height="65" rx="12" fill="#e1f3eb" stroke="#469875" stroke-width="1.6"/>
+    <text x="360" y="408" font-size="21" font-weight="650" text-anchor="middle" fill="#17334a">Quality</text>
+    <text x="360" y="432" font-size="20" font-weight="500" text-anchor="middle" fill="#17334a">gate</text>
+    <path d="M460 415H480" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <rect x="482" y="382" width="196" height="65" rx="12" fill="#e1f3eb" stroke="#469875" stroke-width="1.6"/>
+    <text x="580" y="408" font-size="21" font-weight="650" text-anchor="middle" fill="#17334a">Escalate</text>
+    <text x="580" y="432" font-size="20" font-weight="500" text-anchor="middle" fill="#17334a">if failed</text>
+    <text x="42" y="474" font-size="19" font-weight="500" text-anchor="start" fill="#17334a">Accept on pass; escalate only to an eligible route.</text>
+    <rect x="24" y="507" width="672" height="184" rx="12" fill="#fff" stroke="#b4c8d7" stroke-width="1.6"/>
+    <text x="42" y="541" font-size="25" font-weight="700" text-anchor="start" fill="#17334a">Hybrid · Policy-Based</text>
+    <text x="42" y="568" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Mixed workloads and varying risk</text>
+    <rect x="42" y="583" width="196" height="65" rx="12" fill="#d9edf5" stroke="#4588a5" stroke-width="1.6"/>
+    <text x="140" y="609" font-size="21" font-weight="650" text-anchor="middle" fill="#17334a">Policy &amp;</text>
+    <text x="140" y="633" font-size="20" font-weight="500" text-anchor="middle" fill="#17334a">task router</text>
+    <path d="M240 616H260" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <rect x="262" y="583" width="196" height="65" rx="12" fill="#d9edf5" stroke="#4588a5" stroke-width="1.6"/>
+    <text x="360" y="609" font-size="21" font-weight="650" text-anchor="middle" fill="#17334a">Eligible</text>
+    <text x="360" y="633" font-size="20" font-weight="500" text-anchor="middle" fill="#17334a">model</text>
+    <path d="M460 616H480" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <rect x="482" y="583" width="196" height="65" rx="12" fill="#d9edf5" stroke="#4588a5" stroke-width="1.6"/>
+    <text x="580" y="609" font-size="21" font-weight="650" text-anchor="middle" fill="#17334a">Verify</text>
+    <text x="580" y="633" font-size="20" font-weight="500" text-anchor="middle" fill="#17334a">&amp; accept</text>
+    <text x="42" y="675" font-size="19" font-weight="500" text-anchor="start" fill="#17334a">On failure: recheck policy and budget, or stop.</text>
+  </g>
+</svg>

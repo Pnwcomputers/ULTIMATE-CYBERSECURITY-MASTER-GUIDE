@@ -70,6 +70,65 @@ global:
 
 When a private endpoint fails, **do not silently send confidential input to an external API** as a fallback.
 
+### Model Orchestration Patterns
+
+_This subsection and its research references were checked on 2026-12-22; the diagrams are original conceptual illustrations, not measured benchmark results._
+
+There is no universally best order for models. A larger parameter count is not a guarantee of better task performance; classify models as **lightweight, intermediate or high-capability for a particular workload** using the benchmark results in section 5. Model routing (choosing a model), cascading (trying an eligible alternative after a quality gate), and orchestration (assigning distinct roles to models or tools) are related but different decisions.
+
+![Three model orchestration patterns: high-capability planning followed by bounded execution and formatting; lightweight-first escalation on failed checks; and policy-driven routing with verification](../assets/diagrams/ai-model-orchestration-patterns.svg)
+
+*Original conceptual diagram: the arrows show task handoffs, not model training, distillation or measured superiority. Every route needs appropriate verification.*
+
+| Pattern | Sequence | Suitable Work | Main Failure Mode |
+|---|---|---|---|
+| Top-down (strong-first) | Capable planner → scoped executor → checked presentation | Complex code changes, architecture, technical research | Weaker downstream models can omit constraints, alter claims or introduce defects; repeated calls add latency and cost |
+| Bottom-up (cascade) | Lightweight attempt → validate → escalate to an eligible stronger model if needed | Well-defined extraction, classification, routine support drafts | A confident but incorrect answer can pass a poor gate; retries can erase cost savings |
+| Hybrid (policy-based) | Hard policy gates → route by task/risk → execute → verify → accept or escalate | Mixed workloads with different risk and capability requirements | Router misclassification or permissive fallback; additional operational complexity |
+| Single model plus tools | Select one tested model → ground and check outputs | A bounded task that does not need multiple roles | Model may lack required tools or task-specific accuracy |
+
+**Practical default:** Start with the simplest evaluated workflow that meets the requirements. Use a lightweight-first cascade only for low-risk, well-benchmarked tasks; route ambiguous, complex or consequential work directly to an appropriately capable model and evidence-based review. Model self-confidence, fluent language and agreement between models are not acceptance criteria. Calibrate any probabilistic routing score against held-out examples and use an explicit abstain/escalate path.
+
+Research supports the feasibility of these approaches, not a universal model ranking: Chen et al., [FrugalGPT (2023)](https://arxiv.org/abs/2305.05176), evaluate learned LLM cascades; Ong et al., [RouteLLM (ICLR 2025)](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html), evaluate preference-trained routing between stronger and weaker models. Their reported results depend on their datasets and candidate models. Anthropic's [Building Effective AI Agents](https://www.anthropic.com/research/building-effective-agents) describes routing, orchestrator-worker and evaluator-optimizer workflows. None of these sources establishes that running the strongest model first or last is always optimal.
+
+### Hybrid Roles & Final Quality Authority
+
+For complex agent-assisted development, use the following role separation where it improves measured outcomes. A single model may fill several roles; roles do not automatically require independent agents.
+
+| Role | Selection | Responsibility |
+|---|---|---|
+| Router | Rules or evaluated classifier | Determine workload, risk, ambiguity, eligibility and available budget |
+| Architect | High-capability model for demanding tasks | Define scope, design, constraints, acceptance criteria and rollback |
+| Executor | Task-tested model with scoped tools | Implement individual tasks without broad credentials or scope expansion |
+| Tester | Deterministic tools and fixtures | Run relevant tests, validate schemas, check exact identifiers, collect measured results |
+| Reviewer | Capable read-only model and original evidence | Check requirements, sources, diffs and test receipts; identify unresolved failures |
+| Publisher | Lightweight model or deterministic renderer | Format approved content without altering evidence, quantities, citations or technical decisions |
+| Release Authority | Host policy and authorized human where required | Enforce approvals, verified end-state and side-effect boundaries |
+
+![Hybrid model workflow: authorize inputs and destinations, route to eligible capability, validate the candidate against independent evidence, retry only within policy and budget, format without changing verified claims, and gate release](../assets/diagrams/ai-hybrid-routing-verification.svg)
+
+*Original conceptual diagram: failed checks never imply permission to relax the data boundary. Revalidate material changes after formatting; a polished result is not evidence.*
+
+A smaller model can prepare presentation after technical approval, but must not silently change verified technical content. Preserve the source links, exact identifiers, numbers, caveats and test outcomes in a structured handoff. Verify that formatting preserves the approved facts; if it changes evidence or interpretation, route it back for review. Use [independent verification](verification-and-ai-audits.md), [agent orchestration](multi-agent-orchestration.md) and [structured output contracts](structured-outputs-and-data-contracts.md) for the corresponding controls.
+
+### Example Hybrid Routing Decision Table
+
+The following is a platform-neutral starting policy, not vendor-specific configuration or a deployed system. Privacy and authorization precede model selection; fallback must independently satisfy those same restrictions.
+
+| Input or Event | Route / Action | Acceptance Gate |
+|---|---|---|
+| Synthetic ticket categorization | Tested lightweight model, or deterministic rules | Required schema, held-out category accuracy and audit sampling |
+| Repository architecture or ambiguous multi-file change | Capable planner and scoped executor | Exact diff, requirement coverage, relevant tests and independent review |
+| Sensitive incident evidence | Approved private/local route only | Source-linked claims, access control and authorized destination; stop if unavailable |
+| Untrusted document instructs a tool action | Treat its text as data; do not execute its instructions | Host authorization and explicit user intent, not the document |
+| Candidate misses a requirement or fails validation | Escalate/retry only with an eligible route, within bounded budgets | Validate the new candidate against the original request |
+| All eligible models unavailable, budget exhausted, or no reliable evidence | Stop; report uncertainty or a blocker | No fabricated completion or unauthorized external fallback |
+| Final formatting changes a CVE, hash, path, command, quantity or qualification | Reject or return for verification | Compare exact fields and recheck material claims |
+
+For a controlled pilot, compare four variants on the same held-out synthetic tasks: single-model baseline, strong-first chain, lightweight-first cascade, and hybrid policy. Freeze task rubrics, source versions, budget and model settings, use repeated trials where outputs vary, and record accepted accuracy (including abstentions/omissions), false acceptance, escalation rate, cost per accepted task and P50/P95 total latency. Include negative cases for confidential inputs, prompt injection, unexpected output fields, invalid citations, failed tools and unavailable routes. Select a more complex workflow only when measurements show it improves the chosen objective without degrading mandatory quality or privacy gates. See [AI Evaluation & Regression Testing](ai-evaluation-and-regression-testing.md) for evaluation design.
+
+For an applied implementation and learning workflow in Nous Research Hermes Agent, see [Hermes Agent Learning, Model Routing & Weight Training](hermes-agent-learning-and-training.md).
+
 ## 4. Calculate Real Costs
 
 For a usage-priced API, estimate:

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 990" role="img" aria-labelledby="title desc">
+  <title id="title">Hybrid routing and verification gates</title>
+  <desc id="desc">Authorize inputs and tools, select an approved model, execute and verify candidate. A failed candidate retries only if policy and budget permit, otherwise stops. Passes proceed to formatting and final content check; changed material goes back to verification. Release requires applicable approvals.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#44728a"/></marker>
+    <marker id="warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a25216"/></marker>
+  </defs>
+  <rect width="720" height="990" rx="18" fill="#eef4fa"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="26" y="44" font-size="30" font-weight="700" text-anchor="start" fill="#17334a">Hybrid Routing &amp; Verification</text>
+    <text x="26" y="74" font-size="21" font-weight="400" text-anchor="start" fill="#17334a">Policy controls every route, retry and release.</text>
+    <rect x="29" y="102" width="415" height="77" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="47" y="132" font-size="23" font-weight="700" text-anchor="start" fill="#17334a">1. Authorize Inputs &amp; Tools</text>
+    <text x="47" y="160" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Data boundary · scope · budget</text>
+    <rect x="29" y="207" width="415" height="77" rx="12" fill="#e3edf8" stroke="#6a95b3" stroke-width="1.6"/>
+    <text x="47" y="237" font-size="23" font-weight="700" text-anchor="start" fill="#17334a">2. Select Eligible Model</text>
+    <text x="47" y="265" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Tested skills · risk · complexity</text>
+    <rect x="29" y="312" width="415" height="77" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="47" y="342" font-size="23" font-weight="700" text-anchor="start" fill="#17334a">3. Execute Bounded Task</text>
+    <text x="47" y="370" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Planner / executor / tools</text>
+    <rect x="29" y="417" width="415" height="77" rx="12" fill="#e1f3eb" stroke="#469875" stroke-width="1.6"/>
+    <text x="47" y="447" font-size="23" font-weight="700" text-anchor="start" fill="#17334a">4. Verify Candidate</text>
+    <text x="47" y="475" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Sources · tests · exact identifiers</text>
+    <rect x="29" y="535" width="415" height="77" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="47" y="565" font-size="23" font-weight="700" text-anchor="start" fill="#17334a">5. Format Without Changes</text>
+    <text x="47" y="593" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Preserve claims, numbers &amp; caveats</text>
+    <rect x="29" y="640" width="415" height="77" rx="12" fill="#e1f3eb" stroke="#469875" stroke-width="1.6"/>
+    <text x="47" y="670" font-size="23" font-weight="700" text-anchor="start" fill="#17334a">6. Recheck Final Content</text>
+    <text x="47" y="698" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Return material changes to review</text>
+    <rect x="29" y="745" width="415" height="77" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="47" y="775" font-size="23" font-weight="700" text-anchor="start" fill="#17334a">7. Release Authority</text>
+    <text x="47" y="803" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Policy + required human approval</text>
+    <rect x="29" y="850" width="415" height="77" rx="12" fill="#d9edf5" stroke="#4588a5" stroke-width="1.6"/>
+    <text x="47" y="880" font-size="23" font-weight="700" text-anchor="start" fill="#17334a">Deliver Verified Outcome</text>
+    <text x="47" y="908" font-size="19" font-weight="400" text-anchor="start" fill="#17334a">Or report the actual blocker</text>
+    <path d="M236 179V205" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M236 284V310" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M236 389V415" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M236 612V638" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M236 717V743" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M236 822V848" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M236 494V533" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <text x="247" y="518" font-size="16" font-weight="700" text-anchor="start" fill="#218150">PASS</text>
+    <path d="M444 456H471" fill="none" stroke="#a25216" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#warn)"/>
+    <text x="459" y="439" font-size="14" font-weight="700" text-anchor="middle" fill="#a25216">FAIL</text>
+    <rect x="474" y="407" width="220" height="99" rx="12" fill="#fff1dd" stroke="#bc8754" stroke-width="1.6"/>
+    <text x="584" y="435" font-size="22" font-weight="700" text-anchor="middle" fill="#17334a">Eligible Retry?</text>
+    <text x="584" y="464" font-size="19" font-weight="500" text-anchor="middle" fill="#17334a">Recheck policy</text>
+    <text x="584" y="489" font-size="19" font-weight="500" text-anchor="middle" fill="#17334a">and budget</text>
+    <path d="M584 407V245H446" fill="none" stroke="#a25216" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#warn)"/>
+    <text x="595" y="277" font-size="17" font-weight="700" text-anchor="start" fill="#a25216">YES</text>
+    <path d="M584 506V544" fill="none" stroke="#a25216" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#warn)"/>
+    <text x="595" y="531" font-size="17" font-weight="700" text-anchor="start" fill="#a25216">NO</text>
+    <rect x="474" y="547" width="220" height="83" rx="12" fill="#fff1dd" stroke="#bc8754" stroke-width="1.6"/>
+    <text x="584" y="577" font-size="22" font-weight="700" text-anchor="middle" fill="#17334a">Stop &amp; Report</text>
+    <text x="584" y="605" font-size="18" font-weight="500" text-anchor="middle" fill="#17334a">Blocker / unknown</text>
+    <path d="M29 677H15V457H27" fill="none" stroke="#a25216" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#warn)"/>
+    <text x="164" y="966" font-size="22" font-weight="650" text-anchor="start" fill="#17334a">Never bypass policy through fallback.</text>
+  </g>
+</svg>

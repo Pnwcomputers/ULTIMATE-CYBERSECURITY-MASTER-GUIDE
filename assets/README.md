@@ -1355,6 +1355,9 @@ Original conceptual flow separating extraction and transactional checkpoints fro
 | Diagram | Embedded guide |
 |---|---|
 | [AI model routing and fallback](./diagrams/ai-model-routing-policy.svg) | [Model routing and cost management](../AI/model-routing-and-cost-management.md#3-routing-policy--safe-fallback) |
+| [AI model orchestration patterns](./diagrams/ai-model-orchestration-patterns.svg) | [Top-down, bottom-up and hybrid orchestration](../AI/model-routing-and-cost-management.md#model-orchestration-patterns) |
+| [Hybrid routing and verification gates](./diagrams/ai-hybrid-routing-verification.svg) | [Hybrid roles and final quality authority](../AI/model-routing-and-cost-management.md#hybrid-roles--final-quality-authority) |
+| [Hermes agent learning vs. weight training](./diagrams/hermes-agent-learning-vs-weight-training.svg) | [Hermes agent learning and weight training](../AI/hermes-agent-learning-and-training.md#1-agent-learning-versus-model-weight-training) |
 |  [Analyst-gated AgentFlow handoffs](./diagrams/anythingllm-analyst-gated-handoffs.svg) | [AnythingLLM workflow examples](../AI/AnythingLLM/anything_llm_agentflows.md#analyst-gated-workflow-map) — Shows scope, provider disclosure, untrusted outputs, analyst review and stop conditions  |
 |  [Threat intelligence evidence review](./diagrams/threat-intelligence-evidence-review.svg) | [ThreatIntelCheck](../AI/AnythingLLM/flow-threat_intel.md#analyst-review) — Separates provider observations, unknown results, local corroboration, and human action  |
 | [OpenSCAD slicer and fit checks](./diagrams/openscad-slicer-fit-verification.svg) | [OpenSCAD design for printing](../CAD/OpenSCAD/05-design-for-printing.md#after-importing-into-the-slicer) |

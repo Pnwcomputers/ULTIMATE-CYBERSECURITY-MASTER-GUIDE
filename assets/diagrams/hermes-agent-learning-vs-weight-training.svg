@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 820" role="img" aria-labelledby="title desc">
+  <title id="title">Hermes agent learning versus model weight training</title>
+  <desc id="desc">Approved sources and synthetic tasks feed either agent learning with skills, memory and instructions, review and inference, or external weight training with curated trajectories, a trainer and evaluated adapter or checkpoint. Both paths require held-out evaluation and review.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#44728a"/></marker>
+    <marker id="warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a25216"/></marker>
+  </defs>
+  <rect width="720" height="820" rx="18" fill="#eef4fa"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#17334a">Two Ways Hermes Can Improve</text>
+    <text x="26" y="77" font-size="21" font-weight="400" text-anchor="start" fill="#17334a">Behavioral learning ≠ neural weight training</text>
+    <rect x="25" y="107" width="670" height="60" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="360" y="144" font-size="24" font-weight="700" text-anchor="middle" fill="#17334a">Approved sources &amp; synthetic tasks</text>
+    <path d="M360 167V188H185V213" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M360 188H535V213" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <rect x="25" y="215" width="320" height="89" rx="12" fill="#e1f3eb" stroke="#469875" stroke-width="1.6"/>
+    <text x="185" y="247" font-size="23" font-weight="700" text-anchor="middle" fill="#17334a">Agent Learning</text>
+    <text x="185" y="277" font-size="18" font-weight="500" text-anchor="middle" fill="#17334a">No neural parameter change</text>
+    <rect x="375" y="215" width="320" height="89" rx="12" fill="#e8e1fa" stroke="#9274c2" stroke-width="1.6"/>
+    <text x="535" y="247" font-size="23" font-weight="700" text-anchor="middle" fill="#17334a">Weight Training</text>
+    <text x="535" y="277" font-size="18" font-weight="500" text-anchor="middle" fill="#17334a">External training pipeline</text>
+    <rect x="25" y="330" width="320" height="89" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="185" y="362" font-size="23" font-weight="700" text-anchor="middle" fill="#17334a">/learn &amp; /refine</text>
+    <text x="185" y="392" font-size="18" font-weight="500" text-anchor="middle" fill="#17334a">Skills, memory, instructions</text>
+    <rect x="375" y="330" width="320" height="89" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="535" y="362" font-size="23" font-weight="700" text-anchor="middle" fill="#17334a">Curate Trajectories</text>
+    <text x="535" y="392" font-size="18" font-weight="500" text-anchor="middle" fill="#17334a">Sanitize, label, split data</text>
+    <rect x="25" y="445" width="320" height="89" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="185" y="477" font-size="23" font-weight="700" text-anchor="middle" fill="#17334a">Review Changes</text>
+    <text x="185" y="507" font-size="18" font-weight="500" text-anchor="middle" fill="#17334a">Approve or reject writes</text>
+    <rect x="375" y="445" width="320" height="89" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="535" y="477" font-size="23" font-weight="700" text-anchor="middle" fill="#17334a">Train With Unsloth / TRL</text>
+    <text x="535" y="507" font-size="18" font-weight="500" text-anchor="middle" fill="#17334a">SFT / LoRA / DPO / RL</text>
+    <rect x="25" y="560" width="320" height="89" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="185" y="592" font-size="23" font-weight="700" text-anchor="middle" fill="#17334a">Test At Inference</text>
+    <text x="185" y="622" font-size="18" font-weight="500" text-anchor="middle" fill="#17334a">Load context in lab</text>
+    <rect x="375" y="560" width="320" height="89" rx="12" fill="#fff" stroke="#a6becd" stroke-width="1.6"/>
+    <text x="535" y="592" font-size="23" font-weight="700" text-anchor="middle" fill="#17334a">Adapter / Checkpoint</text>
+    <text x="535" y="622" font-size="18" font-weight="500" text-anchor="middle" fill="#17334a">Stage candidate artifact</text>
+    <path d="M185 304V328" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M185 419V443" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M185 534V558" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M535 304V328" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M535 419V443" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M535 534V558" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M185 649V680H360V701" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <path d="M535 649V680H360V701" fill="none" stroke="#44728a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+    <rect x="25" y="704" width="670" height="91" rx="12" fill="#d9edf5" stroke="#4588a5" stroke-width="1.6"/>
+    <text x="360" y="737" font-size="25" font-weight="700" text-anchor="middle" fill="#17334a">Held-Out Evaluation &amp; Review</text>
+    <text x="360" y="769" font-size="20" font-weight="500" text-anchor="middle" fill="#17334a">Accept, revise or roll back using measured evidence.</text>
+  </g>
+</svg>
