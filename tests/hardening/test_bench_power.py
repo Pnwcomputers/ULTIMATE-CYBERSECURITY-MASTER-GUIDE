@@ -167,6 +167,28 @@ class RecorderTests(MeterCase):
         self.assertIn("lost the power meter", s["note"])
 
 
+class UnpoweredInputTests(unittest.TestCase):
+    def reading(self, volts, amps):
+        r = bp.parse_frame(frame())
+        r["rails"]["hpwr"] = (volts, amps, volts * amps)
+        return r
+
+    def test_current_noise_on_an_empty_connector_is_not_a_fault(self):
+        t = bp._Totals()
+        t.add(self.reading(0.0, 0.08))      # seen on the bench with nothing plugged in
+        rail = t.summary()["rails"]["hpwr"]
+        self.assertFalse(rail["in_use"])
+        self.assertIsNone(rail["in_spec"])
+
+    def test_a_powered_input_that_drops_to_zero_is_still_a_fault(self):
+        t = bp._Totals()
+        t.add(self.reading(12.1, 8.0))
+        t.add(self.reading(0.0, 0.0))
+        rail = t.summary()["rails"]["hpwr"]
+        self.assertTrue(rail["in_use"])
+        self.assertFalse(rail["in_spec"])
+
+
 def summary(**kw):
     t = bp._Totals()
     t.add(bp.parse_frame(frame(**kw)))
