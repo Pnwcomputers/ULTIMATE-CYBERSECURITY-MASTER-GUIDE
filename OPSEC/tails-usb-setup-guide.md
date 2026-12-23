@@ -504,7 +504,7 @@ Recovery commands can overwrite their destination, and no recovery workflow bypa
 |---|---|
 | USB does not appear in the boot menu | Confirm image writing succeeded; try another port and check the manufacturer's boot instructions |
 | Windows starts instead | Select the USB explicitly through the one-time boot menu |
-| Blank screen or graphics failure | Try Tails Troubleshooting Mode and consult current hardware/graphics issues |
+| Blank screen or graphics failure | Try Tails Troubleshooting Mode and consult current hardware/graphics issues; card-specific boot options are listed below the table |
 | USB appears unreadable in Windows/macOS | Do not format or initialize it; test booting instead |
 | Wi-Fi missing | Check airplane mode, supported hardware, and an Ethernet fallback |
 | Wi-Fi connected but no Internet | Check for a captive portal before troubleshooting Tor |
@@ -518,6 +518,8 @@ Recovery commands can overwrite their destination, and no recovery workflow bypa
 | Automatic upgrade fails | Follow the official manual-upgrade path; do not reflash the primary |
 | Backup will not unlock | Verify the backup's own passphrase, keyboard layout, and health |
 | Ordinary command cannot access the Internet | Check supported Tor configuration; generic network software is not automatically compatible |
+
+If Tails stops on a blue or black screen before the Welcome Screen, the official known-issues page documents one boot option per graphics family (for example `amdgpu.dc=0`, `i915.force_probe=XXXX` or `modprobe.blacklist=nouveau`). A third-party walkthrough, [Tails not booting: graphics card workarounds](https://secure-os.org/articles/tails-not-booting/), groups those options by card in one table and shows how to add one in GRUB or SYSLINUX for a single start; check each option against the current official page before relying on it.
 
 These are starting points, not confirmed diagnoses. Change one variable at a time. Save the exact error, release, computer model, and USB model for support, but redact private identifiers and documents.
 
