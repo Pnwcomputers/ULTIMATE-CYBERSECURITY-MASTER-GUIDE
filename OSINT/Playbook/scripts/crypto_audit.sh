@@ -44,6 +44,8 @@ ADDRESS_FILE=""
 ETHERSCAN_API_KEY="${ETHERSCAN_API_KEY:-${ES_API_KEY:-}}"
 BLOCKCHAIR_API_KEY="${BLOCKCHAIR_API_KEY:-}"
 BLOCKCYPHER_API_KEY="${BLOCKCYPHER_API_KEY:-}"
+# Nano (XNO) node RPC; any public or self-hosted node exposing the standard RPC works
+NANO_RPC_URL="${NANO_RPC_URL:-https://rainstorm.city/api}"
 
 # ---------------------------------------------------------------------------
 # Logging
@@ -101,7 +103,7 @@ usage() {
     printf "  -f <file>       File containing one address per line\n"
     printf "  -o <dir>        Output directory (default: ./crypto_audit_TIMESTAMP)\n"
     printf "  -h              Show this help\n"
-    printf "\nSupported chains: BTC, ETH, LTC, BCH, DOGE, XRP, XMR\n"
+    printf "\nSupported chains: BTC, ETH, LTC, BCH, DOGE, XRP, XMR, XNO\n"
     exit 0
 }
 
@@ -160,6 +162,11 @@ detect_chain() {
     # Monero: 95 chars starting with 4
     if [[ "$len" -eq 95 && "$addr" =~ ^4 ]]; then
         echo "XMR"; return
+    fi
+
+    # Nano (XNO): nano_ (or legacy xrb_) + 60 base32 chars
+    if [[ "$addr" =~ ^(nano|xrb)_[13][13-9a-km-uw-z]{59}$ ]]; then
+        echo "XNO"; return
     fi
 
     echo "UNKNOWN"
@@ -547,6 +554,102 @@ audit_blockcypher() {
 }
 
 # ---------------------------------------------------------------------------
+# XNO audit (Nano node RPC, no API key)
+# ---------------------------------------------------------------------------
+# Convert a raw Nano amount (1 XNO = 10^30 raw) to XNO with string math, since
+# raw values exceed the precision of awk and bash integers.
+raw_to_xno() {
+    local raw="$1"
+    [[ "$raw" =~ ^[0-9]+$ ]] || { echo "N/A"; return; }
+    while (( ${#raw} < 31 )); do raw="0${raw}"; done
+    local int="${raw:0:${#raw}-30}" frac="${raw: -30}"
+    int=$(printf '%s' "$int" | sed 's/^0*//')
+    frac=$(printf '%s' "$frac" | sed 's/0*$//')
+    printf '%s%s\n' "${int:-0}" "${frac:+.${frac}}"
+}
+
+nano_rpc() {
+    local body="$1" output="$2"
+    printf '%s' "$body" |
+        curl -s --max-time 25 -H 'Content-Type: application/json' --data-binary @- \
+            -o "$output" -w "%{http_code}" "$NANO_RPC_URL"
+}
+
+audit_xno() {
+    local addr="$1"
+    local report_dir="$2"
+    local report_file="${report_dir}/report.txt"
+
+    command -v curl &>/dev/null || { warn "curl not found, skipping XNO audit"; return; }
+
+    {
+        printf "NANO (XNO) ADDRESS AUDIT\n"
+        printf "Address:          %s\n" "$addr"
+        printf "Explorer:         https://nanexplorer.com/nano/accounts/%s\n" "$addr"
+    } >> "$report_file"
+
+    info "XNO: querying account_info via ${NANO_RPC_URL} ..."
+    local info_file="${report_dir}/nano_account_info.json"
+    local http_code
+    http_code=$(nano_rpc "{\"action\":\"account_info\",\"account\":\"${addr}\",\"representative\":\"true\"}" "$info_file")
+
+    if [[ "${http_code:-000}" == "200" ]] && ! grep -q '"error"' "$info_file"; then
+        local balance_raw block_count representative opened_block
+        balance_raw=$(jq_or_grep "$info_file" '.balance' '"balance":"[0-9]*' "N/A")
+        balance_raw="${balance_raw//\"/}"
+        block_count=$(jq_or_grep "$info_file" '.block_count' '"block_count":"[0-9]*' "N/A")
+        block_count="${block_count//\"/}"
+        representative=$(jq_or_grep "$info_file" '.representative' '"representative":"[^"]*' "N/A")
+        representative="${representative//\"/}"
+        opened_block=$(jq_or_grep "$info_file" '.open_block' '"open_block":"[^"]*' "N/A")
+        opened_block="${opened_block//\"/}"
+
+        local balance
+        balance=$(raw_to_xno "$balance_raw")
+        data "XNO: balance=${balance} XNO, blocks=${block_count}"
+
+        {
+            printf "Current Balance:  %s XNO\n" "$balance"
+            printf "Block Count:      %s\n" "$block_count"
+            printf "Representative:   %s\n" "$representative"
+            printf "Open Block:       %s\n" "$opened_block"
+        } >> "$report_file"
+    elif [[ "${http_code:-000}" == "200" ]]; then
+        local rpc_error
+        rpc_error=$(jq_or_grep "$info_file" '.error' '"error":"[^"]*' "unknown")
+        warn "XNO account_info: ${rpc_error//\"/}"
+        printf "Nano RPC account_info: %s (an unopened account has no blocks yet)\n" "${rpc_error//\"/}" >> "$report_file"
+        return
+    else
+        warn "XNO account_info: HTTP $http_code"
+        printf "Nano RPC query failed (HTTP %s)\n" "$http_code" >> "$report_file"
+        return
+    fi
+
+    info "XNO: querying recent blocks ..."
+    local hist_file="${report_dir}/nano_account_history.json"
+    local http_code2
+    http_code2=$(nano_rpc "{\"action\":\"account_history\",\"account\":\"${addr}\",\"count\":\"5\"}" "$hist_file")
+
+    if [[ "${http_code2:-000}" == "200" ]]; then
+        printf "\nRECENT BLOCKS (last 5):\n" >> "$report_file"
+        if command -v jq &>/dev/null; then
+            jq -r '.history[]? | [.hash, .type, .account, .amount, ((.local_timestamp // "0" | tonumber) as $t | if $t > 0 then ($t | todate) else "N/A" end)] | @tsv' "$hist_file" 2>/dev/null |
+                while IFS=$'\t' read -r hash type counterparty amount ts; do
+                    printf "  BlockHash: %s\n  Type:      %s\n  Account:   %s\n  Amount:    %s XNO\n  Time:      %s\n  ---\n" \
+                        "$hash" "$type" "$counterparty" "$(raw_to_xno "$amount")" "$ts"
+                done >> "$report_file" || true
+        else
+            grep -o '"hash":"[^"]*"' "$hist_file" | head -5 | while IFS= read -r line; do
+                printf "  BlockHash: %s\n" "$(echo "$line" | cut -d'"' -f4)"
+            done >> "$report_file"
+        fi
+    else
+        warn "XNO account_history: HTTP $http_code2"
+    fi
+}
+
+# ---------------------------------------------------------------------------
 # Per-address audit dispatcher
 # ---------------------------------------------------------------------------
 audit_address() {
@@ -586,6 +689,7 @@ audit_address() {
         BCH)  audit_blockchair "$addr" "bitcoin-cash" "BITCOIN CASH" "$report_dir" ;;
         XRP)  audit_xrp "$addr" "$report_dir" ;;
         XMR)  audit_xmr "$addr" "$report_dir" ;;
+        XNO)  audit_xno "$addr" "$report_dir" ;;
         UNKNOWN)
             warn "Could not detect chain for address: $addr"
             printf "Chain: UNKNOWN — address format not recognized\n" >> "$report_file"

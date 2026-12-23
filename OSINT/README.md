@@ -175,7 +175,7 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 | `domain_monitor.sh` | Baseline + change detection for DNS / WHOIS / SSL / CT |
 | `whois_bulk.sh` | Batch WHOIS lookups |
 | `ssl_cert_audit.sh` | SSL/TLS certificate analysis |
-| `crypto_audit.sh` | BTC / ETH / LTC / DOGE / XMR / XRP / BCH on-chain + scam-DB checks |
+| `crypto_audit.sh` | BTC / ETH / LTC / DOGE / XMR / XRP / BCH / XNO on-chain + scam-DB checks |
 | `threat_feed_check.sh` | Parallel threat-intel feed IOC scoring |
 | `metadata_stripper.sh` | Evidence metadata extract + strip |
 | `screenshot_archive.sh` | Automated screenshots / page archival |
