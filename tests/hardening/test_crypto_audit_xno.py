@@ -210,7 +210,10 @@ class CryptoAuditXnoEndToEndTests(unittest.TestCase):
         self.assertIn(f"BlockHash:  {SEND_HASH}", report)
         self.assertIn("Amount:     205676479 XNO", report)
         self.assertIn("Confirmed:  yes (node-reported)", report)
-        self.assertIn("Local Time: 2019-12-09T17:34:31Z (node-local: when this node first saw the block)", report)
+        # 1575912871 is the 2019-12-09 bulk stamp nodes gave older blocks at their V20 upgrade
+        self.assertIn("Local Time: unknown (on or before 2019-12-09; this node stamped older blocks during "
+                      "its December 2019 upgrade)", report)
+        self.assertNotIn("2019-12-09T17:34:31Z", report)
         bodies = self.bodies()
         self.assertIn('"action":"account_info"', bodies)
         self.assertIn('"include_confirmed":"true"', bodies)
@@ -238,6 +241,22 @@ class CryptoAuditXnoEndToEndTests(unittest.TestCase):
         self.assertIn("Confirmed:  NO (height 45 > confirmed height 44)", report)
         self.assertIn("Confirmed:  yes (height 43 <= confirmed height 44)", report)
         self.assertIn("Local Time: not recorded by this node", report)
+
+    def test_local_time_dated_and_upgrade_stamped(self):
+        hist = {"history": [
+            {"type": "send", "account": BURN, "amount": "1", "height": "44", "hash": "E" * 64,
+             "local_timestamp": "1782000000", "confirmed": "true"},
+            {"type": "send", "account": BURN, "amount": "1", "height": "43", "hash": "F" * 64,
+             "local_timestamp": "1575915459", "confirmed": "true"},
+            {"type": "send", "account": BURN, "amount": "1", "height": "42", "hash": "9" * 64,
+             "local_timestamp": "1550844495", "confirmed": "true"},
+        ]}
+        self.answer("info", 0, "200", INFO_OPEN)
+        self.answer("history", 0, "200", hist)
+        _, report = self.run_script(GENESIS)
+        self.assertIn("Local Time: 2026-06-21T00:00:00Z (node-local: when this node first saw the block)", report)
+        self.assertIn("Local Time: 2019-02-22T14:08:15Z (node-local: when this node first saw the block)", report)
+        self.assertEqual(report.count("Local Time: unknown (on or before 2019-12-09"), 1)
 
     def test_confirmation_unknown_without_heights(self):
         info = dict(INFO_OPEN)

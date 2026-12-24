@@ -775,7 +775,11 @@ audit_xno() {
                         confirmed_text="unknown"
                     fi ;;
             esac
-            if [[ "$ts" =~ ^[0-9]+$ ]] && (( ts > 0 )); then
+            if [[ "$ts" =~ ^[0-9]+$ ]] && (( ts >= 1575849600 && ts < 1575936000 )); then
+                # Nodes upgraded to V20 on 2019-12-09 stamped every older block with that day, so a time on
+                # that day is the upgrade, not when the block was made.
+                time_text="unknown (on or before 2019-12-09; this node stamped older blocks during its December 2019 upgrade)"
+            elif [[ "$ts" =~ ^[0-9]+$ ]] && (( ts > 0 )); then
                 time_text="$(jq -rn --argjson t "$ts" '$t | todate') (node-local: when this node first saw the block)"
             else
                 time_text="not recorded by this node"

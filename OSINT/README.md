@@ -191,7 +191,8 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 > lookups private, not the whole audit: the scam check still sends every address, XNO included, to
 > CryptoScamDB (`api.cryptoscamdb.org`). The endpoint is printed with any `user:pass@`, query string and
 > fragment replaced by `<redacted>`. Balances are shown as node-reported and confirmed, history entries
-> carry their confirmation status, and timestamps are the node's local time.
+> carry their confirmation status, and timestamps are the node's local time (a block older than the node's
+> 2019-12-09 V20 upgrade carries that upgrade date, so it is shown as unknown).
 
 ### Case Studies
 
