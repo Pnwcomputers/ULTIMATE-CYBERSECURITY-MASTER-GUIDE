@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-bench_monitor.py — PNWC live bench monitor v1.0
+bench_monitor.py — PNWC live bench monitor v1.1
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Full-screen view of what the bench is doing, refreshed every 2 seconds:
 
@@ -8,7 +8,8 @@ Full-screen view of what the bench is doing, refreshed every 2 seconds:
     phase (read from <session>/live.json, written by bench_menu.py and
     bench_run.py)
   * CPU: package temperature, per-core temperatures, load, clocks, package
-    power (root only) and throttle events since the monitor started
+    power and throttle events since the monitor started (without root, power
+    comes from the running test through live.json)
   * RAM and swap use
   * GPU: temperature, load, clocks, power against its limit, VRAM, fan
   * PSU cable power and voltages, when an ElmorLabs PMD2 is plugged in by USB
@@ -38,6 +39,8 @@ sys.path.insert(0, HERE)
 import bench_live as bl  # noqa: E402
 import bench_power as bp  # noqa: E402
 
+POWER_FRESH_S = 10      # older CPU power readings are not shown as live
+
 BOLD, DIM, RED, YEL, GRN, RST = "\033[1m", "\033[2m", "\033[31m", "\033[33m", "\033[32m", "\033[0m"
 
 
@@ -66,17 +69,19 @@ def newest_session() -> str | None:
     return max(pool, key=os.path.getmtime) if pool else None
 
 
-def read_live(session: str | None) -> list[dict]:
+def read_live(session: str | None) -> tuple[list[dict], float | None]:
+    """The running tests, and the CPU watts they last published (None when missing or stale)."""
     if not session:
-        return []
+        return [], None
     try:
         with open(os.path.join(session, "live.json")) as fh:
             data = json.load(fh)
     except (OSError, json.JSONDecodeError):
-        return []
-    if time.time() - data.get("updated", 0) > 120:
-        return []
-    return data.get("tests", [])
+        return [], None
+    age = time.time() - data.get("updated", 0)
+    if age > 120:
+        return [], None
+    return data.get("tests", []), data.get("cpu_watts") if age <= POWER_FRESH_S else None
 
 
 def progress_lines(tests: list[dict]) -> list[str]:
@@ -118,17 +123,22 @@ def power_lines(p: dict | None, error: str = "") -> list[str]:
 def render(stats: bl.LiveStats, session: str | None, started: float, power_error: str = "") -> str:
     s = stats.sample()
     c, r, g, pk = s["cpu"], s["ram"], s["gpu"], s["peak"]
+    tests, test_watts = read_live(session)
+    if c["watts"] is None and test_watts is not None:
+        c["watts"] = test_watts
+        pk["cpu_watts"] = stats.peak["cpu_watts"] = max(stats.peak.get("cpu_watts", 0), test_watts)
     cols = shutil.get_terminal_size((110, 40)).columns
     rule = DIM + "─" * min(cols, 110) + RST
     L = [f"{BOLD}PNWC Live Bench Monitor{RST}   {time.strftime('%H:%M:%S')}   "
          f"watching {bl.fmt_s(time.time() - started)}   {DIM}Ctrl+C closes{RST}",
          f"{DIM}{session or 'no session folder yet'}{RST}", rule]
-    L += progress_lines(read_live(session))
+    L += progress_lines(tests)
     L.append(rule)
 
     # CPU
     ghz = f"{c['mhz_avg'] / 1000:.2f} GHz avg  {c['mhz_max'] / 1000:.2f} GHz max" if c["mhz_avg"] else "clock ?"
-    watts = f"  {c['watts']:.0f} W" if c["watts"] is not None else f"  {DIM}power: needs root{RST}"
+    watts = (f"  {c['watts']:.0f} W" if c["watts"] is not None else
+             f"  {DIM}power: {'no reading' if tests else 'shown during tests'}{RST}")
     thr = f"  {RED}throttled x{c['throttle']}{RST}" if c["throttle"] else f"  {GRN}no throttling{RST}"
     L.append(f"{BOLD}CPU {RST} {colour_temp(c['temp'], 85, 95)}  load {meter(c['util'] / 100, 20)} {c['util']:3.0f}%  "
              f"{ghz}{watts}{thr}")

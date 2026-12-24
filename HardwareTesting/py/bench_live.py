@@ -30,6 +30,7 @@ import bench_power as bp  # noqa: E402
 CPU_ROOT = "/sys/devices/system/cpu"
 HWMON = "/sys/class/hwmon"
 RAPL = "/sys/class/powercap/intel-rapl:0/energy_uj"
+RAPL_MAX = "/sys/class/powercap/intel-rapl:0/max_energy_range_uj"
 
 
 def _read(path: str) -> str | None:
@@ -64,6 +65,24 @@ def bar(fraction: float, width: int = 24) -> str:
 
 # ── Stats ──────────────────────────────────────────────────────────────────────
 
+class CpuPower:
+    """CPU package watts, averaged between calls to read(). None without root or without RAPL."""
+
+    def __init__(self):
+        self._prev = (time.monotonic(), _int(RAPL))
+
+    def read(self) -> float | None:
+        now, energy = time.monotonic(), _int(RAPL)
+        t0, e0 = self._prev
+        self._prev = (now, energy)
+        if energy is None or e0 is None or now <= t0:
+            return None
+        used = energy - e0
+        if used < 0:                # the counter wraps, about every 20 minutes at 200 W
+            used += _int(RAPL_MAX) or 0
+        return used / 1e6 / (now - t0) if used >= 0 else None
+
+
 class LiveStats:
     """Point-in-time system readings; rates are measured between calls to sample()."""
 
@@ -71,7 +90,7 @@ class LiveStats:
         self.power = power       # a running bench_power.PowerRecorder, or None
         self._cpu_prev = self._cpu_times()
         self._disk_prev = (time.monotonic(), self._disk_sectors())
-        self._rapl_prev = (time.monotonic(), _int(RAPL))
+        self._cpu_power = CpuPower()
         self._thr_base = self._throttle_total()
         self._hwmon = self._find_hwmon()
         self.has_nvidia = bool(shutil.which("nvidia-smi"))
@@ -160,12 +179,7 @@ class LiveStats:
                     cores.append((label, v / 1000))
             if temp is None and cores:
                 temp = max(c[1] for c in cores)
-        watts = None
-        now, energy = time.monotonic(), _int(RAPL)
-        t0, e0 = self._rapl_prev
-        if energy is not None and e0 is not None and now > t0 and energy >= e0:
-            watts = (energy - e0) / 1e6 / (now - t0)
-        self._rapl_prev = (now, energy)
+        watts = self._cpu_power.read()
         load1 = (_read("/proc/loadavg") or "0").split()[0]
         return {"util": util, "mhz_avg": sum(freqs) / len(freqs) if freqs else None,
                 "mhz_max": max(freqs) if freqs else None, "temp": temp, "cores": cores, "watts": watts,
@@ -424,14 +438,17 @@ class Progress:
                 "count": self.count, "done_s": self.done_s, "after_s": self.after_s, "phase": self.phases.phase}
 
 
-def write_live(session: str, items: list[dict]) -> None:
-    """Publish current progress for bench_monitor.py (atomic replace)."""
+def write_live(session: str, items: list[dict], cpu_watts: float | None = None) -> None:
+    """
+    Publish current progress for bench_monitor.py (atomic replace). CPU power goes with it, because the
+    tests run as root and can read it, while the monitor window runs as the desktop user and cannot.
+    """
     if not session:
         return
     path = os.path.join(session, "live.json")
     try:
         with open(path + ".tmp", "w") as fh:
-            json.dump({"updated": time.time(), "tests": items}, fh)
+            json.dump({"updated": time.time(), "tests": items, "cpu_watts": cpu_watts}, fh)
         os.replace(path + ".tmp", path)
         os.chmod(path, 0o644)
     except OSError:

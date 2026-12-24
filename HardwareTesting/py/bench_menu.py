@@ -635,6 +635,7 @@ def run_concurrent(keys: list[str]) -> None:
                              if "prog" in p and "t1" not in p)
         power = bp.start_recorder(SESSION, "+".join(procs), phases_now) if procs else None
         stats = bl.LiveStats(power)
+        cpu_power = bl.CpuPower()
         for key, p in procs.items():
             p["prog"] = bl.Progress(TESTS[key][0], bl.estimate_s(key, build_cmd(key, "x.json", quiet=True)[0]))
         maybe_open_monitor()
@@ -646,7 +647,7 @@ def run_concurrent(keys: list[str]) -> None:
                     print(f"  ✔ {TESTS[key][0]} finished after {bl.fmt_s(p['t1'] - p['t0'])}", flush=True)
                 _feed_from_log(p, power, TESTS[key][0])
             running = [p["prog"] for p in procs.values() if "t1" not in p]
-            bl.write_live(SESSION, [r.as_dict() for r in running])
+            bl.write_live(SESSION, [r.as_dict() for r in running], cpu_power.read())
             if time.time() - last >= br.LIVE_EVERY_S:
                 last = time.time()
                 sys.stdout.write(bl.status_block(running, stats.sample()))
