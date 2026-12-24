@@ -50,6 +50,7 @@ import bench_live as bl  # noqa: E402
 import bench_power as bp  # noqa: E402
 
 LIVE_EVERY_S = 15   # how often the live status block is printed during a test
+PUBLISH_EVERY_S = 2          # live.json, for the monitor window
 
 SCRIPT = "bench_run.py v1.2"
 STAGE_ORDER = ["inventory", "storage", "cpu", "ram", "gpu", "soak"]
@@ -348,10 +349,16 @@ def run_script_stage(stage: str, cmd: list[str], json_supported: bool, session: 
     power = bp.start_recorder(session, stage, lambda: progress.phases.main)
     stats = bl.LiveStats(power)
 
+    cpu_power = bl.CpuPower()
+
     def ticker():
-        while not stop.wait(LIVE_EVERY_S):
+        last = time.monotonic()
+        while not stop.wait(PUBLISH_EVERY_S):
+            bl.write_live(session, [progress.as_dict()], cpu_power.read())
+            if time.monotonic() - last < LIVE_EVERY_S:
+                continue
+            last = time.monotonic()
             block = bl.status_block([progress], stats.sample())
-            bl.write_live(session, [progress.as_dict()])
             with lock:
                 sys.stdout.write(block)
                 sys.stdout.flush()

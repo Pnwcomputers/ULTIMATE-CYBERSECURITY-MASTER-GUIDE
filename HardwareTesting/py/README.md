@@ -215,7 +215,7 @@ For a full-screen view, `bench_monitor.py` refreshes every 2 seconds with per-co
 python3 bench_monitor.py            # follows the newest session
 ```
 
-CPU package power is shown only when the monitor runs as root.
+Only root can read CPU package power, and the monitor window runs as the desktop user. It therefore shows the figure the running test publishes about every 2 seconds, and "shown during tests" when nothing is running. Run the monitor as root to see CPU power at any time.
 
 Tests run at the same time share heat and power, so CPU clock and temperature checks are stricter in that mode; the report lists which tests ran together.
 
