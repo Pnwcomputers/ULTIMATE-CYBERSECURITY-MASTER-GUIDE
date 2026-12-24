@@ -104,6 +104,32 @@ exit "$rc"
 """
 
 
+class RpcDisplayTests(unittest.TestCase):
+    def show(self, url):
+        r = run(func("nano_rpc_display") + f"\nnano_rpc_display '{url}'")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout
+
+    def test_plain_urls_unchanged(self):
+        self.assertEqual(self.show("https://rainstorm.city/api"), "https://rainstorm.city/api")
+        self.assertEqual(self.show("http://127.0.0.1:7076"), "http://127.0.0.1:7076")
+        self.assertEqual(self.show("http://[::1]:7076/"), "http://[::1]:7076/")
+
+    def test_credentials_query_and_fragment_redacted(self):
+        self.assertEqual(self.show("https://alice:pw@node.example/api"), "https://<redacted>@node.example/api")
+        self.assertEqual(self.show("https://node.example/api?key=abc"), "https://node.example/api?<redacted>")
+        self.assertEqual(self.show("https://node.example?key=abc"), "https://node.example?<redacted>")
+        self.assertEqual(self.show("https://node.example/api#tok"), "https://node.example/api?<redacted>")
+        self.assertEqual(self.show("https://u:p@ss@node.example:7076/x?t=1"),
+                         "https://<redacted>@node.example:7076/x?<redacted>")
+
+    def test_unsplittable_at_sign_hides_everything(self):
+        for url in ("https://u:pa/ss@node.example/api", "https://u:p?ss@node.example/api",
+                    "https://u:p#ss@node.example/api", "https://node.example/api/user@x"):
+            with self.subTest(url=url):
+                self.assertEqual(self.show(url), "<redacted URL>")
+
+
 class CryptoAuditXnoEndToEndTests(unittest.TestCase):
     """Runs crypto_audit.sh through its real entry point with a stubbed curl."""
 
@@ -149,12 +175,12 @@ class CryptoAuditXnoEndToEndTests(unittest.TestCase):
                     pass
         return f"{self.bin}:{shadow}"
 
-    def run_script(self, addr, path=None):
+    def run_script(self, addr, path=None, url="https://rpc.example.test/api"):
         out = self.root / "out"
         env = {
             "PATH": path or f"{self.bin}:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin",
             "HOME": str(self.root / "home"),
-            "NANO_RPC_URL": "https://rpc.example.test/api",
+            "NANO_RPC_URL": url,
         }
         r = subprocess.run([BASH, str(SCRIPT), "-a", addr, "-o", str(out)],
                            capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL, timeout=60, check=False)
@@ -305,6 +331,44 @@ class CryptoAuditXnoEndToEndTests(unittest.TestCase):
                            env={"PATH": "/usr/bin:/bin", "HOME": str(self.root / "home")}, check=False)
         self.assertIn("NANO_RPC_URL", r.stdout)
         self.assertIn("trusted or self-hosted node", r.stdout)
+        self.assertIn("api.cryptoscamdb.org", r.stdout)
+        self.assertIn("https://rainstorm.city/api", r.stdout)
+
+    def test_report_says_the_scam_check_still_sends_the_address(self):
+        self.answer("info", 0, "200", INFO_OPEN)
+        self.answer("history", 0, "200", HIST_OPEN)
+        _, report = self.run_script(GENESIS)
+        self.assertIn("Scam DB Lookup:   the address is also sent to api.cryptoscamdb.org", report)
+        self.assertTrue(any("cryptoscamdb" in u for u in (self.root / "urls.txt").read_text().split()))
+
+    SECRET_URL = "https://alice:S3cretPass@rpc.example.test/api?token=T0kenValue#FragSecret"
+    SECRETS = ("alice", "S3cretPass", "T0kenValue", "FragSecret")
+
+    def output_texts(self, r):
+        texts = [r.stdout, r.stderr]
+        texts += [f.read_text(errors="replace") for f in (self.root / "out").rglob("*") if f.is_file()]
+        return texts
+
+    def assert_no_secret(self, texts):
+        for text in texts:
+            for secret in self.SECRETS:
+                self.assertNotIn(secret, text)
+
+    def test_credentials_in_endpoint_never_printed(self):
+        for info in ((0, "200", INFO_OPEN), (28, "000", None)):   # a normal run and a connection error
+            with self.subTest(info=info[:2]):
+                self.answer("info", *info)
+                self.answer("history", 0, "200", HIST_OPEN)
+                r, report = self.run_script(GENESIS, url=self.SECRET_URL)
+                self.assertIn("RPC Endpoint:     https://<redacted>@rpc.example.test/api?<redacted>", report)
+                self.assert_no_secret(self.output_texts(r))
+                # the real URL still reaches curl
+                self.assertIn(self.SECRET_URL, (self.root / "urls.txt").read_text())
+        h = subprocess.run([BASH, str(SCRIPT), "-h"], capture_output=True, text=True,
+                           env={"PATH": "/usr/bin:/bin", "HOME": str(self.root / "home"),
+                                "NANO_RPC_URL": self.SECRET_URL}, check=False)
+        self.assertIn("https://<redacted>@rpc.example.test/api?<redacted>", h.stdout)
+        self.assert_no_secret([h.stdout, h.stderr])
 
 
 if __name__ == "__main__":

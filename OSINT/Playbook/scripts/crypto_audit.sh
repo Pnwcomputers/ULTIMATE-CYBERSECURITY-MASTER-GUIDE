@@ -46,7 +46,9 @@ BLOCKCHAIR_API_KEY="${BLOCKCHAIR_API_KEY:-}"
 BLOCKCYPHER_API_KEY="${BLOCKCYPHER_API_KEY:-}"
 # Nano (XNO) node RPC; any public or self-hosted node exposing the standard RPC works.
 # The node sees every XNO address queried and the IP it came from, so point this at a
-# trusted or self-hosted node for sensitive cases (env or api_keys.conf).
+# trusted or self-hosted node for sensitive cases (env or api_keys.conf). That covers the
+# balance and history lookups only: check_cryptoscamdb still sends every address, XNO
+# included, to api.cryptoscamdb.org. The URL is never printed as is: see nano_rpc_display.
 NANO_RPC_URL="${NANO_RPC_URL:-https://rainstorm.city/api}"
 
 # ---------------------------------------------------------------------------
@@ -107,9 +109,13 @@ usage() {
     printf "  -h              Show this help\n"
     printf "\nSupported chains: BTC, ETH, LTC, BCH, DOGE, XRP, XMR, XNO\n"
     printf "\nEnvironment:\n"
-    printf "  NANO_RPC_URL    Nano node RPC for XNO addresses (default: %s)\n" "$NANO_RPC_URL"
+    printf "  NANO_RPC_URL    Nano node RPC for XNO addresses (now: %s)\n" "$(nano_rpc_display "$NANO_RPC_URL")"
     printf "                  That node sees each XNO address queried and the IP it came from;\n"
     printf "                  use a trusted or self-hosted node for sensitive cases. XNO needs jq.\n"
+    printf "                  A self-hosted node keeps only the balance/history lookups private:\n"
+    printf "                  the scam check still sends every address to api.cryptoscamdb.org.\n"
+    printf "                  Credentials (user:pass@), the query string and the fragment of the\n"
+    printf "                  URL are never printed.\n"
     exit 0
 }
 
@@ -605,13 +611,40 @@ nano_rpc() {
     fi
 }
 
+# nano_rpc_display URL: the endpoint as it may be printed (help, logs, report, errors).
+# A user-set URL can carry credentials or a token, so the user:pass@ part, the query
+# string and the fragment are replaced by <redacted>; scheme, host, port and path stay.
+# An '@' that is not inside the host part (for example in an unencoded password holding
+# '/', '?' or '#') means the host can't be told apart safely, so nothing of it is shown.
+nano_rpc_display() {
+    local url="$1" scheme="" rest authority host
+    if [[ "$url" == *://* ]]; then
+        scheme="${url%%://*}://"; rest="${url#*://}"
+    else
+        rest="$url"
+    fi
+    authority="${rest%%[/?#]*}"
+    if [[ "$authority" == *@* ]]; then
+        host="<redacted>@${authority##*@}"
+    elif [[ "$rest" == *@* ]]; then
+        printf '<redacted URL>'; return
+    else
+        host="$authority"
+    fi
+    rest="${rest:${#authority}}"
+    local path="${rest%%[?#]*}"
+    printf '%s%s%s' "$scheme" "$host" "$path"
+    [[ "$rest" != "$path" ]] && printf '?<redacted>'
+    return 0
+}
+
 # Human-readable reason for a nano_rpc status other than ok.
 nano_rpc_reason() {
     case "$1" in
         not_found)   echo 'node answered "Account not found"' ;;
         rpc_error:*) echo "node returned an RPC error: ${1#rpc_error:}" ;;
         http:*)      echo "HTTP ${1#http:}" ;;
-        transport)   echo "no answer from ${NANO_RPC_URL} (connection error or timeout)" ;;
+        transport)   echo "no answer from $(nano_rpc_display "$NANO_RPC_URL") (connection error or timeout)" ;;
         bad_json)    echo "the answer is not a JSON object" ;;
         *)           echo "$1" ;;
     esac
@@ -626,9 +659,11 @@ audit_xno() {
         printf "NANO (XNO) ADDRESS AUDIT\n"
         printf "Address:          %s\n" "$addr"
         printf "Explorer:         https://nanexplorer.com/nano/accounts/%s\n" "$addr"
-        printf "RPC Endpoint:     %s\n" "$NANO_RPC_URL"
+        printf "RPC Endpoint:     %s\n" "$(nano_rpc_display "$NANO_RPC_URL")"
         printf "                  (this node received the address and the request's source IP;\n"
         printf "                  set NANO_RPC_URL to a trusted or self-hosted node to avoid that)\n"
+        printf "Scam DB Lookup:   the address is also sent to api.cryptoscamdb.org (see below),\n"
+        printf "                  whichever node NANO_RPC_URL points to\n"
     } >> "$report_file"
 
     if ! command -v curl &>/dev/null; then
@@ -642,7 +677,7 @@ audit_xno() {
         return
     fi
 
-    info "XNO: querying account_info via ${NANO_RPC_URL} ..."
+    info "XNO: querying account_info via $(nano_rpc_display "$NANO_RPC_URL") ..."
     local info_file="${report_dir}/nano_account_info.json"
     local status
     status=$(nano_rpc "{\"action\":\"account_info\",\"account\":\"${addr}\",\"representative\":\"true\",\"include_confirmed\":\"true\"}" "$info_file")
