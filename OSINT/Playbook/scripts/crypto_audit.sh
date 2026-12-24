@@ -44,7 +44,9 @@ ADDRESS_FILE=""
 ETHERSCAN_API_KEY="${ETHERSCAN_API_KEY:-${ES_API_KEY:-}}"
 BLOCKCHAIR_API_KEY="${BLOCKCHAIR_API_KEY:-}"
 BLOCKCYPHER_API_KEY="${BLOCKCYPHER_API_KEY:-}"
-# Nano (XNO) node RPC; any public or self-hosted node exposing the standard RPC works
+# Nano (XNO) node RPC; any public or self-hosted node exposing the standard RPC works.
+# The node sees every XNO address queried and the IP it came from, so point this at a
+# trusted or self-hosted node for sensitive cases (env or api_keys.conf).
 NANO_RPC_URL="${NANO_RPC_URL:-https://rainstorm.city/api}"
 
 # ---------------------------------------------------------------------------
@@ -104,6 +106,10 @@ usage() {
     printf "  -o <dir>        Output directory (default: ./crypto_audit_TIMESTAMP)\n"
     printf "  -h              Show this help\n"
     printf "\nSupported chains: BTC, ETH, LTC, BCH, DOGE, XRP, XMR, XNO\n"
+    printf "\nEnvironment:\n"
+    printf "  NANO_RPC_URL    Nano node RPC for XNO addresses (default: %s)\n" "$NANO_RPC_URL"
+    printf "                  That node sees each XNO address queried and the IP it came from;\n"
+    printf "                  use a trusted or self-hosted node for sensitive cases. XNO needs jq.\n"
     exit 0
 }
 
@@ -568,11 +574,47 @@ raw_to_xno() {
     printf '%s%s\n' "${int:-0}" "${frac:+.${frac}}"
 }
 
+# nano_rpc BODY OUTPUT: POST BODY to $NANO_RPC_URL, keep the answer in OUTPUT and
+# print one status:
+#   ok                 HTTP 200, a JSON object without an "error" field
+#   not_found          the node's exact "Account not found" error
+#   rpc_error:<text>   HTTP 200 carrying any other RPC error
+#   http:<code>        an HTTP status other than 200
+#   transport          no HTTP answer at all (DNS, TLS, connection, timeout)
+#   bad_json           HTTP 200 whose body is not a JSON object
+# Needs jq; audit_xno checks for it first.
 nano_rpc() {
-    local body="$1" output="$2"
-    printf '%s' "$body" |
+    local body="$1" output="$2" http_code rc err
+    : > "$output"
+    http_code=$(printf '%s' "$body" |
         curl -s --max-time 25 -H 'Content-Type: application/json' --data-binary @- \
-            -o "$output" -w "%{http_code}" "$NANO_RPC_URL"
+            -o "$output" -w "%{http_code}" "$NANO_RPC_URL")
+    rc=$?
+    if (( rc != 0 )) || [[ ! "$http_code" =~ ^[1-5][0-9][0-9]$ ]]; then
+        echo "transport"; return
+    fi
+    [[ "$http_code" == "200" ]] || { echo "http:${http_code}"; return; }
+    jq -e 'type == "object"' "$output" >/dev/null 2>&1 || { echo "bad_json"; return; }
+    err=$(jq -r 'if has("error") then (.error | tostring) else empty end' "$output" | tr -d '\r\n')
+    if [[ -z "$err" ]]; then
+        echo "ok"
+    elif [[ "$err" == "Account not found" ]]; then
+        echo "not_found"
+    else
+        echo "rpc_error:${err}"
+    fi
+}
+
+# Human-readable reason for a nano_rpc status other than ok.
+nano_rpc_reason() {
+    case "$1" in
+        not_found)   echo 'node answered "Account not found"' ;;
+        rpc_error:*) echo "node returned an RPC error: ${1#rpc_error:}" ;;
+        http:*)      echo "HTTP ${1#http:}" ;;
+        transport)   echo "no answer from ${NANO_RPC_URL} (connection error or timeout)" ;;
+        bad_json)    echo "the answer is not a JSON object" ;;
+        *)           echo "$1" ;;
+    esac
 }
 
 audit_xno() {
@@ -580,73 +622,132 @@ audit_xno() {
     local report_dir="$2"
     local report_file="${report_dir}/report.txt"
 
-    command -v curl &>/dev/null || { warn "curl not found, skipping XNO audit"; return; }
-
     {
         printf "NANO (XNO) ADDRESS AUDIT\n"
         printf "Address:          %s\n" "$addr"
         printf "Explorer:         https://nanexplorer.com/nano/accounts/%s\n" "$addr"
+        printf "RPC Endpoint:     %s\n" "$NANO_RPC_URL"
+        printf "                  (this node received the address and the request's source IP;\n"
+        printf "                  set NANO_RPC_URL to a trusted or self-hosted node to avoid that)\n"
     } >> "$report_file"
+
+    if ! command -v curl &>/dev/null; then
+        warn "curl not found, skipping XNO audit"
+        printf "Nano RPC:         UNAVAILABLE (curl is not installed)\n" >> "$report_file"
+        return
+    fi
+    if ! command -v jq &>/dev/null; then
+        warn "jq not found, skipping XNO audit"
+        printf "Nano RPC:         UNAVAILABLE (jq is required to read the node's JSON answers)\n" >> "$report_file"
+        return
+    fi
 
     info "XNO: querying account_info via ${NANO_RPC_URL} ..."
     local info_file="${report_dir}/nano_account_info.json"
-    local http_code
-    http_code=$(nano_rpc "{\"action\":\"account_info\",\"account\":\"${addr}\",\"representative\":\"true\"}" "$info_file")
+    local status
+    status=$(nano_rpc "{\"action\":\"account_info\",\"account\":\"${addr}\",\"representative\":\"true\",\"include_confirmed\":\"true\"}" "$info_file")
 
-    if [[ "${http_code:-000}" == "200" ]] && ! grep -q '"error"' "$info_file"; then
-        local balance_raw block_count representative opened_block
-        balance_raw=$(jq_or_grep "$info_file" '.balance' '"balance":"[0-9]*' "N/A")
-        balance_raw="${balance_raw//\"/}"
-        block_count=$(jq_or_grep "$info_file" '.block_count' '"block_count":"[0-9]*' "N/A")
-        block_count="${block_count//\"/}"
-        representative=$(jq_or_grep "$info_file" '.representative' '"representative":"[^"]*' "N/A")
-        representative="${representative//\"/}"
-        opened_block=$(jq_or_grep "$info_file" '.open_block' '"open_block":"[^"]*' "N/A")
-        opened_block="${opened_block//\"/}"
+    case "$status" in
+        ok) ;;
+        not_found)
+            warn "XNO account_info: Account not found"
+            printf "Account Status:   NOT OPENED (node answered \"Account not found\": this node has no block\n" >> "$report_file"
+            printf "                  for the account; sends to it may still be waiting to be received)\n" >> "$report_file"
+            return ;;
+        *)
+            warn "XNO account_info: $(nano_rpc_reason "$status")"
+            printf "Account Info:     UNAVAILABLE (%s)\n" "$(nano_rpc_reason "$status")" >> "$report_file"
+            return ;;
+    esac
 
-        local balance
-        balance=$(raw_to_xno "$balance_raw")
-        data "XNO: balance=${balance} XNO, blocks=${block_count}"
-
-        {
-            printf "Current Balance:  %s XNO\n" "$balance"
-            printf "Block Count:      %s\n" "$block_count"
-            printf "Representative:   %s\n" "$representative"
-            printf "Open Block:       %s\n" "$opened_block"
-        } >> "$report_file"
-    elif [[ "${http_code:-000}" == "200" ]]; then
-        local rpc_error
-        rpc_error=$(jq_or_grep "$info_file" '.error' '"error":"[^"]*' "unknown")
-        warn "XNO account_info: ${rpc_error//\"/}"
-        printf "Nano RPC account_info: %s (an unopened account has no blocks yet)\n" "${rpc_error//\"/}" >> "$report_file"
-        return
-    else
-        warn "XNO account_info: HTTP $http_code"
-        printf "Nano RPC query failed (HTTP %s)\n" "$http_code" >> "$report_file"
+    if ! jq -e '(.balance | type == "string" and test("^[0-9]+$"))
+                and (.block_count | type == "string" and test("^[0-9]+$"))' "$info_file" >/dev/null 2>&1; then
+        warn "XNO account_info: unexpected answer (no numeric balance/block_count)"
+        printf "Account Info:     UNAVAILABLE (unexpected answer: no numeric balance and block_count)\n" >> "$report_file"
         return
     fi
 
-    info "XNO: querying recent blocks ..."
+    local balance_raw block_count confirmed_raw confirmed_height representative open_block frontier
+    balance_raw=$(jq -r '.balance' "$info_file")
+    block_count=$(jq -r '.block_count' "$info_file")
+    confirmed_raw=$(jq -r '.confirmed_balance // empty' "$info_file")
+    confirmed_height=$(jq -r '.confirmed_height // .confirmation_height // empty' "$info_file")
+    representative=$(jq -r '.representative // "N/A"' "$info_file")
+    open_block=$(jq -r '.open_block // "N/A"' "$info_file")
+    frontier=$(jq -r '.frontier // "N/A"' "$info_file")
+    [[ "$confirmed_height" =~ ^[0-9]+$ ]] || confirmed_height=""
+
+    local balance confirmed
+    balance=$(raw_to_xno "$balance_raw")
+    if [[ "$confirmed_raw" =~ ^[0-9]+$ ]]; then
+        confirmed="$(raw_to_xno "$confirmed_raw") XNO"
+    else
+        confirmed="unknown (the node did not report a confirmed balance)"
+    fi
+    data "XNO: node balance=${balance} XNO, confirmed=${confirmed}, blocks=${block_count}"
+
+    {
+        printf "Node Balance:     %s XNO (as the node reports it; may include unconfirmed blocks)\n" "$balance"
+        printf "Confirmed Bal.:   %s\n" "$confirmed"
+        printf "Block Count:      %s\n" "$block_count"
+        printf "Confirmed Height: %s\n" "${confirmed_height:-unknown}"
+        printf "Representative:   %s\n" "$representative"
+        printf "Open Block:       %s\n" "$open_block"
+        printf "Frontier Block:   %s\n" "$frontier"
+    } >> "$report_file"
+
+    info "XNO: querying recent send/receive entries ..."
     local hist_file="${report_dir}/nano_account_history.json"
-    local http_code2
-    http_code2=$(nano_rpc "{\"action\":\"account_history\",\"account\":\"${addr}\",\"count\":\"5\"}" "$hist_file")
+    status=$(nano_rpc "{\"action\":\"account_history\",\"account\":\"${addr}\",\"count\":\"5\"}" "$hist_file")
 
-    if [[ "${http_code2:-000}" == "200" ]]; then
-        printf "\nRECENT BLOCKS (last 5):\n" >> "$report_file"
-        if command -v jq &>/dev/null; then
-            jq -r '.history[]? | [.hash, .type, .account, .amount, ((.local_timestamp // "0" | tonumber) as $t | if $t > 0 then ($t | todate) else "N/A" end)] | @tsv' "$hist_file" 2>/dev/null |
-                while IFS=$'\t' read -r hash type counterparty amount ts; do
-                    printf "  BlockHash: %s\n  Type:      %s\n  Account:   %s\n  Amount:    %s XNO\n  Time:      %s\n  ---\n" \
-                        "$hash" "$type" "$counterparty" "$(raw_to_xno "$amount")" "$ts"
-                done >> "$report_file" || true
-        else
-            grep -o '"hash":"[^"]*"' "$hist_file" | head -5 | while IFS= read -r line; do
-                printf "  BlockHash: %s\n" "$(echo "$line" | cut -d'"' -f4)"
-            done >> "$report_file"
-        fi
-    else
-        warn "XNO account_history: HTTP $http_code2"
+    printf "\nRECENT SEND/RECEIVE ENTRIES (account_history, newest first, up to 5; change and\n" >> "$report_file"
+    printf "epoch blocks are not listed in this mode):\n" >> "$report_file"
+
+    if [[ "$status" != "ok" ]]; then
+        warn "XNO account_history: $(nano_rpc_reason "$status")"
+        printf "  UNAVAILABLE (%s)\n" "$(nano_rpc_reason "$status")" >> "$report_file"
+        return
     fi
+    # an account without entries answers "history": ""
+    if ! jq -e '(.history == "") or ((.history | type == "array")
+                and all(.history[]; type == "object" and (.hash | type == "string")))' "$hist_file" >/dev/null 2>&1; then
+        warn "XNO account_history: unexpected answer"
+        printf "  UNAVAILABLE (unexpected answer: no list of entries with block hashes)\n" >> "$report_file"
+        return
+    fi
+    if jq -e '.history == "" or (.history | length == 0)' "$hist_file" >/dev/null; then
+        printf "  (none)\n" >> "$report_file"
+        return
+    fi
+
+    jq -r '.history[] | [
+            .hash, (.type // "-"), (.account // "-"), (.amount // "-"), (.height // "-"),
+            (.confirmed // "-"), (.local_timestamp // "-")
+          ] | map(tostring | if . == "" then "-" else . end) | @tsv' "$hist_file" |
+        while IFS=$'\t' read -r hash type counterparty amount height confirmed_flag ts; do
+            local confirmed_text time_text
+            case "$confirmed_flag" in
+                true)  confirmed_text="yes (node-reported)" ;;
+                false) confirmed_text="NO (unconfirmed on this node)" ;;
+                *)
+                    if [[ -n "$confirmed_height" && "$height" =~ ^[0-9]+$ ]]; then
+                        if (( height <= confirmed_height )); then
+                            confirmed_text="yes (height ${height} <= confirmed height ${confirmed_height})"
+                        else
+                            confirmed_text="NO (height ${height} > confirmed height ${confirmed_height})"
+                        fi
+                    else
+                        confirmed_text="unknown"
+                    fi ;;
+            esac
+            if [[ "$ts" =~ ^[0-9]+$ ]] && (( ts > 0 )); then
+                time_text="$(jq -rn --argjson t "$ts" '$t | todate') (node-local: when this node first saw the block)"
+            else
+                time_text="not recorded by this node"
+            fi
+            printf "  BlockHash:  %s\n  Type:       %s\n  Account:    %s\n  Amount:     %s XNO\n  Height:     %s\n  Confirmed:  %s\n  Local Time: %s\n  ---\n" \
+                "$hash" "$type" "$counterparty" "$(raw_to_xno "$amount")" "$height" "$confirmed_text" "$time_text"
+        done >> "$report_file"
 }
 
 # ---------------------------------------------------------------------------

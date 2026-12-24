@@ -183,6 +183,12 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 
 > **Setup:** copy `Playbook/branding.conf.example` to `~/.config/osint-investigator/branding.conf`
 > and add your details; API keys go in `~/.config/osint-investigator/api_keys.conf` (never committed).
+>
+> **XNO lookups and privacy:** `crypto_audit.sh` reads Nano (XNO) addresses from a node RPC set by
+> `NANO_RPC_URL` (default `https://rainstorm.city/api`, a public node; jq is required). That node receives
+> each address you look up together with your source IP, so for sensitive cases set `NANO_RPC_URL` in the
+> environment or in `api_keys.conf` to a node you run or trust. Balances are shown as node-reported and
+> confirmed, history entries carry their confirmation status, and timestamps are the node's local time.
 
 ### Case Studies
 
