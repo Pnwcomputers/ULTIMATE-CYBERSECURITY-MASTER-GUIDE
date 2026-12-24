@@ -78,6 +78,7 @@ SENSOR_POLL_S      = 5     # seconds between sensor polls
 KERNEL_POLL_S      = 30    # seconds between journalctl polls
 VM_BYTES_PCT       = 60    # % of RAM stress-ng vm workers consume
 FIO_SIZE           = "2G"
+EXIT_GRACE_S       = 60    # seconds stress-ng and fio get to write results and exit after the load ends
 REPORT_DIR         = os.getcwd()   # save reports next to wherever the script is invoked from
 
 # ── Global process registry (for clean signal-handler shutdown) ────────────────
@@ -88,6 +89,7 @@ _last_result: dict = {}   # verdict + checks from the most recent write_report()
 FIO_DIR      = "/tmp"   # replaced in main(); must be a disk-backed filesystem
 GPU_LOAD     = "auto"   # replaced in main(): auto | gpu-burn | glmark2 | none
 
+STATUS = {True: ("PASS", "✅"), False: ("FAIL", "❌"), None: ("INFO", "ℹ️"), "REVIEW": ("REVIEW", "⚠️")}
 EXIT_CODES = {"PASS": 0, "FAIL": 1, "REVIEW": 2, "INCOMPLETE": 2, "ERROR": 3}
 
 
@@ -116,6 +118,19 @@ def default_fio_dir() -> str:
             return cand
     return "/var/tmp"
 
+
+
+def make_log_dir(fallback: str) -> str:
+    """
+    Private directory in RAM for the tools' own logs. On the drive under test, a log write can
+    block for minutes behind fio's queue and keep a tool that has finished from exiting.
+    """
+    if _fs_type("/dev/shm") == "tmpfs":
+        try:
+            return tempfile.mkdtemp(prefix="pnwc-stress-soak-", dir="/dev/shm")
+        except OSError:
+            pass
+    return fallback
 
 
 def _register(proc: subprocess.Popen) -> subprocess.Popen:
@@ -705,8 +720,9 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
     print(f"  fio target: {FIO_DIR} ({result['fio_fs']})")
     os.chmod(fio_tmpdir, 0o700)
     fio_testfile = os.path.join(fio_tmpdir, "fio-target.bin")
-    fio_log = os.path.join(fio_tmpdir, "fio.log")
-    stress_ng_log = os.path.join(fio_tmpdir, "stress-ng.log")
+    log_dir = make_log_dir(fio_tmpdir)
+    fio_log = os.path.join(log_dir, "fio.log")
+    stress_ng_log = os.path.join(log_dir, "stress-ng.log")
 
     nproc = int(_run("nproc") or 4)
 
@@ -821,14 +837,18 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
     # process that remains. On thermal cutoff or interruption, stop promptly.
     if (time.time() >= deadline and not _interrupted
             and not result.get("thermal_cutoff")):
-        for proc in (stress_proc, fio_proc, gpu_proc if burn_dir is not None else None):
-            if proc is not None:
-                try:
-                    proc.wait(timeout=30 if proc is gpu_proc else 10)
-                except subprocess.TimeoutExpired:
-                    pass
-                except Exception:
-                    pass
+        grace_end = time.monotonic() + EXIT_GRACE_S      # shared, so two stuck tools do not wait twice
+        for key, proc in (("stress_ng", stress_proc), ("fio", fio_proc),
+                          ("gpu", gpu_proc if burn_dir is not None else None)):
+            if proc is None:
+                continue
+            try:
+                proc.wait(timeout=30 if key == "gpu" else max(0.1, grace_end - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                if key != "gpu":
+                    result[f"{key}_stuck"] = True
+            except Exception:
+                pass
 
     for proc in active:
         if proc.poll() is not None:
@@ -883,8 +903,11 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
     except OSError:
         stress_out = ""
     result["stress_ng_log"] = stress_out[:3000]
+    result["stress_ng_failed"] = bool(re.search(r"\bfail:|\bfailed: [1-9]", stress_out))
 
     # ── Parse GPU results ────────────────────────────────────────────────────
+    if gpu_thread is not None:
+        gpu_thread.join(timeout=5)      # the last lines, such as "FAULTY", may still be in the pipe
     if gpu_proc is not None and burn_dir is not None:
         faulty, bad = _classify_gpu_burn(gpu_lines)
         result["gpu_ok"] = not faulty
@@ -922,6 +945,8 @@ def run_combined_stress(stress_s: int, poller: SensorPoller,
     # Remove the private directory only after every workload has been stopped
     # and its output has been collected.
     shutil.rmtree(fio_tmpdir, ignore_errors=True)
+    if log_dir != fio_tmpdir:
+        shutil.rmtree(log_dir, ignore_errors=True)
 
     return result
 
@@ -962,7 +987,8 @@ def write_report(
 ) -> str:
 
     # ── Verdict ───────────────────────────────────────────────────────────────
-    checks: list[tuple[str, bool | None, str]] = []   # (check_name, passed, detail); None = INFO
+    # (check_name, passed, detail); None = INFO, "REVIEW" = not a failure, but a technician must look
+    checks: list[tuple[str, bool | str | None, str]] = []
 
     # RAM
     ram_pass = mt_result.get("passed", True) and mt_result.get("ran", True)
@@ -1022,14 +1048,19 @@ def write_report(
     # A workload stopped by the soak's own thermal cutoff did not fail on its
     # own; the cutoff is already reported by the CPU Temperature check.
     cutoff = bool(stress_result.get("thermal_cutoff"))
-    for label, ok_key, rc_key in (("stress-ng Stability", "stress_ng_ok", "stress_ng_returncode"),
-                                  ("fio Storage Workload", "fio_ok", "fio_returncode")):
-        ok = stress_result.get(ok_key) is True
-        rc = stress_result.get(rc_key)
-        if ok:
+    # One still open after the full load and the grace period was stuck, usually on a slow drive;
+    # that is not evidence of a computation error, but its own final result is missing.
+    for label, key in (("stress-ng Stability", "stress_ng"), ("fio Storage Workload", "fio")):
+        ok = stress_result.get(f"{key}_ok") is True
+        rc = stress_result.get(f"{key}_returncode")
+        if ok and not stress_result.get(f"{key}_stuck"):
             checks.append((label, True, "Completed full duration (exit 0)"))
         elif cutoff:
             checks.append((label, None, f"Stopped early by the thermal cutoff (exit {rc}); not judged"))
+        elif stress_result.get(f"{key}_stuck") and not stress_result.get(f"{key}_failed"):
+            checks.append((label, "REVIEW",
+                           f"Still running {EXIT_GRACE_S}s after the full load ended, so its final result is "
+                           "missing; check for a slow or failing drive, then rerun"))
         else:
             checks.append((label, False, f"Did not complete successfully (exit {rc})"))
 
@@ -1057,15 +1088,15 @@ def write_report(
             gpu_pass, gpu_detail = None, "Stopped early by the thermal cutoff; not judged"
         checks.append(("GPU Stability (glmark2)", gpu_pass, gpu_detail))
 
-    overall_pass = all(c[1] is not False for c in checks)
-    verdict_str  = "✅ PASS" if overall_pass else "❌ FAIL"
+    results = [c[1] for c in checks]
+    verdict = "FAIL" if False in results else ("REVIEW" if "REVIEW" in results else "PASS")
+    verdict_str = {"PASS": "✅ PASS", "FAIL": "❌ FAIL", "REVIEW": "⚠️ REVIEW"}[verdict]
     if interrupted:
         verdict_str = "⚠️ INCOMPLETE (interrupted)"
     _last_result.clear()
-    _last_result["verdict"] = "INCOMPLETE" if interrupted else ("PASS" if overall_pass else "FAIL")
+    _last_result["verdict"] = "INCOMPLETE" if interrupted else verdict
     _last_result["checks"] = [
-        {"name": name, "status": "INFO" if passed is None else ("PASS" if passed else "FAIL"),
-         "detail": detail}
+        {"name": name, "status": STATUS[passed][0], "detail": detail}
         for name, passed, detail in checks
     ]
 
@@ -1078,8 +1109,7 @@ def write_report(
     # Verdict table
     verdict_rows = ""
     for name, passed, detail in checks:
-        icon = "ℹ️" if passed is None else ("✅" if passed else "❌")
-        verdict_rows += f"| {icon} | {name} | {detail} |\n"
+        verdict_rows += f"| {STATUS[passed][1]} | {name} | {detail} |\n"
 
     # Temperature summary table
     sensor_rows = ""
@@ -1167,6 +1197,7 @@ def write_report(
 {verdict_rows}
 > **Interpreting FAIL:** A single ❌ is enough to flag the machine as unreliable.
 > Always investigate the failing check before returning hardware to a client.
+> **REVIEW** (⚠️) means nothing failed, but a check could not be confirmed.
 
 ---
 

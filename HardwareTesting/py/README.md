@@ -655,6 +655,7 @@ Runs first with dedicated RAM. Any `FAILURE` line is flagged immediately. If `me
 - `fio` - 4K random read/write on storage, running alongside CPU/RAM stress.
 - `glmark2 --run-forever` - continuous GPU render loop. It is launched by the same (root) process and inherits its `DISPLAY`/`WAYLAND_DISPLAY`; it is skipped when no display variable is set or with `--skip-gpu`.
 - **v1.1:** The report requires both bounded workloads to exit with code 0; a process that only launched, failed, or was stopped early does not pass. The report includes separate `stress-ng` and `fio` results.
+- A tool that is still running 60 seconds after the full load ended is reported as **REVIEW**: it was stuck, usually behind a slow or failing drive, so its final result is missing. Errors it already logged still fail the test. The tools' own logs are kept in RAM (`/dev/shm`), away from the drive under test.
 
 **Phase 3 - Cooldown monitoring**
 Post-stress thermal monitoring. Compare cooldown with the idle baseline and
@@ -670,7 +671,7 @@ shows how to correlate temperature with clock and workload observations.
 ### Output
 
 ```
-./Soak_Report_YYYYMMDD_HHMMSS.md   - full report with PASS/FAIL verdict (current working directory)
+./Soak_Report_YYYYMMDD_HHMMSS.md   - full report with PASS/REVIEW/FAIL verdict (current working directory)
 ./soak_temps_YYYYMMDD_HHMMSS.csv   - complete thermal log, one row per 5-second sample
 ```
 
@@ -705,6 +706,7 @@ The report opens with a verdict table - one row per check. A single ❌ flags th
 | `GPU_FPS_DEGRADE_PCT` | `25%` | FPS drop from first→last 3 scenes = GPU throttle flag |
 | `SENSOR_POLL_S` | `5` | Seconds between sensor readings |
 | `VM_BYTES_PCT` | `60` | % of RAM stress-ng vm workers consume |
+| `EXIT_GRACE_S` | `60` | Seconds `stress-ng` and `fio` get to finish after the load ends before REVIEW |
 
 ---
 

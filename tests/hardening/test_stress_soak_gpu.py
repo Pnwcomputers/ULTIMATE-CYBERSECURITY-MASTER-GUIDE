@@ -6,6 +6,7 @@ import io
 import os
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -33,15 +34,23 @@ class SoakGpuTests(unittest.TestCase):
         watcher.throttle_events = watcher.hw_errors = []
         real_sleep = soak.time.sleep
 
-        def sleep(_seconds):
+        def sleep(seconds):
+            if seconds < 1:             # subprocess also sleeps while it waits; only speed up the soak's own loop
+                real_sleep(seconds)
+                return
             real_sleep(0.6)
+            for _ in range(200):        # a busy machine can take longer to start the fake gpu-burn
+                if printed.exists():
+                    break
+                real_sleep(0.05)
             if overheat:
                 temps[0] = 100.0
 
         with tempfile.TemporaryDirectory() as tmp:
+            printed = Path(tmp, "printed")
             tail = "exec sleep 20\n" if overheat else ""
             scripts = {"stress-ng": tail, "fio": tail,
-                       "gpu-burn": "cat <<'X'\n" + "\n".join(output) + "\nX\n" + tail}
+                       "gpu-burn": "cat <<'X'\n" + "\n".join(output) + f"\nX\n: > '{printed}'\n" + tail}
             for name, body in scripts.items():
                 Path(tmp, name).write_text("#!/bin/sh\n" + body)
                 Path(tmp, name).chmod(0o755)
@@ -71,6 +80,20 @@ class SoakGpuTests(unittest.TestCase):
 
     def test_compute_error_fails_even_when_cut_short(self):
         check, verdict = self.gpu_check(HEADER, FAULT, overheat=True)
+        self.assertEqual((check["status"], verdict), ("FAIL", "FAIL"))
+
+    def test_late_output_is_still_read(self):
+        """A final FAULTY line that is still in the pipe when gpu-burn exits must not be missed."""
+        real_thread = soak.threading.Thread
+
+        class SlowReader(real_thread):
+            def run(self):
+                if self._target.__name__ == "_gpu_reader":
+                    threading.Event().wait(2.5)
+                super().run()
+
+        with mock.patch.object(soak.threading, "Thread", SlowReader):
+            check, verdict = self.gpu_check(HEADER, WORK, "\tGPU 0: FAULTY", overheat=False)
         self.assertEqual((check["status"], verdict), ("FAIL", "FAIL"))
 
     def test_clean_full_run_passes(self):
