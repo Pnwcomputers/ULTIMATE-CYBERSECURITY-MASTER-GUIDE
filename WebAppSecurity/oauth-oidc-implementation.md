@@ -237,6 +237,7 @@ The lab runs the redirect, state, PKCE, code reuse, six ID token and refresh rot
 - [README.md](README.md) - Web Application Security index
 - [labs/secure-api/impl/fixed_api.py](labs/secure-api/impl/fixed_api.py) - `oauth_login`, `oauth_callback`, `validate_id_token`
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Lab cases and CI evidence
+- [Zero Trust Architecture](../Hardening/zero-trust-architecture.md)
 
 ---
 [⬅️ Web Application Security index](README.md) | [Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)

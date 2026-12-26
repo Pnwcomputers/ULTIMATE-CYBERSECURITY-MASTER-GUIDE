@@ -476,6 +476,8 @@ Select a supported target release. Review [Wazuh's Docker upgrade instructions](
 - [splunk.md](splunk.md) - Splunk as Wazuh SIEM alternative
 - [graylog.md](graylog.md) - Graylog alternative
 - [../Endpoint-Visibility/Windows/sysmon.md](../Endpoint-Visibility/Windows/sysmon.md) - Sysmon data source for Wazuh agents
+- [Fail2Ban: Log-Triggered Automatic Banning](../IDS%26IPS/fail2ban.md)
+- [Unified Network Visibility: Wazuh, Snort 3, nzyme, NetAlertX, Kismet & Wireshark](../IDS%26IPS/unified-network-visibility-architecture.md)
 
 ## Data Flow & Trust Boundaries
 

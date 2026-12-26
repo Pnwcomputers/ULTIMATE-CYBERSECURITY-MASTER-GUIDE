@@ -179,7 +179,7 @@ Isolate decoy VLAN or Proxmox bridge; allow **only** narrowly scoped egress to W
 
 ## Related guides
 
-[Raspberry Pi](./raspberry-pi-honeypot-lab.md) · [Proxmox VMs](./proxmox-vm-honeynet.md) · [ESP32](./esp32-diy-honeypots.md) · [DIY service](./diy-sensor-lab.md) · [OpenCanary](./opencanary.md) · [Cowrie](./cowrie.md) · [Dionaea](./dionaea.md) · [T-Pot](./tpot.md) · [Kismet + Wazuh WIDS](../IDS%26IPS/kismet-wazuh-wireless-lab.md) · [nzyme + Wazuh WIDS](../IDS%26IPS/nzyme-wazuh-integration.md)
+[Raspberry Pi](./raspberry-pi-honeypot-lab.md) · [Proxmox VMs](./proxmox-vm-honeynet.md) · [ESP32](./esp32-diy-honeypots.md) · [DIY service](./diy-sensor-lab.md) · [OpenCanary](./opencanary.md) · [Cowrie](./cowrie.md) · [Dionaea](./dionaea.md) · [T-Pot](./tpot.md) · [Kismet + Wazuh WIDS](../IDS%26IPS/kismet-wazuh-wireless-lab.md) · [nzyme + Wazuh WIDS](../IDS%26IPS/nzyme-wazuh-integration.md) · [Review: Honeypots, Wireless IDS, Wazuh and Repository Integrity](./REVIEW-2026-10-31.md)
 
 ---
 

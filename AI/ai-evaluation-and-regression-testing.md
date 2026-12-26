@@ -174,7 +174,7 @@ Build 20 synthetic read-only incident-summary cases with five each of positive, 
 
 ## Related Guides & Sources
 
-[Promptfoo](llm-security-evaluation-promptfoo.md) · [AI Audits](verification-and-ai-audits.md) · [Observability](ai-observability-and-auditing.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Milestones](milestones-and-acceptance-criteria.md)
+[Promptfoo](llm-security-evaluation-promptfoo.md) · [AI Audits](verification-and-ai-audits.md) · [Observability](ai-observability-and-auditing.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Milestones](milestones-and-acceptance-criteria.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
 Sources: [OpenAI Agent Evals](https://developers.openai.com/api/docs/guides/agent-evals) · [OpenAI Trace Grading](https://developers.openai.com/api/docs/guides/trace-grading) · [Promptfoo CLI Docs](https://www.promptfoo.dev/docs/usage/command-line/) · [OWASP Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/).
 

@@ -90,6 +90,10 @@ Use supported firmware, disable UPnP/remote administration where unnecessary, is
 - [Network Detection](./network-detection.md) — router traffic & IDS visibility
 - [Hardware Hacking Index](../HardwareHacking/README.md) — embedded devices
 - [RouterSploit Upstream](https://github.com/threat9/routersploit) & [Kali Tool Reference](https://www.kali.org/tools/routersploit/)
+- [Metasploit Framework: Module Research, Lab Workflow & Defensive Validation](./metasploit-framework-guide.md)
+- [OpenWrt CLI Instructions & Reference](../Documentation/Network-CLI/openwrt.md)
+- [MikroTik RouterOS v7 CLI Instructions & Reference](../Documentation/Network-CLI/mikrotik-routeros.md)
+- [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md)
 
 ---
 

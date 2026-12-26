@@ -1129,3 +1129,5 @@ This consolidation preserves the requested two-script organization while resolvi
 - [UserLAnd overview](readme.md) - General subsection guide and navigation.
 - [Mobile Security section](../) - Parent mobile-security resources.
 - [ULTIMATE CYBERSECURITY MASTER GUIDE](../../) - Repository root.
+- [SOP: Mobile Platform Penetration Testing](../mobile_pentest_sop.md)
+- [Wireless & Network Security Audit Playbook](../../PlayBooks/NetworkAuditPlayBook.md)

@@ -41,3 +41,8 @@ The updated [workflow](../../.github/workflows/detection-lab.yml) retains the in
 Do not disable verification, weaken the negative controls, or use unauthenticated package sources to bypass a failed dependency install. Artifact retention reduces immediate disappearance risk; step 5 and an independent offline restore are still open work. A maintained and tested dependency mirror is a separate operational commitment, not something this pull request claims to deploy.
 
 See [expanded evidence labs](./expanded-evidence-labs.md) and [canonical detection engineering](../../IncidentResponse/DetectionEngineering/README.md).
+
+## See Also
+
+- [Historical Tool Verification & Lineage](./historical-tool-verification.md)
+- [Stealing the Network — Cybersecurity Study Companion](./README.md)

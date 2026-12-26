@@ -1438,6 +1438,10 @@ GhidraClass exercise, or a public corpus with a clear license).
 - [Homelab](../Homelab/)
 - [HardwareHacking](../HardwareHacking/)
 - [IncidentResponse](../IncidentResponse/)
+- [Dynamic Malware Analysis: Sandboxes & Debuggers](./dynamic-malware-analysis.md)
+- [REMnux — Malware Analysis, Reverse Engineering & DFIR Workstation Guide](./remnux-malware-analysis-guide.md)
+- [YARA-X Rule Authoring and Malware Triage Lab](./yara-x-rule-lab.md)
+- [vx-underground: Malware Research Library](./vx-underground.md)
 
 ---
 [Back to Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)

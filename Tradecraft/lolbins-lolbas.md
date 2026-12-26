@@ -276,3 +276,4 @@ Add-MpPreference -AttackSurfaceReductionRules_Ids "d1e49aac-8f56-4280-b9ba-993a6
 - [active-directory.md](active-directory.md) - LOLBins used in AD lateral movement
 - [../Checklists/Defense-Evasion.md](../Checklists/Defense-Evasion.md) - Defense evasion checklist including LOLBin techniques
 - [../Checklists/AppLocker.md](../Checklists/AppLocker.md) - AppLocker bypass checklist (complementary to this file)
+- [Persistence Checklist](../Checklists/Persistence.md)

@@ -62,6 +62,7 @@ A fictional CFO calls the accounts-payable clerk on video, asking for an urgent 
 - [Email Authentication & BEC Defense](./email-authentication-and-bec.md)
 - [Security Awareness & Phishing Simulation](./security-awareness-and-phishing-simulation.md)
 - [Offensive AI](../AI/offensive_ai.md)
+- [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
 
 ## Sources
 

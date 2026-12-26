@@ -75,3 +75,10 @@ These print version and interface names without modifying settings. RouterOS scr
 - [Securing your router](https://manual.mikrotik.com/docs/getting-started/securing-your-router/)
 
 Documentation checked 2026-12-11; examples not executed against RouterOS.
+
+## See Also
+
+- [RouterSploit: Embedded Device Security & Controlled Router Assessments](../../Tradecraft/routersploit-guide.md)
+- [OpenWrt CLI Instructions & Reference](./openwrt.md)
+- [VyOS — Routing and Firewall CLI](./vyos.md)
+- [Network Device CLI — Cross-Vendor Field Cheat Sheet](./cheat-sheet.md)

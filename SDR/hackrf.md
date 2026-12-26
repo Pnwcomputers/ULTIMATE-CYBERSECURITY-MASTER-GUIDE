@@ -1037,6 +1037,7 @@ Retest result:
 - [../SDR/subghz.md](../SDR/subghz.md) — Sub-GHz lab manual: capture workflows, protocol matrix, logging template.
 - [../SDR/sdr_hacking.md](../SDR/sdr_hacking.md) — Advanced SDR hacking: SIGINT, protocol reversing, TEMPEST, EM side-channel.
 - [../SDR/rfid.md](../SDR/rfid.md) — LF/HF RFID/NFC lab manual.
+- [GreatFET One (with Add-On Boards)](../HardwareHacking/GreatFETone.md)
 
 ## SECTION 14: REPOSITORY CROSS-REFERENCE & CONSISTENCY REVIEW
 

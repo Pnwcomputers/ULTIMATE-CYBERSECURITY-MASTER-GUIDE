@@ -182,3 +182,5 @@ This playbook describes **how to design and evaluate** Purple Team exercises. It
 - [PlayBooks Index](README.md) — Return to the playbook collection.
 - [Purple Team Detection Validation](purple-team-detection-validation.md) — Narrow, reproducible experiment workflow.
 - [Legal Notice](../LEGAL.md) — Authorization, scope and responsible use.
+- [Purple Team Playbook (Simple)](./PurpleTeam_Simple.md)
+- [Purple Team Playbook - Multi-Platform Scripts](./PurpleTeam_Multi-Scrip.md)

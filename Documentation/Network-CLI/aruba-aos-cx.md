@@ -39,3 +39,7 @@ AOS-CX checkpoints support restoration of known configurations. In an isolated l
 
 - [6300/6400 checkpoint command reference](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/CLI_6300-6400/checkpoint-commands/checkpoint-commands.html)
 - [6300/6400 rollback](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/CLI_6300-6400/checkpoint-commands/checkpoint-rollback.html)
+
+## See Also
+
+- [HPE Aruba Networking AOS-8 — Wireless Controller CLI](./aruba-aos8.md)

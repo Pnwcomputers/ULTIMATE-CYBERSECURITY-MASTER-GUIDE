@@ -387,6 +387,7 @@ Update verification claims only for checks performed. Keep secrets and customer 
 - [🧪 Pipeline Testing & CI/CD](./pipeline_testing_cicd.md)
 - [🔐 Data Governance, Lineage & Access](./data_governance_lineage.md)
 - [♻️ Backup, Replay & Disaster Recovery](./data_recovery_replay.md)
+- [Secure Data Pipelines & Security Automation](../data_pipelines.md)
 - [Phase 3 Index](README.md)
 - [Phase 2 Storage & Integration](../Phase2/README.md)
 - [Data Engineering Overview](../README.md)

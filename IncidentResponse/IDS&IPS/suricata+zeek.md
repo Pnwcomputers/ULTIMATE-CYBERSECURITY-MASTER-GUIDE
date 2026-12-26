@@ -363,6 +363,7 @@ The [Suricata CLI reference](https://docs.suricata.io/en/latest/command-line-opt
 - [Homelab/HomeLab_Setup.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Homelab/HomeLab_Setup.md) - VLAN segmentation and firewall placement context for a lab deployment
 - [Homelab/raspberry-pi-network-monitoring-terminal.md](../../Homelab/raspberry-pi-network-monitoring-terminal.md) - Suricata 7 and Zeek 8.0 LTS together on a Raspberry Pi 4 mirror-port sensor, with measured resource use
 - [IncidentResponse/IDS/nzyme_wids.md](nzyme-wazuh-integration.md) - The wireless-domain counterpart to this wired/network IDS/IPS guide
+- [Unified Network Visibility: Wazuh, Snort 3, nzyme, NetAlertX, Kismet & Wireshark](./unified-network-visibility-architecture.md)
 
 ---
 

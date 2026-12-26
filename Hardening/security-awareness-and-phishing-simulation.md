@@ -73,6 +73,8 @@ Open-source option for a lab: GoPhish. Commercial platforms bundle training cont
 - [Phishing Analysis SOP](../PlayBooks/sop_phishing_analysis.md)
 - [Deepfake & Voice-Clone Defense](./deepfake-and-voice-clone-defense.md)
 - [Security Training Lab Pathways](../PlayBooks/security-training-lab-pathways.md)
+- [Seeker: Browser Geolocation Abuse, Privacy & Detection](../Tradecraft/seeker-geolocation-threat-analysis.md)
+- [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
 
 ## Sources
 

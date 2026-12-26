@@ -265,6 +265,7 @@ Use [AI Evaluation & Regression Testing](ai-evaluation-and-regression-testing.md
 - [Agent Threat Modeling & Security](agent-threat-modeling-and-security.md)
 - [Hermes Agent Official Documentation](https://hermesagent.com/docs)
 - [Hermes Agent Official Source Repository](https://github.com/NousResearch/hermes-agent)
+- [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
 ---
 

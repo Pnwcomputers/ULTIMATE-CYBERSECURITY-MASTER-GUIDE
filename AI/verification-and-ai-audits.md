@@ -202,7 +202,7 @@ For AI security threats, start with [OWASP Top 10 for LLM Applications](https://
 
 ## Related Guides
 
-[AI Usage](ai-usage-interaction-guide.md) · [Agent Lanes](agent-project-workflows.md) · [Evals & Regression](ai-evaluation-and-regression-testing.md) · [Tracing & Auditing](ai-observability-and-auditing.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Promptfoo](llm-security-evaluation-promptfoo.md) · [Assessment Findings](../PlayBooks/assessment-findings-lifecycle.md)
+[AI Usage](ai-usage-interaction-guide.md) · [Agent Lanes](agent-project-workflows.md) · [Evals & Regression](ai-evaluation-and-regression-testing.md) · [Tracing & Auditing](ai-observability-and-auditing.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Promptfoo](llm-security-evaluation-promptfoo.md) · [Assessment Findings](../PlayBooks/assessment-findings-lifecycle.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
 ---
 

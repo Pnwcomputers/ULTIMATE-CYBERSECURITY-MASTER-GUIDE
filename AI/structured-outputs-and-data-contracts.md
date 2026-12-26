@@ -160,7 +160,7 @@ Each fixture should assert an explicit decision: accept draft, reject, require r
 
 ## Related Guides & Primary Sources
 
-[MCP Tools](mcp-tooling-and-permissions.md) · [Evaluations](ai-evaluation-and-regression-testing.md) · [Reliability](agent-reliability-and-recovery.md) · [Security Operations](ai-security-operations-workflows.md)
+[MCP Tools](mcp-tooling-and-permissions.md) · [Evaluations](ai-evaluation-and-regression-testing.md) · [Reliability](agent-reliability-and-recovery.md) · [Security Operations](ai-security-operations-workflows.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
 References: [JSON Schema Specification](https://json-schema.org/specification) · [MCP Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
 

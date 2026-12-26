@@ -64,3 +64,8 @@ See [reverse engineering](../../ReverseEngineering/README.md), [web security](..
 References: [ATT&CK introduction](https://attack.mitre.org/resources/enterprise-introduction/), [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), [NIST zero trust](https://csrc.nist.gov/pubs/sp/800/207/final).
 
 [Companion index](./README.md)
+
+## See Also
+
+- [Series & Chapter Reading Matrix](./chapter-reading-matrix.md)
+- [The Laws of Security — Modern Interpretation](./laws-of-security.md)

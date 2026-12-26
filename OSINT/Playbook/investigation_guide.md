@@ -617,3 +617,4 @@ Submit at: https://www.ic3.gov/
 - [../OSINT_CHEATSHEET.md](../OSINT_CHEATSHEET.md) - Quick command reference during investigation
 - [../scripts/Domain_IP_Recon.md](../scripts/Domain_IP_Recon.md) - Automated domain investigation
 - [../scripts/Email_OSINT.md](../scripts/Email_OSINT.md) - Automated email investigation
+- [Core OSINT Toolkit](./tools_api.md)

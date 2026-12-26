@@ -43,3 +43,8 @@ For example, compare the Equifax report's four control categories with the [offl
 Use [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) as contemporary response guidance, not as a retroactive standard for 1980s investigations. See [historical cases](../history-of-cybersecurity.md).
 
 [Companion index](./README.md)
+
+## See Also
+
+- [Series & Chapter Reading Matrix](./chapter-reading-matrix.md)
+- [The Laws of Security — Modern Interpretation](./laws-of-security.md)

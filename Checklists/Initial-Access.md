@@ -52,3 +52,5 @@ flowchart LR
 </div>
 ## Related Files
 - [README.md](README.md) - Checklists section index
+- [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
+- [THC Hydra: Authentication Security & Controlled Credential Auditing](../Tradecraft/hydra-guide.md)

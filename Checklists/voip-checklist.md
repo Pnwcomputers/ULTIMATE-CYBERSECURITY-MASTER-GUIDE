@@ -56,3 +56,5 @@ _Checklist for VoIP/SIP infrastructure assessments. This exact checklist is netb
 </div>
 ## Related Files
 - [README.md](README.md) - Checklists section index
+- [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md)
+- [Network Detection & Packet Analysis - Deep Dive](../Tradecraft/network-detection.md)

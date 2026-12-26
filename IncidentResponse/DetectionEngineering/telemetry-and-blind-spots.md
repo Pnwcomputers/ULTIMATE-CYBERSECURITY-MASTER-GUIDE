@@ -76,6 +76,8 @@ The "sensor offline" and "missing field" rows match the test table in [Detection
 - [README.md](./README.md) - Detection Engineering index
 - [../Endpoint-Visibility/README.md](../Endpoint-Visibility/README.md) - host telemetry sources
 - [../IDS%26IPS/suricata+zeek.md](../IDS%26IPS/suricata+zeek.md) - Suricata and Zeek deployment
+- [Persistence Checklist](../../Checklists/Persistence.md)
+- [Evasion Engineering — Defensive Analysis](../../Tradecraft/evasion.md)
 
 ---
 

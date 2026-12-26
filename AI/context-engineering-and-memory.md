@@ -123,7 +123,7 @@ If the assistant forgets a fact, first verify that the note was **actually loade
 
 ## Related Guides & Primary Sources
 
-[Notes & Hooks](notes-hooks-and-automation.md) · [Milestones](milestones-and-acceptance-criteria.md) · [RAG & Knowledge Engineering](rag-and-knowledge-engineering.md) · [Agent Reliability](agent-reliability-and-recovery.md)
+[Notes & Hooks](notes-hooks-and-automation.md) · [Milestones](milestones-and-acceptance-criteria.md) · [RAG & Knowledge Engineering](rag-and-knowledge-engineering.md) · [Agent Reliability](agent-reliability-and-recovery.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
 References: [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) · [NIST Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) · [OWASP Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/).
 

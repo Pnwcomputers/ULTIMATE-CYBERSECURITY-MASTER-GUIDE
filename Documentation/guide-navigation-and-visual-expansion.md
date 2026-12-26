@@ -28,3 +28,7 @@ After integration, the same checks covered 539 Markdown pages, 7,236 contextual 
 4. Run the [repository verification checks](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md), including Markdown discoverability, local link and fragment validation, and visual safety. Preview new SVGs as rendered images, not just as XML. Rebuild the documentation index after adding or renaming pages.
 
 Keep text-only checklists and templates text-only when a diagram would merely restate the fields. Prioritize diagrams when they expose a missing step or distinguish cases that a reader might otherwise confuse.
+
+## See Also
+
+- [Visual Reference Notes and Original Captions](../assets/imageplacement.md)

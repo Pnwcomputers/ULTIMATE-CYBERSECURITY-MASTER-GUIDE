@@ -83,3 +83,5 @@ _Windows persistence techniques mapped to MITRE ATT&CK, covering registry, servi
 </div>
 ## Related Files
 - [README.md](README.md) - Checklists section index
+- [Living Off the Land - LOLBins, LOLBAs, LOLScripts](../Tradecraft/lolbins-lolbas.md)
+- [Telemetry Requirements & Blind Spots](../IncidentResponse/DetectionEngineering/telemetry-and-blind-spots.md)

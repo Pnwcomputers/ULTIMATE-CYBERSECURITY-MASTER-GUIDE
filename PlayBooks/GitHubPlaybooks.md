@@ -86,3 +86,5 @@ scope, and see [LEGAL.md](../LEGAL.md).
 ---
 ## Related Files
 - [README.md](README.md) - PlayBooks section index
+- [Cybersecurity Operational Playbooks](./cybersecurity_playbooks.md)
+- [Debugging, Testing, Secure Delivery & Maintenance](../Programming/testing-and-delivery.md)

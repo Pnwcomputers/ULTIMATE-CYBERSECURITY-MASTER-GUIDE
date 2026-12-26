@@ -38,3 +38,7 @@ Use the [offline drift lab](automation-labs.md) to practice a safe diff without 
 - [Configuration from source of intent](https://netboxlabs.com/docs/learn/guides/configuration-from-source-of-intent/)
 - [Oxidized project](https://github.com/ytti/oxidized)
 - [RANCID project](https://www.shrubbery.net/rancid/)
+
+## See Also
+
+- [Cisco IOS & IOS XE CLI Instructions & Reference](./cisco-ios-xe.md)

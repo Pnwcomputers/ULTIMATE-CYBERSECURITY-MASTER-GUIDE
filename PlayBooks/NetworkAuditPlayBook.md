@@ -990,6 +990,9 @@ For questions or suggestions, contact: [Your Contact Information]
 - [../Mobile/OnePlus_A6003/Nethunter_SOP.md](../Mobile/OnePlus_A6003/Nethunter_SOP.md) - Per-module NetHunter field procedures
 - [../Documentation/Network-CLI/troubleshooting/README.md](../Documentation/Network-CLI/troubleshooting/README.md) - Multivendor network troubleshooting playbooks built on read-only device commands
 - [../Documentation/Network-CLI/toolkit/README.md](../Documentation/Network-CLI/toolkit/README.md) - netkit, an offline-first toolkit for reviewing saved device output
+- [VoIP Checklist](../Checklists/voip-checklist.md)
+- [Alpine Linux Network Auditing Toolkit Guide](../Mobile/UserLAnd/alpinelinux.md)
+- [RouterSploit: Embedded Device Security & Controlled Router Assessments](../Tradecraft/routersploit-guide.md)
 
 ---
 

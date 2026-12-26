@@ -77,6 +77,8 @@ Most small businesses already own the building blocks through Microsoft 365 or G
 - [Cloud Identity](../Cloud/Identity/README.md)
 - [Token Theft & Session Revocation](../Cloud/Identity/token-theft-and-session-revocation.md)
 - [Unified Network Visibility Architecture](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md)
+- [OAuth 2.0 & OpenID Connect Implementation](../WebAppSecurity/oauth-oidc-implementation.md)
+- [Hardware Security Keys, FIDO2, Passkeys, and Certification Levels](../Cryptography/security-keys-passkeys.md)
 
 ## Sources
 

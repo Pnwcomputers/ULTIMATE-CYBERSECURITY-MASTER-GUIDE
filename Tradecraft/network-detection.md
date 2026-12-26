@@ -1181,3 +1181,4 @@ foreach ($event in $events) {
 - [active-directory.md](active-directory.md) - AD lateral movement patterns visible at network layer
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark deep-dive reference
 - [../IncidentResponse/network_intrusion.md](../IncidentResponse/network_intrusion.md) - Network intrusion response procedures
+- [VoIP Checklist](../Checklists/voip-checklist.md)

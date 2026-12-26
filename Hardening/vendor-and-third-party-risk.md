@@ -75,6 +75,8 @@ For each vendor record: owner, data shared, access type (none / user / admin / n
 - [Small-Business Security Program](./small-business-security-program.md)
 - [Compliance Frameworks](../Compliance/frameworks.md)
 - [Identity Lifecycle & Privileged Access](../Cloud/Identity/identity-lifecycle-and-privileged-access.md)
+- [CMMC (Cybersecurity Maturity Model Certification)](../Compliance/cmmc.md)
+- [HIPAA Security Rule: Current Requirements & The Proposed Update](../Compliance/hipaa-security-rule.md)
 
 ## Sources
 

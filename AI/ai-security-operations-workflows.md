@@ -220,7 +220,7 @@ Before controlled rollout:
 | Service blueprint, consent and findings | [Assessment Integration Map](../PlayBooks/assessment-service-integration-map.md) · [Findings Lifecycle](../PlayBooks/assessment-findings-lifecycle.md) |
 | Durable state and task completion | [Context Engineering](context-engineering-and-memory.md) · [Milestones](milestones-and-acceptance-criteria.md) |
 | Tools, data structures and permissions | [MCP Tools](mcp-tooling-and-permissions.md) · [Structured Outputs](structured-outputs-and-data-contracts.md) |
-| Multi-agent workflows and recovery | [Orchestration](multi-agent-orchestration.md) · [Reliability](agent-reliability-and-recovery.md) |
+| Loops, multi-agent workflows and recovery | [Agent Loops & Graphs](agent-loops-and-graphs.md) · [Orchestration](multi-agent-orchestration.md) · [Reliability](agent-reliability-and-recovery.md) |
 | Detection quality and trace evidence | [Evaluations](ai-evaluation-and-regression-testing.md) · [Observability](ai-observability-and-auditing.md) |
 | Prompt injection and governance | [Agent Security](agent-threat-modeling-and-security.md) · [AI Audits](verification-and-ai-audits.md) |
 

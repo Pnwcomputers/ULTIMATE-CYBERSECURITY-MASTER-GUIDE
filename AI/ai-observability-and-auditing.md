@@ -139,7 +139,7 @@ Instrument a synthetic triage workflow. Trigger a normal read, denied unauthoriz
 
 ## Related Guides & Primary Sources
 
-[Security Operations](ai-security-operations-workflows.md) · [Reliability](agent-reliability-and-recovery.md) · [Evaluations](ai-evaluation-and-regression-testing.md) · [Agent Security](agent-threat-modeling-and-security.md)
+[Security Operations](ai-security-operations-workflows.md) · [Reliability](agent-reliability-and-recovery.md) · [Evaluations](ai-evaluation-and-regression-testing.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
 References: [OpenTelemetry GenAI Conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md) · [OpenTelemetry sensitive-data guidance](https://opentelemetry.io/docs/security/handling-sensitive-data/) · [OpenAI Agents SDK tracing](https://openai.github.io/openai-agents-python/tracing/) · [OpenAI Agents SDK trace configuration](https://openai.github.io/openai-agents-python/config/) · [OpenAI Agents API tracing](https://developers.openai.com/api/docs/guides/agents-api/tracing) · [Wazuh Docs](https://documentation.wazuh.com/).
 

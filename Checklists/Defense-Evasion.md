@@ -43,3 +43,4 @@ _A defensive checklist for reviewing process-lineage telemetry and detection cov
 </div>
 ## Related Files
 - [README.md](README.md) - Checklists section index
+- [Evasion Engineering — Defensive Analysis](../Tradecraft/evasion.md)

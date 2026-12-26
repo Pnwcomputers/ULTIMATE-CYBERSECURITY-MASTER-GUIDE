@@ -19,7 +19,7 @@ _Reviewed: 2026-11-11 against the repository source and regression-test fixtures
 
 ## Purpose & Scope
 
-The [manual investigation guide](investigation_guide.md) remains the authoritative workflow for planning, authorization, provenance, corroboration, and reporting. The `osint_investigator.sh` Bash menu is a **partially implemented operator toolkit**, not an autonomous investigator or a courtroom-certified evidence system. Optional third-party resources are collected in the [Curated Awesome OSINT List](../awesome-osint-list-curated.md); the Bash menu does **not** automatically run the curated catalog.
+The [core OSINT toolkit](tools_api.md) lists the tools and API services the playbook draws on. The [manual investigation guide](investigation_guide.md) remains the authoritative workflow for planning, authorization, provenance, corroboration, and reporting. The `osint_investigator.sh` Bash menu is a **partially implemented operator toolkit**, not an autonomous investigator or a courtroom-certified evidence system. Optional third-party resources are collected in the [Curated Awesome OSINT List](../awesome-osint-list-curated.md); the Bash menu does **not** automatically run the curated catalog.
 
 Work only on accounts, assets, people, and data you have lawful authorization to investigate. Confirm a provider's terms and data-sharing rules before submitting email addresses, usernames, phone numbers, or IPs to it.
 

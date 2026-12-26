@@ -60,3 +60,8 @@ For each chapter record edition, chapter and page/section locator; observed clai
 Full-text review of all chapters remains open. Verify each historical tool occurrence and version against a lawfully accessed copy; confirm original product/standards documentation; update the evidence status and avoid inferring a technical procedure from a chapter title. Review the appendix separately in [security principles](./laws-of-security.md). No DVD content has been reviewed.
 
 [Companion index](./README.md) · [Case Studies](../README.md)
+
+## See Also
+
+- [Tactics, Techniques & Defensive Controls](./tactics-and-controls.md)
+- [Foundational Books & Historical Incident Comparisons](./foundational-reading-and-incidents.md)

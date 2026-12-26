@@ -76,6 +76,7 @@ These commands are documented in the [Programming Hub](./README.md) and [Style G
 ## Related Guides
 
 - [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md)
+- [GitHub Security Playbooks & DevSecOps Resources](../PlayBooks/GitHubPlaybooks.md)
 
 - [Container security](../ContainerSecurity/README.md)
 - [Supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md)

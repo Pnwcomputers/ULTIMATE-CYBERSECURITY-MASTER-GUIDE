@@ -158,6 +158,8 @@ Get-InboxRule -Mailbox user@example.com |
 - [M365 SCuBA Assessment](../Cloud/m365-scuba-assessment.md)
 - [Cloud Identity](../Cloud/Identity/README.md)
 - [Microsoft Exchange checklist](../Checklists/microsoft-exchange.md), historical on-premises Exchange attack paths for defensive review
+- [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
+- [Deepfake & Voice-Clone Defense](./deepfake-and-voice-clone-defense.md)
 
 ## Sources
 

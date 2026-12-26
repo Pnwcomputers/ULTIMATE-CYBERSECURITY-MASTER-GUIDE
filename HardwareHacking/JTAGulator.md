@@ -64,3 +64,4 @@ Use only on a target you own or have written authorization to assess. This examp
 - [HiLetgo.md](HiLetgo.md) - Logic analyzer reference for observing digital signals
 - [Chapter1.md](Chapter1.md) - Threat modeling for physical and debug-interface access
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals, logic levels, and interface basics
+- [GreatFET One (with Add-On Boards)](./GreatFETone.md)

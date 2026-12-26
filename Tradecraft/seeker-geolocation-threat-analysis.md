@@ -72,6 +72,9 @@ Avoid relying on a fixed geolocation accuracy figure or claiming that any site c
 - [Phishing Investigation SOP](../PlayBooks/sop_phishing_analysis.md)
 - [Seeker Upstream](https://github.com/thewhiteh4t/seeker) — threat-model source
 - [MDN Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API) & [Permissions API](https://developer.mozilla.org/en-US/docs/Web/API/Permissions_API)
+- [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](./zphisher-threat-analysis.md)
+- [Security Awareness & Phishing Simulation](../Hardening/security-awareness-and-phishing-simulation.md)
+- [Cybersecurity OPSEC Guide](../OPSEC/OPSEC_guide.md)
 
 ---
 

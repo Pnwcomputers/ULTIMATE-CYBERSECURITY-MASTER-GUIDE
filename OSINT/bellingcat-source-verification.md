@@ -82,6 +82,10 @@ source protection or case-specific evidence requirements.
 
 This update supplies a procedure and citations, not scraping, new provider accounts or acquired case data.
 
+## See Also
+
+- [Sherlock: Username OSINT, Verification & Ethical Investigation](./sherlock-guide.md)
+
 ---
 
 [OSINT hub](README.md) · [Main guide](../README.md) · [Legal terms](../LEGAL.md)

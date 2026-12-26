@@ -92,6 +92,10 @@ communications or location histories to public scanning/archive services.
 
 **Status:** source-reviewed process and original conceptual diagrams only; no installation, device connection, acquisition, backup decryption, scan, indicator download or third-party submission. Runtime and platform compatibility were not tested.
 
+## See Also
+
+- [Android Application Checklist](../Checklists/Android-Applications-Checklist.md)
+
 ---
 
 [Mobile hub](README.md) · [Main README](../README.md) · [Legal terms](../LEGAL.md)
