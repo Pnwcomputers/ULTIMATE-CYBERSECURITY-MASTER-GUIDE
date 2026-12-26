@@ -175,7 +175,7 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 | `domain_monitor.sh` | Baseline + change detection for DNS / WHOIS / SSL / CT |
 | `whois_bulk.sh` | Batch WHOIS lookups |
 | `ssl_cert_audit.sh` | SSL/TLS certificate analysis |
-| `crypto_audit.sh` | BTC / ETH / LTC / DOGE / XMR / XRP / BCH on-chain + scam-DB checks |
+| `crypto_audit.sh` | BTC / ETH / LTC / DOGE / XMR / XRP / BCH / XNO on-chain + scam-DB checks |
 | `threat_feed_check.sh` | Parallel threat-intel feed IOC scoring |
 | `metadata_stripper.sh` | Evidence metadata extract + strip |
 | `screenshot_archive.sh` | Automated screenshots / page archival |
@@ -183,6 +183,16 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 
 > **Setup:** copy `Playbook/branding.conf.example` to `~/.config/osint-investigator/branding.conf`
 > and add your details; API keys go in `~/.config/osint-investigator/api_keys.conf` (never committed).
+>
+> **XNO lookups and privacy:** `crypto_audit.sh` reads Nano (XNO) addresses from a node RPC set by
+> `NANO_RPC_URL` (default `https://rainstorm.city/api`, a public node; jq is required). That node receives
+> each address you look up together with your source IP, so for sensitive cases set `NANO_RPC_URL` in the
+> environment or in `api_keys.conf` to a node you run or trust. That keeps the balance and history
+> lookups private, not the whole audit: the scam check still sends every address, XNO included, to
+> CryptoScamDB (`api.cryptoscamdb.org`). The endpoint is printed with any `user:pass@`, query string and
+> fragment replaced by `<redacted>`. Balances are shown as node-reported and confirmed, history entries
+> carry their confirmation status, and timestamps are the node's local time (a block older than the node's
+> 2019-12-09 V20 upgrade carries that upgrade date, so it is shown as unknown).
 
 ### Case Studies
 
