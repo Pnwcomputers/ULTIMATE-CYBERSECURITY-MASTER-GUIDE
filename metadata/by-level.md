@@ -10,6 +10,7 @@ Usable without prior background in the topic.
 
 | Guide | Roles |
 |---|---|
+| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Network Engineering, Blue Team & Incident Response |
 | [Incident Response Playbook](../PlayBooks/BlueTeam_IncResp_Simple.md) | Blue Team & Incident Response |
 | [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) | Purple Team |
 | [SOP: Phishing Email Analysis](../PlayBooks/sop_phishing_analysis.md) | Blue Team & Incident Response |

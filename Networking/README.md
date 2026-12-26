@@ -59,7 +59,7 @@ Help technicians, students and security practitioners understand how traffic mov
 
 | Level | Topics | Start here |
 |---|---|---|
-| Foundations | Physical media, addressing, Ethernet, ARP, DNS, DHCP, TCP/UDP, IPv6 | [Cabling](../Cabling/README.md) · [Protocol library](../Documentation/Network-CLI/protocols/README.md) · [IT Manual](https://pnw-computers.github.io/IT-Manual/) |
+| Foundations | Physical media, addressing, loopback and bind addresses, Ethernet, ARP, DNS, DHCP, TCP/UDP, IPv6 | [Cabling](../Cabling/README.md) · [Protocol library](../Documentation/Network-CLI/protocols/README.md) · [Localhost, 127.0.0.1 & 0.0.0.0](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) · [IT Manual](https://pnw-computers.github.io/IT-Manual/) |
 | Administration | Switching, routing, vendor CLI, configuration and troubleshooting | [Multivendor CLI](../Documentation/Network-CLI/README.md) · [Troubleshooting](../Documentation/Network-CLI/troubleshooting/README.md) |
 | Architecture | Site design, redundancy, segmentation, WAN, racks and deployment | [Architecture handbook](../Documentation/Network-Architecture/README.md) · [Segmentation](../Documentation/network-segmentation-dmz-acl-vlan.md) · [Redundancy](../Documentation/redundant-network-architecture.md) |
 | Security | Firewalls, trust boundaries, inventory, wireless security and monitoring | [Network audit](../PlayBooks/NetworkAuditPlayBook.md) · [IDS/IPS](../IncidentResponse/IDS%26IPS/readme.md) · [Wireless](../Wardriving/README.md) |
@@ -70,7 +70,7 @@ Help technicians, students and security practitioners understand how traffic mov
 
 | Domain | Canonical resources |
 |---|---|
-| Network fundamentals | [IT Manual](https://pnw-computers.github.io/IT-Manual/) · [Graph and routing algorithms](../Algorithms/graphs-and-routing.md) |
+| Network fundamentals | [IT Manual](https://pnw-computers.github.io/IT-Manual/) · [Localhost, 127.0.0.1 & 0.0.0.0: loopback vs. the unspecified address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) · [Graph and routing algorithms](../Algorithms/graphs-and-routing.md) |
 | Physical infrastructure | [Copper and PoE](../Cabling/copper-network-cabling.md), [Fiber and transceivers](../Cabling/fiber-optics-and-transceivers.md), [Racks and infrastructure](../Documentation/Network-Architecture/physical-infrastructure.md) |
 | Protocols and packets | [Protocol pages](../Documentation/Network-CLI/protocols/README.md), [Wireshark filter catalog](../Documentation/wireshark-master-filters.md), [Wireshark field reference](../Documentation/wireshark-cheatsheet.md) |
 | Platforms | [Vendor command references](../Documentation/Network-CLI/README.md), [Printable sheets](../Documentation/Network-CLI/printables/README.md) |

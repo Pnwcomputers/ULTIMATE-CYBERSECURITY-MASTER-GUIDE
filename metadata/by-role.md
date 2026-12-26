@@ -19,6 +19,7 @@ Detection, monitoring, hardening, investigation and recovery.
 | [Reverse Engineering](../ReverseEngineering/README.md) | Section index: `ReverseEngineering/` |
 | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md) | Verified: Source |
 | [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | Verified: Source |
+| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Beginner · Verified: Source |
 | [Identity & DNS Recovery](../IncidentResponse/Recovery/identity-and-dns-recovery.md) | Verified: Source |
 | [Incident Response Playbook (Enhanced)](../PlayBooks/BlueTeam_IncResp_Enhanced.md) | Advanced |
 | [Incident Response Playbook](../PlayBooks/BlueTeam_IncResp_Simple.md) | Beginner |
@@ -105,6 +106,7 @@ Device command references, architecture, cabling and troubleshooting.
 | [Network Architecture & Configuration Handbook](../Documentation/Network-Architecture/README.md) | Section index: `Documentation/Network-Architecture/` |
 | [Network Device CLI Reference & Cheat Sheets](../Documentation/Network-CLI/README.md) | Section index: `Documentation/Network-CLI/` |
 | [Networking & Network Engineering](../Networking/README.md) | Section index: `Networking/` |
+| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Beginner · Verified: Source |
 | [Corporate & Enterprise Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/corporate.md) | Verified: Source |
 | [Large Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/large.md) | Verified: Source |
 | [Medium Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/medium.md) | Verified: Source |

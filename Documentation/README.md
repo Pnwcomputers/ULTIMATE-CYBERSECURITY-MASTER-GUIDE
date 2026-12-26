@@ -171,6 +171,7 @@ This directory contains comprehensive technical documentation, operational proce
 | [Counter-Surveillance & Rogue Wireless Devices](./counter-surveillance-wireless-threats.md) | Detection and controls for Pwnagotchi, FancyGotchi, Bjorn, Piglet, Evil-M5, Flipper/Bruce | Defensive playbook |
 | [MITM Detection & Prevention](./mitm-detection-prevention.md) | ARP, DHCP, IPv6 RA, rogue AP, TLS and proxy; Wireshark validation | Defensive playbook |
 | [DNS Hijacking & Secure DNS](./dns-hijacking-secure-dns.md) | DNSSEC, DoH, DoT, DoQ, ODoH, protective DNS, incident response | Architecture guide |
+| [Localhost, 127.0.0.1 & 0.0.0.0](./localhost-127-0-0-1-vs-0-0-0-0.md) | Loopback vs. the unspecified address, bind-address exposure, 0.0.0.0 Day, dual-stack and sinkhole behavior | Network guide |
 | [Network Segmentation, DMZ, ACLs & VLANs](./network-segmentation-dmz-acl-vlan.md) | 802.1Q tagging, guest/IoT isolation, NAC, SPAN/RSPAN/ERSPAN, policy matrix | Network guide |
 | [Redundant Network Architecture, WAN Failover & 5G](./redundant-network-architecture.md) | From single-gateway cellular backup to firewall HA, MC-LAG, campus topologies and multivendor deployment | Network guide |
 | [Network Architecture & Configuration Handbook](./Network-Architecture/README.md) | Sixteen illustrated design profiles, IP/VLAN/policy examples, sizing and acceptance tests | Network guide |
