@@ -37,6 +37,7 @@ Checked against authoritative references, not executed.
 | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md) | "procedure assembled from provider documentation; not exercised against a real tenant, account or organization" |
 | [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | "Inspection and run examples were checked against current primary documentation, not executed" |
 | [Encrypted Drives, Removable Storage, and Key Protection](../Cryptography/encrypted-storage.md) | "primary-source and visual review; no hardware, mount, key, or encryption operations performed" |
+| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | "the commands were not executed on Linux, Windows or macOS hosts for this page" |
 | [Corporate & Enterprise Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/corporate.md) | "Design references reviewed; examples are illustrative and not executed on hardware" |
 | [Large Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/large.md) | "Design references reviewed; examples are illustrative and not executed on hardware" |
 | [Medium Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/medium.md) | "Design references reviewed; examples are illustrative and not executed on hardware" |

@@ -101,6 +101,12 @@ Data-Engineering/Phase3/pipeline_testing_cicd.md:
   evidence: lab
   evidence_quote: "Local lab executed on Python 3.12.14 and SQLite 3.53.1"
 
+Documentation/localhost-127-0-0-1-vs-0-0-0-0.md:
+  roles: [network, blue-team]
+  level: beginner
+  evidence: source
+  evidence_quote: "the commands were not executed on Linux, Windows or macOS hosts for this page"
+
 Documentation/Network-Architecture/corporate.md:
   evidence: source
   evidence_quote: "Design references reviewed; examples are illustrative and not executed on hardware"

@@ -28,6 +28,7 @@ STANDALONE = frozenset({
     "Documentation/bluetooth-radio-adapter-guide.md",
     "Documentation/counter-surveillance-wireless-threats.md",
     "Documentation/dns-hijacking-secure-dns.md", "Documentation/fern-wifi-cracker-guide.md",
+    "Documentation/localhost-127-0-0-1-vs-0-0-0-0.md",
     "Documentation/microcontroller_wifi_testing.md", "Documentation/mitm-detection-prevention.md",
     "Documentation/network-device-discovery-comparison.md",
     "Documentation/network-segmentation-dmz-acl-vlan.md",

@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**715 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**716 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -22,7 +22,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cryptography | 17 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
-| Documentation | 144 | [Open section](#documentation) |
+| Documentation | 145 | [Open section](#documentation) |
 | Hardening | 11 | [Open section](#hardening) |
 | HardwareHacking | 20 | [Open section](#hardwarehacking) |
 | HardwareTesting | 4 | [Open section](#hardwaretesting) |
@@ -467,6 +467,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [guide-navigation-and-visual-expansion.md](./Documentation/guide-navigation-and-visual-expansion.md) | `Documentation/guide-navigation-and-visual-expansion.md` |
 | [hashcat-guide.md](./Documentation/hashcat-guide.md) | `Documentation/hashcat-guide.md` |
 | [hcxtoolshashcat.md](./Documentation/hcxtoolshashcat.md) | `Documentation/hcxtoolshashcat.md` |
+| [localhost-127-0-0-1-vs-0-0-0-0.md](./Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | `Documentation/localhost-127-0-0-1-vs-0-0-0-0.md` |
 | [microcontroller_wifi_testing.md](./Documentation/microcontroller_wifi_testing.md) | `Documentation/microcontroller_wifi_testing.md` |
 | [mitm-detection-prevention.md](./Documentation/mitm-detection-prevention.md) | `Documentation/mitm-detection-prevention.md` |
 | [nemo-firmware.md](./Documentation/nemo-firmware.md) | `Documentation/nemo-firmware.md` |

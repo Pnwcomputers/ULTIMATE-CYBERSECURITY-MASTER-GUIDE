@@ -326,6 +326,7 @@
     {"path": "Documentation/guide-navigation-and-visual-expansion.md", "title": "Guide Navigation & Visual Expansion", "last_reviewed": null, "roles": []},
     {"path": "Documentation/hashcat-guide.md", "title": "Hashcat: Offline Password Auditing & Recovery", "last_reviewed": null, "roles": []},
     {"path": "Documentation/hcxtoolshashcat.md", "title": "HCXTools & Hashcat Cheat Sheet ⚡", "last_reviewed": null, "roles": []},
+    {"path": "Documentation/localhost-127-0-0-1-vs-0-0-0-0.md", "title": "Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address", "last_reviewed": "2026-12-26", "roles": ["network", "blue-team"], "level": "beginner", "evidence": "source", "evidence_quote": "the commands were not executed on Linux, Windows or macOS hosts for this page"},
     {"path": "Documentation/microcontroller_wifi_testing.md", "title": "Microcontroller-Assisted Wireless Assessment Workflow", "last_reviewed": null, "roles": []},
     {"path": "Documentation/mitm-detection-prevention.md", "title": "Man-in-the-Middle Detection, Prevention & Packet-Analysis Playbook", "last_reviewed": "2026-11-24", "roles": []},
     {"path": "Documentation/nemo-firmware.md", "title": "NEMO Firmware: M5Stack Setup & Observation Lab", "last_reviewed": "2026-11-07", "roles": []},
