@@ -309,6 +309,177 @@
       "archived": false,
       "pushed_at": "2026-10-15T15:29:27Z",
       "readme_url": "https://raw.githubusercontent.com/thelastoutpostworkshop/ESPConnect/main/README.md"
+    },
+    {
+      "full_name": "valleytechsolutions/Quartermaster",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-12-26T08:54:03Z",
+      "readme_url": "https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "valleytechsolutions/Dragon-Detector",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-12-26T07:52:02Z",
+      "readme_url": "https://raw.githubusercontent.com/valleytechsolutions/Dragon-Detector/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "valleytechsolutions/LORA-Tunnel",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-12-26T07:45:51Z",
+      "readme_url": "https://raw.githubusercontent.com/valleytechsolutions/LORA-Tunnel/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "valleytechsolutions/Flock-Noir",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-10-18T20:30:58Z",
+      "readme_url": "https://raw.githubusercontent.com/valleytechsolutions/Flock-Noir/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "valleytechsolutions/Skid-Detector",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-10-24T04:40:23Z",
+      "readme_url": "https://raw.githubusercontent.com/valleytechsolutions/Skid-Detector/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "valleytechsolutions/PALPack",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-09-21T14:47:47Z",
+      "readme_url": "https://raw.githubusercontent.com/valleytechsolutions/PALPack/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "valleytechsolutions/CardConverter-V2",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-12-13T03:09:03Z",
+      "readme_url": "https://raw.githubusercontent.com/valleytechsolutions/CardConverter-V2/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "valleytechsolutions/KALCARD",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-11-12T16:29:38Z",
+      "readme_url": "https://raw.githubusercontent.com/valleytechsolutions/KALCARD/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "valleytechsolutions/Dash-Chan",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-11-16T16:09:15Z",
+      "readme_url": "https://raw.githubusercontent.com/valleytechsolutions/Dash-Chan/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "colonelpanichacks/mesh-detect",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-12-25T00:06:16Z",
+      "readme_url": "https://raw.githubusercontent.com/colonelpanichacks/mesh-detect/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "colonelpanichacks/mesh-detect-recon",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-12-25T00:06:14Z",
+      "readme_url": "https://raw.githubusercontent.com/colonelpanichacks/mesh-detect-recon/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "colonelpanichacks/Sky-Spy",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-11-14T17:39:43Z",
+      "readme_url": "https://raw.githubusercontent.com/colonelpanichacks/Sky-Spy/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "colonelpanichacks/flock-you",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-11-03T01:55:37Z",
+      "readme_url": "https://raw.githubusercontent.com/colonelpanichacks/flock-you/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "colonelpanichacks/axeoff",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-10-09T19:57:55Z",
+      "readme_url": "https://raw.githubusercontent.com/colonelpanichacks/axeoff/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "colonelpanichacks/ouispy-detector",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-10-29T21:34:29Z",
+      "readme_url": "https://raw.githubusercontent.com/colonelpanichacks/ouispy-detector/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "colonelpanichacks/ouispy-foxhunter",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-10-27T12:38:25Z",
+      "readme_url": "https://raw.githubusercontent.com/colonelpanichacks/ouispy-foxhunter/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "colonelpanichacks/deepwoods_device_detection",
+      "default_branch": "Xiao-esp-32-S3",
+      "archived": false,
+      "pushed_at": "2026-11-07T15:40:04Z",
+      "readme_url": "https://raw.githubusercontent.com/colonelpanichacks/deepwoods_device_detection/Xiao-esp-32-S3/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "colonelpanichacks/oui-spy-recon-app",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-12-25T16:57:15Z",
+      "readme_url": "https://raw.githubusercontent.com/colonelpanichacks/oui-spy-recon-app/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "463N7/CYD_wifi_monitor",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2025-09-16T04:18:34Z",
+      "readme_url": "https://raw.githubusercontent.com/463N7/CYD_wifi_monitor/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
     }
   ],
   "web_checks": [
@@ -739,5 +910,42 @@
         "redirects": 1
       }
     }
-  }
+  },
+  "additions": [
+    {
+      "date": "2026-12-26",
+      "method": "Shallow-cloned each default branch and read its README; recorded last-commit committer time as a pushed_at proxy. GitHub user/repo list API endpoints were not reachable, so coverage of each owner is not guaranteed exhaustive. No builds or hardware tests.",
+      "owners_reviewed": [
+        "valleytechsolutions (Valley Tech Solutions / Your Pal Kal)",
+        "colonelpanichacks (Colonel Panic)",
+        "463N7",
+        "JesseCHale (HaleHound)"
+      ],
+      "repositories_added": [
+        "valleytechsolutions/Quartermaster",
+        "valleytechsolutions/Dragon-Detector",
+        "valleytechsolutions/LORA-Tunnel",
+        "valleytechsolutions/Flock-Noir",
+        "valleytechsolutions/Skid-Detector",
+        "valleytechsolutions/PALPack",
+        "valleytechsolutions/CardConverter-V2",
+        "valleytechsolutions/KALCARD",
+        "valleytechsolutions/Dash-Chan",
+        "colonelpanichacks/mesh-detect",
+        "colonelpanichacks/mesh-detect-recon",
+        "colonelpanichacks/Sky-Spy",
+        "colonelpanichacks/flock-you",
+        "colonelpanichacks/axeoff",
+        "colonelpanichacks/ouispy-detector",
+        "colonelpanichacks/ouispy-foxhunter",
+        "colonelpanichacks/deepwoods_device_detection",
+        "colonelpanichacks/oui-spy-recon-app",
+        "463N7/CYD_wifi_monitor"
+      ],
+      "not_added_examples": [
+        "valleytechsolutions hardware-only or app ports (CardConverter, Xiao-ESP32-S3-Spy-Cam, TestAlert-CYD, HackerPhone, PM0, Q-Marauder, several Quartermaster ports) are referenced in prose or omitted rather than listed as standalone firmware rows",
+        "HaleHound-CYD already present; refreshed to v4.1.6"
+      ]
+    }
+  ]
 }
