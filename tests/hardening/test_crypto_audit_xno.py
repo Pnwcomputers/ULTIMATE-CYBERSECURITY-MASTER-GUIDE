@@ -210,10 +210,9 @@ class CryptoAuditXnoEndToEndTests(unittest.TestCase):
         self.assertIn(f"BlockHash:  {SEND_HASH}", report)
         self.assertIn("Amount:     205676479 XNO", report)
         self.assertIn("Confirmed:  yes (node-reported)", report)
-        # 1575912871 is the 2019-12-09 bulk stamp nodes gave older blocks at their V20 upgrade
-        self.assertIn("Local Time: unknown (on or before 2019-12-09; this node stamped older blocks during "
-                      "its December 2019 upgrade)", report)
-        self.assertNotIn("2019-12-09T17:34:31Z", report)
+        # the node's value is printed as reported, with the header saying how to read it
+        self.assertIn("Local Time: 2019-12-09T17:34:31Z (node-local record, not the block's creation time)", report)
+        self.assertIn("a block may be older than the time shown", report)
         bodies = self.bodies()
         self.assertIn('"action":"account_info"', bodies)
         self.assertIn('"include_confirmed":"true"', bodies)
@@ -242,7 +241,7 @@ class CryptoAuditXnoEndToEndTests(unittest.TestCase):
         self.assertIn("Confirmed:  yes (height 43 <= confirmed height 44)", report)
         self.assertIn("Local Time: not recorded by this node", report)
 
-    def test_local_time_dated_and_upgrade_stamped(self):
+    def test_local_time_printed_as_reported_for_any_date(self):
         hist = {"history": [
             {"type": "send", "account": BURN, "amount": "1", "height": "44", "hash": "E" * 64,
              "local_timestamp": "1782000000", "confirmed": "true"},
@@ -254,9 +253,11 @@ class CryptoAuditXnoEndToEndTests(unittest.TestCase):
         self.answer("info", 0, "200", INFO_OPEN)
         self.answer("history", 0, "200", hist)
         _, report = self.run_script(GENESIS)
-        self.assertIn("Local Time: 2026-06-21T00:00:00Z (node-local: when this node first saw the block)", report)
-        self.assertIn("Local Time: 2019-02-22T14:08:15Z (node-local: when this node first saw the block)", report)
-        self.assertEqual(report.count("Local Time: unknown (on or before 2019-12-09"), 1)
+        label = "(node-local record, not the block's creation time)"
+        self.assertIn(f"Local Time: 2026-06-21T00:00:00Z {label}", report)
+        self.assertIn(f"Local Time: 2019-12-09T18:17:39Z {label}", report)
+        self.assertIn(f"Local Time: 2019-02-22T14:08:15Z {label}", report)
+        self.assertNotIn("Local Time: unknown", report)
 
     def test_confirmation_unknown_without_heights(self):
         info = dict(INFO_OPEN)
@@ -352,6 +353,17 @@ class CryptoAuditXnoEndToEndTests(unittest.TestCase):
         self.assertIn("trusted or self-hosted node", r.stdout)
         self.assertIn("api.cryptoscamdb.org", r.stdout)
         self.assertIn("https://rainstorm.city/api", r.stdout)
+
+    def test_usage_shows_the_endpoint_set_in_api_keys_conf(self):
+        conf = self.root / "home" / ".config" / "osint-investigator" / "api_keys.conf"
+        conf.parent.mkdir(parents=True)
+        conf.write_text('NANO_RPC_URL="https://node.example.test/rpc"\n')
+        conf.chmod(0o600)
+        r = subprocess.run([BASH, str(SCRIPT), "-h"], capture_output=True, text=True,
+                           env={"PATH": "/usr/bin:/bin", "HOME": str(self.root / "home")}, check=False)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("(now: https://node.example.test/rpc)", r.stdout)
+        self.assertNotIn("rainstorm.city", r.stdout)
 
     def test_report_says_the_scam_check_still_sends_the_address(self):
         self.answer("info", 0, "200", INFO_OPEN)
