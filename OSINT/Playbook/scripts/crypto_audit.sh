@@ -101,6 +101,10 @@ load_api_keys() {
 # Usage
 # ---------------------------------------------------------------------------
 usage() {
+    # A run loads api_keys.conf after parsing its arguments; load it here too, so the endpoint
+    # shown below is the one a run would use. Same trust check as load_api_keys.
+    local key_file="${HOME}/.config/osint-investigator/api_keys.conf"
+    [[ -f "$key_file" ]] && { source_trusted "$key_file" || true; }
     printf "Usage: %s -a <address> [-a <address2> ...] [-f <file>] [-o output_dir]\n" "$SCRIPT_NAME"
     printf "\nOptions:\n"
     printf "  -a <address>    Cryptocurrency wallet address (repeatable)\n"
@@ -737,6 +741,10 @@ audit_xno() {
 
     printf "\nRECENT SEND/RECEIVE ENTRIES (account_history, newest first, up to 5; change and\n" >> "$report_file"
     printf "epoch blocks are not listed in this mode):\n" >> "$report_file"
+    printf "Local Time is when the queried node recorded each block. Nano blocks carry no creation\n" >> "$report_file"
+    printf "time, and a node that synced or upgraded its ledger later can show that later time for\n" >> "$report_file"
+    printf "older blocks, so a block may be older than the time shown. Several old entries sharing\n" >> "$report_file"
+    printf "one date is a sign of that. Confirm dates against a second node or explorer.\n" >> "$report_file"
 
     if [[ "$status" != "ok" ]]; then
         warn "XNO account_history: $(nano_rpc_reason "$status")"
@@ -775,12 +783,11 @@ audit_xno() {
                         confirmed_text="unknown"
                     fi ;;
             esac
-            if [[ "$ts" =~ ^[0-9]+$ ]] && (( ts >= 1575849600 && ts < 1575936000 )); then
-                # Nodes upgraded to V20 on 2019-12-09 stamped every older block with that day, so a time on
-                # that day is the upgrade, not when the block was made.
-                time_text="unknown (on or before 2019-12-09; this node stamped older blocks during its December 2019 upgrade)"
-            elif [[ "$ts" =~ ^[0-9]+$ ]] && (( ts > 0 )); then
-                time_text="$(jq -rn --argjson t "$ts" '$t | todate') (node-local: when this node first saw the block)"
+            # local_timestamp is this node's own record, never a network-agreed block time, and nodes
+            # differ for the same block. The value is printed as reported; the section header says how
+            # to read it. No date is treated as special: which blocks carry a late stamp depends on the node.
+            if [[ "$ts" =~ ^[0-9]+$ ]] && (( ts > 0 )); then
+                time_text="$(jq -rn --argjson t "$ts" '$t | todate') (node-local record, not the block's creation time)"
             else
                 time_text="not recorded by this node"
             fi
