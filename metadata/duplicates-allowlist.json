@@ -1,0 +1,55 @@
+{
+  "about": "Read by tools/check_cross_file_duplicates.py. Prefer one canonical page plus links; add an entry only when each page has to stand on its own.",
+  "standard_notices": [
+    "IMPORTANT Use these tools only for authorized security testing",
+    "Get written permission before testing any network",
+    "Marauder use Get written permission before testing any network",
+    "Legal use cases Penetration testing with client authorization"
+  ],
+  "allowed": [
+    {
+      "pages": [
+        "Documentation/ArchLinux_CheatSheet.md",
+        "Documentation/LinuxCheatSheet.md"
+      ],
+      "max_blocks": 13,
+      "reason": "The Arch sheet states that it mirrors the Debian sheet section for section, so either one can be used alone in the field."
+    },
+    {
+      "pages": [
+        "uConsole/CM4-SETUP.md",
+        "uConsole/CM5-SETUP.md"
+      ],
+      "max_blocks": 5,
+      "reason": "Standalone build guides for different compute modules, followed one at a time at the bench."
+    },
+    {
+      "pages": [
+        "Documentation/Network-Architecture/*.md"
+      ],
+      "max_blocks": 4,
+      "reason": "The size profiles share one template so they can be compared side by side."
+    },
+    {
+      "pages": [
+        "CaseStudies/*.md"
+      ],
+      "max_blocks": 3,
+      "reason": "The investigation studies share one exercise and review template."
+    },
+    {
+      "pages": [
+        "Data-Engineering/Phase2/*.md"
+      ],
+      "max_blocks": 3,
+      "reason": "The guides share a lab requirements, review and contribution template."
+    },
+    {
+      "pages": [
+        "Data-Engineering/Phase3/*.md"
+      ],
+      "max_blocks": 3,
+      "reason": "The guides share a lab requirements, review and contribution template."
+    }
+  ]
+}

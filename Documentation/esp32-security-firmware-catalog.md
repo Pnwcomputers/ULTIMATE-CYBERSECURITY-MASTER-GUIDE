@@ -360,7 +360,7 @@ Installer checks and unresolved link limitations are recorded in the
 | [Wardriving Index](../Wardriving/README.md) | Field workflow, Biscuit, Scout Lite, GPS & privacy |
 | [USB HID Lab](../Scripts/Ducky/README.md) | Safe HID demonstration & script compatibility boundaries |
 | [SDR Index](../SDR/README.md) | SDR/RF learning paths & radio-specific guides |
-| [HackRF Playbook](../PlayBooks/HackRFAuditPlayBook.md) | RF survey planning, IQ evidence & bench validation |
+| [HackRF Guide](../SDR/hackrf.md) | RF survey planning, IQ evidence & bench validation |
 | [RFID](../SDR/rfid.md) | Dedicated RFID/NFC workflow |
 | [ESP32-S3 Honeypots](../IncidentResponse/HoneyPot/esp32-s3-honeypots.md) | Existing defensive sensor/decoy lab; separate from offensive firmware |
 

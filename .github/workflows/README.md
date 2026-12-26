@@ -32,8 +32,8 @@ _Last reviewed: 2026-12-07_
 | [Guide tool and lab checks](./guide-tests.yml) | Hardening and tool unit tests on Linux and Windows |
 | [Repository Static Syntax](./repository-static-syntax.yml) | Parses maintained Python, shell, PowerShell and structured formats without executing them |
 | [Link Check](./link-check.yml) | Offline internal links and anchors on every change; a weekly external sweep that is informational |
-| [Markdown Lint](./markdownlint.yml) · [Duplicate sections](./duplicate-sections.yml) · [Numbered lists](./markdown-numbered-lists.yml) | Markdown formatting and structure |
-| [Documentation Discoverability](./documentation-discoverability.yml) | The documentation index is current, the wiki builds, and new pages are linked from somewhere |
+| [Markdown Lint](./markdownlint.yml) · [Duplicate sections](./duplicate-sections.yml) · [Numbered lists](./markdown-numbered-lists.yml) | Markdown formatting and structure, plus long text copied between pages |
+| [Documentation Discoverability](./documentation-discoverability.yml) | The documentation index and [guide metadata](../../metadata/README.md) are current, the wiki builds, and new pages are linked from somewhere |
 | [Visual Coverage & Safety](./visual-coverage.yml) | Diagram inventory and SVG safety (no scripts, accessible titles) |
 | [Repository Quality Inventory](./repository-quality-inventory.yml) | Review candidates such as plaintext HTTP links and placeholders |
 | [Programming Section](./programming-section.yml) | Programs, templates and the script index |

@@ -1,0 +1,199 @@
+{
+  "about": "Controlled words for metadata/pages.yml. section_roles gives every page under a folder its roles; the longest matching folder wins, and a page can override it with its own roles field.",
+  "roles": {
+    "blue-team": {
+      "label": "Blue Team & Incident Response",
+      "description": "Detection, monitoring, hardening, investigation and recovery."
+    },
+    "red-team": {
+      "label": "Red Team",
+      "description": "Authorized adversary emulation and tradecraft."
+    },
+    "purple-team": {
+      "label": "Purple Team",
+      "description": "Exercises that pair an authorized action with the detection it should trigger."
+    },
+    "pentester": {
+      "label": "Penetration Testing & Assessment",
+      "description": "Scoped assessments, web and mobile testing, checklists and reporting."
+    },
+    "osint": {
+      "label": "OSINT & Investigations",
+      "description": "Open-source research, verification and case handling."
+    },
+    "hardware-rf": {
+      "label": "Hardware, RF & Field Devices",
+      "description": "Embedded hardware, radio, wardriving and portable builds."
+    },
+    "network": {
+      "label": "Network Engineering",
+      "description": "Device command references, architecture, cabling and troubleshooting."
+    },
+    "it-ops": {
+      "label": "IT Operations & Homelab",
+      "description": "Workstations, servers, hardware testing and lab infrastructure."
+    },
+    "developer": {
+      "label": "Development & Automation",
+      "description": "Programming, data engineering, cryptography in practice and secure delivery."
+    },
+    "ai": {
+      "label": "AI & Agents",
+      "description": "Using, building, securing and evaluating AI systems."
+    },
+    "grc": {
+      "label": "Governance & Compliance",
+      "description": "Frameworks, scoping and program management."
+    },
+    "privacy": {
+      "label": "Privacy & OPSEC",
+      "description": "Compartmentation, anonymity and personal operational security."
+    }
+  },
+  "levels": {
+    "beginner": {
+      "label": "Beginner",
+      "description": "Usable without prior background in the topic."
+    },
+    "intermediate": {
+      "label": "Intermediate",
+      "description": "Assumes working knowledge and hands-on practice."
+    },
+    "advanced": {
+      "label": "Advanced",
+      "description": "Assumes solid experience in the topic."
+    },
+    "all-levels": {
+      "label": "All Levels",
+      "description": "Reference material to look things up in."
+    }
+  },
+  "evidence": {
+    "lab": {
+      "label": "Verified: Lab",
+      "description": "Code or a procedure ran in an isolated environment; the page or the lab matrix records what was exercised."
+    },
+    "static": {
+      "label": "Verified: Static",
+      "description": "Parsing, syntax, schema or fixture checks passed; nothing was run against a real system."
+    },
+    "production": {
+      "label": "Verified: Production",
+      "description": "Separately approved and measured on a real deployment."
+    },
+    "source": {
+      "label": "Verified: Source",
+      "description": "Checked against authoritative references, not executed."
+    },
+    "not-verified": {
+      "label": "Not Verified",
+      "description": "Useful material that states a check is still missing."
+    },
+    "blocked": {
+      "label": "Blocked / Unsupported",
+      "description": "Cannot be run safely or without unavailable hardware, access or licenses."
+    },
+    "historical": {
+      "label": "Deprecated / Historical",
+      "description": "Kept for reference; a current alternative is preferred."
+    }
+  },
+  "section_roles": {
+    "AI/": [
+      "ai"
+    ],
+    "Algorithms/": [
+      "developer"
+    ],
+    "CAD/": [
+      "hardware-rf"
+    ],
+    "Cabling/": [
+      "network"
+    ],
+    "Checklists/": [
+      "pentester"
+    ],
+    "Cloud/": [
+      "blue-team",
+      "it-ops"
+    ],
+    "Compliance/": [
+      "grc"
+    ],
+    "ContainerSecurity/": [
+      "developer",
+      "blue-team"
+    ],
+    "Cryptography/": [
+      "developer"
+    ],
+    "Cyberdeck/": [
+      "pentester",
+      "hardware-rf"
+    ],
+    "Data-Engineering/": [
+      "developer"
+    ],
+    "Documentation/Network-Architecture/": [
+      "network"
+    ],
+    "Documentation/Network-CLI/": [
+      "network"
+    ],
+    "Hardening/": [
+      "blue-team",
+      "it-ops"
+    ],
+    "HardwareHacking/": [
+      "hardware-rf"
+    ],
+    "HardwareTesting/": [
+      "it-ops"
+    ],
+    "Homelab/": [
+      "it-ops"
+    ],
+    "IncidentResponse/": [
+      "blue-team"
+    ],
+    "Mobile/": [
+      "pentester"
+    ],
+    "Networking/": [
+      "network"
+    ],
+    "OPSEC/": [
+      "privacy"
+    ],
+    "OSINT/": [
+      "osint"
+    ],
+    "Programming/": [
+      "developer"
+    ],
+    "ReverseEngineering/": [
+      "blue-team"
+    ],
+    "SDR/": [
+      "hardware-rf"
+    ],
+    "SpaceSecurity/": [
+      "hardware-rf"
+    ],
+    "Tradecraft/": [
+      "red-team",
+      "pentester"
+    ],
+    "Wardriving/": [
+      "hardware-rf"
+    ],
+    "WebAppSecurity/": [
+      "pentester",
+      "developer"
+    ],
+    "uConsole/": [
+      "hardware-rf"
+    ]
+  }
+}

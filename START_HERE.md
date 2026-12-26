@@ -151,6 +151,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 |----------|-------------|
 | **[Image and Diagram Index](assets/README.md)** | Maps explanatory diagrams to their respective guides, including new FIDO2, encrypted-storage, and source-protection illustrations |
 | **[Glossary](GLOSSARY.md)** | Acronyms and terms used across the repository |
+| **Browse by [Role](metadata/by-role.md), [Level](metadata/by-level.md), [Evidence](metadata/by-evidence.md) or [ATT&CK Technique](metadata/by-technique.md)** | Filtered guide lists; labels are being added gradually, so use the full index when something is missing |
 | **[Repository Maintenance & Automation](Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md)** | CI workers, issues/tasks, contributor setup, periodic checks and reviewed updates |
 | **[Repository Verification Protocol](Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)** | Technical source evidence, code/links verification and honest handling of untested examples |
 | **[Cheat Sheet & Reference Index](Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md)** | One readable index for reviewed Linux/Arch, network, wireless, Bash, OSINT, IR, SDR and general reference material |

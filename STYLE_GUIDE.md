@@ -98,6 +98,7 @@ boundary near the top. It **adds** context; it never replaces or removes content
   ```
 - **Networking Navigation:** The [Networking Hub](./Networking/README.md) is the root subject index. The network CLI and architecture directories retain their canonical locations. Add marked `networking-navigation` return links to these guides and to specifically selected network references, not to unrelated documents based on keyword matches. Validate the header/footer and return links with `python tools/check_section_navigation.py` in addition to the full offline link and discoverability checks.
 - **Index Coverage:** New guides need a clickable link from their nearest section index. New sections need a route from the root README and a relevant START_HERE.md entry. Keep related-guide links useful and include a return route to the section index.
+- **Canonical Pages:** Keep one full copy of a procedure and link to it. When two pages must repeat text, such as standalone field guides, record the reason in [`metadata/duplicates-allowlist.json`](./metadata/duplicates-allowlist.json). When merging a page into another, keep the old file and its heading addresses, pointing to the canonical sections.
 - **Moved Content:** Update referring links and the moved document's own relative paths; verify that links labeled as the master index actually target the root README.
 - **Authoritative Sources:** When citing CVEs, standards, or vendor documentation, provide direct reference URLs (NIST, CISA, OWASP, MITRE ATT&CK).
 - **Related-Content Blocks:** Where useful, guides should end (above the navigation footer) with a `## See also` list of related guides, and advanced guides should open with a short `**Prerequisites:**` line linking to the fundamentals a reader needs first. Define acronyms on first use and link them to [GLOSSARY.md](GLOSSARY.md).
@@ -114,6 +115,8 @@ For actionable validation criteria, evidence statuses, safe placeholders, and cl
   _Last reviewed: YYYY-MM-DD_
   ```
 
+- **No Front Matter:** Do not add YAML front matter to guides; GitHub draws it as a table above the title. Roles, levels, evidence status and ATT&CK references go in [`metadata/pages.yml`](./metadata/README.md), and `tools/guide_metadata.py` checks them against the page.
+- **New Guides:** Start from the [guide template](./metadata/guide-template.md). Existing guides move to it only when they are being rewritten anyway.
 - **Meaning:** The date asserts that, as of then, a maintainer verified the doc's links resolve and its commands / versions / product names are current. Update it whenever you re-verify a doc.
 - **Rollout:** Apply the line as each doc receives a review pass — do not back-date docs that have not actually been checked.
 

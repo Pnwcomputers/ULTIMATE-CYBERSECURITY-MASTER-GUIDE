@@ -22,3 +22,5 @@ jobs:
           persist-credentials: false
       - name: Scan every Markdown file for same-page repetition
         run: python3 -B tools/check_duplicate_sections.py
+      - name: Compare long text between pages
+        run: python3 -B tools/check_cross_file_duplicates.py

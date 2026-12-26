@@ -33,6 +33,7 @@ TOPIC_TITLES = {
     "OPSEC": "Operations Security (OPSEC)", "SDR": "Software-Defined Radio",
     "assets": "Illustrations & Visual Resources", "PDF": "PDF Reference Library",
     "PlayBooks": "Playbooks", "Templates": "Report Templates", "uConsole": "uConsole", "Cyberdeck": "PNWC Cyberdeck",
+    "metadata": "Guide Metadata & Filters",
 }
 # Repository-maintenance records stay in the repo; the wiki is for readers.
 MAINTENANCE = re.compile(

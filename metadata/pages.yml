@@ -1,0 +1,319 @@
+# Guide metadata: one block per page, in alphabetical order. Field rules: metadata/README.md
+# After an edit, run: python tools/guide_metadata.py
+# Pages without a block still inherit the roles of their folder (metadata/vocabulary.json).
+
+AI/agent-loops-and-graphs.md:
+  evidence: source
+  evidence_quote: "documentation-reviewed, not executed in a live Claude Code session for this page"
+
+AI/hermes-agent-learning-and-training.md:
+  evidence: source
+  evidence_quote: "documentation-reviewed examples, not executed against a particular Hermes installation or GPU"
+
+AI/hugging-face-guide.md:
+  evidence: source
+  evidence_quote: "CLI and Python snippets are instructional, not runtime-tested in this contribution"
+
+AI/offensive_ai.md:
+  roles: [ai, red-team]
+
+AI/unsloth-model-training.md:
+  evidence: source
+  evidence_quote: "source-reviewed instructional examples, not GPU-tested or certified configurations"
+
+CaseStudies/stalking-the-wily-hacker.md:
+  attack: [T1021, T1078]
+
+Checklists/Credential-Access.md:
+  attack: [T1003, T1003.003, T1056, T1056.002, T1552, T1555, T1555.003, T1556, T1556.002, T1558, T1558.001, T1558.003, T1558.004]
+
+Checklists/Defense-Evasion.md:
+  attack: [T1134, T1134.004]
+
+Checklists/Domain-Persistence.md:
+  attack: [T1207, T1558, T1558.001, T1649]
+
+Checklists/Lateral-Movement.md:
+  attack: [T1021, T1021.001, T1021.002, T1021.003, T1021.006, T1047, T1558, T1558.003, T1558.004, T1559, T1559.001]
+
+Checklists/Persistence.md:
+  attack: [T1053, T1053.005, T1137, T1197, T1543, T1543.003, T1546, T1546.001, T1546.002, T1546.003, T1546.007, T1546.008, T1546.010, T1546.011, T1546.012, T1546.013, T1546.015, T1547, T1547.001, T1547.003, T1547.004, T1547.005, T1547.009, T1547.010, T1574, T1574.001, T1574.011]
+
+Cloud/Identity/detections/README.md:
+  attack: [T1078.004, T1098.001, T1098.003, T1528]
+
+Cloud/Identity/identity-incident-response.md:
+  evidence: source
+  evidence_quote: "procedure assembled from provider documentation; not exercised against a real tenant, account or organization"
+
+Cloud/Identity/token-theft-and-session-revocation.md:
+  attack: [T1484, T1484.002, T1528, T1539, T1552, T1606, T1606.002]
+
+ContainerSecurity/docker-cli-operations-reference.md:
+  evidence: source
+  evidence_quote: "Inspection and run examples were checked against current primary documentation, not executed"
+
+Cryptography/encrypted-storage.md:
+  evidence: source
+  evidence_quote: "primary-source and visual review; no hardware, mount, key, or encryption operations performed"
+
+Data-Engineering/Phase1/data_engineering_fundamentals.md:
+  evidence: lab
+  evidence_quote: "Local lab verified on the versions listed in the [Verification Record](#verification-record)"
+
+Data-Engineering/Phase1/data_quality_schema_contracts.md:
+  evidence: lab
+  evidence_quote: "The validator and compatibility checker were executed against synthetic fixtures"
+
+Data-Engineering/Phase1/sql_data_modeling.md:
+  evidence: lab
+  evidence_quote: "Every query in this guide was executed against the lab database; outputs shown are actual results"
+
+Data-Engineering/Phase2/api_file_ingestion.md:
+  evidence: lab
+  evidence_quote: "The local lab was executed with Python 3.12.14 and SQLite 3.53.1"
+
+Data-Engineering/Phase2/data_storage_file_formats.md:
+  evidence: lab
+  evidence_quote: "The local lab was executed with Python 3.12.14 and SQLite 3.53.1"
+
+Data-Engineering/Phase2/streaming_cdc.md:
+  evidence: lab
+  evidence_quote: "The local lab was executed with Python 3.12.14 and SQLite 3.53.1"
+
+Data-Engineering/Phase2/workflow_orchestration.md:
+  evidence: lab
+  evidence_quote: "The local lab was executed with Python 3.12.14 and SQLite 3.53.1"
+
+Data-Engineering/Phase3/data_governance_lineage.md:
+  evidence: lab
+  evidence_quote: "Local lab executed on Python 3.12.14 and SQLite 3.53.1"
+
+Data-Engineering/Phase3/data_recovery_replay.md:
+  evidence: lab
+  evidence_quote: "Local lab executed on Python 3.12.14 and SQLite 3.53.1"
+
+Data-Engineering/Phase3/pipeline_observability.md:
+  evidence: lab
+  evidence_quote: "Local lab executed on Python 3.12.14 and SQLite 3.53.1"
+
+Data-Engineering/Phase3/pipeline_testing_cicd.md:
+  evidence: lab
+  evidence_quote: "Local lab executed on Python 3.12.14 and SQLite 3.53.1"
+
+Documentation/Network-Architecture/corporate.md:
+  evidence: source
+  evidence_quote: "Design references reviewed; examples are illustrative and not executed on hardware"
+
+Documentation/Network-Architecture/large.md:
+  evidence: source
+  evidence_quote: "Design references reviewed; examples are illustrative and not executed on hardware"
+
+Documentation/Network-Architecture/medium.md:
+  evidence: source
+  evidence_quote: "Design references reviewed; examples are illustrative and not executed on hardware"
+
+Documentation/Network-Architecture/small.md:
+  evidence: source
+  evidence_quote: "Design references reviewed; examples are illustrative and not executed on hardware"
+
+Documentation/Network-CLI/arista-eos.md:
+  evidence: source
+  evidence_quote: "Commands were read on the cited Arista pages and were not executed on switches"
+
+Documentation/Network-CLI/aruba-aos-cx.md:
+  evidence: source
+  evidence_quote: "Documentation-based reference, reviewed 2026-12-11; not executed on devices"
+
+Documentation/Network-CLI/aruba-aos8.md:
+  evidence: source
+  evidence_quote: "Documentation-based reference, reviewed 2026-12-11; not executed on devices"
+
+Documentation/Network-CLI/check-point-gaia.md:
+  evidence: source
+  evidence_quote: "Commands were read in those documents and were not executed on gateways"
+
+Documentation/Network-CLI/cisco-asa.md:
+  evidence: source
+  evidence_quote: "Documentation-based reference, reviewed 2026-12-11 and re-checked 2026-12-12; not executed on devices"
+
+Documentation/Network-CLI/cisco-business.md:
+  evidence: source
+  evidence_quote: "Commands were read in those guides and were not executed on switches"
+
+Documentation/Network-CLI/cisco-ios-xe.md:
+  evidence: source
+  evidence_quote: "examples not executed against Cisco hardware"
+
+Documentation/Network-CLI/cisco-ios-xr.md:
+  evidence: source
+  evidence_quote: "Documentation-based reference, reviewed 2026-12-11; not executed on devices"
+
+Documentation/Network-CLI/cisco-nx-os.md:
+  evidence: source
+  evidence_quote: "Documentation-based reference, reviewed 2026-12-11; not executed on devices"
+
+Documentation/Network-CLI/dell-os10.md:
+  evidence: source
+  evidence_quote: "Commands were read on the cited Dell pages and were not executed on switches"
+
+Documentation/Network-CLI/fortios.md:
+  evidence: source
+  evidence_quote: "Documentation-based reference, reviewed 2026-12-11 and re-checked 2026-12-12; not executed on devices"
+
+Documentation/Network-CLI/juniper-junos.md:
+  evidence: source
+  evidence_quote: "vendor documentation reviewed, no live tests"
+
+Documentation/Network-CLI/linux-networking.md:
+  evidence: source
+  evidence_quote: "Documentation-based reference, reviewed 2026-12-11; not executed on devices"
+
+Documentation/Network-CLI/mikrotik-routeros.md:
+  evidence: source
+  evidence_quote: "examples not executed against RouterOS"
+
+Documentation/Network-CLI/openwrt.md:
+  evidence: source
+  evidence_quote: "Commands have not been executed against a router"
+
+Documentation/Network-CLI/palo-alto-pan-os.md:
+  evidence: source
+  evidence_quote: "Commands were read on the cited pages and were not executed on firewalls"
+
+Documentation/Network-CLI/proxmox-ve.md:
+  evidence: source
+  evidence_quote: "Commands were read in that documentation and were not executed on hosts"
+
+Documentation/Network-CLI/python-network-automation.md:
+  evidence: source
+  evidence_quote: "library documentation reviewed. Examples are illustrative; no live device or dependency execution"
+
+Documentation/Network-CLI/README.md:
+  evidence: source
+  evidence_quote: "Vendor-documentation review; no live device execution"
+
+Documentation/Network-CLI/sonic.md:
+  evidence: source
+  evidence_quote: "Commands were not executed on switches"
+
+Documentation/Network-CLI/sonicwall-sonicos.md:
+  evidence: source
+  evidence_quote: "Commands were read in those PDFs and were not executed on firewalls"
+
+Documentation/Network-CLI/tp-link-omada.md:
+  evidence: source
+  evidence_quote: "Commands were read in those documents and were not executed on devices"
+
+Documentation/Network-CLI/vyos.md:
+  evidence: source
+  evidence_quote: "Documentation-based reference, reviewed 2026-12-11; not executed on devices"
+
+Documentation/Network-CLI/windows-networking.md:
+  evidence: source
+  evidence_quote: "Documentation-based reference, reviewed 2026-12-11; not executed on devices"
+
+Documentation/nmap-guide.md:
+  evidence: source
+  evidence_quote: "Examples are illustrative; no live scan was executed for this guide"
+
+Documentation/python.md:
+  attack: [T1055]
+
+ENHANCED_MASTER_GUIDE.md:
+  attack: [T1003, T1003.001, T1021, T1021.001, T1059, T1059.001, T1071, T1566, T1566.001]
+
+IncidentResponse/Recovery/identity-and-dns-recovery.md:
+  evidence: source
+  evidence_quote: "summarized from Microsoft Learn pages dated as shown; not exercised against a real forest or tenant"
+
+Mobile/mobile_pentest_sop.md:
+  level: intermediate
+
+PlayBooks/assessment-findings-lifecycle.md:
+  roles: [pentester]
+
+PlayBooks/assessment-service-integration-map.md:
+  roles: [pentester]
+
+PlayBooks/BlueTeam_IncResp_Enhanced.md:
+  roles: [blue-team]
+  level: advanced
+
+PlayBooks/BlueTeam_IncResp_Simple.md:
+  roles: [blue-team]
+  level: beginner
+
+PlayBooks/GitHubPlaybooks.md:
+  roles: [blue-team, red-team, purple-team]
+  level: intermediate
+
+PlayBooks/HackRFAuditPlayBook.md:
+  roles: [hardware-rf, pentester]
+  level: intermediate
+  evidence: source
+  evidence_quote: "No HackRF hardware was available to execute them during authoring"
+
+PlayBooks/NetworkAuditPlayBook.md:
+  roles: [pentester, network]
+  level: intermediate
+
+PlayBooks/purple-team-detection-validation.md:
+  roles: [purple-team]
+
+PlayBooks/PurpleTeam_Detailed.md:
+  roles: [purple-team]
+  level: intermediate
+  attack: [T1021, T1021.002, T1021.006, T1059, T1059.001]
+
+PlayBooks/PurpleTeam_Multi-Scrip.md:
+  roles: [purple-team]
+  level: advanced
+
+PlayBooks/PurpleTeam_Simple.md:
+  roles: [purple-team]
+  level: beginner
+  attack: [T1003, T1059, T1071.004, T1110, T1110.001, T1547]
+
+PlayBooks/ransomware-response-playbook.md:
+  roles: [blue-team]
+  level: intermediate
+
+PlayBooks/sop_phishing_analysis.md:
+  roles: [blue-team]
+  level: beginner
+
+PlayBooks/unauth_access.md:
+  roles: [blue-team]
+  level: intermediate
+  attack: [T1078, T1110]
+
+SDR/hackrf.md:
+  level: intermediate
+  evidence: source
+  evidence_quote: "Command syntax was checked against upstream documentation/source; no HackRF hardware was available to execute these procedures during authoring"
+  variants: [PlayBooks/HackRFAuditPlayBook.md]
+
+SDR/rfid.md:
+  level: intermediate
+
+SDR/sdr.md:
+  level: beginner
+
+SDR/sdr_hacking.md:
+  level: advanced
+
+SDR/subghz.md:
+  level: intermediate
+
+SDR/target_frequencies_protocols.md:
+  level: all-levels
+
+Tradecraft/lolbins-lolbas.md:
+  attack: [T1218]
+
+Tradecraft/osint-threat-intel.md:
+  attack: [T1053.005, T1059.001, T1566.001]
+
+ultimate_cybersecurity_master_guide.md:
+  attack: [T1003.001, T1055, T1071.004, T1218, T1558.003, T1685]
