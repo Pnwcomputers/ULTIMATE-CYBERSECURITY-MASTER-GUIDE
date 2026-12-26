@@ -194,3 +194,6 @@ scope, and see [LEGAL.md](../LEGAL.md).
 ---
 ## Related Files
 - [README.md](README.md) - PlayBooks section index
+- [Purple Team Playbook (Simple)](./PurpleTeam_Simple.md)
+- [Purple Team Playbook (Detailed)](./PurpleTeam_Detailed.md)
+- [Purple Team Detection Validation: Atomic Red Team, Sigma and Wazuh](./purple-team-detection-validation.md)

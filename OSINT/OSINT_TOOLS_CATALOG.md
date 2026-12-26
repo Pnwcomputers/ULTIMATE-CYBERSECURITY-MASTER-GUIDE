@@ -192,6 +192,8 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 - [OSINT_CHEATSHEET.md](OSINT_CHEATSHEET.md) - Quick command reference for these tools
 - [Playbook/README.md](Playbook/README.md) - Playbook that orchestrates these tools
 - [argus_osint.md](argus_osint.md) - Argus toolkit installation
+- [Core OSINT Toolkit](./Playbook/tools_api.md)
+- [Sherlock: Username OSINT, Verification & Ethical Investigation](./sherlock-guide.md)
 
 ---
 

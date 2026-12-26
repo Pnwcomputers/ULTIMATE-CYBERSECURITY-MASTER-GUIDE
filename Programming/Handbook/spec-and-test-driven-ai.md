@@ -87,3 +87,7 @@ Firmware: specify locked/read-only/read-write transitions and invalid transition
 [Testing and delivery](../testing-and-delivery.md) · [AI acceptance criteria](../../AI/milestones-and-acceptance-criteria.md) · [AI evaluations](../../AI/ai-evaluation-and-regression-testing.md) · [Project playbooks](project-playbooks.md)
 
 **Lab verification (2026-12-08):** Python 3.13.5: the stub implementation failed exactly two of four test methods (sorting and duplicates); the corrected implementation passed all four.
+
+## See Also
+
+- [Agent Loops, Graphs & Self-Improving Systems](../../AI/agent-loops-and-graphs.md)

@@ -1073,3 +1073,4 @@ Memory forensics on acquired dump?
 - [lolbins-lolbas.md](lolbins-lolbas.md) - LOLBins used to bypass application control
 - [../Checklists/Defense-Evasion.md](../Checklists/Defense-Evasion.md) - Defense evasion technique checklist
 - [../AI/offensive_ai.md](../AI/offensive_ai.md) - AI-augmented evasion research
+- [Evasion Engineering — Defensive Analysis](./evasion.md)

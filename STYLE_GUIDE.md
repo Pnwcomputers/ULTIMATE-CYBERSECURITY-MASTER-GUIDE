@@ -116,3 +116,7 @@ For actionable validation criteria, evidence statuses, safe placeholders, and cl
 
 - **Meaning:** The date asserts that, as of then, a maintainer verified the doc's links resolve and its commands / versions / product names are current. Update it whenever you re-verify a doc.
 - **Rollout:** Apply the line as each doc receives a review pass — do not back-date docs that have not actually been checked.
+
+---
+
+[Master Index](./README.md) | [Start Here](./START_HERE.md) | [Documentation Index](./DOCUMENTATION_INDEX.md) | [Legal Notice](./LEGAL.md)

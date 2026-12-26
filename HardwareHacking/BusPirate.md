@@ -88,3 +88,4 @@ Flashrom is a separate workflow. Current Bus Pirate documentation says to enter 
 - [HiLetgo.md](HiLetgo.md) - Logic-analyzer reference for observing digital signals
 - [T48_TL866-3G.md](T48_TL866-3G.md) - IC programmer reference
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals, voltage levels, and SPI/I²C basics
+- [GreatFET One (with Add-On Boards)](./GreatFETone.md)

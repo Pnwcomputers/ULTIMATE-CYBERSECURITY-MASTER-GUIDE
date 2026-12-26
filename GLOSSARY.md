@@ -86,6 +86,15 @@ A quick reference for acronyms and terms used across this repository. Terms are 
 - **u.FL / IPEX:** Miniature snap-on RF connector used on small modules; usually adapted to SMA with a pigtail cable.
 - **QWIIC:** 4-pin JST-SH 1.0 mm expansion connector, normally carrying I²C and 3.3 V.
 
+## AI Agents & Automation
+
+- **Agent Loop:** An AI agent repeating cycles of work until a stop condition is met; see [Agent Loops, Graphs & Self-Improving Systems](./AI/agent-loops-and-graphs.md).
+- **Agent Graph:** Community term for several bounded agents or loops connected by explicit dependencies, usually with an independent verifier and a human gate.
+- **LLM — Large Language Model:** A model trained to predict text, used for generation, summarization and tool-using agents.
+- **MCP — Model Context Protocol:** An open protocol for connecting AI applications to tools and data sources; see [MCP, Tool Integration & Secure Permissions](./AI/mcp-tooling-and-permissions.md).
+- **Prompt Injection:** Untrusted content crafted to make a model follow an attacker's instructions; see [AI Agent Threat Modeling & Security](./AI/agent-threat-modeling-and-security.md).
+- **RAG — Retrieval-Augmented Generation:** Supplying a model with retrieved documents at query time; see [RAG & Knowledge Engineering](./AI/rag-and-knowledge-engineering.md).
+
 ## Deprecated / Renamed Tooling
 
 Repo-wide status notes for tools that appear across multiple guides. Where a guide

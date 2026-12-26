@@ -34,3 +34,7 @@ Use the [modern tool catalog](./tools-and-technologies.md) for additional catego
 Record source URL, publisher/author, source date, review date, locator, exact claim in your own words, relationship type (same project / functional alternative / protocol topic), book-occurrence evidence, observed version and test status. Mark unsupported claims unknown. Do not equate public source-code availability with safety or present maintenance.
 
 [Companion index](./README.md)
+
+## See Also
+
+- [Detection Lab Dependency Maintenance](./dependency-maintenance.md)

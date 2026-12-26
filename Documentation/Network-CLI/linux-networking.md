@@ -51,3 +51,7 @@ Verify the namespace name is unused first. These commands change lab state; if i
 - [ip-netns(8)](https://man7.org/linux/man-pages/man8/ip-netns.8.html)
 - [bridge(8)](https://man7.org/linux/man-pages/man8/bridge.8.html)
 - [nftables manual](https://netfilter.org/projects/nftables/manpage.html)
+
+## See Also
+
+- [OpenWrt CLI Instructions & Reference](./openwrt.md)

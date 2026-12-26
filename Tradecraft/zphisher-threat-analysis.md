@@ -63,6 +63,11 @@ Document source message, timestamps, normalized URL/hostname, screenshots with s
 - [Incident Response](../IncidentResponse/README.md) — containment & recovery
 - [Zphisher Upstream](https://github.com/htr-tech/zphisher) — source for **threat analysis**, not a deployment recommendation
 - [CISA Phishing Guidance](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing)
+- [Initial Access Checklist](../Checklists/Initial-Access.md)
+- [Seeker: Browser Geolocation Abuse, Privacy & Detection](./seeker-geolocation-threat-analysis.md)
+- [Security Awareness & Phishing Simulation](../Hardening/security-awareness-and-phishing-simulation.md)
+- [Email Authentication & BEC Defense](../Hardening/email-authentication-and-bec.md)
+- [Deepfake & Voice-Clone Defense](../Hardening/deepfake-and-voice-clone-defense.md)
 
 ---
 

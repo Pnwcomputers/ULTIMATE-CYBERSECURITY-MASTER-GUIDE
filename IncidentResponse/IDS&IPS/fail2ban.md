@@ -284,6 +284,8 @@ sudo fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf
 - [IDS&IPS/suricata+zeek.md](./suricata%2Bzeek.md) - Full network-level IDS/IPS for when log-based banning alone isn't enough
 - [Honeypots/opencanary.md](../HoneyPot/opencanary.md) - A honeypot's SSH-port-move pattern this guide's SSH jail should be updated to match
 - [Homelab/HomeLab_Setup.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Homelab/HomeLab_Setup.md) - Broader firewall/segmentation context this tool operates within
+- [Linux & macOS Endpoint Hardening](../../Hardening/linux-and-macos-hardening.md)
+- [Wazuh Deployment Guide](../SIEM/wazuh.md)
 
 ---
 

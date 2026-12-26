@@ -343,6 +343,7 @@ A release should document exact target, artifact/version, authorization, rollout
 |---|---|
 | [Notes, Memory, Hooks & Automation](notes-hooks-and-automation.md) | Context records, real hook setup, scheduled jobs and validation |
 | [Project & Agent Workflows](agent-project-workflows.md) | Agent lanes, progress tracking and resume mechanics |
+| [Agent Loops, Graphs & Self-Improving Systems](agent-loops-and-graphs.md) | Turn acceptance criteria into loop stop conditions, budgets and human gates |
 | [Practical AI Usage](ai-usage-interaction-guide.md) | Bounded, verifiable prompts |
 | [Verification & AI Audits](verification-and-ai-audits.md) | Independent fact-checks and tool verification |
 | [Workspaces & Assistants](ai-workspaces-notebooks-and-assistants.md) | Project file and workspace structure |

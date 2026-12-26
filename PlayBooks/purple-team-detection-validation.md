@@ -93,6 +93,11 @@ _Last reviewed: 2026-11-02 (references only; no attack simulations run)_
 **Integration status:** methodology and links only; no rules or tests were
 automatically imported, run or deployed on PNWC/client systems.
 
+## See Also
+
+- [Purple Team Playbook (Simple)](./PurpleTeam_Simple.md)
+- [Purple Team Playbook - Multi-Platform Scripts](./PurpleTeam_Multi-Scrip.md)
+
 ---
 
 [Playbooks](README.md) · [Main README](../README.md) · [Legal notice](../LEGAL.md)

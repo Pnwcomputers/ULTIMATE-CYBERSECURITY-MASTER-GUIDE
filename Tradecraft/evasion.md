@@ -149,3 +149,5 @@ Detection behavior depends on product, policy, operating-system version, and sen
 - [Network Detection](network-detection.md)
 - [Incident Response](../IncidentResponse/README.md)
 - [Active Directory Security](active-directory.md)
+- [Process Lineage Detection Validation](../Checklists/Defense-Evasion.md)
+- [Telemetry Requirements & Blind Spots](../IncidentResponse/DetectionEngineering/telemetry-and-blind-spots.md)

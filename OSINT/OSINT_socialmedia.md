@@ -202,3 +202,4 @@ If collection might support a report, a client deliverable, or legal process, ca
 - Michael Bazzell, *Open Source Intelligence Techniques* - the standard reference for platform-by-platform social media collection; his `inteltechniques.com/tools` offline suite automates much of the URL construction described above. Treat any specific technique in print as a snapshot in time.
 - [OSINT Framework](https://osintframework.com/) - curated tool directory.
 - [Bellingcat's Online Investigation Toolkit](https://bit.ly/bcattools) - practitioner-maintained.
+- [Sherlock: Username OSINT, Verification & Ethical Investigation](./sherlock-guide.md)

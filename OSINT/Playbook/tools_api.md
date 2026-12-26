@@ -71,3 +71,8 @@ The diagram describes the checker’s reporting limits: a missing key, error, or
 * [**Etherscan**](https://etherscan.io/): Ethereum Explorer
 * [**BlockCypher**](https://www.blockcypher.com/): Multi-chain Crypto Data
 * [**AbuseIPDB**](https://www.abuseipdb.com/): IP Reputation & Blacklist Reporting
+
+## See Also
+
+- [OSINT Investigation Procedures Guide](./investigation_guide.md)
+- [Core OSINT Toolkit](../OSINT_TOOLS_CATALOG.md)

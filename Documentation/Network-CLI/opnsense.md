@@ -76,3 +76,7 @@ Lab: create a disabled test rule on an isolated VM through the GUI, confirm the 
 - [API reference](https://docs.opnsense.org/development/api.html)
 
 See [pfSense](pfsense.md) for its distinct management workflow.
+
+## See Also
+
+- [OpenWrt CLI Instructions & Reference](./openwrt.md)

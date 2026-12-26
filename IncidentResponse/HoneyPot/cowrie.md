@@ -283,6 +283,7 @@ For forwarding Cowrie's output elsewhere, the project ships ready-made integrati
 - [Honeypots/opencanary.md](./opencanary.md) - The lower-interaction honeypot this guide is a step up from
 - [Honeypots/tpot.md](./tpot.md) - T-Pot bundles Cowrie as one of its 20+ honeypots, if you want it alongside many others
 - [IncidentResponse/SIEM/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/README.md) - Forward Cowrie's session logs into a SIEM using the project's own output plugins
+- [Fail2Ban: Log-Triggered Automatic Banning](../IDS%26IPS/fail2ban.md)
 
 ---
 

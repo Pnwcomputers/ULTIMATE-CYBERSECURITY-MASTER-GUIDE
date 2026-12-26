@@ -199,7 +199,7 @@ A routing decision is ready when (a) target data boundary approved, (b) test sui
 
 ## Related Guides & Primary Sources
 
-[Offline LLM](offline-llm.md) · [Agent Evals](ai-evaluation-and-regression-testing.md) · [Observability](ai-observability-and-auditing.md) · [RAG](rag-and-knowledge-engineering.md) · [Context Engineering](context-engineering-and-memory.md)
+[Offline LLM](offline-llm.md) · [Agent Evals](ai-evaluation-and-regression-testing.md) · [Observability](ai-observability-and-auditing.md) · [RAG](rag-and-knowledge-engineering.md) · [Context Engineering](context-engineering-and-memory.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
 References: [OpenAI Model Docs](https://developers.openai.com/api/docs/models) · [OpenAI Agent Evals](https://developers.openai.com/api/docs/guides/agent-evals) · [Ollama Docs](https://docs.ollama.com/) · [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework).
 

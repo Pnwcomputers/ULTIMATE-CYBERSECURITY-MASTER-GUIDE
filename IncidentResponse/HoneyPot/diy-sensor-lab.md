@@ -64,7 +64,7 @@ The included tests exercise redaction, HTTP GET/POST event output, rule-ID uniqu
 
 ## Related guides
 
-[Raspberry Pi](./raspberry-pi-honeypot-lab.md) · [Proxmox VM](./proxmox-vm-honeynet.md) · [ESP32](./esp32-diy-honeypots.md) · [ESP32-S3 Projects](./esp32-s3-honeypots.md) · [Wazuh](./wazuh-honeypot-integration.md) · [OpenCanary](./opencanary.md) · [Incident Response](../README.md)
+[Raspberry Pi](./raspberry-pi-honeypot-lab.md) · [Proxmox VM](./proxmox-vm-honeynet.md) · [ESP32](./esp32-diy-honeypots.md) · [ESP32-S3 Projects](./esp32-s3-honeypots.md) · [Wazuh](./wazuh-honeypot-integration.md) · [OpenCanary](./opencanary.md) · [Incident Response](../README.md) · [HoneyPi — Simple Internal-Network Honeypot (PSAD-based)](./honeypi.md)
 
 ---
 

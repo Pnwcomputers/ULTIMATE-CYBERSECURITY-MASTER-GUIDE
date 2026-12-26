@@ -29,3 +29,7 @@ Lab: compare expected lab AP count with the registered and active AP tables. An 
 - [AP database](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Command%20Line%20Interface%20Guide/s/show-ap-database.html)
 - [Active APs](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Command%20Line%20Interface%20Guide/s/show-ap-active.html)
 - [Managed devices](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Command%20Line%20Interface%20Guide/s/show-switches.html)
+
+## See Also
+
+- [HPE Aruba Networking AOS-CX — Switch CLI](./aruba-aos-cx.md)

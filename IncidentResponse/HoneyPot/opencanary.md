@@ -425,6 +425,7 @@ For centralizing these logs into a SIEM alongside your other detection sources, 
 - [IncidentResponse/SIEM/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/README.md) - Forward honeypot alerts into a SIEM for correlation with other detection sources
 - [PlayBooks/unauth_access.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/PlayBooks/unauth_access.md) - Unauthorized-access investigation playbook; a honeypot trigger is explicitly a low-severity classification there
 - [Homelab/HomeLab_Setup.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Homelab/HomeLab_Setup.md) - Repurposing spare lab hardware as a honeypot device
+- [HoneyPi — Simple Internal-Network Honeypot (PSAD-based)](./honeypi.md)
 
 ---
 

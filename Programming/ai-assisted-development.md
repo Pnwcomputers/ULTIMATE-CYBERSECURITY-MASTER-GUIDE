@@ -39,7 +39,7 @@ Output: Patch, executed commands/results, risks and limitations.
 
 Use small tasks, worktrees, checkpoints and a human-authored task ledger. Record model and tool versions, scope, commit, tests, review and limitations. A context reset does not prove data was erased from logs or service storage.
 
-~~~mermaid
+```mermaid
 flowchart LR
  A[Issue and acceptance criteria] --> B[Read files and plan]
  B --> C[Confirm scope]
@@ -48,7 +48,7 @@ flowchart LR
  E -->|Fail| B
  E -->|Pass| F[Human reviews diff]
  F --> G[PR with evidence]
-~~~
+```
 
 Select relevant files rather than loading the entire repository. Assign parallel agents disjoint tasks and review integration. Measure net time saved, including review, reruns and debugging, rather than lines generated.
 
@@ -88,23 +88,23 @@ Ollama documents loopback as the default local bind address. Verify your configu
 
 After installing Ollama and Aider, replace the placeholder with an actual local model tag. Download only on an approved network; exit the interactive model session before invoking Aider in a synthetic Git checkout.
 
-~~~bash
+```bash
 MODEL='REPLACE_WITH_LOCAL_MODEL_TAG'
 ollama pull "$MODEL"
 ollama list
 ollama run "$MODEL"
 export OLLAMA_API_BASE=http://127.0.0.1:11434
 aider --model "ollama_chat/$MODEL"
-~~~
+```
 
-~~~mermaid
+```mermaid
 flowchart TD
  A[Developer IDE or CLI] --> B[Authenticated private access]
  B --> C[Inference endpoint]
  C --> D[Model files and GPU or CPU]
  A --> E[Isolated task workspace]
  E --> F[Tests and reviewed Git diff]
-~~~
+```
 
 For shared servers, use an authenticated private gateway, restricted firewall rules, per-user project/credential isolation, quotas and limited logs. A VPN alone is not per-user authorization. Review remote embeddings, indexing and telemetry. See [Continue's Ollama setup](https://docs.continue.dev/guides/ollama-guide) and [vLLM](https://docs.vllm.ai/en/latest/).
 
@@ -147,6 +147,7 @@ A useful first agent exercise is the [offline lifecycle lab](./labs/README.md): 
 ## Related Guides
 - [Unsloth model training](../AI/unsloth-model-training.md) — fine-tuning versus retrieval, evaluation and export
 - [Hugging Face model acquisition and safety](../AI/hugging-face-guide.md) — inspect artifacts before using them in local coding workflows
+- [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md)
 
 - [Issue-to-release workflow](./development-workflow.md)
 - [AI verification and audits](../AI/verification-and-ai-audits.md)

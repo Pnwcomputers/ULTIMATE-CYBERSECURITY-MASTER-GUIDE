@@ -73,6 +73,8 @@ Use a dedicated, access-controlled analysis environment. Do not open suspicious 
 - [README.md](README.md) - PlayBooks section index
 - [Unauthorized Access](unauth_access.md) - account investigation and containment
 - [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md) - evidence handling and escalation
+- [Incident Response Playbook (Enhanced)](./BlueTeam_IncResp_Enhanced.md)
+- [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
 
 
 [Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)

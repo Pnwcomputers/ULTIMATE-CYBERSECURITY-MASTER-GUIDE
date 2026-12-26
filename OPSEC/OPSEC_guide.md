@@ -327,3 +327,4 @@ This revision checks documentation and explains trust boundaries. It does not ce
 - [../Cryptography/security-keys-passkeys.md](../Cryptography/security-keys-passkeys.md) - FIDO2/passkey account safeguards
 - [../Mobile/README.md](../Mobile/README.md) - Mobile security section (mobile OPSEC, device hardening)
 - [../Mobile/mobile_pentest_sop.md](../Mobile/mobile_pentest_sop.md) - Mobile pentest SOP (MAC randomization, covert operation procedures)
+- [Seeker: Browser Geolocation Abuse, Privacy & Detection](../Tradecraft/seeker-geolocation-threat-analysis.md)

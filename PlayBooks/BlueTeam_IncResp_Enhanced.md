@@ -239,3 +239,6 @@ scope, and see [LEGAL.md](../LEGAL.md).
 ---
 ## Related Files
 - [README.md](README.md) - PlayBooks section index
+- [Incident Response Playbook](./BlueTeam_IncResp_Simple.md)
+- [Ransomware Response Playbook](./ransomware-response-playbook.md)
+- [SOP: Phishing Email Analysis](./sop_phishing_analysis.md)

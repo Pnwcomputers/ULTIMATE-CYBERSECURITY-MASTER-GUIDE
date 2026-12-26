@@ -80,6 +80,10 @@ The manifest is maintained at [archive_manifest.json](archive_manifest.json); a 
 4. Record interpreter/runtime versions, no-network defaults, rollback and review date in a scoped PR. Keep the original archive untouched unless there is a documented preservation reason to change it.
 5. Add the new maintained path to the appropriate canonical index only after CI and human review.
 
+## See Also
+
+- [Script & Program Index](../../Programming/script-index.md)
+
 ---
 
 [Archive Overview](README.md) · [Scripts Index](../README.md) · [Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)

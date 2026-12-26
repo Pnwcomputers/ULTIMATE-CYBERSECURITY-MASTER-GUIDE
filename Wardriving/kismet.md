@@ -123,6 +123,8 @@ For fixed-channel Kismet wireless IDS use, including **DEAUTHFLOOD**, **BCASTDIS
 
 [Field workflow](./field-workflow.md) · [Data handling](./data-handling.md) · [SDR](../SDR/README.md) · [Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md)
 
+- [Unified Network Visibility: Wazuh, Snort 3, nzyme, NetAlertX, Kismet & Wireshark](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md)
+
 ---
 
 [Back to Wardriving](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)

@@ -52,6 +52,7 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | **OSINT Investigator** | [OSINT Guide](OSINT/OSINT_GUIDE.md) (canonical technique and tooling) + [OSINT section index](OSINT/README.md) + [Tradecraft/OSINT Threat Intel](Tradecraft/osint-threat-intel.md) (threat intelligence) |
 | **Red Team Operator** | [Tradecraft](Tradecraft/README.md) + [Advanced Techniques](advanced_techniques_supplement.md) + [Scripts](Scripts/README.md) |
 | **Using AI for research, coding or longer projects** | [Practical AI Usage](AI/ai-usage-interaction-guide.md) → [Agent/Project Lanes and Resume](AI/agent-project-workflows.md) → [Independent Verification and AI Audits](AI/verification-and-ai-audits.md) → [Projects, Notebooks and Plugins](AI/ai-workspaces-notebooks-and-assistants.md). |
+| **Automating work with AI agents** | [Notes, Memory, Hooks & Automation](AI/notes-hooks-and-automation.md) → [Agent Loops, Graphs & Self-Improving Systems](AI/agent-loops-and-graphs.md) → [Agent Reliability & Recovery](AI/agent-reliability-and-recovery.md) → [Agent Threat Modeling & Security](AI/agent-threat-modeling-and-security.md) |
 | **AI / LLM Security** | [Specialized Topics Guide](SPECIALIZED_TOPICS_GUIDE.md) (Part I) + [AI Resources](AI/README.md) |
 
 ### 🛡️ Security Assessments & Defense

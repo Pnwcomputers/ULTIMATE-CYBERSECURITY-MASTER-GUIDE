@@ -76,3 +76,11 @@ Replace PACKAGE with an approved package name. Do not bulk-upgrade packages as a
 - [Sysupgrade](https://openwrt.org/docs/guide-user/installation/generic.sysupgrade)
 
 Documentation checked 2026-12-11; some wiki pages blocked direct retrieval, so upstream source and release announcement were used where possible. Commands have not been executed against a router.
+
+## See Also
+
+- [RouterSploit: Embedded Device Security & Controlled Router Assessments](../../Tradecraft/routersploit-guide.md)
+- [MikroTik RouterOS v7 CLI Instructions & Reference](./mikrotik-routeros.md)
+- [Linux Networking — iproute2, nftables and Namespaces](./linux-networking.md)
+- [OPNsense — CLI, PF and API Reference](./opnsense.md)
+- [Network Device CLI — Cross-Vendor Field Cheat Sheet](./cheat-sheet.md)

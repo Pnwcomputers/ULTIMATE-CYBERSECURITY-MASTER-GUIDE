@@ -655,6 +655,16 @@ Community articles on "graph engineering" informed the vocabulary in Section 5 o
 - [AI Evaluation, Regression Testing & Quality Gates](./ai-evaluation-and-regression-testing.md)
 - [Multi-agent development handbook](../Programming/Handbook/multi-agent-development.md)
 - [GLOSSARY.md](../GLOSSARY.md)
+- [Project and Agent Workflows: Goals, Milestones, Lanes and Resuming Work](./agent-project-workflows.md)
+- [Structured AI Outputs, JSON Schema & Workflow Contracts](./structured-outputs-and-data-contracts.md)
+- [AI Agent Observability, Tracing, Audit Trails & SIEM Integration](./ai-observability-and-auditing.md)
+- [Hermes Agent Learning, Model Routing & Weight Training](./hermes-agent-learning-and-training.md)
+- [Specification-Driven & Test-Driven AI Development](../Programming/Handbook/spec-and-test-driven-ai.md)
+- [Reusable AI Skills, Prompts & Project Instructions](../Programming/Handbook/reusable-ai-development-skills.md)
+- [AI-Assisted & Self-Hosted Coding Workflows](../Programming/ai-assisted-development.md)
+- [Detection Testing & Fixtures](../IncidentResponse/DetectionEngineering/testing-and-fixtures.md)
+- [Workflow Orchestration](../Data-Engineering/Phase2/workflow_orchestration.md)
+- [Repository Maintenance, Worker Roles & Automation](../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md)
 
 ---
 

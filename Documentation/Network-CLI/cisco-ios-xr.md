@@ -34,3 +34,7 @@ Lab: review the current commit history and stage a description on a confirmed sp
 ## References
 
 - [Cisco 8000 configuration management command reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-conf-mgmt-commands.html)
+
+## See Also
+
+- [Cisco IOS & IOS XE CLI Instructions & Reference](./cisco-ios-xe.md)

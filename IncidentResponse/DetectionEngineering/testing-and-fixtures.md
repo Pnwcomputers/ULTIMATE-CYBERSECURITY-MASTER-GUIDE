@@ -126,6 +126,7 @@ Put new unit tests in `tools/tests/`. Tests placed only under `IncidentResponse/
 - [README.md](./README.md) - Detection Engineering index
 - [labs/wazuh-suricata/README.md](./labs/wazuh-suricata/README.md) - layout, local run steps and observed results
 - [labs/wazuh-suricata/manifest.json](./labs/wazuh-suricata/manifest.json) - expectation manifest
+- [Agent Loops, Graphs & Self-Improving Systems](../../AI/agent-loops-and-graphs.md)
 
 ---
 

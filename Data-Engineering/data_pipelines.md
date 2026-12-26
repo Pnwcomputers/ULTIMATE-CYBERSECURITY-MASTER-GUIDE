@@ -1172,6 +1172,9 @@ The guide cites official documentation beside the relevant instructions. These s
 
 ## 🔗 Quick Links & Related Guides
 
+- [ETL & ELT Pipeline Design](./Phase1/etl_elt_pipeline_design.md)
+- [Workflow Orchestration](./Phase2/workflow_orchestration.md)
+- [Pipeline Observability & Reliability](./Phase3/pipeline_observability.md)
 - [Repository glossary](../GLOSSARY.md) for broader terminology.
 - [Cryptography resources](../Cryptography/) for related foundations.
 - [Homelab resources](../Homelab/) for environment-building ideas.

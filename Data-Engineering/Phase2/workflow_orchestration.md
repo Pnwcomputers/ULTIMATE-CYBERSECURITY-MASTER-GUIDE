@@ -381,6 +381,8 @@ For a correction, include the section, a synthetic reproducer, your runtime vers
 - [🗄️ Data Storage & File Formats](./data_storage_file_formats.md)
 - [📥 API & File Ingestion](./api_file_ingestion.md)
 - [🌊 Streaming & Change Data Capture](./streaming_cdc.md)
+- [Agent Loops, Graphs & Self-Improving Systems](../../AI/agent-loops-and-graphs.md)
+- [Secure Data Pipelines & Security Automation](../data_pipelines.md)
 - [Phase 2 Index](README.md)
 - [Phase 1 Fundamentals](../Phase1/data_engineering_fundamentals.md)
 - [Data Engineering Overview](../README.md)

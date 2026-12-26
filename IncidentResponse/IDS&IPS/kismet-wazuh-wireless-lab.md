@@ -285,6 +285,10 @@ Avoid automatic deauthentication counterattacks or MAC-based blocking against su
 
 _No hardware or live Wazuh validation has been performed by this change._
 
+## See Also
+
+- [Review: Honeypots, Wireless IDS, Wazuh and Repository Integrity](../HoneyPot/REVIEW-2026-10-31.md)
+
 ---
 
 [IDS/IPS Index](./readme.md) | [Incident Response](../README.md) | [Master README](../../README.md) | [Legal](../../LEGAL.md)
