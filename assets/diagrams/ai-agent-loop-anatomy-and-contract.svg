@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc"><title id="title">Anatomy of an Agent Loop</title><desc id="desc">A trigger starts a cycle of gathering context, acting and verifying. A stop check then either ends the loop with evidence, escalates to a person when the budget is spent or approval is needed, or returns the failure reason to the next cycle. Progress is recorded outside the context window, and a written contract names the trigger, stop condition, budget, scope, state and escalation.</desc>
+<defs><marker id="mb" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#89d9fa"/></marker><marker id="mp" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#b1a9fb"/></marker><marker id="mg" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#77dfbd"/></marker><marker id="ma" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#ecc57b"/></marker><marker id="mk" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#f5a3b5"/></marker></defs>
+<rect width="1440" height="810" rx="20" fill="#0e1a2b"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="37" y="57" font-size="29" font-weight="700" fill="#f9fdff">Anatomy of an Agent Loop</text>
+<text x="37" y="90" font-size="18" fill="#bdd4e6">A loop is a cycle of work that repeats until a stop condition is met. The stop check is the part people forget.</text>
+<path d="M37 117H1403" stroke="#36516a" stroke-width="2"/>
+<rect x="45" y="200" width="230" height="150" rx="13" fill="#1a304a" stroke="#89d9fa" stroke-width="2.5"/>
+<text x="63" y="236" fill="#f7faff" font-size="20" font-weight="700">1. Trigger</text>
+<text x="63" y="267" fill="#d9e8f1" font-size="16">A prompt, an interval,</text>
+<text x="63" y="292" fill="#d9e8f1" font-size="16">an event or an API call</text>
+<rect x="315" y="200" width="230" height="150" rx="13" fill="#1a304a" stroke="#b1a9fb" stroke-width="2.5"/>
+<text x="333" y="236" fill="#f7faff" font-size="20" font-weight="700">2. Gather Context</text>
+<text x="333" y="267" fill="#d9e8f1" font-size="16">Read files, logs, tickets</text>
+<text x="333" y="292" fill="#d9e8f1" font-size="16">and the last failure reason</text>
+<rect x="585" y="200" width="230" height="150" rx="13" fill="#1a304a" stroke="#77dfbd" stroke-width="2.5"/>
+<text x="603" y="236" fill="#f7faff" font-size="20" font-weight="700">3. Act</text>
+<text x="603" y="267" fill="#d9e8f1" font-size="16">Edit, run, query or draft</text>
+<text x="603" y="292" fill="#d9e8f1" font-size="16">inside the allowed scope</text>
+<rect x="855" y="200" width="230" height="150" rx="13" fill="#1a304a" stroke="#ecc57b" stroke-width="2.5"/>
+<text x="873" y="236" fill="#f7faff" font-size="20" font-weight="700">4. Verify</text>
+<text x="873" y="267" fill="#d9e8f1" font-size="16">Run the check that proves</text>
+<text x="873" y="292" fill="#d9e8f1" font-size="16">the work: tests, diff, count</text>
+<rect x="1125" y="200" width="230" height="150" rx="13" fill="#1a304a" stroke="#f5a3b5" stroke-width="2.5"/>
+<text x="1143" y="236" fill="#f7faff" font-size="20" font-weight="700">5. Stop Check</text>
+<text x="1143" y="267" fill="#d9e8f1" font-size="16">Is the condition met?</text>
+<text x="1143" y="292" fill="#d9e8f1" font-size="16">Is the budget spent?</text>
+<path d="M277 275H313" fill="none" stroke="#89d9fa" stroke-width="3" marker-end="url(#mb)"/>
+<path d="M547 275H583" fill="none" stroke="#89d9fa" stroke-width="3" marker-end="url(#mb)"/>
+<path d="M817 275H853" fill="none" stroke="#89d9fa" stroke-width="3" marker-end="url(#mb)"/>
+<path d="M1087 275H1123" fill="none" stroke="#89d9fa" stroke-width="3" marker-end="url(#mb)"/>
+<path d="M1240 198V160H430V192" fill="none" stroke="#ecc57b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#ma)"/>
+<text x="835" y="150" fill="#ecc57b" font-size="16" text-anchor="middle" font-weight="700">Not met: the failure reason becomes the next cycle&#x27;s input</text>
+<rect x="45" y="425" width="770" height="110" rx="13" fill="#1a304a" stroke="#b1a9fb" stroke-width="2.5"/>
+<text x="63" y="461" fill="#f7faff" font-size="20" font-weight="700">State Lives Outside the Context Window</text>
+<text x="63" y="492" fill="#d9e8f1" font-size="16">Progress notes, commits and check output survive compaction, restarts and handoffs.</text>
+<rect x="855" y="425" width="240" height="110" rx="13" fill="#1a304a" stroke="#77dfbd" stroke-width="2.5"/>
+<text x="873" y="461" fill="#f7faff" font-size="20" font-weight="700">Met</text>
+<text x="873" y="489" fill="#d9e8f1" font-size="15">Report the evidence</text>
+<text x="873" y="511" fill="#d9e8f1" font-size="15">and hand off</text>
+<rect x="1125" y="425" width="270" height="110" rx="13" fill="#1a304a" stroke="#f5a3b5" stroke-width="2.5"/>
+<text x="1143" y="461" fill="#f7faff" font-size="20" font-weight="700">Escalate</text>
+<text x="1143" y="489" fill="#d9e8f1" font-size="15">Budget spent, impossible,</text>
+<text x="1143" y="511" fill="#d9e8f1" font-size="15">or approval required</text>
+<path d="M1185 352V388H975V417" fill="none" stroke="#77dfbd" stroke-width="3" marker-end="url(#mg)"/>
+<path d="M1280 352V417" fill="none" stroke="#f5a3b5" stroke-width="3" marker-end="url(#mk)"/>
+<rect x="45" y="575" width="1350" height="195" rx="13" fill="#14263b" stroke="#89d9fa" stroke-width="2"/>
+<text x="63" y="611" fill="#f7faff" font-size="20" text-anchor="start" font-weight="700">The Loop Contract: Write It Down Before the Loop Runs</text>
+<text x="63" y="655" fill="#89d9fa" font-size="17" text-anchor="start" font-weight="700">Trigger</text>
+<text x="63" y="680" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">what starts each cycle</text>
+<text x="508" y="655" fill="#ecc57b" font-size="17" text-anchor="start" font-weight="700">Stop condition</text>
+<text x="508" y="680" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">one measurable end state</text>
+<text x="953" y="655" fill="#f5a3b5" font-size="17" text-anchor="start" font-weight="700">Budget</text>
+<text x="953" y="680" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">turns, time, tokens or dollars</text>
+<text x="63" y="713" fill="#77dfbd" font-size="17" text-anchor="start" font-weight="700">Scope</text>
+<text x="63" y="738" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">files, tools and accounts allowed</text>
+<text x="508" y="713" fill="#b1a9fb" font-size="17" text-anchor="start" font-weight="700">State</text>
+<text x="508" y="738" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">where progress and evidence go</text>
+<text x="953" y="713" fill="#f5a3b5" font-size="17" text-anchor="start" font-weight="700">Escalation</text>
+<text x="953" y="738" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">what waits for a person</text>
+</g></svg>

@@ -399,6 +399,17 @@ These are editable SVG reference diagrams embedded within the relevant chapter. 
 | [Orchestrator Logical Interval & Publish Gate](./diagrams/data-orchestrator-interval-dependency-publish-gates.svg) | [Data Workflow Orchestration](../Data-Engineering/Phase2/workflow_orchestration.md) | DAG dependencies, source versions, ready/blocked states and consumer acceptance |
 | [API Ingestion Cursor, Retry & Reconciliation](./diagrams/api-file-ingest-cursor-retry-reconciliation.svg) | [API & File Ingestion](../Data-Engineering/Phase2/api_file_ingestion.md) | Authenticated source contract, cursor semantics, rate-limit handling and exact batch evidence |
 
+## Agent Loop, Graph & Self-Improvement Visuals
+
+Original conceptual figures; source links and evidence limits appear in the guide captions.
+
+| Visual | Embedded Guide | Concepts |
+|---|---|---|
+| [Agent loop anatomy & contract](./diagrams/ai-agent-loop-anatomy-and-contract.svg) | [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md#1-what-a-loop-is) | Trigger, context, action, verification, stop check, escalation and the six-part loop contract |
+| [Four loop types](./diagrams/ai-loop-types-trigger-and-stop.svg) | [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md#3-the-four-loop-types) | Turn-based, goal-based, time-based and proactive loops by trigger and stop condition |
+| [Loop to graph](./diagrams/ai-loop-to-graph-correction-and-learning-edges.svg) | [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md#5-when-a-loop-becomes-a-graph) | Fan-out workers, independent verification, correction edge, learning edge and human gate |
+| [Self-improving lesson layers](./diagrams/ai-self-improving-lesson-layers.svg) | [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md#6-self-improving-systems) | Where a lesson belongs: project memory, skill, hook, test or evaluation fixture, with reviewed changes |
+
 ## Wireless Frames, BLE Sniffing, AD, Android, Social OSINT & CM5 Recovery
 
 | Image | Embedded Guide | Source-Checked Content |
