@@ -31,6 +31,8 @@ _Last reviewed: 2026-11-07_
 | [LAB5 MonsterC5 JanOS](./microcontroller_wifi_testing.md#lab5-c5-monster--projectzero-janos-field-assessment) | Separate C5 firmware + Cardputer/Tab5/Flipper interfaces, evidence storage and eight labs. |
 | [C5 Wardriver](../Wardriving/esp32-c5-wardriver.md) | Standalone and coordinator roles with log provenance. |
 | [Piglet](../Wardriving/piglet.md) | Local collection, mesh forwarding and automatic-upload review. |
+| [463N7 Signal Sleuth](./portable-device-checkouts.md#signal-sleuth) | Dual ESP32-WROOM + BW16 (5 GHz) + ATGM336H GNSS wardriver (Hewitt Rev3 lineage); revision-specific parts, A/B firmware roles and bench SD/GNSS checks. |
+| [463N7 Cerberus & Sentinel](./portable-device-checkouts.md#cerberus-and-sentinel) | Cerberus Dev Board (ESP32-S3 UI + onboard ESP32-C5); official Sentinel installer, per-processor image backup and read-only single-AP radio validation. |
 | [BLE Capture / Sniffle](./ble-capture-sniffle.md) | Packet capture hardware, matching host and advertisement-only lab. |
 | [Pico-Ducky](../HardwareHacking/pico-ducky-lab.md) | Setup jumper, CircuitPython and harmless HID validation. |
 | [Evil Crow RF V2](../SDR/evil-crow-rf-v2.md) | Default/custom firmware distinction and receiver-only baseline. |
