@@ -67,6 +67,7 @@ Checked against authoritative references, not executed.
 | [VyOS — Routing and Firewall CLI](../Documentation/Network-CLI/vyos.md) | "Documentation-based reference, reviewed 2026-12-11; not executed on devices" |
 | [Windows Networking — PowerShell and CMD](../Documentation/Network-CLI/windows-networking.md) | "Documentation-based reference, reviewed 2026-12-11; not executed on devices" |
 | [Nmap: Network Discovery, Service Inventory & Defensive Validation](../Documentation/nmap-guide.md) | "Examples are illustrative; no live scan was executed for this guide" |
+| [Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging](../Documentation/vulnerable-lab-targets.md) | "No range was deployed, exploited or log-validated here" |
 | [Identity & DNS Recovery](../IncidentResponse/Recovery/identity-and-dns-recovery.md) | "summarized from Microsoft Learn pages dated as shown; not exercised against a real forest or tenant" |
 | [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md) | "No HackRF hardware was available to execute them during authoring" |
 | [HACKRF RF SPECTRUM & WIRELESS SECURITY AUDIT PLAYBOOK](../SDR/hackrf.md) | "Command syntax was checked against upstream documentation/source; no HackRF hardware was available to execute these procedures during authoring" |

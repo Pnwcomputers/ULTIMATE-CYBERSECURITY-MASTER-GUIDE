@@ -243,6 +243,7 @@ Contributions from blue teamers and deception-technology practitioners are welco
 - [📊 SIEM Deployment Guides](../SIEM/README.md)
 - [📥 Log Aggregation primer](../log_agg.md)
 - [🚷 Unauthorized Access Investigation playbook](../../PlayBooks/unauth_access.md)
+- [🎯 Deliberately vulnerable systems & practice ranges](../../Documentation/vulnerable-lab-targets.md) — the *target* counterpart to these decoys
 - [🏠 Main Repository](../../README.md)
 
 ---

@@ -349,6 +349,7 @@
     {"path": "Documentation/upstream-security-projects-register.md", "title": "Security Project Source Register and Integration Coverage", "last_reviewed": "2026-11-28", "roles": []},
     {"path": "Documentation/virtualmachines.md", "title": "Cybersecurity Virtual Machines and Lab Environments", "last_reviewed": "2026-11-18", "roles": []},
     {"path": "Documentation/vscode.md", "title": "Visual Studio Code: The Ultimate Developer Setup Guide", "last_reviewed": null, "roles": []},
+    {"path": "Documentation/vulnerable-lab-targets.md", "title": "Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging", "last_reviewed": "2026-12-26", "roles": ["pentester", "blue-team", "it-ops"], "level": "intermediate", "evidence": "source", "evidence_quote": "No range was deployed, exploited or log-validated here"},
     {"path": "Documentation/wifi-adapter-selection-guide.md", "title": "Wi-Fi Adapters: Chipsets, Drivers, Monitor Mode & Compatibility", "last_reviewed": null, "roles": []},
     {"path": "Documentation/wifi-deauthentication-detection.md", "title": "Wi-Fi Deauthentication and Disassociation: Protocol Analysis and Defensive Detection", "last_reviewed": "2026-10-31", "roles": []},
     {"path": "Documentation/wifite-guide.md", "title": "Wifite2 & Wifite3: Wireless Audit Automation & Safe Tool Selection", "last_reviewed": null, "roles": []},

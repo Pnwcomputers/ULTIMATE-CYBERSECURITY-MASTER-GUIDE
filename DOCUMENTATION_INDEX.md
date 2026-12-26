@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**716 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**717 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -22,7 +22,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cryptography | 17 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
-| Documentation | 145 | [Open section](#documentation) |
+| Documentation | 146 | [Open section](#documentation) |
 | Hardening | 11 | [Open section](#hardening) |
 | HardwareHacking | 20 | [Open section](#hardwarehacking) |
 | HardwareTesting | 4 | [Open section](#hardwaretesting) |
@@ -490,6 +490,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [upstream-security-projects-register.md](./Documentation/upstream-security-projects-register.md) | `Documentation/upstream-security-projects-register.md` |
 | [virtualmachines.md](./Documentation/virtualmachines.md) | `Documentation/virtualmachines.md` |
 | [vscode.md](./Documentation/vscode.md) | `Documentation/vscode.md` |
+| [vulnerable-lab-targets.md](./Documentation/vulnerable-lab-targets.md) | `Documentation/vulnerable-lab-targets.md` |
 | [wifi-adapter-selection-guide.md](./Documentation/wifi-adapter-selection-guide.md) | `Documentation/wifi-adapter-selection-guide.md` |
 | [wifi-deauthentication-detection.md](./Documentation/wifi-deauthentication-detection.md) | `Documentation/wifi-deauthentication-detection.md` |
 | [wifite-guide.md](./Documentation/wifite-guide.md) | `Documentation/wifite-guide.md` |
