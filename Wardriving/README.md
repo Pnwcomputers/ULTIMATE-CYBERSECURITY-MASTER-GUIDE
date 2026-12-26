@@ -111,10 +111,8 @@ This section focuses on **repeatable, minimally invasive Wi-Fi/BLE inventories**
 
 ## Additional Starred Field-survey Platforms
 
-These are **alternatives**, not interchangeable firmware images or extra steps required by the six workflows above:
+These are **alternatives**, not interchangeable firmware images or extra steps required by the six workflows above. The dedicated ESP32-C5 projects (C5 Wardriver and Piglet) have their own rows under [Additional Dedicated Survey Guides](#additional-dedicated-survey-guides) above; evaluate them when an ESP32 with local log review suits a job better than a Flipper-driven workflow, remembering that dual-band support does not imply simultaneous scanning.
 
-- [ESP32 DualBand Wardriver guide](./esp32-c5-wardriver.md) — a dedicated ESP32-C5 wardriving project worth evaluating for a compact dual-band-capable survey build. Verify the exact board, GNSS source, logging format and release requirements; dual-band support does not imply simultaneous scanning.
-- [Piglet Wardriver guide](./piglet.md) — GPS-tagged Wi-Fi inventory with SD-card WiGLE-format CSV and a local web interface. A useful comparison when an ESP32 and local log review are preferable to a Flipper-driven workflow.
 - [OUI Master Database](https://github.com/Ringmast4r/OUI-Master-Database) — optional **post-collection** manufacturer enrichment for MAC addresses observed in a permitted survey. OUI matches are estimates, not proof of a device maker or identity; randomized and locally administered MACs may not resolve.
 
 Keep the [field workflow](./field-workflow.md) and [data-handling rules](./data-handling.md) in force regardless of platform. Do not activate transmit, deauthentication, credential-collection or captive-portal functions during a passive survey.
