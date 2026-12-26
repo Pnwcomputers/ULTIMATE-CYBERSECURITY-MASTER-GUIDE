@@ -237,6 +237,7 @@ This directory contains comprehensive technical documentation, operational proce
 | [ArchLinux_CheatSheet.md](./ArchLinux_CheatSheet.md) | Reviewed Arch-specific deep reference: pacman, AUR helpers (yay/paru/pamac), makepkg/PKGBUILD, kernel/module management, systemd, mirrors, security tooling setup | Cheat Sheet |
 | [blackarch.md](./blackarch.md) | BlackArch repository setup (strap.sh), keyring management, tool category installation, mirror configuration, and system maintenance | Guide |
 | [virtualmachines.md](./virtualmachines.md) | Virtual machine setup and management guide | Guide |
+| [vulnerable-lab-targets.md](./vulnerable-lab-targets.md) | Deliberately vulnerable systems & practice ranges — turnkey (Vulhub, Ludus, GOAD) and DIY (DVWA, Juice Shop, Metasploitable), isolation and log collection | Guide |
 
 ### Physical Security
 | File | Description | Size/Type |

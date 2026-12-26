@@ -226,6 +226,12 @@ Documentation/nmap-guide.md:
 Documentation/python.md:
   attack: [T1055]
 
+Documentation/vulnerable-lab-targets.md:
+  roles: [pentester, blue-team, it-ops]
+  level: intermediate
+  evidence: source
+  evidence_quote: "No range was deployed, exploited or log-validated here"
+
 ENHANCED_MASTER_GUIDE.md:
   attack: [T1003, T1003.001, T1021, T1021.001, T1059, T1059.001, T1071, T1566, T1566.001]
 

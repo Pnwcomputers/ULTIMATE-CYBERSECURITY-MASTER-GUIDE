@@ -22,6 +22,7 @@ Assumes working knowledge and hands-on practice.
 
 | Guide | Roles |
 |---|---|
+| [Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging](../Documentation/vulnerable-lab-targets.md) | Penetration Testing & Assessment, Blue Team & Incident Response, IT Operations & Homelab |
 | [SOP: Mobile Platform Penetration Testing](../Mobile/mobile_pentest_sop.md) | Penetration Testing & Assessment |
 | [GitHub Security Playbooks & DevSecOps Resources](../PlayBooks/GitHubPlaybooks.md) | Blue Team & Incident Response, Red Team, Purple Team |
 | [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md) | Hardware, RF & Field Devices, Penetration Testing & Assessment |

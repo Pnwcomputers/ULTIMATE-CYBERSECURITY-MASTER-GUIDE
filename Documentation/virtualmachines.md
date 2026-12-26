@@ -4,7 +4,7 @@ _Last reviewed: 2026-11-18_
 
 A security distribution is a tool set, not a security boundary. Choose the guest, hypervisor, storage, and network together. A VM shares a host and hypervisor; it does not make untrusted malware safe to run on a personal computer.
 
-**Related:** [Docker operations and diagnostics](../ContainerSecurity/docker-cli-operations-reference.md) · [Container security](../ContainerSecurity/containers.md) · [Whonix and Kicksecure setup notes](../OPSEC/whonix-kicksecure-usb-guide.md)
+**Related:** [Docker operations and diagnostics](../ContainerSecurity/docker-cli-operations-reference.md) · [Container security](../ContainerSecurity/containers.md) · [Whonix and Kicksecure setup notes](../OPSEC/whonix-kicksecure-usb-guide.md) · [Deliberately vulnerable systems & practice ranges](./vulnerable-lab-targets.md)
 
 ## Purpose and selection
 

@@ -20,6 +20,7 @@ Detection, monitoring, hardening, investigation and recovery.
 | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md) | Verified: Source |
 | [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | Verified: Source |
 | [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Beginner · Verified: Source |
+| [Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging](../Documentation/vulnerable-lab-targets.md) | Intermediate · Verified: Source |
 | [Identity & DNS Recovery](../IncidentResponse/Recovery/identity-and-dns-recovery.md) | Verified: Source |
 | [Incident Response Playbook (Enhanced)](../PlayBooks/BlueTeam_IncResp_Enhanced.md) | Advanced |
 | [Incident Response Playbook](../PlayBooks/BlueTeam_IncResp_Simple.md) | Beginner |
@@ -61,6 +62,7 @@ Scoped assessments, web and mobile testing, checklists and reporting.
 | [Mobile Security](../Mobile/README.md) | Section index: `Mobile/` |
 | [Tradecraft](../Tradecraft/README.md) | Section index: `Tradecraft/` |
 | [Web Application Security](../WebAppSecurity/README.md) | Section index: `WebAppSecurity/` |
+| [Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging](../Documentation/vulnerable-lab-targets.md) | Intermediate · Verified: Source |
 | [SOP: Mobile Platform Penetration Testing](../Mobile/mobile_pentest_sop.md) | Intermediate |
 | [Client Assessment Findings: DefectDojo and Retesting Workflow](../PlayBooks/assessment-findings-lifecycle.md) | `PlayBooks/` |
 | [PNWC Staged Security Assessment: Integration Blueprint](../PlayBooks/assessment-service-integration-map.md) | `PlayBooks/` |
@@ -148,6 +150,7 @@ Workstations, servers, hardware testing and lab infrastructure.
 | [Hardware Testing & Benchmarking](../HardwareTesting/README.md) | Section index: `HardwareTesting/` |
 | [Cybersecurity Homelab](../Homelab/README.md) | Section index: `Homelab/` |
 | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md) | Verified: Source |
+| [Deliberately Vulnerable Systems & Practice Ranges — Turnkey, DIY & Logging](../Documentation/vulnerable-lab-targets.md) | Intermediate · Verified: Source |
 
 ## Development & Automation
 
