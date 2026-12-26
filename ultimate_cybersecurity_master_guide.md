@@ -1441,7 +1441,7 @@ CyberChef   - decode obfuscated payloads (browser / cross-platform)
 Install-Module -Name invoke-atomicredteam,powershell-yaml -Scope CurrentUser
  
 # Key test mappings to Tradecraft files:
-Invoke-AtomicTest T1562.001   # AMSI bypass          → av-edr-evasion.md
+Invoke-AtomicTest T1685       # AMSI bypass          → av-edr-evasion.md (was T1562.001)
 Invoke-AtomicTest T1055       # Process injection     → av-edr-evasion.md
 Invoke-AtomicTest T1218       # LOLBin execution      → lolbins-lolbas.md
 Invoke-AtomicTest T1003.001   # LSASS dump           → active-directory.md

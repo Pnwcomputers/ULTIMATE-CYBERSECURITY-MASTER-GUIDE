@@ -7,6 +7,7 @@ name: Weekly Housekeeping
 #   - README.md statistics block   (tools/update_readme_stats.py)
 #   - DOCUMENTATION_INDEX.md       (tools/generate_documentation_index.py)
 #   - Programming/script-index.md  (Programming/tools/build_script_index.py)
+#   - metadata/ browse pages and pages.json  (tools/guide_metadata.py)
 # `main` is protected by a ruleset, so changes land as a PR, never a push.
 
 on:
@@ -50,6 +51,7 @@ jobs:
       - name: Regenerate
         run: |
           python -B generate_changelog.py --all
+          python -B tools/guide_metadata.py
           python -B tools/generate_documentation_index.py
           python -B Programming/tools/build_script_index.py
           python -B tools/update_readme_stats.py
@@ -63,6 +65,8 @@ jobs:
             README.md
             DOCUMENTATION_INDEX.md
             Programming/script-index.md
+            metadata/by-*.md
+            metadata/pages.json
           branch: chore/weekly-housekeeping
           delete-branch: true
           commit-message: 'chore: weekly housekeeping (changelog, indexes, stats)'
@@ -76,4 +80,5 @@ jobs:
 
             - `CHANGELOG.md` from commit history
             - `DOCUMENTATION_INDEX.md` and `Programming/script-index.md` catalogs
+            - `metadata/` browse pages and the `pages.json` export
             - The README "Repository at a Glance" statistics

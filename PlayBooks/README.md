@@ -105,7 +105,7 @@ These playbooks serve as:
 |----------|-------------|------------|
 | **[PNWC Cyberdeck Public Reference](../Cyberdeck/README.md)** | Portable hardware and seven-stage authorized network review workflow; no private app published | Reference |
 | **[NetworkAuditPlayBook.md](./NetworkAuditPlayBook.md)** | Comprehensive network security audit and penetration testing playbook | Intermediate |
-| **[HackRFAuditPlayBook.md](./HackRFAuditPlayBook.md)** | RF survey engagement, evidence collection, and controlled bench validation; pair with the [SDR index](../SDR/README.md) | Intermediate |
+| **[HackRFAuditPlayBook.md](./HackRFAuditPlayBook.md)** | RF survey engagement run sheet: scope, phases, evidence and deliverables; full procedures are in the [HackRF guide](../SDR/hackrf.md) | Intermediate |
 | **[../Mobile/mobile_pentest_sop.md](../Mobile/mobile_pentest_sop.md)** | Full engagement SOP for pentesting with Kali NetHunter on OnePlus 6: pre-engagement, passive/active recon, Evil AP, HID, BadUSB, Metasploit, evidence handling, reporting | Intermediate |
 
 ### Development & Operations Security

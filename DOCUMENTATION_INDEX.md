@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**708 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**715 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -35,7 +35,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | PDF | 1 | [Open section](#pdf) |
 | PlayBooks | 17 | [Open section](#playbooks) |
 | Programming | 35 | [Open section](#programming) |
-| Repo-Reports | 21 | [Open section](#repo-reports) |
+| Repo-Reports | 22 | [Open section](#repo-reports) |
 | ReverseEngineering | 6 | [Open section](#reverseengineering) |
 | SDR | 23 | [Open section](#sdr) |
 | Scripts | 8 | [Open section](#scripts) |
@@ -45,6 +45,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Wardriving | 12 | [Open section](#wardriving) |
 | WebAppSecurity | 15 | [Open section](#webappsecurity) |
 | assets | 2 | [Open section](#assets) |
+| metadata | 6 | [Open section](#metadata) |
 | uConsole | 7 | [Open section](#uconsole) |
 
 ## Root Guides & Repository Documents
@@ -768,6 +769,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [REVIEW_2026-11-28.md](./Repo-Reports/REVIEW_2026-11-28.md) | `Repo-Reports/REVIEW_2026-11-28.md` |
 | [SECURITY_REMEDIATION_PLAN.md](./Repo-Reports/SECURITY_REMEDIATION_PLAN.md) | `Repo-Reports/SECURITY_REMEDIATION_PLAN.md` |
 | [audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md](./Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | `Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md` |
+| [audits/DUPLICATION-MEASUREMENT-2026-12-25.md](./Repo-Reports/audits/DUPLICATION-MEASUREMENT-2026-12-25.md) | `Repo-Reports/audits/DUPLICATION-MEASUREMENT-2026-12-25.md` |
 | [audits/EXPANSION-REVIEW-2026-11-29.md](./Repo-Reports/audits/EXPANSION-REVIEW-2026-11-29.md) | `Repo-Reports/audits/EXPANSION-REVIEW-2026-11-29.md` |
 | [audits/EXTERNAL-LINK-AUDIT-2026-11-11.md](./Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md) | `Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md` |
 | [audits/EXTERNAL-LINK-RECHECK-2026-12-03.md](./Repo-Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md) | `Repo-Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md` |
@@ -932,6 +934,17 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | --- | --- |
 | [README — assets](./assets/README.md) | `assets/README.md` |
 | [imageplacement.md](./assets/imageplacement.md) | `assets/imageplacement.md` |
+
+## metadata
+
+| Document | Repository Path |
+| --- | --- |
+| [README — metadata](./metadata/README.md) | `metadata/README.md` |
+| [by-evidence.md](./metadata/by-evidence.md) | `metadata/by-evidence.md` |
+| [by-level.md](./metadata/by-level.md) | `metadata/by-level.md` |
+| [by-role.md](./metadata/by-role.md) | `metadata/by-role.md` |
+| [by-technique.md](./metadata/by-technique.md) | `metadata/by-technique.md` |
+| [guide-template.md](./metadata/guide-template.md) | `metadata/guide-template.md` |
 
 ## uConsole
 

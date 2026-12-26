@@ -84,6 +84,7 @@ By opening a pull request you agree that your contribution is offered under the 
 
 - Add a clickable entry to the nearest section index; plain filename text is not a navigation link.
 - For a new section, link its index from the root README and add a relevant route in START_HERE.md.
+- Start a new guide from the [guide template](../metadata/guide-template.md), and add its labels to [`metadata/pages.yml`](../metadata/README.md#label-a-guide).
 - Add related-guide links where they help readers follow prerequisites or a companion workflow; include a route back to the section index.
 - After a rename or move, update incoming links, heading fragments, and relative paths in the moved document itself.
 - Confirm the full internal link check and changed-document Markdown lint pass. A passing link check alone does not detect documents missing from indexes.

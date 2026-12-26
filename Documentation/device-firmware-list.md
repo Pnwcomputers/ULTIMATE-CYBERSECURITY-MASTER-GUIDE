@@ -94,7 +94,7 @@ Generic development libraries require a build; they are not complete appliance i
 | Sniffle-supported TI boards | [Sniffle](./ble-capture-sniffle.md) | TI/device-specific flashing plus matching host release | TI target/bridge baud variant matters; not an ESP32 image. |
 | Ubertooth One | [Ubertooth](https://github.com/greatscottgadgets/ubertooth) | Matching host/firmware and documented DFU | Distinct radio hardware and PHY capabilities. |
 | Evil Crow RF V2 | [Vendor/custom firmware](../SDR/evil-crow-rf-v2.md) | Matched source/binary + SD web assets | CC1101/NRF narrowband hardware; not a HackRF IQ stream. |
-| HackRF + supported PortaPack | [HackRF / Mayhem](../PlayBooks/HackRFAuditPlayBook.md) | Upstream update/recovery plus matching assets | Half duplex; firmware and SD application assets must match hardware revision. |
+| HackRF + supported PortaPack | [HackRF / Mayhem](../SDR/hackrf.md#section-9-portapack--mayhem-field-workflow) | Upstream update/recovery plus matching assets | Half duplex; firmware and SD application assets must match hardware revision. |
 | Flipper Zero | [Official / Momentum / Unleashed](./flipper_zero_guide.md) | Firmware-specific updater/qFlipper route | STM32WB device; no onboard Wi-Fi scanner. Accessory firmware is a separate installation. |
 | Proxmark3 RDV4 / supported generic variants | [RRG/Iceman](https://github.com/RfidResearchGroup/proxmark3) | Matched platform build and client flasher | Generic versus RDV4 settings differ. |
 | ChameleonUltra / Lite | [Upstream device firmware](https://github.com/RfidResearchGroup/ChameleonUltra) | Supported GUI/CLI update | Ultra and Lite feature sets differ; not an ESP32 NFC image. |

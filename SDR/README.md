@@ -98,7 +98,7 @@ Move from an RF question to a documented result: identify the relevant band and 
 | **[Target Frequencies & Protocols MASTER LIST](target_frequencies_protocols.md)** | 🟢 Reference / All Levels | Regional bands, exact channel tables, signal characteristics, hardware limits, decoder selection, and survey documentation. |
 | **[NanoVNA Field Guide](nanovna/README.md)** | 🟢 Foundational → 🟡 Practical / Bench | Twelve chapters on H/H4 setup, calibration, antenna testing and tuning, cable/filter measurements, worked examples, and sweep comparison tools. |
 
-> **Companion playbook:** [HackRFAuditPlayBook.md](../PlayBooks/HackRFAuditPlayBook.md) provides the engagement procedure in the PlayBooks section. Related HackRF material also exists in [hackrf.md](hackrf.md); contributors should keep shared procedures and references consistent.
+> **Companion playbook:** [HackRFAuditPlayBook.md](../PlayBooks/HackRFAuditPlayBook.md) is the engagement run sheet. [hackrf.md](hackrf.md) is the canonical procedure; make technical changes there.
 
 ## Choose A Starting Point
 
@@ -211,7 +211,7 @@ Record the sample rate, center frequency, signed/unsigned representation, bit de
 | **[RollJam research](https://samy.pl/rolljam/)** | Case study in weaknesses affecting some rolling-code implementations | Not a universal rolling-code bypass or a routine field-test procedure. |
 | **[FCC jammer guidance](https://www.fcc.gov/enforcement/areas/jammers)** | Regulatory reference on prohibited jammer use | This is guidance, not a software tool or an assessment workflow. |
 
-Use the host-tool documentation and the [controlled bench procedure](../PlayBooks/HackRFAuditPlayBook.md) to distinguish firmware components from the commands used for capture and testing.
+Use the host-tool documentation and the [controlled bench procedure](hackrf.md#section-8-controlled-bench-security-tests) to distinguish firmware components from the commands used for capture and testing.
 
 <a id="4-nfc-and-rfid-analysis"></a>
 ### 4. NFC & RFID Analysis

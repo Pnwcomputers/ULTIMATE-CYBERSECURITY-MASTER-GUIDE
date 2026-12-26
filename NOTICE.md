@@ -51,6 +51,12 @@ the MIT License:
 `twitter_geo.py`, `twitter_interests.py`, `twitter_recon.py`, `useragent_test.py`,
 `view_page.py`
 
+### MITRE ATT&CK data
+
+`metadata/attack-techniques.json` and the technique names in `metadata/by-technique.md` come from
+[MITRE ATT&CK](https://attack.mitre.org/) and stay under [MITRE's terms](./metadata/ATTACK-LICENSE.txt).
+© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.
+
 ### Third-party PDFs
 
 Every PDF in [`PDF/`](./PDF/README.md) and the two PDFs in `Documentation/` were written by

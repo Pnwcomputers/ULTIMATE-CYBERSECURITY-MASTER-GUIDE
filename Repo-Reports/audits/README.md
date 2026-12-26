@@ -22,6 +22,7 @@ _Last reviewed: 2026-12-07_
 
 | Record | Date | What it covers |
 |---|---|---|
+| [Duplication Measurement](./DUPLICATION-MEASUREMENT-2026-12-25.md) | 2026-12-25 | Shared text between master guides, playbook variants and cheat sheets; HackRF consolidation record |
 | [Professional Layout & Evidence Review](./PROFESSIONAL-LAYOUT-AND-EVIDENCE-REVIEW-2026-12-07.md) | 2026-12-07 | Full-tree inventory, navigation fixes, worker changes and sampled fact checks |
 | [External Link Recheck](./EXTERNAL-LINK-RECHECK-2026-12-03.md) | 2026-12-03 | Follow-up check of external links flagged earlier |
 | [Expansion Review](./EXPANSION-REVIEW-2026-11-29.md) | 2026-11-29 | Source checks, parser corrections and test results for the November expansion |
