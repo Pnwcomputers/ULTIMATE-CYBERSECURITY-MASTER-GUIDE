@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc"><title id="title">Self-Improving System: Where Each Lesson Belongs</title><desc id="desc">A run produces a failure or a correction. The lesson is classified as one-off or recurring, encoded in the narrowest layer that prevents it, reviewed by a person as a diff, and then picked up by the next run. Five layers are shown: project memory for facts, skills for procedures, hooks for rules that must always run, scripts and tests for deterministic checks, and evaluation fixtures for regressions. A loop must not rewrite its own permissions, stop condition or tests without review.</desc>
+<defs><marker id="mb" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#89d9fa"/></marker><marker id="mp" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#b1a9fb"/></marker><marker id="mg" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#77dfbd"/></marker><marker id="ma" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#ecc57b"/></marker><marker id="mk" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#f5a3b5"/></marker></defs>
+<rect width="1440" height="810" rx="20" fill="#0e1a2b"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="37" y="57" font-size="29" font-weight="700" fill="#f9fdff">Self-Improving System: Where Each Lesson Belongs</text>
+<text x="37" y="90" font-size="18" fill="#bdd4e6">The model&#x27;s weights do not change. What improves is the system around it, one reviewed lesson at a time.</text>
+<path d="M37 117H1403" stroke="#36516a" stroke-width="2"/>
+<rect x="45" y="150" width="234" height="130" rx="13" fill="#1a304a" stroke="#89d9fa" stroke-width="2.5"/>
+<text x="63" y="186" fill="#f7faff" font-size="20" font-weight="700">1. Run</text>
+<text x="63" y="215" fill="#d9e8f1" font-size="16">A loop or graph does</text>
+<text x="63" y="238" fill="#d9e8f1" font-size="16">real work</text>
+<path d="M283 215H318" fill="none" stroke="#89d9fa" stroke-width="2" marker-end="url(#mb)"/>
+<rect x="324" y="150" width="234" height="130" rx="13" fill="#1a304a" stroke="#ecc57b" stroke-width="2.5"/>
+<text x="342" y="186" fill="#f7faff" font-size="20" font-weight="700">2. Observe</text>
+<text x="342" y="215" fill="#d9e8f1" font-size="16">A check fails, or a</text>
+<text x="342" y="238" fill="#d9e8f1" font-size="16">person corrects it</text>
+<path d="M562 215H597" fill="none" stroke="#89d9fa" stroke-width="2" marker-end="url(#mb)"/>
+<rect x="603" y="150" width="234" height="130" rx="13" fill="#1a304a" stroke="#b1a9fb" stroke-width="2.5"/>
+<text x="621" y="186" fill="#f7faff" font-size="20" font-weight="700">3. Classify</text>
+<text x="621" y="215" fill="#d9e8f1" font-size="16">One-off, or likely to</text>
+<text x="621" y="238" fill="#d9e8f1" font-size="16">happen again?</text>
+<path d="M841 215H876" fill="none" stroke="#89d9fa" stroke-width="2" marker-end="url(#mb)"/>
+<rect x="882" y="150" width="234" height="130" rx="13" fill="#1a304a" stroke="#77dfbd" stroke-width="2.5"/>
+<text x="900" y="186" fill="#f7faff" font-size="20" font-weight="700">4. Encode</text>
+<text x="900" y="215" fill="#d9e8f1" font-size="16">Put the fix in the</text>
+<text x="900" y="238" fill="#d9e8f1" font-size="16">narrowest layer below</text>
+<path d="M1120 215H1155" fill="none" stroke="#89d9fa" stroke-width="2" marker-end="url(#mb)"/>
+<rect x="1161" y="150" width="234" height="130" rx="13" fill="#1a304a" stroke="#f5a3b5" stroke-width="2.5"/>
+<text x="1179" y="186" fill="#f7faff" font-size="20" font-weight="700">5. Review</text>
+<text x="1179" y="215" fill="#d9e8f1" font-size="16">A person approves</text>
+<text x="1179" y="238" fill="#d9e8f1" font-size="16">the diff</text>
+<path d="M1278 282V318H162V290" fill="none" stroke="#b1a9fb" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#mp)"/>
+<text x="714" y="342" fill="#b1a9fb" font-size="16" text-anchor="middle" font-weight="700">The next run starts with the lesson already in place</text>
+<rect x="45" y="385" width="250" height="170" rx="13" fill="#1a304a" stroke="#89d9fa" stroke-width="2.5"/>
+<text x="63" y="421" fill="#f7faff" font-size="19" font-weight="700">Project Memory</text>
+<text x="63" y="449" fill="#d9e8f1" font-size="15">Facts and conventions</text>
+<text x="63" y="471" fill="#d9e8f1" font-size="15">the agent keeps missing</text>
+<text x="63" y="535" fill="#89d9fa" font-size="14" text-anchor="start" font-weight="700">Advisory</text>
+<rect x="317" y="385" width="250" height="170" rx="13" fill="#1a304a" stroke="#77dfbd" stroke-width="2.5"/>
+<text x="335" y="421" fill="#f7faff" font-size="19" font-weight="700">Skill</text>
+<text x="335" y="449" fill="#d9e8f1" font-size="15">A procedure: how to</text>
+<text x="335" y="471" fill="#d9e8f1" font-size="15">verify this kind of work</text>
+<text x="335" y="535" fill="#77dfbd" font-size="14" text-anchor="start" font-weight="700">Advisory</text>
+<rect x="589" y="385" width="250" height="170" rx="13" fill="#1a304a" stroke="#ecc57b" stroke-width="2.5"/>
+<text x="607" y="421" fill="#f7faff" font-size="19" font-weight="700">Hook</text>
+<text x="607" y="449" fill="#d9e8f1" font-size="15">A rule that must run</text>
+<text x="607" y="471" fill="#d9e8f1" font-size="15">every time, no judgment</text>
+<text x="607" y="535" fill="#ecc57b" font-size="14" text-anchor="start" font-weight="700">Enforced</text>
+<rect x="861" y="385" width="250" height="170" rx="13" fill="#1a304a" stroke="#b1a9fb" stroke-width="2.5"/>
+<text x="879" y="421" fill="#f7faff" font-size="19" font-weight="700">Script or Test</text>
+<text x="879" y="449" fill="#d9e8f1" font-size="15">A deterministic check</text>
+<text x="879" y="471" fill="#d9e8f1" font-size="15">the loop can run itself</text>
+<text x="879" y="535" fill="#b1a9fb" font-size="14" text-anchor="start" font-weight="700">Enforced</text>
+<rect x="1133" y="385" width="250" height="170" rx="13" fill="#1a304a" stroke="#f5a3b5" stroke-width="2.5"/>
+<text x="1151" y="421" fill="#f7faff" font-size="19" font-weight="700">Eval Fixture</text>
+<text x="1151" y="449" fill="#d9e8f1" font-size="15">A saved case that fails</text>
+<text x="1151" y="471" fill="#d9e8f1" font-size="15">if the mistake returns</text>
+<text x="1151" y="535" fill="#f5a3b5" font-size="14" text-anchor="start" font-weight="700">Enforced</text>
+<text x="45" y="600" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Advisory layers shape what the agent tries. Enforced layers decide what is allowed to pass.</text>
+<rect x="45" y="635" width="1350" height="135" rx="13" fill="#2a1f2e" stroke="#f5a3b5" stroke-width="2"/>
+<text x="63" y="672" fill="#f7faff" font-size="20" text-anchor="start" font-weight="700">Keep the Learning Edge Reviewed</text>
+<text x="63" y="705" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">A loop that can rewrite its own instructions can also be taught the wrong lesson by a poisoned file, ticket or web page.</text>
+<text x="63" y="732" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Lessons land as a proposed diff. The loop never edits its own permissions, stop condition or tests unreviewed.</text>
+</g></svg>

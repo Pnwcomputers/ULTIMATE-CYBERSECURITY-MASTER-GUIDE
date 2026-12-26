@@ -126,7 +126,7 @@ Log parent task ID, child IDs, source SHA, tool results, approvals and actual ex
 
 ## Related Guides & Primary Sources
 
-[Agent Project Workflows](agent-project-workflows.md) · [Reliability](agent-reliability-and-recovery.md) · [Milestones](milestones-and-acceptance-criteria.md) · [Observability](ai-observability-and-auditing.md) · [MCP](mcp-tooling-and-permissions.md)
+[Agent Loops & Graphs](agent-loops-and-graphs.md) · [Agent Project Workflows](agent-project-workflows.md) · [Reliability](agent-reliability-and-recovery.md) · [Milestones](milestones-and-acceptance-criteria.md) · [Observability](ai-observability-and-auditing.md) · [MCP](mcp-tooling-and-permissions.md)
 
 References: [OpenAI Running Agents](https://developers.openai.com/api/docs/guides/agents/running-agents) · [OpenAI Agents SDK](https://developers.openai.com/api/docs/guides/agents/sdk) · [OpenAI Agent Evals](https://developers.openai.com/api/docs/guides/agent-evals).
 

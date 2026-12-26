@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**707 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**708 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -10,7 +10,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | --- | ---: | --- |
 | Root Guides & Repository Documents | 14 | [Open section](#root-guides--repository-documents) |
 | .github | 8 | [Open section](#github) |
-| AI | 39 | [Open section](#ai) |
+| AI | 40 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
 | CAD | 11 | [Open section](#cad) |
 | Cabling | 7 | [Open section](#cabling) |
@@ -98,6 +98,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [OpenClaw/agent_skill_config.md](./AI/OpenClaw/agent_skill_config.md) | `AI/OpenClaw/agent_skill_config.md` |
 | [OpenClaw/use_cases.md](./AI/OpenClaw/use_cases.md) | `AI/OpenClaw/use_cases.md` |
 | [README — AI](./AI/README.md) | `AI/README.md` |
+| [agent-loops-and-graphs.md](./AI/agent-loops-and-graphs.md) | `AI/agent-loops-and-graphs.md` |
 | [agent-project-workflows.md](./AI/agent-project-workflows.md) | `AI/agent-project-workflows.md` |
 | [agent-reliability-and-recovery.md](./AI/agent-reliability-and-recovery.md) | `AI/agent-reliability-and-recovery.md` |
 | [agent-threat-modeling-and-security.md](./AI/agent-threat-modeling-and-security.md) | `AI/agent-threat-modeling-and-security.md` |

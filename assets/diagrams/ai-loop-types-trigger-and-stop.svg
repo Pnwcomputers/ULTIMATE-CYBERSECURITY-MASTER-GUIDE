@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc"><title id="title">Four Loop Types by Trigger &amp; Stop Condition</title><desc id="desc">Four columns compare turn-based, goal-based, time-based and proactive loops by what triggers them, what stops them, what work suits them and where the person sits. Autonomy increases from left to right, and so does the need for strong verification and narrow permissions.</desc>
+<defs><marker id="mb" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#89d9fa"/></marker><marker id="mp" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#b1a9fb"/></marker><marker id="mg" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#77dfbd"/></marker><marker id="ma" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#ecc57b"/></marker><marker id="mk" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#f5a3b5"/></marker></defs>
+<rect width="1440" height="810" rx="20" fill="#0e1a2b"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="37" y="57" font-size="29" font-weight="700" fill="#f9fdff">Four Loop Types by Trigger &amp; Stop Condition</text>
+<text x="37" y="90" font-size="18" fill="#bdd4e6">Pick the loop by what should start the next cycle and what should end the work, not by how impressive it sounds.</text>
+<path d="M37 117H1403" stroke="#36516a" stroke-width="2"/>
+<rect x="45" y="150" width="320" height="500" rx="13" fill="#1a304a" stroke="#89d9fa" stroke-width="2.5"/>
+<text x="63" y="190" fill="#f7faff" font-size="22" text-anchor="start" font-weight="700">Turn-Based</text>
+<text x="63" y="218" fill="#89d9fa" font-size="16" text-anchor="start" font-weight="700">A plain prompt</text>
+<path d="M63 236H347" stroke="#36516a" stroke-width="1.5"/>
+<text x="63" y="268" fill="#89d9fa" font-size="14" text-anchor="start" font-weight="700">Starts When</text>
+<text x="63" y="293" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">You send a prompt</text>
+<text x="63" y="368" fill="#89d9fa" font-size="14" text-anchor="start" font-weight="700">Stops When</text>
+<text x="63" y="393" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">The agent judges the task</text>
+<text x="63" y="416" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">done or asks for context</text>
+<text x="63" y="468" fill="#89d9fa" font-size="14" text-anchor="start" font-weight="700">Best For</text>
+<text x="63" y="493" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Exploring, deciding,</text>
+<text x="63" y="516" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">short unscheduled work</text>
+<text x="63" y="568" fill="#89d9fa" font-size="14" text-anchor="start" font-weight="700">Person&#x27;s Role</text>
+<text x="63" y="593" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Reads every turn</text>
+<rect x="385" y="150" width="320" height="500" rx="13" fill="#1a304a" stroke="#77dfbd" stroke-width="2.5"/>
+<text x="403" y="190" fill="#f7faff" font-size="22" text-anchor="start" font-weight="700">Goal-Based</text>
+<text x="403" y="218" fill="#77dfbd" font-size="16" text-anchor="start" font-weight="700">/goal</text>
+<path d="M403 236H687" stroke="#36516a" stroke-width="1.5"/>
+<text x="403" y="268" fill="#77dfbd" font-size="14" text-anchor="start" font-weight="700">Starts When</text>
+<text x="403" y="293" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">You state a condition</text>
+<text x="403" y="316" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">in real time</text>
+<text x="403" y="368" fill="#77dfbd" font-size="14" text-anchor="start" font-weight="700">Stops When</text>
+<text x="403" y="393" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">An evaluator confirms the</text>
+<text x="403" y="416" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">condition, or a turn cap hits</text>
+<text x="403" y="468" fill="#77dfbd" font-size="14" text-anchor="start" font-weight="700">Best For</text>
+<text x="403" y="493" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Work with a verifiable end:</text>
+<text x="403" y="516" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">tests pass, queue empty</text>
+<text x="403" y="568" fill="#77dfbd" font-size="14" text-anchor="start" font-weight="700">Person&#x27;s Role</text>
+<text x="403" y="593" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Reviews the end state</text>
+<rect x="725" y="150" width="320" height="500" rx="13" fill="#1a304a" stroke="#ecc57b" stroke-width="2.5"/>
+<text x="743" y="190" fill="#f7faff" font-size="22" text-anchor="start" font-weight="700">Time-Based</text>
+<text x="743" y="218" fill="#ecc57b" font-size="16" text-anchor="start" font-weight="700">/loop, /schedule</text>
+<path d="M743 236H1027" stroke="#36516a" stroke-width="1.5"/>
+<text x="743" y="268" fill="#ecc57b" font-size="14" text-anchor="start" font-weight="700">Starts When</text>
+<text x="743" y="293" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">An interval elapses</text>
+<text x="743" y="368" fill="#ecc57b" font-size="14" text-anchor="start" font-weight="700">Stops When</text>
+<text x="743" y="393" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">You cancel it, or the</text>
+<text x="743" y="416" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">watched work completes</text>
+<text x="743" y="468" fill="#ecc57b" font-size="14" text-anchor="start" font-weight="700">Best For</text>
+<text x="743" y="493" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Polling and recurring work:</text>
+<text x="743" y="516" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">same task, changing inputs</text>
+<text x="743" y="568" fill="#ecc57b" font-size="14" text-anchor="start" font-weight="700">Person&#x27;s Role</text>
+<text x="743" y="593" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Checks in on results</text>
+<rect x="1065" y="150" width="320" height="500" rx="13" fill="#1a304a" stroke="#f5a3b5" stroke-width="2.5"/>
+<text x="1083" y="190" fill="#f7faff" font-size="22" text-anchor="start" font-weight="700">Proactive</text>
+<text x="1083" y="218" fill="#f5a3b5" font-size="16" text-anchor="start" font-weight="700">Schedule or event + goal</text>
+<path d="M1083 236H1367" stroke="#36516a" stroke-width="1.5"/>
+<text x="1083" y="268" fill="#f5a3b5" font-size="14" text-anchor="start" font-weight="700">Starts When</text>
+<text x="1083" y="293" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">An event, API call or</text>
+<text x="1083" y="316" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">schedule; nobody present</text>
+<text x="1083" y="368" fill="#f5a3b5" font-size="14" text-anchor="start" font-weight="700">Stops When</text>
+<text x="1083" y="393" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Each run exits at its goal;</text>
+<text x="1083" y="416" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">the task runs until disabled</text>
+<text x="1083" y="468" fill="#f5a3b5" font-size="14" text-anchor="start" font-weight="700">Best For</text>
+<text x="1083" y="493" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Well-defined recurring work:</text>
+<text x="1083" y="516" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">triage, upgrades, drift</text>
+<text x="1083" y="568" fill="#f5a3b5" font-size="14" text-anchor="start" font-weight="700">Person&#x27;s Role</text>
+<text x="1083" y="593" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Approves the last step</text>
+<rect x="45" y="690" width="1350" height="80" rx="13" fill="#14263b" stroke="#89d9fa" stroke-width="2"/>
+<text x="63" y="725" fill="#f7faff" font-size="18" text-anchor="start" font-weight="700">More autonomy from left to right</text>
+<text x="63" y="752" fill="#d9e8f1" font-size="16" text-anchor="start" font-weight="400">Each step right needs a stronger automatic check, a tighter budget and narrower permissions.</text>
+<path d="M870 738H1370" fill="none" stroke="#89d9fa" stroke-width="4" marker-end="url(#mb)"/>
+</g></svg>

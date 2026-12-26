@@ -328,6 +328,7 @@ For a complete, measurable phase plan, see [Milestones & Acceptance Criteria](mi
 | Guide | Why It Matters |
 |---|---|
 | [Milestones & Acceptance Criteria](milestones-and-acceptance-criteria.md) | Define verifiable stage transitions, gates and checkpoints |
+| [Agent Loops, Graphs & Self-Improving Systems](agent-loops-and-graphs.md) | Turn hooks, schedules and skills into bounded loops with stop conditions |
 | [Project & Agent Workflows](agent-project-workflows.md) | Coordinate agents, owners, handoffs and evidence |
 | [Practical AI Usage](ai-usage-interaction-guide.md) | Compose bounded instructions and prompts |
 | [Verification & AI Audits](verification-and-ai-audits.md) | Challenge unsupported claims and validate tool actions |
