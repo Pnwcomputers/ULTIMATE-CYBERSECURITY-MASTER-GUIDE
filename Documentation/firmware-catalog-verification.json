@@ -480,6 +480,33 @@
       "readme_url": "https://raw.githubusercontent.com/463N7/CYD_wifi_monitor/main/README.md",
       "verified": "2026-12-26",
       "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "cifertech/ESP32-DIV",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-09-01T10:11:02Z",
+      "readme_url": "https://raw.githubusercontent.com/cifertech/ESP32-DIV/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "ElectronicCats/CatSniffer",
+      "default_branch": "master",
+      "archived": false,
+      "pushed_at": "2026-10-14T00:37:09Z",
+      "readme_url": "https://raw.githubusercontent.com/ElectronicCats/CatSniffer/master/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
+    },
+    {
+      "full_name": "colonelpanichacks/Oui-Spy-UniPwn",
+      "default_branch": "main",
+      "archived": false,
+      "pushed_at": "2026-10-27T12:37:46Z",
+      "readme_url": "https://raw.githubusercontent.com/colonelpanichacks/Oui-Spy-UniPwn/main/README.md",
+      "verified": "2026-12-26",
+      "note": "last-commit (committer) time of the default branch read via shallow clone on 2026-12-26; the GitHub pushed_at API field was not reachable from this session"
     }
   ],
   "web_checks": [
@@ -940,11 +967,17 @@
         "colonelpanichacks/ouispy-foxhunter",
         "colonelpanichacks/deepwoods_device_detection",
         "colonelpanichacks/oui-spy-recon-app",
-        "463N7/CYD_wifi_monitor"
+        "463N7/CYD_wifi_monitor",
+        "cifertech/ESP32-DIV",
+        "ElectronicCats/CatSniffer",
+        "colonelpanichacks/Oui-Spy-UniPwn"
       ],
       "not_added_examples": [
         "valleytechsolutions hardware-only or app ports (CardConverter, Xiao-ESP32-S3-Spy-Cam, TestAlert-CYD, HackerPhone, PM0, Q-Marauder, several Quartermaster ports) are referenced in prose or omitted rather than listed as standalone firmware rows",
         "HaleHound-CYD already present; refreshed to v4.1.6"
+      ],
+      "missed_pass": [
+        "Second pass for commonly-missed neighbours: added ESP32-DIV (CiferTech, HaleHound's upstream), CatSniffer (Electronic Cats multiprotocol board) and OUI-SPY UniPwn (offensive Unitree build)."
       ]
     }
   ]
