@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**717 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**718 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -10,7 +10,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | --- | ---: | --- |
 | Root Guides & Repository Documents | 14 | [Open section](#root-guides--repository-documents) |
 | .github | 8 | [Open section](#github) |
-| AI | 40 | [Open section](#ai) |
+| AI | 41 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
 | CAD | 11 | [Open section](#cad) |
 | Cabling | 7 | [Open section](#cabling) |
@@ -115,6 +115,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [llm-security-evaluation-promptfoo.md](./AI/llm-security-evaluation-promptfoo.md) | `AI/llm-security-evaluation-promptfoo.md` |
 | [mcp-tooling-and-permissions.md](./AI/mcp-tooling-and-permissions.md) | `AI/mcp-tooling-and-permissions.md` |
 | [milestones-and-acceptance-criteria.md](./AI/milestones-and-acceptance-criteria.md) | `AI/milestones-and-acceptance-criteria.md` |
+| [mlsysbook-machine-learning-systems.md](./AI/mlsysbook-machine-learning-systems.md) | `AI/mlsysbook-machine-learning-systems.md` |
 | [model-routing-and-cost-management.md](./AI/model-routing-and-cost-management.md) | `AI/model-routing-and-cost-management.md` |
 | [multi-agent-orchestration.md](./AI/multi-agent-orchestration.md) | `AI/multi-agent-orchestration.md` |
 | [notes-hooks-and-automation.md](./AI/notes-hooks-and-automation.md) | `AI/notes-hooks-and-automation.md` |

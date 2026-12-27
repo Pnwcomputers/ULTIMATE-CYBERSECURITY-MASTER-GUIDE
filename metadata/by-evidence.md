@@ -33,6 +33,7 @@ Checked against authoritative references, not executed.
 | [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md) | "documentation-reviewed, not executed in a live Claude Code session for this page" |
 | [Hermes Agent Learning, Model Routing & Weight Training](../AI/hermes-agent-learning-and-training.md) | "documentation-reviewed examples, not executed against a particular Hermes installation or GPU" |
 | [Hugging Face: Model Hub, Datasets & Secure AI Development](../AI/hugging-face-guide.md) | "CLI and Python snippets are instructional, not runtime-tested in this contribution" |
+| [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | "No TinyTorch module, MLSys·im model, lab or hardware kit was installed or run for this page" |
 | [Unsloth & Training Your Own AI Models](../AI/unsloth-model-training.md) | "source-reviewed instructional examples, not GPU-tested or certified configurations" |
 | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md) | "procedure assembled from provider documentation; not exercised against a real tenant, account or organization" |
 | [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | "Inspection and run examples were checked against current primary documentation, not executed" |
