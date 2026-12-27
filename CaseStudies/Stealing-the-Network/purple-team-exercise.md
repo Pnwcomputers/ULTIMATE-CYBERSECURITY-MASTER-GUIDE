@@ -83,4 +83,8 @@ flowchart TD
 
 This is an educational tabletop, not a claim of live sensor collection or analyst performance. Use the [assessment findings lifecycle](../../PlayBooks/assessment-findings-lifecycle.md), [detection tuning guide](../../IncidentResponse/DetectionEngineering/tuning-and-false-positives.md), and [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) for formal handoff and response.
 
-[Companion index](./README.md)
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

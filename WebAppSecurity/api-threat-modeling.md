@@ -24,7 +24,7 @@ A threat model that names every entry point, the identity and authorization deci
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 - [Trust Boundaries](#trust-boundaries)
 - [Modeling Steps](#modeling-steps)
 - [Threats by Interface Style](#threats-by-interface-style)
@@ -172,17 +172,20 @@ The [Secure API lab](labs/secure-api/README.md) passed 67 of 67 cases in [CI run
 - [RFC 6750: Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#secure-design-architecture--sdlc): threat modeling, abuse case and attack surface cheat sheets
 - [API authorization](api-authorization.md)
 - [OAuth & OIDC implementation](oauth-oidc-implementation.md)
 - [Webhooks, GraphQL & gRPC](webhooks-graphql-and-grpc.md)
 - [CI/CD threat model & GitHub Actions](../ContainerSecurity/ci-cd-threat-model-and-github-actions.md)
-
-## Related Files
 - [README.md](README.md) - Web Application Security index
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Vulnerable vs fixed API lab with CI evidence
 - [methodology.md](methodology.md) - Assessment methodology, Phase 8 covers APIs
 
 ---
-[⬅️ Web Application Security index](README.md) | [Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

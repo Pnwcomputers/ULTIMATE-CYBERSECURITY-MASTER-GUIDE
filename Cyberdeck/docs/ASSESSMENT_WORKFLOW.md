@@ -48,3 +48,9 @@ Do **not** turn a planning profile or downloaded payload into an automatically a
 | Skipped or failed test | State why, scope impact and any required retest |
 
 [Evidence & Custody](EVIDENCE_AND_PRIVACY.md) · [Network Audit Playbook](../../PlayBooks/NetworkAuditPlayBook.md).
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

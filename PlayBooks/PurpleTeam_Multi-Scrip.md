@@ -14,7 +14,7 @@ A repeatable loop (choose a detection question → select a harmless canary or v
 
 Make detection exercises repeatable without sending credentials, contacting unrelated hosts, installing persistence, or downloading payloads. Synthetic canaries validate collection and parsing; they do not prove that a full attack technique is detected.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - You already have a purple team process (see `PurpleTeam_Simple.md`/`PurpleTeam_Detailed.md`) and need a harmless signal or approved simulation for a detection question
 - Comparing telemetry collection across platforms or languages without treating a synthetic canary as proof of technique-level detection
@@ -192,8 +192,15 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Security research in isolated lab environments.
 
 ---
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - PlayBooks section index
 - [Purple Team Playbook (Simple)](./PurpleTeam_Simple.md)
 - [Purple Team Playbook (Detailed)](./PurpleTeam_Detailed.md)
 - [Purple Team Detection Validation: Atomic Red Team, Sigma and Wazuh](./purple-team-detection-validation.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

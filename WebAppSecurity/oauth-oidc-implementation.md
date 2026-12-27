@@ -27,7 +27,7 @@ An authorization-code flow with exact redirect URIs, PKCE S256, a per-transactio
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 - [Standards Status](#standards-status)
 - [Choose the Flow](#choose-the-flow)
 - [Client Requirements](#client-requirements)
@@ -226,18 +226,21 @@ The lab runs the redirect, state, PKCE, code reuse, six ID token and refresh rot
 - [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0): V9 Self-contained Tokens, V10 OAuth and OIDC
 - [PyJWT documentation](https://pyjwt.readthedocs.io/)
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#authentication--identity): OAuth 2.0, JWT, SAML and identity propagation cheat sheets
 - [OAuth consent & app investigation](../Cloud/Identity/oauth-consent-and-app-investigation.md)
 - [Token theft & session revocation](../Cloud/Identity/token-theft-and-session-revocation.md)
 - [Workload identities & GitHub OIDC](../Cloud/Identity/conditional-access-and-workload-identities.md)
 - [Session & token lifecycle](session-and-token-lifecycle.md)
-
-## Related Files
 - [README.md](README.md) - Web Application Security index
 - [labs/secure-api/impl/fixed_api.py](labs/secure-api/impl/fixed_api.py) - `oauth_login`, `oauth_callback`, `validate_id_token`
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Lab cases and CI evidence
 - [Zero Trust Architecture](../Hardening/zero-trust-architecture.md)
 
 ---
-[⬅️ Web Application Security index](README.md) | [Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

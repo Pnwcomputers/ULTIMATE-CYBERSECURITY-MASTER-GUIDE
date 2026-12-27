@@ -7,7 +7,8 @@
 > [!NOTE]
 > These profiles separate **convictions and pleas** (court outcomes) from **allegations** (charges never tried) and from **self-reported or retrospective claims** (memoirs, interviews, later popular retellings). The "Status" row in each profile says which applies. Labels such as "white hat," "hero" or "whistleblower" are interpretations; this page uses them only as section groupings and describes conduct instead.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Give readers a companion to the [Kevin Mitnick Investigation](./kevin-mitnick-investigation.md) that covers his contemporaries, the people who pursued or followed him, and the researchers whose work changed how defenders disclose, patch and test. Every profile ends with a defensive lesson you can apply to a current environment.
 
@@ -23,7 +24,8 @@ Give readers a companion to the [Kevin Mitnick Investigation](./kevin-mitnick-in
 | Discuss juvenile offenders & rehabilitation | [Youthful Offenders & Second Acts](#youthful-offenders--second-acts) |
 | Study an insider who betrayed an investigation | [Cautionary Case: The Informant Who Ran The Ring](#cautionary-case-the-informant-who-ran-the-ring) |
 
-## Quick Reference
+<a id="quick-reference"></a>
+## ⚡ Quick Reference
 
 | Person | Era | Best Known For | Legal Outcome |
 |---|---|---|---|
@@ -427,7 +429,8 @@ Unlike Mitnick, whose accounts emphasize curiosity and challenge, these figures 
 3. For McKinnon and Lamo, list what is documented by a court, what is an allegation and what is self-reported.
 4. Pick one "Defensive lesson" and write a validation test for your own environment, with a pass/fail criterion.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Kevin Mitnick Investigation](./kevin-mitnick-investigation.md)
 - [Morris Worm (1988)](./morris-worm-1988.md)
@@ -439,4 +442,6 @@ Unlike Mitnick, whose accounts emphasize curiosity and challenge, these figures 
 
 ---
 
-[Back To Historical Collection](./history-of-cybersecurity.md) · [Case Studies](./README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

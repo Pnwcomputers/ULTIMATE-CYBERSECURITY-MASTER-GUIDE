@@ -51,9 +51,16 @@ _★ General reference, OWASP restructures individual test IDs periodically, so 
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Checklists section index
 - [../Mobile/README.md](../Mobile/README.md) - Mobile security section (Android/iOS pentesting, NetHunter platform)
 - [../Mobile/mobile_pentest_sop.md](../Mobile/mobile_pentest_sop.md) - Engagement-level SOP for mobile platform pentesting
 - [Mobile Verification Toolkit (MVT): Authorized Forensic Triage](../Mobile/mvt-forensic-triage.md)
 - [Web Application Penetration Testing Methodology](../WebAppSecurity/methodology.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

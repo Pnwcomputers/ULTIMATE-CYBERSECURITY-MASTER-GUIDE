@@ -43,7 +43,7 @@ Turn "I need a real sample of family X" into a safe, documented workflow that
 ends in something defensive: a YARA rule, a Sigma/SIEM detection, an IOC set,
 or a write-up.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - You need a known sample to practice in [Ghidra](./ghidra-guide-index.md)
 - Writing or testing [YARA](https://github.com/VirusTotal/yara) rules against real families
@@ -245,7 +245,8 @@ with real samples as the collection source.
 
 ---
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [vx-underground](https://vx-underground.org)
 - [vx-underground on GitHub](https://github.com/vxunderground)
@@ -254,7 +255,8 @@ with real samples as the collection source.
 - [Lenny Zeltser: How to share malware samples with other researchers](https://zeltser.com/share-malware-with-researchers)
 - [MITRE ATT&CK](https://attack.mitre.org/)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Reverse Engineering index](./README.md)
 - [Ghidra Master Guide](./ghidra-guide-index.md)
@@ -265,4 +267,7 @@ with real samples as the collection source.
 - [GLOSSARY.md](../GLOSSARY.md)
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -9,7 +9,8 @@
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [What is LOLB?](#what-is-lolb)
 2. [Execution Techniques](#execution-techniques)
@@ -33,7 +34,7 @@ Covers LOLBin behavior categories, defensive telemetry, LOLDrivers, hunting idea
 ## 🏆 Goal
 A defender can recognize abnormal use of trusted binaries and correlate process, file, registry, network, and identity evidence.
 
-## 📋 When to Use
+## 📋 When To Use
 When triaging suspicious signed binaries, reviewing application-control coverage, or building detection logic.
 
 ## What is LOLB?
@@ -259,7 +260,8 @@ Add-MpPreference -AttackSurfaceReductionRules_Ids "d1e49aac-8f56-4280-b9ba-993a6
 
 ---
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [LOLBAS Project](https://lolbas-project.github.io/)
 - [LOLDrivers](https://www.loldrivers.io/)
@@ -270,10 +272,17 @@ Add-MpPreference -AttackSurfaceReductionRules_Ids "d1e49aac-8f56-4280-b9ba-993a6
 - [Sysmon Configuration](https://github.com/SwiftOnSecurity/sysmon-config)
 - [WDAC Policy Wizard](https://webapp-wdac-wizard.azurewebsites.net/)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Tradecraft section index
 - [av-edr-evasion.md](av-edr-evasion.md) - LOLBins as a component of broader evasion strategy
 - [active-directory.md](active-directory.md) - LOLBins used in AD lateral movement
 - [../Checklists/Defense-Evasion.md](../Checklists/Defense-Evasion.md) - Defense evasion checklist including LOLBin techniques
 - [../Checklists/AppLocker.md](../Checklists/AppLocker.md) - AppLocker bypass checklist (complementary to this file)
 - [Persistence Checklist](../Checklists/Persistence.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

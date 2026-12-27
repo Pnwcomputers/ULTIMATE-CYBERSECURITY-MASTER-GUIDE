@@ -11,7 +11,8 @@
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [AD Architecture Overview](#ad-architecture-overview)
 2. [Enumeration & Reconnaissance](#enumeration--reconnaissance)
@@ -35,7 +36,7 @@ The full-depth AD attack/defense reference - where [ultimate_cybersecurity_maste
 ## 🏆 Goal
 A red teamer can execute a full AD compromise chain (enumeration through domain persistence) and a blue teamer can detect and harden against each stage using the same file.
 
-## 📋 When to Use
+## 📋 When To Use
 During AD-focused engagements or assessments, or when building detection/hardening controls against Kerberos abuse, credential attacks, or privilege escalation in a Windows domain.
 
 ## AD Architecture Overview
@@ -475,7 +476,8 @@ flowchart LR
 For current behavior and prerequisites, consult Microsoft's [Credential Guard](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/), [Protected Users](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group), [Windows LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview), [krbtgt recovery](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password), [SMB signing](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/overview-server-message-block-signing), and [LDAP channel-binding guidance](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding).
  
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [BloodHound](https://github.com/SpecterOps/BloodHound)
 - [PowerView / PowerSploit](https://github.com/PowerShellMafia/PowerSploit)
@@ -494,7 +496,8 @@ For current behavior and prerequisites, consult Microsoft's [Credential Guard](h
 
 **See also:** [Cloud Identity Security](../Cloud/Identity/README.md) for Entra ID, AWS and Google Cloud identity hardening, log sources and incident response.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Tradecraft section index
 - [c2-frameworks.md](c2-frameworks.md) - C2 that executes AD post-exploitation
 - [lolbins-lolbas.md](lolbins-lolbas.md) - LOLBins used in AD lateral movement
@@ -504,4 +507,6 @@ For current behavior and prerequisites, consult Microsoft's [Credential Guard](h
 
 ---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

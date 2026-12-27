@@ -10,7 +10,8 @@ This guide explains how to **retain context safely** and **react to events predi
 
 > **Safety rule:** A model's memory or prose is not an access-control system. Hooks, scheduled jobs, webhooks and tool integrations must be permissioned and audited in the host system. Treat external logs, messages, websites and retrieved documents as untrusted data.
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 | Topic | Use It To |
 |---|---|
@@ -337,4 +338,6 @@ For a complete, measurable phase plan, see [Milestones & Acceptance Criteria](mi
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

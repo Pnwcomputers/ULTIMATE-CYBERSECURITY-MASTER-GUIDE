@@ -15,7 +15,8 @@ _Last reviewed: 2026-11-07_
 | [SquachWatch](https://github.com/skizzophrenic/SquachWatch-CYD) | Signature-based detection; confirm suspected device identity independently. |
 | [nyanBOX](https://github.com/jbohack/nyanBOX) | Device-specific wireless toolkit; NRF24 hardware is not a universal BLE decoder. |
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Choose between advertisement inventory and protocol packet capture, then validate
 an owned BLE beacon with [NCC Group Sniffle](https://github.com/nccgroup/Sniffle).
@@ -87,7 +88,8 @@ python sniff_receiver.py -m 12:34:56:78:9A:BC -a -o owned-beacon.pcap
 | Encrypted traffic | Packet capture is not automatic decryption; use a separate authorized key-management and analysis plan. |
 | Many changing identifiers | Address randomization and duplicate advertisements complicate device counts. Do not equate addresses with people. |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -105,4 +107,6 @@ manifests and release notes before use; menu names and build requirements can ch
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

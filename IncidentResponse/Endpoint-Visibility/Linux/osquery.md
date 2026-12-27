@@ -13,7 +13,7 @@ Covers: osquery installation (Linux/macOS/Windows), osqueryd configuration (sche
 ## 🏆 Goal
 Deploy osquery as a host-based security monitoring tool that enables SQL-based querying of system state for incident response triage, threat hunting, and compliance monitoring.
 
-## 📋 When to Use
+## 📋 When To Use
 - Setting up host-based monitoring on Linux servers for SOC visibility
 - Writing osquery queries to hunt for specific attacker behaviors
 - Triage: querying a suspected compromised host for IOCs
@@ -54,7 +54,7 @@ This guide covers osquery on Windows and Linux. Package availability and table s
 
 ---
 
-## 📋 Prerequisites
+## 🧰 Prerequisites
 
 ### Supported Operating Systems
 
@@ -1090,7 +1090,8 @@ Fleet endpoint paths and certificate handling depend on the server/proxy deploym
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Commands
 
@@ -1145,8 +1146,15 @@ Fleet endpoint paths and certificate handling depend on the server/proxy deploym
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [auditd_syslog.md](auditd_syslog.md) - Kernel-level auditing to pair with osquery
 - [../Windows/sysmon.md](../Windows/sysmon.md) - Windows equivalent endpoint visibility
 - [../../SIEM/wazuh.md](../../SIEM/wazuh.md) - Wazuh can ingest osquery results
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

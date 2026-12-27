@@ -45,4 +45,14 @@ A portable field system separates operator management from sensor work, a contro
 
 ## Recommended Reading
 
-[Proxmox traffic visibility](../../Homelab/proxmox-security-monitoring-visibility.md) · [Wireless surveying](../../Wardriving/README.md) · [Evidence workflow](EVIDENCE_AND_PRIVACY.md) · [Private/public boundary](PUBLISHING_AND_RELEASE.md).
+## 📎 See Also
+
+- [Proxmox traffic visibility](../../Homelab/proxmox-security-monitoring-visibility.md)
+- [Wireless surveying](../../Wardriving/README.md)
+- [Private/public boundary](PUBLISHING_AND_RELEASE.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

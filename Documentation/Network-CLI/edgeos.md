@@ -48,9 +48,16 @@ This stages and discards a change; it is not a production deployment. For an app
 
 Keep a protected off-device configuration archive through the supported backup workflow. The usual boot configuration is /config/config.boot; it can include secrets. Confirm compatibility before restore. Use the documented archive/rollback process or restore the original setting and commit/save only after approval. Do not assume reboot is a safe rollback.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [Operational and configuration modes](https://help.uisp.com/hc/en-us/articles/22591199766551-EdgeRouter-Configuration-and-Operational-Mode)
 - [Configuration archive and management](https://help.uisp.com/hc/en-us/articles/22591188157079-EdgeRouter-Archiving-and-Managing-the-Configuration-Files)
 - [Interface configuration](https://help.uisp.com/hc/en-us/articles/22591218187543-EdgeRouter-How-to-Configure-an-Interface)
 - [Operational commands from scripts](https://help.uisp.com/hc/en-us/articles/22591243128215-EdgeRouter-Run-Operational-Mode-Command-from-Scripts)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

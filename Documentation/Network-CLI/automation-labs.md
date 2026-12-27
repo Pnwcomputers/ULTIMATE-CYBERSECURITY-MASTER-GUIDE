@@ -30,3 +30,9 @@ In a real workflow, first validate data provenance, completeness, device identit
 ## Verification status
 
 Offline tests are included for CI or local execution; no live equipment is required. Device-specific collection and parsing are out of scope.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

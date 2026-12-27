@@ -16,7 +16,7 @@ An expanded operational procedure aligned conceptually with [NIST SP 800-61r3](h
 
 Provide an auditable incident-response **starting template** with named owners, decisions, evidence and improvement checks. A template, software list or diagram does not by itself prove NIST/ISO compliance, insurance eligibility or response effectiveness.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Mature SOCs with a defined toolchain who need the specific-tool version rather than the generic quick-reference
 - Organizations that must demonstrate NIST SP 800-61 / ISO 27035 alignment for compliance, audit, or cyber insurance purposes
@@ -237,8 +237,15 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Security research in isolated lab environments.
 
 ---
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - PlayBooks section index
 - [Incident Response Playbook](./BlueTeam_IncResp_Simple.md)
 - [Ransomware Response Playbook](./ransomware-response-playbook.md)
 - [SOP: Phishing Email Analysis](./sop_phishing_analysis.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

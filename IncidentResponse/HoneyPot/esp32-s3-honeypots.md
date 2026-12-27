@@ -119,10 +119,13 @@ The [Wazuh honeypot guide](./wazuh-honeypot-integration.md) covers actual OpenCa
 - Do deauth “detections” agree with fixed-channel packet captures and trusted AP/client events, not merely self-disconnect reason codes?
 - Do serial or Hub events carry source and timestamps that are explicitly marked **unverified telemetry**?
 
-## Related guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 [ESP32 Overview](./esp32-diy-honeypots.md) · [Raspberry Pi Decoys](./raspberry-pi-honeypot-lab.md) · [DIY HTTP Decoy](./diy-sensor-lab.md) · [Wazuh Honeypot Reporting](./wazuh-honeypot-integration.md) · [Wi-Fi Deauthentication Analysis](../../Documentation/wifi-deauthentication-detection.md)
 
 ---
 
-[Honeypot Index](./readme.md) | [Incident Response](../README.md) | [Master Index](../../README.md)
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

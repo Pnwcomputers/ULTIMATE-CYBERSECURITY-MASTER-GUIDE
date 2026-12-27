@@ -178,22 +178,22 @@ Grant access to a principal set such as `principalSet://iam.googleapis.com/proje
 - [ ] Trusts are re-checked after a repository rename or transfer and when moving to immutable subjects.
 - [ ] Federated sign-ins are monitored (Entra `AADServicePrincipalSignInLogs` with `FederatedCredentialId`; CloudTrail `AssumeRoleWithWebIdentity`; Google Cloud audit logs for the impersonated service account).
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Identity log sources](identity-log-sources.md)
 - [Token theft & session revocation](token-theft-and-session-revocation.md)
 - [Software supply-chain assessment](../../ContainerSecurity/software-supply-chain-assessment.md)
 - [CI/CD threat model & GitHub Actions](../../ContainerSecurity/ci-cd-threat-model-and-github-actions.md) - the workflow side of OIDC federation
 - [Workload identity & secrets](../../ContainerSecurity/workload-identity-and-secrets.md) - Kubernetes ServiceAccount tokens and cloud workload identity
-
----
-
-## Related Files
-
 - [README.md](README.md) - Cloud identity section index
 - [detections/README.md](detections/README.md) - Identity detection rules
 - [../azure.md](../azure.md) - Entra roles and Azure RBAC
 - [../README.md](../README.md) - Cloud Security section index
 
 ---
-[⬅️ Cloud Identity index](README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

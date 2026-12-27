@@ -52,14 +52,14 @@ flowchart TD
 
 ## Linux lab verification (non-destructive)
 
-~~~bash
+```bash
 # Debian/Ubuntu, where approved to install lab tooling:
 sudo apt install fido2-tools
 # List detected FIDO authenticators without resetting them:
 fido2-token -L
 # Optional: list attached USB devices
 lsusb
-~~~
+```
 
 For alternate distributions, use their package manager and current libfido2 instructions. On Linux, follow the upstream [Solo 2 udev rule](https://github.com/solokeys/solo2/blob/main/cli/70-solo2.rules) if device permissions require it. Device enumeration confirms connectivity, **not** hardware authenticity, firmware integrity or FIDO certification.
 
@@ -67,9 +67,9 @@ OATH/PIV/OpenPGP are separate smart-card (CCID) apps. On Linux they may also req
 
 For supported Solo 2 OpenPGP app configurations, a separate read-only probe is:
 
-~~~bash
+```bash
 gpg --card-status
-~~~
+```
 
 This requires GnuPG and the relevant supported OpenPGP application; a failure does not necessarily mean FIDO2 is broken. Do not initialize or erase a card merely to test presence.
 
@@ -88,10 +88,10 @@ This requires GnuPG and the relevant supported OpenPGP application; a failure do
 
 On a compatible OpenSSH + FIDO host, a test key can be created using:
 
-~~~bash
+```bash
 # Test environment only; this creates a local SSH identity requiring a compatible key.
 ssh-keygen -t ed25519-sk -C "lab-fido2-auth"
-~~~
+```
 
 Not all firmware/platform combinations support this algorithm. Follow the prompts, **do not overwrite an existing identity**, and validate backup access before making an SSH server key-only. Do not equate SSH hardware-key enrollment with FIDO website enrollment.
 
@@ -114,7 +114,8 @@ Not all firmware/platform combinations support this algorithm. Follow the prompt
 - [ ] Review FIDO certification using the **exact** certified model and revision
 - [ ] Confirm OpenPGP/PIV are managed as distinct credential systems, if used
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [FIDO2, WebAuthn, passkeys and L1/L2/L3 certification](./security-keys-passkeys.md)
 - [Encrypted drives and storage](./encrypted-storage.md)
@@ -125,4 +126,6 @@ Not all firmware/platform combinations support this algorithm. Follow the prompt
 
 ---
 
-[Section Index](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

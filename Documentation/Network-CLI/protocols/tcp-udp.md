@@ -102,7 +102,8 @@ Analysis fields are Wireshark's inference from what the capture point saw. Offlo
 - Retransmissions and duplicate ACKs indicate loss; zero windows indicate a slow receiver. They need different fixes: [performance playbook](../troubleshooting/performance.md).
 - A SYN seen leaving on one firewall interface and the SYN-ACK returning on another is asymmetric routing: [NAT playbook](../troubleshooting/nat.md).
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293)
 - [RFC 768](https://www.rfc-editor.org/rfc/rfc768)
@@ -111,4 +112,7 @@ Analysis fields are Wireshark's inference from what the capture point saw. Offlo
 - [Wireshark TCP display filter reference](https://www.wireshark.org/docs/dfref/t/tcp.html)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

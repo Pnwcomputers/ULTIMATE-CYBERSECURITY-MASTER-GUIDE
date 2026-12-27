@@ -19,7 +19,7 @@ Organized by filter type: core protocol filters, port-based filters, IP/subnet f
 ## 🏆 Goal
 Serve as a field reference for copy-paste-ready Wireshark filters during live network analysis, security assessments, and lab exercises - reducing time spent looking up syntax during active captures.
 
-## 📋 When to Use
+## 📋 When To Use
 - Live packet analysis during penetration tests or incident response
 - Analyzing brute-force/exfiltration traffic from tools like Bjorn (blue-team detection)
 - Capturing and inspecting BLE, Bluetooth, or Zigbee traffic alongside hardware tools
@@ -40,7 +40,7 @@ Serve as a field reference for copy-paste-ready Wireshark filters during live ne
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [Capture Methods](#-capture-methods)
@@ -62,7 +62,7 @@ Serve as a field reference for copy-paste-ready Wireshark filters during live ne
 
 ---
 
-## 🎯 Overview
+## 🧭 Overview
 
 This document provides a **comprehensive Wireshark filter reference** compiled from real-world network analysis, security assessments, and homelab operations. It covers display filters, capture filters, remote streaming, and protocol-specific analysis for wireless, Bluetooth, and IoT traffic.
 
@@ -742,7 +742,8 @@ Tips, caveats, hardware requirements
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [hcxtoolshashcat.md](hcxtoolshashcat.md) - hcxpcapngtool for converting WiFi captures to Hashcat format; Wireshark for verifying the EAPOL frames
 - [Aircrack-ng_Commands.md](Aircrack-ng_Commands.md) - Aircrack-ng captures the .cap files that Wireshark can open and analyze
 - [bjorn_pi.md](bjorn_pi.md) - Bjorn's brute-force and exfiltration traffic is exactly what Wireshark blue-team exercises analyze
@@ -774,3 +775,9 @@ Tips, caveats, hardware requirements
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

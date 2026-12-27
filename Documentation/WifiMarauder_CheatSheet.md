@@ -18,7 +18,7 @@ Organized in two phases: on-device capture using the Marauder menu system (AP sc
 ## 🏆 Goal
 Capture WPA2 handshakes and PMKIDs from target networks (authorized testing only), transfer the `.pcapng` to a Linux workstation, and crack the pre-shared key with Hashcat.
 
-## 📋 When to Use
+## 📋 When To Use
 - Authorized WiFi security assessments requiring a small, portable capture device
 - On-site handshake capture when a Kali laptop would be conspicuous
 - Wardriving with GPS-tagged AP discovery
@@ -150,7 +150,8 @@ scope, and see [LEGAL.md](../LEGAL.md).
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [WiFiMarauder_Guide.md](WiFiMarauder_Guide.md) - Full Marauder guide: hardware selection, firmware installation, advanced attack scenarios
 - [hcxtoolshashcat.md](hcxtoolshashcat.md) - Complete hcxtools + Hashcat mode 22000 cracking workflow
@@ -159,3 +160,8 @@ scope, and see [LEGAL.md](../LEGAL.md).
 - [evil_m5.md](evil_m5.md) - M5Cardputer Evil-M5Project: keyboard-driven WiFi attack platform (sibling to Marauder)
 - [pwnagotchi_cheatsheet.md](pwnagotchi_cheatsheet.md) - Pwnagotchi: passive handshake capture on Pi (same pcapng output format)
 
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

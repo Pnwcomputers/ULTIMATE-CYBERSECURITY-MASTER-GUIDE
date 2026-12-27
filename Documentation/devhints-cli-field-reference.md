@@ -282,3 +282,9 @@ metadata when checked; this page is **not a mirror, transcription or bulk import
 of upstream cheat sheets. Commands represent common CLI syntax, not an
 endorsement that every example fits every platform. Check upstream/official
 docs when the installed version differs.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

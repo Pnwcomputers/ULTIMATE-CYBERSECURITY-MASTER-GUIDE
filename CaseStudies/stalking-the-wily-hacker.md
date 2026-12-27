@@ -105,7 +105,8 @@ Historical decisions to continue monitoring a compromised production system are 
 
 **Continue the historical learning path:** [History of Cybersecurity & Landmark Investigations](./history-of-cybersecurity.md) · [Morris Worm](./morris-worm-1988.md) · [Moonlight Maze](./moonlight-maze.md) · [Operation Sundevil](./operation-sundevil-1990.md).
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Guide | Application |
 |---|---|
@@ -140,4 +141,6 @@ Historical decisions to continue monitoring a compromised production system are 
 
 ---
 
-[Back To Case Studies](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

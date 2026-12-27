@@ -114,6 +114,13 @@ Only anonymized fixture outputs, SHA-256 checksums of synthetic data, public doc
 
 This is the starting work product for [issue #190](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/190). The issue is **not closed** until specific hardware/vendor/SIEM tests have been performed and reviewed by an authorized operator.
 
+## 📎 See Also
+
+- [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+- [Maintenance Operations](../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md)
+
 ---
 
-[Documentation Index](README.md) · [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Maintenance Operations](../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

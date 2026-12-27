@@ -107,7 +107,8 @@ Inner addresses inside GRE and VXLAN are dissected too, so `ip.addr` matches bot
 - VXLAN traffic arriving with the wrong VNI or from an unexpected source address is a segmentation finding, because VXLAN has no authentication of its own.
 - A GRE or VXLAN underlay that hashes all traffic to one path usually has a device that ignores the outer UDP source port or cannot see into protocol 47.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 2784](https://www.rfc-editor.org/rfc/rfc2784)
 - [RFC 2890](https://www.rfc-editor.org/rfc/rfc2890)
@@ -116,4 +117,7 @@ Inner addresses inside GRE and VXLAN are dissected too, so `ip.addr` matches bot
 - [Wireshark WireGuard display filter reference](https://www.wireshark.org/docs/dfref/w/wg.html)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

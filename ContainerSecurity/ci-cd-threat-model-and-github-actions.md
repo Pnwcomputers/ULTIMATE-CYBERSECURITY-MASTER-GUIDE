@@ -25,7 +25,7 @@ Let a reader review or write a workflow that runs untrusted pull request code wi
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Threat Model](#threat-model)
 - [Token Permissions](#token-permissions)
@@ -36,7 +36,7 @@ Let a reader review or write a workflow that runs untrusted pull request code wi
 - [Secrets Handling](#secrets-handling)
 - [Linting Workflows](#linting-workflows)
 - [Review Checklist](#review-checklist)
-- [See also](#see-also)
+- [See Also](#-see-also)
 
 ---
 
@@ -208,7 +208,9 @@ A local offline run against this repository's `.github/workflows/` on 2026-11-28
 
 ---
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [OWASP Cheat Sheet Series](../WebAppSecurity/owasp-cheat-sheet-series.md#supply-chain-cicd-containers--infrastructure): CI/CD and GitHub Actions cheat sheets
 - [Supply-chain tooling lab](labs/supply-chain/README.md): the sample workflows and observed lint output
@@ -216,11 +218,12 @@ A local offline run against this repository's `.github/workflows/` on 2026-11-28
 - [SBOM & dependency analysis](sbom-and-dependency-analysis.md): scanner exit codes for pipeline gates
 - [Conditional access & workload identities](../Cloud/Identity/conditional-access-and-workload-identities.md): cloud-side OIDC trust for GitHub Actions
 - [OWASP Top 10](../WebAppSecurity/owasp-top-10.md): A03 Software Supply Chain Failures
-
-## Related Files
 - [README.md](README.md) - Container & Kubernetes Security section index
 - [software-supply-chain-assessment.md](software-supply-chain-assessment.md) - Assessment engagement workflow
 - [../Cloud/Identity/README.md](../Cloud/Identity/README.md) - Identity & cloud security section
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

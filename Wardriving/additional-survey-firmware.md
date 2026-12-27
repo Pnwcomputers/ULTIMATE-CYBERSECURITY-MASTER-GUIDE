@@ -6,7 +6,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 These are distinct implementations, not aliases of JCMK C5 Wardriver, Piglet or
 Biscuit. Use this selection/setup reference with the [field workflow](./field-workflow.md)
@@ -61,7 +62,8 @@ and schematic for a historical bench build; assess the documented hardware fault
 before powering it. No dedicated browser installer was verified for these three
 primary upstreams. A third-party flasher listing does not change that finding.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -78,4 +80,6 @@ release's target manifest and recovery instructions, and preserve original logs.
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

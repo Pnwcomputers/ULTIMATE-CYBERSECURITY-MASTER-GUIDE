@@ -155,7 +155,8 @@ Disable the affected integration or credential; preserve tamper-resistant logs; 
 
 **Review boundary:** This guide and its three diagrams are conceptual. No agent execution, live MCP integration, outbound evaluation request, policy-engine deployment or security evaluation was performed. A completed checklist documents readiness evidence; it does not certify security.
 
-## Related Guides & Primary Sources
+<a id="related-guides--primary-sources"></a>
+## 📎 See Also & Sources
 
 [MCP & Permissions](mcp-tooling-and-permissions.md) · [Security Evals](llm-security-evaluation-promptfoo.md) · [AI Evaluations](ai-evaluation-and-regression-testing.md) · [Security Operations](ai-security-operations-workflows.md) · [Context Engineering](context-engineering-and-memory.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
@@ -163,4 +164,6 @@ References: [OWASP Agentic Applications 2026](https://genai.owasp.org/resource/o
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

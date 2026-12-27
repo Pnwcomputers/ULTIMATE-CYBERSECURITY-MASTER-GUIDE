@@ -126,7 +126,8 @@ Standard WebAuthn sign-in uses a signed challenge; a normal account credential i
 
 Selected multi-protocol devices also support **OpenPGP** or **PIV**, with their own software, key-management, and recovery requirements. Check the token, host version, boot environment, PIN/touch policy, and recovery compatibility before enrollment. Test an independent disk-recovery method on a disposable volume before relying on a token; a backup key registered for a website is not automatically enrolled for disk unlock. See [SoloKeys](./solokeys-guide.md) and [Encrypted Storage](./encrypted-storage.md).
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [FIDO Alliance specifications (FIDO2 / WebAuthn / CTAP)](https://fidoalliance.org/specifications/)
 - [FIDO authenticator security levels](https://fidoalliance.org/security-certification-authenticator-security-levels/)
@@ -137,7 +138,8 @@ Selected multi-protocol devices also support **OpenPGP** or **PIV**, with their 
 - [systemd-cryptenroll: supported tokens and LUKS2 requirements](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html)
 - [Yubico firmware lifecycle and update limits](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [EUCLEAK 2024 Case Study](../CaseStudies/hardware/eucleak-yubikey-2024.md) - Physical ECDSA side channel, affected token versions and vendor guidance
 - [Zero Trust Architecture](../Hardening/zero-trust-architecture.md)
@@ -149,4 +151,6 @@ Selected multi-protocol devices also support **OpenPGP** or **PIV**, with their 
 
 ---
 
-[Section Index](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

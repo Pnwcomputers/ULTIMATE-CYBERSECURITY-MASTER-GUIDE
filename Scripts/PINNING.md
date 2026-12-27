@@ -92,3 +92,9 @@ This fix restores a safely tracked manifest and testable supply-chain controls; 
   (`pip-compile --generate-hashes`) and install with `--require-hashes`.
 * `pnwc_install_tools.sh` still runs as root for system package and `/opt`
   installs; the OSINT installer refuses to run as root.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

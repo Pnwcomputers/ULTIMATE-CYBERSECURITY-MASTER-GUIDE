@@ -31,11 +31,19 @@ In a lab, choose a spare interface, record its description, enter configure, sta
 
 Do not reuse EdgeOS or older VyOS firewall examples without checking the release-specific configuration tree.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [Rolling CLI reference](https://docs.vyos.io/en/rolling/cli.html)
 - [Quick start](https://docs.vyos.io/en/rolling/quick-start.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [MikroTik RouterOS v7 CLI Instructions & Reference](./mikrotik-routeros.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

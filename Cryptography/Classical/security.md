@@ -70,7 +70,8 @@ unicodedata.normalize("NFKC", "ʜᴀᴄᴋ")       # -> 'ʜᴀᴄᴋ' (unchanged
 
 [← Cryptanalysis](cryptanalysis.md) · [🏠 Classical Index](README.md)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [../applied-crypto.md](../applied-crypto.md) - correct password storage
 - [../../Documentation/hcxtoolshashcat.md](../../Documentation/hcxtoolshashcat.md) - hashcat rule-based attacks in practice
@@ -79,4 +80,7 @@ unicodedata.normalize("NFKC", "ʜᴀᴄᴋ")       # -> 'ʜᴀᴄᴋ' (unchanged
 - [../../GLOSSARY.md](../../GLOSSARY.md) - acronyms
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

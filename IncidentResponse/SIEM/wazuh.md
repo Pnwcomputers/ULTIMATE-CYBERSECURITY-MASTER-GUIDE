@@ -15,7 +15,7 @@ Covers the Wazuh 4.14 Docker stack, agent enrollment, log collection and file in
 ## 🏆 Goal
 Deploy Wazuh as a unified SIEM/XDR platform that combines log management, endpoint detection, vulnerability assessment, and compliance monitoring in a single open-source solution.
 
-## 📋 When to Use
+## 📋 When To Use
 - Building a comprehensive SIEM/XDR stack for a homelab or small organization
 - Needing compliance monitoring (PCI-DSS, CIS, GDPR) alongside threat detection
 - Setting up endpoint agent-based monitoring across mixed Windows/Linux environments
@@ -27,7 +27,7 @@ This guide covers deploying the Wazuh Manager using Docker and installing agents
 
 ---
 
-## 📋 Prerequisites
+## 🧰 Prerequisites
 
 ### Server Requirements
 
@@ -447,7 +447,8 @@ Select a supported target release. Review [Wazuh's Docker upgrade instructions](
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Docker Commands
 
@@ -470,7 +471,8 @@ Select a supported target release. Review [Wazuh's Docker upgrade instructions](
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../README.md](../README.md) - IncidentResponse section index
 - [elk_stack.md](elk_stack.md) - separate Elastic Stack deployment reference
 - [splunk.md](splunk.md) - Splunk as Wazuh SIEM alternative
@@ -504,3 +506,9 @@ flowchart LR
     G[Untrusted networks] -. blocked .-> D
     G -. blocked .-> E
 ```
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

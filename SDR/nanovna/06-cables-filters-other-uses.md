@@ -30,14 +30,14 @@ Cover cable delay and fault location, loss, filters, components, coupling, and b
 
 Characterize the measured RF path with its setup and limitations documented.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Checking coax, connectors, attenuators, or filters.
 - Investigating a cable fault or building a baseline library.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [6.1 TDR — Time Domain Reflectometry](#61-tdr--time-domain-reflectometry)
 - [6.2 Measuring an unknown cable's velocity factor and length](#62-measuring-an-unknown-cables-velocity-factor-and-length)
@@ -488,3 +488,9 @@ speculation, and beats a customer's description of the symptom.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

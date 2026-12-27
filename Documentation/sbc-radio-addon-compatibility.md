@@ -142,7 +142,8 @@ dmesg | tail -n 50
 | Radio transmission fails | Legal band, antenna matching, module capability, GPIO/firmware support; do not force retries |
 | Pi reboots with two radios attached | USB current limits, battery, heat, connector integrity |
 
-## Sources & Related Repository Guides
+<a id="sources--related-repository-guides"></a>
+## 📎 See Also & Sources
 
 | Source | Why It Matters |
 |---|---|
@@ -159,6 +160,10 @@ dmesg | tail -n 50
 | [Cyberdeck Portable Wireless Devices](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md) | Portable build/integration & evidence |
 | [LAN TAPs & Network Visibility](./network-taps-and-packet-visibility.md) | Wired Ethernet capture path |
 
+- [Hardware Hacking](../HardwareHacking/README.md)
+
 ---
 
-[Documentation Index](./README.md) | [Hardware Hacking](../HardwareHacking/README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

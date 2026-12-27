@@ -55,7 +55,8 @@ Current app descriptions mention exclusion zones, device blacklists and `_nomap`
 
 Device names such as cameras, tracking tags or unusual access points may be inferred heuristically; **do not use them alone as evidence** a device is surveilling anyone.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Symptom | Likely cause / check |
 | --- | --- |
@@ -66,16 +67,20 @@ Device names such as cameras, tracking tags or unusual access points may be infe
 | No export / upload counts | Verify run actually saved and is compatible with service formats |
 | Upload failed | Check consent, API token, service limits, network, per-service receipt |
 
-## Official sources
+<a id="official-sources"></a>
+## 📚 References
 
 - [Wardrive Go Android](https://play.google.com/store/apps/details?id=com.rocketgod.wardrive)
 - [Wardrive Go iOS](https://apps.apple.com/us/app/wardrive-go/id6783390938)
 - [RocketGod iosESP](https://rocketgod.dev/iosESP)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 [Kismet](./kismet.md) for Linux/monitor adapters · [Biscuit](./biscuit.md) for phone + dedicated C5 · [Privacy and exports](./data-handling.md)
 
 ---
 
-[Back to Wardriving](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

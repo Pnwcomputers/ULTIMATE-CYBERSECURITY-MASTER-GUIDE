@@ -20,7 +20,7 @@ A named-tool, enterprise-scale exercise framework: MITRE-mapped attack simulatio
 
 Produce measurable, repeatable purple team exercises across the full attack lifecycle (initial access through cleanup) with defensible metrics and after-action reports suitable for tracking detection coverage improvement over time.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Running formal, scheduled purple team exercises across an enterprise environment (not a single lab machine)
 - Needing to report exercise outcomes and detection-coverage metrics to security leadership
@@ -177,10 +177,17 @@ For verified results, use the [offline canary validator](../Documentation/CANARY
 
 This playbook describes **how to design and evaluate** Purple Team exercises. Its examples are unexecuted reference plans; the documented sensor evidence, benign controls, attribution and human acceptance—not generated text—determine whether a detection can be called validated.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [PlayBooks Index](README.md) — Return to the playbook collection.
 - [Purple Team Detection Validation](purple-team-detection-validation.md) — Narrow, reproducible experiment workflow.
 - [Legal Notice](../LEGAL.md) — Authorization, scope and responsible use.
 - [Purple Team Playbook (Simple)](./PurpleTeam_Simple.md)
 - [Purple Team Playbook - Multi-Platform Scripts](./PurpleTeam_Multi-Scrip.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

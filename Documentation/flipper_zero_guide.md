@@ -38,7 +38,7 @@ Organized by hardware module: Sub-GHz radio, NFC (13.56 MHz), 125kHz RFID, Infra
 ## 🏆 Goal
 Enable IT professionals and penetration testers to use the Flipper Zero effectively across the full range of physical security assessment tasks - from access control badge cloning to wireless handshake capture to BadUSB payload delivery.
 
-## 📋 When to Use
+## 📋 When To Use
 - Physical access control assessments (125kHz RFID/NFC badge reading and cloning)
 - Wireless assessments (Sub-GHz fixed-code replay, WiFi handshake capture via Marauder)
 - USB HID attacks (BadUSB payloads) during authorized red-team engagements
@@ -53,7 +53,8 @@ Enable IT professionals and penetration testers to use the Flipper Zero effectiv
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [Hardware Overview](#1-hardware-overview)
 2. [Firmware](#2-firmware)
@@ -1691,7 +1692,8 @@ clearlist -s         Clear SSID list
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [evil_m5.md](evil_m5.md) - M5Cardputer with Evil-M5Project: complementary ESP32-based WiFi attack tool
 - [bjorn_pi.md](bjorn_pi.md) - Bjorn Pi: network-service brute-force and exfiltration tool (network layer vs. Flipper's RF layer)
@@ -1711,3 +1713,9 @@ clearlist -s         Clear SSID list
 ---
 *Guide version: 1.0 | Last updated: 2026*
 *For the latest version, see the GitHub repository*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

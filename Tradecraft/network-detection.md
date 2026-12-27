@@ -9,7 +9,7 @@ Covers: sensor placement strategy, tcpdump/tshark/Wireshark workflow, Zeek log a
 ## 🏆 Goal
 Enable blue team practitioners to build an effective network detection stack, write actionable detection rules, and perform network forensics investigation on captured traffic.
 
-## 📋 When to Use
+## 📋 When To Use
 - Deploying Zeek + Suricata in a SOC or homelab NSM stack
 - Writing Suricata rules or Zeek scripts for specific threat detection
 - Investigating suspicious network traffic during an incident
@@ -21,7 +21,8 @@ Enable blue team practitioners to build an effective network detection stack, wr
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [Detection Architecture](#detection-architecture)
 2. [Packet Capture Fundamentals](#packet-capture-fundamentals)
@@ -1157,7 +1158,8 @@ foreach ($event in $events) {
 
 ---
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [Security Onion Documentation](https://docs.securityonion.net/)
 - [Zeek Documentation](https://docs.zeek.org/)
@@ -1175,10 +1177,17 @@ foreach ($event in $events) {
 - [Microsoft Defender for Endpoint Advanced Hunting](https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/advanced-hunting-overview)
 - [etl2pcapng](https://github.com/microsoft/etl2pcapng)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Tradecraft section index
 - [c2-frameworks.md](c2-frameworks.md) - C2 framework traffic signatures to detect
 - [active-directory.md](active-directory.md) - AD lateral movement patterns visible at network layer
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark deep-dive reference
 - [../IncidentResponse/network_intrusion.md](../IncidentResponse/network_intrusion.md) - Network intrusion response procedures
 - [VoIP Checklist](../Checklists/voip-checklist.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -136,7 +136,8 @@ For deeper security-specific comparisons, read [Cryptographic Algorithm Parallel
 | Compression safety | Expansion limit behavior on a deliberately **small, bounded** fixture |
 | Anomaly thresholds | Precision, recall and base-rate impact |
 
-## References & Related Repository Work
+<a id="references--related-repository-work"></a>
+## 📎 See Also & Sources
 
 | Resource | Why It Helps |
 |---|---|
@@ -148,4 +149,6 @@ For deeper security-specific comparisons, read [Cryptographic Algorithm Parallel
 
 ---
 
-[Algorithm Index](./README.md) | [Main Index](../README.md) | [Legal](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

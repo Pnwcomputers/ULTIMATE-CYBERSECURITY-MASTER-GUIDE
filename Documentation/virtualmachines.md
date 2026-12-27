@@ -151,7 +151,8 @@ Use security tools only against systems you own or have explicit written authori
 - [Docker bridge networking](https://docs.docker.com/engine/network/drivers/bridge/)
 - [Docker container security](https://docs.docker.com/engine/security/)
 
-## Related files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Documentation index](README.md)
 - [Tor Browser guide](TOR.md)
@@ -165,3 +166,9 @@ Use security tools only against systems you own or have explicit written authori
 ---
 
 _Maintained by: Pacific Northwest Computers (PNWC)_
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -99,7 +99,8 @@ Do not store source identities or private legal advice in a broadly accessible i
 - [Access Now Digital Security Helpline](https://www.accessnow.org/help/) — assistance for at-risk civil society and journalists.
 - [EFF Surveillance Self-Defense](https://ssd.eff.org/) — practical protective guides.
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Press Freedom Index](./README.md)
 - [Device and Network Security](./device-network-protection.md)
@@ -109,4 +110,6 @@ Do not store source identities or private legal advice in a broadly accessible i
 
 ---
 
-[Press Freedom Index](./README.md) | [OPSEC Index](../README.md) | [Master Index](../../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

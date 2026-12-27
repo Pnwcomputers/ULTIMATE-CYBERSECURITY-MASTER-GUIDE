@@ -9,7 +9,7 @@ This is a **resource index, not a procedure** - unlike the other files in this f
 ## 🏆 Goal
 Give you a fast, categorized starting point when you need to add a new tool or reference to your kit - e.g., "I need an ATT&CK-mapped test library" points straight at `atomic-red-team` instead of a generic search.
 
-## 📋 When to Use
+## 📋 When To Use
 - Building out a new blue/red/purple team toolkit from scratch
 - Looking for a specific category of tool (DFIR, offensive recon, purple team exercise frameworks) without knowing exact repo names
 - Periodic toolkit refresh - revisit this list to check for newer/better-maintained alternatives
@@ -84,7 +84,14 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Security research in isolated lab environments.
 
 ---
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - PlayBooks section index
 - [Cybersecurity Operational Playbooks](./cybersecurity_playbooks.md)
 - [Debugging, Testing, Secure Delivery & Maintenance](../Programming/testing-and-delivery.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

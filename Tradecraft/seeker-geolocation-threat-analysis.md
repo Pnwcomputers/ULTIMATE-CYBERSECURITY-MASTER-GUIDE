@@ -65,7 +65,8 @@ If someone unintentionally granted access, revoke the site's permission, close t
 
 Avoid relying on a fixed geolocation accuracy figure or claiming that any site can obtain GPS coordinates silently; user permission and environment matter.
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 - [OPSEC & Privacy](../OPSEC/README.md) — privacy and operational safeguards
 - [Device & Mobile Protection](../OPSEC/press-freedom/device-network-protection.md)
@@ -78,4 +79,6 @@ Avoid relying on a fixed geolocation accuracy figure or claiming that any site c
 
 ---
 
-[Tradecraft Index](./README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

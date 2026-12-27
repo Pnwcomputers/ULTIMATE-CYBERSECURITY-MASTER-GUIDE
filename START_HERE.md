@@ -19,7 +19,7 @@ Routes readers by role and objective (beginner, pentester, OSCP candidate, blue 
 - **Orientation:** When asking "what should I read next for X goal?" rather than looking up a specific command or tool.
 
 
-## 🎯 Quick Start
+## ⚡ Quick Start
 
 **Looking for the PNWC Cyberdeck?** Start at the **[Cyberdeck Public Reference & Project Index](Cyberdeck/README.md)** for the field hardware architecture, authorized assessment workflow, evidence guidance and current status. This companion does not distribute the private application.
 
@@ -367,7 +367,8 @@ See [LEGAL.md](LEGAL.md) for full terms of use.
 
 *Built by [Pacific Northwest Computers](https://www.pnwcomputers.com) | [pnwcomputers.com](https://www.pnwcomputers.com)*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 | Resource | Description |
 |---|---|
@@ -377,3 +378,9 @@ See [LEGAL.md](LEGAL.md) for full terms of use.
 | [Press Freedom & Source Safety](OPSEC/press-freedom/README.md) | Reporter/source digital-security and duress preparation |
 | [Diagram and Image Asset Index](assets/README.md) | Visual walkthroughs and section-specific diagrams |
 | [LEGAL.md](LEGAL.md) | Legal terms before using any technique |
+
+---
+
+<!-- guide-footer -->
+[Master Index](./README.md) | [Start Here](./START_HERE.md) | [Documentation Index](./DOCUMENTATION_INDEX.md) | [Legal Notice](./LEGAL.md)
+<!-- /guide-footer -->

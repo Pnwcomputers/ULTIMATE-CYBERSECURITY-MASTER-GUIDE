@@ -94,11 +94,15 @@ Capture on the outside interface of each endpoint. Negotiation after the first e
 - Changing firewall or NAT rules on the path.
 - Enabling IKE debugging.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [MTU playbook](mtu.md) · [NAT playbook](nat.md) · [Routing playbook](routing.md)
 - [VPN fundamentals](../../VPN.md)
 - [IPsec — IKEv2, ESP & NAT traversal](../protocols/ipsec-ike.md) · [Tunnels — GRE, VXLAN & WireGuard](../protocols/tunnels.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

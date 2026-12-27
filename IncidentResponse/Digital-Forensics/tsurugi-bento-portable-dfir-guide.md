@@ -21,7 +21,7 @@ Covers original download verification, SyMenu's setup and licensed-tool imports,
 
 Move from **an approved incident** to a **documented, limited, integrity-checked collection** without confusing a portable toolbox with a validated forensic acquisition process.
 
-## 📋 When to use
+## 📋 When To Use
 
 - Responding on site to a **running Windows workstation** whose state or incident indicators need rapid review.
 - Recording **processes, current network connections, persistence, key event logs**, and selected host artifacts before shutdown or remediation.
@@ -31,7 +31,8 @@ Move from **an approved incident** to a **documented, limited, integrity-checked
 
 **Not the right choice:** forensic imaging of a powered-off source that must stay read-only, long-running complete forensic examinations, active malware execution, or covert/unconsented access. Use appropriate boot/acquisition media, a hardware write blocker when required, and an isolated analysis workstation.
 
-## Table of contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [Understand Bento versus Tsurugi LAB and Acquire](#1-understand-bento-versus-tsurugi-lab-and-acquire)
 2. [Download, verify, and prepare the kit](#2-download-verify-and-prepare-the-kit)
@@ -555,3 +556,9 @@ Report:
 ---
 
 *Maintained by Pacific Northwest Computers. Source documentation checked October 26, 2026. All command examples are written for an authorized Windows lab/response environment; no claim is made that commands were executed on a specific Bento-equipped machine. Verify the current app versions, vendor licenses, destination identity, collection completeness and custody requirements before operational use.*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

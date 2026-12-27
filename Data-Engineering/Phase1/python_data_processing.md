@@ -35,7 +35,7 @@ Cover streaming iteration, encoding handling, the sharp edges of the `csv` modul
 
 Enable a practitioner to write a processing script that handles a multi-gigabyte input in constant memory, fails loudly on ambiguous data, logs enough to diagnose a production incident, and is covered by tests that run in under a second.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Writing or reviewing any Python script that reads data files and produces output.
 - Diagnosing a job that works on a sample and fails on the full dataset.
@@ -56,7 +56,7 @@ Enable a practitioner to write a processing script that handles a multi-gigabyte
 
 <a id="table-of-contents"></a>
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [🌊 1. Stream, Do Not Load](#1-stream-do-not-load)
 - [🔤 2. Text, Bytes, and Encoding](#2-text-bytes-and-encoding)
@@ -858,3 +858,9 @@ Local checks used Python 3.12.3 on Ubuntu with setuptools from the active virtua
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

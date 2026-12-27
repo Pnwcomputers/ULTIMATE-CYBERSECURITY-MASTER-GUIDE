@@ -207,7 +207,8 @@ powershell -ExecutionPolicy Bypass -File .\install-windows-vm-toolkit.ps1 -Group
 | `Installed (reboot needed)` | Exit code `0x8A150109`, `0x8A15010A` or MSI `3010` |
 | `FAILED 0x...` | Any other exit code; retry with `winget install --id <Id> -e` |
 
-## Verification Record
+<a id="verification-record"></a>
+## ✅ Verification Record
 
 | Check | Result |
 |---|---|
@@ -218,7 +219,8 @@ powershell -ExecutionPolicy Bypass -File .\install-windows-vm-toolkit.ps1 -Group
 | Full install | **Not tested.** No elevated install run has been recorded for either script. |
 | External links | Checked 2026-12-04. The Kroll KAPE page returns 403 to automated checks, so it is not linked directly; the HxD site returned 502 at check time. |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 | Resource | Description |
 |---|---|
@@ -231,4 +233,7 @@ powershell -ExecutionPolicy Bypass -File .\install-windows-vm-toolkit.ps1 -Group
 | [Scripts Index](../Scripts/README.md) | All repository scripts |
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

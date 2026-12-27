@@ -16,7 +16,7 @@ Three-stage procedure: (1) preserve the message and triage user interaction, (2)
 ## 🏆 Goal
 Contain potential compromise within minutes of a report landing, and produce a consistent, minimal evidence trail (headers, URL verdicts, attachment verdicts) for every phishing ticket regardless of which analyst handles it.
 
-## 📋 When to Use
+## 📋 When To Use
 - A user reports a suspicious email via your reporting button/mailbox
 - A SEG (Secure Email Gateway) alert fires on an inbound message
 - As the entry point before escalating to `unauth_access.md` if the phish resulted in a successful login
@@ -68,7 +68,8 @@ Use a dedicated, access-controlled analysis environment. Do not open suspicious 
 
 ---
 *Part of the Incident Response & Log Aggregation Branch*
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [README.md](README.md) - PlayBooks section index
 - [Unauthorized Access](unauth_access.md) - account investigation and containment
@@ -76,5 +77,8 @@ Use a dedicated, access-controlled analysis environment. Do not open suspicious 
 - [Incident Response Playbook (Enhanced)](./BlueTeam_IncResp_Enhanced.md)
 - [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
 
+---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

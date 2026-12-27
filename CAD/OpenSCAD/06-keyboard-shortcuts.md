@@ -142,11 +142,15 @@ Not keyboard shortcuts, but you will type them constantly. Prefix any statement:
 
 ---
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - OpenSCAD 2021.01 source: [menu shortcuts](https://github.com/openscad/openscad/blob/openscad-2021.01/src/MainWindow.ui), [GUI export and render handling](https://github.com/openscad/openscad/blob/openscad-2021.01/src/mainwin.cc), `src/QGLView.cc`
 - OpenSCAD source, `master` as of 2026-11-14: `src/gui/MainWindow.ui`, `src/gui/MainWindow.cc`, `src/gui/QGLView.cc`, `src/core/MouseConfig.h`
 - [OpenSCAD repository](https://github.com/openscad/openscad) · [OpenSCAD Cheat Sheet (language)](https://openscad.org/cheatsheet/)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

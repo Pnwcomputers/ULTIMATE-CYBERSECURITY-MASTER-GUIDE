@@ -9,7 +9,7 @@ Applies threat-modeling questions to embedded systems, including physical access
 ## 🏆 Goal
 Produce a documented, evidence-based threat model that guides authorized assessment and practical design or operational controls.
 
-## 📋 When to Use
+## 📋 When To Use
 - Scoping an authorized hardware security review
 - Designing or procuring an embedded product
 - Reviewing a device lifecycle, debug, update, service, or recovery process
@@ -158,7 +158,8 @@ Keep assumptions separate from observations. Mark an interface as reachable, a k
 
 **References:** [NIST SP 800-160 Vol. 1 Rev. 1](https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final) provides systems security engineering guidance. [NIST SP 800-193](https://csrc.nist.gov/pubs/sp/800/193/final) frames platform firmware resiliency around protection, detection, and recovery. For IoT device capability baselines, see [NISTIR 8259A](https://csrc.nist.gov/pubs/ir/8259/a/final).
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Hardware Security Case Studies](../CaseStudies/README.md) - Onity, Unsaflok, Tesla key-fob and EUCLEAK research to inform physical-access threat models
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals: the physical layer knowledge underlying every threat in this model
 - [JTAGulator.md](JTAGulator.md) - Interface pin-discovery tool; results require verification and do not imply debug access
@@ -175,3 +176,9 @@ Keep assumptions separate from observations. Mark an interface as reachable, a k
 [← Back to Hardware Hacking README](./README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

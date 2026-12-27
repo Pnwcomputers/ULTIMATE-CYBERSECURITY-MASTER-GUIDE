@@ -10,7 +10,7 @@ Covers target-dependent shunt and probe selection, controlled trace collection, 
 ## 🏆 Goal
 Determine whether a documented implementation leaks information under a defined lab setup, preserve enough evidence to reproduce the result, and report both findings and limits.
 
-## 📋 When to Use
+## 📋 When To Use
 - Evaluating a cryptographic implementation on owned or explicitly authorized development hardware
 - Planning measurement setup after reviewing the fundamentals in Chapter 2
 - Learning how collection and preprocessing choices affect leakage analysis
@@ -103,7 +103,8 @@ Some protocols use an absolute t-statistic threshold of 4.5 as a screening heuri
 
 TVLA assesses a statistical difference under a specific test. It does not directly measure key-recovery success or the effectiveness of every countermeasure. See the [NIST workshop listing](https://csrc.nist.gov/events/2011/non-invasive-attack-testing-workshop) and the [TVLA methodology paper](https://www.rambus.com/wp-content/uploads/2015/08/a-testing-methodology-for-side-channel-resistance-validation.pdf), plus the specialist discussion of [applying TVLA to public-key cryptography](https://eprint.iacr.org/2016/513.pdf).
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Chapter4.md](Chapter4.md) - Theory foundation: timing, DPA, CPA, and EM side-channel concepts used in this chapter
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals: target-dependent shunt selection, probe loading, and safe measurement setup
 - [Chapter3.md](Chapter3.md) - Fault injection: a distinct active technique with different measurement and evaluation requirements
@@ -117,3 +118,9 @@ TVLA assesses a statistical difference under a specific test. It does not direct
 [← Chapter 4: Timing & Power Analysis](./Chapter4.md) · [Back to Hardware Hacking README](./README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -30,14 +30,14 @@ Use a consistent setup, sweep, diagnosis, calculation, adjustment, and result se
 
 Adapt the measurement method to your own antenna while recognizing illustrative data.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Practicing with a band-specific example.
 - Comparing a tuning problem with a documented scenario.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [9.1 — 40 m wire dipole @ 7.150 MHz](#91--40-m-wire-dipole--7150-mhz)
 - [9.2 — 20 m dipole: the choke changes the antenna](#92--20-m-dipole-the-choke-changes-the-antenna)
@@ -974,3 +974,9 @@ Feedline one-way loss:             dB @          MHz
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

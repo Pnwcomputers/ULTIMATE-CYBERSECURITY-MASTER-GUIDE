@@ -36,7 +36,14 @@ PowerShell returns objects: filter using Where-Object, select named properties a
 
 Lab: take a read-only snapshot with Get-NetIPConfiguration, Get-NetRoute and Get-NetFirewallProfile. Test one known lab endpoint and compare DNS, route and firewall behavior. Do not reset Winsock, change addresses, disable firewalls or flush DNS as default troubleshooting; use approved change control and a rollback plan.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [NetTCPIP module](https://learn.microsoft.com/en-us/powershell/module/nettcpip/?view=windowsserver2025-ps)
 - [Firewall profile command](https://learn.microsoft.com/en-us/powershell/module/netsecurity/get-netfirewallprofile)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

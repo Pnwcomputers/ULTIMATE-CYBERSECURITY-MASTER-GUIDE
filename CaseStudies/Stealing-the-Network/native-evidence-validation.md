@@ -71,4 +71,12 @@ The [explicit archive workflow](../../.github/workflows/stn-dependency-archive.y
 
 This archives installed runtime dependencies rather than a full signed APT repository or the GitHub runner operating system. It does not include genuine memory images, symbol packs, Autopsy GUI, Docker host dependencies or a permanent private artifact mirror. It is a substantive offline restore procedure but not full re-execution of every native engine suite after restore. The manual workflow has not yet been run. Download approved artifacts before the 30-day retention window ends and store them under your own integrity and access policy. See [Docker save](https://docs.docker.com/reference/cli/docker/image/save/), [Docker load](https://docs.docker.com/reference/cli/docker/image/load/) and [pip repeatable installs](https://pip.pypa.io/en/stable/topics/repeatable-installs/).
 
-[Networking hub](../../Networking/README.md) · [Dependency maintenance](./dependency-maintenance.md) · [Companion index](./README.md)
+## 📎 See Also
+
+- [Dependency maintenance](./dependency-maintenance.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

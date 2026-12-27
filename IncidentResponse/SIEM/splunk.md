@@ -11,7 +11,7 @@ Covers: Splunk indexer/search head installation, Universal Forwarder setup for W
 ## 🏆 Goal
 Deploy Splunk as a SIEM for security monitoring, with Universal Forwarders on endpoints feeding centralized log analysis and SPL-based detection rules.
 
-## 📋 When to Use
+## 📋 When To Use
 - Setting up Splunk for a homelab SOC or security training environment
 - Writing SPL queries to hunt for specific attacker behaviors
 - Building Splunk dashboards for security operations
@@ -39,7 +39,7 @@ This guide covers deploying Splunk Enterprise, configuring inputs, installing th
 
 ---
 
-## 📋 Prerequisites
+## 🧰 Prerequisites
 
 ### Server Requirements
 
@@ -1031,7 +1031,8 @@ and [audit.conf reference](https://help.splunk.com/en/splunk-enterprise/administ
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Service Commands
 
@@ -1084,9 +1085,16 @@ and [audit.conf reference](https://help.splunk.com/en/splunk-enterprise/administ
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../README.md](../README.md) - IncidentResponse section index
 - [elk_stack.md](elk_stack.md) - Open-source ELK Stack alternative
 - [graylog.md](graylog.md) - Lighter-weight SIEM alternative
 - [wazuh.md](wazuh.md) - Wazuh SIEM with native Splunk integration
 - [../Endpoint-Visibility/Windows/sysmon.md](../Endpoint-Visibility/Windows/sysmon.md) - Primary Windows log source
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -24,7 +24,7 @@ Every input that costs CPU, memory, storage, money or a human's attention has a 
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 - [Limits Every API Needs](#limits-every-api-needs)
 - [Signaling Limits Over HTTP](#signaling-limits-over-http)
 - [Rate Limiter Implementation](#rate-limiter-implementation)
@@ -162,16 +162,19 @@ In [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-M
 - [draft-ietf-httpapi-ratelimit-headers](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) (Internet-Draft)
 - [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0): V2.3, V2.4, V4.3, V5.2
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#apis-web-services--abuse-resistance): denial-of-service and bot-management cheat sheets
 - [API ingestion client retry policy](../Data-Engineering/Phase2/api_file_ingestion.md): the client side of 429 and `Retry-After`
 - [File upload & parser boundaries](file-upload-and-parser-boundaries.md)
 - [Webhooks, GraphQL & gRPC](webhooks-graphql-and-grpc.md)
-
-## Related Files
 - [README.md](README.md) - Web Application Security index
 - [labs/secure-api/impl/fixed_api.py](labs/secure-api/impl/fixed_api.py) - `search`, `list_items`, `create_note`
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Lab cases and CI evidence
 
 ---
-[⬅️ Web Application Security index](README.md) | [Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

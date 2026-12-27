@@ -11,7 +11,7 @@ Twelve parts cover architecture, source collection, rsyslog receiving, SIEM adap
 ## 🏆 Goal
 Build a documented collection and investigation pipeline with known source coverage, parsing, time and retention limits. Centralization supports correlation but does not guarantee complete visibility or automatic incident detection.
 
-## 📋 When to Use
+## 📋 When To Use
 - Setting up a new homelab SIEM or IR environment from scratch
 - Adding a new device type (pfSense, Windows DC, Apache) to an existing log pipeline
 - Troubleshooting missing log sources when an incident reveals a visibility gap
@@ -817,7 +817,8 @@ and agent permissions together; do not broaden access merely to make collection 
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Log Source Summary
 
@@ -852,7 +853,8 @@ These facilities are **site-selected routing examples**, not universal source id
 - [ ] Positive/negative detection fixtures and false-positive baselines checked
 - [ ] Required encryption, peer identity and delivery-failure behavior validated
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - IncidentResponse section index: all IR and forensics guides
 - [network_intrusion.md](network_intrusion.md) - Network intrusion IR playbook: the log sources configured here are what feeds that detection
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark complements log aggregation: captures what syslog misses at the packet level
@@ -861,3 +863,9 @@ These facilities are **site-selected routing examples**, not universal source id
 ---
 
 *Part of the Incident Response & Log Aggregation Branch*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

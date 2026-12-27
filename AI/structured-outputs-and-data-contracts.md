@@ -158,7 +158,8 @@ Each fixture should assert an explicit decision: accept draft, reject, require r
 | Duplicate ticket | No idempotency | Stable task/event key and readback |
 | Tool args contain secrets in logs | Telemetry captures raw payload | Filter sensitive fields and tighten retention |
 
-## Related Guides & Primary Sources
+<a id="related-guides--primary-sources"></a>
+## 📎 See Also & Sources
 
 [MCP Tools](mcp-tooling-and-permissions.md) · [Evaluations](ai-evaluation-and-regression-testing.md) · [Reliability](agent-reliability-and-recovery.md) · [Security Operations](ai-security-operations-workflows.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
@@ -166,4 +167,6 @@ References: [JSON Schema Specification](https://json-schema.org/specification) �
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

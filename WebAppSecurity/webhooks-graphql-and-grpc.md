@@ -27,7 +27,7 @@ Cover the three API styles whose risks differ most from plain REST: inbound webh
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 - [Webhooks](#webhooks)
 - [GraphQL](#graphql)
 - [gRPC](#grpc)
@@ -259,16 +259,19 @@ The webhook and GraphQL rows that match lab cases passed in [CI run 46241150192]
 - [gRPC authentication](https://grpc.io/docs/guides/auth/) · [gRPC reflection](https://grpc.io/docs/guides/reflection/)
 - [Python `hmac`](https://docs.python.org/3/library/hmac.html)
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#apis-web-services--abuse-resistance): webhook, GraphQL, gRPC and WebSocket cheat sheets
 - [API threat modeling](api-threat-modeling.md)
 - [Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md)
 - [Methodology Phase 8: API & GraphQL Testing](methodology.md#phase-8-api--graphql-testing)
-
-## Related Files
 - [README.md](README.md) - Web Application Security index
 - [labs/secure-api/impl/fixed_api.py](labs/secure-api/impl/fixed_api.py) - `webhook`, `graphql`, `_graphql_rules`
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Lab cases and CI evidence
 
 ---
-[⬅️ Web Application Security index](README.md) | [Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

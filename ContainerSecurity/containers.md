@@ -25,7 +25,7 @@ review; this page does not claim a complete CIS control mapping.
 Produce concrete findings supported by an exact image digest, configuration,
 platform and version, while distinguishing possible impact from demonstrated compromise.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Reviewing a container artifact or its deployment configuration.
 - Investigating exposed host resources or excessive runtime authority.
@@ -36,7 +36,7 @@ escape attempt or host change was executed for this review.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Image Security](#image-security)
 - [Runtime Misconfigurations](#runtime-misconfigurations)
@@ -160,9 +160,15 @@ every container escape.
 - Internal: [SBOM & dependency analysis](sbom-and-dependency-analysis.md) · [Signing & provenance](signing-and-provenance.md) · [Container runtime detection](container-runtime-detection.md).
 - [MITRE ATT&CK Containers](https://attack.mitre.org/matrices/enterprise/containers/).
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [README.md](README.md) — Container & Kubernetes Security index.
 - [kubernetes.md](kubernetes.md) — Kubernetes security.
 - [../Cloud/README.md](../Cloud/README.md) — Cloud security.
 
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

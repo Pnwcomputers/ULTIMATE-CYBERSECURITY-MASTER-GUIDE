@@ -95,11 +95,15 @@ Capture on the redundant link itself. See [Spanning tree](../protocols/stp.md).
 - Shutting or re-enabling a link outside an incident.
 - Clearing MAC tables or spanning-tree counters.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [VLAN playbook](vlan.md) · [Performance playbook](performance.md)
 - [Spanning tree protocol page](../protocols/stp.md) · [Ethernet & 802.1Q](../protocols/ethernet-vlan.md)
 - [Network segmentation, DMZ, ACL & VLAN design](../../network-segmentation-dmz-acl-vlan.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

@@ -31,7 +31,7 @@ Walk through hardware preparation, verified downloads, installation from Windows
 
 Produce a repeatable Tails setup whose boot behavior, Tor connection, retained files, and backup process have been checked — while keeping anonymity claims within what those checks can establish.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Creating a portable privacy workstation without installing an OS on the computer's internal disk.
 - Starting temporary sessions with minimal retained local activity.
@@ -46,7 +46,7 @@ Produce a repeatable Tails setup whose boot behavior, Tor connection, retained f
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [🧭 1. Architecture and Protection Boundaries](#architecture)
 - [🧰 2. Equipment and Preparation](#equipment)
@@ -604,7 +604,8 @@ Additional troubleshooting: [known issues](https://tails.net/support/known_issue
 
 <a id="related-material"></a>
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 | Resource | Relationship |
 |---|---|
@@ -619,4 +620,6 @@ Additional troubleshooting: [known issues](https://tails.net/support/known_issue
 
 ---
 
-[⬅️ Back to Master Index](../README.md) | [🔒 OPSEC Index](./README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

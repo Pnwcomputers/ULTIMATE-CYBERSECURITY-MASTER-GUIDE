@@ -111,7 +111,8 @@ Uncommitted sessions are discarded on reboot and time out after 24 hours.
 - `show running-config diffs`, `show session-config diffs` and `show port-channel summary` were not found on the pages read.
 - The `| json` output modifier appears in one example only; its availability per command was not checked.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [EOS User Manual — command-line interface](https://www.arista.com/en/um-eos/eos-command-line-interface-cli)
 - [Configuration sessions overview](https://www.arista.com/en/um-eos/eos-configuration-sessions-overview)
@@ -122,11 +123,15 @@ Uncommitted sessions are discarded on reboot and time out after 24 hours.
 - [Border Gateway Protocol](https://www.arista.com/en/um-eos/eos-border-gateway-protocol-bgp)
 - [EOS life-cycle policy](https://www.arista.com/en/support/product-documentation/eos-life-cycle-policy)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [VLAN playbook](troubleshooting/vlan.md) · [STP playbook](troubleshooting/stp.md) · [Routing playbook](troubleshooting/routing.md)
 - [BGP](protocols/bgp.md) · [LLDP, CDP & LACP](protocols/lldp-lacp.md)
 - [Practice labs](labs/README.md), where Containerlab can run cEOS-lab
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

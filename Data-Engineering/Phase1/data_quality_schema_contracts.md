@@ -39,7 +39,7 @@ Define the six dimensions of data quality; separate record-level from batch-leve
 
 Enable a practitioner to point at a file and say "this is what valid means", have a failing batch stop before it reaches consumers with a named reason, and have a breaking schema change rejected in review rather than discovered by a downstream outage.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Adding validation to any pipeline built in this section.
 - Diagnosing a consumer complaint about missing, duplicated, or nonsensical data.
@@ -60,7 +60,7 @@ Enable a practitioner to point at a file and say "this is what valid means", hav
 
 <a id="table-of-contents"></a>
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [📐 1. The Six Dimensions of Quality](#1-the-six-dimensions-of-quality)
 - [📜 2. What a Contract Contains](#2-what-a-contract-contains)
@@ -881,3 +881,9 @@ Local synthetic checks used Python 3.12.14 on Windows 11 with standard-library m
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -78,7 +78,8 @@ Only execute commands for tools installed from vetted sources. Version, package 
 
 Rather than importing leaked lists into a production network, use a reputable breached-password screening service with an appropriate privacy design, long unique passwords, passkeys, rate limiting and phishing-resistant MFA. Use parameterized, salted, memory-hard password hashing for storage; never store reversible passwords in test reports.
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 | Guide | Purpose |
 |---|---|
@@ -91,4 +92,6 @@ Rather than importing leaked lists into a production network, use a reputable br
 
 ---
 
-[Documentation Index](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

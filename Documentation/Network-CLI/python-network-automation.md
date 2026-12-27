@@ -110,7 +110,8 @@ Use the [executable configuration drift lab](automation-labs.md) and [configurat
 - Deployment: collect timestamp, OS version, target, transport status, parse status and evidence reference; redact IPs and serials when sharing.
 - Changes: use a separate reviewed workflow with candidate diffs, backups, approval, one-device canary, reachability tests and platform-specific rollback. Never silently retry failed writes.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [Netmiko examples](https://github.com/ktbyers/netmiko/blob/develop/EXAMPLES.md)
 - [Netmiko connection API](https://ktbyers.github.io/netmiko/docs/netmiko/cisco/cisco_ios.html)
@@ -119,3 +120,9 @@ Use the [executable configuration drift lab](automation-labs.md) and [configurat
 - [Ansible connection options](https://docs.ansible.com/projects/ansible/latest/network/getting_started/network_connection_options.html)
 - [Nornir plugins and runners](https://nornir.readthedocs.io/en/latest/plugins/index.html)
 - [Junos NETCONF](https://www.juniper.net/documentation/us/en/software/junos/netconf/topics/ref/tag/netconf-commit.html)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

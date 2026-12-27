@@ -80,7 +80,7 @@ The third guide in the master series - covers domains the other two guides only 
 ## 🏆 Goal
 A reader gets oriented in an emerging/specialized domain quickly, then knows exactly which folder to open for hands-on implementation detail.
 
-## 📋 When to Use
+## 📋 When To Use
 When starting work in one of these six specialized domains for the first time, or as a map back to the detailed folder-level guides when you've forgotten where specific content lives.
 
 
@@ -2316,7 +2316,8 @@ See [LEGAL.md](LEGAL.md) for complete terms.
 *Maintained by [Pacific Northwest Computers](https://pnwcomputers.com) · Vancouver, WA*  
 *Master-guide navigation reviewed: November 2, 2026 · Original deep-dive material retains its own verification requirements*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Repo index and navigation
 - [START_HERE.md](START_HERE.md) - Navigation guide for all sections
 - [ENHANCED_MASTER_GUIDE.md](ENHANCED_MASTER_GUIDE.md) - Second guide in the series
@@ -2326,4 +2327,7 @@ See [LEGAL.md](LEGAL.md) for complete terms.
 - [uConsole/README.md](uConsole/README.md) - uConsole cyberdeck section
 
 ---
-[⬅️ Back to Master Index](README.md) | [🎯 Role Navigation](START_HERE.md) | [Legal Notice](LEGAL.md)
+
+<!-- guide-footer -->
+[Master Index](./README.md) | [Start Here](./START_HERE.md) | [Documentation Index](./DOCUMENTATION_INDEX.md) | [Legal Notice](./LEGAL.md)
+<!-- /guide-footer -->

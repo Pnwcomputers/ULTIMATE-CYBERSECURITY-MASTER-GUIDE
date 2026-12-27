@@ -10,7 +10,7 @@ Covers: OSINT framework (OSINT Framework, Maltego, Spiderfoot), passive recon (S
 ## 🏆 Goal
 Enable practitioners to build comprehensive target intelligence pictures using only public sources, and to operationalize threat intelligence from external feeds into actionable detection and hunting workflows.
 
-## 📋 When to Use
+## 📋 When To Use
 - Passive reconnaissance during an authorized engagement scoping phase
 - Threat intelligence research on a suspected threat actor or campaign
 - Building a threat intel feed ingestion pipeline (MISP/OpenCTI)
@@ -21,7 +21,8 @@ Enable practitioners to build comprehensive target intelligence pictures using o
 ### [Click Here For The Basic/General OSINT Guide](../OSINT/OSINT_GUIDE.md)
 ---
  
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
  
 1. [OSINT Methodology](#osint-methodology)
 2. [Passive Reconnaissance](#passive-reconnaissance)
@@ -1111,7 +1112,8 @@ sudo apt install kali-tools-information-gathering
  
 ---
  
-## References
+<a id="references"></a>
+## 📚 References
  
 - [OSINT Framework](https://osintframework.com/)
 - [Bellingcat OSINT Toolkit](https://docs.google.com/spreadsheets/d/18rtqh8EG2q1xBo2cLNyhIDuK9jrPGwYr9DI2UncoqJQ/edit)
@@ -1131,10 +1133,17 @@ sudo apt install kali-tools-information-gathering
 - [Censys CLI](https://github.com/censys/censys-python)
 - [vx-underground](https://vx-underground.org) · [GitHub](https://github.com/vxunderground)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Tradecraft section index
 - [../OSINT/OSINT_GUIDE.md](../OSINT/OSINT_GUIDE.md) - Full OSINT methodology and tools catalog
 - [../OSINT/OSINT_TOOLS_CATALOG.md](../OSINT/OSINT_TOOLS_CATALOG.md) - Comprehensive tool list
 - [../ReverseEngineering/vx-underground.md](../ReverseEngineering/vx-underground.md) - Malware samples and APT report library, safe intake workflow
 - [../AI/offensive_ai.md](../AI/offensive_ai.md) - AI-augmented OSINT and recon
 - [../AI/AnythingLLM/flow-domain_recon.md](../AI/AnythingLLM/flow-domain_recon.md) - Automated OSINT AgentFlow
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

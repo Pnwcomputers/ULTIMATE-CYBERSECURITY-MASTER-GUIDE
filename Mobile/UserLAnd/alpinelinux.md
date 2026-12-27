@@ -14,7 +14,7 @@ Documents package setup, two independent Python workflows, service review, optio
 
 Produce repeatable inventory and assessment evidence with accurate scope, clear limitations, and organized client outputs.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Preparing an Alpine UserLAnd environment for field diagnostics.
 - Adapting service inventory to different client networks.
@@ -29,7 +29,8 @@ This guide documents two separate Python programs: `network_audit.py` for servic
 
 The original conversation has been consolidated, duplicate versions removed, and broken Markdown and command examples corrected. The code examples have also been revised where the original behavior contradicted the documented workflow. They are reference implementations, not a complete vulnerability scanner; device-specific operation still needs validation on your Alpine/UserLAnd installation.
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 1. [Alpine and UserLAnd basics](#1-alpine-and-userland-basics)
 2. [Install and maintain the toolkit](#2-install-and-maintain-the-toolkit)
@@ -1124,10 +1125,17 @@ This consolidation preserves the requested two-script organization while resolvi
 
 **Validation status:** Markdown structure and embedded Python syntax were checked. Selected script behavior was checked with simulated command results, without scanning a network. The examples have not been tested end to end on your Android device or a client network. Optional-tool availability and live behavior must be checked on the installation where you use them.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [UserLAnd overview](readme.md) - General subsection guide and navigation.
 - [Mobile Security section](../) - Parent mobile-security resources.
 - [ULTIMATE CYBERSECURITY MASTER GUIDE](../../) - Repository root.
 - [SOP: Mobile Platform Penetration Testing](../mobile_pentest_sop.md)
 - [Wireless & Network Security Audit Playbook](../../PlayBooks/NetworkAuditPlayBook.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

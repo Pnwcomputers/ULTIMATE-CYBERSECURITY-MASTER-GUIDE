@@ -57,3 +57,9 @@ The vendor page also lists separate advisories dated January 2026 (NXP Semicondu
 - [WIRED — March 21, 2024 Reporting](https://www.wired.com/story/saflok-hotel-lock-unsaflok-hack-technique/) — interview and vendor response.
 
 **Follow-up:** [RFID & NFC Access Security](../../SDR/rfid.md) · [Hardware Threat Modeling](../../HardwareHacking/Chapter1.md) · [All Case Studies](../README.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

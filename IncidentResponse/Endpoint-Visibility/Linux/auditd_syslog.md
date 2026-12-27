@@ -12,7 +12,7 @@ Covers: auditd rule syntax (syscall auditing, file access monitoring, user sessi
 ## 🏆 Goal
 Configure Linux endpoints with comprehensive audit logging that feeds a SIEM, enabling detection of privilege escalation, lateral movement, persistence, and data exfiltration on Linux hosts.
 
-## 📋 When to Use
+## 📋 When To Use
 - Hardening a new Linux server for a production environment
 - Setting up endpoint visibility before a purple team exercise
 - Investigating a Linux compromise and needing to understand available audit trails
@@ -45,7 +45,7 @@ This guide covers configuring both systems for security monitoring and forwardin
 
 ---
 
-## 📋 Prerequisites
+## 🧰 Prerequisites
 
 ### Supported Systems
 
@@ -893,7 +893,8 @@ sudo journalctl --vacuum-time=7d
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Auditd Commands
 
@@ -942,9 +943,16 @@ sudo journalctl --vacuum-time=7d
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [osquery.md](osquery.md) - Complementary Linux endpoint visibility via SQL-based queries
 - [../Windows/sysmon.md](../Windows/sysmon.md) - Windows equivalent: Sysmon for event logging
 - [../../SIEM/wazuh.md](../../SIEM/wazuh.md) - Wazuh SIEM that ingests auditd logs
 - [../../SIEM/elk_stack.md](../../SIEM/elk_stack.md) - ELK stack for auditd log analysis
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

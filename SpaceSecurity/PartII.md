@@ -16,7 +16,7 @@ Covers: ground-space RF link architecture (uplink/downlink/crosslink), TT&C comm
 ## 🏆 Goal
 Identify and assess vulnerabilities in the ground segment of a space system - the earth-based infrastructure that commands satellites and receives telemetry - without touching or transmitting to the satellite itself.
 
-## 📋 When to Use
+## 📋 When To Use
 - Penetration testing a ground station or mission control network
 - Assessing TT&C command authentication for a satellite operator
 - Understanding how ground segment compromise enables satellite takeover
@@ -308,7 +308,8 @@ OSINT sources for space ground infrastructure:
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - SpaceSecurity section index
 - [PartI.md](PartI.md) - Foundations: read before this Part
 - [PartIII.md](PartIII.md) - Space segment: the satellite side of the link
@@ -323,3 +324,9 @@ OSINT sources for space ground infrastructure:
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

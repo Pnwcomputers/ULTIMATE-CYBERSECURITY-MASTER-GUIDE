@@ -12,7 +12,7 @@ Summarizes common evasion behavior patterns, endpoint and network artifacts, det
 ## 🏆 Goal
 Give defenders a complete technical understanding of evasion techniques so they can tune EDR rules, write detection logic, and understand which controls are effective against which techniques.
 
-## 📋 When to Use
+## 📋 When To Use
 - Building EDR/AV detection rules for a specific evasion technique
 - Understanding why a payload evaded a specific security control
 - Planning an approved detection-validation exercise with defined scope and cleanup
@@ -24,7 +24,8 @@ Give defenders a complete technical understanding of evasion techniques so they 
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [EDR Architecture & Detection Layers](#edr-architecture--detection-layers)
 2. [Static Evasion Techniques](#static-evasion-techniques)
@@ -1042,7 +1043,8 @@ Memory forensics on acquired dump?
 
 ---
 
-## References
+<a id="references"></a>
+## 📚 References
 - [Bitdefender: What Is Native API Abuse?](https://techzone.bitdefender.com/en/tech-explainers/what-is-native-api-abuse.html) — syscall-address and call-stack detection signals and their limits.
 - [Elastic: A Taxonomy of Endpoint Security Detection Bypasses](https://www.elastic.co/blog/edr-bypass-taxonomy) — user-mode hooks, kernel callbacks and ETW coverage.
 
@@ -1067,10 +1069,17 @@ Memory forensics on acquired dump?
 - [Red Canary Threat Detection Report](https://redcanary.com/threat-detection-report/)
 - [Sigma Rules Repository](https://github.com/SigmaHQ/sigma)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Tradecraft section index
 - [c2-frameworks.md](c2-frameworks.md) - C2 frameworks that deploy evasion techniques
 - [lolbins-lolbas.md](lolbins-lolbas.md) - LOLBins used to bypass application control
 - [../Checklists/Defense-Evasion.md](../Checklists/Defense-Evasion.md) - Defense evasion technique checklist
 - [../AI/offensive_ai.md](../AI/offensive_ai.md) - AI-augmented evasion research
 - [Evasion Engineering — Defensive Analysis](./evasion.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

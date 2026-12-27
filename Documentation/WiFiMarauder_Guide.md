@@ -46,7 +46,7 @@ Organized as a reference guide from hardware selection through advanced attack s
 ## 🏆 Goal
 Enable security professionals to select the right Marauder hardware variant, flash and configure it, execute authorized WiFi security assessments, and integrate captures into a full cracking pipeline.
 
-## 📋 When to Use
+## 📋 When To Use
 - Planning a Marauder deployment and need hardware/firmware selection guidance
 - Executing a full WiFi security assessment including post-capture cracking
 - Building detection rules for deauth floods, beacon spam, or rogue APs
@@ -62,7 +62,8 @@ Enable security professionals to select the right Marauder hardware variant, fla
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [Executive Overview](#executive-overview)  
 2. [Hardware Options & Selection](#hardware-options--selection)  
@@ -662,7 +663,8 @@ scope, and see [LEGAL.md](../LEGAL.md).
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [WifiMarauder_CheatSheet.md](WifiMarauder_CheatSheet.md) - Quick-reference on-device commands and post-capture workflow
 - [hcxtoolshashcat.md](hcxtoolshashcat.md) - hcxpcapngtool + Hashcat mode 22000 cracking workflow for Marauder captures
@@ -673,4 +675,6 @@ scope, and see [LEGAL.md](../LEGAL.md).
 
 ---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

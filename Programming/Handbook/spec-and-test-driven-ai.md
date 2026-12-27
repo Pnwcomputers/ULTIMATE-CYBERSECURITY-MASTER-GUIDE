@@ -88,6 +88,13 @@ Firmware: specify locked/read-only/read-write transitions and invalid transition
 
 **Lab verification (2026-12-08):** Python 3.13.5: the stub implementation failed exactly two of four test methods (sorting and duplicates); the corrected implementation passed all four.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Agent Loops, Graphs & Self-Improving Systems](../../AI/agent-loops-and-graphs.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

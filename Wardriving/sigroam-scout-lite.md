@@ -246,7 +246,8 @@ Final acceptance: PASS / FAIL
 
 > **Documentation note:** Vendor product pages and older GitHub snapshots describe earlier SigRoam releases and sometimes say dedicated firmware is not yet available. Prefer the **current installer, release assets, and their compatibility notes** over older static product copy. Revalidate firmware/API pairings before every rollout.
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Wardriving overview](./README.md) — workflows and comparison.
 - [ESP32 Marauder](./esp32-marauder.md) — factory Scout Lite alternative and different upload behavior.
@@ -255,4 +256,7 @@ Final acceptance: PASS / FAIL
 - [Flipper Zero guide](../Documentation/flipper_zero_guide.md) — general Flipper usage.
 
 ---
-[Back to Wardriving](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

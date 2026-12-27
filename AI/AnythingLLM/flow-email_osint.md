@@ -2,7 +2,8 @@
 
 **Section index:** [AnythingLLM Agentflow Documentation](README.md)
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 This flow supports an account owner or an authorized security team reviewing whether an email address appears in HIBP breach metadata. It is not a people-profiling or credential-discovery workflow.
 
@@ -83,13 +84,21 @@ Owner guidance: use unique credentials, enable MFA or passkeys, and review sign-
 - A match alone does not justify an account reset or incident declaration. Follow the organization’s policy and use independent sign-in or endpoint evidence to determine whether escalation is needed.
 - If current unauthorized access is suspected, notify the account owner and incident lead through approved channels.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [HIBP API reference](https://haveibeenpwned.com/scalar/)
 - [HIBP API key](https://haveibeenpwned.com/API/Key)
 - [HIBP privacy policy](https://haveibeenpwned.com/Privacy)
 
-## Related flows
+<a id="related-flows"></a>
+## 📎 See Also
 
 - [Breach Exposure Check](flow-breacher_check.md)
 - [CompanyOSINT](flow-company_osint.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

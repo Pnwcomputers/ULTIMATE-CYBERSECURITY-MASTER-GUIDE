@@ -60,7 +60,7 @@ Check `git --version`, `gh --version`, `python3 --version` and Git author config
 
 ### Suggested Project Layout
 
-~~~text
+```text
 project/
   README.md
   AGENTS.md
@@ -73,7 +73,7 @@ project/
   .editorconfig
   .gitignore
   .env.example
-~~~
+```
 
 Use only placeholder values in `.env.example`. Add the language-native manifest and lockfile; keep generated output separate. Document supported OS and architecture. Use the same build and test tasks locally and in CI. On macOS, install Xcode Command Line Tools when required. Use a credential manager or passphrase-protected SSH key and separate customer credentials. Diagnose wrong runtimes with PATH and version checks; diagnose platform-specific builds using lockfiles and OS dependencies. Avoid shell tracing around secrets. Never make destructive commands silently more permissive with aliases.
 
@@ -91,7 +91,7 @@ uv run --locked python -m pytest -q
 ### New Python Project
 
 For a new Python project, after installing uv from official instructions:
-~~~bash
+```bash
 uv init --app example-tool
 cd example-tool
 uv add --dev pytest
@@ -99,7 +99,7 @@ uv lock
 uv sync --locked
 # Add tests before running this command:
 uv run --locked pytest
-~~~
+```
 pytest returns nonzero when no tests are collected. Commit pyproject.toml and uv.lock, not the virtual environment. Follow the existing package manager in established projects; venv is also valid. Do not install packages into an OS-managed Python interpreter.
 
 ### Other Language Ecosystems
@@ -142,7 +142,8 @@ Use a restricted account for remote development, separate CI and deployment cred
 5. Review staged changes, then open a PR.
 6. Retain logs and decisions; clean up scratch resources.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Issue-to-release workflow](./development-workflow.md)
 - [Windows security workstation](../Homelab/windows-security-workstation.md)
@@ -159,7 +160,8 @@ Use a restricted account for remote development, separate CI and deployment cred
 - [AI coding and local inference](./ai-assisted-development.md)
 - [Code recipes](./code-recipes.md)
 
-## Primary References
+<a id="primary-references"></a>
+## 📚 References
 
 - [VS Code Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers/)
 - [Microsoft WSL environment setup](https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
@@ -175,7 +177,8 @@ Use a restricted account for remote development, separate CI and deployment cred
 
 **Verification status (2026-12-07):** Primary documentation checked; commands depend on installed tools and project layout. No workstation provisioned.
 
-
 ---
 
-[Programming Hub](./README.md) | [Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -50,7 +50,14 @@ flowchart LR
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Checklists section index
 - [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
 - [THC Hydra: Authentication Security & Controlled Credential Auditing](../Tradecraft/hydra-guide.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

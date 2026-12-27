@@ -161,7 +161,8 @@ YARD Stick One is built around a TI CC1111 sub-GHz transceiver and primarily sup
 
 Record adapter, USB VID/PID, board revision, antenna, firmware SHA/version, host OS, kernel, capture software/version, radio protocol, channel/PHY, physical setup, time/source permission, capture sample size, loss/uncertainty and data-retention decision. Avoid storing private pairing secrets or tracking identifiers unnecessarily.
 
-## Source Links & Related Guides
+<a id="source-links--related-guides"></a>
+## 📎 See Also & Sources
 
 - [Ubertooth One product](https://greatscottgadgets.com/ubertoothone/) & [Ubertooth retirement](https://greatscottgadgets.com/2022/12-22-ubertooth-retirement/)
 - [Nordic nRF Sniffer](https://www.nordicsemi.com/Products/Development-tools/nRF-Sniffer-for-Bluetooth-LE), [TI SmartRF Packet Sniffer](https://www.ti.com/tool/PACKET-SNIFFER), [TI Packet Sniffer 2](https://software-dl.ti.com/lprf/packet_sniffer_2/docs/user_guide/html/introduction.html)
@@ -171,4 +172,6 @@ Record adapter, USB VID/PID, board revision, antenna, firmware SHA/version, host
 
 ---
 
-[Documentation Index](./README.md) | [Wardriving](../Wardriving/README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

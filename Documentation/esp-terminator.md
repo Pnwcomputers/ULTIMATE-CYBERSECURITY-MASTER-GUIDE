@@ -6,7 +6,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [ESP Terminator](https://espterminator.com/) is a browser-based firmware library,
 uploader and device-management toolkit linked by its author at
@@ -55,7 +56,8 @@ Record the project release, original download URL, hashes where published,
 selected target, erase/update choice, flasher URL and observed version. Do not
 publish support bundles containing identifiers, Wi-Fi credentials or private logs.
 
-## Related References
+<a id="related-references"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -72,4 +74,6 @@ release's target manifest and recovery instructions, and preserve original logs.
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

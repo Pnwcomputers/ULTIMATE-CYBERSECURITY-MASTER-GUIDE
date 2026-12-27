@@ -266,7 +266,8 @@ If you publish your own security tools:
 - Protect the GitHub account behind your crates.io login with strong multi-factor authentication, because crates.io signs in through GitHub.
 - Publish a `SECURITY.md` explaining how to report vulnerabilities, and request a RustSec advisory when you fix one.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Secure Rust Development](./secure-rust-development.md)
 - [Hands-On Rust Security Labs](./labs/README.md)
@@ -275,4 +276,6 @@ If you publish your own security tools:
 
 ---
 
-[⬅️ Rust Section](./README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

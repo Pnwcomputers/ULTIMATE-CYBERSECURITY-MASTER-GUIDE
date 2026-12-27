@@ -77,7 +77,8 @@ _Last reviewed: 2026-11-02 (references only; no attack simulations run)_
   [Snort](../IncidentResponse/IDS%26IPS/snort.md); these are **independent**
   detection pipelines and may lack common event fields.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [Red Canary Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) (MIT);
   [Invoke-AtomicRedTeam](https://github.com/redcanaryco/invoke-atomicredteam)
@@ -93,11 +94,14 @@ _Last reviewed: 2026-11-02 (references only; no attack simulations run)_
 **Integration status:** methodology and links only; no rules or tests were
 automatically imported, run or deployed on PNWC/client systems.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Purple Team Playbook (Simple)](./PurpleTeam_Simple.md)
 - [Purple Team Playbook - Multi-Platform Scripts](./PurpleTeam_Multi-Scrip.md)
 
 ---
 
-[Playbooks](README.md) · [Main README](../README.md) · [Legal notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

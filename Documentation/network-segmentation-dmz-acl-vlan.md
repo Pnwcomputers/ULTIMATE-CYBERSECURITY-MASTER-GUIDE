@@ -213,7 +213,8 @@ The example capture is not included. Use benign test flows between **two owned e
 | Management remains available | OOB access and rollback tested |
 | Tagged frames behave correctly | Switch config, endpoint test and captured tag where present |
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 - [MITM Detection & Prevention](./mitm-detection-prevention.md)
 - [DNS Hijacking & Secure DNS](./dns-hijacking-secure-dns.md)
@@ -226,7 +227,10 @@ The example capture is not included. Use benign test flows between **two owned e
 - [Wireshark VLAN Field Reference](https://www.wireshark.org/docs/dfref/v/vlan.html) and [DHCP display-filter fields](https://www.wireshark.org/docs/dfref/d/dhcp.html)
 - [Cisco SPAN behavior and limits](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/mgmt/management-configuration-guide/span.html)
 - [CISA Segmentation & Hardening Guide](https://www.cisa.gov/sites/default/files/2025-01/joint-guidance-enhanced-visibility-hardening-guide-for-comms-infrastructure-508c_0.pdf)
+- [Homelab](../Homelab/README.md)
 
 ---
 
-[Documentation Index](./README.md) | [Homelab](../Homelab/README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

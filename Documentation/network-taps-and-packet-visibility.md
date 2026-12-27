@@ -220,6 +220,12 @@ Before installing: identify link endpoints, scheduled maintenance, service owner
 - [Cyberdeck Portable Device Architecture](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md)
 - [SBC & Radio Add-Ons](./sbc-radio-addon-compatibility.md)
 
+## 📎 See Also
+
+- [Homelab Index](../Homelab/README.md)
+
 ---
 
-[Documentation Index](./README.md) | [Homelab Index](../Homelab/README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -12,7 +12,8 @@
 > [!NOTE]
 > Design reference for milestone **M4 (supervised tool execution)** in the [roadmap](IMPLEMENTATION_ROADMAP.md). It describes behavior, not shipped code. "One click" means one click *after* every authorization gate is satisfied; it never replaces those gates.
 
-## Goal
+<a id="goal"></a>
+## 🏆 Goal
 
 Make a routine, already-approved engagement sequence push-button without making it fragile or unsafe:
 
@@ -94,4 +95,6 @@ Keep the rule table in code, version it and review changes. A rule must never up
 
 ---
 
-[Cyberdeck Home](../README.md) · [Back to Main Guide](../../README.md)
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

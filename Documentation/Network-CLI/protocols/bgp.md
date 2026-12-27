@@ -98,7 +98,8 @@ Sessions protected with TCP MD5 or TCP-AO still dissect as BGP. A SYN that is si
 - Hold timer expiry with a healthy link points to CPU starvation, control-plane policing or path MTU problems carrying large UPDATE messages.
 - Established with no routes: inbound or outbound policy, a missing address family, or RFC 8212 default deny on eBGP.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 4271](https://www.rfc-editor.org/rfc/rfc4271)
 - [RFC 8212](https://www.rfc-editor.org/rfc/rfc8212)
@@ -107,4 +108,7 @@ Sessions protected with TCP MD5 or TCP-AO still dissect as BGP. A SYN that is si
 - [Wireshark BGP display filter reference](https://www.wireshark.org/docs/dfref/b/bgp.html)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

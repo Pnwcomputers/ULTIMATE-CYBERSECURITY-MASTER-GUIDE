@@ -9,7 +9,7 @@ Python-based host toolchain (`greatfet` pip package) communicates with the Great
 ## 🏆 Goal
 Programmatically interact with target hardware over I2C, SPI, JTAG, and USB from a Python script - enabling scripted, automated protocol reverse engineering without writing firmware.
 
-## 📋 When to Use
+## 📋 When To Use
 - Scanning an authorized I2C bus to identify addresses that acknowledge the scan
 - Scripting repeatable read/write sequences to a chip under test
 - USB protocol reverse engineering (using the GreatFET's Facedancer capability)
@@ -22,7 +22,8 @@ The GreatFET One is the next-generation GoodFET, designed by Great Scott Gadgets
 
 *An address response is not device identification. Confirm electrical conditions and device behavior before reading or writing.*
 
-## 🔗 Reference Links
+<a id="-reference-links"></a>
+## 📚 References
 * **Product Link:** [GreatFET One (Great Scott Gadgets)](https://greatscottgadgets.com/greatfet/one/)
 * **Reference Material:** [GreatFET Wiki & Documentation](https://github.com/greatscottgadgets/greatfet/wiki)
 
@@ -67,10 +68,17 @@ The GreatFET One is the next-generation GoodFET, designed by Great Scott Gadgets
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - HardwareHacking section index: all tools and chapter guide
 - [BusPirate.md](BusPirate.md) - Similar multi-protocol tool; Bus Pirate is interactive, GreatFET is script-driven
 - [JTAGulator.md](JTAGulator.md) - Discovers pin assignments; GreatFET then interfaces via the identified JTAG/I2C pins
 - [LA1010.md](LA1010.md) - Logic analyzer to verify GreatFET's I2C/SPI transactions on the wire
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals: I2C addressing, SPI modes, and bus topology explained
 - [HackRF RF Spectrum & Wireless Audit Playbook](../SDR/hackrf.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

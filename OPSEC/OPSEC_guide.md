@@ -13,7 +13,7 @@ Documents planning considerations for a virtualized security research setup: sup
 ## 🏆 Goal
 Plan a repeatable research environment with explicit host, network, identity, and evidence boundaries for authorized work. These controls reduce some accidental cross-use; they cannot guarantee anonymity or prevent attribution.
 
-## 📋 When to Use
+## 📋 When To Use
 - Initial setup of a new security research workstation
 - Auditing your current OPSEC posture for gaps
 - Preparing for an engagement requiring high-confidentiality operational security
@@ -23,7 +23,8 @@ Plan a repeatable research environment with explicit host, network, identity, an
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 1. [Executive Overview](#executive-overview)
 2. [Host OS Setup](#host-os-setup)
 3. [Host and Hypervisor Selection](#choose-a-host-os-and-hypervisor)
@@ -328,3 +329,9 @@ This revision checks documentation and explains trust boundaries. It does not ce
 - [../Mobile/README.md](../Mobile/README.md) - Mobile security section (mobile OPSEC, device hardening)
 - [../Mobile/mobile_pentest_sop.md](../Mobile/mobile_pentest_sop.md) - Mobile pentest SOP (MAC randomization, covert operation procedures)
 - [Seeker: Browser Geolocation Abuse, Privacy & Detection](../Tradecraft/seeker-geolocation-threat-analysis.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

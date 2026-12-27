@@ -10,7 +10,7 @@ Covers clock, supply-voltage, electromagnetic, and optical fault-injection conce
 ## 🏆 Goal
 Assess whether a device detects, tolerates, or mishandles faults under a documented and authorized test scope, and produce repeatable evidence for remediation.
 
-## 📋 When to Use
+## 📋 When To Use
 - Evaluating a device or development board you own or are explicitly authorized to test
 - Reviewing secure-boot, authentication, or cryptographic fault countermeasures
 - Planning a specialist laboratory assessment and defining measurable outcomes
@@ -131,7 +131,8 @@ plt.show()
 
 **References:** [ChipWhisperer's notes on glitch timing controls](https://chipwhisperer.readthedocs.io/en/sca101/cw_tips_tricks/advanced_usage/improving_glitch_precision.html) explain that timing controls depend on the glitch module clock. For a broader overview of fault methods and countermeasures, see the peer-reviewed [review of processor fault-injection countermeasures](https://www.mdpi.com/2078-2489/16/4/293).
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals: voltage supply manipulation and oscilloscope setup required for fault injection
 - [Chapter4.md](Chapter4.md) - Power analysis: passive counterpart to active fault injection; complementary techniques
 - [Chapter1.md](Chapter1.md) - Threat modeling: fault injection is one of the key attack classes to model in scope
@@ -145,3 +146,9 @@ plt.show()
 [← Chapter 2: Electrical Fundamentals](./Chapter2.md) · [Back to Hardware Hacking README](./README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

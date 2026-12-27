@@ -77,10 +77,14 @@ flowchart TD
 
 [← Classical Ciphers](ciphers.md) · [🏠 Classical Index](README.md) · [Cryptanalysis →](cryptanalysis.md)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [ciphers.md](ciphers.md) - the classical systems these methods come from
 - [cryptanalysis.md](cryptanalysis.md) - test your design against frequency analysis
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

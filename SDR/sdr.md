@@ -9,7 +9,7 @@ Organized in five parts: (I) Foundations; (II) GNU Radio; (III) signal processin
 ## 🏆 Goal
 Build the RF knowledge base needed to capture, decode, and analyze wireless signals across the spectrum - from 433MHz ISM band through cellular and satellite - for security research and authorized assessments.
 
-## 📋 When to Use
+## 📋 When To Use
 - Starting SDR work: read Part I-II before touching hardware
 - Analyzing a specific protocol (BLE advertisement, LoRa, APRS) - go to the relevant Part III chapter
 - Setting up wideband monitoring for a red-team engagement - Part V
@@ -23,7 +23,8 @@ Build the RF knowledge base needed to capture, decode, and analyze wireless sign
 
 **Review scope — November 17, 2026:** Original conceptual visuals and a source-based correction pass. Invalid generic recipes were replaced by bounded workflows; no hardware, RF capture, transmission, FPGA synthesis or isolation test is claimed.
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 - [Part I: Foundations](#part-i-foundations)
   - [Chapter 1: What is SDR?](#chapter-1-what-is-sdr)
@@ -1789,7 +1790,8 @@ against the installed package rather than assuming a group change is always need
 - airspy.com - Airspy receivers
 - analog.com/pluto - Pluto SDR
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [sdr_hacking.md](sdr_hacking.md) - Advanced guide: assumes sdr.md fundamentals; covers SIGINT, protocol reversing, baseband exploitation
 - [README.md](README.md) - SDR section index with hardware comparison and tool ecosystem overview
 - [../SpaceSecurity/](../SpaceSecurity/) - Satellite and space signal analysis - applies the SDR techniques from this guide
@@ -1802,4 +1804,6 @@ against the installed package rather than assuming a group change is always need
 
 ---
 
-[SDR Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

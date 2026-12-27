@@ -10,7 +10,7 @@ Introduces timing side channels, simple power analysis, differential power analy
 ## 🏆 Goal
 Help assess whether an authorized implementation leaks sensitive information and produce evidence that supports practical remediation.
 
-## 📋 When to Use
+## 📋 When To Use
 - Reviewing cryptographic implementations on owned or explicitly authorized development hardware
 - Learning how physical leakage differs from functional output
 - Assessing the limits of timing and power-analysis claims
@@ -93,7 +93,8 @@ For an evaluation report, document the number and source of traces, acquisition 
 
 **References:** [Kocher's timing-attack paper](https://cr.yp.to/bib/1996/kocher.pdf); Kocher, Jaffe, and Jun, [Differential Power Analysis](https://doi.org/10.1007/3-540-48405-1_25); Python's [hmac.compare_digest() documentation](https://docs.python.org/3/library/hmac.html#hmac.compare_digest).
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [EUCLEAK / YubiKey 2024 Case Study](../CaseStudies/hardware/eucleak-yubikey-2024.md) - Real-world EM leakage and affected-implementation boundaries
 - [Chapter5.md](Chapter5.md) - Practical power analysis: hands-on measurement setup, trace acquisition, and TVLA analysis
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals: shunt resistor measurement and oscilloscope techniques for trace collection
@@ -108,3 +109,9 @@ For an evaluation report, document the number and source of traces, acquisition 
 [← Chapter 3: Fault Injection](./Chapter3.md) · [Back to Hardware Hacking README](./README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

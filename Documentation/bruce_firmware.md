@@ -34,7 +34,7 @@ Covers Bruce’s differences from Evil-M5, a U.S.-focused overview of radio rule
 ## 🏆 Goal
 Help authorized security practitioners understand Bruce’s additional interfaces and capabilities, and check applicable radio rules, device requirements, collection limits, and engagement scope before use.
 
-## 📋 When to Use
+## 📋 When To Use
 - Physical and wireless red-team engagements requiring sub-GHz replay (garage doors, gate openers), NFC/RFID badge cloning, IR control injection, or BLE HID attacks
 - When an engagement needs capabilities beyond what Evil-M5 WiFi-only provides
 - Amateur-radio activities only when the specific mode, frequency, purpose, equipment, and operator comply with Part 97; a ham license does not authorize every Bruce feature
@@ -816,10 +816,17 @@ If any line is unchecked for the operations you intend to run, the affected modu
 
 *This chapter is for education and authorized security work. Laws and radio rules depend on jurisdiction and facts. In the United States, 47 U.S.C. § 301 establishes a licensing framework for radio transmissions, subject to authorizations and exceptions in FCC rules; § 333 addresses willful or malicious interference with specified radio communications. Computer-access and communications-interception laws have their own elements and exceptions. Do not infer legality from device ownership, a written engagement scope, or a lab enclosure alone. Confirm applicable requirements before collection or transmission, and obtain qualified legal advice for a specific operation. See [47 U.S.C. § 301](https://uscode.house.gov/us/usc/119-124/t47/s301/), [47 U.S.C. § 333](https://uscode.house.gov/us/usc/119-124/t47/s333/), [18 U.S.C. § 1030](https://uscode.house.gov/us/usc/119-136/t18/s1030/), and [18 U.S.C. § 2511](https://uscode.house.gov/us/usc/119-136/t18/s2511/).*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [evil_m5.md](evil_m5.md) - Evil-M5Project: the WiFi-specialist complement to Bruce on the same M5Cardputer hardware
 - [flipper_zero_guide.md](flipper_zero_guide.md) - Flipper Zero: overlapping sub-GHz, NFC/RFID, IR, and BLE capabilities from a different hardware platform
 - [arduinoIDE.md](arduinoIDE.md) - Arduino IDE + ESP32 board core: required for compiling and flashing Bruce from source
 - [WifiMarauder_CheatSheet.md](WifiMarauder_CheatSheet.md) - WiFi Marauder: ESP32 WiFi attack firmware (different from Bruce's WiFi module, but same ESP32 ecosystem)
 - [../SDR/](../SDR/) - Software Defined Radio guides: complement Bruce's sub-GHz capabilities with full-spectrum RF analysis
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

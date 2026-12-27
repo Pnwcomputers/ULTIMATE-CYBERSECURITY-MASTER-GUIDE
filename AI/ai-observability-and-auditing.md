@@ -137,7 +137,8 @@ If an incident occurs, preserve trace IDs and evidence pointers before disabling
 
 Instrument a synthetic triage workflow. Trigger a normal read, denied unauthorized write, duplicate event and timeout. Confirm each has a trace/correlation ID, safe event log, correct aggregate metric and a visible Wazuh alert only where intended. Document which evidence exists and which tools were **not** run.
 
-## Related Guides & Primary Sources
+<a id="related-guides--primary-sources"></a>
+## 📎 See Also & Sources
 
 [Security Operations](ai-security-operations-workflows.md) · [Reliability](agent-reliability-and-recovery.md) · [Evaluations](ai-evaluation-and-regression-testing.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
@@ -145,4 +146,6 @@ References: [OpenTelemetry GenAI Conventions](https://github.com/open-telemetry/
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

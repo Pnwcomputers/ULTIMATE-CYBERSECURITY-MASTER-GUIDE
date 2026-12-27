@@ -141,7 +141,8 @@ Algorithmic complexity predicts how work scales with input size, but **cryptogra
 | [OWASP Denial Of Service](https://owasp.org/www-community/attacks/Denial_of_Service) | Availability impacts of expensive processing |
 | [Offline Labs](./labs.md) | Verify assumptions on synthetic data |
 
-## Related Repository Guides
+<a id="related-repository-guides"></a>
+## 📎 See Also
 
 | Resource | Purpose |
 |---|---|
@@ -151,4 +152,6 @@ Algorithmic complexity predicts how work scales with input size, but **cryptogra
 
 ---
 
-[Algorithm Index](./README.md) | [Main Index](../README.md) | [Legal](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

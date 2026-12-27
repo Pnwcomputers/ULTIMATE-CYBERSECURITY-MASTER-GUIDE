@@ -171,10 +171,13 @@ Sources: [Ubiquiti UISP design center](https://help.uisp.com/hc/en-us/articles/2
 
 See [physical infrastructure](./physical-infrastructure.md), [configuration workbook](./configuration-workbook.md), [WAN/5G failover](../redundant-network-architecture.md), [multivendor CLI](../Network-CLI/README.md) and [deployment templates](./deployment-templates.md).
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OT, ICS & SCADA Security](../../Hardening/ot-ics-security.md)
 
 ---
 
-[Architecture handbook](./README.md) · [Master Guide](../../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

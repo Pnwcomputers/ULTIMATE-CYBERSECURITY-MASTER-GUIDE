@@ -86,7 +86,8 @@ Name resolution. Most "the network is down" reports that are not link failures t
 - Clients falling back to LLMNR or mDNS for names that should resolve centrally means the configured resolver failed first.
 - A fast NXDomain and a slow timeout need different fixes. Filter on `dns.time` and the response code together.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035)
 - [RFC 6891](https://www.rfc-editor.org/rfc/rfc6891)
@@ -94,4 +95,7 @@ Name resolution. Most "the network is down" reports that are not link failures t
 - [Wireshark DNS display filter reference](https://www.wireshark.org/docs/dfref/d/dns.html)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

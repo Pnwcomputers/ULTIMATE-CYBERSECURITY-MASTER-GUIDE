@@ -107,18 +107,19 @@ The specification's example filter uses `condition: selection` for an exclusion.
 4. Run the query in a non-production SIEM against a positive and a near-miss negative event. The canary lab does not do this step, so its Sigma evidence stops at conversion.
 5. On any toolchain upgrade, re-run the golden comparison and treat a changed query as a rule change that needs review.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Testing & fixtures](./testing-and-fixtures.md)
 - [Tuning & false positives](./tuning-and-false-positives.md)
 - [Splunk](../SIEM/splunk.md)
-
-## Related Files
-
 - [README.md](./README.md) - Detection Engineering index
 - [labs/wazuh-suricata/requirements-lab.txt](./labs/wazuh-suricata/requirements-lab.txt) - exact Sigma toolchain pins
 - [../SIEM/detection-content-validation.md](../SIEM/detection-content-validation.md) - upstream sources and promotion checklist
 
 ---
 
-[⬅️ Detection Engineering index](./README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

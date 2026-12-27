@@ -20,14 +20,14 @@ Let a reader remove long-lived credentials from Pods, encrypt Secrets at rest wi
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [ServiceAccount Tokens](#serviceaccount-tokens)
 - [Secrets At Rest](#secrets-at-rest)
 - [External Secret Stores](#external-secret-stores)
 - [Cloud Workload Identity](#cloud-workload-identity)
 - [Review Checklist](#review-checklist)
-- [See also](#see-also)
+- [See Also](#-see-also)
 
 ---
 
@@ -153,17 +153,20 @@ Review the cloud side the same way as GitHub Actions OIDC: the `sub` must name o
 
 ---
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Kubernetes admission, RBAC & network policy](kubernetes-admission-rbac-and-network-policy.md): role design and the bound-token lab cases
 - [Conditional access & workload identities](../Cloud/Identity/conditional-access-and-workload-identities.md): federation trust for GitHub Actions and clouds
 - [CI/CD threat model & GitHub Actions](ci-cd-threat-model-and-github-actions.md): secrets handling in pipelines
 - [Container runtime detection](container-runtime-detection.md): alerting on Secret access
-
-## Related Files
 - [README.md](README.md) - Container & Kubernetes Security section index
 - [kubernetes.md](kubernetes.md) - Secrets and attack paths
 - [../Cloud/README.md](../Cloud/README.md) - Cloud security (EKS/AKS/GKE)
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

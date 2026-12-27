@@ -28,10 +28,20 @@ Yubico's YSA-2024-03 advisory lists these affected ranges: YubiKey 5, 5 FIPS, 5 
 
 No fault-injection or EM sampling reproduction commands are included here; demonstrations belong on owned lab devices with authorized procedures.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [NinjaLab — EUCLEAK Primary Research](https://ninjalab.io/eucleak/).
 - [Yubico — Security Advisory YSA-2024-03](https://www.yubico.com/support/security-advisories/ysa-2024-03/).
 - [CVE-2024-45678 Record](https://www.cve.org/CVERecord?id=CVE-2024-45678).
 
-[Hardware Side Channels](../../HardwareHacking/Chapter4.md) · [Security Keys & Passkeys](../../Cryptography/security-keys-passkeys.md) · [All Cases](../README.md)
+## 📎 See Also
+
+- [Hardware Side Channels](../../HardwareHacking/Chapter4.md)
+- [Security Keys & Passkeys](../../Cryptography/security-keys-passkeys.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

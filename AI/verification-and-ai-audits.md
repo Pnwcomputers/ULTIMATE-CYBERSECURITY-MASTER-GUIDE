@@ -200,10 +200,13 @@ Use this when auditing a **tool-using workflow**, not just a written answer:
 
 For AI security threats, start with [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) and [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework). Use actual access controls, sandboxing, scoped tools, deterministic checks and approval gates: prompt formatting alone cannot prevent injection. For CVEs consult [NVD](https://nvd.nist.gov/), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) and vendor advisories.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 [AI Usage](ai-usage-interaction-guide.md) · [Agent Lanes](agent-project-workflows.md) · [Evals & Regression](ai-evaluation-and-regression-testing.md) · [Tracing & Auditing](ai-observability-and-auditing.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Promptfoo](llm-security-evaluation-promptfoo.md) · [Assessment Findings](../PlayBooks/assessment-findings-lifecycle.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
 ---
 
-[AI index](README.md) | [Master index](../README.md) | [Start Here](../START_HERE.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

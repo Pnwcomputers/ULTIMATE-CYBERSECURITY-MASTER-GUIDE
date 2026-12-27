@@ -74,7 +74,8 @@ The text above illustrates command discovery, **not a scan or an exploitation se
 
 Use supported firmware, disable UPnP/remote administration where unnecessary, isolate management access, monitor outbound DNS and admin logins, back up known-good configurations and replace end-of-life appliances. Where vendor documentation is unclear, avoid assuming a version string alone establishes risk.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Issue | Safe Next Step |
 |---|---|
@@ -84,7 +85,8 @@ Use supported firmware, disable UPnP/remote administration where unnecessary, is
 | Scanner contradicts advisory | Check firmware revision and exploit prerequisites |
 | No logs | Enable router syslog or passive traffic monitoring in the lab |
 
-## Related Guides & Official Sources
+<a id="related-guides--official-sources"></a>
+## 📎 See Also & Sources
 
 - [Nmap Guide](../Documentation/nmap-guide.md) — bounded service inventory
 - [Network Detection](./network-detection.md) — router traffic & IDS visibility
@@ -97,4 +99,6 @@ Use supported firmware, disable UPnP/remote administration where unnecessary, is
 
 ---
 
-[Tradecraft Index](./README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

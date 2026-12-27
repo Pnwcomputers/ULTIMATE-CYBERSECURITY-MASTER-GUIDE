@@ -102,18 +102,19 @@ The EDPB guidelines treat loss of availability as a breach type; one of their ex
 - Policy terms (notification windows, approved responder panels, consent before paying costs) are contractual and vary by policy. Record the policy's notice requirements and contacts in the plan before an incident, and log each insurer contact as a decision-record entry.
 - The OFAC advisory above lists cyber insurance firms among the facilitators that may face sanctions risk.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Known-clean rebuild](./known-clean-rebuild.md): the end-of-incident declaration in CISA step 18
 - [Cybersecurity playbooks: data breach response](../../PlayBooks/cybersecurity_playbooks.md#playbook-3-data-breach-response)
 - [Legal notice](../../LEGAL.md)
-
-## Related Files
-
 - [README.md](README.md) - Recovery section index
 - [exercises-tabletop-and-functional.md](exercises-tabletop-and-functional.md) - Practising these decisions
 - [../README.md](../README.md) - Incident Response section index
 
 ---
 
-[⬅️ Recovery index](README.md) | [Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

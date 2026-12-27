@@ -9,7 +9,7 @@ Step-by-step install guide covering the LineageOS prerequisite (NetHunter images
 ## 🏆 Goal
 Produce a fully operational Kali NetHunter environment on the OnePlus 6 for mobile penetration testing - wireless attacks, HID/BadUSB, Bluetooth Arsenal, Wardriving, and full Kali chroot available from the NetHunter app.
 
-## 📋 When to Use
+## 📋 When To Use
 - Initial NetHunter installation after rooting the OnePlus 6
 - After a LineageOS upgrade that requires reflashing the NetHunter image
 - Troubleshooting a broken chroot or missing kernel features
@@ -191,7 +191,14 @@ NetHunter Pro is a separate product that boots Kali Linux rather than running as
 - [NetHunter App Store](https://store.nethunter.com/packages/)
 - [Kali NetHunter Pro guide for OnePlus 6/6T (community)](https://github.com/PhucHauDeveloper/Kali-nethunter-pro-for-OnePlus-6-6T)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Rooting.md](Rooting.md) - Phase-by-phase guide to get the OnePlus 6 to the state this guide assumes
 - [Nethunter_SOP.md](Nethunter_SOP.md) - Field SOPs for operating NetHunter tools during engagements
 - [../README.md](../README.md) - Mobile section index
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

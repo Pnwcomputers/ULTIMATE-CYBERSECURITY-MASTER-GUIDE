@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!NOTE]
 > This page summarizes public guidance and laws for planning purposes. It is not legal advice. Breach-notification and sector rules depend on the data, the people affected and where they live; confirm obligations with counsel.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Pull the rest of this section into one program a business with 1–50 staff can run, using the NIST CSF 2.0 Small Business Quick-Start Guide ([NIST SP 1300](https://csrc.nist.gov/pubs/sp/1300/final)) as the frame.
 
@@ -76,7 +77,8 @@ Every U.S. state has its own law; a breach affecting customers in several states
 | Twice a year | Re-run endpoint audit scripts; review DMARC reports |
 | Yearly | Update the WISP/policy; tabletop exercise; vendor reviews; insurance renewal evidence pack |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Hardening section index](./README.md)
 - [Incident Response Recovery](../IncidentResponse/Recovery/README.md)
@@ -84,7 +86,8 @@ Every U.S. state has its own law; a breach affecting customers in several states
 - [Compliance Regulations](../Compliance/regulations.md)
 - [CMMC (Cybersecurity Maturity Model Certification)](../Compliance/cmmc.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [NIST SP 1300: CSF 2.0 Small Business Quick-Start Guide](https://csrc.nist.gov/pubs/sp/1300/final) · [NIST Small Business Cybersecurity Corner](https://www.nist.gov/itl/smallbusinesscyber)
 - [FTC: Safeguards Rule notification amendment](https://www.ftc.gov/node/85367) · [IRS: WISP reminder & Publication 5708](https://www.irs.gov/newsroom/irs-security-summit-remind-tax-pros-they-need-a-written-information-security-plan-to-protect-client-data)
@@ -93,4 +96,6 @@ Every U.S. state has its own law; a breach affecting customers in several states
 
 ---
 
-[Back To Hardening](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

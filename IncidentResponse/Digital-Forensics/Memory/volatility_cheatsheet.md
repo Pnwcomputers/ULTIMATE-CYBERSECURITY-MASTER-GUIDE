@@ -14,7 +14,7 @@ Covers: Volatility 3 plugin taxonomy (windows.pslist, windows.cmdline, windows.n
 ## 🏆 Goal
 Enable IR analysts to extract actionable intelligence from memory dumps: running processes, network connections at time of capture, injected shellcode, credential material, and attacker tooling loaded in memory.
 
-## 📋 When to Use
+## 📋 When To Use
 - Analyzing a memory dump captured from a compromised system
 - Hunting for in-memory malware (fileless malware, process injection)
 - Extracting network connections and process trees for timeline reconstruction
@@ -55,7 +55,7 @@ Memory analysis can reveal artifacts not always recoverable from disk; capture t
 
 ---
 
-## 📋 Prerequisites
+## 🧰 Prerequisites
 
 ### System Requirements
 
@@ -1106,7 +1106,8 @@ python3 vol.py windows.pslist --help
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Plugin Categories
 
@@ -1157,8 +1158,15 @@ python3 vol.py -f memory.dmp windows.vadyarascan --yara-file rules.yar
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [../LiveData/live_data_collection.md](../LiveData/live_data_collection.md) - How the memory dump was captured
 - [../Disks/autopsy_kape.md](../Disks/autopsy_kape.md) - Disk forensics for persistence artifacts after memory analysis
 - [../../SIEM/splunk.md](../../SIEM/splunk.md) - SIEM correlation of memory-derived IOCs
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

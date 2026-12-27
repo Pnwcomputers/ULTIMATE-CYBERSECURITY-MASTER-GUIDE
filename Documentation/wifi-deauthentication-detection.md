@@ -9,7 +9,8 @@ _Last reviewed: 2026-10-31 · IEEE 802.11 · Blue Team / wireless forensics_
 > [!CAUTION]
 > This guide covers **authorized, passive observation** and defensive analysis. Capture only where permitted; do not inject frames, disrupt client connectivity, collect credentials, or publish sensitive station identifiers. See [legal terms](../LEGAL.md), the [wireless field workflow](../Wardriving/field-workflow.md), and [data handling](../Wardriving/data-handling.md).
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Learn to interpret 802.11 deauthentication and disassociation packets, separate legitimate network behavior from likely abuse, observe the frames using Wireshark/TShark or Kismet, and respond without inadvertently disrupting a network.
 
@@ -275,7 +276,8 @@ See [Counter-Surveillance](./counter-surveillance-wireless-threats.md), [Wiresha
 5. Repeat with compatible PMF-required settings to compare ordinary management-frame behavior **without frame forgery**.
 6. Build a case report with evidence and alternative explanations; hash original logs and redact before publication.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Symptom | Likely issue |
 | --- | --- |
@@ -288,7 +290,8 @@ See [Counter-Surveillance](./counter-surveillance-wireless-threats.md), [Wiresha
 
 **Separate decoy evidence:** [Honeypot → Wazuh reporting](../IncidentResponse/HoneyPot/wazuh-honeypot-integration.md) adds service-interaction telemetry to an incident investigation, but does not authenticate the source of Wi-Fi deauthentication traffic.
 
-## Related guides and authoritative references
+<a id="related-guides-and-authoritative-references"></a>
+## 📎 See Also & Sources
 
 For a second wireless detector that baselines disconnect-frame volume per protected network, see [nzyme + Wazuh integration](../IncidentResponse/IDS%26IPS/nzyme-wazuh-integration.md) and the [nzyme WIDS deployment guide](../IncidentResponse/IDS%26IPS/nzyme_wids.md). nzyme's webhook events are grouped detections, not authenticated proofs of a transmitter or packet-by-packet records.
 
@@ -314,4 +317,6 @@ _Reviewed against available upstream documentation 2026-10-31. No claim is made 
 
 ---
 
-[Back to Documentation](./README.md) | [Wardriving](../Wardriving/README.md) | [Incident Response](../IncidentResponse/README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

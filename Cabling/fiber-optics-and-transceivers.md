@@ -164,7 +164,8 @@ References: [FOA: cable-plant loss versus optical power budget](https://www.thef
 | **Commercial** | OS2 or OM4 backbones between telecom rooms; LC duplex patch panels; fiber between buildings for distance and electrical isolation (use dielectric/non-metallic cable where isolation is the goal) |
 | **Server room / data center** | DAC within racks, AOC or MPO trunks between rows, SR4 breakouts (one 40G/100G port to four 10G/25G), color-coded cords, careful polarity documentation |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Cable Selection & Signal Integrity: fiber section](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md#3-fiber-sfp-sfp-dac-and-aoc)
 - [Network taps and packet visibility](../Documentation/network-taps-and-packet-visibility.md): optical taps split light to monitoring tools
@@ -172,4 +173,7 @@ References: [FOA: cable-plant loss versus optical power budget](https://www.thef
 - [Fiber Optic Association technical reference](https://www.thefoa.org/tech/ref/contents.html)
 
 ---
-[⬅️ Cabling Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

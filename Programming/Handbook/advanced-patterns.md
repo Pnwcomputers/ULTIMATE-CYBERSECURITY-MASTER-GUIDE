@@ -91,4 +91,16 @@ Generate typed clients or documentation from reviewed schemas. Pin the generator
 
 [Python functools](https://docs.python.org/3/library/functools.html) · [Package metadata](https://docs.python.org/3/library/importlib.metadata.html) · [Python AST](https://docs.python.org/3/library/ast.html)
 
-[Code intelligence](code-intelligence-and-builds.md) · [Resource lifecycle](../program-lifecycle-and-cleanup.md) · [Project playbooks](project-playbooks.md) · [CLI interoperability](../../Data-Engineering/CLI-Programming/README.md) · [AI data contracts](../../AI/structured-outputs-and-data-contracts.md)
+## 📎 See Also
+
+- [Code intelligence](code-intelligence-and-builds.md)
+- [Resource lifecycle](../program-lifecycle-and-cleanup.md)
+- [Project playbooks](project-playbooks.md)
+- [CLI interoperability](../../Data-Engineering/CLI-Programming/README.md)
+- [AI data contracts](../../AI/structured-outputs-and-data-contracts.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

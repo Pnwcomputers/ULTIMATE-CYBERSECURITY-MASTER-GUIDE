@@ -50,7 +50,8 @@ Fern needs a graphical session and supporting packages. If the GUI refuses to st
 | Remediation | Disable WPS PIN, use WPA3-SAE if supported, enforce strong PSK | Before/after AP settings |
 | Retest | Capture new advertised capabilities | Packet evidence & caveats |
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Symptom | First Check |
 |---|---|
@@ -60,7 +61,8 @@ Fern needs a graphical session and supporting packages. If the GUI refuses to st
 | Active options look easy | Treat as separate high-risk authorization scope |
 | WEP or WPS "success" | Verify **only** against owned lab, never extrapolate to production |
 
-## Related Programs & Sources
+<a id="related-programs--sources"></a>
+## 📎 See Also & Sources
 
 - [Aircrack-ng Commands](./Aircrack-ng_Commands.md)
 - [Wireless Adapter Selection](./wifi-adapter-selection-guide.md)
@@ -68,7 +70,10 @@ Fern needs a graphical session and supporting packages. If the GUI refuses to st
 - [Pixiewps](./pixiewps-guide.md) — weak WPS entropy conditions
 - [Kali Fern Package](https://www.kali.org/tools/fern-wifi-cracker/)
 - [Original Fern Project](https://github.com/savio-code/fern-wifi-cracker)
+- [Wardriving](../Wardriving/README.md)
 
 ---
 
-[Documentation Index](./README.md) | [Wardriving](../Wardriving/README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

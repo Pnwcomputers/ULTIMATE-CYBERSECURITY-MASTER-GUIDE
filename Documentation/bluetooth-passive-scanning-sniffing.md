@@ -150,7 +150,8 @@ Do not build person-tracking profiles from these fields. Keep anonymized aggrega
 | Pairing works but air sniffing fails | HCI host radio is **not** independent BLE RF capture |
 | Device changes address | Random address rotation; avoid forced identity correlation |
 
-## Sources & Related Guides
+<a id="sources--related-guides"></a>
+## 📎 See Also & Sources
 
 - [Bluetooth & RF Adapter Comparison](./bluetooth-radio-adapter-guide.md)
 - [BlueZ bluetoothctl documentation](https://github.com/bluez/bluez/blob/master/doc/bluetoothctl-scan.rst) & [btmon documentation](https://github.com/bluez/bluez/blob/master/doc/btmon.rst)
@@ -159,7 +160,10 @@ Do not build person-tracking profiles from these fields. Keep anonymized aggrega
 - [Bluetooth SIG Architecture & Privacy](https://www.bluetooth.com/specifications/specs/core-specification/)
 - [SBC, Firmware & Add-On Compatibility](./sbc-radio-addon-compatibility.md)
 - [Wireless Security Tool Index](./wireless-toolkit-reference.md)
+- [Wardriving](../Wardriving/README.md)
 
 ---
 
-[Documentation Index](./README.md) | [Wardriving](../Wardriving/README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

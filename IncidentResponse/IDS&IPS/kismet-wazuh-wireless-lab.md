@@ -264,7 +264,8 @@ For a combined dashboard, add a **data.wids.integration** terms panel showing **
 
 **Honeypot correlation:** [OpenCanary/Cowrie/DIY → Wazuh](../HoneyPot/wazuh-honeypot-integration.md) can add decoy-service contacts as a separate signal in the wireless incident timeline. Do not infer attacker identity from temporal proximity, a spoofable BSSID or an IP address alone.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Symptom | Check |
 | --- | --- |
@@ -285,10 +286,13 @@ Avoid automatic deauthentication counterattacks or MAC-based blocking against su
 
 _No hardware or live Wazuh validation has been performed by this change._
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Review: Honeypots, Wireless IDS, Wazuh and Repository Integrity](../HoneyPot/REVIEW-2026-10-31.md)
 
 ---
 
-[IDS/IPS Index](./readme.md) | [Incident Response](../README.md) | [Master README](../../README.md) | [Legal](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

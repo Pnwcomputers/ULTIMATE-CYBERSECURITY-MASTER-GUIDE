@@ -2,7 +2,8 @@
 
 _Review initiated: 2026-11-11 · Baseline commit: `c94db6b4cbea0068aeff61ee49f0ff4aff9109a4` · Scope: process and sampled findings, **not** a certification of all files._
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Keep technical explanations, source links, code samples, and client-facing procedures correct as tools, threats, hardware revisions, and operating systems change. Do not equate a successful lint run with a working deployment or a verified security claim.
 
@@ -161,5 +162,6 @@ Copy this into a PR description and **complete it with actual evidence**:
 
 ---
 
-[Back to Documentation](../../Documentation/README.md) · [Main Index](../../README.md) · [Style Guide](../../STYLE_GUIDE.md)
-
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

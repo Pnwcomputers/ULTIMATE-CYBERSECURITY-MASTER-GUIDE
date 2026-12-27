@@ -38,3 +38,9 @@
 - **Themes and assets.** Use the firmware project's own pack specification and review the archive first. Test on a spare and keep the package's source and license.
 - **Analysis fixtures.** Use a small synthetic capture or an approved lab export. The [Wireshark reference](wireshark-master-filters.md) shows how to inspect saved data. Keep client captures and live identifiers out of public archives.
 - **Configuration.** Use upstream examples with placeholder values. Export only the necessary settings and keep live credentials, pairing material and keys in protected storage.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

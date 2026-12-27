@@ -77,7 +77,8 @@ Keep the record in the client's documentation system, export a copy with each pr
 | Labeling | Room + jack | Standardized both ends + records | Both ends + DCIM records |
 | Typical failure | Damaged in-wall run, CCA cable, crushed staples | Undocumented changes, mixed standards, PoE budget | Polarity, dirty fiber, airflow blocked by cable |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Homelab](../Homelab/README.md) for rack builds and network design at home
 - [Cable Selection & Signal Integrity: installation context](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md#installation-context)
@@ -85,4 +86,7 @@ Keep the record in the client's documentation system, export a copy with each pr
 - [Physical security and OPSEC](../OPSEC/README.md)
 
 ---
-[⬅️ Cabling Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

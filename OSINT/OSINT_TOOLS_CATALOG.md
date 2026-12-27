@@ -14,7 +14,7 @@ Documents each tool in the OSINT toolkit: theHarvester, Maltego, Shodan CLI, Rec
 ## 🏆 Goal
 Serve as a starting point for manual tool selection and verification. Listing installation examples does not certify current compatibility, enabled APIs or an automated investigator workflow.
 
-## 📋 When to Use
+## 📋 When To Use
 - Installing the OSINT toolkit on a new system
 - Looking up the purpose and usage of a specific OSINT tool
 - Deciding which tool to use for a specific data type during an investigation
@@ -197,4 +197,6 @@ Third-party services mainline SpiderFoot (`smicallef/spiderfoot`) can query on a
 
 ---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

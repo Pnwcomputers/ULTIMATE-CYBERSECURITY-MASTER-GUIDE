@@ -117,7 +117,8 @@ Classify inputs (public/internal/confidential/regulated) before use. Do not uplo
 
 Before calling work complete, verify the actual output, source grounding, authorization, tests and blockers. Mark everything not independently checked as unverified.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 [Prompting](ai_prompts.md) · [Project & Agent Lanes](agent-project-workflows.md) · [Milestones & Acceptance Criteria](milestones-and-acceptance-criteria.md) · [Notes & Hooks](notes-hooks-and-automation.md) · [Fact-Checking & AI Audits](verification-and-ai-audits.md) · [Workspaces & Notebooks](ai-workspaces-notebooks-and-assistants.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
@@ -125,4 +126,6 @@ References: [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk
 
 ---
 
-[AI index](README.md) | [Master index](../README.md) | [Start Here](../START_HERE.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

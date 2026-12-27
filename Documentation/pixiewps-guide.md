@@ -49,13 +49,17 @@ Prefer disabling WPS PIN enrollment altogether; disable WPS fully if not require
 
 Write down AP model, board revision, firmware, WPS methods, exact source, permission, packet coverage, whether evidence was captured actively or receive-only, tool version and limitations. Redact PINs, PSKs and MAC addresses from public examples.
 
-## References & Related Guides
+<a id="references--related-guides"></a>
+## 📎 See Also & Sources
 
 - [Pixiewps Upstream](https://github.com/wiire-a/pixiewps) & [FAQ](https://github.com/wiire-a/pixiewps/wiki/FAQ)
 - [Wifite Comparison](./wifite-guide.md) | [Fern GUI](./fern-wifi-cracker-guide.md)
 - [Aircrack-ng](./Aircrack-ng_Commands.md) | [Wi-Fi Adapter Selection](./wifi-adapter-selection-guide.md)
 - [HCXTools](./hcxtoolshashcat.md) — different WPA2 PSK offline format
+- [Wardriving](../Wardriving/README.md)
 
 ---
 
-[Documentation Index](./README.md) | [Wardriving](../Wardriving/README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

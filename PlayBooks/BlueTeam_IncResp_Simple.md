@@ -12,7 +12,7 @@ A local operational sequence (preparation → identification/analysis → contai
 
 Give a smaller team or a single analyst a fast, no-frills checklist to follow the moment an incident is declared, without needing to first read a lengthy framework-aligned document.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Any declared security incident (malware, data exfiltration, unauthorized access, DoS, insider threat, supply-chain compromise) impacting on-prem or cloud systems
 - Small teams or lean SOCs that need a working procedure today rather than a fully tooled framework
@@ -176,5 +176,12 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Security research in isolated lab environments.
 
 ---
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - PlayBooks section index
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

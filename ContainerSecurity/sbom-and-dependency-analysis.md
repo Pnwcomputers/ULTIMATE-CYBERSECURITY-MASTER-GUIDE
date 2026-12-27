@@ -20,7 +20,7 @@ Let a reader generate a reproducible SBOM for a pinned artifact, gate a pipeline
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [SBOM Formats](#sbom-formats)
 - [Generating SBOMs With Syft](#generating-sboms-with-syft)
@@ -29,7 +29,7 @@ Let a reader generate a reproducible SBOM for a pinned artifact, gate a pipeline
 - [Limits Of Version Matching](#limits-of-version-matching)
 - [Reachability Analysis](#reachability-analysis)
 - [VEX: Recording Exploitability Decisions](#vex-recording-exploitability-decisions)
-- [See also](#see-also)
+- [See Also](#-see-also)
 
 ---
 
@@ -187,18 +187,21 @@ Pass VEX documents to Grype with `--vex <file>` so suppressed matches are explai
 
 ---
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Supply-chain tooling lab](labs/supply-chain/README.md): observed Syft and Grype output, exit codes and database status
 - [Software supply-chain assessment](software-supply-chain-assessment.md): the engagement workflow these steps fit into
 - [Signing & provenance](signing-and-provenance.md): signing and attesting the SBOM you generate
 - [CI/CD threat model & GitHub Actions](ci-cd-threat-model-and-github-actions.md): running these tools safely in a pipeline
 - [Security API catalog](../Documentation/security-public-api-catalog.md): NVD, GHSA and KEV sources for prioritisation
-
-## Related Files
 - [README.md](README.md) - Container & Kubernetes Security section index
 - [containers.md](containers.md) - Image security, digest pinning and Trivy
 - [docker-cli-operations-reference.md](docker-cli-operations-reference.md) - Inspecting images and digests
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -17,7 +17,8 @@ Every model is **original**. The movements are identified by their numbers in He
 > [!IMPORTANT]
 > Everything here is verified in software, not physically printed. Clash sweeps, assertions and formulas show that the geometry and the idealized math agree; they do not show strength, wear, friction or how your printer reproduces a 1 mm module tooth. Treat every force or self-locking figure as idealized.
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 - [Brown's Mechanical Movements as a Design Catalog](#browns-mechanical-movements-as-a-design-catalog)
 - [How the Examples Are Built](#how-the-examples-are-built)
@@ -31,8 +32,8 @@ Every model is **original**. The movements are identified by their numbers in He
 - [Toggle Joint: Pogo-Pin Fixture Clamp](#toggle-joint-pogo-pin-fixture-clamp)
 - [Mangle Rack: Card Shuttle](#mangle-rack-card-shuttle)
 - [Printing Moving Parts](#printing-moving-parts)
-- [Verification Record](#verification-record)
-- [Sources](#sources)
+- [Verification Record](#-verification-record)
+- [References](#-references)
 
 ---
 
@@ -65,7 +66,7 @@ Three additions make moving parts checkable:
 | Addition | What It Does |
 |---|---|
 | `phase` + `$t` | `mm_phase(phase)` returns `$t` while **View → Animate** runs, otherwise the `phase` slider. The command line sets it with `-D phase=0.25` |
-| Report lines | `mm_echo(demo, key, value)` prints `ECHO: "MM|<demo>|<key>|<value>"` for every derived value (pitch diameter, travel, Geneva angles, lead angle, toggle advantage). `printable_parts` and `clash_phases` lines tell `check.sh` what to export and sweep |
+| Report lines | `mm_echo(demo, key, value)` prints `ECHO: "MM\|<demo>\|<key>\|<value>"` for every derived value (pitch diameter, travel, Geneva angles, lead angle, toggle advantage). `printable_parts` and `clash_phases` lines tell `check.sh` what to export and sweep |
 | Clash sweep | `part="clash"` intersects each pair of parts at one phase. `check.sh` runs it at every listed phase and fails on any facet |
 
 Abridged from `rack_pinion_shutter.scad`:
@@ -323,7 +324,8 @@ These are starting points for a tuned FDM printer, not material data or measured
 
 ---
 
-## Verification Record
+<a id="verification-record"></a>
+## ✅ Verification Record
 
 Verified in software, not physically printed. Evidence: [`ci-run-46311702157.json`](./examples/mechanical-movements/evidence/ci-run-46311702157.json) from [CI run 46311702157](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46311702157) on Ubuntu 24.04 with the archive package `openscad` 2021.01-6build4 ("OpenSCAD version 2021.01"), 2026-11-29.
 
@@ -353,7 +355,8 @@ The cam checker also reports a **note** for the `uniform-heart` preset: its pitc
 
 ---
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - Henry T. Brown, *Five Hundred and Seven Mechanical Movements* (New York: Brown, Coombs & Co., 1868): Internet Archive [`fivehundredands01browgoog`](https://archive.org/details/fivehundredands01browgoog), [`bwb_C0-ALY-605`](https://archive.org/details/bwb_C0-ALY-605); 1908 edition [`fivehundredseven00browiala`](https://archive.org/details/fivehundredseven00browiala)
 - Peter Schwamb and Allyne L. Merrill, *Elements of Mechanism* (New York: Wiley, 1904): Internet Archive [`elementsofmechan01schw`](https://archive.org/details/elementsofmechan01schw) (§84–86 cams, §109 toggle-joint, §135–136 pawls, eqs. 27 and 34)
@@ -366,11 +369,15 @@ The cam checker also reports a **note** for the `uniform-heart` preset: its pitc
 
 ---
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Example source and parts table](./examples/mechanical-movements/README.md)
 - [Mockups & Fit Checks](./03-mockups-and-fit-checks.md) · [Design for Printing](./05-design-for-printing.md) · [Project Structure](./02-project-structure.md)
 - [Hardware Testing](../../HardwareTesting/README.md) (fixtures and soak rigs) · [Circuit Design](../../HardwareHacking/CircuitDesign/README.md) (enclosures and buttons) · [SDR & RF](../../SDR/README.md) (antenna mounts) · [Locksport](../../Documentation/Locksport.md) (cams, levers and detents in locks)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

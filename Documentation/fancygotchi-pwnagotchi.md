@@ -8,7 +8,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 The name FancyGotchi now appears in different hardware/software contexts.
 Identify the project before downloading anything: a Pi theme manager, a Linux
@@ -65,7 +66,8 @@ For a display failure, restore a known image/theme backup and inspect logs befor
 
 Capture only through a [qualified Wi-Fi radio](./wifi-adapter-selection-guide.md) and correlate with [Wireshark](./wireshark.md), [802.11 Deauth Detection](./wifi-deauthentication-detection.md), [Counter-Surveillance](./counter-surveillance-wireless-threats.md) and [SBC Platform Matrix](./sbc-radio-addon-compatibility.md).
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -82,4 +84,6 @@ release's target manifest and recovery instructions, and preserve original logs.
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -33,7 +33,7 @@ Walk through the data lifecycle from source to consumer, define the terms used a
 
 Enable a practitioner to describe, for any pipeline they build or inherit: where the data came from, what shape it must have, how often it moves, what happens to bad records, what happens when the job runs twice, and how to prove the destination matches the source.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Beginning data engineering study without prior pipeline experience.
 - Scoping a new data movement task before choosing tools or platforms.
@@ -54,7 +54,7 @@ Enable a practitioner to describe, for any pipeline they build or inherit: where
 
 <a id="table-of-contents"></a>
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [🧭 1. What Data Engineering Actually Delivers](#1-what-data-engineering-actually-delivers)
 - [🔤 2. Core Terminology](#2-core-terminology)
@@ -781,3 +781,9 @@ Local checks used Python 3.12.3 and SQLite 3.45.1 on Ubuntu. These identify the 
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

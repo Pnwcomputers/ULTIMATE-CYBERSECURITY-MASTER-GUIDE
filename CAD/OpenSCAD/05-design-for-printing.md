@@ -15,7 +15,8 @@ Turning a model that *fits on screen* into a part that *fits in your hand*. This
 
 ---
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 1. [Tolerances & Fits](#tolerances--fits)
 2. [Walls, Lines & Layers](#walls-lines--layers)
@@ -26,7 +27,7 @@ Turning a model that *fits on screen* into a part that *fits in your hand*. This
 7. [Multi-Color Inlays](#multi-color-inlays)
 8. [Materials for Field Gear](#materials-for-field-gear)
 9. [Exporting](#exporting)
-10. [Troubleshooting](#troubleshooting)
+10. [Troubleshooting](#-troubleshooting)
 
 ---
 
@@ -212,7 +213,8 @@ the model's unit. Slice using the intended machine and material profile. Inspect
 walls, unexpected bridges, hole geometry, and support contact. If fit matters, print a gauge or short section
 with the intended settings before committing to the full part. [STL format reference](https://www.loc.gov/preservation/digital/formats/fdd/fdd000505.shtml) · [3MF Core Specification](https://3mf.io/spec/core-v1-3-0/)
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Problem | Likely Cause | Fix |
 |---|---|---|
@@ -228,7 +230,8 @@ with the intended settings before committing to the full part. [STL format refer
 
 ---
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - Filament data sheets used for the strain figures: [Prusament PLA](https://www.matterhackers.com/r/xFvGl8), [Prusament PETG](https://www.3dprintergear.com.au/assets/files/technical-data-sheet%20(1).pdf), [Push Plastic PETG](https://cdn.shopify.com/s/files/1/0260/7421/files/Push_Plastic_PETG_Technical_Data_sheet.pdf)
 
@@ -239,4 +242,7 @@ with the intended settings before committing to the full part. [STL format refer
 - [Bambu Lab wiki: split to objects / parts](https://wiki.bambulab.com/en/software/bambu-studio/split-to-objects-parts)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

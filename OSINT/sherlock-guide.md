@@ -5,7 +5,8 @@ _Upstream installation guidance reviewed: 2026-11-21. Public site outputs were n
 > [!CAUTION]
 > **Use lawfully & respectfully.** Public account discovery does not establish identity, ownership or consent for harassment. Use a self-owned handle or fictional training fixture; observe website policies and avoid collecting sensitive personal data. See [Legal Notice](../LEGAL.md).
 
-## Overview
+<a id="overview"></a>
+## 🧭 Overview
 
 [Sherlock](https://github.com/sherlock-project/sherlock) searches participating websites for a supplied username. It is useful for self-audits, impersonation monitoring and consent-based OSINT investigations. It **does not** prove the profiles belong to the same person and can produce false positives or false negatives when sites change their response patterns.
 
@@ -66,7 +67,8 @@ Restrict your investigation to a legitimate case. Redact addresses, private phon
 | CLI not found after pipx | PATH configuration | Run `pipx ensurepath` and check shell |
 | Site temporarily inaccessible | Timeouts or bot protection | Do not bypass access controls |
 
-## Related Guides & Official Sources
+<a id="related-guides--official-sources"></a>
+## 📎 See Also & Sources
 
 - [OSINT Tools Catalog](./OSINT_TOOLS_CATALOG.md) — broader toolkit context
 - [OSINT Social Media](./OSINT_socialmedia.md) — corroboration approaches
@@ -76,4 +78,6 @@ Restrict your investigation to a legitimate case. Redact addresses, private phon
 
 ---
 
-[OSINT Index](./README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

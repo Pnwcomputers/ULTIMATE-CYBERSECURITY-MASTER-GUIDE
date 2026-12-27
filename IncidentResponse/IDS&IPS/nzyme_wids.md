@@ -29,14 +29,14 @@ Covers node install on Ubuntu Server + PostgreSQL, tap deployment on Pi 3B hardw
 ## 🏆 Goal
 Get a homelab operator from bare hardware to a working, alert-tuned WIDS without re-discovering the driver and Postgres gotchas that eat the most time.
 
-## 📋 When to Use
+## 📋 When To Use
 - Standing up wireless network visibility from scratch on Pi + Proxmox hardware
 - A tap's Access Points page stays empty despite the adapter showing `type monitor`
 - Triaging a WiFi alert and deciding whether it's a real rogue AP or environmental noise
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Architecture](#-architecture)
 - [Hardware & Adapter Reference](#️-hardware--adapter-reference)
@@ -468,7 +468,8 @@ are the right venue for bugs without a known fix.
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [network_intrusion.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/network_intrusion.md) - Wireless intrusion / rogue AP IR procedure once nzyme raises an alert
 - [log_agg.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/log_agg.md) - Feeding nzyme alerts into a broader SIEM pipeline
 - [Homelab/](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Homelab) - Homelab infrastructure this WIDS deployment lives in
@@ -487,3 +488,9 @@ are the right venue for bugs without a known fix.
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

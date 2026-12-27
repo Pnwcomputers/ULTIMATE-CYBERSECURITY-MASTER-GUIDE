@@ -124,7 +124,8 @@ compatibility certification or forensic validation. Follow the
 [Repository Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
 when recording those checks.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Description |
 | --- | --- |
@@ -136,4 +137,6 @@ when recording those checks.
 
 ---
 
-[Back to Master Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

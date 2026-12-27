@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!CAUTION]
 > **Patient safety comes first.** Never scan, test or modify a medical device that is connected to a patient or in clinical use. Security research on medical devices needs the manufacturer's coordinated disclosure process, written authorization and a lab device. Work through the healthcare organization's clinical engineering (biomed) team. See [LEGAL.md](../LEGAL.md).
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Help IT staff and consultants who support clinics and hospitals protect networked medical devices they cannot patch or reconfigure freely, and explain what the FDA now requires of manufacturers.
 
@@ -46,14 +47,16 @@ For healthcare organizations, the practical benefit is that newer devices come w
 | **Procurement** | Require an SBOM, a support period and a vulnerability-disclosure policy in purchase contracts |
 | **Plan for downtime** | Clinical downtime procedures if devices or networks must be isolated during an incident |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [HIPAA Security Rule](../Compliance/hipaa-security-rule.md)
 - [OT, ICS & SCADA Security](../Hardening/ot-ics-security.md), which covers similar "can't patch, must stay up" constraints
 - [Ransomware Response Playbook](../PlayBooks/ransomware-response-playbook.md)
 - [Automotive & CAN Bus Security](./automotive-can-bus-security.md), the same regulator-driven secure-by-design shift in vehicles
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [FDA: Cybersecurity resources for medical device manufacturers](https://www.fda.gov/medical-devices/medical-device-cybersecurity/cybersecurity-resources-medical-device-manufacturers-guidance-resources-and-faqs)
 - [Federal Register: final premarket cybersecurity guidance (June 27, 2025)](https://www.govinfo.gov/content/pkg/FR-2025-06-27/html/2025-11669.htm) · [FDA guidance listing (February 2026 version)](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-networked-medical-devices-containing-shelf-ots-software)
@@ -61,4 +64,6 @@ For healthcare organizations, the practical benefit is that newer devices come w
 
 ---
 
-[Back To Hardware Hacking](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -44,7 +44,7 @@ Walks through the full capture-to-analysis workflow across the major toolsets (F
 
 Serve as the practical, repeatable reference for authorized RF security testing - taking a signal from unknown center frequency all the way to a documented, validated protocol breakdown, safely and legally.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Identifying an unknown Sub-GHz or 2.4 GHz signal by center frequency and modulation
 - Choosing the right capture hardware and modulation settings for a target device
@@ -53,7 +53,7 @@ Serve as the practical, repeatable reference for authorized RF security testing 
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Educational Foundations](#-1-educational-foundations)
 - [Core Principles of Sub-GHz RF](#-2-core-principles-of-sub-ghz-rf)
@@ -645,7 +645,8 @@ result.
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [sdr.md](sdr.md) - Foundational SDR guide: GNU Radio, hardware, signal analysis, Wi-Fi/BT/cellular/GPS
 - [sdr_hacking.md](sdr_hacking.md) - Advanced SDR hacking: SIGINT, protocol reversing, LoRa, TEMPEST, baseband exploitation
@@ -668,3 +669,9 @@ result.
 ⭐ **Star this repo if you find it useful (and use it legally!)** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

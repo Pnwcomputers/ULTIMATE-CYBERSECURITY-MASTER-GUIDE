@@ -17,7 +17,7 @@ Tabular reference for: domain/IP tools (whois, nslookup, Shodan, Censys, theHarv
 ## 🏆 Goal
 Serve as a working reference during an active investigation - covering what tool to use for which data type and the key commands/URLs without having to dig through longer guides.
 
-## 📋 When to Use
+## 📋 When To Use
 - During an active OSINT investigation needing a quick tool lookup
 - Preparing for a recon engagement and reviewing available tools
 - Quick reference for Google dork syntax or API endpoint formats
@@ -169,8 +169,15 @@ Native utilities that are invaluable during an investigation:
 ---
 > **⚠️ Disclaimer:** Use network privacy tools when appropriate, but a VPN or Tor connection does **not** grant authorization, erase service logs, or override lawful processing and access requirements.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - OSINT section index
 - [OSINT_GUIDE.md](OSINT_GUIDE.md) - Full methodology context
 - [OSINT_TOOLS_CATALOG.md](OSINT_TOOLS_CATALOG.md) - Detailed tool descriptions
 - [Playbook/README.md](Playbook/README.md) - Playbook that uses these tools
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

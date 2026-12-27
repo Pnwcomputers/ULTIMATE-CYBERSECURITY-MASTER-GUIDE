@@ -124,7 +124,8 @@ The tests should be conducted through regular clients and administrative review,
 | Frequent disconnects | RF interference, roaming, DFS, AP maintenance |
 | New Bluetooth MAC | BLE privacy address rotation |
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 - [DNS Hijacking & Secure DNS](./dns-hijacking-secure-dns.md)
 - [Counter-Surveillance & Wireless Threats](./counter-surveillance-wireless-threats.md)
@@ -136,7 +137,10 @@ The tests should be conducted through regular clients and administrative review,
 - [OWASP Transport Layer Protection](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html)
 - [IETF RFC 9190: EAP-TLS 1.3](https://www.rfc-editor.org/rfc/rfc9190.html) and [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525.html) for validating expected server identities
 - [CISA Network Hardening & Segmentation](https://www.cisa.gov/sites/default/files/2025-01/joint-guidance-enhanced-visibility-hardening-guide-for-comms-infrastructure-508c_0.pdf)
+- [Incident Response](../IncidentResponse/README.md)
 
 ---
 
-[Documentation Index](./README.md) | [Incident Response](../IncidentResponse/README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

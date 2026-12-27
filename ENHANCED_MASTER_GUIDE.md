@@ -100,7 +100,7 @@ Everything in [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_ma
 ## 🏆 Goal
 A reader can run a full OSINT investigation, execute an OPSEC-compliant engagement, and reference real incident case studies for lessons learned - all grounded in field-tested procedure, not just textbook theory.
 
-## 📋 When to Use
+## 📋 When To Use
 When you need PNWC's actual operational procedure (not just book theory) for OPSEC, OSINT, playbooks, or case-study analysis, or as the bridge between the foundational master guide and the dedicated Tradecraft/ folder.
 
 
@@ -2000,11 +2000,15 @@ Prefer current project documentation and supported package sources over copied i
 
 *November 2026: Current module links are checked; older embedded commands and external references require per-tool verification before use.*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Repo index and navigation
 - [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) - Foundational guide this enhances
 - [SPECIALIZED_TOPICS_GUIDE.md](SPECIALIZED_TOPICS_GUIDE.md) - Third guide: specialized/emerging domains
 - [START_HERE.md](START_HERE.md) - Navigation guide for the series
 
 ---
-[⬅️ Back to Master Index](README.md) | [🎯 Role Navigation](START_HERE.md) | [Legal Notice](LEGAL.md)
+
+<!-- guide-footer -->
+[Master Index](./README.md) | [Start Here](./START_HERE.md) | [Documentation Index](./DOCUMENTATION_INDEX.md) | [Legal Notice](./LEGAL.md)
+<!-- /guide-footer -->

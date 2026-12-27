@@ -96,7 +96,8 @@ Use strong unique passwords or passkeys, throttling/MFA for online attacks and *
 | Found on first iteration | Existing potfile or intentionally known candidate |
 | Exhausted | Candidate coverage, not a proof of security |
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 | Reference | Focus |
 |---|---|
@@ -109,4 +110,6 @@ Use strong unique passwords or passkeys, throttling/MFA for online attacks and *
 
 ---
 
-[Documentation Index](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

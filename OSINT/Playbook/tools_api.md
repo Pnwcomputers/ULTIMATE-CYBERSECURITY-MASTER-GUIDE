@@ -72,7 +72,14 @@ The diagram describes the checker’s reporting limits: a missing key, error, or
 * [**BlockCypher**](https://www.blockcypher.com/): Multi-chain Crypto Data
 * [**AbuseIPDB**](https://www.abuseipdb.com/): IP Reputation & Blacklist Reporting
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OSINT Investigation Procedures Guide](./investigation_guide.md)
 - [Core OSINT Toolkit](../OSINT_TOOLS_CATALOG.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

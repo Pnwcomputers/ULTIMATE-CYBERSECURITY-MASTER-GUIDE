@@ -69,9 +69,9 @@ cross-linked**, NOT installed, synchronized or production tested.
 
 [Source-backed client workflow](../PlayBooks/assessment-service-integration-map.md) ·
 [Repository style guide](../STYLE_GUIDE.md) ·
-[Technical docs index](README.md) · [Main guide](../README.md).
 
 ---
 
-[Documentation](README.md) · [Main README](../README.md) ·
-[Legal notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

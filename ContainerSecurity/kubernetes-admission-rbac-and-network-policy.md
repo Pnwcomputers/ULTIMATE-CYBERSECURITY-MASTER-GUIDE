@@ -25,7 +25,7 @@ Let a reader build a namespace baseline (least-privilege roles, `restricted` Pod
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Where Each Control Acts](#where-each-control-acts)
 - [RBAC Design](#rbac-design)
@@ -35,7 +35,7 @@ Let a reader build a namespace baseline (least-privilege roles, `restricted` Pod
 - [Image-Signature Admission](#image-signature-admission)
 - [NetworkPolicy](#networkpolicy)
 - [What The Lab Did Not Cover](#what-the-lab-did-not-cover)
-- [See also](#see-also)
+- [See Also](#-see-also)
 
 ---
 
@@ -285,18 +285,21 @@ Practical notes from the documentation:
 
 ---
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [k8s-admission lab](labs/k8s-admission/README.md): every manifest, expectation and observed output referenced above
 - [Kubernetes security](kubernetes.md): attack surface, PSA levels and attack paths
 - [Workload identity & secrets](workload-identity-and-secrets.md): ServiceAccount tokens and Secret protection
 - [Container runtime detection](container-runtime-detection.md): what to watch after admission
 - [Signing & provenance](signing-and-provenance.md): the signatures an admission policy should verify
-
-## Related Files
 - [README.md](README.md) - Container & Kubernetes Security section index
 - [kubernetes.md](kubernetes.md) - Kubernetes security fundamentals
 - [../Cloud/README.md](../Cloud/README.md) - Managed Kubernetes in the cloud section
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

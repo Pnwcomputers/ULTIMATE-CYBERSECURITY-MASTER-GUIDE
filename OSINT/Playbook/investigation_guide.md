@@ -27,12 +27,13 @@ Ten sections following a single investigation from pre-investigation checklist t
 ## 🏆 Goal
 Prepare a well-supported scam/fraud complaint from intake through evidence preservation to a **human-reviewed** abuse or IC3 report when appropriate. Hashes and timestamps help document integrity but do **not** establish full chain of custody, authorship or attribution on their own; an actual submission requires operator action and a service receipt.
 
-## 📋 When to Use
+## 📋 When To Use
 - Investigating a specific scam/fraud case (phishing, romance scam, tech support scam, investment fraud) end-to-end
 - Needing the exact abuse-reporting workflow (registrar/hosting/email provider) after identifying responsible parties
 - Preparing an IC3 submission for a fraud case involving financial loss
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [Pre-Investigation Checklist](#pre-investigation-checklist)
 2. [Email Investigation Procedure](#email-investigation-procedure)
@@ -612,9 +613,16 @@ Submit at: https://www.ic3.gov/
 *Document version: 1.0*
 *Last updated: 2024*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Playbook index
 - [../OSINT_CHEATSHEET.md](../OSINT_CHEATSHEET.md) - Quick command reference during investigation
 - [../scripts/Domain_IP_Recon.md](../scripts/Domain_IP_Recon.md) - Automated domain investigation
 - [../scripts/Email_OSINT.md](../scripts/Email_OSINT.md) - Automated email investigation
 - [Core OSINT Toolkit](./tools_api.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

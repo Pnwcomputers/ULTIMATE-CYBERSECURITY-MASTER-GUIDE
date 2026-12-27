@@ -24,7 +24,7 @@ Every request is authorized on the server for the specific object, function and 
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 - [The Three Checks](#the-three-checks)
 - [Object Level: API1](#object-level-api1)
 - [Function Level: API5](#function-level-api5)
@@ -198,16 +198,19 @@ The lab's `bola-*`, `bfla-*` and `bopla-*` cases follow this pattern over HTTP o
 - [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 - [OWASP Mass Assignment Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html)
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#authorization--access-control): authorization, IDOR and mass-assignment cheat sheets
 - [OWASP Top 10:2025 A01 Broken Access Control](owasp-top-10.md#a01-broken-access-control)
 - [Secure error handling](secure-error-handling.md)
 - [Webhooks, GraphQL & gRPC](webhooks-graphql-and-grpc.md): authorization inside resolvers and interceptors
-
-## Related Files
 - [README.md](README.md) - Web Application Security index
 - [labs/secure-api/impl/fixed_api.py](labs/secure-api/impl/fixed_api.py) - Fixed handlers quoted above
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Lab cases and CI evidence
 
 ---
-[⬅️ Web Application Security index](README.md) | [Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

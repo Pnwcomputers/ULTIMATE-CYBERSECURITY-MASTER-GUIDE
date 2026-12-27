@@ -100,3 +100,9 @@ See [UniFi](unifi.md), [EdgeOS](edgeos.md), [pfSense](pfsense.md), [OPNsense](op
 Do not execute a save, reload, reset, restore, package install, firewall modification or VLAN change without explicit scope, backups and recovery access. Config exports and logs may expose secrets. Verify with independent authorized endpoint tests, not counters alone.
 
 Source and verification notes: see each platform guide. No live-device tests performed.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

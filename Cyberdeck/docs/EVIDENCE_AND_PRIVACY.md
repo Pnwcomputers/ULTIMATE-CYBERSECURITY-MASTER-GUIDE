@@ -51,3 +51,9 @@ Use [verify_manifest.py](../tools/verify_manifest.py) with `--input` pointing at
 Both utilities exclude symlinks and are intended for quiescent, trusted local evidence copies. They are not filesystem snapshots or protection against hostile concurrent changes. An empty inventory may be valid but proves no collection occurred. A directory traversal error aborts creation rather than silently omitting an unreadable directory. The manifest creation timestamp is hashing time, not acquisition time.
 
 Preserve the baseline separately under access control. Compare after transfer and restore; keep mismatch records and investigate without overwriting originals. The original baseline and a derivative/redacted inventory are separate artifacts. Neither utility signs the manifest, validates case metadata, enforces retention or verifies encryption.
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

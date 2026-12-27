@@ -4,7 +4,8 @@
 
 _Last reviewed: 2026-12-10_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 A repeatable way to look for intrusions your alerts missed, and to turn what you find into new detections.
 
@@ -93,18 +94,22 @@ For engine-specific, tested rules, use the repository's [Detection Engineering l
 | Visibility gaps found and fixed | Data you didn't know you lacked |
 | Incidents found by hunting | Rare but important; zero is a normal result |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Detection Engineering](./DetectionEngineering/README.md) · [Telemetry & Blind Spots](./DetectionEngineering/telemetry-and-blind-spots.md)
 - [Purple Team Detection Validation](../PlayBooks/purple-team-detection-validation.md)
 - [Ransomware Response Playbook](../PlayBooks/ransomware-response-playbook.md)
 - [Dynamic Malware Analysis](../ReverseEngineering/dynamic-malware-analysis.md), for turning a suspicious sample into new hunt hypotheses
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [Splunk: Introducing PEAK](https://www.splunk.com/en_us/blog/security/peak-threat-hunting-framework.html) · [Hypothesis-driven hunting with PEAK](https://www.splunk.com/en_us/blog/security/peak-hypothesis-driven-threat-hunting.html) · [Baseline hunting with PEAK](https://www.splunk.com/en_us/blog/security/peak-baseline-hunting)
 - [MITRE ATT&CK v19 release notes](https://attack.mitre.org/resources/updates/updates-april-2026/) · [ATT&CK v18 release notes](https://attack.mitre.org/resources/updates/updates-october-2025/) · [ATT&CK version history](https://attack.mitre.org/resources/versions/)
 
 ---
 
-[Back To Incident Response](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

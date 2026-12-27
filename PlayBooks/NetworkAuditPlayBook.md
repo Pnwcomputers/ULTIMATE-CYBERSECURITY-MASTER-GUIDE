@@ -24,7 +24,7 @@ Structured as eight sequential sections covering pre-engagement authorization, w
 ## 🏆 Goal
 Ensure every network/wireless penetration test produces (1) legally defensible evidence, obtained under signed authorization, (2) consistent, comparable results across engagements and testers, and (3) a report that a client can act on.
 
-## 📋 When to Use
+## 📋 When To Use
 - Running an internal network penetration test
 - Conducting a wireless security assessment (WPA2/WPA3, rogue AP detection, deauth testing)
 - Performing external perimeter testing
@@ -33,7 +33,8 @@ Ensure every network/wireless penetration test produces (1) legally defensible e
 
 ---
 
-## TABLE OF CONTENTS
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [Pre-Engagement Checklist](#section-1-pre-engagement-checklist)
 2. [Wireless-Specific Testing Procedures](#section-2-wireless-specific-testing-procedures)
@@ -980,7 +981,8 @@ This playbook should be reviewed at least quarterly and updated to reflect:
 - **Owner:** Pacific Northwest Computers
 
 For questions or suggestions, contact: [Your Contact Information]
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - PlayBooks section index
 - [Penetration Testing Methodology summary](../ultimate_cybersecurity_master_guide.md#penetration-testing-methodology) - Master guide summary hub that points to this playbook as the operational procedure
 - [assessment-findings-lifecycle.md](assessment-findings-lifecycle.md) - Findings tracking, remediation, retest and closure
@@ -996,4 +998,6 @@ For questions or suggestions, contact: [Your Contact Information]
 
 ---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -21,14 +21,14 @@ to know when they apply and what controls they drive.
 Let a reader recognize which regulation applies to a given system or dataset and
 what security obligations follow - then route to counsel for specifics.
 
-## 📋 When to Use
+## 📋 When To Use
 - Determining whether a regulation applies to a system or dataset
 - Understanding the security controls a regulation implies
 - Preparing breach-notification readiness
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [GDPR (EU/EEA)](#gdpr-eueea)
 - [HIPAA (US Healthcare)](#hipaa-us-healthcare)
@@ -183,7 +183,14 @@ applicable regulation and framework - see
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Compliance & GRC section index
 - [frameworks.md](frameworks.md) - security control frameworks
 - [../IncidentResponse/README.md](../IncidentResponse/README.md) - detection & response that breach-notification duties require
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

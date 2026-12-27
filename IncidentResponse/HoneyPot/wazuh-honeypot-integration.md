@@ -177,10 +177,13 @@ No simplistic source-IP matching across Wi-Fi and Ethernet proves that a wireles
 
 Isolate decoy VLAN or Proxmox bridge; allow **only** narrowly scoped egress to Wazuh/updates as required; deny decoy-to-production and unnecessary internet egress. Keep management on a separate trusted channel and maintain patches. Do not log application secrets intentionally. Preserve chain of custody and rotation policy; Wazuh is not a backup of all original honeypot evidence. Do not publicly publish attacker-submitted payloads or passwords.
 
-## Related guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 [Raspberry Pi](./raspberry-pi-honeypot-lab.md) · [Proxmox VMs](./proxmox-vm-honeynet.md) · [ESP32](./esp32-diy-honeypots.md) · [DIY service](./diy-sensor-lab.md) · [OpenCanary](./opencanary.md) · [Cowrie](./cowrie.md) · [Dionaea](./dionaea.md) · [T-Pot](./tpot.md) · [Kismet + Wazuh WIDS](../IDS%26IPS/kismet-wazuh-wireless-lab.md) · [nzyme + Wazuh WIDS](../IDS%26IPS/nzyme-wazuh-integration.md) · [Review: Honeypots, Wireless IDS, Wazuh and Repository Integrity](./REVIEW-2026-10-31.md)
 
 ---
 
-[Honeypot Index](./readme.md) | [Incident Response](../README.md) | [Main Index](../../README.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

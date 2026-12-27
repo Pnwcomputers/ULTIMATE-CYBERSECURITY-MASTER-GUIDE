@@ -107,11 +107,15 @@ Capture on the client and on the server side of the relay. See [DHCP](../protoco
 - Changing forwarders, zones or records.
 - Flushing a resolver cache on a shared server. Flushing a single client's cache affects only that client and is low-risk.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Connectivity playbook](connectivity.md) · [VLAN playbook](vlan.md) · [IPv6 playbook](ipv6.md)
 - [DNS hijacking & secure DNS](../../dns-hijacking-secure-dns.md)
 - [DNS](../protocols/dns.md) · [DHCP](../protocols/dhcp.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

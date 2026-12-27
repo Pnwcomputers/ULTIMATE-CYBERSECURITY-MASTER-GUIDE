@@ -197,7 +197,8 @@ Use [Offline LLM Deployment](offline-llm.md) for architecture and installation d
 
 A routing decision is ready when (a) target data boundary approved, (b) test suite run and reviewed, (c) measurable quality floor achieved, (d) fallback tested and privacy-preserving, (e) tool permissions validated, (f) costs measured rather than guessed, and (g) owner has an upgrade/rollback plan.
 
-## Related Guides & Primary Sources
+<a id="related-guides--primary-sources"></a>
+## 📎 See Also & Sources
 
 [Offline LLM](offline-llm.md) · [Agent Evals](ai-evaluation-and-regression-testing.md) · [Observability](ai-observability-and-auditing.md) · [RAG](rag-and-knowledge-engineering.md) · [Context Engineering](context-engineering-and-memory.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
@@ -205,4 +206,6 @@ References: [OpenAI Model Docs](https://developers.openai.com/api/docs/models) �
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

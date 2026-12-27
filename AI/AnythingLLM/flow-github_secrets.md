@@ -1,6 +1,7 @@
 # GitHubSecrets AgentFlow
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Review **pre-redacted secret-scanning alert metadata** from repositories owned by the organization or explicitly included in written assessment scope. The flow organizes findings for the authorized repository owner; it does not scan code, validate credentials, or handle secret values.
 
@@ -19,7 +20,8 @@ Review **pre-redacted secret-scanning alert metadata** from repositories owned b
 
 *Conceptual workflow. The AgentFlow only reviews sanitized alert metadata; scanner configuration and credential response stay in authorized systems.*
 
-## When to use
+<a id="when-to-use"></a>
+## 📋 When To Use
 
 - The repository owner needs a summarized view of redacted alerts.
 - An explicitly scoped assessment needs the owner-approved scanner's metadata reported without exposing credential values.
@@ -231,7 +233,8 @@ Status: Owner-confirmed test credential
 Action: Record the confirmation; do not attempt authentication.
 ```
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [GitHub secret-scanning REST API](https://docs.github.com/en/rest/secret-scanning/secret-scanning) — endpoint permissions and alert data; redact locally before model use.
 - [Supported secret-scanning patterns](https://docs.github.com/en/code-security/reference/secret-security/supported-secret-scanning-patterns) — coverage and category limitations.
@@ -244,15 +247,20 @@ Action: Record the confirmation; do not attempt authentication.
 - Purpose: Draft owner-facing triage without ingesting or disclosing credential values.
 - Last updated: November 2026
 
-## Related flows
+<a id="related-flows"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [CompanyOSINT](flow-company_osint.md) — identify organization-level repository leads; scope must be confirmed separately.
 - [EmailOSINT](flow-email_osint.md) — consent-based email exposure review; not developer profiling.
 - [DomainRecon](flow-domain_recon.md) — separate scope for technical discovery.
 - [BreachChecker](flow-breacher_check.md) — HIBP breach metadata, not credential validation.
-
-## Related files
-
 - [README.md](README.md) — AnythingLLM section index
 - [anything_llm_agentflows.md](anything_llm_agentflows.md) — parent AgentFlows index
 - [../../OSINT/scripts/Domain_IP_Recon.md](../../OSINT/scripts/Domain_IP_Recon.md) — technical reconnaissance; discovered repositories require separate scope confirmation
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

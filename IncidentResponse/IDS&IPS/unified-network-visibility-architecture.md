@@ -108,11 +108,14 @@ Do not join an nzyme BSSID to a NetAlertX client MAC and announce "same device" 
 - [VLAN, ACL, DMZ & SPAN](../../Documentation/network-segmentation-dmz-acl-vlan.md) & [LAN TAPs](../../Documentation/network-taps-and-packet-visibility.md)
 - [Counter-Surveillance](../../Documentation/counter-surveillance-wireless-threats.md) & [DNS Security](../../Documentation/dns-hijacking-secure-dns.md)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Intrusion Detection & Intrusion Prevention with Suricata & Zeek](./suricata+zeek.md)
 - [Proxmox IDS / Security Onion: confirm packet visibility](../../Homelab/proxmox-security-monitoring-visibility.md)
 
 ---
 
-[IDS/IPS Index](./readme.md) | [Incident Response](../README.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

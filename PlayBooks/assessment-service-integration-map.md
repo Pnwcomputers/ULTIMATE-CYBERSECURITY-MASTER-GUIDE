@@ -72,9 +72,9 @@ and operational acceptance criteria.
 The [source integration register](../Documentation/upstream-security-projects-register.md)
 links to all upstream projects, licenses and internal landing pages.
 For operational security see [OPSEC](../OPSEC/README.md) and
-[legal terms](../LEGAL.md).
 
 ---
 
-[Playbooks](README.md) · [START_HERE](../START_HERE.md) · [Main guide](../README.md)
-
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

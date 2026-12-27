@@ -90,21 +90,21 @@ Remove everything the attacker may have added. Review the full incident window, 
 - Did break-glass work if it was needed? Schedule the next drill; see [periodic break-glass testing](identity-lifecycle-and-privileged-access.md#-periodic-break-glass-testing).
 - Update this playbook and the [unauthorized access playbook](../../PlayBooks/unauth_access.md) with anything that slowed the response.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Incident Response index](../../IncidentResponse/README.md)
 - [Detection Engineering](../../IncidentResponse/DetectionEngineering/README.md)
 - [Phishing analysis SOP](../../PlayBooks/sop_phishing_analysis.md)
 - [Microsoft Exchange checklist](../../Checklists/microsoft-exchange.md) (on-premises Exchange attack paths)
-
----
-
-## Related Files
-
 - [README.md](README.md) - Cloud identity section index
 - [detections/README.md](detections/README.md) - Identity detection rules
 - [../../PlayBooks/unauth_access.md](../../PlayBooks/unauth_access.md) - Unauthorized access playbook
 - [../README.md](../README.md) - Cloud Security section index
 
 ---
-[⬅️ Cloud Identity index](README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

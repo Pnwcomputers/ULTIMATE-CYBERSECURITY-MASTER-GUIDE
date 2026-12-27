@@ -62,7 +62,8 @@ These commands operate on the installed modern utilities, **not** BlueMaho. An a
 | Kismet Bluetooth inventory | [Kismet Datasources](https://www.kismetwireless.net/docs/readme/datasources/) |
 | Legacy identity spoofing risks | [Spooftooph Guide](./spooftooph-guide.md) |
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 - [BlueMaho Historical Repository](https://github.com/zenware/bluemaho)
 - [Bluetooth & RF Adapter Comparison](./bluetooth-radio-adapter-guide.md)
@@ -71,4 +72,6 @@ These commands operate on the installed modern utilities, **not** BlueMaho. An a
 
 ---
 
-[Documentation Index](./README.md) | [Wireless Tool Index](./wireless-toolkit-reference.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

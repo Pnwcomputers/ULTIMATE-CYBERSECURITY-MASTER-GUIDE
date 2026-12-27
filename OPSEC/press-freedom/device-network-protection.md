@@ -79,7 +79,8 @@ A well-encrypted message is still exposed to someone controlling either endpoint
 - [ ] VPN/firewall and safe network settings checked
 - [ ] Emergency contact, response plan and secure backups available
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [CPJ Digital Safety Kit](https://cpj.org/2019/07/digital-safety-kit-journalists/)
 - [Freedom of the Press Foundation — digital security checklist](https://freedom.press/digisec/blog/journalists-digital-security-checklist/)
@@ -88,7 +89,8 @@ A well-encrypted message is still exposed to someone controlling either endpoint
 - [Google Android Lockdown](https://support.google.com/android/answer/9075927?hl=en)
 - [EFF Surveillance Self-Defense](https://ssd.eff.org/)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Press Freedom Index](./README.md)
 - [Retention and Disposal](./data-retention-removal.md)
@@ -96,4 +98,6 @@ A well-encrypted message is still exposed to someone controlling either endpoint
 
 ---
 
-[Press Freedom Index](./README.md) | [OPSEC Index](../README.md) | [Master Index](../../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

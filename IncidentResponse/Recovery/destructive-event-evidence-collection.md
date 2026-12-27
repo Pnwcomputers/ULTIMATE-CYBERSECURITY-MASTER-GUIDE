@@ -71,17 +71,18 @@ From the [CISA #StopRansomware Guide](https://www.cisa.gov/stopransomware/ransom
 | Storage location | Evidence store path, access list |
 | Chain of custody | Each handover with time and signature |
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Blue Team incident response (enhanced): evidence checklist](../../PlayBooks/BlueTeam_IncResp_Enhanced.md)
 - [Known-clean rebuild](./known-clean-rebuild.md)
-
-## Related Files
-
 - [README.md](README.md) - Recovery section index
 - [../Digital-Forensics/README.md](../Digital-Forensics/README.md) - Digital forensics index
 - [../README.md](../README.md) - Incident Response section index
 
 ---
 
-[⬅️ Recovery index](README.md) | [Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

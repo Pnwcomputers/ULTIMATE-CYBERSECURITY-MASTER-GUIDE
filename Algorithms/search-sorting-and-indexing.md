@@ -141,4 +141,6 @@ A standard hash-table index is optimized for lookup; a cryptographic hash is des
 
 ---
 
-[Algorithm Index](./README.md) | [Main Index](../README.md) | [Legal](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

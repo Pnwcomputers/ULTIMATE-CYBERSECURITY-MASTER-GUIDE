@@ -23,7 +23,7 @@ cryptographic mistakes with fixes.
 Let a reader implement or review the everyday uses of cryptography and
 authentication without falling into well-known security traps.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Configuring or reviewing TLS
 - Implementing password storage
@@ -37,7 +37,7 @@ no live TLS, identity-provider, hardware-key, or key-management testing was perf
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Transport Security (TLS)](#transport-security-tls)
 - [Password Storage](#password-storage)
@@ -664,7 +664,8 @@ See [Encrypted Drives and Removable Storage](./encrypted-storage.md) for product
 
 [PNWC ESP32-S3 Encrypted Vault](https://github.com/Pnwcomputers/esp32-s3-encrypted-vault) is a practical development project using AES-256-GCM encrypted microSD storage and a local ESP32-S3 unlock workflow. Read its current threat model, key derivation, firmware build notes and recovery limitations before testing. **The upstream README labels it a development build for disposable test data; do not rely on it for production secrets or irreplaceable files.** This provides a case study in authenticated encryption, key handling, USB exposure, and embedded-device attack surfaces. The upstream status is a project claim, not hardware testing or independent certification performed for this guide.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#cryptography-tls--secrets) - OWASP cryptographic storage, key, secrets, TLS and post-quantum cheat sheets
 - [README.md](README.md) - Cryptography section index
@@ -680,5 +681,6 @@ See [Encrypted Drives and Removable Storage](./encrypted-storage.md) for product
 
 ---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
-
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

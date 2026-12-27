@@ -9,7 +9,7 @@ Documents the durable social media OSINT workflow: investigator OPSEC (research 
 ## 🏆 Goal
 Serve as the authoritative social media reference for the OSINT Investigator Playbook, providing a repeatable method for authorized discovery, identity leads, source preservation and transparent reporting. Formal evidentiary sufficiency and attribution require independent verification and applicable legal procedures.
 
-## 📋 When to Use
+## 📋 When To Use
 - Building a subject's social media footprint during an investigation
 - Pivoting a known username, real name, or profile image across platforms
 - Recovering deleted, renamed, or archived accounts and posts
@@ -186,7 +186,8 @@ If collection might support a report, a client deliverable, or legal process, ca
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - OSINT section index (contains the Legal, Ethical & OPSEC framework)
 - [OSINT_GUIDE.md](OSINT_GUIDE.md) - Master OSINT methodology guide
 - [OSINT_CHEATSHEET.md](OSINT_CHEATSHEET.md) - Quick command reference
@@ -203,3 +204,9 @@ If collection might support a report, a client deliverable, or legal process, ca
 - [OSINT Framework](https://osintframework.com/) - curated tool directory.
 - [Bellingcat's Online Investigation Toolkit](https://bit.ly/bcattools) - practitioner-maintained.
 - [Sherlock: Username OSINT, Verification & Ethical Investigation](./sherlock-guide.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

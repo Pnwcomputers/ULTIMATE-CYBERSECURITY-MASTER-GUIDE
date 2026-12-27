@@ -162,21 +162,21 @@ Google states: "Disabling a service account key does not revoke short-lived cred
 4. Rotate secrets the identity could read.
 5. Watch the logs for the documented residual window (minutes for Entra revocation, up to the access-token or session lifetime elsewhere) and confirm no further activity.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Identity incident response](identity-incident-response.md)
 - [OAuth consent & app investigation](oauth-consent-and-app-investigation.md)
 - [Active Directory tradecraft](../../Tradecraft/active-directory.md) - on-premises Kerberos context for hybrid federation
 - [Session & token lifecycle](../../WebAppSecurity/session-and-token-lifecycle.md) - application-side session rotation, refresh-token rotation and revocation
-
----
-
-## Related Files
-
 - [README.md](README.md) - Cloud identity section index
 - [identity-lifecycle-and-privileged-access.md](identity-lifecycle-and-privileged-access.md) - Leaver procedure
 - [../../PlayBooks/unauth_access.md](../../PlayBooks/unauth_access.md) - Unauthorized access playbook
 - [../README.md](../README.md) - Cloud Security section index
 
 ---
-[⬅️ Cloud Identity index](README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

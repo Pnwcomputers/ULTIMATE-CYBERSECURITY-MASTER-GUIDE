@@ -173,7 +173,8 @@ Save this invented Ethernet frame to a plain text file; offsets are hexadecimal.
 | Expected vs observed, limitations, positive/negative tests | Distinguish a finding from a hypothesis |
 | Working-copy hash and precise changed offsets | Trace edits without altering original evidence |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Guide | Focus |
 |---|---|
@@ -186,4 +187,7 @@ Save this invented Ethernet frame to a plain text file; offsets are hexadecimal.
 | [Hardware Hacking](../HardwareHacking/README.md) | Firmware and UART |
 
 ---
-[⬅️ Algorithms Index](./README.md) | [Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

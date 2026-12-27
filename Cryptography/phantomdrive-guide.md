@@ -60,12 +60,12 @@ PhantomDrive is a useful lab for investigating USB mass storage presentation, on
 3. Prepare a dedicated Linux lab machine or VM with authorized USB access and a **blank, disposable** microSD card. Disconnect any other removable drives that could be mistaken for the target.
 4. Clone the upstream repository for local inspection:
 
-~~~bash
+```bash
 git clone https://github.com/o7-machinehum/phantomdrive.git
 cd phantomdrive
 git rev-parse HEAD
 git submodule status
-~~~
+```
 
 5. Inspect the exact revision's README, Makefile, firmware options, and test results. Follow the upstream build/flash instructions only after validating toolchain and board compatibility. The upstream references the patched HydraUSB3 xPack toolchain and the WCH USB ISP programmer; those steps are hardware- and revision-dependent.
 6. **Record** firmware variant (CTR or XTS), KDF rounds, commit hash, test media identifier, and observations in a lab notebook. Never publish passwords or test credentials.
@@ -76,11 +76,11 @@ git submodule status
 
 ### Read-only device identification
 
-~~~bash
+```bash
 lsusb
 lsblk -o NAME,MODEL,SIZE,TRAN,FSTYPE,MOUNTPOINTS
 sha256sum ./test-files/example.bin
-~~~
+```
 
 The final hash command is for a **local dummy test file**. Compare it with the hash of its independently retained original; hashing alone does not prove encryption safety.
 
@@ -111,7 +111,8 @@ The final hash command is for a **local dummy test file**. Compare it with the h
 | Power-cycle and recovery result | |
 | Known limitations / follow-up issues | |
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Encrypted Drives and Removable Storage](./encrypted-storage.md)
 - [SoloKeys: different category of cryptographic device](./solokeys-guide.md)
@@ -122,4 +123,6 @@ The final hash command is for a **local dummy test file**. Compare it with the h
 
 ---
 
-[Section Index](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

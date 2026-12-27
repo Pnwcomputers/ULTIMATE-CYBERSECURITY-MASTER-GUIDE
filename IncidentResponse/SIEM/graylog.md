@@ -13,7 +13,7 @@ Covers: Graylog server and MongoDB/OpenSearch setup, GELF/Syslog/Beats input con
 ## 🏆 Goal
 Deploy Graylog as a centralized log management and alerting platform for security operations, with stream-based routing that separates security-relevant logs from operational noise.
 
-## 📋 When to Use
+## 📋 When To Use
 - Building a self-hosted SIEM that's lighter-weight than the full ELK stack
 - Centralizing syslog from network devices, Linux servers, and Windows Beats
 - Setting up alert-based detection for specific log patterns
@@ -55,7 +55,7 @@ This guide covers deploying Graylog using Docker and configuring it to receive l
 
 ---
 
-## 📋 Prerequisites
+## 🧰 Prerequisites
 
 ### Server Requirements
 
@@ -1000,7 +1000,8 @@ Content Packs bundle inputs, extractors, streams, and dashboards:
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Docker Commands
 
@@ -1064,9 +1065,16 @@ curl --user admin "http://localhost:9000/api/system/overview"   # prompts for th
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../README.md](../README.md) - IncidentResponse section index
 - [elk_stack.md](elk_stack.md) - ELK Stack SIEM alternative
 - [wazuh.md](wazuh.md) - Wazuh for endpoint detection that feeds Graylog
 - [splunk.md](splunk.md) - Commercial SIEM comparison
 - [../../Homelab/HomeLab_Setup.md](../../Homelab/HomeLab_Setup.md) - Homelab context
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

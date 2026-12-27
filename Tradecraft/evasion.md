@@ -4,7 +4,8 @@
 
 > This guide explains evasion behaviors so defenders can recognize, investigate, and reduce them. It does not provide payload loaders, bypass code, injection procedures, or commands for disabling security controls. Behavior and telemetry vary by operating system, product, version, and configuration; no single signal proves malicious activity.
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 - [Part I — Foundations & Mindset](#part-i--foundations--mindset)
 - [Part II — Windows Internals for Evasion](#part-ii--windows-internals-for-evasion)
@@ -143,7 +144,8 @@ Build defensive tooling to collect only necessary data, use documented interface
 
 Detection behavior depends on product, policy, operating-system version, and sensor health. Verify coverage with vendor-supported documentation and authorized benign tests. Preserve logs centrally and alert on unexpected loss of visibility. Never clear audit records as cleanup.
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [AV/EDR Evasion — Detection & Defense](av-edr-evasion.md)
 - [Network Detection](network-detection.md)
@@ -151,3 +153,9 @@ Detection behavior depends on product, policy, operating-system version, and sen
 - [Active Directory Security](active-directory.md)
 - [Process Lineage Detection Validation](../Checklists/Defense-Evasion.md)
 - [Telemetry Requirements & Blind Spots](../IncidentResponse/DetectionEngineering/telemetry-and-blind-spots.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -29,3 +29,9 @@ Find adjacent guidance: [Bash patterns](../../Scripts/Bash/bash_scripting_cheat-
 3. Inspect how credentials and records are handled. Test on synthetic artifacts before exercising rights in a real environment.
 4. Compare output to expected results and examine exit status. Record the commit or tool version used.
 5. If a script is retired or the original runtime is unsupported, do not revive it to make the catalog look complete. Add a new, bounded, offline alternative when appropriate.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

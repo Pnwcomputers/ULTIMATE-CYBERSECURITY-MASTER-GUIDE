@@ -97,7 +97,8 @@ The command inventories Linux block devices; it **does not** delete files or est
 - **Exceptions:** safety needs, court/regulatory requirements and protected public-interest records.
 - **Review cadence:** at story start, publication, editorial closure, platform changes and incident response.
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Journalist device and network protection](./device-network-protection.md)
 - [Duress and seizure response](./duress-seizure-response.md)
@@ -109,4 +110,6 @@ The command inventories Linux block devices; it **does not** delete files or est
 
 ---
 
-[Press Freedom Index](./README.md) | [OPSEC Index](../README.md) | [Master Index](../../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

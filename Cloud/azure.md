@@ -25,14 +25,14 @@ PIM, Defender for Cloud).
 Let a reader assess an Azure/Entra environment and recommend concrete hardening
 mapped to Microsoft-native controls and the CIS Microsoft Azure Benchmark.
 
-## 📋 When to Use
+## 📋 When To Use
 - Authorized review or penetration test of an Azure subscription / Entra tenant
 - Looking up Entra ID attack paths (consent, app registrations, role abuse)
 - Building an Azure/Entra hardening and monitoring baseline
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Entra ID vs Azure RBAC](#entra-id-vs-azure-rbac)
 - [Common Identity Attacks](#common-identity-attacks)
@@ -164,7 +164,8 @@ Entra sign-in and audit table names, fields, activity names and retention by lic
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Cloud Security section index
 - [aws.md](aws.md) - Amazon Web Services security
 - [gcp.md](gcp.md) - Google Cloud Platform security
@@ -172,3 +173,8 @@ Entra sign-in and audit table names, fields, activity names and retention by lic
 - [Identity/identity-incident-response.md](Identity/identity-incident-response.md) - Identity incident response
 - [../Tradecraft/active-directory.md](../Tradecraft/active-directory.md) - on-prem AD (hybrid identity context)
 
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

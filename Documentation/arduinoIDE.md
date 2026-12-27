@@ -11,7 +11,7 @@ Six steps: install IDE 2.x (not legacy 1.8.x), add third-party board manager URL
 ## 🏆 Goal
 Eliminate the most common first-time failure mode with multi-board Arduino IDE setups - a board absent from the target list because a core is not installed or a connection absent from the port list because of USB, cable, OS permissions, driver, native-USB mode or bootloader details.
 
-## 📋 When to Use
+## 📋 When To Use
 - Setting up a new machine for embedded/hardware hacking work spanning multiple microcontroller families
 - Adding ESP32/STM32/RP2040 support to an existing Arduino-only IDE install
 - Troubleshooting a board that won't show up in Tools > Board or Tools > Port (check Steps 2-3 and 6 respectively)
@@ -87,10 +87,17 @@ Because you are using third-party boards (especially ESP32s and cloned Arduinos)
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [vscode.md](vscode.md) - VS Code + PlatformIO: a modern alternative to Arduino IDE with project-level board config
 - [evil_m5.md](evil_m5.md) - Evil-M5Project firmware built with Arduino IDE targeting the M5Cardputer (ESP32-S3)
 - [bruce_firmware.md](bruce_firmware.md) - Bruce firmware for ESP32 boards; same Arduino IDE + ESP32 board core workflow
 - [flipper_zero_guide.md](flipper_zero_guide.md) - Flipper Zero ESP32 Wi-Fi Marauder co-processor setup uses Arduino IDE for ESP32 firmware flashing
 - [../HardwareHacking/Chapter1.md](../HardwareHacking/Chapter1.md) - Hardware hacking fundamentals that Arduino IDE supports (serial, I2C, SPI)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

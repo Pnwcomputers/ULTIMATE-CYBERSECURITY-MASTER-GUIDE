@@ -111,10 +111,17 @@ Pwnagotchi is not a uniquely identifiable wireless signature: passive 802.11 cap
 
 **Further reference:** [Counter-Surveillance & Wireless Threats](./counter-surveillance-wireless-threats.md), [Wireshark Filters](./wireshark-master-filters.md), [Deauth Analysis](./wifi-deauthentication-detection.md), [SBC & Add-Ons](./sbc-radio-addon-compatibility.md), [FancyGotchi](./fancygotchi-pwnagotchi.md). The radio and attack configuration must be reviewed per chosen fork.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Device-first firmware references](../firmware-hardware-compatibility.md)
 - [ESP32 & related firmware catalog](./esp32-security-firmware-catalog.md)
 - [FancyGotchi & Pwnagotchi project boundaries](./fancygotchi-pwnagotchi.md)
 - [hcxtools & Hashcat reference](./hcxtoolshashcat.md)
 - [Documentation index](./README.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

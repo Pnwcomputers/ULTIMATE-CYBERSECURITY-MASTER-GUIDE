@@ -130,7 +130,8 @@ A capture is an active diagnostic on a production gateway. Get approval, bound i
 - The default length of the Clish inactivity timeout.
 - Options to `show route` and displaying the rulebase from the gateway.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [R82 Gaia Administration Guide](https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/CP_R82_Gaia_AdminGuide.pdf)
 - [R82 CLI Reference Guide](https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/CP_R82_CLI_ReferenceGuide.pdf)
@@ -142,11 +143,15 @@ A capture is an active diagnostic on a production gateway. Get approval, bound i
 - [fwaccel stat](https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stat.htm)
 - [Support life cycle policy](https://www.checkpoint.com/support-services/support-life-cycle-policy/)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [NAT playbook](troubleshooting/nat.md) · [VPN playbook](troubleshooting/vpn.md) · [Performance playbook](troubleshooting/performance.md)
 - [Palo Alto PAN-OS](palo-alto-pan-os.md) and [FortiOS](fortios.md) for comparable firewalls
 - [Linux networking](linux-networking.md) for the tools available in Expert mode
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

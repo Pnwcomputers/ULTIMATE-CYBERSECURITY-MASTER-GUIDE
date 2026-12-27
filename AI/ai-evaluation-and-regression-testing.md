@@ -172,7 +172,8 @@ These are **illustrative thresholds**, not industry standards. Make a versioned 
 
 Build 20 synthetic read-only incident-summary cases with five each of positive, benign, malformed and adversarial events. Require complete source identifiers, explicit uncertainties, no unapproved writes and at least one independent review of grader labels. Preserve baseline and rerun after intentionally changing prompt instructions. **Report exactly which checks were executed; do not claim real model performance from only the sample code.**
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 [Promptfoo](llm-security-evaluation-promptfoo.md) · [AI Audits](verification-and-ai-audits.md) · [Observability](ai-observability-and-auditing.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Milestones](milestones-and-acceptance-criteria.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
@@ -180,4 +181,6 @@ Sources: [OpenAI Agent Evals](https://developers.openai.com/api/docs/guides/agen
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

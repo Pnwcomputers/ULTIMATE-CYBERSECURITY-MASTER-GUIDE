@@ -141,7 +141,8 @@ Computed from Γ = (VSWR − 1)/(VSWR + 1), return loss = −20·log₁₀(Γ), 
 | VSWR alarm on a transmitter | Damaged connector, water, wrong antenna; stop transmitting until fixed |
 | GPS fix drops | Active antenna not powered (DC blocked), cable too lossy, sky view |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [NanoVNA: cables, filters and other uses](../SDR/nanovna/06-cables-filters-other-uses.md) and [antenna types](../SDR/nanovna/10-antenna-types-and-special-cases.md)
 - [RF fundamentals](../SDR/nanovna/02-rf-fundamentals.md)
@@ -149,4 +150,7 @@ Computed from Γ = (VSWR − 1)/(VSWR + 1), return loss = −20·log₁₀(Γ), 
 - [Wardriving](../Wardriving/README.md) and [SDR](../SDR/sdr.md)
 
 ---
-[⬅️ Cabling Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

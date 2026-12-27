@@ -554,11 +554,15 @@ Register-ScheduledTask -TaskName 'PNWC Daily Audit' -Action $action -Trigger $tr
 
 Store scheduled scripts where only administrators can write. A writable script run as SYSTEM or root is a privilege-escalation path.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Script Templates](./templates/README.md): these recipes assembled into complete skeletons
 - [Bash scripting cheat sheet](../Scripts/Bash/bash_scripting_cheat-sheet.md)
 - [Python standard library](https://docs.python.org/3/library/) · [PowerShell docs](https://learn.microsoft.com/powershell/) · [Go standard library](https://pkg.go.dev/std) · [GNU Bash manual](https://www.gnu.org/software/bash/manual/bash.html) · [curl manual](https://curl.se/docs/manpage.html)
 
 ---
-[⬅️ Programming Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

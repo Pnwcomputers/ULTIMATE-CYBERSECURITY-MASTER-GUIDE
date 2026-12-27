@@ -223,7 +223,8 @@ On Windows, rustup prompts for the Microsoft C++ build tools on first install. T
 | 5 | Pick a project from [Rust Security Project Ideas](./project-ideas.md) |
 | 6 | For `unsafe` or FFI work, study [The Rustonomicon](https://doc.rust-lang.org/nomicon/) and [The Rust Reference](https://doc.rust-lang.org/reference/) |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Cargo, Crates & Supply-Chain Security](./cargo-crates-and-supply-chain.md)
 - [Advanced Techniques Part 2](../../advanced_techniques_part2.md): defensive memory-safety concepts
@@ -231,4 +232,6 @@ On Windows, rustup prompts for the Microsoft C++ build tools on first install. T
 
 ---
 
-[⬅️ Rust Section](./README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

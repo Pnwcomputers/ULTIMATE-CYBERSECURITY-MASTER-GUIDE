@@ -64,7 +64,8 @@ To keep an approved change instead, stage it again, review changes, run `uci com
 
 Replace PACKAGE with an approved package name. Do not bulk-upgrade packages as a substitute for a supported firmware upgrade; kernel module ABI and image compatibility matter. Check official release notes, board support, available storage and image integrity. `sysupgrade -b /tmp/lab-backup.tar.gz` creates a configuration backup; copy it securely off-device and verify it. It is not a complete firmware or disk image. `sysupgrade -l` lists files included. Firmware flashing, restore and factory reset require device-specific instructions, physical recovery access and approval.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [OpenWrt user guide](https://openwrt.org/docs/guide-user/start)
 - [UCI command implementation](https://git.openwrt.org/project/uci/tree/cli.c)
@@ -77,10 +78,17 @@ Replace PACKAGE with an approved package name. Do not bulk-upgrade packages as a
 
 Documentation checked 2026-12-11; some wiki pages blocked direct retrieval, so upstream source and release announcement were used where possible. Commands have not been executed against a router.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [RouterSploit: Embedded Device Security & Controlled Router Assessments](../../Tradecraft/routersploit-guide.md)
 - [MikroTik RouterOS v7 CLI Instructions & Reference](./mikrotik-routeros.md)
 - [Linux Networking — iproute2, nftables and Namespaces](./linux-networking.md)
 - [OPNsense — CLI, PF and API Reference](./opnsense.md)
 - [Network Device CLI — Cross-Vendor Field Cheat Sheet](./cheat-sheet.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -26,8 +26,15 @@ See [Cryptography](../../Cryptography/README.md), [Hardening](../../Hardening/RE
 
 [Companion index](./README.md)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Series & Chapter Reading Matrix](./chapter-reading-matrix.md)
 - [Tactics, Techniques & Defensive Controls](./tactics-and-controls.md)
 - [Foundational Books & Historical Incident Comparisons](./foundational-reading-and-incidents.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

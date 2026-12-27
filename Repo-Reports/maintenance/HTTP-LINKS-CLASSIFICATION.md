@@ -29,6 +29,12 @@ The [Link Check workflow](../../.github/workflows/link-check.yml) verifies relat
 
 The [automated candidate triage](../../tools/maintenance_candidate_triage.py) produces a path-and-line inventory, including empty-table candidates. It reports **candidates**, never certifies a URL. Follow up unverified public sites in [issue #187](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/187).
 
+## 📎 See Also
+
+- [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md)
+
 ---
 
-[Maintenance index](README.md) · [Documentation Index](../../Documentation/README.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

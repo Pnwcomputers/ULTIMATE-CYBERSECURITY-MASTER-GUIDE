@@ -65,5 +65,12 @@ flowchart TD
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Checklists section index
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

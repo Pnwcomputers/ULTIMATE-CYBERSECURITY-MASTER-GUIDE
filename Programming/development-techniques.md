@@ -84,7 +84,8 @@ Keep source, tests, fixtures, documentation and generated output distinct. Docum
 
 [Common traits](./common-traits.md) · [Complete programs](./complete-programs.md) · [Circuit design](../HardwareHacking/CircuitDesign/README.md) · [Web application security](../WebAppSecurity/README.md)
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Issue-to-release workflow](./development-workflow.md)
 - [Script templates](./templates/README.md)
@@ -97,7 +98,8 @@ Keep source, tests, fixtures, documentation and generated output distinct. Docum
 - [Software supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md)
 - [Testing and delivery](./testing-and-delivery.md)
 
-## Primary References
+<a id="primary-references"></a>
+## 📚 References
 
 - [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final)
 - [Continuous Integration and branch by abstraction](https://www.martinfowler.com/articles/continuousIntegration.html)
@@ -107,7 +109,8 @@ Keep source, tests, fixtures, documentation and generated output distinct. Docum
 
 **Verification status (2026-12-07):** Primary references checked during drafting; example runtime and repository CI verification are separate.
 
-
 ---
 
-[Programming Hub](./README.md) | [Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

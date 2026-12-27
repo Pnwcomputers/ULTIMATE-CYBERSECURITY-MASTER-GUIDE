@@ -124,7 +124,8 @@ openclaw doctor
 
 Check the live configuration schema and CLI help for the installed release before applying edits. Back up the config first, validate after changes, and make changes through the supported CLI or Control UI where available. Do not use a plain JSON parse as proof of schema validity.
 
-## Related files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [README.md](README.md) — TrueNAS SCALE installation snapshot and version context
 - [use_cases.md](use_cases.md) — example prompts and workflows
@@ -132,3 +133,9 @@ Check the live configuration schema and CLI help for the installed release befor
 - [../README.md](../README.md) — AI section index
 
 *This guide describes OpenClaw 2026.4.15. Commands, configuration schema, models, and skill loading behavior may differ in later releases.*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -59,7 +59,8 @@ Desk companions, e-readers and unrelated app categories are outside this securit
 catalog. Names not resolved to a primary project remain unverified rather than
 being silently mapped to a similarly named project. Coverage remains open-ended.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 A source-verified reference for selecting ESP32 security firmware and closely
 related USB, Bluetooth, RFID and RF research platforms. This catalog identifies
@@ -382,4 +383,6 @@ Installer checks and unresolved link limitations are recorded in the
 
 ---
 
-[Back to Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

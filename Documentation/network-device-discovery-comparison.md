@@ -117,7 +117,8 @@ If observations vanish at a physical link, verify the link medium, rated reach a
 6. Set update, backup, least-privilege secret, privacy, retention and restore policies.
 7. Document blind spots: VPN clients, IPv6-only devices, random MACs, unmanaged switches and off-subnet ARP.
 
-## Primary References
+<a id="primary-references"></a>
+## 📚 References
 
 - [NetAlertX Documentation](https://docs.netalertx.com/) & [Remote Networks](https://docs.netalertx.com/REMOTE_NETWORKS/)
 - [LibreNMS Documentation](https://docs.librenms.org/) & [Network Map](https://docs.librenms.org/Extensions/Network-Map/)
@@ -127,6 +128,12 @@ If observations vanish at a physical link, verify the link medium, rated reach a
 - [Zeek connection log reference](https://docs.zeek.org/en/current/reference/logs/conn.html) — connection metadata, not a complete record of every application action.
 - [Kismet randomized MAC documentation](https://www.kismetwireless.net/docs/readme/configuring/randomized_macs/) — randomized addresses affect long-term device correlation.
 
+## 📎 See Also
+
+- [IDS/IPS Index](../IncidentResponse/IDS%26IPS/readme.md)
+
 ---
 
-[Documentation Index](./README.md) | [IDS/IPS Index](../IncidentResponse/IDS%26IPS/readme.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

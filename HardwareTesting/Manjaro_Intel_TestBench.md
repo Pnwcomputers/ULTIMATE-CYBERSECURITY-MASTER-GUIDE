@@ -9,7 +9,7 @@ Covers: CPU stress testing (stress-ng, Prime95), memory testing (memtest86+, mem
 ## 🏆 Goal
 Enable systematic hardware qualification testing on a dedicated Manjaro/Intel bench system with consistent test procedures and pass/fail criteria for each component.
 
-## 📋 When to Use
+## 📋 When To Use
 - Running hardware acceptance testing on a new system
 - Diagnosing thermal or stability issues under load
 - Benchmarking for performance baseline before lab deployment
@@ -732,7 +732,14 @@ Do not rely on benchmark score alone. Combine VRAM testing, Vulkan/OpenGL valida
 
 *Last Updated: 06-11-2026*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - HardwareTesting section index
 - [py/README.md](py/README.md) - Python scripts that automate these test procedures
 - [../Homelab/HomeLab_Setup.md](../Homelab/HomeLab_Setup.md) - Homelab where test bench lives
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

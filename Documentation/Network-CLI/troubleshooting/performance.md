@@ -114,11 +114,15 @@ Use Statistics, then TCP Stream Graphs, to see a stalled or sawtooth transfer at
 - Clearing interface counters. Record them first; cleared counters cannot be compared with history.
 - Any throughput test on a production path.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Connectivity playbook](connectivity.md) · [MTU playbook](mtu.md) · [Spanning tree playbook](stp.md)
 - [Netkit `interfaces` and `health` reviews](../toolkit/README.md) for flagging error counters in saved output
 - [Network taps & packet visibility](../../network-taps-and-packet-visibility.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

@@ -49,3 +49,9 @@ Start with one wrapper, one real parser, and a clear success check. Add a second
 For repeat jobs, log schema version, tool version, source fingerprint, output row count, and exit status. Store timestamps in UTC or with an explicit offset. Don't log raw customer exports, secrets or access tokens. Use a private staging area and delete transient material under the applicable retention policy.
 
 Primary references: [Python argparse](https://docs.python.org/3/library/argparse.html), [Bash reference manual](https://www.gnu.org/software/bash/manual/bash.html), [Microsoft: PowerShell pipelines](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines), [Node.js process](https://nodejs.org/api/process.html), [Go encoding/json](https://pkg.go.dev/encoding/json), [SQLite CLI](https://www.sqlite.org/cli.html), [jq manual](https://jqlang.org/manual/).
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

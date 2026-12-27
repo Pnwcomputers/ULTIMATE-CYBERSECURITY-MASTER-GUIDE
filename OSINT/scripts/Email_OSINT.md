@@ -13,7 +13,7 @@ A single bash script accepting one or more email addresses (or a file), running 
 ## 🏆 Goal
 Run one command against a suspected scammer's email address and get back breach exposure, reputation signals, and any linked public accounts, without manually querying each API.
 
-## 📋 When to Use
+## 📋 When To Use
 - Email-only investigation step in a scam/fraud case (see `../Playbook/investigation_guide.md`'s Email Investigation Procedure)
 - Verifying whether an email address is disposable/deliverable and checking its associated breach history before further investigation
 
@@ -733,7 +733,14 @@ log "${GREEN}[+] Master summary: $SUMMARY_FILE${NC}"
 section "Investigation Complete!"
 ```
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../Playbook/README.md](../Playbook/README.md) - Playbook that calls this script
 - [Domain_IP_Recon.md](Domain_IP_Recon.md) - Domain investigation script
 - [Phone_OSINT.md](Phone_OSINT.md) - Phone investigation script
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

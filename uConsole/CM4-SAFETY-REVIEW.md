@@ -45,7 +45,8 @@ Offline internal Markdown links and lint are tested by repository actions. Offic
 
 **Do not run v2.0 as a rollback.** Preserve the current disk; collect `/etc/apt/sources.list*`, `/etc/apt/preferences.d`, `dpkg --audit`, `apt-cache policy`, `journalctl -b`, LightDM logs and `/boot/firmware/config.txt`. Restore a known-good image if package mixing or desktop/library ABI damage is extensive. Use the [CM5 display-recovery evidence checklist](./CM5-DISPLAY-RECOVERY.md) as a general model, but **do not apply CM5 overlays to CM4**.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [Official HackerGadgets AIO v2 installation and wiring](https://hackergadgets.com/pages/hackergadgets-uconsole-rtl-sdr-lora-gps-rtc-usb-hub-all-in-one-extension-board-setup-guide)
 - [Official HackerGadgets `aiov2_ctl` project](https://github.com/hackergadgets/aiov2_ctl)
@@ -54,4 +55,8 @@ Offline internal Markdown links and lint are tested by repository actions. Offic
 - [Debian Don't Break Debian](https://wiki.debian.org/DontBreakDebian)
 - [ClockworkPi community forums](https://forum.clockworkpi.com/)
 
-[Back to uConsole index](./README.md) · [Back to master guide](../README.md)
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

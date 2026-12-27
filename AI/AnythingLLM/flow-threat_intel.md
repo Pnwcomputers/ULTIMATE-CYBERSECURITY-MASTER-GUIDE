@@ -2,7 +2,8 @@
 
 **Section index:** [AnythingLLM Agentflow Documentation](README.md)
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Summarize provider-reported observations about one authorized IP address or domain for analyst review. Provider scores and labels are time-bound inputs, not proof of malicious activity, attribution, or a block decision.
 
@@ -142,7 +143,8 @@ Next step: analyst to correlate with authorized local telemetry and apply incide
 
 Use values only when returned by the actual API response. The example is illustrative, not measured evidence.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [VirusTotal IP address object](https://docs.virustotal.com/reference/ip-object) — available IP attributes, analysis stats, and community reputation.
 - [VirusTotal domain object](https://docs.virustotal.com/reference/domains-object) — available domain attributes and analysis stats.
@@ -150,8 +152,15 @@ Use values only when returned by the actual API response. The example is illustr
 - [AbuseIPDB API v2 documentation](https://docs.abuseipdb.com/) — CHECK endpoint, fields, lookback, rate limits, and errors.
 - [AnythingLLM API Call block](https://docs.anythingllm.com/agent-flows/blocks/api-call) — block behavior and variable configuration.
 
-## Related flows
+<a id="related-flows"></a>
+## 📎 See Also
 
 - [NmapAnalyzer](flow-nmap_analyzer.md) — reviews supplied scan output; scan scope is separate.
 - [CVELookup](flow-cve_lookup.md) — queries CVE records; product applicability requires vendor verification.
 - [DomainRecon](flow-domain_recon.md) — organization-scope leads, not automatic scan targets.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -100,7 +100,8 @@ The Catalyst 1200 and 1300 series document an XML management interface over HTTP
 - Behavior on CBS250 and Catalyst 1200 models.
 - Whether `show cdp neighbors` matches on Catalyst 1300; only the CBS350 chapter was checked.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [Cisco Business 350 Series CLI Guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/csbms/CBS_250_350/CLI/cbs-350-cli-.html)
 - [Catalyst 1300 Series CLI Guide](https://www.cisco.com/c/en/us/td/docs/switches/campus-lan-switches-access/Catalyst-1200-and-1300-Switches/cli/C1300-cli.html)
@@ -109,11 +110,15 @@ The Catalyst 1200 and 1300 series document an XML management interface over HTTP
 - [Catalyst 1200 & 1300 API reference](https://www.cisco.com/c/en/us/td/docs/switches/campus-lan-switches-access/Catalyst-1200-and-1300-Switches/API-Reference/kmgmt3859-catalyst-1200-1300-api-reference.html)
 - [CBS350 release notes](https://www.cisco.com/c/en/us/support/switches/business-350-series-managed-switches/products-release-notes-list.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [VLAN playbook](troubleshooting/vlan.md) · [STP playbook](troubleshooting/stp.md)
 - [Ethernet & 802.1Q VLAN tagging](protocols/ethernet-vlan.md)
 - [Network segmentation, DMZ, ACL & VLAN design](../network-segmentation-dmz-acl-vlan.md)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -1,6 +1,7 @@
 # DomainRecon AgentFlow
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Organize public-source observations about one exact domain already confirmed in written scope. The output is a short list of attributed leads for a human to verify. It is not a complete asset inventory and does not authorize scanning or testing discovered hosts.
 
@@ -124,7 +125,8 @@ A concise lead list with source, date, uncertainty, and ownership checks require
 4. Do not scan third-party hosting, shared infrastructure, CDNs, or development environments without explicit written authorization.
 5. Record unresolved leads and evidence limitations in the report.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Issue | Safe next step |
 |---|---|
@@ -136,19 +138,25 @@ A concise lead list with source, date, uncertainty, and ownership checks require
 | Provider rate limit reached | Follow the provider's terms and retry guidance; do not evade limits |
 | Result suggests a new host | Record it as an unverified lead and obtain separate scope confirmation before any contact |
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [RFC 9162: Certificate Transparency Version 2.0](https://www.rfc-editor.org/rfc/rfc9162.html) — CT log and certificate context.
 - [crt.sh](https://crt.sh/) — public certificate search interface; results are certificate records, not a live asset inventory.
 
-## Related flows
+<a id="related-flows"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [CompanyOSINT](flow-company_osint.md) — organization-level public sources; findings do not expand scope.
 - [ThreatIntelCheck](flow-threat_intel.md) — time-bound source-attributed intelligence, not proof of ownership.
 - [NmapAnalyzer](flow-nmap_analyzer.md) — reviews supplied scan output; scanning still requires separate scope.
 - [GitHubSecrets](flow-github_secrets.md) — owner-approved, redacted repository alert metadata only.
-
-## Related files
-
 - [README.md](README.md) — AnythingLLM AgentFlow index
 - [anything_llm_agentflows.md](anything_llm_agentflows.md) — parent AgentFlows index
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

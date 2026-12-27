@@ -113,4 +113,6 @@ Retain sanitized diagrams and inventories; keep real cable routes, credentials, 
 
 ---
 
-[Architecture handbook](./README.md) · [Master Guide](../../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

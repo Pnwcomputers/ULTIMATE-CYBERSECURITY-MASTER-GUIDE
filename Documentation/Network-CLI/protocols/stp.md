@@ -82,16 +82,21 @@ A port normally only shows BPDUs that reach it. On an edge port you should see B
 - No BPDUs on a link between two switches can mean a filter is hiding a loop.
 - Do not disable spanning tree to "fix" a blocked port. Blocking is the protocol working.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [IEEE 802.1D-2004 overview](https://standards.ieee.org/ieee/802.1D/3387/)
 - [Cisco: Understand Rapid Spanning Tree Protocol](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24062-146.html)
 - [Wireshark STP display filter reference](https://www.wireshark.org/docs/dfref/s/stp.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Ethernet II & IEEE 802.1Q VLAN Tagging](./ethernet-vlan.md)
 - [LLDP, CDP & LACP](./lldp-lacp.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

@@ -78,7 +78,8 @@ Before attachment, review the specific signed scope, actual interface, target li
 
 After collection, preserve originals, create hashes, review derivatives and use the [report template](../templates/ASSESSMENT_REPORT.example.md). Verify transferred evidence at the destination against a separately protected manifest. Remove temporary access, disconnect the client interface, confirm equipment removal and record the agreed retention/deletion action. Flash storage deletion guarantees depend on the medium and encryption lifecycle; do not claim secure erasure merely because files were deleted.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Symptom | Check | Required disposition |
 | --- | --- | --- |
@@ -89,3 +90,9 @@ After collection, preserve originals, create hashes, review derivatives and use 
 | Read error or storage full | Permissions, media health, capacity and locks | Stop evidence writes; preserve existing material and record the failure |
 | Local portal unreachable | Binding, process state, local firewall and logs | Use recovery access; do not expose the portal publicly as a workaround; on a headless host use an [SSH tunnel](UPDATES_AND_OPERATIONS.md#headless-host-as-a-service) |
 | Time discrepancy | UTC settings, clock source, offline drift | Record offset and uncertainty; do not silently rewrite originals |
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

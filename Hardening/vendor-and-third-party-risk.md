@@ -4,7 +4,8 @@
 
 _Last reviewed: 2026-12-10_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Decide which suppliers can reach your data or systems, how much to check them, and what to require in writing, scaled to a small organization.
 
@@ -70,7 +71,8 @@ For each vendor record: owner, data shared, access type (none / user / admin / n
 | Watch vendor security advisories and breach news | Continuous |
 | Include critical vendors in incident-response contact lists and tabletop exercises (GV.SC-08) | Yearly |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Small-Business Security Program](./small-business-security-program.md)
 - [Compliance Frameworks](../Compliance/frameworks.md)
@@ -78,7 +80,8 @@ For each vendor record: owner, data shared, access type (none / user / admin / n
 - [CMMC (Cybersecurity Maturity Model Certification)](../Compliance/cmmc.md)
 - [HIPAA Security Rule: Current Requirements & The Proposed Update](../Compliance/hipaa-security-rule.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [NIST SP 1300: CSF 2.0 Small Business Quick-Start Guide (2024)](https://csrc.nist.gov/pubs/sp/1300/final) · [NIST SP 1305: CSF 2.0 C-SCRM Quick-Start Guide (October 2024)](https://csrc.nist.gov/pubs/sp/1305/final)
 - [NIST small-business supply chain resources](https://www.nist.gov/itl/smallbusinesscyber/guidance-topic/supply-chain)
@@ -86,4 +89,6 @@ For each vendor record: owner, data shared, access type (none / user / admin / n
 
 ---
 
-[Back To Hardening](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -114,4 +114,6 @@ If case storage lives on an encrypted volume, have the service verify the volume
 
 ---
 
-[Cyberdeck Home](../README.md) · [Back to Main Guide](../../README.md)
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

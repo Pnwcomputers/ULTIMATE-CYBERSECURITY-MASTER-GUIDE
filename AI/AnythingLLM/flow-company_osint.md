@@ -2,7 +2,8 @@
 
 **Section index:** [AnythingLLM Agentflow Documentation](README.md)
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Summarize public, organization-level information from approved sources to support scope review. Treat each observation as a lead with provenance and uncertainty, not as proof of ownership, exposure, or vulnerability.
 
@@ -107,15 +108,23 @@ Limitations: One public source supplied; no infrastructure scan or vulnerability
 - Treat a suspected secret in a repository as sensitive evidence: do not reproduce or test it; notify the owner and use the approved revocation/rotation process.
 - Route any requested technical follow-up for separate scope confirmation and human approval.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/using-github-code-search) — login, search behavior, and indexing limitations.
 - [GitHub REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) — current rate-limit handling and backoff.
 - [GitHub secret scanning overview](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) — secret detection and remediation concepts.
 
-## Related flows
+<a id="related-flows"></a>
+## 📎 See Also
 
 - [DomainRecon](flow-domain_recon.md) — separate technical workflow requiring its own scope.
 - [EmailOSINT](flow-email_osint.md) — consent-based account exposure review.
 - [GitHubSecrets](flow-github_secrets.md) — repository secret handling; use the owner-approved process.
 - [BreachChecker](flow-breacher_check.md) — authorized HIBP metadata lookup.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

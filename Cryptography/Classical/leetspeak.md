@@ -132,10 +132,14 @@ Leet also developed its own spelling and grammar conventions:
 
 [🏠 Classical Index](README.md) · [Alternative Alphabets →](alphabets.md)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [alphabets.md](alphabets.md) - Unicode styles and homoglyphs
 - [security.md](security.md) - why leet adds little password strength
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

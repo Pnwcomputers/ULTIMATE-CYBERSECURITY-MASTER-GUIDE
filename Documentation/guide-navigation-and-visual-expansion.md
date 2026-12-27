@@ -29,6 +29,13 @@ After integration, the same checks covered 539 Markdown pages, 7,236 contextual 
 
 Keep text-only checklists and templates text-only when a diagram would merely restate the fields. Prioritize diagrams when they expose a missing step or distinguish cases that a reader might otherwise confuse.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Visual Reference Notes and Original Captions](../assets/imageplacement.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -24,12 +24,20 @@ Select the correct management node and distinguish inherited settings from local
 
 Lab: compare expected lab AP count with the registered and active AP tables. An AP registered in the database may not be active. Verify channel, uptime and expected SSID from the management interface and a test endpoint. For AOS-10 use Central's supported workflows rather than assuming AOS-8 command compatibility.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [AP database](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Command%20Line%20Interface%20Guide/s/show-ap-database.html)
 - [Active APs](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Command%20Line%20Interface%20Guide/s/show-ap-active.html)
 - [Managed devices](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Command%20Line%20Interface%20Guide/s/show-switches.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [HPE Aruba Networking AOS-CX — Switch CLI](./aruba-aos-cx.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

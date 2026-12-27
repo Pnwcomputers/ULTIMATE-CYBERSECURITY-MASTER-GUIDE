@@ -31,7 +31,7 @@ Frames privacy as **compartmentalization and attribution management**, maps each
 
 Match egress and isolation to the task, document the expected route, and validate it in a controlled environment. A configuration check can reduce accidental exposure; it cannot prove that an operator is anonymous or prevent identity disclosure.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Planning egress for an OSINT investigation or an authorized engagement.
 - A permitted public source presents region-specific results that require an alternate, contract-compliant egress.
@@ -245,7 +245,8 @@ If a documented workflow combines a VPN and a proxy, map which party observes th
 - [Mullvad VPN app guide](https://mullvad.net/en/help/using-mullvad-vpn-app) and [Mullvad Browser](https://mullvad.net/en/browser) — provider-specific behavior.
 - [Whonix Workstation](https://www.whonix.org/wiki/Whonix-Workstation) and [Qubes OS security design](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html).
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [General OPSEC Guide](./OPSEC_guide.md) — host hardening, VM architecture, network segmentation
 - [Whonix + Kicksecure USB Setup Guide](./whonix-kicksecure-usb-guide.md) — Tor-gateway isolation for high-sensitivity OSINT
@@ -254,4 +255,7 @@ If a documented workflow combines a VPN and a proxy, map which party observes th
 - [OSINT section](../OSINT/README.md)
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

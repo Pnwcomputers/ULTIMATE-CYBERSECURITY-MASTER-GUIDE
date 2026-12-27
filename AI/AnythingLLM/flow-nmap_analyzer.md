@@ -9,7 +9,7 @@ Parses supplied Nmap output (XML preferred), separates observations from hypothe
 ## 🏆 Goal
 Help a reviewer triage scan observations while preserving evidence, uncertainty, data minimization, and a separate human decision before any follow-up.
 
-## 📋 When to Use
+## 📋 When To Use
 Reviewing minimized Nmap output from a separately authorized, explicitly scoped assessment; organizing observations for defensive triage.
 
 
@@ -181,7 +181,8 @@ This sends active probes. Replace the placeholder only with the exact approved h
 - Compare only hosts already included in the authorized assessment data. Cross-host patterns are hypotheses for an owner to verify.
 - Correlate results from other assessment tools only when their separate scope permits. Their findings also need evidence review; this flow does not launch scans.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
@@ -239,17 +240,23 @@ If the approved assessment already produced multiple result files, submit only t
 
 ---
 
-## Related Flows
+<a id="related-flows"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - **ThreatIntelCheck** - Review already scoped indicators using approved sources
 - **CVELookup** - Research candidate CVEs against authoritative sources
 - **VulnReportGenerator** - Document findings
 - **DomainRecon** - Separate reconnaissance workflow; use only under its own written scope
-
-## Related Files
 - [Nmap service/version detection reference](https://nmap.org/book/man-version-detection.html) - Service identification is probe-based and should be corroborated with asset/vendor evidence.
 - [Nmap NSE usage and script categories](https://nmap.org/book/nse-usage.html) - Default scripts, categories, and the fact that scripts are not sandboxed.
 - [README.md](README.md) - AnythingLLM AgentFlow index
 - [flow-cve_lookup.md](flow-cve_lookup.md) - Research candidate CVEs associated with observed services
 - [flow-vulnreport_gen.md](flow-vulnreport_gen.md) - Draft a report from reviewed evidence; candidate findings still require confirmation
 - [anything_llm_agentflows.md](anything_llm_agentflows.md) - NmapAnalyzer in the assessment workflow chain
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

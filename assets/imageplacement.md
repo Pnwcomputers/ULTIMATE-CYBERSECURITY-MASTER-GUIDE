@@ -62,6 +62,13 @@ When diagnosing slow computer performance, it is helpful to visualize the hardwa
 * **The Desk (RAM):** Memory is your active workspace. It is fast and temporary. If you have a small desk (low RAM), you can only work on a few documents at once before things slow down and you have to swap items out. When the power goes off, the desk is cleared.
 * **The Filing Cabinet (Storage/SSD):** This is where everything is permanently saved. It is much slower to access than the desk, but it holds all your files, photos, and the operating system even when the computer is turned off.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Guide Navigation & Visual Expansion](../Documentation/guide-navigation-and-visual-expansion.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -16,7 +16,7 @@ The guide moves from official references through task framing, structured inputs
 ## 🏆 Goal
 Have ready-to-use prompt templates and debugging techniques on hand so you're not re-deriving prompt structure from scratch for every new task or AI tool.
 
-## 📋 When to Use
+## 📋 When To Use
 - Writing a system prompt for a new AI agent or workflow (Section 3's reusable task template)
 - An AI response is hallucinating, being lazy, or making logic errors (Section 7's debugging protocol)
 - Working across multiple LLM platforms and needing to know which tactics apply where (Section 4)
@@ -219,7 +219,8 @@ missing permissions or missing evidence. Never infer completion.
 
 A prompt can request these controls; the host application and service integrations **must implement** them. For a complete end-to-end example see [AI Security Operations](ai-security-operations-workflows.md).
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - AI/ section index
 - [OpenClaw/use_cases.md](OpenClaw/use_cases.md) - Security-domain prompt examples that apply these techniques
 - [OpenClaw/agent_skill_config.md](OpenClaw/agent_skill_config.md) - Agent persona/system prompts built using the reusable task template here
@@ -231,3 +232,8 @@ A prompt can request these controls; the host application and service integratio
 
 *Created as a part of the ULTIMATE CYBERSECURITY MASTER GUIDE*
 
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

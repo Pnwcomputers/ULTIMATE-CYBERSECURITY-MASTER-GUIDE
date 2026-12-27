@@ -76,16 +76,21 @@ A capture taken on an access port, or on a host whose driver strips tags, shows 
 - A sudden rise in broadcast or multicast frames suggests a loop: [STP playbook](../troubleshooting/stp.md).
 - The same source MAC seen on two ports in turn is MAC flapping, a loop or a duplicate MAC.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [IEEE 802.1Q overview](https://1.ieee802.org/tsn/802-1q-2022/)
 - [IANA EtherType registry](https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml)
 - [Wireshark Ethernet display filter reference](https://www.wireshark.org/docs/dfref/e/eth.html)
 - [Wireshark VLAN display filter reference](https://www.wireshark.org/docs/dfref/v/vlan.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Spanning Tree — STP, RSTP & MSTP](./stp.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

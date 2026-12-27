@@ -38,7 +38,7 @@ Relevant hardware: [Wi-Fi Adapter Matrix](./wifi-adapter-selection-guide.md), [B
 | Goal | Wireshark Display / TShark `-Y` | PCAP Capture / TShark `-f` |
 |---|---|---|
 | DNS on port 53 | `dns` | `port 53` |
-| HTTPS transport | `tcp.port == 443 || udp.port == 443` | `port 443` |
+| HTTPS transport | `tcp.port == 443 \|\| udp.port == 443` | `port 443` |
 | Single IPv4 test host | `ip.addr == 192.0.2.10` | `host 192.0.2.10` |
 | VLAN 20 | `vlan.id == 20` | `vlan 20` (capture-link and syntax dependent) |
 | ARP | `arp` | `arp` |
@@ -155,6 +155,12 @@ If a capture is missing or its link-layer type is incompatible, stop and inspect
 - [Official WLAN Filter Fields](https://www.wireshark.org/docs/dfref/w/wlan.html), [DHCP Fields](https://www.wireshark.org/docs/dfref/d/dhcp.html), [ARP Fields](https://www.wireshark.org/docs/dfref/a/arp.html), [DNS Fields](https://www.wireshark.org/docs/dfref/d/dns.html), [VLAN Fields](https://www.wireshark.org/docs/dfref/v/vlan.html)
 - [Wireshark Wireless Capture](https://wiki.wireshark.org/CaptureSetup/WLAN) & [Capture Filter Reference](https://www.wireshark.org/docs/man-pages/pcap-filter.html)
 
+## 📎 See Also
+
+- [Network Detection](../Tradecraft/network-detection.md)
+
 ---
 
-[Documentation Index](./README.md) | [Network Detection](../Tradecraft/network-detection.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

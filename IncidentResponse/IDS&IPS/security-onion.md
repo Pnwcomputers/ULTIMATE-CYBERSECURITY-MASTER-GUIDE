@@ -23,14 +23,14 @@ Covers representative node roles, hardware sizing, ISO installation, management 
 ## 🏆 Goal
 Give operators the sizing and architecture facts to check before installing Security Onion; its published minimums are resource-intensive and vary by node role.
 
-## 📋 When to Use
+## 📋 When To Use
 - You've already worked with standalone Suricata/Zeek and want the integrated dashboards, alerting, and case-management layer without building it yourself
 - You want the NSM (network security monitoring) equivalent of what [T-Pot](../HoneyPot/tpot.md) is for honeypots — pre-integrated, appliance-style, dashboards included
 - You have dedicated hardware to spare (this is **not** a Raspberry Pi project — see sizing below) and want full packet capture retention alongside alerts
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [What Security Onion Actually Is](#-what-security-onion-actually-is)
 - [Architecture & Node Types](#️-architecture--node-types)
@@ -230,7 +230,8 @@ This is the practical value proposition: if you understand Suricata, Zeek, and E
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [IDS&IPS/README.md](readme.md) - Sub-section index and platform comparison
 - [IDS&IPS/suricata+zeek.md](./suricata%2Bzeek.md) - The standalone version of this platform's core detection engines
 - [Honeypots/tpot.md](../HoneyPot/tpot.md) - The honeypot-domain equivalent of this "everything pre-integrated" approach
@@ -251,3 +252,9 @@ This is the practical value proposition: if you understand Suricata, Zeek, and E
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

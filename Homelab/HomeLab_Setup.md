@@ -9,7 +9,7 @@ Organized as a progressive build from beginner (single-machine VirtualBox) to ad
 ## 🏆 Goal
 Design and verify an isolated, explicitly authorized lab that reduces risk to production and external systems; no VM or network control guarantees the absence of escape, operator error, or legal exposure.
 
-## 📋 When to Use
+## 📋 When To Use
 - Setting up a new lab environment for security training or research
 - Adding a new vulnerable target VM (Metasploitable3, DVWA, VulnHub) to an existing lab
 - Designing network isolation (VLANs, firewall rules) to prevent lab escape to the internet
@@ -23,7 +23,8 @@ Design and verify an isolated, explicitly authorized lab that reduces risk to pr
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [Executive Overview](#executive-overview)
 2. [Hardware Options & Planning](#hardware-options--planning)
@@ -2004,7 +2005,8 @@ Use related guides and tools only after verifying that the linked file exists, i
 * Testing your own home or lab network security.
 * Security research in isolated lab environments.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Homelab section index: Proxmox, TrueNAS, and lab architecture overview
 - [../Documentation/virtualmachines.md](../Documentation/virtualmachines.md) - VM catalog (Kali, Metasploitable, DVWA, Tails, etc.) deployed in this lab environment
 - [../IncidentResponse/log_agg.md](../IncidentResponse/log_agg.md) - Log aggregation infrastructure that runs in this homelab
@@ -2013,3 +2015,6 @@ Use related guides and tools only after verifying that the linked file exists, i
 
 ---
 
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

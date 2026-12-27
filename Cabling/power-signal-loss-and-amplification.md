@@ -139,11 +139,15 @@ The Friis noise formula shows why. With 6.8 dB of feedline loss in front of a re
 
 See the [NanoVNA calibration guide](../SDR/nanovna/03-calibration.md) and [cables, filters and other uses](../SDR/nanovna/06-cables-filters-other-uses.md) for hands-on RF measurement.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Cable Selection & Signal Integrity: power drop and amplification](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md#6-power-drop-signal-loss-and-when-to-amplify)
 - [RF, Antenna & Coaxial Cabling](./rf-antenna-and-coax.md)
 - [Circuit Design](../HardwareHacking/CircuitDesign/README.md) for regulators and power electronics
 
 ---
-[⬅️ Cabling Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

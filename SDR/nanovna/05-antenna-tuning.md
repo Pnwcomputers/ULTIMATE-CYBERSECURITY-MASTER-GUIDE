@@ -30,14 +30,14 @@ Connect element trimming, ground planes, matching networks, chokes, and antenna-
 
 Make small, traceable adjustments and compare the final result with the baseline.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Moving a resonance toward the intended frequency.
 - Investigating a resistance mismatch or choosing a matching approach.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [5.1 The two separate problems](#51-the-two-separate-problems)
 - [5.2 Fixing resonance: element trimming](#52-fixing-resonance-element-trimming)
@@ -594,3 +594,9 @@ simultaneously will cost you an hour.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

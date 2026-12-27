@@ -69,3 +69,9 @@ Both commands are read-only. The template accepts an argument, validates it, and
 For a Bash project, adapt the local [wrapper](./run_inventory.sh) and keep parsing in a real parser. For a compiled tool, use the [Rust lab workspace](../../Programming/Rust/labs/README.md) as a tested layout reference. For a larger pipeline, see [secure data pipelines](../data_pipelines.md).
 
 Primary references: [jq manual](https://jqlang.org/manual/), [Python sqlite3](https://docs.python.org/3/library/sqlite3.html), [SQLite CLI](https://www.sqlite.org/cli.html).
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

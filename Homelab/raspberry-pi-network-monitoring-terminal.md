@@ -352,7 +352,8 @@ About 4.7-4.9 GB of the 8 GB stayed available with the camera-RTSP exclusion in 
 | Kiosk stuck on a certificate warning | Self-signed internal certificates | SPKI pins per service, never `--ignore-certificate-errors` |
 | Dashboard monitor shows `500` for a healthy app | The app redirects to an external hostname the Pi cannot reach | Monitor a local health endpoint |
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](./README.md) - Homelab section index
 - [proxmox-security-monitoring-visibility.md](./proxmox-security-monitoring-visibility.md) - Validating what a sensor can actually see on SPAN, TAP or virtual bridges
 - [../Documentation/network-taps-and-packet-visibility.md](../Documentation/network-taps-and-packet-visibility.md) - TAP versus SPAN hardware choices
@@ -362,4 +363,7 @@ About 4.7-4.9 GB of the 8 GB stayed available with the camera-RTSP exclusion in 
 - [../IncidentResponse/SIEM/wazuh.md](../IncidentResponse/SIEM/wazuh.md) - Forwarding Suricata `eve.json` to a SIEM (agent version must not exceed the manager's)
 
 ---
-[Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -92,18 +92,19 @@ How many daily backups are retained was not confirmed on a primary page during t
 
 For AD-integrated DNS, DNS recovery is part of forest recovery (step 9 above): the forest root domain usually holds the DNS root for the forest's namespace and the records other DCs need for replication. NIST SP 800-209 RA-SS-R2 names "Active Directory and DNS" as dependent components to protect for full recovery. Recovery of DNS that is not AD-integrated (external authoritative zones, registrar settings, standalone resolvers) was not researched for this guide; record the zone backups, registrar accounts and their credentials in the [dependency map](./recovery-dependency-mapping.md).
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Cloud identity incident response](../../Cloud/Identity/identity-incident-response.md)
 - [OAuth consent & app investigation](../../Cloud/Identity/oauth-consent-and-app-investigation.md)
 - [Known-clean rebuild](./known-clean-rebuild.md)
-
-## Related Files
-
 - [README.md](README.md) - Recovery section index
 - [../../Cloud/Identity/README.md](../../Cloud/Identity/README.md) - Cloud identity section index
 - [../../Tradecraft/active-directory.md](../../Tradecraft/active-directory.md) - Active Directory attack paths and defensive checks
 
 ---
 
-[⬅️ Recovery index](README.md) | [Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -20,7 +20,7 @@ Let a reader choose a sensor, configure an audit policy that captures security-r
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Detection Sources](#detection-sources)
 - [Falco](#falco)
@@ -28,7 +28,7 @@ Let a reader choose a sensor, configure an audit policy that captures security-r
 - [Kubernetes Audit Logs](#kubernetes-audit-logs)
 - [What To Alert On](#what-to-alert-on)
 - [Why This Is Not CI-Verified Here](#why-this-is-not-ci-verified-here)
-- [See also](#see-also)
+- [See Also](#-see-also)
 
 ---
 
@@ -139,17 +139,20 @@ The [k8s-admission lab](labs/k8s-admission/README.md) states the same boundary: 
 
 ---
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Kubernetes admission, RBAC & network policy](kubernetes-admission-rbac-and-network-policy.md): the preventive controls these detections back up
 - [Workload identity & secrets](workload-identity-and-secrets.md): which Secret and token access is expected
 - [Detection content validation](../IncidentResponse/SIEM/detection-content-validation.md): testing and promoting detection rules
 - [auditd & syslog](../IncidentResponse/Endpoint-Visibility/Linux/auditd_syslog.md): host-level auditing of Docker and containerd
-
-## Related Files
 - [README.md](README.md) - Container & Kubernetes Security section index
 - [containers.md](containers.md) - Container escape vectors
 - [kubernetes.md](kubernetes.md) - Hardening & detection baseline
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

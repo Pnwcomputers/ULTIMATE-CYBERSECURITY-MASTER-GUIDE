@@ -14,7 +14,8 @@ How to lay out an OpenSCAD project so it stays maintainable as it grows from one
 
 ---
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 1. [Recommended Folder Layout](#recommended-folder-layout)
 2. [Anatomy of a Main File](#anatomy-of-a-main-file)
@@ -269,7 +270,8 @@ The example ships a ready-made [`check.sh`](./examples/gps-cradle/check.sh): it 
 
 ---
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Fundamentals](./01-fundamentals.md)
 - [Mockups & Fit Checks](./03-mockups-and-fit-checks.md)
@@ -278,4 +280,7 @@ The example ships a ready-made [`check.sh`](./examples/gps-cradle/check.sh): it 
 - [Official Customizer documentation](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/Customizer)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

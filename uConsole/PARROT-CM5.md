@@ -16,11 +16,12 @@ The script inventories/backups configuration, optionally installs Parrot tool gr
 
 Set up an **existing Parrot ARM64 installation on CM5** while preserving the working uConsole boot and desktop configuration. Hardware validation is pending.
 
-## 📋 When to Use
+## 📋 When To Use
 
 Use only after Parrot already boots with working uConsole screen, input, desktop and networking. This script does **not** convert Rex Debian or Kali to Parrot, build a boot image, install a kernel, or establish uConsole compatibility for a generic Parrot Raspberry Pi image. It rejects Debian and Kali, even if Parrot repositories have been added.
 
-## Prerequisites
+<a id="prerequisites"></a>
+## 🧰 Prerequisites
 
 - Raspberry Pi Compute Module 5 with ARM64 userspace and `ID=parrot` in `/etc/os-release` (case-insensitive).
 - Working uConsole kernel/firmware and `/boot/firmware/config.txt` and `cmdline.txt`.
@@ -106,7 +107,8 @@ Fixture tests cover OS/source rejection, package-plan protection, correct recomm
 
 No Parrot/CM5 hardware installation has been tested for this version. Validate on spare media: normal boot/login, screen orientation, panel/input, networking, then optional AIO GPS/LoRa/SDR/RTC and driver operation. Record the Parrot version, kernel, screen revision, AIO revision and adapter chipset with the results.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Parrot setup script](scripts/uconsole-cm5-parrot-setup.sh)
 - [Scripts index](scripts/README.md)
@@ -114,3 +116,9 @@ No Parrot/CM5 hardware installation has been tested for this version. Validate o
 - [CM5 guide](CM5-SETUP.md)
 - [Display recovery](CM5-DISPLAY-RECOVERY.md)
 - [Parrot fixture tests](tests/test_cm5_parrot_setup.py)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

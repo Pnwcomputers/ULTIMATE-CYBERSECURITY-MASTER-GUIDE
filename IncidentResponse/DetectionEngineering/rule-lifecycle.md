@@ -81,18 +81,19 @@ Pick a new block that does not overlap these, and add any new Wazuh rule file to
 - **Wazuh:** check for children first. Any rule with `if_sid` or `if_matched_sid` pointing at the retired ID stops working; the contract test fails when a listed parent is missing.
 - **All engines:** remove or update the fixtures and expectation manifest entries in the same change, and say in the tuning record why the rule was retired.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Testing & fixtures](./testing-and-fixtures.md)
 - [Tuning & false positives](./tuning-and-false-positives.md)
 - [Detection content validation](../SIEM/detection-content-validation.md)
-
-## Related Files
-
 - [README.md](./README.md) - Detection Engineering index
 - [labs/wazuh-suricata/README.md](./labs/wazuh-suricata/README.md) - worked example with rule files for all four lab engines
 - [../../tools/tests/test_wazuh_rule_contracts.py](../../tools/tests/test_wazuh_rule_contracts.py) - offline Wazuh rule ID and structure contract
 
 ---
 
-[⬅️ Detection Engineering index](./README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -30,14 +30,14 @@ Combine preparation, sweep setup, reference-plane checks, diagnostic decisions, 
 
 Produce a documented baseline before deciding whether an antenna needs adjustment.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Checking an installed antenna or investigating poor performance.
 - Separating feedline, connector, and common-mode effects.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [4.1 Before you connect anything](#41-before-you-connect-anything)
 - [4.2 Standard antenna test procedure](#42-standard-antenna-test-procedure)
@@ -490,3 +490,9 @@ full procedure in §4.2.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

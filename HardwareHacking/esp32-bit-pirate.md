@@ -7,7 +7,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [ESP32 Bit Pirate](https://github.com/geo-tp/ESP32-Bit-Pirate), formerly ESP32 Bus
 Pirate, turns supported ESP32-S3 boards into a multi-protocol analysis tool.
@@ -75,7 +76,8 @@ flowchart TD
 | Need I2C / SPI next | Use a sacrificial documented sensor/EEPROM; confirm pull-ups, address/chip select and mode before a read-only baseline. |
 | Need write or debug access | Make a verified backup and define restore criteria first. JTAG, flash writes and glitching need a separate approved test plan. |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -93,4 +95,6 @@ manifests and release notes before use; menu names and build requirements can ch
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

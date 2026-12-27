@@ -7,7 +7,8 @@
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [C2 Architecture Fundamentals](#c2-architecture-fundamentals)
 2. [Cobalt Strike](#cobalt-strike)
@@ -29,7 +30,7 @@ Covers C2 architecture, framework-specific behavioral artifacts, traffic analysi
 ## 🏆 Goal
 A defender can map C2 components, correlate network and endpoint evidence, and identify controls that limit and detect unauthorized command channels.
 
-## 📋 When to Use
+## 📋 When To Use
 When reviewing C2 alerts, assessing egress controls, or building detections and hunts.
 
 ## C2 Architecture Fundamentals
@@ -234,7 +235,8 @@ Avoid using generic strings or a short byte pattern as a standalone Cobalt Strik
 
 ---
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [Cobalt Strike Documentation](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/)
 - [Sliver Wiki](https://github.com/BishopFox/sliver/wiki)
@@ -243,10 +245,17 @@ Avoid using generic strings or a short byte pattern as a standalone Cobalt Strik
 - [MITRE ATT&CK: C2](https://attack.mitre.org/tactics/TA0011/)
 - [C2 Matrix](https://howto.thec2matrix.com/)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Tradecraft section index
 - [active-directory.md](active-directory.md) - Post-exploitation via C2 in AD environments
 - [av-edr-evasion.md](av-edr-evasion.md) - Evasion techniques for C2 payload delivery
 - [network-detection.md](network-detection.md) - Detecting C2 traffic at the network layer
 - [../Checklists/command-and-control.md](../Checklists/command-and-control.md) - C2 technique checklist
 - [../Mobile/mobile_pentest_sop.md](../Mobile/mobile_pentest_sop.md) - Mobile pentest SOP (Metasploit post-exploitation from NetHunter device)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -4,7 +4,8 @@
 
 _Last reviewed: 2026-12-10_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Explain what "zero trust" means in the NIST sense, separate it from marketing, and lay out a practical path for a small or mid-sized organization.
 
@@ -72,7 +73,8 @@ Most small businesses already own the building blocks through Microsoft 365 or G
 | Plug an unknown laptop into a staff network port | Lands on a quarantine/guest VLAN or gets no access |
 | Admin role assigned permanently | None found in a quarterly access review |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Cloud Identity](../Cloud/Identity/README.md)
 - [Token Theft & Session Revocation](../Cloud/Identity/token-theft-and-session-revocation.md)
@@ -80,11 +82,14 @@ Most small businesses already own the building blocks through Microsoft 365 or G
 - [OAuth 2.0 & OpenID Connect Implementation](../WebAppSecurity/oauth-oidc-implementation.md)
 - [Hardware Security Keys, FIDO2, Passkeys, and Certification Levels](../Cryptography/security-keys-passkeys.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) · [NIST SP 1800-35 (June 2025)](https://csrc.nist.gov/pubs/sp/1800/35/final) · [NIST: 19 ways to build ZTAs](https://nist.gov/news-events/news/2025/06/nist-offers-19-ways-build-zero-trust-architectures)
 - [CISA Zero Trust Maturity Model](https://www.cisa.gov/zero-trust-maturity-model)
 
 ---
 
-[Back To Hardening](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

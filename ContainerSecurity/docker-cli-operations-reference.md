@@ -226,7 +226,8 @@ duplicate their full threat-model material.
 
 **Review boundary:** Inspection and run examples were checked against current primary documentation, not executed. CLI/daemon/API, OS and Compose differences still require validation in the intended environment; the diagrams below are conceptual rather than deployment evidence.
 
-## Sources and related documents
+<a id="sources-and-related-documents"></a>
+## 📎 See Also & Sources
 
 - Original external collection:
   [wsargent/docker-cheat-sheet](https://github.com/wsargent/docker-cheat-sheet)
@@ -251,5 +252,6 @@ remain appropriate for the reader's environment.
 
 ---
 
-[Container security index](README.md) · [Main guide](../README.md) ·
-[Legal terms](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

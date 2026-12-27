@@ -54,7 +54,8 @@ For each study, record the event date, source publication date, what is directly
 
 The seven new studies each contain a synthetic offline tabletop and suggested positive or negative validation cases. These are educational exercises, not executed lab tests. Use [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) for modern incident-response context; do not apply current frameworks retroactively as though they existed at the time.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Incident Response](../IncidentResponse/README.md)
 - [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md)
@@ -67,3 +68,9 @@ The seven new studies each contain a synthetic offline tabletop and suggested po
 - [Legal & Responsible Use](../LEGAL.md)
 
 For later enterprise incidents and hardware disclosures, return to the [Case Studies index](./README.md).
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

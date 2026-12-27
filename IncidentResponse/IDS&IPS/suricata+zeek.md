@@ -25,7 +25,7 @@ Covers choosing IDS-only (passive/tap) vs IPS (inline/blocking) deployment mode,
 ## 🏆 Goal
 Get a homelab or small-network operator from bare hardware to a validated, alert-tuned IDS with a clear, informed path to IPS (active blocking) only after the detection side has been proven safe.
 
-## 📋 When to Use
+## 📋 When To Use
 - Standing up network-level threat detection from scratch, on a dedicated box or a firewall VM
 - Deciding whether to run Suricata inline (IPS) or as a passive tap (IDS only)
 - An update or package install on a Suricata-hosting firewall VM hangs or behaves oddly
@@ -35,7 +35,7 @@ Get a homelab or small-network operator from bare hardware to a validated, alert
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [IDS vs IPS: What You're Actually Choosing](#-ids-vs-ips-what-youre-actually-choosing)
 - [Engine Comparison](#️-engine-comparison)
@@ -356,7 +356,8 @@ The [Suricata CLI reference](https://docs.suricata.io/en/latest/command-line-opt
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md) - Rule writing, Zeek log analysis, C2/lateral-movement detection deep dive (the depth this guide intentionally doesn't duplicate)
 - [IncidentResponse/SIEM/wazuh.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/wazuh.md) - Forward Suricata/Zeek alerts into a SIEM for correlation and dashboards
 - [IncidentResponse/log_agg.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/log_agg.md) - Centralized log collection, including firewall log forwarding
@@ -378,3 +379,9 @@ The [Suricata CLI reference](https://docs.suricata.io/en/latest/command-line-opt
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -5,7 +5,8 @@ _Upstream manual reviewed: 2026-11-21. No live target was tested._
 > [!CAUTION]
 > **Authorized use only.** sqlmap can send many requests, alter application state or expose database contents. This guide limits exercises to a synthetic local training application and detection-focused use. Do not retrieve third-party data or attempt OS-level access. See [Legal Notice](../LEGAL.md).
 
-## Overview
+<a id="overview"></a>
+## 🧭 Overview
 
 [sqlmap](https://sqlmap.org/) is an automated SQL injection (SQLi) testing framework. Its input is an HTTP request or URL containing candidate parameters, and it probes whether database-related input handling is unsafe. Automated hits require manual verification and context. A scanner result does **not** automatically prove data compromise, privileges or exploitability.
 
@@ -99,4 +100,6 @@ HTTP anomaly bursts, atypical SQL error patterns, DB audit exceptions and unexpe
 
 ---
 
-[Web Application Security Index](./README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

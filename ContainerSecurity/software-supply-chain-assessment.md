@@ -74,7 +74,8 @@ For pipeline-side controls (workflow permissions, action pinning and workflow li
 
 Produce a source/digest inventory, SBOM hash and format, vulnerability status, verified secret exposure status (never the secret value), signing policy outcomes, remediation owner and retest date. Recheck lockfile and build metadata; SBOMs and advisories can be incomplete. Keep failed and skipped checks visible; do not convert a lack of matches into proof of safety. Hashing an SBOM protects its identity for comparison, not its completeness.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 [Syft](https://github.com/anchore/syft) · [OSV-Scanner](https://github.com/google/osv-scanner) · [OpenSSF Scorecard](https://github.com/ossf/scorecard) · [Trivy](https://github.com/aquasecurity/trivy) · [Gitleaks](https://github.com/gitleaks/gitleaks) · [Cosign verification](https://docs.sigstore.dev/cosign/verifying/verify/) · [Cosign attestation verification](https://docs.sigstore.dev/cosign/verifying/attestation/) · [in-toto Statement](https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md) · [SLSA build provenance](https://slsa.dev/spec/v1.2/build-provenance) · [SPDX 3.0.1 specification](https://spdx.github.io/spdx-spec/v3.0.1/) · [OWASP supply-chain, SBOM and CI/CD cheat sheets](../WebAppSecurity/owasp-cheat-sheet-series.md#supply-chain-cicd-containers--infrastructure). Check the license and notices for the exact project revision and any copied files before reuse.
 
@@ -82,4 +83,6 @@ Produce a source/digest inventory, SBOM hash and format, vulnerability status, v
 
 ---
 
-[Container index](README.md) · [Main guide](../README.md) · [Legal terms](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

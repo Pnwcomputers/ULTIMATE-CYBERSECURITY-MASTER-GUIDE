@@ -5,7 +5,8 @@ _Last reviewed: 2026-10-22_
 > [!CAUTION]
 > Collect only within approved scope and applicable law. A passenger, not the driver, operates devices during a moving survey. Review the [legal notice](../LEGAL.md).
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 ![Authorized wireless field procedure quality gates: scope, bench calibration, safe route observation, evidence preservation and individually verified acceptance tests](../assets/diagrams/wardriving-field-quality-acceptance.svg)
 
@@ -86,7 +87,8 @@ Acceptance tests:
 Follow-up / disposition:
 ```
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Tool selection](./README.md)
 - [Handling GPS-tagged logs and WiGLE](./data-handling.md)
@@ -95,4 +97,6 @@ Follow-up / disposition:
 
 ---
 
-[Back to Wardriving](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

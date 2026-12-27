@@ -18,7 +18,7 @@ A three-role, lab-first exercise cycle (Red Operator attacks → Blue Analyst mo
 
 Get a small team or individual practitioner running a first purple team exercise in a home lab or small environment without needing enterprise SIEM/EDR licensing or a formal exercise framework first.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Standing up your first purple team exercise in a personal lab or small org
 - Validating that basic detection coverage (SIEM ingestion, EDR alerting) actually works before investing in a formal program
@@ -248,8 +248,15 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Security research in isolated lab environments.
 
 ---
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - PlayBooks section index
 - [Purple Team Playbook - Multi-Platform Scripts](./PurpleTeam_Multi-Scrip.md)
 - [Purple Team Playbook (Detailed)](./PurpleTeam_Detailed.md)
 - [Purple Team Detection Validation: Atomic Red Team, Sigma and Wazuh](./purple-team-detection-validation.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

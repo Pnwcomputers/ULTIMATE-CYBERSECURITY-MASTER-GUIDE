@@ -41,14 +41,14 @@ Covers what makes this honeypot's philosophy different (internal placement, port
 ## 🏆 Goal
 Get a working internal-network tripwire running, while being upfront that this is a **2017, largely unmaintained** project — set expectations accordingly, and know when to fall back to [OpenCanary](./opencanary.md) instead.
 
-## 📋 When to Use
+## 📋 When To Use
 - You specifically want **port-scan detection** as a signal — most other low-interaction honeypots in this repo don't treat scanning itself as a first-class event the way PSAD does
 - You want something for the **internal** network (catching lateral movement / an already-present attacker), not an internet-facing decoy
 - You're prepared to troubleshoot an unmaintained, several-years-old codebase, or willing to fall back to OpenCanary if it doesn't cooperate
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Why This Honeypot Exists](#-why-this-honeypot-exists)
 - [Deployment Workflow](#-deployment-workflow)
@@ -196,7 +196,8 @@ There's no shame in swapping tools mid-troubleshooting — the real build histor
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Honeypots/README.md](readme.md) - Sub-section index and platform comparison
 - [Honeypots/opencanary.md](./opencanary.md) - The actively-maintained fallback if this project doesn't cooperate on a modern OS
 - [Honeypots/cowrie.md](./cowrie.md) - For deep SSH/Telnet session capture instead of simple connection logging
@@ -216,3 +217,9 @@ There's no shame in swapping tools mid-troubleshooting — the real build histor
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

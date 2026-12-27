@@ -62,4 +62,6 @@ The pack is a starting point for technicians, internal IT departments and manage
 
 ---
 
-[Architecture handbook](./README.md) · [Master Guide](../../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

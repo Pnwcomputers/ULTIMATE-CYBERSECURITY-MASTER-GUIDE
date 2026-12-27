@@ -73,18 +73,19 @@ Suricata syntax and behavior come from `global-thresholds.rst` and `thresholding
 - Give every exclusion an expiry date and review it; delete it when the reason is gone.
 - Never tune by lowering a level to 0 without a record. A level 0 rule raises no alert.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Alert-to-case correlation](./alert-to-case-correlation.md)
 - [Telemetry & blind spots](./telemetry-and-blind-spots.md)
 - [Purple team detection validation](../../PlayBooks/purple-team-detection-validation.md)
-
-## Related Files
-
 - [README.md](./README.md) - Detection Engineering index
 - [labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules](./labs/wazuh-suricata/rules/suricata/pnwc_detection_lab.rules) - rule with a `threshold` limit
 - [labs/wazuh-suricata/rules/wazuh/pnwc_detection_lab_rules.xml](./labs/wazuh-suricata/rules/wazuh/pnwc_detection_lab_rules.xml) - child rules and a `frequency` repeat rule
 
 ---
 
-[⬅️ Detection Engineering index](./README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

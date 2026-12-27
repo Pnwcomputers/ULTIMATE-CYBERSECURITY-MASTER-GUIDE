@@ -125,7 +125,8 @@ There is no configuration API. `bgpctl -j` produces JSON and `bgpctl show metric
 - Commands to display `veb(4)` learned addresses or `trunk(4)` LACP state.
 - `route -n show -inet6` and the `sysctl` query form are composed from the manual synopsis, not copied from an example.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [ifconfig(8)](https://man.openbsd.org/ifconfig.8)
 - [route(8)](https://man.openbsd.org/route.8)
@@ -141,11 +142,15 @@ There is no configuration API. `bgpctl -j` produces JSON and `bgpctl show metric
 - [PF user's guide: logging](https://www.openbsd.org/faq/pf/logging.html)
 - [OpenBSD 8.0 release](https://www.openbsd.org/80.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OpenBSD PF firewall guide](../../IncidentResponse/Firewalls/openbsd_pf.md)
 - [pfSense](pfsense.md) · [OPNsense](opnsense.md)
 - [NAT playbook](troubleshooting/nat.md) · [VPN playbook](troubleshooting/vpn.md) · [Routing playbook](troubleshooting/routing.md) · [Connectivity playbook](troubleshooting/connectivity.md)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

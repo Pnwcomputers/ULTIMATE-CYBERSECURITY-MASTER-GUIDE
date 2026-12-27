@@ -11,7 +11,7 @@ See [Aircrack-ng_Commands.md](Aircrack-ng_Commands.md) for the traditional activ
 ## 🏆 Goal
 Validate captured PSK-derived PMKID/EAPOL records from approved test systems and, where authorized, assess the resilience of known lab passphrases. Explicitly document cases where protocol, packet coverage or key-derivation assumptions prevent a meaningful test.
 
-## 📋 When to Use
+## 📋 When To Use
 - For an authorized PSK lab capture that includes an applicable PMKID record; availability depends on the AP and protocol
 - When comparing truly receive-only packet observation to active wireless testing, after confirming the chosen program's behavior
 - When reviewing an automated capture rig such as Pwnagotchi; check whether the selected fork/mode transmits or interacts with the WLAN (see [pwnagotchi_cheatsheet.md](pwnagotchi_cheatsheet.md))
@@ -148,4 +148,6 @@ scope, and see [LEGAL.md](../LEGAL.md).
 
 ---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

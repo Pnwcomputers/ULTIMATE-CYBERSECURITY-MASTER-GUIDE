@@ -35,11 +35,19 @@ Use privileged manager mode to inspect and configure terminal for configuration.
 
 AOS-CX checkpoints support restoration of known configurations. In an isolated lab create a named checkpoint using the model-specific reference, verify it exists with show checkpoint, change an unused port description, verify, and restore the original description. checkpoint rollback NAME is a state-changing recovery operation; it can undo other changes and disrupt management. Review configuration differences and test recovery before use.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [6300/6400 checkpoint command reference](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/CLI_6300-6400/checkpoint-commands/checkpoint-commands.html)
 - [6300/6400 rollback](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/CLI_6300-6400/checkpoint-commands/checkpoint-rollback.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [HPE Aruba Networking AOS-8 — Wireless Controller CLI](./aruba-aos8.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

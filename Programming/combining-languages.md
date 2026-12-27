@@ -158,7 +158,8 @@ Quoting the heredoc marker (`'PY'`) stops Bash from expanding `$` inside the Pyt
 | Is the capability only available as a native library? | FFI, carefully | Child process |
 | Will a non-programmer rerun this? | One wrapper script with clear `--help` | Separate tools are fine |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Interchange contract checklist](../Data-Engineering/CLI-Programming/language-and-interoperability.md#design-an-interchange-contract)
 - [Code Recipes: run a program safely](./code-recipes.md#run-another-program-safely)
@@ -166,4 +167,7 @@ Quoting the heredoc marker (`'PY'`) stops Bash from expanding `$` inside the Pyt
 - [Python `subprocess`](https://docs.python.org/3/library/subprocess.html) · [PowerShell: running native commands](https://learn.microsoft.com/powershell/scripting/learn/shell/running-commands) · [Go `os/exec`](https://pkg.go.dev/os/exec)
 
 ---
-[⬅️ Programming Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

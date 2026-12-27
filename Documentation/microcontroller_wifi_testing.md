@@ -33,7 +33,7 @@ Distinguish tool roles, mode-specific radio behavior, observation vantage points
 ## 🏆 Goal
 Create a repeatable wireless-testing workflow in which every action is scoped, every capture has a known observation point, and every conclusion is supported by evidence from the correct network or radio layer.
 
-## 📋 When to Use
+## 📋 When To Use
 - Building an isolated wireless-security lab
 - Comparing portable microcontroller tools with full Linux-based workflows
 - Testing Wi-Fi management-frame protections and client behavior
@@ -78,7 +78,7 @@ Portable devices can handle specialized collection and testing tasks in a compac
 
 ---
 
-# Wireless Assessment Quick Reference:
+## Wireless Assessment Quick Reference
 
 | Stage | Recommended Tool | Primary Role | Typical Output |
 | :--- | :--- | :--- | :--- |
@@ -90,7 +90,7 @@ Portable devices can handle specialized collection and testing tasks in a compac
 
 ---
 
-# Microcontroller Wireless Assessment Reference Guide:
+## Microcontroller Wireless Assessment Reference Guide
 
 Use the portable tools to create controlled activity, MikroTik and an independent monitor-mode sensor to observe the results, and the Linux workstation to preserve and analyze the evidence. Run only one controlled test at a time so each behavior can be tied to a specific action and timestamp.
 
@@ -654,7 +654,9 @@ The goal is not simply to generate wireless activity. The goal is to create a re
 
 ---
 
-## Related Resources
+<a id="related-resources"></a>
+<a id="related-files-in-this-repo"></a>
+## 📎 See Also
 
 - [Pwnagotchi: Introduction](https://pwnagotchi.ai/intro/)
 - [Pwnagotchi: Configuration and USB Connectivity](https://pwnagotchi.ai/configuration/)
@@ -664,11 +666,6 @@ The goal is not simply to generate wireless activity. The goal is to create a re
 - [Flipper Zero Sub-GHz Documentation](https://docs.flipper.net/zero/sub-ghz)
 - [MikroTik RouterOS Packet Sniffer](https://help.mikrotik.com/docs/spaces/ROS/pages/8323088/Packet+Sniffer)
 - [MikroTik RouterOS Wireless Interface Documentation](https://help.mikrotik.com/docs/spaces/ROS/pages/8978446/Wireless+Interface)
-
----
-
-## Related Files (in this repo)
-
 - [WiFiMarauder_Guide.md](WiFiMarauder_Guide.md) / [WifiMarauder_CheatSheet.md](WifiMarauder_CheatSheet.md) - ESP32 Marauder reference and commands
 - [pwnagotchi_cheatsheet.md](pwnagotchi_cheatsheet.md) - Pwnagotchi setup and command reference
 - [evil_m5.md](evil_m5.md) / [bruce_firmware.md](bruce_firmware.md) - M5Stack / Cardputer firmware workflows
@@ -680,3 +677,9 @@ The goal is not simply to generate wireless activity. The goal is to create a re
 - [../LEGAL.md](../LEGAL.md) - legal notice and authorized-use terms
 
 *Last Updated: 08-03-2026*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

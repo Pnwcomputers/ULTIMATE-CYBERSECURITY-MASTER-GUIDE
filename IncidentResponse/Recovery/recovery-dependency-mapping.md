@@ -107,15 +107,14 @@ The report provides:
 
 The tool does **not** discover omitted dependencies, restore anything, prove a backup is clean, measure an RTO, or authorize a production return. The example's 180-minute critical path is a planning calculation, not observed recovery evidence. Use a timed functional exercise and the [RPO/RTO guide](./rpo-rto-validation.md) for measured results.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Identity & DNS recovery](./identity-and-dns-recovery.md)
 - [Known-clean rebuild](./known-clean-rebuild.md)
 - [Recovery dependency-plan lab](./labs/dependency-plan/README.md)
 - [Data pipeline runbooks & recovery drills](../../Data-Engineering/Phase3/pipeline_observability.md)
-
-## Related Files
-
 - [README.md](README.md) - Recovery section index
 - [labs/dependency-plan/README.md](labs/dependency-plan/README.md) - Offline validator, synthetic plan and reproducible evidence report
 - [rpo-rto-validation.md](rpo-rto-validation.md) - Turning the map into measured RTO and RPO
@@ -123,4 +122,6 @@ The tool does **not** discover omitted dependencies, restore anything, prove a b
 
 ---
 
-[⬅️ Recovery index](README.md) | [Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

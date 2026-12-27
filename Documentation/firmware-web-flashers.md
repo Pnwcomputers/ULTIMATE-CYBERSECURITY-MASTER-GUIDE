@@ -24,7 +24,8 @@ to confirm the board, runtime interface, log destination and a harmless expected
 result. In particular, GhostESP capture, C5/Piglet coordinator modes, Pico-Ducky
 setup mode and Evil Crow web assets require checks beyond the flash progress bar.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 ![Firmware installation workflow from identifying exact board and chip through verified image selection, supported flashing method, post-boot acceptance and a stop/recovery gate](../assets/diagrams/firmware-flashing-verification-gates.svg)
 
@@ -196,7 +197,8 @@ and browser API requirements when updating this reference. Report inaccessible
 sources explicitly rather than treating HTTP 403, TLS failures or DNS errors as
 validated links.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Description |
 |---|---|
@@ -207,4 +209,6 @@ validated links.
 
 ---
 
-[Back to Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -46,7 +46,7 @@ Orchestration](../Phase2/workflow_orchestration.md).
 
 <a id="contents"></a>
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [🧱 1. Test the Appropriate Boundary](#layers)
 - [🧬 2. Synthetic Fixtures & Invariants](#fixtures)
@@ -464,3 +464,9 @@ Update verification claims only for checks performed. Keep secrets and customer 
 
 [⬆ Back to Contents](#contents) | [⬅️ Master Index](../../README.md) | [🎯 Role
 Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

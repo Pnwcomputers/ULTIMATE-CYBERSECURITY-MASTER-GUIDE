@@ -60,4 +60,14 @@ This list complements, rather than repeats, tools already documented in PNWC: **
 
 The inspected source is a **GPL-3.0** GitHub repository with a root LICENSE, last pushed November 3, 2026 (UTC) at the time of review. These are **new PNWC descriptions and links**, not redistributed upstream prose, scripts or datasets. Individual linked services have their own licenses, terms and privacy policies. Pin the source commit above for repeatability; compare future revisions before adding or removing a provider.
 
-**Navigation:** [OSINT hub](README.md) · [OSINT tools catalog](OSINT_TOOLS_CATALOG.md) · [General methodology](OSINT_GUIDE.md) · [Social media](OSINT_socialmedia.md) · [OSINT cheat sheet](OSINT_CHEATSHEET.md) · [Bellingcat source verification](bellingcat-source-verification.md) · [Case playbook](Playbook/README.md) · [Main README](../README.md) · [Source register](../Documentation/upstream-security-projects-register.md).
+## 📎 See Also
+
+- [OSINT cheat sheet](OSINT_CHEATSHEET.md)
+- [Bellingcat source verification](bellingcat-source-verification.md)
+- [Source register](../Documentation/upstream-security-projects-register.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

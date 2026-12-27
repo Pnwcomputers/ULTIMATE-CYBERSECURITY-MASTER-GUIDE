@@ -95,11 +95,15 @@ Capture on a trunk or a mirror of one. A capture on an end host usually does not
 
 A VLAN separates broadcast domains. It does not filter traffic that is routed between them; see [network segmentation, DMZ, ACL & VLAN design](../../network-segmentation-dmz-acl-vlan.md).
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Spanning tree playbook](stp.md) · [Connectivity playbook](connectivity.md)
 - [Ethernet & 802.1Q VLAN tagging](../protocols/ethernet-vlan.md) · [LLDP, CDP & LACP](../protocols/lldp-lacp.md)
 - [Netkit `vlans` review](../toolkit/README.md) for comparing saved switch output offline
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

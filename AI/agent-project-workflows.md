@@ -153,10 +153,13 @@ Once milestones and role assignments are defined, implement bounded execution in
 
 For an applied security scenario, follow [AI-Augmented Security Operations](ai-security-operations-workflows.md). These operations are not performed merely by adding links to a charter: they require actual tool configuration, running tests and independently checking outcomes.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 [AI Usage](ai-usage-interaction-guide.md) · [Milestones & Acceptance](milestones-and-acceptance-criteria.md) · [Notes & Hooks](notes-hooks-and-automation.md) · [Independent AI Audits](verification-and-ai-audits.md) · [Workspaces](ai-workspaces-notebooks-and-assistants.md) · [Assessment Findings](../PlayBooks/assessment-findings-lifecycle.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
 ---
 
-[AI index](README.md) | [Master index](../README.md) | [Start Here](../START_HERE.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

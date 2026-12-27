@@ -73,7 +73,8 @@ A unique per-user salt means an attacker cannot reuse one unsalted precomputatio
 | Is hash migration planned? | Versioned records and transparent upgrade strategy |
 | Are resets and breach handling defined? | Incident plan and retest results |
 
-## Related References
+<a id="related-references"></a>
+## 📎 See Also
 
 - [Hashcat](./hashcat-guide.md)
 - [Wordlists & Candidate Generation](./wordlists-password-auditing.md)
@@ -82,4 +83,6 @@ A unique per-user salt means an attacker cannot reuse one unsalted precomputatio
 
 ---
 
-[Documentation Index](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

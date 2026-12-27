@@ -98,7 +98,8 @@ The REST API is at `https://HOST:8006/api2/json/` and is defined by a JSON schem
 - Output formats of the `pvesh` network and SDN paths.
 - `ifquery`, `corosync-cfgtool` and `pvereport` usage, which did not appear in the pages read.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [Host system administration: network configuration](https://pve.proxmox.com/pve-docs/chapter-sysadmin.html)
 - [Software-defined network](https://pve.proxmox.com/pve-docs/chapter-pvesdn.html)
@@ -110,7 +111,8 @@ The REST API is at `https://HOST:8006/api2/json/` and is defined by a JSON schem
 - [Proxmox VE API](https://pve.proxmox.com/wiki/Proxmox_VE_API)
 - [Roadmap & release history](https://pve.proxmox.com/wiki/Roadmap)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Proxmox security monitoring & visibility](../../Homelab/proxmox-security-monitoring-visibility.md)
 - [Proxmox VM honeynet](../../IncidentResponse/HoneyPot/proxmox-vm-honeynet.md)
@@ -119,4 +121,7 @@ The REST API is at `https://HOST:8006/api2/json/` and is defined by a JSON schem
 - [Virtual machines](../virtualmachines.md)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

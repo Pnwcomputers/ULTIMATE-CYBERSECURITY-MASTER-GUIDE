@@ -129,7 +129,8 @@ outside that evidence. Correlate with
 [Velociraptor triage](../IncidentResponse/Digital-Forensics/velociraptor-artifact-triage.md)
 and incident timeline evidence.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [YARA-X](https://github.com/VirusTotal/yara-x) (BSD-3-Clause).
 - [YARA-X documentation](https://virustotal.github.io/yara-x/) and [rule-level differences](https://virustotal.github.io/yara-x/docs/writing_rules/differences-with-yara/). Module availability, regex behavior and compiled-rule formats are compatibility questions to test, not assume.
@@ -140,11 +141,13 @@ workflow only. No binaries downloaded, malware acquired, rules compiled or fixtu
 scanned. The example's runtime behavior remains unverified; it is not a tested
 malware detector.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Ghidra Master Guide](./ghidra-guide-index.md)
 
 ---
 
-[Reverse Engineering](README.md) · [Main README](../README.md) ·
-[Legal terms](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

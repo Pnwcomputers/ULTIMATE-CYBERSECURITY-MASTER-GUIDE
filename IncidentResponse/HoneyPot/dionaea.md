@@ -27,14 +27,14 @@ Covers the officially-recommended Docker deployment path, the from-source build 
 ## 🏆 Goal
 Get Dionaea capturing real exploit payloads reliably, with the Docker path so the honeypot's own dependency complexity doesn't become the thing you're troubleshooting.
 
-## 📋 When to Use
+## 📋 When To Use
 - You want actual malware **samples**, not just connection metadata — a natural complement to [OpenCanary](./opencanary.md) or [Cowrie](./cowrie.md)
 - Studying what's actively being dropped against exposed SMB/database/file-transfer services on the internet
 - Building a small malware collection pipeline for research (with all the handling caution that implies)
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Dionaea vs. Connection-Logging Honeypots](#-dionaea-vs-connection-logging-honeypots)
 - [Deployment Workflow](#-deployment-workflow)
@@ -252,7 +252,8 @@ The configured [incident handlers](https://dionaea.readthedocs.io/en/latest/ihan
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Honeypots/README.md](readme.md) - Sub-section index and platform comparison
 - [Honeypots/opencanary.md](./opencanary.md) - The connection-logging honeypot Dionaea complements with payload capture
 - [Honeypots/tpot.md](./tpot.md) - T-Pot bundles Dionaea as one of its 20+ honeypots, if you want it alongside many others
@@ -272,3 +273,9 @@ The configured [incident handlers](https://dionaea.readthedocs.io/en/latest/ihan
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -17,7 +17,7 @@ Covers: outdoor/indoor unit boundaries, owner-authorized firmware review, manage
 ## 🏆 Goal
 Assess an authorized satellite-user installation for management access, firmware/update controls, and position-navigation-timing (PNT) integrity risks without assuming that public signal details or product type prove a weakness.
 
-## 📋 When to Use
+## 📋 When To Use
 - Security assessment of a maritime, aviation, or enterprise SATCOM installation
 - GNSS spoofing resilience testing in an authorized lab environment
 - Understanding how the 2022 Viasat attack worked and how to defend against it
@@ -183,7 +183,8 @@ Sources: [Galileo OSNMA service description](https://www.gsc-europa.eu/galileo/s
 
 **📖 Use These Techniques Responsibly: Authorization is MANDATORY**
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - SpaceSecurity section index
 - [PartI.md](PartI.md) - Foundations: threat actors and attack taxonomy for user segment threats
 - [PartIII.md](PartIII.md) - Space segment: flight software vulnerabilities
@@ -206,3 +207,9 @@ Sources: [Galileo OSNMA service description](https://www.gsc-europa.eu/galileo/s
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

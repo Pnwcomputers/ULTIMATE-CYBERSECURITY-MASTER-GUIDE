@@ -25,7 +25,7 @@ Each section is one phase: a short checklist to work through on the job, then a 
 
 Finish with a signed-off scope, complete evidence, findings the client can act on and a retest date, without missing a step on site.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Troubleshooting intermittent wireless connectivity or suspected interference.
 - Establishing an RF baseline for an office, home lab, or client facility.
@@ -57,7 +57,8 @@ Finish with a signed-off scope, complete evidence, findings the client can act o
 
 ---
 
-## TABLE OF CONTENTS
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [Capabilities & Limits](#section-1-capabilities--limits)
 2. [Pre-Engagement Checklist](#section-2-pre-engagement-checklist)
@@ -325,7 +326,8 @@ Change procedures in the [HackRF guide](../SDR/hackrf.md), not here. Review this
 | 1.0 – 1.1 | September 2026: full standalone procedure. That text now lives in the [HackRF guide](../SDR/hackrf.md), including the parts that were unique to this copy. |
 | 2.0 | December 25, 2026: reduced to an engagement run sheet. Every earlier section address on this page still works. |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [HackRF RF Spectrum & Wireless Security Audit Guide](../SDR/hackrf.md) — canonical procedures, commands and templates
 - [Wireless & Network Security Audit Playbook](./NetworkAuditPlayBook.md)
@@ -335,4 +337,6 @@ Change procedures in the [HackRF guide](../SDR/hackrf.md), not here. Review this
 
 ---
 
-[PlayBooks Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

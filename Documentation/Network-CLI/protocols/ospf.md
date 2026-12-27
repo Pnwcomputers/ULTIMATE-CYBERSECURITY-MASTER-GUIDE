@@ -98,7 +98,8 @@ Capture on both ends before comparing. A Hello seen leaving one router and never
 - Hellos present in one direction only: check VLAN membership and any ACL that drops protocol 89 or 224.0.0.5.
 - Frequent Link State Updates for the same advertisement indicate a flapping link upstream.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 2328](https://www.rfc-editor.org/rfc/rfc2328)
 - [RFC 5340](https://www.rfc-editor.org/rfc/rfc5340)
@@ -106,4 +107,7 @@ Capture on both ends before comparing. A Hello seen leaving one router and never
 - [Wireshark OSPF display filter reference](https://www.wireshark.org/docs/dfref/o/ospf.html)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

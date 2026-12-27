@@ -28,7 +28,8 @@ Use the [device firmware list](./Documentation/device-firmware-list.md) for name
 > release or feature. Use the device-first links below and verify the exact
 > target with upstream before buying hardware or flashing.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 This page routes readers to current, source-specific firmware and hardware
 references. It does not certify universal compatibility or summarize every
@@ -131,11 +132,15 @@ list before purchase.
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Repo index
 - [HardwareHacking/](HardwareHacking/) - Hardware hacking tool guides
 - [uConsole/README.md](uConsole/README.md) - uConsole compatibility details
 - [Documentation/flipper_zero_guide.md](Documentation/flipper_zero_guide.md) - Flipper Zero guide
 
 ---
-[⬅️ Back to Master Index](README.md) | [🎯 Role Navigation](START_HERE.md) | [Legal Notice](LEGAL.md)
+
+<!-- guide-footer -->
+[Master Index](./README.md) | [Start Here](./START_HERE.md) | [Documentation Index](./DOCUMENTATION_INDEX.md) | [Legal Notice](./LEGAL.md)
+<!-- /guide-footer -->

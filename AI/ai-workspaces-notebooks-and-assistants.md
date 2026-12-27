@@ -97,10 +97,13 @@ These are general conventions, not platform requirements.
 
 Workspace files supply project context, but a reliable agent also needs the surrounding runtime. See [Context Engineering](context-engineering-and-memory.md) for loading and freshness; [RAG & Knowledge Engineering](rag-and-knowledge-engineering.md) for access-controlled source lookup; [MCP & Permissions](mcp-tooling-and-permissions.md) for privileged tools; [Reliability & Recovery](agent-reliability-and-recovery.md) for retries and checkpoints; and [Observability](ai-observability-and-auditing.md) for evidence-backed auditing. An attached note cannot independently guarantee any of these controls.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 [AI Usage](ai-usage-interaction-guide.md) · [Notes & Hooks](notes-hooks-and-automation.md) · [Milestones & Acceptance](milestones-and-acceptance-criteria.md) · [Agent Projects](agent-project-workflows.md) · [Independent Audits](verification-and-ai-audits.md) · [Prompt Engineering](ai_prompts.md)
 
 ---
 
-[AI index](README.md) | [Master index](../README.md) | [Start Here](../START_HERE.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

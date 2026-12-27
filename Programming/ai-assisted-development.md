@@ -144,7 +144,8 @@ Prompt instructions alone cannot reliably enforce security. Use OS and repositor
 
 A useful first agent exercise is the [offline lifecycle lab](./labs/README.md): ask an agent to explain the invariant, review the code, run the existing tests and propose one additional test without changing behavior. Keep edits in a reviewed worktree and verify the actual test output.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 - [Unsloth model training](../AI/unsloth-model-training.md) — fine-tuning versus retrieval, evaluation and export
 - [Hugging Face model acquisition and safety](../AI/hugging-face-guide.md) — inspect artifacts before using them in local coding workflows
 - [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md)
@@ -167,7 +168,8 @@ A useful first agent exercise is the [offline lifecycle lab](./labs/README.md): 
 - [Container security](../ContainerSecurity/README.md)
 - [Development techniques](./development-techniques.md)
 
-## Primary References
+<a id="primary-references"></a>
+## 📚 References
 
 - [Codex workflows](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex)
 - [MCP security documentation](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
@@ -178,7 +180,8 @@ A useful first agent exercise is the [offline lifecycle lab](./labs/README.md): 
 
 **Verification status (2026-12-07):** Official documentation checked. No local model downloaded, benchmarked or deployed; compatibility, permissions and egress require validation on the target host.
 
-
 ---
 
-[Programming Hub](./README.md) | [Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

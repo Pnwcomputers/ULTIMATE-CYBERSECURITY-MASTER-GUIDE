@@ -17,7 +17,8 @@ Use this list to decide **where to look, what might be present, which receiver o
 
 Frequency is a clue—not a protocol identification. Several unrelated protocols can share one frequency, and one protocol can operate on several bands. Device generation, region, firmware, channel configuration, and regulatory approval all matter.
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 - [1. How to read this list](#1-how-to-read-this-list)
 - [2. Receiver and hardware limits](#2-receiver-and-hardware-limits)
@@ -572,3 +573,9 @@ Sources appear beside the relevant tables. Use these authorities when resolving 
 | Does this decoder support the observed format? | Current upstream implementation, release notes, and validated captures |
 
 **Verification boundary:** This reference combines standards-based channel definitions, documented device examples, and engineering guidance. It does not claim live RF measurements, local transmitter verification, certification, or end-to-end testing of every listed hardware/software combination. Where a regional or device-specific record disagrees with a generic example here, investigate and update the example rather than forcing the observation to match it.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

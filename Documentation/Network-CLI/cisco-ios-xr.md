@@ -31,10 +31,18 @@ IOS XR uses a target/candidate configuration. Enter configure to stage edits and
 
 Lab: review the current commit history and stage a description on a confirmed spare interface. Inspect the candidate, use abort to leave without committing, and verify the active configuration was unchanged. Rehearse approved commits and rollback separately on a disposable router.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [Cisco 8000 configuration management command reference](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/system-management/b-system-management/m-conf-mgmt-commands.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Cisco IOS & IOS XE CLI Instructions & Reference](./cisco-ios-xe.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

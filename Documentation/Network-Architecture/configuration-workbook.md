@@ -124,7 +124,8 @@ Validate switch buffers, packet rate, routing/ACL table capacity, optics, cable 
 
 Do not mark a deployment validated from a diagram or vendor claim. The [network audit playbook](../../PlayBooks/NetworkAuditPlayBook.md), [troubleshooting library](../Network-CLI/troubleshooting/README.md) and [practice labs](../Network-CLI/labs/README.md) provide further procedures.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Small network profiles](./small.md)
 - [Medium network profiles](./medium.md)
@@ -135,4 +136,6 @@ Do not mark a deployment validated from a diagram or vendor claim. The [network 
 
 ---
 
-[Architecture handbook](./README.md) · [Documentation](../README.md) · [Master Guide](../../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

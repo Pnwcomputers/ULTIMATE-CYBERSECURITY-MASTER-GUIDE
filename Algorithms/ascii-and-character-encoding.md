@@ -134,7 +134,8 @@ Use strict decoding where format validity matters. Replacement characters and ig
 4. Confirm the same validated representation reaches the intended consumer, without unintended decoding or interpretation.
 5. Check that errors are controlled, logs escape untrusted data, and legitimate multilingual input still works. Document expected vs. observed results and remediation without exposing real user data.
 
-## References & Related Guides
+<a id="references--related-guides"></a>
+## 📎 See Also & Sources
 
 | Resource | Description |
 |---|---|
@@ -153,4 +154,7 @@ Use strict decoding where format validity matters. Replacement characters and ig
 | [Cryptography](../Cryptography/README.md) | Encoding vs encryption and hashing |
 
 ---
-[⬅️ Algorithms Index](./README.md) | [Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

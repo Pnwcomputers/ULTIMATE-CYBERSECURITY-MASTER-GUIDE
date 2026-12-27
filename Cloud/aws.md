@@ -22,14 +22,14 @@ GuardDuty, Security Hub, IAM Access Analyzer).
 Let a reader assess an AWS account methodically and recommend concrete hardening
 mapped to AWS-native controls and the CIS AWS Benchmark.
 
-## 📋 When to Use
+## 📋 When To Use
 - Authorized configuration review or penetration test of an AWS account
 - Looking up IAM privilege-escalation paths or S3/IMDS issues
 - Building an AWS hardening and monitoring baseline
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Identity & Access Management](#identity--access-management)
 - [S3 Storage Exposure](#s3-storage-exposure)
@@ -185,8 +185,15 @@ as `GetObject` and `PutObject` are data events. [AWS Event history limits](https
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Cloud Security section index
 - [azure.md](azure.md) - Azure & Entra ID security
 - [gcp.md](gcp.md) - Google Cloud Platform security
 - [Identity/README.md](Identity/README.md) - Cloud identity security (AWS IAM, Identity Center and STS identity topics)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -139,7 +139,8 @@ Run it and compare the counts: the transposed text usually shows fewer repeated 
 2. Encrypt your own paragraph with [the toolkit](cipher_toolkit.py) and a homophonic key, then try to break it with cribs only.
 3. Explain in two sentences why a 13-character cipher cannot be confirmed solved without outside evidence.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - Oranchak, Blake & Van Eycke, ["The Solution of the Zodiac Killer's 340-Character Cipher"](https://arxiv.org/abs/2403.17350), arXiv, 2024
 - [The Register: FBI confirms Z340 solution (2020)](https://www.theregister.com/2020/12/12/zodiac_killers_cipher_solved/) · [The Register: solvers' paper (2024)](https://www.theregister.com/2024/04/04/zodiac_killer_code/)
@@ -150,4 +151,6 @@ Run it and compare the counts: the transposed text usually shows fewer repeated 
 
 ---
 
-[Back to Classical index](README.md) · [Cryptography](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->
