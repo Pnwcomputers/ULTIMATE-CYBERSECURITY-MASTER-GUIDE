@@ -1351,6 +1351,7 @@ Open-source implementations: Garak (LLM vulnerability scanner), Adversarial Robu
 <a id="related-files"></a>
 ## 📎 See Also
 - [README.md](README.md) - AI/ section index
+- [mlsysbook-machine-learning-systems.md](mlsysbook-machine-learning-systems.md) - Reading map to the ML systems engineering behind these attack surfaces (data pipelines, training, serving, security and robustness chapters)
 - [ai_prompts.md](ai_prompts.md) - Prompt engineering techniques; the defensive-use counterpart to this file's prompt injection chapter
 - [../Tradecraft/README.md](../Tradecraft/README.md) - General offensive tradecraft methodology this file's AI-specific attack graph model extends
 - [../Checklists/README.md](../Checklists/README.md) - Engagement checklists for scoping and reporting patterns referenced in Part III
