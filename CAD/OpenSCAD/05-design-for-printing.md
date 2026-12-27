@@ -232,6 +232,7 @@ with the intended settings before committing to the full part. [STL format refer
 
 - Filament data sheets used for the strain figures: [Prusament PLA](https://www.matterhackers.com/r/xFvGl8), [Prusament PETG](https://www.3dprintergear.com.au/assets/files/technical-data-sheet%20(1).pdf), [Push Plastic PETG](https://cdn.shopify.com/s/files/1/0260/7421/files/Push_Plastic_PETG_Technical_Data_sheet.pdf)
 
+- [Enclosure & Case Design Reference](../Enclosure-Design/README.md): ribs, edges, ports, proportion and a reading list
 - [Mockups & Fit Checks](./03-mockups-and-fit-checks.md)
 - [GPS Cradle Tutorial](./04-tutorial-gps-cradle.md)
 - [Bayer "Snap-Fit Joints for Plastics" design guide (mirror)](https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf)

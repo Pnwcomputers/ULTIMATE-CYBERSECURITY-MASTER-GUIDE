@@ -1,0 +1,18 @@
+{
+    "parameterSets": {
+        "plain-box": {
+            "corner_r": "0.5",
+            "edge_r": "0",
+            "reveal_d": "0",
+            "accent": "false",
+            "lid_h": "1.8"
+        },
+        "single-color": {
+            "accent": "false"
+        },
+        "no-vents": {
+            "vents": "false"
+        }
+    },
+    "fileFormatVersion": "1"
+}

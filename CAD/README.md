@@ -63,6 +63,8 @@ A 3D printer on its own mostly prints other people's files. Pair it with the abi
 | [Design for 3D Printing](./OpenSCAD/05-design-for-printing.md) | Tolerances, orientation, snap-fit strain, inlays, materials, troubleshooting |
 | [Keyboard & Mouse Cheat Sheet](./OpenSCAD/06-keyboard-shortcuts.md) | Printable one-page reference of the most-used OpenSCAD shortcuts |
 | [Mechanical Movements](./OpenSCAD/07-mechanical-movements.md) | Gears, ratchets, Geneva indexing, cams, worms, linkages and toggles after Brown's 1868 catalog, with checked math |
+| **[Enclosure & Case Design Reference](./Enclosure-Design/README.md)** | How to make printed cases strong, simple to print, comfortable and good-looking, with a checklist and a reading list |
+| [Example: Starter Enclosure Source](./Enclosure-Design/examples/starter-enclosure/README.md) | Parametric two-part case with presets and a no-supports check |
 | [Example: GPS Cradle Source](./OpenSCAD/examples/gps-cradle/README.md) | Ready-to-render `.scad` files, parameter presets and `check.sh` |
 | [Example: Mechanical Movements Source](./OpenSCAD/examples/mechanical-movements/README.md) | Eight mechanism demos with a shared `lib/`, presets, `check.sh` and an independent math checker |
 
@@ -73,6 +75,7 @@ A 3D printer on its own mostly prints other people's files. Pair it with the abi
 | Sleeve or holster for a handheld (T-Embed, Flipper-class tools, M5Stick) | [GPS cradle tutorial](./OpenSCAD/04-tutorial-gps-cradle.md), Steps 3–6 |
 | Antenna bracket or SMA/RP-SMA connector panel | [SMA hole with D-flat](./OpenSCAD/04-tutorial-gps-cradle.md#step-8-sma-bulkhead-hole-with-a-d-flat) + [`sma_gauge` coupon](./OpenSCAD/03-mockups-and-fit-checks.md#test-coupons-gauges) |
 | Screwless PCB or module carrier | [PCB ledges & snap latches](./OpenSCAD/04-tutorial-gps-cradle.md#step-10-pcb-ledges--snap-latches) |
+| Case or box for a circuit board | [Starter enclosure](./Enclosure-Design/examples/starter-enclosure/README.md) + [Design Checklist](./Enclosure-Design/06-design-checklist.md) |
 | Battery door, clip or other replacement part | [Fundamentals](./OpenSCAD/01-fundamentals.md) + [Tolerances & Fits](./OpenSCAD/05-design-for-printing.md#tolerances--fits) |
 | Cable exit, strain relief or routing channel | [Cable notch](./OpenSCAD/04-tutorial-gps-cradle.md#step-9-cable-entry-notch) + [cable mockups](./OpenSCAD/03-mockups-and-fit-checks.md#cables--ribbons) |
 | Webcam privacy shutter or sliding cover | [Rack & pinion](./OpenSCAD/07-mechanical-movements.md#rack--pinion-webcam-privacy-shutter) |
