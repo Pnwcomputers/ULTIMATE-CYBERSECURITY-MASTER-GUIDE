@@ -10,20 +10,12 @@
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
 
+![Section](https://img.shields.io/badge/Section-Metadata-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
 </div>
 
 ---
-
-## Browse The Guides
-
-| View | Use It To |
-|---|---|
-| [By Role](./by-role.md) | Find the sections and guides for blue team, pentesting, OSINT, RF, networking and other work |
-| [By Level](./by-level.md) | Find beginner, intermediate or advanced guides |
-| [By Evidence Status](./by-evidence.md) | See which guides were lab-tested and which were checked against sources only |
-| [By ATT&CK Technique](./by-technique.md) | Find guides that cite a given technique |
-
-These lists only include guides that have been labelled so far. The [Complete Documentation Index](../DOCUMENTATION_INDEX.md) lists every page.
 
 ## 🎯 Purpose
 
@@ -50,7 +42,27 @@ A reader can filter guides by what they need, and no label claims more than the 
 - Changing a guide's evidence status after testing it.
 - Pointing a script or assistant at the guide list.
 
-## Label A Guide
+## 📑 Table Of Contents
+
+- [Browse The Guides](#-browse-the-guides)
+- [Label A Guide](#️-label-a-guide)
+- [Checks](#-checks)
+- [See Also](#-see-also)
+
+<a id="browse-the-guides"></a>
+## 📂 Browse The Guides
+
+| View | Use It To |
+|---|---|
+| [By Role](./by-role.md) | Find the sections and guides for blue team, pentesting, OSINT, RF, networking and other work |
+| [By Level](./by-level.md) | Find beginner, intermediate or advanced guides |
+| [By Evidence Status](./by-evidence.md) | See which guides were lab-tested and which were checked against sources only |
+| [By ATT&CK Technique](./by-technique.md) | Find guides that cite a given technique |
+
+These lists only include guides that have been labelled so far. The [Complete Documentation Index](../DOCUMENTATION_INDEX.md) lists every page.
+
+<a id="label-a-guide"></a>
+## 🏷️ Label A Guide
 
 1. Open [pages.yml](./pages.yml) and add a block in alphabetical order. Every field is optional; add only what the page supports.
 2. Run `python tools/guide_metadata.py`. It checks the block and rebuilds the browse pages.
@@ -79,7 +91,8 @@ Titles and review dates are not entered here. They are read from each page, so t
 > [!NOTE]
 > The first labels came from what the repository already stated: difficulty from the PlayBooks and SDR indexes, evidence from each guide's own review note, and technique IDs from the text. Folder roles are an editorial choice. No guide was re-tested to add them.
 
-## Checks
+<a id="checks"></a>
+## ✅ Checks
 
 | Check | What It Catches |
 |---|---|
@@ -90,13 +103,15 @@ Both run on pull requests. `pages.json` also holds every title and review date, 
 
 When MITRE publishes a new ATT&CK version, follow the steps at the top of [update_attack_reference.py](../tools/update_attack_reference.py).
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Style & Maintenance Guide](../STYLE_GUIDE.md)
 - [Contributing Guide](../.github/CONTRIBUTING.md)
 - [Duplication measurement, December 2026](../Repo-Reports/audits/DUPLICATION-MEASUREMENT-2026-12-25.md)
 
 ---
+
 <!-- section-footer -->
 [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
 <!-- /section-footer -->

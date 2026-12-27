@@ -18,31 +18,26 @@
 
 ---
 
-**Other mobile security references:** [Android Security](https://github.com/ashishb/android-security-awesome), [OSX and iOS Security](https://github.com/ashishb/osx-and-ios-security-awesome), and [curated source map](../Documentation/awesome-hacking-collections-integration.md).
-
-
-**Linux-on-Android companion:** [UserLAnd Setup & Operations](UserLAnd/readme.md) explains userspace Linux on Android, scope and platform limitations. Its [Alpine Linux network auditing toolkit](UserLAnd/alpinelinux.md) covers a lightweight distro option.
-
-**Forensic triage companion:** [MVT mobile verification workflow](mvt-forensic-triage.md) addresses owner consent, iOS/Android backup/artifact limitations and uncertainty; it does not guarantee spyware detection.
-
 ## 🎯 Purpose
+
 Mobile security reference covering device preparation (rooting, custom ROM), the Kali NetHunter platform, Android/iOS app security assessment, mobile forensics, and device OSINT. The OnePlus 6 A6003 is a device-specific setup example; capabilities depend on the exact build, kernel, adapters, and current upstream support.
 
 ## ⚙️ Function
+
 Covers: OnePlus 6 rooting and NetHunter setup, defensive device and configuration review, scoped wireless surveys, Android APK assessment, iOS backup forensics, and mobile device OSINT. Offensive-capable modules are identified as risks and detection topics; their presence does not authorize their use.
 
 ## 🏆 Goal
+
 Help practitioners prepare an authorized mobile assessment, review platform capabilities and limits, assess Android/iOS apps, and perform consent-based forensic or OSINT work.
 
 ## 📋 When To Use
+
 - Setting up or maintaining the OnePlus 6 NetHunter device
 - Reviewing a NetHunter device configuration or conducting a separately authorized, bounded wireless survey
 - Conducting an authorized Android or iOS app penetration test
 - Performing iOS backup forensics or mobile device OSINT
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [Current Content](#-current-content)
@@ -54,10 +49,9 @@ Help practitioners prepare an authorized mobile assessment, review platform capa
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Contributing](#-contributing)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 ![Mobile device application identity and cloud security layers](../assets/diagrams/mobile-security-boundaries.svg)
 
@@ -73,8 +67,6 @@ This directory contains **mobile security resources for penetration testers, for
 - 📡 Consent-based mobile OSINT workflows; the former personal-device scanner is retired
 - 🔧 Mobile pentesting toolchain reference (MobSF, Frida, Objection, APKTool)
 - 📋 Assessment methodology for Android and iOS apps (OWASP MASTG-aligned)
-
----
 
 ## 📂 Current Content
 
@@ -105,8 +97,6 @@ This directory contains **mobile security resources for penetration testers, for
 |------|-------------|--------|
 | **[Scripts/Python/iphone_messages.py](../Scripts/Python/iphone_messages.py)** | Retired, inert tombstone; performs no backup extraction | ⚫ Retired |
 | **[Scripts/Python/iphone_finder.py](../Scripts/Python/iphone_finder.py)** | Retired, inert tombstone; performs no radio scan or device tracking | ⚫ Retired |
-
----
 
 ## 🗺️ Mobile Pentesting Toolchain
 
@@ -179,8 +169,6 @@ them according to the engagement's data handling rules.
 | [Frida on iOS](https://frida.re/docs/ios/) | Dynamic instrumentation (requires jailbreak or sideload) | Works with checkra1n/palera1n |
 | [Burp Suite on iOS](https://portswigger.net/burp/documentation/desktop/mobile) | HTTPS proxy for authorized testing | A manually installed CA profile must be enabled under Settings → General → About → Certificate Trust Settings for SSL/TLS; app-specific trust or pinning may still reject it. |
 | [SSL Kill Switch 2](https://github.com/nabla-c0d3/ssl-kill-switch2) | Legacy iOS jailbreak test tweak | Compatibility varies by iOS and app trust implementation; it does not guarantee interception of every app. |
-
----
 
 ## 📊 Mobile HTTPS Proxy Trust Flow
 
@@ -280,8 +268,6 @@ to these design controls.
 Android's official [security checklist](https://developer.android.com/privacy-and-security/security-tips)
 covers secure platform APIs and application configuration.
 
----
-
 ## 📋 Suggested Future Content
 
 The following files would round out this section:
@@ -305,64 +291,6 @@ The following files would round out this section:
 |------|---------|
 | `Mobile/bluetooth_attacks.md` | Bluetooth attack reference: BLE sniffing (Wireshark + nRF52840), BLUFFS/BIAS/KNOB attacks, BLE GATT enumeration with gatttool/gattacker |
 | `Mobile/android_checklist_extended.md` | Extended Android checklist: full OWASP MASTG test cases organized by MASVS category (MASVS-STORAGE, MASVS-NETWORK, MASVS-AUTH, MASVS-CODE, MASVS-RESILIENCE) |
-
----
-
-## 🤝 Contributing
-
-To contribute to the Mobile section:
-
-1. Follow the 4-header standard: `## 🎯 Purpose`, `## ⚙️ Function`, `## 🏆 Goal`, `## 📋 When to Use` after every H1
-2. Add a `## Related Files` section at the bottom with bidirectional links
-3. Use hyphens (-) not em-dashes
-4. Verify all commands against the current tool version before adding
-5. Include written authorization reminders for any offensive technique
-6. For device-specific guides, note the exact firmware/OS version tested against
-
----
-
-## 📚 Resources
-
-### Official Documentation
-- [Kali NetHunter Documentation](https://www.kali.org/docs/nethunter/)
-- [OWASP Mobile Application Security (MASTG)](https://mas.owasp.org/MASTG/)
-- [OWASP MASVS Controls](https://mas.owasp.org/MASVS/)
-- [LineageOS Wiki - enchilada](https://wiki.lineageos.org/devices/enchilada/)
-- [TWRP for OnePlus 6](https://twrp.me/oneplus/oneplus6.html)
-- [Magisk Installation Guide](https://topjohnwu.github.io/Magisk/install.html)
-
-### Mobile Pentesting Tools
-- [MobSF](https://github.com/MobSF/Mobile-Security-Framework-MobSF) - Mobile Security Framework
-- [Frida](https://frida.re/) - Dynamic instrumentation toolkit
-- [Objection](https://github.com/sensepost/objection) - Runtime mobile exploration
-- [APKTool](https://apktool.org/) - APK reverse engineering
-- [jadx](https://github.com/skylot/jadx) - Java decompiler for APKs
-- [Drozer](https://github.com/WithSecureLabs/drozer) - Android attack surface analyzer
-
-### Learning Resources
-- [OWASP MASTG Test Cases](https://mas.owasp.org/MASTG/tests/) - Comprehensive mobile test methodology
-- [HackTricks - Android](https://book.hacktricks.xyz/mobile-pentesting/android-app-pentesting) - Android pentesting reference
-- [HackTricks - iOS](https://book.hacktricks.xyz/mobile-pentesting/ios-pentesting) - iOS pentesting reference
-- [NetHunter App Store](https://store.nethunter.com/) - NetHunter-specific app repository
-
----
-
-## Related Files
-- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#mobile-payments--specialized-systems) - OWASP mobile application security cheat sheet and MASVS index
-- [../Checklists/Android-Applications-Checklist.md](../Checklists/Android-Applications-Checklist.md) - Android APK triage checklist
-- [../Checklists/README.md](../Checklists/README.md) - Checklists section index
-- [../ultimate_cybersecurity_master_guide.md#mobile-device-security](../ultimate_cybersecurity_master_guide.md#mobile-device-security) - master guide summary that points to this section
-- [../Scripts/Python/iphone_messages.py](../Scripts/Python/iphone_messages.py) - retired, inert tombstone (no backup extraction)
-- [../Scripts/Python/iphone_finder.py](../Scripts/Python/iphone_finder.py) - retired, inert tombstone (no radio scan or device tracking)
-- [../OPSEC/OPSEC_guide.md](../OPSEC/OPSEC_guide.md) - OPSEC practices relevant to mobile usage
-- [../OPSEC/press-freedom/device-network-protection.md](../OPSEC/press-freedom/device-network-protection.md) - protective mobile and laptop settings for journalists and confidential sources
-- [../OPSEC/press-freedom/duress-seizure-response.md](../OPSEC/press-freedom/duress-seizure-response.md) - safe preparation for detention, device seizure and loss
-- [../HardwareHacking/README.md](../HardwareHacking/README.md) - Hardware hacking (overlaps with mobile hardware attacks)
-- [../CAD/README.md](../CAD/README.md) - CAD & 3D printing: design printed phone cases, adapter and USB-hub holders, and antenna mounts for mobile field kits
-- [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark for Bluetooth/WiFi capture used in mobile testing
-- [../Scripts/Bash/BashBunny/README.md](../Scripts/Bash/BashBunny/README.md) - Bash Bunny / DuckyScript payloads (DuckHunter-compatible)
-
----
 
 ## ⚠️ Security & Legal Disclaimer
 
@@ -431,6 +359,61 @@ Mobile security testing intersects multiple legal frameworks:
    - RF attacks that could disrupt safety-critical systems
    - Any technique that could affect bystander devices
 ```
+
+## 🤝 Contributing
+
+To contribute to the Mobile section:
+
+1. Follow the 4-header standard: `## 🎯 Purpose`, `## ⚙️ Function`, `## 🏆 Goal`, `## 📋 When to Use` after every H1
+2. Add a `## Related Files` section at the bottom with bidirectional links
+3. Use hyphens (-) not em-dashes
+4. Verify all commands against the current tool version before adding
+5. Include written authorization reminders for any offensive technique
+6. For device-specific guides, note the exact firmware/OS version tested against
+
+## 📚 Resources
+
+### Official Documentation
+- [Kali NetHunter Documentation](https://www.kali.org/docs/nethunter/)
+- [OWASP Mobile Application Security (MASTG)](https://mas.owasp.org/MASTG/)
+- [OWASP MASVS Controls](https://mas.owasp.org/MASVS/)
+- [LineageOS Wiki - enchilada](https://wiki.lineageos.org/devices/enchilada/)
+- [TWRP for OnePlus 6](https://twrp.me/oneplus/oneplus6.html)
+- [Magisk Installation Guide](https://topjohnwu.github.io/Magisk/install.html)
+
+### Mobile Pentesting Tools
+- [MobSF](https://github.com/MobSF/Mobile-Security-Framework-MobSF) - Mobile Security Framework
+- [Frida](https://frida.re/) - Dynamic instrumentation toolkit
+- [Objection](https://github.com/sensepost/objection) - Runtime mobile exploration
+- [APKTool](https://apktool.org/) - APK reverse engineering
+- [jadx](https://github.com/skylot/jadx) - Java decompiler for APKs
+- [Drozer](https://github.com/WithSecureLabs/drozer) - Android attack surface analyzer
+
+### Learning Resources
+- [OWASP MASTG Test Cases](https://mas.owasp.org/MASTG/tests/) - Comprehensive mobile test methodology
+- [HackTricks - Android](https://book.hacktricks.xyz/mobile-pentesting/android-app-pentesting) - Android pentesting reference
+- [HackTricks - iOS](https://book.hacktricks.xyz/mobile-pentesting/ios-pentesting) - iOS pentesting reference
+- [NetHunter App Store](https://store.nethunter.com/) - NetHunter-specific app repository
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#mobile-payments--specialized-systems) - OWASP mobile application security cheat sheet and MASVS index
+- [../Checklists/Android-Applications-Checklist.md](../Checklists/Android-Applications-Checklist.md) - Android APK triage checklist
+- [../Checklists/README.md](../Checklists/README.md) - Checklists section index
+- [../ultimate_cybersecurity_master_guide.md#mobile-device-security](../ultimate_cybersecurity_master_guide.md#mobile-device-security) - master guide summary that points to this section
+- [../Scripts/Python/iphone_messages.py](../Scripts/Python/iphone_messages.py) - retired, inert tombstone (no backup extraction)
+- [../Scripts/Python/iphone_finder.py](../Scripts/Python/iphone_finder.py) - retired, inert tombstone (no radio scan or device tracking)
+- [../OPSEC/OPSEC_guide.md](../OPSEC/OPSEC_guide.md) - OPSEC practices relevant to mobile usage
+- [../OPSEC/press-freedom/device-network-protection.md](../OPSEC/press-freedom/device-network-protection.md) - protective mobile and laptop settings for journalists and confidential sources
+- [../OPSEC/press-freedom/duress-seizure-response.md](../OPSEC/press-freedom/duress-seizure-response.md) - safe preparation for detention, device seizure and loss
+- [../HardwareHacking/README.md](../HardwareHacking/README.md) - Hardware hacking (overlaps with mobile hardware attacks)
+- [../CAD/README.md](../CAD/README.md) - CAD & 3D printing: design printed phone cases, adapter and USB-hub holders, and antenna mounts for mobile field kits
+- [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark for Bluetooth/WiFi capture used in mobile testing
+- [../Scripts/Bash/BashBunny/README.md](../Scripts/Bash/BashBunny/README.md) - Bash Bunny / DuckyScript payloads (DuckHunter-compatible)
+- **Other mobile security references:** [Android Security](https://github.com/ashishb/android-security-awesome), [OSX and iOS Security](https://github.com/ashishb/osx-and-ios-security-awesome), and [curated source map](../Documentation/awesome-hacking-collections-integration.md).
+- **Linux-on-Android companion:** [UserLAnd Setup & Operations](UserLAnd/readme.md) explains userspace Linux on Android, scope and platform limitations. Its [Alpine Linux network auditing toolkit](UserLAnd/alpinelinux.md) covers a lightweight distro option.
+- **Forensic triage companion:** [MVT mobile verification workflow](mvt-forensic-triage.md) addresses owner consent, iOS/Android backup/artifact limitations and uncertainty; it does not guarantee spyware detection.
 
 ---
 

@@ -1,9 +1,7 @@
 <a id="wardriving-and-wireless-surveying"></a>
+<a id="wardriving--wireless-surveying"></a>
 
-[463N7 Signal Sleuth](../Documentation/portable-device-checkouts.md#signal-sleuth) · [463N7 Cerberus and Sentinel](../Documentation/portable-device-checkouts.md#cerberus-and-sentinel)
-
-[Portable Device Checkouts](../Documentation/portable-device-checkouts.md) · [Flipper Firmware Comparison](../Documentation/flipper-firmware-comparison.md) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
-# Wardriving & Wireless Surveying
+# 📡 Wardriving & Wireless Surveying
 
 <!-- section-navigation -->
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
@@ -27,7 +25,48 @@ _Last reviewed: 2026-11-19 (documentation and internal-link review; no field col
 > [!CAUTION]
 > **Authorized surveying only.** Define the permitted area, types of collection, device owners, disclosure rules and any transmit-capable features *before* starting. Passive reception is not a blanket permission for active interference, interception or publishing location data. Read the [repository legal notice](../LEGAL.md).
 
-## Expanded Device & Firmware Coverage
+<a id="purpose"></a>
+## 🎯 Purpose
+
+Wardriving is the systematic observation and mapping of wireless infrastructure while moving (by foot, bicycle, vehicle or another safe route). A typical *wireless inventory* records access point identifiers, frequency/channel, received signal strength, observed security configuration, time and optional Global Navigation Satellite System (GNSS) coordinates. Bluetooth Low Energy (BLE) and cellular observations require source-specific capabilities.
+
+This section focuses on **repeatable, minimally invasive Wi-Fi/BLE inventories**, GPS quality, hardware/firmware compatibility, log integrity, and authorized sharing. It does **not** require connecting to detected networks or attempting to access them.
+
+## ⚙️ Function
+
+Compares survey platforms by controller, radio, GPS source and log format, links a guide for each, and covers adapter selection, monitoring, collection principles and data handling.
+
+## 🏆 Goal
+
+Produce a repeatable wireless inventory with trustworthy positions and intact logs, collected and shared within the agreed scope.
+
+## 📋 When To Use
+
+- Planning an authorized Wi-Fi or BLE survey
+- Choosing between Flipper, ESP32, phone, Kismet or WiFi Pineapple workflows
+- Checking adapter, firmware or GPS compatibility before a field day
+- Deciding whether survey data can be exported or uploaded
+
+## 📑 Table Of Contents
+
+- [Expanded Device & Firmware Coverage](#-expanded-device--firmware-coverage)
+- [Additional Dedicated Survey Guides](#-additional-dedicated-survey-guides)
+- [Wi-Fi & Bluetooth Adapter Selection](#-wi-fi--bluetooth-adapter-selection)
+- [Radio Monitoring, Device Inventory & SIEM Correlation](#️-radio-monitoring-device-inventory--siem-correlation)
+- [Firmware Catalog & Installers](#-firmware-catalog--installers)
+- [Start Here](#-start-here)
+- [Platform Guides](#-platform-guides)
+- [Additional Starred Field-Survey Platforms](#-additional-starred-field-survey-platforms)
+- [WiFi Pineapple Mark VII — Authorized Wireless Security Assessment](#-wifi-pineapple-mark-vii--authorized-wireless-security-assessment)
+- [WiFi Pineapple Pager — Payloads, Sideloading & Defensive Labs](#-wifi-pineapple-pager--payloads-sideloading--defensive-labs)
+- [Selecting A Workflow](#-selecting-a-workflow)
+- [Collection Principles](#-collection-principles)
+- [Suggested Documentation Layout](#️-suggested-documentation-layout)
+- [Project & Format References](#-project--format-references)
+- [See Also](#-see-also)
+
+<a id="expanded-device--firmware-coverage"></a>
+## 📟 Expanded Device & Firmware Coverage
 
 | Resource | Description / Boundary |
 |---|---|
@@ -35,7 +74,8 @@ _Last reviewed: 2026-11-19 (documentation and internal-link review; no field col
 | [Additional Survey Firmware](./additional-survey-firmware.md) | PORKCHOP, wardriver.uk Rev3 and historical wardriver3000. |
 | [Biscuit Firmware Routes](./biscuit.md#current-firmware-distribution--recovery) | Vendor browser, raw release and product-specific desktop recovery paths. |
 
-## Additional Dedicated Survey Guides
+<a id="additional-dedicated-survey-guides"></a>
+## 📂 Additional Dedicated Survey Guides
 
 | Resource | Role & Compatibility Boundary |
 |---|---|
@@ -43,7 +83,8 @@ _Last reviewed: 2026-11-19 (documentation and internal-link review; no field col
 | [Piglet](./piglet.md) | XIAO/T-Dongle builds, standalone versus node logs and opt-in upload configuration. |
 | [Quartermaster](https://github.com/valleytechsolutions/Quartermaster) (upstream) · [CardputerZero install notes](../Cyberdeck/docs/CARDPUTERZERO.md#apps--store) | Linux wardriving app for the M5Stack CardputerZero and DIY Raspberry Pi with a Waveshare LCD HAT, with separate ports listed in the [device list](../Documentation/device-firmware-list.md#raspberry-pi--usb-hid-devices). Its **Quartermaster Node** firmware turns ESP32-C5/C3/C6/S3 boards into scanning nodes for that host. WiGLE-format logs; uploads run on their own once keys are set, so leave keys out for client surveys. No repository validation guide yet. |
 
-## Wi-Fi & Bluetooth Adapter Selection
+<a id="wi-fi--bluetooth-adapter-selection"></a>
+## 📶 Wi-Fi & Bluetooth Adapter Selection
 
 | Resource | Role & Compatibility Boundary |
 |---|---|
@@ -57,7 +98,8 @@ _Last reviewed: 2026-11-19 (documentation and internal-link review; no field col
 - **Panda PAU09:** a budget dual-band (2.4/5 GHz 802.11n) adapter built on the Ralink RT5572 (`rt2800usb`). It is an older chipset, so verify capture stability on the actual kernel.
 - **Alfa AWUS036ACH:** a higher-power dual-band adapter built on the Realtek RTL8812AU. Driver support depends on the kernel and driver package, and it is not the same adapter as the MediaTek-based AWUS036ACHM.
 
-## Radio Monitoring, Device Inventory & SIEM Correlation
+<a id="radio-monitoring-device-inventory--siem-correlation"></a>
+## 👁️ Radio Monitoring, Device Inventory & SIEM Correlation
 
 | Tool | Best Use |
 |---|---|
@@ -67,25 +109,20 @@ _Last reviewed: 2026-11-19 (documentation and internal-link review; no field col
 | [Unified WIDS / IDS / Inventory Architecture](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md) | Correlate without guessing a human/device identity |
 | [Wireshark Defense](../Documentation/wireshark-defensive-investigations.md) | Actual RF/packet evidence, coverage and false positives |
 
-## Firmware Catalog & Installers
+<a id="firmware-catalog--installers"></a>
+## 💾 Firmware Catalog & Installers
 
 | Resource | Description |
 |---|---|
 | [ESP32 & Related Firmware Catalog](../Documentation/esp32-security-firmware-catalog.md) | Primary upstream projects, supported targets, use-cases & dated activity notes |
 | [Firmware Web Flashers](../Documentation/firmware-web-flashers.md) | Dedicated installers plus a separate multi-device/multi-firmware reference |
 
-## Purpose
-
-Wardriving is the systematic observation and mapping of wireless infrastructure while moving (by foot, bicycle, vehicle or another safe route). A typical *wireless inventory* records access point identifiers, frequency/channel, received signal strength, observed security configuration, time and optional Global Navigation Satellite System (GNSS) coordinates. Bluetooth Low Energy (BLE) and cellular observations require source-specific capabilities.
-
-This section focuses on **repeatable, minimally invasive Wi-Fi/BLE inventories**, GPS quality, hardware/firmware compatibility, log integrity, and authorized sharing. It does **not** require connecting to detected networks or attempting to access them.
-
-## Start Here
+<a id="start-here"></a>
+## 🚀 Start Here
 
 **Portable Cyberdeck companion:** [PNWC Wireless Field Device Operations](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md) maps Flipper, Marauder, Bruce/M5StickC Plus2 and WiFi Pineapple to a staged, **manual** client assessment and evidence workflow. It is not a universal firmware driver or a hardware-hacking bench guide.
 
 **Pocket platform companion:** [M5StickC Plus2 starter-pack integration](../HardwareHacking/m5stickc-plus2-hackstarterpack.md) for Wi-Fi/BLE observation and external-GNSS requirements. This is not an onboard-GPS logger.
-
 
 
 1. Learn [field planning, safe operation and verification](./field-workflow.md).
@@ -94,7 +131,8 @@ This section focuses on **repeatable, minimally invasive Wi-Fi/BLE inventories**
 4. Validate results against your own/authorized test AP and a known location before collecting in the field.
 5. Read [data handling, privacy and WiGLE exports](./data-handling.md) before uploading or publishing.
 
-## Platform Guides
+<a id="platform-guides"></a>
+## 📟 Platform Guides
 
 | Guide | Controller / interface | Radio and positioning model | Primary record / transfer |
 | --- | --- | --- | --- |
@@ -111,7 +149,8 @@ This section focuses on **repeatable, minimally invasive Wi-Fi/BLE inventories**
 
 **Companion research platforms:** [Evil-M5](../Documentation/evil_m5.md#evil-m5-firmware-qualification--authorized-deployment-labs) provides M5Stack observation exercises; [LAB5 MonsterC5 / JanOS](../Documentation/microcontroller_wifi_testing.md#lab5-c5-monster--projectzero-janos-field-assessment) adds a separate ESP32-C5 radio and Cardputer/Tab5/Flipper controllers. JanOS's `/lab/wardrives/` storage, optional auto-upload and GNSS requirements **are not** Marauder/Biscuit/SigRoam defaults. Use original GPS and data-handling checks before public export.
 
-## Additional Starred Field-survey Platforms
+<a id="additional-starred-field-survey-platforms"></a>
+## ⭐ Additional Starred Field-Survey Platforms
 
 These are **alternatives**, not interchangeable firmware images or extra steps required by the six workflows above. The dedicated ESP32-C5 projects (C5 Wardriver and Piglet) have their own rows under [Additional Dedicated Survey Guides](#additional-dedicated-survey-guides) above; evaluate them when an ESP32 with local log review suits a job better than a Flipper-driven workflow, remembering that dual-band support does not imply simultaneous scanning.
 
@@ -119,7 +158,8 @@ These are **alternatives**, not interchangeable firmware images or extra steps r
 
 Keep the [field workflow](./field-workflow.md) and [data-handling rules](./data-handling.md) in force regardless of platform. Do not activate transmit, deauthentication, credential-collection or captive-portal functions during a passive survey.
 
-## WiFi Pineapple Mark VII — Authorized Wireless Security Assessment
+<a id="wifi-pineapple-mark-vii--authorized-wireless-security-assessment"></a>
+## 🍍 WiFi Pineapple Mark VII — Authorized Wireless Security Assessment
 
 This expands the existing wireless inventory and survey workflows to include the Hak5 **WiFi Pineapple Mark VII** for client-approved wireless security validation. It is a complementary assessment platform, **not a substitute** for a GPS-focused wardriving logger or continuous Kismet/nzyme WIDS. For detailed roaming surveys and data hygiene, follow the [field workflow](./field-workflow.md) and [data handling](./data-handling.md).
 
@@ -350,7 +390,8 @@ Hak5 documents PineAP and rogue access point capabilities; their availability va
 | Evidence | Controller record, real WIDS IDs, null observations, false positives and other corroboration |
 | Finish | Campaign off, no unapproved AP, management isolated, upload approvals honored, secrets removed |
 
-## WiFi Pineapple Pager — Payloads, Sideloading & Defensive Labs
+<a id="wifi-pineapple-pager--payloads-sideloading--defensive-labs"></a>
+## 🍍 WiFi Pineapple Pager — Payloads, Sideloading & Defensive Labs
 
 The **Pager** is a separate platform from the Mark VII. Pager payloads are Bash plus **Pager-specific DuckyScript** in on-device `payload.sh` files, with a display, event-driven alerts and a Recon interface. The **Mark VII runs Campaigns and Modules**, not Pager payloads; a `payload.sh` is also not a USB Rubber Ducky `inject.bin` or Bash Bunny `payload.txt`.
 
@@ -462,7 +503,8 @@ exit 0
 
 **Evidence:** record case/ROE, board firmware, installed payload category/path, source URL/commit/hash, package/binary dependencies, approved events and radios, logs/time, exact export path, WIDS corroboration, data-sharing approval, and cleanup. Community payloads are **not guaranteed secure or compatible** because they appear in a repository.
 
-## Selecting A Workflow
+<a id="selecting-a-workflow"></a>
+## 🧭 Selecting A Workflow
 
 | Your primary objective | Start with |
 | --- | --- |
@@ -473,7 +515,8 @@ exit 0
 | Smartphone-centric collection / iosESP expansion | [Wardrive Go](./wardrive-go.md) |
 | Linux-based professional survey, heterogeneous adapters and auditable source logs | [Kismet](./kismet.md) |
 
-## Collection Principles
+<a id="collection-principles"></a>
+## 📐 Collection Principles
 
 ![Authorized passive wireless survey workflow](../assets/diagrams/wardriving-collection-lifecycle.svg)
 
@@ -486,7 +529,8 @@ exit 0
 - **Respect versions.** A Flipper `.fap` is not ESP32 scanner firmware; a firmware image for one C5 board/port is not automatically correct for another.
 - **Protect data.** BSSID + timestamp + coordinates can reveal sensitive sites or movements. A WiGLE upload is a separate disclosure decision.
 
-## Suggested Documentation Layout
+<a id="suggested-documentation-layout"></a>
+## 🗂️ Suggested Documentation Layout
 
 ~~~text
 Wardriving/
@@ -501,7 +545,24 @@ Wardriving/
 └── kismet.md
 ~~~
 
-## Related Repository Areas
+<a id="project-and-format-references"></a>
+<a id="project--format-references"></a>
+## 📚 Project & Format References
+
+- [SigRoam](https://github.com/pingequalab/sigroam-wardriving) / [Scout Lite](https://github.com/pingequalab/scout-lite)
+- [ESP32 Marauder](https://github.com/justcallmekoko/ESP32Marauder)
+- [Biscuit DIY](https://biscuitshop.us/pages/diy-biscuits) / [AWOK Dual C5](https://awokdynamics.com/products/dual-c5-mini)
+- [Wardrive Go for Android](https://play.google.com/store/apps/details?id=com.rocketgod.wardrive) / [iOS](https://apps.apple.com/us/app/wardrive-go/id6783390938)
+- [Kismet wardrive mode](https://www.kismetwireless.net/docs/readme/configuring/wardrive/) / [WiGLE](https://wigle.net/)
+
+_Core platform guides last verified on 2026-10-22; additional upstream repository references checked on 2026-10-26. Specific releases and UI labels can change. No hardware tests are claimed by these documents._
+
+---
+
+**Radio/packet source lists:** [PCAP Tools](https://github.com/caesar0301/awesome-pcaptools) and [the cross-domain index](../Documentation/awesome-hacking-collections-integration.md) complement controlled surveys; PCAP analysis alone does not authorize live RF operations.
+
+<a id="related-repository-areas"></a>
+## 📎 See Also
 
 - [ESP32-S3 DIY honeypots](../IncidentResponse/HoneyPot/esp32-s3-honeypots.md): ShadowSentry/HoneyMire service decoys are separate from passive wardriving inventory; no automatic RF attack attribution.
 
@@ -515,21 +576,8 @@ Wardriving/
 - [CAD & 3D Printing](../CAD/README.md): design printed holders, mounts and antenna brackets for survey gear; the [GPS cradle tutorial](../CAD/OpenSCAD/04-tutorial-gps-cradle.md) adds a GNSS module and SMA antenna bulkhead to a handheld.
 - [Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md): define assessment scope and reporting.
 - [Incident response](../IncidentResponse/README.md): contextualize rogue AP findings; a new SSID is not by itself proof of maliciousness.
-
-<a id="project-and-format-references"></a>
-## Project & Format References
-
-- [SigRoam](https://github.com/pingequalab/sigroam-wardriving) / [Scout Lite](https://github.com/pingequalab/scout-lite)
-- [ESP32 Marauder](https://github.com/justcallmekoko/ESP32Marauder)
-- [Biscuit DIY](https://biscuitshop.us/pages/diy-biscuits) / [AWOK Dual C5](https://awokdynamics.com/products/dual-c5-mini)
-- [Wardrive Go for Android](https://play.google.com/store/apps/details?id=com.rocketgod.wardrive) / [iOS](https://apps.apple.com/us/app/wardrive-go/id6783390938)
-- [Kismet wardrive mode](https://www.kismetwireless.net/docs/readme/configuring/wardrive/) / [WiGLE](https://wigle.net/)
-
-_Core platform guides last verified on 2026-10-22; additional upstream repository references checked on 2026-10-26. Specific releases and UI labels can change. No hardware tests are claimed by these documents._
-
----
-
-**Radio/packet source lists:** [PCAP Tools](https://github.com/caesar0301/awesome-pcaptools) and [the cross-domain index](../Documentation/awesome-hacking-collections-integration.md) complement controlled surveys; PCAP analysis alone does not authorize live RF operations.
+- **Nearby pages:** [463N7 Signal Sleuth](../Documentation/portable-device-checkouts.md#signal-sleuth) · [463N7 Cerberus and Sentinel](../Documentation/portable-device-checkouts.md#cerberus-and-sentinel)
+- **Nearby pages:** [Portable Device Checkouts](../Documentation/portable-device-checkouts.md) · [Flipper Firmware Comparison](../Documentation/flipper-firmware-comparison.md) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
 
 ---
 

@@ -4,14 +4,6 @@
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Identity and trust reading:** [Stealing the Network controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) connects historical identity risk to modern access management and trust boundaries.
-
-**PCI payment workloads:** [PCI DSS Scoping & Segmentation Field Guide](../Compliance/pci-dss-scoping.md#segmentation--modern-architecture) covers cloud/hybrid CDE reachability, management-plane impact, microsegmentation and service-provider evidence. A VPC/VNet alone does not establish scope exclusion.
-
-**Historical cloud reference:** [Cypherpunk Symposium toolkit review](../Documentation/cypherpunk-pentesting-toolkit-review.md) distinguishes archived IAM/Kubernetes tips from current provider controls and maintained tools.
-
-
-
 <div align="center">
 
 **Attack surface, assessment tooling, and hardening for AWS, Azure, and GCP**
@@ -26,39 +18,33 @@
 
 ---
 
-**Cloud research references:** [h4cker cloud/container security](https://github.com/The-Art-of-Hacking/h4cker/tree/master/cybersecurity-domains/cloud-container-security) and [PNWC's source map](../Documentation/awesome-hacking-collections-integration.md). Verify current AWS/Azure/GCP APIs before deployment.
-
-**External documentation:** [Curated technical docs](../Documentation/curated-technical-docs.md) includes infrastructure references such as [Linode/Akamai](https://github.com/linode/docs/tree/develop/docs/guides), and the [Docker operations guide](../ContainerSecurity/docker-cli-operations-reference.md) covers local Engine diagnostics; cloud-native workload hardening still requires provider-specific controls.
-
-**Cloud API and supply-chain references:** [Curated Security API Catalog](../Documentation/security-public-api-catalog.md) covers Cloudflare's managed API, GitHub advisories, NVD and CISA KEV for risk triage. Cloud/API tokens must remain least-privilege and outside committed files.
-
-**Additional assessment paths:** [CISA ScubaGear for Microsoft 365/Entra](m365-scuba-assessment.md) evaluates configuration against SCuBA baselines; [software supply-chain and SBOM checks](../ContainerSecurity/software-supply-chain-assessment.md) apply to cloud artifacts, with credentials and tenant approval handled separately.
-
 ## 🎯 Purpose
+
 Dedicated home for cloud security - the shared-responsibility model, the recurring
 misconfiguration classes, assessment tooling, and per-provider attack surface and
 hardening for AWS, Azure/Entra ID, and GCP.
 
 ## ⚙️ Function
+
 Indexes the Cloud Security section: cross-cutting fundamentals (shared
 responsibility, IAM, CSPM, common misconfig classes, multi-cloud tooling) plus
 three provider deep-dives - each pairing the offensive perspective (enumeration,
 privilege escalation, common misconfigurations) with hardening and detection.
 
 ## 🏆 Goal
+
 Give practitioners a single canonical cloud-security reference: understand what the
 cloud provider secures vs. what you must, how cloud environments are commonly
 assessed and attacked, and how to harden and monitor each platform.
 
 ## 📋 When To Use
+
 - Scoping or executing an authorized cloud configuration review / penetration test
 - Looking up a provider's IAM model, common misconfigurations, or hardening baseline
 - Selecting assessment tooling (Prowler, ScoutSuite, Pacu, ROADtools)
 - Reviewing a cloud estate defensively against CIS benchmarks and the ATT&CK Cloud matrix
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [Shared Responsibility Model](#-shared-responsibility-model)
@@ -67,10 +53,9 @@ assessed and attacked, and how to harden and monitor each platform.
 - [Folder Contents](#-folder-contents)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 Cloud incidents can involve customer configuration or identity, provider
 services or software, compromised credentials, and other factors. Attribute a
@@ -81,8 +66,6 @@ fundamentals plus per-provider depth.
 Like [Tradecraft](../Tradecraft/) and [WebAppSecurity](../WebAppSecurity/), the
 material is **dual-use**: each provider guide pairs the offensive view (how an
 estate is enumerated and abused) with hardening and detection.
-
----
 
 ## 🔀 Shared Responsibility Model
 
@@ -112,8 +95,6 @@ provider’s matrix for the exact service before assigning a control or incident
 cause.
 
 Further reading: [Microsoft's shared responsibility matrix](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility) and [AWS's shared responsibility model](https://docs.aws.amazon.com/wellarchitected/latest/framework/shared-responsibility.html). These provider examples illustrate the model; consult the documentation for the service actually in scope.
-
----
 
 ## ⚠️ Recurring Misconfiguration Classes
 
@@ -188,8 +169,6 @@ Primary references: [AWS CloudTrail Event history](https://docs.aws.amazon.com/a
 [Google Cloud Audit Logs](https://cloud.google.com/logging/docs/audit), and
 [Google Cloud Data Access audit-log configuration](https://cloud.google.com/logging/docs/audit/configure-data-access).
 
----
-
 ## 🛠️ Assessment Tooling
 
 | Tool | Scope | Role and limits |
@@ -221,7 +200,6 @@ flowchart LR
 A live inventory and an offline artifact scan answer different questions: the first observes selected cloud API data at a point in time; the second evaluates the files and scan modes supplied to it. Neither alone proves full coverage. Read-only collection can still generate audit activity, consume API quotas, and produce sensitive reports, so check tool permissions, provider logging, cost, and retention before running it.
 
 Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/guide/scanner/misconfiguration/) notes that misconfiguration scanning is not enabled by default in image, filesystem, and repository scans. ScoutSuite describes itself as an API-based, point-in-time posture assessment in its [project documentation](https://github.com/nccgroup/ScoutSuite). SpecterOps identifies AzureHound as the [BloodHound data collector for Microsoft Azure](https://github.com/SpecterOps/AzureHound).
----
 
 ## 📂 Folder Contents
 
@@ -234,8 +212,6 @@ Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/g
 | **[Identity/](./Identity/README.md)** | Canonical cross-provider identity section - Entra ID, AWS IAM/Identity Center, Google Cloud/Workspace: lifecycle, phishing-resistant authentication, Conditional Access and workload identities, OAuth consent, token revocation, log sources and incident response | 🧪 New |
 | **[Identity/detections/](./Identity/detections/README.md)** | Identity Sigma rules for Entra ID, CloudTrail and Cloud Audit Logs, with CI-checked conversions and synthetic sqlite evaluation | 🧪 Experimental |
 
----
-
 ## ⚠️ Security & Legal Disclaimer
 
 > [!CAUTION]
@@ -245,8 +221,6 @@ Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/g
 > circumstances. Obtain written authorization, stay within the signed scope, and
 > review the provider's current penetration-testing policies. See [LEGAL.md](../LEGAL.md).
 
----
-
 ## 📚 Resources
 
 - [MITRE ATT&CK Cloud Matrix](https://attack.mitre.org/matrices/enterprise/cloud/) - cloud adversary TTPs
@@ -255,6 +229,26 @@ Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/g
 - [Microsoft Cloud Adoption Framework - Security](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/secure/)
 - [Google Cloud Security Best Practices](https://cloud.google.com/security/best-practices)
 - [Cloud Security Alliance](https://cloudsecurityalliance.org/) - vendor-neutral guidance
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#supply-chain-cicd-containers--infrastructure) - OWASP secure cloud architecture, serverless, IaC and workload identity cheat sheets
+- [aws.md](aws.md) - Amazon Web Services security
+- [azure.md](azure.md) - Microsoft Azure & Entra ID security
+- [gcp.md](gcp.md) - Google Cloud Platform security
+- [m365-scuba-assessment.md](m365-scuba-assessment.md) - Microsoft 365/Entra ScubaGear assessment
+- [Identity/README.md](Identity/README.md) - Cloud identity security section index
+- [Identity/detections/README.md](Identity/detections/README.md) - Identity detection rules and CI evidence
+- [../WebAppSecurity/README.md](../WebAppSecurity/README.md) - Web app security (cloud-hosted apps)
+- [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms
+- **Identity and trust reading:** [Stealing the Network controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) connects historical identity risk to modern access management and trust boundaries.
+- **PCI payment workloads:** [PCI DSS Scoping & Segmentation Field Guide](../Compliance/pci-dss-scoping.md#segmentation--modern-architecture) covers cloud/hybrid CDE reachability, management-plane impact, microsegmentation and service-provider evidence. A VPC/VNet alone does not establish scope exclusion.
+- **Historical cloud reference:** [Cypherpunk Symposium toolkit review](../Documentation/cypherpunk-pentesting-toolkit-review.md) distinguishes archived IAM/Kubernetes tips from current provider controls and maintained tools.
+- **Cloud research references:** [h4cker cloud/container security](https://github.com/The-Art-of-Hacking/h4cker/tree/master/cybersecurity-domains/cloud-container-security) and [PNWC's source map](../Documentation/awesome-hacking-collections-integration.md). Verify current AWS/Azure/GCP APIs before deployment.
+- **External documentation:** [Curated technical docs](../Documentation/curated-technical-docs.md) includes infrastructure references such as [Linode/Akamai](https://github.com/linode/docs/tree/develop/docs/guides), and the [Docker operations guide](../ContainerSecurity/docker-cli-operations-reference.md) covers local Engine diagnostics; cloud-native workload hardening still requires provider-specific controls.
+- **Cloud API and supply-chain references:** [Curated Security API Catalog](../Documentation/security-public-api-catalog.md) covers Cloudflare's managed API, GitHub advisories, NVD and CISA KEV for risk triage. Cloud/API tokens must remain least-privilege and outside committed files.
+- **Additional assessment paths:** [CISA ScubaGear for Microsoft 365/Entra](m365-scuba-assessment.md) evaluates configuration against SCuBA baselines; [software supply-chain and SBOM checks](../ContainerSecurity/software-supply-chain-assessment.md) apply to cloud artifacts, with credentials and tenant approval handled separately.
 
 ---
 
@@ -267,22 +261,6 @@ Trivy's [misconfiguration scanner documentation](https://trivy.dev/docs/latest/g
 **Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
 </div>
-
----
-
-## Related Files
-- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#supply-chain-cicd-containers--infrastructure) - OWASP secure cloud architecture, serverless, IaC and workload identity cheat sheets
-- [aws.md](aws.md) - Amazon Web Services security
-- [azure.md](azure.md) - Microsoft Azure & Entra ID security
-- [gcp.md](gcp.md) - Google Cloud Platform security
-- [m365-scuba-assessment.md](m365-scuba-assessment.md) - Microsoft 365/Entra ScubaGear assessment
-- [Identity/README.md](Identity/README.md) - Cloud identity security section index
-- [Identity/detections/README.md](Identity/detections/README.md) - Identity detection rules and CI evidence
-- [../WebAppSecurity/README.md](../WebAppSecurity/README.md) - Web app security (cloud-hosted apps)
-- [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms
-
----
-| [⬅️ Back to Master Index](../README.md) |
 
 ---
 

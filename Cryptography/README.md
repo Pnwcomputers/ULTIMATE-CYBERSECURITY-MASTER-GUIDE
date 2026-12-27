@@ -4,8 +4,6 @@
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Historical reading companion:** [Security principles revisited](../CaseStudies/Stealing-the-Network/laws-of-security.md) distinguishes encoding, encryption, authenticated key exchange and credential storage.
-
 <div align="center">
 
 **Practical Cryptography Reference: Algorithms, Applied Use, and What to Avoid**
@@ -20,54 +18,47 @@
 
 ---
 
-**Broader algorithm context:** [Algorithms & Computational Foundations](../Algorithms/README.md) explains how compression, hashing, encryption and TLS differ, with [worked examples](../Algorithms/compression-hashing-and-crypto.md), [cryptographic parallels & trust graphs](../Algorithms/cryptography-parallels.md), and [original algorithm diagrams](../assets/README.md#algorithms--cryptography-visual-guides). Continue here for cryptographic parameters, approvals and implementation review.
-
-
-**Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
-
-**Cryptography learning:** [Cryptopals](https://cryptopals.com/) and [curated challenge pathways](../PlayBooks/security-training-lab-pathways.md) cover exercises; distinguish classical puzzles from production-grade encryption.
-
-
 ## 🎯 Purpose
-**Historical crypto cross-reference:** [Cypherpunk Symposium collection review](../Documentation/cypherpunk-pentesting-toolkit-review.md) covers classical cipher learning and corrects outdated MD5/SHA-1 collision claims. Do not use legacy Python 2 examples for production cryptography.
-
 
 Dedicated home for cryptography; which algorithms to use (and avoid), how to apply
 them correctly (TLS, password storage, key management), and where the field is
 heading (post-quantum).
 
+**Historical crypto cross-reference:** [Cypherpunk Symposium collection review](../Documentation/cypherpunk-pentesting-toolkit-review.md) covers classical cipher learning and corrects outdated MD5/SHA-1 collision claims. Do not use legacy Python 2 examples for production cryptography.
+
 ## ⚙️ Function
+
 Indexes the Cryptography section: fundamentals and a current-vs-deprecated summary
 (this file), an algorithm reference by primitive
 ([algorithms.md](./algorithms.md)), and applied cryptography - TLS, password
 storage, key management, and common mistakes ([applied-crypto.md](./applied-crypto.md)).
 
 ## 🏆 Goal
+
 Give practitioners a single reference for making correct, current cryptographic
 choices and recognizing the recurring mistakes - grounded in NIST guidance.
 
 ## 📋 When To Use
+
 - Choosing an algorithm, key size, or mode for a design or review
 - Reviewing password storage, TLS config, or key management
 - Understanding the post-quantum transition and crypto-agility
 - Recognizing deprecated/broken primitives in existing code
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [The One Rule](#-the-one-rule)
+- [Visual Decision Guide: Choose The Right Primitive](#-visual-decision-guide-choose-the-right-primitive)
 - [Current vs Deprecated (Quick Reference)](#-current-vs-deprecated-quick-reference)
 - [Post-Quantum Cryptography](#-post-quantum-cryptography)
+- [Hardware Keys & Encrypted Storage](#-hardware-keys--encrypted-storage)
 - [Folder Contents](#-folder-contents)
-- [Hardware keys and encrypted storage](#-hardware-keys-and-encrypted-storage)
 - [Important Notice](#️-important-notice)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 Cryptography is referenced throughout this repository (TLS, hashing, password
 storage, VPNs, disk encryption) but had no dedicated home. This section
@@ -82,8 +73,6 @@ The three primitive families:
 - **Hashing** - one-way integrity fingerprints (SHA-2, SHA-3); with **KDFs** for
   password storage (Argon2, bcrypt).
 
----
-
 ## 🛑 The One Rule
 
 > [!WARNING]
@@ -93,15 +82,14 @@ The three primitive families:
 > such as a wrong mode, nonce reuse, hardcoded keys or fast password hashes -
 > rather than a break of a sound algorithm. Prefer **high-level, misuse-resistant** APIs.
 
----
-
-## Visual Decision Guide: Choose The Right Primitive
+<a id="visual-decision-guide-choose-the-right-primitive"></a>
+## 🧭 Visual Decision Guide: Choose The Right Primitive
 
 ![Decision map that distinguishes authenticated encryption, dedicated password hashing, message signatures and authenticated key establishment](../assets/diagrams/cryptography-primitive-decision-map.svg)
 
 *Conceptual selection guide, not a cryptographic implementation or endorsement of a specific library build.* Review the [OWASP Cryptographic Storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html), [OWASP Password Storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [NIST SP 800-38D on AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final) and [NIST SP 800-63B-4](https://csrc.nist.gov/pubs/sp/800/63/B/4/final). NIST's digital identity guidance specifies verifier properties and approved-scheme requirements; the OWASP guide provides environment-specific Argon2id recommendations. Do not claim NIST mandates Argon2id for every deployment.
 
-## 📊 Current Vs Deprecated (Quick Reference)
+## 📊 Current vs Deprecated (Quick Reference)
 
 | Use | ✅ Use | 🚫 Avoid / Deprecated |
 |-----|--------|------------------------|
@@ -129,9 +117,7 @@ TLS 1.2 acceptability is policy- and configuration-dependent. NIST SP 800-52 Rev
 
 Deprecations follow [NIST SP 800-131A Rev. 2](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final) and subsequent transition notices. New protection with three-key TDEA/3DES is disallowed under the relevant NIST transition after 2023, while narrowly defined legacy decryption is a distinct case. NIST's published plan transitions away from SHA-1 for applying cryptographic protection by December 31, 2030; processing information protected before that date is a separate legacy case under applicable guidance. A plain SHA-256 digest detects accidental changes but does **not** authenticate the sender or protect against an attacker who can replace both file and digest. See [algorithms.md](./algorithms.md) and [NIST's SHA-1 transition notice](https://csrc.nist.gov/News/2022/nist-transitioning-away-from-sha-1-for-all-apps).
 
----
-
-## 🔮 Post-quantum Cryptography
+## 🔮 Post-Quantum Cryptography
 
 A sufficiently large quantum computer would break RSA and ECC. The threat is
 already relevant via **"harvest now, decrypt later"** - adversaries capturing
@@ -170,8 +156,6 @@ flowchart LR
 *Planning aid only. It does not prescribe a migration date or protocol; validate
 the chosen implementation and transition requirements for each system.*
 
----
-
 <a id="-hardware-keys-and-encrypted-storage"></a>
 ## 🔑 Hardware Keys & Encrypted Storage
 
@@ -180,8 +164,6 @@ Use the [Hardware Security Keys and Passkeys](./security-keys-passkeys.md) guide
 For storage confidentiality, start with [Encrypted Drives and Removable Storage](./encrypted-storage.md) and use [PhantomDrive](./phantomdrive-guide.md) only as an experimental hardware/firmware research example. Hardware login tokens are **not** encrypted USB drives; supported OpenPGP/PIV features are separate from FIDO authentication.
 
 For OpenPGP key inspection, file encryption, detached signatures and verification commands, see the [GnuPG CLI quick reference](../Documentation/devhints-cli-field-reference.md#6-gnupg-keys-encryption-and-signature-verification).
-
----
 
 ## 📂 Folder Contents
 
@@ -198,8 +180,6 @@ For OpenPGP key inspection, file encryption, detached signatures and verificatio
 | **[Deciphering workbook](./Classical/deciphering-workbook.md)** | Cipher comparisons, worked decryption, unknown-key methods, practice exercises, and a MIT Press reading connection | ✅ Complete |
 | **[Classical/](./Classical/)** | Classical ciphers, leetspeak, Unicode alphabets and homoglyphs, cryptanalysis (frequency analysis, Kasiski, IC), and a Python toolkit | ✅ Complete |
 
----
-
 ## ⚠️ Important Notice
 
 > [!IMPORTANT]
@@ -207,8 +187,6 @@ For OpenPGP key inspection, file encryption, detached signatures and verificatio
 > high-assurance or novel designs, engage a specialist and prefer FIPS-validated
 > modules where required. Standards and recommended key sizes change - verify
 > against the current NIST publications before relying on specifics.
-
----
 
 ## 📚 Resources
 
@@ -219,19 +197,9 @@ For OpenPGP key inspection, file encryption, detached signatures and verificatio
 - [Cryptographic Right Answers (Latacora)](https://www.latacora.com/blog/2018/04/03/cryptographic-right-answers/)
 - [libsodium documentation](https://doc.libsodium.org/)
 
----
+<a id="related-files"></a>
+## 📎 See Also
 
-<div align="center">
-
-**Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
-
-**Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
-
-</div>
-
----
-
-## Related Files
 - [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#cryptography-tls--secrets) - OWASP cryptographic storage, key, secrets, TLS and post-quantum cheat sheets
 - [algorithms.md](algorithms.md) - algorithm reference by primitive
 - [applied-crypto.md](applied-crypto.md) - TLS, password storage, key management
@@ -243,9 +211,20 @@ For OpenPGP key inspection, file encryption, detached signatures and verificatio
 - [../OPSEC/press-freedom/README.md](../OPSEC/press-freedom/README.md) - journalist and source protection, retention, and device seizure planning
 - [../Documentation/VPN.md](../Documentation/VPN.md) - applied transport encryption
 - [../GLOSSARY.md](../GLOSSARY.md) - acronyms (AEAD, KDF, PKI…)
+- **Historical reading companion:** [Security principles revisited](../CaseStudies/Stealing-the-Network/laws-of-security.md) distinguishes encoding, encryption, authenticated key exchange and credential storage.
+- **Broader algorithm context:** [Algorithms & Computational Foundations](../Algorithms/README.md) explains how compression, hashing, encryption and TLS differ, with [worked examples](../Algorithms/compression-hashing-and-crypto.md), [cryptographic parallels & trust graphs](../Algorithms/cryptography-parallels.md), and [original algorithm diagrams](../assets/README.md#algorithms--cryptography-visual-guides). Continue here for cryptographic parameters, approvals and implementation review.
+- **Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
+- **Cryptography learning:** [Cryptopals](https://cryptopals.com/) and [curated challenge pathways](../PlayBooks/security-training-lab-pathways.md) cover exercises; distinguish classical puzzles from production-grade encryption.
 
 ---
-[⬅️ Back to Master Index](../README.md) |
+
+<div align="center">
+
+**Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
+
+**Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
+
+</div>
 
 ---
 

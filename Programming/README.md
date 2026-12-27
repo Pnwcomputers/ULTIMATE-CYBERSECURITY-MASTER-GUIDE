@@ -19,22 +19,46 @@
 
 _Last reviewed: 2026-12-06_
 
-**Choose the right language, combine tools safely, and build small programs you can trust on a customer's machine.**
-
-[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Scripts Collection](../Scripts/README.md) · [Legal Notice](../LEGAL.md)
-
 > [!CAUTION]
 > **Authorized use only.** Code in this section includes dual-use material (port checks, log parsing, data collection). The techniques below are for authorized security testing, education, and defensive research. Testing outside your authorization may violate applicable law, contracts, or policy; legal requirements depend on jurisdiction and circumstances. Obtain written authorization and stay within scope. See [LEGAL.md](../LEGAL.md).
+
+<a id="purpose"></a>
+## 🎯 Purpose
+
+Choose the right language, combine tools safely, and build small programs you can trust on a customer's machine.
+
+This section teaches programming the way a working IT and security technician uses it: short, reviewable tools that collect facts, transform them, and hand a report to a person. It complements the existing [CLI Programming & Automation](../Data-Engineering/CLI-Programming/README.md) labs, which focus on data contracts, and the [Scripts Collection](../Scripts/README.md), which holds older and third-party examples.
 
 ![Map of command-line languages grouped by role: shells for glue, PowerShell for Windows administration, Python for automation and data, Go and Rust for single-binary tools, C for native interfaces, and query or rule languages for SIEM and detection, each annotated with defensive, offensive and operations uses.](../assets/diagrams/programming-language-landscape.svg)
 
 *Conceptual map. Most real work combines two or three of these, joined by files or JSON on standard input and output.*
 
-## Purpose
+## ⚙️ Function
 
-This section teaches programming the way a working IT and security technician uses it: short, reviewable tools that collect facts, transform them, and hand a report to a person. It complements the existing [CLI Programming & Automation](../Data-Engineering/CLI-Programming/README.md) labs, which focus on data contracts, and the [Scripts Collection](../Scripts/README.md), which holds older and third-party examples.
+Provides language guides, seven complete tested programs, starter templates for Bash, Python, PowerShell and Go, a generated index of every script in the repository, and the rules each program follows.
 
-## Start Here
+## 🏆 Goal
+
+Write small tools that are safe to run on a client system: read-only or dry-run by default, clear exit codes, bounded input and a test for each bug fixed.
+
+## 📋 When To Use
+
+- Choosing a language or making several work together
+- Starting a new script from a safe skeleton
+- Finding a program that already exists in this repository
+- Learning how to test, review and release code
+
+## 📑 Table Of Contents
+
+- [Start Here](#-start-here)
+- [What Is In This Section](#-what-is-in-this-section)
+- [The Programs At A Glance](#-the-programs-at-a-glance)
+- [Learning Path](#️-learning-path)
+- [Rules Every Program Here Follows](#-rules-every-program-here-follows)
+- [See Also](#-see-also)
+
+<a id="start-here"></a>
+## 🚀 Start Here
 
 **[Network Device CLI Reference & Cheat Sheets](../Documentation/Network-CLI/README.md)** — OpenWrt, MikroTik RouterOS and Cisco IOS/XE commands, configuration semantics and automation.
 
@@ -61,7 +85,8 @@ This section teaches programming the way a working IT and security technician us
 
 **Advanced handbook:** [Compiler optimization & build caching](Handbook/compiler-optimization-and-caching.md) · [Local AI coding benchmarks](Handbook/local-ai-coding-benchmarks.md) · [Multi-agent development](Handbook/multi-agent-development.md) · [Specification & test-driven AI](Handbook/spec-and-test-driven-ai.md) · [Automated release engineering](Handbook/release-engineering.md) · [Reusable AI skills & instructions](Handbook/reusable-ai-development-skills.md).
 
-## What Is In This Section
+<a id="what-is-in-this-section"></a>
+## 📂 What Is In This Section
 
 | Folder or File | Contents |
 |---|---|
@@ -71,7 +96,8 @@ This section teaches programming the way a working IT and security technician us
 | [`tools/build_script_index.py`](./tools/build_script_index.py) | Regenerates the repository-wide script index; CI fails if it is stale |
 | [`programs/test_programs.py`](./programs/test_programs.py) | Offline regression tests for every program and template |
 
-## The Programs At A Glance
+<a id="the-programs-at-a-glance"></a>
+## 💻 The Programs At A Glance
 
 | Program | Language | Job | Category |
 |---|---|---|---|
@@ -92,7 +118,8 @@ python3 -m unittest discover -s Programming/programs -p 'test_*.py' -v
 > [!NOTE]
 > Python, Bash and Go code is executed by the tests. The PowerShell files are parsed in CI (`pwsh` on GitHub's Ubuntu runners) but not executed, because they read Windows-only state. Test them on a lab VM before customer use.
 
-## Learning Path
+<a id="learning-path"></a>
+## 🗺️ Learning Path
 
 1. **Learn the shared skeleton first.** Every language in this section uses the same layout (header, imports, constants, functions, entry point, exit status); see [Common Traits](./common-traits.md).
 2. **Pick one glue language and one "real" language.** For most technicians that is Bash *or* PowerShell (whichever matches the machines you touch most) plus Python. See [Languages Compared](./languages-compared.md#which-two-languages-first).
@@ -102,7 +129,8 @@ python3 -m unittest discover -s Programming/programs -p 'test_*.py' -v
 6. **Add a test with a fixture** for each bug you fix. The tests in [`test_programs.py`](./programs/test_programs.py) show the pattern.
 7. **Graduate to compiled tools** when you need a single binary or strict memory safety: [port_policy_check](./complete-programs.md#tcp-port-policy-check-go), then the [Rust labs](Rust/labs/README.md).
 
-## Rules Every Program Here Follows
+<a id="rules-every-program-here-follows"></a>
+## 📐 Rules Every Program Here Follows
 
 | Rule | Why It Matters On A Client System |
 |---|---|
@@ -114,7 +142,8 @@ python3 -m unittest discover -s Programming/programs -p 'test_*.py' -v
 | Atomic writes (temp file, then rename) | Readers never see a half-written report |
 | Version field in every structured output | Consumers can detect a format change instead of misreading it |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [CLI Programming & Automation labs](../Data-Engineering/CLI-Programming/README.md): interchange contracts and a three-language pipeline
 - [Bash cheat sheet](../Scripts/Bash/bash_scripting_cheat-sheet.md) and [CLI field reference](../Documentation/devhints-cli-field-reference.md)
@@ -122,6 +151,7 @@ python3 -m unittest discover -s Programming/programs -p 'test_*.py' -v
 - [Algorithms for security](../Algorithms/README.md): hashing, search and detection logic behind many of these tools
 - [Software supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md): pinning and scanning the dependencies your scripts pull in
 - [Glossary](../GLOSSARY.md)
+- **Nearby pages:** [Scripts Collection](../Scripts/README.md)
 
 ---
 

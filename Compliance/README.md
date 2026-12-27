@@ -18,31 +18,28 @@
 
 ---
 
-**Hardening and security governance source lists:** [Awesome Security](https://github.com/sbilly/awesome-security), [annual reports](https://github.com/jacobdjwilson/awesome-annual-security-reports), and [PNWC's curated source map](../Documentation/awesome-hacking-collections-integration.md).
-
-
-**PCI DSS 4.0.1 scoping:** [Scoping & Segmentation Field Guide](pci-dss-scoping.md) maps payment-data flows, connected-to/security-impacting systems, third-party access, cloud boundaries and scope evidence. Use the [blank scope review worksheet](pci-scope-review-template.md) for a specific assessment. This is educational guidance, not a compliance certification.
-
-**Versioned assurance:** [ASVS/WSTG requirements and tests](../WebAppSecurity/owasp-assessment-and-nuclei.md) and [CISA SCuBA baselines](../Cloud/m365-scuba-assessment.md) produce evidence IDs, exceptions and remedial work tracked via [client findings](../PlayBooks/assessment-findings-lifecycle.md).
-
 ## 🎯 Purpose
+
 Dedicated home for Governance, Risk, and Compliance - the major security control
 frameworks, the data-protection regulations, and a practical approach to mapping
 one set of controls to many requirements.
 
 ## ⚙️ Function
+
 Indexes the Compliance & GRC section: GRC fundamentals and a control-mapping
 approach (this file), the major control frameworks (NIST CSF 2.0, ISO/IEC
 27001:2022, SOC 2, PCI DSS 4.0.1, CIS Controls v8.1, NIST 800-53/800-171), and the
 key data-protection regulations (GDPR, HIPAA, CCPA/CPRA).
 
 ## 🏆 Goal
+
 Give practitioners a single reference for which framework applies when, how the
 frameworks relate, and how to implement controls once and satisfy multiple
 requirements - tying governance back to the technical controls elsewhere in this
 repo.
 
 ## 📋 When To Use
+
 - Choosing a framework for an organization or a customer requirement
 - Preparing for a SOC 2 examination, ISO/IEC 27001 certification, or PCI DSS assessment and validation
 - Mapping existing technical controls to compliance requirements
@@ -53,29 +50,24 @@ method set by the applicable payment program and uses PCI SSC forms rather than 
 generic compliance certificate. See [AICPA's SOC 2 resources](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2)
 and [PCI SSC FAQ 1220](https://www.pcisecuritystandards.org/faqs/1220/).
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [What GRC Is](#️-what-grc-is)
-- [Choosing a Framework](#-choosing-a-framework)
+- [Choosing A Framework](#-choosing-a-framework)
 - [Control Mapping (Do It Once, Satisfy Many)](#-control-mapping-do-it-once-satisfy-many)
 - [Folder Contents](#-folder-contents)
 - [Important Notice](#️-important-notice)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 Compliance is heavily referenced across this repository but previously had no home.
 This section consolidates it. The theme throughout: **compliance evidence shows how applicable requirements are addressed; it does not by itself establish that security is strong or every risk is controlled**. The technical work lives in the
 [IncidentResponse](../IncidentResponse/), [Cloud](../Cloud/),
 [WebAppSecurity](../WebAppSecurity/), and [Checklists](../Checklists/) sections;
 GRC organizes, requires, and demonstrates it.
-
----
 
 ## 🏛️ What GRC Is
 
@@ -88,8 +80,6 @@ GRC organizes, requires, and demonstrates it.
 
 A framework provides the **control set**; risk management decides **which controls
 matter most**; governance ensures they are **owned and maintained**.
-
----
 
 ## 🧭 Choosing A Framework
 
@@ -107,8 +97,6 @@ Details in [frameworks.md](./frameworks.md). For PCI DSS, scope includes entitie
 ![PCI DSS scoping and validation flow: identify CHD or SAD handling and systems that can affect the CDE, then confirm validation expectations with the payment program](../assets/diagrams/pci-dss-scope-and-validation.svg)
 
 Regulatory obligations (GDPR, HIPAA, CCPA) are **not optional** and apply based on data and jurisdiction - see [regulations.md](./regulations.md).
-
----
 
 ## 🔗 Control Mapping (Do It Once, Satisfy Many)
 
@@ -131,8 +119,6 @@ The [Secure Controls Framework (SCF)](https://securecontrolsframework.com/) and
 NIST's [OLIR mappings](https://csrc.nist.gov/projects/olir) publish
 cross-framework crosswalks to accelerate this.
 
----
-
 ## 📂 Folder Contents
 
 | File | Description | Status |
@@ -144,8 +130,6 @@ cross-framework crosswalks to accelerate this.
 | **[cmmc.md](./cmmc.md)** | CMMC levels, rollout phases and the July 2026 Phase 2 suspension, small-supplier preparation | ✅ Complete |
 | **[hipaa-security-rule.md](./hipaa-security-rule.md)** | Current HIPAA Security Rule safeguards and breach notice, the January 2025 proposed overhaul (now targeted no earlier than July 2027), what to do now | ✅ Complete |
 
----
-
 ## ⚠️ Important Notice
 
 > [!IMPORTANT]
@@ -154,8 +138,6 @@ cross-framework crosswalks to accelerate this.
 > your jurisdiction, industry, and data. Verify against the authoritative source
 > and consult qualified legal/compliance counsel and, where required, a qualified
 > assessor (e.g. a PCI QSA or ISO certification body) before relying on it.
-
----
 
 ## 📚 Resources
 
@@ -166,6 +148,19 @@ cross-framework crosswalks to accelerate this.
 - [CIS Controls](https://www.cisecurity.org/controls)
 - [Secure Controls Framework (crosswalks)](https://securecontrolsframework.com/)
 
+<a id="related-files"></a>
+## 📎 See Also
+
+- [frameworks.md](frameworks.md) - Security control frameworks
+- [regulations.md](regulations.md) - Data-protection regulations
+- [pci-dss-scoping.md](pci-dss-scoping.md) - PCI DSS scope decisions and validation
+- [pci-scope-review-template.md](pci-scope-review-template.md) - blank scoping and evidence worksheet
+- [../IncidentResponse/README.md](../IncidentResponse/README.md) - the detection/response controls compliance requires
+- [../Checklists/README.md](../Checklists/README.md) - operational checklists that implement controls
+- **Hardening and security governance source lists:** [Awesome Security](https://github.com/sbilly/awesome-security), [annual reports](https://github.com/jacobdjwilson/awesome-annual-security-reports), and [PNWC's curated source map](../Documentation/awesome-hacking-collections-integration.md).
+- **PCI DSS 4.0.1 scoping:** [Scoping & Segmentation Field Guide](pci-dss-scoping.md) maps payment-data flows, connected-to/security-impacting systems, third-party access, cloud boundaries and scope evidence. Use the [blank scope review worksheet](pci-scope-review-template.md) for a specific assessment. This is educational guidance, not a compliance certification.
+- **Versioned assurance:** [ASVS/WSTG requirements and tests](../WebAppSecurity/owasp-assessment-and-nuclei.md) and [CISA SCuBA baselines](../Cloud/m365-scuba-assessment.md) produce evidence IDs, exceptions and remedial work tracked via [client findings](../PlayBooks/assessment-findings-lifecycle.md).
+
 ---
 
 <div align="center">
@@ -175,19 +170,6 @@ cross-framework crosswalks to accelerate this.
 **Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
 </div>
-
----
-
-## Related Files
-- [frameworks.md](frameworks.md) - Security control frameworks
-- [regulations.md](regulations.md) - Data-protection regulations
-- [pci-dss-scoping.md](pci-dss-scoping.md) - PCI DSS scope decisions and validation
-- [pci-scope-review-template.md](pci-scope-review-template.md) - blank scoping and evidence worksheet
-- [../IncidentResponse/README.md](../IncidentResponse/README.md) - the detection/response controls compliance requires
-- [../Checklists/README.md](../Checklists/README.md) - operational checklists that implement controls
-
----
-| [⬅️ Back to Master Index](../README.md) |
 
 ---
 

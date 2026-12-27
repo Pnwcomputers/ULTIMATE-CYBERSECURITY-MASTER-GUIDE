@@ -4,14 +4,6 @@
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Additional development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md) · [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md).
-
-**Development reference:** [CLI & Development Environments](../Programming/development-environment.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
-
-**Older container-security ecosystem:** [Cypherpunk toolkit curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) cross-references legacy scanners and emphasizes current supply-chain and Kubernetes policy verification.
-
-
-
 <div align="center">
 
 **Threat model, attack surface, and hardening for containers and Kubernetes**
@@ -26,19 +18,13 @@
 
 ---
 
-**DevSecOps and source-analysis references:** [Awesome DevSecOps](https://github.com/devsecops/awesome-devsecops), [static-analysis tools](https://github.com/analysis-tools-dev/static-analysis) and [the curated project map](../Documentation/awesome-hacking-collections-integration.md).
-
-**Vulnerability intelligence:** Use the [Security API Catalog](../Documentation/security-public-api-catalog.md) to prioritize image/runtime findings with NVD, GHSA and CISA KEV; verify package/version applicability before remediation.
-
-**Software supply-chain workflow:** [OpenSSF Scorecard, Syft SBOM, OSV-Scanner, Trivy, Gitleaks and Cosign](software-supply-chain-assessment.md) complement the [Docker/OCI runtime security](containers.md) and [Docker CLI](docker-cli-operations-reference.md) guides.
-
-**Canonical topic guides:** [SBOM & dependency analysis](sbom-and-dependency-analysis.md) · [Signing & provenance](signing-and-provenance.md) · [CI/CD threat model & GitHub Actions](ci-cd-threat-model-and-github-actions.md) · [Kubernetes admission, RBAC & NetworkPolicy](kubernetes-admission-rbac-and-network-policy.md) · [Workload identity & secrets](workload-identity-and-secrets.md) · [Container runtime detection](container-runtime-detection.md). The overview pages in this folder summarize these topics and link to the guide that owns each one.
-
 ## 🎯 Purpose
+
 Dedicated home for container and Kubernetes security - the image/runtime attack
 surface, container escape, the Kubernetes threat model, and hardening for both.
 
 ## ⚙️ Function
+
 Indexes the Container Security section: cross-cutting fundamentals and tooling
 (this file), container/image security and escape techniques
 ([containers.md](./containers.md)), and Kubernetes security - RBAC, Pod Security
@@ -46,19 +32,19 @@ Standards, secrets, network policy, attack paths, and hardening
 ([kubernetes.md](./kubernetes.md)) - each pairing offense with defense.
 
 ## 🏆 Goal
+
 Give practitioners a single reference for how containerized and orchestrated
 workloads are attacked and how to harden them, complementing the
 [Cloud](../Cloud/README.md) section.
 
 ## 📋 When To Use
+
 - Assessing or hardening a container image, runtime, or Kubernetes cluster
 - Looking up container-escape vectors or Kubernetes attack paths
 - Selecting scanning/runtime-security tooling
 - Reviewing a cluster against the CIS Kubernetes Benchmark
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [The Container Threat Model](#-the-container-threat-model)
@@ -67,10 +53,9 @@ workloads are attacked and how to harden them, complementing the
 - [Labs](#-labs)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 Containers and Kubernetes are widely used ways to package and orchestrate
 applications, and they add attack surface at several layers - the image, the
@@ -81,8 +66,6 @@ containers and Kubernetes.
 Like [Cloud](../Cloud/) and [Tradecraft](../Tradecraft/), the material is
 **dual-use**: each guide pairs the offensive view (how workloads are attacked and
 escaped) with hardening and detection.
-
----
 
 ## 🎯 The Container Threat Model
 
@@ -101,8 +84,6 @@ Attack surface spans four layers:
 
 The usual Linux container model shares the host kernel, so a kernel vulnerability or unsafe runtime configuration can cross container boundaries. Isolation varies by runtime and configuration; VM-backed products such as Docker Desktop add a virtual-machine boundary between the container engine and desktop host.
 
----
-
 ## 🛠️ Tooling
 
 | Tool | Role |
@@ -116,8 +97,6 @@ The usual Linux container model shares the host kernel, so a kernel vulnerabilit
 | [zizmor](https://github.com/zizmorcore/zizmor) / [actionlint](https://github.com/rhysd/actionlint) | Static analysis of GitHub Actions workflows. See [CI/CD threat model & GitHub Actions](ci-cd-threat-model-and-github-actions.md) |
 | [Docker Bench for Security](https://github.com/docker/docker-bench-security) | Upstream README maps its checks to CIS Docker Benchmark v1.6.0. The container runner uses host networking/PID and host mounts, so review its privileges and scope before running it. |
 | [kube-hunter](https://github.com/aquasecurity/kube-hunter) | Legacy cluster-weakness scanner; upstream says it is no longer under active development. Aqua points to Trivy Kubernetes misconfiguration and KBOM scanning for known-issue assessment; these have different coverage from kube-hunter's exposure probing. |
-
----
 
 ## 📂 Folder Contents
 
@@ -136,8 +115,6 @@ The usual Linux container model shares the host kernel, so a kernel vulnerabilit
 | **[labs/supply-chain/](./labs/supply-chain/README.md)** | CI lab: Syft, Grype, Cosign, zizmor and actionlint on synthetic fixtures | CI-verified (synthetic) |
 | **[labs/k8s-admission/](./labs/k8s-admission/README.md)** | CI lab: PSA, ValidatingAdmissionPolicy, RBAC and NetworkPolicy on a disposable kind cluster | CI-verified (synthetic) |
 
----
-
 ## 🧪 Labs
 
 Both labs run the real, pinned tools in GitHub Actions against synthetic, illustrative inputs and commit the evidence manifest of a passing run. They show what those tool versions did on those inputs. They do not certify any image, workflow or cluster.
@@ -149,8 +126,6 @@ Both labs run the real, pinned tools in GitHub Actions against synthetic, illust
 
 Each lab README lists its exact pins, the per-case observations and its limitations. The [lab verification matrix](../Documentation/LAB-VERIFICATION-MATRIX.md) records both labs.
 
----
-
 ## ⚠️ Security & Legal Disclaimer
 
 > [!CAUTION]
@@ -160,8 +135,6 @@ Each lab README lists its exact pins, the per-case observations and its limitati
 > provider, follow that provider's penetration-testing policy too. See
 > [LEGAL.md](../LEGAL.md).
 
----
-
 ## 📚 Resources
 
 - [CIS Kubernetes Benchmark](https://www.cisecurity.org/benchmark/kubernetes) / [CIS Docker Benchmark](https://www.cisecurity.org/benchmark/docker)
@@ -169,6 +142,25 @@ Each lab README lists its exact pins, the per-case observations and its limitati
 - [Kubernetes Security documentation](https://kubernetes.io/docs/concepts/security/)
 - [MITRE ATT&CK Containers Matrix](https://attack.mitre.org/matrices/enterprise/containers/)
 - [OWASP Kubernetes Top 10](https://owasp.org/www-project-kubernetes-top-ten/)
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#supply-chain-cicd-containers--infrastructure) - OWASP supply-chain, CI/CD, Docker, Kubernetes and IaC cheat sheets
+- [containers.md](containers.md) - Container image & runtime security
+- [kubernetes.md](kubernetes.md) - Kubernetes security
+- [software-supply-chain-assessment.md](software-supply-chain-assessment.md) - Supply-chain assessment engagement workflow
+- [labs/supply-chain/README.md](labs/supply-chain/README.md) and [labs/k8s-admission/README.md](labs/k8s-admission/README.md) - CI-verified labs
+- [../Cloud/README.md](../Cloud/README.md) - Cloud security (managed K8s: EKS/AKS/GKE)
+- [CLI field commands](../Documentation/devhints-cli-field-reference.md#8-docker-and-compose-inspection) - Inspection-first Docker and Compose quick reference
+- [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms
+- **Additional development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md) · [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md).
+- **Development reference:** [CLI & Development Environments](../Programming/development-environment.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
+- **Older container-security ecosystem:** [Cypherpunk toolkit curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) cross-references legacy scanners and emphasizes current supply-chain and Kubernetes policy verification.
+- **DevSecOps and source-analysis references:** [Awesome DevSecOps](https://github.com/devsecops/awesome-devsecops), [static-analysis tools](https://github.com/analysis-tools-dev/static-analysis) and [the curated project map](../Documentation/awesome-hacking-collections-integration.md).
+- **Vulnerability intelligence:** Use the [Security API Catalog](../Documentation/security-public-api-catalog.md) to prioritize image/runtime findings with NVD, GHSA and CISA KEV; verify package/version applicability before remediation.
+- **Software supply-chain workflow:** [OpenSSF Scorecard, Syft SBOM, OSV-Scanner, Trivy, Gitleaks and Cosign](software-supply-chain-assessment.md) complement the [Docker/OCI runtime security](containers.md) and [Docker CLI](docker-cli-operations-reference.md) guides.
+- **Canonical topic guides:** [SBOM & dependency analysis](sbom-and-dependency-analysis.md) · [Signing & provenance](signing-and-provenance.md) · [CI/CD threat model & GitHub Actions](ci-cd-threat-model-and-github-actions.md) · [Kubernetes admission, RBAC & NetworkPolicy](kubernetes-admission-rbac-and-network-policy.md) · [Workload identity & secrets](workload-identity-and-secrets.md) · [Container runtime detection](container-runtime-detection.md). The overview pages in this folder summarize these topics and link to the guide that owns each one.
 
 ---
 
@@ -181,18 +173,6 @@ Each lab README lists its exact pins, the per-case observations and its limitati
 **Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
 </div>
-
----
-
-## Related Files
-- [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#supply-chain-cicd-containers--infrastructure) - OWASP supply-chain, CI/CD, Docker, Kubernetes and IaC cheat sheets
-- [containers.md](containers.md) - Container image & runtime security
-- [kubernetes.md](kubernetes.md) - Kubernetes security
-- [software-supply-chain-assessment.md](software-supply-chain-assessment.md) - Supply-chain assessment engagement workflow
-- [labs/supply-chain/README.md](labs/supply-chain/README.md) and [labs/k8s-admission/README.md](labs/k8s-admission/README.md) - CI-verified labs
-- [../Cloud/README.md](../Cloud/README.md) - Cloud security (managed K8s: EKS/AKS/GKE)
-- [CLI field commands](../Documentation/devhints-cli-field-reference.md#8-docker-and-compose-inspection) - Inspection-first Docker and Compose quick reference
-- [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms
 
 ---
 

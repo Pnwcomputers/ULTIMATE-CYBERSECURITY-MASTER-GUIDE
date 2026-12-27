@@ -4,9 +4,6 @@
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Development reference:** [CLI & Development Environments](../Programming/development-environment.md) · [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
-
-
 <div align="center">
 
 **Building, configuring, and maintaining isolated environments for offensive and defensive research**
@@ -19,25 +16,44 @@
 
 </div>
 
-**Additional operating references:** [Docker CLI, Compose and hardening cheat sheet](../ContainerSecurity/docker-cli-operations-reference.md) for self-hosted container labs; [curated technical documentation](../Documentation/curated-technical-docs.md) links to Packer for reproducible VM image workflows. Docker containers are not the same isolation boundary as VMs.
+---
 
 ## 🎯 Purpose
+
 Index and entry point for the Homelab section - covering the hardware, software, and network architecture needed to build an isolated cybersecurity lab for offensive and defensive research.
 
 ## ⚙️ Function
+
 Links to HomeLab_Setup.md (comprehensive build guide) and provides a quick-reference overview of hardware choices, network topology, virtualization platforms (Proxmox, VMware, VirtualBox), and security considerations for lab isolation.
 
 ## 🏆 Goal
+
 Help practitioners build a carefully segmented, recoverable lab that reduces the chance of affecting production systems. Isolation must be verified for each hypervisor, route, interface, and host configuration.
 
 ## 📋 When To Use
+
 - Starting point for anyone building their first security homelab
 - Reference for lab architecture decisions (hardware, hypervisor, VLAN isolation)
 - Cross-referencing which lab tools correspond to which Documentation/ guides
 
----
+## 📑 Table Of Contents
 
-## Network Visibility & Portable Hardware
+- [Network Visibility & Portable Hardware](#-network-visibility--portable-hardware)
+- [Device Discovery & Integrated IDS Stack](#️-device-discovery--integrated-ids-stack)
+- [PNWC Cyberdeck — Portable Field Assessments](#-pnwc-cyberdeck--portable-field-assessments)
+- [Overview](#-overview)
+- [Infrastructure & Directory Contents](#️-infrastructure--directory-contents)
+- [Guides & Standard Operating Procedures (SOPs)](#-guides--standard-operating-procedures-sops)
+- [Getting Started: Lab Architecture](#-getting-started-lab-architecture)
+- [Critical Security & Isolation Warning](#️-critical-security--isolation-warning)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [See Also](#-see-also)
+
+<a id="network-visibility--portable-hardware"></a>
+## 📡 Network Visibility & Portable Hardware
 
 | Guide | Homelab Application |
 |---|---|
@@ -47,7 +63,8 @@ Help practitioners build a carefully segmented, recoverable lab that reduces the
 | [SBC & Radio Add-On Compatibility](../Documentation/sbc-radio-addon-compatibility.md) | Pi/uConsole/x86 USB Wi-Fi/BLE, GPS, CC1101/NFC, HATs and power |
 | [Passive Bluetooth Sniffing](../Documentation/bluetooth-passive-scanning-sniffing.md) | BlueZ HCI versus Nordic over-the-air BLE capture |
 
-## Device Discovery & Integrated IDS Stack
+<a id="device-discovery--integrated-ids-stack"></a>
+## 👁️ Device Discovery & Integrated IDS Stack
 
 | Component | Goal & Visibility Boundary |
 |---|---|
@@ -59,24 +76,14 @@ Help practitioners build a carefully segmented, recoverable lab that reduces the
 | [Wazuh SIEM](../IncidentResponse/SIEM/wazuh.md) | Endpoint/collector logs, rules, agent version gates and response |
 | [Wireshark](../Documentation/wireshark-defensive-investigations.md) | Packet evidence and false-positive analysis |
 
-## PNWC Cyberdeck — Portable Field Assessments
+<a id="pnwc-cyberdeck--portable-field-assessments"></a>
+## 🧳 PNWC Cyberdeck — Portable Field Assessments
 
 **[Open The PNWC Cyberdeck Public Reference](../Cyberdeck/README.md)** for the GL.iNet/MikroTik zone architecture, staged authorization and offline evidence workflow. The proprietary operator console and live collectors are not published.
 
 **Proxmox IDS sensor coverage:** [Traffic visibility checklist](proxmox-security-monitoring-visibility.md) adapts the [h4cker Proxmox lab](https://github.com/The-Art-of-Hacking/h4cker/blob/master/build-your-own-lab/security-onion-proxmox.md) without assuming that an unmanaged switch can mirror packets.
 
-## 📋 Table Of Contents
-
-- [Overview](#-overview)
-- [Infrastructure & Directory Contents](#️-infrastructure--directory-contents)
-- [Guides & Standard Operating Procedures](#-guides--standard-operating-procedures-sops)
-- [Getting Started: Lab Architecture](#-getting-started-lab-architecture)
-- [⚠️ CRITICAL Security & Isolation Warning](#️-critical-security--isolation-warning)
-- [Resources](#-resources)
-
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 A homelab can provide a repeatable environment for cybersecurity learning and defensive research. This directory covers lab architecture, deployment, and maintenance. Isolation reduces risk but does not guarantee that a host, network, or production environment cannot be affected.
 
@@ -85,8 +92,6 @@ A homelab can provide a repeatable environment for cybersecurity learning and de
 * **Standardize Workflows:** Develop and follow Standard Operating Procedures (SOPs) for repeatable, automated success.
 * **Test Tools & Configurations:** Evaluate security tools and intentionally vulnerable systems in disposable, isolated environments. Malware analysis requires a separately designed and validated containment environment.
 * **Master Infrastructure:** Gain hands-on engineering experience with Type-1 hypervisors, software-defined networking, and enterprise infrastructure.
-
----
 
 ## 🗂️ Infrastructure & Directory Contents
 
@@ -120,9 +125,7 @@ The routing, switching, and boundary protection of the lab.
 | **Isolation** | Routing infrastructure to contain malware and attacks. | pfSense, OPNsense, VLAN tagging, Air-Gapping |
 | **Anonymity** | Privacy-focused routing and OS integration. | Tor routing, VPN chaining, Tails, Whonix |
 
----
-
-## 📚 Guides & Standard Operating Procedures (Sops)
+## 📚 Guides & Standard Operating Procedures (SOPs)
 
 **This is a living library.** This section contains detailed guides and SOPs covering essential lab administration tasks to ensure your environment remains stable, recoverable, and secure.
 
@@ -174,8 +177,6 @@ Before spinning up vulnerable VMs or executing malware, you must architect the n
 * **Internal / disconnected lab network:** Prefer a virtual switch with no physical uplink and explicitly verify that **no** alternate NIC, NAT, bridge or host route can reach production or the internet. **Host-only is not equivalent to internal-only**: on platforms such as VirtualBox, host-only networking also connects the host OS to the lab segment. Confirm the exact mode in the [VirtualBox network documentation](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html) or your chosen hypervisor's manual.
 * **Optional egress router:** If an authorized lab specifically needs updates or external access, a separate firewall/router VM may mediate traffic between lab and upstream networks, but **two NICs do not guarantee isolation**. Set default-deny policy, check IPv4/IPv6 and management paths, verify DNS/egress allowlists, and remove the upstream connection during malware or intentionally vulnerable-host experiments unless the isolation design has been reviewed and tested.
 
----
-
 ## ⚠️ Critical Security & Isolation Warning
 
 ### 🔴 Lab Containment & Legal Warning
@@ -211,40 +212,6 @@ vulnerable systems, and potent offensive tools.
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
-## 🔗 Quick Links
-
-### Associated Repository Sections
-- [✅ Security Checklists](../Checklists/README.md)
-- [📚 Documentation](../Documentation/README.md)
-- [📄 PDF Resources](../PDF/README.md)
-- [📘 Playbooks](../PlayBooks/README.md)
-- [💻 Scripts & Tools](../Scripts/README.md)
-- [📻 Hardware & Firmware References](../firmware-hardware-compatibility.md)
-
-### Internal Core Links
-- [🏠 Main Repository](../README.md)
-- [🎯 START HERE Guide](../START_HERE.md)
-- [💻 Cybersecurity Master Guide](../ultimate_cybersecurity_master_guide.md)
-- [🔒 OPSEC Guidelines](../OPSEC/README.md)
-- [🚨 Incident Response](../IncidentResponse/README.md)
-
----
-
-## 📊 Repository Statistics
-
-```
-📁 Categories: Virtualization, Hardware/RF, Network Security
-💻 Focus: Infrastructure provisioning, Isolation, Active Directory simulation
-⚙️ Tech Stack: Proxmox, VMware, pfSense, Linux, Windows Server
-Reviewed: November 2026
-👥 Maintained by: Pacific Northwest Computers (PNWC)
-📝 Status: Active - Ensure strict isolation before deployment
-```
-
----
-
 ## 🤝 Contributing
 
 To contribute to the Homelab section:
@@ -255,8 +222,6 @@ To contribute to the Homelab section:
 4. Include network isolation requirements for any vulnerable VM or attack tool guide
 5. Verify all hypervisor and OS versions before adding configuration steps
 6. Add warnings whenever content involves live malware, exploit testing, or vulnerable machines
-
----
 
 ## 📚 Resources
 
@@ -275,14 +240,44 @@ To contribute to the Homelab section:
 - **VulnHub**: https://www.vulnhub.com/
 - **TryHackMe**: https://tryhackme.com/
 
----
+## 🔗 Quick Links
 
-## Related Files
+### Associated Repository Sections
+- [✅ Security Checklists](../Checklists/README.md)
+- [📚 Documentation](../Documentation/README.md)
+- [📄 PDF Resources](../PDF/README.md)
+- [📘 Playbooks](../PlayBooks/README.md)
+- [💻 Scripts & Tools](../Scripts/README.md)
+- [📻 Hardware & Firmware References](../firmware-hardware-compatibility.md)
+
+### Internal Core Links
+- [🏠 Main Repository](../README.md)
+- [🎯 START HERE Guide](../START_HERE.md)
+- [💻 Cybersecurity Master Guide](../ultimate_cybersecurity_master_guide.md)
+- [🔒 OPSEC Guidelines](../OPSEC/README.md)
+- [🚨 Incident Response](../IncidentResponse/README.md)
+
+## 📊 Repository Statistics
+
+```
+📁 Categories: Virtualization, Hardware/RF, Network Security
+💻 Focus: Infrastructure provisioning, Isolation, Active Directory simulation
+⚙️ Tech Stack: Proxmox, VMware, pfSense, Linux, Windows Server
+Reviewed: November 2026
+👥 Maintained by: Pacific Northwest Computers (PNWC)
+📝 Status: Active - Ensure strict isolation before deployment
+```
+
+<a id="related-files"></a>
+## 📎 See Also
+
 - [HomeLab_Setup.md](HomeLab_Setup.md) - Reference guide: capacity planning, network boundaries, hypervisors, and example lab exercises
 - [raspberry-pi-network-monitoring-terminal.md](raspberry-pi-network-monitoring-terminal.md) - Raspberry Pi mirror-port sensor, jump box, dashboard and NOC display build
 - [../Documentation/virtualmachines.md](../Documentation/virtualmachines.md) - VM catalog and related deployment notes; confirm current status and scope before use
 - [../IncidentResponse/](../IncidentResponse/) - Incident response guides and related monitoring references
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark for monitoring the lab's network traffic
+- **Development reference:** [CLI & Development Environments](../Programming/development-environment.md) · [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
+- **Additional operating references:** [Docker CLI, Compose and hardening cheat sheet](../ContainerSecurity/docker-cli-operations-reference.md) for self-hosted container labs; [curated technical documentation](../Documentation/curated-technical-docs.md) links to Packer for reproducible VM image workflows. Docker containers are not the same isolation boundary as VMs.
 
 ---
 

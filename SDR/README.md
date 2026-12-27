@@ -19,29 +19,6 @@
 
 ---
 
-**RF/IoT source collections:** [RFSec Toolkit](https://github.com/cn0xroot/RFSec-ToolKit), [cellular research](https://github.com/W00t3k/Awesome-Cellular-Hacking), and [curated external sources](../Documentation/awesome-hacking-collections-integration.md).
-
-
-**Passive IoT telemetry:** [rtl_433 receive-only lab](rtl433-passive-telemetry-lab.md) explains supported-band sensors, privacy controls, JSON event normalization and detection limitations.
-
-
-**M5StickC Plus2 + CC1101:** [Starter-pack integration](../HardwareHacking/m5stickc-plus2-hackstarterpack.md) covers module prerequisites, receive-only RF observation and upstream file provenance.
-
-## Dedicated Firmware Labs
-
-Before choosing a receiver or antenna, compare [RF cable, connector and loss considerations](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) with the [NanoVNA cable measurement guide](nanovna/06-cables-filters-other-uses.md). A connector that fits does not establish impedance or band compatibility.
-
-| Resource | Role & Compatibility Boundary |
-|---|---|
-| [Evil Crow RF V2](./evil-crow-rf-v2.md) | Matched firmware/web assets and narrowband receiver validation. |
-
-## Firmware Catalog & Installers
-
-| Resource | Description |
-|---|---|
-| [ESP32 & Related Firmware Catalog](../Documentation/esp32-security-firmware-catalog.md) | Primary upstream projects, supported targets, use-cases & dated activity notes |
-| [Firmware Web Flashers](../Documentation/firmware-web-flashers.md) | Dedicated installers plus a separate multi-device/multi-firmware reference |
-
 ## 🎯 Purpose
 
 This README is the entry point for the SDR, RF, and contactless section. It connects **six companion documents and the NanoVNA guide collection** covering SDR fundamentals, HackRF surveys, advanced signal research, Sub-GHz protocols, RFID/NFC, frequency/protocol references, and antenna/RF measurements.
@@ -66,24 +43,43 @@ Move from an RF question to a documented result: identify the relevant band and 
 
 > **Operating scope:** Start with public broadcasts, provided recordings, or devices within your authorized scope. Transmissions, private communications, and credential interactions require additional checks. See [Safe Workflows](#safe-workflows) and [Security and Legal Boundaries](#security-and-legal-boundaries).
 
----
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
-## Table Of Contents
+- [Dedicated Firmware Labs](#-dedicated-firmware-labs)
+- [Firmware Catalog & Installers](#-firmware-catalog--installers)
+- [Guides In This Section](#-guides-in-this-section)
+- [Choose A Starting Point](#-choose-a-starting-point)
+- [Hardware Ecosystem](#-hardware-ecosystem)
+- [Software & Tool Categories](#️-software--tool-categories)
+- [Starred SDR & Antenna Projects](#-starred-sdr--antenna-projects)
+- [Target Frequencies & Protocols](#-target-frequencies--protocols)
+- [Safe Workflows](#️-safe-workflows)
+- [Security & Legal Boundaries](#️-security--legal-boundaries)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Section Inventory & Maintenance](#-section-inventory--maintenance)
+- [See Also](#-see-also)
 
-- [Guides in This Section](#guides-in-this-section)
-- [Choose a Starting Point](#choose-a-starting-point)
-- [Hardware Ecosystem](#hardware-ecosystem)
-- [Software and Tool Categories](#software-and-tool-categories)
-- [Starred SDR and antenna projects](#starred-sdr-and-antenna-projects)
-- [Target Frequencies and Protocols](#target-frequencies-and-protocols)
-- [Safe Workflows](#safe-workflows)
-- [Security and Legal Boundaries](#security-and-legal-boundaries)
-- [Contributing](#contributing)
-- [Resources](#resources)
-- [Related Repository Material](#related-repository-material)
-- [Section Inventory and Maintenance](#section-inventory-and-maintenance)
+<a id="dedicated-firmware-labs"></a>
+## 🧪 Dedicated Firmware Labs
 
-## Guides In This Section
+Before choosing a receiver or antenna, compare [RF cable, connector and loss considerations](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) with the [NanoVNA cable measurement guide](nanovna/06-cables-filters-other-uses.md). A connector that fits does not establish impedance or band compatibility.
+
+| Resource | Role & Compatibility Boundary |
+|---|---|
+| [Evil Crow RF V2](./evil-crow-rf-v2.md) | Matched firmware/web assets and narrowband receiver validation. |
+
+<a id="firmware-catalog--installers"></a>
+## 💾 Firmware Catalog & Installers
+
+| Resource | Description |
+|---|---|
+| [ESP32 & Related Firmware Catalog](../Documentation/esp32-security-firmware-catalog.md) | Primary upstream projects, supported targets, use-cases & dated activity notes |
+| [Firmware Web Flashers](../Documentation/firmware-web-flashers.md) | Dedicated installers plus a separate multi-device/multi-firmware reference |
+
+<a id="guides-in-this-section"></a>
+## 📂 Guides In This Section
 
 > **Looking specifically for GPS-tagged Wi-Fi/BLE mapping?** The dedicated [Wardriving index](../Wardriving/README.md) includes [Kismet wardrive mode](../Wardriving/kismet.md), [ESP32 Marauder](../Wardriving/esp32-marauder.md), and a [field checklist](../Wardriving/field-workflow.md). RF spectrum measurements and Wi-Fi AP mapping are complementary but different workflows.
 
@@ -100,7 +96,8 @@ Move from an RF question to a documented result: identify the relevant band and 
 
 > **Companion playbook:** [HackRFAuditPlayBook.md](../PlayBooks/HackRFAuditPlayBook.md) is the engagement run sheet. [hackrf.md](hackrf.md) is the canonical procedure; make technical changes there.
 
-## Choose A Starting Point
+<a id="choose-a-starting-point"></a>
+## 🧭 Choose A Starting Point
 
 | What you need to do | Start here | Follow with |
 |---|---|---|
@@ -132,9 +129,8 @@ flowchart TD
 
 *An instrument's tuning range alone does not establish that it can capture or decode the signal.*
 
----
-
-## Hardware Ecosystem
+<a id="hardware-ecosystem"></a>
+## 📟 Hardware Ecosystem
 
 <a id="sdr-and-rf-devices"></a>
 ### SDR & RF Devices
@@ -168,10 +164,9 @@ flowchart TD
 
 **Reading a UID does not reproduce an entire credential.** Protected applications can require keys, counters, or backend validation. A card reader also normally generates an RF field and sends commands even when it does not write tag memory. See [rfid.md](rfid.md).
 
----
-
 <a id="software-and-tool-categories"></a>
-## Software & Tool Categories
+<a id="software--tool-categories"></a>
+## 🛠️ Software & Tool Categories
 
 Tool roles below describe their intended function. They do not guarantee support for a particular signal, operating system, software version, or hardware combination.
 
@@ -225,10 +220,9 @@ Use the host-tool documentation and the [controlled bench procedure](hackrf.md#s
 
 See [rfid.md](rfid.md) for the detailed workflows and [the master list](target_frequencies_protocols.md) for LF/HF/UHF distinctions.
 
----
-
 <a id="starred-sdr-and-antenna-projects"></a>
-## Starred SDR & Antenna Projects
+<a id="starred-sdr--antenna-projects"></a>
+## ⭐ Starred SDR & Antenna Projects
 
 - [LakeShark](https://github.com/SAMS0N1TE/LakeShark) — a handheld SDR and radio-analysis research platform for selected ESP32-P4/LILYGO hardware with documented integrations including RTL-SDR, LoRa/MeshCore and common receive-only signal applications. Hardware modules, build support and licensed radio reception vary by configuration; confirm the **current upstream hardware matrix** before building.
 - [CatSniffer](https://github.com/ElectronicCats/CatSniffer) — a hardware platform for **selected low-power IoT radio protocols** using board-specific radios and firmware (including CC1352/SX1262 configurations). Useful for Zigbee/Thread/LoRa-type protocol labs when supported by the exact hardware/firmware build; it is **not** a generic Wi-Fi monitor-mode adapter or a universal SDR. Follow the [hardware hacking basics](../HardwareHacking/README.md) for power, pin and target-ownership checks.
@@ -237,7 +231,8 @@ See [rfid.md](rfid.md) for the detailed workflows and [the master list](target_f
 These are complementary **projects**, not required parts of a HackRF or NanoVNA installation. Use only permitted receive/transmit configurations; do not intercept or disclose protected communications.
 
 <a id="target-frequencies-and-protocols"></a>
-## Target Frequencies & Protocols
+<a id="target-frequencies--protocols"></a>
+## 📶 Target Frequencies & Protocols
 
 ### [📡 Target Frequencies & Protocols Master List](target_frequencies_protocols.md)
 
@@ -253,9 +248,8 @@ The completed master reference contains:
 
 The list marks NOAA-15/18/19 APT entries as historical following their 2025 retirement. It does not establish which transmitters are active at your location; consult current operator and device records.
 
----
-
-## Safe Workflows
+<a id="safe-workflows"></a>
+## 🛡️ Safe Workflows
 
 <a id="receive-and-analyze"></a>
 ### Receive & Analyze
@@ -307,7 +301,8 @@ An ISM band, low transmit power, device ownership, or a Faraday bag does not by 
 Read-only memory access can still involve RF transmissions or sensitive information. Do not assume it is appropriate merely because the tool can perform it.
 
 <a id="security-and-legal-boundaries"></a>
-## Security & Legal Boundaries
+<a id="security--legal-boundaries"></a>
+## ⚖️ Security & Legal Boundaries
 
 **Regulatory baseline: United States.** Other jurisdictions can have different reception, transmission, equipment, privacy, and access-control requirements.
 
@@ -345,9 +340,8 @@ Study resources: [ARRL licensing information](https://www.arrl.org/getting-licen
 
 See [LEGAL.md](../LEGAL.md) for repository-wide terms. The materials are provided **as is**, without a guarantee of compatibility, accuracy, hardware safety, or suitability for an engagement. Documentation is not a substitute for current regulations or qualified advice on a specific legal question. This README's review does not validate every legal claim elsewhere in the repository.
 
----
-
-## Contributing
+<a id="contributing"></a>
+## 🤝 Contributing
 
 Contributions should be reproducible, properly sourced, and suitable for education or authorized research.
 
@@ -370,7 +364,8 @@ Contributions should be reproducible, properly sourced, and suitable for educati
 
 **Not accepted in this section:** deployable jamming/disruption payloads, malicious cellular interception deployments, vehicle-theft workflows, or payment/passport/eID cloning tooling. These are repository contribution boundaries, not a claim that every conceivable research activity has the same legal status.
 
-## Resources
+<a id="resources"></a>
+## 📚 Resources
 
 <a id="rf-rules-and-specifications"></a>
 ### RF Rules & Specifications
@@ -392,25 +387,9 @@ Contributions should be reproducible, properly sourced, and suitable for educati
 - [Signal Identification Wiki](https://www.sigidwiki.com/wiki/Signal_Identification_Guide) — community waveform examples; corroborate identification with primary documentation and captures.
 - [Proxmark3 RRG documentation](https://github.com/RfidResearchGroup/proxmark3/wiki).
 
-## Related Repository Material
-
-| Resource | Relationship |
-|---|---|
-| [Main repository](../README.md) | Top-level navigation. |
-| [START HERE](../START_HERE.md) | General learning and navigation guidance. |
-| [Cybersecurity Master Guide](../ultimate_cybersecurity_master_guide.md) | Broader security reference. |
-| [HackRF Audit Playbook](../PlayBooks/HackRFAuditPlayBook.md) | Field/bench engagement procedure. |
-| [Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) | Network assessment context. |
-| [Hardware Hacking](../HardwareHacking/README.md) | Embedded systems, interfaces, and hardware investigation. |
-| [Space Security](../SpaceSecurity/README.md) | Satellite and navigation-security context. |
-| [CAD & 3D Printing](../CAD/README.md) | Printed radio cradles, antenna mounts and SMA bulkhead panels; see the [D-flat SMA hole](../CAD/OpenSCAD/04-tutorial-gps-cradle.md#step-8-sma-bulkhead-hole-with-a-d-flat) and [RF-safe filament choices](../CAD/OpenSCAD/05-design-for-printing.md#materials-for-field-gear); a hand-set [worm-drive antenna positioner axis](../CAD/OpenSCAD/07-mechanical-movements.md#worm--worm-wheel-antenna-positioner-axis). |
-| [Documentation index](../Documentation/README.md) | Additional tool and platform guides. |
-| [Bruce firmware](../Documentation/bruce_firmware.md) | Supported embedded RF workflows; external radio hardware determines capabilities. |
-| [Flipper Zero guide](../Documentation/flipper_zero_guide.md) | Supported Sub-GHz and LF/HF device workflows. |
-| [Repository terms](../LEGAL.md) | Repository-wide terms and use requirements. |
-
 <a id="section-inventory-and-maintenance"></a>
-## Section Inventory & Maintenance
+<a id="section-inventory--maintenance"></a>
+## 🔧 Section Inventory & Maintenance
 
 | Item | Current inventory |
 |---|---|
@@ -434,6 +413,28 @@ Contributions should be reproducible, properly sourced, and suitable for educati
 [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE) · [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
 </div>
+
+<a id="related-repository-material"></a>
+## 📎 See Also
+
+| Resource | Relationship |
+|---|---|
+| [Main repository](../README.md) | Top-level navigation. |
+| [START HERE](../START_HERE.md) | General learning and navigation guidance. |
+| [Cybersecurity Master Guide](../ultimate_cybersecurity_master_guide.md) | Broader security reference. |
+| [HackRF Audit Playbook](../PlayBooks/HackRFAuditPlayBook.md) | Field/bench engagement procedure. |
+| [Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) | Network assessment context. |
+| [Hardware Hacking](../HardwareHacking/README.md) | Embedded systems, interfaces, and hardware investigation. |
+| [Space Security](../SpaceSecurity/README.md) | Satellite and navigation-security context. |
+| [CAD & 3D Printing](../CAD/README.md) | Printed radio cradles, antenna mounts and SMA bulkhead panels; see the [D-flat SMA hole](../CAD/OpenSCAD/04-tutorial-gps-cradle.md#step-8-sma-bulkhead-hole-with-a-d-flat) and [RF-safe filament choices](../CAD/OpenSCAD/05-design-for-printing.md#materials-for-field-gear); a hand-set [worm-drive antenna positioner axis](../CAD/OpenSCAD/07-mechanical-movements.md#worm--worm-wheel-antenna-positioner-axis). |
+| [Documentation index](../Documentation/README.md) | Additional tool and platform guides. |
+| [Bruce firmware](../Documentation/bruce_firmware.md) | Supported embedded RF workflows; external radio hardware determines capabilities. |
+| [Flipper Zero guide](../Documentation/flipper_zero_guide.md) | Supported Sub-GHz and LF/HF device workflows. |
+| [Repository terms](../LEGAL.md) | Repository-wide terms and use requirements. |
+
+- **RF/IoT source collections:** [RFSec Toolkit](https://github.com/cn0xroot/RFSec-ToolKit), [cellular research](https://github.com/W00t3k/Awesome-Cellular-Hacking), and [curated external sources](../Documentation/awesome-hacking-collections-integration.md).
+- **Passive IoT telemetry:** [rtl_433 receive-only lab](rtl433-passive-telemetry-lab.md) explains supported-band sensors, privacy controls, JSON event normalization and detection limitations.
+- **M5StickC Plus2 + CC1101:** [Starter-pack integration](../HardwareHacking/m5stickc-plus2-hackstarterpack.md) covers module prerequisites, receive-only RF observation and upstream file provenance.
 
 ---
 

@@ -7,7 +7,6 @@
 <div align="center">
 
 **Data ingestion, transformation, storage, streaming, quality, and repeatable infrastructure**
-
 *General data engineering foundations with practical applications to cybersecurity and operational telemetry*
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
@@ -23,36 +22,7 @@
 
 ---
 
-_Index reviewed: 2026-11-11 for directory and navigation presence; individual lab verification dates remain in each guide. The learning path contains 13 guides organized in `Phase1/`, `Phase2/`, and `Phase3/`.
-All three phase indexes and their linked guides are present in the current repository. Their local verification records do not establish live-service or production deployment testing. This index does not assert a tested
-production deployment or new execution of the existing Phase 1 labs._
-
-**Data-store documentation:** [Curated external technical docs](../Documentation/curated-technical-docs.md) includes [PostgreSQL](https://www.postgresql.org/docs/current/) and [Redis](https://redis.io/docs/latest/) for reliable query/telemetry references. For containerized lab services, use the [Docker operational cheat sheet](../ContainerSecurity/docker-cli-operations-reference.md).
-
-**Algorithm foundations:** [Computational Foundations](../Algorithms/README.md) covers indexed search, sorting, streams, compression, complexity, and deterministic offline labs; see [Search & Indexing](../Algorithms/search-sorting-and-indexing.md), [Detection & Streaming](../Algorithms/detection-and-recommendations.md), and [cryptographic hashing, integrity & Merkle trees](../Algorithms/cryptography-parallels.md#8-integrity-merkle-trees-signed-updates--forensics) for telemetry and provenance connections.
-
-**Suggested data-source practice:** [Security API Catalog & Cookbook](../Documentation/security-public-api-catalog.md) provides authorized read-only security feeds and example JSON lookups for ingestion, contract validation, provenance and SIEM enrichment labs.
-
-**Security telemetry contracts:** [Sigma/Elastic/Wazuh detection content validation](../IncidentResponse/SIEM/detection-content-validation.md) provides expected event-field and timestamp checks; [rtl_433 passive lab](../SDR/rtl433-passive-telemetry-lab.md) provides an illustrative synthetic radio telemetry schema. Ingest each event source separately with provenance.
-
-## 🔄 Data Pipeline Lifecycle
-
-```mermaid
-flowchart LR
-    S[Source data] --> I[Ingest]
-    I --> T[Transform]
-    T --> Q{Quality checks}
-    Q -->|Pass| D[Store or publish]
-    Q -->|Reject| R[Quarantine and investigate]
-    D --> C[Consumers]
-    C --> O[Observe outcomes and freshness]
-    O -. feedback .-> I
-    G[Security and governance] -. apply across stages .-> I
-    G -.-> T
-    G -.-> D
-```
-
-*Conceptual lifecycle: quality checks may run at multiple stages; security, governance and observability apply across the pipeline. This is a learning map, not a required product architecture.*
+_Last reviewed: 2026-11-11 for directory and navigation presence; individual lab verification dates remain in each guide. The learning path contains 13 guides organized in `Phase1/`, `Phase2/`, and `Phase3/`. All three phase indexes and their linked guides are present in the current repository. Their local verification records do not establish live-service or production deployment testing. This index does not assert a tested production deployment or new execution of the existing Phase 1 labs._
 
 ## 🎯 Purpose
 
@@ -75,31 +45,46 @@ Help practitioners build understandable, reliable, secure, and maintainable data
 - Replacing manual deployment and processing steps with repeatable workflows.
 - Investigating missing records, stale data, duplicates, failed jobs, or unexpected storage growth.
 
----
-
 <a id="contents"></a>
+## 📑 Table Of Contents
 
-## 📋 Table Of Contents
+- [Data Pipeline Lifecycle](#-data-pipeline-lifecycle)
+- [Overview & Scope](#-overview--scope)
+- [Start Here: Choose Your Entry Point](#-start-here-choose-your-entry-point)
+- [Phase 1: Foundations](#-phase-1-foundations)
+- [Secure Data Pipelines](#️-secure-data-pipelines)
+- [Existing Repository Resources](#-existing-repository-resources)
+- [Core Data Engineering Categories](#️-core-data-engineering-categories)
+- [Phase 2: Storage & Integration](#-phase-2-storage--integration)
+- [Phase 3: Operations & Governance](#-phase-3-operations--governance)
+- [Learning Path & Folder Organization](#️-learning-path--folder-organization)
+- [Learning & Implementation Workflow](#-learning--implementation-workflow)
+- [Data Handling & Operational Practices](#-data-handling--operational-practices)
+- [Contributing](#-contributing)
+- [Quick Links](#-quick-links)
+- [Section Status](#-section-status)
+- [See Also](#-see-also)
 
-- [Overview & Scope](#overview)
-- [Start Here: Choose Your Entry Point](#start-here)
-- [Phase 1: Foundations](#phase-1)
-- [Secure Data Pipelines](#secure-pipelines)
-- [Existing Repository Resources](#existing-resources)
-- [Core Data Engineering Categories](#categories)
-- [Phase 2: Storage & Integration](#phase-2)
-- [Phase 3: Operations & Governance](#phase-3)
-- [Learning Path & Folder Organization](#future-documents)
-- [Learning & Implementation Workflow](#workflow)
-- [Data Handling & Operational Practices](#data-handling)
-- [Contributing](#contributing)
-- [Quick Links](#quick-links)
-- [Section Status](#section-status)
+## 🔄 Data Pipeline Lifecycle
 
----
+```mermaid
+flowchart LR
+    S[Source data] --> I[Ingest]
+    I --> T[Transform]
+    T --> Q{Quality checks}
+    Q -->|Pass| D[Store or publish]
+    Q -->|Reject| R[Quarantine and investigate]
+    D --> C[Consumers]
+    C --> O[Observe outcomes and freshness]
+    O -. feedback .-> I
+    G[Security and governance] -. apply across stages .-> I
+    G -.-> T
+    G -.-> D
+```
+
+*Conceptual lifecycle: quality checks may run at multiple stages; security, governance and observability apply across the pipeline. This is a learning map, not a required product architecture.*
 
 <a id="overview"></a>
-
 ## 🎯 Overview & Scope
 
 Data engineering makes data usable by other systems and people. A pipeline may be a small scheduled file import or a distributed stream processing system; the appropriate design depends on the data, latency requirements, failure tolerance, and operating budget.
@@ -115,10 +100,7 @@ This section treats cybersecurity as one application of data engineering. The sa
 
 These areas overlap. Use this section for the data pipeline foundations and the [Incident Response section](../IncidentResponse/README.md) for security investigations and response procedures.
 
----
-
 <a id="start-here"></a>
-
 ## 🚀 Start Here: Choose Your Entry Point
 
 **Building your first command-line tool?** Start with [CLI Programming & Automation](CLI-Programming/README.md) for runnable local examples, language choices, and reusable patterns. Use the [repository script inventory](../Scripts/README.md) to find existing tools.
@@ -136,10 +118,7 @@ Choose an entry point based on the work you need to do.
 then use Phase 3 to plan operation and governance. Apply the relevant concepts to `data_pipelines.md` as you go.
 The applied guide remains a separate security-telemetry project.
 
----
-
 <a id="phase-1"></a>
-
 ## 🟢 Phase 1: Foundations
 
 Five published guides in [`Phase1/`](./Phase1/). Each is self-contained, states its prerequisites, and ends with a **Verification Record** listing the checks actually performed and what remains unverified.
@@ -178,10 +157,7 @@ Guides 2 and 3 can be read in either order. Guide 4 assumes both. Guide 5 assume
 > [!NOTE]
 > The labs use SQLite to avoid requiring a database server; confirm that your Python installation includes `sqlite3`. Each guide flags where the patterns differ on PostgreSQL, MySQL, or SQL Server, and the Verification Record states which engine was actually tested.
 
----
-
 <a id="secure-pipelines"></a>
-
 ## 🛡️ Secure Data Pipelines
 
 ### 🔐 [Secure Data Pipelines & Security Automation](./data_pipelines.md)
@@ -204,10 +180,7 @@ The applied security guide in this section connects six practical capabilities i
 > [!NOTE]
 > The guide distinguishes runnable local exercises, configuration templates, and further integration work. Read its [verification record](./data_pipelines.md#verification-record) for the checks performed and the deployment steps that remain unverified.
 
----
-
 <a id="existing-resources"></a>
-
 ## 📚 Existing Repository Resources
 
 These documents already exist elsewhere in the repository. Link to them for their established subject areas rather than duplicating their content here.
@@ -233,10 +206,7 @@ These documents already exist elsewhere in the repository. Link to them for thei
 **Scope of this index review:** Repository file paths were checked and existing resource descriptions retained.
 This does not certify every command, dependency version, or deployment claim inside those separate documents.
 
----
-
 <a id="categories"></a>
-
 ## 🗂️ Core Data Engineering Categories
 
 | Category | Learning Focus | Starting Point |
@@ -258,10 +228,7 @@ This does not certify every command, dependency version, or deployment claim ins
 The [Ansible material](./data_pipelines.md#9-automate-deployments-with-ansible) and the orchestration guide address
 different responsibilities.
 
----
-
 <a id="phase-2"></a>
-
 ## 🟡 Phase 2: Storage & Integration
 
 Four completed guides belong in [`Phase2/`](Phase2/README.md). The supplied phase package contains the files
@@ -278,10 +245,7 @@ linked below; they are no longer proposed document outlines.
 the Parquet extension requires PyArrow and is marked unexecuted. HTTP and CDC examples simulate transport behavior.
 The orchestration exercise is a teaching runner, not a deployed scheduling service.
 
----
-
 <a id="phase-3"></a>
-
 ## 🔵 Phase 3: Operations & Governance
 
 Four completed guides belong in [`Phase3/`](Phase3/README.md), extending the earlier foundations into
@@ -298,11 +262,9 @@ day-to-day operation and recovery.
 Live monitoring, remote CI, real access policies, deletion, offsite recovery, and production recovery targets
 remain deployment-specific validation work, not claims made by these exercises.
 
----
-
 <a id="future-documents"></a>
-
-## 🧭 Learning Path & Folder Organization
+<a id="-learning-path--folder-organization"></a>
+## 🗺️ Learning Path & Folder Organization
 
 | Phase | Folder | Guides | Outcome |
 | --- | --- | --- | --- |
@@ -321,10 +283,7 @@ Keep the existing index capitalization: Phase 1 uses `README.md`; Phases 2 and 3
 Future additions should fill a demonstrated gap, include observable success and failure cases,
 and state exactly what was verified. The original three-phase document list is now covered.
 
----
-
 <a id="workflow"></a>
-
 ## 🚀 Learning & Implementation Workflow
 
 | Step | Action | Deliverable | Related Guide |
@@ -354,10 +313,7 @@ and state exactly what was verified. The original three-phase document list is n
 - **API ingestion:** Exercise pagination and checkpoints, then demonstrate recovery after an interrupted run. The [API & File Ingestion](./Phase2/api_file_ingestion.md) lab exercises the recovery policy with simulated pages;
 live API behavior requires a separate adapter test.
 
----
-
 <a id="data-handling"></a>
-
 ## 🔐 Data Handling & Operational Practices
 
 - Use synthetic or sanitized samples in public documentation and tests.
@@ -371,10 +327,7 @@ live API behavior requires a separate adapter test.
 > [!CAUTION]
 > Quarantined records inherit the classification of their source. A reject file assembled from security logs or customer data carries the same handling obligations as the original, and the fact that a record failed validation does not make it non-sensitive. See [quarantine and reject handling](./Phase1/data_quality_schema_contracts.md#9-quarantine-and-reject-handling).
 
----
-
 <a id="contributing"></a>
-
 ## 🤝 Contributing
 
 Contributions can extend the general foundations, add small reproducible labs, or improve links to existing repository material.
@@ -391,10 +344,7 @@ Contributions can extend the general foundations, add small reproducible labs, o
 8. When placing a guide in a phase subfolder, check that its relative links account for the extra directory level.
 9. Update the [master index](../README.md) when adding a new guide or major section.
 
----
-
 <a id="quick-links"></a>
-
 ## 🔗 Quick Links
 
 ### 🟢 Phase 1 Foundations
@@ -429,10 +379,7 @@ Contributions can extend the general foundations, add small reproducible labs, o
 - [🏠 Homelab](../Homelab/README.md)
 - [📖 Glossary](../GLOSSARY.md)
 
----
-
 <a id="section-status"></a>
-
 ## 📊 Section Status
 
 | Item | Status |
@@ -468,6 +415,13 @@ From the repository root, run `python3 -B tools/run_data_labs.py` (or `py -3 -B 
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+## 📎 See Also
+
+- **Data-store documentation:** [Curated external technical docs](../Documentation/curated-technical-docs.md) includes [PostgreSQL](https://www.postgresql.org/docs/current/) and [Redis](https://redis.io/docs/latest/) for reliable query/telemetry references. For containerized lab services, use the [Docker operational cheat sheet](../ContainerSecurity/docker-cli-operations-reference.md).
+- **Algorithm foundations:** [Computational Foundations](../Algorithms/README.md) covers indexed search, sorting, streams, compression, complexity, and deterministic offline labs; see [Search & Indexing](../Algorithms/search-sorting-and-indexing.md), [Detection & Streaming](../Algorithms/detection-and-recommendations.md), and [cryptographic hashing, integrity & Merkle trees](../Algorithms/cryptography-parallels.md#8-integrity-merkle-trees-signed-updates--forensics) for telemetry and provenance connections.
+- **Suggested data-source practice:** [Security API Catalog & Cookbook](../Documentation/security-public-api-catalog.md) provides authorized read-only security feeds and example JSON lookups for ingestion, contract validation, provenance and SIEM enrichment labs.
+- **Security telemetry contracts:** [Sigma/Elastic/Wazuh detection content validation](../IncidentResponse/SIEM/detection-content-validation.md) provides expected event-field and timestamp checks; [rtl_433 passive lab](../SDR/rtl433-passive-telemetry-lab.md) provides an illustrative synthetic radio telemetry schema. Ingest each event source separately with provenance.
 
 ---
 

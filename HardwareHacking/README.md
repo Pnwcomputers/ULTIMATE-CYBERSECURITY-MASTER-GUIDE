@@ -4,22 +4,6 @@
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Physical trust reading:** [Stealing the Network defensive controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) connects RFID, device trust and badge lifecycle to evidence and authorized audits.
-
-**Start here**
-
-| Resource | Best for |
-|---|---|
-| [Circuit design](./CircuitDesign/README.md) | Low-voltage embedded design and wiring |
-| [Choose device firmware](../Documentation/device-firmware-list.md) | Board-first compatibility and limitations |
-| [Portable device checkouts](../Documentation/portable-device-checkouts.md) | Hardware and field-work references |
-| [Development techniques](../Programming/development-techniques.md) | Maintainable firmware and automation |
-
-
-**Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md).
-
-[Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
-
 <div align="center">
 
 **Physical and electronic attack techniques against embedded systems, microcontrollers, SoCs, and cryptographic hardware**
@@ -34,18 +18,66 @@
 
 ---
 
-**Adjacent embedded-security research:** [Awesome Embedded and IoT](https://github.com/fkie-cad/awesome-embedded-and-iot-security), [h4cker hardware](https://github.com/The-Art-of-Hacking/h4cker/tree/master/cybersecurity-domains/hardware-embedded-security) and [project routing](../Documentation/awesome-hacking-collections-integration.md).
+## 🎯 Purpose
 
+Index and navigation hub for the Hardware Hacking section - covering physical and electronic attack techniques against embedded systems: JTAG/SWD/UART debug access, fault injection (voltage, clock, EM, laser), side-channel analysis (SPA, DPA, CPA), firmware extraction, and the hardware tools used in each category.
 
-**Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
+## ⚙️ Function
 
-## Circuit Design & Device Engineering
+Links to five chapter guides (threat modeling, electrical fundamentals, fault injection, power analysis theory, power analysis practicals) and seven device guides (Bus Pirate, Bit Pirate, GreatFET One, JTAGulator, LA1010 logic analyzer, HiLetgo logic analyzer, T48 IC programmer). Includes attack category taxonomy, bench equipment reference, and tool ecosystem overview.
+
+## 🏆 Goal
+
+Serve as the entry point for hardware security work - helping practitioners find the right chapter or tool guide for their current task without reading the full guide linearly.
+
+## 📋 When To Use
+
+- Starting a hardware security assessment: choose the right chapter and tool for your target
+- Identifying which hardware tool to use for a given protocol or attack type
+- Onboarding to hardware hacking: read chapters in order, then reference tool files for specific devices
+
+## 📑 Table Of Contents
+
+- [Start Here](#-start-here)
+- [Circuit Design & Device Engineering](#-circuit-design--device-engineering)
+- [Expanded Device & Firmware Coverage](#-expanded-device--firmware-coverage)
+- [Dedicated Firmware Labs](#-dedicated-firmware-labs)
+- [SBCs, Pi HATs, Radio Modules & Capture Interfaces](#-sbcs-pi-hats-radio-modules--capture-interfaces)
+- [Firmware Catalog & Installers](#-firmware-catalog--installers)
+- [Overview](#-overview)
+- [High-Profile Hardware Security Case Studies](#-high-profile-hardware-security-case-studies)
+- [Automotive & Medical Device Security](#-automotive--medical-device-security)
+- [Chapter Guides](#-chapter-guides)
+- [Hak5 USB & Wireless Assessment Workflows](#-hak5-usb--wireless-assessment-workflows)
+- [Device Setup & Usage Guides](#-device-setup--usage-guides)
+- [Attack Categories](#-attack-categories)
+- [Bench Equipment Reference](#-bench-equipment-reference)
+- [Tool Ecosystem](#️-tool-ecosystem)
+- [Security & Legal Disclaimer](#️-security--legal-disclaimer)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [See Also](#-see-also)
+
+## 🚀 Start Here
+
+| Resource | Best for |
+|---|---|
+| [Circuit design](./CircuitDesign/README.md) | Low-voltage embedded design and wiring |
+| [Choose device firmware](../Documentation/device-firmware-list.md) | Board-first compatibility and limitations |
+| [Portable device checkouts](../Documentation/portable-device-checkouts.md) | Hardware and field-work references |
+| [Development techniques](../Programming/development-techniques.md) | Maintainable firmware and automation |
+
+<a id="circuit-design--device-engineering"></a>
+## 🔌 Circuit Design & Device Engineering
 
 Start with the [Circuit Design guide](./CircuitDesign/README.md) to build a low-voltage embedded board. It covers power, charging, USB-C data and PD, display and storage interfaces, programming, PCB tools and first-board testing.
 
 See [Wiring, Network Connectors & Data Cables](./CircuitDesign/README.md#wiring-network-connectors--data-cables) for copper and fiber links, USB-C and Thunderbolt, bench harnesses, and data and write blockers. The dedicated [Cable Selection & Signal Integrity guide](./CircuitDesign/cable-selection-and-signal-integrity.md) covers reach, attenuation, AV and RF connectors, and verification by installation type.
 
-## Expanded Device & Firmware Coverage
+<a id="expanded-device--firmware-coverage"></a>
+## 📟 Expanded Device & Firmware Coverage
 
 | Resource | Description / Boundary |
 |---|---|
@@ -54,7 +86,8 @@ See [Wiring, Network Connectors & Data Cables](./CircuitDesign/README.md#wiring-
 | [The Black Wire Maker's Technical Reference Guide](https://valleytech-black-wire-guide.pages.dev/) | Board pinouts, GPIO diagrams, wiring references and manufacturer documentation for Raspberry Pi, ESP32, Arduino and related embedded boards. |
 | [ESP Terminator](../Documentation/esp-terminator.md) | General catalog/uploader selection and recovery checks. |
 
-## Dedicated Firmware Labs
+<a id="dedicated-firmware-labs"></a>
+## 🧪 Dedicated Firmware Labs
 
 | Resource | Role & Compatibility Boundary |
 |---|---|
@@ -64,7 +97,8 @@ See [Wiring, Network Connectors & Data Cables](./CircuitDesign/README.md#wiring-
 | [Evil-M5 Field Labs](../Documentation/evil_m5.md#evil-m5-firmware-qualification--authorized-deployment-labs) | Cardputer/ADV and other M5Stack target setup, eight safe RF/BLE/HID and defensive lab exercises. |
 | [LAB5 MonsterC5 / JanOS](../Documentation/microcontroller_wifi_testing.md#lab5-c5-monster--projectzero-janos-field-assessment) | Distinct C5 radio, Cardputer/Tab5/Flipper apps, verified update path and eight tests. |
 
-## SBCs, Pi HATs, Radio Modules & Capture Interfaces
+<a id="sbcs-pi-hats-radio-modules--capture-interfaces"></a>
+## 📟 SBCs, Pi HATs, Radio Modules & Capture Interfaces
 
 | Companion Guide | Purpose |
 |---|---|
@@ -72,44 +106,15 @@ See [Wiring, Network Connectors & Data Cables](./CircuitDesign/README.md#wiring-
 | [Passive BLE Scanning & Packet Sniffing](../Documentation/bluetooth-passive-scanning-sniffing.md) | Passive/active requests, BlueZ HCI vs raw RF, privacy |
 | [LAN TAPs & Network Visibility](../Documentation/network-taps-and-packet-visibility.md) | Great Scott Throwing Star, passive/active copper/fiber and Proxmox IDS capture |
 
-## Firmware Catalog & Installers
+<a id="firmware-catalog--installers"></a>
+## 💾 Firmware Catalog & Installers
 
 | Resource | Description |
 |---|---|
 | [ESP32 & Related Firmware Catalog](../Documentation/esp32-security-firmware-catalog.md) | Primary upstream projects, supported targets, use-cases & dated activity notes |
 | [Firmware Web Flashers](../Documentation/firmware-web-flashers.md) | Dedicated installers plus a separate multi-device/multi-firmware reference |
 
-## 🎯 Purpose
-Index and navigation hub for the Hardware Hacking section - covering physical and electronic attack techniques against embedded systems: JTAG/SWD/UART debug access, fault injection (voltage, clock, EM, laser), side-channel analysis (SPA, DPA, CPA), firmware extraction, and the hardware tools used in each category.
-
-## ⚙️ Function
-Links to five chapter guides (threat modeling, electrical fundamentals, fault injection, power analysis theory, power analysis practicals) and seven device guides (Bus Pirate, Bit Pirate, GreatFET One, JTAGulator, LA1010 logic analyzer, HiLetgo logic analyzer, T48 IC programmer). Includes attack category taxonomy, bench equipment reference, and tool ecosystem overview.
-
-## 🏆 Goal
-Serve as the entry point for hardware security work - helping practitioners find the right chapter or tool guide for their current task without reading the full guide linearly.
-
-## 📋 When To Use
-- Starting a hardware security assessment: choose the right chapter and tool for your target
-- Identifying which hardware tool to use for a given protocol or attack type
-- Onboarding to hardware hacking: read chapters in order, then reference tool files for specific devices
-
----
-
-## 📋 Table Of Contents
-
-- [Overview](#-overview)
-- [Hardware Security Case Studies](#high-profile-hardware-security-case-studies)
-- [Chapter Guides](#-chapter-guides)
-- [Device Setup & Usage Guides](#-device-setup--usage-guides)
-- [Attack Categories](#-attack-categories)
-- [Bench Equipment Reference](#-bench-equipment-reference)
-- [Tool Ecosystem](#️-tool-ecosystem)
-- [Security & Legal Disclaimer](#️-security--legal-disclaimer)
-- [Resources](#-resources)
-
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 Hardware security assessment includes physical access, debug interfaces, firmware, power traces, timing, and electromagnetic emissions. Physical access may create opportunities that are unavailable through a remote network path, but actual risk depends on the target design, exposed interfaces, attacker resources, and existing controls.
 
@@ -128,9 +133,8 @@ This section organizes study from threat modeling and electrical fundamentals th
 - 🛡️ Countermeasures: Silicon-level, firmware-level, and physical protections
 - 📟 **Device-specific guides**: Setup, connection, and usage tutorials for common hardware hacking tools.
 
----
-
-## High-Profile Hardware Security Case Studies
+<a id="high-profile-hardware-security-case-studies"></a>
+## 📰 High-Profile Hardware Security Case Studies
 
 The [Case Studies Index](../CaseStudies/README.md) gives sourced reports with research timelines, practical limitations and **defensive** responses. Use it alongside the bench guides; a disclosed flaw must not be treated as proof that the particular equipment in front of you is affected.
 
@@ -143,14 +147,13 @@ The [Case Studies Index](../CaseStudies/README.md) gives sourced reports with re
 | [DirecTV DSS Cards & Black Sunday](../CaseStudies/hardware/directv-dss-smart-card-black-sunday.md) | Smart-card authorization & countermeasure recovery | [Threat Modeling](Chapter1.md) |
 | [Xerox DocuColor Tracking Dots](../CaseStudies/hardware/xerox-docucolor-machine-identification-code.md) | Hidden physical-output metadata & privacy | [OPSEC](../OPSEC/README.md) |
 
-## Automotive & Medical Device Security
+<a id="automotive--medical-device-security"></a>
+## 🚗 Automotive & Medical Device Security
 
 | Guide | Scope |
 |---|---|
 | [Automotive & CAN Bus Security](./automotive-can-bus-security.md) | In-vehicle buses, attack surfaces, UN R155/R156, ISO/SAE 21434, the BIS connected-vehicle rule, and a virtual-CAN lab |
 | [Medical Device Security](./medical-device-security.md) | FDA Section 524B and premarket guidance, SBOMs, and protecting devices in clinics |
-
----
 
 ## 📂 Chapter Guides
 
@@ -192,9 +195,8 @@ flowchart TD
 
 *Conceptual method-selection diagram. Side-channel measurements may reveal sensitive data; interface access may change device state; fault injection intentionally perturbs operation and may permanently damage hardware.*
 
----
-
-## Hak5 USB & Wireless Assessment Workflows
+<a id="hak5-usb--wireless-assessment-workflows"></a>
+## 🦆 Hak5 USB & Wireless Assessment Workflows
 
 The existing [Bash Bunny payload guide](../Scripts/Bash/BashBunny/README.md#authorized-field-assessment-labs--deployment-examples), [USB Rubber Ducky compilation guide](../Scripts/Ducky/README.md#authorized-hid-injection-field-exercises), and [WiFi Pineapple Mark VII section](../Wardriving/README.md#wifi-pineapple-mark-vii--authorized-wireless-security-assessment) now include authorized deployment labs, detection, troubleshooting and reporting. They remain in their established sections to avoid duplicating instructions. [Pico-Ducky](./pico-ducky-lab.md) is distinct from Hak5 hardware.
 
@@ -274,8 +276,6 @@ Detailed documentation, reference links, and step-by-step usage tutorials for sp
 | **[HiLetgo.md](./HiLetgo.md)** | Setup and usage for the specific HiLetgo analyzer; confirm its revision, software support, sample-rate mode and electrical limits. |
 | **[T48_TL866-3G.md](./T48_TL866-3G.md)** | Programmer guide; supported parts, packages, voltages, and adapters depend on the exact [manufacturer device-list entry](https://www.xgecu.com/MiniPro/T48_List.txt). |
 
----
-
 ## ⚡ Attack Categories
 
 ### Fault Injection (Active)
@@ -316,8 +316,6 @@ For ChipWhisperer examples, see the [capture API](https://chipwhisperer.readthed
 | **[SPI](https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all)** | SCLK, MOSI, MISO, CS | Access depends on the connected peripheral, protection state and electrical compatibility | flashrom, [Bus Pirate](./BusPirate.md), supported programmer |
 | **[I²C](https://learn.sparkfun.com/tutorials/i2c/all)** | SDA, SCL | Access depends on attached device, bus topology, voltage and authorization | i2ctools, [Bus Pirate](./BusPirate.md) |
 
----
-
 ## 🔬 Bench Equipment Reference
 
 Select instruments by target voltage, signal bandwidth, probe loading, isolation, connector, support status, and manufacturer safety limits. Product names below are examples to research, not recommendations; included adapters, capabilities and pricing change by model and region.
@@ -345,7 +343,6 @@ Select instruments by target voltage, signal bandwidth, probe loading, isolation
 | **[JTAGulator](https://grandideastudio.com/portfolio/security/jtagulator/)** | [Device guide](./JTAGulator.md) | Identify candidate debug signals on supported, owner-approved boards; not a guarantee of access |
 | **[Glasgow](https://github.com/GlasgowEmbedded/glasgow)** | [Project documentation](https://github.com/GlasgowEmbedded/glasgow) | Scriptable interface exploration; check current hardware, software and voltage support |
 | **[GreatFET One](https://greatscottgadgets.com/greatfet/one/)** | [Device guide](./GreatFETone.md) | Multi-purpose USB and logic interface; confirm installed firmware supports the required feature |
-
 
 ## 🛠️ Tool Ecosystem
 
@@ -384,8 +381,6 @@ Select instruments by target voltage, signal bandwidth, probe loading, isolation
 | [**lascar**](https://github.com/Ledger-Donjon/lascar) | Flexible SCA framework (Ledger) | Free/OSS |
 | [**SCARR**](https://github.com/decryptofy/scarr) | Side-channel analysis framework (Oregon State) | Free/OSS |
 | **NumPy / SciPy / Matplotlib** | Trace processing, filtering, visualization | Free/OSS |
-
----
 
 ## ⚠️ Security & Legal Disclaimer
 
@@ -468,8 +463,6 @@ ALWAYS:
 
 **Destructive USB surge devices (e.g. "USB Killer"):** these devices charge internal capacitors from the USB port's power and then discharge a high-voltage pulse (published figures are roughly −200 V) back into the host's USB data lines, repeating while connected. They are sold as surge-protection test tools; they are designed to physically damage unprotected hardware and do not demonstrate a data-security weakness. Treat them as destructive test equipment outside normal assessment scope. Use one only against owner-supplied, sacrificial hardware under explicit written approval, never on client or shared equipment. ([Background](https://en.wikipedia.org/wiki/USB_killer))
 
----
-
 ## 🤝 Contributing
 
 To contribute to the Hardware Hacking section:
@@ -480,8 +473,6 @@ To contribute to the Hardware Hacking section:
 4. Add electrical and physical safety warnings for hands-on procedures
 5. Note the exact tool model, firmware version, and OS environment tested
 6. Submit a pull request with a description of the contribution
-
----
 
 ## 📚 Resources
 
@@ -516,8 +507,6 @@ To contribute to the Hardware Hacking section:
 | **REcon** | Reverse engineering: significant hardware content |
 | **USENIX Security** | Academic security: regular hardware security papers |
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -530,8 +519,6 @@ To contribute to the Hardware Hacking section:
 - [📚 Documentation](../Documentation/README.md)
 - [🔒 OPSEC Guidelines](../OPSEC/README.md)
 
----
-
 ## 📊 Repository Statistics
 
 ```
@@ -542,11 +529,9 @@ Reviewed: November 2026
 📝 Status: Active & Growing
 ```
 
----
+<a id="related-files"></a>
+## 📎 See Also
 
-<div align="center">
-
-## Related Files
 - [../Documentation/Locksport.md](../Documentation/Locksport.md) - Physical lock bypass: complements hardware debug access in full red-team physical assessments
 - [../Documentation/bruce_firmware.md](../Documentation/bruce_firmware.md) - Bruce firmware: NFC/RFID and sub-GHz attacks on the wireless protocols used by embedded targets
 - [../Documentation/flipper_zero_guide.md](../Documentation/flipper_zero_guide.md) - Flipper Zero: RFID/NFC/sub-GHz tool for the RF-adjacent attack surface of embedded devices
@@ -557,8 +542,15 @@ Reviewed: November 2026
 - [../Mobile/README.md](../Mobile/README.md) - Mobile security section (HID/BadUSB via NetHunter is a mobile hardware attack vector)
 - [../CAD/README.md](../CAD/README.md) - CAD & 3D printing: design printed probe holders, test fixtures, PCB carriers and device enclosures; [mock up boards and connectors](../CAD/OpenSCAD/03-mockups-and-fit-checks.md) before printing; [moving fixtures and mechanisms](../CAD/OpenSCAD/07-mechanical-movements.md) such as a toggle clamp for pogo-pin test beds
 - [../Mobile/mobile_pentest_sop.md](../Mobile/mobile_pentest_sop.md) - Mobile pentest SOP (HID and BadUSB attack procedures)
+- **Physical trust reading:** [Stealing the Network defensive controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) connects RFID, device trust and badge lifecycle to evidence and authorized audits.
+- **Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md).
+- **Nearby pages:** [Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
+- **Adjacent embedded-security research:** [Awesome Embedded and IoT](https://github.com/fkie-cad/awesome-embedded-and-iot-security), [h4cker hardware](https://github.com/The-Art-of-Hacking/h4cker/tree/master/cybersecurity-domains/hardware-embedded-security) and [project routing](../Documentation/awesome-hacking-collections-integration.md).
+- **Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
 
 ---
+
+<div align="center">
 
 **📖 Use These Techniques Responsibly: Authorization is MANDATORY**
 

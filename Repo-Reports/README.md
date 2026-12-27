@@ -17,11 +17,11 @@
 
 ---
 
-> Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md). Dated audit, review and remediation records for the repository itself, plus the maintainer process documents, kept apart from the reader guides.
-
 ## 🎯 Purpose
 
 Collects the repository's own audit findings, review logs and remediation plans in one place, so readers can find the history of corrections without it cluttering the root.
+
+Dated audit, review and remediation records for the repository itself, plus the maintainer process documents, kept apart from the reader guides.
 
 ## ⚙️ Function
 
@@ -36,6 +36,12 @@ Make past review decisions traceable while making clear which document is curren
 - You want to know why a section was changed, removed or labeled the way it is.
 - You are planning a new review and want to see what earlier passes covered and left open.
 - You need the canonical-source decisions recorded in the audit report.
+
+## 📑 Table Of Contents
+
+- [Reports](#-reports)
+- [Folders](#️-folders)
+- [See Also](#-see-also)
 
 ## 📂 Reports
 
@@ -57,7 +63,8 @@ Make past review decisions traceable while making clear which document is curren
 > [!NOTE]
 > For the current verification process, use the [Repository Verification & Content Completeness Protocol](maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md). The reports above are dated records, not current certifications.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Repository Verification & Content Completeness Protocol](maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
 - [Lab, SIEM/EDR & Hardware Verification Matrix](../Documentation/LAB-VERIFICATION-MATRIX.md)
