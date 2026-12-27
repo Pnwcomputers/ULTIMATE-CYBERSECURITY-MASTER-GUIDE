@@ -6,7 +6,7 @@
 
 <div align="center">
 
-**Field manual for SEESII NanoVNA-H (HW3.7) and NanoVNA-H4 (V4.4): 
+**Field manual for SEESII NanoVNA-H (HW3.7) and NanoVNA-H4 (V4.4):
 Antenna testing, impedance matching, cable fault location, and defensible RF measurement**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md) · [SDR & RF Section](../README.md)*
@@ -19,13 +19,6 @@ Antenna testing, impedance matching, cable fault location, and defensible RF mea
 </div>
 
 ---
-
-| Resource | Description |
-|---|---|
-| [NanoVNA Field Card](./07-quick-reference.md) | Compact measurement workflow reference |
-| [Cheat Sheet & Reference Index](../../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | Related technical quick-reference material |
-
-Confirm calibration, cables, fixtures and model frequency limits before measurements.
 
 ## 🎯 Purpose
 
@@ -52,23 +45,33 @@ Move from an RF symptom to a documented, defensible result: calibrate at a state
 
 > **Instrument protection:** Physically disconnect every transmitter before connecting a NanoVNA. Use a DC block on any system that might carry bias-tee voltage, and discharge static from outdoor antennas. The commonly cited maximum input is **+10 dBm** — one hundredth of a watt — and the receive path is unprotected. See [Safe Workflows](#safe-workflows).
 
----
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
-## Table Of Contents
+- [Start Here](#-start-here)
+- [Guides In This Subsection](#-guides-in-this-subsection)
+- [Choose A Starting Point](#-choose-a-starting-point)
+- [The 60-Second Version](#-the-60-second-version)
+- [Hardware & Coverage](#-hardware--coverage)
+- [Tooling](#️-tooling)
+- [Safe Workflows](#️-safe-workflows)
+- [Scope & Legal Boundaries](#️-scope--legal-boundaries)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Subsection Inventory & Maintenance](#-subsection-inventory--maintenance)
+- [See Also](#-see-also)
 
-- [Guides in This Subsection](#guides-in-this-subsection)
-- [Choose a Starting Point](#choose-a-starting-point)
-- [The 60-Second Version](#the-60-second-version)
-- [Hardware and Coverage](#hardware-and-coverage)
-- [Tooling](#tooling)
-- [Safe Workflows](#safe-workflows)
-- [Scope and Legal Boundaries](#scope-and-legal-boundaries)
-- [Contributing](#contributing)
-- [Resources](#resources)
-- [Related Repository Material](#related-repository-material)
-- [Subsection Inventory and Maintenance](#subsection-inventory-and-maintenance)
+## 🚀 Start Here
 
-## Guides In This Subsection
+| Resource | Description |
+|---|---|
+| [NanoVNA Field Card](./07-quick-reference.md) | Compact measurement workflow reference |
+| [Cheat Sheet & Reference Index](../../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md) | Related technical quick-reference material |
+
+Confirm calibration, cables, fixtures and model frequency limits before measurements.
+
+<a id="guides-in-this-subsection"></a>
+## 📂 Guides In This Subsection
 
 | Guide | Level | Focus |
 |---|---|---|
@@ -87,7 +90,8 @@ Move from an RF symptom to a documented, defensible result: calibrate at a state
 
 > **Included tooling:** [`tools/s1pdiff.py`](tools/README.md) analyses a Touchstone `.s1p` sweep and compares one against an archived baseline, with scriptable exit codes for unattended monitoring.
 
-## Choose A Starting Point
+<a id="choose-a-starting-point"></a>
+## 🧭 Choose A Starting Point
 
 | What you need to do | Start here | Follow with |
 |---|---|---|
@@ -100,7 +104,8 @@ Move from an RF symptom to a documented, defensible result: calibrate at a state
 | Compare today's sweep to last year's | [tools/](tools/README.md) | The baseline-library workflow in [06 §6.10](06-cables-filters-other-uses.md). |
 | Write measurements into a customer report | [12](12-sources-and-scope.md) | The suggested report language in §12.4. |
 
-## The 60-Second Version
+<a id="the-60-second-version"></a>
+## ⚡ The 60-Second Version
 
 1. **Set the frequency span first.** A calibration is valid only across the span it was taken on.
 2. **Calibrate with the exact cables and adapters you will measure through.** The calibration plane is wherever you put the standards, not the front panel.
@@ -111,7 +116,8 @@ Move from an RF symptom to a documented, defensible result: calibrate at a state
 7. **Reactance and resistance are separate problems.** Cancelling reactance does not match an impedance.
 
 <a id="hardware-and-coverage"></a>
-## Hardware & Coverage
+<a id="hardware--coverage"></a>
+## 📟 Hardware & Coverage
 
 | Unit | Role | Limits to check on your own hardware |
 |---|---|---|
@@ -132,7 +138,8 @@ Move from an RF symptom to a documented, defensible result: calibrate at a state
 
 > **Specifications above are unverified for these listings.** Point counts, slot counts, battery, SD card, the 9 kHz lower limit, and maximum input power vary by production batch and firmware. Run the checklist in [12 §12.2](12-sources-and-scope.md#122-first-session-verification-checklist) and correct the tables to match your units. This subsection is meant to be edited.
 
-## Tooling
+<a id="tooling"></a>
+## 🛠️ Tooling
 
 | Tool | Role | Notes |
 |---|---|---|
@@ -143,9 +150,8 @@ Move from an RF symptom to a documented, defensible result: calibrate at a state
 
 Record the sweep span, point count, calibration plane, cables, adapters, and firmware version with every capture. An archived sweep without that metadata cannot be compared to anything later.
 
----
-
-## Safe Workflows
+<a id="safe-workflows"></a>
+## 🛡️ Safe Workflows
 
 ![NanoVNA measurement workflow and calibration reference plane](../../assets/diagrams/nanovna-calibration-plane.svg)
 
@@ -185,7 +191,8 @@ No dip means the wrong span, insufficient resolution, a disconnected element, or
 - [ ] Recheck after locking and weatherproofing; both change the result.
 
 <a id="scope-and-legal-boundaries"></a>
-## Scope & Legal Boundaries
+<a id="scope--legal-boundaries"></a>
+## ⚖️ Scope & Legal Boundaries
 
 **These procedures characterize input impedance match at low test power.** That boundary matters when results reach a customer report.
 
@@ -203,9 +210,8 @@ No dip means the wrong span, insufficient resolution, a disconnected element, or
 
 Mounting, grounding, bonding, lightning protection, and work at height are governed by applicable codes and site procedure, not by this documentation. See [LEGAL.md](../../LEGAL.md) for repository-wide terms. Materials are provided **as is**, without a guarantee of compatibility, accuracy, hardware safety, or suitability for an engagement.
 
----
-
-## Contributing
+<a id="contributing"></a>
+## 🤝 Contributing
 
 Contributions should be reproducible, sourced, and suitable for education or authorized professional work.
 
@@ -227,7 +233,8 @@ Contributions should be reproducible, sourced, and suitable for education or aut
 
 **Not accepted in this subsection:** procedures that require transmitting without authorization, instructions presented as guaranteed hardware specifications without verification, or measurement claims that overstate what a reflection sweep establishes.
 
-## Resources
+<a id="resources"></a>
+## 📚 Resources
 
 <a id="project-and-firmware"></a>
 ### Project & Firmware
@@ -250,22 +257,9 @@ Contributions should be reproducible, sourced, and suitable for education or aut
 - [ARRL amateur licensing information](https://www.arrl.org/getting-licensed).
 - [Target Frequencies & Protocols MASTER LIST](../target_frequencies_protocols.md) — band and protocol reference for choosing a sweep span.
 
-## Related Repository Material
-
-| Resource | Relationship |
-|---|---|
-| [Main repository](../../README.md) | Top-level navigation. |
-| [SDR & RF section index](../README.md) | Parent section: SDR, RF, NFC/RFID, Sub-GHz. |
-| [SDR Fundamentals](../sdr.md) | Antenna and RF front-end theory that this subsection measures in practice. |
-| [HackRF Spectrum Audits](../hackrf.md) | Survey work that depends on a validated receive chain. |
-| [Target Frequencies & Protocols](../target_frequencies_protocols.md) | Band references for selecting sweep spans. |
-| [HackRF Audit Playbook](../../PlayBooks/HackRFAuditPlayBook.md) | Engagement procedure; antenna verification fits its preparation phase. |
-| [Space Security](../../SpaceSecurity/README.md) | Satellite reception — antenna and feedline quality dominate results. |
-| [Hardware Hacking](../../HardwareHacking/README.md) | Embedded and PCB antenna work referenced in [10](10-antenna-types-and-special-cases.md). |
-| [Repository terms](../../LEGAL.md) | Repository-wide terms and use requirements. |
-
 <a id="subsection-inventory-and-maintenance"></a>
-## Subsection Inventory & Maintenance
+<a id="subsection-inventory--maintenance"></a>
+## 🔧 Subsection Inventory & Maintenance
 
 | Item | Current inventory |
 |---|---|
@@ -289,6 +283,21 @@ Contributions should be reproducible, sourced, and suitable for education or aut
 [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE) · [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
 </div>
+
+<a id="related-repository-material"></a>
+## 📎 See Also
+
+| Resource | Relationship |
+|---|---|
+| [Main repository](../../README.md) | Top-level navigation. |
+| [SDR & RF section index](../README.md) | Parent section: SDR, RF, NFC/RFID, Sub-GHz. |
+| [SDR Fundamentals](../sdr.md) | Antenna and RF front-end theory that this subsection measures in practice. |
+| [HackRF Spectrum Audits](../hackrf.md) | Survey work that depends on a validated receive chain. |
+| [Target Frequencies & Protocols](../target_frequencies_protocols.md) | Band references for selecting sweep spans. |
+| [HackRF Audit Playbook](../../PlayBooks/HackRFAuditPlayBook.md) | Engagement procedure; antenna verification fits its preparation phase. |
+| [Space Security](../../SpaceSecurity/README.md) | Satellite reception — antenna and feedline quality dominate results. |
+| [Hardware Hacking](../../HardwareHacking/README.md) | Embedded and PCB antenna work referenced in [10](10-antenna-types-and-special-cases.md). |
+| [Repository terms](../../LEGAL.md) | Repository-wide terms and use requirements. |
 
 ---
 

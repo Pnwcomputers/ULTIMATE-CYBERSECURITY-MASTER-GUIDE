@@ -18,40 +18,40 @@
 
 ---
 
-**Containerized honeypot operations:** Review [Docker/Compose diagnostics and cleanup precautions](../../ContainerSecurity/docker-cli-operations-reference.md) before changing T-Pot or other Docker-backed deception deployments. Persistent alert/data volumes need a tested backup and recovery plan.
-
 ## 🎯 Purpose
+
 Index for the Honeypots sub-section for self-hosted deception-technology build guides, so a blue teamer can deploy a low-noise, high-signal decoy layer alongside the traffic-based detection covered elsewhere in this repo.
 
 ## ⚙️ Function
+
 Links to a full build guide per platform; full install, real dependency/installer gotchas from actual builds, service configuration, alerting, and log analysis. Plus guidance on how a honeypot fits alongside IDS/IPS and SIEM.
 
 ## 🏆 Goal
+
 Enable a practitioner to stand up a working honeypot that reliably logs attacker interaction, on hardware as modest as a Raspberry Pi, without repeating the installer dead-ends a real build already ran into.
 
 ## 📋 When To Use
+
 - Standing up a honeypot for the first time and deciding which platform to use
 - An installer "succeeds" but nothing is actually running or logging
 - Deciding what to do with a spare device on your network
 - Looking for a low-effort, high-confidence detection source to complement Suricata/Zeek or a wireless IDS
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [Platform Comparison](#️-platform-comparison)
 - [Deployment Guides](#-deployment-guides)
-- [DIY Hardware and Wazuh Reporting](#diy-hardware-and-wazuh-reporting)
-- [How This Fits With IDS/IPS and SIEM](#-how-this-fits-with-idsips-and-siem)
+  - [DIY Hardware & Wazuh Reporting](#diy-hardware-and-wazuh-reporting)
+- [How This Fits With IDS/IPS & SIEM](#-how-this-fits-with-idsips--siem)
 - [Deployment Workflow](#-deployment-workflow)
-- [⚠️ Security Notes](#️-security-notes)
+- [Security Notes](#️-security-notes)
 - [Contributing](#-contributing)
 - [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 **Historical deception case:** [Stalking the Wily Hacker](../../CaseStudies/stalking-the-wily-hacker.md) connects Stoll's decoy documents to modern isolated honeytokens, monitoring and containment tradeoffs.
 
@@ -64,8 +64,6 @@ This sub-section favors **hands-on, from-a-real-build detail** where it exists; 
 > replace, the guides in [../IDS&IPS/](../IDS%26IPS/readme.md). Start there for
 > traffic-based detection, and add a honeypot here for a decoy layer.
 
----
-
 ## 🗂️ Platform Comparison
 
 | Platform | Type | Resource Footprint | Captures / Emulates |
@@ -75,8 +73,6 @@ This sub-section favors **hands-on, from-a-real-build detail** where it exists; 
 | 🕷️ **[Dionaea](./dionaea.md)** | Low-interaction, payload-focused | Low (Docker) | FTP, SMB, MySQL, MSSQL, TFTP, MQTT, SIP, Memcached — captures the actual **malware payload** dropped by an exploit, not just the connection |
 | 🍯🐝 **[HoneyPi](./honeypi.md)** | Low-interaction | Very low — runs on a Pi | Port-scan detection (via PSAD), FTP, Telnet, VNC — built for **internal**-network placement rather than internet-facing decoys |
 | 🐳 **[T-Pot](./tpot.md)** | Multi-platform (20+ honeypots at once) | High — 8-16 GB RAM, 128+ GB disk | Cowrie and Dionaea plus many more (ConPot, Honeytrap, ADBHoney, Heralding, Log4Pot, and more; not OpenCanary or HoneyPi), with Elastic Stack dashboards and an attack map bundled in |
-
----
 
 ## 📚 Deployment Guides
 
@@ -139,8 +135,6 @@ Want to correlate honeypot hits with everything else?
 
 A honeypot is a **complement**, not a substitute, for traffic-based detection — it only sees traffic aimed directly at it, not the rest of your network. Confirm suspicious contacts against inventory and scan schedules before escalating.
 
----
-
 ## 🚀 Deployment Workflow
 
 ```text
@@ -173,8 +167,6 @@ A honeypot is a **complement**, not a substitute, for traffic-based detection �
        tests and misconfigurations before alleging malicious intent.
 ```
 
----
-
 ## ⚠️ Security Notes
 
 ```text
@@ -203,8 +195,6 @@ A honeypot is a **complement**, not a substitute, for traffic-based detection �
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 🤝 Contributing
 
 Contributions from blue teamers and deception-technology practitioners are welcome.
@@ -221,8 +211,6 @@ Contributions from blue teamers and deception-technology practitioners are welco
 3. Note explicitly if a "popular" tool didn't work cleanly for you and what did instead — that's often the most useful part.
 4. Submit a PR describing the defensive value.
 
----
-
 ## 📚 Resources
 
 - **OpenCanary GitHub:** <https://github.com/thinkst/opencanary>
@@ -234,8 +222,6 @@ Contributions from blue teamers and deception-technology practitioners are welco
 - **The Honeynet Project:** <https://www.honeynet.org/>
 - **MITRE ATT&CK (mapping attacker behavior seen in honeypot logs):** <https://attack.mitre.org/>
 
----
-
 ## 🔗 Quick Links
 
 - [⬅️ Incident Response section](../README.md)
@@ -245,6 +231,10 @@ Contributions from blue teamers and deception-technology practitioners are welco
 - [🚷 Unauthorized Access Investigation playbook](../../PlayBooks/unauth_access.md)
 - [🎯 Deliberately vulnerable systems & practice ranges](../../Documentation/vulnerable-lab-targets.md) — the *target* counterpart to these decoys
 - [🏠 Main Repository](../../README.md)
+
+## 📎 See Also
+
+- **Containerized honeypot operations:** Review [Docker/Compose diagnostics and cleanup precautions](../../ContainerSecurity/docker-cli-operations-reference.md) before changing T-Pot or other Docker-backed deception deployments. Persistent alert/data volumes need a tested backup and recovery plan.
 
 ---
 

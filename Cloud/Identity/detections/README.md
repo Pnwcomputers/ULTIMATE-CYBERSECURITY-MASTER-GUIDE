@@ -1,10 +1,14 @@
-# Identity Detections for Entra ID, AWS & Google Cloud
+<a id="identity-detections-for-entra-id-aws--google-cloud"></a>
+
+# 🪪 Identity Detections for Entra ID, AWS & Google Cloud
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**Sigma identity detections checked against synthetic events**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
 
@@ -15,22 +19,20 @@
 
 ---
 
-**Related reading:** [Cloud identity incident response](../identity-incident-response.md)
-
-**Section index:** [Cloud Identity Security](../README.md)
-
 _Last reviewed: 2026-11-28 (44 of 44 cases passed in CI run 46223278498; synthetic events only)_
-
-**Prerequisites:** [Cloud security index](../../README.md) · [Detection Engineering index](../../../IncidentResponse/DetectionEngineering/README.md) · [Rule conversion & field mapping](../../../IncidentResponse/DetectionEngineering/rule-conversion-and-field-mapping.md) · Python 3.12 for a local run.
 
 > [!IMPORTANT]
 > **Scope & safety:** these rules were checked with sigma-cli, converted with pinned pySigma backends, and the converted sqlite queries were run with Python's `sqlite3` against **synthetic, illustrative events**. No Microsoft, AWS or Google tenant or account was queried, and no SIEM ran the Splunk or Loki queries. The events use reserved or documentation values for addresses and accounts: RFC 5737 addresses, `example.test` email domains, the AWS documentation account `111122223333` and AWS's documented example principal ID. Other names, such as the GitHub owner `example-org`, the GCP project `example-project` and the all-zero-prefix Entra object IDs, are made up but are not formally reserved. A pass here does not show that a provider emits these exact records in your environment. Read each rule against your own log schema before deploying it.
 
-## Purpose
+**Prerequisites:** [Cloud security index](../../README.md) · [Detection Engineering index](../../../IncidentResponse/DetectionEngineering/README.md) · [Rule conversion & field mapping](../../../IncidentResponse/DetectionEngineering/rule-conversion-and-field-mapping.md) · Python 3.12 for a local run.
+
+<a id="purpose"></a>
+## 🎯 Purpose
 
 These rules are starting detections for high-value identity changes and sign-ins in Microsoft Entra ID, AWS CloudTrail and Google Cloud audit logs. Each one has golden conversion output for three backends, synthetic events that should and should not match, and a CI job that reruns all of it with exact tool pins.
 
-## Function
+<a id="function"></a>
+## ⚙️ Function
 
 [`run_detections.py`](./run_detections.py) reads [`manifest.json`](./manifest.json) and runs these cases:
 
@@ -41,17 +43,32 @@ These rules are starting detections for high-value identity changes and sign-ins
 
 It writes an evidence manifest with the tool versions, the `pip freeze` list, the SHA-256 of every input, and expected against observed output for each case. It exits non-zero on any mismatch.
 
-## Goal
+<a id="goal"></a>
+## 🏆 Goal
 
 Give reviewers a reproducible record of what each rule converts to, plus a small regression net. A changed backend, pipeline or rule shows up as a golden diff instead of a silent change in a deployed query.
 
-## When To Use
+<a id="when-to-use"></a>
+## 📋 When To Use
 
 - Adapt one of these rules for a SIEM that a supported pySigma backend targets.
 - Change a rule and confirm that its conversions and the synthetic match set still behave as expected.
 - Upgrade sigma-cli, pySigma or a backend and review exactly how the generated queries change.
 
-## Rules
+## 📑 Table Of Contents
+
+- [Rules](#-rules)
+- [Layout](#️-layout)
+- [Run In CI](#-run-in-ci)
+- [Run Locally](#-run-locally)
+- [Expected Results](#-expected-results)
+- [Observed CI Evidence](#-observed-ci-evidence)
+- [Evidence Interpretation](#-evidence-interpretation)
+- [Limitations](#️-limitations)
+- [See Also](#-see-also)
+
+<a id="rules"></a>
+## 📏 Rules
 
 | Rule file | Data source & fields | ATT&CK | Prerequisites (per provider docs) |
 | --- | --- | --- | --- |
@@ -80,7 +97,8 @@ Two rules use Sigma placeholders (`|expand`). [`pipelines/identity_placeholders_
 
 [`pipelines/splunk_identity_index_example.yml`](./pipelines/splunk_identity_index_example.yml) adds placeholder `index=` conditions per logsource. It declares `allowed_backends: [splunk]`. The index names are not real Splunk add-on defaults.
 
-## Layout
+<a id="layout"></a>
+## 🗂️ Layout
 
 | Path | Content |
 | --- | --- |
@@ -94,7 +112,8 @@ Two rules use Sigma placeholders (`|expand`). [`pipelines/identity_placeholders_
 | `requirements-identity-detections.txt` | Exact `==` pins |
 | `evidence/ci-run-<id>.json` | Evidence downloaded from a CI run, named by run ID |
 
-## Run in CI
+<a id="run-in-ci"></a>
+## 🤖 Run In CI
 
 [`.github/workflows/identity-detections.yml`](../../../.github/workflows/identity-detections.yml) runs on pull requests and pushes that touch this folder, the test module or the workflow. It also accepts `workflow_dispatch`. Its push trigger has no branch filter, like `guide-tests.yml`, so a feature branch gets a run before it has a pull request. The job takes these steps on `ubuntu-24.04` with Python 3.12:
 
@@ -104,7 +123,8 @@ Two rules use Sigma placeholders (`|expand`). [`pipelines/identity_placeholders_
 
 `guide-tests.yml` runs the same test module without the skip, so evidence that no longer matches the committed inputs fails there.
 
-## Run Locally
+<a id="run-locally"></a>
+## 💻 Run Locally
 
 ```bash
 python3 -m venv .venv-identity
@@ -117,11 +137,13 @@ python -B -m unittest tools/tests/test_identity_detections.py -v
 
 A local run writes `evidence_origin: local-observed`. Only CI output (`ci-observed`) is committed. After changing a rule or pipeline, run `run_detections.py --update-goldens` and review the golden diff before committing it.
 
-## Expected Results
+<a id="expected-results"></a>
+## 📊 Expected Results
 
 `manifest.json` defines 44 cases: 1 rule check, 27 conversions (9 rules × 3 targets), 9 sqlite evaluations and 7 negative or documented-behavior cases. Each rule has at least one `match` event and one near-miss `no-match` event.
 
-## Observed CI Evidence
+<a id="observed-ci-evidence"></a>
+## 🧾 Observed CI Evidence
 
 Evidence: [`evidence/ci-run-46223278498.json`](./evidence/ci-run-46223278498.json), downloaded from the `identity-detections-evidence-46223278498` artifact of [CI run 46223278498](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46223278498) (commit `3970677`).
 
@@ -176,14 +198,16 @@ Evidence: [`evidence/ci-run-46223278498.json`](./evidence/ci-run-46223278498.jso
 | `negative-convert-unhandled-placeholder` | negative | rc 1 | observed pass |
 | `negative-convert-pipeline-wrong-backend` | negative | rc 2 | observed pass |
 
-## Evidence Interpretation
+<a id="evidence-interpretation"></a>
+## 🔍 Evidence Interpretation
 
 - A `convert` pass means the pinned backend produced exactly the golden text. It does not mean the query is correct for your data or runs in your SIEM.
 - A `sqlite-eval` pass means the stdlib `sqlite3` engine, running the query sigma generated in that run, returned exactly the events marked `match`. The events are illustrative: they contain only the fields the rule needs plus some context, and they are not captured provider records.
 - A `negative` pass means sigma-cli failed (or, for the documented case, succeeded) with the expected exit code and message.
 - `summary.input_hashes_match` and `summary.package_pins_match` confirm that the inputs and the installed tool versions matched the manifest.
 
-## Limitations
+<a id="limitations"></a>
+## ⚠️ Limitations
 
 - **No KQL or Elastic output.** pysigma-backend-kusto 1.0.1 and pysigma-backend-elasticsearch 2.1.1 require pySigma below 2.0, so this pin set cannot install them. Sentinel and Elastic users must translate by hand.
 - **Loki output is not deployable as written.** pySigma-backend-loki 0.16.0 hard-codes `{job="logstash"} | json` for `product: azure` and `{job=~".+"} | logfmt` for everything else. CloudTrail and Cloud Audit Logs are JSON, so the AWS and GCP Loki goldens record the backend's behavior rather than a working query.
@@ -197,17 +221,16 @@ Evidence: [`evidence/ci-run-46223278498.json`](./evidence/ci-run-46223278498.jso
   - *AssumeRoleWithWebIdentity from an unexpected subject* needs `responseElements.provider` (shown in AWS's example of a successful call). No AWS example of a refused AssumeRoleWithWebIdentity was checked, so attempts the trust policy denied may carry no `responseElements` and go unmatched. Pair the rule with an `errorCode` search if failed attempts matter.
 - **Pins.** Packages are pinned by version, not by hash, and transitive dependencies are recorded in the evidence but not pinned. `pySigma-validators-sigmahq` is left out on purpose, because version 0.30.0 downloads taxonomy data from GitHub at runtime.
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Azure & Entra ID security](../../azure.md): role planes, consent attacks and logging coverage
 - [AWS security](../../aws.md#hardening--detection): IAM hardening and detection
 - [GCP security](../../gcp.md): IAM, service accounts and audit coverage
 - [Unauthorized access playbook](../../../PlayBooks/unauth_access.md): identity incident response steps
 - [Wazuh + Suricata canary lab](../../../IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md): the engine-verified lab this layout follows
-
----
-
-[⬅️ Cloud index](../../README.md) | [Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+- **Related reading:** [Cloud identity incident response](../identity-incident-response.md)
+- **Section index:** [Cloud Identity Security](../README.md)
 
 ---
 

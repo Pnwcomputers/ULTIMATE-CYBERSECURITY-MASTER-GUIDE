@@ -7,8 +7,8 @@
 <div align="center">
 
 **Store data deliberately, ingest it reliably, coordinate the work, and consume changes safely**
-
 *Storage & Formats • API & File Ingestion • Orchestration • Streaming & CDC*
+**[Data Engineering Overview](../README.md) · [Phase 1 Foundations](../Phase1/)**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
@@ -16,13 +16,11 @@
 ![Level](https://img.shields.io/badge/Level-Intermediate-darkgreen?style=for-the-badge)
 ![Labs](https://img.shields.io/badge/Local_Labs-4_Verified-purple?style=for-the-badge)
 
-**[Data Engineering Overview](../README.md) · [Phase 1 Foundations](../Phase1/)**
-
 </div>
 
 ---
 
-_Reviewed: 2026-09-11. Four local labs executed with Python 3.12.14 and SQLite 3.53.1. See each guide for its verification scope. Live services and the optional Parquet extension were not exercised._
+_Last reviewed: 2026-09-11. Four local labs executed with Python 3.12.14 and SQLite 3.53.1. See each guide for its verification scope. Live services and the optional Parquet extension were not exercised._
 
 ## 🎯 Purpose
 
@@ -43,24 +41,19 @@ Help practitioners make a defensible statement about completeness, freshness, re
 - Turning independent scripts into a scheduled dependency workflow.
 - Evaluating CDC, streaming state, late records, or historical replay.
 
----
-
 <a id="contents"></a>
+## 📑 Table Of Contents
 
-## 📋 Table Of Contents
-
-- [Guide Index](#guides)
-- [Prerequisites & Learning Path](#learning-path)
-- [Lab Workflow](#labs)
-- [Engineering Boundaries](#boundaries)
-- [Completion Checklist](#checklist)
-- [Repository Organization](#organization)
-- [Contributing & Next Steps](#next)
-
----
+- [Guide Index](#-guide-index)
+- [Prerequisites & Learning Path](#-prerequisites--learning-path)
+- [Lab Workflow](#-lab-workflow)
+- [Engineering Boundaries](#️-engineering-boundaries)
+- [Completion Checklist](#-completion-checklist)
+- [Repository Organization](#-repository-organization)
+- [Contributing & Next Steps](#-contributing--next-steps)
+- [See Also](#-see-also)
 
 <a id="guides"></a>
-
 ## 📚 Guide Index
 
 | Order | Guide | Coverage | Local lab |
@@ -70,10 +63,7 @@ Help practitioners make a defensible statement about completeness, freshness, re
 | 3 | [Workflow Orchestration](./workflow_orchestration.md) | Schedules, dependencies, retries, concurrency, parameters, backfills, separation of concerns | Local dependency runner, bounded workers, retry, publication gate, and overlap refusal |
 | 4 | [Streaming & Change Data Capture](./streaming_cdc.md) | CDC, snapshots, event time, ordering, duplicates, deletes, late records, replay, compatibility | One-partition state/progress transaction, replay, deletion protection, and late-event simulation |
 
----
-
 <a id="learning-path"></a>
-
 ## 🧭 Prerequisites & Learning Path
 
 Work through [Phase 1](../Phase1/) first, especially [Python Processing](../Phase1/python_data_processing.md), [SQL & Data Modeling](../Phase1/sql_data_modeling.md), [ETL & ELT](../Phase1/etl_elt_pipeline_design.md), and [Quality & Contracts](../Phase1/data_quality_schema_contracts.md).
@@ -82,10 +72,7 @@ The suggested Phase 2 order follows the table above. Storage establishes publica
 
 Core labs require Python 3.10+; database labs require the Python `sqlite3` module. Only Python 3.12.14 was tested here. No server, cloud account, broker, or credentials are needed. The optional Parquet example requires PyArrow and is explicitly marked unexecuted.
 
----
-
 <a id="labs"></a>
-
 ## 🧪 Lab Workflow
 
 ![Reliable data pipeline ingestion validation transformation storage and recovery](../../assets/diagrams/data-pipeline-reliability.svg)
@@ -101,10 +88,7 @@ Core labs require Python 3.10+; database labs require the Python `sqlite3` modul
 
 The scripts use temporary directories and clean up their generated artifacts. They are embedded in the Markdown documents; this section is not a preinstalled application. HTTP responses and CDC events are simulated, and the orchestration lab is a local teaching runner.
 
----
-
 <a id="boundaries"></a>
-
 ## 🛠️ Engineering Boundaries
 
 | Boundary | Question to answer |
@@ -116,10 +100,7 @@ The scripts use temporary directories and clean up their generated artifacts. Th
 | Stream to current state | What prevents a stale event from undoing a newer state? |
 | Retained history to replay | Are source bytes, contracts, and transformation versions available? |
 
----
-
 <a id="checklist"></a>
-
 ## ✅ Completion Checklist
 
 - [ ] Distinguish a storage system, file format, query engine, and table format.
@@ -137,10 +118,7 @@ The scripts use temporary directories and clean up their generated artifacts. Th
 - [ ] Define late-record and incompatible-schema policies.
 - [ ] Identify which guarantees still require a live-system test.
 
----
-
 <a id="organization"></a>
-
 ## 📁 Repository Organization
 
 | Folder | Role |
@@ -151,17 +129,18 @@ The scripts use temporary directories and clean up their generated artifacts. Th
 
 All four Phase 2 guides use sibling links and `../Phase1/` for prerequisites. This directory's canonical index is `README.md` (case-sensitive on Linux). Phase 3 is already published; see [Pipeline Observability](../Phase3/pipeline_observability.md), [Testing & CI/CD](../Phase3/pipeline_testing_cicd.md), [Governance & Lineage](../Phase3/data_governance_lineage.md), and [Backup & Replay](../Phase3/data_recovery_replay.md).
 
----
-
 <a id="next"></a>
-
 ## 🤝 Contributing & Next Steps
 
 Contribute reproducible corrections with synthetic inputs, runtime versions, expected behavior, and observed output. Keep claims in the Verification Record limited to checks actually executed.
 
 Apply these patterns to [Secure Data Pipelines & Security Automation](../data_pipelines.md), or return to the [Data Engineering overview](../README.md) for the broader roadmap. The parent index now links all three published phases; verify cross-links whenever a phase guide changes.
 
-**[⬆ Back to Contents](#contents) · [← Data Engineering Overview](../README.md) · [Repository Home](../../README.md)**
+## 📎 See Also
+
+- [Phase 1: Foundations](../Phase1/README.md)
+- [Phase 3: Operations & Governance](../Phase3/README.md)
+- [Secure Data Pipelines & Security Automation](../data_pipelines.md)
 
 ---
 

@@ -1,10 +1,14 @@
-# Software Supply-Chain Tooling Lab
+<a id="software-supply-chain-tooling-lab"></a>
+
+# 🔗 Software Supply-Chain Tooling Lab
 
 <!-- section-navigation -->
 [Parent Section](../../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**SBOM, vulnerability, signing and workflow checks on known inputs**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
 
@@ -17,12 +21,13 @@
 
 _Last reviewed: 2026-11-28 (26 of 26 cases passed in CI run 46226817429; synthetic, illustrative fixtures only)_
 
-**Prerequisites:** [Software supply-chain assessment](../../software-supply-chain-assessment.md) · [Container security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
-
 > [!IMPORTANT]
 > **Scope & safety:** every case runs a pinned tool against **synthetic, illustrative fixtures** committed in this folder: a one-line Python `requirements.txt` in a vulnerable and a patched version, a generated one-layer OCI image, a short text artifact and two sample workflow files. The tools run inside `unshare -rn`, a network namespace with no interfaces up, and the first case checks that a connection to the RFC 5737 address `192.0.2.1` fails there. Signing uses throwaway key pairs created in a temporary directory and a signing config with no transparency log, so nothing is written to Rekor or Fulcio. The only data download is the Grype vulnerability database, fetched by the CI workflow before the tools run. URLs in the fixtures use `example.test`. Scan only projects, images and repositories you are authorized to assess.
 
-## Purpose
+**Prerequisites:** [Software supply-chain assessment](../../software-supply-chain-assessment.md) · [Container security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
+
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Record what five pinned supply-chain tools actually do on known inputs, so the guidance in the [assessment workflow](../../software-supply-chain-assessment.md) can point at observed exit codes and output instead of documentation alone:
 
@@ -31,13 +36,36 @@ Record what five pinned supply-chain tools actually do on known inputs, so the g
 - **Cosign** signs and verifies a blob with a key pair, and attests SLSA provenance for it, with no transparency log.
 - **zizmor** and **actionlint** lint a deliberately unsafe and a hardened GitHub Actions workflow sample.
 
-## Function
+<a id="function"></a>
+## ⚙️ Function
 
 [`run_lab.py`](./run_lab.py) reads [`manifest.json`](./manifest.json) and runs each case with the real tool. It compares the exit code and the parsed output with the case's expectation, then writes an evidence manifest. The manifest holds the tool versions, the SHA-256 of every input, the expected and observed result per case, and the Grype database status. The runner exits non-zero on any mismatch, tool error, input hash mismatch or tool version that differs from the pin. With `--require-complete`, a case that did not run also fails.
 
 [`install_tools.py`](./install_tools.py) downloads the pinned Syft, Grype, Cosign and actionlint release assets from GitHub. It checks each asset against the SHA-256 in `manifest.json` before unpacking, and refuses any mismatch. zizmor is installed from PyPI with `pip --require-hashes` through [`requirements-supply-chain.txt`](./requirements-supply-chain.txt).
 
-## Layout
+## 🏆 Goal
+
+See what each tool reports on known-good and known-bad inputs, so its findings and gaps are easier to judge in a real pipeline.
+
+## 📋 When To Use
+
+- Learning how SBOM, vulnerability, signing and workflow-linting tools behave
+- Checking a claim in the [assessment workflow](../../software-supply-chain-assessment.md) against observed output
+- Comparing a new tool version with the recorded results
+
+## 📑 Table Of Contents
+
+- [Layout](#️-layout)
+- [Run In CI](#-run-in-ci)
+- [Run Locally](#-run-locally)
+- [Expected Results](#-expected-results)
+- [Observed CI Evidence](#-observed-ci-evidence)
+- [Evidence Interpretation](#-evidence-interpretation)
+- [Limitations](#️-limitations)
+- [See Also](#-see-also)
+
+<a id="layout"></a>
+## 🗂️ Layout
 
 | Path | Content |
 | --- | --- |
@@ -66,7 +94,8 @@ The sample workflows live here, not in `.github/workflows`, so GitHub never runs
 
 The Syft, Grype and Cosign releases also publish a Sigstore bundle for their checksums file (`*_checksums.txt.sigstore.json`). The actionlint 1.7.12 release has no such bundle, only `actionlint_1.7.12_checksums.txt`. Verifying the bundles needs the public Sigstore TUF repository, so this lab pins the asset hashes instead and does not verify any signatures.
 
-## Run in CI
+<a id="run-in-ci"></a>
+## 🤖 Run In CI
 
 [`.github/workflows/supply-chain-lab.yml`](../../../.github/workflows/supply-chain-lab.yml) runs on pull requests and pushes that touch this folder, the test module or the workflow, and on `workflow_dispatch`. Its push trigger has no branch filter, like `guide-tests.yml`, so a feature branch gets a run before it has a pull request. It has `permissions: contents: read`, uses no secrets and requests no `id-token`. On `ubuntu-24.04` with Python 3.12 it does the following:
 
@@ -78,7 +107,8 @@ The Syft, Grype and Cosign releases also publish a Sigstore bundle for their che
 
 `guide-tests.yml` runs the same test module without the skip, so committed evidence that no longer matches the inputs fails there. It runs on every pull request, but on push only when `tools/**` changes: a push that touches only this folder does not trigger it, and the stale-evidence check for this lab has not yet run in CI.
 
-## Run Locally
+<a id="run-locally"></a>
+## 💻 Run Locally
 
 ```bash
 python3 -B ContainerSecurity/labs/supply-chain/install_tools.py --dest /tmp/sc-bin
@@ -94,7 +124,8 @@ python3 -B -m unittest tools/tests/test_supply_chain_lab.py -v
 
 Without a downloaded database, the three database-backed `vuln` cases fail, as they should. Use `--kinds sbom,signing,attestation,lint` to leave them out. A local run writes `evidence_origin: local-observed`, and only CI output (`ci-observed`) is committed.
 
-## Expected Results
+<a id="expected-results"></a>
+## 📊 Expected Results
 
 These are the expectations in `manifest.json`, not observations. The table below them is filled in only from committed CI evidence.
 
@@ -127,7 +158,8 @@ These are the expectations in `manifest.json`, not observations. The table below
 | `lint-actionlint-bad-workflow` | lint | `"github.event.pull_request.title" is potentially untrusted ... [expression]`, exit 1 |
 | `lint-actionlint-good-workflow` | lint | No output, exit 0 |
 
-## Observed CI Evidence
+<a id="observed-ci-evidence"></a>
+## 🧾 Observed CI Evidence
 
 Evidence: [`evidence/ci-run-46226817429.json`](./evidence/ci-run-46226817429.json), downloaded from the `supply-chain-evidence-46226817429` artifact of [CI run 46226817429](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46226817429) (commit `711221d`).
 
@@ -165,7 +197,8 @@ Evidence: [`evidence/ci-run-46226817429.json`](./evidence/ci-run-46226817429.jso
 | `lint-actionlint-bad-workflow` | lint | rc 1, `potentially untrusted ... [expression]` | observed pass |
 | `lint-actionlint-good-workflow` | lint | rc 0, no output | observed pass |
 
-## Evidence Interpretation
+<a id="evidence-interpretation"></a>
+## 🔍 Evidence Interpretation
 
 - An `sbom` pass means the pinned Syft release produced documents with the stated format versions and exactly the listed package URLs. A one-line `requirements.txt` is the simplest case Syft handles. It says nothing about how complete an SBOM of a real project would be.
 - A `vuln` pass depends on the Grype database recorded in the evidence (`grype_db`). A later database can add or withdraw matches. The patched case only shows that this one advisory is absent.
@@ -173,7 +206,8 @@ Evidence: [`evidence/ci-run-46226817429.json`](./evidence/ci-run-46226817429.jso
 - The attestation carries a SLSA provenance predicate written by hand. A valid signature on it does not mean any SLSA Build level was met: that depends on who generated the provenance and how, which a verifier must check separately.
 - A `lint` pass means the tools reported exactly the planted findings on the samples. zizmor's online audits (`impostor-commit`, `known-vulnerable-actions`, `ref-confusion`, `stale-action-refs`) were not run.
 
-## Limitations
+<a id="limitations"></a>
+## ⚠️ Limitations
 
 - **No real images or registries.** The OCI image is a generated two-file layer with a hand-written dpkg status entry. `docker:`, `registry:` and `docker-archive:` sources were not exercised.
 - **Grype database is not pinned.** It is the latest one `grype db update` downloaded during the run. Its status is recorded in the evidence, but a rerun can see a different database.
@@ -182,16 +216,13 @@ Evidence: [`evidence/ci-run-46226817429.json`](./evidence/ci-run-46226817429.jso
 - **Deprecations.** Cosign v3 deprecates `--tlog-upload` in favour of a signing config without transparency-log services. This lab uses only the signing-config form.
 - **Persona.** zizmor ran with its default `regular` persona. A workflow-level `permissions: write-all` on a single-job workflow is reported only under `pedantic`, which is why the sample sets it at job level.
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Software supply-chain assessment](../../software-supply-chain-assessment.md): the engagement workflow these tools support
 - [Container security](../../containers.md#image-security): image review, digest pinning and provenance
 - [Conditional access & workload identities](../../../Cloud/Identity/conditional-access-and-workload-identities.md): cloud-side trust for GitHub Actions OIDC
 - [Identity detections](../../../Cloud/Identity/detections/README.md): the CI evidence layout this lab follows
-
----
-
-[⬅️ Container Security index](../../README.md) | [Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
 
 ---
 

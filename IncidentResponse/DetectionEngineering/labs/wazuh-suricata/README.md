@@ -1,10 +1,14 @@
-# Wazuh & Suricata Canary Detection Lab
+<a id="wazuh--suricata-canary-detection-lab"></a>
+
+# 🐤 Wazuh & Suricata Canary Detection Lab
 
 <!-- section-navigation -->
 [Networking Hub](../../../../Networking/README.md) · [Parent Section](../../README.md) · [Master Index](../../../../README.md) · [Start Here](../../../../START_HERE.md) · [Documentation Index](../../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**Detection rules tested against real engines with synthetic canaries**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
 
@@ -19,13 +23,10 @@ _Last reviewed: 2026-11-28 (20 of 20 fixtures matched in CI run 46219831976; syn
 
 **CI dependency update (2026-12-16):** [Suricata 8.0.9](https://suricata.io/2026/12/15/suricata-8-0-9-released/) was released December 15. The 8.0.8 PPA package was unavailable in run 49857126645 (APT exit 100). The workflow now pins upstream 8.0.9, requires exactly one matching package revision from the signed OISF PPA index, installs that exact revision and checks the engine version. Fresh native-engine results are pending; the November 29 historical evidence below remains 8.0.8.
 
-**Companion extension:** [STN packet and detection lab](../../../../CaseStudies/Stealing-the-Network/packet-detection-lab.md) uses this workflow's pinned manager and detection tools with a separate rule file, fixture set and evidence artifact. Existing 20-case results below do not establish the new lab's engine behavior.
-
-**Dependency maintenance:** [Version constraints and retained archives](../../../../CaseStudies/Stealing-the-Network/dependency-maintenance.md) explains the updated workflow, inventory and remaining offline restore requirements.
-
 **Prerequisites:** [Detection Engineering index](../../README.md) · [Wazuh deployment](../../../SIEM/wazuh.md) · [Suricata + Zeek](../../../IDS%26IPS/suricata+zeek.md) · Python 3.12, Docker and Ubuntu 24.04 for a local engine run.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 This lab gives each engine detection content and synthetic fixtures, then checks that the real engine fires, or stays silent, exactly as the [expectation manifest](./manifest.json) says. Engines covered:
 
@@ -37,7 +38,33 @@ This lab gives each engine detection content and synthetic fixtures, then checks
 > [!IMPORTANT]
 > **Authorization & safety:** every input is a synthetic, benign canary. Addresses come from RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) and names fall under `example.test` or `.invalid`. No fixture is sent over a network: PCAPs are written to disk and replayed with `suricata -r`, and EVE lines go to `wazuh-logtest` through `docker exec`. The Wazuh container publishes no ports, although in CI it keeps Docker's default outbound network access; the workflow's only intended network use is pulling the pinned image and installing packages. Do not point these rules or tools at systems you are not authorized to test.
 
-## Layout
+## ⚙️ Function
+
+Runs committed fixtures through Suricata, Wazuh, Sigma and YARA-X, compares each result with the manifest, and records the observed output from CI.
+
+## 🏆 Goal
+
+Prove that the example detections fire on their positive fixtures and stay silent on the negative ones, for the pinned engine versions.
+
+## 📋 When To Use
+
+- Learning how to test a detection rule before deploying it
+- Adding a rule together with a positive and a negative fixture
+- Checking what the recorded evidence does and does not show
+
+## 📑 Table Of Contents
+
+- [Layout](#️-layout)
+- [Run In CI](#-run-in-ci)
+- [Run Locally](#-run-locally)
+- [Expected Results](#-expected-results)
+- [Observed CI Evidence](#-observed-ci-evidence)
+- [Evidence Interpretation](#-evidence-interpretation)
+- [Limitations](#️-limitations)
+- [See Also](#-see-also)
+
+<a id="layout"></a>
+## 🗂️ Layout
 
 | Path | Content |
 | --- | --- |
@@ -51,7 +78,8 @@ This lab gives each engine detection content and synthetic fixtures, then checks
 | `run_lab.py` | Runs the engines, compares results to `manifest.json`, writes the evidence manifest and exits non-zero on any mismatch |
 | `requirements-lab.txt` | Exact pins for sigma-cli, pySigma, the backend and pipelines, and yara-x |
 
-## Run in CI
+<a id="run-in-ci"></a>
+## 🤖 Run In CI
 
 [`.github/workflows/detection-lab.yml`](../../../../.github/workflows/detection-lab.yml) runs on `ubuntu-24.04`. The runner is pinned by name because `ubuntu-latest` now means 26.04. The workflow takes these steps:
 
@@ -60,7 +88,8 @@ This lab gives each engine detection content and synthetic fixtures, then checks
 3. Install the exact available Suricata 8.0.9 package revision from `ppa:oisf/suricata-stable` (see workflow), plus the pinned Python packages.
 4. Run `run_lab.py --require-complete` and upload `detection-lab-evidence.json` as an artifact.
 
-## Run Locally
+<a id="run-locally"></a>
+## 💻 Run Locally
 
 ```bash
 cd IncidentResponse/DetectionEngineering/labs/wazuh-suricata
@@ -73,7 +102,8 @@ python3 run_lab.py --engines sigma,yara_x --evidence /tmp/lab-evidence.json
 
 For the full run, install Suricata 8.0.9 and start the container the way the workflow does, with no `-p` port flags. Then run `python3 run_lab.py --require-complete --evidence /tmp/full-evidence.json`. The runner refuses to overwrite an existing evidence file.
 
-## Expected Results
+<a id="expected-results"></a>
+## 📊 Expected Results
 
 These are expectations from `manifest.json`, not observations.
 
@@ -105,7 +135,8 @@ The duplicate expectations come from documented or source-read behavior:
 - **Suricata:** the threshold `limit` semantics are from the Suricata 8.0.8 `thresholding.rst`.
 - **Wazuh:** `frequency` is stored as N−2 in `rules.c`. The match loop is `Search_LastSids` in `eventinfo.c`, and `logtest.c` adds the event to the matched rule's list after evaluation. All three files were read at tag v4.14.11.
 
-## Observed CI Evidence
+<a id="observed-ci-evidence"></a>
+## 🧾 Observed CI Evidence
 
 Source: [`evidence/ci-run-46219831976.json`](./evidence/ci-run-46219831976.json), written by [CI run 46219831976](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46219831976) at commit `5e15729` (the pull-request merge ref of `8698df2`, with the Wazuh container on `--network none`) on 2026-11-29T03:21:01+00:00. Summary: 20 pass, 0 fail, 0 error, 0 not run, and every input hash matched. `tools/tests/test_detection_lab.py` fails if a row here disagrees with that file, or if the file goes stale against the current fixture and rule hashes.
 
@@ -145,13 +176,15 @@ What this run also showed:
 - **Suricata malformed checksum:** the replay logged one `anomaly` and one `http` EVE record with no alert. The evidence stores event-type counts only, not the content of those records.
 - **Suricata duplicate:** the replay logged two `http` records and one alert, which matches the threshold `limit` setting.
 
-## Evidence Interpretation
+<a id="evidence-interpretation"></a>
+## 🔍 Evidence Interpretation
 
 - `status: pass` means the engine output equalled the manifest expectation for that synthetic input. `summary.input_hashes_match` confirms that every rule and fixture file, including the generated PCAPs, matched its pinned SHA-256.
 - `engines.wazuh.lab_rules_loaded_match` confirms that the rule file inside the container is byte-identical to the committed one. `repo_digests` records the image digest actually pulled.
 - `evidence_origin` is `ci-observed` only when `GITHUB_RUN_ID` was set. Local runs are `local-observed` and are never committed as CI evidence.
 
-## Limitations
+<a id="limitations"></a>
+## ⚠️ Limitations
 
 - Wazuh is exercised through `wazuh-logtest` only. Agents, `<localfile>` collection, Filebeat, the indexer and the dashboard are not part of the lab.
 - Sigma is checked by validation and conversion only. No Splunk instance runs the converted query, so Sigma has no event-level positive or negative match.
@@ -159,15 +192,14 @@ What this run also showed:
 - The Python packages are pinned by version, not by hash.
 - One malformed case per engine is covered, not every parser failure mode.
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Wazuh synthetic rule validation](../../../../Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md)
 - [Lab verification matrix](../../../../Documentation/LAB-VERIFICATION-MATRIX.md)
 - [YARA-X rule lab](../../../../ReverseEngineering/yara-x-rule-lab.md)
-
----
-
-[Detection Engineering index](../../README.md) · [Main guide](../../../../README.md) · [Legal terms](../../../../LEGAL.md)
+- **Companion extension:** [STN packet and detection lab](../../../../CaseStudies/Stealing-the-Network/packet-detection-lab.md) uses this workflow's pinned manager and detection tools with a separate rule file, fixture set and evidence artifact. Existing 20-case results below do not establish the new lab's engine behavior.
+- **Dependency maintenance:** [Version constraints and retained archives](../../../../CaseStudies/Stealing-the-Network/dependency-maintenance.md) explains the updated workflow, inventory and remaining offline restore requirements.
 
 ---
 

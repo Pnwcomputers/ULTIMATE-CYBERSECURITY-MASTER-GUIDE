@@ -1,4 +1,6 @@
-# Network Architecture & Configuration Handbook
+<a id="network-architecture--configuration-handbook"></a>
+
+# 🏗️ Network Architecture & Configuration Handbook
 
 <!-- section-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
@@ -18,18 +20,13 @@
 
 ---
 
-**Root subject hub:** [Networking & Network Engineering](../../Networking/README.md) connects this handbook to protocols, multivendor CLI, security and reproducible practice.
-
-**Historical security companion:** [Stealing the Network — defensive controls](../../CaseStudies/Stealing-the-Network/tactics-and-controls.md) relates configuration, segmentation, remote access and service dependencies to defensive verification.
-
-
-_Reviewed: 2026-12-15. Primary-source architecture references reviewed. Example plans and drawings are conceptual; no production configuration or hardware validation._
-
-Learn how to design, configure, document and troubleshoot networks from a home office to an enterprise. Use this handbook to choose a starting pattern, then use the [multivendor CLI library](../Network-CLI/README.md) and installed-version documentation for actual device configuration.
+_Last reviewed: 2026-12-15. Primary-source architecture references reviewed. Example plans and drawings are conceptual; no production configuration or hardware validation._
 
 ## 🎯 Purpose
 
 Compare representative architectures, choose the right building blocks and document requirements.
+
+Learn how to design, configure, document and troubleshoot networks from a home office to an enterprise. Use this handbook to choose a starting pattern, then use the [multivendor CLI library](../Network-CLI/README.md) and installed-version documentation for actual device configuration.
 
 ## ⚙️ Function
 
@@ -43,18 +40,17 @@ Translate a network plan into a reviewable, recoverable implementation.
 
 Planning new sites, replacing equipment, evaluating resilience or documenting as-built networks.
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
-| Section | Open |
-|---|---|
-| Choose Your Starting Architecture | [Choose Your Starting Architecture](#choose-your-starting-architecture) |
-| Architecture Selection Matrix | [Architecture Selection Matrix](#architecture-selection-matrix) |
-| Understand the Building Blocks | [Understand the Building Blocks](#understand-the-building-blocks) |
-| DIY & Turnkey Platform Routes | [DIY & Turnkey Platform Routes](#diy--turnkey-platform-routes) |
-| Reference Designs & Standards | [Reference Designs & Standards](#reference-designs--standards) |
-| See Also | [See Also](#see-also) |
+- [Choose Your Starting Architecture](#-choose-your-starting-architecture)
+- [Architecture Selection Matrix](#-architecture-selection-matrix)
+- [Understand The Building Blocks](#-understand-the-building-blocks)
+- [DIY & Turnkey Platform Routes](#️-diy--turnkey-platform-routes)
+- [Reference Designs & Standards](#-reference-designs--standards)
+- [See Also](#-see-also)
 
-## Choose Your Starting Architecture
+<a id="choose-your-starting-architecture"></a>
+## 🧭 Choose Your Starting Architecture
 
 | Resource | What It Covers |
 |---|---|
@@ -70,7 +66,8 @@ Planning new sites, replacing equipment, evaluating resilience or documenting as
 
 These are sixteen representative architectures, not a survey-based ranking. Size is a planning shorthand: a five-person company may have demanding continuity or privacy needs, while a large cloud-first office may have a straightforward LAN. Select for geography, endpoint count, workload, support, recovery goals and regulatory requirements.
 
-## Architecture Selection Matrix
+<a id="architecture-selection-matrix"></a>
+## 📊 Architecture Selection Matrix
 
 | Profile | Choose When | Complexity / Main Limit |
 |---|---|---|
@@ -84,7 +81,8 @@ These are sixteen representative architectures, not a survey-based ranking. Size
 | 2N / HA | Quantified availability and recovery requirements justify duplication | High; common-mode faults and service recovery still matter |
 | Zero trust | Resource-centric authorization across locations | Organization-wide change; not a replacement for physical design |
 
-## Understand the Building Blocks
+<a id="understand-the-building-blocks"></a>
+## 🧱 Understand The Building Blocks
 
 | Term | Purpose |
 |---|---|
@@ -102,7 +100,8 @@ These are sixteen representative architectures, not a survey-based ranking. Size
 
 Logical diagrams show intended connectivity; physical drawings must additionally specify ports, optics, patch panels, rack locations, cable routes and power. Security diagrams must show enforcement and logging paths, which are not always the same as physical links.
 
-## DIY & Turnkey Platform Routes
+<a id="diy--turnkey-platform-routes"></a>
+## 🛠️ DIY & Turnkey Platform Routes
 
 | Need | DIY / Self-Managed Options | Integrated / Commercial Options |
 |---|---|---|
@@ -114,7 +113,8 @@ Logical diagrams show intended connectivity; physical drawings must additionally
 
 These are evaluation routes, not a tested interoperability matrix. Assess exact product model, release, licenses, support lifecycle, operational staffing and existing investment. See the [WAN/5G platform notes](../redundant-network-architecture.md) for multi-WAN and HA specifics, and the [CLI reference](../Network-CLI/README.md) for platform commands.
 
-## Reference Designs & Standards
+<a id="reference-designs--standards"></a>
+## 📚 Reference Designs & Standards
 
 - [Cisco Campus LAN/WLAN design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html)
 - [Cisco Nexus VXLAN BGP EVPN design](https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-vxlan-bgp-evpn-design-and-implementation-guide.html)
@@ -123,7 +123,8 @@ These are evaluation routes, not a tested interoperability matrix. Assess exact 
 - [NIST SP 800-82 Rev. 3 OT Security](https://www.nist.gov/publications/guide-operational-technology-ot-security)
 - [Microsoft Azure hub-and-spoke design](https://learn.microsoft.com/en-us/azure/networking/design-guide/hub-spoke)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Segmentation, DMZ, ACLs & VLANs](../network-segmentation-dmz-acl-vlan.md)
 - [Cabling, fiber & power](../../Cabling/README.md)
@@ -132,10 +133,8 @@ These are evaluation routes, not a tested interoperability matrix. Assess exact 
 - [Network audit playbook](../../PlayBooks/NetworkAuditPlayBook.md)
 - [Network troubleshooting](../Network-CLI/troubleshooting/README.md)
 - [Practice labs](../Network-CLI/labs/README.md)
-
----
-
-[Documentation index](../README.md) · [Master Guide](../../README.md) · [Legal Notice](../../LEGAL.md)
+- **Root subject hub:** [Networking & Network Engineering](../../Networking/README.md) connects this handbook to protocols, multivendor CLI, security and reproducible practice.
+- **Historical security companion:** [Stealing the Network — defensive controls](../../CaseStudies/Stealing-the-Network/tactics-and-controls.md) relates configuration, segmentation, remote access and service dependencies to defensive verification.
 
 ---
 

@@ -1,4 +1,6 @@
-# Netkit — Offline-First Network Review Toolkit
+<a id="netkit--offline-first-network-review-toolkit"></a>
+
+# 🧰 Netkit — Offline-First Network Review Toolkit
 
 <!-- section-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
@@ -20,16 +22,14 @@
 
 _Last reviewed: 2026-12-11_
 
-[Library](../README.md) · [Offline drift lab](../automation-labs.md) · [Python automation](../python-network-automation.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Legal notice](../../../LEGAL.md)
-
-Netkit reviews saved network evidence: inventories, command output, configuration text and rule exports that are already on disk. It uses only the Python standard library, changes nothing on any device and treats missing evidence as unknown instead of healthy.
-
 > [!WARNING]
 > Verified with 71 offline unit tests against synthetic fixtures. The collector and the Linux parsers have also run against one real target: an OpenSSH server in the Linux namespace lab, in the `namespace-lab` job of the Network CLI workflow. It has not been run against any vendor device or production equipment, and its text parsers cover a small set of output layouts. Use it on systems you administer or are authorized to assess.
 
 ## 🎯 Purpose
 
 Provide a standard-library toolkit for reviewing saved network configuration and telemetry.
+
+Netkit reviews saved network evidence: inventories, command output, configuration text and rule exports that are already on disk. It uses only the Python standard library, changes nothing on any device and treats missing evidence as unknown instead of healthy.
 
 ## ⚙️ Function
 
@@ -43,22 +43,21 @@ Turn saved evidence into reviewable facts without treating missing information a
 
 Reviewing snapshots, inventory, routes, VLANs or configuration drift.
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
-| Section | Open |
-|---|---|
-| Quick Start | [Quick Start](#quick-start) |
-| Commands | [Commands](#commands) |
-| Exit Codes | [Exit Codes](#exit-codes) |
-| Snapshot Format | [Snapshot Format](#snapshot-format) |
-| Normalized Facts | [Normalized Facts](#normalized-facts) |
-| Firewall Rule Export | [Firewall Rule Export](#firewall-rule-export) |
-| Backups | [Backups](#backups) |
-| Optional Live Collection | [Optional Live Collection](#optional-live-collection) |
-| Limits & Verification Status | [Limits & Verification Status](#limits--verification-status) |
-| See Also | [See Also](#see-also) |
+- [Quick Start](#-quick-start)
+- [Commands](#️-commands)
+- [Exit Codes](#-exit-codes)
+- [Snapshot Format](#-snapshot-format)
+- [Normalized Facts](#-normalized-facts)
+- [Firewall Rule Export](#-firewall-rule-export)
+- [Backups](#-backups)
+- [Optional Live Collection](#-optional-live-collection)
+- [Limits & Verification Status](#️-limits--verification-status)
+- [See Also](#-see-also)
 
-## Quick Start
+<a id="quick-start"></a>
+## ⚡ Quick Start
 
 Run from this `toolkit` directory with Python 3.10 or later. No packages are installed.
 
@@ -71,7 +70,8 @@ python -m netkit report --inventory fixtures/inventory.json --snapshots fixtures
 
 The fixture run reports two failures, four warnings and one unknown on purpose, so the health command exits with status 2.
 
-## Commands
+<a id="commands"></a>
+## ⌨️ Commands
 
 | Command | What It Reads | What It Reports |
 |---|---|---|
@@ -90,7 +90,8 @@ The fixture run reports two failures, four warnings and one unknown on purpose, 
 
 Add `--json` to any command for machine-readable output.
 
-## Exit Codes
+<a id="exit-codes"></a>
+## 🚦 Exit Codes
 
 | Code | Meaning |
 |---|---|
@@ -100,7 +101,8 @@ Add `--json` to any command for machine-readable output.
 
 Unknown always wins. A run that has both failures and unknowns exits 2, because a partial picture must not be mistaken for a complete one.
 
-## Snapshot Format
+<a id="snapshot-format"></a>
+## 📄 Snapshot Format
 
 A snapshot is one directory per device containing `manifest.json` and the files it names.
 
@@ -126,7 +128,8 @@ A snapshot is one directory per device containing `manifest.json` and the files 
 
 File names in a manifest must be plain names inside the snapshot directory. Paths that point elsewhere are refused.
 
-## Normalized Facts
+<a id="normalized-facts"></a>
+## 🧾 Normalized Facts
 
 Any platform can be reviewed by writing these JSON shapes, for example from a NAPALM getter or a vendor API export. See the [lab-fw1 fixture](fixtures/snapshots/lab-fw1/manifest.json) for a complete example.
 
@@ -142,7 +145,8 @@ Any platform can be reviewed by writing these JSON shapes, for example from a NA
 
 Each top-level key above is stored in its own file. A fact that is absent stays unknown; write an empty list only when the device really has none.
 
-## Firewall Rule Export
+<a id="firewall-rule-export"></a>
+## 🧱 Firewall Rule Export
 
 `firewall-review` reads an ordered rule list that you prepare from a device export. See the [intentionally flawed example](fixtures/firewall/lab-fw1-rules.json) and the [clean example](fixtures/firewall/clean-rules.json).
 
@@ -160,13 +164,15 @@ Each top-level key above is stored in its own file. A fact that is absent stays 
 
 The model is top-down, first match wins. Zones, NAT, application or user identity, schedules and vendor implicit rules are not modelled. A clean result means these specific patterns were not found; it does not show that the policy is safe or that traffic is actually blocked. Confirm with authorized endpoint tests and the vendor's own policy-match tool.
 
-## Backups
+<a id="backups"></a>
+## 💾 Backups
 
 `backup create` copies configuration text that a snapshot already holds into `STORE/DEVICE/TIMESTAMP-HASH/`. Stored files are byte-for-byte copies and are never redacted, because a redacted file cannot restore a device. Protect the store like the configurations themselves: encrypt it, restrict access and keep it out of public repositories. Only `backup diff` output is redacted, and redaction is pattern based, so treat diffs as sensitive too.
 
 Netkit does not restore configurations. Restoring is a platform-specific change that needs approval, a recovery path and the vendor procedure. See [configuration management](../configuration-management.md).
 
-## Optional Live Collection
+<a id="optional-live-collection"></a>
+## 📡 Optional Live Collection
 
 `collect` prints a plan and sends nothing unless every condition below is met.
 
@@ -184,7 +190,8 @@ The collector is covered by mocked tests and by one end-to-end run: [collect-wit
 
 On that real router, `netkit interfaces` and `netkit health` exit 1 because the lab's interfaces carry a small number of dropped packets. That is a finding, not a failure; exit 2 is the code for evidence the toolkit could not read.
 
-## Limits & Verification Status
+<a id="limits--verification-status"></a>
+## ⚠️ Limits & Verification Status
 
 - Results describe saved files at collection time, not the current device state.
 - Text parsers were checked against synthetic fixtures. Real output varies by model and release; an unrecognized layout becomes an unknown finding.
@@ -193,12 +200,14 @@ On that real router, `netkit interfaces` and `netkit health` exit 1 because the 
 - Route lookup ignores VRFs, policy routing, ECMP hashing and firewall behavior.
 - Inventories must not contain credentials. Netkit rejects credential-like keys and never prints their values.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Troubleshooting playbooks](../troubleshooting/README.md) for the manual steps behind each check
 - [Reproducible isolated labs](../labs/README.md) to generate practice evidence safely
 - [Configuration management & drift detection](../configuration-management.md)
 - [Network audit playbook](../../../PlayBooks/NetworkAuditPlayBook.md)
+- **Nearby pages:** [Offline drift lab](../automation-labs.md) · [Python automation](../python-network-automation.md) · [Troubleshooting playbooks](../troubleshooting/README.md)
 
 ---
 

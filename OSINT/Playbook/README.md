@@ -1,10 +1,14 @@
-# OSINT Investigator Playbook — Case Management & Evidence Collection
+<a id="osint-investigator-playbook--case-management--evidence-collection"></a>
+
+# 🕵️ OSINT Investigator Playbook — Case Management & Evidence Collection
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**Case menus, evidence records and honest feature status**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
@@ -15,15 +19,40 @@
 
 ---
 
-_Reviewed: 2026-11-11 against the repository source and regression-test fixtures. **Third-party lookups, installed tool versions, and a full live case were not exercised in this review.**_
+_Last reviewed: 2026-11-11 against the repository source and regression-test fixtures. **Third-party lookups, installed tool versions, and a full live case were not exercised in this review.**_
 
-## Purpose & Scope
+<a id="purpose--scope"></a>
+## 🎯 Purpose
 
 The [core OSINT toolkit](tools_api.md) lists the tools and API services the playbook draws on. The [manual investigation guide](investigation_guide.md) remains the authoritative workflow for planning, authorization, provenance, corroboration, and reporting. The `osint_investigator.sh` Bash menu is a **partially implemented operator toolkit**, not an autonomous investigator or a courtroom-certified evidence system. Optional third-party resources are collected in the [Curated Awesome OSINT List](../awesome-osint-list-curated.md); the Bash menu does **not** automatically run the curated catalog.
 
 Work only on accounts, assets, people, and data you have lawful authorization to investigate. Confirm a provider's terms and data-sharing rules before submitting email addresses, usernames, phone numbers, or IPs to it.
 
-## Actual Feature Status
+## ⚙️ Function
+
+Describes what the `osint_investigator.sh` menu does today, how to start it safely, how evidence is stored, and which features are optional, partial or missing.
+
+## 🏆 Goal
+
+Run lookups whose raw output, status and hashes are kept, and never read a missing or failed lookup as a negative finding.
+
+## 📋 When To Use
+
+- Running an authorized case that needs organized indicators and evidence
+- Checking whether a menu feature works before relying on it
+- Following a manual method instead: use the [investigation guide](investigation_guide.md)
+
+## 📑 Table Of Contents
+
+- [Actual Feature Status](#-actual-feature-status)
+- [Prerequisites & Safe Start](#-prerequisites--safe-start)
+- [IP Lookup: Important Security & Accuracy Change](#️-ip-lookup-important-security--accuracy-change)
+- [Evidence, Privacy & Limitations](#-evidence-privacy--limitations)
+- [Testing & Known Gaps](#-testing--known-gaps)
+- [See Also](#-see-also)
+
+<a id="actual-feature-status"></a>
+## 📊 Actual Feature Status
 
 ![Authorized OSINT case proceeds through scoped indicators, controlled queries, preservation of raw results, and independent review](../../assets/diagrams/osint-case-evidence-provenance.svg)
 
@@ -53,7 +82,8 @@ These statuses come from current source inspection plus the scope of existing lo
 
 **Operator Support:** [FAQ](../docs/FAQ.md) · [Troubleshooting](../docs/TROUBLESHOOTING.md) · [Installation](../docs/INSTALLATION.md). Missing or failed lookups are not negative findings.
 
-## Prerequisites & Safe Start
+<a id="prerequisites--safe-start"></a>
+## 🧰 Prerequisites & Safe Start
 
 Use Bash, Python 3, `curl`, and whichever optional tools you specifically require. The case menu can be explored without installing every OSINT tool. Run as a regular, non-root user in a disposable or carefully controlled workspace.
 
@@ -68,7 +98,8 @@ Interactive flow: **Create New Case → Add Only Approved Indicators → Choose 
 
 The optional `install_dependencies.sh` supports additional programs. **Do not run it through `sudo`**; it refuses root and may request scoped `sudo` for OS packages. Python dependencies are installed into per-tool environments beneath `~/.local/share/osint-investigator/`. Read [PINNING.md](../../Scripts/PINNING.md) and the installer source before approving downloads. Unpinned or unavailable packages can be skipped and reported; a skipped tool cannot be considered a completed lookup.
 
-## IP Lookup: Important Security & Accuracy Change
+<a id="ip-lookup-important-security--accuracy-change"></a>
+## ⚠️ IP Lookup: Important Security & Accuracy Change
 
 The [legacy ip-api adapter](scripts/scammer_audit.sh) is an inert compatibility stub. It skips the request and leaves proxy and hosting results unknown. Use an approved, licensed HTTPS provider if those fields are needed.
 
@@ -76,7 +107,8 @@ The updated workflow requests `https://rdap.org/ip/<IP-address>` with HTTPS-only
 
 **Do not label an RDAP address or registration contact as device geolocation or attacker attribution.** If a separate geolocation provider is needed, document its licensing, API terms, TLS, uncertainty, privacy review and authorization before enabling it in a separate workflow.
 
-## Evidence, Privacy & Limitations
+<a id="evidence-privacy--limitations"></a>
+## 🔒 Evidence, Privacy & Limitations
 
 - Cases are stored beneath `~/OSINT_Cases`; `umask 077` and private JSON files reduce accidental exposure but do not replace an encrypted filesystem, authenticated audit trail, external timestamps, legal holds, or chain-of-custody review.
 - `.case_state.json` replaces the old shell-source state. The old `.case_state` file is refused; re-enter authorized indicators. The data file is validated and not `source`d.
@@ -84,7 +116,8 @@ The updated workflow requests `https://rdap.org/ip/<IP-address>` with HTTPS-only
 - Avoid storing API keys, real personal identifiers, client lists or sensitive evidence in the public repository. Locally configured `api_keys.conf` and `branding.conf` must be trusted user-owned files, not broadly writable. Restrict evidence sharing and retention according to the engagement agreement.
 - Investigators must independently validate vendor findings, search results, attribution, and conclusions. Empty/no-match output is not proof of absence.
 
-## Testing & Known Gaps
+<a id="testing--known-gaps"></a>
+## ✅ Testing & Known Gaps
 
 Local regression fixtures are defined in [`test_osint_investigator.py`](../../tests/hardening/test_osint_investigator.py) and [`test_osint_state_evidence.py`](../../tests/hardening/test_osint_state_evidence.py). The CI [guide-tests workflow](../../.github/workflows/guide-tests.yml) includes these fixtures and checks selected Shell scripts. Tests mock external commands; they do not verify commercial provider terms, API authentication, live internet success, report acceptance by any agency, or the entire installation.
 
@@ -93,6 +126,13 @@ Priorities for actual new development: replace/report unfinished report-menu act
 ---
 
 [Manual Investigation Workflow](investigation_guide.md) · [OSINT Index](../README.md) · [Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Main Index](../../README.md)
+
+## 📎 See Also
+
+- [OSINT Resources](../README.md)
+- [Core toolkit and API services](tools_api.md)
+- [Manual investigation guide](investigation_guide.md)
+- [OSINT scripts](scripts/README.md)
 
 ---
 

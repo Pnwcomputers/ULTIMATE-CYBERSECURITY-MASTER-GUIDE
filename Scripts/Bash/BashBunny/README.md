@@ -1,10 +1,14 @@
-# Bash Bunny Payload Setup Guide
+<a id="bash-bunny-payload-setup-guide"></a>
+
+# 🐰 Bash Bunny Payload Setup Guide
 
 <!-- section-navigation -->
 [Parent Section](../../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**Payload setup, review and authorized lab use for the Hak5 Bash Bunny**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
 
@@ -17,25 +21,47 @@
 
 > **Defensive lab guide:** the repository payloads `cred_harv.txt`, `network_recon.txt`, `sys_prof.txt`, and `windows_exfil.txt` have been retired and replaced with inert notices. Do not use historical collection, credential, shell, or network examples from this guide on a live host. The fixed-text marker is the only keystroke payload; the other labs are observation-only device-policy checks in an isolated environment.
 
-
 ## 🎯 Purpose
+
 Device setup and defensive USB-control review guide for the Hak5 Bash Bunny, with model and firmware boundaries, a fixed-text lab, telemetry collection, and safe rollback.
 
 ## ⚙️ Function
+
 Covers device identification, arming mode, payload-file location, USB class observation, marker-only validation, and third-party source review. This guide does not provide credential collection, file exfiltration, network interception, or remote-command payloads.
 
 ## 🏆 Goal
+
 Help defenders safely identify Bash Bunny devices, test a benign marker in an isolated lab, and document USB device-control behavior.
 
 ## 📋 When To Use
+
 - Writing new Bash Bunny payloads for an authorized physical access engagement
 - Setting up a Bash Bunny for the first time (arming mode, payload structure)
 - Troubleshooting payload execution issues
 
-## Overview
+## 📑 Table Of Contents
+
+- [Overview](#-overview)
+- [Initial Bash Bunny Setup](#-initial-bash-bunny-setup)
+- [Payload Deployment](#-payload-deployment)
+- [Historical Payload Syntax Is Not a Safe Example](#️-historical-payload-syntax-is-not-a-safe-example)
+- [Authorized Field Assessment Labs & Deployment Examples](#-authorized-field-assessment-labs--deployment-examples)
+- [Retired Repository Payloads](#-retired-repository-payloads)
+- [Official & Third-Party Payload Library: Controlled Installation](#-official--third-party-payload-library-controlled-installation)
+- [Curated GitHub Bash Bunny Payload Collections & Compatibility](#-curated-github-bash-bunny-payload-collections--compatibility)
+- [Best Practices](#-best-practices)
+- [Security & Legal](#️-security--legal)
+- [Resources](#-resources)
+- [Quick Reference](#-quick-reference)
+- [See Also](#-see-also)
+
+<a id="overview"></a>
+## 🧭 Overview
+
 The Bash Bunny is a USB device with model- and firmware-specific behavior. Treat every imported payload as untrusted code. The repository’s hands-on workflow is marker-only and must run on a dedicated offline test machine with a blank editor focused.
 
-## Initial Bash Bunny Setup
+<a id="initial-bash-bunny-setup"></a>
+## 🚀 Initial Bash Bunny Setup
 
 ### First-time Configuration
 
@@ -67,7 +93,8 @@ The Bash Bunny is a USB device with model- and firmware-specific behavior. Treat
    └── version.txt           # Firmware version
 ```
 
-## Payload Deployment
+<a id="payload-deployment"></a>
+## 📦 Payload Deployment
 
 ### Switch-based Operation
 
@@ -91,7 +118,8 @@ The Bash Bunny has a **3-position switch**:
 6. **Set switch** to position 1 or 2
 7. **Plug into target** - payload executes automatically
 
-## Historical Payload Syntax Is Not a Safe Example
+<a id="historical-payload-syntax-is-not-a-safe-example"></a>
+## ⚠️ Historical Payload Syntax Is Not a Safe Example
 
 Earlier versions of this guide contained host keystroke, file collection, USB networking, and scanning snippets. They have been removed because their host assumptions, paths, firmware compatibility, and effects were not verified. Do not reconstruct or run those examples from cached copies.
 
@@ -99,7 +127,8 @@ For a controlled validation, follow [Lab 1 — Non-destructive HID Marker](#lab-
 
 The Bunny’s Bash-based `payload.txt` format is device-specific and is not interchangeable with compiled Rubber Ducky `inject.bin` files. Consult the linked Hak5 documentation for current model-specific syntax; independently review source and firmware before any authorized deployment.
 
-## Authorized Field Assessment Labs & Deployment Examples
+<a id="authorized-field-assessment-labs--deployment-examples"></a>
+## 🧪 Authorized Field Assessment Labs & Deployment Examples
 
 ![Defensive Bash Bunny review from scope and baseline through model review, minimal isolated validation, telemetry comparison, and cleanup](../../../assets/diagrams/bashbunny-defensive-policy-validation.svg)
 
@@ -124,7 +153,7 @@ This section turns the setup and device-identification notes above into **repeat
 
 Stage this as `/payloads/switch1/payload.txt` in arming mode:
 
-~~~bash
+```bash
 #!/bin/bash
 # PNWC authorized HID test; focus a blank editor manually
 LED SETUP
@@ -134,7 +163,7 @@ LED ATTACK
 QUACK STRING PNWC-BASH-BUNNY-LAB
 QUACK ENTER
 LED FINISH
-~~~
+```
 
 1. On the dedicated target, open and focus a blank editor.
 2. Safely eject in arming mode, disconnect, move the switch to position 1, and reconnect.
@@ -192,7 +221,8 @@ LED FINISH
 - Earlier references to `ATTACKMODE ETHERNET` may be ambiguous for particular firmware. Use documented `RNDIS_ETHERNET` or `ECM_ETHERNET` when appropriate, and check observed enumeration rather than assuming networking works.
 - Device control should consider legitimate keyboards, accessibility devices, docking stations and service peripherals before applying class restrictions.
 
-## Retired Repository Payloads
+<a id="retired-repository-payloads"></a>
+## 🪦 Retired Repository Payloads
 
 The following bundled examples are inert retirement notices, not deployable payloads:
 
@@ -203,7 +233,8 @@ The following bundled examples are inert retirement notices, not deployable payl
 
 Any older copy or third-party library entry should be treated as untrusted. Do not copy whole payload collections to a client device. The audit and isolated marker workflow below explain how to inspect a pinned source revision and validate USB policy without collecting data or changing network settings.
 
-## Official & Third-Party Payload Library: Controlled Installation
+<a id="official--third-party-payload-library-controlled-installation"></a>
+## 📦 Official & Third-Party Payload Library: Controlled Installation
 
 The [official Hak5 Bash Bunny payload library](https://github.com/hak5/bashbunny-payloads) contains Bash payload sources and bundled dependencies. Its original and Mark II hardware differ, and `payload.txt` is **interpreted on the Bunny**, not a compiled Ducky `inject.bin`. Consult the [cross-device Hak5 comparison](../../../HardwareHacking/README.md#hak5-payload-ecosystem-official--side-loaded-code) and the [Pager's event-driven payload format](../../../Wardriving/README.md#wifi-pineapple-pager--payloads-sideloading--defensive-labs).
 
@@ -222,14 +253,15 @@ The [official Hak5 Bash Bunny payload library](https://github.com/hak5/bashbunny
 |---|---|
 | `QUACK` or host keystrokes | Check exact layout/focus and require benign offline tests before any privileged operation |
 | USB Ethernet, DNS/DHCP/route edits | Separate network-change authorization; verify adapter type and rollback |
-| Remote fetch or staged scripts | Demand offline source, exact hashes, no unreviewed `curl | sh` or live exfil endpoint |
+| Remote fetch or staged scripts | Demand offline source, exact hashes, no unreviewed `curl \| sh` or live exfil endpoint |
 | Client file collection | Separate sensitive-data consent; synthetic files by default |
 | Persistent host change | Never part of a default survey; explicit risk/rollback approval |
 | Firmware mismatch | Match Mark II/original hardware, required helpers and script interpreter |
 
 **Example-safe library use:** avoid copying a whole payload category to a switch. Select **one** reviewed source version and verify return-to-baseline. A community payload being listed by Hak5 is not evidence it is safe, maintained or appropriate to use on a customer host.
 
-## Curated GitHub Bash Bunny Payload Collections & Compatibility
+<a id="curated-github-bash-bunny-payload-collections--compatibility"></a>
+## 📦 Curated GitHub Bash Bunny Payload Collections & Compatibility
 
 _Reviewed November 11, 2026. GitHub stars are approximate observation-time popularity signals, **not** a verification of technical quality, safe behavior or current firmware support. Many Bash Bunny community collections are old; the **official repository is by far the largest purpose-built source**._
 
@@ -268,7 +300,8 @@ _Reviewed November 11, 2026. GitHub stars are approximate observation-time popul
 
 **Scope boundaries:** links to credential collection, staged shells or invasive networking functions are **references to source libraries**, not authorization to deploy them. For client deliverables, report reproducible benign findings and validated EDR/USB controls. Avoid downloading the entirety of every third-party repository to a customer device or running a batch of unreviewed community payloads.
 
-## Best Practices
+<a id="best-practices"></a>
+## ⭐ Best Practices
 
 ### 1. Led Feedback
 Always use LED indicators to show payload status:
@@ -320,7 +353,8 @@ fi
 # - Red: Failure
 ```
 
-## Security & Legal
+<a id="security--legal"></a>
+## ⚖️ Security & Legal
 
 ### ⚠️ Legal Notice
 
@@ -343,7 +377,8 @@ fi
 4. **Secure loot data appropriately**
 5. **Follow responsible disclosure**
 
-## Resources
+<a id="resources"></a>
+## 📚 Resources
 
 - **Official Docs**: https://documentation.hak5.org/bash-bunny/
 - **Forums**: https://forums.hak5.org/forum/94-bash-bunny/
@@ -351,13 +386,16 @@ fi
 - **Downloads**: https://downloads.hak5.org/bunny
 - **Wiki**: https://wiki.bashbunny.com/
 
-## Quick Reference
+<a id="quick-reference"></a>
+## ⚡ Quick Reference
 
 Use the [non-destructive HID marker lab](#lab-1--non-destructive-hid-marker) for the only supported execution example in this guide. Verify the exact device model, firmware, switch position, expected USB classes, and rollback procedure before connecting it to the isolated test workstation.
 
 The device’s LEDs and helper commands vary by firmware. Refer to the current official Hak5 documentation linked above; do not treat an old command cheat sheet as a compatibility or safety guarantee.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
+
 - [../../README.md](../../README.md) - Scripts section index
 - [../bash_scripting_cheat-sheet.md](../bash_scripting_cheat-sheet.md) - Bash reference for payload writing
 - [../../Ducky/README.md](../../Ducky/README.md) - USB Rubber Ducky: keyboard-only attack platform

@@ -6,6 +6,8 @@
 
 <div align="center">
 
+**Four small defensive tools with tests**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
 
 ![Section](https://img.shields.io/badge/Section-Programming-blue?style=for-the-badge)
@@ -15,16 +17,45 @@
 
 ---
 
-*Part of the [Rust For Cybersecurity](../README.md) section.*
-
-**Prerequisites:** a Rust toolchain from [rustup](https://rustup.rs/) (Rust 1.88 or newer) and the first chapters of [Rust Fundamentals For Security](../rust-fundamentals-for-security.md).
-
 > [!NOTE]
 > **Scope:** all four tools work offline on files you supply or on your own machine's loopback interface. The sample log uses only documentation-reserved IP addresses ([RFC 5737](https://www.rfc-editor.org/rfc/rfc5737), [RFC 3849](https://www.rfc-editor.org/rfc/rfc3849)) and invented usernames. Use real logs, captures and evidence only when you are authorized to handle them; see [LEGAL.md](../../../LEGAL.md).
 
+**Prerequisites:** a Rust toolchain from [rustup](https://rustup.rs/) (Rust 1.88 or newer) and the first chapters of [Rust Fundamentals For Security](../rust-fundamentals-for-security.md).
+
+## 🎯 Purpose
+
 This folder is one Cargo workspace with four small command-line tools. Each lab pairs a useful defensive task with one Rust security lesson, and each has tests you can extend.
 
-## Lab Overview
+## ⚙️ Function
+
+Provides an SSH log triage tool, an entropy and header inspector, a loopback listener audit and an integrity manifest tool, each with tests, plus supply-chain and CI checks for the workspace.
+
+## 🏆 Goal
+
+Practice safe parsing, bounded input and clear error handling on tools small enough to read in full.
+
+## 📋 When To Use
+
+- Learning Rust through defensive tasks
+- Extending a small tested tool
+- Wanting the language basics first: read [Rust Fundamentals For Security](../rust-fundamentals-for-security.md)
+
+## 📑 Table Of Contents
+
+- [Lab Overview](#-lab-overview)
+- [Setup](#-setup)
+- [Lab 1: SSH Log Triage](#-lab-1-ssh-log-triage)
+- [Lab 2: Entropy & Header Inspector](#-lab-2-entropy--header-inspector)
+- [Lab 3: Loopback Listener Audit](#-lab-3-loopback-listener-audit)
+- [Lab 4: Integrity Manifest](#-lab-4-integrity-manifest)
+- [Cleanup](#-cleanup)
+- [Supply-Chain Checks](#-supply-chain-checks)
+- [Continuous Integration](#-continuous-integration)
+- [Verification Record](#-verification-record)
+- [See Also](#-see-also)
+
+<a id="lab-overview"></a>
+## 🧭 Lab Overview
 
 | Lab | Tool | Security Task | Rust Lesson | Dependencies |
 |---|---|---|---|---|
@@ -33,7 +64,8 @@ This folder is one Cargo workspace with four small command-line tools. Each lab 
 | [3](#lab-3-loopback-listener-audit) | `loopback-port-check` | List services listening on your own machine | Scoped design, timeouts, scoped threads | `std` only |
 | [4](#lab-4-integrity-manifest) | `integrity-manifest` | Hash a folder and detect changed, missing or added files | Streaming I/O, path-traversal defense, symlink handling | `sha2` |
 
-## Setup
+<a id="setup"></a>
+## 🚀 Setup
 
 ```bash
 cd Rust/labs
@@ -64,7 +96,8 @@ The workspace forbids `unsafe` code, warns on `unwrap()`/`expect()` outside test
 > [!TIP]
 > On Windows, linking can fail with `LNK1104: cannot open file ... .rlib` when the repository sits in a deeply nested folder, because the build paths become too long. Point Cargo at a short build folder, for example `$env:CARGO_TARGET_DIR = "C:\rt"` in PowerShell, or clone the repository closer to the drive root.
 
-## Lab 1: SSH Log Triage
+<a id="lab-1-ssh-log-triage"></a>
+## 🧪 Lab 1: SSH Log Triage
 
 **Goal:** turn an OpenSSH authentication log into two findings: bursts of failed logins from one address, and a successful login from an address that just had such a burst (a likely guessed password).
 
@@ -117,7 +150,8 @@ SUCCESS 203.0.113.5  user backup logged in after 4 failures (line 14)
 3. Support the classic syslog timestamp (`Nov 30 10:00:01`) and decide how to handle the missing year.
 4. Add a line with an ANSI escape sequence in the username and confirm the output shows it escaped.
 
-## Lab 2: Entropy & Header Inspector
+<a id="lab-2-entropy--header-inspector"></a>
+## 🧪 Lab 2: Entropy & Header Inspector
 
 **Goal:** first-pass static triage of an unknown file without executing it: what type is it, what do its headers claim, and which regions look compressed or encrypted?
 
@@ -157,7 +191,8 @@ The strip uses a space for the lowest entropy, then `.:-=+*#%@` up to the highes
 3. Parse the PE section table and print per-section entropy (follow the `read_array` pattern).
 4. Write a fuzz target for `parse_pe` and `parse_elf` ([example](../secure-rust-development.md#testing-fuzzing--verification)).
 
-## Lab 3: Loopback Listener Audit
+<a id="lab-3-loopback-listener-audit"></a>
+## 🧪 Lab 3: Loopback Listener Audit
 
 **Goal:** find services listening on your own machine, a common way to spot forgotten development servers, databases and agents.
 
@@ -206,7 +241,8 @@ unexpected argument: --target
 
 To scan anything other than your own machine, use the guide's authorized network testing material instead, such as the [Network Audit Playbook](../../../PlayBooks/NetworkAuditPlayBook.md).
 
-## Lab 4: Integrity Manifest
+<a id="lab-4-integrity-manifest"></a>
+## 🧪 Lab 4: Integrity Manifest
 
 **Goal:** record SHA-256 hashes for every file in a folder (evidence, configuration, a release), then detect later changes.
 
@@ -255,7 +291,8 @@ UNEXPECTED  dropper.txt
 > [!WARNING]
 > A matching hash shows the bytes did not change since the manifest was made. It does not prove who made the manifest or when. Store manifests separately from the data, and sign them or record them in your case notes.
 
-## Cleanup
+<a id="cleanup"></a>
+## 🧹 Cleanup
 
 The labs change no system settings and leave no process running. What they leave behind:
 
@@ -268,7 +305,8 @@ cargo clean
 git status --short
 ```
 
-## Supply-Chain Checks
+<a id="supply-chain-checks"></a>
+## 📦 Supply-Chain Checks
 
 The labs have nine third-party crates in total, all brought in by `sha2`. Check them the way you would check a real project:
 
@@ -280,11 +318,13 @@ cargo deny check
 
 The [deny.toml](./deny.toml) policy and the recorded results are explained in [Cargo, Crates & Supply-Chain Security](../cargo-crates-and-supply-chain.md#hands-on-auditing-the-lab-workspace). Dependabot is configured to propose updates for this folder.
 
-## Continuous Integration
+<a id="continuous-integration"></a>
+## 🤖 Continuous Integration
 
 The [Rust labs workflow](../../../.github/workflows/rust-labs.yml) runs formatting, Clippy and tests on Ubuntu whenever files under `Rust/labs/` change. It uses read-only repository permissions, a checkout action pinned to a full commit SHA, `persist-credentials: false`, and `--locked`/`--offline` builds after a single `cargo fetch`.
 
-## Verification Record
+<a id="verification-record"></a>
+## ✅ Verification Record
 
 | Check | Result |
 |---|---|
@@ -299,9 +339,11 @@ The [Rust labs workflow](../../../.github/workflows/rust-labs.yml) runs formatti
 | Rust code in the guides | Every runnable block compiled and ran with its assertions; the "does not compile" example fails with `E0382`; the fuzz target was not built (it needs cargo-fuzz and nightly) |
 | Not yet verified | The GitHub Actions workflow on Linux; macOS; the `#[cfg(unix)]` symlink test in integrity-manifest (it runs on Linux CI, not on Windows) |
 
----
+## 📎 See Also
 
-[⬅️ Rust Section](../README.md) | [Main Index](../../../README.md) | [Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+- [Rust For Cybersecurity](../README.md)
+- [Rust Fundamentals For Security](../rust-fundamentals-for-security.md)
+- [Cargo, Crates & Supply-Chain Security](../cargo-crates-and-supply-chain.md)
 
 ---
 

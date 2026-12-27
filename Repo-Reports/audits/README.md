@@ -6,6 +6,8 @@
 
 <div align="center">
 
+**Dated records of past repository reviews**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 ![Section](https://img.shields.io/badge/Section-Repo_Reports-blue?style=for-the-badge)
@@ -15,10 +17,32 @@
 
 ---
 
-> Part of [Repository Reports & Audit Records](../README.md). Each file records one dated review of
-> this repository. They are history, not current certifications.
-
 _Last reviewed: 2026-12-07_
+
+## 🎯 Purpose
+
+Dated records of past reviews of this repository. They are history, not current certifications.
+
+## ⚙️ Function
+
+Lists each record with its date and what it covers.
+
+## 🏆 Goal
+
+Show what was checked, when and with what result, so later reviews can build on it.
+
+## 📋 When To Use
+
+- Checking when a topic was last reviewed and what was found
+- Looking up why an old finding was closed
+- Looking for the current process: use [Maintainer Process](../maintenance/README.md) instead
+
+## 📑 Table Of Contents
+
+- [Records](#-records)
+- [See Also](#-see-also)
+
+## 📂 Records
 
 | Record | Date | What it covers |
 |---|---|---|
@@ -34,7 +58,8 @@ _Last reviewed: 2026-12-07_
 
 The JSON manifests are read by `tools/tests/test_audit_manifests.py`; keep their paths stable.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Repository Reports & Audit Records](../README.md) · [Maintainer Process](../maintenance/README.md)
 

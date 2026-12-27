@@ -18,6 +18,42 @@
 
 ---
 
+## 🎯 Purpose
+
+Index for network and host intrusion detection/prevention guides, including wireless RF monitoring, wired packet inspection, turnkey NSM, and log-triggered host actions. These tools have different sensor placement, evidence, and response scopes; the guides do not guarantee complete environment coverage.
+
+## ⚙️ Function
+
+Links to platform-specific deployment and operations guides, with hardware, configuration, interface, validation and alert-triage guidance where applicable, plus notes on which traffic or event sources each tool can observe.
+
+## 🏆 Goal
+
+Help practitioners choose and validate complementary sensors and response tools while understanding visibility gaps, deployment limits, and false-positive risks.
+
+## 📋 When To Use
+
+- Standing up wireless or wired intrusion detection from scratch in a homelab or small network
+- Deciding whether a given alert needs the wireless guide (rogue APs, deauth, evil twins) or the wired guide (network-based signatures, protocol anomalies)
+- Choosing between IDS-only (passive/alerting) and IPS (inline/blocking) deployment
+- Extending an existing detection stack with a second domain (e.g. you have wired IDS/IPS and want wireless coverage, or vice versa)
+
+## 📑 Table Of Contents
+
+- [Start Here](#-start-here)
+- [Overview](#-overview)
+- [Unified Network Visibility & Asset Discovery](#️-unified-network-visibility--asset-discovery)
+- [Guide Comparison](#️-guide-comparison)
+- [Deployment Guides](#-deployment-guides)
+- [Which Guide Do I Need?](#-which-guide-do-i-need)
+- [Deployment Workflow](#-deployment-workflow)
+- [Security Notes](#️-security-notes)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [See Also](#-see-also)
+
+## 🚀 Start Here
+
 | Reference | Description |
 |---|---|
 | [Algorithmic Detection & Streaming](../../Algorithms/detection-and-recommendations.md) | Pattern matching, anomaly windows, threshold quality, event correlation & algorithmic limitations |
@@ -27,41 +63,7 @@
 
 Position your sensor correctly and corroborate telemetry before labeling an incident.
 
-**Deception complement:** [Honeypot labs](../HoneyPot/readme.md) cover Raspberry Pi, ESP32-S3, VMs and [Wazuh reporting](../HoneyPot/wazuh-honeypot-integration.md). Decoys only see attempts aimed at them and do not replace actual Wi-Fi management-frame monitoring.
-
-**Historical network defense studies:** [Morris Worm](../../CaseStudies/morris-worm-1988.md) · [Solar Sunrise](../../CaseStudies/solar-sunrise-1998.md) · [Moonlight Maze](../../CaseStudies/moonlight-maze.md).
-
-## 🎯 Purpose
-Index for network and host intrusion detection/prevention guides, including wireless RF monitoring, wired packet inspection, turnkey NSM, and log-triggered host actions. These tools have different sensor placement, evidence, and response scopes; the guides do not guarantee complete environment coverage.
-
-## ⚙️ Function
-Links to platform-specific deployment and operations guides, with hardware, configuration, interface, validation and alert-triage guidance where applicable, plus notes on which traffic or event sources each tool can observe.
-
-## 🏆 Goal
-Help practitioners choose and validate complementary sensors and response tools while understanding visibility gaps, deployment limits, and false-positive risks.
-
-## 📋 When To Use
-- Standing up wireless or wired intrusion detection from scratch in a homelab or small network
-- Deciding whether a given alert needs the wireless guide (rogue APs, deauth, evil twins) or the wired guide (network-based signatures, protocol anomalies)
-- Choosing between IDS-only (passive/alerting) and IPS (inline/blocking) deployment
-- Extending an existing detection stack with a second domain (e.g. you have wired IDS/IPS and want wireless coverage, or vice versa)
-
----
-
-## 📋 Table Of Contents
-
-- [Overview](#-overview)
-- [Guide Comparison](#️-guide-comparison)
-- [Deployment Guides](#-deployment-guides)
-- [Which Guide Do I Need?](#-which-guide-do-i-need)
-- [Deployment Workflow](#-deployment-workflow)
-- [⚠️ Security Notes](#️-security-notes)
-- [Contributing](#-contributing)
-- [Resources](#-resources)
-
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 ![Wireless intrusion detection correlation and triage workflow](../../assets/diagrams/wireless-ids-correlation.svg)
 
@@ -75,9 +77,8 @@ This sub-section provides **hands-on, from-a-real-build guides**, not vendor doc
 > New to network visibility generally? Start with the log-aggregation prerequisite in
 > [../log_agg.md](../log_agg.md), then pick a domain below.
 
----
-
-## Unified Network Visibility & Asset Discovery
+<a id="unified-network-visibility--asset-discovery"></a>
+## 👁️ Unified Network Visibility & Asset Discovery
 
 | Guide | Signal & Role |
 |---|---|
@@ -105,13 +106,10 @@ This sub-section provides **hands-on, from-a-real-build guides**, not vendor doc
 | 🧅 **[security-onion.md](./security-onion.md)** | Network NSM platform | Suricata + Zeek with Elastic services and SOC | ⚠️ Depends on sensor placement and configured Suricata mode | 🔴 HIGH for production roles; smaller eval/import options exist |
 | 🚫 **[fail2ban.md](./fail2ban.md)** | Host-level (log-triggered) | Fail2Ban | ⚠️ Runs configured actions; firewall bans are common | 🟢 LOW |
 
----
-
 ## 📚 Deployment Guides
 
 ### [Kismet + Wazuh Wireless IDS Lab](./kismet-wazuh-wireless-lab.md)
 Hands-on fixed-channel Kismet deauthentication monitoring, read-only API to JSONL, Wazuh custom severity/repetition rules, synthetic validation, offline packet-burst analysis, correlation, and dashboard build. Complements nzyme and wired Snort/Suricata; it does not inject or block Wi-Fi traffic.
-
 
 
 ### 📶 [nzyme + Wazuh Wireless Integration](./nzyme-wazuh-integration.md)
@@ -159,8 +157,6 @@ Building complete coverage from scratch?
       A wireless tap and wired sensor can also share some IP-layer data.
 ```
 
----
-
 ## 🚀 Deployment Workflow
 
 ```text
@@ -191,8 +187,6 @@ Building complete coverage from scratch?
        SIEM — see ../SIEM/README.md — and preserve source and evidence
        limits when correlating wireless, wired, and host records.
 ```
-
----
 
 ## ⚠️ Security Notes
 
@@ -225,8 +219,6 @@ Building complete coverage from scratch?
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 🤝 Contributing
 
 Contributions from SOC analysts, wireless security researchers, and detection engineers are welcome.
@@ -242,8 +234,6 @@ Contributions from SOC analysts, wireless security researchers, and detection en
 2. Document the platform **version** your config was tested against.
 3. Submit a PR describing the defensive value.
 
----
-
 ## 📚 Resources
 
 - **nzyme docs:** <https://docs.nzyme.org>
@@ -253,8 +243,6 @@ Contributions from SOC analysts, wireless security researchers, and detection en
 - **Offline IDS validation:** [Suricata capture replay](suricata+zeek.md#-validation--testing).
 - **MITRE ATT&CK (detection mapping):** <https://attack.mitre.org/>
 
----
-
 ## 🔗 Quick Links
 
 - [⬅️ Incident Response section](../README.md)
@@ -262,6 +250,11 @@ Contributions from SOC analysts, wireless security researchers, and detection en
 - [📊 SIEM Deployment Guides](../SIEM/README.md)
 - [🚷 Wireless Intrusion / Rogue AP IR procedure](../network_intrusion.md)
 - [🏠 Main Repository](../../README.md)
+
+## 📎 See Also
+
+- **Deception complement:** [Honeypot labs](../HoneyPot/readme.md) cover Raspberry Pi, ESP32-S3, VMs and [Wazuh reporting](../HoneyPot/wazuh-honeypot-integration.md). Decoys only see attempts aimed at them and do not replace actual Wi-Fi management-frame monitoring.
+- **Historical network defense studies:** [Morris Worm](../../CaseStudies/morris-worm-1988.md) · [Solar Sunrise](../../CaseStudies/solar-sunrise-1998.md) · [Moonlight Maze](../../CaseStudies/moonlight-maze.md).
 
 ---
 

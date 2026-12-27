@@ -6,6 +6,8 @@
 
 <div align="center">
 
+**Automated diagnostics, benchmarking and stress testing for bench PCs**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 ![Section](https://img.shields.io/badge/Section-HardwareTesting-blue?style=for-the-badge)
@@ -16,15 +18,19 @@
 ---
 
 ## 🎯 Purpose
+
 Python orchestration scripts for automated hardware diagnostics, benchmarking, and reliability stress testing on Manjaro Linux test benches (Z790/i9 platform, broadly compatible).
 
 ## ⚙️ Function
+
 Documents CPU, memory, storage and GPU test orchestration, per-script logging and Markdown report formats, thermal monitoring, and the different verdict rules each tool uses.
 
 ## 🏆 Goal
+
 Automate the full hardware qualification test suite so results are reproducible, logged, and comparable across systems without manual command-by-command execution.
 
 ## 📋 When To Use
+
 - Running a full automated hardware qualification suite on a new system
 - Comparing test results across multiple systems for consistency
 - Generating documented test reports for hardware procurement or RMA
@@ -34,11 +40,26 @@ Python orchestration scripts for diagnostics, benchmarking, and reliability stre
 
 These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memtester`, `sysbench`, etc.) and generate client-facing Markdown reports. Progress output and verdicts vary by script; some produce explicit PASS/FAIL or PASS/FAIL/REVIEW results, while `full_hw_suite.py` reports diagnostic errors without an overall verdict.
 
-> Part of the [PNWC ULTIMATE-CYBERSECURITY-MASTER-GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE) · Pacific Northwest Computers · Vancouver, WA
+## 📑 Table Of Contents
 
----
+- [Scripts In This Directory](#-scripts-in-this-directory)
+- [Prerequisites](#-prerequisites)
+- [`bench_menu.py` (V1.3) - Menu Console](#️-bench_menupy-v13---menu-console)
+- [`bench_run.py` (V1.2) - Staged Runner](#️-bench_runpy-v12---staged-runner)
+- [`intel_cpu_tester.py` (V1.0)](#️-intel_cpu_testerpy-v10)
+- [`cpu_deep_tester.py` (V1.0)](#️-cpu_deep_testerpy-v10)
+- [`ram_deep_tester.py` (V1.0)](#-ram_deep_testerpy-v10)
+- [`full_hw_suite.py` (V2.0)](#-full_hw_suitepy-v20)
+- [`standalone_gpu_tester.py` (V2.1)](#-standalone_gpu_testerpy-v21)
+- [Vendor GPU Testers: `amd_gpu_tester.py` & `nvidia_gpu_tester.py`](#-vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy)
+- [`standalone_ram_tester.py` (V3.0)](#-standalone_ram_testerpy-v30)
+- [`stress_soak.py` (V1.3)](#-stress_soakpy-v13)
+- [Thresholds (Configurable At Top Of `stress_soak.py`)](#-thresholds-configurable-at-top-of-stress_soakpy)
+- [Reference - Cheat Sheet](#-reference---cheat-sheet)
+- [See Also](#-see-also)
 
-## Scripts In This Directory
+<a id="scripts-in-this-directory"></a>
+## 📂 Scripts In This Directory
 
 | Script | Purpose | Requires sudo |
 | :--- | :--- | :---: |
@@ -66,9 +87,8 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 
 *Use this as a planning aid, not a call graph for these Python scripts. Check each script's prerequisites, options, temporary-file behavior and stop limits before running it.*
 
----
-
-## Prerequisites
+<a id="prerequisites"></a>
+## 🧰 Prerequisites
 
 ### Step 1 - Core Tools (Official Manjaro/Arch Repos)
 
@@ -132,9 +152,8 @@ done
 
 Any `❌ NOT FOUND` line means that tool needs to be installed before running the relevant script. *(Note: `glmark2` and `vkmark` are natively packaged in Manjaro/Arch.)*
 
----
-
-## `bench_menu.py` (V1.3) - Menu Console
+<a id="bench_menupy-v13---menu-console"></a>
+## 🖥️ `bench_menu.py` (V1.3) - Menu Console
 
 Menu-driven front end for everything below. Start it, enter the job details (client, ticket, device, technician), then pick what to run:
 
@@ -334,9 +353,8 @@ memtest_vulkan
 
 A VRAM fault is worth confirming twice: once cold and once after 10-15 minutes of load, because some faults appear only when the memory is hot. On a desktop session, the kernel log fills with `NV_ERR_NO_MEMORY` messages while `memtest_vulkan` deliberately fills VRAM; those are expected and the script ignores them.
 
----
-
-## `bench_run.py` (V1.2) - Staged Runner
+<a id="bench_runpy-v12---staged-runner"></a>
+## ▶️ `bench_run.py` (V1.2) - Staged Runner
 
 Runs the bench scripts as one unattended, gated sequence and collects everything in a single session folder. This is the normal way to test a machine; the individual scripts remain available for targeted reruns.
 
@@ -381,9 +399,8 @@ sudo python3 bench_run.py --resume bench_sessions/20260101_120000_client-name
 
 `intel_cpu_tester.py`, `standalone_ram_tester.py`, `nvidia_gpu_tester.py` and `stress_soak.py` each accept `--non-interactive` (never prompt) and `--json-out PATH`, write a JSON result (`pnwc-bench-result/1`: verdict, checks, metrics, artifact paths), and exit 0 PASS, 1 FAIL, 2 REVIEW/INCOMPLETE, 3 could not run. `bench_common.py` holds the helpers shared by the runner, CPU and RAM scripts. Scripts without a JSON result are read by the runner through the `Overall Verdict` line of their report.
 
----
-
-## `intel_cpu_tester.py` (V1.0)
+<a id="intel_cpu_testerpy-v10"></a>
+## ⚙️ `intel_cpu_tester.py` (V1.0)
 
 Staged Intel CPU diagnostic with per-stage telemetry and a PASS / FAIL / REVIEW verdict.
 
@@ -418,9 +435,8 @@ Reaching TjMax is reported as REVIEW by default because it usually points at coo
 
 **Output:** `CPU_Report_*.md`, `cpu_telemetry_*.csv` and a JSON result in the current working directory.
 
----
-
-## `cpu_deep_tester.py` (V1.0)
+<a id="cpu_deep_testerpy-v10"></a>
+## ⚙️ `cpu_deep_tester.py` (V1.0)
 
 Targeted CPU tests for faults that an all-core load can miss. The console runs them one at a time or in groups; the script also runs on its own.
 
@@ -445,9 +461,8 @@ On standard, slower E-cores may not finish an `mprime` self-test in their slot. 
 
 Speed results are stored per CPU model in `~/.config/pnwc-bench/baselines.json`. The first result only sets the reference, and results flagged REVIEW are not stored. Clear an entry after changing the cooler or BIOS power limits, because old results may have been slowed by heat.
 
----
-
-## `ram_deep_tester.py` (V1.0)
+<a id="ram_deep_testerpy-v10"></a>
+## 🧠 `ram_deep_tester.py` (V1.0)
 
 Targeted memory tests beyond the `memtester` pass in `standalone_ram_tester.py`.
 
@@ -470,9 +485,8 @@ DDR4 SPD data is decoded in full, including XMP 2.0. For DDR5 the JEDEC data is 
 
 No test inside Linux can reach memory the kernel is using. Boot `memtest86+` for full coverage.
 
----
-
-## `full_hw_suite.py` (V2.0)
+<a id="full_hw_suitepy-v20"></a>
+## 🧪 `full_hw_suite.py` (V2.0)
 
 Runs a sequential system, CPU, RAM, storage, and `glmark2` GPU diagnostic and writes a Markdown report. The source identifies this script as v2.0; its behavior should not be confused with the separate standalone GPU, RAM, or stress-soak testers.
 
@@ -491,9 +505,8 @@ sudo python3 full_hw_suite.py --client "Client Name"
 - Runs `glmark2` and gathers supported vendor snapshots; it does not validate Vulkan or snapshot kernel-journal faults.
 - Records diagnostics and errors in the Markdown report, but does not calculate an overall PASS/FAIL verdict. Use the dedicated GPU/RAM/stress scripts for their additional checks and verdicts.
 
----
-
-## `standalone_gpu_tester.py` (V2.1)
+<a id="standalone_gpu_testerpy-v21"></a>
+## 🎮 `standalone_gpu_tester.py` (V2.1)
 
 Tests the GPU in isolation. This is an excellent **general first-pass GPU script** for any vendor (Intel, AMD, NVIDIA). For a serious suspected AMD or NVIDIA card failure, run the vendor-specific AMD/NVIDIA script afterward - those collect richer per-second telemetry.
 
@@ -528,9 +541,8 @@ python3 standalone_gpu_tester.py --no-memtest --no-vkmark --client "Client Name"
 
 **Output:** `GPU_Report_YYYYMMDD_HHMMSS.md` in the current working directory.
 
----
-
-## Vendor GPU Testers: `amd_gpu_tester.py` & `nvidia_gpu_tester.py`
+<a id="vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy"></a>
+## 🎮 Vendor GPU Testers: `amd_gpu_tester.py` & `nvidia_gpu_tester.py`
 
 Dedicated, vendor-specific diagnostic paths for deep GPU telemetry.
 
@@ -561,9 +573,8 @@ python3 amd_gpu_tester.py --list-gpus
 - Tri-state verdicts (**PASS / FAIL / REVIEW**) so an unmeasured check is never silently reported as a pass.
 - Optional aggressive stress modes (`--glmark2-run-forever --glmark2-timeout 900`), optional CUDA/compute stress (`--gpu-burn` on NVIDIA, `--compute-stress` on AMD), and optional legacy torture mode (`--furmark`).
 
----
-
-## `standalone_ram_tester.py` (V3.0)
+<a id="standalone_ram_testerpy-v30"></a>
+## 🧠 `standalone_ram_tester.py` (V3.0)
 
 Tests RAM only, with a PASS / FAIL / REVIEW verdict.
 
@@ -582,9 +593,8 @@ The verdict is based on the memory `memtester` actually locked and tested, not t
 
 **Output:** `RAM_Report_YYYYMMDD_HHMMSS.md` and a JSON result in the current working directory. An in-OS test cannot reach memory the kernel itself is using; run `memtest86+` from the boot menu for full coverage.
 
----
-
-## `stress_soak.py` (V1.3)
+<a id="stress_soakpy-v13"></a>
+## 🔥 `stress_soak.py` (V1.3)
 
 Reliability burn-in tester. Fundamentally different from the diagnostic scripts - it exists to answer the question *"will this machine hold up under real sustained load?"* not just *"is this machine functional right now?"*
 
@@ -693,9 +703,8 @@ The report opens with a verdict table - one row per check. A single ❌ flags th
 
 `Ctrl+C` at any point terminates all stress child processes, stops monitoring threads, and writes a partial report marked `⚠️ INCOMPLETE`. Thermal CSV data collected up to the interrupt point is preserved.
 
----
-
-## Thresholds (Configurable At Top Of `stress_soak.py`)
+<a id="thresholds-configurable-at-top-of-stress_soakpy"></a>
+## 📏 Thresholds (Configurable At Top Of `stress_soak.py`)
 
 | Constant | Default | Meaning |
 | :--- | :--- | :--- |
@@ -708,9 +717,8 @@ The report opens with a verdict table - one row per check. A single ❌ flags th
 | `VM_BYTES_PCT` | `60` | % of RAM stress-ng vm workers consume |
 | `EXIT_GRACE_S` | `60` | Seconds `stress-ng` and `fio` get to finish after the load ends before REVIEW |
 
----
-
-## Reference - Cheat Sheet
+<a id="reference---cheat-sheet"></a>
+## ⚡ Reference - Cheat Sheet
 
 For manual commands, package manager reference, sensor detection, turbostat, Phoronix Test Suite, fio deep-dives, and BIOS/kernel best practices, see the [Manjaro_TestBench.md](../Manjaro_Intel_TestBench.md) cheat sheet in the parent directory.
 
@@ -719,7 +727,9 @@ For manual commands, package manager reference, sensor detection, turbostat, Pho
 *Pacific Northwest Computers · [pnwcomputers.com](https://pnwcomputers.com) · Vancouver, WA*
 *Last updated: 06-11-2026*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
+
 - [../README.md](../README.md) - HardwareTesting section index
 - [../Manjaro_Intel_TestBench.md](../Manjaro_Intel_TestBench.md) - Manual test procedures these scripts automate
 

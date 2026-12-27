@@ -1,10 +1,14 @@
-# Circuit Design & Device Engineering
+<a id="circuit-design--device-engineering"></a>
+
+# 🔌 Circuit Design & Device Engineering
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**From a block diagram to a working low-voltage PCB**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
@@ -15,27 +19,50 @@
 
 ---
 
-**Advanced developer handbook:** [Compiler optimization & build caching](../../Programming/Handbook/compiler-optimization-and-caching.md) · [Automated release engineering](../../Programming/Handbook/release-engineering.md).
-
-**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../../Programming/Handbook/README.md) · [Applied reference](../../Programming/Handbook/project-playbooks.md).
-
-**Development resources:** [Practical programming techniques](../../Programming/development-techniques.md) · [CLI & development environment setup](../../Programming/development-environment.md).
-
-[Hardware Hacking](../README.md) · [Repository Index](../../README.md)
+## 🎯 Purpose
 
 Design a low-voltage embedded device from a block diagram through PCB bring-up. The running example is a handheld environmental and GNSS logger with USB-C, an ESP32-S3 module, an I²C sensor, a small SPI display and microSD. A first revision can run from USB. Add battery power once the basic board works.
 
-## In This Guide
+## ⚙️ Function
 
-- [Wiring, network connectors and data cables](#wiring-network-connectors--data-cables)
+Works through requirements, power, USB-C, wiring, storage and displays, buses, firmware recovery, KiCad tutorials, PCB fabrication, parts sourcing and first-board troubleshooting.
+
+## 🏆 Goal
+
+Take a low-voltage design from a block diagram to an assembled board that powers up safely and can be tested step by step.
+
+## 📋 When To Use
+
+- Designing a first PCB or a handheld device
+- Choosing a regulator, charger, connector or cable
+- Learning KiCad through small boards
+- Finding out why a new board does not work
+
+<a id="in-this-guide"></a>
+## 📑 Table Of Contents
+
+- [Requirements & Architecture](#️-requirements--architecture)
+- [Power Supplies, Charging & Protection](#-power-supplies-charging--protection)
+- [USB-C Data, Power & PD](#-usb-c-data-power--pd)
+- [Wiring, Network Connectors & Data Cables](#-wiring-network-connectors--data-cables)
   - [Cable Selection, Signal Loss & Run Lengths](./cable-selection-and-signal-integrity.md)
-- [Circuit fundamentals](#power-supplies-charging--protection) and the [battery-sense schematic](#worked-example--measure-a-1s-battery-with-an-adc)
-- [Online simulators](#online-circuit-simulators--interactive-lessons)
-- [KiCad tutorials](#kicad-tutorials--from-circuit-to-pcb) for a test coupon, one PCB with multiple circuits, and two connected boards
-- [Subsystem design and bench tests](#kicad-subsystem-tutorials--power-interfaces--connectivity) for charging, user controls, sensors, Ethernet, Wi-Fi and BLE
-- [Parts sourcing, fabrication and assembly](#parts-sourcing-fabrication--assembly)
+- [Memory, Storage & Displays](#-memory-storage--displays)
+- [Signal Chains, Buses & External Interfaces](#-signal-chains-buses--external-interfaces)
+- [Device Programming & Firmware Recovery](#-device-programming--firmware-recovery)
+- [Design Software & Component Libraries](#️-design-software--component-libraries)
+  - [Battery-Sense Schematic](#worked-example--measure-a-1s-battery-with-an-adc)
+  - [Online Circuit Simulators & Interactive Lessons](#online-circuit-simulators--interactive-lessons)
+- [KiCad Tutorials — From Circuit To PCB](#-kicad-tutorials--from-circuit-to-pcb)
+- [KiCad Subsystem Tutorials — Power, Interfaces & Connectivity](#-kicad-subsystem-tutorials--power-interfaces--connectivity)
+- [PCB Layout, Fabrication & Bring-Up](#-pcb-layout-fabrication--bring-up)
+- [Parts Sourcing, Fabrication & Assembly](#-parts-sourcing-fabrication--assembly)
+- [Troubleshoot The First Board](#-troubleshoot-the-first-board)
+- [Community Projects As Design References](#-community-projects-as-design-references)
+- [Recommended Reading](#-recommended-reading)
+- [See Also](#-see-also)
 
-## Requirements & Architecture
+<a id="requirements--architecture"></a>
+## 🏗️ Requirements & Architecture
 
 Write down the available input power, run time, peak current, USB role, display resolution, logging rate, connector positions and firmware recovery method. Draw a pin map with GPIO number, net name, voltage, direction, reset state and peripheral assignment. Reserve boot straps, flash/PSRAM pins and the programming interface before assigning the display and storage.
 
@@ -55,7 +82,8 @@ flowchart TD
 
 The battery branch is optional. A USB-only board feeds the regulator from protected VBUS. Give each schematic block a named supply and annotate its maximum voltage and current. Track worst-case simultaneous loads, such as a backlight at full brightness, a card write and MCU activity.
 
-## Power Supplies, Charging & Protection
+<a id="power-supplies-charging--protection"></a>
+## 🔋 Power Supplies, Charging & Protection
 
 | Circuit | When to use it | What to review |
 |---|---|---|
@@ -80,7 +108,8 @@ For a rechargeable handheld, start with a documented protected single-cell pack 
 - **Capacitor response.** For an ideal capacitor, a 100 mA load step lasting 20 µs discharges 47 µF by about 43 mV. Add the immediate ESR drop and account for effective capacitance, wiring inductance and regulator response. Scope at the load rather than only at the regulator output.
 - **Transistor as a switch.** For a low-side MOSFET driving a backlight or buzzer, pick a part with on-resistance specified at your actual gate drive voltage. Add a gate bias that keeps it off during reset. Use an appropriate flyback path for inductive loads.
 
-## USB-C Data, Power & PD
+<a id="usb-c-data-power--pd"></a>
+## 🔌 USB-C Data, Power & PD
 
 | Port role | Schematic decisions | Bench checks |
 |---|---|---|
@@ -92,7 +121,8 @@ USB data capability, Type-C current advertisement and USB PD contracts are separ
 
 [USB-IF specifications](https://www.usb.org/documents) · [Espressif ESP32-S3 Hardware Design Guidelines](https://documentation.espressif.com/esp-hardware-design-guidelines/en/latest/esp32s3/index.html)
 
-## Wiring, Network Connectors & Data Cables
+<a id="wiring-network-connectors--data-cables"></a>
+## 🔌 Wiring, Network Connectors & Data Cables
 
 Choose the link by what **both endpoints need to do**. Record the connector at each end, electrical interface or protocol, required data rate, power or PoE, and cable length. Make a separate pin map for any custom harness. A connector that fits can still carry a different signal or voltage.
 
@@ -188,7 +218,8 @@ Use data blocking for **charging** and write blocking for **reading evidence**. 
 
 [Hak5 O.MG cable product reference](https://hak5.org/products/omg-cable) · [NIST CFTT hardware write-blocker test reports](https://www.nist.gov/itl/csd/secure-systems-and-applications/computer-forensics-tool-testing-program-cftt/cftt-6) · [Cyberdeck evidence handling](../../Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md)
 
-## Memory, Storage & Displays
+<a id="memory-storage--displays"></a>
+## 💾 Memory, Storage & Displays
 
 | Block | Design choices | First test |
 |---|---|---|
@@ -204,7 +235,8 @@ A 320 × 240 RGB565 framebuffer uses 153,600 bytes before alignment or double bu
 
 [SD Association simplified specifications](https://www.sdcard.org/downloads/pls/)
 
-## Signal Chains, Buses & External Interfaces
+<a id="signal-chains-buses--external-interfaces"></a>
+## 📶 Signal Chains, Buses & External Interfaces
 
 | Interface | Typical circuit | Layout or bring-up check |
 |---|---|---|
@@ -225,7 +257,8 @@ For I²C, estimate the upper pull-up resistance as allowed rise time divided by 
 
 In this conceptual circuit, a 4.2 V battery gives a nominal 2.1 V at the ADC. The divider draws about 45 µA and presents 23.5 kΩ to the ADC. With 100 nF, the RC time constant is about 2.35 ms. Budget roughly 12 ms for five time constants after a step before taking a baseline reading. Check that 2.1 V is within the selected ADC range and that the ADC can settle at that source impedance. Compare readings against a DMM at several voltages and account for resistor tolerance, ADC calibration and leakage. If the battery stays connected while the MCU is off, verify the ADC pin's unpowered limits or isolate the sense path. This circuit measures voltage and the pack still needs its independent protection.
 
-## Device Programming & Firmware Recovery
+<a id="device-programming--firmware-recovery"></a>
+## 💾 Device Programming & Firmware Recovery
 
 - Expose the MCU's supported ROM boot path. On the ESP32-S3, follow Espressif's schematic for EN/reset, boot straps and programming. Keep a usable boot/recovery path with peripherals connected, including a UART header or pads where practical.
 - For other MCU families, check vendor pinouts for SWD or JTAG. A basic SWD connector generally needs SWDIO, SWCLK, ground and target voltage reference, with reset as appropriate. Confirm whether the voltage reference is an input on the probe before connecting power.
@@ -235,7 +268,8 @@ In this conceptual circuit, a 4.2 V battery gives a nominal 2.1 V at the ADC. Th
 
 [Espressif esptool documentation](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/) · [Bus Pirate guide](../BusPirate.md)
 
-## Design Software & Component Libraries
+<a id="design-software--component-libraries"></a>
+## 🖥️ Design Software & Component Libraries
 
 | Tool or source | Use |
 |---|---|
@@ -260,7 +294,8 @@ Save verified symbols and footprints with the project. For every imported part, 
 
 **Compare a prediction with a trace.** In CircuitJS, connect two 47 kΩ resistors as a divider and put 100 nF across the lower resistor. Drive the input with a step from 0 V to 4.2 V and start with the capacitor discharged. Plot the midpoint. It should settle near 2.1 V and reach about 1.33 V after one time constant (2.35 ms). Then build the coupon in the KiCad tutorial and compare the scope trace. A DMM can check the final voltage, while the scope shows the transition. Use datasheet models and bench tests for switching regulators, charge termination, USB negotiation and radio performance.
 
-## KiCad Tutorials — From Circuit to PCB
+<a id="kicad-tutorials--from-circuit-to-pcb"></a>
+## 🎓 KiCad Tutorials — From Circuit To PCB
 
 Use the [official Getting Started tutorial](https://docs.kicad.org/) for your installed KiCad release. The documentation also links the Schematic Editor, PCB Editor, and Gerber Viewer manuals. The [official part libraries](https://www.kicad.org/libraries/) contain symbols, footprints and 3D models. The [KiCad Library Conventions](https://klc.kicad.org/) describe how those parts are drawn and checked. Use the manufacturer’s package drawing when verifying a specific component.
 
@@ -319,7 +354,8 @@ Connect the parent sheet’s ports deliberately. Use hierarchical labels for she
 
 Use a display with a valid local reset circuit or add a connector pin for a dedicated reset signal. A revision that needs display reads, touch data on another bus, or hot-plug support needs a new interface review and potentially a larger connector. Document this example as a design exercise until part selection, electrical checks, and the physical prototype are complete.
 
-## KiCad Subsystem Tutorials — Power, Interfaces & Connectivity
+<a id="kicad-subsystem-tutorials--power-interfaces--connectivity"></a>
+## 🎓 KiCad Subsystem Tutorials — Power, Interfaces & Connectivity
 
 These exercises expand the single-board logger. Build and validate each circuit on its own before joining it to the rest. Use the same net names in KiCad, your pin map and firmware. The rail and interface names below are examples. Select exact part numbers and check ratings before drawing the final schematic.
 
@@ -402,7 +438,8 @@ The ESP32-S3 shares 2.4 GHz radio time between Wi-Fi and Bluetooth LE. Record la
 
 Build this in stages. Verify USB power and a minimal firmware image first, add the UI and sensors second, then add storage and networking. Add the battery power path after the USB-powered version is stable. Name each power rail and connector revision in the release notes so a firmware or board change can be traced to the corresponding schematic.
 
-## PCB Layout, Fabrication & Bring-Up
+<a id="pcb-layout-fabrication--bring-up"></a>
+## 🏭 PCB Layout, Fabrication & Bring-Up
 
 1. **Prototype the interfaces.** Prove the firmware against modules you can inspect. Change one peripheral at a time and log the current draw and timing under load.
 2. **Place by mechanics and current loops.** Set connector, screen, switch and mounting positions first. Follow module antenna keepouts across the required layers and check the enclosure and battery position. Place the switcher loop, connector protection and local decoupling before general routing.
@@ -411,7 +448,8 @@ Build this in stages. Verify USB power and a minimal firmware image first, add t
 5. **Power incrementally.** Inspect for shorts and solder defects with power off. Apply a current-limited supply with the cell disconnected. Measure each rail, reset and idle current before attaching peripherals. Flash a small test image, then bring up USB, sensors, display and card one at a time.
 6. **Test combined loads and faults.** Scope the 3.3 V rail at the MCU and card while logging and refreshing the display. Try both USB plug orientations, repeated boots, SD removal with disposable media and reset with every peripheral connected. Test charging and enclosure temperature as an independent step on the battery revision.
 
-## Parts Sourcing, Fabrication & Assembly
+<a id="parts-sourcing-fabrication--assembly"></a>
+## 🛒 Parts Sourcing, Fabrication & Assembly
 
 Design around parts you can buy in the required quantity. Decide which parts the assembler will place and which you will fit by hand, especially connectors, switches, displays, batteries and programmed modules. Keep the exact manufacturer part number (MPN) separate from distributor and assembler stock codes.
 
@@ -458,7 +496,8 @@ For example, if the placement preview shows D1 rotated, compare the rendered cat
 
 **Release a small build first.** Confirm the quote against the real stackup, thickness, copper, finish, silkscreen, panelization and assembly sides. Use the vendor's supported impedance stackup where needed and revisit the USB routing if it changes. Keep one dated release package per board with matching schematic, BOM, placement files and assembly notes. For the two-board logger, label both board revisions and the compatible cable in the package. On arrival, verify dimensions and polarity, check for shorts with power off and bring up one assembly on a current-limited supply before building the rest.
 
-## Troubleshoot the First Board
+<a id="troubleshoot-the-first-board"></a>
+## 🩹 Troubleshoot The First Board
 
 | Symptom | Measure or inspect first | Next decision |
 |---|---|---|
@@ -467,7 +506,8 @@ For example, if the placement preview shows D1 rotated, compare the rendered cat
 | Touch or I²C sensor fails only with the panel connected | Check panel rail, bus idle voltages, pull-ups, address conflicts and rise times at the far end. | Isolate devices one at a time and compare the short test cable to the installed cable. |
 | PCB passes DRC but the assembly preview flips a polarized part | Compare the vendor drawing, footprint and side-specific placement preview. | Resolve the orientation in the manufacturing data before ordering. |
 
-## Community Projects as Design References
+<a id="community-projects-as-design-references"></a>
+## 💡 Community Projects As Design References
 
 | Project | What to study | What to verify for your board |
 |---|---|---|
@@ -479,9 +519,16 @@ For example, if the placement preview shows D1 rotated, compare the rendered cat
 
 When adapting community hardware, look for a schematic, layout, BOM and hardware license separately. A firmware repository or public pinout may be sufficient to plan an interface. Verify design-file availability and reuse rights before adapting a board.
 
-## Recommended Reading
+<a id="recommended-reading"></a>
+## 📚 Recommended Reading
 
 Paul Scherz and Simon Monk, *Practical Electronics for Inventors*, 4th ed., McGraw Hill, 2016, ISBN 9781259587542. Use its component and circuit theory for the regulator, divider and transistor examples here. Its treatment of sensors, digital electronics and microcontrollers complements the signal-chain and prototyping sections. Use the USB-IF specifications, datasheets and MCU design guides above for part- and protocol-specific limits. The schematic and calculations in this guide are original worked examples. [Publisher reference](https://www.mheducation.com/highered/mhp/product/practical-electronics-inventors-fourth-edition.html)
+
+## 📎 See Also
+
+- **Advanced developer handbook:** [Compiler optimization & build caching](../../Programming/Handbook/compiler-optimization-and-caching.md) · [Automated release engineering](../../Programming/Handbook/release-engineering.md).
+- **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../../Programming/Handbook/README.md) · [Applied reference](../../Programming/Handbook/project-playbooks.md).
+- **Development resources:** [Practical programming techniques](../../Programming/development-techniques.md) · [CLI & development environment setup](../../Programming/development-environment.md).
 
 ---
 

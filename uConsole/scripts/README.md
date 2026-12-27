@@ -6,6 +6,8 @@
 
 <div align="center">
 
+**Conservative CM4 and CM5 setup and repair scripts**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 ![Section](https://img.shields.io/badge/Section-uConsole-blue?style=for-the-badge)
@@ -22,6 +24,31 @@ Post-flash setup and recovery references for ClockworkPi uConsole systems. Choos
 > [!IMPORTANT]
 > **CM5 rotation/blank desktop reports:** Use [CM5 display recovery](../CM5-DISPLAY-RECOVERY.md) before rerunning an old installer. The current CM5 v1.5 workflow avoids the risky cross-distribution and desktop changes by default. Hardware validation is pending. The legacy CM4 v1.x installer was replaced by a conservative **CM4 v2.0** script; old backup copies of v1.x must not be run. See [safety review](../CM4-SAFETY-REVIEW.md).
 
+## ⚙️ Function
+
+Describes the CM4, CM5, Parrot and repair scripts, what each one changes, and the commands to preview, run and verify them.
+
+## 🏆 Goal
+
+Set up or repair a uConsole while keeping the image's desktop and boot configuration intact unless a change is requested explicitly.
+
+## 📋 When To Use
+
+- Setting up a CM4 or CM5 uConsole after flashing
+- Diagnosing a rotated screen, blank desktop or boot-overlay problem
+- Checking which script version is current before running it
+
+## 📑 Table Of Contents
+
+- [Scripts](#-scripts)
+- [CM5 V1.5 Behavior](#️-cm5-v15-behavior)
+- [CM4 V2.0 Usage](#-cm4-v20-usage)
+- [CM5 V1.5 Usage](#-cm5-v15-usage)
+- [Existing Installations](#-existing-installations)
+- [CM4/CM5 Repair Tool: Diagnose First](#-cm4cm5-repair-tool-diagnose-first)
+- [Verification](#-verification)
+- [See Also](#-see-also)
+
 ## 📂 Scripts
 
 | Script | Scope |
@@ -31,7 +58,7 @@ Post-flash setup and recovery references for ClockworkPi uConsole systems. Choos
 | [uconsole-cm4-setup.sh](./uconsole-cm4-setup.sh) | **CM4 v2.0** read-only preflight by default; optional AIO package on Debian or toolkit on native Kali, with configuration backup and APT simulation |
 | [uconsole-repair.sh](./uconsole-repair.sh) | CM4/CM5 boot-overlay and historical desktop diagnosis **read-only by default**; explicit `--apply` required for changes, not a general desktop recovery tool |
 
-## ⚙️ Cm5 V1.5 Behavior
+## ⚙️ CM5 V1.5 Behavior
 
 | Phase | Behavior |
 |---|---|
@@ -54,12 +81,12 @@ hardware. The candidate intentionally reduces the old installer's scope.
 
 APT installations use `--no-remove` and stop on failure. Dependency upgrades and package-maintainer script changes are still possible. Review on spare media before broad use.
 
-## 🚀 Cm4 V2.0 Usage
+## 🚀 CM4 V2.0 Usage
 
 > [!CAUTION]
 > Earlier CM4 v1.x automation mixed Kali and Debian repositories, forced package overwrites and executed unchecked remote installers. **Do not run the old v1.x script.** The version below doesn't perform desktop, EEPROM, NVMe or GPIO changes, nor does it guarantee AIO hardware works on every image.
 
-~~~bash
+```bash
 # From repository root; read-only checks
 bash uConsole/scripts/uconsole-cm4-setup.sh --help
 bash uConsole/scripts/uconsole-cm4-setup.sh --status
@@ -75,11 +102,11 @@ sudo bash uConsole/scripts/uconsole-cm4-setup.sh --kali-tools
 
 # Separate configuration-only backup, not a substitute for disk imaging
 sudo bash uConsole/scripts/uconsole-cm4-setup.sh --snapshot
-~~~
+```
 
 The installer refuses hardware other than CM4 and Debian systems containing Kali sources. It requires confirmation for writes, snapshots selected configuration, simulates APT and refuses planned removals. It does not install `aiov2_ctl` from a moving Git branch or write `config.txt`. Follow [CM4 manual hardware steps](../CM4-SETUP.md), [review notes](../CM4-SAFETY-REVIEW.md) and current [HackerGadgets instructions](https://github.com/hackergadgets/aiov2_ctl) after verifying hardware/image compatibility.
 
-## 🚀 Cm5 V1.5 Usage
+## 🚀 CM5 V1.5 Usage
 
 Inspect the currently checked-out CM5 script and confirm `--help` reports v1.5. Do not use an older v1.3 script from a stale local copy. v1.4 completion state is accepted by v1.5.
 
@@ -127,16 +154,16 @@ The new installer runs selected operations in one invocation rather than automat
 reboots. Reboot manually when appropriate after optional package installations; test login, orientation, panel and
 input before adding more software.
 
-## 🩺 Cm4/Cm5 Repair Tool: Diagnose First
+## 🩺 CM4/CM5 Repair Tool: Diagnose First
 
-~~~bash
+```bash
 # Read-only by default; must currently be run as root for full diagnosis
 sudo bash uConsole/scripts/uconsole-repair.sh
 sudo bash uConsole/scripts/uconsole-repair.sh --diagnose
 
 # Only after reviewing exact diagnosis, backups and restore plan:
 sudo bash uConsole/scripts/uconsole-repair.sh --apply
-~~~
+```
 
 `--yes` alone **does not permit writes**. With `--apply`, the repair script can still modify boot overlays, APT preferences and desktop state, so it is **not** a safe substitute for restoring a known-good image or the [CM5 display recovery procedure](../CM5-DISPLAY-RECOVERY.md). Do not use it as an automatic fix for an unexplained display problem.
 
@@ -157,6 +184,12 @@ Regression tests use isolated fixtures; they do not install packages or exercise
 ---
 
 [🏠 uConsole](../README.md) · [📘 CM5 guide](../CM5-SETUP.md) · [🖥️ Display recovery](../CM5-DISPLAY-RECOVERY.md)
+
+## 📎 See Also
+
+- [uConsole: Setup & Deployment Guides](../README.md)
+- [CM5 display recovery](../CM5-DISPLAY-RECOVERY.md)
+- [Parrot on CM5](../PARROT-CM5.md)
 
 ---
 

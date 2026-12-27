@@ -1,4 +1,6 @@
-# Printable Network References
+<a id="printable-network-references"></a>
+
+# 🖨️ Printable Network References
 
 <!-- section-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
@@ -20,16 +22,14 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Protocol library](../protocols/README.md) · [Practice labs](../labs/README.md)
-
-Seven reference sheets laid out for US Letter paper, which also fit A4. Each is a single HTML file with its styles built in: no scripts, no fonts or images fetched from anywhere, so it opens and prints the same without a network connection.
-
 > [!NOTE]
 > The sheets are compiled from this library's pages, which are documentation reviews, not tests on live devices. Confirm a command against your platform and software version before relying on it.
 
 ## 🎯 Purpose
 
 Provide printable quick references derived from the canonical network guides.
+
+Seven reference sheets laid out for US Letter paper, which also fit A4. Each is a single HTML file with its styles built in: no scripts, no fonts or images fetched from anywhere, so it opens and prints the same without a network connection.
 
 ## ⚙️ Function
 
@@ -43,17 +43,16 @@ Keep concise troubleshooting and protocol references at hand without relying on 
 
 Preparing a field kit, study desk or technician reference binder.
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
-| Section | Open |
-|---|---|
-| The Sheets | [The Sheets](#the-sheets) |
-| How to Print | [How to Print](#how-to-print) |
-| How the Sheets Are Built | [How the Sheets Are Built](#how-the-sheets-are-built) |
-| What the Sheets Leave Out | [What the Sheets Leave Out](#what-the-sheets-leave-out) |
-| See Also | [See Also](#see-also) |
+- [The Sheets](#-the-sheets)
+- [How To Print](#️-how-to-print)
+- [How The Sheets Are Built](#️-how-the-sheets-are-built)
+- [What The Sheets Leave Out](#️-what-the-sheets-leave-out)
+- [See Also](#-see-also)
 
-## The Sheets
+<a id="the-sheets"></a>
+## 📄 The Sheets
 
 | Sheet | Orientation | Pages, Letter and A4 | What It Covers |
 |---|---|---|---|
@@ -67,7 +66,8 @@ Preparing a field kit, study desk or technician reference binder.
 
 GitHub shows HTML files as source. To use a sheet, download or clone the repository and open the file in a browser.
 
-## How to Print
+<a id="how-to-print"></a>
+## 🖨️ How To Print
 
 1. Open the HTML file in a current browser.
 2. Print, with paper size **Letter** or **A4**. The sheet sets its own orientation and 0.45-inch margins and leaves the paper size to the print dialog.
@@ -76,7 +76,8 @@ GitHub shows HTML files as source. To use a sheet, download or clone the reposit
 
 Page counts in the table were measured twice by printing each sheet to PDF: with headless Microsoft Edge on Windows on 2026-12-11 at Letter, and with headless Chromium 158 on Linux on 2026-12-12 at both Letter (8.5 × 11 inches) and A4 (210 × 297 mm). The counts were the same in every case, and the Linux run used substitute fonts (Liberation Sans and DejaVu Sans Mono) because the preferred ones are not installed there. Other browsers and fonts can still shift a line or two. The sheets were not printed on paper for this review.
 
-## How the Sheets Are Built
+<a id="how-the-sheets-are-built"></a>
+## 🏗️ How The Sheets Are Built
 
 All content lives in [sheets.json](sheets.json). [build_printables.py](build_printables.py) turns it into the HTML files and refuses to build when:
 
@@ -94,18 +95,21 @@ python -m unittest discover -s . -p "test_*.py"
 
 Edit `sheets.json`, never the HTML. CI fails when the two disagree.
 
-## What the Sheets Leave Out
+<a id="what-the-sheets-leave-out"></a>
+## ⚠️ What The Sheets Leave Out
 
 - Commands that change state. Those stay on the platform pages, next to their warnings.
 - Platform cells the library has no reviewed command for, shown as a dash. A dash does not mean the platform lacks the feature.
 - Vendor-specific defaults and timers, which vary by release.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Field cheat sheet](../cheat-sheet.md), the on-screen companion to these sheets
 - [Troubleshooting playbooks](../troubleshooting/README.md)
 - [Protocol library](../protocols/README.md)
 - [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+- **Nearby pages:** [Troubleshooting playbooks](../troubleshooting/README.md) · [Protocol library](../protocols/README.md) · [Practice labs](../labs/README.md)
 
 ---
 

@@ -7,8 +7,8 @@
 <div align="center">
 
 **Build reliable data pipelines with Python, SQL, repeatable loads, and explicit data contracts**
-
 *Fundamentals • Python Processing • SQL & Modeling • ETL & ELT • Data Quality*
+**[Data Engineering Overview](../README.md) · [Start with Fundamentals](./data_engineering_fundamentals.md)**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
@@ -17,13 +17,11 @@
 ![SQLite](https://img.shields.io/badge/Labs-Python_%7C_SQLite-purple?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Guides-5_Published-success?style=for-the-badge)
 
-**[Data Engineering Overview](../README.md) · [Start with Fundamentals](./data_engineering_fundamentals.md)**
-
 </div>
 
 ---
 
-_Index reviewed: 2026-09-11. Guide names and file links checked against the repository. Lab verification details belong to each guide's Verification Record; this index does not represent a new execution of those labs._
+_Last reviewed: 2026-09-11. Guide names and file links checked against the repository. Lab verification details belong to each guide's Verification Record; this index does not represent a new execution of those labs._
 
 ## 🎯 Purpose
 
@@ -45,26 +43,21 @@ Help practitioners build pipelines whose results can be explained and checked: w
 - Troubleshooting duplicates, missing rows, malformed records, or stale results.
 - Preparing for the applied [Secure Data Pipelines & Security Automation](../data_pipelines.md) guide.
 
----
-
 <a id="contents"></a>
+## 📑 Table Of Contents
 
-## 📋 Table Of Contents
-
-- [Audience & Prerequisites](#prerequisites)
-- [Published Guides](#guides)
-- [Recommended Learning Path](#learning-path)
-- [Lab Workflow](#lab-workflow)
-- [Core Engineering Habits](#engineering-habits)
-- [Completion Checklist](#completion-checklist)
-- [Next Steps](#next-steps)
-- [Contributing](#contributing)
-- [Quick Links & Section Status](#quick-links)
-
----
+- [Audience & Prerequisites](#-audience--prerequisites)
+- [Published Guides](#-published-guides)
+- [Recommended Learning Path](#-recommended-learning-path)
+- [Lab Workflow](#-lab-workflow)
+- [Core Engineering Habits](#️-core-engineering-habits)
+- [Completion Checklist](#-completion-checklist)
+- [Next Steps](#️-next-steps)
+- [Contributing](#-contributing)
+- [Quick Links & Section Status](#-quick-links--section-status)
+- [See Also](#-see-also)
 
 <a id="prerequisites"></a>
-
 ## 🧰 Audience & Prerequisites
 
 This section is for IT practitioners, security engineers, analysts, and developers who want to understand and build dependable data processing workflows.
@@ -83,10 +76,7 @@ The core examples use the Python standard library and SQLite. No database server
 > [!NOTE]
 > These are Markdown guides with embedded examples and lab instructions. Create the files described inside each guide as you work through it; the subsection is not a preassembled application or a single installable lab bundle.
 
----
-
 <a id="guides"></a>
-
 ## 📚 Published Guides
 
 | # | Guide | Main topics | Practical lab |
@@ -97,10 +87,7 @@ The core examples use the Python standard library and SQLite. No database server
 | **4** | 🔄 [ETL & ELT Pipeline Design](./etl_elt_pipeline_design.md) | Raw and staging layers, incremental extraction, watermarks, overlap windows, merge writes, checkpoints, backfills, and reconciliation | Run an incremental pipeline, repeat it without duplicates, repair a gap, and reconcile results |
 | **5** | ✅ [Data Quality & Schema Contracts](./data_quality_schema_contracts.md) | Quality dimensions, field rules, batch expectations, nulls, duplicates, schema evolution, quarantine, and ownership | Build a contract-driven validator and a compatibility checker for breaking schema changes |
 
----
-
 <a id="learning-path"></a>
-
 ## 🧭 Recommended Learning Path
 
 Start with Fundamentals, then complete Python and SQL in either order. Bring those skills together in ETL & ELT before working through Data Quality & Schema Contracts.
@@ -124,10 +111,7 @@ Already working on a specific problem? Use the matching guide as a reference and
 | How do I rerun, resume, or repair a load? | [ETL & ELT](./etl_elt_pipeline_design.md) |
 | How do I define valid data and detect breaking changes? | [Quality & Contracts](./data_quality_schema_contracts.md) |
 
----
-
 <a id="lab-workflow"></a>
-
 ## 🧪 Lab Workflow
 
 1. **Read the requirements.** Check the guide's prerequisites and Verification Record before starting.
@@ -140,10 +124,7 @@ Already working on a specific problem? Use the matching guide as a reference and
 > [!TIP]
 > A successful process exit is only one check. Inspect the data itself: accepted and rejected records, duplicate keys, missing rows, and the destination state after a rerun.
 
----
-
 <a id="engineering-habits"></a>
-
 ## 🛠️ Core Engineering Habits
 
 | Habit | What it means in practice |
@@ -159,10 +140,7 @@ Already working on a specific problem? Use the matching guide as a reference and
 
 These habits apply to security telemetry, asset inventories, application exports, and business datasets. The examples use small local systems so the behavior remains visible; adapting them to another database or larger workload requires checking that environment's semantics and limits.
 
----
-
 <a id="completion-checklist"></a>
-
 ## ✅ Completion Checklist
 
 Use these as learning milestones, supported by your own lab results:
@@ -180,20 +158,15 @@ Use these as learning milestones, supported by your own lab results:
 - [ ] Quarantine invalid records with actionable reasons.
 - [ ] Identify a breaking contract change and explain its consumer impact.
 
----
-
 <a id="next-steps"></a>
-
-## 🚀 Next Steps
+<a id="-next-steps"></a>
+## ➡️ Next Steps
 
 Apply the foundations to [Secure Data Pipelines & Security Automation](../data_pipelines.md), which connects security telemetry processing with TLS, SSH, Git, caching, Kafka, and Ansible.
 
 For the broader learning roadmap, return to the [Data Engineering overview](../README.md). That index lists Phase 2 and Phase 3 as published; they build on this section but are not prerequisites for completing it.
 
----
-
 <a id="contributing"></a>
-
 ## 🤝 Contributing
 
 Useful contributions include clearer explanations, corrected examples, reproducible failure cases, and documented portability differences.
@@ -205,10 +178,7 @@ Useful contributions include clearer explanations, corrected examples, reproduci
 - Update verification details when changing runnable examples.
 - Keep customer data, credentials, and private telemetry out of examples and reports.
 
----
-
 <a id="quick-links"></a>
-
 ## 🔗 Quick Links & Section Status
 
 | Resource | Purpose |
@@ -227,9 +197,12 @@ Useful contributions include clearer explanations, corrected examples, reproduci
 | **Lab verification** | See each guide's Verification Record for executed checks and limitations |
 | **Index review date** | 2026-09-11 |
 
----
+## 📎 See Also
 
-**[⬆ Back to Contents](#contents) · [← Data Engineering Overview](../README.md)**
+- [Phase 2: Storage & Integration](../Phase2/README.md)
+- [Phase 3: Operations & Governance](../Phase3/README.md)
+- [CLI Programming & Automation](../CLI-Programming/README.md)
+- [Algorithms & Computational Foundations](../../Algorithms/README.md)
 
 ---
 

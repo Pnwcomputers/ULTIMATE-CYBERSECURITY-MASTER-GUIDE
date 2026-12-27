@@ -6,6 +6,8 @@
 
 <div align="center">
 
+**Write, test and maintain detections with evidence**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 ![Section](https://img.shields.io/badge/Section-IncidentResponse-blue?style=for-the-badge)
@@ -16,8 +18,6 @@
 ---
 
 _Last reviewed: 2026-11-29 (release metadata rechecked; one engine-verified lab; see its evidence section for what CI observed)_
-
-**Related:** [Threat Hunting](../threat-hunting.md) turns hunt findings into detections.
 
 **Prerequisites:** [Incident Response index](../README.md) · [Detection content validation](../SIEM/detection-content-validation.md) · [Wazuh deployment](../SIEM/wazuh.md).
 
@@ -41,7 +41,18 @@ Every detection claim in a guide or report should name its evidence tier and poi
 - You need to say how far a detection has been verified without overstating it.
 - You are wiring a new fixture or lab into CI.
 
-## 🗺️ Section Guides
+## 📑 Table Of Contents
+
+- [Section Guides](#-section-guides)
+- [Labs](#-labs)
+- [How The Pieces Fit](#-how-the-pieces-fit)
+- [Evidence Tiers](#️-evidence-tiers)
+- [Where Existing Procedures Sit](#-where-existing-procedures-sit)
+- [Evidence Boundary](#-evidence-boundary)
+- [See Also](#-see-also)
+
+<a id="️-section-guides"></a>
+## 📂 Section Guides
 
 | Guide | Covers |
 | --- | --- |
@@ -52,14 +63,14 @@ Every detection claim in a guide or report should name its evidence tier and poi
 | [Tuning & false positives](./tuning-and-false-positives.md) | Measurement method, tuning record template and suppression versus exclusion risks |
 | [Alert-to-case correlation](./alert-to-case-correlation.md) | Enrichment, deduplication and grouping, ownership and evidence links into the IR playbooks |
 
-## 🧫 Labs
+## 🧪 Labs
 
 | Lab | Engines | What it proves |
 | --- | --- | --- |
 | [Wazuh + Suricata canary lab](./labs/wazuh-suricata/README.md) | Suricata 8.0.8, Wazuh manager 4.14.11 (`wazuh-logtest` socket), sigma-cli 4.0.1, YARA-X 1.25.0 | The engines fire, or stay silent, as expected on synthetic positive, near-miss negative, malformed and duplicate fixtures |
-| [STN packet & detection companion](../../CaseStudies/Stealing-the-Network/packet-detection-lab.md) | Sigma, YARA-X, Suricata, Wazuh and TShark; five local fixture tests passed, native engine CI pending |
-| [STN expanded evidence suite](../../CaseStudies/Stealing-the-Network/expanded-evidence-labs.md) | Five detection engines and Zeek regression procedures; new native results pending |
-| [STN native evidence regression](../../CaseStudies/Stealing-the-Network/native-evidence-validation.md) | Expanded negative, duplicate and malformed checks; native Snort 3 and filesystem validation, new CI pending |
+| [STN packet & detection companion](../../CaseStudies/Stealing-the-Network/packet-detection-lab.md) | Sigma, YARA-X, Suricata, Wazuh and TShark | Five local fixture tests passed, native engine CI pending |
+| [STN expanded evidence suite](../../CaseStudies/Stealing-the-Network/expanded-evidence-labs.md) | Five detection engines and Zeek | Regression procedures; new native results pending |
+| [STN native evidence regression](../../CaseStudies/Stealing-the-Network/native-evidence-validation.md) | Native Snort 3 and filesystem validation | Expanded negative, duplicate and malformed checks; new CI pending |
 | [Cloud identity detections](../../Cloud/Identity/detections/README.md) | sigma-cli 4.0.1 with the splunk, sqlite and loki backends; Python `sqlite3` | Nine Entra ID, CloudTrail and GCP audit rules pass `sigma check`, convert to committed goldens, and the sqlite queries select exactly the synthetic `match` events |
 
 Each lab ships its detection content, synthetic fixtures, an expectation manifest, a runner and a CI workflow that runs the real engines and keeps an evidence manifest.
@@ -113,24 +124,20 @@ The canary validator's levels map onto these tiers: `fixture` is synthetic, `imp
 
 A lab result here means the engines produced the recorded output for synthetic canary inputs, as stated in that lab's evidence manifest. It does not show production coverage, that alerts reach a dashboard or indexer, or that an analyst responds. Those still need the live-lab steps in the [Lab verification matrix](../../Documentation/LAB-VERIFICATION-MATRIX.md) and the [Canary detection validator](../../Documentation/CANARY-DETECTION-VALIDATOR.md).
 
-## See also
+<a id="related-files"></a>
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OWASP Cheat Sheet Series](../../WebAppSecurity/owasp-cheat-sheet-series.md#logging-errors--monitoring): logging and the application logging vocabulary to build detections on
 - [Wazuh synthetic rule validation](../../Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md): the manual `wazuh-logtest` procedure for the Kismet, nzyme and honeypot rules
 - [Suricata + Zeek validation and testing](../IDS%26IPS/suricata+zeek.md#-validation--testing): offline `suricata -r` replay guidance
 - [YARA-X rule lab](../../ReverseEngineering/yara-x-rule-lab.md): YARA-X rule design and fixture prediction
 - [Purple team detection validation](../../PlayBooks/purple-team-detection-validation.md): authorized behavioral emulation
-
-## Related Files
-
 - [../README.md](../README.md) - Incident Response section index
 - [labs/wazuh-suricata/README.md](./labs/wazuh-suricata/README.md) - engine-verified canary lab
 - [../SIEM/README.md](../SIEM/README.md) - SIEM platform guides
 - [../../.github/workflows/detection-lab.yml](../../.github/workflows/detection-lab.yml) - CI workflow that runs the lab
-
----
-
-[⬅️ Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+- **Related:** [Threat Hunting](../threat-hunting.md) turns hunt findings into detections.
 
 ---
 

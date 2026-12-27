@@ -1,4 +1,6 @@
-# Reproducible Isolated Network Labs
+<a id="reproducible-isolated-network-labs"></a>
+
+# 🧪 Reproducible Isolated Network Labs
 
 <!-- section-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
@@ -20,18 +22,14 @@
 
 _Last reviewed: 2026-12-11_
 
-**Offline companion:** [Stealing the Network defensive model tests](../../../CaseStudies/Stealing-the-Network/reproducible-labs.md) provides dependency-free synthetic policy, drift and evidence assertions. These are separate from the live isolated networking labs below.
-
-[Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Protocol library](../protocols/README.md) · [Lab platforms compared](lab-platforms.md)
-
-Small topologies defined entirely in text files, so the same lab can be rebuilt, broken and repaired as often as needed. Each lab uses documentation-range addresses and has no connection to a real network.
-
 > [!WARNING]
 > Run these labs only on a machine you own or administer, preferably a disposable virtual machine. They need root, and the container-based labs pull images from public registries. Never attach a lab to a production network or reuse production addresses, names or credentials in one.
 
 ## 🎯 Purpose
 
 Provide small text-defined network topologies that can be rebuilt and tested.
+
+Small topologies defined entirely in text files, so the same lab can be rebuilt, broken and repaired as often as needed. Each lab uses documentation-range addresses and has no connection to a real network.
 
 ## ⚙️ Function
 
@@ -45,23 +43,22 @@ Practice routing, switching and diagnosis without connecting the lab to a produc
 
 Learning network behavior or reproducing a fault in an authorized disposable environment.
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
-| Section | Open |
-|---|---|
-| Verification Status | [Verification Status](#verification-status) |
-| The Labs | [The Labs](#the-labs) |
-| How the Labs Stay Isolated | [How the Labs Stay Isolated](#how-the-labs-stay-isolated) |
-| Validate Before Running | [Validate Before Running](#validate-before-running) |
-| Run: Linux Namespaces | [Run: Linux Namespaces](#run-linux-namespaces) |
-| Run: Kathará | [Run: Kathará](#run-kathará) |
-| Run: Mininet | [Run: Mininet](#run-mininet) |
-| Run: Containerlab With OSPF | [Run: Containerlab With OSPF](#run-containerlab-with-ospf) |
-| Exercises | [Exercises](#exercises) |
-| Check a Page's Commands Against Real Software | [Check a Page's Commands Against Real Software](#check-a-pages-commands-against-real-software) |
-| See Also | [See Also](#see-also) |
+- [Verification Status](#-verification-status)
+- [The Labs](#-the-labs)
+- [How The Labs Stay Isolated](#️-how-the-labs-stay-isolated)
+- [Validate Before Running](#-validate-before-running)
+- [Run: Linux Namespaces](#-run-linux-namespaces)
+- [Run: Kathará](#️-run-kathará)
+- [Run: Mininet](#️-run-mininet)
+- [Run: Containerlab With OSPF](#️-run-containerlab-with-ospf)
+- [Exercises](#-exercises)
+- [Check a Page's Commands Against Real Software](#-check-a-pages-commands-against-real-software)
+- [See Also](#-see-also)
 
-## Verification Status
+<a id="verification-status"></a>
+## ✅ Verification Status
 
 Every lab is built, tested and removed by the [Network CLI workflow](../../../.github/workflows/network-cli.yml) on each change to this library. The results below are from Actions run 48947201472 on 2026-12-12, on a GitHub-hosted `ubuntu-24.04` runner (image 20261129.29.1). No lab has been run on any other machine, and none involves vendor equipment.
 
@@ -80,7 +77,8 @@ Image digests recorded by that run: `quay.io/frrouting/frr@sha256:848482643a8d6f
 
 What that does not cover: other distributions, other tool versions, rootless Docker, and machines without IPv6. One such machine was tried: in a container whose kernel has no IPv6, `netns-routed` passed only with its IPv6 lines removed, and Kathará refused to start.
 
-## The Labs
+<a id="the-labs"></a>
+## 🧪 The Labs
 
 | Lab | Tool | Topology | Needs |
 |---|---|---|---|
@@ -99,7 +97,8 @@ Address plan, shared by all four:
 
 To choose a platform for larger or vendor-image labs, see [lab platforms compared](lab-platforms.md).
 
-## How the Labs Stay Isolated
+<a id="how-the-labs-stay-isolated"></a>
+## 🛡️ How The Labs Stay Isolated
 
 | Lab | Mechanism |
 |---|---|
@@ -110,7 +109,8 @@ To choose a platform for larger or vendor-image labs, see [lab platforms compare
 
 `validate_labs.py` enforces each of these, and fails if an edit introduces a host attachment, a published port, an unpinned image or an address outside the documentation ranges.
 
-## Validate Before Running
+<a id="validate-before-running"></a>
+## ✅ Validate Before Running
 
 ```bash
 python validate_labs.py
@@ -119,7 +119,8 @@ python -m unittest discover -s . -p "test_*.py"
 
 Both commands only read files. The second also runs the tests for the [offline drift lab](../automation-labs.md) and for `check_page_commands.py`, which live in this directory.
 
-## Run: Linux Namespaces
+<a id="run-linux-namespaces"></a>
+## 🐧 Run: Linux Namespaces
 
 ```bash
 cd netns-routed
@@ -132,7 +133,8 @@ sudo ./lab.sh down
 
 `exec` runs any command inside one node: `pc1`, `r1` or `pc2`.
 
-## Run: Kathará
+<a id="run-kathará"></a>
+## ▶️ Run: Kathará
 
 ```bash
 kathara lstart --noterminals -d kathara-routed
@@ -145,7 +147,8 @@ Use `lclean` with the lab directory to stop this lab. `kathara wipe` removes eve
 
 A Kathará installed with `pip` has no `kathara` command; run `python -m kathara` in its place, as the workflow does. `python -m kathara lstart --print -d kathara-routed` checks the lab files without starting anything. Kathará sets IPv6 kernel settings on every device, so it needs a host kernel with IPv6.
 
-## Run: Mininet
+<a id="run-mininet"></a>
+## ▶️ Run: Mininet
 
 ```bash
 cd mininet-routed
@@ -155,7 +158,8 @@ sudo python3 topo.py
 
 The second form opens the Mininet prompt; `pc1 ping -c 3 pc2` runs a command on a node and `exit` tears the lab down. After an interrupted run, `sudo mn -c` cleans up; it removes all Mininet state on the machine.
 
-## Run: Containerlab With OSPF
+<a id="run-containerlab-with-ospf"></a>
+## ▶️ Run: Containerlab With OSPF
 
 ```bash
 cd containerlab-ospf
@@ -169,7 +173,8 @@ Allow up to a minute after deployment for the OSPF adjacency to reach Full and r
 
 The images (`quay.io/frrouting/frr:10.5.1` and `alpine:3.22`) are pinned by tag. For stronger reproducibility, pull them once, record their digests, and reference the digests in your own copy.
 
-## Exercises
+<a id="exercises"></a>
+## 🧪 Exercises
 
 Work through each with the matching playbook open. Record what you observe before you fix anything, using the evidence record in the [playbook index](../troubleshooting/README.md). The commands below are for the namespace lab; the same faults can be introduced in the others.
 
@@ -189,7 +194,8 @@ Capture practice: run `sudo ./lab.sh exec r1 tcpdump -n -i eth0 -c 20` while pin
 
 Offline review practice: save the output of the read-only commands that `netkit collect` lists for Linux from inside `r1`, then run the [netkit toolkit](../toolkit/README.md) checks against the saved files. With the namespace lab up, `./collect-with-netkit.sh` (run as an ordinary user with `sudo` rights, not as root) does this over a real SSH session and removes its keys and server afterwards.
 
-## Check a Page's Commands Against Real Software
+<a id="check-a-pages-commands-against-real-software"></a>
+## ✅ Check a Page's Commands Against Real Software
 
 `check_page_commands.py` reads the inspection table of a platform page and runs each command, so a command that the installed software rejects is found by a machine and not by a reader.
 
@@ -200,12 +206,15 @@ python check_page_commands.py --profile linux --runner sudo
 
 Without `--profile` it runs nothing. A command runs only if it matches the read-only patterns in [page-command-profiles.json](page-command-profiles.json); anything else is reported as failed and not executed. No shell is involved. Profiles exist for Linux, FRRouting and Open vSwitch, the three platforms that can be installed on a disposable runner. Vendor platforms have no profile, because there is nothing to run them on.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Lab platforms compared](lab-platforms.md)
 - [Offline drift lab](../automation-labs.md), which needs no network at all
 - [Linux networking](../linux-networking.md) · [FRRouting](../frrouting.md) · [Open vSwitch](../open-vswitch.md)
 - [Virtual machines](../../virtualmachines.md) for building a disposable lab host
+- **Offline companion:** [Stealing the Network defensive model tests](../../../CaseStudies/Stealing-the-Network/reproducible-labs.md) provides dependency-free synthetic policy, drift and evidence assertions. These are separate from the live isolated networking labs below.
+- **Nearby pages:** [Troubleshooting playbooks](../troubleshooting/README.md) · [Protocol library](../protocols/README.md) · [Lab platforms compared](lab-platforms.md)
 
 ---
 

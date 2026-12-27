@@ -1,4 +1,6 @@
-# Multivendor Network Troubleshooting Playbooks
+<a id="multivendor-network-troubleshooting-playbooks"></a>
+
+# 🩺 Multivendor Network Troubleshooting Playbooks
 
 <!-- section-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
@@ -20,16 +22,14 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md) · [Practice labs](../labs/README.md)
-
-Ten symptom-driven playbooks. Each one gives a decision path, the read-only commands to run on each platform, how to read what comes back, what to look for in a capture, and which actions need a change approval.
-
 > [!NOTE]
 > The playbooks are a documentation review. Vendor commands are taken from the platform pages in this library, each of which cites the vendor documentation it was checked against and states its version scope. Nothing here was executed on production devices. Host commands for Linux and Windows are standard operating-system tools.
 
 ## 🎯 Purpose
 
 Organize repeatable network troubleshooting by symptom.
+
+Ten symptom-driven playbooks. Each one gives a decision path, the read-only commands to run on each platform, how to read what comes back, what to look for in a capture, and which actions need a change approval.
 
 ## ⚙️ Function
 
@@ -43,18 +43,17 @@ Locate the cause of a fault before proposing a controlled change.
 
 Investigating connectivity, routing, DNS, VLAN, VPN, MTU or performance problems.
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
-| Section | Open |
-|---|---|
-| Playbooks | [Playbooks](#playbooks) |
-| Method | [Method](#method) |
-| Rules for Every Playbook | [Rules for Every Playbook](#rules-for-every-playbook) |
-| Evidence Record | [Evidence Record](#evidence-record) |
-| Tools That Support the Playbooks | [Tools That Support the Playbooks](#tools-that-support-the-playbooks) |
-| See Also | [See Also](#see-also) |
+- [Playbooks](#-playbooks)
+- [Method](#-method)
+- [Rules For Every Playbook](#-rules-for-every-playbook)
+- [Evidence Record](#-evidence-record)
+- [Tools That Support The Playbooks](#️-tools-that-support-the-playbooks)
+- [See Also](#-see-also)
 
-## Playbooks
+<a id="playbooks"></a>
+## 📂 Playbooks
 
 | Symptom | Playbook | Starts At |
 |---|---|---|
@@ -71,7 +70,8 @@ Investigating connectivity, routing, DNS, VLAN, VPN, MTU or performance problems
 
 Not sure where to start? Use [Connectivity](connectivity.md). It hands off to the others at the point where the evidence diverges.
 
-## Method
+<a id="method"></a>
+## 🧭 Method
 
     1. Define    What exactly fails, for whom, since when, and what changed?
     2. Bound     Find one thing that works and one that fails. The fault is between them.
@@ -82,7 +82,8 @@ Not sure where to start? Use [Connectivity](connectivity.md). It hands off to th
 
 Most wasted time comes from skipping step 2 and from changing something before step 5.
 
-## Rules for Every Playbook
+<a id="rules-for-every-playbook"></a>
+## 📐 Rules For Every Playbook
 
 - **Authorization first.** Work only on networks you administer or are authorized in writing to examine.
 - **Read before you write.** The command tables contain only commands that display state. Anything that sends test traffic is marked **active**. Anything that changes state is listed separately under "Changes That Need Approval".
@@ -92,7 +93,8 @@ Most wasted time comes from skipping step 2 and from changing something before s
 - **Unknown is not healthy.** An unsupported command, an empty table, a zero counter on an offloaded path or a timed-out session tells you nothing. Record it as unknown.
 - **Outputs are sensitive.** Configurations, state tables, captures and logs contain addresses, names and sometimes secrets. Redact before sharing.
 
-## Evidence Record
+<a id="evidence-record"></a>
+## 🧾 Evidence Record
 
 Copy this into the ticket before starting. Filling it in is half of the diagnosis.
 
@@ -110,7 +112,8 @@ Copy this into the ticket before starting. Filling it in is half of the diagnosi
     Change made (ticket, approver, rollback):
     Verified by:
 
-## Tools That Support the Playbooks
+<a id="tools-that-support-the-playbooks"></a>
+## 🛠️ Tools That Support The Playbooks
 
 | Need | Use |
 |---|---|
@@ -121,13 +124,15 @@ Copy this into the ticket before starting. Filling it in is half of the diagnosi
 | A one-page version to print | [Printable references](../printables/README.md) |
 | A full network audit procedure | [Network audit playbook](../../../PlayBooks/NetworkAuditPlayBook.md) |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Network segmentation, DMZ, ACL & VLAN design](../../network-segmentation-dmz-acl-vlan.md)
 - [Network taps & packet visibility](../../network-taps-and-packet-visibility.md)
 - [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
 - [Man-in-the-middle detection & prevention](../../mitm-detection-prevention.md)
 - [Security playbooks](../../../PlayBooks/README.md)
+- **Nearby pages:** [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md) · [Practice labs](../labs/README.md)
 
 ---
 

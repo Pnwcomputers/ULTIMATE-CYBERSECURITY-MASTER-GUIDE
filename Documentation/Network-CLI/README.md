@@ -1,4 +1,6 @@
-# Network Device CLI Reference & Cheat Sheets
+<a id="network-device-cli-reference--cheat-sheets"></a>
+
+# ⌨️ Network Device CLI Reference & Cheat Sheets
 
 <!-- section-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
@@ -18,11 +20,7 @@
 
 ---
 
-**Root subject hub:** [Networking & Network Engineering](../../Networking/README.md) provides a learning path across architecture, troubleshooting, physical networks, protocol analysis and security.
-
-Reviewed: 2026-12-11. Vendor-documentation review; no live device execution.
-
-[Documentation](../README.md) · [Programming](../../Programming/README.md) · [CLI Automation](../../Data-Engineering/CLI-Programming/README.md) · [Master Guide](../../README.md)
+_Last reviewed: 2026-12-11. Vendor-documentation review; no live device execution._
 
 ## 🎯 Purpose
 
@@ -40,19 +38,18 @@ Find the right command and verify it against the device version before applying 
 
 Inspecting network devices, comparing vendor commands or planning authorized configuration changes.
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
-| Section | Open |
-|---|---|
-| Platform guides | [Platform guides](#platform-guides) |
-| Working material | [Working material](#working-material) |
-| Safe operational workflow | [Safe operational workflow](#safe-operational-workflow) |
-| Troubleshooting sequence | [Troubleshooting sequence](#troubleshooting-sequence) |
-| Automation | [Automation](#automation) |
-| Practice labs | [Practice labs](#practice-labs) |
-| Related reading | [Related reading](#related-reading) |
+- [Platform Guides](#-platform-guides)
+- [Working Material](#-working-material)
+- [Safe Operational Workflow](#️-safe-operational-workflow)
+- [Troubleshooting Sequence](#-troubleshooting-sequence)
+- [Automation](#-automation)
+- [Practice Labs](#-practice-labs)
+- [See Also](#-see-also)
 
-## Platform guides
+<a id="platform-guides"></a>
+## 📟 Platform Guides
 
 | Platform | Detailed instructions | Scope |
 |---|---|---|
@@ -90,7 +87,8 @@ Inspecting network devices, comparing vendor commands or planning authorized con
 | Offline automation lab | [Reference](automation-labs.md) | Python snapshot comparison and tests |
 | All platforms | [Cross-vendor cheat sheet](cheat-sheet.md) | Fast task-to-command lookup |
 
-## Working material
+<a id="working-material"></a>
+## 🧰 Working Material
 
 | Need | Go to | What is there |
 |---|---|---|
@@ -102,7 +100,8 @@ Inspecting network devices, comparing vendor commands or planning authorized con
 | Practise on a disposable network | [Practice labs](labs/README.md) | Four isolated, text-defined labs and a [lab platform comparison](labs/lab-platforms.md) |
 | Print a reference | [Printable sheets](printables/README.md) | Seven US Letter sheets generated from this library |
 
-## Safe operational workflow
+<a id="safe-operational-workflow"></a>
+## 🛡️ Safe Operational Workflow
 
 1. Obtain authorization, identify device model, firmware, management access and network role.
 2. Collect read-only state: interface status, routes, neighbor tables, VLAN membership, policies and logs.
@@ -142,7 +141,8 @@ Inspecting network devices, comparing vendor commands or planning authorized con
 
 Use SSH with verified host keys, least-privilege accounts, and management VLAN/VPN access. Serial settings depend on hardware; check the vendor manual. Avoid Telnet. Configurations, serial numbers, logs, DHCP leases, VPN details and packet captures may contain secrets or customer identifiers; keep them encrypted and redact before publishing.
 
-## Troubleshooting sequence
+<a id="troubleshooting-sequence"></a>
+## 🩹 Troubleshooting Sequence
 
     Physical link -> VLAN / bridge -> IP / ARP / IPv6 neighbor
                   -> routing -> firewall / ACL / NAT -> DNS / application
@@ -151,19 +151,22 @@ Each stage has a playbook with a decision path, commands by platform and capture
 
 Check both directions. Counters may not represent hardware-offloaded, FastTrack or otherwise bypassed paths. An empty neighbor table or zero rule hits is not proof that a device is absent or a policy works.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 Use a known inventory of approved targets. OpenWrt: SSH plus ubus JSON; RouterOS: authenticated API/REST where supported or SSH; IOS XE: NETCONF/RESTCONF with supported YANG models or SSH. Prefer structured output, pinned dependencies, verified host keys and read-only commands. Never interpolate untrusted values into device CLI. Record device version, timestamp, command, exit/transport errors, output completeness and redacted results. A failed or unsupported command means unknown state, not a clean audit. Test changes in a disposable lab, not a production fleet.
 
 See [Python network automation](python-network-automation.md) for a dry-run-first example, [configuration management](configuration-management.md) for inventory and drift, [offline automation lab](automation-labs.md) for executable exercises, and the [netkit toolkit](toolkit/README.md) for reviewing saved output without touching a device.
 
-## Practice labs
+<a id="practice-labs"></a>
+## 🧪 Practice Labs
 
 Use disposable pfSense or OPNsense VMs, a licensed/supported Junos virtual lab, an approved spare UniFi or EdgeRouter device, an OpenWrt VM, MikroTik CHR (license and features vary) and Cisco Modeling Labs or Packet Tracer (simulator coverage varies). Build an isolated two-client topology with separate management access. Record initial state, introduce a benign description change, verify it, revert it; then test VLAN membership, routing and approved firewall policy in separate exercises. Never connect an unreviewed lab image to production.
 
 For labs that need no vendor image, the [practice labs](labs/README.md) define one small routed network four ways, using Linux namespaces, Kathará, Mininet and Containerlab with FRRouting, with break-and-fix exercises tied to the playbooks. The [lab platform comparison](labs/lab-platforms.md) covers GNS3, EVE-NG, Containerlab, Cisco Modeling Labs, Packet Tracer, Mininet and Kathará.
 
-## Related reading
+<a id="related-reading"></a>
+## 📎 See Also
 
 - [Network segmentation, VLANs and ACLs](../network-segmentation-dmz-acl-vlan.md)
 - [Network audit playbook](../../PlayBooks/NetworkAuditPlayBook.md)
@@ -179,6 +182,8 @@ For labs that need no vendor image, the [practice labs](labs/README.md) define o
 - [Virtual machines](../virtualmachines.md)
 - [Proxmox security monitoring and visibility](../../Homelab/proxmox-security-monitoring-visibility.md)
 - [OpenBSD PF firewall](../../IncidentResponse/Firewalls/openbsd_pf.md)
+- **Root subject hub:** [Networking & Network Engineering](../../Networking/README.md) provides a learning path across architecture, troubleshooting, physical networks, protocol analysis and security.
+- **Nearby pages:** [Programming](../../Programming/README.md) · [CLI Automation](../../Data-Engineering/CLI-Programming/README.md)
 
 ---
 

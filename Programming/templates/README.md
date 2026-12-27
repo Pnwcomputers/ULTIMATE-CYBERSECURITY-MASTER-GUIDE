@@ -1,10 +1,14 @@
-# Script Templates: Safe Starting Points
+<a id="script-templates-safe-starting-points"></a>
+
+# 🧩 Script Templates: Safe Starting Points
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**Bash, Python, PowerShell and Go skeletons that start safe**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
@@ -15,15 +19,36 @@
 
 ---
 
-**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Handbook/README.md) · [Applied reference](../Handbook/project-templates.md).
-
-**Development resources:** [CLI & development environment setup](../development-environment.md) · [Program lifecycle & self-cleanup](../program-lifecycle-and-cleanup.md).
-
 _Last reviewed: 2026-12-06_
 
-[Programming Hub](../README.md) · [Code Recipes](../code-recipes.md) · [Complete Programs](../complete-programs.md)
+## 🎯 Purpose
 
 Copy a template instead of starting from an empty file. Each one already does the boring-but-important parts correctly, so your first version is a reviewable tool rather than a one-off.
+
+## ⚙️ Function
+
+Provides Bash, Python, PowerShell and Go skeletons with argument parsing, logging, dry runs and exit codes in place, and explains how to adapt and lint each one.
+
+## 🏆 Goal
+
+Get to a first version that behaves predictably and is easy to review.
+
+## 📋 When To Use
+
+- Starting a new script or small command-line tool
+- Bringing an older script up to the same conventions
+- Wanting a finished tool instead: see [Complete Programs](../complete-programs.md)
+
+## 📑 Table Of Contents
+
+- [Templates](#-templates)
+- [What Every Template Gives You](#-what-every-template-gives-you)
+- [How To Adapt A Template](#️-how-to-adapt-a-template)
+- [Template Walkthrough: The Bash Skeleton](#-template-walkthrough-the-bash-skeleton)
+- [Linting Commands](#-linting-commands)
+- [See Also](#-see-also)
+
+## 📄 Templates
 
 | Template | Language | Start It With |
 |---|---|---|
@@ -32,7 +57,8 @@ Copy a template instead of starting from an empty file. Each one already does th
 | [`Invoke-Template.ps1`](./Invoke-Template.ps1) | PowerShell 5.1 / 7 | `Copy-Item Invoke-Template.ps1 .\Get-MyThing.ps1` (use an approved verb: `Get-Verb`) |
 | [`go_cli_template/`](./go_cli_template/main.go) | Go | Copy the folder, edit the module path in `go.mod`, then `go run . FILE` |
 
-## What Every Template Gives You
+<a id="what-every-template-gives-you"></a>
+## 🎁 What Every Template Gives You
 
 Each template follows the cross-language layout described in [Common Traits](../common-traits.md): header, imports and settings, constants, functions, entry point, exit status.
 
@@ -48,7 +74,8 @@ Each template follows the cross-language layout described in [Common Traits](../
 | Exit codes | 0 / 1 / 2 | 0 / 1 / 2 | 0 / 1 | 0 / 1 / 2 |
 | Pipeline input | — | `-` for stdin | `ValueFromPipeline` (`Get-ChildItem \| .\X.ps1`) | — |
 
-## How To Adapt A Template
+<a id="how-to-adapt-a-template"></a>
+## ✏️ How To Adapt A Template
 
 1. **Rename it and rewrite the header comment** with the one-line purpose, an example and the exit codes.
 2. **Replace the core function only** (`process_one`, `analyze`, `Get-FileSummary`). Keep it free of printing and exiting so it can be tested.
@@ -57,7 +84,8 @@ Each template follows the cross-language layout described in [Common Traits](../
 5. **Write one test with a small fixture**, following [`test_programs.py`](../programs/test_programs.py).
 6. **Lint it:** `shellcheck`, `python3 -m pyflakes` or `ruff`, `Invoke-ScriptAnalyzer`, `go vet`.
 
-## Template Walkthrough: The Bash Skeleton
+<a id="template-walkthrough-the-bash-skeleton"></a>
+## 🔎 Template Walkthrough: The Bash Skeleton
 
 ```text
 set -Eeuo pipefail   -> stop on errors, unset variables, failed pipe stages; -E keeps the ERR trap in functions
@@ -72,7 +100,8 @@ process_one          -> the only function you normally rewrite
 main                 -> orchestration: parse, check, work, publish atomically
 ```
 
-## Linting Commands
+<a id="linting-commands"></a>
+## ✅ Linting Commands
 
 ```bash
 shellcheck -S warning Programming/templates/*.sh Programming/programs/*.sh
@@ -85,8 +114,11 @@ Install-Module PSScriptAnalyzer -Scope CurrentUser     # once
 Invoke-ScriptAnalyzer -Path .\Programming -Recurse -Severity Warning,Error
 ```
 
----
-[⬅️ Programming Hub](../README.md) | [Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+## 📎 See Also
+
+- **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Handbook/README.md) · [Applied reference](../Handbook/project-templates.md).
+- **Development resources:** [CLI & development environment setup](../development-environment.md) · [Program lifecycle & self-cleanup](../program-lifecycle-and-cleanup.md).
+- **Nearby pages:** [Code Recipes](../code-recipes.md) · [Complete Programs](../complete-programs.md)
 
 ---
 
