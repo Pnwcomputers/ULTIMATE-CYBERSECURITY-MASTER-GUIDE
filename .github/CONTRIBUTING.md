@@ -84,6 +84,7 @@ By opening a pull request you agree that your contribution is offered under the 
 
 - Add a clickable entry to the nearest section index; plain filename text is not a navigation link.
 - For a new section, link its index from the root README and add a relevant route in START_HERE.md.
+- Lay out a new section README in the [section landing-page order](../STYLE_GUIDE.md#5-cross-referencing--navigation) and run `python tools/check_page_layout.py`.
 - Start a new guide from the [guide template](../metadata/guide-template.md), and add its labels to [`metadata/pages.yml`](../metadata/README.md#label-a-guide).
 - Add related-guide links where they help readers follow prerequisites or a companion workflow; include a route back to the section index.
 - After a rename or move, update incoming links, heading fragments, and relative paths in the moved document itself.
