@@ -99,6 +99,7 @@ board.
 | CC1101, nRF24, PN532 | Correct 3.3 V SPI/I²C/UART and Linux software; **not** an ESP32 firmware menu |
 | Pi HAT / M.2 / USB power add-ons | Specific CM carrier, PCIe availability, stacking, thermal and power budgets |
 | Wired TAP | Throwing Star for isolated 10/100 labs or rated active 1G+ TAP/switch SPAN for production |
+| Wardriving app | [Quartermaster Lite](https://github.com/valleytechsolutions/quartermaster-lite) publishes a preview desktop ZIP for a uConsole CM4 with a working 64-bit desktop. Upstream lists no CM5 uConsole build, and its HackberryPi CM5 image must not be flashed to a uConsole. Preview status; not installed here |
 
 See [SBC & Radio Add-On Compatibility](../Documentation/sbc-radio-addon-compatibility.md), [BLE Scanning & Sniffing](../Documentation/bluetooth-passive-scanning-sniffing.md) and [LAN TAPs & SPAN](../Documentation/network-taps-and-packet-visibility.md).
 

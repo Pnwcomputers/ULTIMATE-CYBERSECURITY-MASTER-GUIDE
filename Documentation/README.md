@@ -61,6 +61,7 @@
 
 | Resource | Description / Boundary |
 |---|---|
+| [CardputerZero Field Guide & Recommended Apps](../Cyberdeck/docs/CARDPUTERZERO.md) | Linux image, Zero-native Store apps, approved IT/bench workflows and hardware qualification. |
 | [ChimeraBLE](./chimerable.md) | BLE active-scan setup and owned-device metadata inspection. |
 | [FancyGotchi / Pwnagotchi](./fancygotchi-pwnagotchi.md) | Theme versus image versus independent ESP32 CYD firmware. |
 

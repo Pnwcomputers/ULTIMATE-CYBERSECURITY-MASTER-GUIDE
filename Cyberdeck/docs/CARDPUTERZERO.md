@@ -6,6 +6,20 @@
 
 Use the CardputerZero as a pocket Linux terminal for network troubleshooting, supervised administration, offline packet review and field notes. Procedures below target the M5Stack CardputerZero image and use an isolated lab or a known, authorized endpoint. Hardware controls were checked against M5Stack documentation. The labs require validation on your image and hardware before field deployment.
 
+## Guide Contents
+
+- [Hardware & Compatibility](#hardware--compatibility)
+- [Install & Recover The System](#install--recover-the-system)
+- [Daily Controls & Preflight](#daily-controls--preflight)
+- [Apps & Store](#apps--store)
+- [Recommended Apps & Software](#recommended-apps--software)
+- [Choose A Field Kit](#choose-a-field-kit)
+- [Lab 1 — Trace A Known Network Path](#lab-1--trace-a-known-network-path)
+- [Lab 2 — Use The Zero As An SSH Console](#lab-2--use-the-zero-as-an-ssh-console)
+- [Lab 3 — Review A Small Packet Capture Offline](#lab-3--review-a-small-packet-capture-offline)
+- [Troubleshooting & Field Checklist](#troubleshooting--field-checklist)
+- [Related Guides & Upstream Documentation](#related-guides--upstream-documentation)
+
 ## Hardware & Compatibility
 
 | Component | What to expect |
@@ -13,12 +27,23 @@ Use the CardputerZero as a pocket Linux terminal for network troubleshooting, su
 | Compute | Raspberry Pi Compute Module 0, quad-core Cortex-A53 at 1 GHz, 512 MB RAM. Choose ARM packages that match the installed userspace. |
 | Storage | Linux boots from microSD. Standard includes a 32 GB card. Lite requires a separate card. |
 | Controls | 46-key keyboard and 320 × 170 display. Use the built-in CLI for short commands and a workstation for large output. |
-| Network | Built-in 2.4 GHz Wi-Fi, Bluetooth and 10/100 Ethernet. Plan around the documented bands and shared USB hub. |
+| Network | Built-in 2.4 GHz 802.11 b/g/n Wi-Fi, Bluetooth 4.2/BLE and 10/100 Ethernet. Plan around the documented bands and shared USB 2.0 hub. |
 | Power | 1,750 mAh internal battery. M5Stack recommends 5 V / 2 A. Charge through USB-C2. |
-| Standard vs. Lite | The standard unit includes a built-in camera. Lite omits it. Check the exact variant before relying on camera or compass workflows. |
+| Standard vs. Lite | The standard unit includes an 8 MP camera and 32 GB microSD. Lite omits the built-in camera and bundled microSD; the vendor also excludes Lite from its Compass app. Check the SKU/revision before relying on sensors. |
+| Expansion & audio | Top 14-pin EXT bus (SPI/UART/I²C/USB/GPIO), switchable Grove I²C/UART, built-in IR transmit/receive, microphone, speaker and 3.5 mm TRRS. No built-in LoRa, Sub-GHz CC1101 or GNSS radio is specified. |
 | Original Cardputer / ADV | ESP32-S3 devices with their own firmware targets. Use M5 Imager for CardputerZero Linux images. ESP32 binaries and Cardputer ADV accessory compatibility do not carry over. |
 
 [M5Stack hardware specifications](https://docs.m5stack.com/en/CardputerZero) · [M5Stack model lineup](https://docs.m5stack.com/en/products)
+
+### Choose The Correct Software Target
+
+| Device | Software format | Installation route |
+| --- | --- | --- |
+| CardputerZero / Lite | Vendor Linux image, Zero-native Debian packages or compatible ARM Linux CLI programs | M5 Imager for the OS; Store or reviewed package for apps |
+| Original Cardputer / ADV | Board-specific ESP32-S3 firmware | Exact upstream target and its documented flasher |
+| External ESP32 attached to Zero | Firmware image for the **external** MCU, not the Zero | Compatible serial/USB flasher; validate the target separately |
+
+Do not substitute an ordinary Raspberry Pi OS image for the vendor image without testing device-specific display, keyboard, power, USB and launcher integration. The physical EXT connector alone does not prove electrical or software compatibility. Check [SBC & Radio Add-On Compatibility](../../Documentation/sbc-radio-addon-compatibility.md) and [Firmware Hardware Compatibility](../../firmware-hardware-compatibility.md).
 
 ### USB Roles & Expansion
 
@@ -65,6 +90,13 @@ For recovery and accessory cables, see [Wiring, Network Connectors & Data Cables
 
 [M5Stack flashing guide and rpiboot version instructions](https://docs.m5stack.com/en/compute/cardputerzero/image)
 
+### Preserve A Recovery Path
+
+- Keep the original working card or a verified image backup plus a separate application-data backup; the microSD contains the OS, not just files.
+- Use a second card for new packages or alternate OS experiments. Before installing, record the current image, launcher and package versions using Settings and `dpkg-query -W`.
+- Copy only approved, non-secret notes and configuration to an encrypted workstation. Do not clone client credentials into a test image. See [Portable Device SD Card Data & Resources](../../Documentation/portable-device-sd-data.md).
+- Verify the restored card boots, connects to the lab network, performs a clean shutdown and opens core apps before calling a backup usable.
+
 ## Daily Controls & Preflight
 
 | Action | Control |
@@ -91,6 +123,140 @@ ss -lntu
 ```
 
 Record the image build, installed architecture and kernel with your notes. Before collecting evidence, check time synchronization and free space. Keep vendor app updates (Settings → System → Software) and OS maintenance in the same maintenance window, but review Debian package changes with `apt list --upgradable` after `sudo apt update` before accepting them on the vendor image. Check the display, keyboard, networking and clean shutdown after changes. Retain the bootable spare until those checks pass.
+
+## Apps & Store
+
+CardputerZero software is a set of Linux apps opened from the HOME launcher. Nothing here is flashed firmware, and ESP32 Cardputer binaries do not apply. Apps come from three places: the system image, the on-device **Store**, and `.deb` packages you install yourself. App details below were read from the upstream pages on 2026-12-26. None of these apps was installed or run for this guide.
+
+### Built-In Apps
+
+| Group | Apps | Notes |
+| --- | --- | --- |
+| System & development | Settings, Store, CLI, Python, ZClaw, SSH Client, IP Panel, Files | Python opens a Python 3 REPL. ZClaw is an AI assistant that talks to an AI service you configure with a URL and API key, kept in `~/.zeroclaw/zclaw_providers.tsv`. Treat that file as a credential and keep client data out of prompts. |
+| Camera & audio | Camera, Rec, Music, Piano | Camera uses the built-in camera or a supported USB camera. Lite has no built-in camera. |
+| Sensors, infrared & utilities | Compass, IR Remote, IR Chat, Calculator | Compass is not supported on Lite. IR Remote records and replays remote signals; use it on your own equipment. |
+| Games & tests | Snake, Tank, Keyboard Guide, FactoryTest | FactoryTest is the hardware check used in [Install & Recover The System](#install--recover-the-system). |
+| Needs Cap LoRa-1262 | GPS, LoRa | GPS shows fix status, coordinates and altitude. LoRa sends and receives text. |
+| Needs Cap CC1101 | NFC, SubG Chat | NFC reads a tag held near the module. SubG Chat exchanges short messages between devices that each carry the Cap. |
+
+Update the preinstalled apps under **Settings → System → Software**. Source for the built-in apps is in the [CardputerZero GitHub organization](https://github.com/CardputerZero#os-built-in-apps).
+
+[M5Stack built-in app reference](https://docs.m5stack.com/en/compute/cardputerzero/usage)
+
+### Store & Sideloaded Field Apps
+
+Connect to a network, open **Store**, open an app's details page and follow the prompts. Installed apps appear on the HOME screen. Several projects publish a four-character share code for finding their Store entry. The apps below are the CardputerZero entries from the [Device-First Firmware List](../../Documentation/device-firmware-list.md#m5stack-devices).
+
+| App | What it does | Extra hardware | Install | Limits to know |
+| --- | --- | --- | --- | --- |
+| [Quartermaster](https://github.com/valleytechsolutions/Quartermaster) | Wi-Fi and Bluetooth wardriver that scans on every attached radio and writes WiGLE-format logs. Adds nodes, aircraft and LoRa mesh logging, Drive Alerts and Recon. | A GPS (USB, gpsd, Cap LoRa-1262 or Grove unit). RTL-SDR for aircraft. Cap LoRa-1262 for mesh. Optional ESP32-C5/C3/C6/S3 boards as scanning nodes. | Store, share code **WARD**, or the upstream CardputerZero `.deb`. | Restart once after the first install. Logs upload to WiGLE, WDGWars and Wardrift on their own once keys are set, so decide on uploads before any client work. The CardputerZero package is not for a Raspberry Pi. |
+| [LORA Tunnel](https://github.com/valleytechsolutions/LORA-Tunnel/blob/main/cardputer-zero/README.md) | LoRa, Wi-Fi and BLE wardriver with Meshtastic and MeshCore decoding, Recon and channel messaging. | Cap LoRa-1262 (U214), or a LoRaPipe USB radio. | Store, press `5` and enter share code **LORA**, or the upstream `.deb`. | Transmit is off by default and needs an explicit opt-in. Sessions are saved under `~/LoRaTunnel/sessions/`. This is the Linux app, separate from the ESP32 binaries for the Cardputer ADV. |
+| [RaspyJack](https://github.com/7h30th3r0n3/Raspyjack) | Offensive network toolkit with a payload launcher and WebUI. | Optional Cap and USB radios per payload. | Store, share code **RJAK**. | Runs as root through `sudo`. Upstream reports it can fail to launch after a reboot on images where the first user lacks passwordless sudo. Isolate it and follow the [RaspyJack checkout](../../Documentation/portable-device-checkouts.md#raspyjack-raspijack) first. |
+| [PM0 (PM-Zero)](https://github.com/valleytechsolutions/PM0) | Interface for the Proxmark3 client: searchable command catalog, console, connection controls and guided firmware flashing. | A Proxmark3 on USB-A or USB-C1 with the USB switch in host mode. | Not in the Store. Upstream is a public source preview that you build into a `.deb`, and it has no released ARM64 client bundle yet. | Upstream states that firmware flashing, BlueShark, BWM and Proxmark 5 operation still need physical acceptance. Do not rely on it for a flash you cannot recover from. |
+
+**Before installing a field app.**
+
+1. Record the app version and the image build in your notes. Each project versions its CardputerZero package separately from its other platforms.
+2. Prefer the Store or a release `.deb` with a published checksum, and verify the checksum when one is provided. Read an upstream install command before running it with `sudo`.
+3. Fit a Cap only with the device powered off, then enable its supply under **Settings → ExtPort** if the app needs it.
+4. Check what the app stores and sends: saved logs, upload keys and any automatic uploads. Apply the [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md) rules to wardriving and RFID output.
+5. Passive logging and any transmit feature both require authorization for the site and the radio band. Read [LEGAL.md](../../LEGAL.md).
+
+**Quartermaster Node firmware.** Quartermaster is the one app here that also flashes firmware, onto separate ESP32 boards and never onto the CardputerZero. **Node → Flash a node** writes the node firmware to a supported ESP32-C5, C3, C6 or S3 board over USB, and the board then scans Wi-Fi beside the Zero's own adapters. A C5 covers 2.4 and 5 GHz and the others 2.4 GHz only. One plugged-in node can act as a hub for battery-powered wireless nodes, and a Stamp-C5 can be wired to the top port, where it takes the UART that a Cap or Grove GPS would use. Supported boards and limits are in the [Quartermaster Node boards row](../../Documentation/device-firmware-list.md#quartermaster-node-boards) and the upstream [nodes guide](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/nodes.md).
+
+To publish your own app, see the [CardputerZero developer documents](https://cardputer.cc/#/documents) and [AppBuilder](https://github.com/CardputerZero/AppBuilder).
+
+## Recommended Apps & Software
+
+The Zero has three distinct software layers: the Linux operating system, native launcher apps, and normal Linux command-line packages. A launcher app can invoke system tools under the hood, but a Store listing is **not** an independent security audit or evidence that a particular build runs on your image.
+
+### Install, Update & Qualify Apps
+
+1. Start from the working vendor image and finish the hardware checks above. Join a trusted network, open **Store**, locate the app by title or listed share code if your Store exposes the code-entry feature, review its details, then use its install prompt. Return to Home and open the app. Browse the [official app directory](https://cardputer.cc/#/apps) from a workstation as well.
+2. Prefer the official Store workflow and a named publisher/source. Check requested permissions (network, microphone, camera, external hardware and background services), version, license, dependencies and whether it changes services or sudo policy. Avoid ad-hoc repositories that bypass package trust; the [package repository](https://github.com/CardputerZero/packages) describes the Store distribution process and checksum, which is not equivalent to a publisher signature or source audit.
+3. For a manually obtained `.deb` from a trusted release, inspect it before installation. Compare the SHA-256 against a separately trusted publisher checksum when provided; review the package metadata and extracted control scripts before any privileged install. Match `dpkg --print-architecture` (including architecture-independent `all` packages); a compatible CPU is not proof of a compatible app.
+4. After installation, record package version, check that it launches and exits normally, perform a harmless test with an owned fixture, inspect listeners/services, check memory and remaining storage, and verify the relevant data export. Do not accept permission changes or a new listener without a specific need.
+5. Update the base image and bundled apps via the documented M5Stack process. Apply app updates individually and repeat the checks. For rollback, use the Store removal option if offered or the package manager after identifying the exact package, reviewing its removal plan and backing up necessary data. Never blindly remove shared dependencies or launcher packages. If the device becomes unstable, restore the known-good card.
+
+For a manual package saved as `app.deb`, these commands only inspect metadata and simulate the dependency plan (run from its containing directory):
+
+```bash
+sha256sum -- app.deb
+dpkg-deb --info app.deb
+dpkg-deb --contents app.deb
+dpkg --print-architecture
+apt -s install ./app.deb
+```
+
+For a real installation, use the reviewed upstream instructions after all checks pass. The official [M5Stack usage guide](https://docs.m5stack.com/en/compute/cardputerzero/usage) describes Store and system updates.
+
+For the stock software checklist, see [Built-In Apps](#built-in-apps) above. The app catalog below adds a prioritized selection beyond that stock image.
+
+### Curated Native Store Apps
+
+The following 18 apps were checked against the [M5Stack package-catalog snapshot](https://github.com/CardputerZero/packages/tree/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main) on 2026-12-26 (Pacific time). Each title links to its exact catalog entry, including the published permission declarations and share code. Source links are supplied by catalog publishers where available. Availability and codes can change; publisher claims are not independent hardware tests. Start with **First**, add **Optional** or **Bench** as needed, and keep **Lab** apps on a separate authorized test card.
+
+| Priority | App / catalog evidence | Store code | Why use it / acceptance limit | Publisher source |
+| --- | --- | --- | --- | --- |
+| First | [Pocket Notes](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/pocket-notes/meta.json) | `NOTE` | Short typed bench notes; stores plain text in the home folder. Do not put client credentials in notes. | Catalog listing only |
+| First | [PDF Viewer](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/czpdf/meta.json) | `PDFV` | Read offline manuals and checklists; test zoom and text mode with a small known document. | [Source](https://github.com/H4W9/CardputerZero_PDFViewer) |
+| First | [SysMon](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/pocket-sysmon/meta.json) | `SMON` | CPU, RAM, battery and process status; avoid ending unknown processes. Its sound page accesses the microphone. | [Source](https://github.com/duanesweazy1/pocket-sysmon) |
+| First | [Ethernet Tester](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/ethernet-tester/meta.json) | `eth0` | Link, duplex, address and gateway diagnostics; extra discovery is active and needs scope. Catalog says raw-network capability is granted. | [Source](https://github.com/LBreda/cp0-ethernet-tester) |
+| Optional | [cardterm](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/cardterm/meta.json) | `TERM` | Multiple terminal sessions; background sessions may survive leaving the app. Close sessions and verify before handoff. | [Source](https://github.com/fsender/cardterm) |
+| Optional | [NetTest](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/nettest/meta.json) | `NTST` | Compare link, DHCP and switch advertisements. Tests may send probes, including to an external address; validate targets first. LLDP/CDP data is advertised, not physical certification. | [Source](https://github.com/maximvd/NetTest) |
+| Optional | [NetPulse](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/netpulse/meta.json) | `NPLS` | Network health and export reports; review destinations and disable broad discovery unless authorized. A score is not a diagnosis. | [Source](https://github.com/ChiefFowks/netpulse) |
+| Optional | [WiFi USB](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/wifi-manager/meta.json) | `WFUB` | Manage interfaces; 5 GHz requires a supported external adapter; host mode required for USB. | [Source](https://github.com/adrianomoraes/CardputerZero-WiFiManager) |
+| Bench | [UART](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/cardputer-uart/meta.json) | `UART` | Serial console for owned boards; confirm 3.3 V TTL, common ground and target pinout. No direct RS-232 or 5 V logic. | [Source](https://github.com/InnerFireZ/UART) |
+| Bench | [Launcher ESP Flasher](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/launcherespflasher/meta.json) | `LESP` | Inspect and update compatible external ESP32 boards via USB; verify model, image, flash layout and backups. Not a Zero OS installer. | [Source](https://github.com/bmorcelli/LauncherESPFlasher) |
+| Accessory | [GNSS Info](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/gnss-info/meta.json) | `GNSS` | Check an owned GNSS receiver (compatible Cap, Grove or USB); keep GPX tracks and coordinates private. | [Source](https://github.com/FoxKyong/gnss-info) |
+| Accessory | [MeshTerm](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/meshterm/meta.json) | `MTRM` | MeshCore client for compatible Cap LoRa-1262 or companion; verify region, radio and authorized test network. | [Source](https://github.com/jpmartineau/MeshTerm) |
+| Lab | [Quartermaster](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/quartermaster/meta.json) | `WARD` | Radio inventory on approved test assets. External radios and GNSS are optional per features; use Zero app, not DIY Pi image. Review auto-upload settings before recording. | [Source](https://github.com/valleytechsolutions/Quartermaster) |
+| Lab | [LORA Tunnel](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/lora-tunnel/meta.json) | `LORA` | LoRa/Wi-Fi/BLE survey and logging with Cap LoRa-1262. Keep transmit and sharing off for observation-only work; validate local regulations. | [Source](https://github.com/valleytechsolutions/LORA-Tunnel) |
+| Lab | [RaspyJack](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/raspyjack/meta.json) | `RJAK` | Dedicated Zero app, but privileged security toolkit with broad permissions. Use only an isolated lab and approved read-only checks; see the [RaspyJack checkout](../../Documentation/portable-device-checkouts.md#raspyjack-raspijack). | [Source](https://github.com/7h30th3r0n3/RaspyJack) |
+| Lab | [Bruce CardputerZero](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/brucecardputerzero/meta.json) | `BRCE` | Separate Linux UI for security utilities; check underlying binaries and privileges. The ESP32 Bruce image does not run on the Zero. | [Source](https://github.com/BruceDevices/CardputerZero) |
+| Lab | [kvxputerzero](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/kvxputerzero/meta.json) | `KVXP` | Zero-specific multitool port with optional modules and privileged functions. Review only required features and permissions on a spare image. | [Source](https://github.com/kvx17/kvxputer) |
+| Optional | [ZeroKiwix](https://github.com/CardputerZero/packages/blob/58a4bd89e646de449936fe7d2feb239994dc5984/pool/main/zerokiwix/meta.json) | `ZKWX` | Offline ZIM reference library served to a browser. The catalog warns its optional AP and server are unauthenticated; use only an isolated trusted network and stop the server afterward. | [Source](https://github.com/sukoshi1507/zerokiwix) |
+
+**Other Proxmark3 option:** [PM-Zero / PM0](https://github.com/valleytechsolutions/PM0) is a separate source preview for the upstream Proxmark3 client, not the similarly named PM3Zero Store listing. Its README records offline launch and RDV4.01 USB identity checks; other hardware and firmware flashing remain in qualification. Treat this as experimental and use owned test tags only.
+
+### Recommended Linux CLI Packages
+
+These are conventional Debian package names or standard base utilities; they are **not** Zero-native Store apps. Check the configured repositories, architecture and package candidates before installing. Most fit the stock terminal better than a heavy desktop suite.
+
+| Category | Candidate packages / commands | Useful purpose |
+| --- | --- | --- |
+| Essential connectivity | `iproute2` (`ip`, `ss`), `iputils-ping`, `dnsutils`, `curl` | Inspect routes, listeners, known-endpoint connectivity and DNS |
+| Remote administration | `openssh-client`, `rsync`, `tmux` | Authorized SSH, reviewed file transfer and persistent sessions |
+| Offline packet review | `tshark` | Read a small approved trace offline, without live-capture privileges |
+| Hardware and serial | `usbutils`, `ethtool`, `minicom` | Enumerate approved USB devices, read link status and use a compatible serial adapter |
+| Notes & data | `nano`, `jq`, `git`, `python3` | Local edits, structured reports, versioned code and small scripts |
+| Health & storage | `procps`, `coreutils`, `util-linux` | Memory/CPU, free space, storage identity and file hashes |
+
+Example: refresh the existing authorized package indexes, then check candidates and simulate a small install before committing any change:
+
+```bash
+sudo apt update
+apt-cache policy dnsutils curl openssh-client jq nano
+apt -s install dnsutils curl openssh-client jq nano
+```
+
+Install only missing, reviewed packages; do not install an entire penetration-testing distribution or third-party driver bundle just to obtain a few utilities. On the 512 MB system, keep large captures, password audits, builds and heavyweight analysis on a workstation. See [Debian package search](https://packages.debian.org/) and the [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html).
+
+### Development & Offline References
+
+For custom Zero-native apps, use the [official CardputerZero developer resources](https://github.com/CardputerZero), which link the app template, app packaging tools and developer guide. Start with a small keyboard-first app that reads a synthetic local text file, test on a workstation simulator if the template supports it, review any build dependencies and validate the arm64 package on a spare card. Design for the 320 × 170 screen and normal-user execution. ESP-IDF/Arduino projects for the original Cardputer or ADV require a separate Linux port, not just a new build flag.
+
+## Choose A Field Kit
+
+| Scenario | Start with | Only add when justified |
+| --- | --- | --- |
+| PNWC-style onsite IT troubleshooting | IP Panel, CLI, SSH Client, Ethernet Tester, SysMon, Pocket Notes, PDF Viewer | NetTest/NetPulse for approved extra checks, USB Ethernet/Wi-Fi adapter only if qualified |
+| Network evidence review | CLI, Files, TShark, hashes and a trusted workstation | Short copied PCAP; do not leave sensitive captures on boot media |
+| Electronics bench | FactoryTest, PDF Viewer, UART and a matched serial adapter | Launcher ESP Flasher for compatible external hardware on a spare card |
+| Wireless inventory / GNSS | Approved lab SSID and known fixtures, [Wardriving Guide](../../Wardriving/README.md) | Quartermaster, LORA Tunnel, GNSS Info or MeshTerm only for qualified radios, legal region and scoped work |
+| Security tool evaluation | Separate lab microSD, [Portable Device Checkouts](../../Documentation/portable-device-checkouts.md) | RaspyJack, Bruce CardputerZero or kvxputerzero; avoid running unnecessary privileged features |
+
+For each kit, record OS build, app/package versions, exact peripherals, authorization boundaries, expected network destinations, storage location, a safe test result, and rollback. Verify independently against a known endpoint or bench instrument; no marketplace listing or “working” status replaces physical acceptance.
 
 ## Lab 1 — Trace A Known Network Path
 
@@ -157,7 +323,9 @@ Before leaving for a job, verify boot and shutdown, keyboard modifiers, the inte
 
 ## Related Guides & Upstream Documentation
 
-- [Cyberdeck assessment workflow](ASSESSMENT_WORKFLOW.md) and [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md)
+- [Cyberdeck assessment workflow](ASSESSMENT_WORKFLOW.md), [Hardware & Status](HARDWARE_AND_STATUS.md), [Portable Wireless & Field Device Operations](PORTABLE_WIRELESS_FIELD_DEVICES.md) and [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md)
+- [Technical Documentation](../../Documentation/README.md), [Hardware Hacking](../../HardwareHacking/README.md), [SBC & Radio Add-On Compatibility](../../Documentation/sbc-radio-addon-compatibility.md), [Firmware Web Flashers](../../Documentation/firmware-web-flashers.md) and [Wardriving](../../Wardriving/README.md)
+- [M5Stack ADB debugging](https://docs.m5stack.com/en/compute/cardputerzero/adb), [Zero app directory](https://cardputer.cc/#/apps) and [Zero package catalog](https://github.com/CardputerZero/packages)
 - [Device & Hardware Firmware List](../../Documentation/device-firmware-list.md) and [Wireshark Master Filters](../../Documentation/wireshark-master-filters.md)
 - [M5Stack CardputerZero specs](https://docs.m5stack.com/en/CardputerZero), [usage](https://docs.m5stack.com/en/compute/cardputerzero/usage) and [flashing](https://docs.m5stack.com/en/compute/cardputerzero/image)
 - [CardputerZero community apps and development tools](https://github.com/CardputerZero) and [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html)

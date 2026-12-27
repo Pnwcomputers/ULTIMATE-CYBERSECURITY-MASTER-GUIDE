@@ -31,6 +31,7 @@ _Last reviewed: 2026-11-19 (documentation and internal-link review; no field col
 
 | Resource | Description / Boundary |
 |---|---|
+| [CardputerZero Field Guide & Apps](../Cyberdeck/docs/CARDPUTERZERO.md) | Linux handheld survey app selection, optional radio/GNSS qualification and privacy-aware exports. |
 | [Additional Survey Firmware](./additional-survey-firmware.md) | PORKCHOP, wardriver.uk Rev3 and historical wardriver3000. |
 | [Biscuit Firmware Routes](./biscuit.md#current-firmware-distribution--recovery) | Vendor browser, raw release and product-specific desktop recovery paths. |
 
@@ -40,6 +41,7 @@ _Last reviewed: 2026-11-19 (documentation and internal-link review; no field col
 |---|---|
 | [C5 Wardriver](./esp32-c5-wardriver.md) | Official installer, board-specific power/wiring, Normal/Node/Core roles and SD log checks. |
 | [Piglet](./piglet.md) | XIAO/T-Dongle builds, standalone versus node logs and opt-in upload configuration. |
+| [Quartermaster](https://github.com/valleytechsolutions/Quartermaster) (upstream) · [CardputerZero install notes](../Cyberdeck/docs/CARDPUTERZERO.md#apps--store) | Linux wardriving app for the M5Stack CardputerZero and DIY Raspberry Pi with a Waveshare LCD HAT, with separate ports listed in the [device list](../Documentation/device-firmware-list.md#raspberry-pi--usb-hid-devices). Its **Quartermaster Node** firmware turns ESP32-C5/C3/C6/S3 boards into scanning nodes for that host. WiGLE-format logs; uploads run on their own once keys are set, so leave keys out for client surveys. No repository validation guide yet. |
 
 ## Wi-Fi & Bluetooth Adapter Selection
 
@@ -455,6 +457,7 @@ exit 0
 | [TheDadNerd payloads](https://github.com/TheDadNerd/payloads) | Survey convenience source-review candidate | Third-party dependencies, GPS, external endpoints |
 | [mobile2gps](https://github.com/ryanpohlner/mobile2gps) | Phone-assisted location feed candidate | Accuracy, binary provenance, data disclosure |
 | [Pager WDGoWars](https://github.com/LOCOSP/pineapple_pager_wdgwars) | Wardrive/session export candidate | Optional public upload, credentials, location retention |
+| [Quartermaster-Pager](https://github.com/valleytechsolutions/Quartermaster-Pager) | Quartermaster wardriver packaged as a Pager reconnaissance payload; separate from the CardputerZero and Pi releases and shipped without the node firmware | Bundled core and package check; review its upload settings and location retention before use |
 | [NullSec Pineapple Suite](https://github.com/bad-antics/nullsec-pineapple-suite) | **Review only**: broad collection, mixed-risk components | Intrusive functionality and service/persistence changes; never blind-install |
 
 **Evidence:** record case/ROE, board firmware, installed payload category/path, source URL/commit/hash, package/binary dependencies, approved events and radios, logs/time, exact export path, WIDS corroboration, data-sharing approval, and cleanup. Community payloads are **not guaranteed secure or compatible** because they appear in a repository.

@@ -71,6 +71,7 @@ It is separate from Marauder, Biscuit and the Flipper SigRoam application.
 | Resource | Use |
 |---|---|
 | [Piglet](./piglet.md) | Different standalone/Core/Node implementation and file layout |
+| [Quartermaster JCMK node](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/jcmk.md) | A Quartermaster host with a 6 GHz USB adapter joins a Core as an external 6 GHz node; the Core still geotags and logs. Upstream-documented, not tested here |
 | [Marauder](./esp32-marauder.md) | Broad wireless toolkit rather than dedicated survey firmware |
 | [Biscuit](./biscuit.md) | Phone-centric controller and export workflow |
 | [Wardriving Index](./README.md) | Platform selection and field preparation |
