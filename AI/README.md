@@ -107,6 +107,8 @@ This directory contains **resources, configurations, guides, and methodologies**
 
 **Planned work:** [Track the phased handbook expansion and runtime validation in issue #894](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/894). Begin with the published [Unsloth training guide](unsloth-model-training.md), [Hugging Face guide](hugging-face-guide.md) and [Hermes Agent learning guide](hermes-agent-learning-and-training.md). The roadmap covers validation of those examples, model foundations, dataset engineering, training and optimization, security evaluation, serving and lifecycle management, and end-to-end defensive IT projects. Planned items are not implemented or validated until their acceptance evidence is recorded in the issue.
 
+**External engineering reference:** [Machine Learning Systems (MLSysBook) reading map](mlsysbook-machine-learning-systems.md) pairs Harvard's open textbook series and TinyTorch with each roadmap phase and handbook guide, with a security-first reading order. It is linked, not mirrored; see its reuse rules before copying anything.
+
 ## AI Engineering & Agent Operations Handbook
 
 For this repository's **actual GitHub Actions worker lanes, audit tasks, release checks, owner controls and monthly review**, follow [Repository Maintenance & Automation](../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) and [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md). These implemented CI tasks are distinct from conceptual autonomous-agent architectures.
@@ -167,6 +169,7 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 
 | File/Folder | Description |
 |-------------|-------------|
+| **[mlsysbook-machine-learning-systems.md](mlsysbook-machine-learning-systems.md)** | Security reading map and crosswalk from this section's guides to Harvard's open *Machine Learning Systems* textbook series, TinyTorch and companion tools; licensing and reuse rules |
 | **[hugging-face-guide.md](hugging-face-guide.md)** | Model/dataset registry, secure acquisition, local inference and responsible publishing |
 | **[unsloth-model-training.md](unsloth-model-training.md)** | Fine-tune a local language model, evaluate and export an adapter |
 | **[offline-llm.md](offline-llm.md)** | Create a completely offline LLM system - hardware selection, model deployment, air-gapped setup, and operational security for sensitive environments |
@@ -348,6 +351,9 @@ Always comply with:
 - **AnythingLLM** - https://anythingllm.com
 - **Ollama** - https://ollama.com
 - **Hugging Face Models** - https://huggingface.co/models
+
+**AI Systems Engineering:**
+- **Machine Learning Systems (MLSysBook)** - https://mlsysbook.ai ([PNWC reading map](mlsysbook-machine-learning-systems.md))
 
 **AI Security Research:**
 - **MITRE ATLAS** (AI threat matrix) - https://atlas.mitre.org

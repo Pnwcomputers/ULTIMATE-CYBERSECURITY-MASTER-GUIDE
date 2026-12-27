@@ -194,6 +194,7 @@ Using, building, securing and evaluating AI systems.
 | [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md) | Verified: Source |
 | [Hermes Agent Learning, Model Routing & Weight Training](../AI/hermes-agent-learning-and-training.md) | Verified: Source |
 | [Hugging Face: Model Hub, Datasets & Secure AI Development](../AI/hugging-face-guide.md) | Verified: Source |
+| [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | All Levels · Verified: Source |
 | [Offensive AI](../AI/offensive_ai.md) | `AI/` |
 | [Unsloth & Training Your Own AI Models](../AI/unsloth-model-training.md) | Verified: Source |
 

@@ -279,6 +279,7 @@ The available checking environment reported Python 3.13.5, PyTorch 2.10.0+cpu, n
 ## Related guides and primary sources
 
 - [Hugging Face Hub and safe model acquisition](hugging-face-guide.md)
+- [Machine Learning Systems (MLSysBook) reading map](mlsysbook-machine-learning-systems.md) - training, compression and framework chapters, plus TinyTorch
 - [RAG & knowledge engineering](rag-and-knowledge-engineering.md)
 - [Offline deployment](offline-llm.md)
 - [Local AI coding benchmarks](../Programming/Handbook/local-ai-coding-benchmarks.md)

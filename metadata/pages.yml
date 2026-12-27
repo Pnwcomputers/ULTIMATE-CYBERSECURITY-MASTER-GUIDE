@@ -14,6 +14,11 @@ AI/hugging-face-guide.md:
   evidence: source
   evidence_quote: "CLI and Python snippets are instructional, not runtime-tested in this contribution"
 
+AI/mlsysbook-machine-learning-systems.md:
+  level: all-levels
+  evidence: source
+  evidence_quote: "No TinyTorch module, MLSys·im model, lab or hardware kit was installed or run for this page"
+
 AI/offensive_ai.md:
   roles: [ai, red-team]
 

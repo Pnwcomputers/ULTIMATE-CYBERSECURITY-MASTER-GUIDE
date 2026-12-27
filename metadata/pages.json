@@ -34,6 +34,7 @@
     {"path": "AI/llm-security-evaluation-promptfoo.md", "title": "LLM and Agent Security Evaluations with Promptfoo", "last_reviewed": "2026-11-20", "roles": ["ai"]},
     {"path": "AI/mcp-tooling-and-permissions.md", "title": "MCP, Tool Integration & Secure Agent Permissions", "last_reviewed": "2026-11-24", "roles": ["ai"]},
     {"path": "AI/milestones-and-acceptance-criteria.md", "title": "AI Project Milestones, Acceptance Criteria & Evidence-Driven Progress", "last_reviewed": "2026-11-24", "roles": ["ai"]},
+    {"path": "AI/mlsysbook-machine-learning-systems.md", "title": "Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk", "last_reviewed": "2026-12-27", "roles": ["ai"], "level": "all-levels", "evidence": "source", "evidence_quote": "No TinyTorch module, MLSys·im model, lab or hardware kit was installed or run for this page"},
     {"path": "AI/model-routing-and-cost-management.md", "title": "AI Model Selection, Routing, Privacy & Cost Management", "last_reviewed": "2026-11-24", "roles": ["ai"]},
     {"path": "AI/multi-agent-orchestration.md", "title": "Multi-Agent Orchestration, Delegation & Conflict Resolution", "last_reviewed": "2026-11-24", "roles": ["ai"]},
     {"path": "AI/notes-hooks-and-automation.md", "title": "Notes, Memory, Hooks & Automation in AI Projects", "last_reviewed": "2026-11-24", "roles": ["ai"]},
