@@ -31,6 +31,7 @@ _Last reviewed: 2026-11-19 (documentation and internal-link review; no field col
 
 | Resource | Description / Boundary |
 |---|---|
+| [CardputerZero Field Guide & Apps](../Cyberdeck/docs/CARDPUTERZERO.md) | Linux handheld survey app selection, optional radio/GNSS qualification and privacy-aware exports. |
 | [Additional Survey Firmware](./additional-survey-firmware.md) | PORKCHOP, wardriver.uk Rev3 and historical wardriver3000. |
 | [Biscuit Firmware Routes](./biscuit.md#current-firmware-distribution--recovery) | Vendor browser, raw release and product-specific desktop recovery paths. |
 

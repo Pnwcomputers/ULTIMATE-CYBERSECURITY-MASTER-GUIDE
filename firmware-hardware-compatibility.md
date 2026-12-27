@@ -2,7 +2,7 @@
 
 ## Device-First Current Selection
 
-Use the [device firmware list](./Documentation/device-firmware-list.md) for named boards, verified project choices and install formats. It complements the project catalog and avoids treating a broad chip-family checkmark as exact board support.
+Use the [device firmware list](./Documentation/device-firmware-list.md) for named boards, verified project choices and install formats. It complements the project catalog and avoids treating a broad chip-family checkmark as exact board support. For the Linux-based M5Stack CardputerZero (not the ESP32-S3 Cardputer/ADV), see the [dedicated guide and native apps](./Cyberdeck/docs/CARDPUTERZERO.md).
 
 ## New Firmware Target Notes
 
