@@ -72,6 +72,8 @@ A C5 can cover 2.4 and 5 GHz, but its **single Wi-Fi radio cannot scan both band
 
 Biscuit Node is **different firmware**. A Pro or Ultra can manage supported satellite C5 nodes; a standard DIY board cannot act as a Node Manager. Satellite observations inherit the Manager phone's location, so travel as a single rig. See the [Biscuit Node documentation](https://codehedge.github.io/Biscuit-Wiki/devices/node.html). This is *not* required for basic wardriving.
 
+A [Quartermaster](https://github.com/valleytechsolutions/Quartermaster) host with a 6 GHz USB adapter can also join a Biscuit, Biscuit Pro or Biscuit Ultra as its 6 GHz node (**Node → Biscuit node**), where it joins the way a Pager node does. The Biscuit still runs the wardrive and logs with its own location source. See the upstream [Biscuit node guide](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/biscuit.md); this pairing was not tested here.
+
 ## Ecosystem Assessment Labs & Deployment Examples
 
 _Source reviewed November 2026; these are documented procedures, not claims of hands-on device testing._

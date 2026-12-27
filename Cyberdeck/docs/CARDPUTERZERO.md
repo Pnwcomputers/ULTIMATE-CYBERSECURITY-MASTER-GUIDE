@@ -92,6 +92,48 @@ ss -lntu
 
 Record the image build, installed architecture and kernel with your notes. Before collecting evidence, check time synchronization and free space. Keep vendor app updates (Settings → System → Software) and OS maintenance in the same maintenance window, but review Debian package changes with `apt list --upgradable` after `sudo apt update` before accepting them on the vendor image. Check the display, keyboard, networking and clean shutdown after changes. Retain the bootable spare until those checks pass.
 
+## Apps & Store
+
+CardputerZero software is a set of Linux apps opened from the HOME launcher. Nothing here is flashed firmware, and ESP32 Cardputer binaries do not apply. Apps come from three places: the system image, the on-device **Store**, and `.deb` packages you install yourself. App details below were read from the upstream pages on 2026-12-26. None of these apps was installed or run for this guide.
+
+### Built-In Apps
+
+| Group | Apps | Notes |
+| --- | --- | --- |
+| System & development | Settings, Store, CLI, Python, ZClaw, SSH Client, IP Panel, Files | Python opens a Python 3 REPL. ZClaw is an AI assistant that talks to an AI service you configure with a URL and API key, kept in `~/.zeroclaw/zclaw_providers.tsv`. Treat that file as a credential and keep client data out of prompts. |
+| Camera & audio | Camera, Rec, Music, Piano | Camera uses the built-in camera or a supported USB camera. Lite has no built-in camera. |
+| Sensors, infrared & utilities | Compass, IR Remote, IR Chat, Calculator | Compass is not supported on Lite. IR Remote records and replays remote signals; use it on your own equipment. |
+| Games & tests | Snake, Tank, Keyboard Guide, FactoryTest | FactoryTest is the hardware check used in [Install & Recover The System](#install--recover-the-system). |
+| Needs Cap LoRa-1262 | GPS, LoRa | GPS shows fix status, coordinates and altitude. LoRa sends and receives text. |
+| Needs Cap CC1101 | NFC, SubG Chat | NFC reads a tag held near the module. SubG Chat exchanges short messages between devices that each carry the Cap. |
+
+Update the preinstalled apps under **Settings → System → Software**. Source for the built-in apps is in the [CardputerZero GitHub organization](https://github.com/CardputerZero#os-built-in-apps).
+
+[M5Stack built-in app reference](https://docs.m5stack.com/en/compute/cardputerzero/usage)
+
+### Store & Sideloaded Field Apps
+
+Connect to a network, open **Store**, open an app's details page and follow the prompts. Installed apps appear on the HOME screen. Several projects publish a four-character share code for finding their Store entry. The apps below are the CardputerZero entries from the [Device-First Firmware List](../../Documentation/device-firmware-list.md#m5stack-devices).
+
+| App | What it does | Extra hardware | Install | Limits to know |
+| --- | --- | --- | --- | --- |
+| [Quartermaster](https://github.com/valleytechsolutions/Quartermaster) | Wi-Fi and Bluetooth wardriver that scans on every attached radio and writes WiGLE-format logs. Adds nodes, aircraft and LoRa mesh logging, Drive Alerts and Recon. | A GPS (USB, gpsd, Cap LoRa-1262 or Grove unit). RTL-SDR for aircraft. Cap LoRa-1262 for mesh. Optional ESP32-C5/C3/C6/S3 boards as scanning nodes. | Store, share code **WARD**, or the upstream CardputerZero `.deb`. | Restart once after the first install. Logs upload to WiGLE, WDGWars and Wardrift on their own once keys are set, so decide on uploads before any client work. The CardputerZero package is not for a Raspberry Pi. |
+| [LORA Tunnel](https://github.com/valleytechsolutions/LORA-Tunnel/blob/main/cardputer-zero/README.md) | LoRa, Wi-Fi and BLE wardriver with Meshtastic and MeshCore decoding, Recon and channel messaging. | Cap LoRa-1262 (U214), or a LoRaPipe USB radio. | Store, press `5` and enter share code **LORA**, or the upstream `.deb`. | Transmit is off by default and needs an explicit opt-in. Sessions are saved under `~/LoRaTunnel/sessions/`. This is the Linux app, separate from the ESP32 binaries for the Cardputer ADV. |
+| [RaspyJack](https://github.com/7h30th3r0n3/Raspyjack) | Offensive network toolkit with a payload launcher and WebUI. | Optional Cap and USB radios per payload. | Store, share code **RJAK**. | Runs as root through `sudo`. Upstream reports it can fail to launch after a reboot on images where the first user lacks passwordless sudo. Isolate it and follow the [RaspyJack checkout](../../Documentation/portable-device-checkouts.md#raspyjack-raspijack) first. |
+| [PM0 (PM-Zero)](https://github.com/valleytechsolutions/PM0) | Interface for the Proxmark3 client: searchable command catalog, console, connection controls and guided firmware flashing. | A Proxmark3 on USB-A or USB-C1 with the USB switch in host mode. | Not in the Store. Upstream is a public source preview that you build into a `.deb`, and it has no released ARM64 client bundle yet. | Upstream states that firmware flashing, BlueShark, BWM and Proxmark 5 operation still need physical acceptance. Do not rely on it for a flash you cannot recover from. |
+
+**Before installing a field app.**
+
+1. Record the app version and the image build in your notes. Each project versions its CardputerZero package separately from its other platforms.
+2. Prefer the Store or a release `.deb` with a published checksum, and verify the checksum when one is provided. Read an upstream install command before running it with `sudo`.
+3. Fit a Cap only with the device powered off, then enable its supply under **Settings → ExtPort** if the app needs it.
+4. Check what the app stores and sends: saved logs, upload keys and any automatic uploads. Apply the [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md) rules to wardriving and RFID output.
+5. Passive logging and any transmit feature both require authorization for the site and the radio band. Read [LEGAL.md](../../LEGAL.md).
+
+**Quartermaster Node firmware.** Quartermaster is the one app here that also flashes firmware, onto separate ESP32 boards and never onto the CardputerZero. **Node → Flash a node** writes the node firmware to a supported ESP32-C5, C3, C6 or S3 board over USB, and the board then scans Wi-Fi beside the Zero's own adapters. A C5 covers 2.4 and 5 GHz and the others 2.4 GHz only. One plugged-in node can act as a hub for battery-powered wireless nodes, and a Stamp-C5 can be wired to the top port, where it takes the UART that a Cap or Grove GPS would use. Supported boards and limits are in the [Quartermaster Node boards row](../../Documentation/device-firmware-list.md#quartermaster-node-boards) and the upstream [nodes guide](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/nodes.md).
+
+To publish your own app, see the [CardputerZero developer documents](https://cardputer.cc/#/documents) and [AppBuilder](https://github.com/CardputerZero/AppBuilder).
+
 ## Lab 1 — Trace A Known Network Path
 
 1. In host mode, connect Ethernet to an approved lab port, or join an approved **2.4 GHz** SSID. Open **IP Panel** and record the address of the link you intend to test.
