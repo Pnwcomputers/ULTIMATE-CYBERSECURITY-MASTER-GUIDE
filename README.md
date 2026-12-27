@@ -34,6 +34,7 @@
 |---|---|
 | [Start Here](./START_HERE.md) | Role-based learning and practical starting points |
 | [Browse By Area](#-navigate-by-area) | Topic hubs and related guides |
+| **[Hardware & Firmware Quick Access](#hardware--firmware-quick-access)** | ESP32 boards, M5Stack, CYD, radio devices, firmware catalogs and installers |
 | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) | Every indexed Markdown page |
 | [Programming Hub](./Programming/README.md) | Scripts, development environments, AI coding and testing |
 | [Project Wiki](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/wiki) | Readable online reference |
@@ -43,12 +44,43 @@ Search the repository or use its topic hubs for depth. The navigation tables bel
 
 ---
 
+## Hardware & Firmware Quick Access
+
+Start with your **exact device**, then choose firmware or a compatible accessory. The device-first list maps boards to documented targets; the firmware catalog organizes projects and links to dedicated guides. This is a navigation shortcut, not a compatibility guarantee.
+
+### Browse By Device
+
+| Device or hardware family | Open the guide |
+|---|---|
+| **ESP32, ESP32-S2/S3, C3/C5/C6, XIAO, LilyGO, CYD (Cheap Yellow Display) and DIY boards** | [ESP32 Boards & Survey Appliances](./Documentation/device-firmware-list.md#esp32-boards--survey-appliances) |
+| **M5Stack** (M5StickC/Plus2, Cardputer/ADV, Core, Atom, Stamp) | [M5Stack Devices & Firmware](./Documentation/device-firmware-list.md#m5stack-devices) · [M5StickC Plus2 Guide](./HardwareHacking/m5stickc-plus2-hackstarterpack.md) |
+| **CardputerZero / Lite** (Linux, not ESP32 firmware) | [Dedicated CardputerZero Guide & Recommended Apps](./Cyberdeck/docs/CARDPUTERZERO.md) |
+| **Wireless Survey Devices** (ESP32-C5, Biscuit, AWOK, Piglet, SigRoam, Pineapple) | [Wardriving & Wireless Device Guides](./Wardriving/README.md) · [ESP32 C5 Wardriver](./Wardriving/esp32-c5-wardriver.md) · [Biscuit](./Wardriving/biscuit.md) · [Piglet](./Wardriving/piglet.md) |
+| **Raspberry Pi, uConsole & Cyberdecks** | [Pi & USB HID Devices](./Documentation/device-firmware-list.md#raspberry-pi--usb-hid-devices) · [uConsole](./uConsole/README.md) · [PNWC Cyberdeck](./Cyberdeck/README.md) |
+| **Flipper Zero & Dedicated Radio Devices** (RF, NFC/RFID, SDR, BLE, LoRa) | [Flipper Zero Guide](./Documentation/flipper_zero_guide.md) · [Dedicated Radio Hardware](./Documentation/device-firmware-list.md#dedicated-radio-hardware) · [SDR](./SDR/README.md) |
+
+### Browse By Firmware, Installation Or Hardware Task
+
+| What are you looking for? | Open the resource |
+|---|---|
+| **All Devices & Compatible Firmware** | [Device-First Firmware List](./Documentation/device-firmware-list.md) · [Hardware & Firmware Compatibility](./firmware-hardware-compatibility.md) |
+| **ESP32 Firmware Projects** (Bruce, GhostESP, Marauder, NEMO, Evil-M5, OUI-SPY, Bit Pirate and more) | [ESP32 & Related Security Firmware Master Catalog](./Documentation/esp32-security-firmware-catalog.md) · [Dedicated Setup & Validation Guides](./Documentation/esp32-security-firmware-catalog.md#dedicated-setup--validation-guides) |
+| **Flash, Update & Recover Firmware** | [Web Flashers & Installers](./Documentation/firmware-web-flashers.md) · [ESP Terminator](./Documentation/esp-terminator.md) |
+| **Radio Modules & Add-Ons** (CC1101, nRF24, PN532, GPS, Wi-Fi/BLE adapters, Pi HATs) | [SBC, Firmware & Radio Add-On Compatibility](./Documentation/sbc-radio-addon-compatibility.md) |
+| **Device Setup, Testing & Storage** | [Portable Device Checkouts](./Documentation/portable-device-checkouts.md) · [SD Card Data & Resources](./Documentation/portable-device-sd-data.md) · [Flipper Firmware Comparison](./Documentation/flipper-firmware-comparison.md) |
+| **Hardware Hacking, Board Design & Electronics** | [Hardware Hacking Hub](./HardwareHacking/README.md) · [Circuit Design & Device Engineering](./HardwareHacking/CircuitDesign/README.md) · [Hardware Testing](./HardwareTesting/README.md) |
+
+For the full collection, see [DIY Hardware & Firmware References](#diy-hardware--firmware-references-esp32-raspberrypi-etc) below.
+
+---
+
 ## 🧭 About This Index
 
 This landing page routes readers to section READMEs, specialist guides and the three [primary master guides](#primary-master-guides). Each hub provides a readable starting point; the file browser is optional. Use the complete documentation index when you need an exhaustive catalog.
 
 ## 📑 Contents
 
+- [Hardware & Firmware Quick Access](#hardware--firmware-quick-access)
 - [🎯 Start Here](#-start-here)
 - [🧭 Navigate By Area](#-navigate-by-area)
 - [📚 Primary Master Guides](#-primary-master-guides)
@@ -77,6 +109,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | I Want To... | Start Here |
 |---|---|
 | Browse Every Documentation Page | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) |
+| Find My ESP32, M5Stack, CYD, Radio Device Or Firmware | [Hardware & Firmware Quick Access](#hardware--firmware-quick-access) |
 | Understand program lifecycle and safe cleanup | [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) · [Offline Lifecycle Lab](./Programming/labs/README.md) |
 | Verify changes and secure software delivery | [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md) |
 | Learn programming for security & IT work | [Programming Hub](./Programming/README.md): languages, recipes, templates and complete programs |
@@ -143,6 +176,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | 🦀 **Rust & Memory-Safe Development** | [Rust For Cybersecurity](./Programming/Rust/README.md) | [Fundamentals](./Programming/Rust/rust-fundamentals-for-security.md) · [Cargo, Crates & Supply Chain](./Programming/Rust/cargo-crates-and-supply-chain.md) · [Secure Development](./Programming/Rust/secure-rust-development.md) · [Tooling & Malware](./Programming/Rust/rust-in-security-tooling.md) · [Project Ideas](./Programming/Rust/project-ideas.md) · [Hands-On Labs](./Programming/Rust/labs/README.md) |
 | 🔍 **OSINT & Recon** | [OSINT](./OSINT/README.md) | [Tools Catalog](./OSINT/OSINT_TOOLS_CATALOG.md) · [Tsurugi Linux OSINT](./OSINT/TSURUGI_LINUX_OSINT_GUIDE.md) · [Investigator Playbook](./OSINT/Playbook/README.md) |
 | 📍 **Wireless Surveying & Wardriving** | [Wardriving](./Wardriving/README.md) | [SigRoam](./Wardriving/sigroam-scout-lite.md) · [Marauder](./Wardriving/esp32-marauder.md) · [Biscuit](./Wardriving/biscuit.md) · [AWOK Dual C5](./Wardriving/awok-dual-c5-biscuit.md) · [Wardrive Go](./Wardriving/wardrive-go.md) · [Kismet](./Wardriving/kismet.md) · [Wireshark Filters](./Documentation/wireshark-master-filters.md) · [Deauthentication Analysis](./Documentation/wifi-deauthentication-detection.md) · [Kismet + Wazuh Lab](./IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md) · [nzyme + Wazuh](./IncidentResponse/IDS%26IPS/nzyme-wazuh-integration.md) |
+| 🔧 **Hardware, ESP32 & Firmware** | [Hardware & Firmware Quick Access](#hardware--firmware-quick-access) | [Device-First List](./Documentation/device-firmware-list.md) · [ESP32 Firmware Catalog](./Documentation/esp32-security-firmware-catalog.md) · [Web Flashers](./Documentation/firmware-web-flashers.md) |
 | 📡 **Specialized & Hardware** | [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | [AI](./AI/README.md) · [SDR](./SDR/README.md) · [HardwareHacking](./HardwareHacking/README.md) · [HardwareTesting](./HardwareTesting/README.md) · [SpaceSecurity](./SpaceSecurity/README.md) · [Mobile](./Mobile/README.md) · [uConsole](./uConsole/README.md) · [CAD & 3D Printing](./CAD/README.md) |
 | 🔐 **Governance, Crypto & Reference** | [Compliance](./Compliance/README.md) | [PCI DSS Scoping](./Compliance/pci-dss-scoping.md) · [Cryptography](./Cryptography/README.md) · [Security Keys & Passkeys](./Cryptography/security-keys-passkeys.md) · [Encrypted Storage](./Cryptography/encrypted-storage.md) · [Documentation](./Documentation/README.md) · [GLOSSARY.md](./GLOSSARY.md) · [OPSEC](./OPSEC/README.md) |
 | 📰 **Press Freedom & Source Safety** | [Press Freedom](./OPSEC/press-freedom/README.md) | [Device & Mobile Protection](./OPSEC/press-freedom/device-network-protection.md) · [Data Retention](./OPSEC/press-freedom/data-retention-removal.md) · [Duress & Seizure Response](./OPSEC/press-freedom/duress-seizure-response.md) |
@@ -344,6 +378,8 @@ A work-in-progress public reference for portable assessments, network segmentati
 | [Ethical CTF Pathways](./PlayBooks/security-training-lab-pathways.md) | Controlled lab and training progression |
 
 ### DIY Hardware & Firmware References *(ESP32, RaspberryPi, etc)*
+
+[Return To Hardware & Firmware Quick Access](#hardware--firmware-quick-access)
 
 | Resource | Description |
 |---|---|
