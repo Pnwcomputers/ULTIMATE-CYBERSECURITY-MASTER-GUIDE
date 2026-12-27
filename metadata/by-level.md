@@ -50,6 +50,7 @@ Reference material to look things up in.
 
 | Guide | Roles |
 |---|---|
+| [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | AI & Agents |
 | [Target Frequencies & Protocols (MASTER LIST)](../SDR/target_frequencies_protocols.md) | Hardware, RF & Field Devices |
 
 ---

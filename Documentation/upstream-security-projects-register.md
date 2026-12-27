@@ -36,6 +36,7 @@ cross-linked**, NOT installed, synchronized or production tested.
 | [Mobile Verification Toolkit](https://github.com/mvt-project/mvt) | [Mobile forensic triage](../Mobile/mvt-forensic-triage.md) | Review source license per file |
 | [YARA-X](https://github.com/VirusTotal/yara-x) | [Malware detection lab](../ReverseEngineering/yara-x-rule-lab.md) | BSD-3-Clause |
 | [Promptfoo](https://github.com/promptfoo/promptfoo) | [AI agent evals](../AI/llm-security-evaluation-promptfoo.md) | MIT |
+| [Machine Learning Systems / MLSysBook](https://github.com/harvard-edge/cs249r_book) | [Security reading map and AI handbook crosswalk](../AI/mlsysbook-machine-learning-systems.md) | Mixed, per directory (license files read 2026-12-27): textbook CC BY-NC-ND 4.0; labs, kits, slides and instructor material CC BY-NC-SA 4.0; TinyTorch MIT; MLSys·im Apache-2.0; StaffML AGPL-3.0. Linked with original PNWC summaries, nothing mirrored |
 | [rtl_433](https://github.com/merbanan/rtl_433) | [Passive IoT telemetry](../SDR/rtl433-passive-telemetry-lab.md) | GPL-2.0 |
 | [Falco rules](https://github.com/falcosecurity/rules) and [osquery defense kit](https://github.com/chainguard-dev/osquery-defense-kit) | [Additional detection content](../IncidentResponse/SIEM/detection-content-validation.md) | Apache-2.0 |
 | [Hack-with-Github/Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | [Curated cybersecurity collections](awesome-hacking-collections-integration.md) | CC0-1.0 for root index; downstream links have independent licensing |
