@@ -171,6 +171,8 @@ Programming, data engineering, cryptography in practice and secure delivery.
 | [Programming For Security, IT Operations & Automation](../Programming/README.md) | Section index: `Programming/` |
 | [Web Application Security](../WebAppSecurity/README.md) | Section index: `WebAppSecurity/` |
 | [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | Verified: Source |
+| [JN-25: The Japanese Navy's Enciphered Code](../Cryptography/Classical/jn-25.md) | Verified: Source |
+| [Military Ciphers & Codes: Enigma, Lorenz, PURPLE, SIGABA & More](../Cryptography/Classical/military-ciphers.md) | Verified: Source |
 | [Encrypted Drives, Removable Storage, and Key Protection](../Cryptography/encrypted-storage.md) | Verified: Source |
 | [Data Engineering Fundamentals](../Data-Engineering/Phase1/data_engineering_fundamentals.md) | Verified: Lab |
 | [Data Quality & Schema Contracts](../Data-Engineering/Phase1/data_quality_schema_contracts.md) | Verified: Lab |

@@ -82,6 +82,14 @@ ContainerSecurity/docker-cli-operations-reference.md:
   evidence: source
   evidence_quote: "Inspection and run examples were checked against current primary documentation, not executed"
 
+Cryptography/Classical/jn-25.md:
+  evidence: source
+  evidence_quote: "the practice codebook is invented and its arithmetic was run; no historical JN-25 traffic was decrypted"
+
+Cryptography/Classical/military-ciphers.md:
+  evidence: source
+  evidence_quote: "no machine was simulated and no historical traffic was decrypted"
+
 Cryptography/encrypted-storage.md:
   evidence: source
   evidence_quote: "primary-source and visual review; no hardware, mount, key, or encryption operations performed"

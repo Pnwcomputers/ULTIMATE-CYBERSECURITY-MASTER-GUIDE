@@ -318,6 +318,8 @@ a same-position match can therefore be rejected for that model. Crib consistency
 and known machine wiring constrain candidate settings; historical attacks also
 benefited from operating procedures and repeated message structures.
 This is not equivalent to solving Enigma through simple letter frequencies.
+For the history, key-space arithmetic and other machines, see
+[Military Ciphers & Codes](military-ciphers.md#enigma-germany).
 
 ## XOR and reused pads
 

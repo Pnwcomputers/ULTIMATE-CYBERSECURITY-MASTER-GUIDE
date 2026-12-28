@@ -35,7 +35,7 @@ Recognize, decode, and explain obfuscated or classically encrypted text (CTFs, O
 
 - Decoding puzzle, CTF, or OSINT text that uses leet, Morse, Braille, Polybius, etc.
 - Analyzing homoglyph phishing domains or filter-evasion attempts
-- Teaching the history and fundamentals of cryptanalysis
+- Teaching the history and fundamentals of cryptanalysis, including wartime systems such as JN-25 and Enigma
 
 From internet slang to mathematically unbreakable encryption, altering text to hide or disguise its meaning has a long history. This section is a reference for character-replacement alphabets (leetspeak, Unicode styles, homoglyphs), classical ciphers, methods for building your own alphabets, and the mathematics used to break them, with charts and a working Python toolkit.
 
@@ -61,12 +61,14 @@ From internet slang to mathematically unbreakable encryption, altering text to h
 | [Building Your Own Alphabet](build-your-own.md) | Construction methods, keyed alphabets, homophonic substitution, and a design checklist. |
 | [Mary, Queen of Scots](mary-queen-of-scots.md) | Nomenclators, the Babington Plot, Phelippes, the 2023 decipherment, and an original practice example. |
 | [The Zodiac Ciphers](zodiac-ciphers.md) | How Z408 (1969, by hand) and Z340 (2020, homophonic + transposition with AZdecrypt) were broken, why Z13/Z32 can't be verified, and a toy demo. |
+| [JN-25](jn-25.md) | The Japanese Navy's enciphered code: how it worked, additive reuse, the divisible-by-three flaw, the Midway `AF` test, and a tested worked example. |
+| [Military Ciphers & Codes](military-ciphers.md) | Zimmermann telegram, ADFGVX, Enigma, Lorenz, PURPLE, SIGABA, M-209, SIGSALY, Navajo code talkers, VENONA and KL-7, with why each held or failed. |
 | [Deciphering Workbook](deciphering-workbook.md) | Cipher comparison, affine and Hill arithmetic, reverse transposition, Playfair, Vigenère variants, ADFGVX, rotors, XOR, and exercises. |
 | [Cryptanalysis](cryptanalysis.md) | Frequency analysis, n-grams, Kasiski examination, and the Index of Coincidence with a worked key-length attack. |
 | [Security Relevance](security.md) | Leet in password cracking, IDN homograph attacks, and filter evasion versus Unicode normalization. |
 | [Python toolkit](cipher_toolkit.py) | Dependency-free script for leet, Unicode styles, Caesar/ROT13, Atbash, Vigenère, keyed alphabets and IC analysis. |
 
-**Suggested reading order:** Leetspeak → Alternative Alphabets → Classical Ciphers → Cryptanalysis → Deciphering Workbook → Building Your Own → Security Relevance.
+**Suggested reading order:** Leetspeak → Alternative Alphabets → Classical Ciphers → Cryptanalysis → Deciphering Workbook → Military Ciphers → JN-25 → Building Your Own → Security Relevance.
 
 <a id="quick-reference"></a>
 ## ⚡ Quick Reference
@@ -84,6 +86,7 @@ From internet slang to mathematically unbreakable encryption, altering text to h
 | Rail fence / columnar | Transposition | Rails / keyword | Yes (exactly) | Anagramming, brute force |
 | Playfair | Polygraphic | 5×5 square | Partially | Digraph frequency |
 | Vigenère | Polyalphabetic | Keyword | No (flattened) | Kasiski + IC |
+| Superenciphered code (such as JN-25) | Codebook plus additive | Codebook and additive book | No | Reused additives (depth), then codebook recovery |
 | One-time pad | Polyalphabetic | Random, message-length | No | Perfect secrecy only with an independent, uniformly random, secret, single-use pad |
 
 <a id="python-toolkit"></a>
