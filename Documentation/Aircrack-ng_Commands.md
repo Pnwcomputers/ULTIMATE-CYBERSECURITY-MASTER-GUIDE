@@ -14,7 +14,7 @@ Organized by workflow phase and attack type: basic WPA/WPA2 handshake workflow, 
 ## 🏆 Goal
 Capture a WPA handshake or recover a WEP/WPS key using the aircrack-ng toolkit, then crack the resulting hash via dictionary attack.
 
-## 📋 When to Use
+## 📋 When To Use
 - When evaluating AP/client response to active disconnection **in an explicitly authorized isolated lab**, not routine troubleshooting
 - When targeting **WEP** networks (aircrack-ng is the standard tool for IV-based WEP cracking)
 - When running **WPS PIN attacks** with Reaver/Pixiedust
@@ -234,8 +234,15 @@ scope, and see [LEGAL.md](../LEGAL.md).
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [hcxtoolshashcat.md](hcxtoolshashcat.md) - Capture-mode boundaries, offline conversion, and applicable Hashcat mode 22000 analysis
 - [pwnagotchi_cheatsheet.md](pwnagotchi_cheatsheet.md) - Fork-specific capture behavior; active and passive modes vary
 - [WifiMarauder_CheatSheet.md](WifiMarauder_CheatSheet.md) - ESP32 Marauder for mobile WiFi auditing
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

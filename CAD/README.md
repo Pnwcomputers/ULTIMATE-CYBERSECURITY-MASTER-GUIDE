@@ -4,8 +4,6 @@
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-_Last reviewed: 2026-11-14_
-
 <div align="center">
 
 **Designing printable cases, adapters, mounts, replacement parts and new gear for field and lab hardware**
@@ -18,13 +16,37 @@ _Last reviewed: 2026-11-14_
 
 </div>
 
-**Navigate:** [Main Guide](../README.md) · [Start Here](../START_HERE.md) · [Specialized Topics](../SPECIALIZED_TOPICS_GUIDE.md) · [All Documentation](../DOCUMENTATION_INDEX.md)
+---
+
+_Last reviewed: 2026-11-14_
 
 ## 🎯 Purpose
 
 Security work runs on small, awkward hardware: handheld RF tools, SDRs, dev boards, GPS modules, antennas and battery packs that never come with the mount, cradle or adapter you need. This section collects the CAD workflows used to design those parts in-house, with an emphasis on **mocking up the real hardware first** so designs fit on the first print.
 
-## 💡 Why CAD Skills and a Capable 3D Printer Belong Together
+## ⚙️ Function
+
+Explains what a parametric CAD workflow makes possible, links the OpenSCAD guides and worked examples, and maps common jobs (sleeves, brackets, PCB carriers, replacement parts, moving fixtures) to the page that covers them.
+
+## 🏆 Goal
+
+Design a printable part from measured hardware, check it for clashes in software, and prove the fit with a small test print before committing to the full part.
+
+## 📋 When To Use
+
+- Making a case, mount, adapter or replacement part for field or lab hardware
+- Checking whether a module, connector or cable will fit before printing
+- Building a jig, clamp or other moving fixture
+- Working on the circuit rather than the enclosure: use [Circuit Design](../HardwareHacking/CircuitDesign/README.md) instead
+
+## 📑 Table Of Contents
+
+- [Why CAD Skills And a Capable 3D Printer Belong Together](#-why-cad-skills-and-a-capable-3d-printer-belong-together)
+- [Start Here](#-start-here)
+- [Typical Projects](#-typical-projects)
+- [See Also](#-see-also)
+
+## 💡 Why CAD Skills And a Capable 3D Printer Belong Together
 
 A 3D printer on its own mostly prints other people's files. Pair it with the ability to **design**, and it becomes a small in-house workshop. You stop asking "does anyone sell a part for this?" and start asking "what are the dimensions?"
 
@@ -51,7 +73,8 @@ A 3D printer on its own mostly prints other people's files. Pair it with the abi
 > [!CAUTION]
 > **Know where printed plastic does not belong.** Do not print parts whose failure could injure someone (load-bearing, climbing, vehicle-safety or pressure parts), parts that must insulate or enclose mains voltage, or anything near high heat or open flame unless the material and design are rated for it. Treat printed food-contact items with caution. Replacing a part on your own equipment is everyday repair; selling copies of someone else's design or branded part can raise license, trademark or patent issues.
 
-## Start Here
+<a id="start-here"></a>
+## 🚀 Start Here
 
 | Resource | What It Provides |
 |---|---|
@@ -68,7 +91,8 @@ A 3D printer on its own mostly prints other people's files. Pair it with the abi
 | [Example: GPS Cradle Source](./OpenSCAD/examples/gps-cradle/README.md) | Ready-to-render `.scad` files, parameter presets and `check.sh` |
 | [Example: Mechanical Movements Source](./OpenSCAD/examples/mechanical-movements/README.md) | Eight mechanism demos with a shared `lib/`, presets, `check.sh` and an independent math checker |
 
-## Typical Projects
+<a id="typical-projects"></a>
+## 🧰 Typical Projects
 
 | Need | Starting Point |
 |---|---|
@@ -86,11 +110,13 @@ A 3D printer on its own mostly prints other people's files. Pair it with the abi
 > [!NOTE]
 > Designs in this section are verified **in software** (they render, export and pass their clash tests and assertions). A design is only "print-verified" when a maintainer records the printer, material and result. Vendor dimensions are starting points; measure your own hardware.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Hardware Hacking](../HardwareHacking/README.md) · [SDR & RF](../SDR/README.md) · [Wardriving](../Wardriving/README.md)
 - [PNWC Cyberdeck](../Cyberdeck/README.md) · [uConsole](../uConsole/README.md) · [Mobile](../Mobile/README.md)
 - [Bruce firmware (T-Embed CC1101)](../Documentation/bruce_firmware.md) · [Wi-Fi Marauder](../Documentation/WiFiMarauder_Guide.md) · [Bjorn on Raspberry Pi](../Documentation/bjorn_pi.md) · [NanoVNA antenna tuning](../SDR/nanovna/05-antenna-tuning.md)
+- **Nearby pages:** [Specialized Topics](../SPECIALIZED_TOPICS_GUIDE.md)
 
 ---
 

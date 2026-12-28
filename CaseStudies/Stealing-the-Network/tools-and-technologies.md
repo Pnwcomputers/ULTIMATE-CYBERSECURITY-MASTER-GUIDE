@@ -49,4 +49,8 @@ These are functional study alternatives, not exact replacements or a verified ve
 
 Early perimeter-centric designs now coexist with cloud services, federated identity and distributed applications. Password-only login is increasingly supplemented or replaced by MFA and passkeys; endpoint and network signatures are supplemented by behavioral telemetry; cloud, container and API boundaries require additional inventory and policy. Legacy systems persist, so identify the actual asset rather than assuming modern protections are present.
 
-[Companion index](./README.md)
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

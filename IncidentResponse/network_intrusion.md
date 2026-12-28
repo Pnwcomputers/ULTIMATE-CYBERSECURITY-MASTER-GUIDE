@@ -11,7 +11,7 @@ Organizes preparation, detection and triage, controlled containment/recovery, an
 ## 🏆 Goal
 Investigate suspected unauthorized access, limit exposure, establish whether credentials or systems were affected, and preserve evidence through recovery. Detection does not guarantee that prior credential theft or lateral movement was prevented.
 
-## 📋 When to Use
+## 📋 When To Use
 - Active incident: unknown BSSID broadcasting your SSID, or suspicious device found on a wall port
 - Purple team exercise: testing wireless intrusion detection and response capabilities
 - SIEM rule validation: verifying your alerting fires on Evil Twin or deauth frame patterns
@@ -157,7 +157,8 @@ and [Elastic threshold rule guidance](https://www.elastic.co/docs/solutions/secu
 
 **Response framework:** [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final). The four numbered sections are a local operational layout, not a claim that this reproduces every part of that framework.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - IncidentResponse section index: all IR and forensics guides
 - [log_agg.md](log_agg.md) - Log aggregation setup: configure the log sources required by this playbook before an incident occurs
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark filters for analyzing the PCAP captures referenced in the Artifact Collection section
@@ -166,3 +167,9 @@ and [Elastic threshold rule guidance](https://www.elastic.co/docs/solutions/secu
 
 ---
 *Part of the [Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

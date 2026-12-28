@@ -38,10 +38,17 @@ This corrects a common inference when adapting [h4cker's Security Onion / Proxmo
 
 For version-specific setup, read the [Proxmox network configuration](https://pve.proxmox.com/wiki/Network_Configuration) and Security Onion's [hardware and sniffing interface guidance](https://docs.securityonion.net/en/3/main/hardware/). Security Onion documents dedicated sniffing interfaces for TAP/SPAN traffic; traffic must be delivered to those interfaces by the network or hypervisor path. This documentation **does not** configure the network or certify that a production IDS covers the entire LAN.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Proxmox VE networking CLI](../Documentation/Network-CLI/proxmox-ve.md): host bridges, VLAN-aware bridges, SDN and firewall inspection
 - [Open vSwitch CLI](../Documentation/Network-CLI/open-vswitch.md): bridges, ports, OpenFlow and tracing
 - [Raspberry Pi Network Monitoring Terminal](./raspberry-pi-network-monitoring-terminal.md): a physical SPAN sensor build with measured drops, coverage gaps and a reboot test
+- [Additional curated sources](../Documentation/awesome-hacking-collections-integration.md)
+- [WIDS lab](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md)
 
-[Additional curated sources](../Documentation/awesome-hacking-collections-integration.md) · [WIDS lab](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md) · [Main README](../README.md).
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

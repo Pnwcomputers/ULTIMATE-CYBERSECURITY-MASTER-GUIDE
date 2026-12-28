@@ -15,7 +15,7 @@ Contains tabular industry overview (sector/key players/security relevance), regu
 ## 🏆 Goal
 Provide the background context, standards references, and resource pointers that complement the operational content in Parts I-IV - useful for scoping assessments, understanding regulatory constraints, and professional development.
 
-## 📋 When to Use
+## 📋 When To Use
 - Identifying which standards and rules may apply to a space mission; applicability depends on its jurisdiction, contract, service, and adopted baseline
 - Career reference: understanding the space security job landscape
 - Further reading for any space security topic covered in Parts I-IV
@@ -190,3 +190,9 @@ USERS SHOULD UNDERSTAND:
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -100,11 +100,15 @@ See [OSPF](../protocols/ospf.md) and [BGP](../protocols/bgp.md).
 - Clearing a BGP session or an OSPF process. On a production router this withdraws routes and moves traffic for every network behind it.
 - Enabling protocol debugging.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Connectivity playbook](connectivity.md) · [MTU playbook](mtu.md) · [IPv6 playbook](ipv6.md)
 - [Netkit `routes` review](../toolkit/README.md): longest-prefix lookup and route-table comparison on saved output
 - [Practice labs](../labs/README.md), which include an OSPF topology to break and repair
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

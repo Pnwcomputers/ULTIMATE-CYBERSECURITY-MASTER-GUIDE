@@ -1,4 +1,3 @@
-
 # 🛠️ Phase 3: Operations & Governance
 
 <!-- section-navigation -->
@@ -8,32 +7,19 @@
 <div align="center">
 
 **Operate reliably, test changes, control access, and recover with evidence**
-
 *Observability • Testing & CI/CD • Governance & Lineage • Backup & Replay*
+**[Data Engineering Overview](../README.md) · [Phase 2 Storage & Integration](../Phase2/README.md)**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 ![Phase](https://img.shields.io/badge/Phase-3_Operations_%26_Governance-blue?style=for-the-badge)
 ![Labs](https://img.shields.io/badge/Local_Labs-4_Verified-darkgreen?style=for-the-badge)
 
-**[Data Engineering Overview](../README.md) · [Phase 2 Storage & Integration](../Phase2/README.md)**
-
 </div>
 
+---
+
 _Last reviewed: 2026-09-11. Four local labs executed on Python 3.12.14 and SQLite 3.53.1 where used. See each guide's Verification Record for limits._
-
-## 🔁 Operational Feedback Loop
-
-```mermaid
-flowchart LR
-    O[Observe freshness, lag, and errors] --> T[Test changes before release]
-    T --> G[Govern access, lineage, and retention]
-    G --> R[Restore, replay, or rebuild]
-    R --> O
-    R -. lessons learned .-> T
-```
-
-*This is a learning model for the four guides in this phase. Real recovery and release procedures must be adapted to each system and verified in the target environment.*
 
 ## 🎯 Purpose
 
@@ -57,23 +43,32 @@ who may access it, and which recovery procedure actually worked.
 - Reviewing schema, dependency, access, or deployment changes.
 - Planning a backup restore, historical rebuild, or recovery drill.
 
----
-
 <a id="contents"></a>
+## 📑 Table Of Contents
 
-## 📋 Table Of Contents
+- [Operational Feedback Loop](#-operational-feedback-loop)
+- [Guide Index](#-guide-index)
+- [Prerequisites & Reading Order](#-prerequisites--reading-order)
+- [Local Labs & Verification](#-local-labs--verification)
+- [Operational Deliverables](#-operational-deliverables)
+- [Completion Checklist](#-completion-checklist)
+- [Contributing & Navigation](#-contributing--navigation)
+- [See Also](#-see-also)
 
-- [Guide Index](#guides)
-- [Prerequisites & Reading Order](#prerequisites)
-- [Local Labs & Verification](#labs)
-- [Operational Deliverables](#deliverables)
-- [Completion Checklist](#checklist)
-- [Contributing & Navigation](#navigation)
+## 🔁 Operational Feedback Loop
 
----
+```mermaid
+flowchart LR
+    O[Observe freshness, lag, and errors] --> T[Test changes before release]
+    T --> G[Govern access, lineage, and retention]
+    G --> R[Restore, replay, or rebuild]
+    R --> O
+    R -. lessons learned .-> T
+```
+
+*This is a learning model for the four guides in this phase. Real recovery and release procedures must be adapted to each system and verified in the target environment.*
 
 <a id="guides"></a>
-
 ## 📚 Guide Index
 
 | # | Guide | Coverage | Lab |
@@ -83,10 +78,7 @@ who may access it, and which recovery procedure actually worked.
 | 3 | [Data Governance, Lineage & Access](./data_governance_lineage.md) | Ownership, source lineage, sensitive fields, access boundaries, secrets, retention, deletion, and audit trails | Catalog, field-policy model, lineage impact, retention candidate report, and audit-chain checks |
 | 4 | [Backup, Replay & Disaster Recovery](./data_recovery_replay.md) | Backups versus replication, restore exercises, replay boundaries, recovery objectives, deduplication, and rebuilding derived data | SQLite backup, isolated restore, replay, deletion protection, and derived rebuild |
 
----
-
 <a id="prerequisites"></a>
-
 ## 🧭 Prerequisites & Reading Order
 
 Start with [Phase 1](../Phase1/) and [Phase 2](../Phase2/README.md). In particular, understand
@@ -99,10 +91,7 @@ responsibility and boundaries, and recovery brings those decisions together. The
 Core labs target Python 3.10+; the database labs need Python's `sqlite3` module. Only Python 3.12.14 was executed here.
 No cloud account, credentials, monitoring service, or CI runner is required for the local exercises.
 
----
-
 <a id="labs"></a>
-
 ## 🧪 Local Labs & Verification
 
 Save the complete Python block from a guide under its stated filename and run it with `python3 filename.py`.
@@ -118,10 +107,7 @@ Do not use Python's `-O` option: standalone drills use assertions. File-based la
 The optional GitHub Actions configuration is documentation, not an installed workflow. The governance example makes
 no real access changes. Recovery claims are limited to the local fixture and do not establish a production RPO or RTO.
 
----
-
 <a id="deliverables"></a>
-
 ## 📋 Operational Deliverables
 
 | Deliverable | Minimum useful content |
@@ -135,10 +121,7 @@ no real access changes. Recovery claims are limited to the local fixture and do 
 Keep these records versioned and assign owners. Completing a lab is a starting point for producing the corresponding
 record for a real system, not proof that the live system already meets it.
 
----
-
 <a id="checklist"></a>
-
 ## ✅ Completion Checklist
 
 - [ ] Distinguish fresh publication from fresh source data.
@@ -154,10 +137,7 @@ record for a real system, not proof that the live system already meets it.
 - [ ] Distinguish backups, replicas, snapshots and replay logs.
 - [ ] Restore in isolation, reconcile, and measure realistic recovery objectives.
 
----
-
 <a id="navigation"></a>
-
 ## 🤝 Contributing & Navigation
 
 Use synthetic reproductions, direct technical references, and honest verification records. Follow the
@@ -170,9 +150,11 @@ After these exercises, apply the practices to [Secure Data Pipelines & Security 
 or another pipeline you operate. This phase completes the planned documentation sequence; live-service validation
 remains specific to each deployment.
 
----
+## 📎 See Also
 
-[⬆ Contents](#contents) | [Data Engineering](../README.md) | [⬅️ Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+- [Phase 1: Foundations](../Phase1/README.md)
+- [Phase 2: Storage & Integration](../Phase2/README.md)
+- [Secure Data Pipelines & Security Automation](../data_pipelines.md)
 
 ---
 

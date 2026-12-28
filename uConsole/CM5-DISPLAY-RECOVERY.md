@@ -30,7 +30,7 @@ installation.
 
 Restore the image's intended desktop and display configuration without guessing connector names, replacing the desktop with a bare compositor, or blindly changing package versions.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - The screen worked before setup and changed afterward.
 - Login succeeds but only the pointer is visible.
@@ -39,7 +39,7 @@ Restore the image's intended desktop and display configuration without guessing 
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Findings](#-findings)
 - [Collect evidence](#-collect-evidence)
@@ -47,7 +47,7 @@ Restore the image's intended desktop and display configuration without guessing 
 - [Revised installer](#-revised-installer)
 - [Device validation](#-device-validation)
 - [Reply for affected users](#-reply-for-affected-users)
-- [Sources](#-sources)
+- [References](#-references)
 
 ## 🔎 Findings
 
@@ -299,7 +299,8 @@ Before merging/recommending broadly, use spare media or a recoverable image back
 >
 > I have prepared a conservative revision and recovery instructions, but the exact cause on your machines and the revised setup still need device testing. Please keep your original image/storage backup. Also, Trixie is Debian 13; `/etc/os-release` will confirm the installed release.
 
-## 📚 Sources
+<a id="-sources"></a>
+## 📚 References
 
 - [Audited script snapshot](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/77bff3c126a7e4fbbf6a7cd3653f9956782e4c4d/uConsole/scripts/uconsole-cm5-setup.sh)
 - [Labwc: getting started](https://labwc.github.io/getting-started.html)
@@ -314,6 +315,13 @@ Before merging/recommending broadly, use spare media or a recoverable image back
 
 *Documentation reviewed: 2026-11-20. The recovery guidance was compared with the current v1.5 script; physical CM5 validation remains pending.*
 
+## 📎 See Also
+
+- [CM5 Setup](./CM5-SETUP.md)
+- [Scripts](./scripts/README.md)
+
 ---
 
-[🏠 uConsole Guides](./README.md) · [📘 CM5 Setup](./CM5-SETUP.md) · [📂 Scripts](./scripts/README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

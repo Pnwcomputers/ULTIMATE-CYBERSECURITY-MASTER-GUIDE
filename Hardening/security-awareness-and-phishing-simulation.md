@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!IMPORTANT]
 > Training is one layer, not the main defense. An eight-month randomized trial with more than 19,500 UC San Diego Health employees found no meaningful link between completing annual awareness training and failing simulated phishing, and only a small improvement from embedded "you clicked" training. Most people spent a minute or less on the training page ([UC San Diego](https://today.ucsd.edu/story/cybersecurity-training-programs-dont-prevent-employees-from-falling-for-phishing-scams), [paper](https://sysnet.ucsd.edu/~voelker/pubs/phishtrain-oakland25.pdf)). Put technical controls first and design training to change specific behaviors.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Run an awareness program that measurably changes the few behaviors that matter (reporting, verifying payment requests, not reusing passwords), without the "gotcha" culture that makes staff stop reporting.
 
@@ -68,7 +69,8 @@ Open-source option for a lab: GoPhish. Commercial platforms bundle training cont
 | Payment-change requests verified by callback | 100% |
 | Real incidents involving a reused or phished password | Down |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Phishing Analysis SOP](../PlayBooks/sop_phishing_analysis.md)
 - [Deepfake & Voice-Clone Defense](./deepfake-and-voice-clone-defense.md)
@@ -76,10 +78,13 @@ Open-source option for a lab: GoPhish. Commercial platforms bundle training cont
 - [Seeker: Browser Geolocation Abuse, Privacy & Detection](../Tradecraft/seeker-geolocation-threat-analysis.md)
 - [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [UC San Diego news release (2025)](https://today.ucsd.edu/story/cybersecurity-training-programs-dont-prevent-employees-from-falling-for-phishing-scams) · [Ho et al., "Understanding the Efficacy of Phishing Training in Practice," IEEE S&P 2025](https://sysnet.ucsd.edu/~voelker/pubs/phishtrain-oakland25.pdf) · [UChicago summary](https://cs.uchicago.edu/news/new-study-reveals-gaps-in-common-types-of-cybersecurity-training/)
 
 ---
 
-[Back To Hardening](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

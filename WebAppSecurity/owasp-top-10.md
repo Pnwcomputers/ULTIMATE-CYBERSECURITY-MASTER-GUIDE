@@ -21,14 +21,14 @@ with defensive controls and links to the relevant OWASP Cheat Sheet.
 Let a reader look up any Top 10 category and immediately know how it manifests,
 how to test for it in an authorized engagement, and what remediation to recommend.
 
-## 📋 When to Use
+## 📋 When To Use
 - Testing a web application against a specific risk class
 - Writing a finding and needing the OWASP/CWE mapping plus remediation guidance
 - Reviewing an application or design defensively against the current risk list
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Version Note: 2025 Final vs 2021](#️-version-note-2025-final-vs-2021)
 - [A01: Broken Access Control](#a01-broken-access-control)
@@ -690,7 +690,8 @@ closed are covered in [Secure error handling](secure-error-handling.md).
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Web Application Security section index
 - [methodology.md](methodology.md) - the assessment workflow that applies these categories
 - [owasp-cheat-sheet-series.md](owasp-cheat-sheet-series.md) - every OWASP cheat sheet, mapped to these 2025 categories
@@ -704,3 +705,9 @@ closed are covered in [Secure error handling](secure-error-handling.md).
 - [secure-error-handling.md](secure-error-handling.md) - Secure error handling
 - [webhooks-graphql-and-grpc.md](webhooks-graphql-and-grpc.md) - Webhooks, GraphQL & gRPC
 - [../GLOSSARY.md](../GLOSSARY.md) - Acronyms (OWASP, CWE, SSRF, XSS, SSTI…)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

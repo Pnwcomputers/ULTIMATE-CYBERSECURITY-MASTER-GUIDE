@@ -115,4 +115,8 @@ Python 3.13.5: six tests passed (repeatability, active/deleted content, realloca
 
 Use the [purple-team scorecard](./purple-team-exercise.md) for assessment, response, mitigation, recovery and retesting. Record test version, expected and observed results, exact evidence hashes, operator and custody record; a hash alone does not establish provenance.
 
-[Companion index](./README.md)
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

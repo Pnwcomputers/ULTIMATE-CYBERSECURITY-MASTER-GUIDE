@@ -113,4 +113,6 @@ _Reference research: 2026-11-21. This is an index and tool-selection guide. Exis
 
 ---
 
-[Documentation Index](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

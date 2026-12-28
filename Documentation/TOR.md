@@ -14,7 +14,8 @@ Use Tor only where it fits the task and organizational policy. A VPN is not a pr
 
 > Tor does not protect applications that are not configured to use Tor. It does not erase account identity, browser behavior, endpoint compromise, or information intentionally sent to a service.
 
-## Table of contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [What Tor does and does not do](#1-what-tor-does-and-does-not-do)
 2. [Install and update Tor Browser](#2-install-and-update-tor-browser)
@@ -171,7 +172,8 @@ For a local SOCKS client, use the curl example in Section 5 and confirm the requ
 - [Tor bridges](https://support.torproject.org/tor-browser/circumvention/using-bridges/)
 - [Onion services](https://community.torproject.org/onion-services/setup/)
 
-## Related files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Documentation index](README.md)
 - [VPN Security Guide](VPN.md)
@@ -181,3 +183,9 @@ For a local SOCKS client, use the curl example in Section 5 and confirm the requ
 ---
 
 _Maintained by: Pacific Northwest Computers (PNWC)_
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

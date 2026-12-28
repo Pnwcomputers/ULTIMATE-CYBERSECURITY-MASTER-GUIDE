@@ -7,7 +7,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [NEMO by n0xa](https://github.com/n0xa/m5stick-nemo) is a compact M5Stack
 Wi-Fi/BLE/IR research toolkit. This guide establishes a board-specific install
@@ -55,7 +56,8 @@ functions are outside the exercise.
 | No SD logs on a StickC | Check actual SD hardware/build support; Cardputer behavior does not transfer automatically. |
 | Blank screen after install | Recheck the image/model and upstream recovery sequence; do not repeatedly flash unrelated targets. |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -73,4 +75,6 @@ manifests and release notes before use; menu names and build requirements can ch
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -70,6 +70,16 @@ This strict validator rejects timezone-less or malformed timestamps, mismatched 
 
 **Do not publish** client telemetry, access tokens, real BSSIDs, SIEM hostnames or hardware serials in a public pull request. Different products and firmware revisions require distinct signed-off test entries.
 
-## Related Resources
+<a id="related-resources"></a>
+## 📎 See Also
 
-[Lab/Hardware Verification Matrix](LAB-VERIFICATION-MATRIX.md) · [Wazuh Synthetic Rule Validation](WAZUH-SYNTHETIC-RULE-VALIDATION.md) · [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Case Studies](../CaseStudies/README.md)
+- [Lab/Hardware Verification Matrix](LAB-VERIFICATION-MATRIX.md)
+- [Wazuh Synthetic Rule Validation](WAZUH-SYNTHETIC-RULE-VALIDATION.md)
+- [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+- [Case Studies](../CaseStudies/README.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -7,7 +7,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [GhostESP Revival](https://github.com/GhostESP-Revival/GhostESP) is an ESP-IDF-based
 wireless research platform with board UI, serial and other target-dependent
@@ -59,7 +60,8 @@ verification; broad functionality does not imply every build has every feature.
 | Empty capture | Correct band/channel, supported mode, storage and approved test-device activity. Channel hopping can miss frames. |
 | Broken after a firmware switch | Back up first, then use the official installer/recovery procedure for the full target layout. |
 
-## Related Workflows
+<a id="related-workflows"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -78,4 +80,6 @@ manifests and release notes before use; menu names and build requirements can ch
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

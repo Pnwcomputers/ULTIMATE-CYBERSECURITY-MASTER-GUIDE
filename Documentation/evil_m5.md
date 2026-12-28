@@ -34,7 +34,7 @@ Covers hardware specifications, firmware installation via M5Burner or Arduino ID
 ## 🏆 Goal
 Equip security professionals with a discreet, pocket-portable WiFi attack and detection platform for authorized red-team engagements, client demonstrations, and security training.
 
-## 📋 When to Use
+## 📋 When To Use
 - WiFi security assessments requiring a low-profile tool (Cardputer on a lanyard is not a laptop)
 - Client demonstrations of evil twin attacks, deauthentication, and captive portal credential capture
 - Security awareness training: show clients their phone connecting to a rogue AP in real time
@@ -874,7 +874,8 @@ If any line is unchecked, the radio stays off.
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [flipper_zero_guide.md](flipper_zero_guide.md) - Flipper Zero: complementary multi-radio tool (Sub-GHz, NFC, RFID, IR, iButton, BLE, BadUSB)
 - [bjorn_pi.md](bjorn_pi.md) - Bjorn Pi: autonomous network-service attacker (pairs with Evil-M5 for RF + network-layer coverage)
 - [bruce_firmware.md](bruce_firmware.md) - Bruce firmware: alternative to Evil-M5 on Cardputer with Sub-GHz, NFC, IR, and FM support
@@ -885,3 +886,9 @@ If any line is unchecked, the radio stays off.
 ---
 
 *This chapter is provided for educational and authorized red-team use only. The author of this chapter, the author of Evil-M5Project, and the manufacturer of the M5Cardputer accept no responsibility for misuse. Wireless attacks against networks, devices, or people without explicit written authorization are crimes in every U.S. state and most jurisdictions worldwide. Don't do them.*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

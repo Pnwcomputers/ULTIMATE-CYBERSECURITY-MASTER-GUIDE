@@ -16,7 +16,7 @@ Provides a USB serial connection to a target UART. It may expose boot messages, 
 ## 🏆 Goal
 Identify and safely document UART output or an explicitly authorized console on a device you own or are approved to assess. Do not assume UART access bypasses authentication or grants a shell.
 
-## 📋 When to Use
+## 📋 When To Use
 - When a device exposes a UART header on its PCB (IP cameras, routers, smart home devices)
 - During physical hardware assessments when network attack surface is limited
 - Testing for improperly secured boot console access
@@ -24,7 +24,8 @@ Identify and safely document UART output or an explicitly authorized console on 
 ## 📖 Description
 A CH340- or FT232R-based USB adapter converts USB host communication to serial UART signals. It does not provide SPI mode by itself. A separate multi-protocol instrument such as the [Bus Pirate](BusPirate.md) supports UART, SPI, I²C, and other documented modes. The ESP32 Bit Pirate firmware project is a separate product (see the section below).
 
-## 🔗 Reference Links
+<a id="-reference-links"></a>
+## 📚 References
 * [WCH CH340](https://www.wch.cn/products/CH340.html) — USB-to-serial bridge documentation.
 * [FTDI FT232R datasheet](https://ftdichip.com/wp-content/uploads/2020/08/DS_FT232R.pdf) — USB-to-UART interface.
 * [Bus Pirate command reference](https://docs.buspirate.com/docs/command-reference/) — multi-protocol tool modes including UART, SPI, and I²C.
@@ -60,7 +61,8 @@ Use this workflow only on hardware you own or are explicitly authorized to asses
 
 The [ESP32 Bit Pirate firmware](https://github.com/geo-tp/ESP32-Bit-Pirate) is a distinct ESP32-based project. **Do not assume that its pins, firmware, command syntax or supported buses match a generic USB-UART adapter.** Start with its upstream board map and power requirements; use appropriate logic-level conversion and verify the ground reference before connecting any signals.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - HardwareHacking section index: all tools and chapter guide
 - [BusPirate.md](BusPirate.md) - Multi-protocol instrument with documented SPI/I²C/UART modes
 - [JTAGulator.md](JTAGulator.md) - Identifies which pins are UART/JTAG before connecting a Bit Pirate or Bus Pirate
@@ -69,4 +71,6 @@ The [ESP32 Bit Pirate firmware](https://github.com/geo-tp/ESP32-Bit-Pirate) is a
 
 ---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

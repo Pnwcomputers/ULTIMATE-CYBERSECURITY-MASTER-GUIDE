@@ -41,6 +41,12 @@ The report tags candidate HTML/code-table contexts, HTTP examples and missing ce
 
 This guide records a concrete review process and representative dispositions for [issue #189](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/189), but **issue closure requires the full candidate list to be reviewed individually** and CI to confirm any actual corrections.
 
+## 📎 See Also
+
+- [Maintenance Operations](REPOSITORY-MAINTENANCE-OPERATIONS.md)
+
 ---
 
-[Maintenance index](README.md) · [Documentation Index](../../Documentation/README.md) · [Maintenance Operations](REPOSITORY-MAINTENANCE-OPERATIONS.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

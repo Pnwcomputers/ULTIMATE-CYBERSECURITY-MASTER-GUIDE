@@ -13,7 +13,7 @@ A single bash script accepting one or more phone numbers (or a file), querying m
 ## 🏆 Goal
 Run authorized provider lookups and organize their returned metadata for human review. A line-type result is not proof of who controls a number or whether it was used fraudulently.
 
-## 📋 When to Use
+## 📋 When To Use
 - Phone-only investigation step in a scam/fraud case (see `../Playbook/investigation_guide.md`'s Phone Investigation Procedure)
 - Reviewing provider-reported line-type metadata as an uncertain clue; it cannot prove burner-app use, identity, or fraud.
 
@@ -991,7 +991,14 @@ log ""
 log "${GREEN}Investigation completed: $(date)${NC}"
 ```
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../Playbook/README.md](../Playbook/README.md) - Playbook that calls this script
 - [Domain_IP_Recon.md](Domain_IP_Recon.md) - Domain investigation script
 - [Email_OSINT.md](Email_OSINT.md) - Email investigation script
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

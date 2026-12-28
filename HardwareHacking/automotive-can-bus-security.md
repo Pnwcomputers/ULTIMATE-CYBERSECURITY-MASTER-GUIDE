@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!CAUTION]
 > **Authorized use only.** Work only on vehicles you own or have written permission to test, on a bench or off public roads. Injecting messages into a moving vehicle can disable brakes, steering or airbags. Tampering with emissions or safety systems can be illegal. See [LEGAL.md](../LEGAL.md).
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Explain how in-vehicle networks work, why they are vulnerable, what regulations now require of manufacturers, and how to learn safely with a simulator.
 
@@ -87,14 +88,16 @@ On a real vehicle, start with **read-only** logging through the OBD-II port with
 | Signed firmware and secure boot on ECUs | Blocks malicious reflashing |
 | Secure OTA updates (R156) | Patch fleets quickly |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Hardware Threat Modeling (Chapter 1)](./Chapter1.md)
 - [SDR Security](../SDR/README.md) (key fobs and RF)
 - [Tesla Model S key-fob case study](../CaseStudies/hardware/tesla-model-s-key-fob-2018.md)
 - [Medical Device Security](./medical-device-security.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [UN Regulation No. 155 (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2025/5/oj) · [INCIBE-CERT guide to R155 & R156 (2024)](https://www.incibe.es/sites/default/files/2024-06/INCIBE-CERT_VEHICLES_CYBERSECURITY_REGULATIONS_2024_GUIDE_v1.0_0.pdf) · [CNR comparative analysis of R155 and ISO/SAE 21434](https://iris.cnr.it/bitstream/20.500.14243/418225/1/prod_474034-doc_193290.pdf)
 - [BIS: Connected Vehicles rule](https://www.bis.gov/connected-vehicles) · [DLA Piper: software provisions effective March 2026](https://www.dlapiper.com/en/insights/publications/2026/04/connected-vehicles-rule-takes-effect)
@@ -102,4 +105,6 @@ On a real vehicle, start with **read-only** logging through the OBD-II port with
 
 ---
 
-[Back To Hardware Hacking](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -6,7 +6,8 @@ _Last reviewed: 2026-11-20 (primary-source and visual review; no hardware, mount
 
 Part of [Cryptography](./README.md) in the [Ultimate Cybersecurity Master Guide](../README.md).
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Select, set up, and evaluate encrypted drives for portable workflows, secure backups, and authorized client engagements. This guide distinguishes **data-at-rest encryption** from **authentication keys** and **hidden-volume behavior**.
 
@@ -135,7 +136,8 @@ on disposable copies; this guide does not supply a universal key-rotation comman
 - **Hardware-encrypted USB:** investigate on-device PIN throttling, failure lockout, key destruction policy, supply-chain and firmware updates. Verify each specific model rather than trusting broad marketing terms.
 - **PhantomDrive:** see [the research-specific guide](./phantomdrive-guide.md) for its AES-XTS/CTR build variants and unlock caveats.
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [PhantomDrive research and safe evaluation](./phantomdrive-guide.md)
 - [Security keys, FIDO2, passkeys and certification](./security-keys-passkeys.md)
@@ -145,7 +147,8 @@ on disposable copies; this guide does not supply a universal key-rotation comman
 - [PNWC Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md)
 - [PNWC ESP32-S3 Encrypted Vault](https://github.com/Pnwcomputers/esp32-s3-encrypted-vault)
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [Microsoft manage-bde status fields](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-status)
 - [cryptsetup header-backup manual](https://gitlab.com/cryptsetup/cryptsetup/-/blob/main/man/cryptsetup-luksHeaderBackup.8.adoc)
@@ -160,4 +163,6 @@ on disposable copies; this guide does not supply a universal key-rotation comman
 
 ---
 
-[Section Index](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

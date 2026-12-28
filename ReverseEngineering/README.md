@@ -6,7 +6,7 @@
 
 <div align="center">
 
-**Authorized software analysis, reverse engineering and defensive research**
+**Software reverse engineering with Ghidra: from first listing to headless pipelines**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
 
@@ -17,14 +17,7 @@
 
 ---
 
-**Historical malware and software context:** [Stealing the Network tools and technologies](../CaseStudies/Stealing-the-Network/tools-and-technologies.md) distinguishes historical references from modern authorized analysis tools.
-
-**Development resources:** [Program lifecycle & self-cleanup](../Programming/program-lifecycle-and-cleanup.md).
-**Historical x86/CTF source:** [Cypherpunk Symposium curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) routes its older debugger and assembly notes into current Ghidra/binary-analysis references and documents decompilation limitations.
-
-
-
-Last reviewed: 2026-11-24
+_Last reviewed: 2026-11-24_
 
 > [!CAUTION]
 > **Authorized use only.** Reverse engineering, disassembly, decompilation, binary
@@ -32,26 +25,6 @@ Last reviewed: 2026-11-24
 > have explicit written authorization to analyze, or that are provided as legal
 > lab or CTF material. Unauthorized analysis or modification of software can
 > violate license terms and criminal law. See [LEGAL.md](../LEGAL.md).
-
-<div align="center">
-
-**Software reverse engineering with Ghidra: from first listing to headless pipelines**
-
-*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
-
-</div>
-
----
-
-**Reverse engineering and CTF study:** [RPISEC MBE](https://github.com/RPISEC/MBE), [Awesome Reversing](https://github.com/HACKE-RC/awesome-reversing), and [structured PNWC training](../PlayBooks/security-training-lab-pathways.md).
-
-
-**Detection engineering lab:** [YARA-X rule authoring and synthetic positive/negative fixtures](yara-x-rule-lab.md) complements Ghidra and [REMnux](remnux-malware-analysis-guide.md). External signature libraries require rule-by-rule license and compatibility review.
-
-
-**Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
-
-**Rust-compiled samples:** [Rust malware & reverse engineering](../Programming/Rust/rust-in-security-tooling.md#rust-malware--reverse-engineering) covers the compiler and crate artifacts Rust binaries leave behind, a tested YARA-X heuristic, and Microsoft's RIFT tooling; the [entropy & header inspector lab](../Programming/Rust/labs/README.md#lab-2-entropy--header-inspector) is a safe first-pass triage exercise.
 
 ## 🎯 Purpose
 
@@ -72,7 +45,8 @@ Get an authorized analyst from "I extracted a zip" to a repeatable workflow:
 classify the file, import it honestly, repair the listing, type the data,
 automate what repeats, and compare versions.
 
-## When To Use
+<a id="when-to-use"></a>
+## 📋 When To Use
 
 - First Ghidra install, or a JDK mismatch after a Ghidra upgrade
 - Malware or unknown-binary triage after the sample is contained
@@ -90,9 +64,14 @@ Practice only in an isolated lab: [Homelab](../Homelab/).
 > [Getting Started guide](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/GhidraDocs/GettingStarted.md)
 > and the file bundled with your downloaded archive before installing.
 
----
+## 📑 Table Of Contents
 
-## Start Here
+- [Start Here](#-start-here)
+- [Guide Map](#️-guide-map)
+- [See Also](#-see-also)
+
+<a id="start-here"></a>
+## 🚀 Start Here
 
 ![Reverse engineering safe sample intake and analysis workflow](../assets/diagrams/reverse-engineering-workflow.svg)
 
@@ -111,9 +90,8 @@ Practice only in an isolated lab: [Homelab](../Homelab/).
 Download only the `PUBLIC` zip. The two GitHub "Source Code" archives are not
 the runnable release.
 
----
-
-## Guide Map
+<a id="guide-map"></a>
+## 🗺️ Guide Map
 
 All chapter text is in [ghidra-guide-index.md](./ghidra-guide-index.md). Use
 the anchors below, or scroll the file's own table of contents.
@@ -146,9 +124,23 @@ Need a pipeline, not a GUI?
   -> Chapter 14 (PyGhidra) if the script is the product
 ```
 
----
+<a id="see-also"></a>
+## 📎 See Also
 
-## Neighboring Sections
+- [REMnux — Malware Analysis & DFIR Workstation](./remnux-malware-analysis-guide.md) (VMs, static triage, PCAPs, documents and evidence handling)
+
+- [vx-underground: Malware Research Library](./vx-underground.md)
+- [LEGAL.md](../LEGAL.md)
+- [START_HERE.md](../START_HERE.md)
+- **Historical malware and software context:** [Stealing the Network tools and technologies](../CaseStudies/Stealing-the-Network/tools-and-technologies.md) distinguishes historical references from modern authorized analysis tools.
+- **Development resources:** [Program lifecycle & self-cleanup](../Programming/program-lifecycle-and-cleanup.md).
+- **Historical x86/CTF source:** [Cypherpunk Symposium curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) routes its older debugger and assembly notes into current Ghidra/binary-analysis references and documents decompilation limitations.
+- **Reverse engineering and CTF study:** [RPISEC MBE](https://github.com/RPISEC/MBE), [Awesome Reversing](https://github.com/HACKE-RC/awesome-reversing), and [structured PNWC training](../PlayBooks/security-training-lab-pathways.md).
+- **Detection engineering lab:** [YARA-X rule authoring and synthetic positive/negative fixtures](yara-x-rule-lab.md) complements Ghidra and [REMnux](remnux-malware-analysis-guide.md). External signature libraries require rule-by-rule license and compatibility review.
+- **Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
+- **Rust-compiled samples:** [Rust malware & reverse engineering](../Programming/Rust/rust-in-security-tooling.md#rust-malware--reverse-engineering) covers the compiler and crate artifacts Rust binaries leave behind, a tested YARA-X heuristic, and Microsoft's RIFT tooling; the [entropy & header inspector lab](../Programming/Rust/labs/README.md#lab-2-entropy--header-inspector) is a safe first-pass triage exercise.
+
+### Neighboring Sections
 
 | Section | Why it sits next to this one |
 | --- | --- |
@@ -157,14 +149,6 @@ Need a pipeline, not a GUI?
 | [IncidentResponse](../IncidentResponse/) | Sample intake, containment, and what the listing must answer |
 | [Tradecraft](../Tradecraft/) | Capability questions the listing is often asked to confirm |
 | [GLOSSARY.md](../GLOSSARY.md) | Shared terms |
-
-## See Also
-
-- [REMnux — Malware Analysis & DFIR Workstation](./remnux-malware-analysis-guide.md) (VMs, static triage, PCAPs, documents and evidence handling)
-
-- [vx-underground: Malware Research Library](./vx-underground.md)
-- [LEGAL.md](../LEGAL.md)
-- [START_HERE.md](../START_HERE.md)
 
 ---
 

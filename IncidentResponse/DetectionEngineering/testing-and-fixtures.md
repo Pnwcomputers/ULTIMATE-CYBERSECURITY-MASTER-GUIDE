@@ -115,14 +115,13 @@ Put new unit tests in `tools/tests/`. Tests placed only under `IncidentResponse/
 - Every malformed-input case; there is one per engine.
 - Anything about Zeek, which the lab does not run.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Telemetry & blind spots](./telemetry-and-blind-spots.md)
 - [Rule conversion & field mapping](./rule-conversion-and-field-mapping.md)
 - [Canary detection validator](../../Documentation/CANARY-DETECTION-VALIDATOR.md)
-
-## Related Files
-
 - [README.md](./README.md) - Detection Engineering index
 - [labs/wazuh-suricata/README.md](./labs/wazuh-suricata/README.md) - layout, local run steps and observed results
 - [labs/wazuh-suricata/manifest.json](./labs/wazuh-suricata/manifest.json) - expectation manifest
@@ -130,4 +129,6 @@ Put new unit tests in `tools/tests/`. Tests placed only under `IncidentResponse/
 
 ---
 
-[⬅️ Detection Engineering index](./README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

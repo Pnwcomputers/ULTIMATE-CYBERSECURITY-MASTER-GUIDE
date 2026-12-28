@@ -22,7 +22,7 @@ Let a reader decide which signing model fits, verify an artifact against an expl
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [What Each Layer Proves](#what-each-layer-proves)
 - [Cosign v3 Basics](#cosign-v3-basics)
@@ -31,7 +31,7 @@ Let a reader decide which signing model fits, verify an artifact against an expl
 - [Attestations](#attestations)
 - [SLSA v1.2](#slsa-v12)
 - [Verification Policy](#verification-policy)
-- [See also](#see-also)
+- [See Also](#-see-also)
 
 ---
 
@@ -185,17 +185,20 @@ To enforce this at deploy time in Kubernetes, see [image-signature admission](ku
 
 ---
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Supply-chain tooling lab](labs/supply-chain/README.md): observed Cosign signing, attestation and negative cases
 - [SBOM & dependency analysis](sbom-and-dependency-analysis.md): the SBOM you may want to attest
 - [CI/CD threat model & GitHub Actions](ci-cd-threat-model-and-github-actions.md): `id-token: write` and protecting the signing job
 - [Conditional access & workload identities](../Cloud/Identity/conditional-access-and-workload-identities.md): the GitHub OIDC claims that keyless identities are built from
-
-## Related Files
 - [README.md](README.md) - Container & Kubernetes Security section index
 - [software-supply-chain-assessment.md](software-supply-chain-assessment.md) - Assessment engagement workflow
 - [containers.md](containers.md) - Image digest pinning
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

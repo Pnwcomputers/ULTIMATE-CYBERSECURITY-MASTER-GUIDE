@@ -1,10 +1,14 @@
-# Secure API Lab: Vulnerable vs Fixed
+<a id="secure-api-lab-vulnerable-vs-fixed"></a>
+
+# 🔐 Secure API Lab: Vulnerable vs Fixed
 
 <!-- section-navigation -->
 [Parent Section](../../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**The same API with planted flaws and with the controls in place**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
 
@@ -17,15 +21,16 @@
 
 _Last reviewed: 2026-11-28 (67 of 67 cases passed in CI run 46241150192; synthetic, illustrative teaching code only)_
 
-**Prerequisites:** [Web application testing methodology](../../methodology.md) · [OWASP Top 10 overview](../../owasp-top-10.md) · [Web application security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
-
 > [!CAUTION]
 > **Local teaching code only.** [`impl/vulnerable_api.py`](./impl/vulnerable_api.py) is **intentionally vulnerable**: each group of routes carries a planted flaw, named in its comment by the case that detects it. Do not copy it, deploy it or expose it. It refuses to import unless the runner sets `PNWC_SECURE_API_LAB=1`, `impl/` has no `__init__.py` (it is not a package), and both implementations are only served through `labcore.serve`, which refuses any address that is not loopback. The checks send requests only to `127.0.0.1`. Run the techniques shown here only against systems you are authorized to test.
 
 > [!IMPORTANT]
 > **Scope & safety:** two implementations of the same small API, one with planted flaws and one with the control in place, are attacked by local checks over HTTP on `127.0.0.1` with an ephemeral port. By default the runner re-runs itself inside `unshare -rn`, a new network namespace in which only the loopback interface is brought up, and the first case checks that a connection to the RFC 5737 address `192.0.2.1` fails there. Users, passwords, bearer tokens, the RSA key, the webhook secret and every file are generated for the run in a temporary directory. Host names use `example.test`. The OAuth authorization server is an in-process object that never opens a socket. Nothing here is an assessment of a real application, framework or library.
 
-## Purpose
+**Prerequisites:** [Web application testing methodology](../../methodology.md) · [OWASP Top 10 overview](../../owasp-top-10.md) · [Web application security index](../../README.md) · Linux with `unshare` and Python 3.12 for a local run.
+
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Show each API control twice, with a check that tells the two apart, so the guidance in the [methodology](../../methodology.md) can point at observed behaviour:
 
@@ -36,13 +41,36 @@ Show each API control twice, with a check that tells the two apart, so the guida
 
 For every case the expected outcome is the same: the check **detects the flaw in the vulnerable implementation** and **does not detect it in the fixed one**, and a legitimate request (the sanity check) works in both.
 
-## Function
+<a id="function"></a>
+## ⚙️ Function
 
 [`run_lab.py`](./run_lab.py) reads [`manifest.json`](./manifest.json). For each case it starts a fresh copy of each implementation on `127.0.0.1` and runs the case's check against it. Most checks are real HTTP requests; the six `oidc-*` checks call the implementation's ID token validator directly with forged tokens, `oauth-code-reuse-revokes-tokens` calls the in-process authorization server directly, and the six framing checks and the request-target part of `client-input-errors-not-5xx` write raw bytes to one socket because `http.client` refuses to send malformed framing. Each check returns `flaw_detected` and `sanity_ok`. A case passes only when the vulnerable side reports `flaw_detected: true`, the fixed side `false`, and both sanity checks hold.
 
 The runner then writes an evidence manifest. It records the Python, Expat and platform versions, the isolation used, the addresses the servers bound, the installed dependency versions, the SHA-256 of every input, and the expected and observed result of each case. It exits non-zero on any failed or crashed case, an input hash mismatch, or a dependency version that differs from the pin. With `--require-complete`, a case that did not run also fails.
 
-## Layout
+## 🏆 Goal
+
+Recognize each API flaw from its behavior and confirm that the control stops it without breaking a legitimate request.
+
+## 📋 When To Use
+
+- Learning how API authorization, token, session, upload and webhook flaws look over HTTP
+- Checking guidance in the [testing methodology](../../methodology.md) against observed results
+- Building a regression test for a similar control in your own API
+
+## 📑 Table Of Contents
+
+- [Layout](#️-layout)
+- [Run In CI](#-run-in-ci)
+- [Run Locally](#-run-locally)
+- [Cases](#-cases)
+- [Observed CI Evidence](#-observed-ci-evidence)
+- [Evidence Interpretation](#-evidence-interpretation)
+- [Limitations](#️-limitations)
+- [See Also](#-see-also)
+
+<a id="layout"></a>
+## 🗂️ Layout
 
 | Path | Content |
 | --- | --- |
@@ -65,7 +93,8 @@ The runner then writes an evidence manifest. It records the Python, Expat and pl
 
 Versions and release dates were read from the PyPI JSON API on 2026-11-28; every pin is more than two weeks old. The vulnerable ID token verifier is hand-written on purpose. PyJWT 2.15.1 refuses to decode without an `algorithms` list, and it refuses an RSA public key as an HMAC secret, so the algorithm-confusion flaw cannot be shown with it.
 
-## Run in CI
+<a id="run-in-ci"></a>
+## 🤖 Run In CI
 
 [`.github/workflows/secure-api-lab.yml`](../../../.github/workflows/secure-api-lab.yml) runs on pull requests and pushes that touch this folder, the test module or the workflow, and on `workflow_dispatch`. Its push trigger has no branch filter, like `guide-tests.yml`. It has `permissions: contents: read`, uses no secrets and requests no `id-token`. On `ubuntu-24.04` with Python 3.12 it does the following:
 
@@ -76,7 +105,8 @@ Versions and release dates were read from the PyPI JSON API on 2026-11-28; every
 
 `guide-tests.yml` runs the same test module without the skip, on every pull request and on pushes that touch `WebAppSecurity/labs/**` or `tools/**`, so committed evidence that no longer matches the inputs fails there.
 
-## Run Locally
+<a id="run-locally"></a>
+## 💻 Run Locally
 
 ```bash
 python3 -m venv /tmp/secure-api-venv
@@ -89,7 +119,8 @@ python3 -B -m unittest tools/tests/test_secure_api_lab.py -v
 
 The default `--isolate unshare` needs unprivileged user namespaces. `--isolate none` runs without the namespace; the servers still bind `127.0.0.1` only, but `isolation-probe` then fails, as it should. Without the namespace, the host's loopback is shared, so any other local process or user can reach the vulnerable server (including its XXE and zip-slip routes) on its ephemeral port while a case runs. Use it only on a single-user machine. `--cases id1,id2` runs a subset. A local run writes `evidence_origin: local-observed`; only CI output (`ci-observed`) is committed.
 
-## Cases
+<a id="cases"></a>
+## 🧪 Cases
 
 The references are the requirement or section each check is built from: [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/), [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0) (tag `v5.0.0_release`), [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700), [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636), [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725), [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html), [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585), [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110), [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), the [Standard Webhooks specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md) and the [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/). A case passing means the check behaved as expected on this code, not that the requirement is met in general.
 
@@ -163,7 +194,8 @@ The references are the requirement or section each check is built from: [OWASP A
 | `unauthenticated-storage-refused` | An avatar upload and a zip import with no `Authorization` are stored | Bearer token required (401), and at most 32 MiB kept per user | API4:2023; OWASP File Upload CS; CWE-770 |
 | `graphql-variables` | `variables` is ignored, so an operation with a required `Int` variable never runs, and a wrong-type or missing variable is 200 with an error | `variables` must be an object; it is coerced first, a coercion error is 400, then the operation runs with it | GraphQL spec (October 2021) §6.1.2 CoerceVariableValues |
 
-## Observed CI Evidence
+<a id="observed-ci-evidence"></a>
+## 🧾 Observed CI Evidence
 
 Evidence: [`evidence/ci-run-46241150192.json`](./evidence/ci-run-46241150192.json), downloaded from the `secure-api-evidence-46241150192` artifact of [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46241150192) (commit `d013150`).
 
@@ -241,7 +273,8 @@ Evidence: [`evidence/ci-run-46241150192.json`](./evidence/ci-run-46241150192.jso
 | `unauthenticated-storage-refused` | resource | upload 201, import 201, 2 files stored | upload 401, import 401, nothing stored; with alice's token 201 each | observed pass |
 | `graphql-variables` | graphql | `{"i": 1}` ignored (operation not run); wrong type and missing: 200 with an error | `{"i": 1}` ran the operation; wrong type and missing: 400, "Variable '$i' has invalid value: Int cannot represent non-integer value: 'x'" | observed pass |
 
-## Evidence Interpretation
+<a id="evidence-interpretation"></a>
+## 🔍 Evidence Interpretation
 
 - A pass shows that one check told one planted flaw apart from one fix, on this code. It does not show that the fixed implementation is free of other flaws, or that a framework or library is safe to use in another way.
 - `oidc-*` cases call the validator directly. OpenID Connect Core §3.1.3.7 allows a client to rely on TLS server validation instead of the signature for an ID token it receives directly from the token endpoint. The fixed client checks the signature anyway, as ASVS 9.1.1 asks for self-contained tokens, and the same validator also covers ID tokens that do not arrive that way.
@@ -250,7 +283,8 @@ Evidence: [`evidence/ci-run-46241150192.json`](./evidence/ci-run-46241150192.jso
 - `graphql-fragment-fanout` also flags a reply slower than 5 seconds. The times in the table are one CI run's wall clock, not a benchmark. Locally (not CI), the fixed twin before this case existed, whose depth rule re-walked every fragment spread, did not answer the same query within the client's 30-second timeout. In the same local run against the previous fixed twin, seven of the eight cases added after the first review (the two `field-*` framing cases, `graphql-aliases-through-fragments`, `disabled-user-loses-access`, `default-body-cap-json-routes`, `login-throttling` and `client-input-errors-not-5xx`) failed on the fixed side, and `graphql-fragment-fanout` errored with that timeout.
 - The upload check covers one content check (the PNG signature and IHDR chunk). It does not re-encode the image, strip metadata or scan for malware, which the OWASP File Upload Cheat Sheet also recommends.
 
-## Limitations
+<a id="limitations"></a>
+## ⚠️ Limitations
 
 - **One process, in-memory state.** Sessions, rate-limit windows, refresh-token families and the webhook replay cache are Python dictionaries, changed under one lock in the fixed twin (review round 3). A real deployment needs shared storage, and a rate limiter or replay cache per process is easy to bypass. The 256-entry caps on anonymous sessions and login transactions are global: many client addresses together can fill them, and new ones then get 429 until entries expire. Disk use is bounded per user (32 MiB), not overall.
 - **No TLS.** The servers speak plain HTTP on loopback. The `Secure` cookie attribute and the `__Host-` prefix are checked in the `Set-Cookie` header, not by a browser.
@@ -267,17 +301,14 @@ Evidence: [`evidence/ci-run-46241150192.json`](./evidence/ci-run-46241150192.jso
   - *Refresh-token store growth.* Used refresh tokens and revoked families are never pruned and there is no per-user family cap, so an authenticated user can grow server memory without limit.
   - *`Expect: 100-continue` edge cases.* The server sends `100 Continue` before refusing an unsupported HTTP version with 505, and it invites a body on authenticated upload and import routes before checking the bearer token (the body is then answered with 401 and drained).
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OWASP Cheat Sheet Series reference](../../owasp-cheat-sheet-series.md#finding--fix-quick-lookup): the cheat sheet behind each fix in this lab
 - [Web application testing methodology](../../methodology.md): Phase 4 (authentication and session) and Phase 8 (API and GraphQL)
 - [OWASP ASVS & Nuclei assessment](../../owasp-assessment-and-nuclei.md): how to cite ASVS requirement IDs in a report
 - [OAuth consent investigation](../../../Cloud/Identity/oauth-consent-and-app-investigation.md) and [token theft & session revocation](../../../Cloud/Identity/token-theft-and-session-revocation.md): the identity-provider side
 - [Software supply-chain lab](../../../ContainerSecurity/labs/supply-chain/README.md): the CI evidence layout this lab follows
-
----
-
-[⬅️ Web Application Security index](../../README.md) | [Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
 
 ---
 

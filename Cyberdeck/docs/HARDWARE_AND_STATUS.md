@@ -48,3 +48,9 @@ The public edition also supplies [offline manifest verification](../tools/verify
 Passing Python tests verifies only that the local manifest helper behaves as tested. It does not qualify a Wi-Fi chipset, hardware adapter, RouterOS configuration, customer scope, e-signature, IDS deployment, offsite runner or production security assessment.
 
 [Release Checklist](PUBLISHING_AND_RELEASE.md) · [Lab Monitoring Visibility](../../Homelab/proxmox-security-monitoring-visibility.md).
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -19,22 +19,45 @@
 
 _Last reviewed: 2026-12-06_
 
-**Identify, choose, run and troubleshoot the cables behind every network, radio and AV system, from a home office to a server room.**
+<a id="purpose"></a>
+## 🎯 Purpose
 
-[Master Index](../README.md) · [Start Here](../START_HERE.md) · [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) · [NanoVNA Bench Guide](../SDR/nanovna/README.md)
-
-![Overview of cable families by job: twisted-pair copper for Ethernet and PoE up to 100 meters, fiber for longer or isolated links, coaxial cable for radio and television, video cables for displays, audio cables for sound, and power conductors whose voltage drop depends on gauge and length, each shown across residential, commercial and server-room settings.](../assets/diagrams/cabling-overview-map.svg)
-
-*Every cable decision starts with four questions: what signal, how far, how much power, and what environment.*
-
-## Purpose
+Identify, choose, run and troubleshoot the cables behind every network, radio and AV system, from a home office to a server room.
 
 Cabling is the physical layer of security. A mislabeled patch cord, an unshielded run beside a power feed, a wrong antenna connector or a passive extender past its limit produces "network problems" that no software fix will solve. This section explains cable types, connectors, lengths, losses and boosters with diagrams, and connects each to the practical decisions a technician makes on a job.
 
 > [!NOTE]
 > The [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) page is the one-page decision guide. The pages here are the deep reference behind it.
 
-## Guides In This Section
+![Overview of cable families by job: twisted-pair copper for Ethernet and PoE up to 100 meters, fiber for longer or isolated links, coaxial cable for radio and television, video cables for displays, audio cables for sound, and power conductors whose voltage drop depends on gauge and length, each shown across residential, commercial and server-room settings.](../assets/diagrams/cabling-overview-map.svg)
+
+*Every cable decision starts with four questions: what signal, how far, how much power, and what environment.*
+
+## ⚙️ Function
+
+Covers copper, fiber, RF, video, audio and power cabling in separate guides, with a quick table that matches each job to a cable, its practical length limit and the page to read.
+
+## 🏆 Goal
+
+Choose the right cable, connector and length for a job, install and label it properly, and recognize when a fault is in the physical layer.
+
+## 📋 When To Use
+
+- Picking a cable or connector for a network, antenna, display, audio or power run
+- Troubleshooting link, signal or voltage-drop problems
+- Planning a residential, commercial or server-room installation
+- Needing only a one-page decision: use [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) instead
+
+## 📑 Table Of Contents
+
+- [Guides In This Section](#-guides-in-this-section)
+- [Quick Reference: Which Cable For Which Job](#-quick-reference-which-cable-for-which-job)
+- [The Physics Every Page Uses](#-the-physics-every-page-uses)
+- [Why Cabling Matters For Security](#-why-cabling-matters-for-security)
+- [See Also](#-see-also)
+
+<a id="guides-in-this-section"></a>
+## 📂 Guides In This Section
 
 | Guide | Covers |
 |---|---|
@@ -46,7 +69,8 @@ Cabling is the physical layer of security. A mislabeled patch cord, an unshielde
 | [Installation Environments](./installation-environments.md) | Residential, commercial and server-room practices: pathways, ratings, separation, labeling, bonding, documentation |
 | [Physical Network Infrastructure](../Documentation/Network-Architecture/physical-infrastructure.md) | Rack elevations, patch panels, fiber backbone, cable management, UPS and A/B power with acceptance evidence |
 
-## Quick Reference: Which Cable For Which Job
+<a id="quick-reference-which-cable-for-which-job"></a>
+## ⚡ Quick Reference: Which Cable For Which Job
 
 | Job | First Choice | Practical Length Limit | Read |
 |---|---|---|---|
@@ -62,7 +86,8 @@ Cabling is the physical layer of security. A mislabeled patch cord, an unshielde
 | Low-voltage DC to a remote device | Gauge chosen from voltage-drop math | Set by acceptable voltage drop | [Power](./power-signal-loss-and-amplification.md#voltage-drop-in-dc-power-runs) |
 | Serial console to switch or firewall | RJ45 rollover / USB console cable | RS-232: ~15 m rule of thumb | [Peripheral](./video-audio-and-peripheral-cabling.md#serial-console--control-cabling) |
 
-## The Physics Every Page Uses
+<a id="the-physics-every-page-uses"></a>
+## 📐 The Physics Every Page Uses
 
 | Effect | What It Means In Practice |
 |---|---|
@@ -72,19 +97,22 @@ Cabling is the physical layer of security. A mislabeled patch cord, an unshielde
 | **Resistance** | Every conductor wastes some power as heat; thin and long means more loss (PoE, DC runs, speakers) |
 | **Decibels** | Losses add in dB. 3 dB is half the power, 10 dB is a tenth |
 
-## Why Cabling Matters For Security
+<a id="why-cabling-matters-for-security"></a>
+## 💡 Why Cabling Matters For Security
 
 - **Physical access is network access.** An open wall jack, an unlabeled port in a lobby or a fiber patch panel in an unlocked closet is an entry point. See [Network taps and packet visibility](../Documentation/network-taps-and-packet-visibility.md) and the [LAN tap project](../HardwareHacking/README.md).
 - **Unknown cables can be hostile.** Cables with implants look identical to normal ones; use approved cables and data blockers on untrusted ports ([USB blockers and write blockers](../HardwareHacking/CircuitDesign/README.md#omg-cables-usb-data-blockers--forensic-write-blockers)).
 - **Documentation is evidence.** A labeled, tested cable plant shortens incident response, because you can trace a MAC address to a wall plate in minutes.
 - **RF cabling defines what you can hear.** Feedline loss and connector mistakes are the most common reason a wireless survey, SDR capture or [wardriving](../Wardriving/README.md) run misses signals.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Circuit design wiring and connectors](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables)
 - [NanoVNA: cables, filters and other uses](../SDR/nanovna/06-cables-filters-other-uses.md)
 - [Homelab](../Homelab/README.md) for rack and network builds
 - [Glossary](../GLOSSARY.md)
+- **Nearby pages:** [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md) · [NanoVNA Bench Guide](../SDR/nanovna/README.md)
 
 ---
 

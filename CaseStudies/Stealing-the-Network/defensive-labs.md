@@ -58,4 +58,8 @@ A fictional office reports unexpected service exposure and a suspicious login. E
 
 Every exercise is NOT_RUN at publication. These are educational tasks rather than claims of demonstrated exploitability. Record actual results before marking any exercise passed.
 
-[Companion index](./README.md)
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

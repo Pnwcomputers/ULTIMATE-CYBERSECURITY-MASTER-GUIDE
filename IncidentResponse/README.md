@@ -4,22 +4,6 @@
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Start here**
-
-| Resource | Best for |
-|---|---|
-| [Digital forensics](./Digital-Forensics/README.md) | Evidence acquisition and triage |
-| [Stalking the Wily Hacker](../CaseStudies/stalking-the-wily-hacker.md) | Historical incident analysis and offline response tabletop |
-| [Stealing the Network defensive exercises](../CaseStudies/Stealing-the-Network/defensive-labs.md) | Fictional event correlation, evidence limits and response tabletop |
-| [Stealing the Network reproducible labs](../CaseStudies/Stealing-the-Network/reproducible-labs.md) | Executed synthetic evidence, integrity, telemetry and recovery model tests |
-| [Historical Investigations](../CaseStudies/history-of-cybersecurity.md) | Compare worm outbreaks, espionage, coordinated response and vendor breaches |
-| [Endpoint visibility](./Endpoint-Visibility/README.md) | Host telemetry |
-| [SIEM & log analysis](./SIEM/README.md) | Centralized monitoring and detection |
-| [Detection engineering](./DetectionEngineering/README.md) | Engine-verified synthetic labs |
-| [Threat hunting](./threat-hunting.md) | PEAK hunt types, ABLE hypotheses, starter hunt library, ATT&CK v19/v20 tactic changes |
-| [IDS & IPS](./IDS%26IPS/readme.md) | Network and wireless monitoring |
-
-
 <div align="center">
 
 **Blue Team operations, threat detection, digital forensics, and standardized response procedures**
@@ -34,9 +18,54 @@
 
 ---
 
-**More defensive resources:** [Curated detection, DFIR, Suricata and YARA research](../Documentation/awesome-hacking-collections-integration.md) maps external source projects to existing PNWC field guides.
+## 🎯 Purpose
 
-**Packet Capture & Triage**
+Index for the Incident Response section - covering blue team operations, log aggregation infrastructure, network intrusion detection and response, DFIR processes, and SIEM integration guides.
+
+## ⚙️ Function
+
+Links to log aggregation and visibility setup (log_agg.md), wireless/network intrusion response procedures (network_intrusion.md), and provides an attack taxonomy, tool ecosystem reference, playbook overview, and SIEM configuration guidance.
+
+## 🏆 Goal
+
+Enable blue team operators to quickly find the right IR procedure, log source configuration, or detection rule for an active or suspected incident.
+
+## 📋 When To Use
+
+- Starting incident response work: find the right playbook or log configuration file
+- Setting up a new SIEM or log aggregation infrastructure from scratch
+- Responding to a wireless intrusion, rogue AP, or physical plant hack scenario
+
+## 📑 Table Of Contents
+
+- [Start Here](#-start-here)
+- [Overview](#-overview)
+- [Tool & Infrastructure Categories](#️-tool--infrastructure-categories)
+- [PNWC Field-Response Toolkit: JWrapper & ScreenConnect Abuse](#-pnwc-field-response-toolkit-jwrapper--screenconnect-abuse)
+- [Deployment & Operations Workflow](#-deployment--operations-workflow)
+- [Critical Security, Privacy & Legal Warning](#️-critical-security-privacy--legal-warning)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [See Also](#-see-also)
+
+## 🚀 Start Here
+
+| Resource | Best for |
+|---|---|
+| [Digital forensics](./Digital-Forensics/README.md) | Evidence acquisition and triage |
+| [Stalking the Wily Hacker](../CaseStudies/stalking-the-wily-hacker.md) | Historical incident analysis and offline response tabletop |
+| [Stealing the Network defensive exercises](../CaseStudies/Stealing-the-Network/defensive-labs.md) | Fictional event correlation, evidence limits and response tabletop |
+| [Stealing the Network reproducible labs](../CaseStudies/Stealing-the-Network/reproducible-labs.md) | Executed synthetic evidence, integrity, telemetry and recovery model tests |
+| [Historical Investigations](../CaseStudies/history-of-cybersecurity.md) | Compare worm outbreaks, espionage, coordinated response and vendor breaches |
+| [Endpoint visibility](./Endpoint-Visibility/README.md) | Host telemetry |
+| [SIEM & log analysis](./SIEM/README.md) | Centralized monitoring and detection |
+| [Detection engineering](./DetectionEngineering/README.md) | Engine-verified synthetic labs |
+| [Threat hunting](./threat-hunting.md) | PEAK hunt types, ABLE hypotheses, starter hunt library, ATT&CK v19/v20 tactic changes |
+| [IDS & IPS](./IDS%26IPS/readme.md) | Network and wireless monitoring |
+
+### Packet Capture & Triage
 
 | Reference | Description |
 |---|---|
@@ -46,7 +75,7 @@
 
 Capture scope and evidence interpretation are separate from Wazuh detection rules.
 
-**Honeypots & Wireless Monitoring**
+### Honeypots & Wireless Monitoring
 
 | Reference | Description |
 |---|---|
@@ -60,9 +89,7 @@ Capture scope and evidence interpretation are separate from Wazuh detection rule
 | [Kismet + Wazuh](./IDS%26IPS/kismet-wazuh-wireless-lab.md) | Correlate wireless findings with SIEM alerts |
 | [nzyme + Wazuh](./IDS%26IPS/nzyme-wazuh-integration.md) | Wireless monitoring and log correlation |
 
-**Threat-intelligence and vulnerability API reference:** [Security API Catalog](../Documentation/security-public-api-catalog.md) covers NVD CVE 2.0, the official CISA KEV feed, GHSA, URLhaus, VirusTotal, GreyNoise and safe enrichment workflows. See the [OSINT threat-feed script](../OSINT/Playbook/scripts/threat_feed_check.sh) for existing provider integrations. The current checker sends configured Auth-Key credentials to URLhaus, ThreatFox and MalwareBazaar; a missing key or failed request leaves that feed unverified.
-
-**Evidence Collection & Detection Validation**
+### Evidence Collection & Detection Validation
 
 | Reference | Description |
 |---|---|
@@ -77,35 +104,7 @@ Capture scope and evidence interpretation are separate from Wazuh detection rule
 
 Scope collection and simulations before using any client environment.
 
-## 🎯 Purpose
-Index for the Incident Response section - covering blue team operations, log aggregation infrastructure, network intrusion detection and response, DFIR processes, and SIEM integration guides.
-
-## ⚙️ Function
-Links to log aggregation and visibility setup (log_agg.md), wireless/network intrusion response procedures (network_intrusion.md), and provides an attack taxonomy, tool ecosystem reference, playbook overview, and SIEM configuration guidance.
-
-## 🏆 Goal
-Enable blue team operators to quickly find the right IR procedure, log source configuration, or detection rule for an active or suspected incident.
-
-## 📋 When To Use
-- Starting incident response work: find the right playbook or log configuration file
-- Setting up a new SIEM or log aggregation infrastructure from scratch
-- Responding to a wireless intrusion, rogue AP, or physical plant hack scenario
-
----
-
-## 📋 Table Of Contents
-
-- [Overview](#-overview)
-- [Tool & Infrastructure Categories](#️-tool--infrastructure-categories)
-- [PNWC field-response toolkit](#pnwc-field-response-toolkit-jwrapper-and-screenconnect-abuse)
-- [Deployment & Operations Workflow](#-deployment--operations-workflow)
-- [⚠️ CRITICAL Security, Privacy & Legal Warning](#️-critical-security-privacy--legal-warning)
-- [Contributing](#-contributing)
-- [Resources](#-resources)
-
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 For incident interpretation and source-backed historical research, see [Case Studies](../CaseStudies/README.md), including physical access control and security-token incidents.
 
@@ -120,8 +119,6 @@ Welcome to the **Incident Response (IR)** and Digital Forensics section. This di
 * **[Detect Threats](./SIEM):** Write SIGMA rules and custom alerts to catch malicious activity generated in your environment.
 * **[Analyze Artifacts](./Digital-Forensics):** Perform digital forensics on memory (RAM) and disk images to establish timelines and indicators of compromise (IoCs).
 * **[Standardize Response](../PlayBooks/BlueTeam_IncResp_Enhanced.md):** Utilize playbooks to handle specific incidents (e.g., Ransomware, Insider Threat) consistently and thoroughly.
-
----
 
 ## 🗂️ Tool & Infrastructure Categories
 
@@ -201,10 +198,9 @@ Post-incident artifact extraction and timeline reconstruction.
 | **[Live Response](./Digital-Forensics/LiveData/live_data_collection.md)** | Scripts for gathering volatile data safely from a compromised host. | KAPE, Custom Scripts |
 | **[Tsurugi Bento Portable DFIR](./Digital-Forensics/tsurugi-bento-portable-dfir-guide.md)** | Windows-first field response USB, triage workflows, evidence export and verification. | Bento / SyMenu, Sysinternals, imaging and hashing tools |
 
----
-
 <a id="pnwc-field-response-toolkit-jwrapper-and-screenconnect-abuse"></a>
-## PNWC Field-response Toolkit: JWrapper & ScreenConnect Abuse
+<a id="pnwc-field-response-toolkit-jwrapper--screenconnect-abuse"></a>
+## 🧰 PNWC Field-Response Toolkit: JWrapper & ScreenConnect Abuse
 
 ![Illustrative JWrapper remote access abuse attack path](../assets/jwrapper_attack.png)
 
@@ -234,8 +230,6 @@ flowchart LR
 3. **Simulate:** Use a vendor-supported simulator or a harmless, purpose-built test event. Do not use a reverse shell, run an unbounded scan, or introduce malware into a shared environment. Use EICAR only where the product vendor and lab policy explicitly support it.
 4. **Validate:** Check event fields, alert timing, and analyst response; distinguish missing telemetry from a rule that did not match.
 5. **Restore:** Remove test artifacts, return the host to its known-good state, and document the result.
-
----
 
 ## ⚠️ Critical Security, Privacy & Legal Warning
 
@@ -276,8 +270,6 @@ and malware carries significant legal, regulatory, and operational risks.
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 🤝 Contributing
 
 We welcome contributions from SOC Analysts, Threat Hunters, and Incident Responders. 
@@ -294,8 +286,6 @@ We welcome contributions from SOC Analysts, Threat Hunters, and Incident Respond
 3. Document prerequisites and tool versions for SIEM configurations.
 4. Submit a Pull Request with a clear description of the defensive value.
 
----
-
 ## 📚 Resources
 
 ### Frameworks & Methodologies
@@ -308,8 +298,6 @@ We welcome contributions from SOC Analysts, Threat Hunters, and Incident Respond
 - **The DFIR Report:** [Real-world attack timelines and artifact analysis](https://thedfirreport.com/)
 - **Blue Team Labs Online:** [BTLO Defensive Cyber Range](https://blueteamlabs.online/)
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -320,8 +308,6 @@ We welcome contributions from SOC Analysts, Threat Hunters, and Incident Respond
 - [✅ Security Checklists](../Checklists/README.md)
 - [📚 Documentation](../Documentation/README.md)
 - [🔒 OPSEC Guidelines](../OPSEC/README.md)
-
----
 
 ## 📊 Repository Statistics
 
@@ -334,11 +320,9 @@ We welcome contributions from SOC Analysts, Threat Hunters, and Incident Respond
 📝 Status: Active - Defensive Operations Ready
 ```
 
----
+<a id="related-files"></a>
+## 📎 See Also
 
-<div align="center">
-
-## Related Files
 - [../Templates/README.md](../Templates/README.md) - Report templates for incident timelines, chain of custody and detection validation, with filled examples
 - [log_agg.md](log_agg.md) - Log aggregation and SIEM feed configuration (the visibility prerequisite for all IR work)
 - [network_intrusion.md](network_intrusion.md) - Wireless intrusion / rogue AP / plant hack IR procedure (Scenario IR-NET-001)
@@ -347,8 +331,12 @@ We welcome contributions from SOC Analysts, Threat Hunters, and Incident Respond
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark filters for the PCAP analysis referenced in network_intrusion.md
 - [../Documentation/bjorn_pi.md](../Documentation/bjorn_pi.md) - Bjorn Pi is exactly the kind of "plant" device described in IR-NET-001
 - [../Homelab/](../Homelab/) - Homelab lab setup where this IR infrastructure would be deployed and tested
+- **More defensive resources:** [Curated detection, DFIR, Suricata and YARA research](../Documentation/awesome-hacking-collections-integration.md) maps external source projects to existing PNWC field guides.
+- **Threat-intelligence and vulnerability API reference:** [Security API Catalog](../Documentation/security-public-api-catalog.md) covers NVD CVE 2.0, the official CISA KEV feed, GHSA, URLhaus, VirusTotal, GreyNoise and safe enrichment workflows. See the [OSINT threat-feed script](../OSINT/Playbook/scripts/threat_feed_check.sh) for existing provider integrations. The current checker sends configured Auth-Key credentials to URLhaus, ThreatFox and MalwareBazaar; a missing key or failed request leaves that feed unverified.
 
 ---
+
+<div align="center">
 
 **🛡️ Use These Resources Responsibly: Authorization is MANDATORY**
 

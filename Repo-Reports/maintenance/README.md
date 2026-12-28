@@ -6,6 +6,8 @@
 
 <div align="center">
 
+**How the repository is verified and maintained**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 ![Section](https://img.shields.io/badge/Section-Repo_Reports-blue?style=for-the-badge)
@@ -15,10 +17,32 @@
 
 ---
 
-> Part of [Repository Reports & Audit Records](../README.md). How this repository is verified and
-> maintained, and the recorded decisions the automated checks rely on.
-
 _Last reviewed: 2026-12-07_
+
+## 🎯 Purpose
+
+Explains how this repository is verified and maintained, and records the decisions its automated checks rely on.
+
+## ⚙️ Function
+
+Links the verification protocol, worker roles, branch rules, link classifications and recorded dispositions.
+
+## 🏆 Goal
+
+Keep maintenance decisions in one place so reviews reach the same answer each time.
+
+## 📋 When To Use
+
+- Reviewing a finding from an automated check
+- Setting up branch protection or a maintenance worker
+- Deciding whether a flagged link, blank or placeholder is intentional
+
+## 📑 Table Of Contents
+
+- [Documents](#-documents)
+- [See Also](#-see-also)
+
+## 📂 Documents
 
 | Document | Purpose |
 |---|---|
@@ -29,11 +53,11 @@ _Last reviewed: 2026-12-07_
 | [Empty Tables, Placeholders & Missing Instructions](./MARKDOWN-COMPLETENESS-DISPOSITIONS.md) | Decisions on intentional blanks and placeholders |
 | [Audit queue dispositions](./AUDIT-QUEUE-DISPOSITIONS.json) | Machine-readable decisions read by `tools/repository_quality_audit.py` |
 
-See also the [workflow catalog](../../.github/workflows/README.md) and the [licensing notice](../../NOTICE.md).
-
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Repository Reports & Audit Records](../README.md) · [Dated Audit Records](../audits/README.md)
+- The [workflow catalog](../../.github/workflows/README.md) and the [licensing notice](../../NOTICE.md).
 
 ---
 

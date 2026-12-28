@@ -18,7 +18,8 @@ Everything you need from the OpenSCAD language to build functional parts: the ed
 
 ---
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 1. [The Editor Workflow](#the-editor-workflow)
 2. [Units, Axes & Resolution](#units-axes--resolution)
@@ -308,7 +309,8 @@ echo(str("Tab strain = ", round(strain * 1000) / 10, " %"));
 
 ---
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Project Structure & Parameters](./02-project-structure.md): files, Customizer, libraries and command-line exports
 - [Mockups & Fit Checks](./03-mockups-and-fit-checks.md): modeling hardware and proving it fits
@@ -317,4 +319,7 @@ echo(str("Tab strain = ", round(strain * 1000) / 10, " %"));
 - [OpenSCAD User Manual](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual) (community-maintained on Wikibooks)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

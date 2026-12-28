@@ -121,7 +121,8 @@ Defenses: use source classification and trust labels, per-client indexes, signed
 
 If the assistant forgets a fact, first verify that the note was **actually loaded**. If it cites a source incorrectly, inspect chunk boundaries and version tags. If it claims stale work is complete, require actual artifact readback and milestone proof. If confidential notes appear in another client's output, stop the workflow, isolate the store, review permissions/logs, and follow incident procedures.
 
-## Related Guides & Primary Sources
+<a id="related-guides--primary-sources"></a>
+## 📎 See Also & Sources
 
 [Notes & Hooks](notes-hooks-and-automation.md) · [Milestones](milestones-and-acceptance-criteria.md) · [RAG & Knowledge Engineering](rag-and-knowledge-engineering.md) · [Agent Reliability](agent-reliability-and-recovery.md) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
@@ -129,4 +130,6 @@ References: [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

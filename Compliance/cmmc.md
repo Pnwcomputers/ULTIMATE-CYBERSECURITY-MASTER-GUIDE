@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!WARNING]
 > **Status as of December 2026:** On July 13, 2026, the Department of War suspended **Phase 2** of CMMC (mandatory third-party Level 2 assessments, originally due to start November 10, 2026), put later milestones on hold, and formed a CMMC Reform Task Force for a 60-day review ([DoD CIO](https://dodcio.defense.gov/CMMC/About/), [Holland & Knight](https://hklaw.com/en/insights/publications/2026/07/dow-suspends-cmmc-phase-ii-requirements)). **Phase 1 self-assessments and annual affirmations remain in force**, as do the underlying DFARS cybersecurity clauses. No new Phase 2 date had been published when this page was reviewed. Check the DoD CIO site before advising a client. This page is not legal advice.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Explain what CMMC requires of Department of Defense (now styled Department of War) contractors and subcontractors, where the rollout stands, and how a small supplier prepares.
 
@@ -62,14 +63,16 @@ Rules: 32 CFR Part 170 (program rule, effective December 2024) and the DFARS acq
 - Shared accounts; no access reviews
 - Incident reporting: DFARS 252.204-7012 already requires reporting cyber incidents to DoD within **72 hours**
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Compliance Frameworks](./frameworks.md) (NIST SP 800-171 overview)
 - [Small-Business Security Program](../Hardening/small-business-security-program.md)
 - [Vendor & Third-Party Risk](../Hardening/vendor-and-third-party-risk.md)
 - [macOS mSCP baselines include CMMC Level 1 & 2](../Hardening/linux-and-macos-hardening.md#macos-baseline)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [DoD CIO: About CMMC](https://dodcio.defense.gov/CMMC/About/)
 - [Cooley: DFARS CMMC final rule and phases (2025)](https://www.cooley.com/news/insight/2025/2025-09-25-dod-releases-long-awaited-final-rule-implementing-cybersecurity-maturity-model-certification-contract-clause)
@@ -78,4 +81,6 @@ Rules: 32 CFR Part 170 (program rule, effective December 2024) and the DFARS acq
 
 ---
 
-[Back To Compliance](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

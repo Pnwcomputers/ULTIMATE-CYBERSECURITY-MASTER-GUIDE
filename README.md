@@ -34,7 +34,7 @@
 |---|---|
 | [Start Here](./START_HERE.md) | Role-based learning and practical starting points |
 | [Browse By Area](#-navigate-by-area) | Topic hubs and related guides |
-| **[Hardware & Firmware Quick Access](#hardware--firmware-quick-access)** | ESP32 boards, M5Stack, CYD, radio devices, firmware catalogs and installers |
+| **[Hardware & Firmware Quick Access](#-hardware--firmware-quick-access)** | ESP32 boards, M5Stack, CYD, radio devices, firmware catalogs and installers |
 | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) | Every indexed Markdown page |
 | [Programming Hub](./Programming/README.md) | Scripts, development environments, AI coding and testing |
 | [Project Wiki](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/wiki) | Readable online reference |
@@ -44,7 +44,8 @@ Search the repository or use its topic hubs for depth. The navigation tables bel
 
 ---
 
-## Hardware & Firmware Quick Access
+<a id="hardware--firmware-quick-access"></a>
+## 🔧 Hardware & Firmware Quick Access
 
 Start with your **exact device**, then choose firmware or a compatible accessory. The device-first list maps boards to documented targets; the firmware catalog organizes projects and links to dedicated guides. This is a navigation shortcut, not a compatibility guarantee.
 
@@ -80,7 +81,7 @@ This landing page routes readers to section READMEs, specialist guides and the t
 
 ## 📑 Contents
 
-- [Hardware & Firmware Quick Access](#hardware--firmware-quick-access)
+- [🔧 Hardware & Firmware Quick Access](#-hardware--firmware-quick-access)
 - [🎯 Start Here](#-start-here)
 - [🧭 Navigate By Area](#-navigate-by-area)
 - [📚 Primary Master Guides](#-primary-master-guides)
@@ -97,7 +98,7 @@ This landing page routes readers to section READMEs, specialist guides and the t
 - [⚖️ Legal Disclaimer](#️-legal-disclaimer)
 - [📜 License](#-license)
 - [📬 Contributing & Contact](#-contributing--contact)
-- [📎 Related Files](#-related-files)
+- [📎 See Also](#-see-also)
 
 ---
 
@@ -109,7 +110,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | I Want To... | Start Here |
 |---|---|
 | Browse Every Documentation Page | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) |
-| Find My ESP32, M5Stack, CYD, Radio Device Or Firmware | [Hardware & Firmware Quick Access](#hardware--firmware-quick-access) |
+| Find My ESP32, M5Stack, CYD, Radio Device Or Firmware | [Hardware & Firmware Quick Access](#-hardware--firmware-quick-access) |
 | Understand program lifecycle and safe cleanup | [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) · [Offline Lifecycle Lab](./Programming/labs/README.md) |
 | Verify changes and secure software delivery | [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md) |
 | Learn programming for security & IT work | [Programming Hub](./Programming/README.md): languages, recipes, templates and complete programs |
@@ -176,7 +177,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 | 🦀 **Rust & Memory-Safe Development** | [Rust For Cybersecurity](./Programming/Rust/README.md) | [Fundamentals](./Programming/Rust/rust-fundamentals-for-security.md) · [Cargo, Crates & Supply Chain](./Programming/Rust/cargo-crates-and-supply-chain.md) · [Secure Development](./Programming/Rust/secure-rust-development.md) · [Tooling & Malware](./Programming/Rust/rust-in-security-tooling.md) · [Project Ideas](./Programming/Rust/project-ideas.md) · [Hands-On Labs](./Programming/Rust/labs/README.md) |
 | 🔍 **OSINT & Recon** | [OSINT](./OSINT/README.md) | [Tools Catalog](./OSINT/OSINT_TOOLS_CATALOG.md) · [Tsurugi Linux OSINT](./OSINT/TSURUGI_LINUX_OSINT_GUIDE.md) · [Investigator Playbook](./OSINT/Playbook/README.md) |
 | 📍 **Wireless Surveying & Wardriving** | [Wardriving](./Wardriving/README.md) | [SigRoam](./Wardriving/sigroam-scout-lite.md) · [Marauder](./Wardriving/esp32-marauder.md) · [Biscuit](./Wardriving/biscuit.md) · [AWOK Dual C5](./Wardriving/awok-dual-c5-biscuit.md) · [Wardrive Go](./Wardriving/wardrive-go.md) · [Kismet](./Wardriving/kismet.md) · [Wireshark Filters](./Documentation/wireshark-master-filters.md) · [Deauthentication Analysis](./Documentation/wifi-deauthentication-detection.md) · [Kismet + Wazuh Lab](./IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md) · [nzyme + Wazuh](./IncidentResponse/IDS%26IPS/nzyme-wazuh-integration.md) |
-| 🔧 **Hardware, ESP32 & Firmware** | [Hardware & Firmware Quick Access](#hardware--firmware-quick-access) | [Device-First List](./Documentation/device-firmware-list.md) · [ESP32 Firmware Catalog](./Documentation/esp32-security-firmware-catalog.md) · [Web Flashers](./Documentation/firmware-web-flashers.md) |
+| 🔧 **Hardware, ESP32 & Firmware** | [Hardware & Firmware Quick Access](#-hardware--firmware-quick-access) | [Device-First List](./Documentation/device-firmware-list.md) · [ESP32 Firmware Catalog](./Documentation/esp32-security-firmware-catalog.md) · [Web Flashers](./Documentation/firmware-web-flashers.md) |
 | 📡 **Specialized & Hardware** | [SPECIALIZED_TOPICS_GUIDE.md](./SPECIALIZED_TOPICS_GUIDE.md) | [AI](./AI/README.md) · [SDR](./SDR/README.md) · [HardwareHacking](./HardwareHacking/README.md) · [HardwareTesting](./HardwareTesting/README.md) · [SpaceSecurity](./SpaceSecurity/README.md) · [Mobile](./Mobile/README.md) · [uConsole](./uConsole/README.md) · [CAD & 3D Printing](./CAD/README.md) |
 | 🔐 **Governance, Crypto & Reference** | [Compliance](./Compliance/README.md) | [PCI DSS Scoping](./Compliance/pci-dss-scoping.md) · [Cryptography](./Cryptography/README.md) · [Security Keys & Passkeys](./Cryptography/security-keys-passkeys.md) · [Encrypted Storage](./Cryptography/encrypted-storage.md) · [Documentation](./Documentation/README.md) · [GLOSSARY.md](./GLOSSARY.md) · [OPSEC](./OPSEC/README.md) |
 | 📰 **Press Freedom & Source Safety** | [Press Freedom](./OPSEC/press-freedom/README.md) | [Device & Mobile Protection](./OPSEC/press-freedom/device-network-protection.md) · [Data Retention](./OPSEC/press-freedom/data-retention-removal.md) · [Duress & Seizure Response](./OPSEC/press-freedom/duress-seizure-response.md) |
@@ -379,7 +380,7 @@ A work-in-progress public reference for portable assessments, network segmentati
 
 ### DIY Hardware & Firmware References *(ESP32, RaspberryPi, etc)*
 
-[Return To Hardware & Firmware Quick Access](#hardware--firmware-quick-access)
+[Return To Hardware & Firmware Quick Access](#-hardware--firmware-quick-access)
 
 | Resource | Description |
 |---|---|
@@ -591,11 +592,11 @@ For evidence standards and how to submit a correction, see the [verification pro
 |---|---|
 | Content sections | 36 top-level folders |
 | Markdown documents | 719 |
-| Source files | 495 (Python 320 · Shell 103 · OpenSCAD 21 · PowerShell 17 · Go 15 · Rust 9 · C 6 · JavaScript 2 · Ruby 2) |
+| Source files | 497 (Python 322 · Shell 103 · OpenSCAD 21 · PowerShell 17 · Go 15 · Rust 9 · C 6 · JavaScript 2 · Ruby 2) |
 | Hands-on labs | 9 lab workspaces under `labs/` folders |
 | Original diagrams | 439 SVGs in `assets/diagrams/` |
-| Automated checks | 31 GitHub Actions workflows · 87 test modules |
-| Tracked files | 2,045 |
+| Automated checks | 31 GitHub Actions workflows · 88 test modules |
+| Tracked files | 2,047 |
 
 *Generated by `tools/update_readme_stats.py` from tracked files and refreshed by the weekly housekeeping workflow. Counts describe the repository, not how much of it has been deployment-tested.*
 
@@ -1114,7 +1115,8 @@ Want to help the community?
 
 ---
 
-## 📎 Related Files
+<a id="-related-files"></a>
+## 📎 See Also
 
 | Guide | Description |
 |---|---|

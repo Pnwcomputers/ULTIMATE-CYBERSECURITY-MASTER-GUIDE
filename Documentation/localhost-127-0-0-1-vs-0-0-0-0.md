@@ -207,7 +207,8 @@ Block lists map unwanted names to either address, and the choice has side effect
 
 Prefer `0.0.0.0` for blocking. Related: [DNS Hijacking & Secure DNS](./dns-hijacking-secure-dns.md).
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Symptom | Likely Cause | Fix |
 |---|---|---|
@@ -230,7 +231,8 @@ Prefer `0.0.0.0` for blocking. Related: [DNS Hijacking & Secure DNS](./dns-hijac
 - [ ] Review listeners after installs and upgrades, and verify from a second host.
 - [ ] Validate request destinations against full ranges, not address strings.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 1122: Requirements for Internet Hosts, section 3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122#section-3.2.1.3)
 - [RFC 6890: Special-Purpose IP Address Registries](https://www.rfc-editor.org/rfc/rfc6890) and the [IANA IPv4 Special-Purpose Address Space registry](https://www.iana.org/assignments/iana-ipv4-special-registry/)
@@ -242,7 +244,8 @@ Prefer `0.0.0.0` for blocking. Related: [DNS Hijacking & Secure DNS](./dns-hijac
 - [Oligo Security: 0.0.0.0 Day](https://www.oligo.security/blog/0-0-0-0-day-exploiting-localhost-apis-from-the-browser) and [Chrome: Local Network Access](https://developer.chrome.com/blog/local-network-access)
 - [Kubernetes security advisory for CVE-2020-8558](https://groups.google.com/g/kubernetes-security-announce/c/B1VegbBDMTE)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Linux networking commands](./Network-CLI/linux-networking.md) and [Windows networking commands](./Network-CLI/windows-networking.md)
 - [Network Segmentation, DMZ, ACLs & VLANs](./network-segmentation-dmz-acl-vlan.md)
@@ -252,4 +255,6 @@ Prefer `0.0.0.0` for blocking. Related: [DNS Hijacking & Secure DNS](./dns-hijac
 
 ---
 
-[Documentation Index](./README.md) | [Networking Hub](../Networking/README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

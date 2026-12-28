@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!WARNING]
 > **Status as of December 2026:** HHS proposed a major Security Rule overhaul in January 2025, but it is **not final and not enforceable**. In 2026 HHS moved it to its "long-term actions" agenda with final action targeted no earlier than July 2027 ([Fierce Healthcare](https://www.fiercehealthcare.com/health-tech/feds-push-back-hipaa-security-rule-overhaul-july-2027), [Clark Hill](https://www.clarkhill.com/news-events/news/hipaa-security-rule-update-delayed-until-2027/)). The current 2003/2013 rule applies. This page is not legal advice.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 A practical view of what the HIPAA Security Rule requires today for small practices and their IT providers, what the proposal would change, and what to do now. For HIPAA scope and breach-notification basics, see [Regulations](./regulations.md#hipaa-us-healthcare).
 
@@ -65,13 +66,15 @@ If finalized as proposed, the rule would ([HHS NPRM](https://www.govinfo.gov/con
 
 Free help: the HHS/ONC **Security Risk Assessment Tool** for small practices, and the Health Sector Coordinating Council's resources.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Regulations: HIPAA overview](./regulations.md#hipaa-us-healthcare)
 - [Small-Business Security Program](../Hardening/small-business-security-program.md)
 - [Medical Device Security](../HardwareHacking/medical-device-security.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [HHS: HIPAA regulatory initiatives](https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives) · [NPRM in the Federal Register (January 6, 2025)](https://www.govinfo.gov/content/pkg/FR-2025-01-06/html/2024-30983.htm)
 - [Fierce Healthcare: Security Rule overhaul pushed to July 2027](https://www.fiercehealthcare.com/health-tech/feds-push-back-hipaa-security-rule-overhaul-july-2027) · [Clark Hill analysis (July 2026)](https://www.clarkhill.com/news-events/news/hipaa-security-rule-update-delayed-until-2027/)
@@ -79,4 +82,6 @@ Free help: the HHS/ONC **Security Risk Assessment Tool** for small practices, an
 
 ---
 
-[Back To Compliance](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

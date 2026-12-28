@@ -72,3 +72,9 @@ Use IDE references plus search and tests for dynamic call sites. Document depend
 [Python AST](https://docs.python.org/3/library/ast.html) · [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) · [LSP](https://microsoft.github.io/language-server-protocol/) · [Git reflog](https://git-scm.com/docs/git-reflog.html) · [Git restore](https://git-scm.com/docs/git-restore) · [Git worktree](https://git-scm.com/docs/git-worktree) · [ccache](https://ccache.dev/manual/latest.html) · [GitHub artifacts/cache](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts) · [Artifact attestations](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations)
 
 [Supply-chain assessment](../../ContainerSecurity/software-supply-chain-assessment.md) · [Development workflow](../development-workflow.md) · [Templates](project-templates.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

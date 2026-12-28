@@ -11,7 +11,7 @@ Structured in parts: alert triage, brute-force-specific investigation, impossibl
 ## 🏆 Goal
 Evaluate real account takeover evidence separately from false-positive explanations (e.g., legitimate VPN use triggering impossible-travel), and produce MITRE ATT&CK-mapped (T1110 Brute Force, T1078 Valid Accounts) evidence sufficient to justify containment actions like forced password reset or account lockout.
 
-## 📋 When to Use
+## 📋 When To Use
 - A SIEM, Microsoft Entra ID (formerly Azure AD), Okta, firewall, or VPN alert fires for repeated failed logins or geographically impossible login sequences
 - Escalating from `sop_phishing_analysis.md` after a phish led to a successful credential capture
 - Investigating a suspected credential-stuffing campaign against multiple accounts
@@ -1055,7 +1055,8 @@ INCIDENT TECHNICAL REPORT
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Event IDs
 
@@ -1118,5 +1119,12 @@ SigninLogs | where RiskEventTypes_V2 contains "impossibleTravel"
 ---
 
 *Part of the Incident Response & Log Aggregation Branch*
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - PlayBooks section index
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -82,17 +82,18 @@ The [backup & restore lab](./labs/backup-restore/README.md) gives a scripted cor
 | Gaps | Each with owner and due date |
 | Plan updates | Sections changed as a result |
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Homelab Scenario 3: ransomware readiness tabletop](../../Homelab/HomeLab_Setup.md#scenario-3-ransomware-readiness-tabletop)
 - [Blue Team incident response (enhanced)](../../PlayBooks/BlueTeam_IncResp_Enhanced.md)
-
-## Related Files
-
 - [README.md](README.md) - Recovery section index
 - [labs/backup-restore/README.md](labs/backup-restore/README.md) - Lab used for the functional exercise
 - [../README.md](../README.md) - Incident Response section index
 
 ---
 
-[⬅️ Recovery index](README.md) | [Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

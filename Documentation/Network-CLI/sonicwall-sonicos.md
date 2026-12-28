@@ -98,7 +98,8 @@ The SonicOS API is REST over HTTPS. It is enabled in configuration mode with `ad
 - These commands were read in the 2021 PDF and could not be found again in the 2026-12-12 search extracts: `local-backup create retain comment TEXT`, `show firewall connection-status`, `show security-policies`, `show status system`, `show status interfaces` and `show user status active`. That is weaker evidence, not proof they are wrong.
 - The interface shutdown form. One extract suggests a `shutdown-port` keyword on some releases instead of `shutdown X2`.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [SonicOS/X 7 E-CLI Reference Guide](https://www.sonicwall.com/techdocs/pdf/sonicosx-7-command-line-interface-reference-guide.pdf)
 - [SonicOS Command Line Interface Reference Guide (2024)](https://assets-cms.sonicwall.com/technical-documentation/pdf/232-006169-00_RevA_SonicOS_CommandLineInterface_ReferenceGuide/232-006169-00_RevA_SonicOS_CommandLineInterface_ReferenceGuide.pdf)
@@ -107,11 +108,15 @@ The SonicOS API is REST over HTTPS. It is enabled in configuration mode with `ad
 - [SonicOS 8.2.3 release notes](https://www.sonicwall.com/support/technical-documentation/docs/sonicos8-release_notes/Content/SonicOS-8-2-3-8015.htm)
 - [SonicOS 7.3.4 release notes](https://www.sonicwall.com/support/technical-documentation/docs/sonicos-7.3-release_notes/Content/sonicos-7-3-4-7015.htm)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [NAT playbook](troubleshooting/nat.md) · [VPN playbook](troubleshooting/vpn.md) · [Connectivity playbook](troubleshooting/connectivity.md)
 - [IPsec — IKEv2, ESP & NAT traversal](protocols/ipsec-ike.md)
 - [Netkit firewall review](toolkit/README.md) for offline rule review of exported, normalized policy
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

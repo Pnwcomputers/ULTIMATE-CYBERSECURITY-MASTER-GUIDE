@@ -30,14 +30,14 @@ Provide verification checklists, primary references, and measurement-scope guida
 
 State conclusions that match the evidence and limitations of the measurement.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Confirming a hardware or firmware claim.
 - Preparing a report or reviewing what the measurement can establish.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [12.1 What's verified, what isn't](#121-whats-verified-what-isnt)
 - [12.2 First-session verification checklist](#122-first-session-verification-checklist)
@@ -218,3 +218,9 @@ defensible technical report rather than an assertion.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

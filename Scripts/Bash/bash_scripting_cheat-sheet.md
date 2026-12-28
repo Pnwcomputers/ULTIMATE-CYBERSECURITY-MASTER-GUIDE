@@ -19,7 +19,7 @@ Covers: execution and shebang patterns, variables and arrays, control flow, func
 ## 🏆 Goal
 Provide a go-to reference that reduces lookup time when writing or debugging bash scripts for security automation, making common patterns immediately accessible.
 
-## 📋 When to Use
+## 📋 When To Use
 - Writing a new security automation script in bash
 - Debugging a failing bash script (checking syntax, traps, exit codes)
 - Quick lookup for specific bash syntax (arrays, parameter expansion, conditionals)
@@ -767,9 +767,16 @@ purpose-built defensive tooling and a controlled lab for security education.
 > **Safety reference:** for authorized validation boundaries and response practices, see
 > [Safe Validation Workflow](../../advanced_techniques_supplement.md#safe-validation-workflow).
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../README.md](../README.md) - Scripts section index
 - [BashBunny/README.md](BashBunny/README.md) - Bash Bunny payloads written in bash
 - [../../Documentation/LinuxCheatSheet.md](../../Documentation/LinuxCheatSheet.md) - Linux commands context
 - [../../ultimate_cybersecurity_master_guide.md#python-for-security-professionals](../../ultimate_cybersecurity_master_guide.md#python-for-security-professionals) - Beginner Python path for security scripting
 - [../../Documentation/python.md](../../Documentation/python.md) - Python pen testing cheat sheet (ctypes, debuggers, fuzzing, IDAPython)
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

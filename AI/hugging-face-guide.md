@@ -211,7 +211,8 @@ Use a new repository and review its privacy and inventory after upload. The allo
 
 The installed `huggingface_hub 1.16.1` CLI was checked using a mocked snapshot downloader (no network request). The old single `--include` followed by six values forwarded only five filename patterns, dropping the safetensors glob and emitting a warning. Repeating the option forwarded all six intended patterns without that warning. Two argument-forwarding assertions passed. The test runner reported an `Exit(0)` exception for both invocations, so this is not an end-to-end CLI exit-status test. No checkpoint download, upload or actual inference was executed. The [download API reference](https://huggingface.co/docs/huggingface_hub/package_reference/file_download) provides a programmatic alternative with explicit `allow_patterns`.
 
-## Primary references
+<a id="primary-references"></a>
+## 📚 References
 
 - [Hub documentation](https://huggingface.co/docs/hub/main/index)
 - [Model cards](https://huggingface.co/docs/hub/model-cards)
@@ -225,3 +226,9 @@ The installed `huggingface_hub 1.16.1` CLI was checked using a mocked snapshot d
 - [Datasets documentation](https://huggingface.co/docs/datasets)
 - [PEFT documentation](https://huggingface.co/docs/peft)
 - [TRL documentation](https://huggingface.co/docs/trl)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -1,4 +1,4 @@
-# 🦞 OpenClaw On Truenas Scale - Complete Setup Guide
+# 🦞 OpenClaw On TrueNAS Scale - Complete Setup Guide
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
@@ -10,8 +10,6 @@
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
-> **Version context:** This is a tested deployment snapshot using OpenClaw 2026.4.15 and TrueNAS SCALE 25.04, not a current-version recommendation. Provider names, model IDs, app menus, and commands can change. Check [current OpenClaw releases](https://github.com/openclaw/openclaw/releases) and vendor documentation before applying the steps.
-
 ![OpenClaw tested snapshot 2026.4.15](https://img.shields.io/badge/OpenClaw-tested_snapshot_2026.4.15-red?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PC9zdmc+)
 ![TrueNAS SCALE](https://img.shields.io/badge/TrueNAS-SCALE_25.04-blue?style=for-the-badge)
 ![Providers](https://img.shields.io/badge/AI_Providers-Anthropic_|_Gemini_|_Groq_|_Ollama-purple?style=for-the-badge)
@@ -21,20 +19,50 @@
 
 ---
 
+> **Version context:** This is a tested deployment snapshot using OpenClaw 2026.4.15 and TrueNAS SCALE 25.04, not a current-version recommendation. Provider names, model IDs, app menus, and commands can change. Check [current OpenClaw releases](https://github.com/openclaw/openclaw/releases) and vendor documentation before applying the steps.
+
 ## 🎯 Purpose
+
 Complete installation and configuration guide for deploying OpenClaw (a self-hosted, multi-provider AI agent framework) on TrueNAS SCALE, including known TrueNAS-Community-app-specific bugs and their workarounds. First of three companion OpenClaw guides - see [use_cases.md](use_cases.md) for prompt examples and [agent_skill_config.md](agent_skill_config.md) for ready-to-apply agent personas once this install is complete.
 
 ## ⚙️ Function
+
 Eight parts covering app-catalog installation, the provider onboarding wizard (Anthropic/Gemini/Groq/Ollama), manual config fixes for wizard bugs (Groq model registration, Ollama API key), security hardening, NPMplus HTTPS reverse-proxy setup with local DNS override, and device pairing - followed by a troubleshooting section documenting specific failure modes and their exact fixes.
 
 ## 🏆 Goal
+
 Get OpenClaw running on TrueNAS SCALE with all four LLM providers verified working, HTTPS access configured via NPMplus, and a paired device connected to the dashboard.
 
 ## 📋 When To Use
+
 - First-time OpenClaw deployment on TrueNAS SCALE
 - Diagnosing a specific OpenClaw/TrueNAS app failure (config service exit 1, WebSocket disconnects, provider not showing in `models list`) - check Troubleshooting first
 
-## What Is OpenClaw?
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [What Is OpenClaw?](#-what-is-openclaw)
+- [Companion Documents](#-companion-documents)
+- [Gateway Trust Boundary](#️-gateway-trust-boundary)
+- [Prerequisites](#-prerequisites)
+- [Part 1: Install OpenClaw From App Catalog](#-part-1-install-openclaw-from-app-catalog)
+- [Part 2: Run The Setup Wizard](#-part-2-run-the-setup-wizard)
+- [Part 3: Configure AI Providers](#-part-3-configure-ai-providers)
+- [Part 4: Verify All Providers](#-part-4-verify-all-providers)
+- [Part 5: Set Default Model & Tools Profile](#-part-5-set-default-model--tools-profile)
+- [Part 6: Security Hardening](#-part-6-security-hardening)
+- [Part 7: NPMplus Reverse Proxy With HTTPS](#-part-7-npmplus-reverse-proxy-with-https)
+- [Part 8: Device Pairing](#-part-8-device-pairing)
+- [Local Access Before HTTPS](#-local-access-before-https)
+- [Troubleshooting](#-troubleshooting)
+- [Reference: Key Commands](#️-reference-key-commands)
+- [Provider Selection And Cost Controls](#-provider-selection-and-cost-controls)
+- [Operational Engineering & Safe Integration Path](#️-operational-engineering--safe-integration-path)
+- [Next Steps](#️-next-steps)
+- [See Also](#-see-also)
+
+<a id="what-is-openclaw"></a>
+## 💡 What Is OpenClaw?
 
 OpenClaw is an open-source agent framework that you can self-host. Its Gateway can connect local or hosted models to the messaging channels, files, and services you configure; hosting the Gateway locally does not make every connected service local.
 
@@ -52,10 +80,9 @@ OpenClaw is an open-source agent framework that you can self-host. Its Gateway c
 - Integrate with your existing homelab infrastructure
 - Choose and constrain models, tools, and data paths; control still depends on the providers and services you connect
 
----
+<a id="companion-documents"></a>
+## 📂 Companion Documents
 
-## Companion Documents
- 
 This repository includes three guides. Start here, then refer to the others once setup is complete:
  
 | File | Description |
@@ -64,34 +91,15 @@ This repository includes three guides. Start here, then refer to the others once
 | **[use_cases.md](use_cases.md)** | Real-world example prompts organized by workflow - personal, IT support, blue team, red team, purple team, OSINT, and more |
 | **[agent_skill_config.md](agent_skill_config.md)** | Pre-built agent personas, skill configurations, cron jobs, and automation setups ready to apply to your instance |
 
----
-
-## Table Of Contents
-
-- [Prerequisites](#prerequisites)
-- [Part 1: Install OpenClaw from App Catalog](#part-1-install-openclaw-from-app-catalog)
-- [Part 2: Run the Setup Wizard](#part-2-run-the-setup-wizard)
-- [Part 3: Configure AI Providers](#part-3-configure-ai-providers)
-- [Part 4: Verify All Providers](#part-4-verify-all-providers)
-- [Part 5: Set Default Model and Tools Profile](#part-5-set-default-model-and-tools-profile)
-- [Part 6: Security Hardening](#part-6-security-hardening)
-- [Part 7: NPMplus Reverse Proxy with HTTPS](#part-7-npmplus-reverse-proxy-with-https)
-- [Part 8: Device Pairing](#part-8-device-pairing)
-- [Local Access Without HTTPS](#local-access-before-https)
-- [Troubleshooting](#troubleshooting)
-- [Reference: Key Commands](#reference-key-commands)
-
----
-
-## Gateway Trust Boundary
+<a id="gateway-trust-boundary"></a>
+## 🛡️ Gateway Trust Boundary
 
 ![OpenClaw treats one Gateway as one trust boundary: mutually trusting users may share its delegated tools, while adversarial users need separate Gateway instances and host isolation](../../assets/diagrams/openclaw-gateway-trust-boundary.svg)
 
 OpenClaw documents one Gateway as a trust boundary: people who can message a tool-enabled agent share that agent's delegated authority. Do not put mutually untrusted or adversarial users behind the same Gateway and assume pairing or separate chat sessions isolate them. Use separate Gateways, and preferably separate OS users or hosts, for adversarial-user isolation. Restrict tools, session visibility, and agent-to-agent access for the trust model you actually need. See the current [OpenClaw security trust model](https://docs.openclaw.ai/gateway/security/trust-model).
 
----
-
-## Prerequisites
+<a id="prerequisites"></a>
+## 🧰 Prerequisites
 
 - [TrueNAS SCALE](https://www.truenas.com/truenas-community-edition/) 25.04+
 - [NPMplus](https://github.com/ZoeyVid/NPMplus) installed and running (for HTTPS reverse proxy)
@@ -100,9 +108,8 @@ OpenClaw documents one Gateway as a trust boundary: people who can message a too
 - [Ollama](https://ollama.com/) running somewhere on your network (optional, for local inference)
 - provider credentials for Anthropic, Groq, Google Gemini and Ollama; availability, billing and data-use terms vary by account and change over time
 
----
-
-## Part 1: Install OpenClaw From App Catalog
+<a id="part-1-install-openclaw-from-app-catalog"></a>
+## 🔧 Part 1: Install OpenClaw From App Catalog
 
 ### 1.1 Find The App
 
@@ -167,9 +174,8 @@ In the **Additional Environment Variables** section, add all provider API keys b
 
 Click **Install** and wait for the app to show as Running (green) in Apps → Installed.
 
----
-
-## Part 2: Run The Setup Wizard
+<a id="part-2-run-the-setup-wizard"></a>
+## 🔧 Part 2: Run The Setup Wizard
 
 `ix-openclaw-openclaw-1` is the container name TrueNAS assigned in the tested snapshot. Confirm yours first with `sudo docker ps --format '{{.Names}}' | grep openclaw` and substitute it in every command below. The image places the CLI at `/app/openclaw.mjs`.
 
@@ -222,9 +228,8 @@ At each prompt:
 - Select a model from the discovered list
 - Channel setup → **Skip for now**
 
----
-
-## Part 3: Configure AI Providers
+<a id="part-3-configure-ai-providers"></a>
+## 🔧 Part 3: Configure AI Providers
 
 Provider setup and configuration schemas change between OpenClaw releases. Follow the [current provider documentation](https://docs.openclaw.ai/providers) for the installed version and use the TrueNAS app's supported environment-variable or secret fields for credentials. Never print keys in terminal output or commit them to configuration files.
 
@@ -246,8 +251,8 @@ Use the current [OpenClaw Ollama provider guide](https://docs.openclaw.ai/provid
 
 Use the provider's current model-discovery command and inspect the installed OpenClaw configuration schema before changing an allowlist or model reference. A model appearing in an upstream provider catalog does not prove that the installed app, account, plugin, or plan can use it.
 
----
-## Part 4: Verify All Providers
+<a id="part-4-verify-all-providers"></a>
+## 🔧 Part 4: Verify All Providers
 
 Restart the app only if the installed version's instructions require it, then inspect the providers and models available to this specific deployment:
 
@@ -258,10 +263,9 @@ sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs models list -
 
 Output differs by OpenClaw release, installed plugins, account entitlements and provider catalog. Confirm the exact model reference, context limit and authentication status from the installed CLI and current provider documentation. Send a harmless test prompt, verify which provider handled it, and check usage/billing. Do not copy model IDs or context windows from old screenshots or examples as guaranteed values.
 
----
-
 <a id="part-5-set-default-model-and-tools-profile"></a>
-## Part 5: Set Default Model & Tools Profile
+<a id="part-5-set-default-model--tools-profile"></a>
+## 🔧 Part 5: Set Default Model & Tools Profile
 
 To set a default, first confirm the exact model reference in your installed model list and the current [Groq provider documentation](https://docs.openclaw.ai/providers/groq). The documented example at review time is `groq/openai/gpt-oss-120b`; model availability and pricing can change, so re-check before using it.
 
@@ -276,9 +280,8 @@ sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs config set to
 # Keep the minimal profile unless a specific task requires additional tools; enable only the narrow capabilities needed.
 ```
 
----
-
-## Part 6: Security Hardening
+<a id="part-6-security-hardening"></a>
+## 🔧 Part 6: Security Hardening
 
 Run the built-in security audit:
 
@@ -299,9 +302,8 @@ sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs config set ga
 
 Restart the app from the TrueNAS UI to apply changes.
 
----
-
-## Part 7: Npmplus Reverse Proxy With HTTPS
+<a id="part-7-npmplus-reverse-proxy-with-https"></a>
+## 🔧 Part 7: NPMplus Reverse Proxy With HTTPS
 
 ### 7.1 Create A Proxy Host
 
@@ -375,9 +377,8 @@ Forward external ports 80 and 443 from your router WAN to NPMplus on your TrueNA
 sudo docker ps | grep npmplus
 ```
 
----
-
-## Part 8: Device Pairing
+<a id="part-8-device-pairing"></a>
+## 🔧 Part 8: Device Pairing
 
 ### 8.1 Access The Web Ui
 
@@ -403,17 +404,15 @@ sudo docker exec -it ix-openclaw-openclaw-1 node /app/openclaw.mjs devices appro
 
 You are now connected to the OpenClaw dashboard.
 
----
-
-## Local Access Before HTTPS
+<a id="local-access-before-https"></a>
+## 🔓 Local Access Before HTTPS
 
 ![OpenClaw dashboard access depends on the client network, host mapping, HTTPS and origin checks, gateway authentication, and device pairing](../../assets/diagrams/openclaw-gateway-access-checks.svg)
 
 Limit initial access to the intended trusted clients. Review both the Gateway's bind address and the TrueNAS application's published host ports. A container listener and its host exposure are separate settings. [OpenClaw network-exposure documentation](https://docs.openclaw.ai/gateway/security/network-exposure) Do not enable Chrome’s insecure-origin override or place the gateway token in an HTTP URL. Use the HTTPS reverse proxy after certificate and origin checks are configured; if HTTPS is unavailable, access only through a trusted local tunnel and keep the token in the app’s supported secure configuration.
 
----
-
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 ### App Fails To Start
 
@@ -471,9 +470,8 @@ sudo docker exec -d ix-openclaw-openclaw-1 node /app/openclaw.mjs gateway run
 
 Wait a few seconds then retry `devices list`.
 
----
-
-## Reference: Key Commands
+<a id="reference-key-commands"></a>
+## ⌨️ Reference: Key Commands
 
 ```bash
 # Check running containers
@@ -517,9 +515,8 @@ sudo docker exec -it ix-openclaw-openclaw-1 env | grep -E "GROQ|GEMINI|OLLAMA|AN
 sudo docker logs ix-openclaw-openclaw-1 2>&1 | tail -n 30
 ```
 
----
-
-## Provider Selection and Cost Controls
+<a id="provider-selection-and-cost-controls"></a>
+## 💵 Provider Selection And Cost Controls
 
 | Option | Evaluate before use |
 |---|---|
@@ -529,7 +526,8 @@ sudo docker logs ix-openclaw-openclaw-1 2>&1 | tail -n 30
 
 Check official current [Groq pricing and limits](https://console.groq.com/docs/rate-limits), [Gemini API pricing and data-use terms](https://ai.google.dev/gemini-api/docs/pricing), and [Anthropic pricing](https://www.anthropic.com/pricing). No-cost tiers can have strict quotas or different data-use terms; do not treat “free” as a privacy control. Verify account usage limits and cost alerts before enabling hosted providers.
 
-## Operational Engineering & Safe Integration Path
+<a id="operational-engineering--safe-integration-path"></a>
+## ⚙️ Operational Engineering & Safe Integration Path
 
 After basic installation, treat this Gateway as a **tool-using production application**, not only a chat interface. Use these independent procedures before connecting sensitive accounts or enabling automatic actions:
 
@@ -545,7 +543,8 @@ After basic installation, treat this Gateway as a **tool-using production applic
 
 The OpenClaw guides contain historical, environment-specific commands. **Inspect your installed version and official CLI/configuration schema before applying them**; a successful JSON parse alone cannot prove a configuration is supported. Neither OpenClaw nor a local Ollama backend automatically ensures that every tool, logger or fallback is offline.
 
-## Next Steps
+<a id="next-steps"></a>
+## ➡️ Next Steps
 
 - **Set up Telegram** for mobile access from anywhere. Telegram is a channel, not an auth choice. Follow the [OpenClaw Telegram channel guide](https://docs.openclaw.ai/channels/telegram); the interactive channel wizard keeps the bot token out of shell history:
   ```bash
@@ -562,7 +561,9 @@ The OpenClaw guides contain historical, environment-specific commands. **Inspect
 
 *Deployment snapshot tested at the time: TrueNAS SCALE 25.04 · Dell R630 · OPNsense · NPMplus · Ollama · OpenClaw 2026.4.15. This historical snapshot does not guarantee compatibility with current releases.*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
+
 - [../README.md](../README.md) - AI section index
 - [use_cases.md](use_cases.md) - 50+ ready-to-use OpenClaw prompts for security workflows
 - [agent_skill_config.md](agent_skill_config.md) - Pre-built agent personas and skill configs

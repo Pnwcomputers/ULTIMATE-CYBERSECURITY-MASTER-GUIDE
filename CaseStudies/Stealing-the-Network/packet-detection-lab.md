@@ -123,4 +123,8 @@ Primary references: [Sigma specification](https://sigmahq.io/sigma-specification
 
 The verifier and generator share checksum code; this is structural/model validation, not an independent protocol engine. The original canary lab has separate recorded engine results that do not certify these new rules. A successful replay would show engine behavior for these exact inputs only. The expected hash manifest also makes changes to the fixtures explicit.
 
-[Purple-team exercise](./purple-team-exercise.md) · [Companion index](./README.md)
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

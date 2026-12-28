@@ -9,7 +9,7 @@ Device setup, authorized scope checks, passive diagnostics, defensive configurat
 ## 🏆 Goal
 Ensure assessments stay within written scope, minimize data collection, preserve evidence, and leave the device in a known-good state.
 
-## 📋 When to Use
+## 📋 When To Use
 - Before any engagement using the NetHunter device (RoE and pre-engagement checklist)
 - During authorized work as a defensive checklist for configuration review and passive observation
 - At teardown for evidence handling, MAC restoration, and device cleanup
@@ -246,9 +246,16 @@ Power draw matters on a phone - use a powered OTG/Y-cable for high-power adapter
 
 *End of document - v1.0. Update the version and re-verify Section 1 after any NetHunter or kernel update.*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Rooting.md](Rooting.md) - Prerequisite: bootloader unlock, LineageOS, TWRP, and Magisk root setup
 - [Kali_NetHunter.md](Kali_NetHunter.md) - NetHunter installation guide this SOP builds on
 - [../README.md](../README.md) - Mobile section index
 - [../../Scripts/Bash/BashBunny/README.md](../../Scripts/Bash/BashBunny/README.md) - archived device security notes and safety guidance
 - [../../Tradecraft/c2-frameworks.md](../../Tradecraft/c2-frameworks.md) - command-and-control detection and response guidance
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -20,7 +20,7 @@ Start with a receive-only survey, narrow interesting signals to focused recordin
 
 Produce a defensible RF inventory, reproducible measurements, confirmed findings, and practical remediation. Distinguish measured facts from signal-class guesses and untested security hypotheses.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Troubleshooting intermittent wireless connectivity or suspected interference.
 - Establishing an RF baseline for an office, home lab, or client facility.
@@ -37,7 +37,8 @@ Produce a defensible RF inventory, reproducible measurements, confirmed findings
 
 ---
 
-## TABLE OF CONTENTS
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [Capabilities & Limits](#section-1-capabilities--limits)
 2. [Pre-Engagement Checklist](#section-2-pre-engagement-checklist)
@@ -1151,3 +1152,8 @@ This playbook should be reviewed and updated periodically to reflect:
 
 For questions or suggestions, contact: pnwcomputers@pm.me
 
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

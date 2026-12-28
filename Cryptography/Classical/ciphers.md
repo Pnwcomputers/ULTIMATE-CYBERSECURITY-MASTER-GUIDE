@@ -194,12 +194,15 @@ It achieves *perfect secrecy* (Shannon, 1949): the ciphertext contains no inform
 
 [← Alternative Alphabets](alphabets.md) · [🏠 Classical Index](README.md) · [Building Your Own Alphabet →](build-your-own.md)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [deciphering-workbook.md](deciphering-workbook.md) - worked decryption, additional cipher families, and exercises
 - [cryptanalysis.md](cryptanalysis.md) - how these ciphers are broken
 - [../algorithms.md](../algorithms.md) - modern replacements
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
 
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -1,10 +1,14 @@
-# Stealing the Network — Cybersecurity Study Companion
+<a id="stealing-the-network--cybersecurity-study-companion"></a>
+
+# 📚 Stealing the Network — Cybersecurity Study Companion
 
 <!-- section-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**Reading guide, control mapping and offline labs for the book series**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
@@ -15,11 +19,39 @@
 
 ---
 
-_Reviewed: 2026-12-15. Independent commentary on fictional scenarios and historical technology; not a documented incident, complete text review or reproduction of the books._
+_Last reviewed: 2026-12-15. Independent commentary on fictional scenarios and historical technology; not a documented incident, complete text review or reproduction of the books._
+
+## 🎯 Purpose
+
+Study companion for the *Stealing the Network* book series. It connects the themes of the stories to current security practice.
 
 Ryan Russell, Johnny Long and Timothy Mullen are credited on the Syngress collector's edition, published April 10, 2009 (ISBN 9781597492997). The edition collects four earlier volumes, a concluding chapter and behind-the-scenes DVD material. The stories are fiction, even where the underlying technologies and vulnerabilities are real.
 
-## Reading Path
+## ⚙️ Function
+
+Provides a chapter reading matrix, comparisons of historical and modern tools, a map of tactics and controls, and offline labs that use synthetic evidence.
+
+## 🏆 Goal
+
+Learn from the stories without treating them as documented incidents: record only supported claims, then map the controls that would prevent or detect each weakness.
+
+## 📋 When To Use
+
+- Reading the series and looking for study questions
+- Running an offline detection, forensics or response exercise
+- Comparing older tools and techniques with current ones
+- Looking for real incidents instead: use the [Case Studies index](../README.md)
+
+## 📑 Table Of Contents
+
+- [Reading Path](#️-reading-path)
+- [Four Volumes, One Learning Journey](#-four-volumes-one-learning-journey)
+- [Where This Connects To The Guide](#-where-this-connects-to-the-guide)
+- [Primary Reading Sources](#-primary-reading-sources)
+- [See Also](#-see-also)
+
+<a id="reading-path"></a>
+## 🗺️ Reading Path
 
 | Companion | Purpose |
 |---|---|
@@ -40,7 +72,8 @@ Ryan Russell, Johnny Long and Timothy Mullen are credited on the Syngress collec
 > [!IMPORTANT]
 > Public publisher descriptions, tables of contents and selected excerpts are the historical evidence available for this companion. Full chapter bodies and DVD contents were not available for review. A chapter title or topic is not proof that a particular tool, technique, configuration or outcome appears in its text. No fictional event is treated as a real incident.
 
-## Four Volumes, One Learning Journey
+<a id="four-volumes-one-learning-journey"></a>
+## 📚 Four Volumes, One Learning Journey
 
 | Original Volume | Collector's Chapters | Study Emphasis |
 |---|---|---|
@@ -50,7 +83,8 @@ Ryan Russell, Johnny Long and Timothy Mullen are credited on the Syngress collec
 | How to Own a Shadow | 34–41 | Investigative and device-security perspectives; public headings identify rootkits, HTTP cookies and RFID |
 | Collector's conclusion | 42 | Narrative resolution; no unsupported technical claims |
 
-## Where This Connects To The Guide
+<a id="where-this-connects-to-the-guide"></a>
+## 🧩 Where This Connects To The Guide
 
 | Subject | Canonical Resource |
 |---|---|
@@ -70,7 +104,8 @@ Ryan Russell, Johnny Long and Timothy Mullen are credited on the Syngress collec
 
 Read a story, identify its trust boundaries, record only supported claims, map the controls that should prevent or detect the weakness, and verify those controls in an authorized lab. See [Legal Notice](../../LEGAL.md). This companion is not an intrusion playbook or a substitute for the copyrighted books.
 
-## Primary Reading Sources
+<a id="primary-reading-sources"></a>
+## 📚 Primary Reading Sources
 
 - [Elsevier collector's edition](https://shop.elsevier.com/books/stealing-the-network-the-complete-series-collectors-edition-final-chapter-and-dvd/russell/978-1-59749-299-7)
 - [O'Reilly collector's edition contents](https://www.oreilly.com/library/view/stealing-the-network/9781597492997/toc.xhtml)
@@ -79,9 +114,12 @@ Read a story, identify its trust boundaries, record only supported claims, map t
 - [Identity volume](https://www.oreilly.com/library/view/stealing-the-network/9781597490061/)
 - [Shadow volume contents](https://www.oreilly.com/library/view/stealing-the-network/9781597490818/xhtml/9780080517759_toc.htm)
 
----
+## 📎 See Also
 
-[Case Studies](../README.md) · [Master Guide](../../README.md)
+- [Cybersecurity Case Studies](../README.md)
+- [Stalking the Wily Hacker](../stalking-the-wily-hacker.md)
+- [Detection Engineering](../../IncidentResponse/DetectionEngineering/README.md)
+- [Security Playbooks](../../PlayBooks/README.md)
 
 ---
 

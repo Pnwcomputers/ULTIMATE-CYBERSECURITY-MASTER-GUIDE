@@ -128,13 +128,15 @@ These describe the legal position as reported at the review date. They are not l
 
 [Five Eyes (FVEY)](../GLOSSARY.md#general--governance), [UKUSA](../GLOSSARY.md#general--governance), [SIGINT](../GLOSSARY.md#osint--threat-intel) and [SSEUR](../GLOSSARY.md#osint--threat-intel) are defined in the repository glossary.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 Primary and official: [NSA UKUSA release](https://nsa.gov/News-Features/Declassified-Documents/UKUSA) · [NSA 2010 press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/1629812/declassified-ukusa-signals-intelligence-agreement-documents-available/) · [GCHQ: brief history of UKUSA](https://www.gchq.gov.uk/information/brief-history-of-ukusa) · [CSE: CANUSA](https://cse-cst.gc.ca/en/culture-and-community/history/canusa) · [ASD](https://asd.gov.au/75th-anniversary/stories/2022-03-16-intelligence-partnerships) · [ODNI: FIORC](https://www.dni.gov/index.php/who-we-are/organizations/icig/icig-partnerships/icig-fiorc) · [European Parliament ECHELON procedure](https://oeil.europarl.europa.eu/oeil/en/document-summary?id=601538) · [legislation.gov.uk IPA s.253](https://www.legislation.gov.uk/ukpga/2016/25/section/253) · [DOJ CLOUD Act](https://www.justice.gov/criminal/cloud-act-resources).
 
 Reporting and analysis: [The Intercept on SIGINT Seniors (2018)](https://theintercept.com/2018/03/01/nsa-global-surveillance-sigint-seniors/) · [electrospaces.net on Nine/Fourteen Eyes](https://www.electrospaces.net/2019/09/?m=0).
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OPSEC Hub](./README.md) and [VPN Recommendations By Environment](./README.md#whonix-vs-tails)
 - [Anonymity Layering for OSINT & Active Engagements](./anonymity-layering.md)
@@ -143,4 +145,7 @@ Reporting and analysis: [The Intercept on SIGINT Seniors (2018)](https://theinte
 - [Glossary](../GLOSSARY.md)
 
 ---
-[⬅️ OPSEC Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

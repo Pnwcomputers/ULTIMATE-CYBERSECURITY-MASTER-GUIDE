@@ -139,7 +139,8 @@ Ratings are relative and assume typical use, not theoretical limits.
 
 ●●● strong · ●● good · ● possible with effort · ○ not suitable or not present
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Common Traits Across Languages](./common-traits.md): the layout, building blocks and naming rules all of these languages share
 - [Combining Languages](./combining-languages.md): how these languages hand data to each other, and the incompatibilities to watch for
@@ -149,4 +150,7 @@ Ratings are relative and assume typical use, not theoretical limits.
 - [endoflife.date](https://endoflife.date/) for current support windows of every runtime named here
 
 ---
-[⬅️ Programming Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

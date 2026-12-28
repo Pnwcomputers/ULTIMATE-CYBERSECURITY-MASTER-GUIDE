@@ -6,8 +6,14 @@
 
 <div align="center">
 
+**Curated index of security-related scripts and retired source stubs**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
 
+![Bash](https://img.shields.io/badge/Bash-Scripts-green?style=for-the-badge&logo=gnu-bash)
+![PowerShell](https://img.shields.io/badge/PowerShell-Scripts-blue?style=for-the-badge&logo=powershell)
+![Python](https://img.shields.io/badge/Python-Scripts-yellow?style=for-the-badge&logo=python)
+![C](https://img.shields.io/badge/C-Programs-red?style=for-the-badge&logo=c)
 ![Section](https://img.shields.io/badge/Section-Scripts-blue?style=for-the-badge)
 ![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
 
@@ -15,9 +21,39 @@
 
 ---
 
-**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/project-playbooks.md).
+## 🎯 Purpose
 
-**Start here**
+A curated entry point for selected script examples in Bash, C, Go, PowerShell, Python and YAML. It is not a complete inventory or an execution-safety review. Most language folders do not have their own README; inspect each file and its dependencies before use.
+
+## ⚙️ Function
+
+Covers directory structure, selected script categories, usage guidance, authorization boundaries, contributing guidelines, and quick links. Most language subfolders have no separate README. Differs from [Scripts/Bash/BashBunny/README.md](Bash/BashBunny/README.md), [Scripts/Bash/bash_scripting_cheat-sheet.md](Bash/bash_scripting_cheat-sheet.md), and [Scripts/Ducky/README.md](Ducky/README.md), which document a specific script collection or reference topic rather than the folder as a whole. The published repository includes executable scripts in these directories; do not infer availability or safety from a partial local checkout. Review [legacy archive dispositions](GO/ARCHIVE-INVENTORY.md) separately.
+
+## 🏆 Goal
+
+A reader can navigate a partial index, understand that retired entries are inert, and review current source and dependencies before considering any remaining example.
+
+## 📋 When To Use
+
+When looking for an existing script before writing a new one, or when unsure what legal/usage constraints apply to this folder's contents.
+
+## 📑 Table Of Contents
+
+- [Start Here](#-start-here)
+- [Overview](#-overview)
+- [Directory Structure](#-directory-structure)
+- [Script Categories](#️-script-categories)
+- [How To Use These Scripts](#-how-to-use-these-scripts)
+- [Security, Authorization & Operational Risk](#️-security-authorization--operational-risk)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [Critical Reminders](#-critical-reminders)
+- [Python Environment Used By The Tool Installer](#-python-environment-used-by-the-tool-installer)
+- [See Also](#-see-also)
+
+## 🚀 Start Here
 
 | Resource | Best for |
 |---|---|
@@ -27,30 +63,12 @@
 | [Check historical status](./GO/README.md) | Legacy collection and runtime limitations |
 | [Review dependencies](./PINNING.md) | Version and dependency policy |
 
-
 > **Runtime status:** The [historical collection](GO/README.md) includes Python 2 examples and an unfinished Go sketch. Listing a script here does not certify that it runs on a current system.
 
 The read-only [Windows Recycle Bin inventory](Python/dump_recyclebin.py) lists entries in
 accessible SID folders on the system drive and reports an incomplete result if a folder
 cannot be read. It lists storage filenames. Reading original paths and deletion times
 requires a separate metadata parser. Use it on systems you are authorized to examine.
-
-
-**Development references:** [CLI & Development Environments](../Programming/development-environment.md) · [Program Lifecycle & Self-Cleanup](../Programming/program-lifecycle-and-cleanup.md) · [Practical Programming Techniques](../Programming/development-techniques.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
-
-
-**Find by purpose and language:** the generated [Script & Program Index](../Programming/script-index.md) lists all scripts with retired/historical status. [Programming Hub](../Programming/README.md) has tested programs, recipes and templates.
-**Learn before you reuse:** [CLI Programming & Automation](../Data-Engineering/CLI-Programming/README.md) explains tool selection, cross-language inputs and outputs, and complete offline practice programs.
-**Legacy script collection:** [Cypherpunk toolkit review](../Documentation/cypherpunk-pentesting-toolkit-review.md) provides safe source attribution and Python 2 → Python 3 modernization cautions. It does not add third-party executables or payloads.
-
-
-
-
-**Compiled, memory-safe tools:** for automation that parses untrusted files or must ship as a single binary, see [Rust For Cybersecurity](../Programming/Rust/README.md) and its tested [Rust security labs](../Programming/Rust/labs/README.md) (log triage, file triage, loopback listener audit, integrity manifests).
-
-**Documentation references:** [Curated technical docs](../Documentation/curated-technical-docs.md) links to GitHub Docs, Git tutorials, and Go by Example for script review and maintenance; prefer vendor docs for current syntax.
-
-**Secret and dependency checks:** [OpenSSF Scorecard, Gitleaks, Syft and OSV supply-chain workflow](../ContainerSecurity/software-supply-chain-assessment.md) explains versioned inspection and evidence handling for the scripts collection; source code is not automatically safe because it is published.
 
 | Resource | Description |
 |---|---|
@@ -80,49 +98,7 @@ Inspect provenance and source before running downloaded scripts.
 >
 > Retired in place during the whole-repository review: `Bash/ssh_brute.sh`, `Bash/gnupg_brute.sh`, `Bash/local_user_brute.sh`, `Bash/keylogger.sh`, `Bash/hack-gmail.sh`, `Bash/get-wifi-pass.sh`, `Bash/rev_shell_state_mon.sh`, `Bash/port_hopper.sh`, `Bash/os_command_inj.sh`, `Bash/attack.sh`, `Bash/start-wlan.sh`, `Bash/start-capture.sh`, `Bash/fakemail.sh`, `Bash/admin-panel-sniffer.sh`, `Bash/arp-spoofing-detect.sh`, `Bash/network-monitor.sh`, `Bash/shodan-api.sh`, `Bash/xss-vulnerability-finder.sh`, and the credential-dumping, cookie-reading, shellcode, spam, and unbounded password-guessing Python/GO examples. These paths now contain inert notices; their former code is not present. See [the historical GO archive inventory](GO/ARCHIVE-INVENTORY.md) for per-file dispositions.
 
-<div align="center">
-
-**Curated index of security-related scripts and retired source stubs**
-
-*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
-
-![Bash](https://img.shields.io/badge/Bash-Scripts-green?style=for-the-badge&logo=gnu-bash)
-![PowerShell](https://img.shields.io/badge/PowerShell-Scripts-blue?style=for-the-badge&logo=powershell)
-![Python](https://img.shields.io/badge/Python-Scripts-yellow?style=for-the-badge&logo=python)
-![C](https://img.shields.io/badge/C-Programs-red?style=for-the-badge&logo=c)
-
-</div>
-
----
-
-**External script sourcing:** [Curated security GitHub collections](../Documentation/awesome-hacking-collections-integration.md) describe useful upstream projects; no linked payload is automatically vetted or installed.
-
-
-## 📋 Table Of Contents
-
-- [Overview](#-overview)
-- [Script Categories](#️-script-categories)
-- [Directory Structure](#-directory-structure)
-- [How to Use These Scripts](#-how-to-use-these-scripts)
-- [⚠️ Security, Authorization & Operational Risk](#️-security-authorization--operational-risk)
-- [Contributing](#-contributing)
-- [Resources](#-resources)
-
----
-
-## 🎯 Purpose
-A curated entry point for selected script examples in Bash, C, Go, PowerShell, Python and YAML. It is not a complete inventory or an execution-safety review. Most language folders do not have their own README; inspect each file and its dependencies before use.
-
-## ⚙️ Function
-Covers directory structure, selected script categories, usage guidance, authorization boundaries, contributing guidelines, and quick links. Most language subfolders have no separate README. Differs from [Scripts/Bash/BashBunny/README.md](Bash/BashBunny/README.md), [Scripts/Bash/bash_scripting_cheat-sheet.md](Bash/bash_scripting_cheat-sheet.md), and [Scripts/Ducky/README.md](Ducky/README.md), which document a specific script collection or reference topic rather than the folder as a whole. The published repository includes executable scripts in these directories; do not infer availability or safety from a partial local checkout. Review [legacy archive dispositions](GO/ARCHIVE-INVENTORY.md) separately.
-
-## 🏆 Goal
-A reader can navigate a partial index, understand that retired entries are inert, and review current source and dependencies before considering any remaining example.
-
-## 📋 When To Use
-When looking for an existing script before writing a new one, or when unsure what legal/usage constraints apply to this folder's contents.
-
-## 🎯 Overview
+## 🧭 Overview
 
 This directory contains historical and current examples across several languages. Some files have been retired as inert stubs; the remaining files are not certified safe or current. Verify each file, dependencies, scope and effects before use.
 
@@ -131,8 +107,6 @@ This directory contains historical and current examples across several languages
 This collection includes read-only utilities, active scanners, and tools that can access or change systems. For active testing, use only targets and methods within your authority and documented scope. Written approval is useful evidence of scope, but the required form and legal rules depend on the engagement and jurisdiction.
 
 The [CFAA statute](https://uscode.house.gov/us/usc/119-134/t18/s1030/) defines multiple offenses with different elements and penalties; not every unauthorized or out-of-policy use of a script is automatically a federal crime. See the [DOJ CFAA charging policy](https://www.justice.gov/jm/jm-9-48000-computer-fraud), which guides federal prosecutors. Other laws, contracts, privacy obligations and organizational rules may also apply.
-
----
 
 ## 📂 Directory Structure
 
@@ -147,8 +121,6 @@ Scripts/
 ├── Python/         # Python scripts and retired notices
 └── YAML/           # YAML configuration files
 ```
-
----
 
 ## 🗂️ Script Categories
 
@@ -354,8 +326,6 @@ The repository contains no SQL scripts currently. The former static WordPress ad
 - Tool settings and parameters
 - Environment configurations
 
----
-
 ## 📖 How To Use These Scripts
 
 ![Authorized script review execution and rollback workflow](../assets/diagrams/safe-script-execution.svg)
@@ -457,8 +427,6 @@ Use only a host and port range that are explicitly within scope. This repository
 
 Review a selected script's source, dependencies, expected network or system effects, and documented interface before use. There is no common `--target` or `--output` interface across the collection. Use only the exact host and actions in the approved scope, and capture output through the tool's documented method.
 
----
-
 ## ⚠️ Security, Authorization & Operational Risk
 
 Scripts range from local utilities to active network and system operations. A category or risk label in this index is only a triage aid, not a legal classification or guarantee that a command is safe.
@@ -500,6 +468,7 @@ Nuclei templates may use out-of-band application security testing (OAST). The wr
 ### Isolated practice
 
 Use intentionally vulnerable local VMs, CTF environments or systems specifically provided for training. Keep test networks isolated where practical, snapshot targets, and avoid connecting practice tools to unrelated or public systems.
+
 ## 🤝 Contributing
 
 ### Contributing Scripts
@@ -547,8 +516,6 @@ We welcome contributions from security professionals, but all scripts must meet 
 - Obfuscated malicious code
 - Scripts violating any laws
 
----
-
 ## 📚 Resources
 
 ### Safe Learning Platforms
@@ -586,8 +553,6 @@ We welcome contributions from security professionals, but all scripts must meet 
 - **Cybrary**: https://www.cybrary.it/
 - **Pluralsight**: Security training paths
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -607,8 +572,6 @@ We welcome contributions from security professionals, but all scripts must meet 
 - [NIST Cybersecurity](https://www.nist.gov/cyberframework)
 - [SANS Institute](https://www.sans.org/)
 
----
-
 ## 📊 Repository Statistics
 
 ```
@@ -620,8 +583,6 @@ We welcome contributions from security professionals, but all scripts must meet 
 👥 Maintained by: Pacific Northwest Computers (PNWC)
 📝 Status: Mixed; some examples are retired and inert
 ```
-
----
 
 ## 🎓 Critical Reminders
 
@@ -659,6 +620,41 @@ We welcome contributions from security professionals, but all scripts must meet 
    ✓ Protect confidentiality
 ```
 
+<a id="python-environment-used-by-the-tool-installer"></a>
+## 🐍 Python Environment Used By The Tool Installer
+
+`pnwc_install_tools.sh` keeps pip-managed libraries and commands in
+`/opt/pnwc-tools/venv`, separate from the system interpreter. After installation,
+activate it for a new shell or invoke its binaries by absolute path:
+
+```bash
+source /opt/pnwc-tools/venv/bin/activate
+```
+
+On Arch-family systems, complete `sudo pacman -Syu` before starting the installer.
+The installer asks you to confirm that step and does not refresh package metadata
+separately. An unattended run without confirmation stops before installing tools.
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [../README.md](../README.md) - Main repo index
+- [pnwc_install_tools.sh](pnwc_install_tools.sh) - Cross-distro tool installer (apt/pacman/dnf)
+- [Bash/bash_scripting_cheat-sheet.md](Bash/bash_scripting_cheat-sheet.md) - Bash scripting reference
+- [Bash/BashBunny/README.md](Bash/BashBunny/README.md) - Bash Bunny payload setup & five authorized field assessment labs
+- [Ducky/README.md](Ducky/README.md) - USB Rubber Ducky compilation & six safe HID assessment exercises
+- [WiFi Pineapple Mark VII](../Wardriving/README.md#wifi-pineapple-mark-vii--authorized-wireless-security-assessment) - complementary wireless Recon & WIDS exercises
+- [../Documentation/blackarch.md](../Documentation/blackarch.md) - BlackArch tool installation context
+- **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/project-playbooks.md).
+- **Development references:** [CLI & Development Environments](../Programming/development-environment.md) · [Program Lifecycle & Self-Cleanup](../Programming/program-lifecycle-and-cleanup.md) · [Practical Programming Techniques](../Programming/development-techniques.md) · [Testing & Release Workflow](../Programming/development-workflow.md).
+- **Find by purpose and language:** the generated [Script & Program Index](../Programming/script-index.md) lists all scripts with retired/historical status. [Programming Hub](../Programming/README.md) has tested programs, recipes and templates.
+- **Learn before you reuse:** [CLI Programming & Automation](../Data-Engineering/CLI-Programming/README.md) explains tool selection, cross-language inputs and outputs, and complete offline practice programs.
+- **Legacy script collection:** [Cypherpunk toolkit review](../Documentation/cypherpunk-pentesting-toolkit-review.md) provides safe source attribution and Python 2 → Python 3 modernization cautions. It does not add third-party executables or payloads.
+- **Compiled, memory-safe tools:** for automation that parses untrusted files or must ship as a single binary, see [Rust For Cybersecurity](../Programming/Rust/README.md) and its tested [Rust security labs](../Programming/Rust/labs/README.md) (log triage, file triage, loopback listener audit, integrity manifests).
+- **Documentation references:** [Curated technical docs](../Documentation/curated-technical-docs.md) links to GitHub Docs, Git tutorials, and Go by Example for script review and maintenance; prefer vendor docs for current syntax.
+- **Secret and dependency checks:** [OpenSSF Scorecard, Gitleaks, Syft and OSV supply-chain workflow](../ContainerSecurity/software-supply-chain-assessment.md) explains versioned inspection and evidence handling for the scripts collection; source code is not automatically safe because it is published.
+- **External script sourcing:** [Curated security GitHub collections](../Documentation/awesome-hacking-collections-integration.md) describe useful upstream projects; no linked payload is automatically vetted or installed.
+
 ---
 
 <div align="center">
@@ -684,29 +680,6 @@ We welcome contributions from security professionals, but all scripts must meet 
 ⭐ **Star this repo if you find it useful (and use it legally!)** ⭐
 
 </div>
-
-## Related Files
-- [../README.md](../README.md) - Main repo index
-- [pnwc_install_tools.sh](pnwc_install_tools.sh) - Cross-distro tool installer (apt/pacman/dnf)
-- [Bash/bash_scripting_cheat-sheet.md](Bash/bash_scripting_cheat-sheet.md) - Bash scripting reference
-- [Bash/BashBunny/README.md](Bash/BashBunny/README.md) - Bash Bunny payload setup & five authorized field assessment labs
-- [Ducky/README.md](Ducky/README.md) - USB Rubber Ducky compilation & six safe HID assessment exercises
-- [WiFi Pineapple Mark VII](../Wardriving/README.md#wifi-pineapple-mark-vii--authorized-wireless-security-assessment) - complementary wireless Recon & WIDS exercises
-- [../Documentation/blackarch.md](../Documentation/blackarch.md) - BlackArch tool installation context
-
-### Python Environment Used By The Tool Installer
-
-`pnwc_install_tools.sh` keeps pip-managed libraries and commands in
-`/opt/pnwc-tools/venv`, separate from the system interpreter. After installation,
-activate it for a new shell or invoke its binaries by absolute path:
-
-```bash
-source /opt/pnwc-tools/venv/bin/activate
-```
-
-On Arch-family systems, complete `sudo pacman -Syu` before starting the installer.
-The installer asks you to confirm that step and does not refresh package metadata
-separately. An unattended run without confirmation stops before installing tools.
 
 ---
 

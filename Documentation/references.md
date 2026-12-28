@@ -16,7 +16,7 @@ Three main reference tables: (1) Port numbers organized by service category (fil
 ## 🏆 Goal
 Provide a single-file lookup for the most commonly needed port/protocol/regex facts during security assessments - eliminating the need to search IANA tables or MDN docs mid-engagement.
 
-## 📋 When to Use
+## 📋 When To Use
 - Writing Nmap or Nessus scan filters requiring specific port ranges
 - Interpreting HTTP response codes in web application pen testing
 - Building Suricata/Zeek rules using regex patterns for credential or attack detection
@@ -32,7 +32,7 @@ Part of the **ULTIMATE CYBERSECURITY MASTER GUIDE**
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 * [Port Numbers](#-port-numbers)
 * [HTTP Status Codes](#-http-status-codes)
 * [Regex Patterns](#-regex-patterns)
@@ -516,10 +516,17 @@ This reference material is provided for educational purposes, authorized securit
 * **Status:** Active & Growing
 
 ---
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [wireshark.md](wireshark.md) - Wireshark filter reference; pairs with port numbers table for targeted captures
 - [LinuxCheatSheet.md](LinuxCheatSheet.md) - Linux networking commands that reference the same ports listed here
 - [Aircrack-ng_Commands.md](Aircrack-ng_Commands.md) - Uses port/protocol knowledge for identifying captured traffic types
 
 **Use This Knowledge Responsibly: Always Obtain Authorization**
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -11,7 +11,7 @@ Covers: volatile data priority order, memory acquisition (WinPmem, DumpIt, avml 
 ## 🏆 Goal
 Collect the most relevant, authorized time-sensitive evidence with minimal avoidable changes while protecting incident response, business operations, privacy and the integrity of later forensic acquisition. Live capture is a trade-off, not a universal requirement to delay isolation, shutdown or containment.
 
-## 📋 When to Use
+## 📋 When To Use
 - First responder arriving at a suspected compromised system
 - Remote IR triage via EDR or RMM tool
 - Time-constrained incident response (system must stay up for business reasons)
@@ -60,7 +60,7 @@ Example volatility considerations (adapt to the actual incident, acquisition acc
 
 ---
 
-## 📋 Prerequisites
+## 🧰 Prerequisites
 
 ### Preparation Checklist
 
@@ -1077,7 +1077,8 @@ Collection Hash (SHA256): _________________
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Windows Commands
 
@@ -1136,8 +1137,15 @@ Collection Hash (SHA256): _________________
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [../Disks/autopsy_kape.md](../Disks/autopsy_kape.md) - Disk forensics after live data collected
 - [../Memory/volatility_cheatsheet.md](../Memory/volatility_cheatsheet.md) - Analyzing the memory dump captured here
 - [../../network_intrusion.md](../../network_intrusion.md) - Network evidence collection procedures
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

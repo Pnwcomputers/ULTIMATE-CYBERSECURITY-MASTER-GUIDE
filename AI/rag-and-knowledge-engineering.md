@@ -117,7 +117,8 @@ Use synthetic benchmark questions with **known target passages** and negative ca
 
 Use four synthetic runbooks (two versions of the same Wazuh procedure, one unrelated document, one access-restricted document). Create 12 queries including exact rule ID, paraphrase, nonexistent fact, forbidden source and conflicting versions. Log retrieval candidates, access decisions, final citations and abstentions. Only accept when permissions and citation checks pass.
 
-## Related Guides & Primary Sources
+<a id="related-guides--primary-sources"></a>
+## 📎 See Also & Sources
 
 [Context Engineering](context-engineering-and-memory.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Evaluations](ai-evaluation-and-regression-testing.md) · [Structured Outputs](structured-outputs-and-data-contracts.md)
 
@@ -125,4 +126,6 @@ References: [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

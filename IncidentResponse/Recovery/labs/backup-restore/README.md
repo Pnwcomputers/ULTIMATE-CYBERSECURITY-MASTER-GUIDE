@@ -1,10 +1,14 @@
-# Backup & Restore Recovery Lab
+<a id="backup--restore-recovery-lab"></a>
+
+# 💾 Backup & Restore Recovery Lab
 
 <!-- section-navigation -->
 [Parent Section](../../README.md) · [Master Index](../../../../README.md) · [Start Here](../../../../START_HERE.md) · [Documentation Index](../../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**Backup, tamper and restore checks on synthetic files**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
 
@@ -17,10 +21,10 @@
 
 _Last reviewed: 2026-11-29 (18 of 18 cases passed in CI run 46244151474; synthetic, illustrative files only)_
 
-**Prerequisites:** [Incident Response index](../../../README.md) · [Cybersecurity playbooks: ransomware incident](../../../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · Linux with `unshare` and Python 3.12 for a local run.
-
 > [!IMPORTANT]
 > **Scope & safety:** every case runs pinned [restic](https://github.com/restic/restic) and [rest-server](https://github.com/restic/rest-server) releases against **synthetic, illustrative files** in a temporary sandbox. Both servers listen on `127.0.0.1` only, and the whole run happens inside `unshare -rn`, a network namespace where only loopback is brought up. The first case checks that a connection to the RFC 5737 address `192.0.2.1` fails there. The "destructive event" is [`simulate_destructive_event.py`](./simulate_destructive_event.py): a benign script that overwrites the synthetic files with random bytes and renames them. It is **not ransomware**: it does no encryption, keeps no key, opens no network connection and refuses to touch anything outside a directory that holds the lab's marker file. Hosts and addresses in the fixtures use `example.test` and the RFC 5737 ranges. Timings are **lab-only** numbers.
+
+**Prerequisites:** [Incident Response index](../../../README.md) · [Cybersecurity playbooks: ransomware incident](../../../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · Linux with `unshare` and Python 3.12 for a local run.
 
 ## 🎯 Purpose
 
@@ -47,6 +51,17 @@ Give the [incident-response](../../../README.md) and [playbook](../../../../Play
 - Before writing or reviewing the recovery phase of a ransomware playbook, to see the checks a restore test should record.
 - When choosing between an append-only, offline or immutable copy, to see what append-only does and does not stop.
 - As a template for a quarterly restore exercise: replace the synthetic dataset and servers with your own **authorized** test systems and keep the same evidence fields.
+
+## 📑 Table Of Contents
+
+- [Layout](#️-layout)
+- [Scenario & Expected Results](#-scenario--expected-results)
+- [Run In CI](#-run-in-ci)
+- [Run Locally](#-run-locally)
+- [Observed CI Evidence](#-observed-ci-evidence)
+- [Evidence Interpretation](#-evidence-interpretation)
+- [Limitations](#️-limitations)
+- [See Also](#-see-also)
 
 ## 🗂️ Layout
 
@@ -98,7 +113,8 @@ These are the expectations in `manifest.json`, not observations.
 | `documented-check-without-read-data` | integrity | A plain `restic check` on the same corrupted repository exits 0 with "no errors were found": it does not read pack contents |
 | `measure-restore-and-data-age` | measure | Records restore duration, data age at the event and the lost file (`late/written-after-baseline.txt`); lab-only numbers |
 
-## ▶️ Run In CI
+<a id="️-run-in-ci"></a>
+## 🤖 Run In CI
 
 [`.github/workflows/recovery-lab.yml`](../../../../.github/workflows/recovery-lab.yml) runs on pull requests and pushes that touch this folder, the test module or the workflow, and on `workflow_dispatch`. It has `permissions: contents: read`, uses no secrets and requests no `id-token`. On `ubuntu-24.04` with Python 3.12 it does the following:
 
@@ -120,7 +136,7 @@ python3 -B -m unittest tools/tests/test_recovery_lab.py -v
 
 The first command downloads from GitHub. A local run writes `evidence_origin: local-observed`, and only CI output (`ci-observed`) is committed. `--isolate none` skips the namespace; the isolation probe then fails, as it should.
 
-## 📊 Observed CI Evidence
+## 🧾 Observed CI Evidence
 
 Evidence: [`evidence/ci-run-46244151474.json`](./evidence/ci-run-46244151474.json), downloaded from the `recovery-evidence-46244151474` artifact of [CI run 46244151474](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46244151474) (commit `fc03734`). Earlier runs gave the same 18 of 18 result: [46240939395](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240939395) on commit `7142e39`, before the simulator docstring correction, and [46240815742](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46240815742) on commit `eea3225`, with the looser expectations of that commit; its messages are what the current expectations pin.
 
@@ -174,16 +190,13 @@ Evidence: [`evidence/ci-run-46244151474.json`](./evidence/ci-run-46244151474.jso
 - **No identity or directory recovery.** Active Directory forest recovery and cloud identity backups are separate procedures; see the related files below.
 - **Single client.** The lab does not separate the backup client from an administrative client, which restic's documentation recommends for `forget` and `prune`.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Cybersecurity playbooks: ransomware incident](../../../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident): the response and recovery phases this lab supports
 - [Blue Team incident response (enhanced)](../../../../PlayBooks/BlueTeam_IncResp_Enhanced.md): recovery and evidence checklists
 - [Network intrusion response](../../../network_intrusion.md): eradication and recovery steps for a network-borne incident
 - [Software supply-chain tooling lab](../../../../ContainerSecurity/labs/supply-chain/README.md): the CI evidence layout this lab follows
-
----
-
-[⬅️ Incident Response index](../../../README.md) | [Master Index](../../../../README.md) | [🎯 Role Navigation](../../../../START_HERE.md) | [Legal Notice](../../../../LEGAL.md)
 
 ---
 

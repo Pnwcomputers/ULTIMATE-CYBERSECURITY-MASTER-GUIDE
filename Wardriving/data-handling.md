@@ -5,7 +5,8 @@ _Last reviewed: 2026-10-22_
 > [!CAUTION]
 > Treat **BSSID, SSID, time and GPS coordinates as potentially identifying location data**, and identify exactly what an outside service will receive before uploading. See [LEGAL.md](../LEGAL.md).
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Preserve useful authorized wireless-survey results without accidentally exposing private client locations, operator movements, organization network names or credentials.
 
@@ -75,7 +76,8 @@ sha256sum -c your-authorized-survey.csv.sha256
 - Revoke/rotate a token if accidentally published. Removing it from a new Git commit does not necessarily erase its Git history.
 - Do not put customer survey exports in a public repository or bug report.
 
-## Sources and related guides
+<a id="sources-and-related-guides"></a>
+## 📎 See Also & Sources
 
 - [Kismet WiGLE CSV logging](https://www.kismetwireless.net/docs/readme/logging/wiglecsv/)
 - [Kismet unified logs](https://www.kismetwireless.net/docs/readme/logging/kismetdb/)
@@ -84,4 +86,6 @@ sha256sum -c your-authorized-survey.csv.sha256
 
 ---
 
-[Back to Wardriving](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

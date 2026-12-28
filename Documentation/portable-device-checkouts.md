@@ -87,3 +87,9 @@ The Cerberus Dev Board is the hardware. Its ESP32-S3 manages the touchscreen and
 | Hak5 USB devices and Raspberry Pi Pico | Confirm device revision and inspect a harmless local test file on a disposable workstation before deploying to a managed bench. | [Hardware Hacking index](../HardwareHacking/README.md) · [Hak5 documentation](https://docs.hak5.org/) · [Official Raspberry Pi Pico docs](https://www.raspberrypi.com/documentation/microcontrollers/) |
 
 The [SD card reference](portable-device-sd-data.md) maps which media or exports belong to each platform. Record any missing artifact as a failed or unverified checkout in the [Cyberdeck evidence workflow](../Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md).
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -159,6 +159,12 @@ Use the [SBC, Firmware & Add-On Matrix](./sbc-radio-addon-compatibility.md) for 
 - [Aircrack-ng Guide](./Aircrack-ng_Commands.md), [Kismet Field Guide](../Wardriving/kismet.md), [Bluetooth/BLE Comparison](./bluetooth-radio-adapter-guide.md)
 - [WPA/PMKID Protocol Boundaries](./hcxtoolshashcat.md), [Wi-Fi Deauthentication Detection](./wifi-deauthentication-detection.md)
 
+## 📎 See Also
+
+- [Wardriving](../Wardriving/README.md)
+
 ---
 
-[Documentation Index](./README.md) | [Wardriving](../Wardriving/README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

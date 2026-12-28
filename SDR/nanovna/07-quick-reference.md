@@ -35,14 +35,14 @@ Collect checklists, conversion tables, formulas, presets, and troubleshooting re
 
 Find the relevant operating reminder quickly during a measurement session.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Working at the bench or reviewing the field checklist.
 - Looking up a formula, marker operation, or display format.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Pre-flight (every measurement)](#pre-flight-every-measurement)
 - [The 90-second calibration](#the-90-second-calibration)
@@ -352,3 +352,9 @@ More: [worked examples](09-worked-examples-by-band.md) · [special antenna types
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

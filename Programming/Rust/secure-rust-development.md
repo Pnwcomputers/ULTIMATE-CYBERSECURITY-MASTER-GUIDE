@@ -412,4 +412,6 @@ Add `cargo audit` or `cargo deny check` as a scheduled job so new advisories are
 
 ---
 
-[⬅️ Rust Section](./README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

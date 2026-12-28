@@ -121,7 +121,7 @@ The foundational, book-derived technical reference - key takeaways from 70+ prof
 ## 🏆 Goal
 A reader can execute a complete penetration test - from reconnaissance through reporting - using this file as the map and following its **Canonical reference** links to the maintained topic guides and playbooks, escalating to ENHANCED_MASTER_GUIDE.md or Tradecraft/ when they need PNWC-specific operational context or deep offensive tradecraft.
 
-## 📋 When to Use
+## 📋 When To Use
 As the primary technical reference during an engagement, when studying for OSCP/CEH/GPEN, or as the first stop before consulting the more specialized guides.
 
 
@@ -1364,7 +1364,8 @@ Overall Risk: [Critical/High/Medium/Low]
 
 # PART XI: TRADECRAFT REFERENCE
  
-## Overview
+<a id="overview"></a>
+## 🧭 Overview
  
 Operational tradecraft reference covering C2 frameworks, evasion techniques, living-off-the-land,
 OSINT methodology, network detection, and Active Directory - structured for both red team and blue
@@ -1498,7 +1499,8 @@ Invoke-AtomicTest T1071.004   # DNS C2               → network-detection.md
 
 *This comprehensive guide has been corrected with working internal navigation links.*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Repo index
 - [START_HERE.md](START_HERE.md) - Navigation guide for all sections
 - [ENHANCED_MASTER_GUIDE.md](ENHANCED_MASTER_GUIDE.md) - Enhanced version with PNWC operational experience
@@ -1506,4 +1508,7 @@ Invoke-AtomicTest T1071.004   # DNS C2               → network-detection.md
 - [cybersecurity_cliff_notes.md](cybersecurity_cliff_notes.md) - Quick command reference companion
 
 ---
-[⬅️ Back to Master Index](README.md) | [🎯 Role Navigation](START_HERE.md) | [Legal Notice](LEGAL.md)
+
+<!-- guide-footer -->
+[Master Index](./README.md) | [Start Here](./START_HERE.md) | [Documentation Index](./DOCUMENTATION_INDEX.md) | [Legal Notice](./LEGAL.md)
+<!-- /guide-footer -->

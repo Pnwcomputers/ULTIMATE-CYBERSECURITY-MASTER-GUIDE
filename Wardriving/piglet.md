@@ -9,7 +9,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [Piglet by Hamspiced](https://github.com/Hamspiced/piglet) combines ESP32 Wi-Fi
 surveying, GPS, SD WiGLE CSV logs and a local WebUI. It includes distinct mesh
@@ -71,7 +72,8 @@ Piglet's ordinary survey observations are **not automatically attacks**. An owne
 
 **Wireshark:** a supported 802.11 monitor source can decode `wlan.fc.type_subtype == 0x08` (beacons), but its capture channel, RSSI and antenna placement limit coverage. Do not infer a threat from a matching SSID alone. Follow [Wireshark Master Filters](../Documentation/wireshark-master-filters.md), [Counter-Surveillance](../Documentation/counter-surveillance-wireless-threats.md) and [Hardware/Board Compatibility](../Documentation/sbc-radio-addon-compatibility.md).
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Symptom | First Checks |
 |---|---|
@@ -80,7 +82,8 @@ Piglet's ordinary survey observations are **not automatically attacks**. An owne
 | Unexpected upload | Boot-upload count, stored credentials, home-return, live/dock features and startup configuration; disable sharing before reconnecting. |
 | Missing 5 GHz | Confirm the C5 build and lawful channel plan; another XIAO model cannot add the missing radio band. |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -98,4 +101,6 @@ manifests and release notes before use; menu names and build requirements can ch
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

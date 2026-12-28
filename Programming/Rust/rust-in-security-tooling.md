@@ -126,7 +126,8 @@ ELF matching was not tested here. An author can rebuild the standard library wit
 | Authorized testing | RustScan, feroxbuster, RustHound-CE | [Active Directory Tradecraft](../../Tradecraft/active-directory.md) |
 | Supply chain & AppSec | cargo-audit, cargo-deny, cargo-vet | [Cargo, Crates & Supply-Chain Security](./cargo-crates-and-supply-chain.md) |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Rust Security Project Ideas](./project-ideas.md): build your own versions of these tools.
 - [Hands-On Rust Security Labs](./labs/README.md)
@@ -134,4 +135,6 @@ ELF matching was not tested here. An author can rebuild the standard library wit
 
 ---
 
-[⬅️ Rust Section](./README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

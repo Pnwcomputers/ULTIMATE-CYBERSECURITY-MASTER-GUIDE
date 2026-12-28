@@ -82,7 +82,8 @@ Prioritize patch management, eliminating exposed management services, least-priv
 
 Check console/database version, workspace boundaries, module metadata, Ruby dependencies and logs. Review routing or NAT inconsistencies without changing production firewall policy. Avoid installing arbitrary payload modules, disabling endpoint security, or running exploit scripts to troubleshoot a connectivity error.
 
-## Related Guides & Official Sources
+<a id="related-guides--official-sources"></a>
+## 📎 See Also & Sources
 
 - [Master Guide: Metasploit Framework Mastery](../ultimate_cybersecurity_master_guide.md#metasploit-framework-mastery) (beginner lab walkthrough)
 - [Defender checklist: Metasploit and Remote Administration Tools](../advanced_techniques_supplement.md#metasploit-and-remote-administration-tools)
@@ -93,4 +94,6 @@ Check console/database version, workspace boundaries, module metadata, Ruby depe
 
 ---
 
-[Tradecraft Index](./README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

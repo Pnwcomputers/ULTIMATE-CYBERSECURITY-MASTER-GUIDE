@@ -24,7 +24,7 @@ No unhandled exception reaches a client, no error path grants access or half-com
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 - [Fail Closed](#fail-closed)
 - [Problem Details: RFC 9457](#problem-details-rfc-9457)
 - [Last-Resort Handler](#last-resort-handler)
@@ -158,16 +158,19 @@ In Python, `%r` formatting (as in the handler above) escapes CR and LF in the lo
 - [OWASP ASVS 5.0.0 V16 Security Logging and Error Handling](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md)
 - [OWASP Error Handling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html) · [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#logging-errors--monitoring): error handling and logging cheat sheets
 - [OWASP Top 10:2025 deep-dive](owasp-top-10.md)
 - [API authorization](api-authorization.md)
 - [Incident response playbooks](../PlayBooks/cybersecurity_playbooks.md)
-
-## Related Files
 - [README.md](README.md) - Web Application Security index
 - [labs/secure-api/impl/fixed_api.py](labs/secure-api/impl/fixed_api.py) - `handle`, `get_report`
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Lab cases and CI evidence
 
 ---
-[⬅️ Web Application Security index](README.md) | [Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

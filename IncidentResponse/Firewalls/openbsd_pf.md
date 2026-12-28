@@ -30,7 +30,7 @@ Walks from the PF evaluation model up through progressively harder deployments: 
 ## 🏆 Goal
 Enable an operator to reason about a ruleset rather than copy-paste one — to design a redundant, self-defending, observable network edge and understand *why* every line is there.
 
-## 📋 When to Use
+## 📋 When To Use
 - Standing up a new OpenBSD/FreeBSD firewall, NAT gateway, or DMZ segment from scratch
 - Adding high availability (CARP + pfsync) or load balancing (relayd) to an existing edge
 - Building adaptive defenses against brute-force, floods, or spam
@@ -39,7 +39,7 @@ Enable an operator to reason about a ruleset rather than copy-paste one — to d
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [The Mental Model](#-the-mental-model)
@@ -57,7 +57,7 @@ Enable an operator to reason about a ruleset rather than copy-paste one — to d
 
 ---
 
-## 🎯 Overview
+## 🧭 Overview
 
 PF is the OpenBSD packet filter: a single, readable `/etc/pf.conf` drives stateful filtering, NAT, redirection, queueing, and normalization. This guide targets **modern OpenBSD (6.x / 7.x)** and calls out FreeBSD's forked PF inline.
 
@@ -935,7 +935,8 @@ Prefer these primary sources over any third-party blog (this one included), and 
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../IncidentResponse/log_agg.md](../log_agg.md) - Point pflow/NetFlow and pflog output into the SIEM described here
 - [../IncidentResponse/network_intrusion.md](../network_intrusion.md) - PF is the enforcement layer for the wireless/rogue-AP response procedures
 - [../Documentation/wireshark.md](../../Documentation/wireshark.md) - Analyze the pcap that pflog0 produces
@@ -963,3 +964,9 @@ Prefer these primary sources over any third-party blog (this one included), and 
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

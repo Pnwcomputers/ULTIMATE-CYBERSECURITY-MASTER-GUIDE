@@ -15,7 +15,8 @@ extension board.
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 - [Hardware Overview](#hardware-overview)
 - [Choosing Your OS: Kali vs Trixie](#choosing-your-os-kali-vs-trixie)
@@ -39,7 +40,7 @@ extension board.
 - [aiov2_ctl: Full Command Reference](#aiov2_ctl-full-command-reference)
 - [Meshtastic Web Interface](#meshtastic-web-interface)
 - [Boot Automation](#boot-automation)
-- [Troubleshooting](#troubleshooting)
+- [Troubleshooting](#-troubleshooting)
 - [Resources and Links](#resources-and-links)
 
 ---
@@ -66,7 +67,7 @@ functioning, GPIO power control operational, and WiFi/LAN pentesting tooling ins
 pitfalls (SD boot failures on old EEPROM, UART/RTC overlay mismatches) this guide's troubleshooting section already
 documents.
 
-## 📋 When to Use
+## 📋 When To Use
 When building or repairing a CM5-based uConsole from scratch, or when a specific step (e.g., Meshtastic not
 starting, GPS not getting a fix, CM5 lite SD card not booting) needs a manual fix outside of running the automation
 script.
@@ -203,7 +204,7 @@ images to fail to boot.
 > sync
 > ```
 
-> **CM5 lite SD card boot issue:** If you have a CM5 lite and the SD card won't boot, you likely need an EEPROM update. See [Troubleshooting → CM5 lite SD boot fails](#troubleshooting) before getting frustrated - this is a known issue with a documented fix.
+> **CM5 lite SD card boot issue:** If you have a CM5 lite and the SD card won't boot, you likely need an EEPROM update. See [Troubleshooting → CM5 lite SD boot fails](#-troubleshooting) before getting frustrated - this is a known issue with a documented fix.
 
 ### First Boot
 
@@ -712,7 +713,8 @@ Verify with `sudo bash uConsole/scripts/uconsole-cm5-setup.sh --hw-check`.
 
 ---
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 ### CM5 lite SD card boot fails
 CM5 lite modules shipped with older EEPROMs may fail to boot from the SD card. You likely need an EEPROM update
@@ -787,8 +789,15 @@ For this PolKit error, inspect the session's authentication-agent configuration 
 * [Raspberry Pi: bootloader configuration (`BOOT_ORDER`, `PCIE_PROBE`)](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/raspberry-pi/eeprom-bootloader.adoc)
 * [Meshtastic: meshtasticd on Debian](https://meshtastic.org/docs/software/linux/installation/debian/)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - uConsole section index
 - [CM4-SETUP.md](CM4-SETUP.md) - CM4 module variant of this guide
 - [scripts/README.md](scripts/README.md) - Automated scripts to run after following this guide
 - [../SDR/sdr.md](../SDR/sdr.md) - Using the RTL-SDR built into the uConsole
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

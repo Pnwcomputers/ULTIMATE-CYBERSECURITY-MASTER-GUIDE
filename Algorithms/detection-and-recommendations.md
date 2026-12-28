@@ -146,7 +146,8 @@ Detection and cryptography intersect in multiple distinct ways: **cryptographic 
 
 The [offline lab guide](./labs.md) provides runnable examples for some of these concepts. For production-grade IDS operation, use the existing [Wazuh Guide](../IncidentResponse/SIEM/wazuh.md), [Snort 3 Guide](../IncidentResponse/IDS%26IPS/snort.md), [nzyme Guide](../IncidentResponse/IDS%26IPS/nzyme_wids.md), and [NetAlertX](../Documentation/netalertx-device-discovery-monitoring.md).
 
-## Sources & See Also
+<a id="sources--see-also"></a>
+## 📎 See Also & Sources
 
 | Reference | What To Verify |
 |---|---|
@@ -158,4 +159,6 @@ The [offline lab guide](./labs.md) provides runnable examples for some of these 
 
 ---
 
-[Algorithm Index](./README.md) | [Main Index](../README.md) | [Legal](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -4,20 +4,6 @@
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-## 🎯 Purpose
-Index of the PDF reference library - curated security PDFs, cheat sheets, and reference guides organized by topic for offline access during engagements, training, and research.
-
-## ⚙️ Function
-Indexes categorized PDFs covering: penetration testing methodology, CTF reference sheets, network protocols, exploit development, malware analysis, compliance frameworks (NIST, PCI-DSS, ISO 27001), tool manuals, and course materials - maintained as locally accessible offline references.
-
-## 🏆 Goal
-Provide organized offline access to security references for study and reference. These PDFs are third-party or archival materials and may contain outdated commands, vulnerabilities, or legal guidance; verify important details against current primary sources before relying on them.
-
-## 📋 When To Use
-- Preparing for an engagement and downloading relevant offline references
-- Finding a specific technical PDF (protocol specs, exploit technique papers, tool manuals)
-- Building an offline security library for training or certification preparation
-
 <div align="center">
 
 **Organized collection of cybersecurity reference materials, cheat sheets, and technical guides**
@@ -32,20 +18,43 @@ Provide organized offline access to security references for study and reference.
 
 ---
 
-## 📋 Table Of Contents
+## 🎯 Purpose
+
+Index of the PDF reference library - curated security PDFs, cheat sheets, and reference guides organized by topic for offline access during engagements, training, and research.
+
+## ⚙️ Function
+
+Indexes categorized PDFs covering: penetration testing methodology, CTF reference sheets, network protocols, exploit development, malware analysis, compliance frameworks (NIST, PCI-DSS, ISO 27001), tool manuals, and course materials - maintained as locally accessible offline references.
+
+## 🏆 Goal
+
+Provide organized offline access to security references for study and reference. These PDFs are third-party or archival materials and may contain outdated commands, vulnerabilities, or legal guidance; verify important details against current primary sources before relying on them.
+
+## 📋 When To Use
+
+- Preparing for an engagement and downloading relevant offline references
+- Finding a specific technical PDF (protocol specs, exploit technique papers, tool manuals)
+- Building an offline security library for training or certification preparation
+
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [PDF Library Contents](#-pdf-library-contents)
 - [Source Register](#-source-register)
 - [Document Categories](#️-document-categories)
-- [How to Use These Resources](#-how-to-use-these-resources)
+- [How To Use These Resources](#-how-to-use-these-resources)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Contributing](#-contributing)
 - [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [Best Practices Summary](#-best-practices-summary)
+- [Feedback & Support](#-feedback--support)
+- [Acknowledgments](#-acknowledgments)
+- [Review Notes (2026-11-19)](#-review-notes-2026-11-19)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 This directory contains **curated PDF reference materials, cheat sheets, and technical guides** for cybersecurity professionals, penetration testers, security researchers, and students. These documents provide quick reference information and in-depth technical guidance for various security domains.
 
@@ -58,8 +67,6 @@ This directory contains **curated PDF reference materials, cheat sheets, and tec
 - 🌍 Web application security testing
 - 📡 Wireless security and WiFi hacking
 - 🔐 SSH and remote access security
-
----
 
 ## 📂 PDF Library Contents
 
@@ -121,8 +128,6 @@ This directory contains **curated PDF reference materials, cheat sheets, and tec
 |-----|-------------|------------|
 | **[docker-pen-test.pdf](./docker-pen-test.pdf)** | Docker container penetration testing techniques | Container Security |
 
----
-
 ## 📜 Source Register
 
 Every PDF here was written by someone else and is kept as an offline study copy. **None of them
@@ -158,8 +163,6 @@ _Last reviewed: 2026-12-07_
 **Rights holders:** if one of these files is yours and you would like it credited differently or
 removed, open a [verification finding](../.github/ISSUE_TEMPLATE/verification_finding.md) issue.
 Files whose author stays unknown are candidates for replacement with a link to an original source.
-
----
 
 ## 🗂️ Document Categories
 
@@ -355,8 +358,6 @@ Files whose author stays unknown are candidates for replacement with a link to a
 - Cloud-native security
 - Kubernetes security
 
----
-
 ## 📖 How To Use These Resources
 
 ![Safe reference flow for archived security PDFs: establish provenance and integrity, inspect without executing embedded content, cross-check current claims, and cite limitations](../assets/diagrams/pdf-safe-reference-use-flow.svg)
@@ -450,8 +451,6 @@ Security Hardening:
    └─> Validate security controls
    └─> Test defensive posture
 ```
-
----
 
 ## ⚠️ Security & Legal Disclaimer
 
@@ -779,8 +778,6 @@ These PDF documents contain ATTACK TECHNIQUES that can:
 To the extent permitted by law, total liability shall not exceed
 the amount paid for these materials (zero for free distribution).
 
----
-
 ## 🤝 Contributing
 
 ### How To Contribute PDF Resources
@@ -818,8 +815,6 @@ We welcome high-quality PDF contributions from security professionals.
 - Zero-trust architecture testing
 - DevSecOps security references
 
----
-
 ## 📚 Resources
 
 ### Certification Preparation
@@ -847,8 +842,6 @@ We welcome high-quality PDF contributions from security professionals.
 - **TryHackMe**: https://tryhackme.com/
 - **PortSwigger Web Security Academy**: https://portswigger.net/web-security
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -867,8 +860,6 @@ We welcome high-quality PDF contributions from security professionals.
 - [SANS Institute](https://www.sans.org/)
 - [NIST Cybersecurity](https://www.nist.gov/cyberframework)
 
----
-
 ## 📊 Repository Statistics
 
 ```
@@ -878,8 +869,6 @@ We welcome high-quality PDF contributions from security professionals.
 👥 Maintained by: Pacific Northwest Computers (PNWC)
 📝 Status: Active Library
 ```
-
----
 
 ## 🎓 Best Practices Summary
 
@@ -906,8 +895,6 @@ We welcome high-quality PDF contributions from security professionals.
 - ✅ Maintain professional standards
 - ✅ Continue education and training
 
----
-
 ## 💬 Feedback & Support
 
 ### Questions Or Issues?
@@ -923,8 +910,6 @@ We welcome high-quality PDF contributions from security professionals.
 - Suggest additional categories
 - Share complementary materials
 - Help improve documentation quality
-
----
 
 ## 🌟 Acknowledgments
 
@@ -944,37 +929,8 @@ We welcome high-quality PDF contributions from security professionals.
 
 **Thank you for responsible security research and ethical hacking.**
 
----
-
-<div align="center">
-
-**📖 Use These Resources Responsibly: Authorization is Required**
-
-*Knowledge is power - use it ethically and legally.*
-
-**Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
-
-**Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
-
----
-
-⚠️ **CRITICAL: These PDFs contain ATTACK TECHNIQUES - Written authorization REQUIRED** ⚠️
-
-⚠️ **Unauthorized activity may violate law, contract, or policy depending on conduct, authorization, and jurisdiction. Obtain the authorization required for your activity and follow the agreed scope.** ⚠️
-
-⚠️ **ALWAYS obtain explicit written authorization before using any technique** ⚠️
-
-⭐ **Star this repo if you find it useful!** ⭐
-
-</div>
-
-## Related Files
-- [../README.md](../README.md) - Main repo index
-- [../ENHANCED_MASTER_GUIDE.md](../ENHANCED_MASTER_GUIDE.md) - Enhanced master guide with deep-dive references
-- [../START_HERE.md](../START_HERE.md) - Starting point for the entire guide
-
-
-## Review notes (2026-11-19)
+<a id="review-notes-2026-11-19"></a>
+## 📝 Review Notes (2026-11-19)
 
 These PDFs are imported third-party reference material. The source PDFs have not been modified; use the notes here to avoid treating risky, outdated, or unverified examples as ready-to-run guidance. Perform offensive work only in explicitly authorized environments, and verify commands and tool status against current primary sources.
 
@@ -1005,6 +961,37 @@ The repository contains 20 PDFs, with 18 in this folder and two in `Documentatio
 embedded text for five references, OCR for the 14-page OSCP sheet, and rendered pages for the nine-page
 React sheet. Commands in the PDFs were not executed. See the [repository review log](../Repo-Reports/REVIEW_2026-11-19.md)
 for the scope and limits of the review.
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [../README.md](../README.md) - Main repo index
+- [../ENHANCED_MASTER_GUIDE.md](../ENHANCED_MASTER_GUIDE.md) - Enhanced master guide with deep-dive references
+- [../START_HERE.md](../START_HERE.md) - Starting point for the entire guide
+
+---
+
+<div align="center">
+
+**📖 Use These Resources Responsibly: Authorization is Required**
+
+*Knowledge is power - use it ethically and legally.*
+
+**Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
+
+**Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
+
+---
+
+⚠️ **CRITICAL: These PDFs contain ATTACK TECHNIQUES - Written authorization REQUIRED** ⚠️
+
+⚠️ **Unauthorized activity may violate law, contract, or policy depending on conduct, authorization, and jurisdiction. Obtain the authorization required for your activity and follow the agreed scope.** ⚠️
+
+⚠️ **ALWAYS obtain explicit written authorization before using any technique** ⚠️
+
+⭐ **Star this repo if you find it useful!** ⭐
+
+</div>
 
 ---
 

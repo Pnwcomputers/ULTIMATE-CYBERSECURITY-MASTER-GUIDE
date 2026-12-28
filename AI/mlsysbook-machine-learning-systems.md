@@ -139,13 +139,15 @@ Do not cite Volumes III or IV while the author's do-not-cite notice stands.
 - Chapter addresses were confirmed against the Volume I and II sitemaps on the review date. Volume III and IV links point to source folders on the `dev` branch and will break if upstream renames them.
 - The textbook is an engineering reference, not a security standard. For threat taxonomies and control requirements use [MITRE ATLAS](https://atlas.mitre.org) and the NIST and OWASP material linked from the [AI hub](README.md#-resources).
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [harvard-edge/cs249r_book](https://github.com/harvard-edge/cs249r_book) - source repository, license files and component guides
 - [mlsysbook.ai](https://mlsysbook.ai) - published volumes and companion sites
 - [MIT Press: Introduction to Machine Learning Systems](https://mitpress.mit.edu/9780262058889/introduction-to-machine-learning-systems/) - print edition of Volume I
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [AI Hub](README.md) - section index and the AI Development & Model Engineering roadmap
 - [Offensive AI](offensive_ai.md) - AI systems as an attack surface
@@ -156,4 +158,6 @@ Do not cite Volumes III or IV while the author's do-not-cite notice stands.
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

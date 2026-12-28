@@ -30,14 +30,14 @@ Walk through standards, calibration steps, saved slots, reference planes, and dr
 
 Measure at a known reference plane with correction and validation recorded.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Preparing a new frequency span or cable arrangement.
 - Diagnosing unexpected readings or restoring a saved calibration.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [3.1 Why calibration is not optional](#31-why-calibration-is-not-optional)
 - [3.2 The calibration plane](#32-the-calibration-plane)
@@ -489,3 +489,9 @@ Ninety seconds once it's muscle memory.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

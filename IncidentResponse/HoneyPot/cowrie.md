@@ -25,7 +25,7 @@ Covers the current, simplified pip-based install path, listening on port 22 with
 ## 🏆 Goal
 Get Cowrie capturing full attacker sessions reliably, understanding what makes it meaningfully different from a low-interaction honeypot like [OpenCanary](./opencanary.md) — and why that difference is worth the extra install complexity for forensic/research purposes.
 
-## 📋 When to Use
+## 📋 When To Use
 - You want to see *what an attacker actually does* after a successful-looking login, not just that they tried
 - Building a dataset of real-world SSH brute-force credentials and post-auth behavior
 - An earlier attempt at Cowrie failed via `git clone` producing an incomplete repository — the pip path below sidesteps that entirely
@@ -33,7 +33,7 @@ Get Cowrie capturing full attacker sessions reliably, understanding what makes i
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Cowrie vs. a Low-Interaction Honeypot](#-cowrie-vs-a-low-interaction-honeypot)
 - [Deployment Workflow](#-deployment-workflow)
@@ -278,7 +278,8 @@ For forwarding Cowrie's output elsewhere, the project ships ready-made integrati
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Honeypots/README.md](readme.md) - Sub-section index and platform comparison
 - [Honeypots/opencanary.md](./opencanary.md) - The lower-interaction honeypot this guide is a step up from
 - [Honeypots/tpot.md](./tpot.md) - T-Pot bundles Cowrie as one of its 20+ honeypots, if you want it alongside many others
@@ -298,3 +299,9 @@ For forwarding Cowrie's output elsewhere, the project ships ready-made integrati
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

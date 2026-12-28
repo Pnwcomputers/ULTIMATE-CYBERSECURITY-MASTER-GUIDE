@@ -1,16 +1,12 @@
-<p align="center">
-  <img src="./images/gps-cradle-assembly.png" alt="OpenSCAD GPS cradle example: sleeve, GPS pod, SMA bulkhead and snap-on lid around a ghosted T-Embed handset" width="600"/>
-</p>
-
 # 🧩 OpenSCAD Functional Design & Prototyping Guide
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
 <!-- /section-navigation -->
 
-_Last reviewed: 2026-11-14_
-
 <div align="center">
+
+<img src="./images/gps-cradle-assembly.png" alt="OpenSCAD GPS cradle example: sleeve, GPS pod, SMA bulkhead and snap-on lid around a ghosted T-Embed handset" width="600"/>
 
 **Code-first CAD for printable cases, adapters, mounts, replacement parts and new gear**
 
@@ -22,7 +18,9 @@ _Last reviewed: 2026-11-14_
 
 </div>
 
-**Navigate:** [Main Guide](../../README.md) · [Start Here](../../START_HERE.md) · [CAD Index](../README.md) · [All Documentation](../../DOCUMENTATION_INDEX.md)
+---
+
+_Last reviewed: 2026-11-14_
 
 ## 🎯 Purpose
 
@@ -31,16 +29,34 @@ A practical path from "I need a bracket for this radio" to a part that fits the 
 > [!TIP]
 > **Why bother?** Design skills turn a 3D printer into a repair shop and prototyping lab: replacement clips and covers, protective cases, mounts, jigs and function-expanding accessories, plus your own inventions. See [Why CAD Skills and a Capable 3D Printer Belong Together](../README.md#-why-cad-skills-and-a-capable-3d-printer-belong-together).
 
-## 📋 When to Use
+## ⚙️ Function
+
+Seven numbered guides cover the language, project structure, mockups and fit checks, a full tutorial, design for printing, shortcuts and mechanical movements. Two example projects include their source files and check scripts.
+
+## 🏆 Goal
+
+Produce a parametric design that passes its own checks in software, then prove the fit with a small test print.
+
+## 📋 When To Use
 
 - Designing a **case, cradle or holster** for field hardware (handhelds, SDRs, dev boards, battery packs)
 - Making an **adapter** (antenna bracket, mount plate, connector panel) or a **replacement part** (battery door, clip, knob)
 - Checking whether a new module, connector or cable **will physically fit** before you buy, cut or print
 - Building a reusable, **parametric** design others can adjust from the Customizer
 
----
+## 📑 Table Of Contents
 
-## Start Here
+- [Start Here](#-start-here)
+- [Example Projects](#-example-projects)
+- [Learning Routes](#️-learning-routes)
+- [Quick Start](#-quick-start)
+- [The Core Workflow](#-the-core-workflow)
+- [Section Conventions](#-section-conventions)
+- [Verification Record (2026-11-14)](#-verification-record-2026-11-14)
+- [See Also](#-see-also)
+
+<a id="start-here"></a>
+## 🚀 Start Here
 
 | Resource | What It Provides |
 |---|---|
@@ -52,14 +68,16 @@ A practical path from "I need a bracket for this radio" to a part that fits the 
 | **[06 · Keyboard & Mouse Cheat Sheet](./06-keyboard-shortcuts.md)** | Printable one-page sheet (SVG/PNG) plus tables of the most-used shortcuts, verified against the OpenSCAD source |
 | **[07 · Mechanical Movements](./07-mechanical-movements.md)** | Gears, racks, ratchets, Geneva indexing, cams, worms, crank-sliders, toggles and a mangle rack, after Brown's *507 Mechanical Movements* (1868), with design math, assertions and clash sweeps |
 
-## Example Projects
+<a id="example-projects"></a>
+## 🧰 Example Projects
 
 | Project | Files | Highlights |
 |---|---|---|
 | [T-Embed CC1101 + GT-U7 GPS Cradle](./examples/gps-cradle/README.md) | `gps_cradle.scad`, `tutorial_steps.scad`, `lib/`, `check.sh` | Offset-ladder enclosure, hardware mockups, D-flat SMA hole, PCB side latches, snap lid, two-color inlay, clash test, gauges |
 | [Mechanical Movements](./examples/mechanical-movements/README.md) | Eight demo `.scad` files, presets, `lib/`, `check.sh`, [`check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) | Webcam shutter, one-way seal spool, token carousel, cam latch, antenna worm axis, button-press rig, pogo-pin clamp, card shuttle; animated previews and phase-swept clash tests |
 
-## Learning Routes
+<a id="learning-routes"></a>
+## 🗺️ Learning Routes
 
 | Goal | Recommended Route |
 |---|---|
@@ -70,9 +88,8 @@ A practical path from "I need a bracket for this radio" to a part that fits the 
 | **Automate exports / checks** | [Command-Line Export](./02-project-structure.md#command-line-export--automation) → [`check.sh`](./examples/gps-cradle/check.sh) |
 | **Make something that moves** | [Mechanical Movements](./07-mechanical-movements.md) → [How the Examples Are Built](./07-mechanical-movements.md#how-the-examples-are-built) → [Printing Moving Parts](./07-mechanical-movements.md#printing-moving-parts) |
 
----
-
-## Quick Start
+<a id="quick-start"></a>
+## ⚡ Quick Start
 
 1. **Install OpenSCAD** from [openscad.org/downloads](https://openscad.org/downloads.html). As of this review, the official downloads page lists 2021.01 as the stable release, alongside newer 2026.11 release-candidate and development builds. Check [OpenSCAD Downloads](https://openscad.org/downloads.html) and [official releases](https://github.com/openscad/openscad/releases) at installation time rather than relying on a fixed release-date claim. The optional Manifold rendering backend, UI controls and export behavior depend on the installed build; the examples were tested with 2021.01 and should be rechecked against any newer build.
 2. **Open** [`examples/gps-cradle/tutorial_steps.scad`](./examples/gps-cradle/tutorial_steps.scad), then **Window → Customizer**, and move the `step` slider.
@@ -84,9 +101,8 @@ cd CAD/OpenSCAD/examples/gps-cradle
 ./check.sh            # design checks + STL export + clash test
 ```
 
----
-
-## The Core Workflow
+<a id="the-core-workflow"></a>
+## 🔁 The Core Workflow
 
 ```text
  measure ─► 2D plan ─► offset ladder ─► slabs ─► cutters ─► mockups ─► checks ─► coupons ─► print
@@ -103,9 +119,8 @@ cd CAD/OpenSCAD/examples/gps-cradle
 5. **Check** with assertions, an automatic clash test and section views.
 6. **Print coupons** (a gauge slice, a hole ladder) before the full part, then update parameters.
 
----
-
-## Section Conventions
+<a id="section-conventions"></a>
+## 📐 Section Conventions
 
 | Convention | Detail |
 |---|---|
@@ -118,8 +133,6 @@ cd CAD/OpenSCAD/examples/gps-cradle
 
 > [!NOTE]
 > **Physical testing status:** the GPS cradle and mechanical-movements examples are verified in software (they render, export and pass their clash tests and assertions), not physically printed. Dimensions marked "measure yours" are vendor or estimated values. Print the gauge coupons and record your results before relying on a fit.
-
----
 
 ## ✅ Verification Record (2026-11-14)
 
@@ -136,9 +149,8 @@ cd CAD/OpenSCAD/examples/gps-cradle
 | Mechanical-movements examples | [`cad-mechanisms` workflow](../../.github/workflows/cad-mechanisms.yml): `check.sh` on Ubuntu 24.04 with `openscad` 2021.01-6build4, plus [`check_mechanisms_math.py`](../../tools/check_mechanisms_math.py) (see [07 · Verification Record](./07-mechanical-movements.md#verification-record), 2026-11-29) | Pass in [CI run 46311702157](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46311702157): 17 configurations, 25 exports, 39 of 39 clash checks empty (the mangle shuttle has no clash test), 3 negative controls detected |
 | Physical prints | **Not yet performed** | Record printer, material and result here after test printing |
 
----
-
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [CAD & 3D Printing index](../README.md)
 - [Hardware Hacking](../../HardwareHacking/README.md) · [SDR & RF](../../SDR/README.md) · [Wardriving](../../Wardriving/README.md) · [PNWC Cyberdeck](../../Cyberdeck/README.md) · [uConsole](../../uConsole/README.md): the gear these designs carry

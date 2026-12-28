@@ -24,7 +24,7 @@ Session IDs and refresh tokens are unguessable, change at every login, expire on
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 - [Lifecycle at a Glance](#lifecycle-at-a-glance)
 - [Create: Session IDs](#create-session-ids)
 - [Transport: Cookie Attributes](#transport-cookie-attributes)
@@ -165,16 +165,19 @@ The lab injects a fake clock so the timeout tests run in milliseconds. Its sessi
 - [RFC 9700 §4.14](https://www.rfc-editor.org/rfc/rfc9700#section-4.14) · [RFC 7009](https://www.rfc-editor.org/rfc/rfc7009) · [RFC 7662](https://www.rfc-editor.org/rfc/rfc7662)
 - [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#browser-session--front-end-security): session, cookie theft, CSRF and header cheat sheets
 - [OAuth & OIDC implementation](oauth-oidc-implementation.md)
 - [Token theft & session revocation](../Cloud/Identity/token-theft-and-session-revocation.md): AiTM cookie theft and per-provider revocation
 - [OWASP Top 10:2025 A07](owasp-top-10.md#a07-authentication-failures)
-
-## Related Files
 - [README.md](README.md) - Web Application Security index
 - [labs/secure-api/impl/fixed_api.py](labs/secure-api/impl/fixed_api.py) - `login`, `_session`, `logout`, `token_refresh`
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Lab cases and CI evidence
 
 ---
-[⬅️ Web Application Security index](README.md) | [Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -137,11 +137,15 @@ Sources: [Campbell Scientific: RS-232 and RS-485 distances](https://s.campbellsc
 | **Commercial** | HDBaseT or AV-over-IP for rooms over a few metres; balanced audio throughout; document HDCP topology; separate AV VLANs; 70/100 V speaker systems for paging and background music |
 | **Server room** | IP-based KVM or out-of-band management (iDRAC/iLO/IPMI) instead of long video runs; serial console servers for network gear; label every console cable |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Cable Selection & Signal Integrity: video, audio and peripheral data](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md#4-video-audio-and-peripheral-data)
 - [Circuit design: USB, USB-C, Thunderbolt and Lightning](../HardwareHacking/CircuitDesign/README.md#usb-usb-c-thunderbolt--lightning)
 - [Power, Signal Loss & Amplification: video and audio boosters](./power-signal-loss-and-amplification.md#repeaters-extenders--converters)
 
 ---
-[⬅️ Cabling Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

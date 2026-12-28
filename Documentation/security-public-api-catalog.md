@@ -181,3 +181,9 @@ flowchart LR
 - Source catalog: [public-apis/public-apis](https://github.com/public-apis/public-apis), [MIT license](https://github.com/public-apis/public-apis/blob/master/LICENSE). Provider APIs have **separate** terms.
 - Priority official sources: [NVD](https://nvd.nist.gov/developers/vulnerabilities), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [URLhaus](https://urlhaus.abuse.ch/api/), [VirusTotal](https://docs.virustotal.com/docs/api-overview), [urlscan.io](https://docs.urlscan.io/), [Cloudflare DoH](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/), [GreyNoise](https://docs.greynoise.io/docs/using-the-greynoise-community-api).
 - **Verification limits:** providers/doc links were reviewed selectively; API live responses, costs, quota entitlements and data-processing terms were not tested across every provider. No account was created, key used, API scheduled, file uploaded or client asset scanned for this change.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

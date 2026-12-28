@@ -83,3 +83,9 @@ Keep previous signed known-good releases and documented migrations. Roll back on
 [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) · [Workflow artifacts](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts) · [Python publishing guide](https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/) · [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) · [PyPI attestations](https://docs.pypi.org/attestations/producing-attestations/)
 
 [CI/CD threat model](../../ContainerSecurity/ci-cd-threat-model-and-github-actions.md) · [SBOM](../../ContainerSecurity/sbom-and-dependency-analysis.md) · [Signing and provenance](../../ContainerSecurity/signing-and-provenance.md) · [Project playbooks](project-playbooks.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

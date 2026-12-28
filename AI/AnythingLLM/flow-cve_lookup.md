@@ -11,7 +11,7 @@ The flow below requests NVD CVE API 2.0 JSON, then asks an LLM to draft analysis
 ## 🏆 Goal
 Rapidly contextualize a CVE during engagement scoping, vulnerability scanning triage, or threat intelligence research without manually navigating multiple databases.
 
-## 📋 When to Use
+## 📋 When To Use
 Triaging scanner output during a vulnerability assessment; researching a CVE found in a target's environment; building remediation priority recommendations. **Do not use an LLM-only flow as evidence of an affected product, available patch, or active exploitation.** The flow sends `system_context` and retrieved CVE data to the configured LLM. Minimize context; omit hostnames, IP addresses, customer identifiers, credentials, and sensitive log excerpts unless the chosen model/provider is approved for that data classification.
 
 ## Evidence & Verification Gate
@@ -508,7 +508,8 @@ Timeline: Owner-set under the applicable vulnerability-management policy after v
 
 ---
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
@@ -602,14 +603,14 @@ Ubuntu: https://ubuntu.com/security/${cve_id}
 
 ---
 
-## Related Flows
+<a id="related-flows"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - **NmapAnalyzer** - Discover services and potential CVEs
 - **VulnReportGenerator** - Document CVE findings
 - **ThreatIntelCheck** - Correlate with threat intelligence
 - **BreachChecker** - Check if CVE led to breaches
-
-## Related Files
 - [README.md](README.md) - AnythingLLM AgentFlow index
 - [flow-nmap_analyzer.md](flow-nmap_analyzer.md) - Nmap findings that trigger CVE lookups
 - [flow-vulnreport_gen.md](flow-vulnreport_gen.md) - CVE data feeds into vulnerability reports
@@ -634,3 +635,9 @@ flowchart LR
     G --> H[Record sources, retrieval time, and verified findings]
     H --> I[Set priority and deadline under local policy]
 ```
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

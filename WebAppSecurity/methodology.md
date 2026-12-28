@@ -22,14 +22,14 @@ API and GraphQL testing, and reporting. Complements the
 Enable a tester to run a consistent, thorough web assessment that maps findings to
 OWASP/CWE with reproducible evidence and actionable remediation.
 
-## 📋 When to Use
+## 📋 When To Use
 - Executing an authorized web application or API penetration test
 - Standardizing a team's web testing workflow and tooling
 - Preparing a scoped methodology for a client engagement
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Phase 0: Scoping & Rules of Engagement](#phase-0-scoping--rules-of-engagement)
 - [Phase 1: Reconnaissance & Mapping](#phase-1-reconnaissance--mapping)
@@ -459,7 +459,8 @@ flowchart LR
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [WebAppSecurity/owasp-cheat-sheet-series.md](./owasp-cheat-sheet-series.md#finding--fix-quick-lookup) - OWASP Cheat Sheet Series: remediation reference for each finding type
 - [README.md](README.md) - Web Application Security section index
 - [owasp-top-10.md](owasp-top-10.md) - the risk classes this methodology tests for
@@ -477,4 +478,6 @@ flowchart LR
 
 ---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

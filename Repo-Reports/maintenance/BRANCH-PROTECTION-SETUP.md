@@ -34,6 +34,13 @@ Rule settings live in GitHub's repository security administration, not in versio
 
 References: [GitHub: Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), [Creating rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository), [Troubleshooting required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
 
+## 📎 See Also
+
+- [Maintenance Operations](REPOSITORY-MAINTENANCE-OPERATIONS.md)
+- [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md)
+
 ---
 
-[Maintenance Operations](REPOSITORY-MAINTENANCE-OPERATIONS.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) · [Main Index](../../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -40,7 +40,7 @@ Connect six practical areas of security engineering:
 
 Enable blue team practitioners to trace a security event from its source through parsing, enrichment, transport, and storage—and explain how the system handles trust, errors, replay, and configuration changes.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Learning the infrastructure behind security telemetry and SIEM ingestion.
 - Building a homelab pipeline before adapting it to an operational environment.
@@ -61,7 +61,7 @@ Enable blue team practitioners to trace a security event from its source through
 
 <a id="table-of-contents"></a>
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [🎯 1. Understand the Complete System](#1-understand-the-complete-system)
 - [🧪 2. Prepare the Lab](#2-prepare-the-lab)
@@ -1214,3 +1214,9 @@ Official documentation links appear beside the relevant concepts and commands th
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

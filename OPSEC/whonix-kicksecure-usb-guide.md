@@ -31,7 +31,7 @@ Walk through trusted downloads, a two-drive installation, host maintenance, VM d
 
 Produce a repeatable external-drive setup whose boot independence, storage placement, network routing, and chosen persistence mode have been checked — while keeping anonymity claims within what those checks can establish.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Building a portable privacy workstation on a conventional Intel/AMD x86-64 PC.
 - Keeping a research environment separate from an internal everyday operating system.
@@ -46,7 +46,7 @@ Produce a repeatable external-drive setup whose boot independence, storage place
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [🧭 1. Architecture and Protection Boundaries](#architecture)
 - [🧰 2. Equipment and Preparation](#equipment)
@@ -568,7 +568,8 @@ The linked project pages are the authority for changing release details. Capacit
 
 <a id="related-material"></a>
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 | Resource | Relationship |
 |---|---|
@@ -583,4 +584,6 @@ The linked project pages are the authority for changing release details. Capacit
 
 ---
 
-[⬅️ Back to Master Index](../README.md) | [🔒 OPSEC Index](./README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

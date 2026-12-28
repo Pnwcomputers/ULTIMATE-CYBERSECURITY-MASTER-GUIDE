@@ -24,14 +24,14 @@ Benchmark and NSA/CISA guidance.
 Let a reader assess a Kubernetes cluster methodically and recommend concrete
 hardening.
 
-## 📋 When to Use
+## 📋 When To Use
 - Authorized assessment or hardening of a Kubernetes cluster
 - Looking up K8s attack paths (RBAC abuse, privileged pods, exposed API/kubelet)
 - Building a cluster hardening baseline
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Cluster Attack Surface](#cluster-attack-surface)
 - [RBAC](#rbac)
@@ -178,10 +178,17 @@ Benchmark findings cover supported checks and observed configuration; they do no
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Container & Kubernetes Security section index
 - [containers.md](containers.md) - container image & runtime security
 - [kubernetes-admission-rbac-and-network-policy.md](kubernetes-admission-rbac-and-network-policy.md) - canonical admission, RBAC and NetworkPolicy guide
 - [workload-identity-and-secrets.md](workload-identity-and-secrets.md) - canonical workload identity and secrets guide
 - [labs/k8s-admission/README.md](labs/k8s-admission/README.md) - CI-verified kind lab
 - [../Cloud/README.md](../Cloud/README.md) - managed Kubernetes (EKS/AKS/GKE) sits in the cloud section
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

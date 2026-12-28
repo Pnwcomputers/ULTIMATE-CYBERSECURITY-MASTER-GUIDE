@@ -66,9 +66,13 @@ Protect account, process, network and software inventories as sensitive assessme
 
 **Authorization:** Review only hosts and evidence within the engagement scope. Follow [repository legal terms](../LEGAL.md) and use a separate change process for remediation.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [README.md](README.md) - Checklists section index
 
+---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

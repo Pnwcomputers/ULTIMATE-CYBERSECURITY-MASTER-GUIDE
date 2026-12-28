@@ -3,7 +3,7 @@ PYTHON ?= python3
 .PHONY: help audit audit-strict docs tests links lint freshness stats rust-labs verify
 
 help:
-	@printf '%s\n' 'make audit        - inventory non-executing code syntax and Markdown review candidates' 'make audit-strict - require maintained Python and shell syntax to parse' 'make docs         - check numbered lists, duplicates and guide metadata' 'make tests        - run isolated hardening and tool regression tests' 'make links        - offline Markdown file and anchor check (requires lychee)' 'make lint         - actionlint, zizmor, ShellCheck and Ruff gates (see tools/requirements-code-quality.txt)' 'make freshness    - print the content freshness review queue' 'make stats        - refresh the README statistics block' 'make rust-labs    - format, Clippy and tests for the Rust security labs (requires cargo)' 'make verify      - audit-strict, docs and tests (not a live/hardware certification)'
+	@printf '%s\n' 'make audit        - inventory non-executing code syntax and Markdown review candidates' 'make audit-strict - require maintained Python and shell syntax to parse' 'make docs         - check page layout, navigation, numbered lists, duplicates and guide metadata' 'make tests        - run isolated hardening and tool regression tests' 'make links        - offline Markdown file and anchor check (requires lychee)' 'make lint         - actionlint, zizmor, ShellCheck and Ruff gates (see tools/requirements-code-quality.txt)' 'make freshness    - print the content freshness review queue' 'make stats        - refresh the README statistics block' 'make rust-labs    - format, Clippy and tests for the Rust security labs (requires cargo)' 'make verify      - audit-strict, docs and tests (not a live/hardware certification)'
 
 audit:
 	$(PYTHON) -B tools/repository_quality_audit.py --max-items 120
@@ -12,6 +12,8 @@ audit-strict:
 	$(PYTHON) -B tools/repository_quality_audit.py --strict-syntax --max-items 40
 
 docs:
+	$(PYTHON) -B tools/check_page_layout.py
+	$(PYTHON) -B tools/check_section_navigation.py
 	$(PYTHON) -B tools/check_duplicate_sections.py
 	$(PYTHON) -B tools/check_cross_file_duplicates.py
 	$(PYTHON) -B tools/guide_metadata.py --check

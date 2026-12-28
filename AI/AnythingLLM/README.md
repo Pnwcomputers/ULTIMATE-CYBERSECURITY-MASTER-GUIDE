@@ -19,27 +19,48 @@
 
 ---
 
-**Agent acceptance tests:** [Promptfoo security evaluation workflow](../llm-security-evaluation-promptfoo.md) covers synthetic data, tool permissions and instruction boundaries before connecting customer data.
-
 ## 🎯 Purpose
+
 Index and configuration notes for nine documented AnythingLLM AgentFlows covering OSINT/recon, scan analysis, and vulnerability triage. [anything_llm_agentflows.md](anything_llm_agentflows.md) presents analyst-run sequences; it does not imply that one flow automatically invokes another.
 
 ## ⚙️ Function
+
 A categorized catalog with purpose, provider-access notes, and links to the individual flow configuration guides. Block availability, syntax, provider access, and pricing can change; check your installed AnythingLLM version and current provider documentation before implementation.
 
 ## 🏆 Goal
+
 Use the flow notes to build a synthetic-data lab, then decide which analyst-reviewed flow fits an authorized task.
 
 ## 📋 When To Use
+
 - Setting up AnythingLLM AgentFlows for the first time (start here, then open the specific `flow-*.md`)
 - Deciding which flow fits a given engagement phase (see "By Use Case" table)
 - Troubleshooting a flow that isn't producing expected output (see "Common Issues & Solutions")
 
-## Overview
+## 📑 Table Of Contents
+
+- [Overview](#-overview)
+- [Linux Desktop Installer](#-linux-desktop-installer)
+- [Available Flow Documentation](#-available-flow-documentation)
+- [Quick Reference](#-quick-reference)
+- [Repository Layout](#️-repository-layout)
+- [How To Use This Documentation](#-how-to-use-this-documentation)
+- [Common Issues & Solutions](#-common-issues--solutions)
+- [Best Practices](#-best-practices)
+- [Maintenance](#-maintenance)
+- [Support & Resources](#-support--resources)
+- [Version Information](#-version-information)
+- [Contributing](#-contributing)
+- [License & Usage](#-license--usage)
+- [See Also](#-see-also)
+
+<a id="overview"></a>
+## 🧭 Overview
 
 This directory contains example configuration notes for AgentFlows used in authorized security work. They are not proof that a flow was run successfully against a live service; validate available blocks, provider settings, and data handling in your installed release.
 
-## Linux Desktop Installer
+<a id="linux-desktop-installer"></a>
+## 🐧 Linux Desktop Installer
 
 The repository's root [`installer.sh`](../../installer.sh) installs **AnythingLLM Desktop** for a regular Linux user on x86_64 or arm64. The cybersecurity toolkit has a separate [`Scripts/pnwc_install_tools.sh`](../../Scripts/pnwc_install_tools.sh) installer.
 
@@ -73,9 +94,8 @@ Installing the Desktop AppImage does not mean an optional local-model engine was
 
 The script creates no AppArmor policy and does not disable the AppImage sandbox. Installer-managed desktop launchers handle paths containing spaces and are refreshed when the install directory changes. Existing custom or legacy launchers are preserved; update their `Exec` path manually if you move the AppImage.
 
----
-
-## Available Flow Documentation
+<a id="available-flow-documentation"></a>
+## 📂 Available Flow Documentation
 
 ### 🔍 OSINT & Reconnaissance Flows
 
@@ -134,9 +154,8 @@ The script creates no AppArmor policy and does not disable the AppImage sandbox.
 **Outputs:** Candidate summaries and remediation text that require evidence, confidentiality, and release review  
 **Use Cases:** Analyst-assisted reporting  
 
----
-
-## Quick Reference
+<a id="quick-reference"></a>
+## ⚡ Quick Reference
 
 ### By Use Case
 
@@ -180,7 +199,8 @@ Provider requirements depend on the specific endpoint and subscription:
 - **VirusTotal:** The Public API is limited to non-commercial use and is not permitted for business workflows that do not contribute new files. Its current public quota is 4 requests/minute and 500/day, but quotas and licensed capabilities can change. Do not use a public key for a business assessment; check [VirusTotal's current API terms and limits](https://docs.virustotal.com/reference/public-vs-premium-api) and obtain approved access for the intended use.
 - **Other providers:** Review the provider's current terms, rate limits, retention, and permitted use. Before sending real data, confirm the destination is approved for that data class and minimize inputs.
 
-## Repository Layout
+<a id="repository-layout"></a>
+## 🗂️ Repository Layout
 
 - README.md — this flow catalog and setup notes
 - anything_llm_agentflows.md — analyst-run sequence examples and handoff gates
@@ -188,8 +208,8 @@ Provider requirements depend on the specific endpoint and subscription:
 
 The flow guides are stored beside this index in AI/AnythingLLM/; use the relative links above rather than copying files from an export or temporary directory.
 
----
-## How To Use This Documentation
+<a id="how-to-use-this-documentation"></a>
+## 📖 How To Use This Documentation
 
 ![Flow setup moves from checking enabled blocks and destinations through a synthetic execution in an isolated workspace to reviewing observed requests before using approved data.](../../assets/diagrams/anythingllm-flow-readiness.svg)
 
@@ -218,9 +238,8 @@ Self-hosting places the application under your control. Model providers, embeddi
 - Modify prompts for different output formats
 - Build analyst-run sequences; validate any supported automated integration separately
 
----
-
-## Common Issues & Solutions
+<a id="common-issues--solutions"></a>
+## 🩹 Common Issues & Solutions
 
 ### Variable Substitution
 **Problem:** A flow block does not resolve an input  
@@ -242,9 +261,8 @@ Self-hosting places the application under your control. Model providers, embeddi
 **Problem:** A result exceeds the flow or model context limit  
 **Solution:** Query a narrower authorized subset, preserve source identifiers and retrieval metadata, and verify summaries against the original response.
 
----
-
-## Best Practices
+<a id="best-practices"></a>
+## ⭐ Best Practices
 
 ### Flow Creation
 
@@ -269,9 +287,8 @@ Self-hosting places the application under your control. Model providers, embeddi
 3. **Batch Processing** - Batch only when scope, provider terms, data minimization, rate limits, and retention have been reviewed
 4. **Automate Common Tasks** - Script repetitive flow usage
 
----
-
-## Maintenance
+<a id="maintenance"></a>
+## 🔧 Maintenance
 
 ### Regular Updates
 
@@ -287,9 +304,8 @@ Self-hosting places the application under your control. Model providers, embeddi
 - **Review Output Quality** - Ensure prompts still effective
 - **User Feedback** - Improve based on actual usage
 
----
-
-## Support & Resources
+<a id="support--resources"></a>
+## 💬 Support & Resources
 
 ### Documentation
 - Each flow .md file contains complete technical details
@@ -306,18 +322,16 @@ Self-hosting places the application under your control. Model providers, embeddi
 - Review "Known Issues" sections for common problems
 - Test with example inputs provided in each flow doc
 
----
-
-## Version Information
+<a id="version-information"></a>
+## 📜 Version Information
 
 **Documentation Version:** 1.0  
 **Reviewed:** 2026-11-24  
 **Created By:** Pacific Northwest Computers  
 **Purpose:** Complete AgentFlow recreation guide
 
----
-
-## Contributing
+<a id="contributing"></a>
+## 🤝 Contributing
 
 ### Adding New Flows
 
@@ -339,18 +353,17 @@ When modifying flows:
 4. Update usage examples if needed
 5. Test thoroughly before documenting
 
----
-
-## License & Usage
+<a id="license--usage"></a>
+## 📜 License & Usage
 
 **Purpose:** Internal use for cybersecurity assessments  
 **Authorization:** Only use flows on authorized targets  
 **Compliance:** Follow all applicable laws and regulations  
 **Ethical Use:** Responsible disclosure of all findings
 
----
+<a id="related-files"></a>
+## 📎 See Also
 
-## Related Files
 - [../README.md](../README.md) - AI section index
 - [anything_llm_agentflows.md](anything_llm_agentflows.md) - Chained workflow examples using these flows
 - [flow-breacher_check.md](flow-breacher_check.md) - Breach/credential leak checker flow
@@ -362,6 +375,7 @@ When modifying flows:
 - [flow-threat_intel.md](flow-threat_intel.md) - Threat intelligence lookup flow
 - [flow-vulnreport_gen.md](flow-vulnreport_gen.md) - Vulnerability report generation flow
 - [../offline-llm.md](../offline-llm.md) - Offline LLM backend that AnythingLLM can use
+- **Agent acceptance tests:** [Promptfoo security evaluation workflow](../llm-security-evaluation-promptfoo.md) covers synthetic data, tool permissions and instruction boundaries before connecting customer data.
 
 ---
 

@@ -19,13 +19,14 @@ Twelve sections moving from OSINT theory (the intelligence cycle, framework cate
 
 Plan scoped research, select sources, distinguish leads from verified findings and report evidence with its limitations. No single tool covers every identifier or jurisdiction.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Learning OSINT methodology and the intelligence cycle for the first time
 - Setting up an OSINT investigation VM or looking up which tool covers a given identifier type
 - Reference for legal/OPSEC requirements before starting any investigation
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [Introduction to OSINT](#introduction-to-osint)
 2. [OSINT Methodology & Framework](#osint-methodology--framework)
@@ -1936,10 +1937,17 @@ To contribute:
 
 *Use this knowledge responsibly and ethically.*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [README.md](README.md) - OSINT section index
 - [OSINT_CHEATSHEET.md](OSINT_CHEATSHEET.md) - Quick-reference companion
 - [../Tradecraft/osint-threat-intel.md](../Tradecraft/osint-threat-intel.md) - Advanced OSINT and threat intel
 - [Playbook/README.md](Playbook/README.md) - Structured investigation workflows
 - [../OPSEC/OPSEC_guide.md](../OPSEC/OPSEC_guide.md) - OPSEC practices for OSINT investigators
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

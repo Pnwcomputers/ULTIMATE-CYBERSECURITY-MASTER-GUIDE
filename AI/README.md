@@ -4,15 +4,6 @@
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Advanced developer handbook:** [Local AI coding benchmarks](../Programming/Handbook/local-ai-coding-benchmarks.md) · [Multi-agent development](../Programming/Handbook/multi-agent-development.md) · [Specification & test-driven AI](../Programming/Handbook/spec-and-test-driven-ai.md) · [Reusable AI skills & instructions](../Programming/Handbook/reusable-ai-development-skills.md).
-
-**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/ai-development-operating-model.md).
-
-**Additional development resources:** [CLI & Reproducible Development Environments](../Programming/development-environment.md).
-
-**Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
-
-
 <div align="center">
 
 **AI, Machine Learning, and Generative Intelligence resources applied to cybersecurity**
@@ -27,49 +18,41 @@
 
 ---
 
-**Algorithm fundamentals for AI & ranking:** [Algorithms & Computational Foundations](../Algorithms/README.md) connects similarity/recommendation, graph ranking, statistical anomaly detection, decision thresholds, data poisoning, and resource complexity. Start with [Detection & Recommendation Algorithms](../Algorithms/detection-and-recommendations.md) and [Search & Ranking](../Algorithms/search-sorting-and-indexing.md) before translating a model score into an operational decision.
-
-**Related Research:** [h4cker AI-security resources](https://github.com/The-Art-of-Hacking/h4cker/tree/master/ai/ai-security), [prompt-injection research](https://github.com/Joe-B-Security/awesome-prompt-injection) and [PNWC's curated project map](../Documentation/awesome-hacking-collections-integration.md).
-
----
-
-**External enrichment and privacy:** The [Security API Catalog](../Documentation/security-public-api-catalog.md) documents threat feeds, provenance and safer handling of API responses for agent workflows. Check customer-data transfer restrictions before feeding third-party services or LLMs.
-
-## 📋 Table Of Contents
-
-| Section |
-|---|
-| [Practical AI Usage, Project Planning/Management & Provided Data Verification](#practical-ai-usage-project-planning-and-independent-verification) |
-| [AI Development & Model Engineering Roadmap](#ai-development--model-engineering-roadmap) |
-| [AI Engineering & Agent Operations Handbook](#ai-engineering--agent-operations-handbook) |
-| [Recommended Reading Flow](#recommended-reading-flow) |
-| [Overview](#-overview) |
-| [Folder Contents](#-folder-contents) |
-| [Resource Categories](#️-resource-categories) |
-| [How to Use These Resources](#-how-to-use-these-resources)  |
-| [Security & Legal Disclaimer](#️-security--legal-disclaimer) |
-| [Contributing](#-contributing) |
-| [Resources](#-resources) |
-
----
-
-**Security evals:** [Promptfoo LLM and agent security testing](llm-security-evaluation-promptfoo.md) adds synthetic prompt-injection, retrieval and privileged-tool boundary testing, plus provider privacy cautions.
-
 ## 🎯 Purpose
+
 Index and entry point for AI/ML resources applied to cybersecurity - self-hosted agent frameworks (OpenClaw, AnythingLLM), prompt engineering, offline/air-gapped LLM deployment, and adversarial AI (`offensive_ai.md`). Distinct from `offensive_ai.md`'s narrow scope (attacking AI systems as a target) - this README indexes the broader "use AI as a tool" side: agents, prompting, and self-hosted deployment.
 
 ## ⚙️ Function
+
 Six resource categories (self-hosted agent frameworks, GenAI/LLM security applications, offline/air-gapped deployment, red team, blue team, and governance), each linking to the relevant file/subfolder. `AnythingLLM/` and `OpenClaw/` are the two agent-framework subdirectories; `ai_prompts.md`, `offline-llm.md`, and `offensive_ai.md` are standalone deep-dives at this level.
 
 ## 🏆 Goal
+
 Get a self-hosted AI agent running (OpenClaw or AnythingLLM) with role-appropriate personas and skills, and know which file to reference for prompt engineering, offline deployment, or adversarial AI security work.
 
 ## 📋 When To Use
+
 - Deploying a self-hosted AI agent (OpenClaw/AnythingLLM) for IT support, blue team, red team, or OSINT automation
 - Setting up an air-gapped LLM for sensitive engagement work (`offline-llm.md`)
 - Red-teaming an AI/ML system itself, as opposed to using AI as a tool (`offensive_ai.md`)
 
-## 🎯 Overview
+## 📑 Table Of Contents
+
+- [Overview](#-overview)
+- [Practical AI Usage, Project Planning/Management & Provided Data Verification](#-practical-ai-usage-project-planningmanagement--provided-data-verification)
+- [AI Development & Model Engineering Roadmap](#️-ai-development--model-engineering-roadmap)
+- [AI Engineering & Agent Operations Handbook](#-ai-engineering--agent-operations-handbook)
+- [Recommended Reading Flow](#️-recommended-reading-flow)
+- [Folder Contents](#-folder-contents)
+- [Resource Categories](#️-resource-categories)
+- [How To Use These Resources](#-how-to-use-these-resources)
+- [Security & Legal Disclaimer](#️-security--legal-disclaimer)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [See Also](#-see-also)
+
+## 🧭 Overview
 
 ![Conceptual file-system-first AI agent architecture](../assets/ai_agent_arch.png)
 
@@ -86,10 +69,9 @@ This directory contains **resources, configurations, guides, and methodologies**
 - Offline/air-gapped LLM deployment guides for sensitive environments
 - End-to-end agent engineering covering context, MCP, orchestration, security, evaluations, observability, cost, and authorized security operations
 
----
-
 <a id="practical-ai-usage-project-planning-and-independent-verification"></a>
-## Practical AI Usage, Project Planning/Management & Provided Data Verification
+<a id="practical-ai-usage-project-planningmanagement--provided-data-verification"></a>
+## ✅ Practical AI Usage, Project Planning/Management & Provided Data Verification
 
 | File/Folder | Description |
 |-------------|-------------|
@@ -100,16 +82,15 @@ This directory contains **resources, configurations, guides, and methodologies**
 | **[verification-and-ai-audits.md](verification-and-ai-audits.md)** | Fact-check AI responses and supplied information; independently audit sources, claims, tool actions, security boundaries, and agent results |
 | **[ai-workspaces-notebooks-and-assistants.md](ai-workspaces-notebooks-and-assistants.md)** | Choose and organize projects, notebooks, custom GPTs, plugins, reusable assistants, and multi-step agents |
 
----
-
-
-## AI Development & Model Engineering Roadmap
+<a id="ai-development--model-engineering-roadmap"></a>
+## 🛣️ AI Development & Model Engineering Roadmap
 
 **Planned work:** [Track the phased handbook expansion and runtime validation in issue #894](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/894). Begin with the published [Unsloth training guide](unsloth-model-training.md), [Hugging Face guide](hugging-face-guide.md) and [Hermes Agent learning guide](hermes-agent-learning-and-training.md). The roadmap covers validation of those examples, model foundations, dataset engineering, training and optimization, security evaluation, serving and lifecycle management, and end-to-end defensive IT projects. Planned items are not implemented or validated until their acceptance evidence is recorded in the issue.
 
 **External engineering reference:** [Machine Learning Systems (MLSysBook) reading map](mlsysbook-machine-learning-systems.md) pairs Harvard's open textbook series and TinyTorch with each roadmap phase and handbook guide, with a security-first reading order. It is linked, not mirrored; see its reuse rules before copying anything.
 
-## AI Engineering & Agent Operations Handbook
+<a id="ai-engineering--agent-operations-handbook"></a>
+## 🤖 AI Engineering & Agent Operations Handbook
 
 For this repository's **actual GitHub Actions worker lanes, audit tasks, release checks, owner controls and monthly review**, follow [Repository Maintenance & Automation](../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) and [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md). These implemented CI tasks are distinct from conceptual autonomous-agent architectures.
 
@@ -153,7 +134,8 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 5. **Execute, verify and review:** Separate an AI's claims from real file diffs, tool results, test logs and approved actions.
 6. **Record the handoff:** Update `STATUS.md` / `HANDOFF.md` with the exact commit, gaps and active milestone; recheck live state on resume.
 
-## Recommended Reading Flow
+<a id="recommended-reading-flow"></a>
+## 🗺️ Recommended Reading Flow
 
 | Goal | Suggested Sequence |
 |---|---|
@@ -179,8 +161,6 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 | └ [README.md](OpenClaw/README.md) | TrueNAS SCALE installation guide - ixVolume setup, provider config, NPMplus HTTPS proxy, device pairing, and troubleshooting |
 | └ [use_cases.md](OpenClaw/use_cases.md) | Real-world prompt examples for IT support, blue team, red team, purple team, OSINT, homelab, and business operations |
 | └ [agent_skill_config.md](OpenClaw/agent_skill_config.md) | Pre-built agent personas, skill configurations, cron jobs, and multi-agent workflow setups |
-
----
 
 ## 🗂️ Resource Categories
 
@@ -277,8 +257,6 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 - Monitoring, drift detection, and retraining
 - Ethical and legal compliance for AI in security contexts
 
----
-
 ## 📖 How To Use These Resources
 
 ### For IT & Security Practitioners
@@ -309,8 +287,6 @@ These detailed chapters turn a working AI chat or self-hosted model into a **mea
 - **Modify schedules**: use `openclaw cron` and its version-specific help
 - **Extend skill prompts**: Each skill's prompt template is plain text - customize it to reference your specific environment
 
----
-
 ## ⚠️ Security & Legal Disclaimer
 
 > These resources are provided for **authorized, ethical, and supervised use only.**
@@ -323,8 +299,6 @@ Always comply with:
 - ✅ Ethical guidelines for AI usage in security contexts
 - ✅ Your organization's governance, privacy, and data-handling standards
 - ✅ Platform terms of service for all AI providers used
-
----
 
 ## 🤝 Contributing
 
@@ -341,8 +315,6 @@ Always comply with:
 - ✅ Governance and ethical sections where relevant
 - ✅ Version history (e.g., `v1.0 – 2026-04-21 – JP`)
 - ✅ Tested configurations - note the version/environment it was tested on
-
----
 
 ## 📚 Resources
 
@@ -367,8 +339,6 @@ Always comply with:
 
 Provider model availability, context limits, quotas, pricing and data-use terms vary by plan and change over time. Google states that content submitted on the Gemini API Free tier may be used to improve its products; do not send sensitive security or client data through a no-cost tier without reviewing its current terms and obtaining the required approval.
 
----
-
 ## 🔗 Quick Links
 
 - [🏠 Main Repository](../README.md)
@@ -376,7 +346,9 @@ Provider model availability, context limits, quotas, pricing and data-use terms 
 - [📑 PDF Library](../PDF/)
 - [📋 Checklists](../Checklists/)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
+
 - [WebAppSecurity/owasp-cheat-sheet-series.md](../WebAppSecurity/owasp-cheat-sheet-series.md#ai-llm--agent-security) - OWASP prompt injection, AI agent, MCP and RAG cheat sheets
 - [offensive_ai.md](offensive_ai.md) - Adversarial ML and offensive AI techniques
 - [offline-llm.md](offline-llm.md) - Air-gapped LLM deployment with Ollama + AnythingLLM
@@ -385,6 +357,14 @@ Provider model availability, context limits, quotas, pricing and data-use terms 
 - [AnythingLLM/README.md](AnythingLLM/README.md) - AnythingLLM AgentFlow configurations
 - [../OSINT/OSINT_GUIDE.md](../OSINT/OSINT_GUIDE.md) - OSINT workflows that AI automates
 - [../Tradecraft/av-edr-evasion.md](../Tradecraft/av-edr-evasion.md) - AV/EDR evasion context for offensive AI research
+- **Advanced developer handbook:** [Local AI coding benchmarks](../Programming/Handbook/local-ai-coding-benchmarks.md) · [Multi-agent development](../Programming/Handbook/multi-agent-development.md) · [Specification & test-driven AI](../Programming/Handbook/spec-and-test-driven-ai.md) · [Reusable AI skills & instructions](../Programming/Handbook/reusable-ai-development-skills.md).
+- **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/ai-development-operating-model.md).
+- **Additional development resources:** [CLI & Reproducible Development Environments](../Programming/development-environment.md).
+- **Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
+- **Algorithm fundamentals for AI & ranking:** [Algorithms & Computational Foundations](../Algorithms/README.md) connects similarity/recommendation, graph ranking, statistical anomaly detection, decision thresholds, data poisoning, and resource complexity. Start with [Detection & Recommendation Algorithms](../Algorithms/detection-and-recommendations.md) and [Search & Ranking](../Algorithms/search-sorting-and-indexing.md) before translating a model score into an operational decision.
+- **Related Research:** [h4cker AI-security resources](https://github.com/The-Art-of-Hacking/h4cker/tree/master/ai/ai-security), [prompt-injection research](https://github.com/Joe-B-Security/awesome-prompt-injection) and [PNWC's curated project map](../Documentation/awesome-hacking-collections-integration.md).
+- **External enrichment and privacy:** The [Security API Catalog](../Documentation/security-public-api-catalog.md) documents threat feeds, provenance and safer handling of API responses for agent workflows. Check customer-data transfer restrictions before feeding third-party services or LLMs.
+- **Security evals:** [Promptfoo LLM and agent security testing](llm-security-evaluation-promptfoo.md) adds synthetic prompt-injection, retrieval and privileged-tool boundary testing, plus provider privacy cautions.
 
 ---
 

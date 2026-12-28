@@ -31,7 +31,8 @@ A successful configuration backup does not establish restore compatibility or co
 
 Use the [offline drift lab](automation-labs.md) to practice a safe diff without equipment. For a real collection integration, use a dedicated read-only account and verify supported device models.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [NetBox with Oxidized and RANCID](https://netboxlabs.com/docs/learn/guides/netbox-with-config-backup-tools/)
 - [Network source of truth](https://netboxlabs.com/docs/learn/concepts/network-source-of-truth/)
@@ -39,6 +40,13 @@ Use the [offline drift lab](automation-labs.md) to practice a safe diff without 
 - [Oxidized project](https://github.com/ytti/oxidized)
 - [RANCID project](https://www.shrubbery.net/rancid/)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Cisco IOS & IOS XE CLI Instructions & Reference](./cisco-ios-xe.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

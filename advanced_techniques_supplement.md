@@ -5,14 +5,16 @@
 > documented assessment scope. The material here is defensive guidance, not an
 > operational exploit or payload cookbook. See [LEGAL.md](LEGAL.md).
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 This supplement connects common offensive technique names to the control failures,
 telemetry, and response actions defenders need to understand. Its emphasis is
 detection and prevention across endpoints, containers, cloud identities, Active
 Directory, networks, and web applications.
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 - [Container boundary and Docker daemon risk](#container-boundary-and-docker-daemon-risk)
 - [Detection and response reference](#detection-and-response-reference)
@@ -22,7 +24,7 @@ Directory, networks, and web applications.
 - [Payload and endpoint defense](#payload-and-endpoint-defense)
 - [Network and web application controls](#network-and-web-application-controls)
 - [Safe validation workflow](#safe-validation-workflow)
-- [Primary references](#primary-references)
+- [References](#-references)
 
 ## Container Boundary and Docker Daemon Risk
 
@@ -196,7 +198,8 @@ For web applications:
 5. Stop if activity reaches an out-of-scope system or creates unexpected impact.
 6. Remove temporary access, preserve relevant evidence, and record lessons learned.
 
-## Primary References
+<a id="primary-references"></a>
+## 📚 References
 
 - [Docker Engine security](https://docs.docker.com/engine/security/)
 - [Protect the Docker daemon socket](https://docs.docker.com/engine/security/protect-access/)
@@ -204,7 +207,8 @@ For web applications:
 - [AWS IAM security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 - [Microsoft Defender for Identity alerts](https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [README.md](README.md) — repository index
 - [advanced_techniques_part2.md](advanced_techniques_part2.md) — defensive concepts: memory safety and secure builds, identity, endpoint monitoring, web application design (no exploit development)
@@ -212,3 +216,9 @@ For web applications:
 - [Tradecraft/active-directory.md](Tradecraft/active-directory.md) — Active Directory security
 - [Tradecraft/c2-frameworks.md](Tradecraft/c2-frameworks.md) — command-and-control detection and defense
 - [LEGAL.md](LEGAL.md) — legal and responsible-use notice
+
+---
+
+<!-- guide-footer -->
+[Master Index](./README.md) | [Start Here](./START_HERE.md) | [Documentation Index](./DOCUMENTATION_INDEX.md) | [Legal Notice](./LEGAL.md)
+<!-- /guide-footer -->

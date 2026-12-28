@@ -110,20 +110,20 @@ Key sign-in columns:
 
 These rules are syntax-, conversion- and synthetic-event-checked only; see the [detections README](detections/README.md#evidence-interpretation). No Sigma validator checks cloud field names, so compare each field with the references above and with your collector's schema.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Azure & Entra ID logging coverage](../azure.md)
 - [GCP audit coverage](../gcp.md)
 - [Detection Engineering](../../IncidentResponse/DetectionEngineering/README.md)
-
----
-
-## Related Files
-
 - [README.md](README.md) - Cloud identity section index
 - [identity-incident-response.md](identity-incident-response.md) - Using these logs in an investigation
 - [detections/README.md](detections/README.md) - Identity detection rules
 - [../README.md](../README.md) - Cloud Security section index
 
 ---
-[⬅️ Cloud Identity index](README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

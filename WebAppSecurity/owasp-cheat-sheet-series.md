@@ -30,7 +30,7 @@ the risk to the authoritative OWASP fix and to the matching PNWC guide in one ho
 - Building developer training or a secure-coding checklist for a client
 - Working air-gapped or on-site without reliable internet (use the offline mirror)
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [About The Project](#about-the-project)
 - [Official Index Pages](#official-index-pages)
@@ -477,7 +477,8 @@ license, and release adapted material under the same terms. See [LEGAL.md](../LE
 
 ---
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OWASP Top 10 deep-dive](./owasp-top-10.md) - risk classes with testing and defense
 - [OWASP ASVS/WSTG mapping & Nuclei](./owasp-assessment-and-nuclei.md) - verification requirements and test methods
@@ -487,4 +488,7 @@ license, and release adapted material under the same terms. See [LEGAL.md](../LE
 - [Glossary](../GLOSSARY.md) - acronyms used above
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🕸️ Web Application Security](./README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

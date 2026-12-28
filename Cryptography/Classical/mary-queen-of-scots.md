@@ -21,7 +21,7 @@ political and religious figures. [1]
 | Case | Correspondence | Decipherment |
 | :--- | :--- | :--- |
 | Babington Plot | Mary's correspondence with Anthony Babington in 1586 | Intercepted and deciphered during the plot by Thomas Phelippes, working for Francis Walsingham [2] |
-| Rediscovered letters | A separate body of letters from 1578–1584, largely to French ambassador Michel de Castelnau | Research published in 2023 by George Lasry, Norbert Biermann, and Satoshi Tomokiyo [4][5] |
+| Rediscovered letters | A separate body of letters from 1578–1584, largely to French ambassador Michel de Castelnau | Research published in 2023 by George Lasry, Norbert Biermann, and Satoshi Tomokiyo [4], [5] |
 
 The 2023 research was not the first decipherment of the Babington Plot letters.
 Do not use a key from one correspondence to explain another without evidence
@@ -219,5 +219,6 @@ key management, and protocol guidance.
 
 ---
 
-[Classical index](README.md) · [Cryptography index](../README.md) ·
-[Master index](../../README.md) · [Legal notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

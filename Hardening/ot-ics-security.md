@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!CAUTION]
 > **Safety first.** Industrial systems control physical processes. Active scanning, password changes or patches on a live PLC, HMI or safety system can stop production or cause harm. Coordinate every change with the operator and the system integrator, use maintenance windows, and prefer passive monitoring. Test only with written authorization; see [LEGAL.md](../LEGAL.md).
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Explain how operational technology (OT) differs from IT, which standards apply, and the short list of controls that stop most real-world OT intrusions. Written for IT consultants who support small utilities, manufacturers, building systems or agriculture.
 
@@ -81,7 +82,8 @@ Recent attacks on water, energy and other sectors have mostly used basic weaknes
 | Unitronics PLC defacements at U.S. water utilities (November 2023) | Internet-exposed HMI with default password | [CISA advisory AA23-335A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a) |
 | Pro-Russia hacktivists against U.S. and global OT (2024–2025) | Exposed VNC and weak passwords are enough | [CISA/partners advisory via ASD](https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/pro-russia-hacktivists-conduct-opportunistic-attacks-against-us-and-global-critical-infrastructure) |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Network Segmentation, DMZ, ACLs & VLANs](../Documentation/network-segmentation-dmz-acl-vlan.md)
 - [Zero Trust Architecture](./zero-trust-architecture.md)
@@ -91,7 +93,8 @@ Recent attacks on water, energy and other sectors have mostly used basic weaknes
 - [Medical Device Security](../HardwareHacking/medical-device-security.md)
 - [Specialized Industry Network Architectures](../Documentation/Network-Architecture/specialized-industries.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [CISA: Primary Mitigations to Reduce Cyber Threats to OT (May 2025)](https://www.cisa.gov/resources-tools/resources/primary-mitigations-reduce-cyber-threats-operational-technology) · [fact sheet PDF](https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf)
 - [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
@@ -100,4 +103,6 @@ Recent attacks on water, energy and other sectors have mostly used basic weaknes
 
 ---
 
-[Back To Hardening](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

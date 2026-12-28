@@ -237,3 +237,9 @@ These **case guides** interpret observations and avoid duplicating the canonical
 - [Legal and scope requirements](../LEGAL.md)
 
 *Version and validation note: filter syntax and fields are checked against the installed TShark version in CI; hardware captures, decryption, and incident interpretations require separate, real-world validation.*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

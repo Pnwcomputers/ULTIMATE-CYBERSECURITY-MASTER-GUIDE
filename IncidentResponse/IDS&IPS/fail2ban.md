@@ -23,7 +23,7 @@ Covers install, the jail/filter/action configuration model, protecting SSH (the 
 ## 🏆 Goal
 Configure a jail for a service whose authentication failures are recorded in a supported source and matched by an appropriate filter. Fail2Ban can add a host-level response to repeated failures; it does not replace strong authentication, application rate limits, or network-level monitoring.
 
-## 📋 When to Use
+## 📋 When To Use
 - Consider it for exposed services when their logs or journal entries are available, a matching filter is appropriate, and the configured action fits the host.
 - Use service-specific jails only after confirming the application’s log format, filter, and supported backend on the installed Fail2Ban version.
 - You want *some* automatic response to brute-forcing without deploying a full network IDS/IPS stack
@@ -31,7 +31,7 @@ Configure a jail for a service whose authentication failures are recorded in a s
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Where This Fits](#-where-this-fits)
 - [Deployment Workflow](#-deployment-workflow)
@@ -279,7 +279,8 @@ sudo fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [IDS&IPS/README.md](readme.md) - Sub-section index and platform comparison
 - [IDS&IPS/suricata+zeek.md](./suricata%2Bzeek.md) - Full network-level IDS/IPS for when log-based banning alone isn't enough
 - [Honeypots/opencanary.md](../HoneyPot/opencanary.md) - A honeypot's SSH-port-move pattern this guide's SSH jail should be updated to match
@@ -300,3 +301,9 @@ sudo fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

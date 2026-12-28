@@ -41,7 +41,7 @@ Explains LF/HF/UHF fundamentals, credential design risks, defensive reader asses
 
 Help defenders assess access-control design with synthetic test media, report protocol-level observations without recording secret identifiers, and prioritize migration to authenticated credentials.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Identifying an unknown proximity card by operating frequency and chipset
 - Choosing compatible reader hardware for synthetic test media
@@ -50,7 +50,7 @@ Help defenders assess access-control design with synthetic test media, report pr
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Educational Foundations](#-1-educational-foundations)
 - [Core Principles of RFID & NFC](#-2-core-principles-of-rfid--nfc)
@@ -506,7 +506,8 @@ This guide is an educational reference, not a certification of device compatibil
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [subghz.md](subghz.md) - Sub-GHz RF guide: multi-band signal capture, protocol reversing, GNU Radio, replay analysis below 1 GHz
 - [sdr.md](sdr.md) - Foundational SDR guide: GNU Radio, hardware, signal analysis, Wi-Fi/BT/cellular/GPS
@@ -531,3 +532,9 @@ This guide is an educational reference, not a certification of device compatibil
 ⭐ **Star this repo if you find it useful (and use it legally!)** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

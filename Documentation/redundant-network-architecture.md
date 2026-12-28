@@ -280,7 +280,8 @@ Rollback if management is lost, denied flows succeed, loops occur, both WANs bec
 | Session continuity, security policy and monitoring | Pending measurement |
 | Tester, date, evidence locations and rollback outcome | Pending measurement |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Documentation index](./README.md)
 - [Multivendor device CLI reference](./Network-CLI/README.md)
@@ -293,4 +294,6 @@ Rollback if management is lost, denied flows succeed, loops occur, both WANs bec
 
 ---
 
-[Master Guide](../README.md) · [Documentation](./README.md) · [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

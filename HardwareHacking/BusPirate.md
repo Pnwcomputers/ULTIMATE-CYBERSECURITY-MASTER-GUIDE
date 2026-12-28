@@ -11,7 +11,7 @@ The Bus Pirate provides an interactive terminal and model-specific I/O. Current 
 ## 🏆 Goal
 Use the tool to observe or communicate with a supported interface on an owned or explicitly authorized target, while preserving the device, its data, and the surrounding system.
 
-## 📋 When to Use
+## 📋 When To Use
 - Identify or read supported SPI flash and serial memory after checking voltage, pinout, and target state.
 - Explore I²C or SPI transactions where the target’s protocol and side effects are understood.
 - Debug UART with a known voltage level and baud rate.
@@ -28,7 +28,8 @@ The signal directions below show controller-to-flash and flash-to-controller pat
 
 *Conceptual signal mapping. VOUT is a separate, optional power connection; connect it only after verifying the target voltage/current requirements and confirming that no other supply is driving the rail.*
 
-## 🔗 Reference Links
+<a id="-reference-links"></a>
+## 📚 References
 - [Bus Pirate product information](https://buspirate.com/get/)
 - [Current Bus Pirate documentation](https://docs.buspirate.com/)
 - [SPI protocol and flash commands](https://docs.buspirate.com/docs/command-reference/spi-protocol/)
@@ -81,7 +82,8 @@ Flashrom is a separate workflow. Current Bus Pirate documentation says to enter 
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - HardwareHacking section index and chapter guide
 - [BitPirate.md](BitPirate.md) - UART-to-USB interface comparison
 - [JTAGulator.md](JTAGulator.md) - Helps identify candidate JTAG/SWD/UART pins; it does not make the Bus Pirate a JTAG debugger
@@ -89,3 +91,9 @@ Flashrom is a separate workflow. Current Bus Pirate documentation says to enter 
 - [T48_TL866-3G.md](T48_TL866-3G.md) - IC programmer reference
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals, voltage levels, and SPI/I²C basics
 - [GreatFET One (with Add-On Boards)](./GreatFETone.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

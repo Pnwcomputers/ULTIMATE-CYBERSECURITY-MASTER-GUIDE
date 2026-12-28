@@ -108,6 +108,13 @@ Evaluate skills against positive and negative synthetic tasks: does the right sk
 
 [Notes, hooks and automation](../../AI/notes-hooks-and-automation.md) · [MCP permissions](../../AI/mcp-tooling-and-permissions.md) · [AI threat modeling](../../AI/agent-threat-modeling-and-security.md) · [Spec-driven AI](spec-and-test-driven-ai.md) · [Release engineering](release-engineering.md)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Agent Loops, Graphs & Self-Improving Systems](../../AI/agent-loops-and-graphs.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

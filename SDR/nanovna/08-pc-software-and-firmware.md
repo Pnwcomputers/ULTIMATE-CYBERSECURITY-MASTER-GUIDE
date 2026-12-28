@@ -30,14 +30,14 @@ Cover NanoVNA-Saver, exports, serial access, firmware, and service documentation
 
 Keep reusable sweep records and understand firmware compatibility before updating.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Exporting or comparing sweeps on a computer.
 - Preparing an automation workflow or reviewing firmware procedures.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [8.1 Why bother with PC software](#81-why-bother-with-pc-software)
 - [8.2 NanoVNA-Saver](#82-nanovna-saver)
@@ -382,3 +382,9 @@ evidence.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

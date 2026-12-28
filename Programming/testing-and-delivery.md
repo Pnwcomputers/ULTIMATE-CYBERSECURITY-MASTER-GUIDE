@@ -73,7 +73,8 @@ python tools/audit_documentation_reachability.py --require-discovery
 
 These commands are documented in the [Programming Hub](./README.md) and [Style Guide](../STYLE_GUIDE.md). Inspect CI for internal links, Markdown lint and code quality. Do not report unexecuted tests as passing.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md)
 - [GitHub Security Playbooks & DevSecOps Resources](../PlayBooks/GitHubPlaybooks.md)
@@ -85,7 +86,8 @@ These commands are documented in the [Programming Hub](./README.md) and [Style G
 - [Algorithms](../Algorithms/README.md)
 - [Cyberdeck reference](../Cyberdeck/README.md)
 
-## Primary References
+<a id="primary-references"></a>
+## 📚 References
 
 - [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final)
 - [Git bisect](https://git-scm.com/docs/git-bisect)
@@ -97,7 +99,8 @@ These commands are documented in the [Programming Hub](./README.md) and [Style G
 
 **Verification status (2026-12-07):** Primary references and existing repository commands checked; runtime and CI verification are separate.
 
-
 ---
 
-[Programming Hub](./README.md) | [Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

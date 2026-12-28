@@ -1,10 +1,14 @@
-# USB Rubber Ducky Script Compilation Guide
+<a id="usb-rubber-ducky-script-compilation-guide"></a>
+
+# 🦆 USB Rubber Ducky Script Compilation Guide
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**Compile, test and review USB Rubber Ducky scripts**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
@@ -17,8 +21,46 @@
 
 > **Defensive lab guide:** `exfil_windowsPC.txt` in this repository has been retired and replaced with an inert notice. This guide’s exercises use fixed text in an offline blank editor; they do not collect credentials, launch shells, or transfer files.
 
+## 🎯 Purpose
 
-## Other HID Firmware: Select A Separate Workflow
+A model-specific guide to safely compiling and validating a fixed-text HID marker on an isolated Hak5 USB Rubber Ducky.
+
+## ⚙️ Function
+
+Covers device and firmware selection, source review, compilation, fixed-text validation, USB policy telemetry, and rollback. It does not provide credential harvesting, shell, or file-transfer payload patterns.
+
+## 🏆 Goal
+
+Help defenders validate USB keyboard-device controls with a harmless, observable marker exercise and document the result.
+
+## 📋 When To Use
+
+- Writing DuckyScript payloads for an authorized physical access engagement
+- Compiling existing payload scripts into inject.bin format
+- Troubleshooting payload timing issues (DELAY adjustments for slow targets)
+
+## 📑 Table Of Contents
+
+- [Other HID Firmware: Select A Separate Workflow](#-other-hid-firmware-select-a-separate-workflow)
+- [Firmware Catalog & Installers](#-firmware-catalog--installers)
+- [Overview](#-overview)
+- [Compilation Methods](#-compilation-methods)
+- [Deployment](#-deployment)
+- [Official & Community Payload Audit Workflow](#-official--community-payload-audit-workflow)
+- [Keyboard Layouts](#️-keyboard-layouts)
+- [Authorized HID Injection Field Exercises](#-authorized-hid-injection-field-exercises)
+- [Testing & Debugging](#-testing--debugging)
+- [Syntax Quick Reference](#-syntax-quick-reference)
+- [Best Practices](#-best-practices)
+- [Security & Ethics](#️-security--ethics)
+- [Companion USB HID Research (Different Firmware & Build Process)](#-companion-usb-hid-research-different-firmware--build-process)
+- [Contributing](#-contributing)
+- [Support](#-support)
+- [Resources](#-resources)
+- [See Also](#-see-also)
+
+<a id="other-hid-firmware-select-a-separate-workflow"></a>
+## 🔀 Other HID Firmware: Select A Separate Workflow
 
 The compilation instructions in this guide apply to the named Hak5 platform.
 Choose a separate install/script workflow for other hardware; a text script,
@@ -31,34 +73,24 @@ CircuitPython project and compiled `inject.bin` are different artifacts.
 | [Bruce](../../Documentation/bruce_firmware.md) | Native USB or external-HID path depends on board; StickC USB-to-UART alone is not keyboard emulation. |
 | [NEMO](../../Documentation/nemo-firmware.md) | USB interface analysis is distinct from scripted HID output and is not a malware verdict. |
 
-## Firmware Catalog & Installers
+<a id="firmware-catalog--installers"></a>
+## 💾 Firmware Catalog & Installers
 
 | Resource | Description |
 |---|---|
 | [ESP32 & Related Firmware Catalog](../../Documentation/esp32-security-firmware-catalog.md) | Primary upstream projects, supported targets, use-cases & dated activity notes |
 | [Firmware Web Flashers](../../Documentation/firmware-web-flashers.md) | Dedicated installers plus a separate multi-device/multi-firmware reference |
 
-## 🎯 Purpose
-A model-specific guide to safely compiling and validating a fixed-text HID marker on an isolated Hak5 USB Rubber Ducky.
+<a id="overview"></a>
+## 🧭 Overview
 
-## ⚙️ Function
-Covers device and firmware selection, source review, compilation, fixed-text validation, USB policy telemetry, and rollback. It does not provide credential harvesting, shell, or file-transfer payload patterns.
-
-## 🏆 Goal
-Help defenders validate USB keyboard-device controls with a harmless, observable marker exercise and document the result.
-
-## 📋 When To Use
-- Writing DuckyScript payloads for an authorized physical access engagement
-- Compiling existing payload scripts into inject.bin format
-- Troubleshooting payload timing issues (DELAY adjustments for slow targets)
-
-## Overview
 **Different HID hardware:** [M5StickC Plus2 / HackStarterPack](../../HardwareHacking/m5stickc-plus2-hackstarterpack.md) requires a compatible external HID accessory and untrusted script review; it is not a Hak5 inject.bin substitute.
 
 
 The DuckyScript examples in this guide target the USB Rubber Ducky by Hak5. Current workflows require a model-compatible compiler and `inject.bin`; source scripts are untrusted input and must be reviewed before compilation.
 
-## Compilation Methods
+<a id="compilation-methods"></a>
+## 📦 Compilation Methods
 
 ### Method 1: Hak5 Payload Studio (Recommended)
 The easiest way to compile DuckyScript payloads.
@@ -81,7 +113,8 @@ Do **not** use `wget https://payloadstudio.com/` as an installation command; tha
 
 Use a **sacrificial offline device** with a blank editor and a short fixed phrase, not a shell command. Confirm firmware/model, payload syntax generation, keyboard layout, expected execution time, consent and cleanup. Avoid importing unreviewed payloads or using third-party script-conversion websites for client data.
 
-## Deployment
+<a id="deployment"></a>
+## 📦 Deployment
 
 ### USB Rubber Ducky Setup (Models With Removable Media)
 These steps apply only to a device generation that uses a removable microSD card. Newer models may use a different arming/button and storage workflow; follow the current [Hak5 model-specific instructions](https://docs.hak5.org/usb-rubber-ducky/) for those devices.
@@ -100,7 +133,8 @@ These steps apply only to a device generation that uses a removable microSD card
 └── switch.txt          # Multi-payload configuration (optional)
 ```
 
-## Official & Community Payload Audit Workflow
+<a id="official--community-payload-audit-workflow"></a>
+## 🔍 Official & Community Payload Audit Workflow
 
 The [official USB Rubber Ducky library](https://github.com/hak5/usbrubberducky-payloads) contains **source** `payload.txt`; current USB Rubber Ducky generations require a **compiled** `inject.bin`. The [Bash Bunny](../Bash/BashBunny/README.md#official--third-party-payload-library-controlled-installation) interprets its own Bash-based `payload.txt`, while the [WiFi Pineapple Pager](../../Wardriving/README.md#wifi-pineapple-pager--payloads-sideloading--defensive-labs) interprets its own `payload.sh`. **Do not cross-load files.** See [Hak5 format matrix](../../HardwareHacking/README.md#hak5-payload-ecosystem-official--side-loaded-code).
 
@@ -152,7 +186,8 @@ _Reviewed November 11, 2026. Popularity means **GitHub stars**, not a safety aud
 
 **Repository policy:** the projects above are a *curated reference catalog*, not preapproved payloads or a script-execution list. For actual deployment, follow the [existing six non-destructive HID field exercises](#authorized-hid-injection-field-exercises), [Bash Bunny comparison](../Bash/BashBunny/README.md#curated-github-bash-bunny-payload-collections--compatibility) and [cross-Hak5 side-loading review](../../HardwareHacking/README.md#hak5-payload-ecosystem-official--side-loaded-code).
 
-## Keyboard Layouts
+<a id="keyboard-layouts"></a>
+## ⌨️ Keyboard Layouts
 
 DuckyScript supports multiple keyboard layouts. If your target system uses a non-US keyboard:
 
@@ -166,7 +201,8 @@ DuckyScript supports multiple keyboard layouts. If your target system uses a non
 
 **Specify the keyboard layout in Payload Studio's language selector** when compiling (the standalone `duckencoder.jar` CLI referenced in older guides has been discontinued - see Method 2 above).
 
-## Authorized HID Injection Field Exercises
+<a id="authorized-hid-injection-field-exercises"></a>
+## 🧪 Authorized HID Injection Field Exercises
 
 This section expands the existing [compilation methods](#compilation-methods), [deployment steps](#deployment) and [syntax reference](#syntax-quick-reference) into repeatable, non-destructive exercises. Compare [Bash Bunny](../Bash/BashBunny/README.md) for USB composite-device testing and [Pico-Ducky](../../HardwareHacking/pico-ducky-lab.md) for a different CircuitPython implementation.
 
@@ -189,18 +225,18 @@ This section expands the existing [compilation methods](#compilation-methods), [
 
 ### Exercise 1 — Fixed Marker (First Successful Payload)
 
-~~~text
+```text
 REM Dedicated test host; focus a blank editor before inserting
 DELAY 2000
 STRING PNWC-DUCKY-AUTHORIZED-LAB
 ENTER
-~~~
+```
 
 **Procedure:** compile, stage, observe one insertion, compare the text exactly, and correlate insertion logs. If it is blocked, document the enforcement event. If it types, report HID acceptance only—not compromise or privilege escalation.
 
 ### Exercise 2 — Locale & Timing Matrix
 
-~~~text
+```text
 REM Deliberately limited to ordinary alphanumeric characters
 DELAY 2500
 STRING Layout Test ABC abc 1234567890
@@ -208,7 +244,7 @@ ENTER
 DELAY 1000
 STRING Second line after delay
 ENTER
-~~~
+```
 
 Test on two authorized hosts with documented keyboard layouts. Record expected/actual characters, elapsed enumeration time, and whether initial delays are sufficient. These delays are **examples, not universal timing requirements**. Do not include special characters until the compiler's layout mapping is independently verified.
 
@@ -258,7 +294,8 @@ With written management and participant approval, show a supervised marker-only 
 
 For each client test record: authorization ID, asset ID, operator, device model/firmware, encoder version, payload source hash, compiled binary hash, target OS/layout, exact UTC timestamps, observed keystrokes, EDR/device-control events, expected policy, actual result, and remediation. Clean synthetic artifacts and confirm the original policy is restored.
 
-## Testing & Debugging
+<a id="testing--debugging"></a>
+## 🩹 Testing & Debugging
 
 ### Test Environment
 **Always test payloads in a controlled environment:**
@@ -283,7 +320,9 @@ For each client test record: authorization ID, asset ID, operator, device model/
 - ✓ Add more delays between commands
 - ✓ Some systems need 3-5 seconds before Ducky is recognized
 
-## Syntax Quick Reference
+<a id="syntax-quick-reference"></a>
+## ⚡ Syntax Quick Reference
+
 ```duckyscript
 REM Comment - not executed
 REM Wait 1000ms (1 second)
@@ -306,7 +345,8 @@ SHIFT a
 
 Keep comments on separate `REM` lines. Do not append `#` comments to DuckyScript commands; inline text may be treated as payload input. See the [Hak5 documentation on `REM` comments](https://documentation.hak5.org/hak5-usb-rubber-ducky/ducky-script-basics/rem#rem).
 
-## Best Practices
+<a id="best-practices"></a>
+## ⭐ Best Practices
 
 ### 1. Add Delays Appropriately
 - Initial delay: `DELAY 2000` minimum (system recognition)
@@ -336,7 +376,8 @@ REM Description: What this payload does
 REM =============================================
 ```
 
-## Security & Ethics
+<a id="security--ethics"></a>
+## ⚖️ Security & Ethics
 
 ### ⚠️ Important Legal Notice
 
@@ -366,26 +407,13 @@ For legitimate IT/security work:
 4. **Follow** responsible disclosure practices
 
 <a id="companion-usb-hid-research-different-firmware-and-build-process"></a>
-## Companion USB Hid Research (Different Firmware & Build Process)
+<a id="companion-usb-hid-research-different-firmware--build-process"></a>
+## 🔀 Companion USB HID Research (Different Firmware & Build Process)
 
 [Pico WiFi Duck](https://github.com/majdsassi/Pico-WIFI-Duck) explores Wi-Fi-controlled HID emulation using a Raspberry Pi Pico W. It is **not Hak5 USB Rubber Ducky hardware**; this guide's DuckyScript, `inject.bin`, device setup and supported commands cannot be assumed compatible. Use a disposable test host, restrict wireless access, and do not reuse old linked firmware downloads without verifying the source and release integrity.
 
-## Resources
-
-- **Hak5 Forums**: https://forums.hak5.org/
-- **Official Docs**: https://documentation.hak5.org/hak5-usb-rubber-ducky/
-- **Payload Library**: https://github.com/hak5/usbrubberducky-payloads
-- **DuckyScript Docs**: https://documentation.hak5.org/hak5-usb-rubber-ducky/duckyscript-tm-quick-reference
-
-## Support
-
-For issues or questions:
-- Check Hak5 documentation first
-- Search Hak5 forums for similar issues
-- Review payload syntax carefully
-- Test in VM before production use
-
-## Contributing
+<a id="contributing"></a>
+## 🤝 Contributing
 
 When submitting payloads to this repository:
 1. Test thoroughly on target OS
@@ -400,16 +428,31 @@ When submitting payloads to this repository:
 
 *Always use these tools ethically and legally.*
 
-## Related Files
+<a id="support"></a>
+## 💬 Support
+
+For issues or questions:
+- Check Hak5 documentation first
+- Search Hak5 forums for similar issues
+- Review payload syntax carefully
+- Test in VM before production use
+
+<a id="resources"></a>
+## 📚 Resources
+
+- **Hak5 Forums**: https://forums.hak5.org/
+- **Official Docs**: https://documentation.hak5.org/hak5-usb-rubber-ducky/
+- **Payload Library**: https://github.com/hak5/usbrubberducky-payloads
+- **DuckyScript Docs**: https://documentation.hak5.org/hak5-usb-rubber-ducky/duckyscript-tm-quick-reference
+
+<a id="related-files"></a>
+## 📎 See Also
+
 - [../README.md](../README.md) - Scripts section index
 - [../Bash/BashBunny/README.md](../Bash/BashBunny/README.md) - Bash Bunny: full multi-function USB attack platform
 - [../../Documentation/LinuxCheatSheet.md](../../Documentation/LinuxCheatSheet.md) - Linux commands used in payloads
 - [../../Mobile/mobile_pentest_sop.md](../../Mobile/mobile_pentest_sop.md) - Mobile pentest SOP (NetHunter DuckHunter runs DuckyScript from your phone)
 - [../../Mobile/OnePlus_A6003/Nethunter_SOP.md](../../Mobile/OnePlus_A6003/Nethunter_SOP.md) - NetHunter DuckHunter HID module SOP
-
----
-
-[Section Index](../README.md) | [Master Index](../../README.md) | [Legal Notice](../../LEGAL.md)
 
 ---
 

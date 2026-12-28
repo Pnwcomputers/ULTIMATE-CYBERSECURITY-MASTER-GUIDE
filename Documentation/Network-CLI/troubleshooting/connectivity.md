@@ -106,11 +106,15 @@ Capture at the source and, if possible, just before the destination. See [ARP](.
 - Clearing ARP, neighbor or session tables.
 - Any debug or on-device packet capture on a production forwarding device.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Playbook index](README.md) for the method and evidence record
 - [Network audit playbook](../../../PlayBooks/NetworkAuditPlayBook.md)
 - [Printable troubleshooting flow](../printables/README.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

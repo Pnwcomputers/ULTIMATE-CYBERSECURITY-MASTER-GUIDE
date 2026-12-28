@@ -107,7 +107,8 @@ Two commands load a file, and they are not interchangeable:
 - `config replace`, `fast-reboot`, and spanning-tree or MCLAG show commands.
 - The command reference still describes itself as covering SONiC 201904 although it has later revisions; individual commands may differ on current release branches.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [SONiC command reference](https://github.com/sonic-net/sonic-utilities/blob/master/doc/Command-Reference.md)
 - [SONiC configuration guide](https://github.com/sonic-net/sonic-buildimage/blob/master/src/sonic-yang-models/doc/Configuration.md)
@@ -116,11 +117,15 @@ Two commands load a file, and they are not interchangeable:
 - [sonic-gnmi](https://github.com/sonic-net/sonic-gnmi)
 - [Release branches](https://github.com/sonic-net/sonic-buildimage/branches)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [FRRouting](frrouting.md) · [Linux networking](linux-networking.md)
 - [Routing playbook](troubleshooting/routing.md) · [VLAN playbook](troubleshooting/vlan.md)
 - [Practice labs](labs/README.md), where Containerlab can run a SONiC virtual switch image
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

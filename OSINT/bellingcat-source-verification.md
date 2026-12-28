@@ -72,7 +72,8 @@ source protection or case-specific evidence requirements.
 [OSINT Tools Catalog](OSINT_TOOLS_CATALOG.md) provides tool choices;
 [Public APIs catalog](../Documentation/security-public-api-catalog.md) covers structured sources; [Investigation Playbook](Playbook/README.md) covers cases; [Press/source protection](../OPSEC/press-freedom/README.md) covers more sensitive investigative work.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [Bellingcat Toolkit repository](https://github.com/bellingcat/toolkit) (GitBook content synchronized upstream).
 - [Bellingcat research resources](https://www.bellingcat.com/resources/).
@@ -82,11 +83,13 @@ source protection or case-specific evidence requirements.
 
 This update supplies a procedure and citations, not scraping, new provider accounts or acquired case data.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Sherlock: Username OSINT, Verification & Ethical Investigation](./sherlock-guide.md)
 
 ---
 
-[OSINT hub](README.md) · [Main guide](../README.md) · [Legal terms](../LEGAL.md)
-
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

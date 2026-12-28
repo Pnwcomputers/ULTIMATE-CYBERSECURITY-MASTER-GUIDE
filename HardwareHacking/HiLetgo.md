@@ -13,7 +13,7 @@ The analyzer is not an oscilloscope: it does not show analog voltage quality, ri
 ## 🏆 Goal
 Capture a short, relevant digital signal safely, then validate any decoded result against the waveform and the target’s documented interface.
 
-## 📋 When to Use
+## 📋 When To Use
 - Observe UART output on an authorized, powered target.
 - Check digital SPI or I²C timing when the device and target voltage are compatible.
 - Learn PulseView capture and decoder settings with a known low-voltage test circuit.
@@ -27,7 +27,8 @@ Capture a short, relevant digital signal safely, then validate any decoded resul
 
 *Conceptual workflow. The analyzer shows thresholded digital states; protocol annotations depend on decoder settings and do not establish the meaning or security impact of traffic.*
 
-## 🔗 Reference Links
+<a id="-reference-links"></a>
+## 📚 References
 - [sigrok FX2-based device support list](https://sigrok.org/wiki/Fx2lafw) — device compatibility varies by chipset and USB identifiers
 - [PulseView and sigrok downloads](https://sigrok.org/wiki/Downloads)
 - [sigrok Windows driver guidance](https://sigrok.org/wiki/Windows) — install the driver appropriate to the actual device; Zadig/WinUSB is not a universal one-click fix
@@ -56,9 +57,16 @@ This read-only example is for an owned or explicitly authorized, low-voltage tar
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - HardwareHacking section index and chapter guide
 - [LA1010.md](LA1010.md) - Another digital analyzer with model-specific specifications and software
 - [BitPirate.md](BitPirate.md) - UART adapter guidance for a separately confirmed serial interface
 - [BusPirate.md](BusPirate.md) - Supported protocol tool for authorized SPI/I²C experiments
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals, UART framing, and logic-level compatibility
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

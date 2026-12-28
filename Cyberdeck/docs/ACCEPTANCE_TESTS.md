@@ -45,3 +45,9 @@ as unverified until an observed result supports it. Reassess the affected rows a
 **Private lab ready:** inventory, topology and relevant Q01–Q11 records are complete for the actual build; restore and stop procedures are repeatable. Failures have owners and client connection remains blocked where applicable.
 
 **Private field ready:** the lab gates plus engagement-specific authorization, Q12 for any execution feature, Q13 delivery checks, reviewed report and a documented operating envelope. Repeat affected qualification after firmware, topology, storage, power or execution-policy changes.
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

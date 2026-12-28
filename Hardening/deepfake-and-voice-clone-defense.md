@@ -4,7 +4,8 @@
 
 _Last reviewed: 2026-12-10_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Prepare staff and processes for AI-generated voice and video impersonation, which defeats the old advice to "call them" or "check it's really them on video."
 
@@ -57,14 +58,16 @@ None of these is proof either way:
 
 A fictional CFO calls the accounts-payable clerk on video, asking for an urgent wire to close an acquisition, and says not to tell anyone. Walk through: Who does the clerk call? What number? Who is the second approver? What gets logged? Use the [tabletop exercise guide](../IncidentResponse/Recovery/exercises-tabletop-and-functional.md) format. Do not create a deepfake of a real colleague for training without their written consent.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Email Authentication & BEC Defense](./email-authentication-and-bec.md)
 - [Security Awareness & Phishing Simulation](./security-awareness-and-phishing-simulation.md)
 - [Offensive AI](../AI/offensive_ai.md)
 - [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [WEF: Arup CIO on the deepfake fraud](https://www.weforum.org/stories/2024/07/deepfake-ai-cybercrime-arup/) · [Fortune (2024)](https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/)
 - [ITPro on the FBI voice-clone warning (2025)](https://www.itpro.com/uk/security/the-fbi-says-hackers-are-using-ai-voice-clones-to-impersonate-us-government-officials)
@@ -72,4 +75,6 @@ A fictional CFO calls the accounts-payable clerk on video, asking for an urgent 
 
 ---
 
-[Back To Hardening](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

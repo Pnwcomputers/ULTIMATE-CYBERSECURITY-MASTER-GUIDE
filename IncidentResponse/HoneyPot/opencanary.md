@@ -27,7 +27,7 @@ Covers why OpenCanary was the tool that actually worked after two other honeypot
 ## 🏆 Goal
 Get a low-resource honeypot running and logging real attacker interaction — reliably, on hardware as modest as a Raspberry Pi 3B — without burning hours on the installer dead-ends this guide already walked into so you don't have to.
 
-## 📋 When to Use
+## 📋 When To Use
 - Standing up a low-interaction honeypot to catch and log automated attack traffic
 - A "which honeypot should I actually use" decision — this documents why the popular first picks (HoneyPi, Cowrie) aren't always the smooth path
 - Placing a honeypot on a Pi or small VM with limited resources
@@ -37,7 +37,7 @@ Get a low-resource honeypot running and logging real attacker interaction — re
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [What a Honeypot Actually Buys You](#-what-a-honeypot-actually-buys-you)
 - [Why OpenCanary (and Not the First Two Things Tried)](#-why-opencanary-and-not-the-first-two-things-tried)
@@ -419,7 +419,8 @@ For centralizing these logs into a SIEM alongside your other detection sources, 
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [IDS & IPS Deployment Guides](../IDS%26IPS/readme.md) - Signature/protocol-based detection on real traffic, the complement to this deception-based approach
 - [IncidentResponse/log_agg.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/log_agg.md) - Centralized log collection, including wireless IDS forwarding patterns applicable here too
 - [IncidentResponse/SIEM/README.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/README.md) - Forward honeypot alerts into a SIEM for correlation with other detection sources
@@ -443,4 +444,6 @@ For centralizing these logs into a SIEM alongside your other detection sources, 
 
 ---
 
-[Section Index](readme.md) | [Master Index](../../README.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -228,4 +228,6 @@ Primary references: [Wazuh Documentation](https://documentation.wazuh.com/) · [
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

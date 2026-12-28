@@ -118,11 +118,15 @@ Capture at the sender. The useful evidence is ICMP coming **back**. See [IPv4 & 
 - Adding or changing MSS clamping.
 - Changing ICMP filtering. The fix is usually to permit the specific unreachable types, not all ICMP.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [VPN playbook](vpn.md) · [Routing playbook](routing.md) · [IPv6 playbook](ipv6.md)
 - [Tunnels — GRE, VXLAN & WireGuard](../protocols/tunnels.md) for overhead figures
 - [Printable MTU reference](../printables/README.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

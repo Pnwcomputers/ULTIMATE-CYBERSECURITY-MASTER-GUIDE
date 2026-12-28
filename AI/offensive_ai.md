@@ -15,7 +15,7 @@ A conceptual taxonomy of direct and indirect prompt injection, privacy and extra
 ## 🏆 Goal
 Help authorized assessors identify and document AI-system risks with bounded tests, synthetic data, observable evidence, and owner-reviewed remediation.
 
-## 📋 When to Use
+## 📋 When To Use
 - Red teaming an LLM-integrated product or chatbot for prompt injection and data leakage
 - Assessing an RAG pipeline for poisoning or extraction vulnerabilities
 - Researching AI-augmented offensive tradecraft for defensive understanding
@@ -27,7 +27,8 @@ Help authorized assessors identify and document AI-system risks with bounded tes
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 - [Part I: The Adversarial Playbook](#part-i-the-adversarial-playbook-mindset--methodology)
   - [Chapter 1: The New Attack Surface - Thinking in Graphs](#chapter-1-the-new-attack-surface---thinking-in-graphs)
@@ -1347,7 +1348,8 @@ Open-source implementations: Garak (LLM vulnerability scanner), Adversarial Robu
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - AI/ section index
 - [mlsysbook-machine-learning-systems.md](mlsysbook-machine-learning-systems.md) - Reading map to the ML systems engineering behind these attack surfaces (data pipelines, training, serving, security and robustness chapters)
 - [ai_prompts.md](ai_prompts.md) - Prompt engineering techniques; the defensive-use counterpart to this file's prompt injection chapter
@@ -1361,3 +1363,8 @@ Open-source implementations: Garak (LLM vulnerability scanner), Adversarial Robu
 
 *Document maintained as part of the ULTIMATE-CYBERSECURITY-MASTER-GUIDE. For corrections or contributions, submit a PR to the repository.*
 
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -4,25 +4,6 @@
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Start here**
-
-| Resource | Best for |
-|---|---|
-| [Find every reference](../DOCUMENTATION_INDEX.md) | Complete documentation catalog |
-| [Networking & Network Engineering](../Networking/README.md) | Subject-first navigation across networking, architecture, security, monitoring, troubleshooting and labs |
-| [Network device CLI reference](./Network-CLI/README.md) | OpenWrt, MikroTik, Cisco, UniFi, EdgeOS, pfSense, OPNsense and Junos commands and cheat sheets, plus Arista EOS, Dell OS10, Cisco Business, SONiC, TP-Link Omada, PAN-OS, Check Point Gaia, SonicOS, Open vSwitch, Proxmox VE, FRRouting and OpenBSD |
-| [Network troubleshooting playbooks](./Network-CLI/troubleshooting/README.md) · [Protocol library](./Network-CLI/protocols/README.md) | Step-by-step multivendor fault diagnosis; packet diagrams and Wireshark display filters |
-| [netkit toolkit](./Network-CLI/toolkit/README.md) · [Practice labs](./Network-CLI/labs/README.md) · [Printable sheets](./Network-CLI/printables/README.md) | Offline review of saved device output, isolated text-defined labs and US Letter reference sheets |
-| [CLI field commands](./devhints-cli-field-reference.md) | Command-line and operations reference |
-| [Portable device guides](./portable-device-checkouts.md) | Hardware selection and checkouts |
-| [Check lab evidence](./LAB-VERIFICATION-MATRIX.md) | Scope and verification limitations |
-
-
-**Development references:** [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md) · [CLI & Development Environments](../Programming/development-environment.md).
-
-
-[Portable Device Checkouts](./portable-device-checkouts.md) · [Flipper Firmware Comparison](./flipper-firmware-comparison.md) · [SD Card Data & Resources](./portable-device-sd-data.md)
-
 <div align="center">
 
 **Comprehensive technical documentation, guides, and reference materials for cybersecurity operations**
@@ -37,27 +18,61 @@
 
 ---
 
+## 🎯 Purpose
 
-**Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
+Index and navigation hub for all documentation in the `Documentation/` directory - covering wireless security tools, privacy/anonymity, programming references, system administration, and hardware platform guides.
 
-**Security API reference:** [Public APIs security catalog and read-only cookbook](./security-public-api-catalog.md) lists relevant providers, authentication caveats, privacy controls and integration status.
+**Historical toolkit review:** [Cypherpunk security-pentesting-toolkit](cypherpunk-pentesting-toolkit-review.md) covers what an older tool collection still teaches and which entries are dated.
 
+**Curated third-party GitHub resources:** [Awesome-Hacking + h4cker + Awesome-Hacking-Resources](awesome-hacking-collections-integration.md) with topic routing, license notes and safe adoption decisions.
 
-**M5StickC Plus2:** [Safe HackStarterPack lab and source mapping](../HardwareHacking/m5stickc-plus2-hackstarterpack.md) complements the device-specific [Bruce](bruce_firmware.md) and [Evil-M5](evil_m5.md) chapters.
+## ⚙️ Function
 
-**Curated cheat sheet/reference index:** [October 2026 Review & Navigation](../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). Covers Debian, Arch, ports/HTTP/regex, Aircrack-ng, Marauder, Pwnagotchi, Wireshark, OSINT, Volatility, NanoVNA, Bash, glossary and general cliff notes. Also see the [November 2026 Devhints-informed CLI field reference](./devhints-cli-field-reference.md) for practical command examples. PDF references retain separate provenance and currency caveats.
+Catalogs a growing documentation library by category, explains the writing and verification conventions, provides usage guidance for security professionals, IT administrators and students, and routes readers to related sections such as Homelab, OSINT, AI and Incident Response. Use the repository inventory for current counts.
 
-**Current verification record:** [November 29 expansion review](../Repo-Reports/audits/EXPANSION-REVIEW-2026-11-29.md) records the focused source checks, parser corrections, exact local test results and remaining live-lab limits. The earlier [November 3 integration review](../Repo-Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) remains a historical snapshot.
+## 🏆 Goal
 
-**Operational verification:** [Lab & SIEM/EDR Validation Matrix](LAB-VERIFICATION-MATRIX.md) and [Wazuh Synthetic Rule Validation & Recovery](WAZUH-SYNTHETIC-RULE-VALIDATION.md) records procedure-specific evidence, test blockers and non-production fixture boundaries. [Main Branch Ruleset Setup](../Repo-Reports/maintenance/BRANCH-PROTECTION-SETUP.md) lists the admin-only checks and safe PR enforcement settings. [Legacy Archive Dispositions](../Scripts/GO/ARCHIVE-INVENTORY.md) identifies older Python examples without claiming modern runtime support.
+Enable readers to quickly find the right documentation file for their current task - whether that's a wireless engagement, OSINT operation, lab setup, or scripting reference - without browsing the entire directory.
 
-**November 11, 2026 source audits:** [Complete 167-Cell Disposition](../Repo-Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) (with [machine-readable manifest](../Repo-Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json)) distinguishes corrected missing table headings from intentionally empty case/measurement templates. [External Link Sweep](../Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md) and [full 205-outcome JSON](../Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.json) identify concrete 404 repairs separately from 403/429/timeout uncertainties. The [December 3 recheck](../Repo-Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md) replaces the dead links from the November 30 weekly sweep and confirms that its GitHub 503s were throttling. [Audit queue dispositions](../Repo-Reports/maintenance/AUDIT-QUEUE-DISPOSITIONS.json) record the line-level review decisions the monthly audit queue now honors.
+## 📋 When To Use
 
-**Navigation and illustrations:** [Guide Navigation & Visual Expansion](guide-navigation-and-visual-expansion.md) records the link and image census, the highest-value gaps, and the checks for future additions.
+- Starting point for any Documentation/ section: find the right file for your current task
+- Onboarding new team members to the repo structure
+- Checking what documentation exists before writing a new guide (avoid duplication)
 
-**Repository-wide quality review:** [Verification & Content Completeness Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) covers source provenance, technical claims, testable examples, placeholders, external links, confidence levels, and evidence retention. [Maintenance, Workers & Automation](../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) covers the CI jobs, local setup, scheduled triage, source-control protections and task lifecycle.
+## 📑 Table Of Contents
 
-## Expanded Device & Firmware Coverage
+- [Start Here](#-start-here)
+- [Expanded Device & Firmware Coverage](#-expanded-device--firmware-coverage)
+- [Detection Validation & Research](#-detection-validation--research)
+- [Dedicated Firmware Labs](#-dedicated-firmware-labs)
+- [Firmware Catalog & Installers](#-firmware-catalog--installers)
+- [Overview](#-overview)
+- [Current Documentation](#-current-documentation)
+- [Documentation Categories](#️-documentation-categories)
+- [How To Use This Documentation](#-how-to-use-this-documentation)
+- [Security & Legal Disclaimer](#️-security--legal-disclaimer)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Repository Statistics](#-repository-statistics)
+- [Architecture & Future Coverage](#️-architecture--future-coverage)
+- [See Also](#-see-also)
+
+## 🚀 Start Here
+
+| Resource | Best for |
+|---|---|
+| [Find every reference](../DOCUMENTATION_INDEX.md) | Complete documentation catalog |
+| [Networking & Network Engineering](../Networking/README.md) | Subject-first navigation across networking, architecture, security, monitoring, troubleshooting and labs |
+| [Network device CLI reference](./Network-CLI/README.md) | OpenWrt, MikroTik, Cisco, UniFi, EdgeOS, pfSense, OPNsense and Junos commands and cheat sheets, plus Arista EOS, Dell OS10, Cisco Business, SONiC, TP-Link Omada, PAN-OS, Check Point Gaia, SonicOS, Open vSwitch, Proxmox VE, FRRouting and OpenBSD |
+| [Network troubleshooting playbooks](./Network-CLI/troubleshooting/README.md) · [Protocol library](./Network-CLI/protocols/README.md) | Step-by-step multivendor fault diagnosis; packet diagrams and Wireshark display filters |
+| [netkit toolkit](./Network-CLI/toolkit/README.md) · [Practice labs](./Network-CLI/labs/README.md) · [Printable sheets](./Network-CLI/printables/README.md) | Offline review of saved device output, isolated text-defined labs and US Letter reference sheets |
+| [CLI field commands](./devhints-cli-field-reference.md) | Command-line and operations reference |
+| [Portable device guides](./portable-device-checkouts.md) | Hardware selection and checkouts |
+| [Check lab evidence](./LAB-VERIFICATION-MATRIX.md) | Scope and verification limitations |
+
+<a id="expanded-device--firmware-coverage"></a>
+## 📟 Expanded Device & Firmware Coverage
 
 | Resource | Description / Boundary |
 |---|---|
@@ -65,14 +80,16 @@
 | [ChimeraBLE](./chimerable.md) | BLE active-scan setup and owned-device metadata inspection. |
 | [FancyGotchi / Pwnagotchi](./fancygotchi-pwnagotchi.md) | Theme versus image versus independent ESP32 CYD firmware. |
 
-## Detection Validation & Research
+<a id="detection-validation--research"></a>
+## 🔬 Detection Validation & Research
 
 | Guide | Focus |
 |---|---|
 | [Offline Canary Detection Evidence Validator](CANARY-DETECTION-VALIDATOR.md) | Synthetic positive/negative controls, strict evidence classification, latency and alert outcomes |
 | [Hardware Case Studies](../CaseStudies/README.md) | Source-backed incident/research reviews and hardware cross-links |
 
-## Dedicated Firmware Labs
+<a id="dedicated-firmware-labs"></a>
+## 🧪 Dedicated Firmware Labs
 
 | Resource | Role & Compatibility Boundary |
 |---|---|
@@ -82,7 +99,8 @@
 | [LAB5 C5 Monster / JanOS](./microcontroller_wifi_testing.md#lab5-c5-monster--projectzero-janos-field-assessment) | Independent ESP32-C5 firmware, Cardputer/Tab5/Flipper app roles, eight assessment labs. |
 | [BLE Capture / Sniffle](./ble-capture-sniffle.md) | Scanner selection, TI firmware/client matching and advertisement-only PCAP validation. |
 
-## Firmware Catalog & Installers
+<a id="firmware-catalog--installers"></a>
+## 💾 Firmware Catalog & Installers
 
 | Resource | Description |
 |---|---|
@@ -92,39 +110,8 @@
 | [ESP Terminator Guide](./esp-terminator.md) | Multi-device/multi-firmware catalog use and recovery checks |
 | [Firmware Verification Record](./firmware-catalog-verification.json) | Source metadata, reviewed documents and link-check limitations |
 
+## 🧭 Overview
 
-## 🎯 Purpose
-
-**Historical toolkit review:** [Cypherpunk security-pentesting-toolkit](cypherpunk-pentesting-toolkit-review.md) covers what an older tool collection still teaches and which entries are dated.
-
-**Curated third-party GitHub resources:** [Awesome-Hacking + h4cker + Awesome-Hacking-Resources](awesome-hacking-collections-integration.md) with topic routing, license notes and safe adoption decisions.
-Index and navigation hub for all documentation in the `Documentation/` directory - covering wireless security tools, privacy/anonymity, programming references, system administration, and hardware platform guides.
-
-## ⚙️ Function
-Catalogs a growing documentation library by category, explains the writing and verification conventions, provides usage guidance for security professionals, IT administrators and students, and routes readers to related sections such as Homelab, OSINT, AI and Incident Response. Use the repository inventory for current counts.
-
-## 🏆 Goal
-Enable readers to quickly find the right documentation file for their current task - whether that's a wireless engagement, OSINT operation, lab setup, or scripting reference - without browsing the entire directory.
-
-## 📋 When To Use
-- Starting point for any Documentation/ section: find the right file for your current task
-- Onboarding new team members to the repo structure
-- Checking what documentation exists before writing a new guide (avoid duplication)
-
----
-
-## 📋 Table Of Contents
-* [Overview](#-overview)
-* [Current Documentation](#-current-documentation)
-* [Documentation Categories](#️-documentation-categories)
-* [How to Use This Documentation](#-how-to-use-this-documentation)
-* [Security & Legal Disclaimer](#️-security--legal-disclaimer)
-* [Contributing](#-contributing)
-* [Resources](#-resources)
-
----
-
-## 🎯 Overview
 This directory contains comprehensive technical documentation, operational procedures, and reference materials for cybersecurity professionals, IT administrators, security researchers, and students. The documentation focuses on practical implementation and real-world application of security concepts.
 
 ### What You'll Find Here:
@@ -135,8 +122,6 @@ This directory contains comprehensive technical documentation, operational proce
 * 🔐 **Security best practices**
 * 💡 **Setup and configuration guides**
 * 🌐 **Network security documentation**
-
----
 
 ## 📂 Current Documentation
 
@@ -262,8 +247,6 @@ This directory contains comprehensive technical documentation, operational proce
 | [Anarcho Copy](https://edu.anarcho-copy.org/) | An open digital archive and shadow library project that provides free, unrestrictive access to books, programming manuals, cybersecurity guides, etc |
 | [Navigating the DarkWeb](https://navigating-the-darkweb.readthedocs.io/en/latest/) | A Comprehensive Guide to Darknets, Tools, and Intelligence” is an online book written by Sébastien Damaye |
 
----
-
 ## 🗂️ Documentation Categories
 
 ### 1. Wireless Security Documentation
@@ -289,16 +272,6 @@ This directory contains comprehensive technical documentation, operational proce
 ### 5. Physical Security
 * **Locksport:** Lock mechanics, picking/impressioning technique, safe manipulation, and competitive locksport.
 
----
-
-## 🗂️ Related Directories
-| Directory | Description |
-| :--- | :--- |
-| [`/Homelab/`](../Homelab/) | Homelab build guides, network architecture, and lab environment setup |
-| [`/OSINT/`](../OSINT/) | OSINT methodology, tools guide, and investigator cheat sheet |
-
----
-
 ## 📖 How To Use This Documentation
 
 ### For Security Professionals
@@ -314,8 +287,6 @@ This directory contains comprehensive technical documentation, operational proce
 ### For Students & Learners
 1.  **Building Skills:** Start with Linux fundamentals and the Ethical Hacking Mind Map.
 2.  **Hands-On Practice:** Build a home lab with virtual machines for safe testing.
-
----
 
 ## ⚠️ Security & Legal Disclaimer
 
@@ -333,9 +304,8 @@ This documentation is provided for educational purposes in controlled environmen
 
 > **Legal Note:** Unauthorized access to networks or interception of communications can violate federal, state and local laws, including the CFAA and applicable wiretap laws. The legal consequences depend on jurisdiction and conduct. Obtain written authorization and an agreed scope before testing; see [Legal Notice](../LEGAL.md).
 
----
-
 ## 🤝 Contributing
+
 We welcome contributions from security professionals and researchers.
 
 1.  **Fork** the repository.
@@ -343,22 +313,18 @@ We welcome contributions from security professionals and researchers.
 3.  **Include** prominent legal warnings and tested examples.
 4.  **Submit** a pull request.
 
----
-
 ## 📚 Resources
+
 * **Legal:** [CISA](https://www.cisa.gov/), [EFF Coders' Rights](https://www.eff.org/issues/coders)
 * **Standards:** [OWASP](https://owasp.org/), [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)
 * **Tools:** [Kali Linux](https://www.kali.org/), [Aircrack-ng Docs](https://www.aircrack-ng.org/documentation.html)
 
----
-
 ## 📊 Repository Statistics
+
 * **Inventory status:** Dynamic; use this index and the GitHub directory listing rather than a stale hard-coded document count.
 * **Index reviewed:** November 11, 2026 (navigation and editorial status, not every external URL or command).
 * **Maintained by:** Pacific Northwest Computers (PNWC)
 * **Status:** Actively maintained; see the [verification protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) for evidence levels.
-
----
 
 ## 🏗️ Architecture & Future Coverage
 
@@ -370,9 +336,9 @@ We welcome contributions from security professionals and researchers.
 
 These are scoped coverage gaps, not nonexistent documents or promises of completed labs.
 
----
+<a id="-related-files"></a>
+## 📎 See Also
 
-## 🔗 Related Files
 - [Diagram and Image Asset Index](../assets/README.md) - Topic-specific visual workflows and diagrams across the repository
 - [Repository Visual Coverage Review](../Repo-Reports/audits/VISUAL-AUDIT-2026-11-02.md) - Placement audit, validation limits, and future screenshot requirements
 - [../Homelab/README.md](../Homelab/README.md) - Homelab build guides and network architecture
@@ -381,6 +347,25 @@ These are scoped coverage gaps, not nonexistent documents or promises of complet
 - [../Scripts/README.md](../Scripts/README.md) - Scripts that implement many documented techniques
 - [../HardwareHacking/README.md](../HardwareHacking/README.md) - Hardware hacking tools and techniques
 - [../CAD/README.md](../CAD/README.md) - CAD & 3D printing: OpenSCAD guides for printed cases, mounts, adapters and replacement parts
+- **Development references:** [AI-Assisted & Self-Hosted Coding](../Programming/ai-assisted-development.md) · [CLI & Development Environments](../Programming/development-environment.md).
+- **Nearby pages:** [Portable Device Checkouts](./portable-device-checkouts.md) · [Flipper Firmware Comparison](./flipper-firmware-comparison.md) · [SD Card Data & Resources](./portable-device-sd-data.md)
+- **Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
+- **Security API reference:** [Public APIs security catalog and read-only cookbook](./security-public-api-catalog.md) lists relevant providers, authentication caveats, privacy controls and integration status.
+- **M5StickC Plus2:** [Safe HackStarterPack lab and source mapping](../HardwareHacking/m5stickc-plus2-hackstarterpack.md) complements the device-specific [Bruce](bruce_firmware.md) and [Evil-M5](evil_m5.md) chapters.
+- **Curated cheat sheet/reference index:** [October 2026 Review & Navigation](../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). Covers Debian, Arch, ports/HTTP/regex, Aircrack-ng, Marauder, Pwnagotchi, Wireshark, OSINT, Volatility, NanoVNA, Bash, glossary and general cliff notes. Also see the [November 2026 Devhints-informed CLI field reference](./devhints-cli-field-reference.md) for practical command examples. PDF references retain separate provenance and currency caveats.
+- **Current verification record:** [November 29 expansion review](../Repo-Reports/audits/EXPANSION-REVIEW-2026-11-29.md) records the focused source checks, parser corrections, exact local test results and remaining live-lab limits. The earlier [November 3 integration review](../Repo-Reports/audits/INTEGRATION-QUALITY-REVIEW-2026-11-03.md) remains a historical snapshot.
+- **Operational verification:** [Lab & SIEM/EDR Validation Matrix](LAB-VERIFICATION-MATRIX.md) and [Wazuh Synthetic Rule Validation & Recovery](WAZUH-SYNTHETIC-RULE-VALIDATION.md) records procedure-specific evidence, test blockers and non-production fixture boundaries. [Main Branch Ruleset Setup](../Repo-Reports/maintenance/BRANCH-PROTECTION-SETUP.md) lists the admin-only checks and safe PR enforcement settings. [Legacy Archive Dispositions](../Scripts/GO/ARCHIVE-INVENTORY.md) identifies older Python examples without claiming modern runtime support.
+- **November 11, 2026 source audits:** [Complete 167-Cell Disposition](../Repo-Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) (with [machine-readable manifest](../Repo-Reports/audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json)) distinguishes corrected missing table headings from intentionally empty case/measurement templates. [External Link Sweep](../Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.md) and [full 205-outcome JSON](../Repo-Reports/audits/EXTERNAL-LINK-AUDIT-2026-11-11.json) identify concrete 404 repairs separately from 403/429/timeout uncertainties. The [December 3 recheck](../Repo-Reports/audits/EXTERNAL-LINK-RECHECK-2026-12-03.md) replaces the dead links from the November 30 weekly sweep and confirms that its GitHub 503s were throttling. [Audit queue dispositions](../Repo-Reports/maintenance/AUDIT-QUEUE-DISPOSITIONS.json) record the line-level review decisions the monthly audit queue now honors.
+- **Navigation and illustrations:** [Guide Navigation & Visual Expansion](guide-navigation-and-visual-expansion.md) records the link and image census, the highest-value gaps, and the checks for future additions.
+- **Repository-wide quality review:** [Verification & Content Completeness Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) covers source provenance, technical claims, testable examples, placeholders, external links, confidence levels, and evidence retention. [Maintenance, Workers & Automation](../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md) covers the CI jobs, local setup, scheduled triage, source-control protections and task lifecycle.
+
+<a id="️-related-directories"></a>
+### Related Directories
+
+| Directory | Description |
+| :--- | :--- |
+| [`/Homelab/`](../Homelab/) | Homelab build guides, network architecture, and lab environment setup |
+| [`/OSINT/`](../OSINT/) | OSINT methodology, tools guide, and investigator cheat sheet |
 
 ---
 

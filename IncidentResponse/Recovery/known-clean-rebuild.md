@@ -71,18 +71,19 @@ Use the order from your [dependency map](./recovery-dependency-mapping.md); for 
 | Owner confirmation | Name, date and time |
 | Monitoring in place | Detections enabled for the rebuilt host |
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [WinPE offline recovery & triage](../Digital-Forensics/pnwc-winpe-recovery-triage.md): offline inspection of a Windows host
 - [Network intrusion response: eradication & recovery](../network_intrusion.md)
 - [Blue Team incident response (enhanced)](../../PlayBooks/BlueTeam_IncResp_Enhanced.md)
-
-## Related Files
-
 - [README.md](README.md) - Recovery section index
 - [backup-isolation-and-restore-testing.md](backup-isolation-and-restore-testing.md) - Data-layer restore and verification
 - [../README.md](../README.md) - Incident Response section index
 
 ---
 
-[⬅️ Recovery index](README.md) | [Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

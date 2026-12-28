@@ -26,4 +26,13 @@ For transition to PNWC customer work, follow [staged client assessments](assessm
 
 **Status:** Educational source integration, no labs executed here. Provider prices, course versions and training terms change; check each official website before teaching.
 
-[Vulnerable systems & practice ranges](../Documentation/vulnerable-lab-targets.md) · [Source map](../Documentation/awesome-hacking-collections-integration.md) · [START HERE](../START_HERE.md) · [Legal](../LEGAL.md).
+## 📎 See Also
+
+- [Vulnerable systems & practice ranges](../Documentation/vulnerable-lab-targets.md)
+- [Source map](../Documentation/awesome-hacking-collections-integration.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

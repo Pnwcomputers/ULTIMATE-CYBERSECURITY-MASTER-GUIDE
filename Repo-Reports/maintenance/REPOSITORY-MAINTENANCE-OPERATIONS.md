@@ -139,4 +139,6 @@ This creates a sustainable maintenance cycle without turning the project into an
 
 ---
 
-[Documentation Index](../../Documentation/README.md) · [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) · [Repository Index](../../README.md) · [Contributing](../../.github/CONTRIBUTING.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

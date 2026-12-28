@@ -132,7 +132,8 @@ In a Router Advertisement, M = 1 tells hosts to use DHCPv6 for addresses and O =
 - Filters that drop ICMPv6 type 2 break path MTU discovery for every flow: [MTU playbook](../troubleshooting/mtu.md).
 - IPv4 working while IPv6 fails silently often shows as slow connections, because clients try IPv6 first.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200)
 - [RFC 4443](https://www.rfc-editor.org/rfc/rfc4443)
@@ -141,4 +142,7 @@ In a Router Advertisement, M = 1 tells hosts to use DHCPv6 for addresses and O =
 - [Wireshark ICMPv6 display filter reference](https://www.wireshark.org/docs/dfref/i/icmpv6.html)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

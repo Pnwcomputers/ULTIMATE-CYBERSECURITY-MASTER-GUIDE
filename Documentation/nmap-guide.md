@@ -82,7 +82,7 @@ Do not blindly run whole NSE categories or scripts labeled `intrusive`, `brute`,
 |---|---|---|
 | TCP `open` | A listener accepted a probe | Check `ss -lnt` or service manager on the owned host |
 | TCP `filtered` | Firewall or packet loss prevented a conclusion | Compare ACLs, packet captures & logs |
-| UDP `open|filtered` | No decisive response | Confirm using application-aware checks |
+| UDP `open\|filtered` | No decisive response | Confirm using application-aware checks |
 | Version guess | Probe matched a banner/signature | Verify installed package, build & patch level |
 | Host absent | Discovery probe blocked/dropped | Validate routing, ICMP policy & scope |
 
@@ -96,7 +96,8 @@ Save the XML file and SHA-256 checksum; record source interface, command line an
 sha256sum ./nmap-evidence/lab-tcp.xml
 ```
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Symptom | Check |
 |---|---|
@@ -106,7 +107,8 @@ sha256sum ./nmap-evidence/lab-tcp.xml
 | Output missing | Working directory & path permissions |
 | Scan too slow | Reduce the IP/port scope before altering timing |
 
-## Related Guides & Official Sources
+<a id="related-guides--official-sources"></a>
+## 📎 See Also & Sources
 
 - [Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) — scoping & evidence
 - [Nmap Output Analysis AgentFlow](../AI/AnythingLLM/flow-nmap_analyzer.md) — post-scan analysis, not scanner execution
@@ -115,4 +117,6 @@ sha256sum ./nmap-evidence/lab-tcp.xml
 
 ---
 
-[Documentation Index](./README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

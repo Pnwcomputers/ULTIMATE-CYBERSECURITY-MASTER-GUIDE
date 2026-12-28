@@ -18,17 +18,48 @@
 
 ---
 
+## 🎯 Purpose
+
+Index for the SIEM sub-section — self-hosted deployment guides for the four most common security log-aggregation platforms (ELK Stack, Wazuh, Splunk, Graylog), so a blue teamer can pick a platform and stand it up for a homelab or small SOC.
+
+Validate source content and rules before production use.
+
+## ⚙️ Function
+
+Links to a full build guide per platform — server prep, Docker/package deployment, firewall rules, Windows/Linux agent enrollment, data inputs, dashboards, and detection rules — plus a comparison table and a decision aid for choosing between them.
+
+## 🏆 Goal
+
+Enable a practitioner to deploy a working SIEM that ingests endpoint, server, and network telemetry and surfaces security-relevant events through dashboards and alerts — without wading through four separate vendor doc sites.
+
+## 📋 When To Use
+
+- Standing up a SIEM or centralized log server from scratch in a homelab or small environment
+- Choosing between ELK, Wazuh, Splunk, and Graylog for a given use case
+- Enrolling Windows (Winlogbeat/Sysmon) or Linux (Filebeat/auditd) agents into a log pipeline
+- Building detection rules and dashboards after telemetry is flowing
+
+## 📑 Table Of Contents
+
+- [Start Here](#-start-here)
+- [Overview](#-overview)
+- [Platform Comparison](#️-platform-comparison)
+- [Deployment Guides](#-deployment-guides)
+- [Which SIEM Should I Choose?](#-which-siem-should-i-choose)
+- [Deployment Workflow](#-deployment-workflow)
+- [Security, Privacy & Legal Warning](#️-security-privacy--legal-warning)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [See Also](#-see-also)
+
+## 🚀 Start Here
+
 | Resource | Description |
 |---|---|
 | [ThreatHunter-Playbook](https://github.com/OTRF/ThreatHunter-Playbook) | Community threat-hunting and detection research |
 | [Awesome Detection Engineering](https://github.com/infosecB/awesome-detection-engineering) | Detection engineering resources |
 | [Curated Source Mapping](../../Documentation/awesome-hacking-collections-integration.md) | How external projects relate to local guides |
-
-**Historical detection studies:** [Moonlight Maze](../../CaseStudies/moonlight-maze.md) · [Operation Aurora](../../CaseStudies/operation-aurora-2009-2010.md). Compare long-duration correlation with targeted endpoint events.
-
-Validate source content and rules before production use.
-
-**Historical detection case:** [Stalking the Wily Hacker](../../CaseStudies/stalking-the-wily-hacker.md) illustrates accounting reconciliation, independent logging and cross-source correlation; the tabletop uses synthetic data only.
 
 | Reference | Description |
 |---|---|
@@ -36,45 +67,7 @@ Validate source content and rules before production use.
 | [Kismet + Wazuh](../IDS%26IPS/kismet-wazuh-wireless-lab.md) | Wireless alert telemetry and SIEM correlation |
 | [nzyme + Wazuh](../IDS%26IPS/nzyme-wazuh-integration.md) | Additional wireless event source and correlation |
 
-**Container deployment support:** [Docker CLI / Compose operations reference](../../ContainerSecurity/docker-cli-operations-reference.md) provides safe diagnostics for containerized SIEM services, volume inventories, log exposure and privilege boundaries. Check the SIEM-specific installation guide for its supported platform and storage requirements.
-
-**External enrichment for SIEM workflows:** [Security API Catalog](../../Documentation/security-public-api-catalog.md) identifies candidate threat-intelligence and vulnerability feeds and recommends normalized, time-stamped events with explicit error states. No third-party API connector or production automation is installed by that document.
-
-**Detection engineering:** [Sigma, Elastic and native Wazuh validation](detection-content-validation.md) details rule provenance, decoder/field mapping and positive/negative synthetic tests; [Atomic Red Team exercises](../../PlayBooks/purple-team-detection-validation.md) add controlled, explicitly authorized behavioral validation.
-
-**Cross-source monitoring guide:** [Unified Wazuh, Snort 3, nzyme, NetAlertX & Kismet](../IDS%26IPS/unified-network-visibility-architecture.md) combines endpoint logs, IDS rules, wireless WIDS events, device inventory changes and [Wireshark packet evidence](../../Documentation/wireshark-defensive-investigations.md). For deployment details and the 4.x/5.x version boundary, start with the [Wazuh guide](./wazuh.md). Device presence from NetAlertX is an inventory observation, not independently an intrusion alert.
-
-## 🎯 Purpose
-Index for the SIEM sub-section — self-hosted deployment guides for the four most common security log-aggregation platforms (ELK Stack, Wazuh, Splunk, Graylog), so a blue teamer can pick a platform and stand it up for a homelab or small SOC.
-
-## ⚙️ Function
-Links to a full build guide per platform — server prep, Docker/package deployment, firewall rules, Windows/Linux agent enrollment, data inputs, dashboards, and detection rules — plus a comparison table and a decision aid for choosing between them.
-
-## 🏆 Goal
-Enable a practitioner to deploy a working SIEM that ingests endpoint, server, and network telemetry and surfaces security-relevant events through dashboards and alerts — without wading through four separate vendor doc sites.
-
-## 📋 When To Use
-- Standing up a SIEM or centralized log server from scratch in a homelab or small environment
-- Choosing between ELK, Wazuh, Splunk, and Graylog for a given use case
-- Enrolling Windows (Winlogbeat/Sysmon) or Linux (Filebeat/auditd) agents into a log pipeline
-- Building detection rules and dashboards after telemetry is flowing
-
----
-
-## 📋 Table Of Contents
-
-- [Overview](#-overview)
-- [Platform Comparison](#️-platform-comparison)
-- [Deployment Guides](#-deployment-guides)
-- [Which SIEM Should I Choose?](#-which-siem-should-i-choose)
-- [Deployment Workflow](#-deployment-workflow)
-- [⚠️ Security, Privacy & Legal Warning](#️-security-privacy--legal-warning)
-- [Contributing](#-contributing)
-- [Resources](#-resources)
-
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 ![Security telemetry pipeline from collection to analysis](../../assets/diagrams/siem-telemetry-correlation.svg)
 
@@ -89,8 +82,6 @@ This sub-section provides **hands-on, self-hosted build guides** for the four pl
 > [../log_agg.md](../log_agg.md), then pick a platform below. **Wazuh** (all-in-one)
 > and **Splunk Free** are the gentlest starting points.
 
----
-
 ## 🗂️ Platform Comparison
 
 | Platform | Guide | Stack / Engine | Deployment Complexity | Best For |
@@ -99,8 +90,6 @@ This sub-section provides **hands-on, self-hosted build guides** for the four pl
 | 🔷 **Splunk** | **[splunk.md](./splunk.md)** | Splunk indexer + Universal Forwarders | 🟢 LOW | Fastest to stand up; SPL search power; Free tier (500 MB/day) |
 | 🦌 **ELK Stack** | **[elk_stack.md](./elk_stack.md)** | Elasticsearch + Logstash + Kibana + Beats | 🟡 MEDIUM | Maximum flexibility and custom dashboards/pipelines |
 | 🟢 **Graylog** | **[graylog.md](./graylog.md)** | Graylog + MongoDB + OpenSearch | 🟡 MEDIUM | Lightweight, stream-based routing; clean log-management UX |
-
----
 
 ## 📚 Deployment Guides
 
@@ -115,8 +104,6 @@ The classic **Elasticsearch + Logstash + Kibana** stack via Docker Compose. Cove
 
 ### 🟢 [Graylog](./graylog.md)
 A lighter-weight log-management platform (**Graylog + MongoDB + OpenSearch**). Covers server setup, GELF/Syslog/Beats **inputs**, **streams and processing pipelines** for routing security logs away from operational noise, alert conditions/notifications, dashboards, and index rotation/retention.
-
----
 
 ## 🤔 Which SIEM Should I Choose?
 
@@ -139,8 +126,6 @@ Want lightweight log management with clean stream routing?
 > Free get you to value fastest; choose ELK or Graylog when you need custom
 > pipelines or want to learn the Elastic/OpenSearch ecosystem directly.
 
----
-
 ## 🚀 Deployment Workflow
 
 ```text
@@ -161,8 +146,6 @@ Want lightweight log management with clean stream routing?
 ```
 
 See also endpoint instrumentation: [Osquery](../Endpoint-Visibility/Linux/osquery.md) for SQL-based host telemetry that feeds any of these platforms.
-
----
 
 ## ⚠️ Security, Privacy & Legal Warning
 
@@ -190,8 +173,6 @@ SIEMs aggregate highly sensitive data. Operate them responsibly.
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 🤝 Contributing
 
 Contributions from SOC analysts and detection engineers are welcome.
@@ -207,8 +188,6 @@ Contributions from SOC analysts and detection engineers are welcome.
 2. Document the platform **version** your config was tested against.
 3. Submit a PR describing the defensive value.
 
----
-
 ## 📚 Resources
 
 - **Sigma (detection rules):** <https://github.com/SigmaHQ/sigma>
@@ -218,8 +197,6 @@ Contributions from SOC analysts and detection engineers are welcome.
 - **Graylog docs:** <https://go2docs.graylog.org/>
 - **MITRE ATT&CK (detection mapping):** <https://attack.mitre.org/>
 
----
-
 ## 🔗 Quick Links
 
 - [⬅️ Incident Response section](../README.md)
@@ -228,6 +205,15 @@ Contributions from SOC analysts and detection engineers are welcome.
 - [📘 Blue Team Playbooks](../../PlayBooks/README.md)
 - [📖 Glossary](../../GLOSSARY.md) (SIEM, EDR, IoC, SOAR, Sigma…)
 - [🏠 Main Repository](../../README.md)
+
+## 📎 See Also
+
+- **Historical detection studies:** [Moonlight Maze](../../CaseStudies/moonlight-maze.md) · [Operation Aurora](../../CaseStudies/operation-aurora-2009-2010.md). Compare long-duration correlation with targeted endpoint events.
+- **Historical detection case:** [Stalking the Wily Hacker](../../CaseStudies/stalking-the-wily-hacker.md) illustrates accounting reconciliation, independent logging and cross-source correlation; the tabletop uses synthetic data only.
+- **Container deployment support:** [Docker CLI / Compose operations reference](../../ContainerSecurity/docker-cli-operations-reference.md) provides safe diagnostics for containerized SIEM services, volume inventories, log exposure and privilege boundaries. Check the SIEM-specific installation guide for its supported platform and storage requirements.
+- **External enrichment for SIEM workflows:** [Security API Catalog](../../Documentation/security-public-api-catalog.md) identifies candidate threat-intelligence and vulnerability feeds and recommends normalized, time-stamped events with explicit error states. No third-party API connector or production automation is installed by that document.
+- **Detection engineering:** [Sigma, Elastic and native Wazuh validation](detection-content-validation.md) details rule provenance, decoder/field mapping and positive/negative synthetic tests; [Atomic Red Team exercises](../../PlayBooks/purple-team-detection-validation.md) add controlled, explicitly authorized behavioral validation.
+- **Cross-source monitoring guide:** [Unified Wazuh, Snort 3, nzyme, NetAlertX & Kismet](../IDS%26IPS/unified-network-visibility-architecture.md) combines endpoint logs, IDS rules, wireless WIDS events, device inventory changes and [Wireshark packet evidence](../../Documentation/wireshark-defensive-investigations.md). For deployment details and the 4.x/5.x version boundary, start with the [Wazuh guide](./wazuh.md). Device presence from NetAlertX is an inventory observation, not independently an intrusion alert.
 
 ---
 

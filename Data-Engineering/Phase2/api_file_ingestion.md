@@ -43,7 +43,7 @@ _Reviewed: 2026-09-11. The local lab was executed with Python 3.12.14 and SQLite
 
 <a id="contents"></a>
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [📋 1. Establish the Source Contract](#contract)
 - [🔐 2. Authentication & Transport Boundaries](#auth)
@@ -410,3 +410,9 @@ For a correction, include the section, a synthetic reproducer, your runtime vers
 - [Repository Home](../../README.md)
 
 **[⬆ Back to Contents](#contents)**
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

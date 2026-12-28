@@ -77,7 +77,8 @@ Check filesystem names with `show file systems`. Use a supported secure destinat
 
 Use supported IOS XE NETCONF/RESTCONF and YANG models where appropriate; CLI over SSH requires prompt, privilege and paging handling. NX-OS has its own feature enablement, interface names and checkpoint/rollback model; IOS XR uses commit-oriented configuration; ASA has security-appliance-specific ACL/NAT semantics. Do not reuse configuration scripts across these platforms without adapting and testing.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [Catalyst interface and hardware commands](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/command_reference/b_179_9300_cr/interface_and_hardware_commands.html)
 - [Catalyst Layer 2/3 commands](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/command_reference/b_1714_9300_cr/layer_2_3_commands.html)
@@ -87,10 +88,17 @@ Use supported IOS XE NETCONF/RESTCONF and YANG models where appropriate; CLI ove
 
 Documentation checked 2026-12-11; examples not executed against Cisco hardware.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Cisco Nexus — NX-OS CLI](./cisco-nx-os.md)
 - [Cisco IOS XR — Router CLI](./cisco-ios-xr.md)
 - [Cisco ASA — Security Appliance CLI](./cisco-asa.md)
 - [Network Configuration Management and Drift Detection](./configuration-management.md)
 - [Network Device CLI — Cross-Vendor Field Cheat Sheet](./cheat-sheet.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!CAUTION]
 > Test every baseline on a pilot group before broad deployment. Settings such as attack surface reduction (ASR) rules, Administrator protection and SMB signing can break line-of-business apps, scanners and older printers. Start ASR rules in **Audit** mode.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Apply a known-good configuration to Windows 11 and Windows Server so that common attacks (phishing payloads, credential theft, lateral movement with shared admin passwords) fail by default.
 
@@ -103,14 +104,16 @@ Read-only snapshot you can run on a client PC during an assessment:
 | Two PCs compared | Different LAPS passwords |
 | [Windows Build Review Checklist](../Checklists/Windows-Build-Review-Checklist.md) run against a hardened image | Fewer findings than the unhardened image |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Vulnerability & Patch Management](./vulnerability-and-patch-management.md)
 - [Windows Build Review Checklist](../Checklists/Windows-Build-Review-Checklist.md)
 - [LOLBins & LOLBAS](../Tradecraft/lolbins-lolbas.md)
 - [Wazuh SIEM](../IncidentResponse/SIEM/wazuh.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [Microsoft: Windows 11 26H2 security baseline](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-26h2-security-baseline/4560382) · [25H2 baseline](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-25h2-security-baseline/4456231) · [23H2 baseline (Windows LAPS inbox)](https://techcommunity.microsoft.com/blog/microsoft-security-baselines/windows-11-version-23h2-security-baseline/3967618)
 - [ASD: Hardening Microsoft Windows 11 Workstations](https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/system-hardening/hardening-microsoft-windows-11-workstations)
@@ -118,4 +121,6 @@ Read-only snapshot you can run on a client PC during an assessment:
 
 ---
 
-[Back To Hardening](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

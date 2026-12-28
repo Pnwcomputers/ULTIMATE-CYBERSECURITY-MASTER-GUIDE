@@ -46,7 +46,7 @@ Orchestration](../Phase2/workflow_orchestration.md).
 
 <a id="contents"></a>
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [📐 1. Define the Signals Before the Dashboard](#signals)
 - [🎯 2. Service Levels & Error Budgets](#slo)
@@ -396,3 +396,9 @@ Update verification claims only for checks performed. Keep secrets and customer 
 
 [⬆ Back to Contents](#contents) | [⬅️ Master Index](../../README.md) | [🎯 Role
 Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

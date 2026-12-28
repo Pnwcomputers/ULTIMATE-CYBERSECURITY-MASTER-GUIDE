@@ -47,3 +47,9 @@ Separate task handoffs from permanent instructions: actual changes, current comm
 [Ollama context length](https://docs.ollama.com/context-length) · [Git worktree](https://git-scm.com/docs/git-worktree) · [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
 
 [Agent workflows](../../AI/agent-project-workflows.md) · [Multi-agent orchestration](../../AI/multi-agent-orchestration.md) · [Agent evaluations](../../AI/ai-evaluation-and-regression-testing.md) · [MCP permissions](../../AI/mcp-tooling-and-permissions.md) · [Notes and hooks](../../AI/notes-hooks-and-automation.md) · [Context engineering](../../AI/context-engineering-and-memory.md) · [AI audits](../../AI/verification-and-ai-audits.md) · [Model routing](../../AI/model-routing-and-cost-management.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

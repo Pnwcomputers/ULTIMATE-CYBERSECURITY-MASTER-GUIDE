@@ -2,7 +2,8 @@
 
 Practical, editable prompts for personal, business, IT support, and defensive security work. These are starting points, not tested automations or guarantees of correctness. Adapt them to the installed OpenClaw version, configured channel, selected model, tool permissions, and data-handling policy.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Show how to ask for bounded help from an already configured OpenClaw agent. See [README.md](README.md) for the repository's installation context and [agent_skill_config.md](agent_skill_config.md) for agent and workspace setup.
 
@@ -17,7 +18,8 @@ Show how to ask for bounded help from an already configured OpenClaw agent. See 
 - Check the selected model's provider and data path. Local inference does not make connected tools, channels, logs, memory, telemetry, or backups local.
 - Verify claims, commands, sources, and tool results before acting. A confident answer is not evidence that a task succeeded.
 
-## Table of contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 - [Personal use](#personal-use)
 - [Business work](#business-work)
@@ -30,7 +32,7 @@ Show how to ask for bounded help from an already configured OpenClaw agent. See 
 - [Organization-level OSINT](#organization-level-osint)
 - [Choosing a model and tool set](#choosing-a-model-and-tool-set)
 - [Prompt writing tips](#prompt-writing-tips)
-- [References](#references)
+- [References](#-references)
 
 ---
 
@@ -368,7 +370,8 @@ Use the current model picker or `/model <provider/model> -s` for a session-scope
 
 A local model can keep model inference on a machine you control, but that alone does not make the workflow local. Browser/web tools, integrations, messaging channels, plugins, telemetry, logs, and backups may send data elsewhere. Verify the full data path and disable external tools when the task requires local-only processing.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [OpenClaw prompt-injection guidance](https://docs.openclaw.ai/gateway/security/prompt-injection) — untrusted web, file, message, and tool content.
 - [OpenClaw channel access controls](https://docs.openclaw.ai/gateway/security/exposure-runbook) — pairing, allowlists, group exposure, and tool access.
@@ -377,9 +380,16 @@ A local model can keep model inference on a machine you control, but that alone 
 - [Agent configuration](agent_skill_config.md) — repository's version-specific setup examples.
 - [Notes, Memory, Hooks & Automation](../notes-hooks-and-automation.md) — automation boundaries and review practices.
 
-## Related files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [README.md](README.md) — OpenClaw setup context
 - [agent_skill_config.md](agent_skill_config.md) — agent workspace and configuration examples
 - [../ai_prompts.md](../ai_prompts.md) — general prompt-writing patterns
 - [../README.md](../README.md) — AI section index
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

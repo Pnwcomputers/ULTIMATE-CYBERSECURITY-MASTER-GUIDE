@@ -126,3 +126,9 @@ Primary references: [Python CSV module](https://docs.python.org/3/library/csv.ht
 ## Verify the examples
 
 Run `python3 test_workflow.py` from this directory with Python, Bash and Node on PATH. The regression suite checks successful output and provenance, HTML parsing, malformed and oversized inputs, a schema mismatch, empty data, and the read-only template. Run the separate PowerShell suite above for native PowerShell coverage. Neither suite exercises a live site or production dataset.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -33,7 +33,8 @@ Along the way you will mock up every piece of hardware and prove it fits with gh
 
 ---
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 | Step | Topic | Techniques |
 |---|---|---|
@@ -658,7 +659,8 @@ The same pattern (2D plan → offset ladder → slabs → cutters → mockups �
 
 ---
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Mockups & Fit Checks](./03-mockups-and-fit-checks.md)
 - [Design for Printing](./05-design-for-printing.md)
@@ -669,4 +671,7 @@ The same pattern (2D plan → offset ladder → slabs → cutters → mockups �
 - [LILYGO T-Embed CC1101 wiki](https://wiki.lilygo.cc/products/t-embed-series/t-embed-cc1101/)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

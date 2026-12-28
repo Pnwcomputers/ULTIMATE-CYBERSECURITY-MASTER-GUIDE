@@ -16,7 +16,7 @@ Covers hardware requirements by model size, Ollama installation and model manage
 ## 🏆 Goal
 A working local-inference assistant, plus a checklist for verifying whether the surrounding applications, data stores, and network controls meet a deployment's privacy and isolation requirements.
 
-## 📋 When to Use
+## 📋 When To Use
 - Preparing for an engagement where cloud tools are prohibited
 - Building a privacy-sensitive AI workflow for sensitive research
 - Setting up offline inference for the homelab before internet connectivity is available
@@ -908,7 +908,8 @@ A: This guide covers inference, not training. Fine-tuning requires separate data
 - [AnythingLLM Docker localhost guidance](https://docs.anythingllm.com/installation-docker/localhost) - host services are not reached through container-local `localhost`
 - [Ollama local FAQ](https://docs.ollama.com/faq) - disable cloud features and configure server binding
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - AI/ section index
 - [AnythingLLM/anything_llm_agentflows.md](AnythingLLM/anything_llm_agentflows.md) - AgentFlow automation built on top of the AnythingLLM instance this guide installs
 - [ai_prompts.md](ai_prompts.md) - Prompt engineering techniques that apply directly to locally-hosted Dolphin models
@@ -922,3 +923,8 @@ A: This guide covers inference, not training. Fine-tuning requires separate data
 
 **Happy local AI adventures! 🚀**
 
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

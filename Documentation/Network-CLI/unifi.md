@@ -46,7 +46,8 @@ Lab: record an unused port's name and profile, change only its description in th
 
 Official Network API documentation is available in Network > Integrations on supported versions. Site Manager API is separate. Use a restricted key if the installed API supports appropriate scope, TLS validation and documented endpoints; never assume unofficial controller endpoints are supported. For inventory, select documented read operations only.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [Debug Console and SSH](https://help.ui.com/hc/en-us/articles/204909374-Connecting-to-UniFi-with-Debug-Tools-SSH)
 - [Official UniFi API](https://help.ui.com/hc/en-us/articles/30076656117655-Getting-Started-with-the-Official-UniFi-API)
@@ -54,3 +55,9 @@ Official Network API documentation is available in Network > Integrations on sup
 - [Backups and migration](https://help.ui.com/hc/en-us/articles/360008976393-Backups-and-Migration-in-UniFi)
 - [SSH keys](https://help.ui.com/hc/en-us/articles/235247068-Adding-SSH-Keys-to-UniFi-Devices)
 - [EdgeOS is a separate platform](edgeos.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

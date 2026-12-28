@@ -72,13 +72,15 @@ The following are **engineering lessons drawn from the case**, not claims about 
 
 For a classroom exercise, model a fictional receiver, removable authorization module, update service, and account database. Mark which component trusts each input. Compare two designs: one that trusts a locally editable entitlement flag, and one that validates authenticated, scoped entitlements. Record the remaining assumptions about time, revocation, and physical possession. This is a design exercise, not a reproduction or a subscription-bypass procedure.
 
-## Primary Sources
+<a id="primary-sources"></a>
+## 📚 References
 
 1. [Ackerman v. DirecTV, W.D. Tennessee, July 25, 2006 (PDF)](https://www.govinfo.gov/content/pkg/USCOURTS-tnwd-2_05-cv-02255/pdf/USCOURTS-tnwd-2_05-cv-02255-1.pdf), factual background, PDF pages 2–3: system architecture, Black Sunday date, and unlooper descriptions.
 2. [DirecTV v. Price, M.D. Louisiana (PDF)](https://www.lamd.uscourts.gov/Opinions/2004/CV%2004-0054-FJP-DLD.pdf), PDF pages 2–5: countermeasure, bootloaders, and evidentiary context.
 3. [Ross Anderson & Markus Kuhn — Tamper Resistance: A Cautionary Note, USENIX, 1996](https://www.cl.cam.ac.uk/archive/rja14/Papers/tamper.html): general smart-card security research, not a Black Sunday teardown.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Description |
 |---|---|
@@ -90,4 +92,6 @@ For a classroom exercise, model a fictional receiver, removable authorization mo
 
 ---
 
-[⬅️ Back To Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -25,7 +25,8 @@ an owned AP, phone GPS and inspected app export. SD support for PCAP/portal file
 does not imply every DIY build logs wardrive CSV locally. A generic multi-firmware
 catalog does not replace vendor-specific multi-MCU instructions.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [Biscuit](https://biscuitshop.us/) uses compatible ESP32 hardware with the **Biscuit Manager** mobile app. Phone GPS, Bluetooth permissions, firmware model and scanning roles determine what the saved wardrive means.
 
@@ -174,7 +175,8 @@ ESP32-C5 can scan supported 2.4/5 GHz channels across time, but a **single radio
 
 **Client handoff:** preserve written RF scope, operator, exact hardware/firmware/app/Node roles, time zone, approved SSIDs/BSSIDs, phone-GPS provenance, source file checksums, independent verification, negative controls, retention decision, and recovery steps. Disable test transmitters, remove synthetic configuration and inspect saved app pairing before reuse.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Issue | Checks |
 | --- | --- |
@@ -186,17 +188,21 @@ ESP32-C5 can scan supported 2.4/5 GHz channels across time, but a **single radio
 | No board SD record | For Biscuit DIY use **app history/export**, not SigRoam/Marauder SD expectations |
 | Missing SD-specific features | Actual hardware SD availability; AWOK Dual C5 has no card slot |
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [Official DIY quickstart](https://biscuitshop.us/pages/diy-biscuits)
 - [Biscuit wiki](https://codehedge.github.io/Biscuit-Wiki/devices/diy.html)
 - [Official web flasher](https://flasher.biscuitshop.us/)
 - [PINGEQUA: Scout Lite Biscuit vs SigRoam](https://www.pingequa.com/blogs/guides-tutorials/scout-lite-biscuit-diy-firmware)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 [AWOK Dual C5 + Biscuit](./awok-dual-c5-biscuit.md) · [SigRoam](./sigroam-scout-lite.md) · [Data handling](./data-handling.md)
 
 ---
 
-[Back to Wardriving](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

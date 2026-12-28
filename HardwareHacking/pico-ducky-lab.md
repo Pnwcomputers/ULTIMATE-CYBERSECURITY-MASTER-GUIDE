@@ -7,7 +7,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [pico-ducky by dbisu](https://github.com/dbisu/pico-ducky) uses CircuitPython on
 supported Raspberry Pi Pico boards to emulate a USB keyboard. This lab writes a
@@ -83,7 +84,8 @@ ENTER
 | Missing storage | Board-specific USB/storage mode, `boot.py` and current upstream recovery instructions; use BOOTSEL only when recovery requires reflashing. |
 | Import error / restart loop | Correct UF2 model, matching library-bundle major version and required project files. Preserve permitted files before recovery. |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -101,4 +103,6 @@ manifests and release notes before use; menu names and build requirements can ch
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

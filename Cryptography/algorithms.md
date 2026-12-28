@@ -23,7 +23,7 @@ from the requirements of a particular protocol.
 Help a reviewer ask the right algorithm, parameter, implementation and key-lifecycle
 questions without treating a primitive name as a complete security design.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Reviewing algorithm and parameter choices in a design or codebase.
 - Distinguishing new protection from legacy decryption or signature verification.
@@ -35,7 +35,7 @@ change was performed.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Symmetric Encryption](#symmetric-encryption)
 - [Asymmetric Cryptography](#asymmetric-cryptography)
@@ -177,9 +177,15 @@ failure behavior. See the [README PQC section](README.md#-post-quantum-cryptogra
 - [RFC 9106 — Argon2](https://www.rfc-editor.org/rfc/rfc9106).
 - [RFC 8017 — RSA encodings](https://www.rfc-editor.org/rfc/rfc8017).
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [README.md](README.md) — Cryptography index.
 - [applied-crypto.md](applied-crypto.md) — Applying algorithms correctly.
 - [Classical/](Classical/) — Classical ciphers and their limitations.
 
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

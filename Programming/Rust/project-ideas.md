@@ -90,7 +90,8 @@ Copy this checklist into the project's `README.md` before writing code:
 - [ ] Usage and safety boundary documented
 ```
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Hands-On Rust Security Labs](./labs/README.md)
 - [Rust In Security Tooling, Platforms & Malware](./rust-in-security-tooling.md)
@@ -98,4 +99,6 @@ Copy this checklist into the project's `README.md` before writing code:
 
 ---
 
-[⬅️ Rust Section](./README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

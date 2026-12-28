@@ -86,7 +86,8 @@ For Containerlab, set `network-mode: none` as a topology default to remove the m
 - GNS3: whether the documentation site reflects the 3.x series. No 3.x-specific page was found on 2026-12-12.
 - The "Default" entries for GNS3, EVE-NG and Cisco Modeling Labs in the outside-connectivity table are inferred from how their connector nodes are documented. None of the pages read states outright that a lab without a connector is isolated.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [GNS3 documentation](https://docs.gns3.com/docs), [NAT node](https://docs.gns3.com/docs/using-gns3/advanced/the-nat-node) and [connecting to the internet](https://docs.gns3.com/docs/using-gns3/advanced/connect-gns3-internet)
 - [EVE-NG feature comparison](https://www.eve-ng.net/index.php/features-compare/), [Community edition status](https://www.eve-ng.net/index.php/community/), [supported systems](https://www.eve-ng.net/index.php/supported-hardware-and-software-systems/), [release notes](https://www.eve-ng.net/index.php/documentation/release-notes/) and [Professional cookbook, 2026 edition](https://www.eve-ng.net/wp-content/uploads/2026/09/EVE-PE-BOOK-7.9-2026.pdf)
@@ -97,11 +98,15 @@ For Containerlab, set `network-mode: none` as a topology default to remove the m
 - [Kathará lab.conf](https://www.kathara.org/man-pages/kathara-lab.conf.5.html) and [lab.links](https://www.kathara.org/man-pages/kathara-lab.links.5.html)
 - [ip-netns(8)](https://man7.org/linux/man-pages/man8/ip-netns.8.html) and [ip-link(8)](https://man7.org/linux/man-pages/man8/ip-link.8.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Practice labs](README.md)
 - [Virtual machines](../../virtualmachines.md)
 - [Offline drift lab](../automation-labs.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

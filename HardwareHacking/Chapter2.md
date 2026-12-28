@@ -10,7 +10,7 @@ Covers: V/I/R/P relationships, digital logic levels (CMOS vs TTL, 1.8/3.3/5V), O
 ## 🏆 Goal
 Provide the minimum electrical knowledge needed to safely connect to, measure, and communicate with an embedded target without damaging it or the test equipment.
 
-## 📋 When to Use
+## 📋 When To Use
 - Before connecting any hardware tool (Bus Pirate, logic analyzer, oscilloscope) to an unknown target
 - Reference during fault injection or power analysis setup (shunt calculation, probe loading)
 - When interpreting logic analyzer captures and troubleshooting protocol issues
@@ -268,7 +268,8 @@ Signal integrity problems can cause misleading captures, missed transitions, and
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Onity Locks (2012) — Service Interface Case Study](../CaseStudies/hardware/onity-locks-2012.md) - Service-port trust boundaries and fleet remediation
 - [BusPirate.md](BusPirate.md) - Implements the UART/SPI/I2C protocols described in this chapter
 - [HiLetgo.md](HiLetgo.md) - Logic analyzer for capturing the digital signals described in this chapter
@@ -285,3 +286,9 @@ Signal integrity problems can cause misleading captures, missed transitions, and
 [← Chapter 1: Threat Modeling](./Chapter1.md) · [Back to Hardware Hacking README](./README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

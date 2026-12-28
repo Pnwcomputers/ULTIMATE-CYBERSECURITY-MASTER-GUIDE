@@ -42,7 +42,14 @@ Do not disable verification, weaken the negative controls, or use unauthenticate
 
 See [expanded evidence labs](./expanded-evidence-labs.md) and [canonical detection engineering](../../IncidentResponse/DetectionEngineering/README.md).
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Historical Tool Verification & Lineage](./historical-tool-verification.md)
 - [Stealing the Network — Cybersecurity Study Companion](./README.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

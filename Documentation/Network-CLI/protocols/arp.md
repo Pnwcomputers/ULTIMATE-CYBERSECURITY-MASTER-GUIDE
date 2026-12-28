@@ -74,11 +74,15 @@ Ethernet and IPv4 form, 28 bytes after the Ethernet header.
 - A reply from a router for an address outside its own subnet is proxy ARP, which can hide a wrong mask.
 - An ARP entry alone does not prove reachability. Entries can be static, stale or learned from a gratuitous frame.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 826](https://www.rfc-editor.org/rfc/rfc826)
 - [RFC 5227](https://www.rfc-editor.org/rfc/rfc5227)
 - [Wireshark ARP display filter reference](https://www.wireshark.org/docs/dfref/a/arp.html)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

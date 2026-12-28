@@ -9,7 +9,7 @@ Organized in four parts: (1) SIGINT, GNU Radio mastery, signal reversing; (2) Wi
 ## 🏆 Goal
 Perform authorized RF security assessments against IoT, industrial, and wireless access control targets - capturing, reversing, and exploiting wireless protocols beyond what a basic SDR tutorial covers.
 
-## 📋 When to Use
+## 📋 When To Use
 - Protocol reversing: unknown wireless signal on 433MHz, 915MHz, or 2.4GHz requires identification and decoding
 - LoRaWAN/Zigbee/BLE security review with explicit protocol, version and provisioning evidence
 - TEMPEST/EM side-channel work on a hardware target with RF emissions
@@ -25,7 +25,8 @@ Perform authorized RF security assessments against IoT, industrial, and wireless
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 - [Part 1: SIGINT, GNU Radio Mastery, and Signal Reversing](#part-1-sigint-gnu-radio-mastery-and-signal-reversing)
   - [Chapter 1: Key Radio Concepts Review](#chapter-1-key-radio-concepts-review)
@@ -920,7 +921,8 @@ RSSI-to-distance inversion is a calibrated propagation model, not a direct range
 
 ---
 
-## Quick Reference
+<a id="quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Signal Identification Cheatsheet
 
@@ -996,7 +998,8 @@ Wide flat    Noise-like      Constant       DSSS (GPS, 802.11b, etc.)
 - Original course: *SDR Hacking Advanced: Reversing and Exploiting Wireless Communications* - Sébastien Dudek, hardwear.io
 - Trainer profile: hardwear.io/trainer/sebastien-dudek
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [sdr.md](sdr.md) - Foundational SDR guide: required reading before this advanced guide
 - [README.md](README.md) - SDR section index with hardware comparison table
 - [../HardwareHacking/Chapter4.md](../HardwareHacking/Chapter4.md) - Power/EM side-channel theory: TEMPEST and EM analysis use the same fundamentals
@@ -1006,3 +1009,9 @@ Wide flat    Noise-like      Constant       DSSS (GPS, 802.11b, etc.)
 ---
 
 *Independent repository study guide referencing advanced SDR training topics; not a verified reproduction of that curriculum. Maintained as part of the ULTIMATE-CYBERSECURITY-MASTER-GUIDE. All techniques are for authorized security research and CTF use only.*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

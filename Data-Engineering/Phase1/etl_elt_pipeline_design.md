@@ -35,7 +35,7 @@ Compare ETL and ELT; design staging, incremental extraction, idempotent writes, 
 
 Enable a practitioner to build a repeatable scheduled pipeline and support its claims with named, bounded checks—for example, key coverage separately from full row-content comparison.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Turning a one-off load into a scheduled, repeatable job.
 - Choosing between transforming before or after landing data.
@@ -56,7 +56,7 @@ Enable a practitioner to build a repeatable scheduled pipeline and support its c
 
 <a id="table-of-contents"></a>
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [⚖️ 1. ETL, ELT, and How to Choose](#1-etl-elt-and-how-to-choose)
 - [🗂️ 2. The Layered Architecture](#2-the-layered-architecture)
@@ -710,3 +710,9 @@ Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Batch identifiers 
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

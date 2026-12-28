@@ -234,3 +234,9 @@ A new firmware build, radio addon, chipset, storage device, wiring mode or trans
 | Cyberdeck staging & evidence | [Build Runbook](BUILD_AND_OPERATIONS.md) · [Qualification Matrix](ACCEPTANCE_TESTS.md) · [Implementation Roadmap](IMPLEMENTATION_ROADMAP.md) |
 
 **Review basis:** device scope and firmware compatibility cross-checked against the linked manufacturer/project references and existing PNWC field guides on 2026-11-12. No physical devices, live captures, external firmware installers, or hardware integrations were exercised by this documentation update.
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -30,14 +30,14 @@ Connect S-parameters, SWR, return loss, impedance, phase, and delay to their dis
 
 Read a sweep with a clear understanding of what it establishes and what it does not.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Learning to interpret SWR, LOGMAG, or the Smith chart.
 - Choosing a display format or checking sweep resolution.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [2.1 The core idea: reflection](#21-the-core-idea-reflection)
 - [2.1a What a reflection sweep does and does not answer](#21a-what-a-reflection-sweep-does-and-does-not-answer)
@@ -422,3 +422,9 @@ most common source of bad data is an uncalibrated sweep.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

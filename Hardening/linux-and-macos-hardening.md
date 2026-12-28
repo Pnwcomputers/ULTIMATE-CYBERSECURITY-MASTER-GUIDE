@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!CAUTION]
 > Automated "fix" modes change many settings at once and can lock you out (for example by disabling SSH password logins before keys are in place). Run audits first, fix on a test system, and keep console access during rollout.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Bring Linux servers and workstations and Macs to a documented baseline, using the vendors' and CIS's own tools where they exist.
 
@@ -102,18 +103,22 @@ Deploy the generated configuration profiles through your MDM (Jamf, Intune, Kand
 | Attempt SSH as root on a test server | Refused |
 | Lost-device drill | Encrypted disk; device lockable/wipeable through MDM |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Vulnerability & Patch Management](./vulnerability-and-patch-management.md)
 - [Windows Endpoint Hardening](./windows-endpoint-hardening.md)
 - [Linux Privilege Escalation Checklist](../Checklists/Linux-Privilege-Escalation.md), the tester's view of what these controls prevent
 - [Linux Cheat Sheet](../Documentation/LinuxCheatSheet.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [CIS Ubuntu Linux Benchmarks](https://www.cisecurity.org/benchmark/ubuntu_linux) · [Ubuntu: CIS hardening automation for 24.04](https://ubuntu.com/blog/hardening-automation-for-cis-benchmarks-now-available-for-ubuntu-24-04-lts) · [USG documentation](https://documentation.ubuntu.com/security/docs/compliance/usg/) · [Ubuntu 26.04 LTS security changes](https://ubuntu.com/blog/ubuntu-26-04-lts-security-updates)
 - [mSCP on GitHub](https://github.com/usnistgov/macos_security) · [mSCP quick guide](https://pages.nist.gov/macos_security/welcome/quick-guide) · [NIST mSCP project page](https://csrc.nist.gov/projects/macos-security) · [Apple: mSCP certification page](https://support.apple.com/guide/certifications/apc322685bb2/web)
 
 ---
 
-[Back To Hardening](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

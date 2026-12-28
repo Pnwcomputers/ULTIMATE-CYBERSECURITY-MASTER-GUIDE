@@ -4,21 +4,6 @@
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Historical security literature:** [Stealing the Network — historical and modern tools](../CaseStudies/Stealing-the-Network/tools-and-technologies.md) relates public information and corroboration to authorized defensive research.
-
-**Start here**
-
-| Resource | Best for |
-|---|---|
-| [Learn OSINT foundations](./OSINT_GUIDE.md) | Methodology and reference material |
-| [Find tools](./OSINT_TOOLS_CATALOG.md) | Tool selection and limitations |
-| [Plan an investigation](./Playbook/README.md) | Evidence-led case workflow |
-| [Verify sources](./bellingcat-source-verification.md) | Corroboration, uncertainty and provenance |
-
-**Historical OSINT/CTF recon reading:** [Cypherpunk toolkit curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) flags outdated people-search links and separates public challenge research from live-person targeting.
-
-
-
 <div align="center">
 
 **A comprehensive collection of OSINT tools, techniques, methodologies, and resources**
@@ -33,16 +18,55 @@
 
 ---
 
-**Search & network-analysis foundations:** [Search, Sorting, Indexing & PageRank](../Algorithms/search-sorting-and-indexing.md) covers inverted indexes, graph ranking and link-manipulation caveats; [Cryptographic Trust Graphs](../Algorithms/cryptography-parallels.md#3-network-graphs-versus-trust-graphs) explains why a valid chain of signatures is different from evidence of truth. These support source corroboration rather than replacing it.
+## 🎯 Purpose
 
-**Adjacent research ecosystems:** [h4cker OSINT, threat-intelligence and security collections](../Documentation/awesome-hacking-collections-integration.md); use [the curated Awesome OSINT reference](awesome-osint-list-curated.md) for evidence-first collection.
+OSINT section index - covering open source intelligence tools, methodologies, and investigative playbooks for cybersecurity professionals, investigators, and threat intelligence analysts.
 
+## ⚙️ Function
 
-**Outbound proxy choices:** [Proxy trust, Froxy and DNS-leak reference](../OPSEC/proxy-reference-froxy.md) distinguishes disposable public-proxy research from vetted, contractual OSINT egress. For active client tests use stable, auditable and authorized source addresses; see [anonymity layering](../OPSEC/anonymity-layering.md).
+Indexes the OSINT section: basic guide, comprehensive cheat sheet, tools catalog, Argus toolkit setup, the OSINT Investigator Playbook, and recon scripts for domain/IP, email, and phone investigation.
 
-**Security API companion:** [Curated Public APIs catalog](../Documentation/security-public-api-catalog.md) distinguishes existing OSINT providers from future integrations, with authentication, quota and client-data cautions.
+## 🏆 Goal
 
-**Quick Reference Resources**
+Provide a complete OSINT reference hub that takes practitioners from initial reconnaissance through structured investigation workflows, with documented manual procedures and selected scripts; the linked case-directory shell menu is a **partially implemented operator toolkit**, not a finished automated investigator. It can manage cases and run selected evidence-preserving collectors, but its numbered report submenu and web UI are incomplete; see the [feature matrix](Playbook/README.md).
+
+## 📋 When To Use
+
+- Starting an OSINT investigation and navigating to the right sub-guide
+- Onboarding to the OSINT Investigator Playbook for scam/fraud investigations
+- Reviewing what tools and scripts are available before a recon engagement
+
+## 📑 Table Of Contents
+
+- [Start Here](#-start-here)
+- [Overview](#-overview)
+- [What Is OSINT?](#-what-is-osint)
+- [Folder Contents](#-folder-contents)
+- [Quick Start](#-quick-start)
+- [Legal & Ethical Notice](#️-legal--ethical-notice)
+- [Learning Path](#️-learning-path)
+- [Recommended Resources](#-recommended-resources)
+- [Contributing](#-contributing)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [Use Cases](#-use-cases)
+- [Published Coverage & Remaining Gaps](#-published-coverage--remaining-gaps)
+- [Feedback & Support](#-feedback--support)
+- [License & Disclaimer](#-license--disclaimer)
+- [Acknowledgments](#-acknowledgments)
+- [Security, Legal & Ethical Considerations](#️-security-legal--ethical-considerations)
+- [See Also](#-see-also)
+
+## 🚀 Start Here
+
+| Resource | Best for |
+|---|---|
+| [Learn OSINT foundations](./OSINT_GUIDE.md) | Methodology and reference material |
+| [Find tools](./OSINT_TOOLS_CATALOG.md) | Tool selection and limitations |
+| [Plan an investigation](./Playbook/README.md) | Evidence-led case workflow |
+| [Verify sources](./bellingcat-source-verification.md) | Corroboration, uncertainty and provenance |
+
+### Quick Reference Resources
 
 | Reference | Description |
 |---|---|
@@ -51,40 +75,7 @@
 
 For evidence handling, verification and case files, use the investigation playbook.
 
-**Evidence provenance:** [Bellingcat Toolkit and source-verification workflow](bellingcat-source-verification.md) covers independent corroboration, UTC capture, integrity and uncertainty; see the [OSINT case playbook](Playbook/README.md).
-
-
-**Expanded curated sources:** [Awesome OSINT List investigation guide](awesome-osint-list-curated.md) integrates company/beneficial-ownership, imagery, geolocation, transport, domain intelligence, evidence preservation and training sources without duplicating the core catalog.
-
-## 🎯 Purpose
-OSINT section index - covering open source intelligence tools, methodologies, and investigative playbooks for cybersecurity professionals, investigators, and threat intelligence analysts.
-
-## ⚙️ Function
-Indexes the OSINT section: basic guide, comprehensive cheat sheet, tools catalog, Argus toolkit setup, the OSINT Investigator Playbook, and recon scripts for domain/IP, email, and phone investigation.
-
-## 🏆 Goal
-Provide a complete OSINT reference hub that takes practitioners from initial reconnaissance through structured investigation workflows, with documented manual procedures and selected scripts; the linked case-directory shell menu is a **partially implemented operator toolkit**, not a finished automated investigator. It can manage cases and run selected evidence-preserving collectors, but its numbered report submenu and web UI are incomplete; see the [feature matrix](Playbook/README.md).
-
-## 📋 When To Use
-- Starting an OSINT investigation and navigating to the right sub-guide
-- Onboarding to the OSINT Investigator Playbook for scam/fraud investigations
-- Reviewing what tools and scripts are available before a recon engagement
-
----
-
-## 📋 Table Of Contents
-
-- [Overview](#-overview)
-- [What is OSINT?](#-what-is-osint)
-- [Folder Contents](#-folder-contents)
-- [Quick Start](#-quick-start)
-- [Legal & Ethical Notice](#️-legal--ethical-notice)
-- [Contributing](#-contributing)
-- [Resources](#-recommended-resources)
-
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 This directory contains **comprehensive Open Source Intelligence (OSINT) resources** curated for cybersecurity professionals, researchers, investigators, and students. The content focuses on practical application of OSINT techniques for legitimate security research, threat intelligence, and authorized investigations.
 
@@ -96,8 +87,6 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 - 🔐 OPSEC and privacy best practices
 - ⚖️ Legal and ethical guidelines
 - 📝 Cheat sheets and quick references
-
----
 
 ## 🔎 What Is OSINT?
 
@@ -120,8 +109,6 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 ✅ **Legally Obtained**: No hacking, unauthorized access, or circumvention  
 ✅ **Ethically Collected**: Respect privacy laws and terms of service  
 ✅ **Properly Documented**: Maintain chain of custody and source attribution
-
----
 
 ## 📂 Folder Contents
 
@@ -201,9 +188,7 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 |-------|-------------|--------|
 | **case-studies/** | Real-world OSINT investigation examples | 🔨 Planned |
 
----
-
-## 🚀 Quick Start
+## ⚡ Quick Start
 
 ### For Beginners
 
@@ -237,8 +222,6 @@ This directory contains **comprehensive Open Source Intelligence (OSINT) resourc
 ```
 
 See [OSINT_GUIDE.md - VM Setup](./OSINT_GUIDE.md#osint-vm-setup) for complete installation instructions. On Kali, most of these are distribution packages (see [Install Core OSINT Tools](./OSINT_GUIDE.md#install-core-osint-tools)). Do not install theHarvester or PhoneInfoga from PyPI: the PyPI `theHarvester` is a stale 2019 upload and PyPI `phoneinfoga` is an unrelated project.
-
----
 
 ## ⚖️ Legal & Ethical Notice
 
@@ -280,9 +263,8 @@ ALWAYS:
 
 Accessing a computer without the authorization required by applicable law may be unlawful. The legal outcome depends on the conduct, scope, facts and jurisdiction; this guide does not determine authority for a specific investigation.
 
----
-
-## 🎓 Learning Path
+<a id="-learning-path"></a>
+## 🗺️ Learning Path
 
 ### Level 1: Fundamentals
 - [ ] Understand OSINT principles and methodology
@@ -308,8 +290,6 @@ Accessing a computer without the authorization required by applicable law may be
 - [ ] Advanced OPSEC and counter-OSINT
 - [ ] Teaching and mentoring others
 - [ ] Contributing to OSINT community
-
----
 
 ## 📚 Recommended Resources
 
@@ -341,8 +321,6 @@ Accessing a computer without the authorization required by applicable law may be
 - **TryHackMe** - OSINT learning paths
 - **Sector035 Quizzes** - Weekly OSINT exercises
 
----
-
 ## 🤝 Contributing
 
 This OSINT knowledge base is continuously growing. Contributions are welcome!
@@ -367,8 +345,6 @@ This OSINT knowledge base is continuously growing. Contributions are welcome!
 
 **Submit via**: Pull requests on the main repository or open an issue with suggestions
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -383,8 +359,6 @@ This OSINT knowledge base is continuously growing. Contributions are welcome!
 - [Bellingcat's Toolkit](https://www.bellingcat.com) - Investigative resources
 - [IntelTechniques Tools](https://inteltechniques.com/tools/) - Free OSINT tools
 
----
-
 ## 📊 Repository Statistics
 
 ```
@@ -394,8 +368,6 @@ This OSINT knowledge base is continuously growing. Contributions are welcome!
 🔄 Editorial status checked: November 24, 2026 (individual tools require separate verification)
 👥 Maintained by: Pacific Northwest Computers (PNWC)
 ```
-
----
 
 ## 🎯 Use Cases
 
@@ -425,8 +397,6 @@ This OSINT collection supports:
 - Preparing for certifications (CEH, OSCP, GPEN)
 - Building security career skills
 
----
-
 ## 📈 Published Coverage & Remaining Gaps
 
 _Editorial status checked November 24, 2026. Individual commands, APIs and target websites require their own verification._
@@ -440,8 +410,6 @@ _Editorial status checked November 24, 2026. Individual commands, APIs and targe
 | Toolkit Installation & Support | [Installation](docs/INSTALLATION.md), [Compatibility](docs/COMPATIBILITY.md), [FAQ](docs/FAQ.md), [Troubleshooting](docs/TROUBLESHOOTING.md) | Confirm versions and inspect errors before calling a lookup completed |
 
 **Open development priorities:** implement/report the unfinished numbered reports menu, design and test a secured local web UI *if needed*, improve input and provider adapter validation, add reproducible offline fixtures for third-party integrations, and capture independent verification results. Avoid declaring these complete before tests exist.
-
----
 
 ## 💬 Feedback & Support
 
@@ -462,8 +430,6 @@ _Editorial status checked November 24, 2026. Individual commands, APIs and targe
 - Share your OSINT successes (ethically)
 - Help others in the community
 - Contribute back to the project
-
----
 
 ## 📜 License & Disclaimer
 
@@ -497,8 +463,6 @@ Users are responsible for:
 - Consequences of their actions
 ```
 
----
-
 ## 🌟 Acknowledgments
 
 This OSINT collection wouldn't exist without:
@@ -529,32 +493,12 @@ This OSINT collection wouldn't exist without:
 
 ---
 
-<div align="center">
-
-**📖 Start Your OSINT Journey: [Read the Master Guide](./OSINT_GUIDE.md)**
-
-*Use this knowledge responsibly, ethically, and legally.*
-
-**Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
-
-**Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
-
----
-
-⚠️ **Active testing or access beyond public sources requires clear authority and a defined scope.** ⚠️
-
-Unauthorized computer access or related conduct can carry criminal or civil consequences when the elements of an applicable law are met. The CFAA defines multiple offenses with different elements and penalties; there is no single penalty for every unauthorized use.
-
-For an engagement, document permission, target scope, allowed methods, time window, data handling and stop conditions. Public-source research also requires attention to privacy, contractual, platform and jurisdiction-specific limits.
-
-⭐ **Star this repo if you find it useful!** ⭐
-
-</div>
 
 ***
 
 <a id="security-legal-and-ethical-considerations-️"></a>
-## Security, Legal, & Ethical Considerations ⚠️
+<a id="security-legal--ethical-considerations-️"></a>
+## ⚖️ Security, Legal & Ethical Considerations
 
 <a id="-critical-legal-and-ethical-osint-use-only"></a>
 ### 🔴 Critical: Legal & Ethical OSINT Use Only
@@ -833,7 +777,9 @@ This OSINT resource collection has **zero tolerance** for misuse. We strongly co
 **Disclaimer reviewed**: November 24, 2026  
 **Review this disclaimer regularly as laws and regulations evolve.**
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
+
 - [OSINT_GUIDE.md](OSINT_GUIDE.md) - Basic/general OSINT methodology guide
 - [OSINT_CHEATSHEET.md](OSINT_CHEATSHEET.md) - Quick-reference tool and command cheat sheet
 - [OSINT_TOOLS_CATALOG.md](OSINT_TOOLS_CATALOG.md) - Full toolkit catalog
@@ -841,6 +787,38 @@ This OSINT resource collection has **zero tolerance** for misuse. We strongly co
 - [Playbook/README.md](Playbook/README.md) - OSINT Investigator Playbook for fraud investigations
 - [../Tradecraft/osint-threat-intel.md](../Tradecraft/osint-threat-intel.md) - Advanced OSINT and threat intelligence techniques
 - [../Cryptography/Classical/](../Cryptography/Classical/) - Decoding leetspeak, homoglyphs, Morse, and classical ciphers found during investigations
+- **Historical security literature:** [Stealing the Network — historical and modern tools](../CaseStudies/Stealing-the-Network/tools-and-technologies.md) relates public information and corroboration to authorized defensive research.
+- **Historical OSINT/CTF recon reading:** [Cypherpunk toolkit curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) flags outdated people-search links and separates public challenge research from live-person targeting.
+- **Search & network-analysis foundations:** [Search, Sorting, Indexing & PageRank](../Algorithms/search-sorting-and-indexing.md) covers inverted indexes, graph ranking and link-manipulation caveats; [Cryptographic Trust Graphs](../Algorithms/cryptography-parallels.md#3-network-graphs-versus-trust-graphs) explains why a valid chain of signatures is different from evidence of truth. These support source corroboration rather than replacing it.
+- **Adjacent research ecosystems:** [h4cker OSINT, threat-intelligence and security collections](../Documentation/awesome-hacking-collections-integration.md); use [the curated Awesome OSINT reference](awesome-osint-list-curated.md) for evidence-first collection.
+- **Outbound proxy choices:** [Proxy trust, Froxy and DNS-leak reference](../OPSEC/proxy-reference-froxy.md) distinguishes disposable public-proxy research from vetted, contractual OSINT egress. For active client tests use stable, auditable and authorized source addresses; see [anonymity layering](../OPSEC/anonymity-layering.md).
+- **Security API companion:** [Curated Public APIs catalog](../Documentation/security-public-api-catalog.md) distinguishes existing OSINT providers from future integrations, with authentication, quota and client-data cautions.
+- **Evidence provenance:** [Bellingcat Toolkit and source-verification workflow](bellingcat-source-verification.md) covers independent corroboration, UTC capture, integrity and uncertainty; see the [OSINT case playbook](Playbook/README.md).
+- **Expanded curated sources:** [Awesome OSINT List investigation guide](awesome-osint-list-curated.md) integrates company/beneficial-ownership, imagery, geolocation, transport, domain intelligence, evidence preservation and training sources without duplicating the core catalog.
+
+---
+
+<div align="center">
+
+**📖 Start Your OSINT Journey: [Read the Master Guide](./OSINT_GUIDE.md)**
+
+*Use this knowledge responsibly, ethically, and legally.*
+
+**Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
+
+**Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
+
+---
+
+⚠️ **Active testing or access beyond public sources requires clear authority and a defined scope.** ⚠️
+
+Unauthorized computer access or related conduct can carry criminal or civil consequences when the elements of an applicable law are met. The CFAA defines multiple offenses with different elements and penalties; there is no single penalty for every unauthorized use.
+
+For an engagement, document permission, target scope, allowed methods, time window, data handling and stop conditions. Public-source research also requires attention to privacy, contractual, platform and jurisdiction-specific limits.
+
+⭐ **Star this repo if you find it useful!** ⭐
+
+</div>
 
 ---
 

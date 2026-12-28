@@ -119,7 +119,8 @@ Everything after IKE_SA_INIT is encrypted. Without keys the capture still answer
 - Sequence number gaps or replays in one SPI point to loss or reordering in the underlay.
 - Pre-shared keys and private keys are secrets. Never paste them into a ticket; compare hashes or re-enter them on both sides.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 7296](https://www.rfc-editor.org/rfc/rfc7296)
 - [RFC 4303](https://www.rfc-editor.org/rfc/rfc4303)
@@ -128,4 +129,7 @@ Everything after IKE_SA_INIT is encrypted. Without keys the capture still answer
 - [Wireshark ISAKMP display filter reference](https://www.wireshark.org/docs/dfref/i/isakmp.html)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

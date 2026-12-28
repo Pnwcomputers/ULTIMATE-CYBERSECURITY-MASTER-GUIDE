@@ -55,4 +55,6 @@ The [SigmaHQ repository content is released under DRL 1.1](https://github.com/Si
 
 ---
 
-[SIEM index](README.md) · [Main guide](../../README.md) · [Legal terms](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

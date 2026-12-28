@@ -69,13 +69,17 @@ For ordinary network inventory, prefer [Kismet](../Wardriving/kismet.md) or a bo
 | WPA3 not recovering PSK | WPA3 SAE is **not** generic WPA2-PBKDF2 offline workflow |
 | WPS found but not vulnerable | Feature present ≠ exploitable weak PRNG or enabled PIN method |
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 - [Wi-Fi Adapter Matrix](./wifi-adapter-selection-guide.md)
 - [Aircrack-ng](./Aircrack-ng_Commands.md) | [HCXTools](./hcxtoolshashcat.md) | [Pixiewps](./pixiewps-guide.md)
 - [Fern GUI](./fern-wifi-cracker-guide.md)
 - [Original Wifite2](https://github.com/derv82/wifite2), [Wifite2 fork](https://github.com/kimocoder/wifite2) & [Wifite3](https://github.com/derv82/wifit3)
+- [Wardriving](../Wardriving/README.md)
 
 ---
 
-[Documentation Index](./README.md) | [Wardriving](../Wardriving/README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

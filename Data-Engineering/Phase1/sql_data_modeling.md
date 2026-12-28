@@ -35,7 +35,7 @@ Build a small inventory and telemetry schema, then work through filtering and NU
 
 Enable a practitioner to design a schema whose constraints make a duplicate or orphaned record impossible, write a query that returns the latest record per group without a subquery per row, read a query plan well enough to know whether an index is being used, and explain when a normalized model should be supplemented by a dimensional one.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Designing the destination for any pipeline built in this section.
 - Reviewing a schema that allows duplicates, orphans, or ambiguous nulls.
@@ -56,7 +56,7 @@ Enable a practitioner to design a schema whose constraints make a duplicate or o
 
 <a id="table-of-contents"></a>
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [🧱 1. The Lab Schema](#1-the-lab-schema)
 - [🔑 2. Keys and Constraints](#2-keys-and-constraints)
@@ -842,3 +842,9 @@ Local checks used Python 3.12.3 with SQLite 3.45.1 on Ubuntu. Statements were ex
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

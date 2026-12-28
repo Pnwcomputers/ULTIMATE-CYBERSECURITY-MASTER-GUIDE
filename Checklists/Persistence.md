@@ -81,7 +81,14 @@ _Windows persistence techniques mapped to MITRE ATT&CK, covering registry, servi
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Checklists section index
 - [Living Off the Land - LOLBins, LOLBAs, LOLScripts](../Tradecraft/lolbins-lolbas.md)
 - [Telemetry Requirements & Blind Spots](../IncidentResponse/DetectionEngineering/telemetry-and-blind-spots.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

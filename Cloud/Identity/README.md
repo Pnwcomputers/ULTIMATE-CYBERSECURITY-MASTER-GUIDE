@@ -6,6 +6,8 @@
 
 <div align="center">
 
+**Identity attack patterns, investigation and response across cloud providers**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 ![Section](https://img.shields.io/badge/Section-Cloud-blue?style=for-the-badge)
@@ -16,8 +18,6 @@
 ---
 
 _Last reviewed: 2026-11-28 (provider documentation only; no tenant, account or organization was queried)_
-
-**Historical identity trust studies:** [Mitnick investigation](../../CaseStudies/kevin-mitnick-investigation.md) · [RSA SecurID breach](../../CaseStudies/rsa-securid-breach-2011.md).
 
 > [!CAUTION]
 > **Authorized use only.** These guides describe identity attack patterns, investigation and response for Microsoft Entra ID, AWS and Google Cloud / Google Workspace. Run queries and response actions only in tenants, accounts and organizations you own or are explicitly authorized to administer or assess. Some response steps (disabling accounts, revoking sessions, removing grants) interrupt users and services. See [LEGAL.md](../../LEGAL.md).
@@ -44,9 +44,14 @@ Give defenders one cross-provider reference so they can apply the same identity 
 - Investigating a suspected account takeover, illicit OAuth consent or token theft
 - Checking which identity logs exist, how long they are kept and what licence they need
 
----
+## 📑 Table Of Contents
 
-## 🧭 Guides In This Section
+- [Guides In This Section](#-guides-in-this-section)
+- [Cross-Provider Identity Model](#-cross-provider-identity-model)
+- [Evidence Tiers](#️-evidence-tiers)
+- [See Also](#-see-also)
+
+## 📂 Guides In This Section
 
 | Guide | What it covers |
 | --- | --- |
@@ -78,7 +83,8 @@ Two lessons apply to every provider:
 - **Workload credentials are identities.** User MFA does nothing for a leaked access key, client secret or service account key. Prefer federation and short-lived tokens.
 - **Revocation is not instant everywhere.** Each provider documents tokens or sessions that survive a disable or reset for some time. The [token theft guide](token-theft-and-session-revocation.md) lists those limits.
 
-## 🧪 Evidence Tiers
+<a id="-evidence-tiers"></a>
+## 🏷️ Evidence Tiers
 
 These guides follow the evidence vocabulary used by the [Detection Engineering section](../../IncidentResponse/DetectionEngineering/README.md).
 
@@ -91,27 +97,13 @@ These guides follow the evidence vocabulary used by the [Detection Engineering s
 > [!IMPORTANT]
 > A passing detection run shows that a rule converts and matches the synthetic events it ships with. It does not show that a provider emits exactly those records in your environment, or that your SIEM alerts on them. Read each rule against your own log schema first.
 
-## 🔗 Related Material Elsewhere
-
-| Resource | Description |
-| --- | --- |
-| [Azure & Entra ID security](../azure.md) | Entra roles vs Azure RBAC, enumeration tooling, logging coverage figures |
-| [AWS security](../aws.md#hardening--detection) | IAM policy evaluation, IMDS and resource privilege escalation |
-| [GCP security](../gcp.md) | Resource hierarchy, service-account privilege escalation, audit coverage |
-| [CISA ScubaGear assessment](../m365-scuba-assessment.md) | Microsoft 365 / Entra configuration baseline assessment |
-| [Unauthorized access playbook](../../PlayBooks/unauth_access.md) | Broader unauthorized-access investigation, including Windows and Linux |
-| [Active Directory tradecraft](../../Tradecraft/active-directory.md) | On-premises AD and Kerberos context for hybrid identity |
-
-## See also
+<a id="related-files"></a>
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Cloud security index](../README.md)
 - [Incident Response index](../../IncidentResponse/README.md)
 - [Glossary](../../GLOSSARY.md)
-
----
-
-## Related Files
-
 - [identity-lifecycle-and-privileged-access.md](identity-lifecycle-and-privileged-access.md) - Lifecycle, privileged access and break-glass
 - [phishing-resistant-authentication.md](phishing-resistant-authentication.md) - FIDO2, passkeys and enforcement
 - [conditional-access-and-workload-identities.md](conditional-access-and-workload-identities.md) - Access policies and workload federation
@@ -121,9 +113,19 @@ These guides follow the evidence vocabulary used by the [Detection Engineering s
 - [identity-incident-response.md](identity-incident-response.md) - Identity IR playbook
 - [detections/README.md](detections/README.md) - Identity Sigma rules and CI evidence
 - [../README.md](../README.md) - Cloud Security section index
+- **Historical identity trust studies:** [Mitnick investigation](../../CaseStudies/kevin-mitnick-investigation.md) · [RSA SecurID breach](../../CaseStudies/rsa-securid-breach-2011.md).
 
----
-[⬅️ Cloud index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<a id="-related-material-elsewhere"></a>
+### Related Material Elsewhere
+
+| Resource | Description |
+| --- | --- |
+| [Azure & Entra ID security](../azure.md) | Entra roles vs Azure RBAC, enumeration tooling, logging coverage figures |
+| [AWS security](../aws.md#hardening--detection) | IAM policy evaluation, IMDS and resource privilege escalation |
+| [GCP security](../gcp.md) | Resource hierarchy, service-account privilege escalation, audit coverage |
+| [CISA ScubaGear assessment](../m365-scuba-assessment.md) | Microsoft 365 / Entra configuration baseline assessment |
+| [Unauthorized access playbook](../../PlayBooks/unauth_access.md) | Broader unauthorized-access investigation, including Windows and Linux |
+| [Active Directory tradecraft](../../Tradecraft/active-directory.md) | On-premises AD and Kerberos context for hybrid identity |
 
 ---
 

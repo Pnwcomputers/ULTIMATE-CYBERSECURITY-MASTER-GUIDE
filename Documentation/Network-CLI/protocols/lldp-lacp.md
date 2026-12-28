@@ -86,16 +86,21 @@ A healthy member shows Synchronization, Collecting and Distributing set on both 
 - Defaulted or Expired on one member only is usually a cabling or far-end configuration error on that link.
 - A static (mode on) aggregate facing an LACP port can forward into a loop. Check with the [STP playbook](../troubleshooting/stp.md).
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [IEEE 802.1AB overview](https://1.ieee802.org/maintenance/802-1ab-2016/)
 - [IEEE 802.1AX overview](https://1.ieee802.org/tsn/802-1ax-rev/)
 - [Wireshark LLDP display filter reference](https://www.wireshark.org/docs/dfref/l/lldp.html)
 - [Wireshark LACP display filter reference](https://www.wireshark.org/docs/dfref/l/lacp.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Spanning Tree — STP, RSTP & MSTP](./stp.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

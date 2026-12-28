@@ -48,7 +48,8 @@ The appliance configuration is authoritative and generates PF rules and service 
 
 Lab: on a disposable VM, create a disabled test rule using the GUI, inspect the intended config and actual PF rules, then remove the disabled rule. In a separate exercise create narrowly scoped allow/deny policies between two isolated test networks and test both directions using known endpoints. Restore the prior configuration with supported backup tools if needed.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [Console menu](https://docs.netgate.com/pfsense/en/latest/config/console-menu.html)
 - [Viewing PF rules](https://docs.netgate.com/pfsense/en/latest/firewall/pf-ruleset.html)
@@ -58,3 +59,9 @@ Lab: on a disposable VM, create a disabled test rule using the GUI, inspect the 
 - [PHP developer shell](https://docs.netgate.com/pfsense/en/latest/development/php-shell.html)
 
 See [OPNsense](opnsense.md) for the separate API and backend model.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

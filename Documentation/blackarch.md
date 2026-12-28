@@ -9,7 +9,7 @@ Covers: adding the BlackArch repository to Arch/Manjaro via `strap.sh` or manual
 ## 🏆 Goal
 Serve as a copy-paste command reference for the initial BlackArch setup steps, tool category installation, and routine maintenance tasks that are easily forgotten between uses.
 
-## 📋 When to Use
+## 📋 When To Use
 - Initial setup after installing Arch or Manjaro to add the BlackArch repository overlay
 - Adding BlackArch as a repository to an existing Arch/Manjaro install
 - Recovering from broken pacman keyring errors
@@ -464,8 +464,15 @@ sudo dkms autoinstall
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [LinuxCheatSheet.md](LinuxCheatSheet.md) - Full Debian/apt + Arch/pacman combined reference; WSL2 section
 - [ArchLinux_CheatSheet.md](ArchLinux_CheatSheet.md) - Arch-flavored version of LinuxCheatSheet.md: same 15-section structure, all commands tailored for Arch/pacman
 - [../Scripts/pnwc_install_tools.sh](../Scripts/pnwc_install_tools.sh) - Automated cybersecurity tool installer for Arch/Manjaro (pacman/BlackArch repo)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

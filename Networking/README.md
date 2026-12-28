@@ -6,8 +6,6 @@
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-_Last reviewed: 2026-12-16 (navigation and documentation organization; technical verification remains guide-specific)._
-
 <div align="center">
 
 **Network design, administration, troubleshooting, security, and reproducible practice**
@@ -22,13 +20,15 @@ _Last reviewed: 2026-12-16 (navigation and documentation organization; technical
 
 ---
 
-![Six networking disciplines: foundations, administration, architecture, security, engineering and practice, linked by an evidence-based operation workflow.](../assets/diagrams/networking-reference-map.svg)
-
-*Conceptual overview. Each linked guide states its own review and execution scope.*
+_Last reviewed: 2026-12-16 (navigation and documentation organization; technical verification remains guide-specific)._
 
 ## 🎯 Purpose
 
 Provide a dedicated home for network engineering, from physical connectivity and protocol behavior through enterprise architecture, secure administration and troubleshooting.
+
+![Six networking disciplines: foundations, administration, architecture, security, engineering and practice, linked by an evidence-based operation workflow.](../assets/diagrams/networking-reference-map.svg)
+
+*Conceptual overview. Each linked guide states its own review and execution scope.*
 
 ## ⚙️ Function
 
@@ -45,17 +45,16 @@ Help technicians, students and security practitioners understand how traffic mov
 - Reviewing segmentation, availability, monitoring, or configuration drift.
 - Practicing in isolated virtual networks or analyzing synthetic packet captures.
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
-| Section | Open |
-|---|---|
-| Learning routes | [Learning Path](#learning-path) |
-| Canonical guide collection | [Reference Library](#reference-library) |
-| Related subject indexes | [Related Sections](#related-sections) |
-| Placement and compatibility | [Organization Policy](#organization-policy) |
-| Verification and authorization | [Validation & Responsible Use](#validation--responsible-use) |
+- [Learning Path](#️-learning-path)
+- [Reference Library](#-reference-library)
+- [Organization Policy](#-organization-policy)
+- [Validation & Responsible Use](#-validation--responsible-use)
+- [See Also](#-see-also)
 
-## Learning Path
+<a id="learning-path"></a>
+## 🗺️ Learning Path
 
 | Level | Topics | Start here |
 |---|---|---|
@@ -66,7 +65,8 @@ Help technicians, students and security practitioners understand how traffic mov
 | Engineering | Automation, configuration drift, network modeling and acceptance testing | [Python network automation](../Documentation/Network-CLI/python-network-automation.md) · [Configuration management](../Documentation/Network-CLI/configuration-management.md) · [Graphs and routing](../Algorithms/graphs-and-routing.md) |
 | Practice | Simulated networks, PCAPs, detection and evidence | [Network labs](../Documentation/Network-CLI/labs/README.md) · [Expanded evidence labs](../CaseStudies/Stealing-the-Network/expanded-evidence-labs.md) |
 
-## Reference Library
+<a id="reference-library"></a>
+## 📚 Reference Library
 
 | Domain | Canonical resources |
 |---|---|
@@ -83,7 +83,21 @@ Help technicians, students and security practitioners understand how traffic mov
 | Defense and investigations | [Detection engineering](../IncidentResponse/DetectionEngineering/README.md), [Wireshark investigations](../Documentation/wireshark-defensive-investigations.md), [Purple team](../PlayBooks/purple-team-detection-validation.md) |
 | Virtual and cloud networks | [Cloud security](../Cloud/README.md), [Container security](../ContainerSecurity/README.md), [Homelab](../Homelab/README.md) |
 
-## Related Sections
+<a id="organization-policy"></a>
+## 📐 Organization Policy
+
+This hub owns discovery, not duplicate technical content. Network-CLI and Network-Architecture remain at their existing canonical paths. Cabling, wireless surveying, cloud, incident response and hardware retain their own subject hubs. A later physical migration should inventory inbound links, relative links, source imports, CI path filters, generated indexes and external bookmarks; use separate reviewed changes with compatibility entry points and regression tests.
+
+<a id="validation--responsible-use"></a>
+## ✅ Validation & Responsible Use
+
+> [!NOTE]
+> A diagram or synthetic packet capture does not establish that a network is deployed or that a production configuration works. Review the evidence in each guide, record exact versions, obtain approved scope, and verify expected and observed results and rollback before making changes.
+
+See [Legal Notice](../LEGAL.md), the [repository verification protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) and the [lab verification matrix](../Documentation/LAB-VERIFICATION-MATRIX.md).
+
+<a id="related-sections"></a>
+## 📎 See Also
 
 | Section | Connection to Networking |
 |---|---|
@@ -99,17 +113,6 @@ Help technicians, students and security practitioners understand how traffic mov
 | [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md) · [Case Studies](../CaseStudies/README.md) | Evidence interpretation and documented security lessons |
 | [Stealing the Network companion](../CaseStudies/Stealing-the-Network/README.md) | Historical network-security literature and reproducible exercises |
 | [Playbooks](../PlayBooks/README.md) · [Templates](../Templates/README.md) | Authorized assessments, controlled changes and evidence handoff |
-
-## Organization Policy
-
-This hub owns discovery, not duplicate technical content. Network-CLI and Network-Architecture remain at their existing canonical paths. Cabling, wireless surveying, cloud, incident response and hardware retain their own subject hubs. A later physical migration should inventory inbound links, relative links, source imports, CI path filters, generated indexes and external bookmarks; use separate reviewed changes with compatibility entry points and regression tests.
-
-## Validation & Responsible Use
-
-> [!NOTE]
-> A diagram or synthetic packet capture does not establish that a network is deployed or that a production configuration works. Review the evidence in each guide, record exact versions, obtain approved scope, and verify expected and observed results and rollback before making changes.
-
-See [Legal Notice](../LEGAL.md), the [repository verification protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) and the [lab verification matrix](../Documentation/LAB-VERIFICATION-MATRIX.md).
 
 ---
 

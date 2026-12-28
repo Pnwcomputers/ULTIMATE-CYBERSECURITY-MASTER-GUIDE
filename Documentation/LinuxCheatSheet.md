@@ -16,7 +16,7 @@ Fifteen numbered sections moving from basic sysadmin commands through package re
 ## 🏆 Goal
 Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for security/hardware-hacking work in one pass, and know in advance which hardware-hacking capabilities (monitor mode, DKMS, live USB device access) will or won't work under WSL2 before wasting time troubleshooting.
 
-## 📋 When to Use
+## 📋 When To Use
 - Provisioning a new Linux VM, bare-metal box, or WSL2 distro for security/hardware work
 - Deciding whether a given hardware-hacking task needs bare-metal Linux instead of WSL2 (Section 12.1's capability table)
 - Quick command lookup for package management, wireless adapter setup, or the OSINT tool quick-reference (Section 15)
@@ -731,3 +731,9 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 - [../Scripts/pnwc_install_tools.sh](../Scripts/pnwc_install_tools.sh) - Automated installer for cybersecurity tools on Kali/Debian and Arch/Manjaro
 
 *Last Updated: 06-08-2026*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

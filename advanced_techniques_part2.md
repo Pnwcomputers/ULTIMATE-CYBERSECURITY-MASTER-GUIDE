@@ -5,7 +5,8 @@
 > procedures, or evasion recipes. Perform validation only on systems you own or
 > are explicitly authorized to assess. See [LEGAL.md](LEGAL.md).
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Advanced security topics are easier to reason about when defenders connect the
 weakness, the trust boundary it crosses, and the controls that can prevent or
@@ -15,7 +16,8 @@ mobile application design, whose canonical checklist lives in
 [Mobile/README.md](Mobile/README.md#-secure-mobile-app-design-defender-checklist).
 It does not teach exploit development.
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 - [Security layers at a glance](#security-layers-at-a-glance)
 - [Memory safety and secure builds](#memory-safety-and-secure-builds)
@@ -24,7 +26,7 @@ It does not teach exploit development.
 - [Endpoint monitoring and resilience](#endpoint-monitoring-and-resilience)
 - [Web application security](#web-application-security)
 - [Safe validation and response](#safe-validation-and-response)
-- [References](#references)
+- [References](#-references)
 
 ## Security Layers at a Glance
 
@@ -188,7 +190,8 @@ provide additional prevention guidance.
 6. Preserve relevant evidence, rotate exposed secrets through an approved process,
    and document corrective actions.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [GCC instrumentation and hardening options](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)
 - [Android security checklist](https://developer.android.com/privacy-and-security/security-tips)
@@ -198,7 +201,8 @@ provide additional prevention guidance.
 - [OWASP injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)
 - [OWASP NoSQL security](https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Web Application Security](WebAppSecurity/README.md)
 - [Mobile Security](Mobile/README.md) — canonical mobile testing and secure-design guidance
@@ -207,3 +211,9 @@ provide additional prevention guidance.
 - [Repository index](README.md)
 - [Role navigation](START_HERE.md)
 - [Legal and responsible-use notice](LEGAL.md)
+
+---
+
+<!-- guide-footer -->
+[Master Index](./README.md) | [Start Here](./START_HERE.md) | [Documentation Index](./DOCUMENTATION_INDEX.md) | [Legal Notice](./LEGAL.md)
+<!-- /guide-footer -->

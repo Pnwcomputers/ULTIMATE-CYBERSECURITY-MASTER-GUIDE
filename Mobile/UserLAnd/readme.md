@@ -1,4 +1,4 @@
-# 📱 Userland - Linux On Android
+# 📱 UserLAnd - Linux on Android
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
@@ -41,28 +41,24 @@ Build a useful mobile Linux workspace that can support field diagnostics and rep
 - Transferring working files between Android and a workstation.
 - Choosing the correct distribution-specific guide for the current session.
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [Current Content](#-current-content)
-- [Capabilities and Limitations](#-capabilities-and-limitations)
+- [Capabilities & Limitations](#-capabilities--limitations)
 - [Getting Started](#-getting-started)
 - [Package Management](#-package-management)
 - [UserLAnd Toolchain](#-userland-toolchain)
 - [Practical Workflow](#-practical-workflow)
-- [Files, Reports, and Backups](#-files-reports-and-backups)
+- [Files, Reports, & Backups](#-files-reports--backups)
 - [Troubleshooting](#-troubleshooting)
 - [Suggested Future Content](#-suggested-future-content)
 - [Contributing](#-contributing)
 - [Resources](#-resources)
-- [Related Files](#related-files)
-- [Authorized Use and Data Handling](#-authorized-use-and-data-handling)
+- [Authorized Use & Data Handling](#️-authorized-use--data-handling)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 [UserLAnd](https://github.com/CypherpunkArmory/UserLAnd) provides Linux userspace environments on Android without requiring the phone to be rooted. A filesystem holds the selected Linux distribution and its installed packages; a session connects to that filesystem through the configured access method, such as SSH or VNC. [UserLAnd getting-started guide](https://github.com/CypherpunkArmory/UserLAnd/wiki/Getting-Started-in-UserLAnd)
 
@@ -77,8 +73,6 @@ The Linux environment uses the Android host's kernel. PRoot can translate filesy
 - **Evidence-handling guidance** for keeping client files organized and moving them off the device.
 
 The current distribution-specific guide covers **Alpine Linux**. Other distribution guides can be added as they are written and validated.
-
----
 
 ## 📂 Current Content
 
@@ -99,8 +93,6 @@ The [Alpine guide](alpinelinux.md) documents two separate programs:
 | `advanced_audit.py` | TCP inventory with optional Nikto, selected NSE scripts, and privilege-dependent packet tools. |
 
 Their source is embedded in `alpinelinux.md`; they are not listed here as separate repository files. Copy each complete code block into its corresponding `.py` file when using the examples.
-
----
 
 <a id="-capabilities-and-limitations"></a>
 ## 🧭 Capabilities & Limitations
@@ -126,8 +118,6 @@ Their source is embedded in `alpinelinux.md`; they are not listed here as separa
 Nmap's TCP connect mode uses ordinary socket connections. Masscan uses a separate TCP/IP stack and has different access requirements; lowering its rate does not turn it into an unprivileged connect scanner. [Nmap scanning techniques](https://nmap.org/book/man-port-scanning-techniques.html), [Masscan documentation](https://github.com/robertdavidgraham/masscan)
 
 For a task that requires direct hardware or kernel access, use an appropriately configured platform from the broader [Mobile Security section](../) or a suitable workstation. Running a different distribution inside the same unrooted PRoot environment does not itself remove those limits.
-
----
 
 ## 🚀 Getting Started
 
@@ -172,8 +162,6 @@ Check connectivity to a known, intended destination, then proceed with the actua
 
 UserLAnd supports session types such as VNC alongside terminal access. Desktop packages and startup commands depend on the selected distribution and session configuration. Follow its current instructions rather than assuming a desktop command from another distribution applies. [UserLAnd session setup](https://github.com/CypherpunkArmory/UserLAnd/wiki/Getting-Started-in-UserLAnd)
 
----
-
 ## 📦 Package Management
 
 Use commands for the distribution actually running in the session. Execute administrative package operations with the session's configured privileges; `sudo` or `doas` may need to be added where available.
@@ -200,9 +188,7 @@ python -m pip install package_name
 
 Replace `package_name` with the actual Python package required. Keep system package management separate from project-specific Python dependencies.
 
----
-
-## 🧰 Userland Toolchain
+## 🧰 UserLAnd Toolchain
 
 This is a task-oriented reference. Installation commands belong in the relevant distribution guide so package availability can be checked there.
 
@@ -222,8 +208,6 @@ This is a task-oriented reference. Installation commands belong in the relevant 
 | Nano or another editor | Edit scripts, notes, and configuration | Choose an editor that is practical on the device. |
 
 Detailed installation and auditing examples are in [alpinelinux.md](alpinelinux.md).
-
----
 
 ## 🔬 Practical Workflow
 
@@ -256,8 +240,6 @@ Record what was tested, the observed result, supporting evidence, coverage limit
 
 Copy the required files to the intended destination, verify the transfer, stop temporary listeners or background processes, and retain or remove local copies according to the working arrangement.
 
----
-
 <a id="-files-reports-and-backups"></a>
 ## 💾 Files, Reports, & Backups
 
@@ -282,9 +264,7 @@ opening it or matching a checksum at the destination before removing the origina
 
 Common transfer options include SCP/SFTP, an appropriate encrypted transfer tool, or the UserLAnd document provider. Keep a copy outside the phone for files that need to survive device loss, app removal, or filesystem replacement.
 
----
-
-## 🔧 Troubleshooting
+## 🩹 Troubleshooting
 
 | Issue | What to check |
 | --- | --- |
@@ -300,8 +280,6 @@ Common transfer options include SCP/SFTP, an appropriate encrypted transfer tool
 | An audit reports nothing useful | Correct scope, target reachability, tool logs, and what the selected scan actually covers. |
 
 For reproducible issues, record the Android version, UserLAnd version, distribution release, architecture, exact command, and complete error output. Remove credentials and customer-sensitive details before sharing logs.
-
----
 
 ## 📋 Suggested Future Content
 
@@ -320,8 +298,6 @@ The following are **proposed additions**, not existing guides or implemented fea
 
 Add a guide to **Current Content** only after the file exists. Add standalone script links only when those scripts are actually committed as separate files.
 
----
-
 ## 🤝 Contributing
 
 To contribute to this subsection:
@@ -336,8 +312,6 @@ To contribute to this subsection:
 8. Document errors, incomplete outcomes, and coverage limits alongside successful examples.
 9. Keep credentials and customer evidence out of committed examples.
 10. Include appropriate scope and authorization context for active security testing.
-
----
 
 ## 📚 Resources
 
@@ -359,16 +333,6 @@ To contribute to this subsection:
 - [Hydra documentation](https://github.com/vanhauser-thc/thc-hydra)
 - [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html)
 
----
-
-## Related Files
-
-- [Alpine Linux Network Auditing Toolkit Guide](alpinelinux.md) - Current distribution-specific guide and embedded scripts.
-- [Mobile Security section](../) - Parent section for mobile platforms and assessments.
-- [ULTIMATE CYBERSECURITY MASTER GUIDE](../../) - Repository root and main navigation.
-
----
-
 <a id="️-authorized-use-and-data-handling"></a>
 <a id="-authorized-use-and-data-handling"></a>
 ## ⚠️ Authorized Use & Data Handling
@@ -376,6 +340,13 @@ To contribute to this subsection:
 Use active auditing tools only against devices and networks covered by the owner's explicit authorization. Keep the approved targets, time window, methods, and exclusions clear before testing. Credential checks and intrusive scripts need particular care because they can affect accounts or services.
 
 Protect any collected credentials, logs, and packet captures. Share only the evidence needed for the agreed task, and report failures or untested areas honestly. UserLAnd is a working environment; it does not change the scope of permission granted by a client or system owner.
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [Alpine Linux Network Auditing Toolkit Guide](alpinelinux.md) - Current distribution-specific guide and embedded scripts.
+- [Mobile Security section](../) - Parent section for mobile platforms and assessments.
+- [ULTIMATE CYBERSECURITY MASTER GUIDE](../../) - Repository root and main navigation.
 
 ---
 

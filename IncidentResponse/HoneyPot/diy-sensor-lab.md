@@ -2,7 +2,8 @@
 
 _Last reviewed: 2026-10-31 · Python 3.10+ · Low-interaction, lab-only_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 The [minimal HTTP decoy](./lab/diy_http_decoy.py) supplies a tiny, inspectable, **receive-only** tripwire for a Pi, Proxmox VM, old mini PC, ZimaBoard or other Linux host. It is deliberately **not a vulnerable web application**, full shell, proxy, login portal or credential trap. It records only a bounded URL **path without its query**, method, source IP/port, truncated sanitized user-agent, sensor label and UTC timestamp; it never records cookies, Authorization headers, POST bodies or passwords.
 
@@ -62,10 +63,17 @@ python3 -m unittest discover \
 
 The included tests exercise redaction, HTTP GET/POST event output, rule-ID uniqueness and the synthetic JSON fixtures. They do not emulate a large-scale adversarial flood or prove this minimal server is safe to expose publicly.
 
-## Related guides
+<a id="related-guides"></a>
+## 📎 See Also
 
-[Raspberry Pi](./raspberry-pi-honeypot-lab.md) · [Proxmox VM](./proxmox-vm-honeynet.md) · [ESP32](./esp32-diy-honeypots.md) · [ESP32-S3 Projects](./esp32-s3-honeypots.md) · [Wazuh](./wazuh-honeypot-integration.md) · [OpenCanary](./opencanary.md) · [Incident Response](../README.md) · [HoneyPi — Simple Internal-Network Honeypot (PSAD-based)](./honeypi.md)
+- [Raspberry Pi](./raspberry-pi-honeypot-lab.md)
+- [Proxmox VM](./proxmox-vm-honeynet.md)
+- [ESP32](./esp32-diy-honeypots.md)
+- [ESP32-S3 Projects](./esp32-s3-honeypots.md)
+- [HoneyPi — Simple Internal-Network Honeypot (PSAD-based)](./honeypi.md)
 
 ---
 
-[Honeypot Index](./readme.md) | [Master Index](../../README.md)
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

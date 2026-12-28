@@ -45,13 +45,21 @@ sudo ip netns delete pnwc-lab
 
 Verify the namespace name is unused first. These commands change lab state; if interrupted, remove only the namespace created for the exercise after checking its processes. A network namespace is not a complete security sandbox.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [iproute2 ip(8)](https://man7.org/linux/man-pages/man8/ip.8.html)
 - [ip-netns(8)](https://man7.org/linux/man-pages/man8/ip-netns.8.html)
 - [bridge(8)](https://man7.org/linux/man-pages/man8/bridge.8.html)
 - [nftables manual](https://netfilter.org/projects/nftables/manpage.html)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OpenWrt CLI Instructions & Reference](./openwrt.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

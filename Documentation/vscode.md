@@ -14,7 +14,7 @@ Five sequential setup steps: core editor settings (autosave, format-on-save), ge
 ## 🏆 Goal
 Get a new machine from a fresh VS Code install to a fully productive dev environment in one pass, without needing to rediscover the same dozen extensions and settings tweaks every time.
 
-## 📋 When to Use
+## 📋 When To Use
 - Setting up a new development machine or VM
 - Onboarding - hand this to anyone joining a project as the baseline environment doc
 - Adding embedded/microcontroller support to an existing VS Code install (Step 4), which pairs with `arduinoIDE.md` in this same folder
@@ -79,8 +79,15 @@ AI coding tools are transforming development by generating boilerplate, writing 
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [arduinoIDE.md](arduinoIDE.md) - Arduino IDE setup for ESP32/STM32; PlatformIO in VS Code is a modern alternative
 - [python.md](python.md) - Python security scripting that VS Code's Python extension and AI assistants will help develop
 - [LinuxCheatSheet.md](LinuxCheatSheet.md) - Linux commands for running and managing the tools built in VS Code
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

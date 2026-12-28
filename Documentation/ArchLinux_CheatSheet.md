@@ -14,7 +14,7 @@ Organized by domain: SSH/permissions, package management, diagnostics/system inf
 ## 🏆 Goal
 Serve as a field reference for security professionals and system administrators to quickly find the right command for Arch/Manjaro systems without needing to search the ArchWiki — structured identically to [LinuxCheatSheet.md](LinuxCheatSheet.md) for easy side-by-side comparison.
 
-## 📋 When to Use
+## 📋 When To Use
 - Day-to-day system administration on Arch, Manjaro, EndeavourOS, or BlackArch
 - Quickly finding the right networking or security command during an engagement
 - Hardware interface work (USB, serial, JTAG) requiring specific Linux commands
@@ -864,3 +864,9 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 - [../Scripts/pnwc_install_tools.sh](../Scripts/pnwc_install_tools.sh) - Automated cybersecurity tool installer for Arch/Manjaro (pacman/BlackArch repo)
 
 *Last Updated: 07-09-2026*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

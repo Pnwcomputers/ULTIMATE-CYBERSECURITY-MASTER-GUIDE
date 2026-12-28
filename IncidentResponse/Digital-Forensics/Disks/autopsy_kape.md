@@ -12,7 +12,7 @@ Covers: write-protected or otherwise authorized disk-image acquisition, Autopsy 
 ## 🏆 Goal
 Enable IR practitioners to acquire disk evidence correctly and efficiently analyze it with Autopsy or KAPE to identify attacker activity, persistence mechanisms, and data access during an incident.
 
-## 📋 When to Use
+## 📋 When To Use
 - Disk forensics during incident response (compromised workstation or server)
 - Rapid triage with KAPE before full Autopsy analysis
 - Evidence preservation and chain of custody documentation
@@ -904,4 +904,6 @@ Other actions (keyword search, tagging with other tags, report generation) are r
 
 ---
 
-[Section Index](../README.md) | [Master Index](../../../README.md) | [Legal Notice](../../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

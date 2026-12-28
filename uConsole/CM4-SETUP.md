@@ -19,7 +19,8 @@ A complete setup guide for building a field-deployable hacking and SIGINT platfo
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 - [Hardware Overview](#hardware-overview)
 - [Choosing Your OS: Kali vs Trixie](#choosing-your-os-kali-vs-trixie)
@@ -42,7 +43,7 @@ A complete setup guide for building a field-deployable hacking and SIGINT platfo
 - [aiov2_ctl: Full Command Reference](#aiov2_ctl-full-command-reference)
 - [Meshtastic Web Interface](#meshtastic-web-interface)
 - [Boot Automation](#boot-automation)
-- [Troubleshooting](#troubleshooting)
+- [Troubleshooting](#-troubleshooting)
 - [Resources and Links](#resources-and-links)
 
 ---
@@ -56,7 +57,7 @@ Organized as 14 staged sections (flash OS → preserve image → review updates 
 ## 🏆 Goal
 A working CM4-based uConsole with the AIO v2 board fully configured - RTL-SDR, LoRa/Meshtastic, GPS, and RTC all functioning, GPIO power control operational, and WiFi/LAN pentesting tooling installed - without bricking the board or fighting the dependency issues this guide's troubleshooting section already documents.
 
-## 📋 When to Use
+## 📋 When To Use
 When building or repairing a CM4-based uConsole from scratch, or when a specific step (e.g., Meshtastic not starting, GPS not getting a fix, `aiov2_ctl` failing) needs a manual fix outside of running the automation script.
 
 ---
@@ -682,7 +683,8 @@ And in `/boot/firmware/cmdline.txt`:
 > [!WARNING]
 > **Historical troubleshooting recipes below require individual review.** In particular, do not use forced-overwrite APT recovery, unverified cross-release `.deb` downloads, or Kali repositories on Debian. See the [uConsole safety review](./CM4-SAFETY-REVIEW.md) and [CM5 display recovery approach](./CM5-DISPLAY-RECOVERY.md) for evidence-first diagnostics.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 ### "Failed to start session" at LightDM login
 If you hit this on a system that didn't run the pre-flight hardening:
@@ -838,8 +840,15 @@ Log out and back in to confirm the error is gone.
 ### License
 This guide is provided as-is for personal reference and community use. Hardware documentation and software referenced herein belong to their respective authors (ClockworkPi, HackerGadgets, Rex, Meshtastic project).
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - uConsole section index
 - [CM5-SETUP.md](CM5-SETUP.md) - CM5 module variant of this guide
 - [scripts/README.md](scripts/README.md) - Automated scripts to run after following this guide
 - [../SDR/sdr.md](../SDR/sdr.md) - Using the RTL-SDR built into the uConsole
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

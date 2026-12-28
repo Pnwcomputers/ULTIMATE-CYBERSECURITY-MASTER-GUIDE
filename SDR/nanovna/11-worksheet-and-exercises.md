@@ -30,14 +30,14 @@ Pair a copy-per-job worksheet with known-load and baseline-comparison activities
 
 Build repeatable habits and preserve enough context to compare future measurements.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Documenting a measurement or adjustment session.
 - Practicing calibration, impedance interpretation, or sweep comparisons.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Part 1 — Measurement worksheet](#part-1--measurement-worksheet)
 - [Part 2 — Stop and diagnose before trimming if…](#part-2--stop-and-diagnose-before-trimming-if)
@@ -335,3 +335,9 @@ See [tools/README.md](tools/README.md).
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

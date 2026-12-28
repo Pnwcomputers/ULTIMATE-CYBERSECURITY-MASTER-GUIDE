@@ -30,14 +30,14 @@ Cover handhelds, receive-only and active antennas, 75-ohm systems, mobile and mu
 
 Choose a procedure appropriate to the complete antenna system being measured.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Working with end-fed, trapped, multiband, or broadband antennas.
 - Interpreting a handheld, active antenna, or DC continuity result.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [10.1 — Handheld antennas and rubber ducks](#101--handheld-antennas-and-rubber-ducks)
 - [10.2 — Telescoping whips and higher-order modes](#102--telescoping-whips-and-higher-order-modes)
@@ -473,3 +473,9 @@ the antenna works.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

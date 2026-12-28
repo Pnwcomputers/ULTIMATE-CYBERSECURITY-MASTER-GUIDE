@@ -13,7 +13,7 @@ JTAGulator's VADJ configures I/O level translation. It is **not a target power o
 ## 🏆 Goal
 Help an authorized assessor narrow down candidate debug-interface pins and record evidence carefully before using a separate, compatible debugger or serial tool.
 
-## 📋 When to Use
+## 📋 When To Use
 - Investigating documented or owner-approved test points and debug headers.
 - Finding candidate JTAG, SWD, or UART pin assignments before confirming them with compatible equipment.
 - Learning interface discovery on a known, dedicated lab board.
@@ -27,7 +27,8 @@ Designed by Joe Grand, JTAGulator is now manufactured and maintained by EXPLIoT.
 
 *Conceptual workflow. VADJ sets signal translation levels; the target is powered separately. A scan hit is a lead to verify, not proof that debug access is enabled.*
 
-## 🔗 Reference Links
+<a id="-reference-links"></a>
+## 📚 References
 - [JTAGulator project information and documentation links](https://grandideastudio.com/portfolio/security/jtagulator/) — design and original project information
 - [EXPLIoT JTAGulator product and support page](https://expliot.io/jtagulator/) — current manufacturer, revision, feature, and documentation information
 - [Official quick start guide](https://github.com/grandideastudio/jtagulator/wiki/Quick-Start) — serial settings, VADJ, ground, channel connection, and cautions
@@ -57,7 +58,8 @@ Use only on a target you own or have written authorization to assess. This examp
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - HardwareHacking section index and chapter guide
 - [BusPirate.md](BusPirate.md) - USB serial protocol tool; not a JTAG debugger
 - [BitPirate.md](BitPirate.md) - UART adapter guidance for a separately confirmed serial console
@@ -65,3 +67,9 @@ Use only on a target you own or have written authorization to assess. This examp
 - [Chapter1.md](Chapter1.md) - Threat modeling for physical and debug-interface access
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals, logic levels, and interface basics
 - [GreatFET One (with Add-On Boards)](./GreatFETone.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

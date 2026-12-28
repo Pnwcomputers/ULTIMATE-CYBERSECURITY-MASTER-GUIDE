@@ -166,7 +166,8 @@ Do not publish a customer DNS query history; domain names can reveal medical, bu
 
 **DoH/TLS does not stop a malicious endpoint or user-installed root CA**, and DNSSEC does not stop a compromised authoritative signing key or signed but unwanted record.
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 - [MITM Detection & Prevention](./mitm-detection-prevention.md)
 - [Network Segmentation, VLAN, ACL & DMZ](./network-segmentation-dmz-acl-vlan.md)
@@ -176,7 +177,10 @@ Do not publish a customer DNS query history; domain names can reveal medical, bu
 - [DNS & DHCP Troubleshooting Playbook](./Network-CLI/troubleshooting/dns-dhcp.md) and [DNS protocol page](./Network-CLI/protocols/dns.md)
 - [DNSSEC Validation Fundamentals](https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en)
 - [DoH RFC 8484](https://www.rfc-editor.org/rfc/rfc8484) | [DoT RFC 7858](https://www.rfc-editor.org/rfc/rfc7858)
+- [Network Detection](../Tradecraft/network-detection.md)
 
 ---
 
-[Documentation Index](./README.md) | [Network Detection](../Tradecraft/network-detection.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

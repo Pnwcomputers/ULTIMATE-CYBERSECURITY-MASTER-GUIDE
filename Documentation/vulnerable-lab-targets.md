@@ -35,7 +35,7 @@ them and collect the data and logs that make the practice useful.
   use the [Honeypot deployment guides](../IncidentResponse/HoneyPot/readme.md) instead.
   The distinction matters: see [Honeypot vs. vulnerable target](#honeypot-vs-vulnerable-target).
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 | Section | Open |
 |---|---|
@@ -48,8 +48,8 @@ them and collect the data and logs that make the practice useful.
 | Data & log collection | [Data & log collection](#data--log-collection) |
 | Build a minimal purple-team lab | [Build a minimal purple-team lab](#build-a-minimal-purple-team-lab) |
 | Teardown & hygiene | [Teardown & hygiene](#teardown--hygiene) |
-| References | [References](#references) |
-| See Also | [See Also](#see-also) |
+| References | [References](#-references) |
+| See Also | [See Also](#-see-also) |
 
 ## Honeypot vs. Vulnerable Target
 
@@ -200,7 +200,8 @@ A first lab that fits on one machine and still closes the attack-to-detection lo
 - Remove test credentials and datasets; keep only the sanitized evidence you meant to keep.
 - Re-verify the isolated segment still has no route to production before the next build.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [OWASP Vulnerable Web Applications Directory](https://owasp.org/www-project-vulnerable-web-applications-directory/) · [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/) · [DVWA](https://github.com/digininja/DVWA) · [WebGoat](https://github.com/WebGoat/WebGoat)
 - [Vulhub](https://github.com/vulhub/vulhub) · [Metasploitable3](https://github.com/rapid7/metasploitable3) · [VulnHub](https://www.vulnhub.com/)
@@ -208,7 +209,8 @@ A first lab that fits on one machine and still closes the attack-to-detection lo
 - [Ludus](https://ludus.cloud/) ([docs](https://docs.ludus.cloud/)) · [DetectionLab](https://github.com/clong/DetectionLab) (sunset 2023) and [DetectionLabRevamped](https://github.com/hasamba/DetectionLabRevamped)
 - Hosted practice: [PortSwigger Web Security Academy](https://portswigger.net/web-security), [TryHackMe](https://tryhackme.com/), [Hack The Box](https://www.hackthebox.com/)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Honeypot deployment guides](../IncidentResponse/HoneyPot/readme.md) — the deception counterpart
 - [Cybersecurity Virtual Machines & Lab Environments](./virtualmachines.md)
@@ -218,4 +220,6 @@ A first lab that fits on one machine and still closes the attack-to-detection lo
 
 ---
 
-[Documentation Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

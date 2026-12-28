@@ -38,6 +38,19 @@ Reports that state their scope, method, evidence and basis for severity, and tha
 - Reviewing a draft report for missing sections.
 - Teaching report writing with worked examples drawn from this repository's own lab evidence.
 
+## 📑 Table Of Contents
+
+- [Templates](#-templates)
+- [Filled Examples](#-filled-examples)
+- [Choosing A Template](#-choosing-a-template)
+- [How The Templates Connect](#-how-the-templates-connect)
+- [Severity & Prioritization](#-severity--prioritization)
+- [Writing Guidance](#️-writing-guidance)
+- [Validation](#-validation)
+- [Limits](#-limits)
+- [Sources](#-sources)
+- [See Also](#-see-also)
+
 ## 📄 Templates
 
 | Template | Description |
@@ -157,15 +170,14 @@ The [guide tests workflow](../.github/workflows/guide-tests.yml) runs both on ev
 - [FIRST CVSS v3.1 Specification](https://www.first.org/cvss/v3.1/specification-document) and [User Guide](https://www.first.org/cvss/v3.1/user-guide), section 2.1.
 - [CISA SSVC](https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc) and the [SSVC guide](https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf) (November 2022).
 
-## See also
+<a id="related-files"></a>
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OWASP Cheat Sheet Series finding → fix lookup](../WebAppSecurity/owasp-cheat-sheet-series.md#finding--fix-quick-lookup): remediation references for report findings
 - [Checklists](../Checklists/README.md)
 - [Playbooks](../PlayBooks/README.md)
 - [Glossary](../GLOSSARY.md)
-
-## Related Files
-
 - [schema.json](./schema.json) - required headings, fields and value rules
 - [../tools/validate_report_templates.py](../tools/validate_report_templates.py) - validator
 - [../tools/tests/test_report_templates.py](../tools/tests/test_report_templates.py) - regression tests

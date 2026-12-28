@@ -82,26 +82,55 @@ boundary near the top. It **adds** context; it never replaces or removes content
 - **Anchor Compatibility:** If renaming a heading changes the GitHub-generated fragment, preserve old incoming links with a unique explicit `<a id="old-fragment"></a>` anchor and update local table-of-contents text and targets.
 - **Navigation QA:** Run `python tools/audit_documentation_reachability.py --require-discovery` for reachability and review the pull request’s **Internal links (offline)** check for paths and fragments. These checks are complementary: a reachable page can still contain a broken fragment. For emoji headings, copy the fragment from the GitHub-rendered heading link; emoji such as ⚠️ may leave an invisible variation selector in the rendered fragment.
 - **Useful Backlinks:** A topic page should link to a prerequisite or next practical step where it helps a reader decide what to do. Add a return link from the related guide when the relationship is useful in both directions. Avoid bulk keyword-based crosslinks.
-- **Section landing-page layout:** Use the existing section-title and centered subject-banner pattern, with concise badges, a purpose statement, function, goal, when-to-use guidance, and a task-oriented guide index where useful. Keep existing heading anchors, technical content, review metadata and diagrams intact. For all section/subsection README files, add a marked navigation line immediately below the title and a marked footer at the end. Include the nearest parent section where applicable. For the networking reference library, include a direct Networking Hub return link. Keep utility indexes compact and do not invent verification claims for badges.
+- **Section landing-page layout:** Every section and subsection README uses the same order. `python tools/check_page_layout.py` checks it.
+
+  | Order | Part | Rule |
+  |---|---|---|
+  | 1 | Title | One `#` heading that starts with an emoji |
+  | 2 | Navigation line | Marked `section-navigation` block with the nearest parent section where there is one, and the Networking Hub for pages in the networking library |
+  | 3 | Banner | Centered block with an optional image, a bold one-line tagline, the "Part of" line and at least one badge (or a `**Section:** … · **Type:** …` text line where badge images are not allowed), followed by a `---` rule |
+  | 4 | Review line & notices | `_Last reviewed:_`, alert boxes and `**Prerequisites:**`, only where they apply. Put related links in See Also and entry-link tables in Start Here |
+  | 5 | `## 🎯 Purpose` | What the section is for. An overview diagram can follow the text |
+  | 6 | `## ⚙️ Function` | What the page contains or does |
+  | 7 | `## 🏆 Goal` | What the reader ends up with |
+  | 8 | `## 📋 When To Use` | A short list, including when another page is the better choice |
+  | 9 | `## 📑 Table Of Contents` | A plain list of every `##` heading that follows. Indented entries may add a subheading or a guide |
+  | 10 | Section content | `## 🚀 Start Here` first when there is one, then the topics |
+  | 11 | Closing headings | Only the ones the page needs, in this order: `## ⚠️ Security & Legal Disclaimer`, `## 🤝 Contributing`, `## 📚 Resources`, `## 🔗 Quick Links`, `## 📊 Repository Statistics` |
+  | 12 | `## 📎 See Also` | Always the last heading. A closing credits block can follow the links |
+  | 13 | Footer | `---` and the marked `section-footer` block with the same destinations as the navigation line |
+
+  Start every `##` heading on these pages with an emoji. Do not put a `---` rule above a `##` heading, because GitHub already draws a line under it. After adding or renaming a heading, run `python tools/check_page_layout.py --fix-contents` to refresh the contents list. Keep existing heading anchors, technical content, review metadata and diagrams intact, keep utility indexes compact, and do not invent verification claims for badges.
+- **Standard heading names:** A heading that many pages share is written the same way everywhere: `🎯 Purpose`, `⚙️ Function`, `🏆 Goal`, `📋 When To Use`, `📑 Table Of Contents`, `🧭 Overview`, `🧰 Prerequisites`, `⚡ Quick Start`, `⚡ Quick Reference`, `🩹 Troubleshooting`, `⚠️ Limitations`, `✅ Verification Record`, `📚 References` and `📎 See Also`. Use `📎 See Also & Sources` when one list mixes related guides with outside sources. Topic headings inside a guide do not need an emoji.
 - **Navigation Markers:** The following example is for a root-level section directory. Adjust relative depth for nested files. Existing local navigation may remain where it adds distinct topic links.
   ```markdown
   <!-- section-navigation -->
   [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
   <!-- /section-navigation -->
   ```
-- **Navigation Footer:** Long guides should end with a standard navigation footer. Section/subsection README files use the marked variant and the same destinations as their header:
+- **Navigation Footer:** Every page ends with a marked navigation footer. Section/subsection README files use the same destinations as their header:
   ```markdown
   ---
+
   <!-- section-footer -->
   [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
   <!-- /section-footer -->
+  ```
+
+  Guides link back to their nearest section page. Generated files, copyable templates, dated records and archived files keep their own endings:
+  ```markdown
+  ---
+
+  <!-- guide-footer -->
+  [Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+  <!-- /guide-footer -->
   ```
 - **Networking Navigation:** The [Networking Hub](./Networking/README.md) is the root subject index. The network CLI and architecture directories retain their canonical locations. Add marked `networking-navigation` return links to these guides and to specifically selected network references, not to unrelated documents based on keyword matches. Validate the header/footer and return links with `python tools/check_section_navigation.py` in addition to the full offline link and discoverability checks.
 - **Index Coverage:** New guides need a clickable link from their nearest section index. New sections need a route from the root README and a relevant START_HERE.md entry. Keep related-guide links useful and include a return route to the section index.
 - **Canonical Pages:** Keep one full copy of a procedure and link to it. When two pages must repeat text, such as standalone field guides, record the reason in [`metadata/duplicates-allowlist.json`](./metadata/duplicates-allowlist.json). When merging a page into another, keep the old file and its heading addresses, pointing to the canonical sections.
 - **Moved Content:** Update referring links and the moved document's own relative paths; verify that links labeled as the master index actually target the root README.
 - **Authoritative Sources:** When citing CVEs, standards, or vendor documentation, provide direct reference URLs (NIST, CISA, OWASP, MITRE ATT&CK).
-- **Related-Content Blocks:** Where useful, guides should end (above the navigation footer) with a `## See also` list of related guides, and advanced guides should open with a short `**Prerequisites:**` line linking to the fundamentals a reader needs first. Define acronyms on first use and link them to [GLOSSARY.md](GLOSSARY.md).
+- **Related-Content Blocks:** Where useful, guides should end (above the navigation footer) with a `## 📎 See Also` list of related guides, and advanced guides should open with a short `**Prerequisites:**` line linking to the fundamentals a reader needs first. Define acronyms on first use and link them to [GLOSSARY.md](GLOSSARY.md).
 
 ---
 
@@ -122,4 +151,6 @@ For actionable validation criteria, evidence statuses, safe placeholders, and cl
 
 ---
 
+<!-- guide-footer -->
 [Master Index](./README.md) | [Start Here](./START_HERE.md) | [Documentation Index](./DOCUMENTATION_INDEX.md) | [Legal Notice](./LEGAL.md)
+<!-- /guide-footer -->

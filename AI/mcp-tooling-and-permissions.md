@@ -128,7 +128,8 @@ For "tool not found," check server identity, capability negotiation, permissions
 
 Start with a mock read-only ticket service and synthetic records. Record discovery results, authentication method, denied cross-tenant access, request/response hashes (not sensitive bodies), approval screens and write readback. Only mark the milestone passed when unauthorized and replay tests also pass.
 
-## Related Guides & Primary Sources
+<a id="related-guides--primary-sources"></a>
+## 📎 See Also & Sources
 
 [Structured Output Contracts](structured-outputs-and-data-contracts.md) · [Agent Security](agent-threat-modeling-and-security.md) · [Reliability & Recovery](agent-reliability-and-recovery.md) · [Observability](ai-observability-and-auditing.md) · [OWASP MCP & agent cheat sheets](../WebAppSecurity/owasp-cheat-sheet-series.md#ai-llm--agent-security) · [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
 
@@ -136,4 +137,6 @@ References: [MCP 2026-07-28 Specification](https://modelcontextprotocol.io/speci
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

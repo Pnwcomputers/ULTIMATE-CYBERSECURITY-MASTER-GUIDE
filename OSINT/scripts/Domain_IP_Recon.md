@@ -26,7 +26,7 @@ A single Bash script accepting a domain, email, or explicitly supplied IPs. It p
 ## 🏆 Goal
 Collect organized OSINT findings. Passive lookups need no target authorization; add `--active` only when a written scope authorizes direct testing of every target it will probe.
 
-## 📋 When to Use
+## 📋 When To Use
 - Investigating a scam/phishing domain or its hosting infrastructure as part of the fraud investigation workflow
 - Active testing is optional and can affect third-party/shared infrastructure. Use `--active` only when written scope specifically authorizes the domain and every IP supplied with `-i`/`-f`. A domain lookup or discovered address is not authorization to probe it.
 
@@ -636,8 +636,15 @@ log "${GREEN}[+] Master summary: $SUMMARY_FILE${NC}"
 section "Investigation Complete!"
 ```
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../Playbook/README.md](../Playbook/README.md) - Playbook that calls this script
 - [Email_OSINT.md](Email_OSINT.md) - Email investigation script
 - [Phone_OSINT.md](Phone_OSINT.md) - Phone investigation script
 - [../../Tradecraft/osint-threat-intel.md](../../Tradecraft/osint-threat-intel.md) - Manual OSINT techniques for deeper analysis
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -114,7 +114,8 @@ Use `discard` instead of `do commit` to abandon the change. The guide documents 
 - A bare `show spanning-tree` and any `show interface counters` form were not found in the pages read.
 - Differences in 10.5.6 and 10.6.0 were not checked.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [SmartFabric OS10 User Guide 10.6.1 — About this guide](https://www.dell.com/support/manuals/en-us/smartfabric-os10-emp-partner/smartfabric-os-user-guide-10-6-1-x/About-this-guide?guid=guid-3e8f157c-c7cd-4fdc-bb64-c076894628e2&lang=en-us)
 - [CLI basics](https://www.dell.com/support/manuals/en-us/smartfabric-os10-emp-partner/smartfabric-os-user-guide-10-6-1-x/cli-basics?guid=guid-d9918d08-f7f7-46ce-b3ad-2618ece4bb16&lang=en-us)
@@ -124,11 +125,15 @@ Use `discard` instead of `do commit` to abandon the change. The guide documents 
 - [show vlt](https://www.dell.com/support/manuals/en-us/smartfabric-os10-emp-partner/smartfabric-os-user-guide-10-6-1-x/show-vlt?guid=guid-53872a07-5aa9-4052-8813-273f5d68a732&lang=en-us)
 - [OS10 manuals listing](https://www.dell.com/support/product-details/en-us/product/smartfabric-os10-emp-partner/resources/manuals)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [VLAN playbook](troubleshooting/vlan.md) · [STP playbook](troubleshooting/stp.md) · [Routing playbook](troubleshooting/routing.md)
 - [LLDP, CDP & LACP](protocols/lldp-lacp.md)
 - [Cisco NX-OS](cisco-nx-os.md) and [Arista EOS](arista-eos.md) for comparable data-center switch CLIs
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

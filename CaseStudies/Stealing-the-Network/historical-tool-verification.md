@@ -35,6 +35,13 @@ Record source URL, publisher/author, source date, review date, locator, exact cl
 
 [Companion index](./README.md)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Detection Lab Dependency Maintenance](./dependency-maintenance.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

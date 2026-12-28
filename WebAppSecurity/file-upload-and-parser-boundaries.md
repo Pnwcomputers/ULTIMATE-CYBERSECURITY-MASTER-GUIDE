@@ -24,7 +24,7 @@ Uploads are size-capped, type-checked by content, renamed by the server and stor
 
 ---
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 - [Upload Handling](#upload-handling)
 - [Archives: Zip Slip & Decompression Bombs](#archives-zip-slip--decompression-bombs)
 - [XML: XXE & Entity Expansion](#xml-xxe--entity-expansion)
@@ -157,16 +157,19 @@ The lab's `upload-type-by-content`, `archive-zip-slip`, `archive-decompression-b
 - [Python `tarfile` extraction filters](https://docs.python.org/3/library/tarfile.html#tarfile-extraction-filter) · [`zipfile`](https://docs.python.org/3/library/zipfile.html) · [XML security](https://docs.python.org/3/library/xml.html#xml-security)
 - [defusedxml](https://github.com/tiran/defusedxml) · [Snyk Zip Slip](https://github.com/snyk/zip-slip-vulnerability)
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#input-handling-parsers--server-side-requests): file upload, XXE, path traversal and document-rendering cheat sheets
 - [Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md)
 - [Secure error handling](secure-error-handling.md): what to return when a parser refuses input
 - [Hex & ASCII field reference](../Algorithms/hex-ascii-field-reference.md): reading file signatures
-
-## Related Files
 - [README.md](README.md) - Web Application Security index
 - [labs/secure-api/impl/fixed_api.py](labs/secure-api/impl/fixed_api.py) - `upload_avatar`, `import_zip`, `parse_xml`
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Lab cases and CI evidence
 
 ---
-[⬅️ Web Application Security index](README.md) | [Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

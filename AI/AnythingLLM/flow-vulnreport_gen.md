@@ -1,6 +1,7 @@
 # VulnReportGenerator AgentFlow
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Draft a report section from **human-reviewed, minimized finding evidence**. The AgentFlow organizes supplied facts and uncertainty; it does not discover, verify, score, or exploit vulnerabilities.
 
@@ -21,7 +22,8 @@ Treat the output as a draft. A qualified reviewer must confirm every claim, seve
 
 *Conceptual workflow. The model drafts language; it does not validate a finding or authorize testing or publication.*
 
-## When to use
+<a id="when-to-use"></a>
+## 📋 When To Use
 
 - Drafting a report section after evidence has been collected under written scope.
 - Standardizing structure and wording for findings already reviewed by an analyst.
@@ -250,7 +252,8 @@ Before delivery, a qualified reviewer confirms:
 
 Use these flows as separate evidence inputs. The report generator does not automatically invoke tools, validate findings, or authorize follow-up testing.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Issue | Safe next step |
 |---|---|
@@ -261,7 +264,8 @@ Use these flows as separate evidence inputs. The report generator does not autom
 | Evidence is sensitive | Keep it in restricted storage and replace it with a reference ID |
 | The finding depends on active validation | Pause; obtain separate written scope and a reviewer-approved test plan |
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [FIRST CVSS v4.0 specification](https://www.first.org/cvss/v4.0/specification-document) — metric groups and score/vector reporting.
 - [NVD vulnerability metrics](https://nvd.nist.gov/vuln-metrics/cvss) — NVD's supported CVSS versions and metric data.
@@ -274,9 +278,16 @@ Use these flows as separate evidence inputs. The report generator does not autom
 - Purpose: Standardize draft reporting without inventing validation results or business impact.
 - Last updated: November 2026
 
-## Related files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [README.md](README.md) — AnythingLLM AgentFlow index
 - [flow-nmap_analyzer.md](flow-nmap_analyzer.md) — Nmap observations and verification limits
 - [flow-cve_lookup.md](flow-cve_lookup.md) — candidate CVE research
 - [flow-threat_intel.md](flow-threat_intel.md) — attributed threat context
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

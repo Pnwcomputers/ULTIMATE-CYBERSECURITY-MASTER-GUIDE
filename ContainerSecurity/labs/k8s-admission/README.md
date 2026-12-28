@@ -1,10 +1,14 @@
-# Kubernetes Admission, RBAC & NetworkPolicy Lab
+<a id="kubernetes-admission-rbac--networkpolicy-lab"></a>
+
+# ☸️ Kubernetes Admission, RBAC & NetworkPolicy Lab
 
 <!-- section-navigation -->
 [Parent Section](../../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**Observed admission, access and network decisions on a disposable cluster**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../README.md)*
 
@@ -17,12 +21,13 @@
 
 _Last reviewed: 2026-11-28 (24 of 24 cases passed in CI run 46226561778; synthetic workloads on a disposable kind cluster only)_
 
-**Prerequisites:** [Kubernetes security](../../kubernetes.md) · [Container security index](../../README.md) · Docker, plus the pinned kind and kubectl binaries, for a local run.
-
 > [!IMPORTANT]
 > **Scope & safety:** every case runs against a **disposable, single-node kind cluster** that the CI job creates on the GitHub-hosted runner and deletes afterwards. The API server listens on `127.0.0.1` only and no host ports are mapped. The workloads are synthetic and illustrative: a pinned BusyBox image that sleeps or serves one static line, plus Pods that the policies are meant to reject. The rejected images use the reserved name `registry.example.test` and are never pulled. The runner refuses any kube context whose name does not start with `kind-`, so it cannot be pointed at a shared cluster by mistake. Only run it against clusters you own and are allowed to change.
 
-## Purpose
+**Prerequisites:** [Kubernetes security](../../kubernetes.md) · [Container security index](../../README.md) · Docker, plus the pinned kind and kubectl binaries, for a local run.
+
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Show, with observed API server output, what four built-in Kubernetes controls actually decide:
 
@@ -33,7 +38,34 @@ Show, with observed API server output, what four built-in Kubernetes controls ac
 
 The [Kubernetes security guide](../../kubernetes.md) explains these controls. This lab records what one pinned cluster did with them.
 
-## Layout
+## ⚙️ Function
+
+[`run_lab.py`](./run_lab.py) applies the manifests to a disposable kind cluster, runs the 24 cases listed in [`manifest.json`](./manifest.json), compares each result with its expectation and writes an evidence file.
+
+## 🏆 Goal
+
+See which requests each control allows, warns about or denies on one pinned cluster, with evidence that can be compared with a later run.
+
+## 📋 When To Use
+
+- Learning what Pod Security Admission, ValidatingAdmissionPolicy, RBAC and NetworkPolicy decide in practice
+- Checking a claim in the [Kubernetes security guide](../../kubernetes.md) against observed output
+- Practicing on a disposable cluster, never on production
+
+## 📑 Table Of Contents
+
+- [Layout](#️-layout)
+- [How The Cases Work](#-how-the-cases-work)
+- [Expected Results](#-expected-results)
+- [Run In CI](#-run-in-ci)
+- [Run Locally](#-run-locally)
+- [Observed CI Evidence](#-observed-ci-evidence)
+- [Evidence Interpretation](#-evidence-interpretation)
+- [Limitations](#️-limitations)
+- [See Also](#-see-also)
+
+<a id="layout"></a>
+## 🗂️ Layout
 
 | Path | Content |
 | --- | --- |
@@ -58,7 +90,8 @@ The [Kubernetes security guide](../../kubernetes.md) explains these controls. Th
 
 The workflow verifies both binaries with `sha256sum -c` before using them. The full values are in [`manifest.json`](./manifest.json), and an offline test fails if the workflow and the manifest disagree.
 
-## How The Cases Work
+<a id="how-the-cases-work"></a>
+## 📖 How The Cases Work
 
 The runner applies the namespaces, the VAP policy and binding, and the RBAC objects. It waits for each namespace's `default` ServiceAccount, then starts the three NetworkPolicy Pods and waits until they are Ready. It then runs the cases in manifest order:
 
@@ -68,7 +101,8 @@ The runner applies the namespaces, the VAP policy and binding, and the RBAC obje
 - **`token`** gets a 10-minute bound token with `kubectl create token lab-reader` and calls the API with it through an empty kubeconfig, so the request is authenticated as the ServiceAccount and not impersonated. The token is redacted from the evidence.
 - **`reach`** runs `wget -q -T 2 -O - http://<web Pod IP>:8080/` with `kubectl exec` from a client Pod. An attempt counts as reachable only if wget exits 0 and prints the token `k8s-admission-lab-ok`. NetworkPolicy programming is eventually consistent, so the runner polls until the expected state appears and then requires it to hold for 2 or 3 more consecutive attempts. Strict cases fail on any attempt in the other state.
 
-## Expected Results
+<a id="expected-results"></a>
+## 📊 Expected Results
 
 These are expectations from `manifest.json`, not observations.
 
@@ -99,7 +133,8 @@ These are expectations from `manifest.json`, not observations.
 | `netpol-allow-restores-labelled-client` | reachable after `allow-web-from-access` is applied |
 | `netpol-allow-still-blocks-unlabelled-client` | blocked on every attempt (strict) |
 
-## Run in CI
+<a id="run-in-ci"></a>
+## 🤖 Run In CI
 
 [`.github/workflows/k8s-admission-lab.yml`](../../../.github/workflows/k8s-admission-lab.yml) runs on pull requests and pushes that touch this folder, the test module or the workflow, and on `workflow_dispatch`. It has `permissions: contents: read`, uses SHA-pinned actions and no secrets. On `ubuntu-24.04` it:
 
@@ -110,7 +145,8 @@ These are expectations from `manifest.json`, not observations.
 
 `guide-tests.yml` runs the same test module without the skip, so committed evidence that no longer matches the inputs fails there. It runs on every pull request, but on push only when `tools/**` changes, so a push that touches only this folder does not trigger it. The check passed in a manual dispatch, [run 46226975131](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46226975131), at `c55a35c`.
 
-## Run Locally
+<a id="run-locally"></a>
+## 💻 Run Locally
 
 Only on a machine where you may create a throwaway cluster:
 
@@ -126,7 +162,8 @@ python3 -B -m unittest tools/tests/test_k8s_admission_lab.py -v
 
 A local run writes `evidence_origin: local-observed`. Only CI output (`ci-observed`) is committed. After editing a manifest, run `run_lab.py --update-hashes` and commit the new hashes together with fresh CI evidence.
 
-## Observed CI Evidence
+<a id="observed-ci-evidence"></a>
+## 🧾 Observed CI Evidence
 
 Evidence: [`evidence/ci-run-46226561778.json`](./evidence/ci-run-46226561778.json), downloaded from the `k8s-admission-evidence-46226561778` artifact of [CI run 46226561778](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46226561778) (commit `25a96e0`).
 
@@ -162,14 +199,16 @@ Evidence: [`evidence/ci-run-46226561778.json`](./evidence/ci-run-46226561778.jso
 | `netpol-allow-restores-labelled-client` | netpol | reachable ×3 | observed pass |
 | `netpol-allow-still-blocks-unlabelled-client` | netpol | blocked ×3 | observed pass |
 
-## Evidence Interpretation
+<a id="evidence-interpretation"></a>
+## 🔍 Evidence Interpretation
 
 - The privileged Pod was rejected with every failed restricted check listed in one message, not only `privileged`. Expect several reasons per rejection.
 - A pass means this kind cluster, at the pinned versions, returned the expected exit code and message text, and for admitted Pods reached Ready on the pinned image digest.
 - A NetworkPolicy pass means kindnetd, which has shipped kube-network-policies since kind v0.24.0, enforced the policy for Pod-IP traffic within one namespace on one node.
 - `summary.input_hashes_match` and `summary.tool_pins_match` confirm that the manifests and the kind, kubectl and server versions matched the manifest.
 
-## Limitations
+<a id="limitations"></a>
+## ⚠️ Limitations
 
 - **One cluster shape.** A single node, kind's default admission configuration and kindnetd. Managed services such as EKS, GKE and AKS, other CNIs (Calico, Cilium) and multi-node routing were not tested. NetworkPolicy semantics depend on the CNI.
 - **NetworkPolicy scope.** Ingress only, Pod IP to Pod IP within one namespace. Egress policies, DNS, Services, `namespaceSelector` and `ipBlock` rules were not exercised.
@@ -179,16 +218,13 @@ Evidence: [`evidence/ci-run-46226561778.json`](./evidence/ci-run-46226561778.jso
 - **No runtime, audit or secret-at-rest controls.** Falco, audit logging, encryption at rest and image-signature admission are outside this lab.
 - **Pins.** kind and kubectl are verified by SHA-256 against values copied from their release pages, not by signature. The node and BusyBox images are pinned by digest and pulled from their public registries during the run.
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Kubernetes security](../../kubernetes.md): RBAC, Pod Security Standards and NetworkPolicy background
 - [Container security](../../containers.md): image and runtime hardening
 - [Software supply chain assessment](../../software-supply-chain-assessment.md): image provenance and signing
 - [Identity detections lab](../../../Cloud/Identity/detections/README.md): the CI evidence layout this lab follows
-
----
-
-[⬅️ Container Security index](../../README.md) | [Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
 
 ---
 

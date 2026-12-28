@@ -9,7 +9,7 @@ Phased walkthrough: bootloader unlock, dtbo partition flash (OnePlus 6-specific 
 ## 🏆 Goal
 Reach: unlocked bootloader + TWRP as recovery + LineageOS 22.2 (Android 15) + Magisk root. That state is the starting point for the Kali NetHunter install guide.
 
-## 📋 When to Use
+## 📋 When To Use
 - Starting fresh from stock OxygenOS on an OnePlus 6 A6003
 - After a factory reset that reverts the device to a partially-set-up state
 - Preparing a new OnePlus 6 unit for NetHunter deployment
@@ -186,7 +186,14 @@ That's the exact state the NetHunter install guide assumes - you're ready to mov
 - [LineageOS downloads - enchilada](https://download.lineageos.org/devices/enchilada)
 - [Magisk official installation guide](https://topjohnwu.github.io/Magisk/install.html)
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Kali_NetHunter.md](Kali_NetHunter.md) - NetHunter install guide - next step after completing this guide
 - [Nethunter_SOP.md](Nethunter_SOP.md) - Field SOPs for operating NetHunter during engagements
 - [../README.md](../README.md) - Mobile section index
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

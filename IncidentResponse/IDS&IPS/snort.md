@@ -26,7 +26,7 @@ Covers version-aware installation choices, the Snort 2 and Snort 3 configuration
 ## 🏆 Goal
 Get a working decision, not just a working install: know which install path is worth trying first on your platform, and recognize quickly when Snort's current packaging friction means your time is better spent on Suricata.
 
-## 📋 When to Use
+## 📋 When To Use
 - You specifically need Snort (existing rule sets, organizational standard, familiarity) rather than an open choice of engine
 - `sudo apt install snort` fails or isn't available on your distro and you need the alternative paths
 - You hit `gpg: no valid OpenPGP data found` adding Snort's official repository — this guide's gotcha section covers it directly
@@ -36,7 +36,7 @@ Get a working decision, not just a working install: know which install path is w
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [Snort vs. Suricata — The Honest Comparison](#-snort-vs-suricata--the-honest-comparison)
 - [Deployment Workflow](#-deployment-workflow)
@@ -310,7 +310,8 @@ This isn't a blanket "always use Suricata instead" — if you have an organizati
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [IDS&IPS/README.md](readme.md) - Sub-section index and platform comparison
 - [IDS&IPS/suricata+zeek.md](./suricata%2Bzeek.md) - The modern alternative this guide's real-world attempt pivoted to
 - [Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md) - Rule-writing depth that transfers directly from Suricata syntax to Snort's
@@ -330,3 +331,9 @@ This isn't a blanket "always use Suricata instead" — if you have an organizati
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

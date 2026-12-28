@@ -4,8 +4,6 @@
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Security engineering principles:** [Stealing the Network — Laws of Security revisited](../CaseStudies/Stealing-the-Network/laws-of-security.md) translates historical propositions into modern control verification.
-
 <div align="center">
 
 **Secure defaults, patching discipline and the everyday controls that stop most intrusions**
@@ -41,9 +39,13 @@ Give a small IT team or a consultant a repeatable baseline they can apply to a n
 - Turning findings from an assessment into fixes
 - Building a standard image or device-management policy
 
----
+## 📑 Table Of Contents
 
-## 📑 Guides In This Section
+- [Guides In This Section](#-guides-in-this-section)
+- [Suggested Order For A New Environment](#-suggested-order-for-a-new-environment)
+- [See Also](#-see-also)
+
+## 📂 Guides In This Section
 
 | Guide | What It Covers |
 |---|---|
@@ -79,7 +81,8 @@ flowchart LR
 
 *Original conceptual diagram. The loop shows that a baseline is maintained, not finished.*
 
-## 🔗 Related Sections
+<a id="-related-sections"></a>
+## 📎 See Also
 
 | Section | Use It For |
 |---|---|
@@ -88,6 +91,8 @@ flowchart LR
 | [M365 SCuBA Assessment](../Cloud/m365-scuba-assessment.md) | CISA baselines for Microsoft 365 tenants |
 | [Incident Response Recovery](../IncidentResponse/Recovery/README.md) | Backups, isolation and restore testing |
 | [Compliance & GRC](../Compliance/README.md) | Mapping these controls to frameworks |
+
+- **Security engineering principles:** [Stealing the Network — Laws of Security revisited](../CaseStudies/Stealing-the-Network/laws-of-security.md) translates historical propositions into modern control verification.
 
 ---
 

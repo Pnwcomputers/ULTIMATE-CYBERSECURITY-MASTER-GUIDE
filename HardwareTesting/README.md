@@ -4,8 +4,6 @@
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/project-playbooks.md).
-
 <div align="center">
 
 **Diagnostic, benchmarking, and reliability stress testing guides and scripts for PC test benches**
@@ -18,25 +16,52 @@
 
 </div>
 
-For evidence media and unstable originals, start with [Drive Assessment & Forensic Write Blocking](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) before running repair or stress tests.
+---
+
+> [!IMPORTANT]
+> For evidence media and unstable originals, start with [Drive Assessment & Forensic Write Blocking](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) before running repair or stress tests.
 
 ## 🎯 Purpose
+
 Index for hardware testing, diagnostics, and benchmarking tools on Manjaro Linux - covering stress testing, reliability validation, and performance benchmarking for dedicated test bench systems.
 
 ## ⚙️ Function
+
 Indexes the HardwareTesting section: the dedicated Intel test bench setup guide (Manjaro), Python orchestration scripts for automated diagnostic runs, and hardware-specific testing procedures for CPU, memory, storage, and GPU.
 
 ## 🏆 Goal
+
 Provide a complete reference for hardware qualification testing on Linux, enabling repeatable diagnostics and benchmarks for system validation before production deployment.
 
 ## 📋 When To Use
+
 - Qualifying hardware for a dedicated security lab or test bench system
 - Running reliability stress tests on a new Linux system
 - Diagnosing intermittent hardware failures with structured testing
 
----
+## 📑 Table Of Contents
 
-## Overview
+- [Overview](#-overview)
+- [Bench & Client Quick References](#-bench--client-quick-references)
+- [Guides In This Section](#-guides-in-this-section)
+- [Manjaro Linux - Intel ✅](#-manjaro-linux---intel-)
+- [Python Scripts - `Py/`](#-python-scripts---py)
+- [Quick Start](#-quick-start)
+- [GPU Tooling](#-gpu-tooling)
+- [Optional GUI / Deep Benchmark Tools](#-optional-gui--deep-benchmark-tools)
+- [Source-Built GPU Diagnostic Tools](#-source-built-gpu-diagnostic-tools)
+- [Verify Required & Optional Tools](#-verify-required--optional-tools)
+- [Run The Scripts](#️-run-the-scripts)
+- [Manjaro Linux - AMD CPU Platform 🔜](#-manjaro-linux---amd-cpu-platform-)
+- [Debian - Intel CPU Platform 🔜](#-debian---intel-cpu-platform-)
+- [Debian - AMD CPU Platform 🔜](#-debian---amd-cpu-platform-)
+- [Security & Legal Disclaimer](#️-security--legal-disclaimer)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [See Also](#-see-also)
+
+<a id="overview"></a>
+## 🧭 Overview
 
 ![Board-level hardware fault diagnosis workflow](../assets/hardware_diagnostics.png)
 
@@ -64,9 +89,8 @@ The Python scripts in `py/` are Linux-focused and designed to be portable where 
 
 The overall goal of this section is to make hardware validation repeatable, practical, and useful for real-world repair work, homelab builds, cybersecurity labs, infrastructure planning, and choosing the best hardware for a specific technical role.
 
----
-
-## Bench & Client Quick References
+<a id="bench--client-quick-references"></a>
+## ⚡ Bench & Client Quick References
 
 Printable one-page references for intake, triage and client hand-off. They summarize procedures; confirm the exact model, firmware and vendor documentation before acting on any single line.
 
@@ -90,9 +114,8 @@ For cable markings, USB-C power and data capability, and loss across longer copp
 
 *Client hand-out covering updates, cleaning, storage headroom, startup items, malware protection and the 3-2-1 backup rule. Product names are examples, not endorsements. Menu paths reflect Windows 11 and current macOS releases and may move in later versions; Windows 10 support ended October 14, 2025.*
 
----
-
-## Contents
+<a id="contents"></a>
+## 📂 Guides In This Section
 
 ### ✅ Available Now
 
@@ -118,9 +141,8 @@ qualification and benchmarking. See [Microsoft's WinPE overview](https://learn.m
 | **Debian - Intel CPU Platform (Z790 / 13th–14th Gen i9)** | Planned |
 | **Debian - AMD CPU Platform (X670 / Ryzen 7000)**         | Planned |
 
----
-
-## Manjaro Linux - Intel ✅
+<a id="manjaro-linux---intel-"></a>
+## 🐧 Manjaro Linux - Intel ✅
 
 **Reference:** [`Manjaro_Intel_TestBench.md`](./Manjaro_Intel_TestBench.md)
 
@@ -139,9 +161,8 @@ Includes:
 * Modern GPU testing paths using `memtest_vulkan`, `vkmark`, `glmark2`, vendor telemetry, and kernel PCIe/GPU fault scanning.
 * Python automation scripts that generate client-facing Markdown reports.
 
----
-
-## Python Scripts - [`Py/`](./py/)
+<a id="python-scripts---py"></a>
+## 🐍 Python Scripts - [`Py/`](./py/)
 
 Modular Python scripts that orchestrate CLI tools, stream output live, and compile results into clean Markdown reports.
 
@@ -165,9 +186,8 @@ See [`py/README.md`](./py/README.md) for full installation instructions, usage, 
 
 > If the vendor-specific GPU scripts are renamed in the repo, keep the table and examples aligned with the actual filenames in `py/`.
 
----
-
-## Quick Start
+<a id="quick-start"></a>
+## ⚡ Quick Start
 
 <a id="1-install-base-diagnostics-and-system-tools"></a>
 ### 1. Install Base Diagnostics & System Tools
@@ -199,9 +219,8 @@ sensors
 
 Without sensor detection, thermal reporting may be incomplete or empty.
 
----
-
-## GPU Tooling
+<a id="gpu-tooling"></a>
+## 🎮 GPU Tooling
 
 Install the GPU block that matches the hardware being tested.
 
@@ -243,9 +262,8 @@ vulkaninfo --summary
 glxinfo -B
 ```
 
----
-
-## Optional GUI / Deep Benchmark Tools
+<a id="optional-gui--deep-benchmark-tools"></a>
+## 📊 Optional GUI / Deep Benchmark Tools
 
 These are useful for manual benchmarking, client demonstrations, or deeper comparative testing. Availability can vary by Manjaro repository/AUR status, so verify with `pamac search` if any package fails.
 
@@ -260,9 +278,8 @@ If `phoronix-test-suite` is available from your configured Manjaro repositories,
 pamac install phoronix-test-suite
 ```
 
----
-
-## Source-built GPU Diagnostic Tools
+<a id="source-built-gpu-diagnostic-tools"></a>
+## 🎮 Source-Built GPU Diagnostic Tools
 
 `memtest_vulkan` supports VRAM testing through Vulkan; `gpu-burn` is an
 optional NVIDIA/CUDA stress test. Building either project from source and
@@ -290,10 +307,9 @@ flowchart LR
 GPU stress on customer or production systems; monitor temperatures and stop on
 instability or unsafe operating conditions.*
 
----
-
 <a id="verify-required-and-optional-tools"></a>
-## Verify Required & Optional Tools
+<a id="verify-required--optional-tools"></a>
+## ✅ Verify Required & Optional Tools
 
 Run this after installing the base tools, GPU tools, optional benchmark tools, `memtest_vulkan`, and `gpu-burn`.
 
@@ -328,9 +344,8 @@ for bin in memtest_vulkan; do
 done
 ```
 
----
-
-## Run The Scripts
+<a id="run-the-scripts"></a>
+## ▶️ Run The Scripts
 
 ### Universal GPU Diagnostic - First Pass
 
@@ -413,9 +428,8 @@ Quick smoke-test soak:
 sudo python3 py/stress_soak.py --mode quick --client "Client Name"
 ```
 
----
-
-## Manjaro Linux - AMD CPU Platform 🔜
+<a id="manjaro-linux---amd-cpu-platform-"></a>
+## 🐧 Manjaro Linux - AMD CPU Platform 🔜
 
 > **Status:** Planned
 
@@ -429,9 +443,8 @@ Will cover X670/X670E motherboards with Ryzen 7000 series processors. Key differ
 * AMD chipset, IOMMU, and kernel parameter notes.
 * AMD integrated/discrete graphics considerations where relevant.
 
----
-
-## Debian - Intel CPU Platform 🔜
+<a id="debian---intel-cpu-platform-"></a>
+## 🐧 Debian - Intel CPU Platform 🔜
 
 > **Status:** Planned
 
@@ -443,38 +456,12 @@ Will cover Z790/i9 hardware running Debian stable. Key differences from the Manj
 * `systemd` service configuration for persistent sensor monitoring.
 * Kernel version availability and hardware support timelines.
 
----
-
-## Debian - AMD CPU Platform 🔜
+<a id="debian---amd-cpu-platform-"></a>
+## 🐧 Debian - AMD CPU Platform 🔜
 
 > **Status:** Planned
 
 Will cover X670/Ryzen 7000 hardware on Debian stable. It will combine the AMD-specific platform notes and Debian packaging differences from the planned guides above.
-
----
-
-## Contributing
-
-If adding a new platform guide, follow the naming convention:
-
-```text
-Hardware Testing/
-├── {Distro}_{CPUPlatform}_TestBench.md    # cheat sheet
-└── py/                                    # shared Python scripts
-```
-
-Where `{Distro}` is `Manjaro`, `Debian`, etc. and `{CPUPlatform}` is `Intel`, `AMD`, or another hardware platform label.
-
-Examples:
-
-```text
-Manjaro_Intel_TestBench.md
-Manjaro_AMD_TestBench.md
-Debian_Intel_TestBench.md
-Debian_AMD_TestBench.md
-```
-
----
 
 ## ⚠️ Security & Legal Disclaimer
 
@@ -497,7 +484,27 @@ These hardware testing guides and scripts are provided for:
 
 **Warranty Disclaimer**: These guides are provided "AS IS" without warranty of any kind. The authors are not responsible for hardware damage, data loss, or other outcomes from running stress tests, diagnostic tools, or configuration changes on any system.
 
----
+<a id="contributing"></a>
+## 🤝 Contributing
+
+If adding a new platform guide, follow the naming convention:
+
+```text
+Hardware Testing/
+├── {Distro}_{CPUPlatform}_TestBench.md    # cheat sheet
+└── py/                                    # shared Python scripts
+```
+
+Where `{Distro}` is `Manjaro`, `Debian`, etc. and `{CPUPlatform}` is `Intel`, `AMD`, or another hardware platform label.
+
+Examples:
+
+```text
+Manjaro_Intel_TestBench.md
+Manjaro_AMD_TestBench.md
+Debian_Intel_TestBench.md
+Debian_AMD_TestBench.md
+```
 
 ## 📚 Resources
 
@@ -517,13 +524,14 @@ These hardware testing guides and scripts are provided for:
 - **Arch Wiki**: https://wiki.archlinux.org/
 - **Manjaro Forum**: https://forum.manjaro.org/
 
----
+<a id="related-files"></a>
+## 📎 See Also
 
-## Related Files
 - [Manjaro_Intel_TestBench.md](Manjaro_Intel_TestBench.md) - Dedicated Intel test bench guide
 - [py/README.md](py/README.md) - Python orchestration scripts for automated testing
 - [../Homelab/HomeLab_Setup.md](../Homelab/HomeLab_Setup.md) - Homelab context for test bench
 - [../CAD/OpenSCAD/07-mechanical-movements.md](../CAD/OpenSCAD/07-mechanical-movements.md) - Printable test fixtures: a crank-driven button-press rig and a toggle clamp for pogo-pin beds (software-verified models)
+- **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/project-playbooks.md).
 
 ---
 

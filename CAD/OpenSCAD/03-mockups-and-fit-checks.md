@@ -20,7 +20,8 @@ Cases, cradles, adapters and mounts fail for one reason: something real did not 
 
 ---
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 1. [Measure First](#measure-first)
 2. [How Detailed Should a Mockup Be?](#how-detailed-should-a-mockup-be)
@@ -117,7 +118,7 @@ module sma_bulkhead_mock(panel_t = 1.8, thread_len = 9.5, body_len = 6) {
 }
 ```
 
-SMA connectors use a 1/4"-36 UNS thread (6.35 mm major diameter) and typically an 8 mm hex nut; panel-hole recommendations vary by vendor, and many bulkheads have a **D-flat** on the thread to stop rotation. Check your part's drawing ([connector reference](#see-also)).
+SMA connectors use a 1/4"-36 UNS thread (6.35 mm major diameter) and typically an 8 mm hex nut; panel-hole recommendations vary by vendor, and many bulkheads have a **D-flat** on the thread to stop rotation. Check your part's drawing ([connector reference](#-see-also)).
 
 ### Cables & Ribbons
 
@@ -283,7 +284,8 @@ Feed the result back into the parameters (`fit_gap`, `sma_hole_d`), note the pri
 
 ---
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [GPS Cradle Tutorial](./04-tutorial-gps-cradle.md): all of the above applied step by step
 - [Design for Printing](./05-design-for-printing.md): tolerances and snap-fit math
@@ -292,4 +294,7 @@ Feed the result back into the parameters (`fit_gap`, `sma_hole_d`), note the pri
 - [Hardware Hacking](../../HardwareHacking/README.md) and [SDR](../../SDR/README.md): the gear these enclosures usually carry
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

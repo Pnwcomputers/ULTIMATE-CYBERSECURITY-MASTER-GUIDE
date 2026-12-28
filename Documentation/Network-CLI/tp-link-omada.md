@@ -110,7 +110,8 @@ The Omada Open API is REST, enabled in the controller under Platform Integration
 - Controller backup and restore procedures.
 - The Open API article names a minimum controller version later than the newest software controller listed at review time.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [Omada switch CLI reference guide](https://support.omadanetworks.com/en/document/4943/)
 - [CLI configuration on the Omada controller](https://support.omadanetworks.com/en/document/13121/)
@@ -120,11 +121,15 @@ The Omada Open API is REST, enabled in the controller under Platform Integration
 - [Omada Open API overview](https://support.omadanetworks.com/sa/document/139218/)
 - [Omada controller downloads](https://support.omadanetworks.com/en/download/software/omada-controller/)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [UniFi](unifi.md) for another controller-managed family
 - [VLAN playbook](troubleshooting/vlan.md) · [STP playbook](troubleshooting/stp.md) · [DNS & DHCP playbook](troubleshooting/dns-dhcp.md)
 - [Network segmentation, DMZ, ACL & VLAN design](../network-segmentation-dmz-acl-vlan.md)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

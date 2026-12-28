@@ -133,7 +133,8 @@ For a reversible change, plan backup and rollback before a write. A compensating
 
 Measure: **incorrect side effects, duplicated writes, unresolved ambiguous operations, time to detect failure, recovery success, and acceptance-test coverage**. Do not treat a low tool-exception count as proof of correctness.
 
-## Related Guides & Primary Sources
+<a id="related-guides--primary-sources"></a>
+## 📎 See Also & Sources
 
 [Agent Loops & Graphs](agent-loops-and-graphs.md) · [Milestones](milestones-and-acceptance-criteria.md) · [Multi-Agent Orchestration](multi-agent-orchestration.md) · [Observability](ai-observability-and-auditing.md) · [MCP Permissions](mcp-tooling-and-permissions.md)
 
@@ -141,4 +142,6 @@ References: [OpenAI Running Agents](https://developers.openai.com/api/docs/guide
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

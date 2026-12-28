@@ -6,6 +6,8 @@
 
 <div align="center">
 
+**Build dependable software, work efficiently, and turn ideas into maintainable releases.**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 ![Section](https://img.shields.io/badge/Section-Programming-blue?style=for-the-badge)
@@ -15,15 +17,36 @@
 
 ---
 
-**Build dependable software, work efficiently, and turn ideas into maintainable releases.**
+_Last reviewed: 2026-12-08 (editorial review)_
 
-[Programming Hub](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Legal Notice](../../LEGAL.md)
-
-_Last editorial review: 2026-12-08_
+## 🎯 Purpose
 
 This handbook connects the existing programming and AI material into an end-to-end workflow for security tools, IT/business automation, embedded firmware and multi-repository projects. It complements the language-specific lessons and existing labs.
 
-## Choose your route
+## ⚙️ Function
+
+Routes each need (design, large codebases, builds, testing, AI assistants, release) to the guide that covers it, with acceptance evidence for four kinds of project.
+
+## 🏆 Goal
+
+Build dependable software, work efficiently, and turn ideas into maintainable releases.
+
+## 📋 When To Use
+
+- Planning a project that is larger than one script
+- Improving build times, tests or release steps
+- Setting rules for AI coding assistants or several agents
+- Learning a language from the start: use the [Programming section](../README.md) instead
+
+## 📑 Table Of Contents
+
+- [Choose Your Route](#-choose-your-route)
+- [Advanced Engineering Labs & References](#-advanced-engineering-labs--references)
+- [Solo Developer's Daily Loop](#-solo-developers-daily-loop)
+- [See Also](#-see-also)
+
+<a id="choose-your-route"></a>
+## 🧭 Choose Your Route
 
 | Need | Read |
 |---|---|
@@ -59,7 +82,8 @@ Record goal, platforms, acceptance tests, risk boundary and rollback before codi
 | ESP32 firmware | Memory, hardware state, recovery | Host logic and board tests, controlled power-loss tests, measured performance |
 | Multi-repository projects | Independent lanes and release gates | Versioned contracts, reviewed PRs, integration test |
 
-## Advanced engineering labs & references
+<a id="advanced-engineering-labs--references"></a>
+## 🧪 Advanced Engineering Labs & References
 
 | Topic | Guide |
 |---|---|
@@ -70,11 +94,13 @@ Record goal, platforms, acceptance tests, risk boundary and rollback before codi
 | Build, verify, sign and distribute artifacts | [Automated release engineering](release-engineering.md) |
 | Create reusable skills, prompts and repository rules | [Reusable AI skills & instructions](reusable-ai-development-skills.md) |
 
-## Solo developer's daily loop
+<a id="solo-developers-daily-loop"></a>
+## 🔁 Solo Developer's Daily Loop
 
 Choose one measurable outcome. Inspect branch state and recent failures. Use separate worktrees for unrelated tasks. Implement the smallest useful patch; run targeted tests. Review the diff, request broader CI, and update the handoff before switching projects. Measure elapsed time including rework, escaped defects, build time and successful releases, not lines generated or commits alone.
 
-## Related domains
+<a id="related-domains"></a>
+## 📎 See Also
 
 [AI handbook](../../AI/README.md) · [CLI labs](../../Data-Engineering/CLI-Programming/README.md) · [Algorithms](../../Algorithms/README.md) · [Rust](../Rust/README.md) · [Circuit design](../../HardwareHacking/CircuitDesign/README.md) · [Homelab](../../Homelab/README.md) · [Supply-chain assessment](../../ContainerSecurity/software-supply-chain-assessment.md) · [OPSEC](../../OPSEC/README.md)
 

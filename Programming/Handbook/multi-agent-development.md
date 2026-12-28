@@ -79,6 +79,13 @@ Codex and Claude Code document subagent features; exact configuration and availa
 
 [Existing agent orchestration](../../AI/multi-agent-orchestration.md) · [Project lanes](../../AI/agent-project-workflows.md) · [MCP permissions](../../AI/mcp-tooling-and-permissions.md) · [Threat modeling](../../AI/agent-threat-modeling-and-security.md) · [Project playbooks](project-playbooks.md)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Agent Loops, Graphs & Self-Improving Systems](../../AI/agent-loops-and-graphs.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

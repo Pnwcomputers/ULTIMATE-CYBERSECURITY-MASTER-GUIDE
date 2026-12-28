@@ -1,16 +1,57 @@
-# Workflow Catalog
+<a id="workflow-catalog"></a>
+
+# 🤖 Workflow Catalog
 
 <!-- section-navigation -->
 [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
 <!-- /section-navigation -->
 
+<div align="center">
+
+**Every automated check and maintenance worker, grouped by purpose**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+![Section](https://img.shields.io/badge/Section-Workflows-blue?style=for-the-badge)
+![Type](https://img.shields.io/badge/Type-Reference-green?style=for-the-badge)
+
+</div>
+
+---
+
+_Last reviewed: 2026-12-07_
+
+## 🎯 Purpose
+
 Every automated check and maintenance worker in this repository, grouped by purpose. All of
 them run on GitHub-hosted runners with plain GitHub Actions; none depends on an AI coding
 assistant.
 
-_Last reviewed: 2026-12-07_
+## ⚙️ Function
 
-## Conventions every workflow follows
+Groups the workflows into pull-request gates, engine-verified labs and scheduled maintenance workers, and lists the conventions they share and how to run the same checks locally.
+
+## 🏆 Goal
+
+Let a contributor see what a failing check covers and reproduce it before pushing again.
+
+## 📋 When To Use
+
+- A pull-request check failed and you need to know what it tests
+- Adding or changing a workflow
+- Running the repository's checks on your own machine
+
+## 📑 Table Of Contents
+
+- [Conventions Every Workflow Follows](#-conventions-every-workflow-follows)
+- [Gates On Pull Requests](#-gates-on-pull-requests)
+- [Engine-Verified Labs](#-engine-verified-labs)
+- [Scheduled Maintenance Workers](#-scheduled-maintenance-workers)
+- [Running The Same Checks Locally](#-running-the-same-checks-locally)
+- [See Also](#-see-also)
+
+<a id="conventions-every-workflow-follows"></a>
+## 📐 Conventions Every Workflow Follows
 
 - **Pinned actions.** Every `uses:` reference is a full 40-character commit SHA with a version
   comment. `tests/hardening/test_workflow_pins.py` enforces this, and Dependabot proposes updates
@@ -24,21 +65,23 @@ _Last reviewed: 2026-12-07_
   (`--require-hashes --only-binary=:all:`); downloaded binaries are checked with SHA-256.
 - **Protected `main`.** Workers that change files open a pull request; nothing pushes to `main`.
 
-## Gates on pull requests
+<a id="gates-on-pull-requests"></a>
+## 🚦 Gates On Pull Requests
 
 | Workflow | What it checks |
 |---|---|
 | [Code Quality](./code-quality.yml) | actionlint and zizmor on workflows, ShellCheck errors on maintained shell scripts, Ruff correctness rules on Python; wider Ruff and ShellCheck warnings are reported but do not fail |
 | [Guide tool and lab checks](./guide-tests.yml) | Hardening and tool unit tests on Linux and Windows |
 | [Repository Static Syntax](./repository-static-syntax.yml) | Parses maintained Python, shell, PowerShell and structured formats without executing them |
-| [Link Check](./link-check.yml) | Offline internal links and anchors on every change; a weekly external sweep that is informational |
+| [Link Check](./link-check.yml) | Navigation blocks, the shared page layout, and offline internal links and anchors on every change; a weekly external sweep that is informational |
 | [Markdown Lint](./markdownlint.yml) · [Duplicate sections](./duplicate-sections.yml) · [Numbered lists](./markdown-numbered-lists.yml) | Markdown formatting and structure, plus long text copied between pages |
 | [Documentation Discoverability](./documentation-discoverability.yml) | The documentation index and [guide metadata](../../metadata/README.md) are current, the wiki builds, and new pages are linked from somewhere |
 | [Visual Coverage & Safety](./visual-coverage.yml) | Diagram inventory and SVG safety (no scripts, accessible titles) |
 | [Repository Quality Inventory](./repository-quality-inventory.yml) | Review candidates such as plaintext HTTP links and placeholders |
 | [Programming Section](./programming-section.yml) | Programs, templates and the script index |
 
-## Engine-verified labs
+<a id="engine-verified-labs"></a>
+## 🧪 Engine-Verified Labs
 
 These run real tools against synthetic fixtures so the guides' claims are reproducible.
 
@@ -56,7 +99,8 @@ These run real tools against synthetic fixtures so the guides' claims are reprod
 | [network-cli.yml](./network-cli.yml) | Network CLI library: toolkit tests on fixtures and mocks, protocol-library display filters compiled by TShark, static lab validation and one run of the Linux namespace lab on the runner |
 | [cyberdeck-public.yml](./cyberdeck-public.yml) · [cm5-parrot-checks.yml](./cm5-parrot-checks.yml) | Cyberdeck public reference and uConsole setup scripts |
 
-## Scheduled maintenance workers
+<a id="scheduled-maintenance-workers"></a>
+## 🔧 Scheduled Maintenance Workers
 
 | Workflow | Schedule (UTC) | Output |
 |---|---|---|
@@ -73,7 +117,8 @@ The housekeeping worker uses the repository's GitHub token. GitHub documents tha
 
 The editorial inventory preview runs only for changes to its worker, tests or workflow, with read-only permissions. Scheduled/default-branch runs retain a full JSON artifact and update one tracking issue; they do not rewrite reviewed content.
 
-## Running the same checks locally
+<a id="running-the-same-checks-locally"></a>
+## 💻 Running The Same Checks Locally
 
 ```bash
 make help
@@ -83,7 +128,8 @@ make freshness     # print the content freshness queue
 python3 -m pip install --require-hashes --only-binary=:all: -r tools/requirements-code-quality.txt
 ```
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Repository Maintenance Operations](../../Repo-Reports/maintenance/REPOSITORY-MAINTENANCE-OPERATIONS.md)
 - [Repository Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)

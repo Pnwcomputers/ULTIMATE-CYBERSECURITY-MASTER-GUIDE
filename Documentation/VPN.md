@@ -14,7 +14,8 @@ A VPN may protect traffic from local network observers on untrusted Wi-Fi, mask 
 
 > **Do not assume that a VPN is required or permitted for every OSINT, incident-response, or penetration-test task.** Confirm the approved network path with the system owner or engagement lead. Never access a client network or test target outside written authorization.
 
-## Table of contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 1. [How a VPN changes visibility](#1-how-a-vpn-changes-visibility)
 2. [Evaluate a provider](#2-evaluate-a-provider)
@@ -232,7 +233,8 @@ Leak tests are useful observations, not a guarantee. Run them only on a device a
 - [EFF: Choosing the VPN That's Right for You](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
 - [Privacy Guides: VPN overview](https://www.privacyguides.org/en/vpn/)
 
-## Related files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Documentation index](README.md)
 - [TOR.md](TOR.md) — Tor Browser and daemon guidance
@@ -245,3 +247,9 @@ Leak tests are useful observations, not a guarantee. Run them only on a device a
 
 _Last reviewed: 2026-11-18_  
 _Maintained by: Pacific Northwest Computers (PNWC)_
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

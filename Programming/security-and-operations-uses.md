@@ -103,7 +103,8 @@ This is where scripting pays for itself fastest. Python is the usual choice beca
 - Times are UTC or carry an explicit offset.
 - Retention is deliberate: delete transient exports on a schedule and say so in the record.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Complete Programs, Explained](./complete-programs.md)
 - [Incident Response](../IncidentResponse/README.md) and [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md)
@@ -111,4 +112,7 @@ This is where scripting pays for itself fastest. Python is the usual choice beca
 - [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 
 ---
-[⬅️ Programming Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

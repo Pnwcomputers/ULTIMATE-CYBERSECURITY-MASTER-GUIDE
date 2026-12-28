@@ -107,7 +107,8 @@ The real decoder output varies by hardware/protocol/version. Use the
 [rtl_433 protocol and output documentation](https://github.com/merbanan/rtl_433)
 before building parser contracts. Keep observation time separate from any sensor-provided time. A null decoder version in this fixture means no decoder was run; real captures must record it. JSON syntax validity alone does not verify units, timestamps, or provenance.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [rtl_433 source and docs](https://github.com/merbanan/rtl_433) (see upstream license).
 - [SDR target list](target_frequencies_protocols.md) ·
@@ -119,5 +120,6 @@ installed, radio transmissions or client monitoring performed.
 
 ---
 
-[SDR index](README.md) · [Main guide](../README.md) ·
-[Legal notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

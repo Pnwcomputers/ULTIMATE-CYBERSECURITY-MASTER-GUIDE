@@ -8,7 +8,8 @@ Milestones turn a large AI-assisted project into **specific outcomes that can be
 
 > **Core principle:** A milestone is **not** a task list, a deadline, a message saying "completed," or a Git commit by itself. It is an agreed outcome with defined acceptance criteria and inspectable evidence.
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 | Topic | Outcome |
 |---|---|
@@ -337,7 +338,8 @@ A release should document exact target, artifact/version, authorization, rollout
 | Status stays stale | No update habit | Update after each accepted criterion or blocker |
 | Blocked phase marked green | Incomplete criteria | Preserve `BLOCKED`, escalation and residual risk |
 
-## Related Reading
+<a id="related-reading"></a>
+## 📎 See Also
 
 | Guide | Next Topic |
 |---|---|
@@ -351,4 +353,6 @@ A release should document exact target, artifact/version, authorization, rollout
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

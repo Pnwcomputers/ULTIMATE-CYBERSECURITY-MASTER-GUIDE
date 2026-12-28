@@ -105,7 +105,8 @@ The files and commands are examples. For missing files, create them from a contr
 | Alternate resolver offered to test client | Alert on DHCP/DNS configuration change | Trusted policy preserved |
 | BLE address rotates on owned beacon | Inventory retains uncertainty, no identity inference | Privacy-safe logging |
 
-## Related Guides & Primary References
+<a id="related-guides--primary-references"></a>
+## 📎 See Also & Sources
 
 - [Wi-Fi Deauthentication & Disassociation](./wifi-deauthentication-detection.md)
 - [MITM Detection & Prevention](./mitm-detection-prevention.md)
@@ -145,3 +146,9 @@ Flock Safety automatic license plate readers (ALPRs) capture plate images and ve
 4. Summarize findings without publishing plate identifiers or images. A radio observation alone cannot establish the camera model, ownership, recording state, network path or data retention.
 
 [Flock data privacy and collection](https://www.flocksafety.com/trust/data-privacy) · [Flock evidence and retention policy](https://www.flocksafety.com/legal/flock-evidence-policy) · [Flock LPR policy](https://www.flocksafety.com/legal/lpr-policy)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

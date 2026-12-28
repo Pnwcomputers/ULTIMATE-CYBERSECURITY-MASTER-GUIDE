@@ -110,11 +110,15 @@ See [IPv6 & Neighbor Discovery](../protocols/ipv6-ndp.md) and [DHCP](../protocol
 - Changing IPv6 firewall policy or RA guard.
 - Disabling IPv6 on hosts. It hides the fault, breaks features that depend on it, and is rarely the right fix.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Connectivity playbook](connectivity.md) · [MTU playbook](mtu.md) · [Routing playbook](routing.md) · [DNS & DHCP playbook](dns-dhcp.md)
 - [IPv6, ICMPv6 & Neighbor Discovery](../protocols/ipv6-ndp.md)
 - [Man-in-the-middle detection & prevention](../../mitm-detection-prevention.md) for rogue router advertisements
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

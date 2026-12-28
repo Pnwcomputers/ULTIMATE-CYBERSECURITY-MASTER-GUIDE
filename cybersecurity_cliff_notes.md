@@ -16,7 +16,8 @@
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 1. [Ethical Hacking Fundamentals](#ethical-hacking-fundamentals)
 2. [Reconnaissance & Information Gathering](#reconnaissance--information-gathering)
 3. [Network Security & Exposure Management](#network-security--exposure-management)
@@ -41,7 +42,7 @@ A concise defensive reference. [ultimate_cybersecurity_master_guide.md](ultimate
 ## 🏆 Goal
 A command or concept can be located and copy-pasted in seconds without reading surrounding narrative.
 
-## 📋 When to Use
+## 📋 When To Use
 During security reviews, defensive study, or authorized assessments when you need a concise reminder of core concepts and response steps.
 
 ## Ethical Hacking Fundamentals
@@ -624,7 +625,8 @@ This comprehensive guide covers the essential topics in cybersecurity and penetr
 
 *Remember: With great power comes great responsibility. Always use these skills ethically and legally.*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [WebAppSecurity/owasp-cheat-sheet-series.md](WebAppSecurity/owasp-cheat-sheet-series.md) - OWASP Cheat Sheet Series reference — all OWASP cheat sheets mapped to the Top 10:2025
 - [README.md](README.md) - Full repo index
 - [ultimate_cybersecurity_master_guide.md](ultimate_cybersecurity_master_guide.md) - Full methodology context
@@ -635,4 +637,7 @@ This comprehensive guide covers the essential topics in cybersecurity and penetr
 - [Checklists index](Checklists/README.md) - Structured checklists for each phase
 
 ---
-[⬅️ Back to Master Index](README.md) | [🎯 Role Navigation](START_HERE.md) | [Legal Notice](LEGAL.md)
+
+<!-- guide-footer -->
+[Master Index](./README.md) | [Start Here](./START_HERE.md) | [Documentation Index](./DOCUMENTATION_INDEX.md) | [Legal Notice](./LEGAL.md)
+<!-- /guide-footer -->

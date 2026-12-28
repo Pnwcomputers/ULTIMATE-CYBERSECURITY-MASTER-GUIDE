@@ -16,7 +16,7 @@ Covers: spacecraft software architecture layering (mission apps/FSW/RTOS/BSP), m
 ## 🏆 Goal
 Understand the mission-specific constraints of space-segment software security, including update opportunities, processor and memory protections, and responses to single-event upsets (SEUs). Treat fault effects as reliability and security risks to investigate; do not assume an upset is exploitable without mission-specific evidence.
 
-## 📋 When to Use
+## 📋 When To Use
 - Assessing a spacecraft FSW codebase for vulnerabilities before launch
 - Understanding why space software security differs from terrestrial embedded systems
 - Red-teaming a CubeSat or small satellite with COTS OBC hardware
@@ -138,7 +138,8 @@ gr_satellites SATELLITE_NAME --wavfile capture.wav
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - SpaceSecurity section index
 - [PartII.md](PartII.md) - Ground segment: the uplink path to the FSW
 - [PartIV.md](PartIV.md) - User segment: the downstream satellite services
@@ -153,3 +154,9 @@ gr_satellites SATELLITE_NAME --wavfile capture.wav
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

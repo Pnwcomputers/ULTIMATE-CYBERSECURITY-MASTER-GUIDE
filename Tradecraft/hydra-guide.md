@@ -68,7 +68,8 @@ A reported accepted credential must be independently validated within the approv
 
 Hydra results depend on protocol implementation, redirects, response interpretation, network latency and account state. Avoid concluding that credentials are correct without an independent server-side audit. For web-login forms, custom error strings and CSRF flows complicate interpretation; prefer instrumented application tests to high-volume attempts.
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 - [Credential Access Checklist](../Checklists/Credential-Access.md) — awareness & controls
 - [Web Application Assessment Methodology](../WebAppSecurity/methodology.md) — session & login controls
@@ -79,4 +80,6 @@ Hydra results depend on protocol implementation, redirects, response interpretat
 
 ---
 
-[Tradecraft Index](./README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

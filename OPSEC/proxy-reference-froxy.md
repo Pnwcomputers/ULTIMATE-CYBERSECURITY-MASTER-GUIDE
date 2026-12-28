@@ -152,7 +152,8 @@ No package or proxy has been installed or configured in this repo.
 - Log the stable, client-approved exit for authorized active tests and
   distinguish failures/timeouts from successful routing.
 
-## Sources and related guides
+<a id="sources-and-related-guides"></a>
+## 📎 See Also & Sources
 
 - [Froxy source and documentation](https://github.com/matheusfelipeog/froxy)
   ([MIT license](https://github.com/matheusfelipeog/froxy/blob/master/LICENSE)).
@@ -174,5 +175,6 @@ No package or proxy has been installed or configured in this repo.
 
 ---
 
-[OPSEC index](README.md) · [Main guide](../README.md) ·
-[Legal notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

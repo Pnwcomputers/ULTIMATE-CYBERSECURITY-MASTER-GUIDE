@@ -112,7 +112,8 @@ An ICMP error quotes the header of the packet that caused it, and Wireshark appl
 - TTL exceeded from the same two routers in turn is a routing loop: [routing playbook](../troubleshooting/routing.md).
 - An ICMP error quotes the header of the packet that caused it. Expand it in Wireshark to see which flow was affected.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 791](https://www.rfc-editor.org/rfc/rfc791)
 - [RFC 792](https://www.rfc-editor.org/rfc/rfc792)
@@ -121,4 +122,7 @@ An ICMP error quotes the header of the packet that caused it, and Wireshark appl
 - [Wireshark IPv4 display filter reference](https://www.wireshark.org/docs/dfref/i/ip.html)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

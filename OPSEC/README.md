@@ -4,10 +4,6 @@
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Fictional identity and investigation study:** [Stealing the Network defensive controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) emphasizes privacy, corroboration and identity verification.
-
-**Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md) · [Program lifecycle & self-cleanup](../Programming/program-lifecycle-and-cleanup.md).
-
 <div align="center">
 
 **Comprehensive operational security practices for cybersecurity professionals and security researchers**
@@ -19,6 +15,8 @@
 ![Anonymity](https://img.shields.io/badge/Anonymity-Best%20Practices-green?style=for-the-badge)
 
 </div>
+
+---
 
 ## 🎯 Purpose
 
@@ -42,32 +40,29 @@ Help practitioners protect client information, separate professional and persona
 > [!IMPORTANT]
 > **No operating system guarantees anonymity.** Encryption, Tor routing, VM isolation, and temporary sessions address different risks. Accounts, documents, behavior, compromised hardware, and traffic analysis can still expose identity. [^tails-warnings]
 
----
+## 📑 Table Of Contents
 
-## 📋 Table Of Contents
-
-- [Overview](#overview)
-- [What is OPSEC?](#what-is-opsec)
-- [Current Documentation](#documentation)
-- [Press Freedom, Source Protection and Duress Planning](#press-freedom)
-- [Whonix vs. Tails: How They Work](#whonix-vs-tails)
-- [Feature Comparison](#feature-comparison)
-- [Pros and Cons](#pros-and-cons)
-- [Which Setup Should You Choose?](#choose-a-setup)
-- [VPN Recommendations by Environment](#vpn-recommendations)
-- [Core OPSEC Principles](#principles)
-- [OPSEC Guidelines by Activity](#activities)
-- [Verification Checklist](#verification)
-- [Security & Legal Considerations](#security-and-legal)
-- [Incident Response](#incident-response)
-- [Contributing](#contributing)
-- [Resources and Related Files](#resources)
-- [Tradecraft](../Tradecraft/)
-
----
+- [Overview](#-overview)
+- [What Is OPSEC?](#-what-is-opsec)
+- [Current Documentation](#-current-documentation)
+  - [Press Freedom, Source Protection & Duress Planning](#press-freedom)
+- [Whonix vs. Tails: How They Work](#-whonix-vs-tails-how-they-work)
+- [Feature Comparison](#-feature-comparison)
+- [Pros & Cons](#️-pros--cons)
+- [Which Setup Should You Choose?](#-which-setup-should-you-choose)
+- [VPN Recommendations By Environment](#-vpn-recommendations-by-environment)
+- [Core OPSEC Principles](#️-core-opsec-principles)
+- [OPSEC Guidelines By Activity](#️-opsec-guidelines-by-activity)
+- [Location Privacy During Wireless Surveys](#-location-privacy-during-wireless-surveys)
+- [Verification Checklist](#-verification-checklist)
+- [Security & Legal Considerations](#️-security--legal-considerations)
+- [Incident Response For OPSEC Breaches](#-incident-response-for-opsec-breaches)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [See Also](#-see-also)
 
 <a id="overview"></a>
-## 🎯 Overview
+## 🧭 Overview
 
 This directory covers **operational security for authorized security work and privacy-focused computing**.
 
@@ -82,8 +77,6 @@ This directory covers **operational security for authorized security work and pr
 - 📋 Verification, maintenance, and incident response.
 
 **Start with the threat model:** What must remain confidential? Who might obtain it? What access do they have? What would failure cost? The answers determine whether you need an ordinary client VM, a persistent Whonix workstation, a temporary Tails session, or a separate malware lab.
-
----
 
 <a id="what-is-opsec"></a>
 ## 🔎 What Is OPSEC?
@@ -109,8 +102,6 @@ This directory covers **operational security for authorized security work and pr
 | Compartmentalization | How far a mistake or compromise can spread. | Perfect separation when accounts or files reconnect compartments. |
 | Amnesia | How much session state remains locally. | Erasure of remote records or files deliberately saved elsewhere. |
 | Encryption at rest | Protection of locked stored data. | Protection of data while unlocked and accessible. |
-
----
 
 <a id="documentation"></a>
 ## 📂 Current Documentation
@@ -149,10 +140,8 @@ For journalists, newsroom security and confidential sources, use the dedicated [
 
 **Repository recommendation:** Treat VPN use as optional and threat-model dependent. Use one when a specific requirement or organizational policy justifies the additional provider and routing dependency. The Tor Project generally advises against combining a VPN with Tor unless you understand the configuration and tradeoffs. Whonix documents an optional VPN-before-Tor setup; it is not a default requirement or automatic privacy improvement. NAT is not malware containment, and Tor Browser should not receive arbitrary fingerprinting modifications.
 
----
-
 <a id="whonix-vs-tails"></a>
-## 🧭 Whonix Vs. Tails: How They Work
+## 🧭 Whonix vs. Tails: How They Work
 
 **Tails emphasizes temporary live sessions. Whonix separates applications from the Tor gateway and supports an ongoing workspace.** Both use Tor, but their operating models differ.
 
@@ -187,8 +176,6 @@ Whonix normally retains changes. Optional live modes exist at the **guest** and 
 
 Tails starts from a temporary-session model, with selected persistence added when needed. Restarting does not delete its Persistent Storage, documents saved to other media, or records kept by websites and network operators.
 
----
-
 <a id="feature-comparison"></a>
 ## 📊 Feature Comparison
 
@@ -213,8 +200,6 @@ Tails starts from a temporary-session model, with selected persistence added whe
 
 Architecture and retention details: [Whonix design](https://www.whonix.org/wiki/Technical_Introduction), [USB installation](https://www.whonix.org/wiki/USB_Installation), [live mode](https://www.whonix.org/wiki/Live_Mode), and [Tails persistence](https://tails.net/doc/persistent_storage/index.en.html). Hardware, MAC policy, software, and maintenance references are listed under [Resources](#resources). “Best fit” judgments are practical recommendations for the setups in this repository.
 
----
-
 <a id="pros-and-cons"></a>
 <a id="️-pros-and-cons"></a>
 ## ⚖️ Pros & Cons
@@ -225,8 +210,6 @@ Architecture and retention details: [Whonix design](https://www.whonix.org/wiki/
 | **Tails USB** | Direct live boot; fewer setup layers; temporary sessions by default; selective encrypted persistence; portable workflow with bundled privacy tools. | Hardware compatibility varies; unsaved work is lost on shutdown; customization is more constrained; persistent data still creates retained records; no separate Gateway VM boundary. |
 
 **Shared limits:** Neither fixes identity reuse, a malicious document, an unlocked stolen device, compromised firmware, or a sufficiently capable traffic-correlation adversary. Neither is a dedicated malware-detonation sandbox. A USB drive provides portability, not trust in the computer it boots on.
-
----
 
 <a id="choose-a-setup"></a>
 ## 🧰 Which Setup Should You Choose?
@@ -243,8 +226,6 @@ Architecture and retention details: [Whonix design](https://www.whonix.org/wiki/
 | Suspected firmware or hardware compromise | **Replace or remediate the hardware first** | Neither USB setup makes compromised hardware trustworthy. |
 
 **Practical recommendation:** Choose the simplest setup that meets your threat model and that you can reliably maintain. “More layers” alone is not evidence of better protection.
-
----
 
 <a id="vpn-recommendations"></a>
 ## 🌐 VPN Recommendations By Environment
@@ -284,8 +265,6 @@ Tails' [VPN FAQ](https://tails.net/support/faq/index.en.html#vpn) says it does n
 - Test controlled VPN interruption, reconnection, network changes, and reboot using non-sensitive activity. Confirm covered Internet traffic remains blocked when the tunnel is unavailable; account for necessary tunnel/bootstrap traffic.
 - If you intentionally configure VPN-before-Tor for Whonix, check the host VPN and Gateway egress separately from the Workstation's Tor check. A Tor exit address alone does not prove the optional VPN layer is working.
 - When a captive portal or authorized workflow requires a routing exception, pause sensitive activity, keep the change narrow, and restore and recheck the intended route before continuing.
-
----
 
 <a id="principles"></a>
 ## 🛡️ Core OPSEC Principles
@@ -329,8 +308,6 @@ Tails' [VPN FAQ](https://tails.net/support/faq/index.en.html#vpn) says it does n
 - Keep client material out of unrelated accounts and devices.
 - Review metadata and visible contents before sharing a file.
 - Define retention, backup, and disposal requirements before collecting data.
-
----
 
 <a id="activities"></a>
 ## 🗂️ OPSEC Guidelines By Activity
@@ -384,8 +361,6 @@ Tails' [VPN FAQ](https://tails.net/support/faq/index.en.html#vpn) says it does n
 - Monitor the monitoring infrastructure itself.
 - Keep response communications and recovery credentials available through an independent trusted channel.
 
----
-
 <a id="verification"></a>
 ## 📍 Location Privacy During Wireless Surveys
 
@@ -408,8 +383,6 @@ Use the detailed tests in the selected setup guide. These are acceptance checks,
 
 A successful Tor check confirms the connection observed by that check. It does not prove every application is correctly configured or that identity cannot be inferred.
 
----
-
 <a id="security-and-legal"></a>
 ## ⚠️ Security & Legal Considerations
 
@@ -426,8 +399,6 @@ Privacy tools do not create permission to access systems or remove accountabilit
 - **Compartment links:** Shared credentials, documents, or recovery methods can reconnect separated activities.
 - **Retention and disposal:** Follow evidence-preservation requirements before deleting data. Ordinary file deletion is not a reliable sanitization method for flash media.
 
----
-
 <a id="incident-response"></a>
 ## 🚨 Incident Response For OPSEC Breaches
 
@@ -441,8 +412,6 @@ Privacy tools do not create permission to access systems or remove accountabilit
 8. **Review the failure** and update the controls, documentation, and acceptance checks.
 
 Changing an IP address or rebooting into a clean session does not undo information already disclosed.
-
----
 
 <a id="contributing"></a>
 ## 🤝 Contributing
@@ -459,11 +428,10 @@ Contributions should follow the repository's documentation style and include:
 
 Avoid guarantees such as “untraceable,” “zero leaks,” or “leaves no evidence.” Report security concerns without publishing credentials, client information, or sensitive operational details.
 
----
-
 <a id="resources"></a>
 <a id="-resources-and-related-files"></a>
-## 📚 Resources & Related Files
+<a id="-resources--related-files"></a>
+## 📚 Resources
 
 ### Repository Navigation
 
@@ -524,6 +492,16 @@ Neither is a substitute for Whonix/Tails identity separation, nor does encryptio
 
 ---
 
+
+_Whonix/Tails comparison reviewed: 2026-09-30. Off-grid project references checked: 2026-10-26. Hardware installation and isolation tests were not performed for this README update._
+
+## 📎 See Also
+
+- **Fictional identity and investigation study:** [Stealing the Network defensive controls](../CaseStudies/Stealing-the-Network/tactics-and-controls.md) emphasizes privacy, corroboration and identity verification.
+- **Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md) · [Program lifecycle & self-cleanup](../Programming/program-lifecycle-and-cleanup.md).
+
+---
+
 <div align="center">
 
 **🔒 Protect identities. Separate activities. Verify assumptions.**
@@ -533,8 +511,6 @@ Neither is a substitute for Whonix/Tails identity separation, nor does encryptio
 **Documentation:** General OPSEC, portable-workstation, privacy and press-freedom guides, plus this directory index.
 
 </div>
-
-_Whonix/Tails comparison reviewed: 2026-09-30. Off-grid project references checked: 2026-10-26. Hardware installation and isolation tests were not performed for this README update._
 
 ---
 

@@ -20,14 +20,14 @@ NIST SP 800-53 / SP 800-171, with versions checked against authoritative sources
 Let a reader pick the right framework, understand its structure, and see how a
 single set of technical controls maps across several of them.
 
-## 📋 When to Use
+## 📋 When To Use
 - Selecting or comparing frameworks
 - Preparing for a SOC 2 examination, an ISO/IEC 27001 certification audit, or PCI DSS validation
 - Mapping technical controls to a framework's requirements
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [NIST Cybersecurity Framework (CSF) 2.0](#nist-cybersecurity-framework-csf-20)
 - [ISO/IEC 27001:2022](#isoiec-270012022)
@@ -167,7 +167,14 @@ These resources overlap in security objectives, but differ in scope, prescriptiv
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Compliance & GRC section index
 - [regulations.md](regulations.md) - data-protection regulations
 - [../IncidentResponse/SIEM/README.md](../IncidentResponse/SIEM/README.md) - logging/monitoring controls (CSF Detect, PCI Req. 10)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

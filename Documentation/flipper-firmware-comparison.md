@@ -27,3 +27,9 @@
 5. If the device fails to boot with a clean card, follow the official DFU and qFlipper repair procedure. Return to official Release, verify firmware and card mounting, then restore personal files across a second test cycle.
 
 [Official qFlipper guide](https://docs.flipper.net/zero/qflipper) · [Official microSD setup](https://docs.flipper.net/zero/basics/sd-card) · [Flipper support and DFU recovery](https://support.flipper.net/hc/en-us/articles/14114283967005-Troubleshooting)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

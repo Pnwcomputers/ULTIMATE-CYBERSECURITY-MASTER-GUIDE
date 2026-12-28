@@ -63,13 +63,17 @@ No over-the-air impersonation sequence is necessary to prove that address-only t
 
 Some controllers support name changes but not address changes. Newer Bluetooth implementations may block actions available in legacy builds. Older spoofing code may require privileged APIs or outdated `hciconfig` assumptions; **do not weaken host security settings** just to make a demo work.
 
-## Related Guides & Sources
+<a id="related-guides--sources"></a>
+## 📎 See Also & Sources
 
 - [Bluetooth/BLE & Radio Adapter Comparison](./bluetooth-radio-adapter-guide.md)
 - [BlueMaho Historical Toolkit](./bluemaho-guide.md)
 - [Kali Spooftooph Tool Reference](https://www.kali.org/tools/spooftooph/)
 - [BlueZ](https://github.com/bluez/bluez) and [Linux Bluetooth Security](https://www.bluetooth.com/learn-about-bluetooth/key-attributes/bluetooth-security/)
+- [Wireless Tool Index](./wireless-toolkit-reference.md)
 
 ---
 
-[Documentation Index](./README.md) | [Wireless Tool Index](./wireless-toolkit-reference.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

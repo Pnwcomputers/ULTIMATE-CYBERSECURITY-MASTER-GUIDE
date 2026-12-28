@@ -34,4 +34,14 @@ This is an account of **published historical research**, not an endorsement of r
 
 **Sources:** [PCWorld — 2012 Initial Disclosure Reporting](https://www.pcworld.com/article/460140/50_hacking_device_opens_millions_of_hotel_room_locks.html); [Onity's 2012 two-tier remediation notice](https://www.securityinfowatch.com/access-identity/access-control/news/10766203/onity-releases-firmware-upgrade-mechanical-cap-for-its-locks-to-address-hacking-vulnerability-concerns); [WIRED — Unsaflok comparison and reported criminal misuse of Onity weaknesses](https://www.wired.com/story/saflok-hotel-lock-unsaflok-hack-technique/).
 
-[Hardware Interfaces](../../HardwareHacking/Chapter2.md) · [Hardware Threat Model](../../HardwareHacking/Chapter1.md) · [Unsaflok Comparison](unsaflok-3m-hotel-locks.md) · [Index](../README.md)
+## 📎 See Also
+
+- [Hardware Interfaces](../../HardwareHacking/Chapter2.md)
+- [Hardware Threat Model](../../HardwareHacking/Chapter1.md)
+- [Unsaflok Comparison](unsaflok-3m-hotel-locks.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -137,3 +137,9 @@ An amplifier adds gain and noise; it cannot recover information or signal-to-noi
 6. **Label and retain results:** Save test date, technician, equipment and calibration status, cable ID, measured values, pass/fail criteria and corrective actions. For cyber use, prefer approved cables, inventory unexpected adapters, and review the [USB data blocker and write blocker guidance](./README.md#omg-cables-usb-data-blockers--forensic-write-blockers).
 
 > **Design rule:** If the only way a new design works is with an undocumented adapter, a lucky cable or no remaining signal margin, redesign the run before closing the wall.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

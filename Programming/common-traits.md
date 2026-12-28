@@ -276,7 +276,8 @@ The same ideas organize good code, good networks, good circuits, good CAD models
 7. Learn the official **formatter, linter and test runner**.
 8. Rewrite a small program you already know (the port checker above is a good one) and compare.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Languages Compared](./languages-compared.md) for when to choose each language
 - [Script Templates](./templates/README.md): the shared layout as ready-to-copy skeletons
@@ -286,4 +287,7 @@ The same ideas organize good code, good networks, good circuits, good CAD models
 - [Glossary](../GLOSSARY.md)
 
 ---
-[⬅️ Programming Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

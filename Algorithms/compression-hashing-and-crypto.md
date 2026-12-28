@@ -132,4 +132,6 @@ Applications include content-addressed backups, distributed data synchronization
 
 ---
 
-[Algorithm Index](./README.md) | [Main Index](../README.md) | [Legal](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

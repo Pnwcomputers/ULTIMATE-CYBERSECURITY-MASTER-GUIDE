@@ -65,7 +65,8 @@ Use System > Configuration > Backups for configuration export and restore. Prese
 
 Lab: create a disabled test rule on an isolated VM through the GUI, confirm the change in configuration history, remove it and verify the intended state. Practice restoring a known-good backup on a disposable VM before touching production. Never flush states or reload the firewall simply to obtain a diagnostic snapshot.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [Configuration backups](https://docs.opnsense.org/manual/backups.html)
 - [Console restore](https://docs.opnsense.org/troubleshooting/config_reset.html)
@@ -77,6 +78,13 @@ Lab: create a disabled test rule on an isolated VM through the GUI, confirm the 
 
 See [pfSense](pfsense.md) for its distinct management workflow.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OpenWrt CLI Instructions & Reference](./openwrt.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

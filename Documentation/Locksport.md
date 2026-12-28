@@ -11,14 +11,15 @@ Three parts: foundational lock mechanics and legal landscape (Part I), hands-on 
 ## 🏆 Goal
 Understand how mechanical locks work well enough to evaluate their security, pick a pin-tumbler lock via single-pin-picking, and know the legal/ethical boundaries of practicing and competing in locksport.
 
-## 📋 When to Use
+## 📋 When To Use
 - Physical security assessments where lock/access-control mechanisms are in scope
 - Learning locksport as a hobby or preparing for competition
 - Reference for lock terminology and security-pin behavior when picking is part of a physical penetration test
 
 ---
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 - [Part I: Locksport Foundations](#part-i-locksport-foundations)
   - [Chapter 1: How Locks Work](#chapter-1-how-locks-work)
@@ -1011,7 +1012,8 @@ Common at SAVTA's SAFETECH convention and some locksport championships.
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [flipper_zero_guide.md](flipper_zero_guide.md) - Flipper Zero physical access features (RFID/NFC cloning, iButton) complement physical lock bypass skills
 - [bruce_firmware.md](bruce_firmware.md) - Bruce firmware includes 125 kHz RFID and 13.56 MHz NFC cloning (electronic complement to physical locksport)
@@ -1022,3 +1024,9 @@ Common at SAVTA's SAFETECH convention and some locksport championships.
 ---
 
 *Document maintained as part of the ULTIMATE-CYBERSECURITY-MASTER-GUIDE. For corrections or contributions, submit a PR to the repository.*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

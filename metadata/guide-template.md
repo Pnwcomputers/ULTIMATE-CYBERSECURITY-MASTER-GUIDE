@@ -1,6 +1,6 @@
 # Guide Template
 
-Copy the block below into a new file and replace the example text. Existing guides do not need to be reformatted to match it; use it for new pages, and for sections you are already rewriting. The [style guide](../STYLE_GUIDE.md) has the full rules.
+Copy the block below into a new file and replace the example text. Existing guides already use the same heading names and footer, but do not need every part below; use the full template for new pages, and for guides you are rewriting. Section README pages follow the [section landing-page layout](../STYLE_GUIDE.md#5-cross-referencing--navigation) instead. The [style guide](../STYLE_GUIDE.md) has the full rules.
 
 | Part | Keep Or Drop |
 |---|---|
@@ -41,36 +41,38 @@ One or two sentences: the job this guide does.
 
 What to do, then the command, then how to tell it worked.
 
-## Troubleshooting
+## 🩹 Troubleshooting
 
 | Symptom | Fix |
 |---|---|
 | What the reader sees | What to do about it |
 
-## Verification Record
+## ✅ Verification Record
 
 | Checked | Result |
 |---|---|
 | Versions, input and command | Observed output, date, and what this does not prove |
 
-## References
+## 📚 References
 
 - Primary vendor or standards source, with a direct link.
 
-## See Also
+## 📎 See Also
 
 - Related guide in this repository, linked in both directions.
 
 ---
 
-[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->
 ~~~
 
 ## Before Opening A Pull Request
 
 1. Link the new page from its section index.
 2. Add its labels to [pages.yml](./pages.yml) and run `python tools/guide_metadata.py`.
-3. Run `python tools/generate_documentation_index.py`, then `make docs`.
+3. Run `python tools/generate_documentation_index.py`, then `make docs`, which also checks the heading names and footer.
 
 ---
 

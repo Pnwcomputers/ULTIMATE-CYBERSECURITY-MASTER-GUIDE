@@ -86,4 +86,6 @@ Record a known benign baseline, source IP, time, targeted service, log type and 
 
 ---
 
-[Honeypot Index](./readme.md) | [Incident Response](../README.md) | [Main Index](../../README.md)
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

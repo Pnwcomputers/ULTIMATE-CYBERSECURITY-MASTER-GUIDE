@@ -62,10 +62,17 @@ Rollback 1 loads a prior committed configuration into the candidate; it does not
 
 Use supported NETCONF/XML RPCs or Junos PyEZ for structured data, with verified SSH keys and scoped accounts. CLI display xml can aid controlled parsing; feature and schema support depend on release. See [Python automation](python-network-automation.md).
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [Interface terse command](https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-interfaces-terse.html)
 - [Routing table command](https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-route-table.html)
 - [Commit workflow](https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/junos-configuration-commit.html)
 - [Rollback](https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/rollback.html)
 - [NETCONF confirmed commit](https://www.juniper.net/documentation/us/en/software/junos/netconf/topics/ref/tag/netconf-commit.html)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

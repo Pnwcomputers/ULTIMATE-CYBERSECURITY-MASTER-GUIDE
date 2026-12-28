@@ -9,11 +9,12 @@ Shows how an analyst may hand off minimized results between DomainRecon, authori
 ## 🏆 Goal
 Support repeatable analyst-reviewed workflows with explicit scope, source verification, provider disclosure review, and approval before consequential actions.
 
-## 📋 When to Use
+## 📋 When To Use
 Planning an analyst-run sequence for an authorized assessment; deciding what data can pass between steps; identifying where a human must verify scope, privacy, and evidence.
 
 
-## Overview
+<a id="overview"></a>
+## 🧭 Overview
 
 This document provides conceptual sequence examples. Unless you configure and validate a supported orchestration mechanism in your deployment, run each flow as a separate analyst-controlled step. Treat all API, web, scan, and model output as untrusted; verify its source and scope before using it as input to another flow.
 
@@ -253,7 +254,8 @@ Client presentation preparation
 **Author:** Pacific Northwest Computers  
 **Purpose:** AnythingLLM AgentFlow workflow reference guide
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - AnythingLLM AgentFlow documentation index
 - [flow-domain_recon.md](flow-domain_recon.md) - First flow in the standard recon chain
 - [flow-vulnreport_gen.md](flow-vulnreport_gen.md) - Final output flow for report generation
@@ -266,3 +268,9 @@ A sequence of flow examples is not automatically an orchestrated workflow. Unles
 ![Conceptual workflow: approve scope and data class, query only approved sources, treat results as untrusted, require analyst verification before another flow, and stop when scope, privacy, or evidence checks fail](../../assets/diagrams/anythingllm-analyst-gated-handoffs.svg)
 
 *Conceptual workflow; it does not show a live AnythingLLM deployment or a tested integration.*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

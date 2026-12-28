@@ -16,34 +16,36 @@
 
 </div>
 
+---
+
 > [!CAUTION]
 > **Authorized use only.** Space, ground, and radio systems can support critical
 > services. Test only systems and RF activity within explicit written scope and
 > applicable authorizations. Do not transmit toward operational satellites or
 > create interference. See [LEGAL.md](../LEGAL.md).
 
----
-
 ## 🎯 Purpose
+
 Index for the Space Security section - covering offensive and defensive security across all three space system segments: 
 - **Ground:** [Mission control](https://en.wikipedia.org/wiki/Mission_control_center), [TT&C](https://www.everythingrf.com/community/what-are-tt-c-telemetry-tracking-and-command-systems), [Ground stations](https://en.wikipedia.org/wiki/Ground_station)
 - **Space:** [Flight software](https://www.nasa.gov/wp-content/uploads/2015/04/flight_software.pdf), [OBC](https://www.satnow.com/search/on-board-computers), [RTOS](https://www.specialeinvest.com/post/rtos-the-invisible-os-shaping-the-future-of-intelligent-machines)
 - **User:** [SATCOM terminals](https://www.satnow.com/browse/satcom-terminals), [GNSS receivers](https://pointonenav.com/insights/gnss-receivers/), [VSATs](https://www.ipinternational.net/vsat-use-cases-for-business/).
 
 ## ⚙️ Function
+
 Links to four content parts (Foundations, Ground Segment, Space Segment, User Segment) and a reference appendix. Provides a segment-based attack-surface overview, official pointers to [18 U.S.C. § 1030](https://uscode.house.gov/us/usc/119-134/t18/s1030/), [ITAR](https://www.ecfr.gov/current/title-22/chapter-I/subchapter-M), [EAR](https://www.bis.gov/regulations/ear), [FCC space policy](https://www.fcc.gov/space), tools, and learning resources.
 
 ## 🏆 Goal
+
 Serve as the starting point for space security work - directing practitioners to the right Part file for their current focus area (ground infrastructure, flight software, or SATCOM terminal attacks).
 
 ## 📋 When To Use
+
 - Choosing which Part to read based on assessment focus (ground vs. space vs. user segment)
 - Legal/regulatory reference: ITAR/EAR controls, RF transmission authorization requirements
 - Understanding how SDR techniques apply specifically to satellite communication systems
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [Section Guides](#-section-guides)
@@ -53,10 +55,11 @@ Serve as the starting point for space security work - directing practitioners to
 - [Tools Reference](#-tools-reference)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 Space systems support services such as navigation, timing, communications, and Earth observation. Long-lived spacecraft and ground systems may carry legacy design assumptions, but age alone does not establish their security posture. Commercial space activity adds varied interfaces across ground infrastructure, spacecraft, radio links, and user equipment.
 
@@ -70,8 +73,6 @@ This section provides an **overview of selected space-security topics**, organiz
 - 🔐 Hardening strategies: command authentication, encryption, network segmentation, defense-in-depth
 - 📊 Historical incident analysis: Viasat KA-SAT wiper attack, Turla satellite C2, GNSS spoofing campaigns
 - 🧪 Testing methodology: legal frameworks, assessment approaches, lab setup for space security research
-
----
 
 ## 📂 Section Guides
 
@@ -98,8 +99,6 @@ Experienced practitioner?
   └─> Part IV for authorized SATCOM terminal review or GNSS security
   └─> Part III for spacecraft FSW analysis or CubeSat research
 ```
-
----
 
 ## 🌍 Space System Segments
 
@@ -140,8 +139,6 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 
 **Key insight from the Viasat KA-SAT attack (2022):** CERT Polska reported that a misconfigured VPN gateway gave attackers access to Viasat's internal network used to manage the KA-SAT client network. The attackers sent commands to customer modems that **probably** led them to download and run AcidRain, disrupting tens of thousands of end devices. The EU formally attributed the operation to Russia; CERT Polska's technical account describes uncertainty about attribution. This case shows how a management-plane compromise can affect user terminals. [CERT Polska's incident analysis](https://cert.pl/en/uploads/docs/Report_CP_2022.pdf) · [EU Council attribution](https://www.consilium.europa.eu/en/press/press-releases/2022/05/10/russian-cyber-operations-against-ukraine-declaration-by-the-high-representative-on-behalf-of-the-european-union/).
 
----
-
 ## 🔴 Why Space Security Matters Now
 
 - **Proliferated LEO constellations** (Starlink, OneWeb, Amazon Leo, formerly Project Kuiper) serve millions of users and carry critical infrastructure traffic
@@ -150,8 +147,6 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 - **Nation-state ASAT programs**: Russia, China, Iran, and North Korea actively develop kinetic and cyber capabilities targeting space systems
 - **Mission-specific security**: Some legacy spacecraft may predate current practices, but command authentication and update controls must be assessed from mission-specific evidence rather than inferred from age or orbit
 - **Expanding attack surface**: CubeSats with open-source FSW, COTS components, and publicly documented protocols lower the barrier for security research and adversarial activity
-
----
 
 ## ⚡ Threat Landscape Summary
 
@@ -171,8 +166,6 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 | 2015 (disclosed) | Turla (Snake) APT: satellite internet C2 ([Kaspersky](https://www.kaspersky.com/blog/satellite-turla/15098/)) | C2 concealment by hijacking downstream-only satellite internet links; spacecraft were not reported compromised |
 | 2022 | Viasat KA-SAT cyberattack (attributed by the EU to Russia) | Tens of thousands of end devices lost connectivity; see [CERT Polska's analysis](https://cert.pl/en/uploads/docs/Report_CP_2022.pdf) |
 | Since 2022 | GNSS jamming/spoofing reports in regions near conflict zones | Aviation authorities continue to track changing outages and alterations; impacts vary by region and event ([EASA update, July 2026](https://www.easa.europa.eu/en/newsroom-and-events/news/easa-updates-safety-information-bulletin-gnss-interference)) |
-
----
 
 ## 🔧 Tools Reference
 
@@ -214,8 +207,6 @@ This guide uses a common three-segment model. Real mission topologies vary, and 
 | [**binwalk**](https://github.com/ReFirmLabs/binwalk) | Firmware extraction | Standard first step for terminal analysis |
 | [**QEMU**](https://www.qemu.org/) | Firmware emulation | Dynamic analysis of extracted binaries |
 | [**Ghidra**](https://github.com/NationalSecurityAgency/ghidra/) / [**IDA**](https://hex-rays.com/ida-pro) | Reverse engineering | Static analysis of FSW and terminal firmware |
-
----
 
 ## ⚠️ Security & Legal Disclaimer
 
@@ -278,8 +269,6 @@ USERS EXPLICITLY ACKNOWLEDGE:
 • Authorization must be explicit, written, and from the spacecraft operator
 ```
 
----
-
 ## 📚 Resources
 
 <a id="standards-and-guidance"></a>
@@ -318,8 +307,6 @@ USERS EXPLICITLY ACKNOWLEDGE:
 | EU Council KA-SAT attribution | [Official 2022 statement](https://www.consilium.europa.eu/en/press/press-releases/2022/05/10/russian-cyber-operations-against-ukraine-declaration-by-the-high-representative-on-behalf-of-the-european-union/) |
 | FCC ULS License Search | [https://wireless2.fcc.gov/UlsApp/UlsSearch/searchLicense.jsp](https://wireless2.fcc.gov/UlsApp/UlsSearch/searchLicense.jsp) |
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -338,8 +325,6 @@ USERS EXPLICITLY ACKNOWLEDGE:
 - [Hack-A-Sat](https://afresearchlab.com/technology/hack-a-sat/) (2020–2023; [challenge archive](https://github.com/deptofdefense/hack-a-sat-library))
 - [SatNOGS](https://network.satnogs.org/)
 
----
-
 ## 📊 Repository Statistics
 
 ```
@@ -350,11 +335,9 @@ USERS EXPLICITLY ACKNOWLEDGE:
 📝 Status: Active & Growing
 ```
 
----
+<a id="related-files"></a>
+## 📎 See Also
 
-<div align="center">
-
-## Related Files
 - [PartI.md](PartI.md) - Foundations: space system segments, threat landscape, attack taxonomy
 - [PartII.md](PartII.md) - Ground segment: TT&C, mission control, ground station attacks
 - [PartIII.md](PartIII.md) - Space segment: flight software, RTOS, OBC vulnerabilities
@@ -363,6 +346,8 @@ USERS EXPLICITLY ACKNOWLEDGE:
 - [../SDR/sdr_hacking.md](../SDR/sdr_hacking.md) - SDR hacking advanced: GPS spoofing and satellite signal analysis techniques used in this section
 
 ---
+
+<div align="center">
 
 **📖 Use These Techniques Responsibly: Authorization is MANDATORY**
 

@@ -5,7 +5,8 @@ _Last reviewed: 2026-10-22_
 > [!CAUTION]
 > Kismet can collect more detail than a basic wireless inventory. Use only permitted interfaces and survey areas, secure logs, and avoid retaining unnecessary packet content. [Legal notice](../LEGAL.md).
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [Kismet](https://www.kismetwireless.net/) is a powerful open-source wireless detector, monitoring and logging system. For a **lightweight AP/BLE mapping run**, Kismet provides an official `wardrive` **configuration overlay**. It is *not* a separate executable and is deliberately different from Kismet's full monitoring/IDS capture.
 
@@ -112,7 +113,8 @@ For a **WiGLE-only** survey with minimal retention, set an explicit `log_types=w
 - [Logging configuration](https://www.kismetwireless.net/docs/readme/logging/logging/)
 - [KismetDB](https://www.kismetwireless.net/docs/readme/logging/kismetdb/)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 For a complementary stationary WIDS using nzyme's monitored-network disconnect thresholds and Wazuh alert forwarding, see [nzyme + Wazuh Integration](../IncidentResponse/IDS%26IPS/nzyme-wazuh-integration.md). nzyme and Kismet have different collection and event schemas; do not substitute one system's event counts for the other's.
 
@@ -127,4 +129,6 @@ For fixed-channel Kismet wireless IDS use, including **DEAUTHFLOOD**, **BCASTDIS
 
 ---
 
-[Back to Wardriving](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

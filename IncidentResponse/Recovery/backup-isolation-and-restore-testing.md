@@ -116,18 +116,19 @@ Then compare the staged files with your pre-event hash manifest before anything 
 
 SP 800-209 RA-SS-R8 says to "Periodically validate that the backup copies are in good health", with frequency matching data sensitivity "but no less than once per year", and suggests a sample rate about 1 to 1.5 orders of magnitude lower than the backup frequency (its examples: "hourly copies validated daily, daily copies by-weekly to monthly"). RA-SS-R5 adds: "Perform a periodic test restore to ensure that it is completed successfully and that it meets the required timeframe."
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Destructive-event evidence collection](./destructive-event-evidence-collection.md): preserve evidence before restoring
 - [RPO & RTO validation](./rpo-rto-validation.md)
 - [Known-clean rebuild](./known-clean-rebuild.md)
-
-## Related Files
-
 - [README.md](README.md) - Recovery section index
 - [labs/backup-restore/README.md](labs/backup-restore/README.md) - CI-verified append-only backup and restore lab
 - [../../PlayBooks/cybersecurity_playbooks.md](../../PlayBooks/cybersecurity_playbooks.md) - Ransomware incident playbook (prevention checklist mentions the 3-2-1 rule)
 
 ---
 
-[⬅️ Recovery index](README.md) | [Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

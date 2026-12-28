@@ -7,7 +7,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [JCMK ESP32 Dual Band Wardriver](https://github.com/justcallmekoko/ESP32DualBandWardriver)
 collects Wi-Fi/BLE survey observations and saves WiGLE-format records to SD.
@@ -57,7 +58,8 @@ It is separate from Marauder, Biscuit and the Flipper SigRoam application.
 5. Preserve the original and hash it. Work from a copy for filtering or deliberate
    upload. Sidecar upload markers are not evidence that a survey row is accurate.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Symptom | Check |
 |---|---|
@@ -66,7 +68,8 @@ It is separate from Marauder, Biscuit and the Flipper SigRoam application.
 | Missing 5 GHz AP | Target/channel plan, regional permissions, channel dwell and firmware version; verify with a known AP. |
 | Boots into an unexpected mode | Persistent WebUI mode versus temporary on-device selection and startup settings. |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -85,4 +88,6 @@ manifests and release notes before use; menu names and build requirements can ch
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

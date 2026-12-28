@@ -75,4 +75,16 @@ Keep milestones per releasable outcome and a dependency map. Separate branches/w
 
 [ESP-IDF command reference](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/tools/idf-py.html) · [ESP32-S3 unit testing](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/unit-tests.html) · [ESP32-S3 OTA](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/ota.html) · [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
 
-[Hardware testing](../../HardwareTesting/README.md) · [Circuit design](../../HardwareHacking/CircuitDesign/README.md) · [Cyberdeck](../../Cyberdeck/README.md) · [OPSEC](../../OPSEC/README.md) · [AI milestones](../../AI/milestones-and-acceptance-criteria.md)
+## 📎 See Also
+
+- [Hardware testing](../../HardwareTesting/README.md)
+- [Circuit design](../../HardwareHacking/CircuitDesign/README.md)
+- [Cyberdeck](../../Cyberdeck/README.md)
+- [OPSEC](../../OPSEC/README.md)
+- [AI milestones](../../AI/milestones-and-acceptance-criteria.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

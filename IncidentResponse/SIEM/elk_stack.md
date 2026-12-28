@@ -23,7 +23,7 @@ Covers: single-node Elasticsearch setup with Docker Compose, Kibana configuratio
 ## 🏆 Goal
 Deploy a fully functional self-hosted SIEM on the ELK Stack that ingests Sysmon, auditd, network, and application logs and surfaces security-relevant events through dashboards and detection rules.
 
-## 📋 When to Use
+## 📋 When To Use
 - Building a self-hosted SIEM for a homelab or small SOC
 - Setting up threat detection infrastructure for a purple team exercise
 - Learning SIEM operations for professional development
@@ -54,7 +54,7 @@ Elastic (the company) offers **Elastic Security** (formerly SIEM) as part of the
 
 ---
 
-## 📋 Prerequisites
+## 🧰 Prerequisites
 
 ### Server Requirements
 
@@ -1106,7 +1106,8 @@ curl --user elastic "localhost:9200/_cat/indices?v"
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Docker Commands
 
@@ -1147,10 +1148,17 @@ curl --user elastic "localhost:9200/_cat/indices?v"
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../README.md](../README.md) - IncidentResponse section index
 - [graylog.md](graylog.md) - Alternative self-hosted SIEM
 - [wazuh.md](wazuh.md) - Wazuh integrates natively with ELK
 - [splunk.md](splunk.md) - Commercial SIEM alternative
 - [../Endpoint-Visibility/Windows/sysmon.md](../Endpoint-Visibility/Windows/sysmon.md) - Primary data source for Windows logs
 - [../../Homelab/HomeLab_Setup.md](../../Homelab/HomeLab_Setup.md) - Homelab where ELK runs
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

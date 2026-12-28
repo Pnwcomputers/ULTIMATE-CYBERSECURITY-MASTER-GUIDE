@@ -629,7 +629,8 @@ Run it on a branch, with the agent's own permissions already restricted. The har
 
 ---
 
-## References
+<a id="references"></a>
+## 📚 References
 
 | Resource | Description |
 |---|---|
@@ -645,7 +646,8 @@ Run it on a branch, with the agent's own permissions already restricted. The har
 
 Community articles on "graph engineering" informed the vocabulary in Section 5 only; no technical claim on this page rests on them.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Multi-Agent Orchestration, Delegation & Conflict Resolution](./multi-agent-orchestration.md)
 - [Agent Reliability & Failure Recovery](./agent-reliability-and-recovery.md)
@@ -668,4 +670,6 @@ Community articles on "graph engineering" informed the vocabulary in Section 5 o
 
 ---
 
-[AI Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

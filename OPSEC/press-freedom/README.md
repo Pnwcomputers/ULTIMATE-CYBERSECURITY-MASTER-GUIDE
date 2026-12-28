@@ -1,11 +1,15 @@
 <a id="press-freedom-journalist-safety-source-protection-and-digital-security"></a>
-# Press Freedom, Journalist Safety, Source Protection & Digital Security
+<a id="press-freedom-journalist-safety-source-protection--digital-security"></a>
+
+# 📰 Press Freedom, Journalist Safety, Source Protection & Digital Security
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
 <!-- /section-navigation -->
 
 <div align="center">
+
+**Protect people, sources, records and devices before an incident**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
@@ -18,14 +22,11 @@
 
 _Last reviewed: 2026-11-01 (documentation and primary-source review; not a legal opinion or hands-on device audit)_
 
-Part of [OPSEC](../README.md) and the [Ultimate Cybersecurity Master Guide](../../README.md).
-
-**Historical context:** [Operation Sundevil](../../CaseStudies/operation-sundevil-1990.md) distinguishes the 1990 investigation from the separate Steve Jackson Games raid and discusses evidence scope and digital rights.
-
 > [!IMPORTANT]
 > This section supports journalists, press-freedom advocates, whistleblower-support teams and newsrooms in **lawful, preventive protection** of people and information. It is **not legal advice**. Legal privileges, search powers, compelled unlocking, data-preservation orders and retention duties vary greatly by jurisdiction and context. Involve qualified local counsel before high-risk work, border crossings or responding to a demand for access.
 
-## Mission
+<a id="mission"></a>
+## 🎯 Purpose
 
 ![Journalist source-protection lifecycle from risk assessment to legal-hold-aware retention or disposal](../../assets/journalist-source-data-lifecycle.svg)
 
@@ -33,7 +34,34 @@ Part of [OPSEC](../README.md) and the [Ultimate Cybersecurity Master Guide](../.
 
 Protect the human beings first, then confidential sources, records, communications and devices. Security controls should make information harder to expose **before** a dangerous incident, not depend on a risky last-minute action.
 
-## Begin Here
+## ⚙️ Function
+
+Links guides on device and network protection, data retention and lawful disposal, and duress or device seizure, with a risk assessment, protection layers and a short field checklist.
+
+## 🏆 Goal
+
+Reduce what can be exposed before an incident happens, instead of depending on a risky last-minute action.
+
+## 📋 When To Use
+
+- Preparing for a sensitive story, source or trip
+- Writing newsroom retention or device rules
+- Planning what to do if a device is seized or someone is threatened
+- Needing legal advice: contact qualified counsel, because this section is not legal advice
+
+## 📑 Table Of Contents
+
+- [Begin Here](#-begin-here)
+- [Risk Assessment & Source Confidentiality](#-risk-assessment--source-confidentiality)
+- [Protection Layers](#️-protection-layers)
+- [What Different Controls Protect](#-what-different-controls-protect)
+- [A Minimal Field Checklist](#-a-minimal-field-checklist)
+- [Legal & Ethical Boundaries](#️-legal--ethical-boundaries)
+- [Primary Sources & Assistance](#-primary-sources--assistance)
+- [See Also](#-see-also)
+
+<a id="begin-here"></a>
+## 🚀 Begin Here
 
 | Topic | Focus |
 |---|---|
@@ -44,7 +72,8 @@ Protect the human beings first, then confidential sources, records, communicatio
 | [Cryptography: FIDO2, Passkeys and Security Keys](../../Cryptography/security-keys-passkeys.md) | Phishing-resistant login protection for newsroom and journalist accounts |
 
 <a id="risk-assessment-and-source-confidentiality"></a>
-## Risk Assessment & Source Confidentiality
+<a id="risk-assessment--source-confidentiality"></a>
+## 🔎 Risk Assessment & Source Confidentiality
 
 Before starting a story or assignment, ask:
 
@@ -57,7 +86,8 @@ Before starting a story or assignment, ask:
 
 Write a story-specific risk register and review it with the editor, source-protection lead or counsel when appropriate. Do not promise a source secrecy or anonymity you cannot actually guarantee.
 
-## Protection Layers
+<a id="protection-layers"></a>
+## 🛡️ Protection Layers
 
 - **Human safety:** independent check-ins, trusted emergency contact, travel plan, access to local counsel; avoid risky operations while threatened.
 - **Identity and account security:** unique credentials, password manager, hardware-backed FIDO2/passkeys, two independently registered authenticators, hardened recovery.
@@ -67,7 +97,8 @@ Write a story-specific risk register and review it with the editor, source-prote
 - **Storage and retention:** small data footprint, encrypted segregation and backups, classification, documented retention and defensible sanitization at the end of authorized retention.
 - **Response:** pre-agreed check-ins, legal and editorial escalation, incident recording, credential/session revocation after compromise and careful preservation of necessary evidence.
 
-## What Different Controls Protect
+<a id="what-different-controls-protect"></a>
+## 🔐 What Different Controls Protect
 
 | Control | Helps with | Does **not** reliably prevent |
 |---|---|---|
@@ -78,7 +109,8 @@ Write a story-specific risk register and review it with the editor, source-prote
 | Encrypted backup with tested restore | Theft-related data exposure and operational recovery | Bad retention policy, backup key loss or unauthorized decrypted access |
 | Minimal retention + approved disposal | Unnecessary data exposure | Existing cloud copies, third-party records, legal duties to preserve |
 
-## A Minimal Field Checklist
+<a id="a-minimal-field-checklist"></a>
+## ✅ A Minimal Field Checklist
 
 - [ ] Risk assessment and editor/legal contact established
 - [ ] Strong passcode, automatic lock, OS updates and full-disk encryption confirmed
@@ -91,12 +123,14 @@ Write a story-specific risk register and review it with the editor, source-prote
 - [ ] Device and communications security rechecked after high-risk encounter
 
 <a id="legal-and-ethical-boundaries"></a>
-## Legal & Ethical Boundaries
+<a id="legal--ethical-boundaries"></a>
+## ⚖️ Legal & Ethical Boundaries
 
 Protecting journalism and sources is an important purpose, but this guide **does not recommend destroying or concealing records in response to a subpoena, seizure, legal hold, preservation obligation or ongoing investigation**. Routine data-minimization and disposal schedules should be established **before** an incident and paused when preservation is required. When a person is threatened, prioritize physical safety and legal advice—not a device trick that may escalate danger.
 
 <a id="primary-sources-and-assistance"></a>
-## Primary Sources & Assistance
+<a id="primary-sources--assistance"></a>
+## 📚 Primary Sources & Assistance
 
 - [Freedom of the Press Foundation — 2026 digital security checklist](https://freedom.press/digisec/blog/journalists-digital-security-checklist/)
 - [Freedom of the Press Foundation — threat modeling on behalf of sources](https://freedom.press/digisec/blog/threat-modeling-sources-module/)
@@ -108,7 +142,8 @@ Protecting journalism and sources is an important purpose, but this guide **does
 - [Freedom of the Press Foundation — safeguarding sources in a raid](https://freedom.press/digisec/blog/safeguarding-sources-and-sensitive-information-in-the-event-of-a-raid/)
 - [Reporters Committee for Freedom of the Press — Reporter's Privilege Compendium](https://www.rcfp.org/introduction-to-the-reporters-privilege-compendium/)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [OPSEC fundamentals](../README.md)
 - [Tails portable workstation guide](../tails-usb-setup-guide.md)
@@ -116,10 +151,7 @@ Protecting journalism and sources is an important purpose, but this guide **does
 - [Five, Nine & Fourteen Eyes](../five-nine-fourteen-eyes.md): which intelligence alliances and lawful-access laws may reach a provider
 - [Encrypted storage and backups](../../Cryptography/encrypted-storage.md)
 - [FIDO2 security keys and passkeys](../../Cryptography/security-keys-passkeys.md)
-
----
-
-[OPSEC Index](../README.md) | [Master Index](../../README.md) | [Legal Notice](../../LEGAL.md)
+- **Historical context:** [Operation Sundevil](../../CaseStudies/operation-sundevil-1990.md) distinguishes the 1990 investigation from the separate Steve Jackson Games raid and discusses evidence scope and digital rights.
 
 ---
 

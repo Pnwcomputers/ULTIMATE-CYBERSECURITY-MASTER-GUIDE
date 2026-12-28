@@ -106,10 +106,17 @@ Rust: compare dev and release profiles, inspect Cargo profile options such as lt
 
 Record commit, toolchain, OS/CPU, flags, cache state, jobs, input and digest, compile/link time, binary size, runtime and tests. Repeat cold and warm runs separately. Adopt only changes that meet acceptance and compatibility gates.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 [GCC optimization options](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html) · [CMake compiler launcher](https://cmake.org/cmake/help/latest/variable/CMAKE_LANG_COMPILER_LAUNCHER.html) · [ccache manual](https://ccache.dev/manual/latest.html) · [GitHub workflow artifacts and caching](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts)
 
 [CLI setup](../development-environment.md) · [Testing](../testing-and-delivery.md) · [Rust](../Rust/README.md) · [Circuit design](../../HardwareHacking/CircuitDesign/README.md) · [Supply chain](../../ContainerSecurity/software-supply-chain-assessment.md)
 
 **Lab verification (2026-12-08):** GCC 14.2.0 on Linux: all four optimization variants and LTO/PGO examples compiled, printed the expected sum, and exited successfully. Profile-use also passed with missing-profile warnings treated as errors. No runtime speedup is claimed. ccache was unavailable; the cache experiment was not run.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

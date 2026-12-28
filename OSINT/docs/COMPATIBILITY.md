@@ -69,3 +69,9 @@ go version
 - **holehe** may show false negatives on some platforms due to anti-bot measures — results are best-effort
 - **theHarvester** from apt on Kali may lag behind the GitHub version; install from source for the latest data sources
 - **PhoneInfoga** OSINT scanners (NumVerify, etc.) require API keys; the binary itself installs fine on all platforms
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

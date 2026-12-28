@@ -11,7 +11,7 @@ Covers hardware requirements (Pi Zero W/Zero 2 W + Waveshare 2.13" e-Paper HAT),
 ## 🏆 Goal
 Enable security professionals to evaluate network-service authentication strength, account lockout policies, and exfiltration detection capabilities in an isolated lab - and to write Suricata/Zeek detection rules from real attack traffic.
 
-## 📋 When to Use
+## 📋 When To Use
 - **Closed lab only** - against Metasploitable2/3, DVWA, or purpose-built vulnerable VMs
 - Evaluating SSH/SMB/FTP/RDP/SQL authentication strength and account lockout policy impact
 - Teaching the consequences of weak credentials and poor network segmentation
@@ -738,7 +738,8 @@ Ragnar is worth knowing about because:
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [evil_m5.md](evil_m5.md) - M5Cardputer Evil-M5Project: RF/WiFi layer attacks that complement Bjorn's network-service layer
 - [flipper_zero_guide.md](flipper_zero_guide.md) - Flipper Zero: Sub-GHz, NFC, RFID physical layer tool; used alongside Bjorn in a complete engagement kit
 - [bruce_firmware.md](bruce_firmware.md) - Bruce firmware on Cardputer: multi-radio tool referenced in Bjorn's tool-comparison appendix
@@ -752,4 +753,6 @@ Ragnar is worth knowing about because:
 
 ---
 
-[Section Index](README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

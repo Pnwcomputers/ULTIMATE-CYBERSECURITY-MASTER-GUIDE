@@ -68,7 +68,8 @@ Case-specific metadata, reports, raw tool stdout/stderr, checksums and run statu
 
 No. Its **A** option launches the separate abuse-report generator if present and executable. The numbered report actions are not wired up in the current main script. Generated reports require human review; never present them as automatically verified or accepted by a registry or agency.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 **Why did Holehe or another lookup return nothing?**
 
@@ -86,6 +87,13 @@ Some Nmap modes require elevated privileges or capabilities; the OSINT case menu
 
 `--web` is recognized, but `web_interface.py` is **not included** in the current repository. Installing Flask alone will not create it. Use the terminal menu until an actual, secured web interface has been implemented and tested.
 
-## Related References
+<a id="related-references"></a>
+## 📎 See Also
 
-[OSINT Index](../README.md) · [Investigator Playbook](../Playbook/README.md) · [Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md) · [Main Index](../../README.md)
+- [Verification Protocol](../../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

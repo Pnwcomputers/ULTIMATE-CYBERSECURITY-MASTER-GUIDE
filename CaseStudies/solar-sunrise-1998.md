@@ -51,7 +51,8 @@ A fictional organization discovers the same known weakness on several hosts duri
 
 **Expected output:** A short incident record with a timeline, confirmed facts, uncertain hypotheses, control owners, preservation requirements, response decisions and validation criteria. Record at least one benign alternative explanation or negative control. This is a tabletop, not an executed technical validation.
 
-## Related Guides & Comparisons
+<a id="related-guides--comparisons"></a>
+## 📎 See Also
 
 - [Incident Response](../IncidentResponse/README.md)
 - [IDS & IPS](../IncidentResponse/IDS%26IPS/readme.md)
@@ -70,4 +71,6 @@ See [Moonlight Maze](./moonlight-maze.md) for a different persistent espionage i
 
 ---
 
-[Back To Historical Collection](./history-of-cybersecurity.md) · [Case Studies](./README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

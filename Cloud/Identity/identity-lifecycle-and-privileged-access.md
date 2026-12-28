@@ -106,21 +106,21 @@ Use the same drill structure for AWS and Google Cloud:
 > [!WARNING]
 > If the alert did not fire, treat the drill as failed even though sign-in worked. Check log routing and retention first; see [identity log sources](identity-log-sources.md).
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Conditional access & workload identities](conditional-access-and-workload-identities.md)
 - [Token theft & session revocation](token-theft-and-session-revocation.md)
 - [Identity incident response](identity-incident-response.md)
 - [CISA ScubaGear assessment](../m365-scuba-assessment.md) records Conditional Access and break-glass exceptions
-
----
-
-## Related Files
-
 - [README.md](README.md) - Cloud identity section index
 - [identity-log-sources.md](identity-log-sources.md) - Where the audit evidence lives
 - [detections/README.md](detections/README.md) - Identity detection rules
 - [../README.md](../README.md) - Cloud Security section index
 
 ---
-[⬅️ Cloud Identity index](README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -85,17 +85,18 @@ How to read it:
 | Measured data age / restore duration / event to restored | As defined above |
 | Gap & action | Where measurement missed the objective, the change and its owner |
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Backup isolation & restore testing](./backup-isolation-and-restore-testing.md)
 - [Tabletop & functional exercises](./exercises-tabletop-and-functional.md)
-
-## Related Files
-
 - [README.md](README.md) - Recovery section index
 - [labs/backup-restore/README.md](labs/backup-restore/README.md) - Lab that produced the worked example
 - [../README.md](../README.md) - Incident Response section index
 
 ---
 
-[⬅️ Recovery index](README.md) | [Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

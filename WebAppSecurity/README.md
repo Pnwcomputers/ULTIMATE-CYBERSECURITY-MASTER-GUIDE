@@ -4,12 +4,6 @@
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Historical browser and session context:** [Stealing the Network study companion](../CaseStudies/Stealing-the-Network/README.md) connects browser trust, cookies and independent server-side authorization to contemporary controls.
-
-**Historical client-side exposure:** [Operation Aurora](../CaseStudies/operation-aurora-2009-2010.md) discusses browser vulnerabilities and defensive remediation. It is not a server-side web application intrusion tutorial.
-
-**Development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md) · [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [CLI & Reproducible Development Environments](../Programming/development-environment.md).
-
 <div align="center">
 
 **Methodology, OWASP Top 10, and tooling for authorized web application security assessment**
@@ -24,27 +18,14 @@
 
 ---
 
-**Payment-page scope & third-party checkout:** [PCI DSS 4.0.1 Scoping & Segmentation](../Compliance/pci-dss-scoping.md#merchant-checkout--saq-eligibility--avoid-common-shortcuts) distinguishes hosted redirects, processor iframes, merchant-managed scripts, required ASV scanning where applicable, and PCI compliance-assessment boundaries.
-
-**Related application security references:** [OWASP Cheat Sheet Series - integrated reference](./owasp-cheat-sheet-series.md) ([upstream](https://github.com/OWASP/CheatSheetSeries)), [awesome-appsec](https://github.com/paragonie/awesome-appsec) and [the PNWC source map](../Documentation/awesome-hacking-collections-integration.md).
-
-
-**Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
-
-**Historical testing examples:** [Cypherpunk toolkit curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) links archived SQLi, browser, and HTTP exercises for context; use current OWASP testing standards for assessments.
-
-**Owned API labs:** [Developer documentation index](../Documentation/curated-technical-docs.md) links to [FastAPI](https://fastapi.tiangolo.com/) and [Django](https://docs.djangoproject.com/) docs. Pair framework-specific implementation details with [OWASP API Security](https://owasp.org/API-Security/).
-
-**API inventory and safe testing references:** [Curated Security API Catalog](../Documentation/security-public-api-catalog.md) includes APIs.guru, Postman Echo, GitGuardian and disclosure-management services. Use synthetic data and written scope; public OpenAPI specifications do not confer testing authorization.
-
-**Assessment standards and approved automation:** [OWASP ASVS/WSTG mapping and Nuclei template review](owasp-assessment-and-nuclei.md) adds versioned verification requirements, test evidence and safe scanner selection; follow the [client findings lifecycle](../PlayBooks/assessment-findings-lifecycle.md) for remediation and retesting.
-
 ## 🎯 Purpose
+
 Dedicated home for web application security - the OWASP Top 10, a repeatable
 assessment methodology, and the tooling (Burp Suite, API/GraphQL testing) used to
 find and fix web vulnerabilities during authorized engagements.
 
 ## ⚙️ Function
+
 Indexes the Web Application Security section: an OWASP Top 10 deep-dive (2025
 final edition, mapped to the superseded 2021 edition) and a full web application penetration testing
 methodology covering reconnaissance, mapping, the Burp Suite workflow, injection
@@ -56,31 +37,29 @@ file and parser boundaries, error handling, and webhooks, GraphQL and gRPC; the
 vulnerable counterpart on loopback only.
 
 ## 🏆 Goal
+
 Give practitioners a single canonical web-AppSec reference: understand each risk
 class, test for it methodically, and remediate it - rather than the web content
 being scattered across the master guides.
 
 ## 📋 When To Use
+
 - Scoping or executing an authorized web application penetration test
 - Looking up a specific OWASP Top 10 category (how it works, how to test, how to fix)
 - Building a repeatable methodology / Burp workflow for web assessments
 - Reviewing a web app or API defensively against the current OWASP risks
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [Folder Contents](#-folder-contents)
 - [Testing Approach](#-testing-approach)
 - [Labs](#-labs)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
-- [Related Sections](#-related-sections)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 Web applications are the most exposed part of most organizations' attack surface,
 and web AppSec is one of the most frequently referenced topics across this
@@ -90,8 +69,6 @@ it: what the current risks are, how to test for them, and how to defend.
 The material is **dual-use** - every risk class pairs the offensive perspective
 (how it is found and exploited) with the defensive one (how to prevent and detect
 it), mirroring the [Tradecraft](../Tradecraft/) convention.
-
----
 
 ## 📂 Folder Contents
 
@@ -111,8 +88,6 @@ it), mirroring the [Tradecraft](../Tradecraft/) convention.
 | **[secure-error-handling.md](./secure-error-handling.md)** | Generic error responses, RFC 9457 Problem Details, server-side logging and failing closed | Guide |
 | **[webhooks-graphql-and-grpc.md](./webhooks-graphql-and-grpc.md)** | Inbound webhook signatures, timestamps and replay protection; GraphQL depth, alias and introspection limits; gRPC authentication and reflection | Guide |
 | **[labs/secure-api/](./labs/secure-api/README.md)** | Loopback-only CI lab: an intentionally vulnerable and a fixed API for BOLA/BFLA/BOPLA, OAuth/OIDC, sessions, limits, uploads and parsers, webhooks, GraphQL and fail-closed errors | Lab |
-
----
 
 ## 🧭 Testing Approach
 
@@ -135,8 +110,6 @@ A web assessment generally proceeds in phases (detailed in
 8. **Reporting** - reproducible findings mapped to OWASP / CWE with remediation
    (the [cheat sheet finding → fix lookup](./owasp-cheat-sheet-series.md#finding--fix-quick-lookup) gives the remediation reference).
 
----
-
 ## 🧪 Labs
 
 - **[Secure API lab](./labs/secure-api/README.md)** - an intentionally vulnerable and a fixed
@@ -145,8 +118,6 @@ A web assessment generally proceeds in phases (detailed in
   [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46241150192)
   ([evidence manifest](./labs/secure-api/evidence/ci-run-46241150192.json)). The code is synthetic
   and illustrative; it is not an assessment of any real application, framework or library.
-
----
 
 ## ⚠️ Security & Legal Disclaimer
 
@@ -157,19 +128,6 @@ A web assessment generally proceeds in phases (detailed in
 > jurisdiction and facts. Obtain written permission, follow the signed scope and
 > rules of engagement, and see [LEGAL.md](../LEGAL.md).
 
----
-
-## 🔗 Related Sections
-
-- [`/Tradecraft`](../Tradecraft/) - Offensive/defensive deep-dives (AD, C2, evasion) that pair with web AppSec
-- [`/Checklists`](../Checklists/) - Quick-reference assessment checklists
-- [`/OSINT`](../OSINT/) - Reconnaissance that precedes a web assessment
-- [`/Scripts`](../Scripts/) - Automation and payload references
-- [`ultimate_cybersecurity_master_guide.md`](../ultimate_cybersecurity_master_guide.md) - Web Application Reconnaissance / Vulnerabilities (summary sections)
-- [`advanced_techniques_part2.md`](../advanced_techniques_part2.md#web-application-security) - Defensive web application patterns (template/command execution, XML, database and API inputs)
-
----
-
 ## 📚 Resources
 
 - [OWASP Top 10:2025](https://top10.owasp.org/) - current awareness document for broad risk prioritization; it is not a comprehensive test plan or compliance standard.
@@ -179,21 +137,9 @@ A web assessment generally proceeds in phases (detailed in
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security) - free, hands-on labs
 - [MITRE CWE](https://cwe.mitre.org/) - weakness taxonomy referenced by findings
 
----
+<a id="related-files"></a>
+## 📎 See Also
 
-<div align="center">
-
-**⚠️ USE THIS REPO RESPONSIBLY AND LEGALLY ⚠️**
-
-**Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
-
-**Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
-
-</div>
-
----
-
-## Related Files
 - [owasp-top-10.md](owasp-top-10.md) - OWASP Top 10:2025 deep-dive with testing and defense
 - [methodology.md](methodology.md) - Web application penetration testing methodology
 - [owasp-cheat-sheet-series.md](owasp-cheat-sheet-series.md) - OWASP Cheat Sheet Series catalog, Top 10:2025 map and finding → fix lookup
@@ -210,6 +156,38 @@ A web assessment generally proceeds in phases (detailed in
 - [labs/secure-api/README.md](labs/secure-api/README.md) - Vulnerable vs fixed API lab with CI evidence
 - [../GLOSSARY.md](../GLOSSARY.md) - Acronyms and terms (OWASP, CWE, SSRF, XSS…)
 - [../LEGAL.md](../LEGAL.md) - Legal notice and authorized-use terms
+- **Historical browser and session context:** [Stealing the Network study companion](../CaseStudies/Stealing-the-Network/README.md) connects browser trust, cookies and independent server-side authorization to contemporary controls.
+- **Historical client-side exposure:** [Operation Aurora](../CaseStudies/operation-aurora-2009-2010.md) discusses browser vulnerabilities and defensive remediation. It is not a server-side web application intrusion tutorial.
+- **Development resources:** [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md) · [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [CLI & Reproducible Development Environments](../Programming/development-environment.md).
+- **Payment-page scope & third-party checkout:** [PCI DSS 4.0.1 Scoping & Segmentation](../Compliance/pci-dss-scoping.md#merchant-checkout--saq-eligibility--avoid-common-shortcuts) distinguishes hosted redirects, processor iframes, merchant-managed scripts, required ASV scanning where applicable, and PCI compliance-assessment boundaries.
+- **Related application security references:** [OWASP Cheat Sheet Series - integrated reference](./owasp-cheat-sheet-series.md) ([upstream](https://github.com/OWASP/CheatSheetSeries)), [awesome-appsec](https://github.com/paragonie/awesome-appsec) and [the PNWC source map](../Documentation/awesome-hacking-collections-integration.md).
+- **Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
+- **Historical testing examples:** [Cypherpunk toolkit curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) links archived SQLi, browser, and HTTP exercises for context; use current OWASP testing standards for assessments.
+- **Owned API labs:** [Developer documentation index](../Documentation/curated-technical-docs.md) links to [FastAPI](https://fastapi.tiangolo.com/) and [Django](https://docs.djangoproject.com/) docs. Pair framework-specific implementation details with [OWASP API Security](https://owasp.org/API-Security/).
+- **API inventory and safe testing references:** [Curated Security API Catalog](../Documentation/security-public-api-catalog.md) includes APIs.guru, Postman Echo, GitGuardian and disclosure-management services. Use synthetic data and written scope; public OpenAPI specifications do not confer testing authorization.
+- **Assessment standards and approved automation:** [OWASP ASVS/WSTG mapping and Nuclei template review](owasp-assessment-and-nuclei.md) adds versioned verification requirements, test evidence and safe scanner selection; follow the [client findings lifecycle](../PlayBooks/assessment-findings-lifecycle.md) for remediation and retesting.
+
+<a id="-related-sections"></a>
+### Related Sections
+
+- [`/Tradecraft`](../Tradecraft/) - Offensive/defensive deep-dives (AD, C2, evasion) that pair with web AppSec
+- [`/Checklists`](../Checklists/) - Quick-reference assessment checklists
+- [`/OSINT`](../OSINT/) - Reconnaissance that precedes a web assessment
+- [`/Scripts`](../Scripts/) - Automation and payload references
+- [`ultimate_cybersecurity_master_guide.md`](../ultimate_cybersecurity_master_guide.md) - Web Application Reconnaissance / Vulnerabilities (summary sections)
+- [`advanced_techniques_part2.md`](../advanced_techniques_part2.md#web-application-security) - Defensive web application patterns (template/command execution, XML, database and API inputs)
+
+---
+
+<div align="center">
+
+**⚠️ USE THIS REPO RESPONSIBLY AND LEGALLY ⚠️**
+
+**Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
+
+**Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
+
+</div>
 
 ---
 

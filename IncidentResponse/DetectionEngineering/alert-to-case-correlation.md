@@ -96,18 +96,19 @@ Feedback to rule:   <tuning record ID, or "none">
 | Endpoint evidence collection | [Velociraptor triage](../Digital-Forensics/velociraptor-artifact-triage.md) |
 | Findings from client assessments | [Assessment findings lifecycle](../../PlayBooks/assessment-findings-lifecycle.md) |
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Tuning & false positives](./tuning-and-false-positives.md)
 - [Telemetry & blind spots](./telemetry-and-blind-spots.md)
 - [Wazuh deployment](../SIEM/wazuh.md)
-
-## Related Files
-
 - [README.md](./README.md) - Detection Engineering index
 - [../../PlayBooks/README.md](../../PlayBooks/README.md) - playbook index
 - [../Digital-Forensics/README.md](../Digital-Forensics/README.md) - forensics index
 
 ---
 
-[⬅️ Detection Engineering index](./README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

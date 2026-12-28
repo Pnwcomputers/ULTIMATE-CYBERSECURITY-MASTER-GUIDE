@@ -6,6 +6,10 @@
 
 <div align="center">
 
+<img src="../../images/gps-cradle-assembly-rear.png" alt="GPS cradle rear view with ribbon cable, GPS pod and exploded lid with inlay" width="560"/>
+
+**Printable sleeve, GPS pod and lid for a T-Embed CC1101**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
 
 ![Section](https://img.shields.io/badge/Section-CAD-blue?style=for-the-badge)
@@ -17,15 +21,33 @@
 
 _Last reviewed: 2026-11-14_
 
-*Part of the [OpenSCAD Design & Prototyping Guide](../../README.md) · [CAD & 3D Printing](../../../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../../../README.md)*
-
-<p align="center">
-  <img src="../../images/gps-cradle-assembly-rear.png" alt="GPS cradle rear view with ribbon cable, GPS pod and exploded lid with inlay" width="560"/>
-</p>
+## 🎯 Purpose
 
 Source files for the **[step-by-step tutorial](../../04-tutorial-gps-cradle.md)**. A sleeve that slides onto a LILYGO T-Embed CC1101, with a GPS pod behind it for a GT-U7 board, an SMA bulkhead, a QWIIC cable routed from the handset's side port, screwless PCB latches and a snap-on lid with an optional second-color inlay.
 
-## Files
+## ⚙️ Function
+
+Contains the main design, a step viewer for the tutorial, saved presets, shared libraries and a script that runs the design checks, STL export and clash test.
+
+## 🏆 Goal
+
+Give readers a complete design they can open, change and check while following the tutorial.
+
+## 📋 When To Use
+
+- Following the [GPS cradle tutorial](../../04-tutorial-gps-cradle.md)
+- Adapting the sleeve or pod to another device or GPS board
+- Reusing the snap-fit, cable or mockup modules
+
+## 📑 Table Of Contents
+
+- [Files](#️-files)
+- [Parts](#-parts)
+- [Run The Checks](#-run-the-checks)
+- [See Also](#-see-also)
+
+<a id="files"></a>
+## 🗂️ Files
 
 | File | What It Is |
 |---|---|
@@ -37,7 +59,8 @@ Source files for the **[step-by-step tutorial](../../04-tutorial-gps-cradle.md)*
 | [`lib/snapfit.scad`](./lib/snapfit.scad) | `cantilever_tab()`, `tab_recess()`, `pcb_side_latch()`, `pcb_ledge()`, `snap_strain()` |
 | [`lib/mockups.scad`](./lib/mockups.scad) | `tembed_mock()`, `qwiic_plug_mock()`, `gtu7_mock()`, `sma_bulkhead_mock()` |
 
-## Parts
+<a id="parts"></a>
+## 🧩 Parts
 
 | `part` | Printable | Description |
 |---|---|---|
@@ -52,7 +75,8 @@ Source files for the **[step-by-step tutorial](../../04-tutorial-gps-cradle.md)*
 | `clash_view` | — | Any overlap in red inside a ghosted assembly |
 | `section` | — | Cut-away at `section_x` |
 
-## Run the Checks
+<a id="run-the-checks"></a>
+## ✅ Run The Checks
 
 ```bash
 ./check.sh                                    # defaults
@@ -64,6 +88,13 @@ Verified on OpenSCAD 2021.01 (2026-11-14): all parts render and export, all thre
 
 > [!WARNING]
 > Software-verified only. Port position, GT-U7 outline and SMA hole size are vendor or estimated values: measure your hardware, print `gauge` and `sma_gauge` first, and check the GT-U7's supply voltage and UART pin assignment before wiring it to the QWIIC port.
+
+## 📎 See Also
+
+- [OpenSCAD Design & Prototyping Guide](../../README.md)
+- [Tutorial: GPS Cradle](../../04-tutorial-gps-cradle.md)
+- [Mockups & Fit Checks](../../03-mockups-and-fit-checks.md)
+- [Mechanical Movements example](../mechanical-movements/README.md)
 
 ---
 

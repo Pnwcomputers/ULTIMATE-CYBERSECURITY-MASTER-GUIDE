@@ -52,7 +52,8 @@ FortiOS uses config, edit, set, next and end; use question mark for contextual s
 
 Lab: use a disposable FortiGate VM under appropriate licensing. Record the baseline, create a disabled test policy through the supported UI, review its interfaces and order, remove it and confirm unchanged connectivity. Test permitted and prohibited paths independently.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [7.4 CLI troubleshooting reference](https://docs.fortinet.com/document/fortigate/7.4.0/cli-troubleshooting-cheat-sheet/420966/cli-troubleshooting-cheat-sheet)
 - [7.6 CLI troubleshooting reference](https://docs.fortinet.com/document/fortigate/7.6.0/cli-troubleshooting-cheat-sheet/420966/cli-troubleshooting-cheat-sheet)
@@ -66,3 +67,9 @@ Lab: use a disposable FortiGate VM under appropriate licensing. Record the basel
 - The `diagnose sys session clear` behaviour with no filter is long-standing Fortinet guidance and was not re-read on 2026-12-12.
 - A policy-lookup command that answers "which policy would match this flow" was not confirmed; the vendor's policy lookup is documented for the web interface.
 - Hardware-offloaded (NPU) sessions and per-model differences.
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

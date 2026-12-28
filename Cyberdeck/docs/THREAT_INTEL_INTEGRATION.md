@@ -5,7 +5,8 @@
 > [!NOTE]
 > This is a **design reference**, not a released tool. It describes how a private cyberdeck build can call third-party threat-intelligence services safely. No application code, keys or live configuration are published here. Provider details were checked against each provider's public documentation in December 2026 where reachable (✓). Rows marked ⚠ relied on secondary references for at least one operation. Re-verify every provider against its current documentation before you depend on it.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Field and remote assessments benefit from quick context about an IP, domain, URL, file hash or product version. That context comes from reputation feeds, internet-scan datasets, malware sandboxes and breach indexes. A deck can query many of these from one command or one local portal panel. The risks are leaked API keys, client data disclosed to third parties, and "reputation" being mistaken for a confirmed finding.
 
@@ -119,4 +120,6 @@ Add these to the [acceptance matrix](ACCEPTANCE_TESTS.md):
 
 ---
 
-[Cyberdeck Home](../README.md) · [Back to Main Guide](../../README.md)
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

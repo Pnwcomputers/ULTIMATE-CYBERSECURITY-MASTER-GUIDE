@@ -1,21 +1,14 @@
-<p align="center">
-  <img src="../assets/cyberdeckandgear.png" alt="Field & OTG CybSec Audit Cyberdeck" width="600"/>
-</p>
-
 # 🧳 Field/OTG CybSec Audit Cyberdeck: Reference Edition
 
 <!-- section-navigation -->
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/project-playbooks.md).
-
-**Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
-
 <div align="center">
 
-**Portable Network Security Assessment & Evidence Workflow**
+<img src="../assets/cyberdeckandgear.png" alt="Field & OTG CybSec Audit Cyberdeck" width="600"/>
 
+**Portable Network Security Assessment & Evidence Workflow**
 *Public documentation & offline reference utility*
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md) by Pacific Northwest Computers*
@@ -26,11 +19,43 @@
 
 </div>
 
-**Navigate:** [Main Guide](../README.md) · [Start Here](../START_HERE.md) · [Ultimate](../ultimate_cybersecurity_master_guide.md) · [Enhanced](../ENHANCED_MASTER_GUIDE.md) · [Specialized Topics](../SPECIALIZED_TOPICS_GUIDE.md) · [All Documentation](../DOCUMENTATION_INDEX.md).
+---
 
 > **Publication boundary:** This is a deliberately limited, independently readable public companion to a separate **private, proprietary** PNWC Cyberdeck prototype. It is **not** a copy of the private repository, a release of its local operator portal, a working penetration-testing appliance, or an offer of production-ready automation.
 
-## Start Here
+## 🎯 Purpose
+
+Public reference for planning a portable, authorization-first network assessment kit: architecture, field workflow, evidence handling and hardware roles.
+
+## ⚙️ Function
+
+Links the build runbook, acceptance tests, assessment workflow, evidence rules, example templates and two offline tools that create and verify a hash manifest of an evidence folder.
+
+## 🏆 Goal
+
+Help readers design and qualify their own private field kit without mistaking this documentation for a finished appliance or for proof that any hardware was tested.
+
+## 📋 When To Use
+
+- Planning a portable assessment kit and its network zones
+- Preparing scope, evidence and report documents for an authorized onsite review
+- Hashing a collected evidence folder and checking it later for changes
+- Checking what the public edition includes and what stays private
+
+## 📑 Table Of Contents
+
+- [Start Here](#-start-here)
+- [Use This Reference To Build Your Private Setup](#-use-this-reference-to-build-your-private-setup)
+- [Project Concept](#-project-concept)
+- [Adapter, Add-On & Capture Hardware](#-adapter-add-on--capture-hardware)
+- [Device & Platform References](#-device--platform-references)
+- [Typical Field Sequence](#️-typical-field-sequence)
+- [Try The Offline Helper](#-try-the-offline-helper)
+- [What Is And Is Not Published](#-what-is-and-is-not-published)
+- [See Also](#-see-also)
+
+<a id="start-here"></a>
+## 🚀 Start Here
 
 | Resource | What It Provides |
 | --- | --- |
@@ -54,13 +79,15 @@
 | [Assessment Report Template](templates/ASSESSMENT_REPORT.example.md) | Coverage, findings, limitations, delivery and retest structure |
 | [Generator Tests](tests/test_evidence_manifest.py) · [Verifier Tests](tests/test_verify_manifest.py) | Offline hashing, comparison, malformed baselines and output safeguards |
 
-## Use This Reference to Build Your Private Setup
+<a id="use-this-reference-to-build-your-private-setup"></a>
+## 🧩 Use This Reference To Build Your Private Setup
 
 Follow the [implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md) to connect public design requirements to private implementation work. Start with inventory, reliable evidence handling and a complete manual synthetic case; qualify segmentation before adding supervised integrations. Keep actual configurations, application code and case data in your private environment.
 
 The public reference includes operational worksheets and offline integrity tools. Hardware readiness and private prototype completion require actual [qualification records](templates/QUALIFICATION_RECORD.example.md); documentation alone does not complete those gates.
 
-## Project Concept
+<a id="project-concept"></a>
+## 💡 Project Concept
 
 A portable cyberdeck can combine an operator workstation, an upstream connectivity router, a downstream segmentation firewall, a local evidence vault and optional manual/specialist collection devices. The guiding principle is **method-first, consent-first, evidence-first**: establish precisely what is authorized, choose a bounded procedure, record what actually happened, and independently review findings.
 
@@ -71,7 +98,8 @@ A portable cyberdeck can combine an operator workstation, an upstream connectivi
 
 This is a **logical reference topology**, not an assertion that any user's GL.iNet, MikroTik, ZimaBoard or downstream interfaces have been configured, hardened, wired or validated. See [Device & Platform References](#device--platform-references) for the official hardware and software links. A router only controls traffic that traverses it; an unmanaged switch does not magically give a passive sensor all network traffic.
 
-## Adapter, Add-On & Capture Hardware
+<a id="adapter-add-on--capture-hardware"></a>
+## 📟 Adapter, Add-On & Capture Hardware
 
 | Reference | Cyberdeck Qualification |
 |---|---|
@@ -81,7 +109,8 @@ This is a **logical reference topology**, not an assertion that any user's GL.iN
 
 These are **hardware qualification references**, not automatically integrated capabilities of the private Cyberdeck prototype.
 
-## Device & Platform References
+<a id="device--platform-references"></a>
+## 📟 Device & Platform References
 
 The [architecture diagram](docs/ARCHITECTURE.md) and [hardware status matrix](docs/HARDWARE_AND_STATUS.md) use **device families and possible roles**, not a verified bill of materials. The links below go to manufacturer or project documentation; check the exact device model, hardware revision, firmware and interface support before following an installation guide.
 
@@ -104,7 +133,8 @@ The [architecture diagram](docs/ARCHITECTURE.md) and [hardware status matrix](do
 
 These are **official reference links, not verified device integrations**, endorsements or purchase recommendations. The topology diagram is plain text and cannot contain individual clickable device links; use this table to open each reference.
 
-## Typical Field Sequence
+<a id="typical-field-sequence"></a>
+## 🗺️ Typical Field Sequence
 
 | Stage | Outcome | Gate |
 | --- | --- | --- |
@@ -118,7 +148,8 @@ These are **official reference links, not verified device integrations**, endors
 
 **Scope limitation:** The underlying private prototype focuses on network and infrastructure assessment, not web-app/API exploitation. A short field engagement is not a comprehensive penetration test or a security guarantee.
 
-## Try The Offline Helper
+<a id="try-the-offline-helper"></a>
+## 🧪 Try The Offline Helper
 
 Python 3.10+ is sufficient; no third-party packages, network access, target discovery or special hardware are needed.
 
@@ -138,7 +169,8 @@ On Windows, replace the output destination with a folder you control, for exampl
 
 Never put client data, case folders, credentials, signed authorization forms or real assessment exports into Git. Use an approved encrypted location **outside** this checkout.
 
-## What Is And Is Not Published
+<a id="what-is-and-is-not-published"></a>
+## 🔒 What Is And Is Not Published
 
 | Included In This Public Edition | Intentionally Not Published |
 | --- | --- |
@@ -149,7 +181,8 @@ Never put client data, case folders, credentials, signed authorization forms or 
 
 **Current status:** The separate private prototype has a localhost dashboard, engagement records, bounded authorized single-target Nmap functions, manual device-export intake and draft reports. It has since added operator-initiated third-party threat-intel lookups, a preview-bound one-click run with result-driven pivots, a health/update panel and Git-pull updates; these are tested offline but not yet qualified live, and only their **design** is described here ([orchestrated runs](docs/ORCHESTRATED_RUNS.md), [threat intel](docs/THREAT_INTEL_INTEGRATION.md), [updates](docs/UPDATES_AND_OPERATIONS.md)). Wider device automation, public-vantage scanning, real e-sign verification and validated encrypted evidence-vault deployment are not completed by publication of this reference.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Topic | Reference |
 | --- | --- |
@@ -162,6 +195,10 @@ Never put client data, case folders, credentials, signed authorization forms or 
 | Defensive monitoring | [IDS & IPS](../IncidentResponse/IDS%26IPS/readme.md) |
 | Printed enclosures, mounts and cable strain relief | [CAD & 3D Printing](../CAD/README.md) · [Mockups & Fit Checks](../CAD/OpenSCAD/03-mockups-and-fit-checks.md) · [Mechanical Movements](../CAD/OpenSCAD/07-mechanical-movements.md) (latches, sliding camera shutters) |
 | Operating and legal terms for the parent guide | [Legal Terms](../LEGAL.md) |
+
+- **Developer handbook:** [Software Engineering & Developer Productivity Handbook](../Programming/Handbook/README.md) · [Applied reference](../Programming/Handbook/project-playbooks.md).
+- **Development resources:** [Programming Techniques & Code Lifecycle](../Programming/development-techniques.md) · [Debugging, Testing & Secure Delivery](../Programming/testing-and-delivery.md).
+- **Nearby pages:** [Ultimate](../ultimate_cybersecurity_master_guide.md) · [Enhanced](../ENHANCED_MASTER_GUIDE.md) · [Specialized Topics](../SPECIALIZED_TOPICS_GUIDE.md)
 
 Copyright © 2026 Pacific Northwest Computers. This public reference has **no separately granted open-source license**; visibility on GitHub must not be mistaken for permission to redistribute proprietary private project materials. See [publication notes](docs/PUBLISHING_AND_RELEASE.md).
 

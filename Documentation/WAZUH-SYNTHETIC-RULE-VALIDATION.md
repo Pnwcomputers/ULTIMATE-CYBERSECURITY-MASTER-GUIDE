@@ -4,7 +4,8 @@ _Reviewed: November 11, 2026. **Expected values below are not observed Wazuh res
 
 **Canonical reference:** [Detection Engineering Labs](../IncidentResponse/DetectionEngineering/README.md) — its [Wazuh & Suricata canary lab](../IncidentResponse/DetectionEngineering/labs/wazuh-suricata/README.md) runs a real `wazuh/wazuh-manager:4.14.11` logtest in CI, but only for the lab rules 100601–100603. This page remains the manual procedure for the Kismet, nzyme and honeypot rules below, which have still not been evaluated on a manager.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 The November 2026 source review identified malformed Wazuh rule XML: rule `100340` (Kismet correlation) was embedded inside a `<group>` label of rule `100300`, and rule `100402` (ESP32 honeypot) inside the label of rule `100400`. Both have been moved to direct child rules, with text-only group labels.
 
@@ -84,6 +85,13 @@ Each line is an **independent** test event, not an array, and all identifiers ar
 
 Keep all private infrastructure, real BSSIDs, customer identities, tokens and forensic alerts out of this public repository.
 
+## 📎 See Also
+
+- [Lab Verification Matrix](LAB-VERIFICATION-MATRIX.md)
+- [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+
 ---
 
-[Lab Verification Matrix](LAB-VERIFICATION-MATRIX.md) · [Documentation Index](README.md) · [Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -190,7 +190,8 @@ These are *encodings*, not ciphers. They have no key and are meant to be decoded
 
 [← Leetspeak (1337)](leetspeak.md) · [🏠 Classical Index](README.md) · [Classical Ciphers →](ciphers.md)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [leetspeak.md](leetspeak.md) - ASCII look-alike replacement
 - [security.md](security.md) - homograph attacks and normalization
@@ -199,4 +200,7 @@ These are *encodings*, not ciphers. They have no key and are meant to be decoded
 - [../../Data-Engineering/Phase1/python_data_processing.md](../../Data-Engineering/Phase1/python_data_processing.md) - Unicode normalization in data pipelines
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

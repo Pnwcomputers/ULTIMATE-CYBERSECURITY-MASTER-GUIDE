@@ -4,9 +4,6 @@
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Training tabletop:** [Stealing the Network defensive exercises](../CaseStudies/Stealing-the-Network/defensive-labs.md) provides six original exercises and an evidence worksheet.
-
-
 <div align="center">
 
 **Operational playbooks for incident response, security operations, and team collaboration**
@@ -21,12 +18,52 @@
 
 ---
 
-**Historical tabletop collection:** [History of Cybersecurity & Landmark Investigations](../CaseStudies/history-of-cybersecurity.md) provides synthetic incident-response scenarios, including [Solar Sunrise](../CaseStudies/solar-sunrise-1998.md).
+<a id="purpose"></a>
+## 🎯 Purpose
 
-**Training-to-field progression:** [Safe CTF and cybersecurity learning pathways](security-training-lab-pathways.md) maps exercises into scoped PNWC assessment and reporting workflows.
+Step-by-step playbooks for incident response, purple-team exercises, network audits and alert triage, so a team handles the same situation the same way each time.
 
-**Field system:** [PNWC Cyberdeck Public Reference](../Cyberdeck/README.md) covers architecture, an authorization-first assessment process and evidence-handling examples. The new [Portable Wireless Device Workflow](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md) covers Flipper, Pineapple, Bruce and Marauder as supervised field tools. The private portal is not part of this public companion.
+These playbooks serve as:
+- **Operational guides** for consistent security operations
+- **Incident response frameworks** for handling security events
+- **Team collaboration tools** for red/blue/purple team exercises
+- **Training materials** for security team development
+- **Quality assurance** for repeatable security processes
+- **Documentation standards** for security operations
 
+## ⚙️ Function
+
+Groups the playbooks by activity (blue team and incident response, purple team, network auditing, development security, general operations, alert triage), marks how advanced each one is, and explains how security operations, purple-team and audit teams use them.
+
+## 🏆 Goal
+
+Give responders and assessors a repeatable procedure with clear stages, recorded evidence and a review step, which can be adapted to the client or organization before it is needed.
+
+## 📋 When To Use
+
+- Responding to phishing, ransomware, unauthorized access or another incident
+- Running a purple-team exercise or validating a detection pipeline
+- Planning an authorized network or RF audit
+- Looking for individual checks rather than a full procedure: use [Security Checklists](../Checklists/README.md) instead
+
+## 📑 Table Of Contents
+
+- [Start Here](#-start-here)
+- [Overview](#-overview)
+- [Playbook Collection](#-playbook-collection)
+- [Playbook Categories](#️-playbook-categories)
+- [How To Use These Playbooks](#-how-to-use-these-playbooks)
+- [Security & Legal Disclaimer](#️-security--legal-disclaimer)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Overview](#-repository-overview)
+- [Best Practices Summary](#-best-practices-summary)
+- [Feedback & Support](#-feedback--support)
+- [Acknowledgments](#-acknowledgments)
+- [See Also](#-see-also)
+
+## 🚀 Start Here
 
 | Reference | Description |
 |---|---|
@@ -37,19 +74,7 @@
 
 These are documentation/workflow references, not deployed scanners or customer automation.
 
-## 📋 Table Of Contents
-
-- [Overview](#-overview)
-- [Playbook Collection](#-playbook-collection)
-- [Playbook Categories](#️-playbook-categories)
-- [How to Use These Playbooks](#-how-to-use-these-playbooks)
-- [Security & Legal Disclaimer](#️-security--legal-disclaimer)
-- [Contributing](#-contributing)
-- [Resources](#-resources)
-
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 This directory contains **operational security playbooks and procedures** for cybersecurity teams, security operations centers (SOC), incident responders, and security professionals. These playbooks provide structured, repeatable processes for security operations, incident response, and team collaboration.
 
@@ -62,21 +87,9 @@ This directory contains **operational security playbooks and procedures** for cy
 - 🚨 Incident handling workflows
 - 🔍 Security assessment playbooks
 
-### Purpose
-
-These playbooks serve as:
-- **Operational guides** for consistent security operations
-- **Incident response frameworks** for handling security events
-- **Team collaboration tools** for red/blue/purple team exercises
-- **Training materials** for security team development
-- **Quality assurance** for repeatable security processes
-- **Documentation standards** for security operations
-
----
-
 ## 📂 Playbook Collection
-**CTF practice companion:** [Cypherpunk Symposium archived toolkit curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) gives source-backed lessons for legal CTF, memory, cryptography and packet-analysis drills without importing attack scripts.
 
+**CTF practice companion:** [Cypherpunk Symposium archived toolkit curation](../Documentation/cypherpunk-pentesting-toolkit-review.md) gives source-backed lessons for legal CTF, memory, cryptography and packet-analysis drills without importing attack scripts.
 
 
 ![Penetration testing engagement lifecycle flow](../assets/pentest_lifecycle.png)
@@ -126,8 +139,6 @@ These playbooks serve as:
 |----------|-------------|------------|
 | **[sop_phishing_analysis.md](./sop_phishing_analysis.md)** | Standard operating procedure for triaging and analyzing reported phishing emails | Beginner-Friendly |
 | **[unauth_access.md](./unauth_access.md)** | Investigation procedures for brute force attacks and impossible-travel account compromise alerts | Intermediate |
-
----
 
 ## 🗂️ Playbook Categories
 
@@ -344,8 +355,6 @@ These playbooks serve as:
 - Help desk / IT support staff handling escalations
 - Security awareness teams (source material for training)
 
----
-
 ## 📖 How To Use These Playbooks
 
 ### For Security Operations Centers (SOC)
@@ -485,8 +494,6 @@ Incident Response:
    └─> Train team on updates
    └─> Version control all changes
 ```
-
----
 
 ## ⚠️ Security & Legal Disclaimer
 
@@ -789,8 +796,6 @@ These playbooks involve SECURITY OPERATIONS that can:
 To the extent permitted by law, total liability shall not exceed
 the amount paid for these playbooks (zero for free distribution).
 
----
-
 ## 🤝 Contributing
 
 ### How To Contribute Playbooks
@@ -830,8 +835,6 @@ We welcome contributions from security professionals to improve and expand this 
 - Ransomware response procedures
 - Supply chain security operations
 
----
-
 ## 📚 Resources
 
 ### Incident Response Frameworks
@@ -865,8 +868,6 @@ We welcome contributions from security professionals to improve and expand this 
 - **FIRST**: Forum of Incident Response and Security Teams
 - **NIST Computer Security Resource Center**: https://csrc.nist.gov/
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -887,13 +888,9 @@ We welcome contributions from security professionals to improve and expand this 
 - [SANS Institute](https://www.sans.org/)
 - [MITRE ATT&CK](https://attack.mitre.org/)
 
----
-
 ## 📊 Repository Overview
 
 This folder includes playbooks, workflows, and templates. Use the table of contents above and the [complete documentation index](../DOCUMENTATION_INDEX.md) for the current inventory. Individual guides carry their own review dates; no aggregate count of "operational playbooks" is maintained.
-
----
 
 ## 🎓 Best Practices Summary
 
@@ -920,8 +917,6 @@ This folder includes playbooks, workflows, and templates. Use the table of conte
 - ✅ Continue professional development
 - ✅ Collaborate with relevant teams
 
----
-
 ## 💬 Feedback & Support
 
 ### Questions Or Issues?
@@ -937,8 +932,6 @@ This folder includes playbooks, workflows, and templates. Use the table of conte
 - Contribute new playbooks
 - Report inaccuracies or gaps
 - Help improve documentation
-
----
 
 ## 🌟 Acknowledgments
 
@@ -958,6 +951,13 @@ This folder includes playbooks, workflows, and templates. Use the table of conte
 - Security researchers and educators
 
 **Thank you for professional security operations and incident response.**
+
+## 📎 See Also
+
+- **Training tabletop:** [Stealing the Network defensive exercises](../CaseStudies/Stealing-the-Network/defensive-labs.md) provides six original exercises and an evidence worksheet.
+- **Historical tabletop collection:** [History of Cybersecurity & Landmark Investigations](../CaseStudies/history-of-cybersecurity.md) provides synthetic incident-response scenarios, including [Solar Sunrise](../CaseStudies/solar-sunrise-1998.md).
+- **Training-to-field progression:** [Safe CTF and cybersecurity learning pathways](security-training-lab-pathways.md) maps exercises into scoped PNWC assessment and reporting workflows.
+- **Field system:** [PNWC Cyberdeck Public Reference](../Cyberdeck/README.md) covers architecture, an authorization-first assessment process and evidence-handling examples. The new [Portable Wireless Device Workflow](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md) covers Flipper, Pineapple, Bruce and Marauder as supervised field tools. The private portal is not part of this public companion.
 
 ---
 

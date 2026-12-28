@@ -44,7 +44,14 @@ Use [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) as co
 
 [Companion index](./README.md)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Series & Chapter Reading Matrix](./chapter-reading-matrix.md)
 - [The Laws of Security — Modern Interpretation](./laws-of-security.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

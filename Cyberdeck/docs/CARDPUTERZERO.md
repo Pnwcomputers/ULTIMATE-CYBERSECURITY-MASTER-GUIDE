@@ -18,7 +18,7 @@ Use the CardputerZero as a pocket Linux terminal for network troubleshooting, su
 - [Lab 2 — Use The Zero As An SSH Console](#lab-2--use-the-zero-as-an-ssh-console)
 - [Lab 3 — Review A Small Packet Capture Offline](#lab-3--review-a-small-packet-capture-offline)
 - [Troubleshooting & Field Checklist](#troubleshooting--field-checklist)
-- [Related Guides & Upstream Documentation](#related-guides--upstream-documentation)
+- [See Also & Sources](#-see-also--sources)
 
 ## Hardware & Compatibility
 
@@ -321,7 +321,8 @@ Use a short approved capture exported from your own sensor, or a synthetic captu
 
 Before leaving for a job, verify boot and shutdown, keyboard modifiers, the intended network path, a known SSH host key, one small offline trace and a valid export hash. Carry a known-good spare card, data cable and power source. Use minimal evidence on removable boot media and avoid storing client secrets there. The launcher lock is for casual screen access and provides no encryption at rest.
 
-## Related Guides & Upstream Documentation
+<a id="related-guides--upstream-documentation"></a>
+## 📎 See Also & Sources
 
 - [Cyberdeck assessment workflow](ASSESSMENT_WORKFLOW.md), [Hardware & Status](HARDWARE_AND_STATUS.md), [Portable Wireless & Field Device Operations](PORTABLE_WIRELESS_FIELD_DEVICES.md) and [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md)
 - [Technical Documentation](../../Documentation/README.md), [Hardware Hacking](../../HardwareHacking/README.md), [SBC & Radio Add-On Compatibility](../../Documentation/sbc-radio-addon-compatibility.md), [Firmware Web Flashers](../../Documentation/firmware-web-flashers.md) and [Wardriving](../../Wardriving/README.md)
@@ -329,3 +330,9 @@ Before leaving for a job, verify boot and shutdown, keyboard modifiers, the inte
 - [Device & Hardware Firmware List](../../Documentation/device-firmware-list.md) and [Wireshark Master Filters](../../Documentation/wireshark-master-filters.md)
 - [M5Stack CardputerZero specs](https://docs.m5stack.com/en/CardputerZero), [usage](https://docs.m5stack.com/en/compute/cardputerzero/usage) and [flashing](https://docs.m5stack.com/en/compute/cardputerzero/image)
 - [CardputerZero community apps and development tools](https://github.com/CardputerZero) and [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html)
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -151,7 +151,8 @@ In the struct format above, the prefix specifies little endian; H is an unsigned
 
 For a capture, start with the protocol tree rather than guessing byte offsets; VLAN tags, options, encapsulation and truncation can shift fields. TLS application data may remain encrypted even if the packet has printable bytes. For testing, compare observed behavior against the expected specification rather than treating malformed data or a pattern match as proof of a vulnerability.
 
-## References & Related Guides
+<a id="references--related-guides"></a>
+## 📎 See Also & Sources
 
 | Resource | Description |
 |---|---|
@@ -166,4 +167,7 @@ For a capture, start with the protocol tree rather than guessing byte offsets; V
 | [Cryptography](../Cryptography/README.md) | Correct use of cryptographic algorithms |
 
 ---
-[⬅️ Algorithms Index](./README.md) | [Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

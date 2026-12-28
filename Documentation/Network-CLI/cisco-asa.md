@@ -42,7 +42,8 @@ Verify single/multiple-context mode, active/standby status, interface security l
 
 ASA CLI changes normally take effect in running configuration; `write memory` persists it. In multiple context mode `write memory` saves only the current context, and `write memory all`, entered in the system execution space, saves every context. Do not apply IOS XR candidate or NX-OS checkpoint assumptions. Back up configurations using vendor-supported tools, preserve recovery access and test restore on matching lab software. In a lab, record an unused interface description and practice an approved inverse change before saving. FTD's diagnostic CLI is not a substitute for FMC/FDM policy deployment.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [Cisco ASA support and command references](https://www.cisco.com/c/en/us/support/security/asa-5500-series-next-generation-firewalls/series.html)
 - [ASA Series Command Reference, S commands](https://www.cisco.com/c/en/us/td/docs/security/asa/asa-cli-reference/S/asa-command-ref-S/asa-command-ref-S_CLT_chapter.html)
@@ -55,6 +56,13 @@ ASA CLI changes normally take effect in running configuration; `write memory` pe
 - Options of `packet-tracer`, and which of them transmit a real packet.
 - Differences between ASA releases; the command reference is cumulative, so a command listed there may be newer than the installed software.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Cisco IOS & IOS XE CLI Instructions & Reference](./cisco-ios-xe.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

@@ -106,7 +106,8 @@ To preview what a file would change without applying it:
 - Differences between the `latest` documentation and the 10.7 release branch. The inspection table is checked on 10.5.1 only.
 - The configuration and state-changing commands on this page were not executed.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [Basic commands](https://docs.frrouting.org/en/latest/basic.html)
 - [VTY shell](https://docs.frrouting.org/en/latest/vtysh.html)
@@ -117,7 +118,8 @@ To preview what a file would change without applying it:
 - [frr-reload](https://docs.frrouting.org/en/latest/frr-reload.html)
 - [Releases](https://frrouting.org/release/)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Routing playbook](troubleshooting/routing.md) · [IPv6 playbook](troubleshooting/ipv6.md)
 - [OSPF](protocols/ospf.md) · [BGP](protocols/bgp.md)
@@ -125,4 +127,7 @@ To preview what a file would change without applying it:
 - [Linux networking](linux-networking.md)
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

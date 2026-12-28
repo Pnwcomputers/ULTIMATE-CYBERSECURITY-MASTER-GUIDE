@@ -43,4 +43,12 @@ Check the rendered links in the new location before updating the Guide to point 
 
 No standalone repository creation or publication is implied by the existence of this directory. A public GitHub page does not by itself grant an open-source license. Keep project permissions and third-party notices explicit.
 
-[GitHub Guide Home](../../README.md) · [Evidence Handling](EVIDENCE_AND_PRIVACY.md).
+## 📎 See Also
+
+- [Evidence Handling](EVIDENCE_AND_PRIVACY.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

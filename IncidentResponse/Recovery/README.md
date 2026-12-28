@@ -6,6 +6,8 @@
 
 <div align="center">
 
+**Return systems, identity and data to a trusted state**
+
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
 ![Section](https://img.shields.io/badge/Section-IncidentResponse-blue?style=for-the-badge)
@@ -17,10 +19,10 @@
 
 _Last reviewed: 2026-11-29 (sources checked against the primary documents listed below; the backup/restore lab and offline dependency-plan validator have automated tests)_
 
-**Prerequisites:** [Incident Response index](../README.md) · [Cybersecurity playbooks: ransomware incident](../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · [Blue Team incident response (enhanced)](../../PlayBooks/BlueTeam_IncResp_Enhanced.md)
-
 > [!NOTE]
 > This section is the repository's reference set for the **recovery** part of incident response: getting systems, identity and data back to a trusted state after a destructive event such as ransomware. Detection, containment and forensics live elsewhere in [Incident Response](../README.md) and are linked rather than repeated.
+
+**Prerequisites:** [Incident Response index](../README.md) · [Cybersecurity playbooks: ransomware incident](../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · [Blue Team incident response (enhanced)](../../PlayBooks/BlueTeam_IncResp_Enhanced.md)
 
 ## 🎯 Purpose
 
@@ -40,9 +42,15 @@ Let a responder or planner answer four questions with evidence: Is the restorati
 - Planning backup isolation, restore tests or recovery exercises.
 - During recovery, as a checklist of what to verify before a restored system returns to production. For an active incident, follow your own approved plan; NIST SP 800-184 states that it "is not intended to be used by organizations responding to an active cyber event".
 
----
+## 📑 Table Of Contents
 
-## 🗺️ Guides In This Section
+- [Guides In This Section](#-guides-in-this-section)
+- [Recovery Outcomes (NIST CSF 2.0)](#-recovery-outcomes-nist-csf-20)
+- [Primary Sources Used](#-primary-sources-used)
+- [See Also](#-see-also)
+
+<a id="️-guides-in-this-section"></a>
+## 📂 Guides In This Section
 
 | Guide | Description |
 | --- | --- |
@@ -91,7 +99,8 @@ The NIST Cybersecurity Framework 2.0 ([NIST CSWP 29](https://nvlpubs.nist.gov/ni
 > [!NOTE]
 > **CISA guide versioning.** The landing page calls it "#StopRansomware Guide (September 2023)" and the PDF cover says "Publication: October 2023". The PDF contains two change records: the first lists version 2.0 as February 2023, the second lists 2.0 as May 2023 and adds a 3.0 entry dated October 2023. This section cites it by the PDF cover date.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [../README.md](../README.md) - Incident Response section index
 - [labs/backup-restore/README.md](labs/backup-restore/README.md) - CI-verified restore test used as the worked example throughout this section
@@ -99,10 +108,6 @@ The NIST Cybersecurity Framework 2.0 ([NIST CSWP 29](https://nvlpubs.nist.gov/ni
 - [../../Cloud/Identity/identity-incident-response.md](../../Cloud/Identity/identity-incident-response.md) - Cloud identity incident playbook
 - [../Digital-Forensics/README.md](../Digital-Forensics/README.md) - Digital forensics index
 - [../../PlayBooks/cybersecurity_playbooks.md](../../PlayBooks/cybersecurity_playbooks.md) - Operational playbooks, including the ransomware incident playbook
-
----
-
-[⬅️ Incident Response index](../README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
 
 ---
 

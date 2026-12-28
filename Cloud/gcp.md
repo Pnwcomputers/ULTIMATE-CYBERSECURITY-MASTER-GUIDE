@@ -22,14 +22,14 @@ Center, Cloud Audit Logs, Organization Policy).
 Let a reader assess a GCP project/org and recommend concrete hardening mapped to
 GCP-native controls and the CIS Google Cloud Benchmark.
 
-## 📋 When to Use
+## 📋 When To Use
 - Authorized review or penetration test of a GCP project or organization
 - Looking up service-account impersonation / IAM privesc paths
 - Building a GCP hardening and monitoring baseline
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [IAM & Service Accounts](#iam--service-accounts)
 - [Privilege Escalation Paths](#privilege-escalation-paths)
@@ -183,8 +183,15 @@ IAM audit method names, Workspace login and OAuth token events, and bucket reten
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - Cloud Security section index
 - [aws.md](aws.md) - Amazon Web Services security
 - [azure.md](azure.md) - Microsoft Azure & Entra ID security
 - [Identity/README.md](Identity/README.md) - Cloud identity security (Google Cloud and Workspace identity topics)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

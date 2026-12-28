@@ -276,7 +276,8 @@ The [versioned TRL 0.23.1 documentation](https://huggingface.co/docs/trl/v0.23.1
 
 The available checking environment reported Python 3.13.5, PyTorch 2.10.0+cpu, no CUDA GPU, and no installed Transformers, Datasets, PEFT, TRL or Unsloth. Consequently no compatible training stack, immutable checkpoint, actual label mask, adapter, evaluation or export has been validated here. Track the remaining runtime evidence in [issue #894](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/894). Do not interpret source review as a successful run.
 
-## Related guides and primary sources
+<a id="related-guides-and-primary-sources"></a>
+## 📎 See Also & Sources
 
 - [Hugging Face Hub and safe model acquisition](hugging-face-guide.md)
 - [Machine Learning Systems (MLSysBook) reading map](mlsysbook-machine-learning-systems.md) - training, compression and framework chapters, plus TinyTorch
@@ -287,3 +288,9 @@ The available checking environment reported Python 3.13.5, PyTorch 2.10.0+cpu, n
 - [Unsloth project](https://github.com/unslothai/unsloth)
 - [TRL SFT API v0.23.1](https://huggingface.co/docs/trl/v0.23.1/sft_trainer)
 - [Unsloth model catalog](https://unsloth.ai/docs/get-started/unsloth-model-catalog)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

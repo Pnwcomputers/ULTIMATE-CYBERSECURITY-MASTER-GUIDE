@@ -7,6 +7,7 @@ on:
     paths:
       - '**/*.md'
       - 'tools/check_section_navigation.py'
+      - 'tools/check_page_layout.py'
       - '.github/workflows/link-check.yml'
   schedule:
     # Weekly full (online) sweep, Mondays 07:00 UTC
@@ -33,6 +34,8 @@ jobs:
           persist-credentials: false
       - name: Validate section navigation and Networking backlinks
         run: python3 tools/check_section_navigation.py
+      - name: Validate the shared page layout
+        run: python3 tools/check_page_layout.py
       - name: Check relative/anchor links only
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:

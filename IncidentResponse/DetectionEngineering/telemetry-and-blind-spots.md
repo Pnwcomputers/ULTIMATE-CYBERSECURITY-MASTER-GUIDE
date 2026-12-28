@@ -65,14 +65,13 @@ Report coverage with the register attached. A rule whose required source has an 
 
 The "sensor offline" and "missing field" rows match the test table in [Detection content validation](../SIEM/detection-content-validation.md#repeatable-test-and-promotion-workflow). The canary lab does not run these health checks; they need a live lab.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Testing & fixtures](./testing-and-fixtures.md)
 - [Alert-to-case correlation](./alert-to-case-correlation.md)
 - [Lab verification matrix](../../Documentation/LAB-VERIFICATION-MATRIX.md)
-
-## Related Files
-
 - [README.md](./README.md) - Detection Engineering index
 - [../Endpoint-Visibility/README.md](../Endpoint-Visibility/README.md) - host telemetry sources
 - [../IDS%26IPS/suricata+zeek.md](../IDS%26IPS/suricata+zeek.md) - Suricata and Zeek deployment
@@ -81,4 +80,6 @@ The "sensor offline" and "missing field" rows match the test table in [Detection
 
 ---
 
-[⬅️ Detection Engineering index](./README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

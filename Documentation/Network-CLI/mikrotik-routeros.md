@@ -64,7 +64,8 @@ Lab-only identity example: record `/system/identity/print`; enter Safe Mode; run
 
 These print version and interface names without modifying settings. RouterOS scripting is not Bash. Use stable names/IDs, check that a selector matches the expected count before a write, and test scripts offline. Supported v7 versions offer import dry-run in verbose mode; verify availability in on-device help. For integration use supported RouterOS API or REST over authenticated, restricted connections.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [RouterOS console](https://manual.mikrotik.com/docs/management-tools/console/)
 - [Configuration management and Safe Mode](https://manual.mikrotik.com/docs/getting-started/configuration-management/)
@@ -76,9 +77,16 @@ These print version and interface names without modifying settings. RouterOS scr
 
 Documentation checked 2026-12-11; examples not executed against RouterOS.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [RouterSploit: Embedded Device Security & Controlled Router Assessments](../../Tradecraft/routersploit-guide.md)
 - [OpenWrt CLI Instructions & Reference](./openwrt.md)
 - [VyOS — Routing and Firewall CLI](./vyos.md)
 - [Network Device CLI — Cross-Vendor Field Cheat Sheet](./cheat-sheet.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

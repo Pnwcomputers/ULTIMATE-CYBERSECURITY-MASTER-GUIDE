@@ -52,4 +52,8 @@ For actual isolated packet forwarding and routing, use the repository's [reprodu
 
 For human incident response exercises return to the [defensive tabletop guide](./defensive-labs.md); those exercises retain their original NOT_RUN status.
 
-[Companion index](./README.md)
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

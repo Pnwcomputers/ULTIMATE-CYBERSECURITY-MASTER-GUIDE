@@ -135,7 +135,8 @@ PAN-OS has an XML API and a REST API for objects and policies, both authenticate
 - `request commit-lock add comment TEXT` was read in the 11.1 hierarchy and was not found again in the 2026-12-12 search extracts.
 - Exact API URL formats.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [CLI cheat sheet: device management](https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-cli-quick-start/cli-cheat-sheets/cli-cheat-sheet-device-management)
 - [CLI cheat sheet: networking](https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-cli-quick-start/cli-cheat-sheets/cli-cheat-sheet-networking)
@@ -149,11 +150,15 @@ PAN-OS has an XML API and a REST API for objects and policies, both authenticate
 - [Revert firewall configuration changes](https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/firewall-administration/manage-configuration-backups/revert-firewall-configuration-changes)
 - [End-of-life summary](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [NAT playbook](troubleshooting/nat.md) · [VPN playbook](troubleshooting/vpn.md) · [Connectivity playbook](troubleshooting/connectivity.md)
 - [IPsec — IKEv2, ESP & NAT traversal](protocols/ipsec-ike.md)
 - [FortiOS](fortios.md) and [Check Point Gaia](check-point-gaia.md) for comparable firewalls
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

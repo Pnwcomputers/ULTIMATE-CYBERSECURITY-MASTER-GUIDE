@@ -18,14 +18,15 @@ Covers choosing the correct image, verification, live/installed/overlay workflow
 
 Move from a clean Pentoo workstation to a reproducible and auditable assessment **without pretending Pentoo is Kali or an Ubuntu derivative**.
 
-## 📋 When to use
+## 📋 When To Use
 
 - Preparing an authorized network, application, or wireless security engagement.
 - Testing approved Pentoo tools in a VM or on a dedicated laptop.
 - Bringing Pentoo tool packages to an existing Gentoo workstation.
 - Reproducing PNWC audit playbooks with proper scope, time stamps, and evidence.
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 1. [Choose the Pentoo deployment](#1-choose-the-pentoo-deployment)
 2. [Download, verify and boot](#2-download-verify-and-boot)
@@ -303,3 +304,9 @@ Save native tool outputs plus command, UTC time, tool version, target, authoriza
 ---
 
 *Pacific Northwest Computers — reviewed against the currently published official project pages on 2026-10-26. Commands are documented examples; hardware-specific installation and engagement-specific test procedures require validation in the actual Pentoo build.*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

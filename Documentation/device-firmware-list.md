@@ -10,7 +10,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Start with the device you own, then choose a verified project and its installation
 workflow. This list complements the [project catalog](./esp32-security-firmware-catalog.md)
@@ -135,4 +136,6 @@ established in this review, not that the project cannot support it.
 
 ---
 
-[Documentation Index](./README.md) | [Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!IMPORTANT]
 > This playbook is a planning aid, not legal advice. Notification duties, sanctions rules and insurance terms vary. Call your cyber-insurance carrier's breach hotline and legal counsel early: many policies require you to use their approved responders, and statements made in the first hours can matter later.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 A step-by-step response for a small or mid-sized organization from the first sign of encryption through recovery, linking to the repository's deeper recovery guides.
 
@@ -104,14 +105,16 @@ The FBI does not encourage paying. Payment does not guarantee a working decrypto
 
 Within two weeks of recovery: timeline, root cause, what worked, what didn't, and dated owners for each fix. Use the [incident timeline template](../Templates/incident-timeline.md). Feed fixes into the [Hardening section](../Hardening/README.md).
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Incident Response Recovery index](../IncidentResponse/Recovery/README.md)
 - [Legal, insurance & regulatory decision records](../IncidentResponse/Recovery/decision-records-legal-insurance-regulatory.md)
 - [Blue Team IR Playbook (Enhanced)](./BlueTeam_IncResp_Enhanced.md)
 - [WannaCry case study](../ENHANCED_MASTER_GUIDE.md#wannacry-breakdown) · [NotPetya](../ENHANCED_MASTER_GUIDE.md#notpetya-ransomware)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [CISA #StopRansomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide) · [CISA incident reporting](https://www.cisa.gov/report)
 - [NIST SP 800-61 Rev. 3 (April 2025)](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
@@ -120,4 +123,6 @@ Within two weeks of recovery: timeline, root cause, what worked, what didn't, an
 
 ---
 
-[Back To Playbooks](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -256,7 +256,8 @@ Use [AI Evaluation & Regression Testing](ai-evaluation-and-regression-testing.md
 - [ ] Only if needed, plan sanitized trajectory collection and external Unsloth/TRL training with version-pinned artifacts and held-out evaluation.
 - [ ] Document limitations, actual evidence and rollback; do not claim production readiness from documentation or synthetic tests.
 
-## Related Guides & Primary Sources
+<a id="related-guides--primary-sources"></a>
+## 📎 See Also & Sources
 
 - [Model Selection, Routing & Cost Management](model-routing-and-cost-management.md)
 - [Unsloth & Training Your Own AI Models](unsloth-model-training.md)
@@ -269,4 +270,6 @@ Use [AI Evaluation & Regression Testing](ai-evaluation-and-regression-testing.md
 
 ---
 
-[AI Index](README.md) | [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

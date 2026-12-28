@@ -4,35 +4,33 @@
 [Networking Hub](../Networking/README.md) · [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
 <!-- /section-navigation -->
 
-**Fictional security literature:** [Stealing the Network study companion](./Stealing-the-Network/README.md) distinguishes fictional narratives from documented incidents, maps historical topics to modern defensive controls and supplies original reading prompts.
-
 <div align="center">
 
 **Historical incidents and security research, explained through evidence and diagrams**
 
 *Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md)*
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Maintained-Yes-green" alt="Maintained"/>
-  <img src="https://img.shields.io/badge/References-Primary_Sources-blue" alt="Primary sources"/>
-  <img src="https://img.shields.io/badge/Focus-Case_Studies-orange" alt="Case studies"/>
-  <img src="https://img.shields.io/badge/Method-Evidence_Limits-purple" alt="Evidence limits"/>
-  <img src="https://img.shields.io/badge/Scripts-Source_Collection-red" alt="Scripts"/>
-  <img src="https://img.shields.io/badge/Use-See_LEGAL.md-yellow" alt="Review legal terms"/>
-  <img src="https://img.shields.io/github/last-commit/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE" alt="Last Commit"/>
-</p>
+<img src="https://img.shields.io/badge/Maintained-Yes-green" alt="Maintained"/>
+<img src="https://img.shields.io/badge/References-Primary_Sources-blue" alt="Primary sources"/>
+<img src="https://img.shields.io/badge/Focus-Case_Studies-orange" alt="Case studies"/>
+<img src="https://img.shields.io/badge/Method-Evidence_Limits-purple" alt="Evidence limits"/>
+<img src="https://img.shields.io/badge/Scripts-Source_Collection-red" alt="Scripts"/>
+<img src="https://img.shields.io/badge/Use-See_LEGAL.md-yellow" alt="Review legal terms"/>
+<img src="https://img.shields.io/github/last-commit/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE" alt="Last Commit"/>
 
 </div>
 
 ---
 
-**Index and visual-placement review:** November 24, 2026. This review covers navigation and the hardware-study visual references; it does not re-audit the historical incident analyses linked in the Enhanced Master Guide. Diagrams are conceptual unless a caption identifies source material; they are not laboratory reproductions or proof of current exploitability.
+_Last reviewed: 2026-11-24 (navigation and hardware-study visual references only; the historical incident content was not re-audited)_
 
 ## 🎯 Purpose
 
 Provide a dedicated starting point for studying documented cybersecurity incidents
 and hardware-security research, from enterprise intrusions to physical-device trust
 boundaries.
+
+Diagrams are conceptual unless a caption identifies source material; they are not laboratory reproductions or proof of current exploitability.
 
 ## ⚙️ Function
 
@@ -51,21 +49,20 @@ engineering or operational lessons apply to a similar system.
 - Preparing a threat-model discussion, security lesson, or defensive review.
 - Checking the limits of a historical claim before applying it to a current deployment.
 
----
+## 📑 Table Of Contents
 
-## 📋 Table Of Contents
+- [Start Here](#-start-here)
+  - [History of Cybersecurity & Landmark Investigations](./history-of-cybersecurity.md)
+  - [Notable Hackers, Phreakers & Security Researchers](./notable-hackers-and-researchers.md)
+  - [The Zodiac Killer Ciphers](./zodiac-killer-ciphers.md)
+- [Attack Case Studies (Historical References)](#-attack-case-studies-historical-references)
+- [Hardware, RFID & Embedded Security](#-hardware-rfid--embedded-security)
+- [Reading The Visuals](#️-reading-the-visuals)
+- [Case Study Review Checklist](#-case-study-review-checklist)
+- [See Also](#-see-also)
 
-- [Start Here](#start-here)
-- [History of Cybersecurity & Landmark Investigations](./history-of-cybersecurity.md)
-- [Notable Hackers, Phreakers & Security Researchers](./notable-hackers-and-researchers.md)
-- [The Zodiac Killer Ciphers](./zodiac-killer-ciphers.md)
-- [Attack Case Studies](#attack-case-studies-historical-references)
-- [Hardware, RFID & Embedded Security](#hardware-rfid--embedded-security)
-- [Reading The Visuals](#reading-the-visuals)
-- [Case Study Review Checklist](#case-study-review-checklist)
-- [Related Guides](#related-guides)
-
-## Start Here
+<a id="start-here"></a>
+## 🚀 Start Here
 
 | If You Want To Understand… | Open |
 |---|---|
@@ -82,9 +79,8 @@ engineering or operational lessons apply to a similar system.
 | Secret recovery and authentication boundaries | [Tesla key fobs](./hardware/tesla-model-s-key-fob-2018.md) and [EUCLEAK](./hardware/eucleak-yubikey-2024.md) |
 | Identifying information hidden in ordinary output | [Xerox printer dots](./hardware/xerox-docucolor-machine-identification-code.md) |
 
----
-
-## Attack Case Studies (Historical References)
+<a id="attack-case-studies-historical-references"></a>
+## 📰 Attack Case Studies (Historical References)
 
 Incident titles open either a standalone study or an analysis in the Enhanced Master Guide. The source links provide external background references; the detailed hardware research entries follow below.
 
@@ -108,7 +104,8 @@ Incident titles open either a standalone study or an analysis in the Enhanced Ma
 | [NotPetya](../ENHANCED_MASTER_GUIDE.md#notpetya-ransomware) | Destructive malware disguised as ransomware · [Microsoft technical analysis](https://www.microsoft.com/en-us/security/blog/2017/10/03/advanced-threat-analytics-security-research-network-technical-analysis-notpetya/) · [UK Government attribution](https://www.gov.uk/government/news/foreign-office-minister-condemns-russia-for-notpetya-attacks) |
 | [Edward Snowden / NSA](../ENHANCED_MASTER_GUIDE.md#edward-snowden-revelations) | Mass surveillance program revelations · [Source](https://www.theguardian.com/world/edward-snowden) |
 
-## Hardware, RFID & Embedded Security
+<a id="hardware-rfid--embedded-security"></a>
+## 🔧 Hardware, RFID & Embedded Security
 
 | Case Study | Published | Primary Failure | Related Guides |
 |---|---|---|---|
@@ -121,7 +118,8 @@ Incident titles open either a standalone study or an analysis in the Enhanced Ma
 
 The term **“3M hack”** is used here to mean the **approximately three million Saflok doors** reported in Unsaflok research, **not a confirmed incident involving 3M Company**. If a different 3M incident was intended, that needs a separate verified case study.
 
-## Reading The Visuals
+<a id="reading-the-visuals"></a>
+## 🖼️ Reading The Visuals
 
 Each case includes an original conceptual diagram beside the relevant explanation.
 The Xerox case also includes owner-supplied images. Captions identify provenance,
@@ -139,7 +137,8 @@ The [image asset index](../assets/README.md) records where these figures are use
 For deeper study, follow each case's source links and distinguish researcher findings,
 vendor advisories, court records, and later reporting.
 
-## Case Study Review Checklist
+<a id="case-study-review-checklist"></a>
+## ✅ Case Study Review Checklist
 
 1. Distinguish **disclosed research** from confirmed criminal exploitation; do not imply the latter unless evidence exists.
 2. Record which exact devices, deployments, firmware and date were covered by the original research; avoid universal claims.
@@ -147,7 +146,8 @@ vendor advisories, court records, and later reporting.
 4. Attribute dates and versions to the original source. An old patch-deployment percentage is **not** a current compliance rate.
 5. Link to related defensive and threat-modeling guides; never publish unauthorized entry techniques, live access credentials or card-cloning recipes.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Guide | Use It For |
 |---|---|
@@ -156,6 +156,8 @@ vendor advisories, court records, and later reporting.
 | [Reverse Engineering](../ReverseEngineering/README.md) | Understanding implementation behavior and analysis limits. |
 | [OPSEC](../OPSEC/README.md) | Identity exposure and information handling. |
 | [RFID & NFC](../SDR/rfid.md) | Credential systems and authorized access-control assessment context. |
+
+- **Fictional security literature:** [Stealing the Network study companion](./Stealing-the-Network/README.md) distinguishes fictional narratives from documented incidents, maps historical topics to modern defensive controls and supplies original reading prompts.
 
 ---
 

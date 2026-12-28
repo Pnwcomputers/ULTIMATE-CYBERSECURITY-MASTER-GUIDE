@@ -2,7 +2,8 @@
 
 **Section index:** [AnythingLLM Agentflow Documentation](README.md)
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Use Have I Been Pwned (HIBP) breach metadata to help an organization or account owner assess exposure. Run checks only for an account owner, a verified domain administrator, or an assessment expressly authorized in writing.
 
@@ -91,13 +92,21 @@ Next steps: account owner should use a unique password and MFA/passkeys; investi
 - Do not mandate an organization-wide password reset solely from breach metadata. Follow the incident response process and assess current risk using approved identity-provider signals.
 - If accidental sensitive data enters the flow, stop processing, restrict access, and follow the organization’s data-handling procedure.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [HIBP API reference](https://haveibeenpwned.com/scalar/)
 - [HIBP API key](https://haveibeenpwned.com/API/Key)
 - [HIBP domain search](https://haveibeenpwned.com/DomainSearch)
 
-## Related flows
+<a id="related-flows"></a>
+## 📎 See Also
 
 - [EmailOSINT](flow-email_osint.md) — consent-based account security checks
 - [CompanyOSINT](flow-company_osint.md) — organization-level public information
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

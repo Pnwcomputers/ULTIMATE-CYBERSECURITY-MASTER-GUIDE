@@ -7,7 +7,8 @@ _Last reviewed: 2026-12-10_
 > [!NOTE]
 > DMARC was updated in May 2026. [RFC 9989](https://datatracker.ietf.org/doc/rfc9989/) obsoletes RFC 7489, with aggregate and failure reporting split into RFC 9990 and RFC 9991. Existing `v=DMARC1` records keep working; a few tags changed (see [What Changed In 2026](#what-changed-in-2026)). Not every receiver has adopted the new rules yet.
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 Stop attackers from sending mail that appears to come from your domain, make sure your own mail is delivered, and add the business-process controls that catch the payment-fraud emails authentication cannot stop.
 
@@ -151,7 +152,8 @@ Get-InboxRule -Mailbox user@example.com |
 | Aggregate reports | Reviewed monthly; unknown sources investigated |
 | Payment-change drill (tabletop) | Staff follow the callback procedure |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 - [Phishing Analysis SOP](../PlayBooks/sop_phishing_analysis.md)
 - [DNS Hijacking & Secure DNS](../Documentation/dns-hijacking-secure-dns.md)
@@ -161,7 +163,8 @@ Get-InboxRule -Mailbox user@example.com |
 - [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
 - [Deepfake & Voice-Clone Defense](./deepfake-and-voice-clone-defense.md)
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - [RFC 9989: DMARC](https://datatracker.ietf.org/doc/rfc9989/) · [dmarc.org on the 2026 update](https://dmarc.org/2026/05/ietf-publishes-updated-dmarc-specification/) · [Mimecast summary of removed tags](https://www.mimecast.com/blog/dmarc-is-now-an-official-internet-standard/)
 - [RFC 7208 (SPF)](https://datatracker.ietf.org/doc/html/rfc7208) · [RFC 6376 (DKIM)](https://datatracker.ietf.org/doc/html/rfc6376) · [RFC 8461 (MTA-STS)](https://datatracker.ietf.org/doc/html/rfc8461) · [RFC 8058 (one-click unsubscribe)](https://datatracker.ietf.org/doc/html/rfc8058)
@@ -170,4 +173,6 @@ Get-InboxRule -Mailbox user@example.com |
 
 ---
 
-[Back To Hardening](./README.md) · [Master Index](../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

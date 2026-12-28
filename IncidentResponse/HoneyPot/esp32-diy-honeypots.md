@@ -79,4 +79,8 @@ Never distribute a decoy appliance that phones home with private addresses, cred
 
 Test a single benign TCP connection in a closed lab and confirm **device log → local bridge JSONL → Wazuh agent → Wazuh manager rule → dashboard**. If the firmware has no structured output, stop at device-local reporting until you have built and tested a secure adapter. Check time sync at the gateway, event loss on serial resets and WAN/production egress denial.
 
-[Honeypot Index](./readme.md) | [Wazuh Reporting](./wazuh-honeypot-integration.md) | [Raspberry Pi Lab](./raspberry-pi-honeypot-lab.md) | [Master Index](../../README.md)
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

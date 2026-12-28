@@ -16,46 +16,54 @@
 
 </div>
 
+---
+
 > [!IMPORTANT]
 > CM5 screen rotated or desktop blank after setup? See [CM5 display recovery](./CM5-DISPLAY-RECOVERY.md). Earlier setup scripts can alter the desktop and mix Kali packages into Debian. The current CM5 v1.5 workflow preserves the working desktop by default; device testing is pending. **CM4 legacy automation was replaced with the v2.0 read-only-by-default script** and **the repair utility now requires explicit `--apply`**, and its dangerous cross-distribution/forced-overwrite behavior has been retired. See [CM4 safety review](./CM4-SAFETY-REVIEW.md). Physical CM4/CM5 hardware validation remains necessary.
 
 ## 🎯 Purpose
+
 Complete build and configuration guides for the ClockworkPi uConsole with HackerGadgets AIO v2 board - a
 pocket-sized Linux handheld optimized for SDR, LoRa, GPS, and field pentesting use.
 
 ## ⚙️ Function
+
 Documents CM4 and CM5 module configurations, HackerGadgets AIO v2 + Battery/NVMe board setup, Kali Linux and Debian
 Trixie post-flash configuration, driver installation (WiFi, Bluetooth, audio, display), and automated setup scripts
 for reproducible deployments.
 
 ## 🏆 Goal
+
 A fully configured, field-ready uConsole running on Kali or Trixie with all hardware working: RTL-SDR, LoRa, GPS,
 external WiFi adapter, NVMe storage, and the HackerGadgets power board.
 
 ## 📋 When To Use
+
 - Initial uConsole build after flashing Kali or Trixie to the CM4/CM5 module
 - Rebuilding a uConsole after a failed update or storage wipe
 - Configuring a new HackerGadgets AIO v2 board with battery and NVMe expansion
 - Reference for driver troubleshooting (WiFi chipset, audio, display brightness)
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [Setup Guides](#-setup-guides)
+- [External Wi-Fi, BLE, GPS, HATs & LAN Capture](#-external-wi-fi-ble-gps-hats--lan-capture)
 - [Hardware Stack](#️-hardware-stack)
 - [CM4 vs CM5 - Quick Reference](#️-cm4-vs-cm5---quick-reference)
 - [Kali OS Options](#-kali-os-options)
-- [ParrotOS Guide](./PARROT-CM5.md) _*This is a work in progress, use at your own risk!_
-- [AIO v2 Board Capabilities](#-aio-v2-board-capabilities)
+  - [ParrotOS Guide](./PARROT-CM5.md) (work in progress; use at your own risk)
+- [AIO V2 Board Capabilities](#-aio-v2-board-capabilities)
+- [CM4 Review & Safest Starting Point](#️-cm4-review--safest-starting-point)
 - [Common Setup Sequence (The 6-Phase Approach)](#-common-setup-sequence-the-6-phase-approach)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
+- [Contributing](#-contributing)
 - [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 This directory contains **complete, step-by-step build guides and automated deployment scripts** for turning a
 ClockworkPi uConsole into a field-deployable hacking and SIGINT platform using the HackerGadgets AIO v2 extension
@@ -75,8 +83,6 @@ board.
 - ⚠️ **Known package conflicts and recovery guidance** (cryptsetup, LightDM, Trixie dependency drift, `libfm` ABI mismatch, `libxcb-cursor0` for the Qt6 GUI, PolKit agent conflict on Labwc)
 - 🩺 **Read-only CM5 hardware check** (`uconsole-cm5-setup.sh --hw-check`) for AIO v2 overlays, NVMe/PCIe, RTC, SDR, battery telemetry and EEPROM boot order
 
----
-
 ## 📂 Setup Guides
 
 | Guide | Compute Module | Description |
@@ -87,9 +93,8 @@ board.
 
 > **Which guide should I follow?** If you already have your hardware, follow the guide matching your compute module. If you're buying new, see the [comparison table](#️-cm4-vs-cm5---quick-reference) below.
 
----
-
-## External Wi-Fi, BLE, GPS, HATs & LAN Capture
+<a id="external-wi-fi-ble-gps-hats--lan-capture"></a>
+## 📡 External Wi-Fi, BLE, GPS, HATs & LAN Capture
 
 | Accessory | uConsole CM4/CM5 Compatibility Gate |
 |---|---|
@@ -128,9 +133,7 @@ See [SBC & Radio Add-On Compatibility](../Documentation/sbc-radio-addon-compatib
 | **Upgrade Kit** | HackerGadgets Upgrade Kit (required for RJ45, USB 3.0, NVMe) |
 | **AC1200 WiFi Card** | HackerGadgets AC1200 USB-C WiFi Card (sold separately) |
 
----
-
-## ⚖️ Cm4 Vs Cm5 - Quick Reference
+## ⚖️ CM4 vs CM5 - Quick Reference
 
 | Feature | CM4 | CM5 |
 |---|---|---|
@@ -152,9 +155,7 @@ See [SBC & Radio Add-On Compatibility](../Documentation/sbc-radio-addon-compatib
 
 **Choose CM5 if:** The exact board revision and OS image support it, and you need the Upgrade Kit's USB 3.0 or the available PCIe/NVMe path. Check current maintainer notes and peripheral compatibility before buying; this guide has not physically validated these combinations.
 
----
-
-## 🐧 Kali Os Options
+## 🐧 Kali OS Options
 
 These guides cover **two distinct operating-system families**, not two flavors of Kali. Avoid cross-distribution APT source mixing:
 
@@ -175,9 +176,7 @@ guidance](https://www.kali.org/docs/general-use/kali-apt-sources/)
 | **Bookworm 6.12.y** | Maximum stability, daily driver |
 | **DragonOS** | Dedicated SDR/RF analysis (GNU Radio, full RF toolkit) |
 
----
-
-## 📡 Aio V2 Board Capabilities
+## 📡 AIO V2 Board Capabilities
 
 ### Integrated Peripherals
 
@@ -211,10 +210,8 @@ aiov2_ctl --boot-rail <FEAT> on     # Auto-enable at boot
 aiov2_ctl --sync-rtc                # Write system time to hardware RTC
 ```
 
----
-
 <a id="️-cm4-review-and-safest-starting-point"></a>
-## 🛡️ Cm4 Review & Safest Starting Point
+## 🛡️ CM4 Review & Safest Starting Point
 
 The [CM4 safety and migration review](./CM4-SAFETY-REVIEW.md) explains why the old CM4 installer was retired. For an existing CM4, start with:
 
@@ -245,8 +242,6 @@ usage](./scripts/README.md) and [recovery instructions](./CM5-DISPLAY-RECOVERY.m
 
 Default setup does not install the complete AIO ecosystem. Follow the current board vendor instructions for
 additional hardware configuration. Software tests are not proof of a working CM5 desktop.
-
----
 
 ## ⚠️ Security & Legal Disclaimer
 
@@ -309,7 +304,16 @@ USERS ACKNOWLEDGE:
 • They are liable for their testing activities
 ```
 
----
+## 🤝 Contributing
+
+To contribute to the uConsole section:
+
+1. Follow the 4-header standard: `## 🎯 Purpose`, `## ⚙️ Function`, `## 🏆 Goal`, `## 📋 When to Use` after every H1
+2. Add a `## Related Files` section at the bottom with bidirectional links
+3. Use hyphens (-) not em-dashes
+4. Verify all commands against the current hardware/firmware version before adding
+5. Include RF compliance notes for any SDR or radio transmission guidance
+6. Note the exact hardware revision and OS version tested against
 
 ## 📚 Resources
 
@@ -340,8 +344,6 @@ USERS ACKNOWLEDGE:
 | uConsole Upgrade Kit | [https://hackergadgets.com/products/uconsole-upgrade-kit](https://hackergadgets.com/products/uconsole-upgrade-kit) |
 | NVMe Battery Board | [https://hackergadgets.com/products/nvme](https://hackergadgets.com/products/nvme) |
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -353,8 +355,6 @@ USERS ACKNOWLEDGE:
 - [📚 Documentation](../Documentation/README.md)
 - [🔒 OPSEC Guidelines](../OPSEC/README.md)
 
----
-
 ## 📊 Repository Statistics
 
 ```text
@@ -365,18 +365,15 @@ USERS ACKNOWLEDGE:
 📝 Status: Active & Growing
 ```
 
----
+<a id="related-files"></a>
+## 📎 See Also
 
-## 🤝 Contributing
-
-To contribute to the uConsole section:
-
-1. Follow the 4-header standard: `## 🎯 Purpose`, `## ⚙️ Function`, `## 🏆 Goal`, `## 📋 When to Use` after every H1
-2. Add a `## Related Files` section at the bottom with bidirectional links
-3. Use hyphens (-) not em-dashes
-4. Verify all commands against the current hardware/firmware version before adding
-5. Include RF compliance notes for any SDR or radio transmission guidance
-6. Note the exact hardware revision and OS version tested against
+- [CM4-SETUP.md](CM4-SETUP.md) - Full setup guide for CM4 module configuration
+- [CM5-SETUP.md](CM5-SETUP.md) - Full setup guide for CM5 module configuration
+- [scripts/README.md](scripts/README.md) - Automated post-flash setup scripts for CM4 and CM5
+- [../SDR/sdr.md](../SDR/sdr.md) - SDR fundamentals for the RTL-SDR built into the uConsole
+- [../Documentation/blackarch.md](../Documentation/blackarch.md) - BlackArch repo for additional pentesting tools on the uConsole
+- [../CAD/README.md](../CAD/README.md) - CAD & 3D printing: design printed mounts, antenna brackets, port covers and carry accessories for the uConsole; [mechanical movements](../CAD/OpenSCAD/07-mechanical-movements.md) for sliding covers, latches and antenna positioners
 
 ---
 
@@ -401,14 +398,6 @@ To contribute to the uConsole section:
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-
-## Related Files
-- [CM4-SETUP.md](CM4-SETUP.md) - Full setup guide for CM4 module configuration
-- [CM5-SETUP.md](CM5-SETUP.md) - Full setup guide for CM5 module configuration
-- [scripts/README.md](scripts/README.md) - Automated post-flash setup scripts for CM4 and CM5
-- [../SDR/sdr.md](../SDR/sdr.md) - SDR fundamentals for the RTL-SDR built into the uConsole
-- [../Documentation/blackarch.md](../Documentation/blackarch.md) - BlackArch repo for additional pentesting tools on the uConsole
-- [../CAD/README.md](../CAD/README.md) - CAD & 3D printing: design printed mounts, antenna brackets, port covers and carry accessories for the uConsole; [mechanical movements](../CAD/OpenSCAD/07-mechanical-movements.md) for sliding covers, latches and antenna positioners
 
 ---
 

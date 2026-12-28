@@ -25,9 +25,19 @@ An important technical distinction: subsequent Tesla key-fob revisions moved to 
 
 The case does not include wireless capture, cloning, replay, or vehicle-access instructions.
 
-## Primary Sources
+<a id="primary-sources"></a>
+## 📚 References
 
 - [imec/KU Leuven — September 10, 2018 Research Announcement](https://www.imec-int.com/en/articles/security-flaws-in-passive-keyless-entry-and-start-systems).
 - [KU Leuven COSIC — DST80 Follow-up & Voltage-Fault Injection](https://www.esat.kuleuven.be/cosic/blog/dismantling-dst80-based-immobiliser-systems), including the separate second-version fob downgrade finding and reported August 2019 update.
 
-[RF/SDR Index](../../SDR/README.md) · [Hardware Threat Modeling](../../HardwareHacking/Chapter1.md) · [All Cases](../README.md)
+## 📎 See Also
+
+- [RF/SDR Index](../../SDR/README.md)
+- [Hardware Threat Modeling](../../HardwareHacking/Chapter1.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

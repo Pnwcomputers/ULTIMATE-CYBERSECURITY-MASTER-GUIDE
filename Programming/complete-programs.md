@@ -315,7 +315,8 @@ ok     10.0.20.5:22                 open    open      bastion SSH
 2. Read expected state from your firewall's exported rule set instead of a hand-written CSV.
 3. Run it from inside and outside the network and compare both results.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Common Traits Across Languages](./common-traits.md) for the shared layout every program here follows
 - [Code Recipes](./code-recipes.md) for the building blocks used above
@@ -324,4 +325,7 @@ ok     10.0.20.5:22                 open    open      bastion SSH
 - [Rust security labs](Rust/labs/README.md) for compiled versions of similar tools
 
 ---
-[⬅️ Programming Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

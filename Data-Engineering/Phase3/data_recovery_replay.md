@@ -44,7 +44,7 @@ CDC](../Phase2/streaming_cdc.md), and [Data Governance, Lineage & Access](./data
 
 <a id="contents"></a>
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [🗄️ 1. Backup Is Not Replication](#copies)
 - [🎯 2. Recovery Objectives & Measurement](#objectives)
@@ -441,3 +441,9 @@ Update verification claims only for checks performed. Keep secrets and customer 
 
 [⬆ Back to Contents](#contents) | [⬅️ Master Index](../../README.md) | [🎯 Role
 Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

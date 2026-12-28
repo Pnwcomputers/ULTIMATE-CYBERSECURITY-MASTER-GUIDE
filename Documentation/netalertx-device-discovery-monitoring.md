@@ -170,7 +170,8 @@ Restrict file ownership, ensure a newline per event, enforce rotation and valida
 | Wazuh log events absent | Missing localfile, inaccessible JSONL, file rotation, unsupported 5.x configuration |
 | High CPU / disruptive scans | Reduce scope/frequency and rely on passive management-plane imports |
 
-## Related Programs & Sources
+<a id="related-programs--sources"></a>
+## 📎 See Also & Sources
 
 - [Other Network Inventory & Monitoring Platforms](./network-device-discovery-comparison.md)
 - [Wireshark / Packet Investigations](./wireshark-defensive-investigations.md)
@@ -179,7 +180,10 @@ Restrict file ownership, ensure a newline per event, enforce rotation and valida
 - [Official NetAlertX Site](https://netalertx.com/), [Documentation](https://docs.netalertx.com/), [GitHub](https://github.com/netalertx/NetAlertX)
 - [NetAlertX Docker Guide](https://docs.netalertx.com/DOCKER_INSTALLATION/), [Docker Compose security guidance](https://github.com/netalertx/NetAlertX/blob/main/docs/DOCKER_COMPOSE.md), and [missing-capabilities guidance](https://github.com/netalertx/NetAlertX/blob/main/docs/docker-troubleshooting/missing-capabilities.md)
 - [Remote Networks](https://docs.netalertx.com/REMOTE_NETWORKS/), [subnet configuration](https://docs.netalertx.com/SUBNETS/), and [web UI/API ports](https://docs.netalertx.com/WEB_UI_PORT_DEBUG/)
+- [IDS/IPS Index](../IncidentResponse/IDS%26IPS/readme.md)
 
 ---
 
-[Documentation Index](./README.md) | [IDS/IPS Index](../IncidentResponse/IDS%26IPS/readme.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

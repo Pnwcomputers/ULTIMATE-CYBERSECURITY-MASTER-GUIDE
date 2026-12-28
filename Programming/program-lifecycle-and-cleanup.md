@@ -68,12 +68,22 @@ Run the [offline lifecycle lab](./labs/README.md) to see deterministic output, i
 
 A temporary release flag needs an owner, expiry or migration milestone, acceptance criteria, tests for both states and a reviewed removal change. CI can report overdue flags. Long-lived operational switches have different lifecycle requirements; flags do not replace authorization. See [Feature Toggles](https://martinfowler.com/articles/feature-toggles.html).
 
-## Sources and related resources
+<a id="sources-and-related-resources"></a>
+## 📎 See Also & Sources
 
 [Go defer](https://go.dev/blog/defer-panic-and-recover) · [Rust ownership](https://doc.rust-lang.org/stable/book/ch04-01-what-is-ownership.html) · [Issue-to-release workflow](development-workflow.md)
 
-[Python tempfile](https://docs.python.org/3/library/tempfile.html) · [Python atexit](https://docs.python.org/3/library/atexit.html) · [NIST SSDF](https://csrc.nist.gov/projects/ssdf) · [Digital forensics](../IncidentResponse/Digital-Forensics/README.md) · [Reverse engineering](../ReverseEngineering/README.md) · [OPSEC](../OPSEC/README.md) · [Rust](Rust/README.md) · [Templates](templates/README.md)
+- [Python tempfile](https://docs.python.org/3/library/tempfile.html)
+- [Python atexit](https://docs.python.org/3/library/atexit.html)
+- [NIST SSDF](https://csrc.nist.gov/projects/ssdf)
+- [Digital forensics](../IncidentResponse/Digital-Forensics/README.md)
+- [Reverse engineering](../ReverseEngineering/README.md)
+- [OPSEC](../OPSEC/README.md)
+- [Rust](Rust/README.md)
+- [Templates](templates/README.md)
 
 ---
 
-[Programming Hub](README.md) | [Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

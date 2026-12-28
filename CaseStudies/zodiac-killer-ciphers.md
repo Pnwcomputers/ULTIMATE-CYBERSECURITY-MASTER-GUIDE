@@ -95,7 +95,8 @@ flowchart TD
 
 A team receives a short, symbol-based message that may relate to a threat. Decide: what you would preserve (originals, envelopes, scans), who may work on copies, how you would evaluate claimed solutions from the public, and what evidence would make you accept one. Write a short decision record. Use invented ciphertext only.
 
-## Related Guides & Comparisons
+<a id="related-guides--comparisons"></a>
+## 📎 See Also
 
 - [How Z408 & Z340 Were Broken](../Cryptography/Classical/zodiac-ciphers.md), the full cryptographic walkthrough
 - [Mary, Queen of Scots](../Cryptography/Classical/mary-queen-of-scots.md), another historical cipher solved centuries later with computing and collaboration
@@ -114,4 +115,6 @@ A team receives a short, symbol-based message that may relate to a threat. Decid
 
 ---
 
-[Back To Historical Collection](./history-of-cybersecurity.md) · [Case Studies](./README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

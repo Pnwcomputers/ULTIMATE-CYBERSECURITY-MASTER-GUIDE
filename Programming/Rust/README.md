@@ -4,8 +4,6 @@
 [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
 <!-- /section-navigation -->
 
-**Development resources:** [Programming Techniques & Code Lifecycle](../development-techniques.md) · [Debugging, Testing & Secure Delivery](../testing-and-delivery.md) · [CLI & Reproducible Development Environments](../development-environment.md) · [Program Lifecycle & Self-Cleanup](../program-lifecycle-and-cleanup.md).
-
 <div align="center">
 
 **Memory-Safe Systems Programming For Defenders, Tool Builders & Analysts**
@@ -20,18 +18,18 @@
 
 ---
 
-Rust is a compiled systems language that uses [ownership and borrowing](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html) to enforce memory-safety rules without a garbage collector. Safe Rust prevents data races, but not all race conditions; invalid checked indexing can cause a runtime panic rather than a compile-time error. See the [Rustonomicon on races](https://doc.rust-lang.org/nomicon/races.html) and [Rust Reference on panics](https://doc.rust-lang.org/stable/reference/panic.html). This section explains those guarantees, dependency risks, secure development, tool use and the tested [lab workspace](./labs/README.md). Unsafe code and unsound foreign interfaces must uphold their own safety contracts.
-
 > [!NOTE]
 > **Scope:** Rust removes whole classes of memory-safety bugs from *safe* code. It does not remove logic flaws, denial-of-service panics, supply-chain risk or bugs inside `unsafe` blocks. Treat "written in Rust" as one control among many, never as a security verdict.
-
-![Rust security map: language guarantees, toolchain and crate ecosystem feeding defensive tools, network platforms, assessment tools and adversary malware](../../assets/diagrams/rust-security-ecosystem-map.svg)
-
-*Original conceptual overview. Tool placement is illustrative; check each project's own documentation for its current scope and maintenance status.*
 
 ## 🎯 Purpose
 
 Give security practitioners a source-linked path from "what is Rust?" to building, auditing and reversing Rust software, connected to the rest of this guide.
+
+Rust is a compiled systems language that uses [ownership and borrowing](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html) to enforce memory-safety rules without a garbage collector. Safe Rust prevents data races, but not all race conditions; invalid checked indexing can cause a runtime panic rather than a compile-time error. See the [Rustonomicon on races](https://doc.rust-lang.org/nomicon/races.html) and [Rust Reference on panics](https://doc.rust-lang.org/stable/reference/panic.html). This section explains those guarantees, dependency risks, secure development, tool use and the tested [lab workspace](./labs/README.md). Unsafe code and unsound foreign interfaces must uphold their own safety contracts.
+
+![Rust security map: language guarantees, toolchain and crate ecosystem feeding defensive tools, network platforms, assessment tools and adversary malware](../../assets/diagrams/rust-security-ecosystem-map.svg)
+
+*Original conceptual overview. Tool placement is illustrative; check each project's own documentation for its current scope and maintenance status.*
 
 ## ⚙️ Function
 
@@ -62,19 +60,19 @@ Readers should be able to:
 - Evaluating Rust-based tools such as YARA-X, Hayabusa, Chainsaw or RustScan before deployment.
 - Answering memory-safety roadmap questions from leadership or auditors.
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
-| Section | Open |
-|---|---|
-| Guide Collection | [Explore The Guides](#explore-the-guides) |
-| Evidence | [Why Rust Matters To Security](#why-rust-matters-to-security) |
-| First Steps | [Quick Start](#quick-start) |
-| Learning Paths | [Choose Your Path](#choose-your-path) |
-| Related Sections | [Where This Fits In The Master Guide](#where-this-fits-in-the-master-guide) |
-| Further Study | [Learning Resources](#learning-resources) |
-| Verification & Contributions | [Validation & Contribution Notes](#validation--contribution-notes) |
+- [Explore The Guides](#-explore-the-guides)
+- [Why Rust Matters To Security](#-why-rust-matters-to-security)
+- [Quick Start](#-quick-start)
+- [Choose Your Path](#-choose-your-path)
+- [Where This Fits In The Master Guide](#-where-this-fits-in-the-master-guide)
+- [Learning Resources](#-learning-resources)
+- [Validation & Contribution Notes](#-validation--contribution-notes)
+- [See Also](#-see-also)
 
-## Explore The Guides
+<a id="explore-the-guides"></a>
+## 📂 Explore The Guides
 
 | Guide | What You Will Learn |
 |---|---|
@@ -85,7 +83,8 @@ Readers should be able to:
 | [Rust Security Project Ideas](./project-ideas.md) | Starter to capstone projects, each mapped to a guide in this repository, with suggested crates and safety boundaries |
 | [Hands-On Rust Security Labs](./labs/README.md) | Four tested offline tools: SSH log triage, file entropy & header inspection, loopback listener audit, SHA-256 evidence manifests |
 
-## Why Rust Matters To Security
+<a id="why-rust-matters-to-security"></a>
+## 💡 Why Rust Matters To Security
 
 | Evidence | Source |
 |---|---|
@@ -98,7 +97,8 @@ Readers should be able to:
 
 Details and caveats, including the first CVE in kernel Rust code, are in [Rust Fundamentals For Security](./rust-fundamentals-for-security.md#memory-safety-what-rust-prevents--what-it-does-not).
 
-## Quick Start
+<a id="quick-start"></a>
+## ⚡ Quick Start
 
 Install the toolchain with [rustup](https://rustup.rs/). On Windows, run `rustup-init.exe` from the same site; it also needs the Microsoft C++ build tools. Then build and test the labs:
 
@@ -112,7 +112,8 @@ cargo test --workspace --locked
 cargo run -p log-triage -- fixtures/synthetic-ssh-auth.txt
 ```
 
-## Choose Your Path
+<a id="choose-your-path"></a>
+## 🧭 Choose Your Path
 
 | Goal | Suggested Sequence |
 |---|---|
@@ -123,7 +124,8 @@ cargo run -p log-triage -- fixtures/synthetic-ssh-auth.txt
 | Malware analyst | [Rust Malware & RE](./rust-in-security-tooling.md#rust-malware--reverse-engineering) → [Entropy Lab](./labs/README.md#lab-2-entropy--header-inspector) → [REMnux Guide](../../ReverseEngineering/remnux-malware-analysis-guide.md) |
 | Security leadership | [Why Rust Matters](#why-rust-matters-to-security) → [What Rust Does Not Prevent](./rust-fundamentals-for-security.md#memory-safety-what-rust-prevents--what-it-does-not) → [Supply-Chain Controls](./cargo-crates-and-supply-chain.md#supply-chain-controls) |
 
-## Where This Fits In The Master Guide
+<a id="where-this-fits-in-the-master-guide"></a>
+## 🧩 Where This Fits In The Master Guide
 
 This section **complements** existing material rather than repeating it:
 
@@ -133,7 +135,8 @@ This section **complements** existing material rather than repeating it:
 - [YARA-X Rule Lab](../../ReverseEngineering/yara-x-rule-lab.md): a Rust-based scanner in practice.
 - [Algorithms](../../Algorithms/README.md): the entropy, hashing and sliding-window ideas the labs implement.
 
-## Learning Resources
+<a id="learning-resources"></a>
+## 📚 Learning Resources
 
 | Resource | Use It For |
 |---|---|
@@ -148,15 +151,16 @@ This section **complements** existing material rather than repeating it:
 | [Rust Security Policy](https://www.rust-lang.org/policies/security) | Reporting vulnerabilities in Rust itself |
 | [RustSec Advisory Database](https://rustsec.org/) | Known vulnerabilities in published crates |
 
-## Validation & Contribution Notes
+<a id="validation--contribution-notes"></a>
+## ✅ Validation & Contribution Notes
 
 Lab code was compiled, linted with Clippy (`-D warnings`) and tested (25 tests passing) with Rust 1.100.1 on Windows 11. `cargo-audit` and `cargo-deny` were run against the lab lockfile. Results are recorded in the [lab verification record](./labs/README.md#verification-record). The proposed [Rust labs workflow](../../.github/workflows/rust-labs.yml) repeats the build on Linux.
 
 **Editorial preparation:** December 4, 2026. External sources were opened and checked while drafting. Tool versions and project status change quickly, so re-verify links, versions and maintenance status before relying on them. No production deployment is implied. Defined terms: [Rust & Memory-Safe Development glossary](../../GLOSSARY.md#rust--memory-safe-development).
 
----
+## 📎 See Also
 
-[Programming Hub](../README.md) | [Main Index](../../README.md) | [Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+- **Development resources:** [Programming Techniques & Code Lifecycle](../development-techniques.md) · [Debugging, Testing & Secure Delivery](../testing-and-delivery.md) · [CLI & Reproducible Development Environments](../development-environment.md) · [Program Lifecycle & Self-Cleanup](../program-lifecycle-and-cleanup.md).
 
 ---
 

@@ -34,7 +34,8 @@ SRE practice. It is not a reproduction of any commercial book.
 
 ---
 
-## Table of contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
 - [Part I: Getting Started](#part-i-getting-started)
   - [Chapter 1: Introduction to Disassembly](#chapter-1-introduction-to-disassembly)
@@ -65,7 +66,7 @@ SRE practice. It is not a reproduction of any commercial book.
   - [Chapter 22: Patching Binaries](#chapter-22-patching-binaries)
   - [Chapter 23: BSim and Other Comparison Tools](#chapter-23-bsim-and-other-comparison-tools)
 - [Appendix: Ghidra for IDA Users](#appendix-ghidra-for-ida-users)
-- [Official sources](#official-sources)
+- [References](#-references)
 
 ---
 
@@ -1419,7 +1420,8 @@ GhidraClass exercise, or a public corpus with a clear license).
 
 ---
 
-## Official sources
+<a id="official-sources"></a>
+## 📚 References
 
 - Ghidra source and releases: [github.com/NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra)
 - Getting Started (versioned with the tree): [GhidraDocs/GettingStarted.md](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md)
@@ -1430,7 +1432,8 @@ GhidraClass exercise, or a public corpus with a clear license).
 - Server: `server/svrREADME.html` inside a release
 - In-app Help remains authoritative for UI labels on *your* build
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Reverse Engineering section index](./README.md)
 - [LEGAL.md](../LEGAL.md)
@@ -1444,4 +1447,7 @@ GhidraClass exercise, or a public corpus with a clear license).
 - [vx-underground: Malware Research Library](./vx-underground.md)
 
 ---
-[Back to Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

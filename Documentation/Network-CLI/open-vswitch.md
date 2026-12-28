@@ -104,7 +104,8 @@ The database holds the desired state. `ovs-vsctl` applies all the commands in on
 - Exact argument forms of the `ovs-appctl` commands on versions before 4.0.
 - OVN, DPDK and hardware-offload behavior.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [ovs-vsctl(8)](https://www.openvswitch.org/support/dist-docs/ovs-vsctl.8.txt)
 - [ovs-ofctl(8)](https://www.openvswitch.org/support/dist-docs/ovs-ofctl.8.txt)
@@ -115,11 +116,15 @@ The database holds the desired state. `ovs-vsctl` applies all the commands in on
 - [FAQ: using OpenFlow](https://docs.openvswitch.org/en/latest/faq/openflow/)
 - [Releases](https://docs.openvswitch.org/en/latest/faq/releases/)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Proxmox VE](proxmox-ve.md), which can use Open vSwitch bridges, and [Linux networking](linux-networking.md)
 - [VLAN playbook](troubleshooting/vlan.md) · [Connectivity playbook](troubleshooting/connectivity.md)
 - [Practice labs](labs/README.md), where Mininet builds Open vSwitch topologies
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

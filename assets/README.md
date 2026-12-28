@@ -1,5 +1,7 @@
 <a id="diagram-and-image-asset-index"></a>
-# Diagram & Image Asset Index
+<a id="diagram--image-asset-index"></a>
+
+# 🖼️ Diagram & Image Asset Index
 
 <!-- section-navigation -->
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
@@ -18,7 +20,33 @@
 
 ---
 
-**Start here**
+## 🎯 Purpose
+
+Index of the diagrams and images used across the guides, so a figure can be found, reused and kept accurate.
+
+This folder stores diagrams as shared assets. Embed them in the **topic guide where they clarify a specific procedure** rather than repeating the same figure across multiple unrelated README pages. Captions should identify a diagram as conceptual when it does not describe a validated PNWC deployment.
+
+## ⚙️ Function
+
+Lists each visual with the guide that uses it, grouped by the topic or update that added it.
+
+## 🏆 Goal
+
+Keep one shared copy of every figure, placed where it explains a specific procedure and labelled as conceptual when it is not live evidence.
+
+## 📋 When To Use
+
+- Looking for an existing diagram before drawing a new one
+- Finding which guide uses an image
+- Adding or replacing a figure
+
+## 📑 Table Of Contents
+
+- [Start Here](#-start-here)
+- [Visual Catalog](#️-visual-catalog)
+- [See Also](#-see-also)
+
+## 🚀 Start Here
 
 | Resource | Best for |
 |---|---|
@@ -27,14 +55,11 @@
 | [Image placement notes](./imageplacement.md) | Where diagrams are used |
 | [Visual audit record](../Repo-Reports/audits/VISUAL-AUDIT-2026-11-02.md) | Historical inventory and limitations |
 
-
 _Visual placements updated 2026-11-25. Figures show conceptual examples unless their captions identify live evidence._
 
-Return to [the main guide](../README.md) or [the visual reference notes](./imageplacement.md).
+## 🖼️ Visual Catalog
 
-This folder stores diagrams as shared assets. Embed them in the **topic guide where they clarify a specific procedure** rather than repeating the same figure across multiple unrelated README pages. Captions should identify a diagram as conceptual when it does not describe a validated PNWC deployment.
-
-## Historical Security Literature Visuals
+### Historical Security Literature Visuals
 
 | Diagram | Embedded Guide |
 |---|---|
@@ -42,7 +67,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Explicit trust-boundary policy model](./diagrams/stn-trust-boundaries.svg) | [Reproducible offline labs](../CaseStudies/Stealing-the-Network/reproducible-labs.md) |
 | [Comparative evidence workflow](./diagrams/stn-evidence-comparison.svg) | [Foundational reading & incidents](../CaseStudies/Stealing-the-Network/foundational-reading-and-incidents.md) |
 
-## Network Architecture & Configuration Visuals
+### Network Architecture & Configuration Visuals
 
 | Diagram | Embedded Guide |
 |---|---|
@@ -59,7 +84,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Hotel, healthcare & education networks](./diagrams/network-industry-institutional.svg) | [Specialized industry networks](../Documentation/Network-Architecture/specialized-industries.md) |
 | [Industrial OT, fiber ISP & WISP](./diagrams/network-industry-provider-ot.svg) | [Specialized industry networks](../Documentation/Network-Architecture/specialized-industries.md) |
 
-## Portable Device & Privacy Diagrams
+### Portable Device & Privacy Diagrams
 
 | Guide | Diagram | Focus |
 |---|---|---|
@@ -69,7 +94,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Portable device SD data](../Documentation/portable-device-sd-data.md) | [Portable device data paths](./diagrams/portable-device-data-paths.svg) | Local storage and export destinations |
 | [Five, Nine & Fourteen Eyes](../OPSEC/five-nine-fourteen-eyes.md) | [Alliance rings & related forums](./diagrams/opsec-five-nine-fourteen-eyes.svg) | Who shares signals intelligence, and what that means for privacy choices |
 
-## Automation & Identity Telemetry Visuals
+### Automation & Identity Telemetry Visuals
 
 | Diagram | Embedded guide |
 |---|---|
@@ -77,7 +102,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Identity telemetry coverage and readback](./diagrams/identity-logs-coverage-readback.svg) | [Identity Log Sources](../Cloud/Identity/identity-log-sources.md): distinguish collection configuration from verified delivery. |
 | [Windows host and guest tool placement](./diagrams/windows-workstation-tool-placement.svg) | [Windows Security Workstation](../Homelab/windows-security-workstation.md): distinguish host tools, guest isolation and controlled exports. |
 
-## Cable & Drive Assessment Visuals
+### Cable & Drive Assessment Visuals
 
 | Diagram | Embedded guide |
 |---|---|
@@ -88,7 +113,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [USB cable and blocker data paths](./diagrams/usb-blocker-data-paths.svg) | [Wiring and data cables](../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables) |
 | [Drive acquisition decision paths](./diagrams/drive-assessment-paths.svg) | [Drive Assessment & Forensic Write Blocking](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) |
 
-## Programming Section Visuals
+### Programming Section Visuals
 
 | Diagram | Embedded guide |
 |---|---|
@@ -99,7 +124,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Four kinds of work](./diagrams/programming-security-uses-map.svg) | [Security & Operations Uses](../Programming/security-and-operations-uses.md) |
 | [Common anatomy of a program](./diagrams/programming-common-anatomy.svg) | [Common Traits](../Programming/common-traits.md) |
 
-## Cabling Section Visuals
+### Cabling Section Visuals
 
 | Diagram | Embedded guide |
 |---|---|
@@ -119,7 +144,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Amplifier placement](./diagrams/cabling-amplifier-placement.svg) | [Power, Signal Loss & Amplification](../Cabling/power-signal-loss-and-amplification.md) |
 | [Installation environments](./diagrams/cabling-installation-environments.svg) | [Installation Environments](../Cabling/installation-environments.md) |
 
-## Circuit Design Visuals
+### Circuit Design Visuals
 
 | Diagram | Embedded guide & purpose |
 |---|---|
@@ -128,7 +153,7 @@ This folder stores diagrams as shared assets. Embed them in the **topic guide wh
 | [Two-board logger placement](./diagrams/kicad-logger-board-partition.svg) | [KiCad two-board tutorial](../HardwareHacking/CircuitDesign/README.md#tutorial-3--split-the-logger-into-a-baseboard--a-front-panel) illustrates functional placement and a keyed interconnect. |
 | [Battery sense divider & ADC filter](./diagrams/adc-battery-sense.svg) | [Circuit Design](../HardwareHacking/CircuitDesign/README.md) shows voltage scaling, input filtering and ADC settling. |
 
-## Algorithms & Cryptography Visual Guides
+### Algorithms & Cryptography Visual Guides
 
 These six original SVG diagrams use descriptive alternative text, avoid external fonts/scripts, and distinguish conceptual examples from validated product implementations.
 
@@ -141,7 +166,8 @@ These six original SVG diagrams use descriptive alternative text, avoid external
 | [Detection & Evaluation](./diagrams/algorithms-detection-evaluation-pipeline.svg) | [Detection algorithms](../Algorithms/detection-and-recommendations.md): sensor visibility, matching, scoring and verification |
 | [Search, Indexing & Ranking](./diagrams/algorithms-search-index-ranking.svg) | [Search & indexing](../Algorithms/search-sorting-and-indexing.md): finding candidates versus ranking or validating truth |
 
-## NanoVNA Cable Distance, SWR and Smith Chart Visuals
+<a id="nanovna-cable-distance-swr-and-smith-chart-visuals"></a>
+### NanoVNA Cable Distance, SWR & Smith Chart Visuals
 
 | Diagram | Embedded guide |
 |---|---|
@@ -149,7 +175,7 @@ These six original SVG diagrams use descriptive alternative text, avoid external
 | [SWR at two reference impedances](./diagrams/nanovna-swr-reference-impedance.svg) | [NanoVNA special cases](../SDR/nanovna/10-antenna-types-and-special-cases.md#105--75-ohm-antennas-on-a-50-ohm-instrument) |
 | [50 Ω Smith chart marker positions](./diagrams/nanovna-smith-chart-marker-positions.svg) | [NanoVNA RF fundamentals](../SDR/nanovna/02-rf-fundamentals.md#25-the-smith-chart) |
 
-## Additional Guide Diagrams
+### Additional Guide Diagrams
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
@@ -181,14 +207,16 @@ These six original SVG diagrams use descriptive alternative text, avoid external
 | [Wireless capture mode boundaries](./diagrams/wifi-capture-mode-boundaries.svg) | [Aircrack-ng commands](../Documentation/Aircrack-ng_Commands.md) | Separates receive-only observation, active radio interactions and offline analysis |
 | [MITM path and TLS trust boundaries](./diagrams/mitm-path-and-tls-boundaries.svg) | [MITM detection playbook](../Documentation/mitm-detection-prevention.md#data-integrity--encryption-boundaries) | Shows what an on-path intermediary can observe and the trust failures that expose payloads |
 
-## Wardriving Device Roles and Data Paths
+<a id="wardriving-device-roles-and-data-paths"></a>
+### Wardriving Device Roles & Data Paths
 
 | Diagram | Embedded guide & teaching goal |
 |---|---|
 | [Biscuit hardware and data roles](./diagrams/biscuit-hardware-and-data-roles.svg) | [Biscuit](../Wardriving/biscuit.md): distinguishes single-C5 models, Pro/Ultra multi-MCU hardware, phone-provided location, and optional Node roles |
 | [Scout Lite capture and upload modes](./diagrams/sigroam-scout-lite-data-paths.svg) | [SigRoam + Scout Lite](../Wardriving/sigroam-scout-lite.md): separates dedicated SigRoam and Marauder firmware, their local CSV storage, and optional upload paths |
 
-## Evidence Collection and Release Verification
+<a id="evidence-collection-and-release-verification"></a>
+### Evidence Collection & Release Verification
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
@@ -197,14 +225,16 @@ These six original SVG diagrams use descriptive alternative text, avoid external
 | [Supply-chain attestation layers](./diagrams/supply-chain-attestation-layers.svg) | [Software supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md#attestations-verification-and-policy-are-separate) | Separates artifact subject binding and signer verification from policy checks on provenance claims |
 | [Unified visibility evidence sources](./diagrams/unified-visibility-evidence-sources.svg) | [Unified network visibility](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md#reference-topology) | Compares wireless observations, wired traffic and device inventory before correlation |
 
-## Processing Cadence and Assessment Decisions
+<a id="processing-cadence-and-assessment-decisions"></a>
+### Processing Cadence & Assessment Decisions
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
 | [Processing cadence timeline](./diagrams/data-processing-cadence-timeline.svg) | [Data engineering fundamentals](../Data-Engineering/Phase1/data_engineering_fundamentals.md#5-batch-micro-batch-and-streaming) | Compares how the same arrivals are grouped and processed |
 | [Assessment finding and retest decisions](./diagrams/assessment-finding-retest-disposition.svg) | [Assessment findings lifecycle](../PlayBooks/assessment-findings-lifecycle.md#end-to-end-case-process) | Separates retest evidence from acceptance of residual risk |
 
-## Sampling, Memory and Evidence Handling
+<a id="sampling-memory-and-evidence-handling"></a>
+### Sampling, Memory & Evidence Handling
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
@@ -212,14 +242,16 @@ These six original SVG diagrams use descriptive alternative text, avoid external
 | [Python processing and memory bounds](./diagrams/python-processing-memory-bounds.svg) | [Python data processing](../Data-Engineering/Phase1/python_data_processing.md#1-stream-do-not-load) | Shows where records accumulate and where incremental processing releases them |
 | [Dionaea event and sample boundaries](./diagrams/dionaea-event-and-sample-boundaries.svg) | [Dionaea](../IncidentResponse/HoneyPot/dionaea.md) | Separates monitoring metadata from quarantined untrusted files |
 
-## Wireless Observation and Rule Verification
+<a id="wireless-observation-and-rule-verification"></a>
+### Wireless Observation & Rule Verification
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
 | [BLE passive and active scanning](./diagrams/ble-passive-and-active-scan-evidence.svg) | [BLE scanning and privacy](../Documentation/bluetooth-passive-scanning-sniffing.md#ble-advertising-vs-scan-responses) | Shows when a scanner may transmit and receive additional advertising data |
 | [Wazuh rule validation stages](./diagrams/wazuh-synthetic-rule-validation-stages.svg) | [Wazuh synthetic rule validation](../Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md) | Connects the offline, manager and end-to-end tests to the evidence each provides |
 
-## Setup and Capability Readback
+<a id="setup-and-capability-readback"></a>
+### Setup & Capability Readback
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
@@ -228,14 +260,15 @@ These six original SVG diagrams use descriptive alternative text, avoid external
 | [OpenClaw Gateway trust boundary](./diagrams/openclaw-gateway-trust-boundary.svg) | [OpenClaw setup](../AI/OpenClaw/README.md#gateway-trust-boundary) | Distinguishes mutually trusting shared use from adversarial-user isolation |
 | [Cyberdeck qualification evidence gate](./diagrams/cyberdeck-qualification-evidence-gate.svg) | [Cyberdeck acceptance tests](../Cyberdeck/docs/ACCEPTANCE_TESTS.md#completion-definitions) | Connects pass criteria and evidence to capability claims |
 
-## Computing Setup and Shell Verification
+<a id="computing-setup-and-shell-verification"></a>
+### Computing Setup & Shell Verification
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
 | [Preserving a working CM4 image](./diagrams/uconsole-cm4-preserve-working-image.svg) | [CM4 first-boot audit](../uConsole/CM4-SETUP.md) | Distinguishes whole-device recovery, read-only preflight and optional configuration archives |
 | [Bash pipeline exit status](./diagrams/bash-pipeline-exit-status.svg) | [CLI field reference](../Documentation/devhints-cli-field-reference.md#1-shell-and-bash-safety-checks) | Shows where a successful final stage can mask an earlier failure |
 
-## Secure Data Pipeline Operations
+### Secure Data Pipeline Operations
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
@@ -243,13 +276,13 @@ These six original SVG diagrams use descriptive alternative text, avoid external
 | [Ansible deployment and verification](./diagrams/secure-pipeline-ansible-canary.svg) | [Ansible deployment](../Data-Engineering/data_pipelines.md#9-automate-deployments-with-ansible) | Shows target selection, limited preview, application, and independent verification |
 | [Trace an event through the pipeline](./diagrams/secure-pipeline-event-readback.svg) | [Integrated pipeline](../Data-Engineering/data_pipelines.md#10-build-the-integrated-pipeline) | Shows how to reconcile a synthetic event across processing and sink persistence |
 
-## Container Operations
+### Container Operations
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
 | [Compose change review](./diagrams/docker-compose-change-review.svg) | [Docker CLI Operations](../ContainerSecurity/docker-cli-operations-reference.md#docker-compose) | Connects target selection, model validation, dry run and post-change health checks |
 
-## Honeypot, Streaming, Recovery & Authorization Illustrations
+### Honeypot, Streaming, Recovery & Authorization Illustrations
 
 These are editable SVG reference diagrams embedded within the relevant chapter. They distinguish source-supported architecture from unverified production operation.
 
@@ -261,7 +294,7 @@ These are editable SVG reference diagrams embedded within the relevant chapter. 
 | [RPO/RTO & Recovery Timeline](./diagrams/recovery-point-rpo-rto-replay-timeline.svg) | [Backup, Replay & Disaster Recovery](../Data-Engineering/Phase3/data_recovery_replay.md) | Distinguish trusted backup point, retained changes, restore time and verified cutover |
 | [Web Application Authorization Matrix](./diagrams/webapp-object-authorization-role-matrix.svg) | [Web Application Testing Methodology](../WebAppSecurity/methodology.md) | Horizontal ownership checks, vertical privileges and server-side subject-object-action decisions |
 
-## Proxmox Honeynet, Endpoint Telemetry & Lineage Diagrams
+### Proxmox Honeynet, Endpoint Telemetry & Lineage Diagrams
 
 | Diagram | Embedded Guide | Why It Helps |
 |---|---|---|
@@ -269,7 +302,7 @@ These are editable SVG reference diagrams embedded within the relevant chapter. 
 | [osquery Interactive vs Scheduled Results](./diagrams/osquery-interactive-scheduled-siem-flow.svg) | [Linux osquery Deployment](../IncidentResponse/Endpoint-Visibility/Linux/osquery.md) | Differentiates interactive snapshots, scheduled differential results, logger and SIEM visibility |
 | [Dataset / Job / Run Lineage & Access](./diagrams/data-lineage-job-run-access-boundaries.svg) | [Data Governance & Lineage](../Data-Engineering/Phase3/data_governance_lineage.md) | Multi-input transformations, run provenance, restricted outputs and controls outside graph |
 
-## RAG, Agent Reliability & Pipeline Observability Diagrams
+### RAG, Agent Reliability & Pipeline Observability Diagrams
 
 | Diagram | Embedded Guide | Reference Concept |
 |---|---|---|
@@ -278,7 +311,7 @@ These are editable SVG reference diagrams embedded within the relevant chapter. 
 | [Agent Ambiguous-Write Reconciliation](./diagrams/ai-agent-ambiguous-write-reconciliation.svg) | [AI Reliability & Failure Recovery](../AI/agent-reliability-and-recovery.md) | Durable state, verified outcome, uncertainty and safe retry with idempotency key |
 | [Pipeline Observability & Reconciliation](./diagrams/pipeline-observability-reconciliation-slo.svg) | [Pipeline Observability & Reliability](../Data-Engineering/Phase3/pipeline_observability.md) | Production/processing/consumer telemetry, reconciliation, actionable alerts and service objectives |
 
-## RF Measurement, Honeypot Deployment & OSINT Workstation Diagrams
+### RF Measurement, Honeypot Deployment & OSINT Workstation Diagrams
 
 | Image | Embedded Guide | Source-Checked Boundary |
 |---|---|---|
@@ -286,7 +319,7 @@ These are editable SVG reference diagrams embedded within the relevant chapter. 
 | [T-Pot Hive, Sensor & Administration](./diagrams/tpot-hive-sensor-management-boundaries.svg) | [T-Pot Deployment](../IncidentResponse/HoneyPot/tpot.md) | Decoy ingress and local sensor logs, optional Hive aggregation, isolated management and community sharing |
 | [Tsurugi OSINT Image & Evidence Flow](./diagrams/tsurugi-osint-image-provenance-case-flow.svg) | [Tsurugi Linux OSINT Workstation](../OSINT/TSURUGI_LINUX_OSINT_GUIDE.md) | Official image, verified signed digest, isolated workstation, case-original evidence and reporting |
 
-## Spacecraft Architecture Visual
+### Spacecraft Architecture Visual
 
 | Diagram | Embedded guide |
 |---|---|
@@ -301,7 +334,7 @@ These are editable SVG reference diagrams embedded within the relevant chapter. 
 | [NanoVNA S11/S21 Calibration Planes](./diagrams/nanovna-s11-s21-calibration-plane.svg) | [NanoVNA Calibration & Reference Planes](../SDR/nanovna/03-calibration.md) | OPEN/SHORT/LOAD on S11 plane and separate instrument-specific S21 calibration |
 | [DIY HTTP Decoy JSONL → Wazuh](./diagrams/diy-http-honeypot-jsonl-wazuh-safe-path.svg) | [Minimal HTTP Honeypot Lab](../IncidentResponse/HoneyPot/diy-sensor-lab.md) | Lab-only request metadata capture, 404 response, JSONL localfile and optional Wazuh forwarding |
 
-## Elastic, Flight Software, Mobile Linux & ETL/ELT Diagrams
+### Elastic, Flight Software, Mobile Linux & ETL/ELT Diagrams
 
 | Image | Embedded Guide | Verified Learning Objective |
 |---|---|---|
@@ -311,86 +344,90 @@ These are editable SVG reference diagrams embedded within the relevant chapter. 
 | [UserLAnd Android Permission Boundary](./diagrams/userland-android-proot-capability-boundaries.svg) | [UserLAnd Linux on Android](../Mobile/UserLAnd/readme.md) | Distinguishes no-root Linux userspace tools from unavailable host kernel/raw-radio privileges |
 | [ETL Versus ELT Data Paths](./diagrams/etl-vs-elt-transform-privacy-and-replay.svg) | [ETL & ELT Pipeline Design](../Data-Engineering/Phase1/etl_elt_pipeline_design.md) | Preload vs in-destination transforms, and why raw retention and security are independent choices |
 
-## Promptfoo Red-Team Evaluation Data Paths
+### Promptfoo Red-Team Evaluation Data Paths
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [Promptfoo red-team provider data paths](./diagrams/promptfoo-redteam-provider-data-paths.svg) | [LLM and Agent Security Evaluations with Promptfoo](../AI/llm-security-evaluation-promptfoo.md#practical-evaluation-sequence) | Separates attack generation, target, grader, telemetry, and artifact paths before approved evaluations |
 
-## Nmap AgentFlow Evidence Gates
+### Nmap AgentFlow Evidence Gates
 
 | Diagram | Embedded guide |
 |---|---|
 | [Nmap analysis evidence gates](./diagrams/nmap-agentflow-evidence-gates.svg) | [AnythingLLM Nmap Analyzer](../AI/AnythingLLM/flow-nmap_analyzer.md#flow-information) |
 
-## Breach Exposure Metadata Privacy
+### Breach Exposure Metadata Privacy
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [HIBP metadata privacy workflow](./diagrams/hibp-breach-metadata-privacy-workflow.svg) | [Breach Exposure Check AgentFlow](../AI/AnythingLLM/flow-breacher_check.md#suggested-flow); [Email Account Exposure Review](../AI/AnythingLLM/flow-email_osint.md#authorized-use-and-privacy) | Shows consent, metadata minimization, interpretation limits, and owner-directed next steps for related HIBP account checks |
 
-## Company OSINT Source Confidence & Scope
+### Company OSINT Source Confidence & Scope
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [Company OSINT source confidence and scope](./diagrams/company-osint-source-confidence-scope.svg) | [CompanyOSINT AgentFlow](../AI/AnythingLLM/flow-company_osint.md#scope-and-safeguards) | Separates permitted sources, provenance, organization-only analysis, independent verification, and human scope review |
 
-## GitHub Secrets Redaction and Owner Response
+<a id="github-secrets-redaction-and-owner-response"></a>
+### GitHub Secrets Redaction & Owner Response
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [GitHub secret alert redaction workflow](./diagrams/github-secrets-redaction-owner-response.svg) | [GitHubSecrets AgentFlow](../AI/AnythingLLM/flow-github_secrets.md#scope-and-safety) | Keeps credential values in restricted scanner systems, separates the metadata-only AgentFlow, and leaves verification and response with the authorized owner |
 
-## Vulnerability Report Evidence Review
+### Vulnerability Report Evidence Review
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [Vulnerability report evidence review](./diagrams/vulnerability-report-evidence-review.svg) | [VulnReportGenerator AgentFlow](../AI/AnythingLLM/flow-vulnreport_gen.md#purpose) | Separates evidence status, scoring sources, impact bounds, remediation review, and human approval |
 
-## Domain Reconnaissance Scope and Evidence
+<a id="domain-reconnaissance-scope-and-evidence"></a>
+### Domain Reconnaissance Scope & Evidence
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [Domain reconnaissance scope and evidence flow](./diagrams/domain-recon-scope-evidence-flow.svg) | [DomainRecon AgentFlow](../AI/AnythingLLM/flow-domain_recon.md#purpose) | Separates third-party public-source queries, unverified leads, an optional active HTTP check, and human scope confirmation |
 
-## Offensive AI Engagement Scope and Stop Gates
+<a id="offensive-ai-engagement-scope-and-stop-gates"></a>
+### Offensive AI Engagement Scope & Stop Gates
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [Authorized AI red-team engagement gates](./diagrams/offensive-ai-authorized-engagement-gates.svg) | [Offensive AI](../AI/offensive_ai.md#chapter-2-the-engagement---an-ai-red-teamers-methodology) | Connects written scope, bounded synthetic tests, stop conditions, safe validation, and reporting |
 
-## OpenClaw Use-Case Safety Workflow
+### OpenClaw Use-Case Safety Workflow
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [OpenClaw use-case safety workflow](./diagrams/openclaw-use-case-safety-workflow.svg) | [OpenClaw Use Cases](../AI/OpenClaw/use_cases.md#before-using-a-prompt) | Connects data minimization, channel/scope checks, least-privilege tools, verification, and human approval |
 
-## Context Authority, Evidence & Freshness
+### Context Authority, Evidence & Freshness
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [Context authority, evidence, and freshness](./diagrams/ai-context-authority-evidence-freshness.svg) | [Context Engineering & Memory Management](../AI/context-engineering-and-memory.md#1-understand-the-context-layers) | Separates trusted host policy, untrusted retrieved material, live state, model output, and verified handoff |
 
-## AI Project Workspace Trust and Evidence Boundaries
+<a id="ai-project-workspace-trust-and-evidence-boundaries"></a>
+### AI Project Workspace Trust & Evidence Boundaries
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [AI project workspace trust boundaries](./diagrams/ai-project-workspace-trust-boundaries.svg) | [AI Projects, Notebooks, GPTs, Plugins and Reusable Assistants](../AI/ai-workspaces-notebooks-and-assistants.md#step-1--establish-the-trust-boundary) | Separates project context from host permissions, connected tools, provider data paths, human verification, and evidence handoff |
 
-## AI Flow Readiness & Audit Retention
+### AI Flow Readiness & Audit Retention
 
 | Diagram | Embedded guide | What it explains |
 |---|---|---|
 | [AnythingLLM flow readiness](./diagrams/anythingllm-flow-readiness.svg) | [AnythingLLM Agentflow documentation](../AI/AnythingLLM/README.md#how-to-use-this-documentation) | Pre-save destination review, synthetic testing, and approval before real data |
 | [AI telemetry and audit retention](./diagrams/ai-telemetry-audit-retention-paths.svg) | [AI Agent Observability](../AI/ai-observability-and-auditing.md#reference-architecture) | Diagnostic sampling, audit continuity, and minimized security events |
 
-## Five-Layer Prompt to Evidence Handoff
+### Five-Layer Prompt To Evidence Handoff
 
 | Diagram | Embedded guide | Why it belongs |
 |---|---|---|
 | [Five-layer prompt to evidence handoff](./diagrams/ai-five-layer-prompt-to-evidence-handoff.svg) | [Practical AI Usage and Interaction Guide](../AI/ai-usage-interaction-guide.md#the-five-instruction-layers) | Shows how mission, context, boundaries, execution, and evidence connect to verification, approval, and handoff |
 
-## AI Agent Lanes, Durable Handoffs & Data Execution Gates
+### AI Agent Lanes, Durable Handoffs & Data Execution Gates
 
 | Visual | Embedded Guide | Source-Aligned Concepts |
 |---|---|---|
@@ -399,7 +436,7 @@ These are editable SVG reference diagrams embedded within the relevant chapter. 
 | [Orchestrator Logical Interval & Publish Gate](./diagrams/data-orchestrator-interval-dependency-publish-gates.svg) | [Data Workflow Orchestration](../Data-Engineering/Phase2/workflow_orchestration.md) | DAG dependencies, source versions, ready/blocked states and consumer acceptance |
 | [API Ingestion Cursor, Retry & Reconciliation](./diagrams/api-file-ingest-cursor-retry-reconciliation.svg) | [API & File Ingestion](../Data-Engineering/Phase2/api_file_ingestion.md) | Authenticated source contract, cursor semantics, rate-limit handling and exact batch evidence |
 
-## Agent Loop, Graph & Self-Improvement Visuals
+### Agent Loop, Graph & Self-Improvement Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -410,7 +447,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [Loop to graph](./diagrams/ai-loop-to-graph-correction-and-learning-edges.svg) | [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md#5-when-a-loop-becomes-a-graph) | Fan-out workers, independent verification, correction edge, learning edge and human gate |
 | [Self-improving lesson layers](./diagrams/ai-self-improving-lesson-layers.svg) | [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md#6-self-improving-systems) | Where a lesson belongs: project memory, skill, hook, test or evaluation fixture, with reviewed changes |
 
-## Wireless Frames, BLE Sniffing, AD, Android, Social OSINT & CM5 Recovery
+### Wireless Frames, BLE Sniffing, AD, Android, Social OSINT & CM5 Recovery
 
 | Image | Embedded Guide | Source-Checked Content |
 |---|---|---|
@@ -421,7 +458,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [Social Account Source Provenance](./diagrams/social-osint-account-provenance-verification.svg) | [Social Media OSINT](../OSINT/OSINT_socialmedia.md) | Matching handles and profile images are leads until independently corroborated |
 | [uConsole CM5 Display Recovery](./diagrams/uconsole-cm5-display-diagnostic-recovery.svg) | [CM5 Display Recovery](../uConsole/CM5-DISPLAY-RECOVERY.md) | Exact image, session versus rotation diagnosis, package side effects and hardware validation |
 
-## Network Monitoring, Locksport, WPA Evidence, C5 Wardriving & Hardware Test Bench
+### Network Monitoring, Locksport, WPA Evidence, C5 Wardriving & Hardware Test Bench
 
 These original accessible diagrams are embedded in their canonical chapters and include explicit limitations on capture modes, physical measurements, protocol scope or test evidence.
 
@@ -435,7 +472,7 @@ These original accessible diagrams are embedded in their canonical chapters and 
 | [Thermal soak evidence timeline](./diagrams/hardware-thermal-soak-evidence.svg) | [Thermal monitoring](../HardwareTesting/Manjaro_Intel_TestBench.md#3-thermal-monitoring-and-power-management) | Aligns workload phases, package temperature, busy frequency, and supporting evidence |
 | [File-backed storage benchmark evidence](./diagrams/hardware-storage-benchmark-target-evidence.svg) | [Storage benchmarking with fio](../HardwareTesting/Manjaro_Intel_TestBench.md#10-storage-benchmarking-with-fio) | Verifies the mounted target and records the workload before comparing results |
 
-## VoIP Call Paths, Linux Privilege Risk, Arduino IDE & Threat Intelligence
+### VoIP Call Paths, Linux Privilege Risk, Arduino IDE & Threat Intelligence
 
 | New Diagram | Embedded Guide | Fact-Checked Scope |
 |---|---|---|
@@ -444,7 +481,7 @@ These original accessible diagrams are embedded in their canonical chapters and 
 | [Arduino Board, Port & Bootloader Diagnostics](./diagrams/arduino-ide-board-port-bootloader-diagnostics.svg) | [Arduino IDE Multi-Platform Setup](../Documentation/arduinoIDE.md) | Installed board core, physical USB interface and upload protocol must be diagnosed separately |
 | [OSINT/CTI Source Quality to Detection](./diagrams/osint-cti-source-quality-to-detection.svg) | [OSINT & Threat Intelligence Deep Dive](../Tradecraft/osint-threat-intel.md) | Source provenance, corroboration, time-sensitive IOCs, behavior mapping and detected-outcome evidence |
 
-## Reverse Engineering, Wireless Survey, Account Response & Cyberdeck Diagrams
+### Reverse Engineering, Wireless Survey, Account Response & Cyberdeck Diagrams
 
 Original, editable SVG figures are placed in the relevant guides. Captions distinguish conceptual design from live evidence and link to official sources where available.
 
@@ -456,7 +493,7 @@ Original, editable SVG figures are placed in the relevant guides. Captions disti
 | [Identity Alert Investigation](./diagrams/identity-alert-investigation-evidence-containment.svg) | [Unauthorized Access Playbook](../PlayBooks/unauth_access.md) | Corroborate access events and contextual identity risk before containment |
 | [Cyberdeck Trust Boundaries](./diagrams/cyberdeck-zone-policy-logical-architecture.svg) | [Cyberdeck Public Reference](../Cyberdeck/README.md) | Logical GL.iNet/MikroTik path, intended zones and hardware validation caveat |
 
-## Incident Response Revision 3, AI Auditing, Cryptanalysis, Bash & Firmware
+### Incident Response Revision 3, AI Auditing, Cryptanalysis, Bash & Firmware
 
 These editable original SVGs are embedded in their explanatory chapters and paired with appropriate source references and caveats.
 
@@ -471,7 +508,7 @@ These editable original SVGs are embedded in their explanatory chapters and pair
 | [Safe PDF Reference Use](./diagrams/pdf-safe-reference-use-flow.svg) | [PDF Reference Library](../PDF/README.md#-how-to-use-these-resources) | Provenance, integrity, safe inspection, primary-source checks and qualified citations |
 | [ESP32 Firmware Acceptance Gates](./diagrams/esp32-firmware-board-build-flash-acceptance.svg) | [ESP32 Security Firmware Catalog](../Documentation/esp32-security-firmware-catalog.md) | Chip/board-specific builds, flash layouts, recovery and post-boot qualification |
 
-## Python Reference Safety, Classical Ciphers, Pentoo & Incident Casebook
+### Python Reference Safety, Classical Ciphers, Pentoo & Incident Casebook
 
 Original, editable diagrams embedded directly into the related technical chapters. Their captions distinguish educational models from any untested device/runtime scenario.
 
@@ -482,7 +519,7 @@ Original, editable diagrams embedded directly into the related technical chapter
 | [Pentoo Deployment & Portage Gates](./diagrams/pentoo-gentoo-deployment-profile-safety.svg) | [Pentoo Linux Field Guide](../Tradecraft/pentoo-linux-guide.md) | Distinguishes live image, installed system, Gentoo overlay and hardware validation |
 | [Incident Casebook Evidence and Approval](./diagrams/incident-casebook-scope-evidence-action-approval.svg) | [Operational Playbook Library](../PlayBooks/cybersecurity_playbooks.md) | Correlate event evidence and authority before containment, recovery and notification |
 
-## Repository-Wide Audit & Evidence Diagram
+### Repository-Wide Audit & Evidence Diagram
 
 | Diagram | Embedded Guide | Scope |
 |---|---|---|
@@ -490,7 +527,7 @@ Original, editable diagrams embedded directly into the related technical chapter
 
 This diagram illustrates the **verification method**, not a certification that any individual claim or system was tested. Coverage reports are generated by the [visual audit tool](../tools/audit_visual_coverage.py).
 
-## Newly Embedded Field & Agent Workflow Diagrams
+### Newly Embedded Field & Agent Workflow Diagrams
 
 These figures illustrate the actual decision points in their respective guides; they are not claims of tested hardware, live provider integrations, or completed assessments.
 
@@ -515,7 +552,7 @@ These figures illustrate the actual decision points in their respective guides; 
 | [VLAN forwarding and enforcement](./diagrams/vlan-forwarding-policy-boundaries.svg) | [Network segmentation](../Documentation/network-segmentation-dmz-acl-vlan.md#acl-strategy--secure-defaults) | Locates policy enforcement along the actual traffic path |
 | [Passive IDS Network Visibility](./diagrams/homelab-passive-ids-visibility-mirror-tap.svg) | [Homelab Networking & Isolation](../Homelab/README.md) | Unmanaged switch visibility limitation vs configured managed SPAN; inline TAP is a separate physical option |
 
-## Firmware, Cyberdeck Devices & Virtualization Visuals
+### Firmware, Cyberdeck Devices & Virtualization Visuals
 
 New original technical reference diagrams appear **inside their canonical guides**, with explicit boundaries between source-verified principles, device-specific configuration and untested physical behavior.
 
@@ -526,7 +563,7 @@ New original technical reference diagrams appear **inside their canonical guides
 | [Portable Cyberdeck Device Roles & Artifacts](./diagrams/cyberdeck-portable-device-roles-and-artifacts.svg) | [Cyberdeck Portable Wireless Field Devices](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md) | Flipper external Marauder, standalone boards, alternate Plus2 firmware and separate Pineapple interface |
 | [Virtual Lab Network Isolation Paths](./diagrams/homelab-virtual-network-isolation-paths.svg) | [Complete Homelab Setup](../Homelab/HomeLab_Setup.md) | Virtual internal versus host-only and routed networks; host access, egress and production-risk boundaries |
 
-## AI Project Operations, OSINT Investigations & Wireless Survey Quality
+### AI Project Operations, OSINT Investigations & Wireless Survey Quality
 
 These original SVGs are embedded in the corresponding procedural chapter and distinguish planned actions from completed, observed or independently accepted outcomes.
 
@@ -537,14 +574,14 @@ These original SVGs are embedded in the corresponding procedural chapter and dis
 | [OSINT Fraud Case Source Confidence](./diagrams/osint-fraud-investigation-source-confidence.svg) | [OSINT Investigation Procedures](../OSINT/Playbook/investigation_guide.md) | Registration is not geolocation; search output is not identity; reposts require provenance |
 | [Wardriving Field Quality & Acceptance](./diagrams/wardriving-field-quality-acceptance.svg) | [Wardriving Field Procedure](../Wardriving/field-workflow.md) | Calibration, passive behavior, GPS evidence, explicit STOP and per-case acceptance |
 
-## Live Forensics & SIEM Data-Flow Visuals
+### Live Forensics & SIEM Data-Flow Visuals
 
 | Diagram | Embedded Guide | Source-Checked Scope |
 |---|---|---|
 | [Graylog Ingest, Search & Metadata Roles](./diagrams/graylog-data-node-ingest-architecture.svg) | [Graylog SIEM Guide](../IncidentResponse/SIEM/graylog.md) | Graylog inputs/processing, recommended Data Node or compatible self-managed backend and MongoDB metadata |
 | [Live Response Volatility & Evidence Gates](./diagrams/live-response-volatility-evidence-gates.svg) | [Live Response Collection](../IncidentResponse/Digital-Forensics/LiveData/live_data_collection.md) | Case-dependent volatility, operational safety, original preservation and independent analysis |
 
-## New Workflow & Evidence Visuals
+### New Workflow & Evidence Visuals
 
 Original, accessible SVGs for workflow comprehension. They are **conceptual only**: none certify a specific deployment, vendor rule, collection interface, or completed lab exercise.
 
@@ -558,7 +595,7 @@ Original, accessible SVGs for workflow comprehension. They are **conceptual only
 | [AI-SOC trust & approval boundaries](./diagrams/ai-soc-trust-and-approval-boundaries.svg) | [AI-augmented security operations](../AI/ai-security-operations-workflows.md) | Authenticated intake, schema/evidence boundary, read-only AI, independent review and privileged-action approval |
 | [CTI-to-approved-emulation gates](./diagrams/cti-to-approved-emulation-gates.svg) | [Detailed Purple Team playbook](../PlayBooks/PurpleTeam_Detailed.md) | Independently verify CTI, map ATT&CK, prepare benign controls, obtain human authorization, assess observed evidence |
 
-## PCI DSS Scoping Visual
+### PCI DSS Scoping Visual
 
 Original conceptual scope-classification workflow; this diagram does **not** certify any real CDE or confirm that a service is outside scope.
 
@@ -566,7 +603,8 @@ Original conceptual scope-classification workflow; this diagram does **not** cer
 |---|---|
 | [PCI DSS scope & evidence gates](./diagrams/pci-dss-scoping-boundaries.svg) | [PCI DSS scoping field guide](../Compliance/pci-dss-scoping.md) |
 
-## Security Key And Recovery Visuals
+<a id="security-key-and-recovery-visuals"></a>
+### Security Key & Recovery Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -575,7 +613,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [security key recovery paths](./diagrams/security-key-recovery-paths.svg) | [Guide](../Cryptography/security-keys-passkeys.md) |
 | [security key protocol boundaries](./diagrams/security-key-protocol-boundaries.svg) | [Guide](../Cryptography/security-keys-passkeys.md) |
 
-## Encrypted Storage Visuals
+### Encrypted Storage Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -584,7 +622,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [encrypted storage status questions](./diagrams/encrypted-storage-status-questions.svg) | [Guide](../Cryptography/encrypted-storage.md) |
 | [encrypted storage recovery components](./diagrams/encrypted-storage-recovery-components.svg) | [Guide](../Cryptography/encrypted-storage.md) |
 
-## SDR Fundamentals Visuals
+### SDR Fundamentals Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -597,7 +635,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [sdr fundamentals rate bandwidth](./diagrams/sdr-fundamentals-rate-bandwidth.svg) | [Guide](../SDR/sdr.md) |
 
 <a id="integrated-png-and-svg-diagrams"></a>
-## Fail2Ban Event Response Visuals
+### Fail2Ban Event Response Visuals
 
 Original conceptual flow; actual coverage depends on the configured source, filter, jail thresholds, and action.
 
@@ -605,7 +643,7 @@ Original conceptual flow; actual coverage depends on the configured source, filt
 |---|---|
 | [Fail2Ban event-to-action flow](./diagrams/fail2ban-log-to-action-flow.svg) | [Fail2Ban guide](../IncidentResponse/IDS&IPS/fail2ban.md) |
 
-## Snort Guide Visuals
+### Snort Guide Visuals
 
 Original conceptual map separating Snort 2 and Snort 3 configuration, then passive and inline traffic modes.
 
@@ -613,7 +651,7 @@ Original conceptual map separating Snort 2 and Snort 3 configuration, then passi
 |---|---|
 | [Snort generation and traffic modes](./diagrams/snort-generation-and-traffic-modes.svg) | [Snort guide](../IncidentResponse/IDS&IPS/snort.md) |
 
-## Security Onion Data Flow Visuals
+### Security Onion Data Flow Visuals
 
 Original conceptual topology separating sniffing, sensor processing, event transport, search, packet capture, and analyst access.
 
@@ -621,7 +659,8 @@ Original conceptual topology separating sniffing, sensor processing, event trans
 |---|---|
 | [Security Onion sensor-to-search data flow](./diagrams/security-onion-sensor-to-search-flow.svg) | [Security Onion guide](../IncidentResponse/IDS&IPS/security-onion.md) |
 
-## Kismet And Wazuh Wireless Lab Visuals
+<a id="kismet-and-wazuh-wireless-lab-visuals"></a>
+### Kismet & Wazuh Wireless Lab Visuals
 
 Original conceptual figure separating passive live alerting from optional offline PCAP analysis and case correlation.
 
@@ -629,7 +668,8 @@ Original conceptual figure separating passive live alerting from optional offlin
 |---|---|
 | [Kismet and Wazuh live and offline flows](./diagrams/kismet-wazuh-live-and-offline-flow.svg) | [Wireless intrusion detection lab](../IncidentResponse/IDS&IPS/kismet-wazuh-wireless-lab.md) |
 
-## nzyme And Wazuh Integration Visuals
+<a id="nzyme-and-wazuh-integration-visuals"></a>
+### nzyme & Wazuh Integration Visuals
 
 Original conceptual diagram separating one-shot nzyme actions, local durable collection, Wazuh rule mapping, and optional contextual Kismet comparison.
 
@@ -637,7 +677,7 @@ Original conceptual diagram separating one-shot nzyme actions, local durable col
 |---|---|
 | [nzyme event ingestion into Wazuh](./diagrams/nzyme-wazuh-event-ingestion.svg) | [nzyme + Wazuh integration](../IncidentResponse/IDS&IPS/nzyme-wazuh-integration.md) |
 
-## nzyme Wireless Tap Architecture Visuals
+### nzyme Wireless Tap Architecture Visuals
 
 Original conceptual topology for two band-split WiFi taps sending summarized data to a node and PostgreSQL; channel hopping and regional channel limits remain.
 
@@ -645,7 +685,7 @@ Original conceptual topology for two band-split WiFi taps sending summarized dat
 |---|---|
 | [nzyme band-split tap architecture](./diagrams/nzyme-band-split-tap-architecture.svg) | [DIY WiFi intrusion detection with nzyme](../IncidentResponse/IDS&IPS/nzyme_wids.md) |
 
-## Oscilloscope Measurement Visuals
+### Oscilloscope Measurement Visuals
 
 Original conceptual comparison of analog bandwidth, sample rate, record length, and probe limits. It does not recommend a specific scope model or describe a tested setup.
 
@@ -653,7 +693,7 @@ Original conceptual comparison of analog bandwidth, sample rate, record length, 
 |---|---|
 | [Oscilloscope bandwidth, sampling, and record length](./diagrams/oscilloscope-bandwidth-sampling-record-length.svg) | [Electrical Fundamentals — Oscilloscope Selection](../HardwareHacking/Chapter2.md#oscilloscope-selection-for-hardware-hacking) |
 
-## Electrical Measurement Visuals
+### Electrical Measurement Visuals
 
 Original conceptual shunt-measurement figure; the resistor value depends on target current, allowable voltage drop, power dissipation, and instrument limits.
 
@@ -661,7 +701,7 @@ Original conceptual shunt-measurement figure; the resistor value depends on targ
 |---|---|
 | [Shunt current measurement](./diagrams/shunt-current-measurement.svg) | [Electrical Fundamentals — Shunt Resistors](../HardwareHacking/Chapter2.md#shunt-resistors-for-power-measurement) |
 
-## Hardware Security Assessment Visuals
+### Hardware Security Assessment Visuals
 
 Original conceptual workflow; the exact test method and safe limits depend on the authorized target and its documentation.
 
@@ -669,7 +709,7 @@ Original conceptual workflow; the exact test method and safe limits depend on th
 |---|---|
 | [Hardware security bench workflow](./diagrams/hardware-security-bench-workflow.svg) | [Hardware Hacking overview](../HardwareHacking/README.md#-overview) |
 
-## Integrated Png & Svg Diagrams
+### Integrated PNG & SVG Diagrams
 
 | Image | Used in | Explanation |
 |---|---|---|
@@ -691,7 +731,7 @@ Original conceptual workflow; the exact test method and safe limits depend on th
 | [Encrypted storage boundaries](./encrypted-storage-protection-boundaries.svg) | [Encrypted storage](../Cryptography/encrypted-storage.md#choose-the-right-design) | **New accessible vector figure**, locked versus unlocked data and backup limitations |
 | [Journalist source-data lifecycle](./journalist-source-data-lifecycle.svg) | [Press freedom / source protection](../OPSEC/press-freedom/README.md#mission) | **New accessible vector figure**, preservation holds and approved disposition |
 
-## OPSEC Workstation Visuals
+### OPSEC Workstation Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -700,7 +740,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [opsec vm network choices](./diagrams/opsec-vm-network-choices.svg) | [Guide](../OPSEC/OPSEC_guide.md) |
 | [opsec malware lab boundaries](./diagrams/opsec-malware-lab-boundaries.svg) | [Guide](../OPSEC/OPSEC_guide.md) |
 
-## Docker Operations Visuals
+### Docker Operations Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -710,13 +750,13 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [docker operations image review](./diagrams/docker-operations-image-review.svg) | [Guide](../ContainerSecurity/docker-cli-operations-reference.md) |
 | [docker operations context control](./diagrams/docker-operations-context-control.svg) | [Guide](../ContainerSecurity/docker-cli-operations-reference.md) |
 
-## Memory Forensics Visual
+### Memory Forensics Visual
 
 | Diagram | Embedded guide |
 |---|---|
 | [Volatility evidence triage](./diagrams/volatility-evidence-triage.svg) | [Volatility 3 memory forensics](../IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md#validation-before-triage) |
 
-## Applied Cryptography Visuals
+### Applied Cryptography Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -727,7 +767,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [applied crypto presence verification](./diagrams/applied-crypto-presence-verification.svg) | [Guide](../Cryptography/applied-crypto.md) |
 | [applied crypto authentication records](./diagrams/applied-crypto-authentication-records.svg) | [Guide](../Cryptography/applied-crypto.md) |
 
-## HackRF Guide Visuals
+### HackRF Guide Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -740,14 +780,15 @@ Original conceptual figures; source links and evidence limits appear in the guid
 |  [HackRF audit evidence workflow](./diagrams/hackrf-audit-evidence-workflow.svg) | [Audit playbook](../PlayBooks/HackRFAuditPlayBook.md) — Separates the scoped receive-only survey, IQ interpretation and evidence path from controlled bench transmission  |
 | [hackrf guide bench observation](./diagrams/hackrf-guide-bench-observation.svg) | [Guide](../SDR/hackrf.md) |
 
-## Endpoint Collection and PF Rule Evaluation
+<a id="endpoint-collection-and-pf-rule-evaluation"></a>
+### Endpoint Collection & PF Rule Evaluation
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
 | [Endpoint telemetry and query paths](./diagrams/endpoint-telemetry-query-paths.svg) | [Endpoint Visibility index](../IncidentResponse/Endpoint-Visibility/README.md) | Distinguishes event streams, scheduled query logging, and interactive results |
 | [OpenBSD PF state and rule flow](./diagrams/openbsd-pf-state-and-rule-flow.svg) | [OpenBSD PF guide](../IncidentResponse/Firewalls/openbsd_pf.md) | Shows when PF uses existing state and when ordered filter rules decide the action |
 
-## Sysmon Telemetry Visuals
+### Sysmon Telemetry Visuals
 
 Original conceptual flow of configured events through Windows Event Log to a collector; actual coverage depends on configuration and retention.
 
@@ -755,7 +796,8 @@ Original conceptual flow of configured events through Windows Event Log to a col
 |---|---|
 | [Sysmon telemetry coverage flow](./diagrams/sysmon-telemetry-coverage-flow.svg) | [Windows Sysmon Deployment Guide](../IncidentResponse/Endpoint-Visibility/Windows/sysmon.md) |
 
-## Linux Auditd And Syslog Visuals
+<a id="linux-auditd-and-syslog-visuals"></a>
+### Linux Auditd & Syslog Visuals
 
 Original conceptual flow from audit rules through local collection and configured forwarding; verify every hop and document losses.
 
@@ -763,7 +805,7 @@ Original conceptual flow from audit rules through local collection and configure
 |---|---|
 | [Linux audit event flow](./diagrams/linux-audit-event-flow.svg) | [Linux Auditd & Syslog Hardening Guide](../IncidentResponse/Endpoint-Visibility/Linux/auditd_syslog.md) |
 
-## Log Aggregation Visuals
+### Log Aggregation Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -774,7 +816,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [log aggregation time provenance](./diagrams/log-aggregation-time-provenance.svg) | [Guide](../IncidentResponse/log_agg.md) |
 | [log aggregation end to end validation](./diagrams/log-aggregation-end-to-end-validation.svg) | [Guide](../IncidentResponse/log_agg.md) |
 
-## Expanded Topical Svg Diagrams (November 2026)
+### Expanded Topical SVG Diagrams (November 2026)
 
 These 19 newly authored diagrams provide short conceptual overviews beside the relevant guide sections. Each SVG contains a built-in title and description, uses local fonts and shapes only, and deliberately avoids asserting that a particular device, network or lab was tested.
 
@@ -804,7 +846,7 @@ These 19 newly authored diagrams provide short conceptual overviews beside the r
 | [CM5 AIO v2 and NVMe validation](./diagrams/uconsole-cm5-aio-nvme-validation.svg) | [CM5 Setup](../uConsole/CM5-SETUP.md) | Boot-file settings, live peripheral checks, and optional NVMe startup validation |
 | [uConsole cautious setup](./diagrams/uconsole-six-phase-setup.svg) | [uConsole](../uConsole/README.md) | Model-aware, opt-in six-phase CM5 workflow |
 
-## Web Application Assessment Visuals
+### Web Application Assessment Visuals
 
 Original conceptual flow mapping authorization to versioned requirements, scoped tests, evidence and retesting.
 
@@ -813,7 +855,7 @@ Original conceptual flow mapping authorization to versioned requirements, scoped
 | [Web assessment requirement-to-evidence flow](./diagrams/webapp-requirement-to-evidence-flow.svg) | [OWASP standards and Nuclei review](../WebAppSecurity/owasp-assessment-and-nuclei.md) |
 | [Web assessment authorization and scope gates](./diagrams/webapp-authorization-scope-gates.svg) | [Web testing methodology](../WebAppSecurity/methodology.md) |
 
-## Assessment Service Integration Visuals
+### Assessment Service Integration Visuals
 
 Original conceptual gates for approval, phase selection, evidence validation and closure.
 
@@ -821,7 +863,7 @@ Original conceptual gates for approval, phase selection, evidence validation and
 |---|---|
 | [Assessment integration evidence gates](./diagrams/assessment-integration-evidence-gates.svg) | [Staged security assessment integration map](../PlayBooks/assessment-service-integration-map.md) |
 
-## Control Framework Visuals
+### Control Framework Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -832,7 +874,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 
 Distinct GDPR, HIPAA, and state-law triggers.
 
-## Kubernetes Security Visuals
+### Kubernetes Security Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -844,7 +886,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 
 For an auditable record of the visual coverage review and remaining improvements, see [Visual Audit — 2026-11-02](../Repo-Reports/audits/VISUAL-AUDIT-2026-11-02.md).
 
-## Advanced SDR Research Visuals
+### Advanced SDR Research Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -855,7 +897,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [advanced sdr em inference](./diagrams/advanced-sdr-em-inference.svg) | [Guide](../SDR/sdr_hacking.md) |
 | [advanced sdr evidence ladder](./diagrams/advanced-sdr-evidence-ladder.svg) | [Guide](../SDR/sdr_hacking.md) |
 
-## General OSINT Investigation Visuals
+### General OSINT Investigation Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -866,7 +908,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [osint investigation request scope](./diagrams/osint-investigation-request-scope.svg) | [Guide](../OSINT/OSINT_GUIDE.md) |
 | [osint investigation identity evidence](./diagrams/osint-investigation-identity-evidence.svg) | [Guide](../OSINT/OSINT_GUIDE.md) |
 
-## Interface Timing & Side-Channel Visuals
+### Interface Timing & Side-Channel Visuals
 
 Generated from code in December 2026 to replace earlier AI-generated raster figures that contradicted their specifications: a clock line on UART, wrong SPI idle levels and sampling edges, too few I²C clock pulses, incorrect JTAG TAP transitions, mislabeled SPA bursts and a CPA key range of 0–256. The Kerberos map and CC1101 reference below were redrawn at the same time.
 
@@ -879,7 +921,7 @@ Generated from code in December 2026 to replace earlier AI-generated raster figu
 | [SPA on square-and-multiply](./diagrams/spa-square-and-multiply-trace.svg) | [Hardware Hacking — Chapter 4](../HardwareHacking/Chapter4.md) |
 | [CPA flow for one AES key byte](./diagrams/cpa-correlation-power-analysis-flow.svg) | [Hardware Hacking — Chapter 5](../HardwareHacking/Chapter5.md) |
 
-## Raster Illustrations in the Hardware Chapters
+### Raster Illustrations In The Hardware Chapters
 
 > **AI-generated.** Every raster image in `assets/` (JPG, PNG and WebP) was produced with AI tools. AI images can contain garbled text and technical errors; the guide text and the cited sources are authoritative where they differ. The December 2026 review replaced every raster figure it found to be inaccurate with a code-generated SVG; report any remaining error as a verification finding.
 
@@ -888,13 +930,13 @@ Generated from code in December 2026 to replace earlier AI-generated raster figu
 | [Clock/voltage glitch](./ClockvsVoltage.jpg), [EMFI](./ElectromagneticFaultInjection.jpg), [Laser FI](./LaserFaultInjection.jpg) | [Hardware Hacking — Chapter 3](../HardwareHacking/Chapter3.md) |
 | [Master guide banner](./cybersecurityguide.png) | [Master README](../README.md) and [START HERE](../START_HERE.md) |
 
-## Historical Hardware Illustrations
+### Historical Hardware Illustrations
 
 | Historical asset | Current guide illustration |
 |---|---|
 | [Trust boundary](./CollapsingtheTrustBoundary.jpg) | [Hardware threat-model figure](../HardwareHacking/Chapter1.md) |
 
-## Phishing Response Visuals
+### Phishing Response Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -903,7 +945,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [phishing response triage](./diagrams/phishing-response-triage.svg) | [Guide](../PlayBooks/sop_phishing_analysis.md) |
 | [phishing response control boundaries](./diagrams/phishing-response-control-boundaries.svg) | [Guide](../PlayBooks/sop_phishing_analysis.md) |
 
-## Cryptographic Algorithm Visuals
+### Cryptographic Algorithm Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -913,7 +955,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [crypto algorithms primitive roles](./diagrams/crypto-algorithms-primitive-roles.svg) | [Guide](../Cryptography/algorithms.md) |
 | [crypto algorithms pqc roles](./diagrams/crypto-algorithms-pqc-roles.svg) | [Guide](../Cryptography/algorithms.md) |
 
-## AI Agent Security Visuals
+### AI Agent Security Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -926,7 +968,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 
 Scope, map, test, review and re-scope.
 
-## AWS Security Guide Visuals
+### AWS Security Guide Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -937,7 +979,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [AWS CloudTrail event coverage](./diagrams/aws-cloudtrail-event-coverage.svg) | [AWS Hardening & Detection](../Cloud/aws.md#hardening--detection) |
 | [aws imdsv2 token boundary](./diagrams/aws-imdsv2-token-boundary.svg) | [Guide](../Cloud/aws.md) |
 
-## YARA-X Rule Lab Visuals
+### YARA-X Rule Lab Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -946,7 +988,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [yara rule lifecycle](./diagrams/yara-rule-lifecycle.svg) | [Guide](../ReverseEngineering/yara-x-rule-lab.md) |
 | [yara rule detection interpretation](./diagrams/yara-rule-detection-interpretation.svg) | [Guide](../ReverseEngineering/yara-x-rule-lab.md) |
 
-## Xerox DocuColor Case Study Visuals
+### Xerox DocuColor Case Study Visuals
 
 Embedded in the [Xerox DocuColor case study](../CaseStudies/hardware/xerox-docucolor-machine-identification-code.md).
 
@@ -957,7 +999,7 @@ Embedded in the [Xerox DocuColor case study](../CaseStudies/hardware/xerox-docuc
 | [DocuColor grid](./diagrams/xerox-docucolor-grid.svg) | Original synthetic grid and minute-decoding example based on EFF's format. |
 | [Evidence workflow](./diagrams/xerox-docucolor-evidence-flow.svg) | Original conceptual preservation, observation, decoding, and corroboration workflow. |
 
-## OSINT Source Verification Visuals
+### OSINT Source Verification Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -966,7 +1008,8 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [source verification preservation vs claim](./diagrams/source-verification-preservation-vs-claim.svg) | [Guide](../OSINT/bellingcat-source-verification.md) |
 | [source verification provenance independence](./diagrams/source-verification-provenance-independence.svg) | [Guide](../OSINT/bellingcat-source-verification.md) |
 
-## Data Quality And Schema Contract Visuals
+<a id="data-quality-and-schema-contract-visuals"></a>
+### Data Quality & Schema Contract Visuals
 
 Original conceptual flow separating per-record validation, batch handling and schema evolution compatibility checks.
 
@@ -974,7 +1017,7 @@ Original conceptual flow separating per-record validation, batch handling and sc
 |---|---|
 | [Data contract validation and schema evolution](./diagrams/data-contract-validation-and-evolution.svg) | [Data Quality & Schema Contracts](../Data-Engineering/Phase1/data_quality_schema_contracts.md) |
 
-## GCP Security Visuals
+### GCP Security Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -984,7 +1027,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [gcp security audit coverage](./diagrams/gcp-security-audit-coverage.svg) | [Guide](../Cloud/gcp.md) |
 | [gcp security service account routes](./diagrams/gcp-security-service-account-routes.svg) | [Guide](../Cloud/gcp.md) |
 
-## Argus Recon Toolkit Visuals
+### Argus Recon Toolkit Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -993,7 +1036,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [argus osint module scope](./diagrams/argus-osint-module-scope.svg) | [Guide](../OSINT/argus_osint.md) |
 | [argus osint environment selection](./diagrams/argus-osint-environment-selection.svg) | [Guide](../OSINT/argus_osint.md) |
 
-## Historical Case Study Diagrams
+### Historical Case Study Diagrams
 
 These twelve original static vector diagrams explain mechanisms and evidence limits
 in the other case studies. They contain no measured traces or reproduced exploit
@@ -1015,7 +1058,8 @@ provenance appear in its embedding caption.
 | [NotPetya Ransomware](./diagrams/notpetya-parallel-propagation-paths.svg) | [Enhanced Master Guide](../ENHANCED_MASTER_GUIDE.md#notpetya-ransomware) |
 | [Edward Snowden Revelations](./diagrams/snowden-prism-vs-upstream.svg) | [Enhanced Master Guide](../ENHANCED_MASTER_GUIDE.md#edward-snowden-revelations) |
 
-## Suricata And Zeek Deployment Visuals
+<a id="suricata-and-zeek-deployment-visuals"></a>
+### Suricata & Zeek Deployment Visuals
 
 Original conceptual diagram distinguishing mirrored sensor copies, alert/protocol logs and inline enforcement.
 
@@ -1023,7 +1067,7 @@ Original conceptual diagram distinguishing mirrored sensor copies, alert/protoco
 |---|---|
 | [Suricata and Zeek visibility and blocking](./diagrams/suricata-zeek-visibility-and-blocking.svg) | [Suricata & Zeek deployment guide](../IncidentResponse/IDS&IPS/suricata+zeek.md) |
 
-## Network Intrusion Response Visuals
+### Network Intrusion Response Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -1033,7 +1077,8 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [network intrusion containment recovery](./diagrams/network-intrusion-containment-recovery.svg) | [Guide](../IncidentResponse/network_intrusion.md) |
 | [network intrusion filter vs aggregation](./diagrams/network-intrusion-filter-vs-aggregation.svg) | [Guide](../IncidentResponse/network_intrusion.md) |
 
-## Azure And Entra Security Visuals
+<a id="azure-and-entra-security-visuals"></a>
+### Azure & Entra Security Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -1043,7 +1088,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [azure security logging coverage](./diagrams/azure-security-logging-coverage.svg) | [Guide](../Cloud/azure.md) |
 | [azure security role planes](./diagrams/azure-security-role-planes.svg) | [Guide](../Cloud/azure.md) |
 
-## NetHunter Installation Model Visual
+### NetHunter Installation Model Visual
 
 Original conceptual comparison based on Kali's NetHunter and NetHunter Pro documentation; device-specific flashing steps are deliberately omitted.
 
@@ -1051,7 +1096,7 @@ Original conceptual comparison based on Kali's NetHunter and NetHunter Pro docum
 |---|---|
 | [NetHunter Android vs Pro installation model](./diagrams/nethunter-android-vs-pro-install-model.svg) | [OnePlus 6 NetHunter guide](../Mobile/OnePlus_A6003/Kali_NetHunter.md#1-what-kali-nethunter-is) |
 
-## Mobile Penetration Testing SOP Visuals
+### Mobile Penetration Testing SOP Visuals
 
 Original conceptual diagrams that summarize authorization gates and evidence handling.
 
@@ -1060,7 +1105,7 @@ Original conceptual diagrams that summarize authorization gates and evidence han
 | [Mobile test scope gates](./diagrams/mobile-pentest-scope-gates.svg) | [Mobile penetration testing SOP](../Mobile/mobile_pentest_sop.md) |
 | [Mobile test evidence chain](./diagrams/mobile-pentest-evidence-chain.svg) | [Mobile penetration testing SOP](../Mobile/mobile_pentest_sop.md) |
 
-## RFID & NFC Guide Visuals
+### RFID & NFC Guide Visuals
 
 Original conceptual diagrams embedded in the [RFID & NFC guide](../SDR/rfid.md).
 Captions link primary technical references; no device testing or measured RF
@@ -1073,7 +1118,7 @@ data is claimed.
 | [Band and reader map](./diagrams/rfid-band-and-reader-map.svg) | LF, HF/NFC, and the separate UHF reader ecosystem. |
 | [Read troubleshooting](./diagrams/rfid-read-troubleshooting-evidence.svg) | Compatibility checks, controlled observations, and defensible conclusions. |
 
-## Software Supply-Chain Visuals
+### Software Supply-Chain Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -1082,7 +1127,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [supply chain complementary evidence](./diagrams/supply-chain-complementary-evidence.svg) | [Guide](../ContainerSecurity/software-supply-chain-assessment.md) |
 | [supply chain subject binding](./diagrams/supply-chain-subject-binding.svg) | [Guide](../ContainerSecurity/software-supply-chain-assessment.md) |
 
-## Proxmox Sensor Visibility Visuals
+### Proxmox Sensor Visibility Visuals
 
 Original conceptual capture-path diagram; validate the expected test flow against packets received at the sensor.
 
@@ -1090,7 +1135,7 @@ Original conceptual capture-path diagram; validate the expected test flow agains
 |---|---|
 | [Proxmox sensor visibility paths](./diagrams/proxmox-sensor-visibility.svg) | [Proxmox IDS / Security Onion checklist](../Homelab/proxmox-security-monitoring-visibility.md) |
 
-## Container Security Visuals
+### Container Security Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -1103,7 +1148,7 @@ Original conceptual figures; source links and evidence limits appear in the guid
 
 Distinguish direct authority exposure from software escape paths.
 
-## Sub-GHz RF Guide Visuals
+### Sub-GHz RF Guide Visuals
 
 Five original conceptual diagrams embedded in the [Sub-GHz RF guide](../SDR/subghz.md).
 The waveform and packet examples are synthetic, not captured signals. Each caption
@@ -1117,7 +1162,7 @@ identifies its source context and evidence limits.
 | [Capture quality](./diagrams/subghz-capture-quality.svg) | Schematic clipping and the limits of visual diagnosis. |
 | [Frame inference](./diagrams/subghz-frame-inference.svg) | Distinguishing repeated/changing regions from verified field meanings. |
 
-## Windows Build Review Visuals
+### Windows Build Review Visuals
 
 Original conceptual workflow; the checklist separates baseline selection, effective evidence and scoped follow-up.
 
@@ -1125,7 +1170,7 @@ Original conceptual workflow; the checklist separates baseline selection, effect
 |---|---|
 | [Windows build review evidence flow](./diagrams/windows-build-review-evidence.svg) | [Windows Build Review checklist](../Checklists/Windows-Build-Review-Checklist.md) |
 
-## Microsoft 365 Assessment Visuals
+### Microsoft 365 Assessment Visuals
 
 Original conceptual figures; source links and evidence limits appear in the guide captions.
 
@@ -1134,11 +1179,11 @@ Original conceptual figures; source links and evidence limits appear in the guid
 | [scuba configuration assessment](./diagrams/scuba-configuration-assessment.svg) | [Guide](../Cloud/m365-scuba-assessment.md) |
 | [scuba findings to controlled change](./diagrams/scuba-findings-to-controlled-change.svg) | [Guide](../Cloud/m365-scuba-assessment.md) |
 
-## Historical Asset With Cropped Labels
+### Historical Asset With Cropped Labels
 
 - [advnacedflows.jpg](./advnacedflows.jpg) is a simplified CPU, RAM and storage illustration. The right edge cuts through the storage node and its labels. The [Manjaro test bench guide](../HardwareTesting/Manjaro_Intel_TestBench.md#5-memory-and-storage-diagnostics) already embeds a complete CPU, RAM and storage comparison.
 
-## rtl_433 Telemetry Lab Visuals
+### rtl_433 Telemetry Lab Visuals
 
 Two original conceptual figures embedded in the [receive-only telemetry lab](../SDR/rtl433-passive-telemetry-lab.md).
 
@@ -1149,7 +1194,7 @@ Two original conceptual figures embedded in the [receive-only telemetry lab](../
 
 These illustrate a proposed lab; no live sensor data or deployed detection results are claimed.
 
-## Velociraptor Endpoint Triage Visuals
+### Velociraptor Endpoint Triage Visuals
 
 Original conceptual flow showing collection authorization, artifact selection and Flow ID/status review.
 
@@ -1157,7 +1202,7 @@ Original conceptual flow showing collection authorization, artifact selection an
 |---|---|
 | [Velociraptor endpoint triage flow](./diagrams/velociraptor-triage-flow.svg) | [Velociraptor and ForensicArtifacts triage](../IncidentResponse/Digital-Forensics/velociraptor-artifact-triage.md) |
 
-## MVT Forensic Visuals
+### MVT Forensic Visuals
 
 Original conceptual diagrams; MVT release behavior and evidence limits are documented in the guide.
 
@@ -1166,7 +1211,7 @@ Original conceptual diagrams; MVT release behavior and evidence limits are docum
 | [MVT artifact coverage](./diagrams/mvt-triage-artifact-coverage.svg) | [MVT forensic triage](../Mobile/mvt-forensic-triage.md) |
 | [MVT consent and custody](./diagrams/mvt-triage-consent-custody.svg) | [MVT forensic triage](../Mobile/mvt-forensic-triage.md) |
 
-## VPN Trust Boundary Visuals
+### VPN Trust Boundary Visuals
 
 Original conceptual diagram separating what the local network, VPN operator, and destination may observe. HTTPS remains an independent end-to-end protection.
 
@@ -1174,7 +1219,8 @@ Original conceptual diagram separating what the local network, VPN operator, and
 |---|---|
 | [VPN trust boundaries](./diagrams/vpn-trust-boundaries.svg) | [VPN Security Guide](../Documentation/VPN.md) |
 
-## Tor Circuit and Visibility Visuals
+<a id="tor-circuit-and-visibility-visuals"></a>
+### Tor Circuit & Visibility Visuals
 
 Original conceptual diagram separating Tor Browser or explicitly configured client traffic from other device traffic, with relay roles and the independent role of HTTPS.
 
@@ -1183,7 +1229,8 @@ Original conceptual diagram separating Tor Browser or explicitly configured clie
 | [Tor circuit and relay visibility](./diagrams/tor-circuit-visibility.svg) | [Tor Browser and Tor Network Guide](../Documentation/TOR.md) |
 | [Tor Browser download verification](./diagrams/tor-browser-download-verification.svg) | [Install and update Tor Browser](../Documentation/TOR.md#2-install-and-update-tor-browser) |
 
-## Virtual Machine And Lab Boundary Visuals
+<a id="virtual-machine-and-lab-boundary-visuals"></a>
+### Virtual Machine & Lab Boundary Visuals
 
 Original conceptual diagrams illustrating common VM network exposure and the Black Hat Bash container network roles. Actual reachability depends on the hypervisor, Docker Compose configuration, daemon, host routes, firewall, and published ports.
 
@@ -1192,7 +1239,7 @@ Original conceptual diagrams illustrating common VM network exposure and the Bla
 | [VM network isolation modes](./diagrams/vm-network-isolation-modes.svg) | [VM and lab environments](../Documentation/virtualmachines.md) |
 | [Black Hat Bash lab boundaries](./diagrams/black-hat-bash-lab-boundaries.svg) | [VM and lab environments](../Documentation/virtualmachines.md) |
 
-## Tails USB Session Boundary Visual
+### Tails USB Session Boundary Visual
 
 Original conceptual diagram separating the Tails system area, volatile live session, optional encrypted Persistent Storage, Tor Browser traffic, and the Unsafe Browser's direct-network exception.
 
@@ -1201,7 +1248,8 @@ Original conceptual diagram separating the Tails system area, volatile live sess
 | [Tails Persistent Storage backup](./diagrams/tails-persistent-storage-backup.svg) | [Tails USB setup guide](../OPSEC/tails-usb-setup-guide.md) |
 | [Tails storage and network boundaries](./diagrams/tails-storage-and-network-boundaries.svg) | [Tails USB setup guide](../OPSEC/tails-usb-setup-guide.md) |
 
-## Journalist Device, Account And Network Boundaries Visual
+<a id="journalist-device-account-and-network-boundaries-visual"></a>
+### Journalist Device, Account & Network Boundaries Visual
 
 Original conceptual data-flow map emphasizing that device, account, copy/sync, and network protections address different boundaries.
 
@@ -1209,7 +1257,7 @@ Original conceptual data-flow map emphasizing that device, account, copy/sync, a
 |---|---|
 | [Journalist device, account, and network boundaries](./diagrams/journalist-device-account-network-boundaries.svg) | [Journalist device and network protection](../OPSEC/press-freedom/device-network-protection.md) |
 
-## Press Freedom Source Data Lifecycle Visual
+### Press Freedom Source Data Lifecycle Visual
 
 Original conceptual workflow for data minimization, protection, retention review, legal holds, and authorized disposal. It does not specify a legal retention period or sanitize media automatically.
 
@@ -1217,7 +1265,8 @@ Original conceptual workflow for data minimization, protection, retention review
 |---|---|
 | [Journalist source-data lifecycle](./journalist-source-data-lifecycle.svg) | [Data retention, minimization and lawful disposal](../OPSEC/press-freedom/data-retention-removal.md) |
 
-## Journalist Device Seizure And Duress Response Visual
+<a id="journalist-device-seizure-and-duress-response-visual"></a>
+### Journalist Device Seizure & Duress Response Visual
 
 Original conceptual response sequence separating pre-incident preparation, immediate safety and counsel priorities, and post-incident preservation and account containment. It is not legal advice or a universal response procedure.
 
@@ -1225,7 +1274,8 @@ Original conceptual response sequence separating pre-incident preparation, immed
 |---|---|
 | [Journalist device seizure and duress response](./journalist-seizure-response.svg) | [Duress, device seizure and emergency response](../OPSEC/press-freedom/duress-seizure-response.md) |
 
-## Proxy Route And Observer Visibility Visual
+<a id="proxy-route-and-observer-visibility-visual"></a>
+### Proxy Route & Observer Visibility Visual
 
 Original conceptual comparison of proxy, VPN, SSH, and Tor paths. It distinguishes routing metadata visible to intermediaries from page contents protected by valid destination TLS.
 
@@ -1233,7 +1283,7 @@ Original conceptual comparison of proxy, VPN, SSH, and Tor paths. It distinguish
 |---|---|
 | [Proxy routes and observer visibility](./diagrams/proxy-route-observer-visibility.svg) | [Proxy types, DNS leaks and Froxy](../OPSEC/proxy-reference-froxy.md) |
 
-## OPSEC Anonymity Layering Decision Visual
+### OPSEC Anonymity Layering Decision Visual
 
 Original conceptual decision map separating task intent, network-path choices, observer tradeoffs, and the limits of proxying and browser compartments.
 
@@ -1244,7 +1294,8 @@ Original conceptual decision map separating task intent, network-path choices, o
 
 Separate listener, SSH, destination, and bypass checks.
 
-## Whonix And Kicksecure USB Boundaries Visual
+<a id="whonix-and-kicksecure-usb-boundaries-visual"></a>
+### Whonix & Kicksecure USB Boundaries Visual
 
 Original conceptual topology of an encrypted Kicksecure host, Whonix Gateway/Workstation routing, and persistent versus live session storage.
 
@@ -1252,7 +1303,7 @@ Original conceptual topology of an encrypted Kicksecure host, Whonix Gateway/Wor
 |---|---|
 | [Whonix and Kicksecure USB boundaries](./diagrams/whonix-kicksecure-usb-boundaries.svg) | [Whonix + Kicksecure USB setup](../OPSEC/whonix-kicksecure-usb-guide.md) |
 
-## Image Guidelines
+### Image Guidelines
 
 1. Use a **relative path from the embedding Markdown file**; for a root-level page use `./assets/image.png`, for a one-level-deep section use `../assets/image.png`, and for a two-level-deep section use `../../assets/image.svg`.
 2. Provide meaningful Markdown alt text and a short caption, including whether the image is *conceptual* or based on verified deployment/test data.
@@ -1264,8 +1315,7 @@ Original conceptual topology of an encrypted Kicksecure host, Whonix Gateway/Wor
 
 [Master README](../README.md) | [Role Navigation](../START_HERE.md) | [Visual reference notes](./imageplacement.md)
 
-
-## Fault Injection Evaluation Visual
+### Fault Injection Evaluation Visual
 
 Original conceptual evidence flow for authorized, controlled assessments. It does not show circuit connections or claim a tested attack result.
 
@@ -1273,8 +1323,7 @@ Original conceptual evidence flow for authorized, controlled assessments. It doe
 |---|---|
 | [Fault-injection evaluation evidence flow](./diagrams/fault-injection-evaluation-flow.svg) | [Fault Injection Attacks](../HardwareHacking/Chapter3.md#concept) |
 
-
-## Side-Channel Evidence Visual
+### Side-Channel Evidence Visual
 
 Original conceptual analysis flow separating physical observation, leakage modeling, statistical analysis, and independent validation. It does not represent a measured trace or proven key recovery.
 
@@ -1282,8 +1331,7 @@ Original conceptual analysis flow separating physical observation, leakage model
 |---|---|
 | [Side-channel evidence analysis](./diagrams/side-channel-evidence-analysis.svg) | [Timing and Power Analysis](../HardwareHacking/Chapter4.md#introduction-to-side-channel-analysis) |
 
-
-## Power Analysis Measurement Visual
+### Power Analysis Measurement Visual
 
 Original conceptual workflow for authorized leakage assessment. It does not represent a measured trace or tested key recovery.
 
@@ -1291,8 +1339,7 @@ Original conceptual workflow for authorized leakage assessment. It does not repr
 |---|---|
 | [Power-analysis measurement and evidence flow](./diagrams/power-analysis-measurement-evidence-flow.svg) | [Power Analysis Practicals](../HardwareHacking/Chapter5.md#measurement-setup) |
 
-
-## Hardware Threat Modeling Visual
+### Hardware Threat Modeling Visual
 
 Original conceptual flow from attacker capability and reachable interfaces to assessed controls, residual risk, and evidence. Physical possession does not guarantee interface access or secret extraction.
 
@@ -1300,7 +1347,7 @@ Original conceptual flow from attacker capability and reachable interfaces to as
 |---|---|
 | [Hardware threat-model capability flow](./diagrams/hardware-threat-model-capability-flow.svg) | [Hardware Threat Modeling](../HardwareHacking/Chapter1.md#why-hardware-threat-modeling-differs) |
 
-## Bus Pirate SPI Visual
+### Bus Pirate SPI Visual
 
 Original conceptual wiring map. Pin labels depend on hardware revision and adapters; the optional VOUT path is separate and requires checking the target rail before connection.
 
@@ -1308,7 +1355,7 @@ Original conceptual wiring map. Pin labels depend on hardware revision and adapt
 |---|---|
 | [Bus Pirate SPI signal mapping](./diagrams/buspirate-spi-signal-mapping.svg) | [Bus Pirate guide](../HardwareHacking/BusPirate.md#conceptual-spi-wiring) |
 
-## JTAGulator Discovery Visual
+### JTAGulator Discovery Visual
 
 Original conceptual process map. It separates target power from VADJ level translation and treats scan output as a candidate requiring validation.
 
@@ -1316,7 +1363,7 @@ Original conceptual process map. It separates target power from VADJ level trans
 |---|---|
 | [JTAGulator discovery and validation flow](./diagrams/jtagulator-discovery-validation-flow.svg) | [JTAGulator guide](../HardwareHacking/JTAGulator.md#discovery-and-validation-flow) |
 
-## Digital Logic Capture Visual
+### Digital Logic Capture Visual
 
 Original conceptual workflow. Device specifications, input limits, supported drivers, capture rates, and thresholds vary by hardware; decoded protocol annotations depend on configuration.
 
@@ -1324,7 +1371,7 @@ Original conceptual workflow. Device specifications, input limits, supported dri
 |---|---|
 | [Digital logic capture boundaries](./diagrams/digital-logic-capture-boundaries.svg) | [HiLetgo logic-analyzer guide](../HardwareHacking/HiLetgo.md#capture-and-interpretation-boundaries) |
 
-## LA1010 Sampling Visual
+### LA1010 Sampling Visual
 
 Manufacturer-published sampling limits by active-channel count. Use the detailed model specifications and current manual; the diagram is not a measured capture.
 
@@ -1332,20 +1379,21 @@ Manufacturer-published sampling limits by active-channel count. Use the detailed
 |---|---|
 | [LA1010 active-channel sample-rate tradeoff](./diagrams/la1010-active-channel-sample-rate.svg) | [LA1010 guide](../HardwareHacking/LA1010.md#active-channel-tradeoff) |
 
-## Profiles and Provider Evidence
+<a id="profiles-and-provider-evidence"></a>
+### Profiles & Provider Evidence
 
 | Diagram | Where embedded | Why it belongs |
 |---|---|---|
 | [CSF 2.0 Profiles and action plan](./diagrams/csf-profiles-gap-and-action-plan.svg) | [Security Control Frameworks](../Compliance/frameworks.md#nist-cybersecurity-framework-csf-20) | Compares observed and target outcomes within the same scope to prioritize gaps |
 | [PCI DSS provider evidence decision](./diagrams/pci-dss-provider-evidence-decision.svg) | [PCI DSS Scoping & Segmentation](../Compliance/pci-dss-scoping.md#service-providers-remote-it--shared-responsibility) | Checks the provider's evidence against the service used and assigned responsibilities |
 
-## PCI DSS Scope Worksheet Visual
+### PCI DSS Scope Worksheet Visual
 
 | Diagram | Embedded guide |
 |---|---|
 | [PCI DSS scoping evidence trail](./diagrams/pci-scope-evidence-trail.svg) | [PCI DSS scope review worksheet](../Compliance/pci-scope-review-template.md#how-to-use-the-worksheet) |
 
-## Mobile TLS Proxy Trust Visual
+### Mobile TLS Proxy Trust Visual
 
 Original conceptual comparison of Android and iOS trust gates for a controlled HTTPS proxy test. CA installation, platform trust, app-specific trust, and pinning are separate checks.
 
@@ -1353,7 +1401,7 @@ Original conceptual comparison of Android and iOS trust gates for a controlled H
 |---|---|
 | [Mobile TLS proxy trust path](./diagrams/mobile-tls-proxy-trust-path.svg) | [Mobile guide](../Mobile/README.md#-mobile-https-proxy-trust-flow) |
 
-## ETL Reconciliation Visual
+### ETL Reconciliation Visual
 
 Original conceptual flow separating extraction and transactional checkpoints from post-commit validation. The diagram distinguishes key-coverage checks from optional row-content comparison and shows the bounded-lateness limitation of a fixed overlap window.
 
@@ -1361,7 +1409,8 @@ Original conceptual flow separating extraction and transactional checkpoints fro
 |---|---|
 | [ETL key-coverage reconciliation flow](./diagrams/etl-key-coverage-reconciliation-flow.svg) | [Incremental ETL/ELT pipeline design](../Data-Engineering/Phase1/etl_elt_pipeline_design.md#8-reconciliation) |
 
-## AI Routing and OpenSCAD Export Visuals
+<a id="ai-routing-and-openscad-export-visuals"></a>
+### AI Routing & OpenSCAD Export Visuals
 
 | Diagram | Embedded guide |
 |---|---|
@@ -1376,15 +1425,14 @@ Original conceptual flow separating extraction and transactional checkpoints fro
 | [CAD design to verified fit loop](./diagrams/cad-design-to-fit-verification-loop.svg) | [CAD & 3D Printing](../CAD/README.md#cad-design-to-fit-loop) |
 | [OpenSCAD shortcuts cheat sheet](../CAD/OpenSCAD/images/openscad-shortcuts-cheatsheet.svg) | [OpenSCAD keyboard shortcuts](../CAD/OpenSCAD/06-keyboard-shortcuts.md#-purpose) |
 
-## Data Modeling & Version Publication
+### Data Modeling & Version Publication
 
 | Diagram | Embedded guide |
 |---|---|
 | [Asset and checkin join grain](./diagrams/sql-asset-checkin-join-grain.svg) | [SQL joins](../Data-Engineering/Phase1/sql_data_modeling.md#4-joins) |
 | [Complete dataset version publication](./diagrams/dataset-version-publication.svg) | [Publish complete versions](../Data-Engineering/Phase2/data_storage_file_formats.md#publication) |
 
-
-## Script Pinning Visual
+### Script Pinning Visual
 
 Original conceptual flow for strict manifest parsing and supply-chain checks. Malformed requested pins stop the install; downloads require an exact SHA-256 match before use.
 
@@ -1392,8 +1440,7 @@ Original conceptual flow for strict manifest parsing and supply-chain checks. Ma
 |---|---|
 | [Script pin validation and verified installation](./diagrams/script-pin-validation-flow.svg) | [Tool pinning policy](../Scripts/PINNING.md#behaviour) |
 
-
-## Repository Search Visual
+### Repository Search Visual
 
 Conceptual guide to choosing the local helper, GitHub code search, Wiki search, or the complete documentation index based on where the reader is browsing.
 
@@ -1401,8 +1448,7 @@ Conceptual guide to choosing the local helper, GitHub code search, Wiki search, 
 |---|---|
 | [Repository search paths](./diagrams/repository-search-paths.svg) | [Main README](../README.md) |
 
-
-## Radio Compliance Preflight
+### Radio Compliance Preflight
 
 Conceptual checklists for jurisdiction, device, region, configuration, radio authorization and engagement scope before an RF transmission.
 
@@ -1411,8 +1457,7 @@ Conceptual checklists for jurisdiction, device, region, configuration, radio aut
 | [Radio compliance preflight](./diagrams/uconsole-radio-compliance-preflight.svg) | [uConsole RF & Radio Compliance](../uConsole/README.md#rf-and-radio-compliance) |
 | [Bruce radio authorization check](./diagrams/bruce-radio-authorization-check.svg) | [Bruce firmware guide](../Documentation/bruce_firmware.md) |
 
-
-## Curated Security Collections Visual
+### Curated Security Collections Visual
 
 Original conceptual workflow for using an upstream cybersecurity collection to find a PNWC topic guide, evaluate a downstream project, and confirm authorization before use.
 
@@ -1420,7 +1465,7 @@ Original conceptual workflow for using an upstream cybersecurity collection to f
 |---|---|
 | [Curated security collection evaluation](./diagrams/curated-security-collection-evaluation.svg) | [Curated GitHub security collections](../Documentation/awesome-hacking-collections-integration.md) |
 
-## Identity Incident Response Visual
+### Identity Incident Response Visual
 
 Original conceptual response flow. Revocation behavior and delay vary by provider, service and credential type; the linked guide documents those limits.
 
@@ -1428,7 +1473,8 @@ Original conceptual response flow. Revocation behavior and delay vary by provide
 |---|---|
 | [Identity token containment boundaries](./diagrams/identity-token-revocation-boundaries.svg) | [Token theft & session revocation](../Cloud/Identity/token-theft-and-session-revocation.md#theft-patterns) |
 
-## Recovery and Kubernetes Secret Delivery Visuals
+<a id="recovery-and-kubernetes-secret-delivery-visuals"></a>
+### Recovery & Kubernetes Secret Delivery Visuals
 
 These conceptual diagrams make ordering and storage boundaries explicit. They do not depict a tested production environment.
 
@@ -1437,7 +1483,7 @@ These conceptual diagrams make ordering and storage boundaries explicit. They do
 | [Recovery dependency-plan waves](./diagrams/recovery-dependency-plan-waves.svg) | [Recovery dependency mapping](../IncidentResponse/Recovery/recovery-dependency-mapping.md#-executable-dependency-plan-lab) | Dependency waves, functional/security acceptance gates and the distinction between planning estimates and measured RTO |
 | [Kubernetes external-secret delivery paths](./diagrams/kubernetes-external-secret-delivery-paths.svg) | [Workload identity & secrets](../ContainerSecurity/workload-identity-and-secrets.md#external-secret-stores) | ESO synchronization, direct CSI mounts, optional native-Secret sync, storage boundaries and reload behavior |
 
-## Rust Security Visual Guides
+### Rust Security Visual Guides
 
 These three original SVG diagrams support the [Rust For Cybersecurity](../Programming/Rust/README.md) section. They are conceptual summaries of the cited sources, not measurements; tool placement is illustrative.
 
@@ -1446,6 +1492,10 @@ These three original SVG diagrams support the [Rust For Cybersecurity](../Progra
 | [Rust security ecosystem map](./diagrams/rust-security-ecosystem-map.svg) | [Rust For Cybersecurity](../Programming/Rust/README.md) | Language guarantees, toolchain and crate ecosystem feeding defensive tools, platforms, assessment tools and adversary malware |
 | [Ownership & borrowing rules](./diagrams/rust-ownership-borrowing-rules.svg) | [Rust fundamentals](../Programming/Rust/rust-fundamentals-for-security.md#ownership-borrowing--lifetimes) | Six compiler-enforced rules, the bug class each prevents, and what Rust does not prevent |
 | [Crate supply-chain controls](./diagrams/rust-crate-supply-chain-controls.svg) | [Cargo, crates & supply chain](../Programming/Rust/cargo-crates-and-supply-chain.md#supply-chain-controls) | Choose, pin, check, trust and ship stages, build-time code execution and real crates.io incidents |
+
+## 📎 See Also
+
+- Return to [the main guide](../README.md) or [the visual reference notes](./imageplacement.md).
 
 ---
 

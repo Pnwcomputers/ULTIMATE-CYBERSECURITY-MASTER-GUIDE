@@ -124,12 +124,15 @@ For a repeating Vigenère key, a candidate period *L* splits the text into candi
 
 [← Building Your Own Alphabet](build-your-own.md) · [🏠 Classical Index](README.md) · [Security Relevance →](security.md)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [deciphering-workbook.md](deciphering-workbook.md) - a full workflow, attack assumptions, worked examples, and answer key
 - [ciphers.md](ciphers.md) - the ciphers being attacked
 - [cipher_toolkit.py](cipher_toolkit.py) - IC scan implementation
 
 ---
-[⬅️ Back to Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
 
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

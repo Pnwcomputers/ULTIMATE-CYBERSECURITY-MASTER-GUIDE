@@ -98,17 +98,21 @@ The [Biscuit ecosystem assessment labs](./biscuit.md#ecosystem-assessment-labs--
 | No SD/PCAP log | Neither Mini nor Touch has built-in microSD; use supported app export |
 | Two captures disagree | Radio schedules, time sync, where each obtained location, duplicate sightings |
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [AWOK Dual C5 Mini manufacturer specification](https://awokdynamics.com/products/dual-c5-mini)
 - [Official Biscuit DIY setup and AWOK board list](https://biscuitshop.us/pages/diy-biscuits)
 - [Biscuit Wiki: AWOK devices and limitations](https://codehedge.github.io/Biscuit-Wiki/devices/diy.html)
 - [Biscuit Web Flasher](https://flasher.biscuitshop.us/)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 [Biscuit](./biscuit.md) · [Marauder](./esp32-marauder.md) · [Device-first firmware references](../firmware-hardware-compatibility.md) · [Data handling](./data-handling.md)
 
 ---
 
-[Back to Wardriving](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

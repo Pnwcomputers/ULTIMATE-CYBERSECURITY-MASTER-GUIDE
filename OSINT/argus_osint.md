@@ -31,13 +31,14 @@ package isolation and a security sandbox.
 Help a reader prepare a documented environment while distinguishing a
 successful package install, a successful launch and valid assessment results.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Preparing a new authorized research environment on Debian/Ubuntu.
 - Diagnosing an externally managed Python installation or interpreter mismatch.
 - Returning to an existing checkout without assuming its location or activation state.
 
-## Prerequisites
+<a id="prerequisites"></a>
+## 🧰 Prerequisites
 
 Use a supported Debian/Ubuntu release and confirm the available Python version
 against the selected upstream revision. A minimal starting package set is:
@@ -177,7 +178,8 @@ executed in a clean Debian/Ubuntu installation, and no dependency or module
 compatibility is certified. Protect any future API credentials and exports;
 record failures and uncertain results separately from validated findings.
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 
 - [README.md](README.md) - OSINT section index
 - [OSINT_TOOLS_CATALOG.md](OSINT_TOOLS_CATALOG.md) - Full tool catalog context
@@ -185,3 +187,8 @@ record failures and uncertain results separately from validated findings.
 - [Source verification](bellingcat-source-verification.md) - Corroboration and provenance limits
 - [Legal terms](../LEGAL.md) - Scope and authorized use
 
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

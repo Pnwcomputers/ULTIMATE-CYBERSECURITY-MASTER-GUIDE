@@ -96,19 +96,19 @@ Recovery is where phishing resistance is most often lost: an attacker who can ta
 > [!NOTE]
 > Phishing-resistant sign-in does not protect a session token stolen *after* sign-in, a malicious OAuth consent, or a leaked workload secret. See [token theft](token-theft-and-session-revocation.md) and [OAuth consent](oauth-consent-and-app-investigation.md).
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Security keys & passkeys](../../Cryptography/security-keys-passkeys.md#passkeys-synced-vs-device-bound)
 - [Conditional access & workload identities](conditional-access-and-workload-identities.md)
 - [Identity lifecycle & privileged access](identity-lifecycle-and-privileged-access.md)
-
----
-
-## Related Files
-
 - [README.md](README.md) - Cloud identity section index
 - [../../Cryptography/applied-crypto.md](../../Cryptography/applied-crypto.md) - Authentication method theory
 - [../README.md](../README.md) - Cloud Security section index
 
 ---
-[⬅️ Cloud Identity index](README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

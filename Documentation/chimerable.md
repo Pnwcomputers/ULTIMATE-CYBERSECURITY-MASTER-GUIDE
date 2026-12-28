@@ -6,7 +6,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [ChimeraBLE](https://github.com/MatthewKuKanich/ChimeraBLE) is BLE security and
 reverse-engineering firmware by Matthew KuKanich. Its central, peripheral and
@@ -56,7 +57,8 @@ and owned-device metadata inspection, not cloning or interception.
 | Files disappeared | Check whether filesystem provisioning reformatted LittleFS. |
 | Missing UI | Serial versus Cardputer environment selection and exact board support. |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -73,4 +75,6 @@ release's target manifest and recovery instructions, and preserve original logs.
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

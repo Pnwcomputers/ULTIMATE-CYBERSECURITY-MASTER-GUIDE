@@ -106,21 +106,21 @@ From [Control which apps access Google Workspace data](https://knowledge.workspa
 > [!NOTE]
 > Google's page does not say explicitly whether marking a single app **Blocked** revokes tokens it already holds. Remove existing tokens with `tokens.delete` and confirm with a later `revoke` event in the token audit log.
 
-## See also
+<a id="see-also"></a>
+<a id="related-files"></a>
+## 📎 See Also
 
 - [Token theft & session revocation](token-theft-and-session-revocation.md)
 - [Identity incident response](identity-incident-response.md)
 - [Azure & Entra ID security](../azure.md) - consent and app-registration attack overview
 - [OAuth 2.0 & OIDC implementation](../../WebAppSecurity/oauth-oidc-implementation.md) - protocol-side client and authorization-server controls
-
----
-
-## Related Files
-
 - [README.md](README.md) - Cloud identity section index
 - [detections/README.md](detections/README.md) - Identity detection rules
 - [../../PlayBooks/unauth_access.md](../../PlayBooks/unauth_access.md) - Unauthorized access playbook
 - [../README.md](../README.md) - Cloud Security section index
 
 ---
-[⬅️ Cloud Identity index](README.md) | [Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

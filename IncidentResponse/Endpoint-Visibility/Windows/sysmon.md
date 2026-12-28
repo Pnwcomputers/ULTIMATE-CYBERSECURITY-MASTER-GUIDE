@@ -11,7 +11,7 @@ Covers: Sysmon installation and update, configuration XML structure, critical ev
 ## 🏆 Goal
 Configure Sysmon to emit selected endpoint events for collection and investigation. Coverage depends on the installed version, XML filters, Windows Event Log retention, and the collector; Sysmon does not analyze or classify attacks by itself.
 
-## 📋 When to Use
+## 📋 When To Use
 - Setting up Windows endpoint visibility for a SOC or purple team environment
 - Investigating a Windows compromise and auditing what Sysmon events are available
 - Tuning Sysmon configuration to reduce noise while preserving detection coverage
@@ -42,7 +42,7 @@ Windows provides several logging sources. Sysmon can add configurable endpoint e
 
 ---
 
-## 📋 Prerequisites
+## 🧰 Prerequisites
 
 ### System Requirements
 
@@ -689,7 +689,8 @@ Manage write permissions through endpoint-management and application-control pol
 
 ---
 
-## 🗂️ Quick Reference
+<a id="️-quick-reference"></a>
+## ⚡ Quick Reference
 
 ### Installation Commands
 
@@ -726,10 +727,16 @@ Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object {$_.
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [../Linux/auditd_syslog.md](../Linux/auditd_syslog.md) - Linux equivalent: auditd
 - [../Linux/osquery.md](../Linux/osquery.md) - Cross-platform endpoint visibility
 - [../../SIEM/splunk.md](../../SIEM/splunk.md) - Splunk for Sysmon event analysis
 - [../../SIEM/wazuh.md](../../SIEM/wazuh.md) - Wazuh for Sysmon log ingestion
 
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

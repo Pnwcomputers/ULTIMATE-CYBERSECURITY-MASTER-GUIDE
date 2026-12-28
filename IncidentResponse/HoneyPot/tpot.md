@@ -25,7 +25,7 @@ Covers hardware/OS sizing, the supported-distro installation path, the differenc
 ## 🏆 Goal
 Get from a clean OS install to a fully dashboarded multi-honeypot deployment, understanding the resource commitment and placement decisions T-Pot requires *before* you start rather than discovering them mid-install.
 
-## 📋 When to Use
+## 📋 When To Use
 - You've validated the honeypot concept with something lighter (e.g. [OpenCanary](./opencanary.md)) and want broader protocol coverage with less manual config
 - You want out-of-the-box dashboards and an attack map rather than building your own log analysis
 - You have a spare machine with real resources (8-16 GB RAM, 128+ GB disk) to dedicate
@@ -33,7 +33,7 @@ Get from a clean OS install to a fully dashboarded multi-honeypot deployment, un
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [What T-Pot Actually Is](#-what-t-pot-actually-is)
 - [System Requirements](#️-system-requirements)
@@ -274,7 +274,8 @@ T-Pot adds a **daily reboot** by default (`sudo crontab -e` to adjust) to clean 
 
 <div align="center">
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [Honeypots/README.md](readme.md) - Sub-section index and platform comparison
 - [Honeypots/opencanary.md](./opencanary.md) - The lighter-weight starting point this guide's "go big" option builds on
 - [Honeypots/cowrie.md](./cowrie.md) - T-Pot bundles Cowrie as one of its 20+ honeypots; this is the standalone deployment
@@ -294,3 +295,9 @@ T-Pot adds a **daily reboot** by default (`sudo crontab -e` to adjust) to clean 
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./readme.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

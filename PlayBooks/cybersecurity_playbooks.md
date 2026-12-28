@@ -12,7 +12,7 @@ Each of the six sections contains multiple standalone playbooks, each triggered 
 ## 🏆 Goal
 Give a security operations team a single field guide covering the most common day-to-day scenarios across all six domains, so an analyst doesn't need to hunt across six different documents mid-incident.
 
-## 📋 When to Use
+## 📋 When To Use
 - A specific alert or trigger fires and you need the matching playbook fast (check the Table of Contents for the closest match)
 - Building or standardizing SOC runbooks across a team
 - Cross-training analysts on domains outside their usual specialty (e.g., a network analyst covering malware triage)
@@ -1642,6 +1642,13 @@ Law Enforcement Contact: _______________
 ---
 
 *These playbooks should be customized for your specific environment and regularly updated based on lessons learned and evolving threats.*
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [README.md](README.md) - PlayBooks section index
 - [GitHub Security Playbooks & DevSecOps Resources](./GitHubPlaybooks.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

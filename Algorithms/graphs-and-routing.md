@@ -135,7 +135,8 @@ Use a four-node graph with weighted edges and compare calculated shortest paths 
 
 **Both routing and public-key infrastructure can be represented as graphs, but their acceptance rules differ.** Dijkstra minimizes a chosen path cost; certificate path validation checks certificate signatures, trust anchors, names, time validity, permitted uses and policy constraints. No shortest-path algorithm can replace these security validations. See [Cryptography & Trust Graphs](./cryptography-parallels.md#3-network-graphs-versus-trust-graphs) and the repository's [Applied Cryptography](../Cryptography/applied-crypto.md).
 
-## References & Related Guides
+<a id="references--related-guides"></a>
+## 📎 See Also & Sources
 
 | Resource | Coverage |
 |---|---|
@@ -147,4 +148,6 @@ Use a four-node graph with weighted edges and compare calculated shortest paths 
 
 ---
 
-[Algorithm Index](./README.md) | [Main Index](../README.md) | [Legal](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

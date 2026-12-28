@@ -13,13 +13,14 @@ Covers verified installation methods and OSINT profile behavior; workstation iso
 ## 🏆 Goal
 Go from a clean workstation and scoped question to reproducible, source-attributed findings **without confusing passive OSINT, active probing, or unimplemented toolkit features**.
 
-## 📋 When to Use
+## 📋 When To Use
 - Setting up Tsurugi specifically as an OSINT analysis VM or dedicated workstation.
 - Following the [OSINT intelligence cycle](OSINT_GUIDE.md) with Tsurugi's menus and bundled tools.
 - Investigating a suspicious domain, message, public profile, image, or other indicator lawfully.
 - Preserving research outputs for later review or incident response.
 
-## Table of Contents
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 1. [What Tsurugi Is](#1-what-tsurugi-is)
 2. [Acquire, Verify, and Deploy](#2-acquire-verify-and-deploy)
 3. [First Boot and OSINT Profile](#3-first-boot-and-osint-profile)
@@ -407,3 +408,9 @@ If you elect to test any PNWC installer, do so **first in a disposable VM snapsh
 > **Ethical and legal use:** These methods are for lawful public-source research, defensive investigations, and clearly authorized work. Do not stalk, harass, dox, bypass authentication, access private accounts, run unauthorized scans, or disclose sensitive personal information. Confirm local legal requirements, platform rules, and a valid collection purpose. This material is educational; adjust it to the actual tool versions and case authority.
 
 *Maintained by Pacific Northwest Computers · Reviewed against official project documentation on 2026-10-26.*
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

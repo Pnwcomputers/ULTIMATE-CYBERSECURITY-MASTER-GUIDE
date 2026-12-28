@@ -112,7 +112,8 @@ Wireshark 3.0 and later name the protocol `dhcp`. Older releases used `bootp`.
 - Repeated Decline messages point to an address conflict with a statically configured host.
 - A client with a 169.254.0.0/16 address gave up on DHCP. Look for where its Discover stopped.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131)
 - [RFC 2132](https://www.rfc-editor.org/rfc/rfc2132)
@@ -121,4 +122,7 @@ Wireshark 3.0 and later name the protocol `dhcp`. Older releases used `bootp`.
 - [Wireshark DHCP display filter reference](https://www.wireshark.org/docs/dfref/d/dhcp.html)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

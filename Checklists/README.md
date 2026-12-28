@@ -16,24 +16,52 @@
 
 </div>
 
-**Defensive counterpart:** [Hardening & Defensive Baselines](../Hardening/README.md) covers the configurations these checklists test.
-
-
 ---
 
-## 📋 Table Of Contents
+<a id="purpose"></a>
+## 🎯 Purpose
+
+Working checklists for authorized security assessments, from initial access and privilege escalation through detection review and Windows build review. They keep coverage consistent and record what was and was not assessed.
+
+These checklists serve as:
+- **Methodology guides** for systematic security assessments
+- **Quality assurance** to ensure comprehensive testing coverage
+- **Documentation aids** for tracking assessment progress
+- **Training materials** for developing security assessment skills
+- **Attack path references** for penetration testing
+
+## ⚙️ Function
+
+Groups the checklists by assessment area (Active Directory and domain, initial access, privilege escalation, lateral movement and persistence, detection and application control, applications and infrastructure, system hardening), then explains how assessors, red teams, defenders and auditors each use them.
+
+## 🏆 Goal
+
+Every assessment starts from the same list of checks and ends with items marked applicable, not applicable or not assessed, so gaps in coverage are visible. A completed checklist is not proof of full coverage or security.
+
+## 📋 When To Use
+
+- Planning the checks for an engagement with written scope and authorization
+- Turning attack-path checklists into detection hypotheses and control reviews
+- Reviewing a Windows build, AppLocker policy, Exchange server, VoIP system or Android application
+- Looking for the defensive side of a check: use [Hardening & Defensive Baselines](../Hardening/README.md) instead
+
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [Current Checklists](#-current-checklists)
 - [Checklist Categories](#️-checklist-categories)
-- [How to Use These Checklists](#-how-to-use-these-checklists)
+- [How To Use These Checklists](#-how-to-use-these-checklists)
 - [Security & Legal Disclaimer](#️-security--legal-disclaimer)
 - [Contributing](#-contributing)
 - [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [Best Practices Summary](#-best-practices-summary)
+- [Feedback & Support](#-feedback--support)
+- [Acknowledgments](#-acknowledgments)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 This directory contains **comprehensive security checklists, assessment templates, and methodologies** for cybersecurity professionals conducting authorized security testing, audits, and compliance assessments.
 
@@ -46,17 +74,6 @@ This directory contains **comprehensive security checklists, assessment template
 - 🔐 Active Directory security assessments
 - ⚡ Privilege escalation methodologies
 - 📊 Security configuration baselines
-
-### Purpose
-
-These checklists serve as:
-- **Methodology guides** for systematic security assessments
-- **Quality assurance** to ensure comprehensive testing coverage
-- **Documentation aids** for tracking assessment progress
-- **Training materials** for developing security assessment skills
-- **Attack path references** for penetration testing
-
----
 
 ## 📂 Current Checklists
 
@@ -111,8 +128,6 @@ These checklists serve as:
 | Checklist | Description | Focus Area |
 |-----------|-------------|------------|
 | **[Windows-Build-Review-Checklist.md](./Windows-Build-Review-Checklist.md)** | Windows system build and configuration review | Hardening |
-
----
 
 ## 🗂️ Checklist Categories
 
@@ -250,8 +265,6 @@ These checklists serve as:
 - Third-party application assessment
 - Compliance verification
 
----
-
 ## 📖 How To Use These Checklists
 
 ![Security assessment checklist lifecycle from authorization to closure](../assets/diagrams/checklist-assessment-quality.svg)
@@ -286,7 +299,6 @@ These checklists serve as:
 3. **Review and record:** Examine approved documentation and configuration evidence without making unapproved changes. Record source, date, sample, coverage, exceptions, and unresolved questions.
 4. **Validate findings:** Discuss factual accuracy with the control owner. Tie each finding to a stated criterion and supporting evidence; distinguish a confirmed gap from an unverified lead or missing evidence.
 5. **Report and follow up:** Describe scope and limitations, risk rationale, owner-appropriate remediation, and agreed retest or follow-up criteria. Do not imply full coverage where only a sample was reviewed.
----
 
 ## ⚠️ Security & Legal Disclaimer
 
@@ -698,8 +710,6 @@ By using these attack technique checklists, users explicitly acknowledge and
 accept all risks, including criminal prosecution, civil liability, professional
 consequences, and any other damages that may result.
 
----
-
 ## 🤝 Contributing
 
 ### How To Contribute Checklists
@@ -739,8 +749,6 @@ We welcome contributions from security professionals to improve and expand this 
 - Zero-trust architecture testing
 - DevSecOps security assessments
 
----
-
 ## 📚 Resources
 
 ### Methodology Frameworks
@@ -768,8 +776,6 @@ We welcome contributions from security professionals to improve and expand this 
 - **GXPN**: GIAC Exploit Researcher and Advanced Penetration Tester
 - **CRTP**: Certified Red Team Professional
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -790,8 +796,6 @@ We welcome contributions from security professionals to improve and expand this 
 - [Offensive Security](https://www.offsec.com/)
 - [SANS Institute](https://www.sans.org/)
 
----
-
 ## 📊 Repository Statistics
 
 ```
@@ -801,8 +805,6 @@ We welcome contributions from security professionals to improve and expand this 
 👥 Maintained by: Pacific Northwest Computers (PNWC)
 📝 Status: Active & Growing
 ```
-
----
 
 ## 🎓 Best Practices Summary
 
@@ -829,8 +831,6 @@ We welcome contributions from security professionals to improve and expand this 
 - ✅ Restore systems to secure state
 - ✅ Accept responsibility for all actions
 
----
-
 ## 💬 Feedback & Support
 
 ### Questions Or Issues?
@@ -846,8 +846,6 @@ We welcome contributions from security professionals to improve and expand this 
 - Share detection/mitigation strategies
 - Contribute new checklists
 - Help improve documentation
-
----
 
 ## 🌟 Acknowledgments
 
@@ -866,6 +864,10 @@ We welcome contributions from security professionals to improve and expand this 
 - Open source tool developers
 
 **Thank you for responsible security testing and ethical hacking.**
+
+## 📎 See Also
+
+- **Defensive counterpart:** [Hardening & Defensive Baselines](../Hardening/README.md) covers the configurations these checklists test.
 
 ---
 

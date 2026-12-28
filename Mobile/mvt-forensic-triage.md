@@ -85,17 +85,21 @@ If the concern exceeds the available evidence or operator expertise, refer throu
 a verified specialist route with the person's consent. Do not upload raw backups,
 communications or location histories to public scanning/archive services.
 
-## References
+<a id="references"></a>
+## 📚 References
 
 - [MVT GitHub](https://github.com/mvt-project/mvt), [official docs](https://docs.mvt.re/) and [consensual-use license](https://docs.mvt.re/en/latest/license/).
 - [Mobile Security index](README.md), [Mobile pentest SOP](mobile_pentest_sop.md) and [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md).
 
 **Status:** source-reviewed process and original conceptual diagrams only; no installation, device connection, acquisition, backup decryption, scan, indicator download or third-party submission. Runtime and platform compatibility were not tested.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Android Application Checklist](../Checklists/Android-Applications-Checklist.md)
 
 ---
 
-[Mobile hub](README.md) · [Main README](../README.md) · [Legal terms](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

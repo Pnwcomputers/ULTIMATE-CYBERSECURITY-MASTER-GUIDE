@@ -30,14 +30,14 @@ Connect model identification and menu navigation to the first-power-on checklist
 
 Start with a known configuration and protect the analyzer while making connections.
 
-## 📋 When to Use
+## 📋 When To Use
 
 - Setting up a new NanoVNA-H or H4.
 - Identifying connectors, menu controls, and measurement accessories.
 
 ---
 
-## 📋 Table of Contents
+## 📑 Table Of Contents
 
 - [1.1 What these instruments actually are](#11-what-these-instruments-actually-are)
 - [1.2 Model comparison](#12-model-comparison)
@@ -376,3 +376,9 @@ Do this every single time. It costs three seconds and saves the instrument.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

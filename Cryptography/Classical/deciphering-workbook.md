@@ -16,13 +16,14 @@ The publisher's description and public author excerpt were consulted; the full
 book was not available for a chapter-by-chapter comparison. This is an original
 supplement, with independently constructed exercises, not a reproduction of the
 book. The additional cipher coverage below is not a claim that every system
-appears in that book. See [Sources](#sources).
+appears in that book. See [References](#-references).
 
 Read [Classical Ciphers](ciphers.md) for the alphabet charts and
 [Cryptanalysis](cryptanalysis.md) for frequency analysis, Kasiski examination,
 and the index of coincidence (IC).
 
-## Contents
+<a id="contents"></a>
+## 📑 Table Of Contents
 
 - [Vocabulary](#vocabulary)
 - [Cipher comparison](#cipher-comparison)
@@ -39,7 +40,7 @@ and the index of coincidence (IC).
 - [What changes with modern cryptography](#what-changes-with-modern-cryptography)
 - [Practice and answers](#practice-and-answers)
 - [Tools](#tools)
-- [Sources](#sources)
+- [References](#-references)
 
 ## Vocabulary
 
@@ -402,7 +403,8 @@ Use the page's A=0 convention. These are original exercises, not book excerpts.
 Match alphabet, padding, key advancement, and route conventions when comparing
 tools. Different preprocessing can produce different answers with the same key.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - Panos Louridas, *Cryptography*, MIT Press, 2024:
   [publisher page](https://mitpress.mit.edu/9780262549028/cryptography/).
@@ -424,5 +426,6 @@ tools. Different preprocessing can produce different answers with the same key.
 
 ---
 
-[Classical index](README.md) · [Cryptography index](../README.md) ·
-[Master index](../../README.md) · [Legal notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

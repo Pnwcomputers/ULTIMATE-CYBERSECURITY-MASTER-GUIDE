@@ -7,7 +7,8 @@
 
 _Last reviewed: 2026-11-07_
 
-## Purpose
+<a id="purpose"></a>
+## 🎯 Purpose
 
 [Evil Crow RF V2](https://github.com/joelsernamoreno/EvilCrowRF-V2), by Joel Serna
 and collaborators, uses an ESP32, two CC1101 narrowband radios and an NRF24L01.
@@ -85,7 +86,8 @@ flowchart LR
 | Unstable or clipped reception | Coupling/distance/attenuation and independent receiver confirmation; more gain is not always better. |
 | Custom firmware reads a file differently | Compare supported formats, timing units and target revision; a familiar extension is not proof of compatibility. |
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Use |
 |---|---|
@@ -104,4 +106,6 @@ manifests and release notes before use; menu names and build requirements can ch
 
 ---
 
-[Master Index](../README.md) | [Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

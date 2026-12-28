@@ -4,16 +4,6 @@
 [Networking Hub](../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)
 <!-- /section-navigation -->
 
-**Historical evidence case:** [Stalking the Wily Hacker](../../CaseStudies/stalking-the-wily-hacker.md) examines independent records, investigator notes, timelines and attribution limits.
-
-**Reproducible synthetic evidence:** [FAT12 recovery and memory-buffer lab](../../CaseStudies/Stealing-the-Network/expanded-evidence-labs.md#digital-forensics-disk-file-recovery-and-memory) includes generated images, marker offsets, hashes and recovery regression tests.
-
-**Native verification:** [Sleuth Kit, Autopsy and genuine memory exercises](../../CaseStudies/Stealing-the-Network/native-evidence-validation.md) distinguishes automatic TSK validation from manual GUI and hash-gated genuine image testing.
-
-**Further historical evidence studies:** [Operation Sundevil](../../CaseStudies/operation-sundevil-1990.md) · [Mitnick](../../CaseStudies/kevin-mitnick-investigation.md) · [Moonlight Maze](../../CaseStudies/moonlight-maze.md).
-
-**Development resources:** [Program lifecycle & self-cleanup](../../Programming/program-lifecycle-and-cleanup.md).
-
 <div align="center">
 
 **Post-incident artifact extraction and timeline reconstruction — memory, disk, and live response**
@@ -26,52 +16,45 @@
 
 </div>
 
-For evidence media and unstable originals, start with [Drive Assessment & Forensic Write Blocking](./Disks/drive-assessment-write-blocking.md) before running repair or stress tests.
-
 ---
 
-**Memory reference:** [Volatility 3 cheat sheet](./Memory/volatility_cheatsheet.md) · [cheat-sheet audit index](../../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). Keep original memory evidence immutable; confirm supported plugin names, dependencies and symbols locally.
-
-**Algorithmic evidence integrity:** [Cryptographic Hashes, Merkle Trees & Source Trust](../../Algorithms/cryptography-parallels.md#8-integrity-merkle-trees-signed-updates--forensics) explains why SHA-256, signatures, timeline sorting and source provenance are complementary, and why a matching digest alone cannot establish chain of custody.
-
-**Targeted forensic collection:** [Velociraptor + ForensicArtifacts triage](velociraptor-artifact-triage.md) covers consent, collection selection, UTC evidence hashes and custody; it complements existing [KAPE/Autopsy](Disks/autopsy_kape.md) and [Volatility](Memory/volatility_cheatsheet.md) workflows.
-
-
-**Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../../Algorithms/hex-ascii-field-reference.md).
+> [!IMPORTANT]
+> For evidence media and unstable originals, start with [Drive Assessment & Forensic Write Blocking](./Disks/drive-assessment-write-blocking.md) before running repair or stress tests.
 
 ## 🎯 Purpose
-**Legacy forensic teaching material:** [Cypherpunk toolkit curation](../../Documentation/cypherpunk-pentesting-toolkit-review.md) maps historical memory/IOC resources to modern Volatility 3 and evidence-handling practices.
-
 
 Index for the Digital Forensics sub-section — guides for acquiring and analyzing evidence after an incident: memory forensics, disk forensics, and volatile live-response collection.
 
+**Legacy forensic teaching material:** [Cypherpunk toolkit curation](../../Documentation/cypherpunk-pentesting-toolkit-review.md) maps historical memory/IOC resources to modern Volatility 3 and evidence-handling practices.
+
 ## ⚙️ Function
+
 Links to a guide per forensic domain — memory analysis with Volatility 3, disk acquisition/analysis with Autopsy and KAPE, and live volatile-data collection — organized around the order of volatility and sound evidence handling.
 
 ## 🏆 Goal
+
 Enable a responder to capture the right evidence in the right order, analyze it to establish a timeline and indicators of compromise (IoCs), and do so without destroying the evidentiary value of what they collect.
 
 ## 📋 When To Use
+
 - Investigating a compromised host after detection (see [Endpoint Visibility](../Endpoint-Visibility/README.md) / [SIEM](../SIEM/README.md) alerts)
 - Deciding **what to collect first** from a running system before power-down
 - Extracting malware, injected code, or IoCs from a memory image
 - Building an incident timeline from disk artifacts (registry, event logs, prefetch)
 
----
-
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
 - [Overview](#-overview)
 - [Forensic Domains](#️-forensic-domains)
 - [Analysis Guides](#-analysis-guides)
-- [Order of Volatility](#-order-of-volatility)
-- [⚠️ Evidence Handling & Legal Warning](#️-evidence-handling--legal-warning)
+- [Order Of Volatility](#-order-of-volatility)
+- [Evidence Handling & Legal Warning](#️-evidence-handling--legal-warning)
 - [Contributing](#-contributing)
 - [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Overview
+## 🧭 Overview
 
 ![Digital forensics evidence collection verification and custody](../../assets/diagrams/dfir-evidence-custody.svg)
 
@@ -86,8 +69,6 @@ This sub-section covers the three domains you will use most: **memory**, **disk*
 > **before** shutting down, prefer read-only/write-blocked access to disks, and
 > document every step. If a case may go to court, follow strict chain of custody.
 
----
-
 ## 🗂️ Forensic Domains
 
 | Domain | Guide | Evidence | Primary Tools |
@@ -97,8 +78,6 @@ This sub-section covers the three domains you will use most: **memory**, **disk*
 | 🧰 **Portable DFIR** | **[Tsurugi Bento Field Guide](./tsurugi-bento-portable-dfir-guide.md)** | Live triage and verified acquisitions on running Windows endpoints | Bento, SyMenu, Sysinternals, FTK/WinPmem (if available) |
 | 💽 **Disk** | **[Disks/autopsy_kape.md](./Disks/autopsy_kape.md)** | Disk image (non-volatile) | Autopsy, KAPE, FTK Imager |
 | 🛠️ **Offline Recovery** | **[PNWC WinPE Recovery & Triage](./pnwc-winpe-recovery-triage.md)** | Unbootable Windows installation; preserve live evidence before reboot | PNWC WinPE Builder; separately verified tools |
-
----
 
 ## 📚 Analysis Guides
 
@@ -147,8 +126,6 @@ Collect most-volatile first (adapted from RFC 3227):
 > [endpoint telemetry](../Endpoint-Visibility/README.md); forensics is what you
 > do **after** an alert to confirm, scope, and reconstruct the incident.
 
----
-
 ## ⚠️ Evidence Handling & Legal Warning
 
 ```text
@@ -178,8 +155,6 @@ Collect most-volatile first (adapted from RFC 3227):
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 🤝 Contributing
 
 Contributions from DFIR analysts are welcome.
@@ -195,8 +170,6 @@ Contributions from DFIR analysts are welcome.
 2. Note tool **versions** (e.g., Volatility 3.x).
 3. Describe the investigative value in your PR.
 
----
-
 ## 📚 Resources
 
 - **Volatility 3:** <https://github.com/volatilityfoundation/volatility3>
@@ -206,8 +179,6 @@ Contributions from DFIR analysts are welcome.
 - **The DFIR Report (real-world timelines):** <https://thedfirreport.com/>
 - **SANS DFIR posters & cheat sheets:** <https://www.sans.org/posters/>
 
----
-
 ## 🔗 Quick Links
 
 - [⬅️ Incident Response section](../README.md)
@@ -215,6 +186,18 @@ Contributions from DFIR analysts are welcome.
 - [📊 SIEM deployment guides](../SIEM/README.md)
 - [📖 Glossary](../../GLOSSARY.md) (DFIR, IoC, chain of custody…)
 - [🏠 Main Repository](../../README.md)
+
+## 📎 See Also
+
+- **Historical evidence case:** [Stalking the Wily Hacker](../../CaseStudies/stalking-the-wily-hacker.md) examines independent records, investigator notes, timelines and attribution limits.
+- **Reproducible synthetic evidence:** [FAT12 recovery and memory-buffer lab](../../CaseStudies/Stealing-the-Network/expanded-evidence-labs.md#digital-forensics-disk-file-recovery-and-memory) includes generated images, marker offsets, hashes and recovery regression tests.
+- **Native verification:** [Sleuth Kit, Autopsy and genuine memory exercises](../../CaseStudies/Stealing-the-Network/native-evidence-validation.md) distinguishes automatic TSK validation from manual GUI and hash-gated genuine image testing.
+- **Further historical evidence studies:** [Operation Sundevil](../../CaseStudies/operation-sundevil-1990.md) · [Mitnick](../../CaseStudies/kevin-mitnick-investigation.md) · [Moonlight Maze](../../CaseStudies/moonlight-maze.md).
+- **Development resources:** [Program lifecycle & self-cleanup](../../Programming/program-lifecycle-and-cleanup.md).
+- **Memory reference:** [Volatility 3 cheat sheet](./Memory/volatility_cheatsheet.md) · [cheat-sheet audit index](../../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). Keep original memory evidence immutable; confirm supported plugin names, dependencies and symbols locally.
+- **Algorithmic evidence integrity:** [Cryptographic Hashes, Merkle Trees & Source Trust](../../Algorithms/cryptography-parallels.md#8-integrity-merkle-trees-signed-updates--forensics) explains why SHA-256, signatures, timeline sorting and source provenance are complementary, and why a matching digest alone cannot establish chain of custody.
+- **Targeted forensic collection:** [Velociraptor + ForensicArtifacts triage](velociraptor-artifact-triage.md) covers consent, collection selection, UTC evidence hashes and custody; it complements existing [KAPE/Autopsy](Disks/autopsy_kape.md) and [Volatility](Memory/volatility_cheatsheet.md) workflows.
+- **Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../../Algorithms/hex-ascii-field-reference.md).
 
 ---
 

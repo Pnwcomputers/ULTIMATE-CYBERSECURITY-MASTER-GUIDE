@@ -78,7 +78,8 @@ Maintain one backlog, short architecture decision records (ADRs), issue template
 
 For installers, check OS/architecture, dependencies, permissions and free space; preserve config, log steps, support safe reruns and verify each component. For diagnostics use read-only defaults and sanitized reports. For firmware, test real hardware, power-loss behavior, fail-safe state and recovery before calling a release ready.
 
-## Primary Sources
+<a id="primary-sources"></a>
+## 📚 References
 
 - [Git worktree](https://git-scm.com/docs/git-worktree)
 - [Git bisect](https://git-scm.com/docs/git-bisect.html)
@@ -86,7 +87,8 @@ For installers, check OS/architecture, dependencies, permissions and free space;
 - [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use)
 - [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final)
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [CI/CD threat model](../ContainerSecurity/ci-cd-threat-model-and-github-actions.md)
 - [SBOM & dependency analysis](../ContainerSecurity/sbom-and-dependency-analysis.md)
@@ -96,4 +98,7 @@ For installers, check OS/architecture, dependencies, permissions and free space;
 - [Script templates](templates/README.md)
 
 ---
-[⬅️ Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

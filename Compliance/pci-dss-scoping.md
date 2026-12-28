@@ -196,6 +196,17 @@ Start a fresh [fillable scoping template](pci-scope-review-template.md) for each
 
 The **2024 and 2026 supplements are explanatory guidance**, not additional PCI DSS requirements. Exact mandatory wording, reportable applicability, approved test methods and assessor decisions remain governed by the current PCI DSS and program rules.
 
-## Related Repository Guides
+<a id="related-repository-guides"></a>
+## 📎 See Also
 
-[Compliance index](README.md) · [Frameworks](frameworks.md) · [Scoping template](pci-scope-review-template.md) · [Cloud security](../Cloud/README.md) · [Web app assessment](../WebAppSecurity/README.md) · [Segmentation/Proxmox visibility](../Homelab/proxmox-security-monitoring-visibility.md) · [SIEM detection validation](../IncidentResponse/SIEM/detection-content-validation.md) · [Client assessment findings](../PlayBooks/assessment-findings-lifecycle.md) · [Legal terms](../LEGAL.md)
+- [Cloud security](../Cloud/README.md)
+- [Web app assessment](../WebAppSecurity/README.md)
+- [Segmentation/Proxmox visibility](../Homelab/proxmox-security-monitoring-visibility.md)
+- [SIEM detection validation](../IncidentResponse/SIEM/detection-content-validation.md)
+- [Client assessment findings](../PlayBooks/assessment-findings-lifecycle.md)
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

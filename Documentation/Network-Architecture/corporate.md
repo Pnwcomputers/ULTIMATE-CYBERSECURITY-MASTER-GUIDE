@@ -82,4 +82,6 @@ For model-specific deployment and commands see [multivendor CLI](../Network-CLI/
 
 ---
 
-[Architecture handbook](./README.md) · [Documentation index](../README.md) · [Master Guide](../../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

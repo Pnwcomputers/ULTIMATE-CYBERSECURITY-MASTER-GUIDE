@@ -1,4 +1,6 @@
-# Protocol Library — Packet Diagrams & Wireshark Filters
+<a id="protocol-library--packet-diagrams--wireshark-filters"></a>
+
+# 🦈 Protocol Library — Packet Diagrams & Wireshark Filters
 
 <!-- section-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
@@ -20,16 +22,14 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Practice labs](../labs/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
-
-One page per protocol family: what it does, how the header is laid out, the display filters that isolate it, and what to look for when it misbehaves. The pages are written to sit beside a capture and a [troubleshooting playbook](../troubleshooting/README.md).
-
 > [!NOTE]
 > Header diagrams follow the bit layout in the cited RFCs and IEEE summaries. The display filters were checked against the Wireshark display filter reference and are compiled by TShark in continuous integration (all 212 compiled with TShark 4.2.2 on Ubuntu 24.04 on 2026-12-12); a filter that compiles is syntactically valid, which does not show that it matches the intended packets. For that, each of the 163 distinct filters is also run against a 103-frame synthetic capture built by [synthetic_capture.py](synthetic_capture.py), and must select exactly the frames recorded in [filter-matches.json](filter-matches.json); that list was reviewed by hand, and the first run corrected the description of `vlan.etype == 0x8100`. The capture is assembled from the protocol layouts, not recorded from a network, so it shows what each filter selects among well-formed textbook packets. The filters have not been run against captures from production networks, where vendor quirks, offloading and encryption change what is visible.
 
 ## 🎯 Purpose
 
 Explain common protocols through packet structure, diagrams and display filters.
+
+One page per protocol family: what it does, how the header is laid out, the display filters that isolate it, and what to look for when it misbehaves. The pages are written to sit beside a capture and a [troubleshooting playbook](../troubleshooting/README.md).
 
 ## ⚙️ Function
 
@@ -43,17 +43,16 @@ Recognize expected fields and identify evidence relevant to a network symptom.
 
 Reading packet captures, learning protocol fundamentals or reviewing filter behavior.
 
-## 📋 Table Of Contents
+## 📑 Table Of Contents
 
-| Section | Open |
-|---|---|
-| Pages | [Pages](#pages) |
-| How To Read the Diagrams | [How To Read the Diagrams](#how-to-read-the-diagrams) |
-| Using the Filters | [Using the Filters](#using-the-filters) |
-| Capture Safely | [Capture Safely](#capture-safely) |
-| See Also | [See Also](#see-also) |
+- [Pages](#-pages)
+- [How To Read The Diagrams](#-how-to-read-the-diagrams)
+- [Using The Filters](#-using-the-filters)
+- [Capture Safely](#️-capture-safely)
+- [See Also](#-see-also)
 
-## Pages
+<a id="pages"></a>
+## 📄 Pages
 
 | Layer | Page | Covers |
 |---|---|---|
@@ -71,7 +70,8 @@ Reading packet captures, learning protocol fundamentals or reviewing filter beha
 | Overlay | [IPsec — IKEv2, ESP & NAT traversal](ipsec-ike.md) | IKE exchanges, notify codes, ESP layout |
 | Overlay | [Tunnels — GRE, VXLAN & WireGuard](tunnels.md) | Encapsulation overhead and message types |
 
-## How To Read the Diagrams
+<a id="how-to-read-the-diagrams"></a>
+## 📖 How To Read The Diagrams
 
 Each row is 32 bits wide, and the ruler at the top counts bits from 0 to 31, most significant first, as in the RFCs. A field that spans several rows is drawn once and labelled with its length.
 
@@ -83,7 +83,8 @@ Each row is 32 bits wide, and the ruler at the top counts bits from 0 to 31, mos
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 
-## Using the Filters
+<a id="using-the-filters"></a>
+## 🔍 Using The Filters
 
 - The tables give **display** filters, which Wireshark and TShark apply after capture. Capture filters use a different syntax (BPF); see the [Wireshark cheat sheet](../../wireshark-cheatsheet.md).
 - The pages write `and`, `or` and `not`. The symbols `&&`, `||` and `!` mean the same thing.
@@ -101,7 +102,8 @@ The last two commands need TShark. The first compiles each expression against an
 
 After adding a filter, add a frame for it to `synthetic_capture.py` if nothing in the capture would match, run `python capture_check.py --write`, and read the change to `filter-matches.json` before committing it. The recorded results belong to the TShark release named in that file; a different release can legitimately differ.
 
-## Capture Safely
+<a id="capture-safely"></a>
+## 🛡️ Capture Safely
 
 > [!WARNING]
 > Capture only on networks you own or are authorized in writing to examine. Captures contain addresses, names, credentials sent in clear text and sometimes message content. Store them as sensitive evidence and remove them when the work is finished.
@@ -110,7 +112,8 @@ After adding a filter, add a frame for it to `synthetic_capture.py` if nothing i
 - A capture on a host shows what that host's network stack saw. Offloading can hide VLAN tags and show checksums as wrong on transmitted packets.
 - Limit by capture filter and ring buffer on a busy link, rather than capturing everything and filtering afterwards.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Troubleshooting playbooks](../troubleshooting/README.md)
 - [Wireshark guide](../../wireshark.md) and [master filter catalog](../../wireshark-master-filters.md)
@@ -118,6 +121,7 @@ After adding a filter, add a frame for it to `synthetic_capture.py` if nothing i
 - [Man-in-the-middle detection & prevention](../../mitm-detection-prevention.md)
 - [DNS hijacking & secure DNS](../../dns-hijacking-secure-dns.md)
 - [Printable references](../printables/README.md)
+- **Nearby pages:** [Troubleshooting playbooks](../troubleshooting/README.md) · [Practice labs](../labs/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
 
 ---
 

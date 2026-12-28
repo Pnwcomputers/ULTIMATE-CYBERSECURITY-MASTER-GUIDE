@@ -51,7 +51,8 @@ A fictional MFA supplier warns that authentication-related data may be exposed w
 
 **Expected output:** A short incident record with a timeline, confirmed facts, uncertain hypotheses, control owners, preservation requirements, response decisions and validation criteria. Record at least one benign alternative explanation or negative control. This is a tabletop, not an executed technical validation.
 
-## Related Guides & Comparisons
+<a id="related-guides--comparisons"></a>
+## 📎 See Also
 
 - [Security Keys & Passkeys](../Cryptography/security-keys-passkeys.md)
 - [Cloud Identity](../Cloud/Identity/README.md)
@@ -72,4 +73,6 @@ Compare [Operation Aurora](./operation-aurora-2009-2010.md) for client exposure 
 
 ---
 
-[Back To Historical Collection](./history-of-cybersecurity.md) · [Case Studies](./README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

@@ -13,7 +13,7 @@ Three parts: a device inventory/operational quick-reference table for every tool
 ## 🏆 Goal
 Run a full-cycle offense/defense exercise against your own homelab wireless environment using the hardware inventory, and walk away with a completed findings report and remediation backlog (Appendix A templates) rather than just a pile of captures.
 
-## 📋 When to Use
+## 📋 When To Use
 - Running a coordinated red/blue exercise across your full hardware kit rather than one device at a time
 - Onboarding a new piece of hardware into the lab and needing to know where it fits in the attack/defense phase model
 - Needing the Blue Team framing (Part 2) to validate defenses rather than just attack - useful when the goal is hardening, not just capture
@@ -621,3 +621,9 @@ Describe what an attacker could do.
 - [../../Documentation/Aircrack-ng_Commands.md](../../Documentation/Aircrack-ng_Commands.md) - Aircrack-ng command reference
 - [../../Documentation/wireshark.md](../../Documentation/wireshark.md) - Wireshark for blue team monitoring
 - [../../IncidentResponse/network_intrusion.md](../../IncidentResponse/network_intrusion.md) - Network intrusion detection procedures
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

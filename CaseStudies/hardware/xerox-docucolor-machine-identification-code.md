@@ -107,12 +107,14 @@ EFF's response was to publish its findings and a decoding guide, bringing a prev
 | [EFF microscope image under blue light](https://w2.eff.org/Privacy/printers/docucolor/docucolor4.jpg) | External reference for comparison; see EFF's guide for capture conditions and context. |
 | [EFF annotated decoding image](https://w2.eff.org/Privacy/printers/docucolor/guide.png) | External reference for the published layout; credit EFF and its named research team. |
 
-## Primary Sources
+<a id="primary-sources"></a>
+## 📚 References
 
 1. [EFF — Secret Code In Color Printers Lets Government Track You, October 2005](https://www.eff.org/press/archives/2005/10/16): announcement, research approach, privacy concerns, and disclosure scope.
 2. [EFF — DocuColor Tracking Dot Decoding Guide](https://w2.eff.org/Privacy/printers/docucolor/): original grid layout, field definitions, parity, optical inspection, and clock caveats. Credits Robert Lee, Seth Schoen, Patrick Murphy, Joel Alwen, and Andrew “bunnie” Huang.
 
-## Related Guides
+<a id="related-guides"></a>
+## 📎 See Also
 
 | Resource | Description |
 |---|---|
@@ -125,4 +127,6 @@ EFF's response was to publish its findings and a decoding guide, bringing a prev
 
 ---
 
-[⬅️ Back To Master Index](../../README.md) | [🎯 Role Navigation](../../START_HERE.md) | [Legal Notice](../../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

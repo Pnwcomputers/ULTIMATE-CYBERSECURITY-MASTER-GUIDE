@@ -63,3 +63,9 @@ On Linux, `lsblk -o NAME,MODEL,SERIAL,TRAN,SIZE,LOG-SEC,RO` helps identify the s
 ## Practice With Disposable USB Media
 
 Prepare an expendable drive with a known folder and record baseline content hashes. Validate the blocker on that drive, acquire an image, and open a working copy in Autopsy. Confirm that an exported test file matches the baseline. Keep the media identifier, blocker model and firmware, tool version, image hash and verification result in the acquisition notes. In a separate recovery exercise, retain the ddrescue mapfile and compare the fully recovered image with a known source image before practicing interruption and resumption.
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

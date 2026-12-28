@@ -91,11 +91,15 @@ Capture on both sides of the translating device at the same time and match packe
 - Clearing translation, state or session tables. Every established connection through the device is cut.
 - Changing a server's default gateway.
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Connectivity playbook](connectivity.md) · [VPN playbook](vpn.md) · [Routing playbook](routing.md)
 - [Netkit `firewall-review`](../toolkit/README.md) for offline review of normalized rule exports
 - [OpenBSD PF firewall guide](../../../IncidentResponse/Firewalls/openbsd_pf.md)
 
 ---
-[⬅️ Back to Master Index](../../../README.md) | [🎯 Role Navigation](../../../START_HERE.md) | [Legal Notice](../../../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../../README.md) | [Start Here](../../../START_HERE.md) | [Documentation Index](../../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../../LEGAL.md)
+<!-- /guide-footer -->

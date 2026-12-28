@@ -17,7 +17,7 @@ Covers: space system segment definitions and interdependencies, attack surface p
 ## 🏆 Goal
 Build the conceptual foundation needed to assess space-system properties and understand how mission-specific trust relationships and connectivity can carry risk across segments.
 
-## 📋 When to Use
+## 📋 When To Use
 - Starting point for space security: read before any of the other Parts
 - Threat modeling a space system: use the attack taxonomy and threat actor profiles here
 - Scoping a space security assessment: understand which segments are in scope and their interdependencies
@@ -195,7 +195,8 @@ Space Segment (Research/Lab Context)
 
 ---
 
-## Related Files
+<a id="related-files"></a>
+## 📎 See Also
 - [PartII.md](PartII.md) - Ground segment attacks: next after establishing foundations here
 - [README.md](README.md) - SpaceSecurity section index with regulatory and tool ecosystem overview
 - [../SDR/sdr.md](../SDR/sdr.md) - SDR fundamentals: the hardware and techniques used to interact with satellite RF links
@@ -209,3 +210,9 @@ Space Segment (Research/Lab Context)
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+
+---
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

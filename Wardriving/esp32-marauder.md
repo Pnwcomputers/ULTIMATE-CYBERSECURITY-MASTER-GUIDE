@@ -89,7 +89,8 @@ If a device is lost or retired, revoke its upload token, rotate any dedicated ne
 - Start/stop and offline reboot do not lose the file.
 - Optional upload is authorized, uses the intended account and records a clear success/error.
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 🩹 Troubleshooting
 
 | Symptom | What to inspect |
 | --- | --- |
@@ -105,7 +106,8 @@ If a device is lost or retired, revoke its upload token, rotate any dedicated ne
 
 [GhostESP](https://github.com/GhostESP-Revival/GhostESP) and [projectZero](https://github.com/C5Lab/projectZero) are separate ESP32 wireless-security firmware projects, **not Marauder extensions or drop-in images**. Compare their supported chipsets, boards, bootloaders, export formats and radio capabilities against this Marauder procedure before using either. Their active-testing capabilities belong only in a scoped, authorized wireless assessment, never in the passive wardriving workflow described above.
 
-## Official references
+<a id="official-references"></a>
+## 📚 References
 
 - [Marauder source](https://github.com/justcallmekoko/ESP32Marauder)
 - [Marauder Wardrive wiki](https://github.com/justcallmekoko/ESP32Marauder/wiki/Wardrive)
@@ -113,10 +115,13 @@ If a device is lost or retired, revoke its upload token, rotate any dedicated ne
 - [GPS modification](https://github.com/justcallmekoko/ESP32Marauder/wiki/gps-modification)
 - [Scout Lite flasher](https://flash.pingequa.com/devices/scout-lite)
 
-## See also
+<a id="see-also"></a>
+## 📎 See Also
 
 [SigRoam](./sigroam-scout-lite.md) · [Field workflow](./field-workflow.md) · [Data handling](./data-handling.md) · [Flipper Zero](../Documentation/flipper_zero_guide.md)
 
 ---
 
-[Back to Wardriving](./README.md) | [Master Index](../README.md) | [Legal Notice](../LEGAL.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->

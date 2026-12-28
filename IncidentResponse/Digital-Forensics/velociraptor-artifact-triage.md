@@ -83,7 +83,8 @@ Velociraptor server like a privileged administrative service.
 **Integration status:** source-backed runbook only; no agent installation,
 client deployment, cloud connection, collection or VQL execution.
 
-## Sources
+<a id="sources"></a>
+## 📚 References
 
 - Velociraptor official documentation: [artifact collection](https://docs.velociraptor.app/docs/clients/artifacts/) and [artifact security and permissions](https://docs.velociraptor.app/docs/artifacts/security/).
 - [ForensicArtifacts](https://github.com/ForensicArtifacts/artifacts)
@@ -94,5 +95,6 @@ client deployment, cloud connection, collection or VQL execution.
 
 ---
 
-[DFIR index](README.md) · [Incident Response](../README.md) ·
-[Main guide](../../README.md)
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

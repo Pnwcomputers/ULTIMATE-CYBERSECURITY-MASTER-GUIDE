@@ -62,3 +62,9 @@ Suggested run outcomes: `QUEUED`, `RUNNING`, `SUCCEEDED`, `FAILED`, `CANCELLED`,
 5. Add one bounded integration at a time only after its milestone gates pass. Keep an operator review step before reports or external delivery.
 
 Keep public and private issue lists separate. Public issues may reference milestone IDs and generic behavior; private issues carry actual configurations, customer identifiers, implementation details and qualification artifacts. Promote only independently reviewed synthetic examples back to this repository. Choose licensing separately; expanding these docs does not change the existing publication terms.
+
+---
+
+<!-- guide-footer -->
+[Section Index](../README.md) | [Master Index](../../README.md) | [Start Here](../../START_HERE.md) | [Documentation Index](../../DOCUMENTATION_INDEX.md) | [Legal Notice](../../LEGAL.md)
+<!-- /guide-footer -->

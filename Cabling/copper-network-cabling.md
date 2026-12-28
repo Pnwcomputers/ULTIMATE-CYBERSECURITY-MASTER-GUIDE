@@ -152,7 +152,8 @@ Full practices: [Installation Environments](./installation-environments.md).
 | Intermittent drops when a door closes or a chair rolls | Damaged cable at a pinch point | Visual inspection; replace the section |
 | 10G negotiates at 1G or 5G | Cat 5e/Cat 6 run too long or bundled tightly | Certify for 10GBASE-T; shorten or upgrade to Cat 6A |
 
-## See Also
+<a id="see-also"></a>
+## 📎 See Also
 
 - [Cable Selection & Signal Integrity](../HardwareHacking/CircuitDesign/cable-selection-and-signal-integrity.md)
 - [Circuit design: copper network wiring](../HardwareHacking/CircuitDesign/README.md#copper-network-wiring)
@@ -160,4 +161,7 @@ Full practices: [Installation Environments](./installation-environments.md).
 - [Power, Signal Loss & Amplification](./power-signal-loss-and-amplification.md#poe-budget-math)
 
 ---
-[⬅️ Cabling Hub](./README.md) | [Back to Master Index](../README.md) | [🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)
+
+<!-- guide-footer -->
+[Section Index](./README.md) | [Master Index](../README.md) | [Start Here](../START_HERE.md) | [Documentation Index](../DOCUMENTATION_INDEX.md) | [Legal Notice](../LEGAL.md)
+<!-- /guide-footer -->
