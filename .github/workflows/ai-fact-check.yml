@@ -51,7 +51,7 @@ jobs:
           mkdir -p out
           python -B tools/ai_fact_check.py --max-claims "$MAX_CLAIMS" --output out/report.md \
             --json-output out/results.json --count-file out/count.txt -- ${PAGE:+"$PAGE"}
-          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+          tee -a "$GITHUB_STEP_SUMMARY" < out/report.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ai-fact-check
