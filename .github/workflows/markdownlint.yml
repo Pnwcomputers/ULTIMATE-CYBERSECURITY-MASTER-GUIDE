@@ -2,6 +2,8 @@ name: Markdown Lint
 
 on:
   pull_request:
+  schedule:
+    - cron: '7 8 * * 3'   # Wednesdays 08:07 UTC, full repository
   workflow_dispatch:   # manual full-repo run
 
 permissions:
@@ -30,7 +32,7 @@ jobs:
             base="${{ github.event.pull_request.base.sha }}"
             files=$(git diff --name-only --diff-filter=d "$base" HEAD -- '*.md' | tr '\n' ' ')
           else
-            files="**/*.md"   # manual dispatch = full repo
+            files="**/*.md"   # scheduled or manual = full repo
           fi
           echo "list=$files" >> "$GITHUB_OUTPUT"
           echo "Linting: ${files:-（none）}"

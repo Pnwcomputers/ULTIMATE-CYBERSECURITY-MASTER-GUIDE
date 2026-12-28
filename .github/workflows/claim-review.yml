@@ -1,0 +1,39 @@
+name: Claim Review
+
+# Points at dates, statistics, CVEs and "latest" wording added in a pull request
+# without a source link nearby. Advisory: it comments on lines, it never fails.
+
+on:
+  pull_request:
+    paths:
+      - '**/*.md'
+      - 'tools/claim_review.py'
+      - 'tools/audit_common.py'
+      - '.github/workflows/claim-review.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: claim-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  claims:
+    name: Unsourced claims (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Review added lines
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python -B tools/claim_review.py "$BASE_SHA" --output "$RUNNER_TEMP/claims.md"
+          cat "$RUNNER_TEMP/claims.md" >> "$GITHUB_STEP_SUMMARY"

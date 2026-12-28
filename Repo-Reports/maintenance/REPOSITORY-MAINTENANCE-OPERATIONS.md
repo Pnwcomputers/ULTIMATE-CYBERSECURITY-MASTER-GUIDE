@@ -36,6 +36,10 @@ The [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) is the authorit
 | Dependency worker | Versioned GitHub Actions dependencies | Dependabot PRs for reviewed action pin changes | Check the upstream release, SHA, permissions, tests and lockfile impact |
 | Housekeeping worker | Accepted commits and tracked files | One weekly PR regenerating the changelog, documentation index, script index and README statistics | Verify that entries reflect merged behavior and that only generated files changed |
 | Content freshness worker | Page-level review markers, dated/undated version claims and section layout signals | Monthly issue and full JSON inventory; closes the issue only when no pages require review | Re-verify each queued claim against its primary source and update the page's review date |
+| Claim review worker | Lines added in a PR | Mark dates, statistics, CVEs and time-sensitive wording with no source link in the section | Add a source, or accept it as common knowledge or a local test result |
+| Source status worker | Cited CVEs, RFCs, GitHub projects, product versions and links | Monthly status lookup at the authoritative service; one issue | Update the guide, or record an intentional mention with a reason |
+| AI fact-check worker (optional) | A weekly slice of cited claims and their source pages | Ask a model whether the source supports the claim; drop verdicts whose quote is not in the source; one issue | Open the source and decide. A model verdict is never evidence by itself |
+| Automation health worker | Scheduled workflow history | Weekly check for failed, overdue or disabled schedules; one issue | Fix or re-enable the workflow |
 | Cybersecurity analyst | Advisory, CVE, ATT&CK technique, vendor release | Draft references or lab ideas only, with provenance and uncertainty | Independently check CTI, scope, expected detection fields and vendor documentation |
 | Purple Team lab operator | Approved exercise plan and synthetic targets | Execute **only** explicitly approved benign tests on isolated canary assets | Approve actual target list, safety controls, SIEM/EDR evidence and cleanup; do not deploy generated payloads automatically |
 
@@ -55,6 +59,11 @@ The last two roles can involve AI assistance, but they are **not** untrusted inp
 | Code Quality | Python, shell or workflow changes, manual | actionlint, zizmor, ShellCheck errors and Ruff correctness rules gate; wider Ruff and ShellCheck warnings reported | No write |
 | Weekly Housekeeping | Weekly (Monday), manual | One PR regenerating changelog, indexes and README statistics | Job-scoped contents/PR write |
 | Monthly Content Freshness | 15th of month, manual | Updates, creates or closes **one** freshness issue | Job-scoped Issues write |
+| Claim Review | Markdown PR | Advisory line warnings; never fails | No write |
+| Markdown Lint (full) | Weekly (Wednesday), manual | Formatting gate over every page | No write |
+| Monthly Source & Relevance Audit | 5th of month, manual; quick preview on tool PRs | Updates, creates or closes **one** issue | Job-scoped Issues write |
+| Weekly AI Fact Check | Weekly (Thursday), manual; off until configured | Updates, creates or closes **one** issue | Job-scoped Issues write; the model has no tools or token |
+| Weekly Automation Health | Weekly (Tuesday), manual | Updates, creates or closes **one** issue | Job-scoped Issues write |
 | Dependabot | Weekly | Proposed action update PR | GitHub-managed updates, require review |
 
 The maintained-source syntax gate deliberately does **not** claim that Python 2 examples under Scripts/GO work on Python 3; review their [historical status](../../Scripts/GO/README.md). PowerShell is parsed but not run. Link status, scripts requiring a physical radio, hardware adapters, cloud accounts or live SIEM access remain to be checked manually.
