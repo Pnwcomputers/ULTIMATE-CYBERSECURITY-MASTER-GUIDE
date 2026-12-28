@@ -90,6 +90,12 @@ Embedded hardware, radio, wardriving and portable builds.
 | [Space Security](../SpaceSecurity/README.md) | Section index: `SpaceSecurity/` |
 | [Wardriving & Wireless Surveying](../Wardriving/README.md) | Section index: `Wardriving/` |
 | [uConsole: Setup & Deployment Guides](../uConsole/README.md) | Section index: `uConsole/` |
+| [Strength & Reinforcement for Printed Enclosures](../CAD/Enclosure-Design/01-strength-and-reinforcement.md) | Verified: Source |
+| [Fit & Function: Boards, Ports, Lids & Fasteners](../CAD/Enclosure-Design/02-fit-and-function.md) | Verified: Source |
+| [Simple Design, Easy Printing](../CAD/Enclosure-Design/03-simple-design-easy-printing.md) | Verified: Source |
+| [Edges, Feel & Handling](../CAD/Enclosure-Design/04-edges-feel-and-handling.md) | Verified: Source |
+| [Looks: Proportion, Seams & Finish](../CAD/Enclosure-Design/05-looks-proportion-and-finish.md) | Verified: Source |
+| [Enclosure & Case Design Reference](../CAD/Enclosure-Design/README.md) | Verified: Source |
 | [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md) | Intermediate · Verified: Source |
 | [HACKRF RF SPECTRUM & WIRELESS SECURITY AUDIT PLAYBOOK](../SDR/hackrf.md) | Intermediate · Verified: Source |
 | [RFID & NFC Access Control Exploration & Card Engineering Guide](../SDR/rfid.md) | Intermediate |

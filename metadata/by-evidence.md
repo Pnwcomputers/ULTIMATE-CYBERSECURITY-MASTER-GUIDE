@@ -35,6 +35,12 @@ Checked against authoritative references, not executed.
 | [Hugging Face: Model Hub, Datasets & Secure AI Development](../AI/hugging-face-guide.md) | "CLI and Python snippets are instructional, not runtime-tested in this contribution" |
 | [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | "No TinyTorch module, MLSys·im model, lab or hardware kit was installed or run for this page" |
 | [Unsloth & Training Your Own AI Models](../AI/unsloth-model-training.md) | "source-reviewed instructional examples, not GPU-tested or certified configurations" |
+| [Strength & Reinforcement for Printed Enclosures](../CAD/Enclosure-Design/01-strength-and-reinforcement.md) | "source-reviewed; stiffness figures marked *our arithmetic* are beam theory, not measurements" |
+| [Fit & Function: Boards, Ports, Lids & Fasteners](../CAD/Enclosure-Design/02-fit-and-function.md) | "source-reviewed. The clearances are starting points until you print a gauge on your own machine" |
+| [Simple Design, Easy Printing](../CAD/Enclosure-Design/03-simple-design-easy-printing.md) | "the design advice is checked on the starter enclosure in software only" |
+| [Edges, Feel & Handling](../CAD/Enclosure-Design/04-edges-feel-and-handling.md) | "source-reviewed. Edge sizes come from human-factors standards written for metal and flight hardware" |
+| [Looks: Proportion, Seams & Finish](../CAD/Enclosure-Design/05-looks-proportion-and-finish.md) | "mostly design judgment, tied to published teaching where it exists" |
+| [Enclosure & Case Design Reference](../CAD/Enclosure-Design/README.md) | "source-reviewed and checked in software, not print-tested" |
 | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md) | "procedure assembled from provider documentation; not exercised against a real tenant, account or organization" |
 | [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | "Inspection and run examples were checked against current primary documentation, not executed" |
 | [Encrypted Drives, Removable Storage, and Key Protection](../Cryptography/encrypted-storage.md) | "primary-source and visual review; no hardware, mount, key, or encryption operations performed" |

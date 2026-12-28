@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**718 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**727 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -12,7 +12,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | .github | 8 | [Open section](#github) |
 | AI | 41 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
-| CAD | 11 | [Open section](#cad) |
+| CAD | 20 | [Open section](#cad) |
 | Cabling | 7 | [Open section](#cabling) |
 | CaseStudies | 32 | [Open section](#casestudies) |
 | Checklists | 18 | [Open section](#checklists) |
@@ -146,6 +146,15 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 
 | Document | Repository Path |
 | --- | --- |
+| [Enclosure-Design/01-strength-and-reinforcement.md](./CAD/Enclosure-Design/01-strength-and-reinforcement.md) | `CAD/Enclosure-Design/01-strength-and-reinforcement.md` |
+| [Enclosure-Design/02-fit-and-function.md](./CAD/Enclosure-Design/02-fit-and-function.md) | `CAD/Enclosure-Design/02-fit-and-function.md` |
+| [Enclosure-Design/03-simple-design-easy-printing.md](./CAD/Enclosure-Design/03-simple-design-easy-printing.md) | `CAD/Enclosure-Design/03-simple-design-easy-printing.md` |
+| [Enclosure-Design/04-edges-feel-and-handling.md](./CAD/Enclosure-Design/04-edges-feel-and-handling.md) | `CAD/Enclosure-Design/04-edges-feel-and-handling.md` |
+| [Enclosure-Design/05-looks-proportion-and-finish.md](./CAD/Enclosure-Design/05-looks-proportion-and-finish.md) | `CAD/Enclosure-Design/05-looks-proportion-and-finish.md` |
+| [Enclosure-Design/06-design-checklist.md](./CAD/Enclosure-Design/06-design-checklist.md) | `CAD/Enclosure-Design/06-design-checklist.md` |
+| [Enclosure-Design/07-reference-library.md](./CAD/Enclosure-Design/07-reference-library.md) | `CAD/Enclosure-Design/07-reference-library.md` |
+| [README — CAD/Enclosure-Design](./CAD/Enclosure-Design/README.md) | `CAD/Enclosure-Design/README.md` |
+| [README — CAD/Enclosure-Design/examples/starter-enclosure](./CAD/Enclosure-Design/examples/starter-enclosure/README.md) | `CAD/Enclosure-Design/examples/starter-enclosure/README.md` |
 | [OpenSCAD/01-fundamentals.md](./CAD/OpenSCAD/01-fundamentals.md) | `CAD/OpenSCAD/01-fundamentals.md` |
 | [OpenSCAD/02-project-structure.md](./CAD/OpenSCAD/02-project-structure.md) | `CAD/OpenSCAD/02-project-structure.md` |
 | [OpenSCAD/03-mockups-and-fit-checks.md](./CAD/OpenSCAD/03-mockups-and-fit-checks.md) | `CAD/OpenSCAD/03-mockups-and-fit-checks.md` |
