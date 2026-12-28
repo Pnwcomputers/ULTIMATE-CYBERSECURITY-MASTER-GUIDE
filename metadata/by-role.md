@@ -17,6 +17,7 @@ Detection, monitoring, hardening, investigation and recovery.
 | [Hardening & Defensive Baselines](../Hardening/README.md) | Section index: `Hardening/` |
 | [Incident Response & Log Aggregation](../IncidentResponse/README.md) | Section index: `IncidentResponse/` |
 | [Reverse Engineering](../ReverseEngineering/README.md) | Section index: `ReverseEngineering/` |
+| [ARTEX Agent Architecture & How To Build The Same Patterns In Hermes](../AI/artex-agent-architecture.md) | Verified: Source |
 | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md) | Verified: Source |
 | [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | Verified: Source |
 | [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Beginner · Verified: Source |
@@ -170,6 +171,7 @@ Programming, data engineering, cryptography in practice and secure delivery.
 | [Data Engineering & Pipeline Infrastructure](../Data-Engineering/README.md) | Section index: `Data-Engineering/` |
 | [Programming For Security, IT Operations & Automation](../Programming/README.md) | Section index: `Programming/` |
 | [Web Application Security](../WebAppSecurity/README.md) | Section index: `WebAppSecurity/` |
+| [ARTEX Agent Architecture & How To Build The Same Patterns In Hermes](../AI/artex-agent-architecture.md) | Verified: Source |
 | [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | Verified: Source |
 | [JN-25: The Japanese Navy's Enciphered Code](../Cryptography/Classical/jn-25.md) | Verified: Source |
 | [Military Ciphers & Codes: Enigma, Lorenz, PURPLE, SIGABA & More](../Cryptography/Classical/military-ciphers.md) | Verified: Source |
@@ -194,6 +196,7 @@ Using, building, securing and evaluating AI systems.
 |---|---|
 | [AI Cybersecurity Resources](../AI/README.md) | Section index: `AI/` |
 | [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md) | Verified: Source |
+| [ARTEX Agent Architecture & How To Build The Same Patterns In Hermes](../AI/artex-agent-architecture.md) | Verified: Source |
 | [Hermes Agent Learning, Model Routing & Weight Training](../AI/hermes-agent-learning-and-training.md) | Verified: Source |
 | [Hugging Face: Model Hub, Datasets & Secure AI Development](../AI/hugging-face-guide.md) | Verified: Source |
 | [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | All Levels · Verified: Source |

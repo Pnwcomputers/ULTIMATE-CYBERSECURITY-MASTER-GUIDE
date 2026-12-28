@@ -6,6 +6,11 @@ AI/agent-loops-and-graphs.md:
   evidence: source
   evidence_quote: "documentation-reviewed, not executed in a live Claude Code session for this page"
 
+AI/artex-agent-architecture.md:
+  roles: [ai, blue-team, developer]
+  evidence: source
+  evidence_quote: "No model was connected, so agent behavior and result quality were not tested"
+
 AI/hermes-agent-learning-and-training.md:
   evidence: source
   evidence_quote: "documentation-reviewed examples, not executed against a particular Hermes installation or GPU"

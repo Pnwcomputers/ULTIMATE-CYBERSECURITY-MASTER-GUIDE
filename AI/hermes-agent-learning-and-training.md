@@ -267,6 +267,7 @@ Use [AI Evaluation & Regression Testing](ai-evaluation-and-regression-testing.md
 - [Hermes Agent Official Documentation](https://hermesagent.com/docs)
 - [Hermes Agent Official Source Repository](https://github.com/NousResearch/hermes-agent)
 - [Agent Loops, Graphs & Self-Improving Systems](./agent-loops-and-graphs.md)
+- [ARTEX Agent Architecture & Hermes](./artex-agent-architecture.md) - planner, worker, goal and loop setup with local and cloud models
 
 ---
 
