@@ -68,6 +68,15 @@ class SourceStatusTests(unittest.TestCase):
         self.assertFalse(self.collect("Ubuntu 18.04 is end of life. RFC 5246 is obsolete.")["eol"])
         self.assertFalse(self.collect("They ran Debian 10.", "CaseStudies/x.md")["eol"])
 
+    def test_minimum_versions_are_not_flagged(self):
+        for text in ("Needs Python 3.10+", "Needs Python 3.8 or newer", "Python 3.9 and later"):
+            self.assertFalse(self.collect(text)["eol"], text)
+        self.assertTrue(self.collect("Install Python 3.10 first")["eol"])
+
+    def test_two_links_to_one_repository_count_once_per_line(self):
+        refs = self.collect("[a](https://github.com/o/r) [b](https://github.com/o/r/releases)")
+        self.assertEqual(refs["repo"]["o/r"], ["Guide/page.md:1"])
+
     def test_verdicts(self):
         get = {
             "https://cveawg.mitre.org/api/cve/CVE-2020-0001": (200, {"cveMetadata": {"state": "PUBLISHED"}}),

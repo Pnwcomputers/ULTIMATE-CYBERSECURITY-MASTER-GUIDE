@@ -26,7 +26,8 @@ NOT_OWNERS = {"about", "advisories", "apps", "collections", "customer-stories", 
 PRODUCTS = {"Ubuntu": "ubuntu", "Debian": "debian", "Python": "python", "PostgreSQL": "postgresql",
             "Node.js": "nodejs", "PHP": "php", "Windows Server": "windows-server", "Kubernetes": "kubernetes",
             "FreeBSD": "freebsd", "Fedora": "fedora"}
-PRODUCT = re.compile(r"\b(" + "|".join(map(re.escape, PRODUCTS)) + r") (\d+(?:\.\d+)?)\b(?!\.\d)")
+PRODUCT = re.compile(r"\b(" + "|".join(map(re.escape, PRODUCTS)) + r") (\d+(?:\.\d+)?)\b(?!\.\d)"
+                     r"(?!\s*(?:\+|or (?:later|newer|above|higher)|and (?:later|newer|above|up)))")  # a minimum is not advice to use it
 # A line that already says something is old is history, not an outdated recommendation.
 HISTORY = re.compile(r"(?i)\b(?:eol|end[- ]of[- ](?:life|support)|legacy|histor\w*|obsolet\w*|deprecat\w*|unsupported|"
                      r"no longer|replaced|supersed\w*|retired|archived|formerly|older|outdated|upgrade|vulnerable)\b")
@@ -66,11 +67,14 @@ def collect(root: Path) -> dict[str, dict[str, list[str]]]:
             place = f"{rel}:{number}"
             for cve in set(CVE.findall(line)):
                 refs["cve"][cve].append(place)
-            for url in {clean_url(u) for u in URL.findall(line)}:
+            seen_repos = set()
+            for url in sorted({clean_url(u) for u in URL.findall(line)}):
                 match = REPO.match(url)
                 if match and match.group(1).lower() not in NOT_OWNERS:
                     name = re.sub(r"\.git$", "", match.group(2)).rstrip(".")
-                    refs["repo"][f"{match.group(1)}/{name}"].append(place)
+                    if (repo := f"{match.group(1)}/{name}") not in seen_repos:
+                        refs["repo"][repo].append(place)
+                        seen_repos.add(repo)
                     if url.rstrip("/").count("/") <= 4:
                         continue  # the repository check already covers this address
                 refs["url"][url].append(place)
