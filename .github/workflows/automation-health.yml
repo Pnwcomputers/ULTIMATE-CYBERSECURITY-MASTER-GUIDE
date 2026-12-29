@@ -1,0 +1,73 @@
+name: Weekly Automation Health
+
+# Watches the watchers: opens ONE issue when a scheduled workflow failed, stopped
+# running, or was switched off. GitHub disables schedules in a public repository
+# after 60 days without repository activity, and nothing else here would notice.
+
+on:
+  schedule:
+    - cron: '51 9 * * 2'   # Tuesdays 09:51 UTC
+  pull_request:
+    paths:
+      - 'tools/automation_health.py'
+      - 'tools/audit_common.py'
+      - 'tools/upsert_issue.sh'
+      - '.github/workflows/automation-health.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: automation-health-${{ github.event.pull_request.number || 'maintenance' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  health:
+    name: Check scheduled workflows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Read the latest scheduled runs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out
+          python -B tools/automation_health.py --output out/report.md --count-file out/count.txt
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: automation-health
+          path: out/
+          retention-days: 30
+
+  issue:
+    name: Update the health issue
+    needs: health
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: automation-health
+          path: out
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: tools/upsert_issue.sh 'Automation Health' out/report.md out/count.txt

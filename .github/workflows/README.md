@@ -19,13 +19,13 @@
 
 ---
 
-_Last reviewed: 2026-12-07_
+_Last reviewed: 2026-12-28_
 
 ## 🎯 Purpose
 
 Every automated check and maintenance worker in this repository, grouped by purpose. All of
-them run on GitHub-hosted runners with plain GitHub Actions; none depends on an AI coding
-assistant.
+them run on GitHub-hosted runners with plain GitHub Actions. One optional check uses an AI model;
+it stays off until you configure it, and nothing else depends on it.
 
 ## ⚙️ Function
 
@@ -47,6 +47,7 @@ Let a contributor see what a failing check covers and reproduce it before pushin
 - [Gates On Pull Requests](#-gates-on-pull-requests)
 - [Engine-Verified Labs](#-engine-verified-labs)
 - [Scheduled Maintenance Workers](#-scheduled-maintenance-workers)
+- [Facts, Sources & Relevance](#-facts-sources--relevance)
 - [Running The Same Checks Locally](#-running-the-same-checks-locally)
 - [See Also](#-see-also)
 
@@ -76,6 +77,7 @@ Let a contributor see what a failing check covers and reproduce it before pushin
 | [Link Check](./link-check.yml) | Navigation blocks, the shared page layout, and offline internal links and anchors on every change; a weekly external sweep that is informational |
 | [Markdown Lint](./markdownlint.yml) · [Duplicate sections](./duplicate-sections.yml) · [Numbered lists](./markdown-numbered-lists.yml) | Markdown formatting and structure, plus long text copied between pages |
 | [Documentation Discoverability](./documentation-discoverability.yml) | The documentation index and [guide metadata](../../metadata/README.md) are current, the wiki builds, and new pages are linked from somewhere |
+| [Claim Review](./claim-review.yml) | Added dates, statistics, CVEs and "latest" wording with no source link in the section, and large edits that left the review date unchanged. Advisory: it marks lines and never fails |
 | [Visual Coverage & Safety](./visual-coverage.yml) | Diagram inventory and SVG safety (no scripts, accessible titles) |
 | [Repository Quality Inventory](./repository-quality-inventory.yml) | Review candidates such as plaintext HTTP links and placeholders |
 | [Programming Section](./programming-section.yml) | Programs, templates and the script index |
@@ -108,6 +110,10 @@ These run real tools against synthetic fixtures so the guides' claims are reprod
 | [Monthly Content Freshness](./content-freshness.yml) | 15th, 08:43 | One issue with missing/stale review markers and dated/undated version candidates; section-level layout signals and full JSON artifact; closed when no pages are queued |
 | [Monthly Maintenance Triage](./maintenance-triage.yml) | 1st, 08:30 | One issue listing repository-quality review candidates |
 | [Link Check (external)](./link-check.yml) | Mondays 07:00 | Informational external-link report |
+| [Markdown Lint (full repository)](./markdownlint.yml) | Wednesdays 08:07 | Fails if any page on `main`, generated ones included, breaks a lint rule |
+| [Monthly Source & Relevance Audit](./source-status.yml) | 5th, 09:23 | One issue listing cited CVEs, RFCs, GitHub projects, product versions and links that are gone, replaced or out of support |
+| [Weekly AI Fact Check](./ai-fact-check.yml) | Thursdays 09:37 | **Off until configured.** One issue of claims their own source may not support |
+| [Weekly Automation Health](./automation-health.yml) | Tuesdays 09:51 | One issue when a scheduled workflow failed, stopped running or was switched off |
 | [Publish Project Wiki](./publish-wiki.yml) | On push to `main` | Rebuilds the GitHub Wiki from the Markdown sources |
 | Dependabot ([config](../dependabot.yml)) | Weekly | PRs for pinned action SHAs and the Rust lab lockfile |
 
@@ -117,6 +123,45 @@ The housekeeping worker uses the repository's GitHub token. GitHub documents tha
 
 The editorial inventory preview runs only for changes to its worker, tests or workflow, with read-only permissions. Scheduled/default-branch runs retain a full JSON artifact and update one tracking issue; they do not rewrite reviewed content.
 
+## 🔎 Facts, Sources & Relevance
+
+Formatting can be proven by a script. Truth cannot, so these checks find what deserves a look and leave the decision to a person.
+
+| Question | Check | How far to trust it |
+|---|---|---|
+| Does this new claim have a source? | Claim Review | Pattern matching. Expect some false alarms |
+| Is the thing we cite still current? | Source & Relevance Audit | Asks CVE.org, the RFC Editor, GitHub and endoflife.date directly. A mention can still be intentional |
+| Does the source say what we say? | AI Fact Check | A model's opinion. The tool drops any verdict whose quote is not really in the source |
+| Has anyone re-checked this page lately? | Content Freshness | Dates only |
+
+When a finding is correct but intentional, such as an archived project in a history page, add it to [`metadata/source-status-reviewed.json`](../../metadata/source-status-reviewed.json) with the reason. Keys look like `repo-archived:owner/name`, `eol:ubuntu 20.04` or `rfc:rfc 5246`.
+
+### Turn on the AI fact check
+
+GitHub Models, the free option that worked with the built-in token, [closed on July 30, 2026](https://github.blog/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/). The check now needs an endpoint that accepts OpenAI-style chat requests. There are two ways to run it.
+
+**On GitHub, with a cloud model.** In **Settings → Secrets and variables → Actions**, add:
+
+| Type | Name | Value |
+|---|---|---|
+| Variable | `AI_FACTCHECK_BASE_URL` | The provider's API address, usually ending in `/v1` |
+| Variable | `AI_FACTCHECK_MODEL` | The exact model ID |
+| Secret | `AI_FACTCHECK_API_KEY` | A key used only for this, with a spending limit |
+
+Then start **Weekly AI Fact Check** from the Actions tab. It checks 20 claims a week by default and moves through the guide in order.
+
+**At home, with a local model.** No key and no cost. From a clone of this repository, with Ollama running:
+
+```bash
+export AI_BASE_URL=http://127.0.0.1:11434/v1
+export AI_MODEL=LOCAL_MODEL_TAG
+python3 tools/ai_fact_check.py --max-claims 20 --output /tmp/fact-check.md
+python3 tools/ai_fact_check.py --list    # preview the claims without calling a model
+```
+
+> [!WARNING]
+> **Do not attach a self-hosted runner to this public repository to reach a local model.** Someone could open a pull request that runs code on that machine ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/GitHub_Actions_Security_Cheat_Sheet.html)). Run the tool on your own schedule instead, so your machine pulls work and GitHub never reaches in.
+
 <a id="running-the-same-checks-locally"></a>
 ## 💻 Running The Same Checks Locally
 
@@ -125,6 +170,8 @@ make help
 make verify        # audit-strict, docs and tests
 make lint          # needs the hash-pinned linters below
 make freshness     # print the content freshness queue
+make claims        # claims added on this branch without a source nearby
+make sources       # status of cited CVEs, RFCs, projects and versions (uses the network)
 python3 -m pip install --require-hashes --only-binary=:all: -r tools/requirements-code-quality.txt
 ```
 

@@ -1,0 +1,78 @@
+name: Monthly Source & Relevance Audit
+
+# Asks the authoritative source whether things the guides cite are still current:
+# CVE records (CVE.org), RFCs (RFC Editor), GitHub repositories (GitHub API),
+# product versions (endoflife.date) and dead links (404/410 only).
+# Keeps ONE tracking issue. It never edits content.
+
+on:
+  schedule:
+    - cron: '23 9 5 * *'   # 5th of each month, 09:23 UTC
+  pull_request:
+    paths:
+      - 'tools/source_status_audit.py'
+      - 'tools/audit_common.py'
+      - 'metadata/source-status-reviewed.json'
+      - '.github/workflows/source-status.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-status-${{ github.event.pull_request.number || 'maintenance' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  audit:
+    name: Check cited sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      count: ${{ steps.audit.outputs.count }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Query sources
+        id: audit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # A pull request previews the quick checks; probing every link is for scheduled runs.
+          LINKS: ${{ github.event_name != 'pull_request' && '--links' || '' }}
+        run: |
+          mkdir -p out
+          python -B tools/source_status_audit.py ${LINKS:+"$LINKS"} \
+            --output out/report.md --json-output out/findings.json --count-file out/count.txt
+          tee -a "$GITHUB_STEP_SUMMARY" < out/report.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: source-status
+          path: out/
+          retention-days: 30
+
+  issue:
+    name: Update the review issue
+    needs: audit
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: source-status
+          path: out
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: tools/upsert_issue.sh 'Source & Relevance Review Queue' out/report.md out/count.txt

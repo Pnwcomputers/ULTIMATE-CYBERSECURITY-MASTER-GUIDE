@@ -225,7 +225,8 @@ def render() -> str:
         out += ["", f"## {name}", "", "| File | Language | Status | What It Says It Does |", "|---|---|---|---|"]
         for _, rel, lang, stat, summ in sorted(items, key=lambda r: (r[2], r[1].lower())):
             link = "../" + quote(rel, safe="/")
-            out.append(f"| [{rel}]({link}) | {lang} | {stat} | {summ or '—'} |")
+            label = rel.replace("__", r"\_\_")  # keep __main__.py from rendering as bold
+            out.append(f"| [{label}]({link}) | {lang} | {stat} | {summ or '—'} |")
     out += ["", "---", "[⬅️ Programming Hub](./README.md) | [Back to Master Index](../README.md) | "
             "[🎯 Role Navigation](../START_HERE.md) | [Legal Notice](../LEGAL.md)", ""]
     return "\n".join(out)
