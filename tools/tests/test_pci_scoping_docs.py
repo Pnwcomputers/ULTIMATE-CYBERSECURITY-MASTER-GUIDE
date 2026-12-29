@@ -12,10 +12,10 @@ class PciScopingDocumentTests(unittest.TestCase):
     def test_scoping_guide_and_template_are_linked(self):
         guide = (ROOT / "Compliance/pci-dss-scoping.md").read_text(encoding="utf-8")
         template = (ROOT / "Compliance/pci-scope-review-template.md").read_text(encoding="utf-8")
-        for section in ("## Terminology", "## Classify", "## Segmentation",
-                        "## Merchant Checkout", "## Service Providers",
-                        "## Required Scope Review Cadence"):
-            self.assertIn(section, guide)
+        for section in (" Terminology", " Classify", " Segmentation",
+                        " Merchant Checkout", " Service Providers",
+                        " Required Scope Review Cadence"):
+            self.assertRegex(guide, rf"(?m)^## \S+{section}")
         for control in ("12.5.1", "12.5.2", "12.5.2.1", "11.4.5",
                         "11.4.6", "FAQ 1604", "FAQ 1588"):
             self.assertIn(control, guide)

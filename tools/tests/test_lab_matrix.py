@@ -100,7 +100,7 @@ class MatrixMutationTests(unittest.TestCase):
         }
         self.write_json()
         self.text = (
-            '# Lab Matrix\n\n## Initial Procedure Inventory\n\n'
+            '# Lab Matrix\n\n## 🔄 Initial Procedure Inventory\n\n'
             '| Canonical Procedure | Evidence Available | Unverified Condition / Acceptance Experiment | Current Status |\n'
             '|---|---|---|---|\n'
             '| [Demo](../labs/demo/README.md) | [CI run](https://github.com/' + checker.REPOSITORY +

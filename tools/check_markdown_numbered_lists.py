@@ -3,8 +3,7 @@
 
 A list starting with 2. (or higher) cannot interrupt a paragraph in CommonMark:
 without a blank separator, GitHub may show literal text instead of an ordered
-list. The check also verifies continuous chapter numbering in the three master
-guides' tables of contents.
+list. tools/check_page_layout.py checks the contents lists themselves.
 """
 from __future__ import annotations
 
@@ -15,11 +14,6 @@ import re
 FENCE = re.compile(r"^ {0,3}((?:\x60){3,}|~{3,})")
 ORDERED = re.compile(r"^( {0,3})(\d{1,4})[.)] +\S")
 PART_LINK = re.compile(r"^\s*\*\*\[PART\s+(?:[IVX]+|\d+)[^]]*\]\([^)]+\)\*\*\s*$", re.I)
-TOC_FILES = {
-    "ultimate_cybersecurity_master_guide.md",
-    "ENHANCED_MASTER_GUIDE.md",
-    "SPECIALIZED_TOPICS_GUIDE.md",
-}
 
 
 def audit(path: Path) -> list[tuple[int, str]]:
@@ -65,24 +59,6 @@ def audit(path: Path) -> list[tuple[int, str]]:
                 problems.append((i + 1, "Ordered list starts with " + str(ordinal)
                                  + " immediately after a paragraph; "
                                  "CommonMark needs a blank separator"))
-
-    if path.name in TOC_FILES:
-        begin = next((i for i, line in enumerate(lines)
-                      if re.match(r"^#{1,2} (?:MASTER )?TABLE OF CONTENTS\b", line)), -1)
-        end = next((i for i in range(begin + 1, len(lines))
-                    if lines[i].startswith("## 🎯 Purpose")), -1)
-        if begin < 0 or end < 0:
-            problems.append((1, "Could not locate main table of contents"))
-        else:
-            expected = 1
-            for i in range(begin + 1, end):
-                m = re.match(r"^(\d+)\. \[", lines[i])
-                if m:
-                    actual = int(m.group(1))
-                    if actual != expected:
-                        problems.append((i + 1, "Master TOC numbering: expected "
-                                         + str(expected) + ", found " + str(actual)))
-                    expected += 1
     return problems
 
 
