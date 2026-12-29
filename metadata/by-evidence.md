@@ -31,6 +31,7 @@ Checked against authoritative references, not executed.
 | Guide | What The Page Says |
 |---|---|
 | [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md) | "documentation-reviewed, not executed in a live Claude Code session for this page" |
+| [ARTEX Agent Architecture & How To Build The Same Patterns In Hermes](../AI/artex-agent-architecture.md) | "No model was connected, so agent behavior and result quality were not tested" |
 | [Hermes Agent Learning, Model Routing & Weight Training](../AI/hermes-agent-learning-and-training.md) | "documentation-reviewed examples, not executed against a particular Hermes installation or GPU" |
 | [Hugging Face: Model Hub, Datasets & Secure AI Development](../AI/hugging-face-guide.md) | "CLI and Python snippets are instructional, not runtime-tested in this contribution" |
 | [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | "No TinyTorch module, MLSys·im model, lab or hardware kit was installed or run for this page" |
@@ -43,6 +44,8 @@ Checked against authoritative references, not executed.
 | [Enclosure & Case Design Reference](../CAD/Enclosure-Design/README.md) | "source-reviewed and checked in software, not print-tested" |
 | [Identity Incident Response](../Cloud/Identity/identity-incident-response.md) | "procedure assembled from provider documentation; not exercised against a real tenant, account or organization" |
 | [Docker Operations, Diagnostics and Hardening Cheat Sheet](../ContainerSecurity/docker-cli-operations-reference.md) | "Inspection and run examples were checked against current primary documentation, not executed" |
+| [JN-25: The Japanese Navy's Enciphered Code](../Cryptography/Classical/jn-25.md) | "the practice codebook is invented and its arithmetic was run; no historical JN-25 traffic was decrypted" |
+| [Military Ciphers & Codes: Enigma, Lorenz, PURPLE, SIGABA & More](../Cryptography/Classical/military-ciphers.md) | "no machine was simulated and no historical traffic was decrypted" |
 | [Encrypted Drives, Removable Storage, and Key Protection](../Cryptography/encrypted-storage.md) | "primary-source and visual review; no hardware, mount, key, or encryption operations performed" |
 | [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | "the commands were not executed on Linux, Windows or macOS hosts for this page" |
 | [Corporate & Enterprise Networks — Architecture & Configuration Profiles](../Documentation/Network-Architecture/corporate.md) | "Design references reviewed; examples are illustrative and not executed on hardware" |

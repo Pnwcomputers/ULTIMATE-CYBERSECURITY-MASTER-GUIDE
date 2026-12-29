@@ -188,7 +188,7 @@ It achieves *perfect secrecy* (Shannon, 1949): the ciphertext contains no inform
 
 **The key distribution problem:** The challenge is logistical. To encrypt a 1 GB file, you must first securely share a 1 GB truly random key. Pad material can be distributed securely in advance and used later when only an insecure communication channel is available. That makes OTPs practical mainly when fresh pad material can be exchanged securely ahead of time and the communication volume justifies the logistics.
 
-**Reuse is fatal:** For a binary XOR pad, if two messages reuse the same pad, `C₁ ⊕ C₂ = P₁ ⊕ P₂`; the key cancels out over the overlap. For the additive letter version, subtraction modulo 26 similarly cancels the pad. The U.S. VENONA project exploited exactly this against reused Soviet pads.
+**Reuse is fatal:** For a binary XOR pad, if two messages reuse the same pad, `C₁ ⊕ C₂ = P₁ ⊕ P₂`; the key cancels out over the overlap. For the additive letter version, subtraction modulo 26 similarly cancels the pad. The U.S. VENONA project exploited exactly this against reused Soviet pads. [JN-25](jn-25.md#the-two-weaknesses) shows the same attack on reused additives, with a worked example.
 
 ---
 
@@ -199,6 +199,8 @@ It achieves *perfect secrecy* (Shannon, 1949): the ciphertext contains no inform
 
 - [deciphering-workbook.md](deciphering-workbook.md) - worked decryption, additional cipher families, and exercises
 - [cryptanalysis.md](cryptanalysis.md) - how these ciphers are broken
+- [military-ciphers.md](military-ciphers.md) - Enigma, Lorenz, PURPLE and other wartime systems
+- [jn-25.md](jn-25.md) - the Japanese Navy's superenciphered code
 - [../algorithms.md](../algorithms.md) - modern replacements
 
 ---

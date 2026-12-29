@@ -177,6 +177,8 @@ For OpenPGP key inspection, file encryption, detached signatures and verificatio
 | **[solokeys-guide.md](./solokeys-guide.md)** | Solo 2 Secure/Hacker, key enrollment, verification, firmware and OpenPGP/PIV boundaries | ✅ Device guide |
 | **[Mary, Queen of Scots](./Classical/mary-queen-of-scots.md)** | Historical cipher case study, intercepted correspondence, and a worked teaching example | ✅ Complete |
 | **[The Zodiac Ciphers](./Classical/zodiac-ciphers.md)** | How Z408 and Z340 were broken (cribs; homophonic substitution + transposition with AZdecrypt), why Z13/Z32 remain unverifiable, toy demo | ✅ Complete |
+| **[JN-25](./Classical/jn-25.md)** | The Japanese Navy's enciphered code, how additive reuse broke it, Pearl Harbor and Midway, and a tested worked example | ✅ Complete |
+| **[Military ciphers & codes](./Classical/military-ciphers.md)** | Enigma, Lorenz, PURPLE, SIGABA, M-209, SIGSALY, Navajo, VENONA, KL-7 and the WWI systems, with lessons for modern design | ✅ Complete |
 | **[Deciphering workbook](./Classical/deciphering-workbook.md)** | Cipher comparisons, worked decryption, unknown-key methods, practice exercises, and a MIT Press reading connection | ✅ Complete |
 | **[Classical/](./Classical/)** | Classical ciphers, leetspeak, Unicode alphabets and homoglyphs, cryptanalysis (frequency analysis, Kasiski, IC), and a Python toolkit | ✅ Complete |
 

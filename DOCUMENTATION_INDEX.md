@@ -1,6 +1,6 @@
 # Complete Documentation Index
 
-**727 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
+**730 Markdown documents indexed.** Generated from the tracked repository tree as of this revision. This index links all documentation pages, including nested guides that may not appear in a section README.
 
 Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](README.md) for topic navigation, or the [PNWC Cyberdeck Public Reference](Cyberdeck/README.md) for the portable assessment project.
 
@@ -10,7 +10,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | --- | ---: | --- |
 | Root Guides & Repository Documents | 14 | [Open section](#root-guides--repository-documents) |
 | .github | 8 | [Open section](#github) |
-| AI | 41 | [Open section](#ai) |
+| AI | 42 | [Open section](#ai) |
 | Algorithms | 11 | [Open section](#algorithms) |
 | CAD | 20 | [Open section](#cad) |
 | Cabling | 7 | [Open section](#cabling) |
@@ -19,7 +19,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | Cloud | 14 | [Open section](#cloud) |
 | Compliance | 7 | [Open section](#compliance) |
 | ContainerSecurity | 13 | [Open section](#containersecurity) |
-| Cryptography | 17 | [Open section](#cryptography) |
+| Cryptography | 19 | [Open section](#cryptography) |
 | Cyberdeck | 17 | [Open section](#cyberdeck) |
 | Data-Engineering | 23 | [Open section](#data-engineering) |
 | Documentation | 146 | [Open section](#documentation) |
@@ -109,6 +109,7 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [ai-usage-interaction-guide.md](./AI/ai-usage-interaction-guide.md) | `AI/ai-usage-interaction-guide.md` |
 | [ai-workspaces-notebooks-and-assistants.md](./AI/ai-workspaces-notebooks-and-assistants.md) | `AI/ai-workspaces-notebooks-and-assistants.md` |
 | [ai_prompts.md](./AI/ai_prompts.md) | `AI/ai_prompts.md` |
+| [artex-agent-architecture.md](./AI/artex-agent-architecture.md) | `AI/artex-agent-architecture.md` |
 | [context-engineering-and-memory.md](./AI/context-engineering-and-memory.md) | `AI/context-engineering-and-memory.md` |
 | [hermes-agent-learning-and-training.md](./AI/hermes-agent-learning-and-training.md) | `AI/hermes-agent-learning-and-training.md` |
 | [hugging-face-guide.md](./AI/hugging-face-guide.md) | `AI/hugging-face-guide.md` |
@@ -298,8 +299,10 @@ Prefer [Start Here](START_HERE.md) for a curated learning route, [Main README](R
 | [Classical/ciphers.md](./Cryptography/Classical/ciphers.md) | `Cryptography/Classical/ciphers.md` |
 | [Classical/cryptanalysis.md](./Cryptography/Classical/cryptanalysis.md) | `Cryptography/Classical/cryptanalysis.md` |
 | [Classical/deciphering-workbook.md](./Cryptography/Classical/deciphering-workbook.md) | `Cryptography/Classical/deciphering-workbook.md` |
+| [Classical/jn-25.md](./Cryptography/Classical/jn-25.md) | `Cryptography/Classical/jn-25.md` |
 | [Classical/leetspeak.md](./Cryptography/Classical/leetspeak.md) | `Cryptography/Classical/leetspeak.md` |
 | [Classical/mary-queen-of-scots.md](./Cryptography/Classical/mary-queen-of-scots.md) | `Cryptography/Classical/mary-queen-of-scots.md` |
+| [Classical/military-ciphers.md](./Cryptography/Classical/military-ciphers.md) | `Cryptography/Classical/military-ciphers.md` |
 | [Classical/security.md](./Cryptography/Classical/security.md) | `Cryptography/Classical/security.md` |
 | [Classical/zodiac-ciphers.md](./Cryptography/Classical/zodiac-ciphers.md) | `Cryptography/Classical/zodiac-ciphers.md` |
 | [README — Cryptography](./Cryptography/README.md) | `Cryptography/README.md` |
