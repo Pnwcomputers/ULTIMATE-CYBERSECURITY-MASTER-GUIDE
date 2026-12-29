@@ -844,6 +844,8 @@ Each block below lists several independent queries. The `#` lines are labels for
 
 ### Process Analysis
 
+Paste one search at a time, without its `#` label: Kibana's KQL has no comments.
+
 ```kql
 # All Sysmon Process Creation events
 winlog.channel:"Microsoft-Windows-Sysmon/Operational" and winlog.event_id:1

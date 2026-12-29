@@ -1,0 +1,34 @@
+name: Known Mistakes
+
+# Stops wrong commands, missing warnings and uncredited copied scripts that were
+# fixed once from coming back. Entries, reasons and sources are in
+# tools/known-mistakes.toml. The weekly housekeeping pull request applies the
+# entries that have one safe answer; this check only reads.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  known-mistakes:
+    name: Known mistakes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Look for known mistakes
+        run: python -B tools/known_mistakes.py --github

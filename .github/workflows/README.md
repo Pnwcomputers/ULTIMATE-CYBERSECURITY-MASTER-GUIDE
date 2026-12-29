@@ -77,6 +77,7 @@ Let a contributor see what a failing check covers and reproduce it before pushin
 | [Link Check](./link-check.yml) | Navigation blocks, the shared page layout, and offline internal links and anchors on every change; a weekly external sweep that is informational |
 | [Markdown Lint](./markdownlint.yml) · [Duplicate sections](./duplicate-sections.yml) · [Numbered lists](./markdown-numbered-lists.yml) | Markdown formatting and structure, plus long text copied between pages |
 | [Documentation Discoverability](./documentation-discoverability.yml) | The documentation index and [guide metadata](../../metadata/README.md) are current, the wiki builds, and new pages are linked from somewhere |
+| [Known Mistakes](./known-mistakes.yml) | Wrong commands this guide has had before, risky steps whose warning is missing, shell blocks where every command is commented out, and scripts copied from another project without credit in `NOTICE.md`. Fails, and marks the line |
 | [Claim Review](./claim-review.yml) | Added dates, statistics, CVEs and "latest" wording with no source link in the section, and large edits that left the review date unchanged. Advisory: it marks lines and never fails |
 | [Visual Coverage & Safety](./visual-coverage.yml) | Diagram inventory and SVG safety (no scripts, accessible titles) |
 | [Repository Quality Inventory](./repository-quality-inventory.yml) | Review candidates such as plaintext HTTP links and placeholders |
@@ -106,7 +107,7 @@ These run real tools against synthetic fixtures so the guides' claims are reprod
 
 | Workflow | Schedule (UTC) | Output |
 |---|---|---|
-| [Weekly Housekeeping](./housekeeping.yml) | Mondays 09:17 | One PR regenerating `CHANGELOG.md`, `DOCUMENTATION_INDEX.md`, `Programming/script-index.md` and the README statistics |
+| [Weekly Housekeeping](./housekeeping.yml) | Mondays 09:17 | One PR regenerating `CHANGELOG.md`, `DOCUMENTATION_INDEX.md`, `Programming/script-index.md` and the README statistics, and applying the known mistakes that have one safe answer |
 | [Monthly Content Freshness](./content-freshness.yml) | 15th, 08:43 | One issue with missing/stale review markers and dated/undated version candidates; section-level layout signals and full JSON artifact; closed when no pages are queued |
 | [Monthly Maintenance Triage](./maintenance-triage.yml) | 1st, 08:30 | One issue listing repository-quality review candidates |
 | [Link Check (external)](./link-check.yml) | Mondays 07:00 | Informational external-link report |
@@ -116,6 +117,13 @@ These run real tools against synthetic fixtures so the guides' claims are reprod
 | [Weekly Automation Health](./automation-health.yml) | Tuesdays 09:51 | One issue when a scheduled workflow failed, stopped running or was switched off |
 | [Publish Project Wiki](./publish-wiki.yml) | On push to `main` | Rebuilds the GitHub Wiki from the Markdown sources |
 | Dependabot ([config](../dependabot.yml)) | Weekly | PRs for pinned action SHAs and the Rust lab lockfile |
+
+### Add A Known Mistake
+
+Every entry lives in [`tools/known-mistakes.toml`](../../tools/known-mistakes.toml): a pattern, why it is wrong, a source, one line it must catch and one it must leave alone. The top of that file explains each key. Give an entry a `fix` only when one answer is always right, because the weekly pull request applies it by itself; without a `fix` it is only reported.
+
+- **A page that quotes a mistake on purpose:** put `<!-- known-mistake-ok: entry-id because ... -->` on the line before it, or before the code block.
+- **Copied scripts:** the check compares scripts with hashes of code from the projects in [`tools/known-sources.json`](../../tools/known-sources.json) and looks for license headers that `NOTICE.md` does not cover. It cannot recognize code from a project that is not recorded there. Record one with `python -B tools/known_mistakes.py --add-source NAME URL LICENSE FOLDER`; it stores no code.
 
 ### Worker-Created Pull Requests
 
