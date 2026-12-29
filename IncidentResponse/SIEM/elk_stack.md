@@ -960,6 +960,7 @@ curl -X PUT "localhost:9200/_ilm/policy/logs-policy" \
 
 > [!IMPORTANT]
 > This only creates the policy; nothing is deleted yet. Indices follow it once `index.lifecycle.name` is set in their index template. The `rollover` step also needs a rollover alias or data stream, so remove that step if Logstash writes plain daily indices. See [Elastic: set up a lifecycle policy](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/set-up-lifecycle-policy.html), then check with `GET <index>/_ilm/explain`.
+
 ## 🛡️ Part 9: Security Hardening
 
 ### Enable TLS/SSL

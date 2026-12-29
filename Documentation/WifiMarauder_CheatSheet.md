@@ -150,11 +150,11 @@ scope, and see [LEGAL.md](../LEGAL.md).
 
 ## ⚙️ Function
 
-Organized in two phases: on-device capture using the Marauder menu system (AP scanning, handshake/PMKID capture, deauth, beacon spam, GPS wardriving), and post-capture processing using hcxpcapngtool to convert `.pcapng` files to Hashcat mode 22000 format for cracking. See [WiFiMarauder_Guide.md](WiFiMarauder_Guide.md) for the full guide with hardware selection, installation, and advanced scenarios.
+Organized in two phases: on-device capture using the Marauder menu system (AP scanning, handshake/PMKID capture, deauth, beacon spam, GPS wardriving), and post-capture processing using hcxpcapngtool to convert `.pcap` files to Hashcat mode 22000 format for cracking. See [WiFiMarauder_Guide.md](WiFiMarauder_Guide.md) for the full guide with hardware selection, installation, and advanced scenarios.
 
 ## 🏆 Goal
 
-Capture WPA2 handshakes and PMKIDs from target networks (authorized testing only), transfer the `.pcapng` to a Linux workstation, and crack the pre-shared key with Hashcat.
+Capture WPA2 handshakes and PMKIDs from target networks (authorized testing only), transfer the `.pcap` to a Linux workstation, and crack the pre-shared key with Hashcat.
 
 <a id="related-files"></a>
 ## 📎 See Also

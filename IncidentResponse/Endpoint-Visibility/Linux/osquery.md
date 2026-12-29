@@ -291,12 +291,14 @@ WHERE path LIKE 'C:\Users\%\Downloads\%'
 
 #### Browser Artifacts
 
+Tables that hold per-user data (`chrome_extensions`, `firefox_addons`, `shell_history`, `authorized_keys`, `known_hosts`) return only the account osquery runs as unless you join `users`, as below.
+
 ```sql
 -- Chrome extensions
-SELECT * FROM chrome_extensions;
+SELECT * FROM users CROSS JOIN chrome_extensions USING (uid);
 
 -- Firefox addons
-SELECT * FROM firefox_addons;
+SELECT * FROM users CROSS JOIN firefox_addons USING (uid);
 
 -- Browser history: osquery does not expose a chrome_visits table.
 -- Chrome history is stored in SQLite at:
@@ -380,7 +382,7 @@ The following is a Linux-oriented example for `/etc/osquery/osquery.conf`; its L
       "interval": 3600
     },
     "shell_history": {
-      "query": "SELECT * FROM shell_history;",
+      "query": "SELECT * FROM users CROSS JOIN shell_history USING (uid);",
       "interval": 900,
       "platform": "posix"
     }
@@ -465,20 +467,20 @@ Create `/etc/osquery/packs/security.conf`. This is an illustrative starting poin
     },
 
     "browser_extensions": {
-      "query": "SELECT * FROM chrome_extensions;",
+      "query": "SELECT * FROM users CROSS JOIN chrome_extensions USING (uid);",
       "interval": 3600,
       "description": "Chrome browser extensions"
     },
 
     "authorized_keys": {
-      "query": "SELECT * FROM authorized_keys;",
+      "query": "SELECT * FROM users CROSS JOIN authorized_keys USING (uid);",
       "interval": 3600,
       "description": "SSH authorized keys",
       "platform": "posix"
     },
 
     "known_hosts": {
-      "query": "SELECT * FROM known_hosts;",
+      "query": "SELECT * FROM users CROSS JOIN known_hosts USING (uid);",
       "interval": 3600,
       "description": "SSH known hosts",
       "platform": "posix"
@@ -826,7 +828,7 @@ SELECT * FROM logged_in_users
 WHERE tty LIKE 'pts%';
 
 -- New SSH authorized keys
-SELECT * FROM authorized_keys;
+SELECT * FROM users CROSS JOIN authorized_keys USING (uid);
 
 -- PsExec-like activity
 SELECT * FROM processes 

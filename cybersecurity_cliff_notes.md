@@ -442,7 +442,7 @@ Cellebrite, Oxygen Forensics
 ### Incident Response
 ```bash
 # Volatile data collection order (memory first: every command below overwrites some of it)
-1. Memory dump: FTK Imager, winpmem (Windows), AVML (Linux)
+1. Memory dump: FTK Imager, winpmem, AVML
 2. Network connections: netstat -ano
 3. Logged-in users: who, w
 4. Running processes: ps aux, tasklist

@@ -16,7 +16,7 @@ while read -r line; do
   url=$(echo "${line}" | xargs)
   if [[ -n "${url}" ]]; then
     echo "Testing ${url} for Directory indexing..."
-    if curl -L -s "${url}" | grep -q -e "Index of /" -e "[PARENTDIR]"; then
+    if curl -L -s "${url}" | grep -qF -e "Index of /" -e "[PARENTDIR]"; then  # -F: match the text itself, not "any of these letters"
       echo -e "\t -!- Found Directory Indexing page at ${url}"
       echo -e "\t -!- Downloading to the \"${OUTPUT_FOLDER}\" folder..."
       mkdir -p "${OUTPUT_FOLDER}"

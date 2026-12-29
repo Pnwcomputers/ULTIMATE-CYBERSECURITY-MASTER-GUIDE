@@ -225,13 +225,26 @@ extract_metadata() {
 }
 
 # ---------------------------------------------------------------------------
+# Where the stripped copy of a file goes. With -d, the folder layout under the
+# target is kept, so two files that share a name do not collide.
+# ---------------------------------------------------------------------------
+stripped_name() {
+    local filepath="$1"
+    if [[ -n "${ABS_TARGET_DIR:-}" && "$filepath" == "${ABS_TARGET_DIR}/"* ]]; then
+        printf '%s\n' "${filepath#"${ABS_TARGET_DIR}/"}"
+    else
+        basename "$filepath"
+    fi
+}
+
+# ---------------------------------------------------------------------------
 # Strip metadata from a single file
 # ---------------------------------------------------------------------------
 strip_metadata() {
     local filepath="$1"
     local stripped_dir="${OUTPUT_DIR}/stripped"
     local filename
-    filename=$(basename "$filepath")
+    filename=$(stripped_name "$filepath")
     local stripped_path="${stripped_dir}/${filename}"
 
     # Skip if this file lives inside our own stripped dir
@@ -239,7 +252,7 @@ strip_metadata() {
         return 0
     fi
 
-    mkdir -p "$stripped_dir"
+    mkdir -p "$(dirname "$stripped_path")"
 
     # Keep the exiftool exit status: a failed strip must not be reported as a clean one.
     local strip_rc
@@ -277,6 +290,11 @@ strip_metadata() {
             log "  ${YELLOW}[PARTIAL STRIP]${NC} ${remaining} fields remain: ${stripped_path}"
         fi
         echo "STRIPPED: ${stripped_path}" >> "$REPORT_FILE"
+        if [[ "${filepath,,}" == *.pdf ]]; then
+            # ExifTool documents that its PDF edits are reversible.
+            log "  ${YELLOW}[PDF WARNING]${NC} the old metadata can still be recovered from this PDF; before sharing it, rewrite it: qpdf --linearize in.pdf out.pdf"
+            echo "PDF NOT FINAL (metadata recoverable until rewritten with qpdf --linearize): ${stripped_path}" >> "$REPORT_FILE"
+        fi
     else
         log "  ${RED}[STRIP FAILED]${NC} Could not create: ${stripped_path}"
         echo "STRIP FAILED: ${filepath}" >> "$REPORT_FILE"
@@ -296,10 +314,10 @@ process_file() {
 
     if [[ "$REPORT_ONLY" -eq 0 ]]; then
         # Check if already-stripped copy exists in output dir
-        local filename; filename=$(basename "$filepath")
+        local filename; filename=$(stripped_name "$filepath")
         local stripped_check="${OUTPUT_DIR}/stripped/${filename}"
         if [[ -f "$stripped_check" ]]; then
-            log "${YELLOW}[SKIP]${NC} Already stripped: ${filename}"
+            log "${YELLOW}[SKIP]${NC} Not stripped again: ${stripped_check} exists from an earlier run (source now: ${filepath})"
             return 0
         fi
     fi
@@ -395,12 +413,11 @@ main() {
         (( file_count++ ))
         grep -q "GPS" "${OUTPUT_DIR}/metadata_report.txt" 2>/dev/null && (( gps_count++ )) || true
     elif [[ -n "$TARGET_DIR" ]]; then
-        local abs_target_dir
-        abs_target_dir=$(realpath "$TARGET_DIR")
+        ABS_TARGET_DIR=$(realpath "$TARGET_DIR")
         while IFS= read -r -d '' found_file; do
             process_file "$found_file"
             (( file_count++ ))
-        done < <(find "$abs_target_dir" -type f \
+        done < <(find "$ABS_TARGET_DIR" -type f \
             \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \
                -o -iname "*.pdf" -o -iname "*.docx" -o -iname "*.xlsx" \
                -o -iname "*.pptx" -o -iname "*.mp4" -o -iname "*.mov" \

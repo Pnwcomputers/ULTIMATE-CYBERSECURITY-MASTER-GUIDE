@@ -332,7 +332,7 @@ When capturing raw IQ data, check quality before demodulation. The checks below 
 ### ⚠️ DC Offset (The Center Spike)
 
 - **The Symptom:** A massive, permanent spike appears directly in the dead center of your waterfall display, masking nearby signals.
-- **The Cause:** An inherent hardware artifact common to zero-IF SDR architectures like the HackRF and RTL-SDR.
+- **The Cause:** An inherent hardware artifact common to zero-IF SDR architectures like the HackRF. RTL-SDR dongles with an R820T, R860 or R828D tuner work at a low intermediate frequency ([librtlsdr source](https://github.com/osmocom/rtl-sdr/blob/master/src/librtlsdr.c)), so they normally show much less of it.
 - **The Fix:** Offset tuning can move a target away from a center-frequency artifact. Keep the entire occupied signal within the usable filtered capture bandwidth and translate/filter it in processing. A 400 kHz offset is only an example, not a guarantee that an artifact or distortion disappears.
 
 ### ⚠️ Under-Sampling / Alias Signals

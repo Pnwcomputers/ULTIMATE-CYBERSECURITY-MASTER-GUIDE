@@ -5,8 +5,10 @@ from scapy.layers.inet import IP
 from scapy.all import sniff, conf
 
 
+cookie_table = {}  # kept between packets, or a reused cookie could never be noticed
+
+
 def fire_catcher(pkt):
-    cookie_table = {}
     raw = pkt.sprintf('%Raw.load%')
     r = re.findall(r'wordpress_[0-9a-fA-F]{32}', raw)
     if r and 'Set' not in raw:

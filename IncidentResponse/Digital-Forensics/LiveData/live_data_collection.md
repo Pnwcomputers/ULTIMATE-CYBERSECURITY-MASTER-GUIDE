@@ -640,7 +640,7 @@ $Hashes | Export-Csv "$OutputDir\collection_hashes.csv" -NoTypeInformation
 ### Method 3: KAPE Live Collection
 
 > [!WARNING]
-> **Check the license before you use KAPE on a customer's computer.** The [KAPE FAQ](https://ericzimmerman.github.io/KapeDocs/#!Pages\50-Frequently-asked-questions.md#can-i-use-kape-in-client-engagements) says that, as of January 1, 2026, it is no longer available for commercial use, meaning on a third-party network or in a paid engagement. See the license note in the [Autopsy & KAPE guide](../Disks/autopsy_kape.md). For paid work, use Methods 1 and 2 above or [Velociraptor](../velociraptor-artifact-triage.md).
+> **Check the license before you use KAPE on a customer's computer.** The [KAPE FAQ](https://ericzimmerman.github.io/KapeDocs/#!Pages%5C50-Frequently-asked-questions.md) says that, as of January 1, 2026, it is no longer available for commercial use, meaning on a third-party network or in a paid engagement. See the license note in the [Autopsy & KAPE guide](../Disks/autopsy_kape.md). For paid work, use Methods 1 and 2 above or [Velociraptor](../velociraptor-artifact-triage.md).
 
 ```powershell
 # Run KAPE for comprehensive live collection
@@ -1139,7 +1139,7 @@ Collection Hash (SHA256): _________________
 
 | Tool | Platform | Purpose |
 |------|----------|---------|
-| KAPE | Windows | Artifact collection (not available for paid engagements since January 1, 2026) |
+| KAPE | Windows | Artifact collection (not available for paid engagements, see Method 3) |
 | WinPMEM | Windows | Memory acquisition |
 | DumpIt | Windows | Memory acquisition |
 | Autoruns | Windows | Persistence analysis |

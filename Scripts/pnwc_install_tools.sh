@@ -155,7 +155,25 @@ pkg_update() {
     esac
 }
 
-# Install one or more packages, swallowing errors per-package
+# Record why a package did not install. "Not in the repos" is a skip; a package that
+# exists but failed (dpkg lock, no network, no space, dependency conflict) is a failure.
+pkg_not_installed() {
+    local pkg="$1" known=1
+    case "$PKG_MGR" in
+        apt)    apt-cache show "$pkg" > /dev/null 2>&1 || known=0 ;;
+        pacman) pacman -Si "$pkg" > /dev/null 2>&1 || pacman -Sg "$pkg" 2>/dev/null | grep -q . || known=0 ;;
+        dnf)    dnf -q info "$pkg" > /dev/null 2>&1 || dnf -q group info "${pkg#@}" > /dev/null 2>&1 || known=0 ;;
+    esac
+    if (( known )); then
+        warn "  $pkg is in the $PKG_MGR repos but did not install; see $LOGFILE"
+        FAILED_TOOLS+=("$pkg ($PKG_MGR install failed)")
+    else
+        warn "  $pkg not found in $PKG_MGR repos — skipping"
+        SKIPPED_TOOLS+=("$pkg")
+    fi
+}
+
+# Install one or more packages, continuing past per-package errors
 pkg_install() {
     for pkg in "$@"; do
         info "  Installing package: $pkg"
@@ -164,24 +182,21 @@ pkg_install() {
                 if apt-get install -y -qq "$pkg" >> "$LOGFILE" 2>&1; then
                     ok "  $pkg installed"
                 else
-                    warn "  $pkg not found in apt repos — skipping"
-                    SKIPPED_TOOLS+=("$pkg")
+                    pkg_not_installed "$pkg"
                 fi
                 ;;
             pacman)
                 if pacman -S --noconfirm --needed "$pkg" >> "$LOGFILE" 2>&1; then
                     ok "  $pkg installed"
                 else
-                    warn "  $pkg not found in pacman repos — skipping"
-                    SKIPPED_TOOLS+=("$pkg")
+                    pkg_not_installed "$pkg"
                 fi
                 ;;
             dnf)
                 if dnf install -y -q "$pkg" >> "$LOGFILE" 2>&1; then
                     ok "  $pkg installed"
                 else
-                    warn "  $pkg not found in dnf repos — skipping"
-                    SKIPPED_TOOLS+=("$pkg")
+                    pkg_not_installed "$pkg"
                 fi
                 ;;
         esac
@@ -334,6 +349,7 @@ install_dev() {
     export GOPATH=/opt/go
     export PATH="$PATH:/opt/go/bin"
     ok "GOPATH set to /opt/go"
+    info "Go tools: /opt/go/bin (add this directory to your PATH for later sessions)"
 }
 
 # ── 2. Recon & OSINT ──────────────────────────────────────────────────────────
@@ -921,8 +937,17 @@ install_defense() {
         apt)
             pkg_install snort suricata fail2ban \
                         auditd aide rkhunter chkrootkit lynis \
-                        clamav clamav-daemon ufw iptables-persistent \
+                        clamav clamav-daemon \
                         logwatch logcheck rsyslog
+            # ufw declares Breaks: iptables-persistent, so installing one removes the other.
+            # Keep whichever firewall is already there; default to ufw.
+            if dpkg-query -W -f='${Status}' iptables-persistent 2>/dev/null | grep -q "install ok installed"; then
+                warn "  iptables-persistent present — not installing ufw, which would remove it"
+                SKIPPED_TOOLS+=("ufw (iptables-persistent already installed)")
+            else
+                pkg_install ufw
+                SKIPPED_TOOLS+=("iptables-persistent (conflicts with ufw)")
+            fi
             ;;
         pacman)
             pkg_install snort suricata fail2ban \
