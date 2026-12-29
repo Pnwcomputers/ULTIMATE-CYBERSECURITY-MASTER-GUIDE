@@ -177,6 +177,7 @@ IAM audit method names, Workspace login and OAuth token events, and bucket reten
 - [GCP IAM documentation](https://cloud.google.com/iam/docs)
 - [Prowler](https://github.com/prowler-cloud/prowler) / [ScoutSuite](https://github.com/nccgroup/ScoutSuite)
 - [MITRE ATT&CK Cloud (IaaS)](https://attack.mitre.org/matrices/enterprise/cloud/iaas/)
+- Practice: [Cloud ranges](../Documentation/vulnerable-lab-targets.md#cloud-ranges), including two for Google Cloud
 
 <a id="related-files"></a>
 ## 📎 See Also
