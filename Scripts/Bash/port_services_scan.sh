@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch11/port_scan_etc_services.sh); see NOTICE.md.
 TARGETS=("$@")
 
 print_help(){

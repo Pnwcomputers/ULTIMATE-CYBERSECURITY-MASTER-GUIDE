@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch05/exercise_solution.sh); see NOTICE.md.
 IP_ADDRESSES="$*"
 REPORT_FILE="vulnerability_report.html"
 RUSTSCAN="/home/kali/tools/RustScan/target/release/rustscan"

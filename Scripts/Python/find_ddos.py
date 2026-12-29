@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter04/find_ddos.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 import dpkt
 import argparse
 import socket

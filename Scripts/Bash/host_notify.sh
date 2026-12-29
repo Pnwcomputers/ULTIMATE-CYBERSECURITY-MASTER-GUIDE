@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Adapted from Black Hat Bash (ch04/host_monitor_notification.sh); see NOTICE.md.
 
 # sends a notification upon new host discovery
 KNOWN_HOSTS="172-16-10-hosts.txt"

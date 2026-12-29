@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch02/check_root_function.sh); see NOTICE.md.
 
 # This function checks if the current user ID equals to zero
 check_if_root(){

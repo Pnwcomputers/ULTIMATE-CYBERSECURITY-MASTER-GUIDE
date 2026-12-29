@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch08/home_dir_access_check.sh); see NOTICE.md.
 
 if [[ ! -r "/etc/passwd" ]]; then
     echo "/etc/passwd must exist and be readable to be able to continue."

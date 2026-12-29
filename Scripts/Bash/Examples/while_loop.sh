@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch02/while_loop.sh); see NOTICE.md.
 
 # While Loop Example
 # Runs until a signal file is created

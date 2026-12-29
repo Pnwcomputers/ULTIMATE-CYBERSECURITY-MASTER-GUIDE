@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter05/fire_catcher.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 import re
 import argparse
 from scapy.layers.inet import IP

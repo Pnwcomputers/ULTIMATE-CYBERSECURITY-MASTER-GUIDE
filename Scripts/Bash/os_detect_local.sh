@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Adapted from Black Hat Bash (ch08/os_detect.sh); see NOTICE.md.
 OS="$(uname)"
 
 case $OS in

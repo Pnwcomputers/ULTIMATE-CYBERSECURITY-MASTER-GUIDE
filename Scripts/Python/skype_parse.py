@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter03/skype_parse.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 import sqlite3
 import argparse
 import os

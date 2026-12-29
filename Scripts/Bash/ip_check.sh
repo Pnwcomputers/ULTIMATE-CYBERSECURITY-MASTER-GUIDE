@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch02/case_ip_address_check.sh); see NOTICE.md.
 IP_ADDRESS="${1}"
 
 # Check if the argument is in a specific private network

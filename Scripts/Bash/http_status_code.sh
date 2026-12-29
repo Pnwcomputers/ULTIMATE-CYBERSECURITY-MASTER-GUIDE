@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch06/webshells/webshell.sh); see NOTICE.md.
 
 read -rp 'Host: ' host
 read -rp 'Port: ' port

@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch01/exit_codes.sh); see NOTICE.md.
 
 # Experimenting with status codes
 

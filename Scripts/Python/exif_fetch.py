@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter03/exif_fetch.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 import argparse
 import urllib.error
 import urllib.parse

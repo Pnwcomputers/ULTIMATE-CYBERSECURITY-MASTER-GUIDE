@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter05/ninja_print.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 import obexftp
 
 try:

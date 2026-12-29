@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter01/vuln_scanner.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 import socket
 import os
 import sys

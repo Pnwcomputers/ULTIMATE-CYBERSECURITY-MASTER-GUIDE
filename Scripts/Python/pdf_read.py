@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter03/pdf_read.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 import argparse
 from PyPDF4 import PdfFileReader
 

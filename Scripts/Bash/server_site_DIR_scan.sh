@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch05/directory_indexing_scanner.sh); see NOTICE.md.
 FILE="${1}"
 OUTPUT_FOLDER="${2}"
 

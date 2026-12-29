@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch04/multi_host_ping.sh); see NOTICE.md.
 FILE="${1}"
 
 while read -r host; do
