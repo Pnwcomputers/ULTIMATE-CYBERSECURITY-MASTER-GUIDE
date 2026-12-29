@@ -25,8 +25,8 @@ CATALOG = HERE / "wireshark-filters.tsv"
 HEADER = ["category", "name", "display_filter", "notes"]
 # (directory, section heading, table header prefix, section required)
 SOURCES = (
-    (HERE, "## Wireshark Display Filters", "| Filter", True),
-    (HERE.parent / "troubleshooting", "## In a Capture", "| Filter", False),
+    (HERE, "Wireshark Display Filters", "| Filter", True),
+    (HERE.parent / "troubleshooting", "In A Capture", "| Filter", False),
 )
 ROW = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*(.+?)\s*\|\s*$")
 FORBIDDEN = ("#", ";", "\t", "|")
@@ -36,10 +36,15 @@ class PageError(Exception):
     """A protocol page does not follow the expected table layout."""
 
 
+def plain(heading: str) -> str:
+    """Heading text without its # marks and leading emoji."""
+    return re.sub(r"^[^\w`(]+", "", heading).strip()
+
+
 def page_title(lines: list[str], path: Path) -> str:
     for line in lines:
         if line.startswith("# "):
-            return line[2:].strip()
+            return plain(line)
     raise PageError(f"{path.name}: no H1 heading")
 
 
@@ -47,8 +52,9 @@ def page_rows(path: Path, section: str, header: str, required: bool) -> list[lis
     lines = path.read_text(encoding="utf-8").splitlines()
     title = page_title(lines, path)
     try:
-        start = lines.index(section)
-    except ValueError:
+        start = next(i for i, line in enumerate(lines)
+                     if line.startswith("## ") and plain(line).lower() == section.lower())
+    except StopIteration:
         if not required:
             return []
         raise PageError(f"{path.name}: missing section {section!r}") from None
