@@ -10,7 +10,7 @@ Usable without prior background in the topic.
 
 | Guide | Roles |
 |---|---|
-| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. the Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Network Engineering, Blue Team & Incident Response |
+| [Localhost, 127.0.0.1 & 0.0.0.0 — Loopback vs. The Unspecified Address](../Documentation/localhost-127-0-0-1-vs-0-0-0-0.md) | Network Engineering, Blue Team & Incident Response |
 | [Incident Response Playbook](../PlayBooks/BlueTeam_IncResp_Simple.md) | Blue Team & Incident Response |
 | [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) | Purple Team |
 | [SOP: Phishing Email Analysis](../PlayBooks/sop_phishing_analysis.md) | Blue Team & Incident Response |
@@ -26,11 +26,11 @@ Assumes working knowledge and hands-on practice.
 | [SOP: Mobile Platform Penetration Testing](../Mobile/mobile_pentest_sop.md) | Penetration Testing & Assessment |
 | [GitHub Security Playbooks & DevSecOps Resources](../PlayBooks/GitHubPlaybooks.md) | Blue Team & Incident Response, Red Team, Purple Team |
 | [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md) | Hardware, RF & Field Devices, Penetration Testing & Assessment |
-| [WIRELESS & NETWORK SECURITY AUDIT PLAYBOOK](../PlayBooks/NetworkAuditPlayBook.md) | Penetration Testing & Assessment, Network Engineering |
+| [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) | Penetration Testing & Assessment, Network Engineering |
 | [Purple Team Playbook (Detailed)](../PlayBooks/PurpleTeam_Detailed.md) | Purple Team |
 | [Ransomware Response Playbook](../PlayBooks/ransomware-response-playbook.md) | Blue Team & Incident Response |
 | [Unauthorized Access Investigation Playbook](../PlayBooks/unauth_access.md) | Blue Team & Incident Response |
-| [HACKRF RF SPECTRUM & WIRELESS SECURITY AUDIT PLAYBOOK](../SDR/hackrf.md) | Hardware, RF & Field Devices |
+| [HackRF RF Spectrum & Wireless Security Audit Playbook](../SDR/hackrf.md) | Hardware, RF & Field Devices |
 | [RFID & NFC Access Control Exploration & Card Engineering Guide](../SDR/rfid.md) | Hardware, RF & Field Devices |
 | [SubGhz RF Exploration & Protocol Engineering Guide](../SDR/subghz.md) | Hardware, RF & Field Devices |
 
@@ -42,7 +42,7 @@ Assumes solid experience in the topic.
 |---|---|
 | [Incident Response Playbook (Enhanced)](../PlayBooks/BlueTeam_IncResp_Enhanced.md) | Blue Team & Incident Response |
 | [Purple Team Playbook - Multi-Platform Scripts](../PlayBooks/PurpleTeam_Multi-Scrip.md) | Purple Team |
-| [SDR Hacking Advanced: Reversing and Exploiting Wireless Communications](../SDR/sdr_hacking.md) | Hardware, RF & Field Devices |
+| [SDR Hacking Advanced: Reversing & Exploiting Wireless Communications](../SDR/sdr_hacking.md) | Hardware, RF & Field Devices |
 
 ## All Levels
 
@@ -51,7 +51,7 @@ Reference material to look things up in.
 | Guide | Roles |
 |---|---|
 | [Machine Learning Systems (MLSysBook): Security Reading Map & Handbook Crosswalk](../AI/mlsysbook-machine-learning-systems.md) | AI & Agents |
-| [Target Frequencies & Protocols (MASTER LIST)](../SDR/target_frequencies_protocols.md) | Hardware, RF & Field Devices |
+| [Target Frequencies & Protocols (Master List)](../SDR/target_frequencies_protocols.md) | Hardware, RF & Field Devices |
 
 ---
 

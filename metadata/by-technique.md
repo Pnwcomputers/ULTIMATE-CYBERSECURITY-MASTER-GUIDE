@@ -10,11 +10,11 @@ Only guides with an entry in [pages.yml](./pages.yml) are listed, so a missing g
 
 | Technique | Guides |
 |---|---|
-| [T1003](https://attack.mitre.org/techniques/T1003) OS Credential Dumping | [Credential Access](../Checklists/Credential-Access.md) · [ENHANCED CYBERSECURITY MASTER GUIDE](../ENHANCED_MASTER_GUIDE.md) · [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) |
-| [T1003.001](https://attack.mitre.org/techniques/T1003/001) LSASS Memory | [ENHANCED CYBERSECURITY MASTER GUIDE](../ENHANCED_MASTER_GUIDE.md) · [The Ultimate Cybersecurity Master Guide](../ultimate_cybersecurity_master_guide.md) |
+| [T1003](https://attack.mitre.org/techniques/T1003) OS Credential Dumping | [Credential Access](../Checklists/Credential-Access.md) · [Enhanced Cybersecurity Master Guide](../ENHANCED_MASTER_GUIDE.md) · [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) |
+| [T1003.001](https://attack.mitre.org/techniques/T1003/001) LSASS Memory | [Enhanced Cybersecurity Master Guide](../ENHANCED_MASTER_GUIDE.md) · [The Ultimate Cybersecurity Master Guide](../ultimate_cybersecurity_master_guide.md) |
 | [T1003.003](https://attack.mitre.org/techniques/T1003/003) NTDS | [Credential Access](../Checklists/Credential-Access.md) |
-| [T1021](https://attack.mitre.org/techniques/T1021) Remote Services | [Stalking the Wily Hacker — The Cuckoo's Egg (1986–1987)](../CaseStudies/stalking-the-wily-hacker.md) · [Lateral Movement](../Checklists/Lateral-Movement.md) · [ENHANCED CYBERSECURITY MASTER GUIDE](../ENHANCED_MASTER_GUIDE.md) · [Purple Team Playbook (Detailed)](../PlayBooks/PurpleTeam_Detailed.md) |
-| [T1021.001](https://attack.mitre.org/techniques/T1021/001) Remote Desktop Protocol | [Lateral Movement](../Checklists/Lateral-Movement.md) · [ENHANCED CYBERSECURITY MASTER GUIDE](../ENHANCED_MASTER_GUIDE.md) |
+| [T1021](https://attack.mitre.org/techniques/T1021) Remote Services | [Stalking The Wily Hacker — The Cuckoo's Egg (1986–1987)](../CaseStudies/stalking-the-wily-hacker.md) · [Lateral Movement](../Checklists/Lateral-Movement.md) · [Enhanced Cybersecurity Master Guide](../ENHANCED_MASTER_GUIDE.md) · [Purple Team Playbook (Detailed)](../PlayBooks/PurpleTeam_Detailed.md) |
+| [T1021.001](https://attack.mitre.org/techniques/T1021/001) Remote Desktop Protocol | [Lateral Movement](../Checklists/Lateral-Movement.md) · [Enhanced Cybersecurity Master Guide](../ENHANCED_MASTER_GUIDE.md) |
 | [T1021.002](https://attack.mitre.org/techniques/T1021/002) SMB/Windows Admin Shares | [Lateral Movement](../Checklists/Lateral-Movement.md) · [Purple Team Playbook (Detailed)](../PlayBooks/PurpleTeam_Detailed.md) |
 | [T1021.003](https://attack.mitre.org/techniques/T1021/003) Distributed Component Object Model | [Lateral Movement](../Checklists/Lateral-Movement.md) |
 | [T1021.006](https://attack.mitre.org/techniques/T1021/006) Windows Remote Management | [Lateral Movement](../Checklists/Lateral-Movement.md) · [Purple Team Playbook (Detailed)](../PlayBooks/PurpleTeam_Detailed.md) |
@@ -24,14 +24,14 @@ Only guides with an entry in [pages.yml](./pages.yml) are listed, so a missing g
 | [T1055](https://attack.mitre.org/techniques/T1055) Process Injection | [Python Pen Testing Cheat Sheet](../Documentation/python.md) · [The Ultimate Cybersecurity Master Guide](../ultimate_cybersecurity_master_guide.md) |
 | [T1056](https://attack.mitre.org/techniques/T1056) Input Capture | [Credential Access](../Checklists/Credential-Access.md) |
 | [T1056.002](https://attack.mitre.org/techniques/T1056/002) GUI Input Capture | [Credential Access](../Checklists/Credential-Access.md) |
-| [T1059](https://attack.mitre.org/techniques/T1059) Command and Scripting Interpreter | [ENHANCED CYBERSECURITY MASTER GUIDE](../ENHANCED_MASTER_GUIDE.md) · [Purple Team Playbook (Detailed)](../PlayBooks/PurpleTeam_Detailed.md) · [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) |
-| [T1059.001](https://attack.mitre.org/techniques/T1059/001) PowerShell | [ENHANCED CYBERSECURITY MASTER GUIDE](../ENHANCED_MASTER_GUIDE.md) · [Purple Team Playbook (Detailed)](../PlayBooks/PurpleTeam_Detailed.md) · [OSINT & Threat Intelligence: A Deep Dive](../Tradecraft/osint-threat-intel.md) |
-| [T1071](https://attack.mitre.org/techniques/T1071) Application Layer Protocol | [ENHANCED CYBERSECURITY MASTER GUIDE](../ENHANCED_MASTER_GUIDE.md) |
+| [T1059](https://attack.mitre.org/techniques/T1059) Command and Scripting Interpreter | [Enhanced Cybersecurity Master Guide](../ENHANCED_MASTER_GUIDE.md) · [Purple Team Playbook (Detailed)](../PlayBooks/PurpleTeam_Detailed.md) · [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) |
+| [T1059.001](https://attack.mitre.org/techniques/T1059/001) PowerShell | [Enhanced Cybersecurity Master Guide](../ENHANCED_MASTER_GUIDE.md) · [Purple Team Playbook (Detailed)](../PlayBooks/PurpleTeam_Detailed.md) · [OSINT & Threat Intelligence: A Deep Dive](../Tradecraft/osint-threat-intel.md) |
+| [T1071](https://attack.mitre.org/techniques/T1071) Application Layer Protocol | [Enhanced Cybersecurity Master Guide](../ENHANCED_MASTER_GUIDE.md) |
 | [T1071.004](https://attack.mitre.org/techniques/T1071/004) DNS | [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) · [The Ultimate Cybersecurity Master Guide](../ultimate_cybersecurity_master_guide.md) |
-| [T1078](https://attack.mitre.org/techniques/T1078) Valid Accounts | [Stalking the Wily Hacker — The Cuckoo's Egg (1986–1987)](../CaseStudies/stalking-the-wily-hacker.md) · [Unauthorized Access Investigation Playbook](../PlayBooks/unauth_access.md) |
-| [T1078.004](https://attack.mitre.org/techniques/T1078/004) Cloud Accounts | [Identity Detections for Entra ID, AWS & Google Cloud](../Cloud/Identity/detections/README.md) |
-| [T1098.001](https://attack.mitre.org/techniques/T1098/001) Additional Cloud Credentials | [Identity Detections for Entra ID, AWS & Google Cloud](../Cloud/Identity/detections/README.md) |
-| [T1098.003](https://attack.mitre.org/techniques/T1098/003) Additional Cloud Roles | [Identity Detections for Entra ID, AWS & Google Cloud](../Cloud/Identity/detections/README.md) |
+| [T1078](https://attack.mitre.org/techniques/T1078) Valid Accounts | [Stalking The Wily Hacker — The Cuckoo's Egg (1986–1987)](../CaseStudies/stalking-the-wily-hacker.md) · [Unauthorized Access Investigation Playbook](../PlayBooks/unauth_access.md) |
+| [T1078.004](https://attack.mitre.org/techniques/T1078/004) Cloud Accounts | [Identity Detections For Entra ID, AWS & Google Cloud](../Cloud/Identity/detections/README.md) |
+| [T1098.001](https://attack.mitre.org/techniques/T1098/001) Additional Cloud Credentials | [Identity Detections For Entra ID, AWS & Google Cloud](../Cloud/Identity/detections/README.md) |
+| [T1098.003](https://attack.mitre.org/techniques/T1098/003) Additional Cloud Roles | [Identity Detections For Entra ID, AWS & Google Cloud](../Cloud/Identity/detections/README.md) |
 | [T1110](https://attack.mitre.org/techniques/T1110) Brute Force | [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) · [Unauthorized Access Investigation Playbook](../PlayBooks/unauth_access.md) |
 | [T1110.001](https://attack.mitre.org/techniques/T1110/001) Password Guessing | [Purple Team Playbook (Simple)](../PlayBooks/PurpleTeam_Simple.md) |
 | [T1134](https://attack.mitre.org/techniques/T1134) Access Token Manipulation | [Process Lineage Detection Validation](../Checklists/Defense-Evasion.md) |
@@ -39,10 +39,10 @@ Only guides with an entry in [pages.yml](./pages.yml) are listed, so a missing g
 | [T1137](https://attack.mitre.org/techniques/T1137) Office Application Startup | [Persistence](../Checklists/Persistence.md) |
 | [T1197](https://attack.mitre.org/techniques/T1197) BITS Jobs | [Persistence](../Checklists/Persistence.md) |
 | [T1207](https://attack.mitre.org/techniques/T1207) Rogue Domain Controller | [Domain Persistence](../Checklists/Domain-Persistence.md) |
-| [T1218](https://attack.mitre.org/techniques/T1218) System Binary Proxy Execution | [Living Off the Land - LOLBins, LOLBAs, LOLScripts](../Tradecraft/lolbins-lolbas.md) · [The Ultimate Cybersecurity Master Guide](../ultimate_cybersecurity_master_guide.md) |
+| [T1218](https://attack.mitre.org/techniques/T1218) System Binary Proxy Execution | [Living Off The Land - LOLBins, LOLBAs, LOLScripts](../Tradecraft/lolbins-lolbas.md) · [The Ultimate Cybersecurity Master Guide](../ultimate_cybersecurity_master_guide.md) |
 | [T1484](https://attack.mitre.org/techniques/T1484) Domain or Tenant Policy Modification | [Token Theft & Session Revocation](../Cloud/Identity/token-theft-and-session-revocation.md) |
 | [T1484.002](https://attack.mitre.org/techniques/T1484/002) Trust Modification | [Token Theft & Session Revocation](../Cloud/Identity/token-theft-and-session-revocation.md) |
-| [T1528](https://attack.mitre.org/techniques/T1528) Steal Application Access Token | [Identity Detections for Entra ID, AWS & Google Cloud](../Cloud/Identity/detections/README.md) · [Token Theft & Session Revocation](../Cloud/Identity/token-theft-and-session-revocation.md) |
+| [T1528](https://attack.mitre.org/techniques/T1528) Steal Application Access Token | [Identity Detections For Entra ID, AWS & Google Cloud](../Cloud/Identity/detections/README.md) · [Token Theft & Session Revocation](../Cloud/Identity/token-theft-and-session-revocation.md) |
 | [T1539](https://attack.mitre.org/techniques/T1539) Steal Web Session Cookie | [Token Theft & Session Revocation](../Cloud/Identity/token-theft-and-session-revocation.md) |
 | [T1543](https://attack.mitre.org/techniques/T1543) Create or Modify System Process | [Persistence](../Checklists/Persistence.md) |
 | [T1543.003](https://attack.mitre.org/techniques/T1543/003) Windows Service | [Persistence](../Checklists/Persistence.md) |
@@ -75,8 +75,8 @@ Only guides with an entry in [pages.yml](./pages.yml) are listed, so a missing g
 | [T1558.004](https://attack.mitre.org/techniques/T1558/004) AS-REP Roasting | [Credential Access](../Checklists/Credential-Access.md) · [Lateral Movement](../Checklists/Lateral-Movement.md) |
 | [T1559](https://attack.mitre.org/techniques/T1559) Inter-Process Communication | [Lateral Movement](../Checklists/Lateral-Movement.md) |
 | [T1559.001](https://attack.mitre.org/techniques/T1559/001) Component Object Model | [Lateral Movement](../Checklists/Lateral-Movement.md) |
-| [T1566](https://attack.mitre.org/techniques/T1566) Phishing | [ENHANCED CYBERSECURITY MASTER GUIDE](../ENHANCED_MASTER_GUIDE.md) |
-| [T1566.001](https://attack.mitre.org/techniques/T1566/001) Spearphishing Attachment | [ENHANCED CYBERSECURITY MASTER GUIDE](../ENHANCED_MASTER_GUIDE.md) · [OSINT & Threat Intelligence: A Deep Dive](../Tradecraft/osint-threat-intel.md) |
+| [T1566](https://attack.mitre.org/techniques/T1566) Phishing | [Enhanced Cybersecurity Master Guide](../ENHANCED_MASTER_GUIDE.md) |
+| [T1566.001](https://attack.mitre.org/techniques/T1566/001) Spearphishing Attachment | [Enhanced Cybersecurity Master Guide](../ENHANCED_MASTER_GUIDE.md) · [OSINT & Threat Intelligence: A Deep Dive](../Tradecraft/osint-threat-intel.md) |
 | [T1574](https://attack.mitre.org/techniques/T1574) Hijack Execution Flow | [Persistence](../Checklists/Persistence.md) |
 | [T1574.001](https://attack.mitre.org/techniques/T1574/001) DLL | [Persistence](../Checklists/Persistence.md) |
 | [T1574.011](https://attack.mitre.org/techniques/T1574/011) Services Registry Permissions Weakness | [Persistence](../Checklists/Persistence.md) |
