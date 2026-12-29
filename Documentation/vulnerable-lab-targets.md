@@ -42,6 +42,7 @@ them and collect the data and logs that make the practice useful.
 - [Turnkey Ranges](#-turnkey-ranges)
 - [DIY Vulnerable Apps & VMs](#-diy-vulnerable-apps--vms)
 - [Active Directory Ranges](#️-active-directory-ranges)
+- [Cloud Ranges](#️-cloud-ranges)
 - [Isolation & Network Design](#-isolation--network-design)
 - [Data & Log Collection](#-data--log-collection)
 - [Build A Minimal Purple-Team Lab](#-build-a-minimal-purple-team-lab)
@@ -78,6 +79,7 @@ honeypot in your attack lab just logs you. Keep the two in separate segments.
 | A specific CVE, hands-off | Vulhub | `docker compose` per CVE |
 | Host/service exploitation & post-exploitation | Metasploitable 2/3, VulnHub boxes | VM |
 | Active Directory attack chains | GOAD (and variants) | Several Windows VMs |
+| Cloud and Kubernetes attack paths | CloudGoat, GCPGoat, Kubernetes Goat, Pwned Labs | Your own cloud account or cluster, or hosted |
 | A repeatable multi-host range + detection | Ludus, DetectionLab (sunset) | Automated multi-VM |
 | A guided, hosted path (no lab to run) | TryHackMe, Hack The Box, PortSwigger Academy | Hosted |
 
@@ -125,6 +127,19 @@ AD attack chains need several Windows hosts, so these are their own category.
 GOAD ships an `elk.yml` playbook to stand up an ELK stack for the AD side, and
 Ludus pairs GOAD with Elastic Agent so detection is on from first boot — see
 [Data & log collection](#data--log-collection).
+
+<a id="cloud-ranges"></a>
+## ☁️ Cloud Ranges
+
+Self-hosted cloud targets run in an account you pay for. Use a separate account or
+project with a billing alert, and destroy the resources after each session.
+
+| Project | Scope | Notes |
+|---|---|---|
+| [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) | Capture-the-flag scenarios for AWS and Azure | Needs Python and Terraform. Its README warns against deploying it in a production environment or beside sensitive resources. |
+| [GCPGoat](https://github.com/ine-labs/GCPGoat) | Google Cloud IAM, Cloud Storage, Cloud Functions and Compute Engine | Needs Python, Terraform and a billing account. Last commit October 2024. |
+| [Kubernetes Goat](https://github.com/madhuakula/kubernetes-goat) | Kubernetes cluster scenarios | Needs `kubectl`, Helm and admin access to a test cluster. |
+| [Pwned Labs](https://pwnedlabs.io/explore) | Hosted labs for AWS, Azure, Entra ID, Google Cloud, Kubernetes and AI | Nothing to deploy. Free and paid; [Reveal Hidden Files in Google Storage](https://pwnedlabs.io/explore/reveal-hidden-files-in-google-storage) is one of the free labs and needs a free account. |
 
 <a id="isolation--network-design"></a>
 ## 🌐 Isolation & Network Design
