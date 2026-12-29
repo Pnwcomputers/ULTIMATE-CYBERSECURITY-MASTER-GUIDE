@@ -53,7 +53,7 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 - [`standalone_gpu_tester.py` (V2.1)](#-standalone_gpu_testerpy-v21)
 - [Vendor GPU Testers: `amd_gpu_tester.py` & `nvidia_gpu_tester.py`](#-vendor-gpu-testers-amd_gpu_testerpy--nvidia_gpu_testerpy)
 - [`standalone_ram_tester.py` (V3.0)](#-standalone_ram_testerpy-v30)
-- [`stress_soak.py` (V1.3)](#-stress_soakpy-v13)
+- [`stress_soak.py` (V1.4)](#-stress_soakpy-v14)
 - [Thresholds (Configurable At Top Of `stress_soak.py`)](#-thresholds-configurable-at-top-of-stress_soakpy)
 - [Reference - Cheat Sheet](#-reference---cheat-sheet)
 - [See Also](#-see-also)
@@ -77,7 +77,7 @@ These scripts wrap CLI tools (`stress-ng`, `fio`, `glmark2`, `vkmark`, `memteste
 | [`cpu_deep_tester.py`](#cpu_deep_testerpy-v10) | **CPU deep tests** - per-core cycling, load swings, vector math, caches, same-answer check, speed history, power limits, torture | ✅ |
 | [`ram_deep_tester.py`](#ram_deep_testerpy-v10) | **RAM deep tests** - SPD readout, channel check, `stressapptest`, pattern sweep, retention, hot memory, memory controller | ✅ |
 | [`gpu_fan_test.py`](#gpu_fan_testpy-v10---max-fan-comparison) | **GPU max fan test** - same load on automatic fan, then max fan, to show whether a GPU fault is heat-related (NVIDIA) | ✅ |
-| [`stress_soak.py`](#stress_soakpy-v13) | Reliability burn-in - simultaneous CPU+RAM+storage+GPU stress with continuous thermal logging | ✅ |
+| [`stress_soak.py`](#stress_soakpy-v14) | Reliability burn-in - simultaneous CPU+RAM+storage+GPU stress with continuous thermal logging | ✅ |
 
 > **GPU-only scripts run as your normal desktop user - not `sudo`.** Launching the GUI benchmarks (`glmark2`, `vkmark`) under `sudo` can block access to the display server. Their kernel-fault scan needs read access to the kernel journal, so run as a user in the `systemd-journal` group (or as root in a session where the display is reachable); otherwise that one check is reported as **REVIEW** rather than PASS. The full-suite, RAM, and soak scripts do need `sudo` and internally route the GPU workload back to the desktop user.
 
@@ -593,8 +593,8 @@ The verdict is based on the memory `memtester` actually locked and tested, not t
 
 **Output:** `RAM_Report_YYYYMMDD_HHMMSS.md` and a JSON result in the current working directory. An in-OS test cannot reach memory the kernel itself is using; run `memtest86+` from the boot menu for full coverage.
 
-<a id="stress_soakpy-v13"></a>
-## 🔥 `stress_soak.py` (V1.3)
+<a id="stress_soakpy-v14"></a>
+## 🔥 `stress_soak.py` (V1.4)
 
 Reliability burn-in tester. Fundamentally different from the diagnostic scripts - it exists to answer the question *"will this machine hold up under real sustained load?"* not just *"is this machine functional right now?"*
 
@@ -642,6 +642,8 @@ sudo python3 stress_soak.py --mode standard --client "Client Name" --fio-dir /mn
 > **v1.3:** throttle events are now counted from the CPU's own sysfs counters as well as the kernel log; current kernels rarely log each throttle event, so v1.2 could report 0 on a CPU that was throttling hard. Workloads stopped by the thermal cutoff are reported as INFO instead of as separate failures, because the CPU Temperature check already carries the FAIL. The `memtester` progress spinner is stripped from the report.
 >
 > v1.3 also adds `--gpu-load`. On NVIDIA cards with `gpu-burn` installed the GPU is now loaded with CUDA compute, which needs no display and checks every result for errors, instead of `glmark2`. A `glmark2` run that produced too few scene scores to judge is reported as INFO instead of a pass.
+>
+> **v1.4:** fan speed is recorded with every temperature sample. The report shows each fan's range, and its average speed and drive level while the CPU was near its peak, so a fan curve that holds back can be told apart from a cooler at its limit. It is INFO only and never changes the verdict. Boards that expose no fan readings to Linux say so.
 
 ### Duration Modes
 
@@ -674,7 +676,7 @@ cooler contact. The [thermal evidence timeline](../Manjaro_Intel_TestBench.md#3-
 shows how to correlate temperature with clock and workload observations.
 
 **Continuous throughout all phases:**
-- `SensorPoller` - polls `sensors` every 5 seconds (auto-detecting the CPU package sensor label), writing every reading to a timestamped CSV.
+- `SensorPoller` - polls `sensors` every 5 seconds (auto-detecting the CPU package sensor label), writing every reading to a timestamped CSV. Fan RPM and drive level (from `/sys/class/hwmon`) are logged in the same rows.
 - `KernelWatcher` - polls `journalctl -k` every 30 seconds for tighter kernel fault patterns (throttle events, MCE, GPU hangs).
 - GPU FPS degradation check (first vs. last glmark2 scenes) to catch thermal throttling.
 
@@ -682,7 +684,7 @@ shows how to correlate temperature with clock and workload observations.
 
 ```
 ./Soak_Report_YYYYMMDD_HHMMSS.md   - full report with PASS/REVIEW/FAIL verdict (current working directory)
-./soak_temps_YYYYMMDD_HHMMSS.csv   - complete thermal log, one row per 5-second sample
+./soak_temps_YYYYMMDD_HHMMSS.csv   - complete thermal and fan log, one row per 5-second sample
 ```
 
 ### Report Verdict Table
@@ -693,6 +695,7 @@ The report opens with a verdict table - one row per check. A single ❌ flags th
 | :--- | :--- | :--- |
 | ✅ | RAM (memtester) | No FAILURE lines detected |
 | ✅ | CPU Temperature | Peak 74.2°C (limit 100°C) |
+| ℹ️ | Fan Speed | nct6687/fan1: 1850 RPM (100% drive) near the CPU's 74°C peak, range 770-1860 RPM |
 | ❌ | CPU Throttle Events | 12 events detected (threshold: 5) |
 | ✅ | Hardware Errors | None detected |
 | ✅ | stress-ng Stability | Completed full duration (exit 0) |
@@ -714,6 +717,7 @@ The report opens with a verdict table - one row per check. A single ❌ flags th
 | `HW_ERROR_FAIL` | `1` | Any kernel hardware error = FAIL |
 | `GPU_FPS_DEGRADE_PCT` | `25%` | FPS drop from first→last 3 scenes = GPU throttle flag |
 | `SENSOR_POLL_S` | `5` | Seconds between sensor readings |
+| `FAN_HOT_BAND_C` | `5°C` | Fan speed is averaged while the CPU is this close to its peak |
 | `VM_BYTES_PCT` | `60` | % of RAM stress-ng vm workers consume |
 | `EXIT_GRACE_S` | `60` | Seconds `stress-ng` and `fio` get to finish after the load ends before REVIEW |
 

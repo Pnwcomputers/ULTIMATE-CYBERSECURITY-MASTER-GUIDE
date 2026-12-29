@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-stress_soak.py — PNWC Hardware Stress & Reliability Soak Tester v1.3
+stress_soak.py — PNWC Hardware Stress & Reliability Soak Tester v1.4
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 What this does that the diagnostic scripts do NOT:
   • Hammers CPU + RAM + storage + GPU simultaneously (not sequentially)
@@ -75,6 +75,7 @@ THROTTLE_FAIL      = 5     # kernel throttle events before verdict is FAIL
 HW_ERROR_FAIL      = 1     # any kernel hardware error = FAIL
 GPU_FPS_DEGRADE_PCT= 25    # % FPS drop from first 3 scenes → GPU throttle flag
 SENSOR_POLL_S      = 5     # seconds between sensor polls
+FAN_HOT_BAND_C     = 5     # °C   — fan speed is averaged while the CPU is this close to its peak
 KERNEL_POLL_S      = 30    # seconds between journalctl polls
 VM_BYTES_PCT       = 60    # % of RAM stress-ng vm workers consume
 FIO_SIZE           = "2G"
@@ -231,6 +232,35 @@ def preflight() -> list[str]:
 
 # ── Sensor polling ─────────────────────────────────────────────────────────────
 
+HWMON_DIR = "/sys/class/hwmon"
+
+
+def read_fans() -> dict[str, tuple[int, int | None]]:
+    """{"chip/fanN": (RPM, drive % or None)} for every fan header the kernel exposes."""
+    def read_int(path: pathlib.Path) -> int | None:
+        try:
+            return int(path.read_text())
+        except (OSError, ValueError):
+            return None
+
+    fans: dict[str, tuple[int, int | None]] = {}
+    for path in sorted(pathlib.Path(HWMON_DIR).glob("hwmon*/fan*_input")):
+        rpm = read_int(path)
+        if rpm is None:
+            continue
+        fan = path.name.removesuffix("_input")
+        pwm = read_int(path.with_name(fan.replace("fan", "pwm")))
+        try:
+            chip = path.with_name("name").read_text().strip()
+        except OSError:
+            chip = path.parent.name
+        key = f"{chip}/{fan}"
+        if key in fans:      # two chips with the same name
+            key = f"{chip}-{path.parent.name}/{fan}"
+        fans[key] = (rpm, None if pwm is None else round(pwm * 100 / 255))
+    return fans
+
+
 class SensorPoller:
     """
     Background thread: polls `sensors` every SENSOR_POLL_S seconds.
@@ -241,6 +271,7 @@ class SensorPoller:
       2. Fall back to plain `sensors` text with regex if JSON fails.
 
     Both paths produce a flat {label: float_celsius} dict per sample.
+    Fan speeds are read separately (read_fans), so they never mix with temperatures.
     """
 
     _TEMP_RE = re.compile(r'^(.+?):\s+\+?([+-]?\d+\.\d+)°C', re.MULTILINE)
@@ -258,6 +289,9 @@ class SensorPoller:
         # Quick-access list of CPU package temps for threshold checks
         self._pkg_temps: list[float] = []
         self._pkg_label = ""           # detected label for CPU package sensor
+
+        # (CPU package temp, read_fans() result) per sample
+        self._fan_samples: list[tuple[float, dict[str, tuple[int, int | None]]]] = []
 
         self._sample_count = 0
         self._last_cpu_sample_monotonic: float | None = None
@@ -326,15 +360,21 @@ class SensorPoller:
             data = self._sample()
 
             if data:
+                fans = read_fans()
+                fan_row = {}
+                for fan, (rpm, duty) in fans.items():
+                    fan_row[f"{fan} RPM"] = rpm
+                    if duty is not None:
+                        fan_row[f"{fan} drive %"] = duty
                 # First sample: set up CSV header and detect package sensor
                 if csv_writer is None:
-                    fields     = ["timestamp"] + sorted(data.keys())
+                    fields     = ["timestamp"] + sorted(data.keys()) + list(fan_row)
                     csv_writer = csv.DictWriter(csv_file, fieldnames=fields,
                                                extrasaction="ignore")
                     csv_writer.writeheader()
                     self._pkg_label = self._find_pkg_label(data)
 
-                csv_writer.writerow({"timestamp": ts, **data})
+                csv_writer.writerow({"timestamp": ts, **data, **fan_row})
                 csv_file.flush()
 
                 with self._lock:
@@ -344,6 +384,8 @@ class SensorPoller:
                     if self._pkg_label and self._pkg_label in data:
                         self._pkg_temps.append(data[self._pkg_label])
                         self._last_cpu_sample_monotonic = time.monotonic()
+                        if fans:
+                            self._fan_samples.append((data[self._pkg_label], fans))
 
             time.sleep(SENSOR_POLL_S)
 
@@ -388,6 +430,27 @@ class SensorPoller:
         with self._lock:
             count = sum(1 for v in self._pkg_temps if v >= threshold)
         return count * SENSOR_POLL_S
+
+    def fan_summary(self) -> list[dict]:
+        """Speed range of every fan that turned, and its average near the CPU's peak (fans lag a brief spike)."""
+        with self._lock:
+            samples = list(self._fan_samples)
+        if not samples:
+            return []
+        peak = max(temp for temp, _ in samples)
+        hot = [fans for temp, fans in samples if temp >= peak - FAN_HOT_BAND_C]
+        rows = []
+        for fan in dict.fromkeys(name for _, fans in samples for name in fans):
+            rpms = [fans[fan][0] for _, fans in samples if fan in fans]
+            if max(rpms) <= 0:
+                continue      # empty header
+            hot_rpms = [fans[fan][0] for fans in hot if fan in fans]
+            hot_duties = [fans[fan][1] for fans in hot if fan in fans and fans[fan][1] is not None]
+            rows.append({"fan": fan, "min_rpm": min(rpms), "avg_rpm": round(sum(rpms) / len(rpms)),
+                         "max_rpm": max(rpms), "cpu_peak_c": peak,
+                         "rpm_near_cpu_peak": round(sum(hot_rpms) / len(hot_rpms)) if hot_rpms else None,
+                         "drive_pct_near_cpu_peak": round(sum(hot_duties) / len(hot_duties)) if hot_duties else None})
+        return rows
 
     def summary(self) -> dict[str, dict]:
         """Return {label: {min, avg, max, samples}} for every tracked sensor."""
@@ -1023,6 +1086,17 @@ def write_report(
             f"Spent ~{_fmt_s(warn_s)} above {CPU_TEMP_WARN}°C — monitor cooling"
         ))
 
+    # Fan speed (recorded for the technician, never judged)
+    fan_stats = poller.fan_summary()
+    fan_details = []
+    for f in fan_stats:
+        at_peak = "no reading" if f["rpm_near_cpu_peak"] is None else f"{f['rpm_near_cpu_peak']} RPM"
+        if f["drive_pct_near_cpu_peak"] is not None:
+            at_peak += f" ({f['drive_pct_near_cpu_peak']}% drive)"
+        fan_details.append(f"{f['fan']}: {at_peak} near the CPU's {f['cpu_peak_c']:.0f}°C peak, "
+                           f"range {f['min_rpm']}-{f['max_rpm']} RPM")
+    checks.append(("Fan Speed", None, "; ".join(fan_details) or "No fan speed reported by this motherboard"))
+
     # Throttle events
     throt     = watcher.throttle_count()
     throt_pass = throt < THROTTLE_FAIL
@@ -1124,6 +1198,13 @@ def write_report(
     if not sensor_rows:
         sensor_rows = "| — | no sensor data collected | — | — | — |\n"
 
+    fan_rows = "".join(
+        f"| {f['fan']} | {f['min_rpm']} | {f['avg_rpm']} | {f['max_rpm']} | "
+        f"{'-' if f['rpm_near_cpu_peak'] is None else f['rpm_near_cpu_peak']} | "
+        f"{'-' if f['drive_pct_near_cpu_peak'] is None else str(f['drive_pct_near_cpu_peak']) + '%'} |\n"
+        for f in fan_stats
+    ) or "| - | no fan speed reported | - | - | - | - |\n"
+
     # Throttle events
     throttle_block = (
         "\n".join(watcher.throttle_events) if watcher.throttle_events
@@ -1218,6 +1299,16 @@ Full CSV: `{csv_path}`*
 {sensor_rows}
 > Thresholds: ⚠️ >{CPU_TEMP_WARN}°C (warning)  🔴 >{CPU_TEMP_FAIL}°C (FAIL)
 
+### Fan Speed
+
+| Fan | Min RPM | Avg RPM | Max RPM | RPM near CPU peak | Drive near CPU peak |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+{fan_rows}
+> Drive is the level the motherboard asked for. Both peak columns are averages
+> while the CPU was within {FAN_HOT_BAND_C}°C of its peak. Well below 100% there means the fan curve held the
+> fan back; close to 100% means that fan had little more airflow to give.
+> Headers that never reported a turning fan are left out.
+
 ---
 
 ## 3. Kernel Events
@@ -1263,7 +1354,7 @@ Full CSV: `{csv_path}`*
 {cb}
 {gpu_section}
 ---
-*Generated by PNWC stress_soak.py v1.3*
+*Generated by PNWC stress_soak.py v1.4*
 """
 
     ts_file  = start_dt.strftime("%Y%m%d_%H%M%S")
@@ -1278,7 +1369,7 @@ Full CSV: `{csv_path}`*
 
 def main():
     parser = argparse.ArgumentParser(
-        description="PNWC Hardware Stress & Reliability Soak Tester v1.3"
+        description="PNWC Hardware Stress & Reliability Soak Tester v1.4"
     )
     parser.add_argument(
         "--mode", choices=list(MODES.keys()), default="standard",
@@ -1328,7 +1419,7 @@ def main():
     mode_cfg = MODES[args.mode]
 
     print("=" * 60)
-    print(f"  PNWC Stress & Reliability Soak Tester v1.3")
+    print(f"  PNWC Stress & Reliability Soak Tester v1.4")
     print(f"  Mode    : {mode_cfg['label']}")
     print(f"  memtest : {mode_cfg['mt_gb']}G × {mode_cfg['mt_passes']} pass(es)")
     print(f"  Stress  : {_fmt_s(mode_cfg['stress_s'])} combined load")
@@ -1443,10 +1534,11 @@ def main():
     verdict = _last_result.get("verdict", "ERROR")
     json_path = args.json_out or os.path.splitext(report_path)[0] + ".json"
     write_result_json(
-        json_path, "stress_soak.py v1.3", verdict, _last_result.get("checks", []), client=client,
+        json_path, "stress_soak.py v1.4", verdict, _last_result.get("checks", []), client=client,
         metrics={"mode": args.mode, "fio_dir": FIO_DIR, "fio_fs": stress_result.get("fio_fs"),
                  "elapsed_s": int((end_dt - start_dt).total_seconds()),
-                 "memtester": {k: mt_result.get(k) for k in ("ran", "passed")}},
+                 "memtester": {k: mt_result.get(k) for k in ("ran", "passed")},
+                 "fans": poller.fan_summary()},
         artifacts={"report": report_path, "telemetry_csv": csv_path},
     )
     print(f"\n✅  Report → {report_path}")
