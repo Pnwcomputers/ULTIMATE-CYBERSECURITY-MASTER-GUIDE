@@ -1,6 +1,4 @@
-# One-Click Orchestrated Runs & Result-Driven Pivots
-
-[Cyberdeck Home](../README.md) · [Assessment Workflow](ASSESSMENT_WORKFLOW.md) · [Threat-Intel Integration](THREAT_INTEL_INTEGRATION.md) · [Updates & Operations](UPDATES_AND_OPERATIONS.md) · [Implementation Roadmap](IMPLEMENTATION_ROADMAP.md)
+# 🤖 One-Click Orchestrated Runs & Result-Driven Pivots
 
 > [!CAUTION]
 > **Authorized use only.** The techniques below are for authorized security
@@ -12,6 +10,12 @@
 > [!NOTE]
 > Design reference for milestone **M4 (supervised tool execution)** in the [roadmap](IMPLEMENTATION_ROADMAP.md). It describes behavior, not shipped code. "One click" means one click *after* every authorization gate is satisfied; it never replaces those gates.
 
+[Cyberdeck Home](../README.md) · [Assessment Workflow](ASSESSMENT_WORKFLOW.md) · [Threat-Intel Integration](THREAT_INTEL_INTEGRATION.md) · [Updates & Operations](UPDATES_AND_OPERATIONS.md) · [Implementation Roadmap](IMPLEMENTATION_ROADMAP.md)
+
+## 🎯 Purpose
+
+Describe how one approved, previewed run can chain assessment steps and suggest follow-ups from the results.
+
 <a id="goal"></a>
 ## 🏆 Goal
 
@@ -22,7 +26,8 @@ Make a routine, already-approved engagement sequence push-button without making 
 3. Pivot automatically on what the results show, but only in ways that need no new authority.
 4. Never let one missing tool, key or provider sink the whole run.
 
-## Preview, Then Bind the Run to the Preview
+<a id="preview-then-bind-the-run-to-the-preview"></a>
+## 🖼️ Preview, Then Bind The Run To The Preview
 
 | Element | Reference behavior |
 | --- | --- |
@@ -32,7 +37,8 @@ Make a routine, already-approved engagement sequence push-button without making 
 | Confirmation | An explicit operator acknowledgement that the targets and gates were reviewed |
 | Lock | One active run per engagement; a stale lock is reported, not silently cleared |
 
-## Reference Step Sequence
+<a id="reference-step-sequence"></a>
+## 📚 Reference Step Sequence
 
 | Step | Action | Touches the client? |
 | --- | --- | --- |
@@ -42,7 +48,8 @@ Make a routine, already-approved engagement sequence push-button without making 
 | Correlate | Offline review-candidate queue from observations | No |
 | Report | Draft report including third-party context and suggested next tests, clearly labeled unconfirmed | No |
 
-## Resilience: Record & Continue
+<a id="resilience-record--continue"></a>
+## 🗄️ Resilience: Record & Continue
 
 | Situation | Step state | Run continues? |
 | --- | --- | --- |
@@ -54,7 +61,8 @@ Make a routine, already-approved engagement sequence push-button without making 
 
 Final states: `completed`, `completed_with_gaps` (report lists what did not run), `stopped`, `interrupted`. A zero exit code is not a finding, and a gap must be reported as a coverage limitation rather than silently dropped.
 
-## Result-Driven Pivots
+<a id="result-driven-pivots"></a>
+## 📊 Result-Driven Pivots
 
 Pivots split into two classes:
 
@@ -82,7 +90,8 @@ Example rule table (extend it for your own procedures):
 
 Keep the rule table in code, version it and review changes. A rule must never upgrade itself from "suggested" to "run".
 
-## Acceptance Checks
+<a id="acceptance-checks"></a>
+## ✅ Acceptance Checks
 
 | Check | Pass condition |
 | --- | --- |
@@ -92,6 +101,14 @@ Keep the rule table in code, version it and review changes. A rule must never up
 | Mid-run gate change | Further scans blocked, passive steps finish, reason recorded |
 | Emergency stop | Active process terminated and every remaining step skipped |
 | Pivot boundary | Approval-required follow-ups appear only as suggestions; nothing active runs beyond the signed method |
+
+## 📎 See Also
+
+- [Staged Cyberdeck Assessment Workflow](ASSESSMENT_WORKFLOW.md)
+- [Threat-Intel API Integration Pattern](THREAT_INTEL_INTEGRATION.md)
+- [Updates, Launchers & Headless Operation](UPDATES_AND_OPERATIONS.md)
+- [Public Reference To Private Implementation](IMPLEMENTATION_ROADMAP.md)
+- [Acceptance & Qualification Matrix](ACCEPTANCE_TESTS.md)
 
 ---
 

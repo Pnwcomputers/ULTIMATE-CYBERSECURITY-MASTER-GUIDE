@@ -1,8 +1,13 @@
-# Compression, Hashing, Integrity & Cryptography
+# 🔐 Compression, Hashing, Integrity & Cryptography
 
 [Algorithm Index](./README.md) | [Cryptography Reference](../Cryptography/algorithms.md) | [Offline Labs](./labs.md)
 
-## Distinguish Four Different Goals
+## 🎯 Purpose
+
+Separate compression, hashing, integrity checks and encryption, and show what each one does and does not protect.
+
+<a id="distinguish-four-different-goals"></a>
+## 🗺️ Distinguish Four Different Goals
 
 **Compression** represents information using fewer bits. **Encryption** protects confidentiality under a key. **Integrity** detects changes when compared with a trusted reference or verified authentication tag/signature. **Authentication** establishes a verified origin or peer under an appropriate trust model. One technique rarely provides all four.
 
@@ -21,7 +26,8 @@ See [Algorithmic Parallels To Cryptography & Trust](./cryptography-parallels.md)
 | Store user passwords | Argon2id/scrypt/PBKDF2 with suitable parameters/policy | Invulnerability to credential reuse or weak passwords |
 | Verify a publisher | Digital signature + trusted public key | Whether signed content is safe or correct |
 
-## Huffman Coding: Assign Shorter Codes To More Common Symbols
+<a id="huffman-coding-assign-shorter-codes-to-more-common-symbols"></a>
+## 💻 Huffman Coding: Assign Shorter Codes To More Common Symbols
 
 Huffman coding creates a variable-length **prefix-free** code using symbol frequencies. Frequent symbols can receive shorter representations and rare ones longer ones. Prefix-free means no complete code word is the prefix of another, so a bitstream can be decoded unambiguously.
 
@@ -36,7 +42,8 @@ Toy example frequencies: A=5, B=2, C=1. An optimal code assignment is A=1, B=01,
 
 Code assignment and tie-breaking may vary while remaining equally optimal. Huffman alone does not describe most file formats or codecs end to end.
 
-## LZ77, LZW & DEFLATE
+<a id="lz77-lzw--deflate"></a>
+## 🧮 LZ77, LZW & DEFLATE
 
 | Algorithm / Format | How It Works | Familiar Uses |
 |---|---|---|
@@ -60,7 +67,8 @@ References: [RFC 1951 — DEFLATE](https://www.rfc-editor.org/rfc/rfc1951.html),
 - **Compression side channels:** compressing secrets together with attacker-influenced input and revealing compressed/encrypted lengths can leak information in some protocols. Review [BREACH](https://breachattack.com/) and [CRIME](https://en.wikipedia.org/wiki/CRIME) as historical attack classes; do not assume merely using TLS removes length side channels.
 - **Archives may contain unsafe paths** (e.g., traversal through file names) and symlinks. Validate extraction destinations; never trust filenames from untrusted archives.
 
-## SHA-256: A Cryptographic Hash Is Not Encryption
+<a id="sha-256-a-cryptographic-hash-is-not-encryption"></a>
+## 🔐 SHA-256: A Cryptographic Hash Is Not Encryption
 
 SHA-256 maps arbitrary-length input bytes to a 256-bit digest. The function is deterministic. A tiny change in input usually changes the digest drastically. Hashes are designed to resist preimage and collision attacks under specified assumptions; they are **not reversible encryption**.
 
@@ -81,7 +89,8 @@ assert compare_digest(observed, trusted)
 
 Use hashes for reproducible evidence identifiers, deduplication candidates, integrity comparisons, and content-addressed storage. They do not prove chain of custody by themselves. An attacker may create different data with the same non-cryptographic checksum; CRC32 is for accidental corruption detection, not adversarial tamper resistance.
 
-## AES, AEAD & The HTTPS Stack
+<a id="aes-aead--the-https-stack"></a>
+## 🌐 AES, AEAD & The HTTPS Stack
 
 **AES** is a block cipher. It requires an appropriate mode of operation and key handling. **AES-GCM** and **ChaCha20-Poly1305** are authenticated-encryption-with-associated-data (AEAD) constructions that protect ciphertext integrity and confidentiality under their key/nonce rules. Reject invalid tags; avoid releasing unauthenticated plaintext.
 
@@ -98,17 +107,20 @@ Reference: [TLS 1.3 RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html). For 
 
 *Conceptual TLS 1.3 algorithm composition; this is not an exact message-by-message handshake trace. See [TLS Algorithm Parallels](./cryptography-parallels.md#4-cryptography-as-a-multi-algorithm-pipeline).*
 
-## Password Verification Is A Separate Problem
+<a id="password-verification-is-a-separate-problem"></a>
+## ✅ Password Verification Is A Separate Problem
 
 A fast digest such as unsalted SHA-256 is **not** appropriate for password storage. Attackers can try enormous numbers of password candidates offline. Use a suitable password-hashing/KDF scheme, unique salts, and tuned work/memory parameters under current policy (for example Argon2id, scrypt, or PBKDF2 where required). For security keys and passkeys, see [Security Keys & Passkeys](../Cryptography/security-keys-passkeys.md). Never implement a custom password hash with toy code.
 
-## Merkle Trees & Evidence Integrity
+<a id="merkle-trees--evidence-integrity"></a>
+## 🧾 Merkle Trees & Evidence Integrity
 
 A **Merkle tree** combines hashes into a tree: leaf hashes represent input blocks and parent hashes represent child digests. If a trusted root is available, a membership proof can show one leaf is included in a particular tree without downloading the entire dataset. A Merkle root by itself does not prove who authored the dataset, when it existed, or that it was truthful. Sign/anchor and retain provenance where appropriate.
 
 Applications include content-addressed backups, distributed data synchronization, transparency logs and some software-supply-chain tools. Investigators should keep original evidence and a defensible audit trail rather than relying only on one summary digest.
 
-## Offline Verification Exercises
+<a id="offline-verification-exercises"></a>
+## ✅ Offline Verification Exercises
 
 1. Hash two slightly different text files; compare the full digests and explain why they differ.
 2. Compress repetitive synthetic text and compare it with pre-compressed random-looking bytes. Measure **compressed size**, **elapsed time**, and **CPU/memory** under bounded limits.
@@ -118,7 +130,8 @@ Applications include content-addressed backups, distributed data synchronization
 
 **Do not experiment with real patient, client, credential or confidential forensic records** in teaching notebooks. Use synthetic inputs.
 
-## Sources & Adjacent Guides
+<a id="sources--adjacent-guides"></a>
+## 📚 Sources & Adjacent Guides
 
 | Resource | What It Covers |
 |---|---|
@@ -129,6 +142,14 @@ Applications include content-addressed backups, distributed data synchronization
 | [NIST SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final) | GCM requirements |
 | [Cryptography Index](../Cryptography/README.md) | Protocol and implementation recommendations |
 | [DFIR Index](../IncidentResponse/Digital-Forensics/README.md) | Evidence handling, collection and validation |
+
+## 📎 See Also
+
+- [Cryptographic Algorithm Reference](../Cryptography/algorithms.md)
+- [Offline Algorithm Labs: Pathfinding, Search, Detection & Data Integrity](labs.md)
+- [Algorithmic Parallels To Cryptography, Encryption & Trust](cryptography-parallels.md)
+- [Applied Cryptography](../Cryptography/applied-crypto.md)
+- [Hardware Security Keys, FIDO2, Passkeys & Certification Levels](../Cryptography/security-keys-passkeys.md)
 
 ---
 

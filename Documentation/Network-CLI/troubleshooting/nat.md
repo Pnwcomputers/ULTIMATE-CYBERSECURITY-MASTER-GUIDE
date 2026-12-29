@@ -1,4 +1,4 @@
-# NAT Troubleshooting Playbook
+# 🩹 NAT Troubleshooting Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-11_
 
-[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
-
-Use this when outbound connections fail only through a translating device, a published service is unreachable from outside, internal clients cannot reach a service by its public address, or replies arrive from an unexpected address.
+**⚡ Jump to:** [Decision Path](#-decision-path) · [Step By Step](#-step-by-step) · [Commands By Platform](#️-commands-by-platform)
 
 > [!NOTE]
 > Every command in the tables displays state. Nothing here was executed on production devices. Translation and state tables list who is talking to whom; treat the output as sensitive.
 
-## Decision Path
+[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
+
+## 🎯 Purpose
+
+Use this when outbound connections fail only through a translating device, a published service is unreachable from outside, internal clients cannot reach a service by its public address, or replies arrive from an unexpected address.
+
+<a id="decision-path"></a>
+## 🔀 Decision Path
 
 ```text
 Does the packet reach the translating device?            no -> Routing playbook
@@ -28,7 +33,8 @@ Does a NAT rule match it?  (rule order, interface, zones, addresses, ports)
                              yes -> look beyond NAT: the server, its own firewall, its default gateway
 ```
 
-## Step by Step
+<a id="step-by-step"></a>
+## 🔄 Step By Step
 
 1. **Draw the flow with four addresses**: source and destination before translation, source and destination after. Most NAT faults are one of those four being different from what someone assumed.
 2. **Find the matching rule.** NAT rules are evaluated in order on almost every platform, and on most of them the first match wins; OpenBSD is the exception described under the table. Use a policy-test command where the platform has one; it is safer and faster than generating traffic.
@@ -36,7 +42,8 @@ Does a NAT rule match it?  (rule order, interface, zones, addresses, ports)
 4. **Check which addresses the security policy expects.** Platforms differ on whether filter rules see addresses before or after translation, and it differs again between source and destination NAT. The platform page says which.
 5. **Check the return path.** The reply must pass back through the same device, or the same cluster, that created the translation. A server whose default gateway is a different router sends replies around the NAT.
 
-## Commands by Platform
+<a id="commands-by-platform"></a>
+## ⌨️ Commands By Platform
 
 | Platform | NAT Rules | Translations or States | Test Without Traffic |
 |---|---|---|---|
@@ -58,7 +65,8 @@ On OpenBSD, translation is written as part of ordinary `pass` and `match` rules 
 
 Rule order also differs. On the FreeBSD-based appliances the first matching `nat` or `rdr` rule decides. On OpenBSD the last matching `pass` rule decides unless a rule uses `quick`, and a `match` rule with `nat-to` or `rdr-to` translates as soon as it matches, so the rules after it see the translated address. Where the table below says an earlier rule matched, on OpenBSD look for a later one.
 
-## Reading the Evidence
+<a id="reading-the-evidence"></a>
+## 🧾 Reading The Evidence
 
 | Observation | Likely Cause | Next |
 |---|---|---|
@@ -73,7 +81,8 @@ Rule order also differs. On the FreeBSD-based appliances the first matching `nat
 | Protocol with embedded addresses fails (SIP, FTP active mode) | Helper (ALG) missing, or present and rewriting badly | Compare payload addresses in captures on both sides |
 | Rule counters stay at zero while traffic flows | Traffic is offloaded or accelerated past the counter | Do not conclude the rule is unused |
 
-## In a Capture
+<a id="in-a-capture"></a>
+## 🌐 In A Capture
 
 Capture on both sides of the translating device at the same time and match packets by something NAT leaves alone: TCP sequence numbers, the IP identification field or payload. See [TCP & UDP](../protocols/tcp-udp.md).
 
@@ -85,7 +94,8 @@ Capture on both sides of the translating device at the same time and match packe
 | `icmp.type == 3` | Unreachable messages, often from the device that had no translation |
 | `ip.addr == 198.51.100.20 and tcp.port == 443` | One published service, to follow a single flow end to end |
 
-## Changes That Need Approval
+<a id="changes-that-need-approval"></a>
+## 🆕 Changes That Need Approval
 
 - Adding, reordering or editing NAT rules and the policy rules that go with them.
 - Clearing translation, state or session tables. Every established connection through the device is cut.

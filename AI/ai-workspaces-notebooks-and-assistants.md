@@ -1,10 +1,13 @@
-# AI Projects, Notebooks, GPTs, Plugins and Reusable Assistants
+# 🤖 AI Projects, Notebooks, GPTs, Plugins & Reusable Assistants
 
 _Last reviewed: 2026-11-24_
 
+## 🎯 Purpose
+
 Choose the smallest workspace that maintains necessary context and evidence without granting excessive access.
 
-## Compare the Options
+<a id="compare-the-options"></a>
+## ⚙️ Compare The Options
 
 | Format | Best for | Verify |
 |---|---|---|
@@ -38,11 +41,12 @@ Specify mission, tool permissions, source precedence, example inputs, failure ha
 
 For implementation details consult [Offline LLM](offline-llm.md), [AnythingLLM](AnythingLLM/README.md) and [OpenClaw](OpenClaw/README.md).
 
-## Build an Evidence-Backed AI Project Workspace
+<a id="build-an-evidence-backed-ai-project-workspace"></a>
+## 🧾 Build An Evidence-Backed AI Project Workspace
 
 For a project spanning multiple sessions or agents, use an explicit workspace rather than relying on a single conversation to hold all state.
 
-### Step 1 — Establish the Trust Boundary
+### Step 1 — Establish The Trust Boundary
 
 Create a project workspace with the least broad sharing and tool access appropriate to the work. Before importing reference material, classify it and decide whether it is safe for the chosen provider or needs a local/offline environment. Never upload live client credentials or sensitive security evidence as casual reference files. The project boundary does not automatically include connected tools, provider processing, logs, or backups; check those data paths and permissions separately.
 
@@ -50,7 +54,7 @@ Create a project workspace with the least broad sharing and tool access appropri
 
 *Conceptual: actual data paths, retention, and controls depend on the platform and its configuration.*
 
-### Step 2 — Store Different Kinds of Knowledge Separately
+### Step 2 — Store Different Kinds Of Knowledge Separately
 
 | File / Mechanism | Store Here | Do Not Assume |
 |---|---|---|
@@ -73,11 +77,12 @@ At the start of a new session, explicitly provide or load the charter, rules, la
 
 A project workspace stores context; **hooks and scheduled jobs live in the relevant host's configuration**. Use a hook when the host exposes the needed lifecycle event, a scheduler for recurring tasks, and a secured webhook for cross-system events. First test with synthetic data, and ensure the handler cannot exceed its account or tool permissions. Document event ID handling, failures and rollback in the project records.
 
-### Step 5 — Accept the Result & Preserve a Handoff
+### Step 5 — Accept The Result & Preserve A Handoff
 
 Run acceptance tests, inspect actual output, verify negative cases and capture version-specific evidence. Keep `NOT TESTED` separate from `PASS`; do not promote an AI-generated conclusion into a factual record without review. Update status, write the next safe task and obtain the required human approval before rollout.
 
-## Portable Project Structure
+<a id="portable-project-structure"></a>
+## 🏗️ Portable Project Structure
 
 ```text
 workspace/
@@ -93,7 +98,7 @@ workspace/
 
 These are general conventions, not platform requirements.
 
-### Architecture Extensions for Long-Running Agents
+### Architecture Extensions For Long-Running Agents
 
 Workspace files supply project context, but a reliable agent also needs the surrounding runtime. See [Context Engineering](context-engineering-and-memory.md) for loading and freshness; [RAG & Knowledge Engineering](rag-and-knowledge-engineering.md) for access-controlled source lookup; [MCP & Permissions](mcp-tooling-and-permissions.md) for privileged tools; [Reliability & Recovery](agent-reliability-and-recovery.md) for retries and checkpoints; and [Observability](ai-observability-and-auditing.md) for evidence-backed auditing. An attached note cannot independently guarantee any of these controls.
 

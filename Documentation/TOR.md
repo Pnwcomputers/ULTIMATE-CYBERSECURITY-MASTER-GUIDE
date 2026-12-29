@@ -1,12 +1,13 @@
-# 🧅 Tor Browser and Tor Network Guide
+# 🧅 Tor Browser & Tor Network Guide
 
 _Last reviewed: 2026-11-18_
 
-Tor is a network and a set of applications that can reduce what a local network or destination learns about a user's network address. It does not provide perfect anonymity, protect every application on a device, or authorize an investigation.
+**⚡ Jump to:** [7. Verification & Operational Checklist](#-7-verification--operational-checklist)
 
 **Related:** [VPN trust boundaries and safe use](VPN.md) · [Proxy types and DNS leak limitations](../OPSEC/proxy-reference-froxy.md)
 
-## Purpose and scope
+<a id="purpose-and-scope"></a>
+## 🎯 Purpose
 
 This guide explains Tor Browser, the optional Tor daemon SOCKS proxy, bridges, onion services, and verification. Use the [Tor Project documentation](https://support.torproject.org/) and [Tor Browser manual](https://tb-manual.torproject.org/) as the authority for current releases, interface labels, and supported configurations.
 
@@ -14,21 +15,23 @@ Use Tor only where it fits the task and organizational policy. A VPN is not a pr
 
 > Tor does not protect applications that are not configured to use Tor. It does not erase account identity, browser behavior, endpoint compromise, or information intentionally sent to a service.
 
+Tor is a network and a set of applications that can reduce what a local network or destination learns about a user's network address. It does not provide perfect anonymity, protect every application on a device, or authorize an investigation.
+
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-1. [What Tor does and does not do](#1-what-tor-does-and-does-not-do)
-2. [Install and update Tor Browser](#2-install-and-update-tor-browser)
-3. [Tor Browser practices](#3-tor-browser-practices)
-4. [Bridges and connection problems](#4-bridges-and-connection-problems)
-5. [Optional Tor daemon and SOCKS use](#5-optional-tor-daemon-and-socks-use)
-6. [Onion services](#6-onion-services)
-7. [Verification and operational checklist](#7-verification-and-operational-checklist)
-8. [Further reading](#8-further-reading)
+- [1. What Tor Does & Does Not Do](#️-1-what-tor-does--does-not-do)
+- [2. Install & Update Tor Browser](#️-2-install--update-tor-browser)
+- [3. Tor Browser Practices](#️-3-tor-browser-practices)
+- [4. Bridges & Connection Problems](#-4-bridges--connection-problems)
+- [5. Optional Tor Daemon & SOCKS Use](#️-5-optional-tor-daemon--socks-use)
+- [6. Onion Services](#-6-onion-services)
+- [7. Verification & Operational Checklist](#-7-verification--operational-checklist)
+- [8. Further Reading](#-8-further-reading)
+- [See Also](#-see-also)
 
----
-
-## 1. What Tor does and does not do
+<a id="1-what-tor-does-and-does-not-do"></a>
+## ⚠️ 1. What Tor Does & Does Not Do
 
 ![Conceptual Tor circuit showing the information visible to the local network, entry guard, middle relay, exit relay, and destination](../assets/diagrams/tor-circuit-visibility.svg)
 
@@ -48,9 +51,8 @@ Tor Browser protects its own browser traffic. The Tor daemon exposes a local SOC
 
 Tor provides no guarantee against account correlation, tracking through identifying behavior, endpoint malware, traffic analysis, or a user disclosing their identity. Do not describe a Tor session as “untraceable.”
 
----
-
-## 2. Install and update Tor Browser
+<a id="2-install-and-update-tor-browser"></a>
+## 🕶️ 2. Install & Update Tor Browser
 
 ![Verify a Tor Browser download by matching the installer and detached signature, checking the publisher's signing key, and verifying the installer before use](../assets/diagrams/tor-browser-download-verification.svg)
 
@@ -62,11 +64,10 @@ Tor provides no guarantee against account correlation, tracking through identify
 
 Do not run an old Tor Browser because a particular website works better with it. If installation or signature verification fails, stop and resolve the issue through current official instructions.
 
----
+<a id="3-tor-browser-practices"></a>
+## 🏋️ 3. Tor Browser Practices
 
-## 3. Tor Browser practices
-
-### Security level
+### Security Level
 
 Use the shield icon in Tor Browser to choose a security level appropriate to the work. The labels and effects below follow the Tor Project's current guidance; check its [security-level page](https://support.torproject.org/tor-browser/features/security-levels/) for updated details.
 
@@ -78,7 +79,7 @@ Use the shield icon in Tor Browser to choose a security level appropriate to the
 
 Choose a level for the threat and content being handled. Do not claim that one level is right for every OSINT task. Tor Browser's fingerprint defenses depend in part on users sharing a common configuration; avoid custom window sizes, unusual settings, and unnecessary personalization.
 
-### Keep the browser profile ordinary
+### Keep The Browser Profile Ordinary
 
 - Do not install additional extensions, themes, or plugins. The Tor Project warns these can weaken privacy, increase attack surface, or make a browser fingerprint more unique.
 - Avoid logging into accounts or submitting information that identifies you when identity separation matters.
@@ -88,9 +89,8 @@ Choose a level for the threat and content being handled. Do not claim that one l
 - Do not use torrent clients over Tor. They may ignore proxy settings, reveal an address, and impose load on the network.
 - Treat documents downloaded through Tor as untrusted. An external document reader may contact the internet outside Tor. Follow the Tor Project's [download guidance](https://support.torproject.org/tor-browser/security/using-tb-safely/); inspect files offline or in an approved isolated environment.
 
----
-
-## 4. Bridges and connection problems
+<a id="4-bridges-and-connection-problems"></a>
+## 🌐 4. Bridges & Connection Problems
 
 A bridge is an alternative way to connect to Tor when direct access is blocked. It can make simple network blocking harder; it does not guarantee that an observer cannot identify Tor use.
 
@@ -101,9 +101,8 @@ A bridge is an alternative way to connect to Tor when direct access is blocked. 
 
 Do not assume a specific bridge type is best for a country or network. Choose from the options available to you, and consider the personal safety implications of attempting to circumvent censorship in your location.
 
----
-
-## 5. Optional Tor daemon and SOCKS use
+<a id="5-optional-tor-daemon-and-socks-use"></a>
+## 🕶️ 5. Optional Tor Daemon & SOCKS Use
 
 The Tor daemon is for applications that explicitly support a SOCKS proxy or have been carefully configured to use one. Installing the daemon does **not** redirect all device traffic through Tor.
 
@@ -117,31 +116,30 @@ curl --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip
 
 The `--socks5-hostname` option asks curl to resolve the destination through the SOCKS proxy. This command only routes that curl request through the local proxy; it does not prove that other apps use Tor. Confirm the daemon's actual listener and use Tor Project guidance for the installed package. Do not expose the SOCKS port publicly.
 
-### Proxy wrappers and assessment tools
+<a id="proxy-wrappers-and-assessment-tools"></a>
+### Proxy Wrappers & Assessment Tools
 
 A proxy wrapper such as Proxychains may intercept some application traffic, but cannot guarantee that every protocol, subprocess, DNS request, or connection uses Tor. Test a specific tool in an isolated lab before relying on it.
 
 Do not route port scans, brute-force attempts, exploitation, or other unsolicited security tests through Tor. Tor is not an authorization mechanism, and abuse can affect volunteer relays and unrelated users. For an authorized assessment, use the source address and network path agreed with the system owner.
 
----
-
-## 6. Onion services
+<a id="6-onion-services"></a>
+## 💼 6. Onion Services
 
 Onion services use the `.onion` namespace and are reached through Tor. Their addresses and availability can change. Do not copy long-lived onion-address tables into this guide: retrieve a current onion link from the organization's own official site or documentation and verify the organization's identity before using it. A familiar-looking address is not proof of authenticity.
 
 To host an onion service, use the Tor Project's current [onion-service setup guide](https://community.torproject.org/onion-services/setup/). Hosting an onion service makes the configured application reachable through Tor; it does not secure that application or guarantee that the host cannot be identified through mistakes. Restrict the service to the intended local application, harden it independently, and review logs, metadata, updates, authentication, and access controls before publishing it.
 
----
+<a id="7-verification-and-operational-checklist"></a>
+## ✅ 7. Verification & Operational Checklist
 
-## 7. Verification and operational checklist
-
-### Check the browser
+### Check The Browser
 
 Visit [check.torproject.org](https://check.torproject.org) in Tor Browser. This checks the browser connection to that service at that moment. It does not test other apps, every network transition, or the endpoint for compromise. Test sites receive requests and may record them, so use them only when that is acceptable for the work.
 
 For a local SOCKS client, use the curl example in Section 5 and confirm the request reaches the expected Tor check endpoint. Do not use an unrelated IP or DNS test as proof that all device traffic is routed through Tor.
 
-### Before use
+### Before Use
 
 - [ ] Tor Browser came from an official source and is current.
 - [ ] The task and network path comply with written scope and policy.
@@ -151,7 +149,8 @@ For a local SOCKS client, use the curl example in Section 5 and confirm the requ
 - [ ] Any bridge or daemon configuration follows current Tor Project documentation.
 - [ ] The specific application being tested is known to use Tor; no system-wide coverage is assumed.
 
-### During and after use
+<a id="during-and-after-use"></a>
+### During & After Use
 
 - [ ] Check destination identity and HTTPS before entering sensitive data.
 - [ ] Do not use torrenting or send unauthorized scanning/testing through Tor.
@@ -159,9 +158,8 @@ For a local SOCKS client, use the curl example in Section 5 and confirm the requ
 - [ ] Record evidence according to the case process; do not claim that Tor activity is untraceable.
 - [ ] Close the browser when finished and preserve only authorized evidence.
 
----
-
-## 8. Further reading
+<a id="8-further-reading"></a>
+## 📚 8. Further Reading
 
 - [Tor Project Support](https://support.torproject.org/)
 - [Tor Browser Manual](https://tb-manual.torproject.org/)

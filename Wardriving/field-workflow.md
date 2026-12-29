@@ -1,4 +1,4 @@
-# Wardriving Field Procedure and Acceptance Checklist
+# ✅ Wardriving Field Procedure & Acceptance Checklist
 
 _Last reviewed: 2026-10-22_
 
@@ -14,7 +14,8 @@ _Last reviewed: 2026-10-22_
 
 Use a defensible and repeatable method for authorized wireless inventory collection across any supported tool. This workflow intentionally separates **operator safety**, **survey quality**, **evidence integrity**, and **publication**.
 
-## 1. Plan and authorize
+<a id="1-plan-and-authorize"></a>
+## ⚠️ 1. Plan & Authorize
 
 - Record client/owner approval, scope (sites, routes and boundaries), time window, objective, expected radio bands, authorized device identifiers and whether Bluetooth/cellular collection is included.
 - Define the minimum data required; identify private residences, sensitive facilities and out-of-scope locations to exclude, mask or flag.
@@ -22,7 +23,8 @@ Use a defensible and repeatable method for authorized wireless inventory collect
 - Determine whether logs must stay local. **Do not enable third-party sync/upload by default.**
 - Select approved transport route and safe mounting; never obstruct the driver's view or controls.
 
-## 2. Prepare equipment
+<a id="2-prepare-equipment"></a>
+## 🔌 2. Prepare Equipment
 
 1. Record board model, revision, firmware build, Flipper/app/OS version, GPS source, storage location and antenna.
 2. Check power, cables, antenna attachment, microSD health and free space.
@@ -32,7 +34,8 @@ Use a defensible and repeatable method for authorized wireless inventory collect
 6. Verify the platform's **actual destination**: board SD, Flipper SD, phone session database or Linux KismetDB.
 7. Confirm any firmware change/rollback and inspect device regulatory settings.
 
-## 3. Start and collect
+<a id="3-start-and-collect"></a>
+## 🚀 3. Start & Collect
 
 1. Create a survey ID, start timestamp and operator log.
 2. Start recording while stationary; verify that at least one authorized observation has a valid timestamp and (where required) GPS fix.
@@ -40,7 +43,8 @@ Use a defensible and repeatable method for authorized wireless inventory collect
 4. Note tunnels, urban canyons, poor GPS fixes, low battery, power resets, antenna interruptions and apparent gaps in sampling.
 5. Do not treat RSSI as exact distance or a single unseen AP as evidence it does not exist.
 
-## 4. Stop and preserve
+<a id="4-stop-and-preserve"></a>
+## 🛰️ 4. Stop & Preserve
 
 1. Use the platform's explicit **STOP / end session** action. Merely closing a UI may not stop the scanner.
 2. Let all buffered files/database writes finish. Don't pull SD cards or power during saves or uploads.
@@ -49,7 +53,8 @@ Use a defensible and repeatable method for authorized wireless inventory collect
 5. If capturing PCAP or KismetDB, restrict access: raw frames may carry more information than an AP inventory.
 6. Decide separately whether an export/upload is permitted; keep track of recipient and upload status.
 
-## 5. Acceptance tests
+<a id="5-acceptance-tests"></a>
+## ✅ 5. Acceptance Tests
 
 | ID | Verification | Pass condition |
 | --- | --- | --- |
@@ -65,7 +70,8 @@ Use a defensible and repeatable method for authorized wireless inventory collect
 
 Record Pass/Fail/Not Applicable individually; **an untested result is not a pass**.
 
-## Deployment record template
+<a id="deployment-record-template"></a>
+## 📦 Deployment Record Template
 
 ```text
 Survey ID:

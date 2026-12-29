@@ -15,9 +15,9 @@
 
 _Installer source and related guidance reviewed: 2026-09-30 — hardware testing and complete external link-resolution verification remain pending._
 
-**Prerequisites:** Basic Linux installation and disk-management skills; review the [Linux command reference](../Documentation/LinuxCheatSheet.md) and [OPSEC fundamentals](./README.md). Acronyms are defined below; see also the [repository glossary](../GLOSSARY.md).
+**⚡ Jump to:** [11. Maintenance, Recovery & Troubleshooting](#️-11-maintenance-recovery--troubleshooting) · [12. Final Acceptance Checklist](#-12-final-acceptance-checklist)
 
----
+**Prerequisites:** Basic Linux installation and disk-management skills; review the [Linux command reference](../Documentation/LinuxCheatSheet.md) and [OPSEC fundamentals](./README.md). Acronyms are defined below; see also the [repository glossary](../GLOSSARY.md).
 
 ## 🎯 Purpose
 
@@ -44,27 +44,26 @@ Produce a repeatable external-drive setup whose boot independence, storage place
 > [!NOTE]
 > **Research and validation scope:** Based on official project documentation retrieved during preparation. Some full pages were unavailable and were checked through indexed official documentation instead. This procedure has not been executed on the reader's hardware. Obtain release numbers, signing-key fingerprints, and changing installer details from the linked official pages. Practical recommendations and acceptance checks are identified as such.
 
----
-
 ## 📑 Table Of Contents
 
-- [🧭 1. Architecture and Protection Boundaries](#architecture)
-- [🧰 2. Equipment and Preparation](#equipment)
-- [🔏 3. Download and Verify Kicksecure](#verify-download)
-- [💾 4. Create the Installer and Install to USB B](#installation)
-- [🔐 5. Verify Boot Independence and Encryption](#verify-storage)
-- [⚙️ 6. Update Kicksecure and Install Whonix](#install-whonix)
-  - [Guest names and installer arguments](#guest-names)
-  - [VirtualBox versus KVM/libvirt](#hypervisor-selection)
-  - [Invalid guest version troubleshooting](#guest-version-error)
-- [🖥️ 7. Configure and Update the Two VMs](#configure-vms)
-- [✅ 8. Validate the Setup](#validation)
-- [🔄 9. Choose Persistent or Live Use](#live-mode)
-- [🎭 10. Daily Operation and Identity Separation](#daily-operation)
-- [🛠️ 11. Maintenance, Recovery, and Troubleshooting](#maintenance)
-- [📋 12. Final Acceptance Checklist](#acceptance)
-- [📚 Official Sources and Verification Scope](#sources)
-- [Related Repository Material](#related-material)
+- [The 60-Second Version](#-the-60-second-version)
+- [1. Architecture & Protection Boundaries](#-1-architecture--protection-boundaries)
+- [2. Equipment & Preparation](#-2-equipment--preparation)
+- [3. Download & Verify Kicksecure](#-3-download--verify-kicksecure)
+- [4. Create The Installer & Install To USB B](#-4-create-the-installer--install-to-usb-b)
+- [5. Verify Boot Independence & Encryption](#-5-verify-boot-independence--encryption)
+- [6. Update Kicksecure & Install Whonix](#️-6-update-kicksecure--install-whonix)
+  - [Guest Names & Installer Arguments](#guest-names--installer-arguments)
+  - [VirtualBox Versus KVM/libvirt](#virtualbox-versus-kvmlibvirt)
+  - [Invalid Guest Version Troubleshooting](#invalid-guest-version-troubleshooting)
+- [7. Configure & Update The Two VMs](#️-7-configure--update-the-two-vms)
+- [8. Validate The Setup](#-8-validate-the-setup)
+- [9. Choose Persistent Or Live Use](#-9-choose-persistent-or-live-use)
+- [10. Daily Operation & Identity Separation](#-10-daily-operation--identity-separation)
+- [11. Maintenance, Recovery & Troubleshooting](#️-11-maintenance-recovery--troubleshooting)
+- [12. Final Acceptance Checklist](#-12-final-acceptance-checklist)
+- [Official Sources & Verification Scope](#-official-sources--verification-scope)
+- [See Also](#-see-also)
 
 ## 🚀 The 60-Second Version
 
@@ -79,11 +78,9 @@ Produce a repeatable external-drive setup whose boot independence, storage place
 
 **Terminology:** OS = operating system; VM = virtual machine; SSD = solid-state drive; RAM = random-access memory; FDE = full-disk encryption; UEFI = Unified Extensible Firmware Interface; LUKS = Linux Unified Key Setup; NAT = network address translation. “Host” means Kicksecure on the physical PC; “guest” means a Whonix VM.
 
----
-
 <a id="architecture"></a>
-
-## 🧭 1. Architecture and Protection Boundaries
+<a id="-1-architecture-and-protection-boundaries"></a>
+## 🧭 1. Architecture & Protection Boundaries
 
 The official Whonix USB procedure supports installing Kicksecure on USB, booting it, and installing Whonix with the included Linux installer. This is a full operating-system installation to external storage, rather than simply copying a Whonix VM image to a bootable USB. [^1]
 
@@ -103,13 +100,11 @@ Normal Workstation network traffic passes through the Gateway to Tor. The host h
 
 Tor does not erase the identity of an account you log into. A compromised host can observe or interfere with its VMs. A USB OS does not neutralize firmware malware or a physical keylogger. Local network operators may observe Tor use in the default configuration; bridges address connectivity/censorship needs without guaranteeing invisibility. [^12][^13]
 
----
-
 <a id="equipment"></a>
+<a id="-2-equipment-and-preparation"></a>
+## 🧰 2. Equipment & Preparation
 
-## 🧰 2. Equipment and Preparation
-
-### Practical build recommendation
+### Practical Build Recommendation
 
 These capacity choices are planning recommendations, not claimed project minimums or a particular product endorsement.
 
@@ -126,7 +121,7 @@ Whonix's official requirements list hardware virtualization and recommend an SSD
 
 This procedure does not cover ARM Chromebooks, Raspberry Pi, or Apple Silicon. Even an Intel Chromebook may need device-specific firmware work; do not assume a standard PC installation applies.
 
-### Before starting
+### Before Starting
 
 - Back up anything on USB A and USB B. Both will be overwritten at different stages.
 - Record each drive's manufacturer, model, capacity, and serial number if available.
@@ -139,11 +134,9 @@ This procedure does not cover ARM Chromebooks, Raspberry Pi, or Apple Silicon. E
 
 Secure Boot behavior depends on the ISO, firmware, and VirtualBox module signing. Start with existing settings; if a signing error occurs, follow the official Secure Boot instructions. Do not treat disabling it as a universal first step. [^11]
 
----
-
 <a id="verify-download"></a>
-
-## 🔏 3. Download and Verify Kicksecure
+<a id="-3-download-and-verify-kicksecure"></a>
+## 🔏 3. Download & Verify Kicksecure
 
 1. Open the [official Kicksecure download page](https://www.kicksecure.com/wiki/Download).
 2. Select the stable ISO for installation on compatible PC hardware. Do not select an OVA or QCOW2 VM image.
@@ -162,17 +155,16 @@ gpg --verify '/path/to/actual-image-signature.asc' '/path/to/actual-image.iso'
 
 Use the project's current method if its release uses a signed checksum manifest instead. A checksum alone detects corruption but is not proof of authenticity. A valid signature from an unverified key is also insufficient. Stop on a bad signature, unexpected fingerprint, or mismatched image. Do not bypass verification to make installation proceed. [^5][^6]
 
----
-
 <a id="installation"></a>
-
-## 💾 4. Create the Installer and Install to USB B
+<a id="-4-create-the-installer-and-install-to-usb-b"></a>
+## 💾 4. Create The Installer & Install To USB B
 
 ### Write USB A
 
 Using the image-writing application linked by the official ISO instructions, select the verified ISO, select **USB A**, and write/validate it. Copying the ISO into a normal folder does not create this installer. [^2]
 
-### Boot and install
+<a id="boot-and-install"></a>
+### Boot & Install
 
 1. Boot USB A through the firmware's one-time boot menu.
 2. Connect USB B if not already connected.
@@ -191,11 +183,9 @@ My recommended review before committing: photograph the target selection for you
 
 Do not interpret “full disk encryption” as proof that every boot-related partition is encrypted. Firmware-readable boot components may remain outside encryption. This guide requires the OS data, home directories, VM images, and any disk-backed swap to be protected, while recognizing that disk encryption alone does not authenticate the entire boot chain.
 
----
-
 <a id="verify-storage"></a>
-
-## 🔐 5. Verify Boot Independence and Encryption
+<a id="-5-verify-boot-independence-and-encryption"></a>
+## 🔐 5. Verify Boot Independence & Encryption
 
 Before installing VMs, establish that the external system is actually independent of the internal drive.
 
@@ -219,19 +209,17 @@ In persistent mode, look for an encrypted container (`crypto_LUKS`) on the exter
 
 Check swap placement too: a file inside the encrypted root has different protection from an unrelated plaintext swap partition. Avoid adding swap on internal storage. These checks are practical validation steps, not a forensic audit.
 
----
-
 <a id="install-whonix"></a>
+<a id="️-6-update-kicksecure-and-install-whonix"></a>
+## ⚙️ 6. Update Kicksecure & Install Whonix
 
-## ⚙️ 6. Update Kicksecure and Install Whonix
-
-### Understand the two session roles
+### Understand The Two Session Roles
 
 Current graphical releases use a distinction between ordinary activity and maintenance. If available, select **PERSISTENT Mode | SYSMAINT Session** for updates and installation. Use the ordinary **USER Session** for daily activity. Do not weaken privilege separation just because `sudo` is unavailable in a user session. GUI and CLI variants can differ. [^7]
 
 On the Kicksecure host, connect Ethernet or Wi-Fi and use the System Maintenance Panel's update functions. Complete updates and reboot if requested. You must later update both VMs separately; a host update does not update their operating systems.
 
-### Run the official VirtualBox installer on the host
+### Run The Official VirtualBox Installer On The Host
 
 Open the host terminal and run the currently documented included command:
 
@@ -247,7 +235,8 @@ If the command is missing, update Kicksecure and recheck the linked installer pa
 
 <a id="guest-names"></a>
 
-### Guest names and installer arguments
+<a id="guest-names-and-installer-arguments"></a>
+### Guest Names & Installer Arguments
 
 Whonix is a **Gateway/Workstation pair**. The current build documentation names the LXQt flavors `whonix-gateway-lxqt` and `whonix-workstation-lxqt`; CLI flavors are `whonix-gateway-cli` and `whonix-workstation-cli`. These are build flavors, not values accepted by the installer's `--guest` option. Imported VM display names come from the appliance; libvirt domain names come from its XML. Do not infer either from a lowercase build flavor. [^21]
 
@@ -263,7 +252,7 @@ Kicksecure is a separate product: `--guest=kicksecure --interface=lxqt --hypervi
 
 <a id="hypervisor-selection"></a>
 
-### VirtualBox versus KVM/libvirt
+### VirtualBox Versus KVM/libvirt
 
 **Verification baseline:** This comparison uses `Kicksecure/usability-misc` commit `9b076dc91983728385f0b194e3fc825d269142ec`, inspected on 2026-09-30. Packaged and downloaded standalone installers can differ from upstream; record the version actually used. [^20]
 
@@ -280,7 +269,7 @@ This guide's remaining VirtualBox menus, adapter checks, snapshot paths, and sta
 
 <a id="guest-version-error"></a>
 
-### Invalid guest version troubleshooting
+### Invalid Guest Version Troubleshooting
 
 **Reported symptom:** A KVM selection failed with `Invalid guest version: contains unexpected characters.` while the VirtualBox selection worked. This report establishes the observed symptom; the original response body and installed script version were not supplied, so its exact cause has not been reproduced.
 
@@ -299,13 +288,11 @@ In the inspected source, automatic detection fetches the selected raw wiki templ
 
 Keep the headers/body and version details with any upstream bug report. A later successful template fetch would not prove what the earlier failing run received.
 
----
-
 <a id="configure-vms"></a>
+<a id="️-7-configure-and-update-the-two-vms"></a>
+## 🖥️ 7. Configure & Update The Two VMs
 
-## 🖥️ 7. Configure and Update the Two VMs
-
-### Preserve the supplied network design
+### Preserve The Supplied Network Design
 
 Use the official imported appliances and retain their network configuration. Workstation's path must remain the private VM network connected to Gateway. Do not add a NAT/bridged adapter to Workstation, attach a USB network device to it, or put it directly on the LAN to fix a connection problem. The two VMs' internal network names must match. [^14][^15]
 
@@ -319,7 +306,7 @@ Review these isolation choices while the VMs are powered off:
 
 Reducing host/guest integration limits unnecessary paths between compartments. It does not remove the need to trust the hypervisor and host. [^17]
 
-### Initial connection
+### Initial Connection
 
 1. Keep **the host and both VMs persistent** for first setup.
 2. Start Gateway first and complete its setup prompts.
@@ -332,7 +319,7 @@ The first persistent Gateway boot allows Tor to save its entry-guard state. A pe
 
 Bridge configuration belongs in Gateway, through the documented wizard. Obtain bridges through the official process linked from Whonix; never rely on a random person's proxy instructions. Bridges are not an automatic anonymity upgrade for an unrestricted connection. [^10]
 
-### Update all three systems
+### Update All Three Systems
 
 Use each system's maintenance/update interface:
 
@@ -344,7 +331,8 @@ Use each system's maintenance/update interface:
 
 Where present, use each VM's persistent SYSMAINT boot entry and Maintenance Panel, then return to ordinary USER mode. Keep Gateway available when Workstation needs its network. Reboot as requested, and repeat connectivity checks afterward. [^7][^18]
 
-### Step-by-step Gateway and Workstation updates
+<a id="step-by-step-gateway-and-workstation-updates"></a>
+### Step-by-Step Gateway & Workstation Updates
 
 For the LXQt VMs with `user-sysmaint-split`, update one guest at a time:
 
@@ -360,15 +348,12 @@ For the LXQt VMs with `user-sysmaint-split`, update one guest at a time:
 > [!NOTE]
 > **USER mode deliberately restricts administration.** Update attempts that report denied root access or permission denied for `sudo`/`pkexec` are expected in USER sessions. Reboot the affected VM into its own persistent SYSMAINT session for maintenance, then return to USER. **Host sysmaint privileges do not carry into guest VMs:** each guest has its own accounts and session permissions, regardless of the host session used to launch VirtualBox. [^7]
 
----
-
 <a id="validation"></a>
-
-## ✅ 8. Validate the Setup
+## ✅ 8. Validate The Setup
 
 These are acceptance checks I recommend before relying on the installation. Passing them confirms specific behavior; it does not prove complete anonymity.
 
-### A. Built-in checks
+### A. Built-in Checks
 
 Run the graphical system check, or the following in a terminal, in **Gateway and Workstation separately**:
 
@@ -378,27 +363,24 @@ systemcheck
 
 Read and resolve network, time, update, and configuration warnings. Check Gateway first when Workstation cannot connect. Do not use ordinary ICMP `ping` as your sole Tor connectivity test. [^18]
 
-### B. Browser routing
+### B. Browser Routing
 
 Inside **Workstation's Tor Browser**, open [Tor Check](https://check.torproject.org/). Confirm it reports Tor use. This tests that browser connection, not every application or the host. Do not perform the test in the host browser and assume it describes Workstation.
 
-### C. Gateway-dependency test
+### C. Gateway-Dependency Test
 
 After cleanly stopping any transfers, shut down Gateway while leaving Workstation running. Try a fresh, uncached web request in Workstation; it should fail. Restart Gateway and confirm connectivity returns. If new network requests succeed without Gateway, stop and inspect VM adapters and passthrough devices before using the setup.
 
-### D. Storage location
+### D. Storage Location
 
 In VirtualBox, inspect each VM's disk and snapshot paths. Confirm they reside on the encrypted USB B filesystem. Check that shared folders do not point at an internal disk. Shut everything down and reboot USB B once more to confirm the VMs remain present.
 
-### E. Separate persistence test
+### E. Separate Persistence Test
 
 Create a harmless test file in Workstation while the host and Workstation are persistent. Shut down and reboot; it should remain. This establishes your baseline before testing live mode below.
 
----
-
 <a id="live-mode"></a>
-
-## 🔄 9. Choose Persistent or Live Use
+## 🔄 9. Choose Persistent Or Live Use
 
 | Host | Workstation | Intended behavior and limitation |
 |---|---|---|
@@ -408,7 +390,7 @@ Create a harmless test file in Workstation while the host and Workstation are pe
 
 For a first build, I recommend completing and validating the encrypted persistent installation first. Enable live use only after understanding its update, memory, and storage consequences. Whonix distinguishes host live mode from guest live mode; guest-only live mode does not make the host amnesic. [^9][^12]
 
-### Optional disposable sessions using host live mode
+### Optional Disposable Sessions Using Host Live Mode
 
 After updating and cleanly shutting down the prepared installation:
 
@@ -419,13 +401,13 @@ After updating and cleanly shutting down the prepared installation:
 
 Kicksecure provides live boot through `grub-live`. Changes to the covered filesystem are held in volatile storage; deliberately accessed writable storage is a separate case. Monitor available memory and avoid large downloads or VM snapshots during disposable sessions. [^8]
 
-### Verify your actual live setup
+### Verify Your Actual Live Setup
 
 In host live mode, create a harmless marker in your host home directory and another in Workstation's home. Fully shut down and boot live again. Both newly created markers should be absent, while baseline files created in persistent mode remain. If either marker survives, inspect where it was stored and which layer was actually live.
 
 Also inspect `swapon --show` and mounted filesystems. Disk-backed swap or writable mounts require investigation before claiming a nonpersistent session. The absence of two marker files is a useful functionality check, not proof of zero forensic traces or resistance to hostile software.
 
-### Live mode maintenance is mandatory
+### Live Mode Maintenance Is Mandatory
 
 > [!WARNING]
 > Updates installed only during host live mode disappear with the overlay.
@@ -434,11 +416,9 @@ Also inspect `swapon --show` and mounted filesystems. Disk-backed swap or writab
 
 Live mode also does not erase data previously saved in persistent mode, sanitize backups, or remove records retained by websites or network operators.
 
----
-
 <a id="daily-operation"></a>
-
-## 🎭 10. Daily Operation and Identity Separation
+<a id="-10-daily-operation-and-identity-separation"></a>
+## 🎭 10. Daily Operation & Identity Separation
 
 ### Start
 
@@ -462,13 +442,11 @@ Do not add a VPN as an assumed requirement. A VPN changes who you trust and how 
 
 Close applications and shut down Workstation, then Gateway, then Kicksecure. Avoid VirtualBox “Save machine state” when you intend to end a sensitive session: saved state can retain memory on disk. Avoid suspend/hibernate for this workflow. Wait for power-off and drive activity to stop before unplugging USB B. Store it securely.
 
----
-
 <a id="maintenance"></a>
+<a id="️-11-maintenance-recovery-and-troubleshooting"></a>
+## 🛠️ 11. Maintenance, Recovery & Troubleshooting
 
-## 🛠️ 11. Maintenance, Recovery, and Troubleshooting
-
-### Maintenance plan
+### Maintenance Plan
 
 My practical recommendation is to check for updates before use after a long break, and to schedule regular persistent maintenance if most sessions are live. Follow release-upgrade instructions when a major version changes; do not substitute a generic Debian distribution upgrade.
 
@@ -483,7 +461,7 @@ Maintain an offline record of the installation date, chosen releases, verificati
 - Restoring old images also restores old software and Tor state; update and validate before resuming activity.
 - If compromise is suspected, reinstall from newly verified media and restore necessary documents cautiously. Do not restore an entire suspect system as your clean baseline.
 
-### Troubleshooting table
+### Troubleshooting Table
 
 | Symptom | Next step |
 |---|---|
@@ -507,10 +485,7 @@ Maintain an offline record of the installation date, chosen releases, verificati
 
 The table is a diagnostic starting point, not a promise of a particular root cause. Preserve the exact error and consult [Whonix troubleshooting](https://www.whonix.org/wiki/Troubleshooting) or the matching Kicksecure page rather than making unrelated networking or security changes. [^11][^18]
 
----
-
 <a id="acceptance"></a>
-
 ## 📋 12. Final Acceptance Checklist
 
 - [ ] Compatible hardware and CPU virtualization confirmed.
@@ -530,11 +505,9 @@ The table is a diagnostic starting point, not a promise of a particular root cau
 - [ ] Persistent maintenance and encrypted backup plan understood.
 - [ ] Personal/business identities kept separate from intended anonymous activity.
 
----
-
 <a id="sources"></a>
-
-## 📚 Official Sources and Verification Scope
+<a id="-official-sources-and-verification-scope"></a>
+## 📚 Official Sources & Verification Scope
 
 The linked project pages are the authority for changing release details. Capacity choices, installation safeguards, acceptance tests, and operating checklists above are practical recommendations built around that documented architecture.
 
@@ -563,11 +536,7 @@ The linked project pages are the authority for changing release details. Capacit
 [^23]: [Whonix KVM installation and verification](https://www.whonix.org/wiki/KVM). Follow the current release's XML, disk paths, and libvirt connection instructions.
 [^24]: [Kicksecure KVM installation](https://www.kicksecure.com/wiki/KVM).
 
-
----
-
 <a id="related-material"></a>
-
 <a id="see-also"></a>
 ## 📎 See Also
 

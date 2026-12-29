@@ -1,7 +1,5 @@
 # 💳 RFID & NFC Access Control Exploration & Card Engineering Guide
 
-**Section index:** [Software Defined Radio (SDR), RF, NFC/RFID, Sub-GHz Security](README.md)
-
 <div align="center">
 
 **Defensive LF/HF access-control reference for protocol families, synthetic test media, reader policy, and credential protection**
@@ -15,19 +13,9 @@
 
 </div>
 
----
+**⚡ Jump to:** [4. Hardware Specific Operations & Flowcharts](#-4-hardware-specific-operations--flowcharts) · [7. Troubleshooting: Coupling, Detuning & Failed Reads](#-7-troubleshooting-coupling-detuning--failed-reads) · [Quick Links](#-quick-links)
 
-## Firmware & Client Pairing For Current Platforms
-
-| Resource | Role & Compatibility Boundary |
-|---|---|
-| [Proxmark3 RRG](https://github.com/RfidResearchGroup/proxmark3) | Match client and firmware release/build and exact hardware platform; generic/RDV4 configurations differ. |
-| [ChameleonUltra](https://github.com/RfidResearchGroup/ChameleonUltra) | Use upstream-supported GUI/CLI update and identify Ultra versus Lite hardware; a web console alone is not a verified firmware updater. |
-| [Bruce](../Documentation/bruce_firmware.md) | Reader functions require the documented PN532 or other compatible frontend; ESP32 alone is not an LF/HF reader. |
-| [GhostESP Revival](../Documentation/ghostesp-revival.md) | NFC support depends on target/frontend and selected build; validate with owned test tags. |
-| [ESP32 Bit Pirate](../HardwareHacking/esp32-bit-pirate.md) | Separate interface/tooling workflow with external reader requirements; verify voltage and protocol before connection. |
-
-Use only synthetic test media in the workflows below. Do not put card dumps, identifiers, keys, or personal data in source control. A shared extension or UID match does not establish complete card emulation or permission to use a credential.
+**Section index:** [Software Defined Radio (SDR), RF, NFC/RFID, Sub-GHz Security](README.md)
 
 ## 🎯 Purpose
 
@@ -48,28 +36,30 @@ Help defenders assess access-control design with synthetic test media, report pr
 - Reviewing fixed-identifier versus authenticated credential designs
 - Recording a result-only lab policy review without credential secrets
 
----
-
 ## 📑 Table Of Contents
 
-- [Educational Foundations](#-1-educational-foundations)
-- [Core Principles of RFID & NFC](#-2-core-principles-of-rfid--nfc)
-- [Core RFID/NFC Protocol Concepts](#-3-core-rfidnfc-protocol-concepts)
-- [Hardware Specific Operations & Flowcharts](#-4-hardware-specific-operations--flowcharts)
-- [Entry-Level Proxmark3 Client Guide](#️-5-entry-level-proxmark3-client-guide)
-- [Dedicated Reader Chips: PN532 vs. EM4095/LF Front-Ends](#-6-dedicated-reader-chips-pn532-vs-em4095lf-front-ends)
-- [Troubleshooting: Coupling, Detuning & Failed Reads](#-7-troubleshooting-coupling-detuning--failed-reads)
-- [Credential Security Review](#-8-credential-security-review)
-- [Master Card & Protocol Reference Matrix](#️-9-master-card--protocol-reference-matrix)
-- [Transponder Profiles Dictionary](#-10-transponder-profiles-dictionary)
-- [Laboratory Result Log](#-11-laboratory-result-log)
-- [Example Project: Synthetic Access-Control Policy Review](#-12-example-project-synthetic-access-control-policy-review)
-- [⚠️ CRITICAL Security & Legal Warning](#️-critical-security--legal-warning)
+- [Critical Warning](#️-critical-warning)
+- [Firmware & Client Pairing For Current Platforms](#-firmware--client-pairing-for-current-platforms)
+- [1. Educational Foundations](#-1-educational-foundations)
+- [2. Core Principles Of RFID & NFC](#-2-core-principles-of-rfid--nfc)
+- [3. Core RFID/NFC Protocol Concepts](#-3-core-rfidnfc-protocol-concepts)
+- [4. Hardware Specific Operations & Flowcharts](#-4-hardware-specific-operations--flowcharts)
+- [5. Entry-Level Proxmark3 Client Guide](#️-5-entry-level-proxmark3-client-guide)
+- [6. Dedicated Reader Chips: PN532 vs. EM4095/LF Front-Ends](#-6-dedicated-reader-chips-pn532-vs-em4095lf-front-ends)
+- [7. Troubleshooting: Coupling, Detuning & Failed Reads](#-7-troubleshooting-coupling-detuning--failed-reads)
+- [8. Credential Security Review](#-8-credential-security-review)
+- [9. Master Card & Protocol Reference Matrix](#️-9-master-card--protocol-reference-matrix)
+- [10. Transponder Profiles Dictionary](#-10-transponder-profiles-dictionary)
+- [11. Laboratory Result Log](#-11-laboratory-result-log)
+- [12. Example Project: Synthetic Access-Control Policy Review](#-12-example-project-synthetic-access-control-policy-review)
+- [Critical Security & Legal Warning](#️-critical-security--legal-warning)
 - [Resources](#-resources)
+- [Quick Links](#-quick-links)
+- [Repository Statistics](#-repository-statistics)
+- [See Also](#-see-also)
 
----
-
-### 🔴 CRITICAL WARNING
+<a id="-critical-warning"></a>
+## ⚠️ Critical Warning
 
 ```
 This guide is limited to synthetic test media and defensive reader-policy review. It does not provide credential recovery, cloning, or emulation procedures. Keep UIDs, raw IDs, card dumps, keys, payment data, and personal identifiers out of repository notes and screenshots.
@@ -77,7 +67,18 @@ This guide is limited to synthetic test media and defensive reader-policy review
 Use device-specific vendor documentation for safe setup and compatibility details. Follow applicable access-control, privacy, payment, and computer-misuse rules; authorization and legal requirements depend on the activity, jurisdiction, and facts. The [18 U.S.C. § 1029](https://uscode.house.gov/us/usc/t18/s1029/) statute defines specific access-device offenses and does not make every act of reading card data a federal crime.
 ```
 
----
+<a id="firmware--client-pairing-for-current-platforms"></a>
+## 💾 Firmware & Client Pairing For Current Platforms
+
+| Resource | Role & Compatibility Boundary |
+|---|---|
+| [Proxmark3 RRG](https://github.com/RfidResearchGroup/proxmark3) | Match client and firmware release/build and exact hardware platform; generic/RDV4 configurations differ. |
+| [ChameleonUltra](https://github.com/RfidResearchGroup/ChameleonUltra) | Use upstream-supported GUI/CLI update and identify Ultra versus Lite hardware; a web console alone is not a verified firmware updater. |
+| [Bruce](../Documentation/bruce_firmware.md) | Reader functions require the documented PN532 or other compatible frontend; ESP32 alone is not an LF/HF reader. |
+| [GhostESP Revival](../Documentation/ghostesp-revival.md) | NFC support depends on target/frontend and selected build; validate with owned test tags. |
+| [ESP32 Bit Pirate](../HardwareHacking/esp32-bit-pirate.md) | Separate interface/tooling workflow with external reader requirements; verify voltage and protocol before connection. |
+
+Use only synthetic test media in the workflows below. Do not put card dumps, identifiers, keys, or personal data in source control. A shared extension or UID match does not establish complete card emulation or permission to use a credential.
 
 ## 🎓 1. Educational Foundations
 
@@ -105,9 +106,7 @@ RFID (Radio Frequency Identification) analysis is the systematic reading, record
 
 Credential security depends on the transponder, reader, key management, and authorization policy together. Unlike a password, a physical card is presented in the open and can be read at a distance by anyone with the right coil. Understanding how transponders are energized, addressed, authenticated, and parsed is the only path toward selecting and deploying access-control technology that actually resists duplication.
 
----
-
-## 📡 2. Core Principles of RFID & NFC
+## 📡 2. Core Principles Of RFID & NFC
 
 <a id="nfc-passive-tag-coupling"></a>
 
@@ -122,8 +121,6 @@ Credential security depends on the transponder, reader, key management, and auth
   - **Fixed ID (read-only):** The transponder returns the same static identifier every time (e.g., EM4100, HID Prox). Trivially cloneable.
   - **Broken Cipher:** A once-proprietary cryptographic scheme that has since been publicly defeated (e.g., MIFARE Classic Crypto1, legacy HID iCLASS). Recovery prerequisites and feasibility depend on the exact chip, implementation, available authentication data, and tool support.
   - **Strong Cipher:** Modern authenticated schemes using AES/3DES (e.g., MIFARE DESFire EV2/EV3, MIFARE Plus, SEOS). Security depends on correct protocol use, key provisioning, and the verifier; the chip name alone is not a deployment assessment.
-
----
 
 ## 🧩 3. Core RFID/NFC Protocol Concepts
 
@@ -146,8 +143,6 @@ MIFARE Classic divides memory into sectors protected by two 48-bit keys (A and B
 ### Strongly-Authenticated Transponders (e.g., MIFARE DESFire, SEOS, iCLASS SE)
 
 Modern credential families can support cryptographic authentication and application-specific access rights. Exact algorithms, key diversification, and readable metadata depend on the product and configuration; do not assume every listed family has an identical architecture. A visible UID or an openly readable file does not reproduce a protected application. Review the *deployment*: key provisioning and storage, application permissions, reader trust, and the backend authorization decision. A failed authentication attempt alone does not certify that these controls are correctly deployed.
-
----
 
 ## 🔨 4. Hardware Specific Operations & Flowcharts
 
@@ -191,8 +186,6 @@ Because this device supports emulation, keep it disconnected from production rea
 
 Automated read/write capability creates a high risk of copying physical credentials. Do not use it on issued cards. For defensive validation, use a synthetic test fixture and document only policy outcomes.
 
----
-
 ## 🛠️ 5. Entry-Level Proxmark3 Client Guide
 
 For safe lab work, record the Proxmark3 model, firmware revision, host software version, antenna status, and synthetic test-tag family. Prefer vendor documentation for model-specific setup.
@@ -208,11 +201,9 @@ For safe lab work, record the Proxmark3 model, firmware revision, host software 
 | Data minimization | No UID, keys, block contents, or personal/account data in this repository |
 | Cleanup | Restore the lab reader configuration and dispose of synthetic data per the test plan |
 
-### Read-only result handling
+### Read-Only Result Handling
 
 When an approved lab tool displays an identifier, treat it as a credential: do not copy it into notes, screenshots, command histories, or repository issues. Use a random test label such as `TEST-TAG-01` and retain any restricted evidence only in the organization's approved evidence store.
-
----
 
 ## 🔌 6. Dedicated Reader Chips: PN532 vs. EM4095/LF Front-Ends
 
@@ -224,11 +215,12 @@ When an approved lab tool displays an identifier, treat it as a credential: do n
 
 Reader front-ends differ by frequency band and protocol. Use manufacturer documentation and synthetic fixtures; do not collect or rewrite data from issued credentials.
 
-### PN532 (13.56 MHz HF; legacy component)
+### PN532 (13.56 MHz HF; Legacy Component)
 
 The PN532 supports selected 13.56 MHz modes, including ISO/IEC 14443 A/B, FeliCa, and NFCIP-1; the exact module, firmware and library can narrow that set. **NXP marks PN532 “Not Recommended for New Designs” and recommends PN7160 for new designs.** Treat PN532 as an existing-platform or lab compatibility target, not a current design recommendation. Use synthetic tags and record only the protocol family and observed reader policy. ([NXP product status and recommendation](https://www.nxp.com/products/rfid-nfc/nfc-hf/nfc-readers/nfc-integrated-solution:PN5321A3HN), [PN532 datasheet](https://www.nxp.com/docs/en/nxp/data-sheets/PN532_C1.pdf))
 
-### EM4095 front end and RDM6300 reader module (LF)
+<a id="em4095-front-end-and-rdm6300-reader-module-lf"></a>
+### EM4095 Front End & RDM6300 Reader Module (LF)
 
 These are different product layers. The **EM4095** is an LF RFID analog front end with a 100–150 kHz carrier range; it interfaces with a host controller and supports specific transponder configurations. The **RDM6300** is a finished 125 kHz reader module with a UART interface and stated support for EM4100-compatible tags. Neither description establishes support for every LF credential. Use synthetic test tags; do not log identifiers from issued credentials or build covert access-logging devices. ([EM Microelectronic EM4095](https://www.emmicroelectronic.com/index.php/product/rf-reader-ics/em4095), [ITEAD RDM6300](https://itead.cc/product/rdm6300/))
 
@@ -241,8 +233,6 @@ These are different product layers. The **EM4095** is an LF RFID analog front en
 | [RDM6300](https://itead.cc/product/rdm6300/) | LF reader module with UART output | 125 kHz; vendor lists EM4100-compatible tags | Reader behavior is module-specific; it does not imply broad LF protocol or waveform support. |
 
 For all three devices, use synthetic-tag compatibility and reader-policy tests only. Do not dump, retain, or rewrite issued-card data.
-
----
 
 ## 🧯 7. Troubleshooting: Coupling, Detuning & Failed Reads
 
@@ -272,13 +262,11 @@ When reading passive transponders, check hardware compatibility, coupling, anten
 - **The Cause:** Presenting an LF (125 kHz) card to an HF (13.56 MHz) reader/app or vice-versa - the two bands are physically incompatible.
 - **The Fix:** Confirm the band before reading: try LF and HF searches in turn, and on multi-app tools (Flipper) select the matching `125 kHz RFID` vs `NFC` application. Dual-frequency cards contain two independent chips - read each on its own band.
 
-### ⚠️ Authentication or Identification Failure
+### ⚠️ Authentication Or Identification Failure
 
 - **Observation:** A synthetic tag is not identified or the lab reader rejects it.
 - **Possible causes:** Unsupported protocol, device/firmware mismatch, weak coupling, reader configuration, or incorrect test expectations.
 - **Defensive handling:** Verify compatibility with vendor documentation and the known synthetic fixture. Record conditions and outcome; do not attempt key recovery or infer that a credential deployment is secure from one failed test.
-
----
 
 ## 💻 8. Credential Security Review
 
@@ -294,8 +282,6 @@ This section replaces key-recovery and cloning recipes with a defensive review o
 | Audit evidence | Are reader decisions and admin changes logged? | Centralize logs, restrict access, and retain according to policy |
 
 A failed read or authentication does not prove a card family is secure. Report the instrument, firmware, lab fixture, reader configuration, conditions, and observed policy outcome without recording credential secrets.
-
----
 
 ## 🗂️ 9. Master Card & Protocol Reference Matrix
 
@@ -321,8 +307,6 @@ The table below serves as a laboratory lookup guide to identify an unknown crede
 | **Animal / Pet Microchip** | ISO Pet Chip | 134.2 kHz (LF) | ISO 11784/11785 - Read-Only Fixed ID |
 | **Passport / eID** | ePassport (ICAO) | 13.56 MHz (HF) | ISO 14443 - BAC/PACE protected |
 
----
-
 ## 📖 10. Transponder Profiles Dictionary
 
 Use this high-level dictionary to understand the protocol families in the reference matrix; it is not an operational credential analysis guide.
@@ -338,8 +322,6 @@ Use this high-level dictionary to understand the protocol families in the refere
 - **HID iCLASS:** A 13.56 MHz family with multiple generations and security configurations. Distinguish legacy and modern variants, and verify the exact product and deployment rather than inferring security from the family name.
 - **Sony FeliCa:** A fast HF protocol dominant in Japanese transit and payments. Uses its own command set and mutual authentication; analysis focuses on the service/block structure rather than a broken cipher.
 - **EMV Contactless:** Payment credentials use transaction-specific cryptographic controls. This guide does not cover capturing or replaying payment data.
-
----
 
 ## 📝 11. Laboratory Result Log
 
@@ -371,8 +353,6 @@ Use this result-only template for a synthetic-card or reader-policy review. Do n
 - Finding owner and remediation:
 ```
 
----
-
 ## 🚪 12. Example Project: Synthetic Access-Control Policy Review
 
 Use an administrator-approved lab reader and a synthetic test card supplied for the exercise. Do not use an issued employee, hotel, transit, payment, vehicle, or identity credential.
@@ -390,13 +370,14 @@ Use an administrator-approved lab reader and a synthetic test card supplied for 
 - [ ] Record allow/deny behavior and the corresponding reader event.
 - [ ] Do not dump sectors, recover keys, copy identifiers, write blanks, or emulate a credential.
 
-### Phase 3: Validate controls
+### Phase 3: Validate Controls
 
 - [ ] Confirm revocation and access-policy changes using the synthetic fixture.
 - [ ] Check that reader logs contain the expected event and are centrally retained.
 - [ ] Stop if the test reaches a production reader or reveals personal credential data.
 
-### Phase 4: Restore and report
+<a id="phase-4-restore-and-report"></a>
+### Phase 4: Restore & Report
 
 - [ ] Restore the documented reader baseline and remove synthetic test records as planned.
 - [ ] Report protocol family, conditions, outcome, and remediation; exclude identifiers and secrets.
@@ -410,11 +391,9 @@ flowchart TD
     E --> F[Report outcome without credential data]
 ```
 
----
+## ⚠️ Critical Security & Legal Warning
 
-## ⚠️ CRITICAL Security & Legal Warning
-
-### 🔴 ACCESS-CONTROL & PRIVACY WARNING
+### 🔴 Access-Control & Privacy Warning
 
 This guide is limited to synthetic test media and defensive reader-policy review. Do not read, dump, record, clone, or emulate issued access, payment, transit, vehicle, passport, or identity credentials. Keep identifiers, card data, keys, and personal data out of repository notes and screenshots.
 
@@ -432,11 +411,10 @@ Unauthorized credential use may violate applicable access-device, trespass, priv
 If any answer is NO: stop and resolve the scope or handling issue first.
 ```
 
-### Warranty and Scope
+<a id="warranty-and-scope"></a>
+### Warranty & Scope
 
 This guide is an educational reference, not a certification of device compatibility or legal advice. Reader behavior varies by hardware, firmware, protocol, and deployment. Follow vendor documentation and the applicable test plan. Report observed results with their limits; do not infer safety or exploitability from a single test.
-
----
 
 ## 📚 Resources
 
@@ -462,8 +440,6 @@ This guide is an educational reference, not a certification of device compatibil
 - **Chameleon Ultra**: [github.com/RfidResearchGroup/ChameleonUltra](https://github.com/RfidResearchGroup/ChameleonUltra)
 - **libnfc PN532 tools**: [github.com/nfc-tools/libnfc](https://github.com/nfc-tools/libnfc)
 
----
-
 ## 🔗 Quick Links
 
 ### Internal Links
@@ -474,8 +450,6 @@ This guide is an educational reference, not a certification of device compatibil
 - [🔧 Hardware Hacking](../HardwareHacking/README.md)
 - [📻 Sub-GHz RF Guide](subghz.md)
 - [📚 Documentation](../Documentation/README.md)
-
----
 
 ## 📊 Repository Statistics
 
@@ -489,22 +463,6 @@ This guide is an educational reference, not a certification of device compatibil
 👥 Maintained by: Pacific Northwest Computers (PNWC)
 📝 Status: Active - Proceed with EXTREME CAUTION
 ```
-
----
-
-<div align="center">
-
-**⚠️ USE THESE RFID TOOLS RESPONSIBLY AND LEGALLY ⚠️**
-
-*A credential is presented in the open, but cloning and using one is regulated by law.*
-
-**Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
-
-**Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
-
-</div>
-
----
 
 <a id="related-files"></a>
 ## 📎 See Also
@@ -530,6 +488,18 @@ This guide is an educational reference, not a certification of device compatibil
 🔴 **WORK ONLY ON OWNED/AUTHORIZED CARDS AND BENCH READERS** 🔴
 
 ⭐ **Star this repo if you find it useful (and use it legally!)** ⭐
+
+</div>
+
+<div align="center">
+
+**⚠️ USE THESE RFID TOOLS RESPONSIBLY AND LEGALLY ⚠️**
+
+*A credential is presented in the open, but cloning and using one is regulated by law.*
+
+**Repository**: [ULTIMATE CYBERSECURITY MASTER GUIDE](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE)
+
+**Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
 </div>
 

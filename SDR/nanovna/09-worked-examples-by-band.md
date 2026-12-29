@@ -1,6 +1,6 @@
-<a id="top"></a>
+# 🧪 09 — Worked Tuning Examples By Band
 
-# 🧪 09 — Worked Tuning Examples by Band
+<a id="top"></a>
 
 <div align="center">
 
@@ -14,47 +14,11 @@
 
 </div>
 
----
-
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 ## 🎯 Purpose
 
 Demonstrate the tuning process across representative antenna bands and configurations.
-
-## ⚙️ Function
-
-Use a consistent setup, sweep, diagnosis, calculation, adjustment, and result sequence.
-
-## 🏆 Goal
-
-Adapt the measurement method to your own antenna while recognizing illustrative data.
-
-## 📋 When To Use
-
-- Practicing with a band-specific example.
-- Comparing a tuning problem with a documented scenario.
-
----
-
-## 📑 Table Of Contents
-
-- [9.1 — 40 m wire dipole @ 7.150 MHz](#91--40-m-wire-dipole--7150-mhz)
-- [9.2 — 20 m dipole: the choke changes the antenna](#92--20-m-dipole-the-choke-changes-the-antenna)
-- [9.3 — CB / 11 m mobile whip @ 27.205 MHz](#93--cb--11-m-mobile-whip--27205-mhz)
-- [9.4 — 6 m ground plane @ 52 MHz — fix the radials first](#94--6-m-ground-plane--52-mhz--fix-the-radials-first)
-- [9.5 — 2 m quarter-wave vertical @ 146 MHz](#95--2-m-quarter-wave-vertical--146-mhz)
-- [9.6 — Airband receive vertical, 118–137 MHz — a bandwidth problem](#96--airband-receive-vertical-118137-mhz--a-bandwidth-problem)
-- [9.7 — GMRS mag mount @ 462/467 MHz — placement beats trimming](#97--gmrs-mag-mount--462467-mhz--placement-beats-trimming)
-- [9.8 — 433.92 MHz helical in an enclosure — matching network](#98--43392-mhz-helical-in-an-enclosure--matching-network)
-- [9.9 — 868 MHz PCB chip antenna — pi-network tuning](#99--868-mhz-pcb-chip-antenna--pi-network-tuning)
-- [9.10 — 915 MHz Yagi driven element — hairpin match](#910--915-mhz-yagi-driven-element--hairpin-match)
-- [9.11 — 1090 MHz ADS-B ground plane](#911--1090-mhz-ads-b-ground-plane)
-- [9.12 — HF magnetic loop @ 14.2 MHz — high Q, two controls](#912--hf-magnetic-loop--142-mhz--high-q-two-controls)
-- [9.13 — 2.4 GHz: what you can and cannot do](#913--24-ghz-what-you-can-and-cannot-do)
-- [9.14 — Measurement log template](#914--measurement-log-template)
-
----
 
 Every example below follows the same shape: **setup → initial sweep → diagnosis →
 arithmetic → action → result.** The numbers are realistic and internally
@@ -66,7 +30,6 @@ Two rules apply throughout:
 2. **Measure in the final installed environment.** Bench readings on
    ground-plane-dependent antennas are fiction.
 
-**Jump to:**
 [40 m dipole](#91--40-m-wire-dipole--7150-mhz) ·
 [20 m dipole + choke](#92--20-m-dipole-the-choke-changes-the-antenna) ·
 [CB mobile whip](#93--cb--11-m-mobile-whip--27205-mhz) ·
@@ -82,11 +45,41 @@ Two rules apply throughout:
 [2.4 GHz reality check](#913--24-ghz-what-you-can-and-cannot-do) ·
 [Log template](#914--measurement-log-template)
 
----
-
 **Evidence label:** All numerical sweeps and before/after adjustments in this chapter are worked examples, not device measurements performed for this review. Obtain actual NanoVNA sweep and calibration evidence before applying a result to a client or a live antenna.
 
-## 9.1 — 40 m wire dipole @ 7.150 MHz
+## ⚙️ Function
+
+Use a consistent setup, sweep, diagnosis, calculation, adjustment, and result sequence.
+
+## 🏆 Goal
+
+Adapt the measurement method to your own antenna while recognizing illustrative data.
+
+## 📋 When To Use
+
+- Practicing with a band-specific example.
+- Comparing a tuning problem with a documented scenario.
+
+## 📑 Table Of Contents
+
+- [9.1 — 40 m Wire Dipole @ 7.150 MHz](#-91--40-m-wire-dipole--7150-mhz)
+- [9.2 — 20 m Dipole: The Choke Changes The Antenna](#-92--20-m-dipole-the-choke-changes-the-antenna)
+- [9.3 — CB / 11 m Mobile Whip @ 27.205 MHz](#-93--cb--11-m-mobile-whip--27205-mhz)
+- [9.4 — 6 m Ground Plane @ 52 MHz — Fix The Radials First](#-94--6-m-ground-plane--52-mhz--fix-the-radials-first)
+- [9.5 — 2 m Quarter-Wave Vertical @ 146 MHz](#-95--2-m-quarter-wave-vertical--146-mhz)
+- [9.6 — Airband Receive Vertical, 118–137 MHz — A Bandwidth Problem](#-96--airband-receive-vertical-118137-mhz--a-bandwidth-problem)
+- [9.7 — GMRS Mag Mount @ 462/467 MHz — Placement Beats Trimming](#-97--gmrs-mag-mount--462467-mhz--placement-beats-trimming)
+- [9.8 — 433.92 MHz Helical In An Enclosure — Matching Network](#-98--43392-mhz-helical-in-an-enclosure--matching-network)
+- [9.9 — 868 MHz PCB Chip Antenna — Pi-Network Tuning](#️-99--868-mhz-pcb-chip-antenna--pi-network-tuning)
+- [9.10 — 915 MHz Yagi Driven Element — Hairpin Match](#-910--915-mhz-yagi-driven-element--hairpin-match)
+- [9.11 — 1090 MHz ADS-B Ground Plane](#-911--1090-mhz-ads-b-ground-plane)
+- [9.12 — HF Magnetic Loop @ 14.2 MHz — High Q, Two Controls](#️-912--hf-magnetic-loop--142-mhz--high-q-two-controls)
+- [9.13 — 2.4 GHz: What You Can & Cannot Do](#️-913--24-ghz-what-you-can--cannot-do)
+- [9.14 — Measurement Log Template](#-914--measurement-log-template)
+- [See Also](#-see-also)
+
+<a id="91--40-m-wire-dipole--7150-mhz"></a>
+## 📡 9.1 — 40 m Wire Dipole @ 7.150 MHz
 
 **Setup:** 14 AWG wire inverted-V, apex 12 m, legs at ~35°, 1:1 current balun at
 the feedpoint, 20 m of RG-213. Calibrated at the feedpoint connector, span
@@ -94,7 +87,7 @@ the feedpoint, 20 m of RG-213. Calibrated at the feedpoint connector, span
 
 **Built to:** 468 / 7.15 = 65.45 ft = **19.95 m total**, 9.97 m per leg.
 
-### Initial sweep
+### Initial Sweep
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -118,7 +111,7 @@ Shorten total length by 2.362%:
 
 **Cut half first: 12 cm per leg.**
 
-### Iteration 1 — after 12 cm/leg (total 19.71 m)
+### Iteration 1 — After 12 cm/Leg (Total 19.71 m)
 
 ```
 Predicted: 6.985 × (19.95 / 19.71) = 7.070 MHz
@@ -128,7 +121,7 @@ Measured:  7.068 MHz   ✓ model tracks
 Remaining: (7.150 − 7.068)/7.068 = **+1.160%** → 0.229 m total → **11.4 cm per
 leg.** This time cut the full amount.
 
-### Final — total 19.49 m
+### Final — Total 19.49 m
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -144,14 +137,13 @@ Done. No matching network — 60 Ω into 50 Ω is 1.2:1 and not worth chasing.
 > and stranded copper both creep under tension; a 40 m dipole commonly drifts
 > 20–40 kHz lower over the first season.
 
----
-
-## 9.2 — 20 m dipole: the choke changes the antenna
+<a id="92--20-m-dipole-the-choke-changes-the-antenna"></a>
+## 📡 9.2 — 20 m Dipole: The Choke Changes The Antenna
 
 **Setup:** flat-top dipole at 8 m (0.38λ), 10.07 m total per the formula.
 **No choke initially.**
 
-### Initial sweep — no choke
+### Initial Sweep — No Choke
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -168,7 +160,7 @@ That is common-mode current. The coax shield is radiating and is part of the
 antenna. Any tuning done now is invalidated the moment the feedline route
 changes.
 
-### After installing a 1:1 current balun at the feedpoint
+### After Installing A 1:1 Current Balun At The Feedpoint
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -189,7 +181,7 @@ antenna.** Now tune it.
 Cut 5 cm per leg first.
 ```
 
-### Iteration 1 — after 5 cm/leg (total 9.97 m)
+### Iteration 1 — After 5 cm/Leg (Total 9.97 m)
 
 ```
 Predicted: 13.92 × (10.07 / 9.97) = 14.06 MHz
@@ -198,7 +190,7 @@ Measured:  14.06 MHz  ✓
 
 Remaining: +0.996% → 9.9 cm total → **5 cm per leg.**
 
-### Final — total 9.87 m
+### Final — Total 9.87 m
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -212,15 +204,14 @@ Remaining: +0.996% → 9.9 cm total → **5 cm per leg.**
 feedline produces a result that only works with that exact feedline length and
 route.
 
----
-
-## 9.3 — CB / 11 m mobile whip @ 27.205 MHz
+<a id="93--cb--11-m-mobile-whip--27205-mhz"></a>
+## 📡 9.3 — CB / 11 m Mobile Whip @ 27.205 MHz
 
 **Setup:** 102" (2.59 m) stainless whip, **trunk-lip mount**, vehicle on the
 ground, doors closed, measured at the end of the vehicle's coax with electrical
 delay compensation applied. Span 25–29 MHz.
 
-### Initial sweep
+### Initial Sweep
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -263,7 +254,7 @@ Remaining: +0.985% → 2.5 cm. Trim it.
 
 Resonant, still mismatched. Now fix the resistance.
 
-### Option A — fix the ground plane (do this first)
+### Option A — Fix The Ground Plane (Do This First)
 
 Bonding braid from the mount base to the vehicle body, and moving the mount from
 the trunk lip to the roof:
@@ -276,7 +267,7 @@ the trunk lip to the roof:
 **That is usually the whole fix**, and it costs nothing but relocation. If the
 roof isn't an option, continue.
 
-### Option B — L-network at the feedpoint
+### Option B — L-network At The Feedpoint
 
 Match **24 Ω → 50 Ω** at 27.205 MHz. R_low is the antenna, so series element on
 the antenna side, shunt on the coax side:
@@ -294,7 +285,7 @@ C = 1 / (1.709e8 × 48.0)        = 122 pF   → 100 pF fixed + 50 pF trimmer
 
 Tune the trimmer while watching the Smith marker walk to centre.
 
-### Final (roof mount + L-network)
+### Final (Roof Mount + L-network)
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -305,14 +296,13 @@ Tune the trimmer while watching the Smith marker walk to centre.
 > Mobile whips are moderately high-Q. Expect the 2:1 bandwidth to be under
 > 1 MHz. Tune for the centre of the range you actually use.
 
----
-
-## 9.4 — 6 m ground plane @ 52 MHz — fix the radials first
+<a id="94--6-m-ground-plane--52-mhz--fix-the-radials-first"></a>
+## 🩹 9.4 — 6 m Ground Plane @ 52 MHz — Fix The Radials First
 
 **Setup:** quarter-wave vertical, 4 radials, mast-mounted at 6 m. Element cut to
 71.3/52 = **1.371 m**. Radials initially **horizontal**.
 
-### Initial sweep — horizontal radials
+### Initial Sweep — Horizontal Radials
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -326,7 +316,7 @@ broken — the geometry is just producing the wrong resistance.
 
 **Do not reach for an L-network.** Slope the radials.
 
-### After sloping the four radials to 45° downward
+### After Sloping The Four Radials To 45° Downward
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -338,7 +328,7 @@ Sloping the radials raised the feedpoint resistance from 36 Ω toward 50 Ω. Thi
 is the entire reason the classic droopy-radial ground plane looks the way it
 does.
 
-### Trim for resonance
+### Trim For Resonance
 
 ```
 Δf% = (52.0 − 51.6) / 51.6 = +0.775%
@@ -346,7 +336,7 @@ does.
 Trim 10 mm.
 ```
 
-### Final — element 1.361 m
+### Final — Element 1.361 m
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -359,15 +349,14 @@ Trim 10 mm.
 **Lesson: mechanical geometry is a matching technique.** Check the ground plane
 before you design a network.
 
----
-
-## 9.5 — 2 m quarter-wave vertical @ 146 MHz
+<a id="95--2-m-quarter-wave-vertical--146-mhz"></a>
+## 📡 9.5 — 2 m Quarter-Wave Vertical @ 146 MHz
 
 **Setup:** brass rod on an SO-239 chassis mount with 4 sloped radials, on a
 1.5 m mast. Cut deliberately long at **50 cm** (formula says 49.0 cm). Span
 138–155 MHz, calibrated at the antenna connector.
 
-### Initial sweep
+### Initial Sweep
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -401,7 +390,7 @@ Measured:  145.9 MHz
 ```
 Close. Remaining 0.7 mm — file it off.
 
-### Final — element 49.04 cm
+### Final — Element 49.04 cm
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -415,9 +404,8 @@ Covers the whole 2 m band plus MURS. Record the final element length for the nex
 build: **49.0 cm with 45° radials** — your empirical constant for this
 construction, more useful than 71.3/f.
 
----
-
-## 9.6 — Airband receive vertical, 118–137 MHz — a bandwidth problem
+<a id="96--airband-receive-vertical-118137-mhz--a-bandwidth-problem"></a>
+## 📡 9.6 — Airband Receive Vertical, 118–137 MHz — A Bandwidth Problem
 
 **Setup:** receive-only quarter-wave for an ADS-B/airband scanner. Target: 2:1 or
 better across **118–137 MHz** (a 15% bandwidth).
@@ -436,7 +424,7 @@ Resonance is fine. **Bandwidth is the failure** — it doesn't reach 137 MHz.
 Bandwidth is set by the antenna's Q, and Q is set by the conductor's
 length-to-diameter ratio.
 
-### Attempt 2 — 16 mm aluminium tube, same 57.0 cm
+### Attempt 2 — 16 mm Aluminium Tube, Same 57.0 cm
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -450,7 +438,7 @@ The bandwidth problem is solved; now re-centre.
 0.03306 × 57.0 cm = 1.88 cm  →  trim to 55.1 cm
 ```
 
-### Final — 16 mm tube at 55.1 cm
+### Final — 16 mm Tube At 55.1 cm
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -462,14 +450,13 @@ The bandwidth problem is solved; now re-centre.
 the sweep shows a correctly-centred but too-narrow response, you need a fatter
 conductor, a cage element, or a folded element — not a trim.
 
----
-
-## 9.7 — GMRS mag mount @ 462/467 MHz — placement beats trimming
+<a id="97--gmrs-mag-mount--462467-mhz--placement-beats-trimming"></a>
+## 📡 9.7 — GMRS Mag Mount @ 462/467 MHz — Placement Beats Trimming
 
 **Setup:** 1/4-wave mag mount, needs to cover 462.550–467.725 MHz (repeater
 inputs and outputs). Span 420–500 MHz.
 
-### Initial — mounted on the trunk lid
+### Initial — Mounted On The Trunk Lid
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -484,7 +471,7 @@ shield is carrying return current.
 
 **Before touching the whip, move the mount.**
 
-### Relocated to the centre of the roof
+### Relocated To The Centre Of The Roof
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -527,14 +514,13 @@ Remaining: +0.802% → 1.25 mm. Trim 1.2 mm.
 common-mode problem. Trimming only handled the last 2%. Diagnose the mount before
 you cut metal.
 
----
-
-## 9.8 — 433.92 MHz helical in an enclosure — matching network
+<a id="98--43392-mhz-helical-in-an-enclosure--matching-network"></a>
+## 📡 9.8 — 433.92 MHz Helical In An Enclosure — Matching Network
 
 **Setup:** moulded helical ("rubber duck") on a small sensor board. The bench
 measurement and the assembled-product measurement are very different animals.
 
-### Bare antenna on the bench, on a test ground plane
+### Bare Antenna On The Bench, On A Test Ground Plane
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -543,7 +529,8 @@ measurement and the assembled-product measurement are very different animals.
 
 Looks great. Ship it, right?
 
-### Assembled: PCB, battery, and ABS enclosure
+<a id="assembled-pcb-battery-and-abs-enclosure"></a>
+### Assembled: PCB, Battery & ABS Enclosure
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -558,7 +545,7 @@ measure the finished product.
 **You cannot trim a moulded helical**, so match it instead. The board has an
 unpopulated pi-network footprint at the feed — that's what it's for.
 
-### Design the L-network from the measured impedance
+### Design The L-network From The Measured Impedance
 
 Load: **Z_L = 31 + j29 Ω**, at ω = 2π × 433.92e6 = **2.726e9 rad/s**.
 
@@ -581,7 +568,7 @@ Shunt element (capacitive, to pair with the inductive series branch):
   C_shunt = 1 / (2.726e9 × 63.87) = 5.74 pF  →  use 5.6 pF
 ```
 
-### Populate the pi-footprint
+### Populate The Pi-Footprint
 
 ```
   antenna ──┤ 75 pF ├──┬── to radio
@@ -604,9 +591,8 @@ Shunt element (capacitive, to pair with the inductive series branch):
 > detuned-by-plastic antenna still radiates less than a properly sized one. If
 > range matters, respin the antenna, don't just match it.
 
----
-
-## 9.9 — 868 MHz PCB chip antenna — pi-network tuning
+<a id="99--868-mhz-pcb-chip-antenna--pi-network-tuning"></a>
+## ⚙️ 9.9 — 868 MHz PCB Chip Antenna — Pi-Network Tuning
 
 **Setup:** chip antenna on a 4-layer board, measured at the feed pad through a
 U.FL test point, **with the final enclosure closed**. ω = 2π × 868e6 = **5.454e9**.
@@ -661,7 +647,7 @@ Shunt element (capacitive):
 | SWR @ 870 MHz | 1.14:1 |
 | 2:1 SWR bandwidth | 849 – 891 MHz ✓ |
 
-### Practical notes for this class of work
+### Practical Notes For This Class Of Work
 
 - Use **0402 or 0201 high-Q RF components**. A general-purpose 0603 inductor has
   self-resonance too low and Q too poor at 868 MHz.
@@ -672,9 +658,8 @@ Shunt element (capacitive):
   network for the wrong load.
 - Re-verify after any enclosure, battery, or display change.
 
----
-
-## 9.10 — 915 MHz Yagi driven element — hairpin match
+<a id="910--915-mhz-yagi-driven-element--hairpin-match"></a>
+## 📡 9.10 — 915 MHz Yagi Driven Element — Hairpin Match
 
 **Setup:** 3-element Yagi for 915 MHz. Parasitic elements set gain and
 front-to-back — **do not touch them.** Only the driven element and its match get
@@ -691,7 +676,7 @@ feedpoint transforms the low resistance up to 50 Ω.
 | Z @ 915 MHz | **22 − j28 Ω** |
 | SWR | 2.9:1 |
 
-### The hairpin condition
+### The Hairpin Condition
 
 For a shunt inductor to transform R_s + jX_s up to exactly 50 Ω, the series
 reactance must satisfy:
@@ -708,13 +693,13 @@ Adjust driven element length until X = −24.8 Ω at 915 MHz.
 (Watch the REACTANCE trace, not SWR — it's the direct readout.)
 ```
 
-### After lengthening the driven element 1.5 mm per side
+### After Lengthening The Driven Element 1.5 mm Per Side
 
 | Measurement | Illustrative Value |
 |---|---|
 | Z @ 915 MHz | **22.1 − j24.9 Ω** ✓ |
 
-### Calculate the hairpin
+### Calculate The Hairpin
 
 ```
 |Z|² = 22.1² + 24.9² = 488 + 620 = 1108
@@ -743,9 +728,8 @@ At 915 MHz, 7.7 nH is a **shorted two-wire hairpin roughly 7–8 mm long** with
 > proximity within about 1λ will shift both the impedance and the pattern. A
 > Yagi tuned on a workbench is tuned for a workbench.
 
----
-
-## 9.11 — 1090 MHz ADS-B ground plane
+<a id="911--1090-mhz-ads-b-ground-plane"></a>
+## 📡 9.11 — 1090 MHz ADS-B Ground Plane
 
 **Setup:** quarter-wave vertical with 4 sloped radials, built from 1.5 mm copper
 wire in an SO-239. Span 950–1250 MHz.
@@ -757,7 +741,7 @@ wire in an SO-239. Span 950–1250 MHz.
 
 **Built to:** 71.3/1090 = 6.54 cm. Cut long at **6.9 cm**.
 
-### Initial sweep
+### Initial Sweep
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -782,7 +766,7 @@ Measured:  1061 MHz  (close — harmonic-mode readings are noisier)
 ```
 Remaining: +2.73% → 1.8 mm. Trim 1.7 mm.
 
-### Final — element 6.53 cm
+### Final — Element 6.53 cm
 
 | Measurement | Illustrative Value |
 |---|---|
@@ -799,14 +783,13 @@ Many cheap ADS-B LNAs have far less out-of-band rejection than advertised, and
 that's usually the real cause of poor performance at a site near cellular or
 paging transmitters — not the antenna.
 
----
-
-## 9.12 — HF magnetic loop @ 14.2 MHz — high Q, two controls
+<a id="912--hf-magnetic-loop--142-mhz--high-q-two-controls"></a>
+## 🛡️ 9.12 — HF Magnetic Loop @ 14.2 MHz — High Q, Two Controls
 
 **Setup:** 1 m diameter copper loop, vacuum variable capacitor, inductively
 coupled feed loop. Extremely high Q.
 
-### The trap: sweeping too wide
+### The Trap: Sweeping Too Wide
 
 ```
 Span 1–30 MHz, 101 points = 290 kHz per point
@@ -816,7 +799,7 @@ Result: the trace looks completely flat. No dip anywhere.
 The loop's response is **19 kHz wide.** A 290 kHz-per-point sweep steps right
 over it. The antenna is fine; the measurement is wrong.
 
-### Correct setup
+### Correct Setup
 
 ```
 STIMULUS → CENTER 14.200 MHz → SPAN 400 kHz
@@ -826,14 +809,14 @@ Re-calibrate on this span.
 
 Or use **NanoVNA-Saver with 20+ segments** for ~2000 effective points.
 
-### Initial sweep
+### Initial Sweep
 
 | Measurement | Illustrative Value |
 |---|---|
 | Resonance | **14.118 MHz** |
 | SWR at resonance | **3.60:1** |
 
-### Two independent controls
+### Two Independent Controls
 
 | Control | What it sets |
 |---|---|
@@ -843,7 +826,7 @@ Or use **NanoVNA-Saver with 20+ segments** for ~2000 effective points.
 Do not confuse them. Turning the cap to try to fix a bad SWR just moves the
 resonance off frequency.
 
-### Step 1 — capacitor for frequency
+### Step 1 — Capacitor For Frequency
 
 Adjust the vacuum cap until resonance sits at 14.201 MHz.
 
@@ -854,7 +837,7 @@ Adjust the vacuum cap until resonance sits at 14.201 MHz.
 
 Frequency correct, match still poor. The cap has done its job.
 
-### Step 2 — coupling loop for match
+### Step 2 — Coupling Loop For Match
 
 Coupling loop was 1/6 of the main loop circumference. Enlarge to 1/5 and re-check
 (this increases coupling, raising the transformed feedpoint resistance).
@@ -886,9 +869,8 @@ tracking preselector as much as an antenna.
 > **Never transmit into a mag loop while the NanoVNA is connected.** The voltage
 > across the tuning capacitor of a loop under power reaches kilovolts.
 
----
-
-## 9.13 — 2.4 GHz: what you can and cannot do
+<a id="913--24-ghz-what-you-can-and-cannot-do"></a>
+## ⚠️ 9.13 — 2.4 GHz: What You Can & Cannot Do
 
 You will be tempted. Here's the honest boundary.
 
@@ -916,9 +898,8 @@ LiteVNA 6 GHz, or a proper bench VNA.
 **Do not** design a production matching network from harmonic-mode data above
 1.5 GHz. The measurement will look plausible and be wrong.
 
----
-
-## 9.14 — Measurement log template
+<a id="914--measurement-log-template"></a>
+## 📜 9.14 — Measurement Log Template
 
 Copy this for each antenna. Consistent records are what make the next visit fast.
 
@@ -974,6 +955,12 @@ Feedline one-way loss:             dB @          MHz
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## 📎 See Also
+
+- [08 — PC Software, Data Export & Firmware](08-pc-software-and-firmware.md)
+- [10 — Antenna Types & Special Cases](10-antenna-types-and-special-cases.md)
+- [07 — Quick Reference Card](07-quick-reference.md)
 
 ---
 

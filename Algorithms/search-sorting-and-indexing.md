@@ -1,8 +1,13 @@
-# Search, Sorting, Indexing & Information Retrieval
+# 🔍 Search, Sorting, Indexing & Information Retrieval
 
 [Algorithm Index](./README.md) | [Foundations](./foundations-and-complexity.md) | [Offline Labs](./labs.md)
 
-## Search Is More Than One Algorithm
+## 🎯 Purpose
+
+Explain how search, sorting, database indexes and ranking work, and where each one fits in security work.
+
+<a id="search-is-more-than-one-algorithm"></a>
+## 🔍 Search Is More Than One Algorithm
 
 Looking up a contact, querying a SOC index, finding a matching log entry, and ranking a web page are different problems. **Finding**, **filtering**, **ordering**, and **ranking** may occur in one workflow but often rely on different data structures and algorithms.
 
@@ -10,7 +15,8 @@ Looking up a contact, querying a SOC index, finding a matching log entry, and ra
 
 *Original conceptual figure. Indexing finds candidates; ranking cannot prove trustworthiness, and source/tenant permissions must be enforced before results are exposed.*
 
-## Binary Search: Repeatedly Halve A Sorted Range
+<a id="binary-search-repeatedly-halve-a-sorted-range"></a>
+## 🔍 Binary Search: Repeatedly Halve A Sorted Range
 
 Given a sorted array and compatible comparison function, binary search compares the middle element to the target and discards the impossible half. Each step reduces the remaining candidate range, giving **O(log n)** comparisons and O(1) auxiliary space for an iterative implementation.
 
@@ -34,7 +40,8 @@ This is a **lower-bound** algorithm, useful for duplicate keys and locating rang
 
 **Python cross-check:** The standard-library [bisect](https://docs.python.org/3/library/bisect.html) module implements bisection over sorted sequences.
 
-## Database Indexes: B-Trees, Hashing & Inverted Indexes
+<a id="database-indexes-b-trees-hashing--inverted-indexes"></a>
+## 🔐 Database Indexes: B-Trees, Hashing & Inverted Indexes
 
 | Index Family | Useful Queries | Trade-Off |
 |---|---|---|
@@ -58,7 +65,8 @@ A SQL **WHERE** clause does not reveal which algorithm the database engine uses.
 
 A search for suspicious domains might first retrieve logs by indexed hostname token, then filter by time, host and event context. A missing or mis-tokenized field can make events invisible even when they exist in storage.
 
-## PageRank: Links Form A Weighted Voting Network
+<a id="pagerank-links-form-a-weighted-voting-network"></a>
+## 🌐 PageRank: Links Form A Weighted Voting Network
 
 PageRank estimates importance in a directed hyperlink graph. In the classic random-surfer model, a page gains weight from pages linking to it, adjusted by how those linking pages distribute their outgoing influence. A simplified update is:
 
@@ -73,7 +81,8 @@ PageRank estimates importance in a directed hyperlink graph. In the classic rand
 
 References: [Original Page & Brin research](https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/), [Google's ranking systems overview](https://developers.google.com/search/docs/appearance/ranking-systems-guide).
 
-## Sorting: Stable Order Matters For Incident Timelines
+<a id="sorting-stable-order-matters-for-incident-timelines"></a>
+## 🕰️ Sorting: Stable Order Matters For Incident Timelines
 
 ### Merge Sort
 
@@ -107,13 +116,15 @@ Note: lexically sorting strings as UTC timestamps is safe only when their format
 | Heapsort | O(n log n) | Can sort in place; generally not stable |
 | Counting/radix sort | Linear-ish in n and domain/digit parameters | Special key/range assumptions; not generic comparison sorting |
 
-## Top-k, Streaming & Approximate Search
+<a id="top-k-streaming--approximate-search"></a>
+## 🔍 Top-K, Streaming & Approximate Search
 
 Security dashboards often need the **top 20 source IPs** or **top 10 most common failure codes**, not a total sort of millions of events. Use a frequency dictionary and a bounded heap when the task supports streaming; record whether counts are exact. Algorithms such as Count-Min Sketch estimate counts with bounded memory but introduce error. HyperLogLog estimates unique counts; its output is not an exact forensic inventory.
 
 **Bloom filters** test probable set membership using a bit array and multiple hash-derived positions. With correct construction they give **no false negatives for items inserted**, but may give false positives. Deletion is not supported by a standard Bloom filter; a counting variant has different behavior. Corrupt state, incorrect normalization, or cross-dataset misuse breaks those assurances.
 
-## SOC & OSINT Examples
+<a id="soc--osint-examples"></a>
+## 🧪 SOC & OSINT Examples
 
 | Question | Candidate Technique | Validation |
 |---|---|---|
@@ -126,11 +137,13 @@ Security dashboards often need the **top 20 source IPs** or **top 10 most common
 
 Read [Wireshark Defensive Investigations](../Documentation/wireshark-defensive-investigations.md), [OSINT Index](../OSINT/README.md), and [Data Engineering](../Data-Engineering/README.md) for application-specific workflows.
 
-## Cryptographic Parallels
+<a id="cryptographic-parallels"></a>
+## 🔐 Cryptographic Parallels
 
 A standard hash-table index is optimized for lookup; a cryptographic hash is designed for resistance to preimages and chosen collisions under a defined model. A **fast** hash is generally inappropriate for password verification. A search result with a matching SHA-256 digest still needs an independent trusted source before claiming authenticity. See [Algorithmic Cryptography Parallels](./cryptography-parallels.md#1-hash-tables-versus-cryptographic-hash-functions), [Password Storage](./cryptography-parallels.md#5-search-hardness-password-storage--key-derivation), and [Cryptography](../Cryptography/README.md).
 
-## Sources & Further Reading
+<a id="sources--further-reading"></a>
+## 📚 Sources & Further Reading
 
 | Reference | Detail |
 |---|---|
@@ -138,6 +151,13 @@ A standard hash-table index is optimized for lookup; a cryptographic hash is des
 | [Python Sorting HOWTO](https://docs.python.org/3/howto/sorting.html) | Stability & Timsort |
 | [CPython listsort notes](https://github.com/python/cpython/blob/main/Objects/listsort.txt) | Implementation-level background |
 | [Google Search: How It Works](https://developers.google.com/search/docs/fundamentals/how-search-works) | Crawling, indexing and serving |
+
+## 📎 See Also
+
+- [Algorithm Fundamentals, Complexity & Data Structures](foundations-and-complexity.md)
+- [Offline Algorithm Labs: Pathfinding, Search, Detection & Data Integrity](labs.md)
+- [Wireshark Defensive Investigations: Wireless, MITM, DNS, VLANs & TAPs](../Documentation/wireshark-defensive-investigations.md)
+- [Algorithmic Parallels To Cryptography, Encryption & Trust](cryptography-parallels.md)
 
 ---
 

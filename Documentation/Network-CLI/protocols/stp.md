@@ -1,4 +1,4 @@
-# Spanning Tree — STP, RSTP & MSTP
+# 🌳 Spanning Tree — STP, RSTP & MSTP
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how spanning tree keeps a switched network free of loops, and what to look for in a capture.
 
 Keeps a switched network loop free by blocking redundant links, and reopens them when the active path fails.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | Value |
 |---|---|
@@ -21,7 +28,8 @@ Keeps a switched network loop free by blocking redundant links, and reopens them
 | Root election | Lowest bridge ID wins: priority first (default 32768), then MAC address |
 | Standards | IEEE 802.1D-2004, IEEE 802.1Q (RSTP and MSTP are now part of it) |
 
-## BPDU Layout
+<a id="bpdu-layout"></a>
+## 🏗️ BPDU Layout
 
 Byte offsets after the 3-byte LLC header.
 
@@ -58,7 +66,8 @@ Offset  Bytes  Field
 | Alternate | Backup path to the root; discarding |
 | Backup | Second connection to the same segment; discarding |
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -74,7 +83,8 @@ Offset  Bytes  Field
 
 A port normally only shows BPDUs that reach it. On an edge port you should see BPDUs from one upstream switch at most; anything else is a finding.
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - The root bridge is a switch you chose, not whichever has the lowest MAC address. An unexpected root is the first thing to rule out in the [STP playbook](../troubleshooting/stp.md).
 - Frequent topology change flags flush MAC tables and cause flooding. Find the port that keeps changing state; it is often an access port without edge configuration.

@@ -1,9 +1,12 @@
-# OSINT (Open Source Intelligence) Basic/General Guide
+# 🔍 OSINT (Open Source Intelligence) Basic/General Guide
+
+<a id="click-here-for-the-advanced-osint-guide"></a>
 
 **Source and visual review:** November 17, 2026. This is a source-reviewed reference, not an executed investigation. No tools were installed, accounts created, targets contacted, identifier APIs queried or reports submitted. Check installed versions and provider terms before use.
 
-### [Click Here For The Advanced OSINT Guide](../Tradecraft/osint-threat-intel.md) 
+**⚡ Jump to:** [Investigation Procedures By Identifier Type](#-investigation-procedures-by-identifier-type) · [Quick Reference: OSINT Tool Cheat Sheet](#️-quick-reference-osint-tool-cheat-sheet)
 
+**Advanced version:** [Click Here For The Advanced OSINT Guide](../Tradecraft/osint-threat-intel.md)
 
 **Companion directory:** [Curated Awesome OSINT List](awesome-osint-list-curated.md) maps additional public-record, imagery, geographic, transport and evidence services into scoped investigation workflows.
 
@@ -28,22 +31,27 @@ Plan scoped research, select sources, distinguish leads from verified findings a
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-1. [Introduction to OSINT](#introduction-to-osint)
-2. [OSINT Methodology & Framework](#osint-methodology--framework)
-3. [Core OSINT Tools](#core-osint-tools)
-4. [OSINT by Category](#osint-by-category)
-5. [OSINT VM Setup](#osint-vm-setup)
-6. [Investigation Procedures by Identifier Type](#investigation-procedures-by-identifier-type)
-7. [Investigation Workflows](#investigation-workflows)
-8. [Evidence Preservation & Chain of Custody](#evidence-preservation--chain-of-custody)
-9. [Abuse Reporting Workflow](#abuse-reporting-workflow)
-10. [OSINT Best Practices & OPSEC](#osint-best-practices--opsec)
-11. [Legal & Ethical Considerations](#legal--ethical-considerations)
-12. [Resources & Learning](#resources--learning)
+- [Introduction To OSINT](#-introduction-to-osint)
+- [OSINT Methodology & Framework](#-osint-methodology--framework)
+- [Core OSINT Tools](#️-core-osint-tools)
+- [OSINT By Category](#-osint-by-category)
+- [OSINT VM Setup](#-osint-vm-setup)
+- [Investigation Procedures By Identifier Type](#-investigation-procedures-by-identifier-type)
+- [Investigation Workflows](#-investigation-workflows)
+- [Evidence Preservation & Chain Of Custody](#-evidence-preservation--chain-of-custody)
+- [Abuse Reporting Workflow](#️-abuse-reporting-workflow)
+- [OSINT Best Practices & OPSEC](#️-osint-best-practices--opsec)
+- [Legal & Ethical Considerations](#️-legal--ethical-considerations)
+- [Resources & Learning](#-resources--learning)
+- [Quick Reference: OSINT Tool Cheat Sheet](#️-quick-reference-osint-tool-cheat-sheet)
+- [Review Sources & Validation Limits](#️-review-sources--validation-limits)
+- [Credits & Acknowledgments](#-credits--acknowledgments)
+- [Legal Disclaimer](#️-legal-disclaimer)
+- [Contributing To This Guide](#-contributing-to-this-guide)
+- [See Also](#-see-also)
 
----
-
-## Introduction to OSINT
+<a id="introduction-to-osint"></a>
+## 🔍 Introduction To OSINT
 
 **Open Source Intelligence (OSINT)** refers to the collection and analysis of information gathered from publicly available sources. OSINT is used across multiple domains including:
 
@@ -60,9 +68,8 @@ Plan scoped research, select sources, distinguish leads from verified findings a
 - Collect within documented authority, purpose and retention limits; do not bypass access controls.
 - Distinguish existing-record lookups, DNS requests and direct target interaction.
 
----
-
-## OSINT Methodology & Framework
+<a id="osint-methodology--framework"></a>
+## 🔍 OSINT Methodology & Framework
 
 ### The OSINT Cycle
 
@@ -118,9 +125,8 @@ The OSINT Framework categorizes investigations by:
 - **Company** - Corporate records, employees, infrastructure
 - **Cryptocurrency** - Wallet tracing, scam database lookups
 
----
-
-## Core OSINT Tools
+<a id="core-osint-tools"></a>
+## 🛠️ Core OSINT Tools
 
 ![Separate provider lookups, DNS requests and direct target interaction before choosing tools](../assets/diagrams/osint-investigation-request-scope.svg)
 
@@ -255,7 +261,7 @@ phoneinfoga scan -n +12025550123
 
 ### Domain & Network Reconnaissance
 
-#### **Recon-ng**
+#### **Recon-Ng**
 
 ~~~bash
 # Full-featured web reconnaissance framework
@@ -436,9 +442,8 @@ whatweb example.test -a 3
 
 - **Use Case**: Identify web technologies, CMS, frameworks
 
----
-
-## OSINT by Category
+<a id="osint-by-category"></a>
+## 🔍 OSINT By Category
 
 ### Search Engines & Dorking
 
@@ -605,7 +610,7 @@ IP geolocation is an estimate of a network's area, not a device or person locati
 - **Lookup**: `mmdblookup --file GeoLite2-City.mmdb --ip 8.8.8.8 country names en` (Debian/Kali package `mmdb-bin`).
 - **`geoiplookup` is legacy**: `geoiplookup 8.8.8.8` (package `geoip-bin`) reads only the old GeoIP Legacy `.dat` format. MaxMind discontinued the free GeoLite Legacy databases on January 2, 2019 and retired the legacy downloads in 2022. Debian and Kali's `geoip-database` package now builds that file from DB-IP's free country-level data, so expect a country estimate only and check the data date with `apt-cache policy geoip-database`. For city-level estimates use `mmdblookup` or a provider API.
 
-#### **Mapping Leads (folium + Nominatim)**
+#### **Mapping Leads (Folium + Nominatim)**
 
 Plotting addresses on an interactive map helps spot clusters and travel patterns. The public Nominatim geocoder has a [usage policy](https://operations.osmfoundation.org/policies/nominatim/): at most 1 request per second, an identifying User-Agent (library defaults are not accepted), no large bulk jobs and client-side caching of results. Every address you geocode is sent to the service, so do not geocode sensitive addresses through a public instance; use a self-hosted Nominatim for case data.
 
@@ -729,9 +734,8 @@ Commercial people-search sites aggregate public records, data-broker and marketi
 - **BlockCypher** - Multi-chain explorer
 - **OXT** / **Breadcrumbs** - Bitcoin cluster analysis tools
 
----
-
-## OSINT VM Setup
+<a id="osint-vm-setup"></a>
+## 📦 OSINT VM Setup
 
 ### Recommended OSINT Distributions
 
@@ -846,9 +850,8 @@ The former bulk installer mixed system pip changes, nested checkouts and unpinne
 
 Automate only after one tool's setup works on the chosen platform. A successful `--help` does not establish reliable results or software security.
 
----
-
-## Investigation Procedures by Identifier Type
+<a id="investigation-procedures-by-identifier-type"></a>
+## 🔍 Investigation Procedures By Identifier Type
 
 ![Treat identifier matches as leads, preserve observations and compare independent evidence before attributing identity](../assets/diagrams/osint-investigation-identity-evidence.svg)
 
@@ -895,7 +898,8 @@ Extract the email's domain and proceed to the Domain Investigation Procedure.
 
 ### IP Address Investigation Procedure
 
-#### Step 1: ASN and Abuse Contact
+<a id="step-1-asn-and-abuse-contact"></a>
+#### Step 1: ASN & Abuse Contact
 
 ~~~bash
 # One-shot ASN, network range, and abuse contact
@@ -1114,7 +1118,7 @@ Line-type/carrier labels may be stale or incomplete, particularly after number p
 
 ### Username Investigation Procedure
 
-#### Step 1: Wide Net - Maigret (2500+ sites)
+#### Step 1: Wide Net - Maigret (2500+ Sites)
 
 The numeric heading is retained for navigation; it is historical, not guaranteed coverage. Choose a bounded approved site set.
 
@@ -1122,7 +1126,7 @@ The numeric heading is retained for navigation; it is historical, not guaranteed
 maigret target_username --pdf --html --folderoutput ./username_results/
 ~~~
 
-#### Step 2: Fast Verification - Sherlock (400+ sites)
+#### Step 2: Fast Verification - Sherlock (400+ Sites)
 
 The numeric heading is historical. Enumeration supplies candidate matches, not identity verification.
 
@@ -1145,9 +1149,8 @@ For each discovered profile:
 4. **Connections**: friends, followers, group memberships
 5. **Activity**: frequency, language patterns, devices
 
----
-
-## Investigation Workflows
+<a id="investigation-workflows"></a>
+## 🔍 Investigation Workflows
 
 ### Workflow 1: Person Investigation
 
@@ -1322,9 +1325,8 @@ Document legitimate purpose and authority/consent, minimize bystander data and d
    └─> Archive case
 ~~~
 
----
-
-## Evidence Preservation & Chain of Custody
+<a id="evidence-preservation--chain-of-custody"></a>
+## 🧾 Evidence Preservation & Chain Of Custody
 
 ### Golden Rules
 
@@ -1409,9 +1411,8 @@ The following rows are synthetic layout examples. Truncated strings are not vali
 | 2025-01-15 10:30:00 UTC | Archive    | Scam homepage capture | abc123def...  | monolith    |
 | 2025-01-15 10:31:42 UTC | Screenshot | Login page            | 9f8e7d6...    | cutycapt    |
 
----
-
-## Abuse Reporting Workflow
+<a id="abuse-reporting-workflow"></a>
+## ⚔️ Abuse Reporting Workflow
 
 When evidence supports a report, use the responsible provider's published process. Separate observed facts from suspicion and request review rather than promising a takedown. Reports may disclose sources, identities or sensitive content; minimize and approve the information shared.
 
@@ -1425,7 +1426,7 @@ From your investigation, compile contacts for:
 - **Social media platform** abuse/trust & safety contacts
 - **Payment processor** (if money is involved - Stripe, PayPal, crypto exchange)
 
-### Step 2: Prepare the Report
+### Step 2: Prepare The Report
 
 Each report should include:
 
@@ -1484,9 +1485,8 @@ Verify the official jurisdiction and current route before submitting personal da
 | Australia | [Scamwatch](https://www.scamwatch.gov.au/) for scam reporting; check incident-specific police/cybercrime channels |
 | EU countries | Local/national police. [Europol says it does not take public crime reports directly](https://www.europol.europa.eu/report-a-crime); a CERT is a different incident-response role |
 
----
-
-## OSINT Best Practices & OPSEC
+<a id="osint-best-practices--opsec"></a>
+## 🏋️ OSINT Best Practices & OPSEC
 
 ### Operational Security (OPSEC)
 
@@ -1549,13 +1549,13 @@ There is no universal “VPN + Tor = maximum anonymity” recipe. Login identity
 ✅ Document confidence levels for findings
 ~~~
 
----
-
-## Legal & Ethical Considerations
+<a id="legal--ethical-considerations"></a>
+## ⚖️ Legal & Ethical Considerations
 
 ### Legal Framework
 
-#### **Computer Fraud and Abuse Act (CFAA) - US**
+<a id="computer-fraud-and-abuse-act-cfaa---us"></a>
+#### **Computer Fraud & Abuse Act (CFAA) - US**
 
 - The [CFAA statute and DOJ charging policy](https://www.justice.gov/jm/jm-9-48000-computer-fraud) concern unauthorized computer access and related conduct; public availability is not blanket legal permission.
 - Keep access within authorized scope and do not bypass authentication or access controls.
@@ -1567,7 +1567,7 @@ There is no universal “VPN + Tor = maximum anonymity” recipe. Login identity
 - Territorial scope under Article 3 depends on establishment and specified offering/monitoring activities, not simply every EU resident's data everywhere.
 - Assess lawful basis, minimization, retention, security and rights/exceptions in context (including Articles 5, 6 and 17); erasure is not an unconditional rule to delete all evidence.
 
-#### **Terms of Service (ToS)**
+#### **Terms Of Service (ToS)**
 
 - Respect website terms of service
 - Many sites prohibit scraping or automated collection
@@ -1618,9 +1618,8 @@ There is no universal “VPN + Tor = maximum anonymity” recipe. Login identity
 🚫 Doxxing for retaliation
 🚫 Invasion of privacy without justification
 
----
-
-## Resources & Learning
+<a id="resources--learning"></a>
+## 🎓 Resources & Learning
 
 Resource links are starting points, not endorsements or guarantees of live availability, pricing or legal suitability. No course, service or commercial subscription was purchased or evaluated during this review.
 
@@ -1722,11 +1721,10 @@ Resource links are starting points, not endorsements or guarantees of live avail
 - **Archive.today**: https://archive.is
 - **[Perma.cc project and service information](https://github.com/harvard-lil/perma#connect-with-permacc)**
 
----
+<a id="quick-reference-osint-tool-cheat-sheet"></a>
+## 🛠️ Quick Reference: OSINT Tool Cheat Sheet
 
-## Quick Reference: OSINT Tool Cheat Sheet
-
-Apply the version, scope, privacy and evidence qualifications in the full sections above. These examples are separate operations, not a run-all script. 
+Apply the version, scope, privacy and evidence qualifications in the full sections above. These examples are separate operations, not a run-all script.
 
 ### Email Investigation
 
@@ -1827,15 +1825,15 @@ modules search
 python3 sf.py -h
 ~~~
 
----
-
-## Review Sources & Validation Limits
+<a id="review-sources--validation-limits"></a>
+## ⚠️ Review Sources & Validation Limits
 
 Primary references are linked beside corrected behavior and diagrams. Tool/provider commands were checked against public documentation and source, not installed or exercised. Interfaces, dependencies, supported sources, rate limits and plans can change independently; retain the selected release/revision with any future record.
 
 This review does not certify runtime compatibility, exhaust every external link, establish legal authority for a particular investigation or guarantee evidentiary admissibility. Account matches, geolocation estimates, reputation labels, certificate/DNS links, metadata and blockchain clusters require corroboration. Repeated mirrors of one underlying record are not independent sources.
 
-## Credits & Acknowledgments
+<a id="credits--acknowledgments"></a>
+## 📚 Credits & Acknowledgments
 
 This OSINT guide incorporates knowledge, tools, and methodologies from the following individuals and organizations:
 
@@ -1884,9 +1882,8 @@ This OSINT guide incorporates knowledge, tools, and methodologies from the follo
 - **Awesome OSINT**: Curated list on GitHub
 - **OSINT Curious**: Community project and podcast
 
----
-
-## Legal Disclaimer
+<a id="legal-disclaimer"></a>
+## ⚖️ Legal Disclaimer
 
 ~~~
 ⚠️ IMPORTANT: Legal and Ethical Use Only
@@ -1916,11 +1913,10 @@ for misuse of the information or tools described herein.
 When in doubt, consult with legal counsel.
 ~~~
 
----
+<a id="contributing-to-this-guide"></a>
+## 🔍 Contributing To This Guide
 
-## Contributing to This Guide
-
-This OSINT guide is part of the **ULTIMATE CYBERSECURITY MASTER GUIDE** maintained by Pacific Northwest Computers (PNWC). 
+This OSINT guide is part of the **ULTIMATE CYBERSECURITY MASTER GUIDE** maintained by Pacific Northwest Computers (PNWC).
 
 To contribute:
 1. Submit issues or pull requests on GitHub

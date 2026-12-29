@@ -1,11 +1,12 @@
-# PCI DSS 4.0.1 — Scoping & Segmentation Field Guide
+# 💳 PCI DSS 4.0.1 — Scoping & Segmentation Field Guide
 
 _Reviewed: 18 November 2026 against PCI Security Standards Council (PCI SSC) FAQs and current guidance. This guide is a **planning and evidence collection reference**, not an assessment, compliance determination, or substitute for the current standard._
 
 > [!IMPORTANT]
 > **Scope is an evidence-based determination, not a diagram color or firewall label.** Record how payment account data is handled and which systems can affect it. Confirm reporting obligations and the applicable SAQ/ROC with the **acquirer, payment brand, or other compliance-accepting entity**, and engage a qualified security assessor (QSA) where appropriate. Do not upload real card data, customer network diagrams, internal IPs, live credentials, or unredacted provider agreements to this public repository.
 
-## Purpose & Use
+<a id="purpose--use"></a>
+## 🎯 Purpose
 
 Use this workflow to document PCI DSS scope for merchants or service providers, to review a proposed scope reduction, to evaluate outsourced checkout or IT support, and to prepare a defensible scoping record. Start with the [editable review template](pci-scope-review-template.md), the [PCI DSS framework overview](frameworks.md#pci-dss-401), and the [PCI SSC document library](https://www.pcisecuritystandards.org/document_library/).
 
@@ -15,7 +16,8 @@ Use this workflow to document PCI DSS scope for merchants or service providers, 
 
 *Conceptual scoping map, not a validated network topology. The same system may perform more than one role, and business processes, personnel, and physical media also matter.*
 
-## Terminology & The First Decision
+<a id="terminology--the-first-decision"></a>
+## 🔀 Terminology & The First Decision
 
 | Term | How to use it during discovery |
 |---|---|
@@ -33,7 +35,8 @@ The presence of a token, encrypted data, truncated PAN, or a hosted payment proc
 
 **Discovery rule:** Never collect live PAN or SAD merely to demonstrate that it exists. Use interviews, redacted configurations, approved data-discovery procedures and non-sensitive samples; store any necessary evidence in an access-controlled customer repository.
 
-## Classify The System & Service Boundary
+<a id="classify-the-system--service-boundary"></a>
+## ⚠️ Classify The System & Service Boundary
 
 Use this sequence for **each component and each trust relationship**, including cloud services, offsite personnel, and system-to-system credentials:
 
@@ -61,7 +64,8 @@ Use this sequence for **each component and each trust relationship**, including 
 
 **Important:** An ordinary IT support technician can affect security through privileged access even without seeing cardholder data. PCI SSC [FAQ 1579](https://www.pcisecuritystandards.org/faqs/1579/) and [FAQ 1580](https://www.pcisecuritystandards.org/faqs/1580/) address services that impact payment account data without directly handling it. The classification must still be based on the **specific service**; being an equipment reseller does not automatically establish TPSP status.
 
-## Segmentation & Modern Architecture
+<a id="segmentation--modern-architecture"></a>
+## 🏗️ Segmentation & Modern Architecture
 
 Segmentation can reduce the number of systems subject to assessment **only when the separation works and is verifiable**. It is not, by itself, a universal PCI DSS requirement and it does not excuse a security-impacting identity, remote support, hypervisor, logging or cloud control plane.
 
@@ -85,7 +89,8 @@ For each proposed out-of-scope zone, document the **source vantage**, destinatio
 
 Evidence record: change ticket; approved source/destination matrix; sanitized route/policy exports; tester identity and independence; method/date; observed failures/successes; exception list; immutable evidence references; remediation and retest.
 
-## Merchant Checkout & SAQ Eligibility — Avoid Common Shortcuts
+<a id="merchant-checkout--saq-eligibility--avoid-common-shortcuts"></a>
+## 🚫 Merchant Checkout & SAQ Eligibility — Avoid Common Shortcuts
 
 PCI DSS applicability, environment scope, and **which SAQ or ROC to submit** are related but different decisions. Contact the acquirer/payment brand or program manager; confirm the current SAQ's full eligibility criteria **before** selecting a form.
 
@@ -104,7 +109,8 @@ PCI DSS applicability, environment scope, and **which SAQ or ROC to submit** are
 
 For webpages and payment-page protection, separately evaluate **6.4.3** (payment-page script management) and **11.6.1** (change/tamper detection) *where applicable*. These were among the v4.x future-dated requirements effective from **31 March 2025**. Review specific eligibility and applicability instead of imposing a blanket statement on all hosted-redirect implementations.
 
-## Service Providers, Remote IT & Shared Responsibility
+<a id="service-providers-remote-it--shared-responsibility"></a>
+## 💼 Service Providers, Remote IT & Shared Responsibility
 
 The PCI SSC's **10 November 2026** [Understanding PCI DSS Service Providers guidance](https://blog.pcisecuritystandards.org/pci-ssc-publishes-new-guidance-on-understanding-pci-dss-third-party-service-providers) covers TPSPs whose services can impact the security of customer environments (for example managed network services, remote administration, hosting or backup), multi-tenant providers and nested providers, with examples of services that can and generally do not impact security. It also clarifies customer/TPSP evidence-sharing expectations alongside Requirements 12.8 and 12.9.
 
@@ -138,7 +144,8 @@ Use this service-boundary worksheet for an MSP, one-person IT consultant, break/
 
 Do not advertise a customer as **"PCI compliant"** merely because a processor or IT vendor has an AOC. The [PCI SSC evidence FAQ 1576](https://www.pcisecuritystandards.org/faqs/1576/) explains that the provider's assessment must actually cover the relevant contracted service.
 
-## Required Scope Review Cadence & Evidence
+<a id="required-scope-review-cadence--evidence"></a>
+## 🔭 Required Scope Review Cadence & Evidence
 
 | Relevant control | Scope-review action |
 |---|---|
@@ -166,7 +173,8 @@ PCI SSC [FAQ 1317](https://www.pcisecuritystandards.org/faqs/1317/) notes that s
 
 Start a fresh [fillable scoping template](pci-scope-review-template.md) for each client/assessment rather than copying any real details into the GitHub repository.
 
-## Common Errors & Corrective Questions
+<a id="common-errors--corrective-questions"></a>
+## 🩹 Common Errors & Corrective Questions
 
 | Shortcut that fails | Better question |
 |---|---|
@@ -179,7 +187,8 @@ Start a fresh [fillable scoping template](pci-scope-review-template.md) for each
 | "A script scanner or a small number of packets proves payment security." | Which evidence, negatives, source controls, requirements and independent review support the claim? |
 | "The hosted payment iframe is automatically SAQ A." | Do the current SAQ's payment-page, script and third-party eligibility conditions hold? |
 
-## Primary Sources & Version Notes
+<a id="primary-sources--version-notes"></a>
+## 📝 Primary Sources & Version Notes
 
 **Source verification date:** 18 November 2026. PCI SSC publishes the requirements, forms and supplementary guidance. The **current standard and SAQ eligibility criteria must be rechecked when used**; guidance may be updated without a change to this repository.
 

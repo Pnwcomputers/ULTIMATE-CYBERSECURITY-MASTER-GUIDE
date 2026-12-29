@@ -1,10 +1,15 @@
-# HTTP & External Link Classification
+# 🔗 HTTP & External Link Classification
 
 _Reviewed November 11, 2026 · This document describes classifications and corrected examples. It does **not** claim that every public URL was reachable or content-verified._
 
+## 🎯 Purpose
+
+Record how plain HTTP and external links are reviewed and classified.
+
 The [Link Check workflow](../../.github/workflows/link-check.yml) verifies relative paths and anchors on pull requests. Its online job runs on schedule/manual dispatch, flags 401/403/429 for follow-up instead of treating them as passing, and is **informational**. A green PR therefore does not certify vendor uptime, firmware maintenance, safe installer binaries, or current terms.
 
-## HTTP Reference Dispositions
+<a id="http-reference-dispositions"></a>
+## ♻️ HTTP Reference Dispositions
 
 | Reference Type | Example / Source | Action |
 |---|---|---|
@@ -19,7 +24,8 @@ The [Link Check workflow](../../.github/workflows/link-check.yml) verifies relat
 | Historic/invalid endpoint | Previously referenced `timetravel.mementoweb.org` | Replaced in [historical OSINT workflow](../../Tradecraft/osint-threat-intel.md) with Internet Archive's HTTPS CDX endpoint; document API rate limits and missing capture ambiguity |
 | Commercial/unlicensed HTTP API | Previously referenced the ip-api free HTTP endpoint | Removed from the remaining [OSINT investigation guide](../../OSINT/Playbook/investigation_guide.md); use TLS-only RDAP for allocation metadata, not physical geolocation |
 
-## Review A Public Link Completely
+<a id="review-a-public-link-completely"></a>
+## 🖼️ Review A Public Link Completely
 
 1. Identify whether it is a navigable public reference, a command/fixture string or simply a mention of a scheme; record exact path, line, URL and context.
 2. For public documentation, open the official HTTPS page and verify that it **actually** describes the cited function, product and version; confirm its publication/revision date and license.

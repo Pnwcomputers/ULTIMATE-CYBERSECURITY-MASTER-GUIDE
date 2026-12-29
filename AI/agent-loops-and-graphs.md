@@ -1,10 +1,5 @@
 # 🔁 Agent Loops, Graphs & Self-Improving Systems
 
-_Last reviewed: 2026-12-25_
-
-> [!WARNING]
-> **Unattended agents act with your permissions.** A loop repeats whatever it is allowed to do, including its mistakes. Start every loop read-only or on a scratch branch, give it a stop condition and a budget, and keep a person on any step that sends, publishes, deletes, deploys or spends. The security examples below are defensive or lab-scoped; test only systems you own or are authorized in writing to assess. See [LEGAL.md](../LEGAL.md).
-
 <div align="center">
 
 **What agent loops are, how to build one from an empty terminal, when a loop should become a graph, and worked examples for security, software, research and operations**
@@ -13,7 +8,12 @@ _Last reviewed: 2026-12-25_
 
 </div>
 
----
+_Last reviewed: 2026-12-25_
+
+**⚡ Jump to:** [11. Readiness Checklist](#️-11-readiness-checklist)
+
+> [!WARNING]
+> **Unattended agents act with your permissions.** A loop repeats whatever it is allowed to do, including its mistakes. Start every loop read-only or on a scratch branch, give it a stop condition and a budget, and keep a person on any step that sends, publishes, deletes, deploys or spends. The security examples below are defensive or lab-scoped; test only systems you own or are authorized in writing to assess. See [LEGAL.md](../LEGAL.md).
 
 **Prerequisites:** [Practical AI Usage](./ai-usage-interaction-guide.md) · [Milestones & Acceptance Criteria](./milestones-and-acceptance-criteria.md) · [Notes, Memory, Hooks & Automation](./notes-hooks-and-automation.md)
 
@@ -46,9 +46,25 @@ Run a loop where you review the end state instead of every step, and be able to 
 | Copy a working design | [Worked Examples](#7-worked-examples) |
 | Stop a loop from misbehaving | [Guardrails](#8-guardrails-budgets--human-gates) and [Failure Modes](#10-failure-modes--fixes) |
 
----
+## 📑 Table Of Contents
 
-## Where the Framing Comes From
+- [Where The Framing Comes From](#-where-the-framing-comes-from)
+- [1. What A Loop Is](#-1-what-a-loop-is)
+- [2. The Progression](#-2-the-progression)
+- [3. The Four Loop Types](#-3-the-four-loop-types)
+- [4. Build Order: From An Empty Terminal](#️-4-build-order-from-an-empty-terminal)
+- [5. When A Loop Becomes A Graph](#-5-when-a-loop-becomes-a-graph)
+- [6. Self-Improving Systems](#-6-self-improving-systems)
+- [7. Worked Examples](#-7-worked-examples)
+- [8. Guardrails, Budgets & Human Gates](#-8-guardrails-budgets--human-gates)
+- [9. A Tool-Agnostic Bounded Loop](#️-9-a-tool-agnostic-bounded-loop)
+- [10. Failure Modes & Fixes](#-10-failure-modes--fixes)
+- [11. Readiness Checklist](#️-11-readiness-checklist)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="where-the-framing-comes-from"></a>
+## 🤖 Where The Framing Comes From
 
 The line "95% of our engineers already run self-improving loops. The next move is graphs" circulates in reposted social media threads that attribute it to an unnamed Anthropic engineer and promote a community article, "Loops and Graphs: how to stop babysitting agents and only approve the last step." The speaker, the 95% figure and the "10 minutes from an empty terminal" claim have no primary source that this page could find. Treat the quote as a headline, not as data.
 
@@ -57,9 +73,8 @@ The substance behind it is documented. Anthropic's Claude Code team published [L
 > [!NOTE]
 > Loops and graphs do not replace prompting. Every node still runs on a prompt. What changes is where the prompt lives: in a skill, a hook, a schedule or a script that runs without you retyping it.
 
----
-
-## 1. What a Loop Is
+<a id="1-what-a-loop-is"></a>
+## 💻 1. What A Loop Is
 
 Anthropic defines loops as agents repeating cycles of work until a stop condition is met. One cycle is the agentic loop every coding agent already runs: gather context, take action, verify the result. Loop engineering is deciding, in advance, **what starts the next cycle and what ends the work**.
 
@@ -82,9 +97,8 @@ Write these six lines before a loop runs. If one is blank, the loop is not ready
 
 The stop condition is the part that matters most. An agent that judges its own work "done" stops early or never; a check it cannot argue with (a test, an exit code, a count) ends the loop at the right time.
 
----
-
-## 2. The Progression
+<a id="2-the-progression"></a>
+## 🤖 2. The Progression
 
 | Stage | What You Have | What You Still Do By Hand |
 |---|---|---|
@@ -96,9 +110,8 @@ The stop condition is the part that matters most. An agent that judges its own w
 
 Each stage is worth building only when the one before it works. A graph of unreliable loops fails faster and costs more than one unreliable loop.
 
----
-
-## 3. The Four Loop Types
+<a id="3-the-four-loop-types"></a>
+## 💻 3. The Four Loop Types
 
 ![Four columns compare turn-based, goal-based, time-based and proactive loops by trigger, stop condition, best use and the person's role](../assets/diagrams/ai-loop-types-trigger-and-stop.svg)
 
@@ -171,9 +184,8 @@ Cloud scheduled tasks (formerly routines) run on Anthropic-managed infrastructur
 
 A cloud task clones the repository each run and pushes its changes to `claude/`-prefixed branches. That is a useful default boundary: the loop proposes, a person merges.
 
----
-
-## 4. Build Order: From an Empty Terminal
+<a id="4-build-order-from-an-empty-terminal"></a>
+## 🛠️ 4. Build Order: From An Empty Terminal
 
 Each step makes the next one trustworthy. Skipping to step 6 is how loops burn tokens and produce nothing.
 
@@ -192,7 +204,7 @@ Each step makes the next one trustworthy. Skipping to step 6 is how loops burn t
 
 Start Claude Code in the repository and run `/init` to generate a starter `CLAUDE.md`. Keep it short: build and test commands, conventions the agent keeps missing, and paths it must not touch. A loop reads this file every cycle, so every wrong line is repeated every cycle.
 
-### Step 2: The Check as a Skill
+### Step 2: The Check As A Skill
 
 A skill is a folder with a `SKILL.md`. Project skills live in `.claude/skills/<skill-name>/SKILL.md`; personal ones in `~/.claude/skills/<skill-name>/SKILL.md`. Only `description` is recommended; Claude uses it to decide when to load the skill.
 
@@ -294,9 +306,8 @@ Move it to `/schedule` when it must run without your machine, and attach an API 
 
 Graphs and the learning edge are covered in [Section 5](#5-when-a-loop-becomes-a-graph) and [Section 6](#6-self-improving-systems).
 
----
-
-## 5. When a Loop Becomes a Graph
+<a id="5-when-a-loop-becomes-a-graph"></a>
+## 💻 5. When A Loop Becomes A Graph
 
 A loop has one return path. A graph has nodes (bounded agents or loops) and edges (what each node hands the next). The test for every "and then" in a plan: **does the next step actually read the previous step's output?** If not, the two steps are independent and a straight line is making one wait on the other for nothing.
 
@@ -320,7 +331,7 @@ A loop has one return path. A graph has nodes (bounded agents or loops) and edge
 | Learning | A lesson for the next run | Lands as a reviewed diff, never a silent edit |
 | Human gate | A decision | Place it at the highest-consequence, least-reversible step |
 
-### Graphs in Claude Code: Dynamic Workflows
+### Graphs In Claude Code: Dynamic Workflows
 
 A dynamic workflow is a JavaScript script Claude writes for the task; a runtime executes it in the background and only the final result enters the conversation. Workflows are available on paid plans and through the API and supported cloud providers; on Pro they are turned on from the Dynamic workflows row in `/config`. Ask for one in plain words or with the `ultracode` keyword:
 
@@ -382,9 +393,8 @@ Documented constraints that shape the design:
 
 A stopped or failed `agent()` resolves to `null`, which is why the example filters results before using them. Pilot every workflow on one directory first; a fan-out multiplies both the work and the bill.
 
----
-
-## 6. Self-Improving Systems
+<a id="6-self-improving-systems"></a>
+## 🤖 6. Self-Improving Systems
 
 "Self-improving" does not mean the model retrains itself. The weights stay fixed. The system improves when a failure is turned into a durable change that the next run reads. Anthropic's guidance is the same in one line: when a result fails, encode the fix into the system so future iterations benefit.
 
@@ -401,7 +411,7 @@ A stopped or failed `agent()` resolves to `null`, which is why the example filte
 | Stopped at "good enough" | The `/goal` condition or Stop hook | The stop rule was vague |
 | Spent tokens rediscovering the same context | A progress file the loop updates | State belongs outside the context window |
 
-### Keep the Learning Edge Reviewed
+### Keep The Learning Edge Reviewed
 
 A loop that edits its own instructions is a loop that anything it reads can try to instruct. A ticket, web page, log line or dependency README can contain text written to look like guidance. Rules:
 
@@ -412,9 +422,8 @@ A loop that edits its own instructions is a loop that anything it reads can try 
 
 See [Context Engineering & Memory Management](./context-engineering-and-memory.md) for memory-poisoning defenses and [AI Evaluation & Regression Testing](./ai-evaluation-and-regression-testing.md) for fixtures.
 
----
-
-## 7. Worked Examples
+<a id="7-worked-examples"></a>
+## 🧪 7. Worked Examples
 
 Each example names the loop type, the command or prompt, the stop condition and the human gate. Paths, hosts and repository names are placeholders.
 
@@ -498,9 +507,8 @@ Agreement between agents that read the same wrong source is not verification. As
 
 The pattern across all of them: the loop **drafts, labels, reports and proposes**. Sending, merging, deleting and paying stay with a person until the loop has a track record on that exact task.
 
----
-
-## 8. Guardrails, Budgets & Human Gates
+<a id="8-guardrails-budgets--human-gates"></a>
+## 👥 8. Guardrails, Budgets & Human Gates
 
 | Control | How |
 |---|---|
@@ -517,9 +525,8 @@ The pattern across all of them: the loop **drafts, labels, reports and proposes*
 
 Approval on every step is a weak control. Prompts that arrive constantly tend to get approved without being read, so a gate on every action protects little. Put fewer gates in better places. Depth on each control: [MCP, Tool Integration & Secure Permissions](./mcp-tooling-and-permissions.md), [Agent Threat Modeling & Security](./agent-threat-modeling-and-security.md), [Agent Reliability & Failure Recovery](./agent-reliability-and-recovery.md) and [Model Selection, Routing & Cost Management](./model-routing-and-cost-management.md).
 
----
-
-## 9. A Tool-Agnostic Bounded Loop
+<a id="9-a-tool-agnostic-bounded-loop"></a>
+## 🛠️ 9. A Tool-Agnostic Bounded Loop
 
 The contract does not depend on Claude Code. This Bash harness wraps any agent command that accepts a prompt as its last argument, including a local model runner. It verifies before it acts, stops on success, stops when the failure output stops changing, and stops at a round budget.
 
@@ -594,9 +601,8 @@ exit 2
 
 Run it on a branch, with the agent's own permissions already restricted. The harness bounds how long the agent runs; it does not limit what the agent can do while it runs.
 
----
-
-## 10. Failure Modes & Fixes
+<a id="10-failure-modes--fixes"></a>
+## 🩹 10. Failure Modes & Fixes
 
 | Symptom | Likely Cause | Fix |
 |---|---|---|
@@ -612,9 +618,8 @@ Run it on a branch, with the agent's own permissions already restricted. The har
 | Scheduled loop silently stopped | Session closed, task expired or machine slept | Use a cloud or Desktop scheduled task for anything that must keep running |
 | Acted on text inside a ticket or page | Untrusted input treated as instruction | Say it is data; restrict tools; keep consequences behind a gate |
 
----
-
-## 11. Readiness Checklist
+<a id="11-readiness-checklist"></a>
+## ☑️ 11. Readiness Checklist
 
 - [ ] The stop condition is one sentence and names the command that proves it.
 - [ ] There is a turn, time or dollar ceiling.
@@ -626,8 +631,6 @@ Run it on a branch, with the agent's own permissions already restricted. The har
 - [ ] The irreversible step has a named human approver.
 - [ ] One run was watched end to end before it was scheduled.
 - [ ] Someone knows how to stop it, and has tried.
-
----
 
 <a id="references"></a>
 ## 📚 References

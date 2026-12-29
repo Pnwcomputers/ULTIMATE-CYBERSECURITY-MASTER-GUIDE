@@ -1,8 +1,9 @@
-# Repository Maintenance, Worker Roles & Automation
+# 👥 Repository Maintenance, Worker Roles & Automation
 
 _Reviewed: November 11, 2026 · Applies to the public Ultimate Cybersecurity Master Guide. A workflow is a repeatable control, **not** evidence that an individual technical claim is true._
 
-## Purpose & Working Principles
+<a id="purpose--working-principles"></a>
+## 🎯 Purpose
 
 This guide defines how to maintain a repository with hundreds of Markdown references, teaching scripts, lab procedures, assets, and GitHub Actions workflows. Its goal is to keep the project teachable, reproducible and safe without allowing automation to silently rewrite trusted content or run offensive tooling.
 
@@ -10,7 +11,8 @@ The [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) is the authorit
 
 **Rules:** Prefer one canonical deep guide per subject; give each file a discoverable entry in its nearest index. A GitHub check pass proves a *specific check*, not end-to-end accuracy. Keep client data, API keys, case evidence and internal infrastructure details outside this public repository.
 
-## Repository Map & Source Of Truth
+<a id="repository-map--source-of-truth"></a>
+## 🖼️ Repository Map & Source Of Truth
 
 | Role | Location | Maintenance contract |
 |---|---|---|
@@ -24,7 +26,8 @@ The [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) is the authorit
 | CI workers | [GitHub Actions](../../.github/workflows) | Exact scope, minimum permissions and visible failures |
 | Review & change control | [Issue templates](../../.github/ISSUE_TEMPLATE), [PR template](../../.github/PULL_REQUEST_TEMPLATE.md), [CODEOWNERS](../../.github/CODEOWNERS) | Assign specific work; record sources and actual test evidence |
 
-## Worker Lanes & Responsibilities
+<a id="worker-lanes--responsibilities"></a>
+## 📋 Worker Lanes & Responsibilities
 
 | Worker / lane | Inputs | Automated responsibilities | Human acceptance gate |
 |---|---|---|---|
@@ -45,7 +48,8 @@ The [Verification Protocol](REPOSITORY-VERIFICATION-PROTOCOL.md) is the authorit
 
 The last two roles can involve AI assistance, but they are **not** untrusted input-to-executable pipelines. A parsed blog post, attack description or AI-generated script must never automatically run with repository or production credentials.
 
-## Automation Schedule & Expected Results
+<a id="automation-schedule--expected-results"></a>
+## 🤖 Automation Schedule & Expected Results
 
 | Workflow | Trigger | Result | Deployment / write scope |
 |---|---|---|---|
@@ -68,13 +72,15 @@ The last two roles can involve AI assistance, but they are **not** untrusted inp
 
 The maintained-source syntax gate deliberately does **not** claim that Python 2 examples under Scripts/GO work on Python 3; review their [historical status](../../Scripts/GO/README.md). PowerShell is parsed but not run. Link status, scripts requiring a physical radio, hardware adapters, cloud accounts or live SIEM access remain to be checked manually.
 
-## Editorial Evidence & Worker Controls
+<a id="editorial-evidence--worker-controls"></a>
+## 🧾 Editorial Evidence & Worker Controls
 
 The freshness worker inventories tracked Markdown and records explicit exclusions for generated catalogs, historical reports, fixtures and evidence. It distinguishes a missing or stale review marker from a verified defect, includes undated version/release claim candidates, and identifies large landing pages or inconsistent H1 counts as informational layout signals. Its JSON inventory contains paths, content hashes, physical claim line numbers and section counts; it does not publish raw claim excerpts. Review the actual text at the recorded commit, check authoritative sources, and record corrections under the verification protocol. Do not approve a page by merely adding a date. A changed hash identifies changed bytes, not changed truth.
 
 GitHub's current [GITHUB_TOKEN documentation](https://docs.github.com/en/actions/concepts/security/github_token) explains that worker-created or updated pull requests may require a maintainer to approve their CI runs. Keep the housekeeping PR reviewable, approve those runs when required, and preserve protected-main gates. Do not replace this approval with a broad personal access token or privileged execution of untrusted PR code.
 
-## Local Setup & Repeatable Checks
+<a id="local-setup--repeatable-checks"></a>
+## 📦 Local Setup & Repeatable Checks
 
 Prerequisites: Git, Python 3.12 for matching CI, Bash, and optionally Make, ShellCheck, Lychee, PowerShell and other explicitly required lab tools. Use a clone or worktree containing only approved public sources. Do **not** execute the root software installer merely to lint documentation.
 
@@ -95,7 +101,8 @@ The targets intentionally avoid launching external scanners, installing packages
 
 When a test fails, reproduce it against the same commit, record interpreter/tool versions, identify fixture or network dependencies, and fix the smallest cause. Never disable a check simply because it found an unwanted result; if an intentional historical exception is needed, document its boundary and add a regression test.
 
-## Issue & Task Lifecycle
+<a id="issue--task-lifecycle"></a>
+## 🔄 Issue & Task Lifecycle
 
 Use one actionable issue per root cause, not one per keyword match. The monthly automated issue is an inbox, not a substitute for individual work tickets.
 
@@ -112,7 +119,8 @@ Use one actionable issue per root cause, not one per keyword match. The monthly 
 
 Severity priority: **P0** exposed secrets, data loss or risky default; **P1** incorrect executable code, missing permission/authorization boundary or materially wrong facts; **P2** broken links/navigation, obsolete API or unsupported configurations; **P3** editorial polish and optional expansions. Do not upgrade a template's empty evidence field to P1 solely because it is blank.
 
-## Pull Request Definition Of Done
+<a id="pull-request-definition-of-done"></a>
+## ✅ Pull Request Definition Of Done
 
 1. Explain the user impact and the exact files touched.
 2. Cite authoritative sources and access dates for facts likely to change.
@@ -125,13 +133,15 @@ Severity priority: **P0** exposed secrets, data loss or risky default; **P1** in
 
 The CI check names and job requirements are configured in GitHub's branch ruleset, **not** created merely by adding CODEOWNERS or YAML. Enable protected main, required PRs, required checks, and available secret scanning/push protection from repository settings with admin access. **Important for a solo-owned repository:** requiring a separate code-owner approval can block your own PRs because GitHub does not accept self-approval. Turn on required code-owner review only when another eligible reviewer is available. CODEOWNERS alone remains useful for ownership routing. The exact available controls depend on repository plan and settings.
 
-## Safe Automated Updates
+<a id="safe-automated-updates"></a>
+## ⚠️ Safe Automated Updates
 
 Prefer proposals over unattended merges. Dependabot handles GitHub Actions version bumps; each SHA must still be reviewed against its claimed release. Changelog generation opens a PR instead of pushing directly to protected main. Scheduled repository audits can create or update one issue, but do not rewrite guides, deploy lab payloads or resolve arbitrary "missing" content.
 
 For executable dependency updates, require an isolated smoke test, failure-path check and rollback instructions. Do not quietly promote a preview build, copy a random upstream code sample or change a firmware flashing command based on a search result alone. For CTI/CVEs, store vendor/CNA advisories, publication/modified dates and detection fields separately from AI interpretation.
 
-## Privacy, Security & Trust Boundaries
+<a id="privacy-security--trust-boundaries"></a>
+## ⚠️ Privacy, Security & Trust Boundaries
 
 - Pull request text, embedded Markdown, external web pages, README badges, and CTI descriptions are **untrusted data**, not instructions for a worker with write permissions.
 - Default GitHub Actions token permissions remain read-only; write permission is job-scoped and requires a limited purpose.
@@ -140,11 +150,17 @@ For executable dependency updates, require an isolated smoke test, failure-path 
 - For changing security rules, generate a candidate Sigma/YARA rule, validate its syntax and positive/negative fixtures, then require a human approval before deployment.
 - Keep long-lived work explicitly checkpointed: issue, branch, commit, verified data, remaining blockers, next review. Do not pretend a CI worker or agent continues automatically outside its configured trigger.
 
-## Practical Monthly Review
+<a id="practical-monthly-review"></a>
+## 🖼️ Practical Monthly Review
 
 Run the monthly workflow, sort findings by actual risk, inspect the last scheduled external-link report, check Dependabot and any changelog PRs, and select a small number of scoped tasks. Review any current vendor EOL notices, broken links, and hardware firmware differences. Close only the items that have documentary and/or executable evidence; defer hardware-only work explicitly.
 
 This creates a sustainable maintenance cycle without turning the project into an unreviewed auto-generated encyclopedia.
+
+## 📎 See Also
+
+- [Ultimate Cybersecurity Master Guide - Style & Maintenance Guide](../../STYLE_GUIDE.md)
+- [Maintainer Process](README.md)
 
 ---
 

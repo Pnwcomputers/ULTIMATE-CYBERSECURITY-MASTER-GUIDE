@@ -4,9 +4,12 @@
 
 **Prerequisites:** basic programming in any language. Byte-level ideas from [Hexadecimal & Binary Data Analysis](../../Algorithms/hexadecimal-and-binary-analysis.md) help with the parsing examples.
 
+## 🎯 Purpose
+
 This guide covers the parts of Rust that matter most for security work: how the ownership model removes memory-safety bugs, how types make failure explicit, and where the guarantees stop.
 
-## What Rust Is
+<a id="what-rust-is"></a>
+## 💻 What Rust Is
 
 Rust compiles ahead of time to native code. It has no garbage collector and no mandatory runtime, so it fits the places C and C++ have traditionally held: kernels, firmware, parsers, network daemons and CLI tools.
 
@@ -14,7 +17,8 @@ Rust compiles ahead of time to native code. It has no garbage collector and no m
 - **Editions:** opt-in language revisions (2015, 2018, 2021, 2024) that a crate selects in `Cargo.toml`. Crates on different editions interoperate. The 2024 edition was stabilized in [Rust 1.85.0](https://blog.rust-lang.org/2025/02/20/Rust-1.85.0/), and it tightened several `unsafe` rules (see [Unsafe Rust](#unsafe-rust-the-escape-hatch)).
 - **Toolchain:** [rustup](https://rustup.rs/) installs and updates `rustc`, `cargo`, `clippy` (lints) and `rustfmt` (formatting).
 
-## Why Memory Safety Matters
+<a id="why-memory-safety-matters"></a>
+## ⚠️ Why Memory Safety Matters
 
 Memory-safety bugs (use-after-free, buffer overflows, out-of-bounds reads and data races) have been a major source of serious vulnerabilities in particular large C and C++ codebases. The following are project-specific historical observations, not a universal or current industry-wide percentage:
 
@@ -37,7 +41,8 @@ Government guidance has followed the data:
 > [!TIP]
 > Most organizations do not rewrite everything. The Android results come mainly from writing **new** code in memory-safe languages while older C/C++ ages and gets fixed. A realistic roadmap targets new components, parsers of untrusted input and network-facing services first.
 
-## Ownership, Borrowing & Lifetimes
+<a id="ownership-borrowing--lifetimes"></a>
+## 💻 Ownership, Borrowing & Lifetimes
 
 ![Six Rust rules with examples and the bug class each prevents, plus what Rust does not prevent](../../assets/diagrams/rust-ownership-borrowing-rules.svg)
 
@@ -63,7 +68,8 @@ fn main() {
 
 In C, the equivalent (`free(p); use(p);`) compiles and becomes a security bug. Rust turns the bug into a build failure. The rule about one writer at a time also rules out iterator invalidation and, across threads, data races.
 
-## Types That Encode Security Decisions
+<a id="types-that-encode-security-decisions"></a>
+## 🛡️ Types That Encode Security Decisions
 
 Rust has no null pointers and no exceptions. Absence is `Option<T>`, failure is `Result<T, E>`, and `match` must handle every case. That makes "forgot to check the error" a compile-time problem instead of a runtime one.
 
@@ -112,7 +118,8 @@ fn main() {
 
 The `?` operator returns early with the error. Use it in place of `.unwrap()`, which panics and ends the program if the value is missing (see [panics as an availability bug](./secure-rust-development.md#panics-are-availability-bugs)).
 
-## Fearless Concurrency: Send & Sync
+<a id="fearless-concurrency-send--sync"></a>
+## 💻 Fearless Concurrency: Send & Sync
 
 The marker traits `Send` (may move to another thread) and `Sync` (may be shared between threads) are checked by the compiler. Sharing a plain counter between threads does not compile. A shared `Arc<Mutex<_>>` or an atomic does ([Book, chapter 16](https://doc.rust-lang.org/book/ch16-00-concurrency.html)):
 
@@ -143,7 +150,8 @@ fn main() {
 
 Rust prevents **data races**. It does not prevent **deadlocks** or higher-level race conditions such as time-of-check to time-of-use (TOCTOU) on files.
 
-## Unsafe Rust: The Escape Hatch
+<a id="unsafe-rust-the-escape-hatch"></a>
+## 💻 Unsafe Rust: The Escape Hatch
 
 Inside an `unsafe` block, Rust allows five extra operations ([Book: Unsafe Rust](https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html)):
 
@@ -162,7 +170,8 @@ Facts worth knowing:
 - **Projects without `unsafe`:** a crate can refuse unsafe code entirely with `#![forbid(unsafe_code)]`. The [labs](./labs/README.md) do this through a workspace lint.
 - **Further reading:** review guidance is in the [Rustonomicon](https://doc.rust-lang.org/nomicon/) and in [Secure Rust Development](./secure-rust-development.md#unsafe-code-policy).
 
-## Memory Safety: What Rust Prevents & What It Does Not
+<a id="memory-safety-what-rust-prevents--what-it-does-not"></a>
+## ⚠️ Memory Safety: What Rust Prevents & What It Does Not
 
 | Bug Class | Safe Rust | Notes & Sources |
 |---|---|---|
@@ -189,7 +198,8 @@ Real examples that keep expectations honest:
 
 Keep the toolchain updated: standard-library fixes reach you only through a new `rustc` release.
 
-## Install & First Project
+<a id="install--first-project"></a>
+## 📦 Install & First Project
 
 ```bash
 rustup update stable
@@ -212,7 +222,8 @@ cargo build --release  # optimized binary in target/release/
 
 On Windows, rustup prompts for the Microsoft C++ build tools on first install. The `x86_64-pc-windows-gnu` target is an alternative.
 
-## Learning Path & References
+<a id="learning-path--references"></a>
+## 🎓 Learning Path & References
 
 | Step | Guide / Activity |
 |---|---|

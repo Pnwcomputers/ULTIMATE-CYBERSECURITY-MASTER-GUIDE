@@ -1,8 +1,8 @@
 # 🧱 OpenSCAD Fundamentals: Shapes, Transforms & Booleans
 
-_Last reviewed: 2026-11-14_
-
 *Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+_Last reviewed: 2026-11-14_
 
 **Navigate:** [OpenSCAD Hub](./README.md) · **Fundamentals** · [Project Structure](./02-project-structure.md) · [Mockups & Fit Checks](./03-mockups-and-fit-checks.md) · [GPS Cradle Tutorial](./04-tutorial-gps-cradle.md) · [Design for Printing](./05-design-for-printing.md) · [Shortcuts](./06-keyboard-shortcuts.md) · [Mechanical Movements](./07-mechanical-movements.md)
 
@@ -16,27 +16,25 @@ Everything you need from the OpenSCAD language to build functional parts: the ed
 
 *Figure — The shapes illustrate the modeling sequence; verify real dimensions and mesh geometry before fabrication.*
 
----
-
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-1. [The Editor Workflow](#the-editor-workflow)
-2. [Units, Axes & Resolution](#units-axes--resolution)
-3. [3D Primitives](#3d-primitives)
-4. [2D Shapes & Extrusion](#2d-shapes--extrusion)
-5. [Transformations](#transformations)
-6. [Boolean Operations](#boolean-operations)
-7. [Hull, Offset & Minkowski](#hull-offset--minkowski)
-8. [Variables, Modules & Functions](#variables-modules--functions)
-9. [Loops, Conditionals & Lists](#loops-conditionals--lists)
-10. [Debug Modifiers & Color](#debug-modifiers--color)
-11. [echo() & assert()](#echo--assert)
-12. [Common Gotchas](#common-gotchas)
+- [The Editor Workflow](#-the-editor-workflow)
+- [Units, Axes & Resolution](#️-units-axes--resolution)
+- [3D Primitives](#️-3d-primitives)
+- [2D Shapes & Extrusion](#️-2d-shapes--extrusion)
+- [Transformations](#️-transformations)
+- [Boolean Operations](#-boolean-operations)
+- [Hull, Offset & Minkowski](#️-hull-offset--minkowski)
+- [Variables, Modules & Functions](#️-variables-modules--functions)
+- [Loops, Conditionals & Lists](#-loops-conditionals--lists)
+- [Debug Modifiers & Color](#-debug-modifiers--color)
+- [echo() & assert()](#️-echo--assert)
+- [Common Gotchas](#-common-gotchas)
+- [See Also](#-see-also)
 
----
-
-## The Editor Workflow
+<a id="the-editor-workflow"></a>
+## 🔄 The Editor Workflow
 
 | Key | Action | When To Use It |
 |---|---|---|
@@ -54,9 +52,8 @@ Full list: [Keyboard & Mouse Cheat Sheet](./06-keyboard-shortcuts.md).
 > [!NOTE]
 > **Which version?** The last formal release is still **2021.01**. The project's download page offers **development snapshots** (nightly builds) and recommends enabling the newer **Manifold** geometry engine in Preferences for a large speed-up; in recent snapshots it is already the default (Preferences → Advanced → 3D Rendering → Backend; `--backend=manifold` on the command line). Everything in this guide works on both. On Linux the nightly package (`openscad-nightly`) installs alongside the release. As of December 2026, the project's latest tagged release candidate is **OpenSCAD 2026.11-RC1** (superseding RC0). A release candidate is for wider testing, not a stable release; check the [official downloads page](https://openscad.org/downloads.html) for current stable and prerelease builds.
 
----
-
-## Units, Axes & Resolution
+<a id="units-axes--resolution"></a>
+## 🖨️ Units, Axes & Resolution
 
 - **Units are unitless numbers.** Every slicer reads STL numbers as **millimeters**, so design in millimeters.
 - **Right-handed axes:** X = red, Y = green, Z = blue (up). Decide what each axis *means* for your part before writing code (the tutorial puts the handset's long axis on Y and its screen on +Z).
@@ -77,9 +74,8 @@ cylinder(d = 6.6, h = 2, $fn = 6); // a hexagon: per-call override
 > [!TIP]
 > A global `$fa = 6; $fs = 0.4;` scales nicely (small holes get few sides, big arcs get many). Use `$fn` when you need an exact polygon, such as a 6-sided nut trap.
 
----
-
-## 3D Primitives
+<a id="3d-primitives"></a>
+## 🖨️ 3D Primitives
 
 ```openscad
 cube([20, 10, 5]);                        // corner at the origin
@@ -97,9 +93,8 @@ Hexagonal nut trap: a cylinder with six sides. Across-flats `af` converts to cir
 module nut_trap(af = 5.5, h = 2.5) cylinder(d = af / cos(30), h = h, $fn = 6);
 ```
 
----
-
-## 2D Shapes & Extrusion
+<a id="2d-shapes--extrusion"></a>
+## 🖨️ 2D Shapes & Extrusion
 
 Most good OpenSCAD parts are **drawn in 2D, then extruded**. 2D is faster, easier to offset and easier to reason about.
 
@@ -128,9 +123,8 @@ linear_extrude(height = 3)
 rotate_extrude($fn = 96) polygon([[0,0], [12,0], [12,8], [9,12], [0,12]]);
 ```
 
----
-
-## Transformations
+<a id="transformations"></a>
+## 🖨️ Transformations
 
 ```openscad
 translate([x, y, z]) child();   // move
@@ -156,9 +150,8 @@ The illustration shows the geometry from above. The dashed outline marks the sta
 > [!TIP]
 > Use `mirror()` for left/right pairs instead of negating numbers. The tutorial builds one PCB latch and mirrors it: `mirror([s < 0 ? 1 : 0, 0, 0])` gives the left copy when `s = -1`.
 
----
-
-## Boolean Operations
+<a id="boolean-operations"></a>
+## 🔄 Boolean Operations
 
 ```openscad
 union()        { a(); b(); }  // add (implicit when you just list children)
@@ -180,9 +173,8 @@ difference() {
 > [!WARNING]
 > Never let a cutting tool end exactly on a face. Overshoot by at least `0.01`–`1` mm (the `-1` and `h = 4` above). Coincident faces make preview flicker ("z-fighting") and can leave paper-thin skins in the STL.
 
----
-
-## Hull, Offset & Minkowski
+<a id="hull-offset--minkowski"></a>
+## 🖨️ Hull, Offset & Minkowski
 
 | Tool | Works On | Use It For |
 |---|---|---|
@@ -201,9 +193,8 @@ offset(delta = -2) plan();               // a lip that overlaps the edge by 2 mm
 
 The tutorial's whole sleeve, pod and lid come from one outline grown and shrunk with `offset()`. Change the handset width and every wall follows.
 
----
-
-## Variables, Modules & Functions
+<a id="variables-modules--functions"></a>
+## ⚙️ Variables, Modules & Functions
 
 ```openscad
 wall = 1.8;                 // a variable (actually a constant)
@@ -237,9 +228,8 @@ function ring(n, r) = [for (i = [0 : n - 1]) let(a = 360 * i / n) [r * cos(a), r
 polygon(ring(6, 10));
 ```
 
----
-
-## Loops, Conditionals & Lists
+<a id="loops-conditionals--lists"></a>
+## 💻 Loops, Conditionals & Lists
 
 ```openscad
 for (x = [0 : 10 : 40]) translate([x, 0, 0]) cube(5);       // range start:step:end
@@ -256,9 +246,8 @@ echo(len(pts), pts[2], pts[2][1]);                           // 6, [20, 4], 4
 > [!NOTE]
 > `for` makes an implicit **union** of its iterations. If you need each iteration as a separate child (for example inside `intersection()`), use `intersection_for()` or restructure.
 
----
-
-## Debug Modifiers & Color
+<a id="debug-modifiers--color"></a>
+## 🩹 Debug Modifiers & Color
 
 | Prefix | Name | Effect In Preview (F5) | Effect In Render/Export |
 |---|---|---|---|
@@ -280,9 +269,8 @@ difference() {
 > [!WARNING]
 > In some development snapshots, `color()` can override the `%` transparency (reported upstream as issue #6310, slated for a fix before the next release). If a ghost turns solid, give it a color with alpha instead, as the tutorial's `tembed_mock()` does with `color("Ivory", 0.55)`.
 
----
-
-## echo() & assert()
+<a id="echo--assert"></a>
+## 🖨️ echo() & assert()
 
 `echo()` prints values to the console. `assert(condition, "message")` **stops the build** with your message when a rule is broken. Assertions are how you encode "this must fit" so a bad parameter fails loudly instead of printing a part that does not fit.
 
@@ -293,9 +281,8 @@ assert(pcb_end + 2.54 < sma_y - sma_keepout / 2,
 echo(str("Tab strain = ", round(strain * 1000) / 10, " %"));
 ```
 
----
-
-## Common Gotchas
+<a id="common-gotchas"></a>
+## 🚫 Common Gotchas
 
 | Symptom | Cause | Fix |
 |---|---|---|
@@ -306,8 +293,6 @@ echo(str("Tab strain = ", round(strain * 1000) / 10, " %"));
 | Part appears, but export is empty | Everything is `%` or `*` | Remove modifiers from printable geometry |
 | A variable "ignores" your change | Assigned twice; the last assignment wins | Search the file (and included files) for the name |
 | `include` runs unexpected geometry | `include` executes top-level code | Use `use <file>` for libraries ([Project Structure](./02-project-structure.md#include-vs-use)) |
-
----
 
 <a id="see-also"></a>
 ## 📎 See Also

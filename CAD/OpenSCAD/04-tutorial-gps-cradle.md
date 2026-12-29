@@ -1,18 +1,16 @@
 # 🛰️ Tutorial: T-Embed CC1101 Sleeve With GT-U7 GPS Pod
 
-_Last reviewed: 2026-11-14_
-
 *Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
-
-**Navigate:** [OpenSCAD Hub](./README.md) · [Fundamentals](./01-fundamentals.md) · [Project Structure](./02-project-structure.md) · [Mockups & Fit Checks](./03-mockups-and-fit-checks.md) · **GPS Cradle Tutorial** · [Design for Printing](./05-design-for-printing.md) · [Shortcuts](./06-keyboard-shortcuts.md) · [Mechanical Movements](./07-mechanical-movements.md)
-
-**Prerequisites:** [Fundamentals](./01-fundamentals.md) and a skim of [Mockups & Fit Checks](./03-mockups-and-fit-checks.md).
 
 <p align="center">
   <img src="./images/gps-cradle-assembly.png" alt="Finished GPS cradle assembly: blue sleeve holding a ghosted T-Embed handset, GPS pod below with an SMA bulkhead and an exploded snap-on lid" width="700"/>
 </p>
 
-![Conceptual side section showing the handset-back datum, sleeve above z = 0, GPS pod below it in negative Z, QWIIC cable route, board clips, SMA bulkhead, and separate lid; not to scale](./images/gps-cradle-coordinate-section.svg)
+_Last reviewed: 2026-11-14_
+
+**Navigate:** [OpenSCAD Hub](./README.md) · [Fundamentals](./01-fundamentals.md) · [Project Structure](./02-project-structure.md) · [Mockups & Fit Checks](./03-mockups-and-fit-checks.md) · **GPS Cradle Tutorial** · [Design for Printing](./05-design-for-printing.md) · [Shortcuts](./06-keyboard-shortcuts.md) · [Mechanical Movements](./07-mechanical-movements.md)
+
+**Prerequisites:** [Fundamentals](./01-fundamentals.md) and a skim of [Mockups & Fit Checks](./03-mockups-and-fit-checks.md).
 
 ## 🎯 Purpose
 
@@ -31,34 +29,32 @@ Along the way you will mock up every piece of hardware and prove it fits with gh
 > [!NOTE]
 > This example is a cleaned-up, fully parametric rebuild of the "v4" cradle concept. It is **verified in software only**: it renders, exports and passes its clash test and assertions in OpenSCAD 2021.01. Dimensions marked "measure yours" are vendor or estimated values. Print the [test coupons](#step-15-test-coupons-print-orientation--export) before the full body.
 
----
+![Conceptual side section showing the handset-back datum, sleeve above z = 0, GPS pod below it in negative Z, QWIIC cable route, board clips, SMA bulkhead, and separate lid; not to scale](./images/gps-cradle-coordinate-section.svg)
 
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-| Step | Topic | Techniques |
-|---|---|---|
-| [0](#step-0-get-the-files) | Get the files | Project layout, `tutorial_steps.scad` |
-| [1](#step-1-measure--record-the-hardware) | Measure & record the hardware | Parameter groups, source comments |
-| [2](#step-2-choose-a-coordinate-system) | Choose a coordinate system | Datums, axis meaning |
-| [3](#step-3-draw-the-2d-plans) | Draw the 2D plans | `hull()`, `offset()`, the offset ladder |
-| [4](#step-4-mock-up-the-hardware) | Mock up the hardware | Proxy modules, local frames |
-| [5](#step-5-build-the-sleeve) | Build the sleeve | `slab()`, `difference()`, lips |
-| [6](#step-6-cut-the-port-window--cable-groove) | Port window & cable groove | `#` debug cutters, rounded slots |
-| [7](#step-7-add-the-gps-pod) | GPS pod shell | Hollow slabs, derived Z levels |
-| [8](#step-8-sma-bulkhead-hole-with-a-d-flat) | SMA bulkhead hole | D-flat anti-rotation, print-friendly holes |
-| [9](#step-9-cable-entry-notch) | Cable entry notch | Open-ended U slots |
-| [10](#step-10-pcb-ledges--snap-latches) | PCB ledges & snap latches | 2D profile extrusion, `mirror()`, strain |
-| [11](#step-11-snap-on-lid-tabs--recesses) | Lid, snap tabs & recesses | Paired feature/cutter modules |
-| [12](#step-12-two-color-circuit-inlay) | Two-color inlay | Recess + matching inlay part |
-| [13](#step-13-route-the-cables) | Route the cables | `wire_path()`, `ribbon()`, derived paths |
-| [14](#step-14-prove-it-fits) | Prove it fits | `assert()`, clash test, section view |
-| [15](#step-15-test-coupons-print-orientation--export) | Coupons, orientation & export | `stand()`, gauges, `check.sh` |
-| [16](#step-16-adapt-it-to-your-hardware) | Adapt it | Parameter map |
+- [Step 0: Get The Files](#-step-0-get-the-files): Project layout, `tutorial_steps.scad`
+- [Step 1: Measure & Record The Hardware](#️-step-1-measure--record-the-hardware): Parameter groups, source comments
+- [Step 2: Choose A Coordinate System](#-step-2-choose-a-coordinate-system): Datums, axis meaning
+- [Step 3: Draw The 2D Plans](#️-step-3-draw-the-2d-plans): `hull()`, `offset()`, the offset ladder
+- [Step 4: Mock Up The Hardware](#-step-4-mock-up-the-hardware): Proxy modules, local frames
+- [Step 5: Build The Sleeve](#️-step-5-build-the-sleeve): `slab()`, `difference()`, lips
+- [Step 6: Cut The Port Window & Cable Groove](#-step-6-cut-the-port-window--cable-groove): `#` debug cutters, rounded slots
+- [Step 7: Add The GPS Pod](#-step-7-add-the-gps-pod): Hollow slabs, derived Z levels
+- [Step 8: SMA Bulkhead Hole With A D-Flat](#-step-8-sma-bulkhead-hole-with-a-d-flat): D-flat anti-rotation, print-friendly holes
+- [Step 9: Cable Entry Notch](#-step-9-cable-entry-notch): Open-ended U slots
+- [Step 10: PCB Ledges & Snap Latches](#-step-10-pcb-ledges--snap-latches): 2D profile extrusion, `mirror()`, strain
+- [Step 11: Snap-On Lid, Tabs & Recesses](#️-step-11-snap-on-lid-tabs--recesses): Paired feature/cutter modules
+- [Step 12: Two-Color Circuit Inlay](#-step-12-two-color-circuit-inlay): Recess + matching inlay part
+- [Step 13: Route The Cables](#-step-13-route-the-cables): `wire_path()`, `ribbon()`, derived paths
+- [Step 14: Prove It Fits](#-step-14-prove-it-fits): `assert()`, clash test, section view
+- [Step 15: Test Coupons, Print Orientation & Export](#-step-15-test-coupons-print-orientation--export): `stand()`, gauges, `check.sh`
+- [Step 16: Adapt It To Your Hardware](#-step-16-adapt-it-to-your-hardware): Parameter map
+- [See Also](#-see-also)
 
----
-
-## Step 0: Get the Files
+<a id="step-0-get-the-files"></a>
+## 🔄 Step 0: Get The Files
 
 ```text
 CAD/OpenSCAD/examples/gps-cradle/
@@ -76,9 +72,8 @@ CAD/OpenSCAD/examples/gps-cradle/
 2. Open **Window → Customizer** and move the **step** slider from 1 to 9 while you read. Each step below says which slider position matches.
 3. Keep **`gps_cradle.scad`** open in your editor; code blocks on this page are copied from it or from `lib/`, occasionally reformatted or condensed (marked with `...` or a comment) to fit the page.
 
----
-
-## Step 1: Measure & Record the Hardware
+<a id="step-1-measure--record-the-hardware"></a>
+## 🗄️ Step 1: Measure & Record The Hardware
 
 Before any geometry, collect the numbers and put them in labeled Customizer groups. Facts about the world (measured) are kept apart from design choices (walls, gaps).
 
@@ -111,9 +106,8 @@ pcb_w = 26.6;  pcb_l = 27.6;  pcb_t = 1.6;   // GT-U7 carrier board
 > [!TIP]
 > Notice `dev_width = 38.5` versus the published 39 mm. Molded cases vary; a sleeve designed from the datasheet can be 0.5 mm too loose or too tight. Measure, then let `fit_gap` add the clearance.
 
----
-
-## Step 2: Choose a Coordinate System
+<a id="step-2-choose-a-coordinate-system"></a>
+## 🔀 Step 2: Choose A Coordinate System
 
 Decide what each axis means and where zero is, then write it in the header so every module agrees.
 
@@ -143,9 +137,8 @@ pcb_back_z = -wall - standoff_h;   // board back face
 sma_z  = pod_z0 + pod_depth / 2;
 ```
 
----
-
-## Step 3: Draw the 2D Plans
+<a id="step-3-draw-the-2d-plans"></a>
+## 🖼️ Step 3: Draw The 2D Plans
 
 *Slider: **step = 1***
 
@@ -183,9 +176,8 @@ module cavity_plan() offset(delta = -wall) outer_plan();            // inside of
 
 Change `dev_width` and **every** wall, lip and cavity follows. This "offset ladder" is the single most useful habit in enclosure design.
 
----
-
-## Step 4: Mock Up the Hardware
+<a id="step-4-mock-up-the-hardware"></a>
+## 🔌 Step 4: Mock Up The Hardware
 
 *Slider: **step = 2***
 
@@ -219,9 +211,8 @@ module mockups() {
 - The GPS board is placed by its **back face** (`pcb_back_z`), because that face rests on the ledges you will build in Step 10.
 - Notice how much space the **mated** header plug (`header_drop = 11`) needs below the board. That number, not the 1.6 mm board, sets the pod depth.
 
----
-
-## Step 5: Build the Sleeve
+<a id="step-5-build-the-sleeve"></a>
+## 🛠️ Step 5: Build The Sleeve
 
 *Slider: **step = 3***
 
@@ -252,9 +243,8 @@ slab(dev_depth + fit_gap - eps, lip_t)                                   // fron
 > [!TIP]
 > Try `front_lip = 3.5` and preview with the ghosted handset: you will see the lip start to cover the screen. The clash test (Step 14) catches the subtler case of the lip hitting the dial.
 
----
-
-## Step 6: Cut the Port Window & Cable Groove
+<a id="step-6-cut-the-port-window--cable-groove"></a>
+## 🌐 Step 6: Cut The Port Window & Cable Groove
 
 *Slider: **step = 4***
 
@@ -293,9 +283,8 @@ module groove() {      // shallow channel from the window down to the back plate
 - The window is **bigger than the socket** (20 × 13 mm) on purpose: the port position is only estimated, and the plug and your fingers need room. Make it tighter once you have measured.
 - In `tutorial_steps.scad` the cutters are drawn with `#`, so you see exactly what `difference()` removes.
 
----
-
-## Step 7: Add the GPS Pod
+<a id="step-7-add-the-gps-pod"></a>
+## 📡 Step 7: Add The GPS Pod
 
 *Slider: **step = 5***
 
@@ -317,9 +306,8 @@ slab(pod_z0 - 1, pod_depth + 1) cavity_plan();        // minus the cavity (open 
 - Because both come from `outer_plan()`, the pod's outside is flush with the sleeve: one continuous body.
 - `pod_depth = 22` came from Step 4: 4 mm standoff + 1.6 mm board + 11 mm header and plug + room for the wires to turn. An `assert()` keeps that true if you change it (Step 14).
 
----
-
-## Step 8: SMA Bulkhead Hole With a D-Flat
+<a id="step-8-sma-bulkhead-hole-with-a-d-flat"></a>
+## 🔄 Step 8: SMA Bulkhead Hole With A D-Flat
 
 *Slider: **step = 6***
 
@@ -352,9 +340,8 @@ module sma_hole() {
 - **Clearance:** 6.35 mm thread + about 0.25 mm = `sma_hole_d = 6.6`. Do not trust this number; print `sma_gauge` (Step 15) and pick the hole that fits *your* printer.
 - The ghosted cylinder in the image is the **keep-out**: the inner hex body, washer and wrench room (`sma_keepout = 11`). It is part of the clash test.
 
----
-
-## Step 9: Cable Entry Notch
+<a id="step-9-cable-entry-notch"></a>
+## 🔌 Step 9: Cable Entry Notch
 
 ```openscad
 module cable_notch() {
@@ -373,9 +360,8 @@ module cable_notch() {
 - `hull()` of a cube at the rim and a cylinder at the top makes the U in one statement.
 - It sits at `y = port_y`, directly under the port window, so the cable runs straight down the groove.
 
----
-
-## Step 10: PCB Ledges & Snap Latches
+<a id="step-10-pcb-ledges--snap-latches"></a>
+## 🔌 Step 10: PCB Ledges & Snap Latches
 
 *Slider: **step = 7***
 
@@ -428,9 +414,8 @@ module board_mount() {
 > [!WARNING]
 > Check the **back** of your GT-U7 for parts (some boards have a backup battery or LED there) before trusting the ledge positions. Move or shorten `pcb_ledge()` to land on bare board.
 
----
-
-## Step 11: Snap-On Lid, Tabs & Recesses
+<a id="step-11-snap-on-lid-tabs--recesses"></a>
+## 🖨️ Step 11: Snap-On Lid, Tabs & Recesses
 
 *Slider: **step = 8***
 
@@ -483,9 +468,8 @@ module lid_plate() {                       // chamfered outside edge
 - **Placement choice:** one tab at the rounded tip, two at the flat far wall, none on the long sides where the SMA hole and cable notch are.
 - **Chamfer:** `hull()` of a slightly smaller bottom slice and the full-size plate above it makes a 45° edge, which also hides elephant's foot on the first layer.
 
----
-
-## Step 12: Two-Color Circuit Inlay
+<a id="step-12-two-color-circuit-inlay"></a>
+## 🔌 Step 12: Two-Color Circuit Inlay
 
 The lid's outside face carries a 0.4 mm deep recess shaped like circuit traces, and a separate `inlay` part fills it exactly, so you can print it in a second color.
 
@@ -511,9 +495,8 @@ module inlay() linear_extrude(height = trace_d) circuit_art();
 - `trace_w = 0.9` is two 0.45 mm extrusion lines and `trace_d = 0.4` is two 0.2 mm layers, so the slicer can fill them cleanly.
 - The lid prints **outside face down**, so the inlay occupies the first two layers. On a multi-material printer, load `lid` and `inlay` as two parts of one object and assign the inlay a second filament ([Design for Printing](./05-design-for-printing.md#multi-color-inlays)).
 
----
-
-## Step 13: Route the Cables
+<a id="step-13-route-the-cables"></a>
+## 🌐 Step 13: Route The Cables
 
 *Slider: **step = 9***
 
@@ -549,9 +532,8 @@ color("Gray") wire_path(coax_pts, d = 1.13);               // u.FL to SMA pigtai
 - The ribbon is four `wire_path()` copies shifted along Y by the conductor pitch.
 - Cables are **left out of the clash test** on purpose (they are supposed to touch walls). Check them visually: does each bend have room? Is the coax bend gentle?
 
----
-
-## Step 14: Prove It Fits
+<a id="step-14-prove-it-fits"></a>
+## 🔄 Step 14: Prove It Fits
 
 Three layers of checks run every time you preview or export.
 
@@ -598,11 +580,10 @@ Set `part = "section"` and drag `section_x`. At `x = 0` you can see the board on
   <img src="./images/section-view.png" alt="Section through the assembly at x = 0" width="560"/>
 </p>
 
----
+<a id="step-15-test-coupons-print-orientation--export"></a>
+## 🧪 Step 15: Test Coupons, Print Orientation & Export
 
-## Step 15: Test Coupons, Print Orientation & Export
-
-### Print the Coupons First
+### Print The Coupons First
 
 | Part | Print Time | What to Check |
 |---|---|---|
@@ -613,7 +594,7 @@ Set `part = "section"` and drag `section_x`. At `x = 0` you can see the board on
   <img src="./images/test-coupons.png" alt="Gauge slice and SMA hole ladder coupons" width="600"/>
 </p>
 
-### Orient for the Bed
+### Orient For The Bed
 
 ```openscad
 module stand() translate([0, 0, sleeve_len]) rotate([-90, 0, 0]) children();
@@ -640,9 +621,8 @@ Why stand the body on its open end?
 > [!TIP]
 > Material: PETG or ASA is the safer choice for snap fits and for a part that lives in a hot car. PLA works for a desk prototype or a lid you rarely open: its datasheet yield strain is only about 2–3 %, so the snaps here (2.2–2.3 %) are near its limit. The `pla-default` preset caps `max_strain` at 0.025.
 
----
-
-## Step 16: Adapt It to Your Hardware
+<a id="step-16-adapt-it-to-your-hardware"></a>
+## 🔌 Step 16: Adapt It To Your Hardware
 
 | You Want To... | Change | Then Check |
 |---|---|---|
@@ -656,8 +636,6 @@ Why stand the body on its open end?
 | Remove the decoration | Do not print `inlay`; set `trace_d = 0` | — |
 
 The same pattern (2D plan → offset ladder → slabs → cutters → mockups → checks) works for the other projects this section is for: adapter plates, replacement battery doors, antenna brackets, sensor pods and field-kit holders.
-
----
 
 <a id="see-also"></a>
 ## 📎 See Also

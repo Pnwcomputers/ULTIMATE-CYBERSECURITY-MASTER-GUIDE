@@ -22,8 +22,6 @@ For each critical service: an agreed RPO and RTO, a dated test result for each, 
 - Designing a restore test or a [functional exercise](./exercises-tabletop-and-functional.md).
 - Reviewing whether a backup schedule and medium can meet the objectives.
 
----
-
 ## 📖 Definitions
 
 | Term | Definition | Source |

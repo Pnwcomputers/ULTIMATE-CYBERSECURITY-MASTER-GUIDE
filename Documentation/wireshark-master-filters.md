@@ -1,4 +1,4 @@
-# Wireshark Master Filter List — Display, Capture and TShark
+# 🌐 Wireshark Master Filter List — Display, Capture & TShark
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,15 +6,21 @@
 
 *Reviewed: October 31, 2026 · Target: Wireshark/TShark 4.x · Passive authorized analysis*
 
-[**One-page field cheat sheet**](./wireshark-cheatsheet.md) · [**133-entry filter catalog (TSV)**](./wireshark-filter-catalog.tsv) · [Advanced Wireshark/capture guide](./wireshark.md) · [Documentation index](./README.md) · [Main repository](../README.md)
+**⚡ Jump to:** [Quick Display-Filter Selection](#-quick-display-filter-selection) · [Capture Filters (BPF) — Use BEFORE Starting](#-capture-filters-bpf--use-before-starting) · [Reusable Filters & Personal Workflows](#-reusable-filters--personal-workflows)
 
 > [!IMPORTANT]
 > A **display filter** changes which *captured* packets you see; a **capture filter** decides what is retained. They are **different languages**. Filters are investigative selectors, not attack verdicts. This index uses example-only RFC 5737/3849 IP addresses and dummy MACs; replace with authorized targets. A switched Ethernet NIC or ordinary VM interface cannot see all LAN traffic or over-the-air 802.11 management frames merely because Wireshark is in promiscuous mode.
 
+[**One-page field cheat sheet**](./wireshark-cheatsheet.md) · [**133-entry filter catalog (TSV)**](./wireshark-filter-catalog.tsv) · [Advanced Wireshark/capture guide](./wireshark.md) · [Documentation index](./README.md) · [Main repository](../README.md)
 
 **Byte-level foundations:** [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md) · [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md) · [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md).
 
-## Find the right tool
+## 🎯 Purpose
+
+Collect display filters, capture filters and TShark commands in one searchable reference.
+
+<a id="find-the-right-tool"></a>
+## 🛠️ Find The Right Tool
 
 | Need | Go here | How |
 | --- | --- | --- |
@@ -26,7 +32,8 @@
 | Investigate deauth/disassociation | [802.11 analysis](./wifi-deauthentication-detection.md) | PMF, frame subtype, capture limitations |
 | Correlate Wi-Fi incidents and honeypots | [Kismet + Wazuh](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md) · [nzyme](../IncidentResponse/IDS%26IPS/nzyme-wazuh-integration.md) · [Honeypots](../IncidentResponse/HoneyPot/wazuh-honeypot-integration.md) | Additional evidence from distinct telemetry sources |
 
-## Filter languages: do not mix
+<a id="filter-languages-do-not-mix"></a>
+## 🚫 Filter Languages: Do Not Mix
 
 | Goal | Display filter (Wireshark green toolbar; `tshark -Y`) | Capture filter (libpcap BPF; `tcpdump` / `tshark -f`) |
 | --- | --- | --- |
@@ -41,11 +48,13 @@
 - **Decoded protocol ≠ port number**. `tls` only shows TLS packets that Wireshark decoded, and encrypted HTTP content stays hidden without authorized decryption. HTTP/3/QUIC commonly uses UDP 443. DNS may use DNS-over-TLS/HTTPS/QUIC, so port 53 cannot find every lookup.
 - **Filter snippets must contain only the expression.** Explanatory comments are placed *outside* the filter, never pasted into the Wireshark toolbar.
 
-## Quick display-filter selection
+<a id="quick-display-filter-selection"></a>
+## ⚡ Quick Display-Filter Selection
 
 Each example below is a complete **display filter** suitable for the green toolbar or `tshark -Y`.
 
-### Devices, flows and network visibility
+<a id="devices-flows-and-network-visibility"></a>
+### Devices, Flows & Network Visibility
 
 | Question | Filter | Reading |
 | --- | --- | --- |
@@ -61,7 +70,8 @@ Each example below is a complete **display filter** suitable for the green toolb
 
 Use **Statistics → Conversations / Endpoints / Protocol Hierarchy / I/O Graphs** before drawing conclusions from a single filtered frame. Right-click a packet → **Follow → TCP Stream** for the reconstructed visible conversation; avoid exposing client payloads in screenshots.
 
-### Slow networks, broken connections and intermittent problems
+<a id="slow-networks-broken-connections-and-intermittent-problems"></a>
+### Slow Networks, Broken Connections & Intermittent Problems
 
 | Symptom | Filter | Investigate |
 | --- | --- | --- |
@@ -82,7 +92,8 @@ capture drops or a wrong interface. Where scope and visibility permit, compare c
 endpoints. Match the connection and sequence/acknowledgment numbers, account for clock skew, and
 check each capture's drop statistics before assigning loss. [Wireshark TCP analysis](https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTCPAnalysis.html)
 
-### DHCP, DNS, ARP and IPv6 neighbor discovery
+<a id="dhcp-dns-arp-and-ipv6-neighbor-discovery"></a>
+### DHCP, DNS, ARP & IPv6 Neighbor Discovery
 
 | Question | Filter | Notes |
 | --- | --- | --- |
@@ -99,7 +110,8 @@ check each capture's drop statistics before assigning loss. [Wireshark TCP analy
 
 When verifying DHCP, take a capture that starts *before* client renewal and includes broadcast traffic. For possible ARP poisoning, compare multiple packets, ARP cache changes, known router MAC, switches and management telemetry.
 
-### HTTP, TLS, QUIC, identity and service activity
+<a id="http-tls-quic-identity-and-service-activity"></a>
+### HTTP, TLS, QUIC, Identity & Service Activity
 
 | Area | Filter | Caveat |
 | --- | --- | --- |
@@ -119,7 +131,8 @@ When verifying DHCP, take a capture that starts *before* client renewal and incl
 
 Never present a single SSH connection, Kerberos ticket, RDP flow, POST request, long DNS query or port scan-like SYN as proof of unauthorized activity. Use timing, volume, scope and endpoint logs.
 
-### 802.11 / wireless and IoT
+<a id="80211--wireless-and-iot"></a>
+### 802.11 / Wireless & IoT
 
 > [!WARNING]
 > `wlan` filters need a **raw 802.11 monitor-mode capture** with supported hardware, appropriate driver and correct channel. Ordinary wired/VM captures generally cannot show the original management frames. Claimed BSSID/source addresses can be spoofed.
@@ -141,7 +154,8 @@ Never present a single SSH connection, Kerberos ticket, RDP flow, POST request, 
 
 Corroborate deauth/disassociation *rate* with actual client disconnect logs, PMF negotiated state, channel coverage, Kismet/nzyme detections and planned network maintenance. Kismet alerts and an exported PCAP recorded by the same sensor do not constitute independent physical confirmation.
 
-## Capture filters (BPF) — use BEFORE starting
+<a id="capture-filters-bpf--use-before-starting"></a>
+## 🌐 Capture Filters (BPF) — Use BEFORE Starting
 
 These are examples of **capture filters**, **not display filters**:
 
@@ -159,7 +173,8 @@ These are examples of **capture filters**, **not display filters**:
 
 Wireless BPF depends on the capture link type; do **not** assume Ethernet expressions such as `ether host` work on every monitor-mode capture. VLAN tags may require BPF syntax adjustments, and packet truncation can hide fields needed for analysis.
 
-## TShark, dumpcap and safe evidence collection
+<a id="tshark-dumpcap-and-safe-evidence-collection"></a>
+## ⚠️ TShark, dumpcap & Safe Evidence Collection
 
 These are **shell commands**; change paths, interface names and addresses to match your environment. Capture only authorized data.
 
@@ -192,7 +207,8 @@ python3 tools/check_wireshark_filters.py
 
 **If capturing over SSH:** a remote `tcpdump -w -` pipe carries binary bytes over stdout; remote profile banners/interactive shell output can corrupt the stream. Filter out the management session **only** when appropriate, prevent unbounded captures, and keep remote credentials/logs out of shared examples. See the [advanced guide](./wireshark.md).
 
-## Reusable filters and personal workflows
+<a id="reusable-filters-and-personal-workflows"></a>
+## 👥 Reusable Filters & Personal Workflows
 
 1. In Wireshark, open **Analyze → Display Filters…** (or the display-filter bookmark dropdown → **Manage Display Filters**).
 2. Name a filter after its question, e.g., "TCP resets" rather than "bad connections"; paste only the `display_filter` cell from the [catalog](./wireshark-filter-catalog.tsv).
@@ -200,7 +216,8 @@ python3 tools/check_wireshark_filters.py
 4. To update the repository, add a **single row** to the tab-separated catalog with category, descriptive name, expression and evidence caveat.
 5. Run `python3 tools/check_wireshark_filters.py --structure-only` or, with TShark installed, the full syntax check. CI uses TShark for expression compilation. The TSV catalog is **not** the native Wireshark profile `dfilters` import format; it is a documented source for manually saved filters.
 
-## Common analysis traps
+<a id="common-analysis-traps"></a>
+## 📊 Common Analysis Traps
 
 - **False confidence from a port:** `tcp.port == 443` is not equivalent to "all HTTPS," `dns` does not cover all encrypted DNS, `tcp.port == 3389` is not proof of RDP use.
 - **Non-scoping of negative filters:** `!(ip.addr == 192.0.2.10)` still permits other protocols and both IPv4/IPv6 as allowed by the filter engine.
@@ -209,7 +226,8 @@ python3 tools/check_wireshark_filters.py
 - **Heuristic alerts:** large packets, DNS name lengths, ARP replies, SYNs and 802.11 deauth frames are evidence to contextualize, not attack confirmation.
 - **Version-specific fields:** confirm in Wireshark's field expression builder or official reference when opening a PCAP with a different Wireshark version; the catalog validator establishes syntax on the TShark build it actually runs.
 
-## Cross-Domain Investigation Playbooks
+<a id="cross-domain-investigation-playbooks"></a>
+## 🖥️ Cross-Domain Investigation Playbooks
 
 These **case guides** interpret observations and avoid duplicating the canonical TSV filter catalog.
 
@@ -223,7 +241,8 @@ These **case guides** interpret observations and avoid duplicating the canonical
 | Wired sensor placement | [LAN TAPs & SPAN](./network-taps-and-packet-visibility.md) | Both link directions and packet loss matter |
 | All scenarios in one checklist | [Wireshark Defensive Investigations](./wireshark-defensive-investigations.md) | Source selection → filter → corroboration → retest |
 
-## Source of truth and related guides
+<a id="source-of-truth-and-related-guides"></a>
+## 📚 Source Of Truth & Related Guides
 
 - [Wireshark display-filter grammar](https://www.wireshark.org/docs/man-pages/wireshark-filter)
 - [Wireshark display-filter field index](https://www.wireshark.org/docs/dfref/)
@@ -237,6 +256,14 @@ These **case guides** interpret observations and avoid duplicating the canonical
 - [Legal and scope requirements](../LEGAL.md)
 
 *Version and validation note: filter syntax and fields are checked against the installed TShark version in CI; hardware captures, decryption, and incident interpretations require separate, real-world validation.*
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](wireshark-cheatsheet.md)
+- [Wireshark Advanced Capture & Protocol Reference](wireshark.md)
+- [Hexadecimal & Binary Data Analysis](../Algorithms/hexadecimal-and-binary-analysis.md)
+- [ASCII, Unicode & Character Encoding](../Algorithms/ascii-and-character-encoding.md)
+- [Hex & ASCII Field Reference & Offline Labs](../Algorithms/hex-ascii-field-reference.md)
 
 ---
 

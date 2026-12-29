@@ -1,4 +1,4 @@
-# SonicWall SonicOS CLI
+# ⌨️ SonicWall SonicOS CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review of the SonicOS/X 7 E-CLI Reference Guide (2021) and the SonicOS Command Line Interface Reference Guide (December 2024), against SonicOS 7.3 and 8.2 release notes. Commands were read in those PDFs and were not executed on firewalls. The older guide is the source for most syntax below; confirm with `?` on current firmware. A second pass on 2026-12-12 could not open the PDFs and used search-engine extracts of the vendor's administration guides and knowledge base.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for SonicWall firewalls.
+
 Scope: SonicWall Gen 7 and Gen 8 firewalls (TZ, NSa, NSsp, NSv) running SonicOS. The web interface and Network Security Manager are the usual management paths; the CLI is most useful for inspection, export and recovery.
 
-## Inspection Cheat Sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -46,7 +53,8 @@ Scope: SonicWall Gen 7 and Gen 8 firewalls (TZ, NSa, NSsp, NSv) running SonicOS.
 
 The 2024 guide adds `match WORD` and `except WORD` output filters to most `show` commands.
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 `configure` enters configuration mode. Changes are staged and take effect only after an explicit `commit`.
 
@@ -58,7 +66,8 @@ The 2024 guide adds `match WORD` and `except WORD` output filters to most `show`
 
 The REST API follows the same staged model: changes sit in a pending configuration until committed, and are discarded when the API session ends.
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review. `restore-defaults` erases all settings.
@@ -74,24 +83,28 @@ The REST API follows the same staged model: changes sit in a pending configurati
 | `clear log` | Deletes all log entries |
 | `clear arp cache entries` | Clears learned ARP entries |
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - `export current-config cli scp URL` or `export current-config exp scp URL` sends the configuration to a server. The `exp` form is the firewall's native settings file. Use SCP, not FTP, and store the file as sensitive.
 - `local-backup create retain comment TEXT` stores a backup on the appliance; rolling back means booting with that backup.
 - Take the export before `commit`, and keep the web interface or console reachable for the first commit of a change.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 The SonicOS API is REST over HTTPS. It is enabled in configuration mode with `administration`, `sonicos-api`, `enable` and then `commit`; one vendor article says it is already enabled by default on SonicOS 7. Authentication uses `/api/sonicos/auth`; staged changes are committed with a POST to `/api/sonicos/config/pending` and cancelled with a DELETE. For a read-only review, use GET requests only and an account with read-only privileges.
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - A `commit` inside a submode is partial. Staged changes elsewhere remain pending and can be committed later by someone else.
 - Another administrator can preempt a configuration session; the preempted administrator is moved to non-configuration mode or logged out.
 - The 2021 CLI guide states there is no CLI lockout after failed logins. The SonicOS 7.0, 7.3 and 8 administration guides document a "Max login attempts through CLI" setting (default 5, range 3 to 15), so treat the older statement as superseded and check that setting. Restrict management access by source address and interface either way.
 - Commands and conventions differ between appliance families and firmware generations.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - Any policy-match or packet-test command, and any MAC or bridge table command.
 - Which SonicOS release the 2024 guide targets, and the 8.x `boot` syntax.

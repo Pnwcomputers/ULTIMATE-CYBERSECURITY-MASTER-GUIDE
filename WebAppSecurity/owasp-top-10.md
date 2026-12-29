@@ -8,43 +8,44 @@
 > counsel for legal questions.
 
 ## 🎯 Purpose
+
 A working reference for the OWASP Top 10 web application risks - each category
 covering what it is, how it is exploited, how to test for it, and how to defend
 against it.
 
 ## ⚙️ Function
+
 Walks all ten categories of the **OWASP Top 10:2025 final edition**, with a
 mapping back to the stable **2021** list. Each entry pairs offensive testing notes
 with defensive controls and links to the relevant OWASP Cheat Sheet.
 
 ## 🏆 Goal
+
 Let a reader look up any Top 10 category and immediately know how it manifests,
 how to test for it in an authorized engagement, and what remediation to recommend.
 
 ## 📋 When To Use
+
 - Testing a web application against a specific risk class
 - Writing a finding and needing the OWASP/CWE mapping plus remediation guidance
 - Reviewing an application or design defensively against the current risk list
 
----
-
 ## 📑 Table Of Contents
 
 - [Version Note: 2025 Final vs 2021](#️-version-note-2025-final-vs-2021)
-- [A01: Broken Access Control](#a01-broken-access-control)
-- [A02: Security Misconfiguration](#a02-security-misconfiguration)
-- [A03: Software Supply Chain Failures](#a03-software-supply-chain-failures)
-- [A04: Cryptographic Failures](#a04-cryptographic-failures)
-- [A05: Injection](#a05-injection)
-- [A06: Insecure Design](#a06-insecure-design)
-- [A07: Authentication Failures](#a07-authentication-failures)
-- [A08: Software or Data Integrity Failures](#a08-software-or-data-integrity-failures)
-- [A09: Security Logging and Alerting Failures](#a09-security-logging-and-alerting-failures)
-- [A10: Mishandling of Exceptional Conditions](#a10-mishandling-of-exceptional-conditions)
-- [2021 to 2025 Mapping](#2021-to-2025-mapping)
+- [A01: Broken Access Control](#️-a01-broken-access-control)
+- [A02: Security Misconfiguration](#️-a02-security-misconfiguration)
+- [A03: Software Supply Chain Failures](#-a03-software-supply-chain-failures)
+- [A04: Cryptographic Failures](#-a04-cryptographic-failures)
+- [A05: Injection](#️-a05-injection)
+- [A06: Insecure Design](#️-a06-insecure-design)
+- [A07: Authentication Failures](#-a07-authentication-failures)
+- [A08: Software Or Data Integrity Failures](#-a08-software-or-data-integrity-failures)
+- [A09: Security Logging & Alerting Failures](#-a09-security-logging--alerting-failures)
+- [A10: Mishandling Of Exceptional Conditions](#-a10-mishandling-of-exceptional-conditions)
+- [2021 To 2025 Mapping](#-2021-to-2025-mapping)
 - [Resources](#-resources)
-
----
+- [See Also](#-see-also)
 
 ## 🗓️ Version Note: 2025 Final vs 2021
 
@@ -60,9 +61,8 @@ Key changes include:
 
 *This summarizes selected structural changes; use the crosswalk below for category-by-category mapping.*
 
----
-
-## A01: Broken Access Control
+<a id="a01-broken-access-control"></a>
+## 🛡️ A01: Broken Access Control
 
 The application fails to enforce what an authenticated or unauthenticated
 principal is allowed to do. The risk spans access to functions and individual
@@ -122,9 +122,8 @@ request and each protected object or action.*
 **Canonical reference:** for APIs, object, function and property-level checks are
 detailed in [API authorization](api-authorization.md).
 
----
-
-## A02: Security Misconfiguration
+<a id="a02-security-misconfiguration"></a>
+## 🛡️ A02: Security Misconfiguration
 
 Security misconfiguration is an insecure setting or deployment choice anywhere
 in the application stack, platform, or cloud service. Risk depends on the
@@ -180,9 +179,8 @@ defaults or a template that may be overridden.*
 **Canonical reference:** XML parser hardening against external entities (CWE-611)
 is covered in [File upload & parser boundaries](file-upload-and-parser-boundaries.md).
 
----
-
-## A03: Software Supply Chain Failures
+<a id="a03-software-supply-chain-failures"></a>
+## 🩹 A03: Software Supply Chain Failures
 
 Expanded in 2025 beyond vulnerable and outdated components to failures across
 dependencies, developer tools, build systems, artifact repositories, and software
@@ -226,9 +224,9 @@ any single control makes a software release trustworthy.
 For category scope, see [OWASP A03:2025](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/). For broader development practices, see the [NIST Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final).
 
 **Canonical reference:** [SBOM & dependency analysis](../ContainerSecurity/sbom-and-dependency-analysis.md), [Signing & provenance](../ContainerSecurity/signing-and-provenance.md) and [CI/CD threat model & GitHub Actions](../ContainerSecurity/ci-cd-threat-model-and-github-actions.md) — this section is a summary of the OWASP category.
----
 
-## A04: Cryptographic Failures
+<a id="a04-cryptographic-failures"></a>
+## 🩹 A04: Cryptographic Failures
 
 Cryptographic failures expose sensitive data or undermine trust because encryption
 is absent, incorrectly configured, weakened, or used with poorly protected keys,
@@ -290,9 +288,8 @@ cryptographic control and its configuration at the point where it is used.*
   [Transport Layer Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html),
   and [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
----
-
-## A05: Injection
+<a id="a05-injection"></a>
+## ⚔️ A05: Injection
 
 Injection occurs when untrusted data changes how an interpreter parses or executes
 a command. The relevant boundary may be a database query, operating-system process,
@@ -359,9 +356,8 @@ from executable syntax, then verify the boundary in authorized tests.*
   [Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html),
   and [XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html).
 
----
-
-## A06: Insecure Design
+<a id="a06-insecure-design"></a>
+## 🛡️ A06: Insecure Design
 
 Insecure design is a missing or ineffective security control in requirements,
 architecture, or business logic. It is different from an implementation defect:
@@ -414,9 +410,8 @@ verification evidence; choose a level of detail that fits the system and change.
 **Canonical reference:** [API threat modeling](api-threat-modeling.md) applies this to APIs; abuse of sensitive
 business flows and resource limits are covered in [Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md).
 
----
-
-## A07: Authentication Failures
+<a id="a07-authentication-failures"></a>
+## 🩹 A07: Authentication Failures
 
 Authentication failures let an invalid or incorrect identity be accepted, or let
 a valid user's authentication state be captured, misused, or left active. This
@@ -477,9 +472,8 @@ not just the primary login screen.*
 **Canonical reference:** protocol-level OAuth 2.0, OIDC and JWT checks are in
 [OAuth 2.0 & OIDC implementation](oauth-oidc-implementation.md); cookie, session and refresh-token lifecycle in [Session & token lifecycle](session-and-token-lifecycle.md).
 
----
-
-## A08: Software or Data Integrity Failures
+<a id="a08-software-or-data-integrity-failures"></a>
+## 🩹 A08: Software Or Data Integrity Failures
 
 A08 covers cases where software, updates, or important data cross a trust boundary
 and are accepted without adequate integrity or origin verification. A03 addresses
@@ -544,9 +538,8 @@ For signature, attestation and provenance verification procedures, see
 **Canonical reference:** inbound webhook signature, timestamp and replay checks are
 covered in [Webhooks, GraphQL & gRPC](webhooks-graphql-and-grpc.md).
 
----
-
-## A09: Security Logging and Alerting Failures
+<a id="a09-security-logging-and-alerting-failures"></a>
+## 🩹 A09: Security Logging & Alerting Failures
 
 Insufficient security logging, monitoring, or alerting delays detection and
 response. A usable control must carry relevant events through collection,
@@ -601,9 +594,8 @@ actionable alert reaches someone who can respond.*
   [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html),
   and the [Incident Response SIEM guide](../IncidentResponse/SIEM/README.md).
 
----
-
-## A10: Mishandling of Exceptional Conditions
+<a id="a10-mishandling-of-exceptional-conditions"></a>
+## 🌐 A10: Mishandling Of Exceptional Conditions
 
 New in the 2025 list, A10 covers failures to prevent, detect, or respond safely
 to unusual conditions such as invalid or missing input, resource exhaustion,
@@ -660,9 +652,8 @@ safe-degradation behavior for availability where appropriate.*
 **Canonical reference:** generic error bodies, RFC 9457 Problem Details and failing
 closed are covered in [Secure error handling](secure-error-handling.md).
 
----
-
-## 2021 to 2025 Mapping
+<a id="2021-to-2025-mapping"></a>
+## 📊 2021 To 2025 Mapping
 
 | 2021 | 2025 |
 |------|------|
@@ -678,8 +669,6 @@ closed are covered in [Secure error handling](secure-error-handling.md).
 | A10 Server-Side Request Forgery (SSRF) | folded into A01 / server-side request areas |
 | *(new in 2025)* | A10 Mishandling of Exceptional Conditions |
 
----
-
 ## 📚 Resources
 
 - [OWASP Top 10](https://owasp.org/Top10/) - authoritative source (check current edition)
@@ -688,10 +677,9 @@ closed are covered in [Secure error handling](secure-error-handling.md).
 - [MITRE CWE](https://cwe.mitre.org/) - weakness identifiers used above
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security) - hands-on labs per vulnerability class
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Web Application Security section index
 - [methodology.md](methodology.md) - the assessment workflow that applies these categories
 - [owasp-cheat-sheet-series.md](owasp-cheat-sheet-series.md) - every OWASP cheat sheet, mapped to these 2025 categories

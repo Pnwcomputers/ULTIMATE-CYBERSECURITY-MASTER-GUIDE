@@ -1,4 +1,4 @@
-# Purple Team: From Assessment to Recovery
+# 👥 Purple Team: From Assessment To Recovery
 
 _Reviewed: 2026-12-16. Original benign canary exercise plan and scorecard; live purple-team execution NOT_RUN._
 
@@ -6,7 +6,12 @@ _Reviewed: 2026-12-16. Original benign canary exercise plan and scorecard; live 
 
 [Packet and detection lab](./packet-detection-lab.md) · [Canonical purple-team validation playbook](../../PlayBooks/purple-team-detection-validation.md)
 
-## Goal & Roles
+<a id="goal--roles"></a>
+## 🎯 Purpose
+
+Run a purple-team exercise that takes a harmless marker from assessment through detection to recovery.
+
+## 👥 Roles
 
 Validate whether a known, harmless marker traverses an approved evidence pipeline, whether each control has the right visibility and whether the team can document a remediation and restore normal operations. Use a disposable offline workstation/VM; no real intrusion, attack payload, credential handling or live network replay is required.
 
@@ -20,7 +25,8 @@ Validate whether a known, harmless marker traverses an approved evidence pipelin
 
 A single person can perform all roles in a lab, but mark that independence is limited. Keep assessment and operational response decisions distinct.
 
-## Exercise 1 — Network Visibility & SIEM Correlation
+<a id="exercise-1--network-visibility--siem-correlation"></a>
+## 🏋️ Exercise 1 — Network Visibility & SIEM Correlation
 
 **Hypothesis:** the exact DNS marker in the positive capture is visible to the packet analyzer and native network detection engine; a near-miss must not produce the lab alert.
 
@@ -30,7 +36,8 @@ A single person can perform all roles in a lab, but mark that independence is li
 - Mitigation: in a paper change plan, specify an approved DNS policy exception or rule correction if evidence is missing or noisy. Never block a production DNS service based on this marker.
 - Recovery: remove the proposed test policy from the exercise plan, rerun both fixtures and confirm the intended lab rule remains narrow. Verify container teardown and preservation of the baseline evidence.
 
-## Exercise 2 — Endpoint Telemetry & File Integrity
+<a id="exercise-2--endpoint-telemetry--file-integrity"></a>
+## 🏋️ Exercise 2 — Endpoint Telemetry & File Integrity
 
 **Hypothesis:** synthetic process and inert file markers are identified in separate channels with correct near-miss behavior.
 
@@ -40,7 +47,8 @@ A single person can perform all roles in a lab, but mark that independence is li
 - Mitigation: review field mapping, case behavior and rule specificity. Propose narrowly scoped tuning in a disposable branch if either positive or negative expectation fails.
 - Recovery: restore the source baseline, rerun both inputs and record revised versus original outputs.
 
-## Exercise 3 — Detection Gap & Response Tabletop
+<a id="exercise-3--detection-gap--response-tabletop"></a>
+## 🏋️ Exercise 3 — Detection Gap & Response Tabletop
 
 **Hypothesis:** analysts identify missing telemetry without inventing successful detection.
 
@@ -50,7 +58,8 @@ A single person can perform all roles in a lab, but mark that independence is li
 - Mitigation: propose an owner-approved correction, for example restoring a synthetic log input or clarifying a field mapping.
 - Recovery: supply the original evidence again and repeat the worksheet; record the remaining gap and closure criteria.
 
-## Exercise Scorecard & Evidence Record
+<a id="exercise-scorecard--evidence-record"></a>
+## 🧾 Exercise Scorecard & Evidence Record
 
 | Checkpoint | Expected outcome | Observed / status |
 |---|---|---|
@@ -68,7 +77,8 @@ Do not count missing telemetry as a true negative. For a binary positive/negativ
 
 For each checkpoint record operator, UTC timestamp, scope/approval, tool and rule versions, fixture SHA-256, expected and observed results, evidence reference, case decision, owner, rollback and residual risk. Only time an alert if the full time path is measured; offline replay duration is not production MTTD or MTTR.
 
-## Close The Loop
+<a id="close-the-loop"></a>
+## 💻 Close The Loop
 
 ```mermaid
 flowchart TD
@@ -82,6 +92,14 @@ flowchart TD
 ```
 
 This is an educational tabletop, not a claim of live sensor collection or analyst performance. Use the [assessment findings lifecycle](../../PlayBooks/assessment-findings-lifecycle.md), [detection tuning guide](../../IncidentResponse/DetectionEngineering/tuning-and-false-positives.md), and [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) for formal handoff and response.
+
+## 📎 See Also
+
+- [Expanded Protocol, Detection & Forensic Evidence Labs](expanded-evidence-labs.md)
+- [Synthetic Packet Capture & Complementary Detection Lab](packet-detection-lab.md)
+- [Purple Team Detection Validation: Atomic Red Team, Sigma & Wazuh](../../PlayBooks/purple-team-detection-validation.md)
+- [Client Assessment Findings: DefectDojo & Retesting Workflow](../../PlayBooks/assessment-findings-lifecycle.md)
+- [Tuning & False Positives](../../IncidentResponse/DetectionEngineering/tuning-and-false-positives.md)
 
 ---
 

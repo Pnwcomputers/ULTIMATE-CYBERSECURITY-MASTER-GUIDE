@@ -1,57 +1,19 @@
-# uConsole Setup Guide: CM5 Configuration
+# 📦 uConsole Setup Guide: CM5 Configuration
+
+**⚡ Jump to:** [aiov2_ctl: Full Command Reference](#️-aiov2_ctl-full-command-reference) · [Troubleshooting](#-troubleshooting)
 
 > [!NOTE]
 > **Reviewed November 19, 2026** against the [HackerGadgets AIO V2 setup guide](https://hackergadgets.com/pages/hackergadgets-uconsole-rtl-sdr-lora-gps-rtc-usb-hub-all-in-one-extension-board-setup-guide), the [`aiov2_ctl` source](https://github.com/hackergadgets/aiov2_ctl), the [Upgrade Kit thread](https://forum.clockworkpi.com/t/hackergadgets-uconsole-upgrade-kit-adding-nvme-ssd-pcie-rj45-ethernet-and-usb-3-0-to-your-uconsole/20019) and the [Raspberry Pi PCIe documentation](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/raspberry-pi/pcie.adoc). Corrections: RJ45 comes from the expansion board (not the AIO v2), CM5 needs no `cmdline.txt` edit for GPS, the CM5 RTC block has no `i2c_arm` line, an existing `dtparam=pciex1=off` must be edited, the non-HAT+ NVMe board needs `PCIE_PROBE=1` for booting, and the `aiov2_ctl` venv/symlink steps were wrong. Run `sudo bash scripts/uconsole-cm5-setup.sh --hw-check` (read-only) to audit a device. The conservative CM5 setup procedure is retained. A detected NVMe device does not itself establish NVMe **boot support**; confirm carrier support, EEPROM boot order and a verified bootable image before changing startup storage. Read the [official Raspberry Pi Compute Module documentation](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/compute-module/introduction.adoc) and [uConsole review](./CM4-SAFETY-REVIEW.md). No automated hardware validation was performed.
 
-## *Rex's Kali or Trixie + HackerGadgets AIO v2 Board + HackerGadgets Battery & NVMe Board*
-
-A complete setup guide for building a field-deployable hacking and SIGINT platform using the ClockworkPi uConsole
-with a Raspberry Pi CM5, Rex's community images (Kali Linux or Debian Trixie), and the HackerGadgets AIO v2
-extension board.
-
-> [!IMPORTANT]
-> **CM5 desktop regression:** Earlier script revisions can disrupt the working Rex desktop. Start with [CM5 display recovery](./CM5-DISPLAY-RECOVERY.md) if you have a rotated screen or a blank desktop after login. The v1.5 installer preserves session and boot configuration, skips upgrades, and makes AIO installation opt-in. Hardware validation is pending. See [script usage](./scripts/README.md).
-> Do not layer Kali repositories onto Debian or replace the image's desktop with plain Labwc.
-
----
-
-<a id="table-of-contents"></a>
-## 📑 Table Of Contents
-
-- [Hardware Overview](#hardware-overview)
-- [Choosing Your OS: Kali vs Trixie](#choosing-your-os-kali-vs-trixie)
-- [Step 1: Flash the OS](#step-1-flash-the-os)
-- [Step 2: Preserve the Working Image](#step-2-first-boot---preserve-the-working-image)
-- [Step 3: System Update and Initial Configuration](#step-3-system-update-and-initial-configuration)
-- [Step 4: Distribution Security Tools](#step-4-security-tools-for-your-distribution)
-- [Step 5: Install aiov2_ctl (GPIO Control Tool)](#step-5-install-aiov2_ctl-gpio-control-tool)
-- [Step 6: Install the AIO v2 Board Package](#step-6-install-the-aio-v2-board-package)
-- [Where config.txt Lines Go](#where-configtxt-lines-go-read-before-steps-714)
-- [Step 7: Configure GPS (CM5)](#step-7-configure-gps-cm5)
-- [Step 8: Configure LoRa / Meshtastic](#step-8-configure-lora--meshtastic)
-- [Step 9: Configure RTC (CM5)](#step-9-configure-rtc-cm5)
-- [Step 10: Configure SDR](#step-10-configure-sdr)
-- [Step 11: GPIO Power Control](#step-11-gpio-power-control)
-- [Step 12: WiFi Pentesting Setup](#step-12-wifi-pentesting-setup)
-- [Step 13: LAN Pentesting via RJ45](#step-13-lan-pentesting-via-rj45)
-- [Step 14: NVMe Battery Board Setup](#step-14-nvme-battery-board-setup)
-- [CM5-Specific Notes and Limitations](#cm5-specific-notes-and-limitations)
-- [AIO v2 Board: Hardware Reference](#aio-v2-board-hardware-reference)
-- [aiov2_ctl: Full Command Reference](#aiov2_ctl-full-command-reference)
-- [Meshtastic Web Interface](#meshtastic-web-interface)
-- [Boot Automation](#boot-automation)
-- [Troubleshooting](#-troubleshooting)
-- [Resources and Links](#resources-and-links)
-
----
-
 ## 🎯 Purpose
+
 Step-by-step build instructions for the CM5 variant of the uConsole + AIO v2 platform specifically - GPIO pin
 behavior, `config.txt` overlays, and known failure modes here are CM5-specific (e.g., `/dev/ttyAMA0` instead of
 `/dev/ttyS0`, `dtparam=uart0` instead of `enable_uart=1`, native PCIe NVMe support) and will not match the CM4. Use
 this file (not [CM4-SETUP.md](./CM4-SETUP.md)) when your board is a Raspberry Pi Compute Module 5.
 
 ## ⚙️ Function
+
 Organized as the same 14 sequential numbered steps as [CM4-SETUP.md](./CM4-SETUP.md) (flash OS → pre-flight
 hardening → system update → Kali tools → `aiov2_ctl` install → AIO v2 board package → GPS/LoRa/RTC/SDR
 configuration → GPIO power control → WiFi/LAN pentesting setup → NVMe battery board), followed by reference tables
@@ -62,19 +24,61 @@ implemented as an idempotent shell script in [`scripts/uconsole-cm5-setup.sh`](.
 (see [scripts/README.md](./scripts/README.md)).
 
 ## 🏆 Goal
+
 A working CM5-based uConsole with the AIO v2 board fully configured - RTL-SDR, LoRa/Meshtastic, GPS, and RTC all
 functioning, GPIO power control operational, and WiFi/LAN pentesting tooling installed - without the CM5-specific
 pitfalls (SD boot failures on old EEPROM, UART/RTC overlay mismatches) this guide's troubleshooting section already
 documents.
 
 ## 📋 When To Use
+
 When building or repairing a CM5-based uConsole from scratch, or when a specific step (e.g., Meshtastic not
 starting, GPS not getting a fix, CM5 lite SD card not booting) needs a manual fix outside of running the automation
 script.
 
----
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
 
-## Hardware Overview
+- [Rex's Kali Or Trixie + HackerGadgets AIO v2 Board + HackerGadgets Battery & NVMe Board*](#️-rexs-kali-or-trixie--hackergadgets-aio-v2-board--hackergadgets-battery--nvme-board)
+- [Hardware Overview](#-hardware-overview)
+- [Choosing Your OS: Kali vs Trixie](#-choosing-your-os-kali-vs-trixie)
+- [Step 1: Flash The OS](#-step-1-flash-the-os)
+- [Step 2: First Boot - Preserve The Working Image](#-step-2-first-boot---preserve-the-working-image)
+- [Step 3: System Update & Initial Configuration](#️-step-3-system-update--initial-configuration)
+- [Step 4: Security Tools For Your Distribution](#️-step-4-security-tools-for-your-distribution)
+- [Step 5: Install aiov2_ctl (GPIO Control Tool)](#️-step-5-install-aiov2_ctl-gpio-control-tool)
+- [Step 6: Install The AIO v2 Board Package](#-step-6-install-the-aio-v2-board-package)
+- [Where `config.txt` Lines Go (Read Before Steps 7–14)](#️-where-configtxt-lines-go-read-before-steps-714)
+- [Step 7: Configure GPS (CM5)](#️-step-7-configure-gps-cm5)
+- [Step 8: Configure LoRa / Meshtastic](#️-step-8-configure-lora--meshtastic)
+- [Step 9: Configure RTC (CM5)](#️-step-9-configure-rtc-cm5)
+- [Step 10: Configure SDR](#️-step-10-configure-sdr)
+- [Step 11: GPIO Power Control](#️-step-11-gpio-power-control)
+- [Step 12: WiFi Pentesting Setup](#-step-12-wifi-pentesting-setup)
+- [Step 13: LAN Pentesting Via RJ45](#-step-13-lan-pentesting-via-rj45)
+- [Step 14: NVMe Battery Board Setup](#-step-14-nvme-battery-board-setup)
+- [CM5-Specific Notes & Limitations](#️-cm5-specific-notes--limitations)
+- [AIO v2 Board: Hardware Reference](#-aio-v2-board-hardware-reference)
+- [aiov2_ctl: Full Command Reference](#️-aiov2_ctl-full-command-reference)
+- [Meshtastic Web Interface](#-meshtastic-web-interface)
+- [Boot Automation](#-boot-automation)
+- [Troubleshooting](#-troubleshooting)
+- [Resources & Links](#-resources--links)
+- [See Also](#-see-also)
+
+<a id="rexs-kali-or-trixie--hackergadgets-aio-v2-board--hackergadgets-battery--nvme-board"></a>
+## 🗄️ *Rex's Kali Or Trixie + HackerGadgets AIO v2 Board + HackerGadgets Battery & NVMe Board*
+
+A complete setup guide for building a field-deployable hacking and SIGINT platform using the ClockworkPi uConsole
+with a Raspberry Pi CM5, Rex's community images (Kali Linux or Debian Trixie), and the HackerGadgets AIO v2
+extension board.
+
+> [!IMPORTANT]
+> **CM5 desktop regression:** Earlier script revisions can disrupt the working Rex desktop. Start with [CM5 display recovery](./CM5-DISPLAY-RECOVERY.md) if you have a rotated screen or a blank desktop after login. The v1.5 installer preserves session and boot configuration, skips upgrades, and makes AIO installation opt-in. Hardware validation is pending. See [script usage](./scripts/README.md).
+> Do not layer Kali repositories onto Debian or replace the image's desktop with plain Labwc.
+
+<a id="hardware-overview"></a>
+## 🔌 Hardware Overview
 
 This guide assumes the following hardware stack:
 
@@ -88,7 +92,7 @@ This guide assumes the following hardware stack:
 | **OS** | Rex's Kali Linux or Rex's Debian Trixie (current threads ship 7.1.y kernels; record `uname -r`) |
 | **WiFi Adapter** | External adapter is the dependable default. Onboard monitor/injection support depends on image, chipset, driver, and firmware; CM5 uConsole compatibility is unverified. |
 
-### What the AIO v2 Provides
+### What The AIO v2 Provides
 
 | Feature | Chip / Spec |
 |---|---|
@@ -98,7 +102,7 @@ This guide assumes the following hardware stack:
 | **RTC** | PCF85063A + CR1220 battery backup |
 | **USB Hub** | External USB-C port + internal USB-C + pin header |
 
-### What the Upgrade Kit Boards Provide
+### What The Upgrade Kit Boards Provide
 
 The AIO v2 has a Gigabit RJ45 jack and USB 3.0, but they work only together with the Upgrade Kit boards below (the CM adapter board provides the PCIe/USB 3.0 link). Per the HackerGadgets Upgrade Kit announcement:
 
@@ -126,9 +130,8 @@ These are the **AIO v2** control GPIOs. (AIO v1 used different pins for LoRa and
 
 `aiov2_ctl` assumes exclusive control of these pins. Do not drive them with another script at the same time.
 
----
-
-## Choosing Your OS: Kali vs Trixie
+<a id="choosing-your-os-kali-vs-trixie"></a>
+## 🔀 Choosing Your OS: Kali vs Trixie
 
 Rex maintains community images for the uConsole that include a custom kernel (record the actual version with `uname
 -r`) with all necessary hardware patches for the uConsole display, keyboard, and trackball. His images also include
@@ -164,9 +167,8 @@ guidance](https://www.kali.org/docs/general-use/kali-apt-sources/)
 
 > **Tip:** Consider keeping Rex's DragonOS on a second SD card for dedicated SDR/RF analysis sessions. It ships with GNU Radio, SDR++, and a broader RF toolkit than the AIO board package alone.
 
----
-
-## Step 1: Flash the OS
+<a id="step-1-flash-the-os"></a>
+## 💾 Step 1: Flash The OS
 
 ### Download Your Image
 
@@ -182,7 +184,7 @@ guidance](https://www.kali.org/docs/general-use/kali-apt-sources/)
 - Same kernel requirement (6.12.67+)
 - Default credentials: `pi` / `clockworkpi`
 
-### Flash the Image
+### Flash The Image
 
 Rex's specific guidance from the forum threads: **use Raspberry Pi Imager directly on the compressed `.xz` file,
 and do not apply any custom settings.** Custom settings (hostname, WiFi, SSH) from Pi Imager will cause Rex's
@@ -215,9 +217,8 @@ Power on. Rex's images auto-expand the root filesystem on first boot and then re
 
 Record the working baseline and back up before package changes. Proceed to Step 2.
 
----
-
-## Step 2: First Boot - Preserve the Working Image
+<a id="step-2-first-boot---preserve-the-working-image"></a>
+## 💾 Step 2: First Boot - Preserve The Working Image
 
 Verify the desktop, panel, input and orientation before setup. Record `/etc/os-release`, `uname -r` and the image
 release; back up storage and configuration. Preserve the supplied LightDM/AccountsService session choices,
@@ -226,7 +227,8 @@ cryptsetup configuration, Python protections and `raspberrypi-sys-mods`.
 Do not switch to a generic Labwc session to preempt a hypothetical failure. If the desktop is already broken, use
 [CM5 display recovery](./CM5-DISPLAY-RECOVERY.md) before installing more packages.
 
-## Step 3: System Update and Initial Configuration
+<a id="step-3-system-update-and-initial-configuration"></a>
+## ⚙️ Step 3: System Update & Initial Configuration
 
 Review the image maintainer's current update guidance. After checking repository configuration, inspect a simulation before considering an upgrade:
 
@@ -241,7 +243,8 @@ makes every upgrade safe. The v1.5 setup script skips system upgrades.
 
 Set your timezone with `sudo dpkg-reconfigure tzdata` and update your account password using `passwd` as needed.
 
-## Step 4: Security Tools for Your Distribution
+<a id="step-4-security-tools-for-your-distribution"></a>
+## 🛡️ Step 4: Security Tools For Your Distribution
 
 On Debian, use tools packaged for Debian and the intended image repositories. Do not add Kali sources or install
 Kali metapackages on this host. On a native Kali image, review the selected metapackage and optionally use:
@@ -254,7 +257,8 @@ This requires the reviewed v1.5 script. Existing v1.3 state must be investigated
 
 **Steps 5–11 and the boot-overlay reference apply only to fitted AIO hardware.** Confirm the current vendor instructions for your board/image before executing hardware changes. The script does not automate these boot edits or source installers; its read-only `--hw-check` reports whether they are in effect.
 
-## Step 5: Install aiov2_ctl (GPIO Control Tool)
+<a id="step-5-install-aiov2_ctl-gpio-control-tool"></a>
+## 🛡️ Step 5: Install aiov2_ctl (GPIO Control Tool)
 
 `aiov2_ctl` is HackerGadgets' control tool for the AIO v2 power rails, boot-rail persistence, battery telemetry and
 the tray GUI. Install order relative to the AIO package does not matter; `sudo aiov2_ctl --add-apps` can install
@@ -285,9 +289,8 @@ environment: the GUI runs on the system `python3` with `python3-pyqt6`. No `/usr
 > **Note:** `aiov2_ctl --gui` must run as your desktop user (not root) with a display. Over SSH, use
 > `aiov2_ctl --autostart` and log in on the device instead.
 
----
-
-## Step 6: Install the AIO v2 Board Package
+<a id="step-6-install-the-aio-v2-board-package"></a>
+## 📦 Step 6: Install The AIO v2 Board Package
 
 Only for a physically installed, supported HackerGadgets AIO board. Check the [current Rex package
 instructions](https://forum.clockworkpi.com/t/hackergadgets-aio-board-package/17875) and inspect the proposed
@@ -310,9 +313,8 @@ Rex's package was built and tested on Debian Bookworm; Trixie/Kali results are c
 CM5 failure is `cp: cannot stat '/tmp/config.yaml'` during install, where reinstalling did not help. If that
 happens, stop and configure meshtasticd manually (Step 8) rather than purging and retrying in a loop.
 
----
-
-## Where `config.txt` Lines Go (Read Before Steps 7–14)
+<a id="where-configtxt-lines-go-read-before-steps-714"></a>
+## ⚙️ Where `config.txt` Lines Go (Read Before Steps 7–14)
 
 `config.txt` files, including uConsole images, can contain model filters (`[cm4]`, `[pi4]`, `[cm5]`, `[all]` …). A line placed after `[cm4]` or
 `[pi4]` is **ignored on a CM5**. Put AIO/NVMe lines under `[all]`, `[pi5]` or `[cm5]` ([pi5] also applies to
@@ -327,21 +329,20 @@ CM5), normally in Rex's drivers block at the bottom.
 sudo bash uConsole/scripts/uconsole-cm5-setup.sh --hw-check
 ```
 
----
-
-## Step 7: Configure GPS (CM5)
+<a id="step-7-configure-gps-cm5"></a>
+## ⚙️ Step 7: Configure GPS (CM5)
 
 ### CM5-Specific GPS Path
 On CM5, the AIO GPS is on `/dev/ttyAMA0` (UART0, GPIO 14/15) at **9600 baud**. CM4 uses `/dev/ttyS0`.
 
-### Enable the UART in config.txt
+### Enable The UART In config.txt
 Per HackerGadgets' CM5 instructions:
 
 ```ini
 dtparam=uart0
 ```
 
-### Serial Console: No Change Needed on CM5
+### Serial Console: No Change Needed On CM5
 HackerGadgets lists removing `console=serial0,115200` from `cmdline.txt` as a **CM4-only** step. On CM5,
 `serial0` points to the debug UART (`/dev/ttyAMA10`), not the GPS port. Only act if `cmdline.txt` contains
 `console=ttyAMA0`; remove that one entry, keeping the rest of the single line intact:
@@ -356,7 +357,8 @@ output to GPIO 14/15 (the GPS UART). Do not add `enable_uart=1` for GPS on CM5; 
 interleaved with kernel messages, check `config.txt` for `enable_uart=1`. This behavior has not been
 tested on a uConsole CM5 image.
 
-### Power the Rail and Test
+<a id="power-the-rail-and-test"></a>
+### Power The Rail & Test
 ```bash
 sudo usermod -a -G dialout "$USER"   # log out/in afterward
 aiov2_ctl GPS on
@@ -366,15 +368,14 @@ minicom -D /dev/ttyAMA0 -b 9600      # expect $GNGGA / $GNRMC sentences; Ctrl-A 
 
 No output indoors is normal; test with a sky view. Attach the GPS antenna to the IPEX connector labelled **GPS**.
 
----
-
-## Step 8: Configure LoRa / Meshtastic
+<a id="step-8-configure-lora--meshtastic"></a>
+## ⚙️ Step 8: Configure LoRa / Meshtastic
 
 > [!CAUTION]
 > Fit a LoRa antenna for your region's band to the IPEX connector labelled **LoRa** before meshtasticd starts.
 > Transmitting into an open connector can damage the SX1262 front end. Set the correct region before transmitting.
 
-### Enable SPI1 in config.txt
+### Enable SPI1 In config.txt
 CM5 needs only the overlay (CM4 also needs `dtparam=spi=on`):
 
 ```ini
@@ -384,19 +385,19 @@ dtoverlay=spi1-1cs
 Rex notes that CM5 SPI for Meshtastic needs extra plumbing to keep the display working, which his AIO package
 provides. Prefer the package on CM5; the manual route below is a fallback.
 
-### Disable the conflicting devterm-printer service (if present)
+### Disable The Conflicting devterm-printer Service (If Present)
 ```bash
 systemctl list-unit-files devterm-printer.service && \
   sudo systemctl disable --now devterm-printer.service
 ```
 
-### Power on the LoRa module
+### Power On The LoRa Module
 ```bash
 aiov2_ctl LORA on
 ls -l /dev/spidev1.0
 ```
 
-### Manual meshtasticd configuration (fallback)
+### Manual meshtasticd Configuration (Fallback)
 On Debian 13, install `meshtasticd` from Meshtastic's [Debian repository](https://meshtastic.org/docs/software/linux/installation/debian/)
 rather than a pinned `.deb`. The AIO v2 SX1262 settings published by HackerGadgets, with the CM5 GPS path:
 
@@ -424,9 +425,8 @@ sudo systemctl enable --now meshtasticd
 journalctl -u meshtasticd -b --no-pager | tail -n 40
 ```
 
----
-
-## Step 9: Configure RTC (CM5)
+<a id="step-9-configure-rtc-cm5"></a>
+## ⚙️ Step 9: Configure RTC (CM5)
 
 The CM5 has its own RTC. Disable it and map the AIO board's PCF85063A, which the overlay remaps to i2c0 on
 GPIO 38/39 via `i2c_csi_dsi0`. HackerGadgets' CM5 block contains only these two lines (`dtparam=i2c_arm=on`
@@ -445,14 +445,13 @@ timedatectl                     # confirm system time is correct (NTP synced) fi
 sudo aiov2_ctl --sync-rtc       # runs hwclock -w; only after the time above is correct
 ```
 
----
-
-## Step 10: Configure SDR
+<a id="step-10-configure-sdr"></a>
+## ⚙️ Step 10: Configure SDR
 
 Attach the antenna to the IPEX connector labelled **SDR**. The AIO's 5 V bias tee is only for active antennas or
 LNAs designed for it; leave it off with passive or DC-shorted antennas.
 
-### Blacklist the DVB-T kernel driver
+### Blacklist The DVB-T Kernel Driver
 ```bash
 echo "blacklist dvb_usb_rtl28xxu" | sudo tee /etc/modprobe.d/blacklist-rtl.conf
 sudo modprobe -r dvb_usb_rtl28xxu 2>/dev/null || true
@@ -467,9 +466,8 @@ sudo apt-get install -y rtl-sdr && rtl_test -t
 On CM5 the SDR rail (GPIO 7) is HIGH at boot, so the dongle appears immediately. It draws power while idle;
 `aiov2_ctl SDR off` when not in use, or set its boot rail off (Step 11).
 
----
-
-## Step 11: GPIO Power Control
+<a id="step-11-gpio-power-control"></a>
+## 🛡️ Step 11: GPIO Power Control
 
 Set which rails come up at boot (applied by `aiov2-rails-boot.service`; the tool re-runs itself with sudo):
 
@@ -482,9 +480,8 @@ aiov2_ctl --boot-rail USB on      # only if you use the internal USB-C/pin heade
 aiov2_ctl --boot-rails-status
 ```
 
----
-
-## Step 12: WiFi Pentesting Setup
+<a id="step-12-wifi-pentesting-setup"></a>
+## 🧪 Step 12: WiFi Pentesting Setup
 
 The CM5 uConsole's onboard Wi-Fi capability depends on its exact module, carrier, image,
 kernel, driver, and firmware. Kali's Nexmon packages enable monitor mode and injection
@@ -517,9 +514,8 @@ sudo airmon-ng start "$WIFI_IFACE"
 iw dev
 ```
 
----
-
-## Step 13: LAN Pentesting via RJ45
+<a id="step-13-lan-pentesting-via-rj45"></a>
+## 🧪 Step 13: LAN Pentesting Via RJ45
 
 Gigabit RJ45 is provided by the **RJ45 & USB 3.0 expansion board** of the Upgrade Kit, wired directly to the CM5.
 
@@ -545,9 +541,8 @@ sudo responder -I "$LAN_IFACE" -A
 # sudo responder -I "$LAN_IFACE" -w
 ```
 
----
-
-## Step 14: NVMe Battery Board Setup
+<a id="step-14-nvme-battery-board-setup"></a>
+## 📦 Step 14: NVMe Battery Board Setup
 
 ### 14a. Hardware
 1. Power off fully and remove the batteries before opening the case.
@@ -596,7 +591,7 @@ aiov2_ctl --power         # live power monitor (Ctrl+C exits)
 cat /sys/class/power_supply/axp20x-battery/{capacity,status}
 ```
 
-### 14d. Optional: Boot from NVMe
+### 14d. Optional: Boot From NVMe
 
 **Important:** `/dev/nvme0n1` appearing does not mean the bootloader will boot from it. Do not change EEPROM boot
 order without a backup and a tested recovery route (a known-good SD card or eMMC). The [official boot-from-PCIe
@@ -620,9 +615,8 @@ PCIE_PROBE=1        # required for non-HAT+ PCIe boards so the bootloader probes
 3. Reboot, confirm with `findmnt /`, and keep the SD card available for recovery. Run `--hw-check` as root to see
    the effective `BOOT_ORDER`/`PCIE_PROBE`.
 
----
-
-## CM5-Specific Notes and Limitations
+<a id="cm5-specific-notes-and-limitations"></a>
+## ⚠️ CM5-Specific Notes & Limitations
 
 | Item | CM5 Detail |
 |---|---|
@@ -635,9 +629,8 @@ PCIE_PROBE=1        # required for non-HAT+ PCIe boards so the bootloader probes
 | PCIe / NVMe | PCIe Gen 2 by default; needs `dtparam=pciex1` (edit any existing `=off`). NVMe boot needs `BOOT_ORDER` with `6`. Set `PCIE_PROBE=1` for a non-HAT+ board |
 | USB 3.0 | Only via the RJ45 & USB 3.0 expansion board (USB 2.0 on CM4) |
 
----
-
-## AIO v2 Board: Hardware Reference
+<a id="aio-v2-board-hardware-reference"></a>
+## 🔌 AIO v2 Board: Hardware Reference
 
 ### Antenna Connectors
 | Label | Purpose | Antenna Type |
@@ -649,9 +642,8 @@ PCIE_PROBE=1        # required for non-HAT+ PCIe boards so the bootloader probes
 All three are IPEX (U.FL) connectors. Use IPEX-to-SMA pigtails for external antennas, and never transmit LoRa
 without an antenna fitted.
 
----
-
-## aiov2_ctl: Full Command Reference
+<a id="aiov2_ctl-full-command-reference"></a>
+## ⌨️ aiov2_ctl: Full Command Reference
 
 ```text
 aiov2_ctl                           # Show current GPIO state
@@ -669,9 +661,8 @@ sudo aiov2_ctl --add-apps           # AIO package, meshtastic-mui, sdrpp-brown, 
 AIOV2_CTL_DEBUG=1 aiov2_ctl --status  # Show where each GPIO state was read from
 ```
 
----
-
-## Meshtastic Web Interface
+<a id="meshtastic-web-interface"></a>
+## 🌐 Meshtastic Web Interface
 
 Meshtasticd's web server is enabled by the AIO board package's default config.
 
@@ -681,9 +672,8 @@ Meshtasticd's web server is enabled by the AIO board package's default config.
 4. **Config → LoRa → Region:** set your region (US for 915 MHz). Different regions cannot communicate.
 5. **Config → LoRa → Modem Preset:** Set to `LongFast` (Standard slot 20 for US).
 
----
-
-## Boot Automation
+<a id="boot-automation"></a>
+## 🤖 Boot Automation
 
 ![CM5 validation flow from reviewing boot files to checking live peripherals and confirming the intended boot device](../assets/diagrams/uconsole-cm5-aio-nvme-validation.svg)
 
@@ -711,36 +701,34 @@ dtparam=pciex1
 
 Verify with `sudo bash uConsole/scripts/uconsole-cm5-setup.sh --hw-check`.
 
----
-
 <a id="troubleshooting"></a>
 ## 🩹 Troubleshooting
 
-### CM5 lite SD card boot fails
+### CM5 Lite SD Card Boot Fails
 CM5 lite modules shipped with older EEPROMs may fail to boot from the SD card. You likely need an EEPROM update
 (firmware must be newer than `2025-01-06`). Check the ClockworkPi forums for CM5 recovery/flashing guides.
 
-### "Failed to start session" at LightDM login
+### "Failed to start session" At LightDM Login
 
 Use [CM5 display recovery](./CM5-DISPLAY-RECOVERY.md) to identify the selected session, package changes and startup
 errors. Restore the matching image configuration; do not assume generic Labwc, a forced package version, or
 suppressing an authentication agent is a universal fix.
 
-### GPS shows no data on `/dev/ttyAMA0`
+### GPS Shows No Data On `/dev/ttyAMA0`
 * Confirm `dtparam=uart0` is in an applicable section of `/boot/firmware/config.txt` and you've rebooted.
 * Confirm `cmdline.txt` has no `console=ttyAMA0` entry (`console=serial0` is fine on CM5).
 * Confirm GPS power rail is enabled: `aiov2_ctl GPS on`. Read at 9600 baud, outdoors.
 
-### LoRa / Meshtasticd fails to start
+### LoRa / Meshtasticd Fails To Start
 * Verify devterm-printer.service is disabled: `sudo systemctl status devterm-printer.service`.
 * Confirm SPI overlay in config.txt: `dtoverlay=spi1-1cs`.
 * Check LoRa power rail: `aiov2_ctl LORA on`.
 
-### `libfm` ABI Mismatch (symbol lookup error)
+### `libfm` ABI Mismatch (Symbol Lookup Error)
 
 For this ABI mismatch, follow the [CM5 display recovery procedure](./CM5-DISPLAY-RECOVERY.md) and restore the compatible image packages; avoid forcing an unrelated library version.
 
-### `aiov2_ctl --gui` fails: PyQt6 / Qt platform plugin errors
+### `aiov2_ctl --gui` Fails: PyQt6 / Qt Platform Plugin Errors
 
 The GUI runs on the system Python (`/usr/bin/python3`), so install the Debian packages rather than pip packages:
 
@@ -752,20 +740,20 @@ aiov2_ctl --gui        # as your desktop user, not with sudo
 `libxcb-cursor0` is required by the Qt 6 XCB platform plugin on X11 sessions. Earlier revisions of this guide told
 you to repair a `~/.pygpsclient` venv; `aiov2_ctl --install` does not create one, so that step does not apply.
 
-### NVMe not detected
+### NVMe Not Detected
 * `grep -nE 'pciex1|nvme' /boot/firmware/config.txt`: an applicable `dtparam=pciex1=off` disables the slot.
 * Reseat the PCIe ribbon and the battery board's power contacts; check the board LED.
 * Try another drive. Community reports show some drives are flaky at Gen 3; remove `pciex1_gen=3`.
 
-### Boots from SD even though NVMe is bootable
+### Boots From SD Even Though NVMe Is Bootable
 * `sudo rpi-eeprom-config`: for NVMe-first boot, `BOOT_ORDER` must try `6` first (e.g. `0xf416`). Set `PCIE_PROBE=1` for a non-HAT+ board.
 * The NVMe copy of `config.txt` also needs `dtparam=pciex1`.
 
-### `hwclock -r` reports no RTC / "Cannot access the Hardware Clock"
+### `hwclock -r` Reports No RTC / "Cannot access the Hardware Clock"
 * Confirm `dtparam=rtc=off` and the `i2c_csi_dsi0` overlay are in an applicable section, then reboot.
 * Check the CR1220 cell is fitted and oriented correctly. `ls /sys/class/rtc/` should list the PCF85063A.
 
-### `aiov2_ctl --gui` errors over SSH
+### `aiov2_ctl --gui` Errors Over SSH
 
 The GUI requires a live display server (`$DISPLAY` / Wayland socket). Running it from an SSH session fails because there is no display. Use `--autostart` instead and reboot:
 
@@ -774,11 +762,12 @@ aiov2_ctl --autostart
 sudo reboot
 ```
 
-### GDBus error: polkit-mate agent conflict on Labwc
+### GDBus Error: polkit-mate Agent Conflict On Labwc
 
 For this PolKit error, inspect the session's authentication-agent configuration using [CM5 display recovery](./CM5-DISPLAY-RECOVERY.md); do not disable the agent indiscriminately.
 
-## Resources and Links
+<a id="resources-and-links"></a>
+## 📚 Resources & Links
 
 * [HackerGadgets AIO V1/V2 Setup Guide](https://hackergadgets.com/pages/hackergadgets-uconsole-rtl-sdr-lora-gps-rtc-usb-hub-all-in-one-extension-board-setup-guide)
 * [aiov2_ctl GitHub Repo](https://github.com/hackergadgets/aiov2_ctl)
@@ -791,6 +780,7 @@ For this PolKit error, inspect the session's authentication-agent configuration 
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - uConsole section index
 - [CM4-SETUP.md](CM4-SETUP.md) - CM4 module variant of this guide
 - [scripts/README.md](scripts/README.md) - Automated scripts to run after following this guide

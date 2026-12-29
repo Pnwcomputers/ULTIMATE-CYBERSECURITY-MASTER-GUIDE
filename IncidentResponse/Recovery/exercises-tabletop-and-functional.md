@@ -22,8 +22,6 @@ Each exercise ends with an after-action report and an improvement list with owne
 - After a major change to backups, identity or the recovery plan.
 - Before relying on a restore procedure that has never been run end to end.
 
----
-
 ## 📚 Exercise Types (NIST SP 800-84)
 
 [NIST SP 800-84](https://doi.org/10.6028/NIST.SP.800-84), *Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities* (September 2006):

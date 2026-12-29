@@ -1,27 +1,42 @@
-# Comprehensive Wireless Lab Security Assessment: Master Playbook
+# 🧪 Comprehensive Wireless Lab Security Assessment: Master Playbook
+
+**⚡ Jump to:** [Appendix B - Quick Wins Checklist](#️-appendix-b---quick-wins-checklist)
 
 [Device Setup & Defensive Checkout](../../Documentation/portable-device-checkouts.md#raspyjack-raspijack) · [SD Card Data & Resources](../../Documentation/portable-device-sd-data.md)
 
-This document combines a **Device Operational Guide**, **Red Team (Offensive) Plan**, and **Blue Team (Defensive) Assessment** for an authorized, self-hosted wireless lab.
-
 ## 🎯 Purpose
+
 Homelab-specific operational playbook that ties together the individual hardware guides in [Documentation/](../../Documentation/) (Pwnagotchi, Bjorn, Evil-M5, Bruce, WiFi Marauder) into one coordinated red-team/blue-team exercise against your own lab network. This is the "how it all fits together" document - for command-level detail on any single device, see its dedicated file in Documentation/.
 
+This document combines a **Device Operational Guide**, **Red Team (Offensive) Plan**, and **Blue Team (Defensive) Assessment** for an authorized, self-hosted wireless lab.
+
 ## ⚙️ Function
+
 Three parts: a device inventory/operational quick-reference table for every tool in the kit (cross-referencing the per-device guides), a phased Red Team playbook (passive recon → active recon → exploitation → physical/persistence), and a parallel Blue Team playbook (ROE, baseline definition, controlled validation phases, reporting templates) that reframes the same devices as defensive-validation tools rather than attack tools.
 
 ## 🏆 Goal
+
 Run a full-cycle offense/defense exercise against your own homelab wireless environment using the hardware inventory, and walk away with a completed findings report and remediation backlog (Appendix A templates) rather than just a pile of captures.
 
 ## 📋 When To Use
+
 - Running a coordinated red/blue exercise across your full hardware kit rather than one device at a time
 - Onboarding a new piece of hardware into the lab and needing to know where it fits in the attack/defense phase model
 - Needing the Blue Team framing (Part 2) to validate defenses rather than just attack - useful when the goal is hardening, not just capture
 
----
+## 📑 Table Of Contents
 
+- [Wireless Lab Workflow](#-wireless-lab-workflow)
+- [Part 0: Master Device Inventory & Operational Guide](#-part-0-master-device-inventory--operational-guide)
+- [Part 1: Red Team Playbook (The "Plan of Attack")](#-part-1-red-team-playbook-the-plan-of-attack)
+- [Part 2: Blue Team Playbook (Defensive / Authorized Assessment)](#️-part-2-blue-team-playbook-defensive--authorized-assessment)
+- [Appendix A - Operational Templates](#-appendix-a---operational-templates)
+- [Appendix B - Quick Wins Checklist](#️-appendix-b---quick-wins-checklist)
+- [Appendix C - Pro-Tips For Lab Stability](#-appendix-c---pro-tips-for-lab-stability)
+- [See Also](#-see-also)
 
-## Wireless lab workflow
+<a id="wireless-lab-workflow"></a>
+## 🧪 Wireless Lab Workflow
 
 Use a named, isolated lab scope and test devices. Captures can contain identifiers or other sensitive data; store them with access controls, analyze only what the exercise needs, and apply the retention plan.
 
@@ -37,7 +52,8 @@ flowchart LR
     C -. Interface or channel uncertain .-> X
 ```
 
-## PART 0: MASTER DEVICE INVENTORY & OPERATIONAL GUIDE
+<a id="part-0-master-device-inventory--operational-guide"></a>
+## 🔌 Part 0: Master Device Inventory & Operational Guide
 
 This section details every piece of hardware in your arsenal, its specific role, and general usage instructions.
 
@@ -76,9 +92,8 @@ This section details every piece of hardware in your arsenal, its specific role,
 | **Bash Bunny** | **Advanced Exfiltration**<br>Emulates Ethernet/Serial/Storage. | **Switch:** Select Position 1 or 2 (Payloads).<br>**Deploy:** Plug in. LED indicates status (Green = Done).<br>**Loot:** Saved to `udisk/loot` folder. |
 | **Raspberry Pi Zero** <br>*(P4wnP1 A.L.O.A + OLED)* | **The "Implant"**<br>Persistent backdoor over USB. | **Connect:** MicroUSB (Data port) to target.<br>**OLED:** Shows IP address and current attack mode.<br>**Access:** Connect via WiFi to P4wnP1 AP, then SSH/Web UI to control. |
 
----
-
-## PART 1: RED TEAM PLAYBOOK (The "Plan of Attack")
+<a id="part-1-red-team-playbook-the-plan-of-attack"></a>
+## 👥 Part 1: Red Team Playbook (The "Plan of Attack")
 
 ### Phase 1: Passive Reconnaissance (The "Silent" Phase)
 *Goal: Map the wireless landscape without transmitting packets that could trigger an IDS.*
@@ -264,13 +279,13 @@ systemctl --type=service --state=running | grep -Ei 'raspyjack|caddy' || true
 
 [Portable cyberdeck design](../../PlayBooks/assessment-service-integration-map.md) · [Bjorn Pi](../../Documentation/bjorn_pi.md) · [Marauder](../../Documentation/WiFiMarauder_Guide.md) · [Bruce](../../Documentation/bruce_firmware.md) · [Wireless surveying](../../Wardriving/README.md) · [Network architecture](../README.md)
 
----
-
-## PART 2: BLUE TEAM PLAYBOOK (Defensive / Authorized Assessment)
+<a id="part-2-blue-team-playbook-defensive--authorized-assessment"></a>
+## ⚠️ Part 2: Blue Team Playbook (Defensive / Authorized Assessment)
 
 This section focuses on **safe, defensive validation**: discovering what’s present, measuring exposure, and verifying that common *attack classes* are mitigated.
 
-### 0) Rules of Engagement (ROE) and Safety Guardrails
+<a id="0-rules-of-engagement-roe-and-safety-guardrails"></a>
+### 0) Rules Of Engagement (ROE) & Safety Guardrails
 
 - **Written authorization:** confirm you own the gear/network or have explicit permission.
 - **Scope:** define SSIDs, VLANs/subnets, APs, switches, endpoints, IoT, and “out of scope” devices.
@@ -280,9 +295,10 @@ This section focuses on **safe, defensive validation**: discovering what’s pre
 
 ---
 
-### 1) Lab Inventory and Tooling Map
+<a id="1-lab-inventory-and-tooling-map"></a>
+### 1) Lab Inventory & Tooling Map
 
-#### Devices mentioned (capabilities, corrected notes)
+#### Devices Mentioned (Capabilities, Corrected Notes)
 - **Raspberry Pi Zero 2 W (Kali + USB/Ethernet hat):** great for network discovery, packet capture, and running lightweight recon tooling.
 - **Alfa AWUS036ACS adapters:** useful for wireless monitoring/assessment (as drivers support).
 - **Hak5 WiFi Pineapple:** commonly used to test **client/AP hardening against rogue AP / “evil twin” scenarios** (defensively: verify protections are in place).
@@ -298,14 +314,14 @@ This section focuses on **safe, defensive validation**: discovering what’s pre
 
 Before testing, define the target posture:
 
-#### Wireless baseline
+#### Wireless Baseline
 - WPA2/WPA3 enabled appropriately (prefer WPA3 where possible).
 - **PMF / 802.11w (Protected Management Frames)** enabled if supported (helps mitigate some management-frame abuse).
 - WPS disabled.
 - Strong SSID separation (Guest/IoT/Corp) and VLAN segmentation.
 - AP firmware up to date; management interfaces not exposed broadly.
 
-#### Network baseline
+#### Network Baseline
 - Default-deny inbound from Guest/IoT to internal segments.
 - Separate management VLAN (AP/switch/router admin only).
 - DNS filtering and egress control for IoT where possible.
@@ -317,12 +333,12 @@ Before testing, define the target posture:
 
 Goal: observe without changing anything.
 
-#### Wireless (monitor-only)
+#### Wireless (Monitor-Only)
 - Identify SSIDs, channels, security modes (WPA2/WPA3), and band usage (2.4/5/6 GHz).
 - Confirm whether APs advertise PMF capability and whether clients negotiate it.
 - Capture representative management traffic for documentation (limited duration; avoid collecting sensitive payloads).
 
-#### Wired / internal visibility
+#### Wired / Internal Visibility
 - Identify subnets, gateways, and DHCP/DNS servers.
 - Confirm where logging sensors sit (SPAN port, inline tap, or host-based).
 
@@ -337,14 +353,16 @@ Goal: observe without changing anything.
 
 Goal: map assets and exposure with minimal disruption.
 
-#### Host discovery and service mapping
+<a id="host-discovery-and-service-mapping"></a>
+#### Host Discovery & Service Mapping
 - Enumerate active hosts per subnet.
 - Identify open ports/services and tag “shouldn’t be here” findings:
   - Admin panels exposed outside management VLAN
   - SMB/AFP/NFS where not intended
   - Old protocols (Telnet, FTP, SMBv1)
 
-#### Vulnerability and configuration review (defensive)
+<a id="vulnerability-and-configuration-review-defensive"></a>
+#### Vulnerability & Configuration Review (Defensive)
 - Check firmware versions (AP/router/switch) and patch status.
 - Validate TLS usage on admin interfaces.
 - Confirm strong admin auth (unique creds, MFA where supported, no default accounts).
@@ -360,18 +378,19 @@ Goal: map assets and exposure with minimal disruption.
 
 Goal: validate you are resilient to common wireless attack *classes* without providing attack recipes.
 
-#### Rogue AP / evil twin resilience (defensive checklist)
+#### Rogue AP / Evil Twin Resilience (Defensive Checklist)
 - Do clients auto-join similarly named SSIDs?
 - Are corporate devices configured to **require** correct certificate/known network parameters (if using enterprise auth)?
 - Is “auto-join” disabled for sensitive endpoints?
 - Are guest networks isolated so a mis-association doesn’t become lateral movement?
 
-#### Client isolation and segmentation
+<a id="client-isolation-and-segmentation"></a>
+#### Client Isolation & Segmentation
 - Verify guest network cannot reach internal subnets.
 - Verify IoT VLAN cannot reach management VLAN.
 - Confirm mDNS/SSDP is controlled (only where required).
 
-#### AP hardening checks
+#### AP Hardening Checks
 - WPS disabled.
 - PMF enabled where possible.
 - Separate SSIDs for different trust zones.
@@ -386,7 +405,7 @@ Goal: validate you are resilient to common wireless attack *classes* without pro
 
 Goal: understand what RF surfaces exist in your environment and how you’d defend them.
 
-#### BLE (Bluetooth Low Energy) assessment
+#### BLE (Bluetooth Low Energy) Assessment
 - Inventory BLE devices (name, MAC/randomization behavior, services advertised).
 - Identify risky patterns:
   - No pairing/bonding required for sensitive actions
@@ -397,7 +416,7 @@ Goal: understand what RF surfaces exist in your environment and how you’d defe
   - Pairing restrictions
   - Physical access controls for critical BLE devices
 
-#### Sub-GHz exploration (CC1101 class radios)
+#### Sub-GHz Exploration (CC1101 Class Radios)
 - Identify whether your environment uses sub-GHz devices (sensors, remotes, alarms, weather stations).
 - Document frequencies and device types **only for your own equipment**.
 - Defensive focus: determine if critical functions rely on unauthenticated one-way signals and whether mitigations exist (rolling codes, encryption, physical safeguards).
@@ -411,7 +430,7 @@ Goal: understand what RF surfaces exist in your environment and how you’d defe
 
 Tools like USB gadget platforms and keystroke-injection devices can be used defensively to validate endpoint controls:
 
-#### What to validate
+#### What To Validate
 - USB device control policies (block unknown HID/storage/network adapters).
 - EDR/AV detection & response for suspicious process trees and script execution.
 - Least privilege: can a standard user change security settings?
@@ -423,7 +442,8 @@ Tools like USB gadget platforms and keystroke-injection devices can be used defe
 
 ---
 
-### 8) Logging, Notes, and Evidence Handling
+<a id="8-logging-notes-and-evidence-handling"></a>
+### 8) Logging, Notes & Evidence Handling
 
 - Maintain a single “case notebook”:
   - Date/time, device used, test performed, scope, observed result
@@ -435,15 +455,15 @@ Tools like USB gadget platforms and keystroke-injection devices can be used defe
 
 ---
 
-### 9) Reporting Template (What You Hand to “Future You”)
+### 9) Reporting Template (What You Hand To “Future You”)
 
-#### Executive summary
+#### Executive Summary
 - What you tested
 - Top 5 risks
 - Quick wins (30–60 minutes)
 - Medium-term fixes (1–4 weeks)
 
-#### Technical findings (per item)
+#### Technical Findings (Per Item)
 - Title
 - Affected segment/devices
 - Evidence (what you observed)
@@ -452,16 +472,15 @@ Tools like USB gadget platforms and keystroke-injection devices can be used defe
 - Recommended remediation
 - Validation steps (how you’ll confirm the fix)
 
-#### Remediation backlog
+#### Remediation Backlog
 - Prioritized tasks with owners and target dates
 
----
-
-## Appendix A - Operational Templates
+<a id="appendix-a---operational-templates"></a>
+## 📝 Appendix A - Operational Templates
 
 Use the following templates to document your findings as you execute the playbooks.
 
-#### 1. `network_map.md`
+### 1. `network_map.md`
 *Purpose: To visualize the target environment and where your tools sit within it.*
 
 ```markdown
@@ -492,7 +511,7 @@ Use the following templates to document your findings as you execute the playboo
 | 30 | IoT | 10.0.30.0/24 | 10.0.30.1 | .10 - .250 | **No Internet Access** |
 ```
 
-#### 2. `asset_inventory.csv`
+### 2. `asset_inventory.csv`
 *Purpose: A raw spreadsheet of discovered devices.*
 
 ```csv
@@ -505,7 +524,7 @@ CA:FE:BA:BE:00:00,172.16.42.1,WiFi-Pineapple,Hak5,Rogue_AP,Attacker,Management I
 00:00:00:00:00:00,N/A,Pwnagotchi,Raspberry Pi,Monitor,Attacker,Handshake Hunter
 ```
 
-#### 3. `wireless_controls_matrix.md`
+### 3. `wireless_controls_matrix.md`
 *Purpose: To audit the security settings of specific SSIDs.*
 
 ```markdown
@@ -527,7 +546,7 @@ CA:FE:BA:BE:00:00,172.16.42.1,WiFi-Pineapple,Hak5,Rogue_AP,Attacker,Management I
 | Windows Laptop | No | No | GPO Prevents auto-connection to open networks |
 ```
 
-#### 4. `rf_inventory.md`
+### 4. `rf_inventory.md`
 *Purpose: To log findings from M5Stick (Nemo), CC1101, etc.*
 
 ```markdown
@@ -548,7 +567,7 @@ CA:FE:BA:BE:00:00,172.16.42.1,WiFi-Pineapple,Hak5,Rogue_AP,Attacker,Management I
 | 315.00 MHz | ASK | Sensor | Door Contact | **Yes** (Fixed code replay worked) |
 ```
 
-#### 5. `findings_report.md`
+### 5. `findings_report.md`
 *Purpose: To document specific vulnerabilities found.*
 
 ```markdown
@@ -575,7 +594,7 @@ Describe what an attacker could do.
 * If WPS cannot be disabled, upgrade firmware or replace the router.
 ```
 
-#### 6. `remediation_backlog.md`
+### 6. `remediation_backlog.md`
 *Purpose: To track fixes.*
 
 ```markdown
@@ -588,9 +607,8 @@ Describe what an attacker could do.
 | 003 | Open Port 80 on Camera | High | Admin | **Fixed** | 2024-01-20 |
 ```
 
----
-
-## Appendix B - Quick Wins Checklist
+<a id="appendix-b---quick-wins-checklist"></a>
+## ☑️ Appendix B - Quick Wins Checklist
 
 - [ ] Update AP/router/switch firmware
 - [ ] Disable WPS everywhere
@@ -600,19 +618,18 @@ Describe what an attacker could do.
 - [ ] Centralize logs + ensure NTP time sync
 - [ ] Endpoint USB controls and script execution policies (where appropriate)
 
----
+<a id="appendix-c---pro-tips-for-lab-stability"></a>
+## 🧪 Appendix C - Pro-Tips For Lab Stability
 
-## Appendix C - Pro-Tips for Lab Stability
-
-#### 1. Time Synchronization (Forensic Integrity)
+### 1. Time Synchronization (Forensic Integrity)
 * **Problem:** Pi Zeros lack RTCs; logs may default to 1970, breaking timeline analysis.
 * **Fix:** Install **DS3231 RTC modules** on the Kali Pi and Pwnagotchi, OR ensure an NTP sync via phone tethering occurs immediately upon boot.
 
-#### 2. Protecting the "AI" (Pwnagotchi)
+### 2. Protecting The "AI" (Pwnagotchi)
 * **Problem:** Power cuts corrupt SD cards, destroying the Pwnagotchi's learned "Brain".
 * **Fix:** Regularly backup `/root/brain.nn` and `/root/handshakes/` to the Kali Pi or a laptop. Use a "Safe Shutdown" script/button if available.
 
-#### 3. De-Confliction (Bjorn vs. Pineapple)
+### 3. De-Confliction (Bjorn vs. Pineapple)
 * **Problem:** Bjorn may scan or brute-force the Pineapple's management interface if it is on the same network, confusing your own logs.
 * **Fix:** Exclude the Pineapple's IP/MAC in Bjorn's configuration (`ip_scan_blacklist` / `mac_scan_blacklist` in `config/shared_config.json`) so your tools don't fight each other.
 
@@ -621,6 +638,14 @@ Describe what an attacker could do.
 - [../../Documentation/Aircrack-ng_Commands.md](../../Documentation/Aircrack-ng_Commands.md) - Aircrack-ng command reference
 - [../../Documentation/wireshark.md](../../Documentation/wireshark.md) - Wireshark for blue team monitoring
 - [../../IncidentResponse/network_intrusion.md](../../IncidentResponse/network_intrusion.md) - Network intrusion detection procedures
+
+## 📎 See Also
+
+- [Portable Security Device Field Checkouts](../../Documentation/portable-device-checkouts.md)
+- [Portable Device SD Card Data & Resources](../../Documentation/portable-device-sd-data.md)
+- [WiFi Marauder Guide](../../Documentation/WiFiMarauder_Guide.md)
+- [Flipper Zero: Ultimate Field Guide](../../Documentation/flipper_zero_guide.md)
+- [Biscuit & Biscuit DIY: Phone-Controlled Wardriving](../../Wardriving/biscuit.md)
 
 ---
 

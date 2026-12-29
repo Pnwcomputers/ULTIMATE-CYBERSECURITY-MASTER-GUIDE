@@ -1,36 +1,21 @@
-# Biscuit and Biscuit DIY: Phone-Controlled Wardriving
-
-[Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
-
-See [Circuit Design & Device Engineering](../HardwareHacking/CircuitDesign/README.md#community-projects-as-design-references) for the hardware design decisions behind community handhelds and a worked logger architecture.
+# 🍪 Biscuit & Biscuit DIY: Phone-Controlled Wardriving
 
 _Last reviewed: 2026-10-22_
+
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 > [!CAUTION]
 > Biscuit is a multi-function wireless security platform. This guide covers **observation and mapping only**; avoid transmit/injection features during routine inventory. [Legal notice](../LEGAL.md).
 
-## Current Firmware Distribution & Recovery
-
-| Resource | Description / Boundary |
-|---|---|
-| [Official Browser Flasher](https://flasher.biscuitshop.us/) | Choose exact Pro/Ultra/Crumb/DIY/Node target. Full install and app-only update differ; some devices require both MCUs flashed. |
-| [Official DIY Wiki](https://codehedge.github.io/Biscuit-Wiki/devices/diy.html) | Documents 8 MB flash C5 DIY requirements, named boards, SD caveats, app exports and Node Manager limits. |
-| [Raw DIY/Node Releases](https://github.com/CodeHedge/diy_node_web_flasher/releases) | Official docs link this distribution, but its archived web-installer source is not evidence of complete current firmware source. |
-| [Desktop Recovery Tool](https://github.com/CodeHedge/biscuit_flasher) | Named scripts for Pro, Ultra and Crumb; Crumb is single C5, Pro/Ultra have C5 plus WROOM. This utility explicitly redirects DIY users to the browser flasher. |
-| [Other Survey Firmware](./additional-survey-firmware.md) | Compare PORKCHOP, wardriver.uk, C5 Wardriver and Piglet before switching a working device. |
-
-Back up sessions/settings first. Review erase and pairing-reset prompts; remove
-stale phone bonds when the selected install resets pairing. For a first test use
-an owned AP, phone GPS and inspected app export. SD support for PCAP/portal files
-does not imply every DIY build logs wardrive CSV locally. A generic multi-firmware
-catalog does not replace vendor-specific multi-MCU instructions.
+[Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
 
 <a id="purpose"></a>
 ## 🎯 Purpose
 
 [Biscuit](https://biscuitshop.us/) uses compatible ESP32 hardware with the **Biscuit Manager** mobile app. Phone GPS, Bluetooth permissions, firmware model and scanning roles determine what the saved wardrive means.
 
-### Architecture and models
+<a id="architecture-and-models"></a>
+### Architecture & Models
 
 | Platform | Architecture | Notes |
 | --- | --- | --- |
@@ -46,7 +31,27 @@ A C5 can cover 2.4 and 5 GHz, but its **single Wi-Fi radio cannot scan both band
 
 *Conceptual role map; verify the exact model, firmware, and SD support before setup.*
 
-## Obtain and set up hardware
+See [Circuit Design & Device Engineering](../HardwareHacking/CircuitDesign/README.md#community-projects-as-design-references) for the hardware design decisions behind community handhelds and a worked logger architecture.
+
+<a id="current-firmware-distribution--recovery"></a>
+## ♻️ Current Firmware Distribution & Recovery
+
+| Resource | Description / Boundary |
+|---|---|
+| [Official Browser Flasher](https://flasher.biscuitshop.us/) | Choose exact Pro/Ultra/Crumb/DIY/Node target. Full install and app-only update differ; some devices require both MCUs flashed. |
+| [Official DIY Wiki](https://codehedge.github.io/Biscuit-Wiki/devices/diy.html) | Documents 8 MB flash C5 DIY requirements, named boards, SD caveats, app exports and Node Manager limits. |
+| [Raw DIY/Node Releases](https://github.com/CodeHedge/diy_node_web_flasher/releases) | Official docs link this distribution, but its archived web-installer source is not evidence of complete current firmware source. |
+| [Desktop Recovery Tool](https://github.com/CodeHedge/biscuit_flasher) | Named scripts for Pro, Ultra and Crumb; Crumb is single C5, Pro/Ultra have C5 plus WROOM. This utility explicitly redirects DIY users to the browser flasher. |
+| [Other Survey Firmware](./additional-survey-firmware.md) | Compare PORKCHOP, wardriver.uk, C5 Wardriver and Piglet before switching a working device. |
+
+Back up sessions/settings first. Review erase and pairing-reset prompts; remove
+stale phone bonds when the selected install resets pairing. For a first test use
+an owned AP, phone GPS and inspected app export. SD support for PCAP/portal files
+does not imply every DIY build logs wardrive CSV locally. A generic multi-firmware
+catalog does not replace vendor-specific multi-MCU instructions.
+
+<a id="obtain-and-set-up-hardware"></a>
+## 📦 Obtain & Set Up Hardware
 
 1. Choose the *exact* supported model. For DIY ESP32-C5, verify adequate flash and use the [supported boards list](https://codehedge.github.io/Biscuit-Wiki/devices/diy.html).
 2. Charge/power the device, document its current firmware and export/back up any existing sessions.
@@ -57,7 +62,8 @@ A C5 can cover 2.4 and 5 GHz, but its **single Wi-Fi radio cannot scan both band
 7. Allow phone GPS to fix in an open-sky area and verify the app shows plausible coordinates.
 8. Choose a **passive** AP/BLE scan and confirm a known authorized test network is visible.
 
-## First wardrive
+<a id="first-wardrive"></a>
+## 🚀 First Wardrive
 
 1. In Biscuit Manager open the **Wardrive** function.
 2. Select **WiFi Only** for AP inventory; use **BT Only** for scoped Bluetooth inventory, or **All** if both were approved and supported.
@@ -69,13 +75,15 @@ A C5 can cover 2.4 and 5 GHz, but its **single Wi-Fi radio cannot scan both band
 > [!NOTE]
 > **A Biscuit DIY scan does not automatically create a local WiGLE CSV on every board's SD card.** For Scout Lite reflashed to Biscuit, PINGEQUA specifically documents the **phone session/export** as the storage workflow; its normal SigRoam scanner-card log path does not carry over.
 
-## Optional distributed nodes
+<a id="optional-distributed-nodes"></a>
+## ⚙️ Optional Distributed Nodes
 
 Biscuit Node is **different firmware**. A Pro or Ultra can manage supported satellite C5 nodes; a standard DIY board cannot act as a Node Manager. Satellite observations inherit the Manager phone's location, so travel as a single rig. See the [Biscuit Node documentation](https://codehedge.github.io/Biscuit-Wiki/devices/node.html). This is *not* required for basic wardriving.
 
 A [Quartermaster](https://github.com/valleytechsolutions/Quartermaster) host with a 6 GHz USB adapter can also join a Biscuit, Biscuit Pro or Biscuit Ultra as its 6 GHz node (**Node → Biscuit node**), where it joins the way a Pager node does. The Biscuit still runs the wardrive and logs with its own location source. See the upstream [Biscuit node guide](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/biscuit.md); this pairing was not tested here.
 
-## Ecosystem Assessment Labs & Deployment Examples
+<a id="ecosystem-assessment-labs--deployment-examples"></a>
+## 🧪 Ecosystem Assessment Labs & Deployment Examples
 
 _Source reviewed November 2026; these are documented procedures, not claims of hands-on device testing._
 
@@ -136,7 +144,8 @@ ESP32-C5 can scan supported 2.4/5 GHz channels across time, but a **single radio
 5. Power off one Node, watch its disconnect/state change and compare the session to a run without it.
 6. Update Node firmware only in a maintenance window using the official Node guide; verify return/reconnect. Upstream warns that **extended mode can disable encryption on the Node link**—do not enable without explicit risk review.
 
-### Deployment 6 — Storage and Feature Gates
+<a id="deployment-6--storage-and-feature-gates"></a>
+### Deployment 6 — Storage & Feature Gates
 
 1. Confirm actual supported SD hardware. **AWOK Dual C5 Mini/Touch do not include onboard SD slots**; not every DIY C5 board has SD.
 2. On supported hardware, create one harmless, documented test artifact using a feature that needs SD. Verify file location and digest.

@@ -1,4 +1,4 @@
-# DNS Hijacking, Secure DNS, DNSSEC, DoH, DoT & Resolver Defense
+# 🛡️ DNS Hijacking, Secure DNS, DNSSEC, DoH, DoT & Resolver Defense
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,10 +6,17 @@
 
 _Reviewed: 2026-11-24. Commands demonstrate observation of approved client configuration or harmless public DNS diagnostics; no DNS service was reconfigured._
 
+**⚡ Jump to:** [Defense-in-Depth Checklist](#️-defense-in-depth-checklist) · [Lab Acceptance & Troubleshooting](#-lab-acceptance--troubleshooting)
+
 > [!CAUTION]
 > **Defensive use only.** Unauthorized changes to DHCP/DNS/gateway settings can redirect traffic or interrupt production. Do not intercept others' queries, provision a rogue resolver or change client trust stores. Capture files may contain sensitive domain histories. See [Legal Notice](../LEGAL.md).
 
-## DNS Trust Boundaries & Common Threats
+## 🎯 Purpose
+
+Explain how DNS gets hijacked, compare secure DNS options, and show how to audit a network's resolvers.
+
+<a id="dns-trust-boundaries--common-threats"></a>
+## ⚠️ DNS Trust Boundaries & Common Threats
 
 A DNS lookup can be manipulated at a **client**, **local network**, **recursive resolver**, **authoritative DNS**, **registrar**, **application**, or **browser** layer. "DNS hijacking" is not one exploit and cannot be repaired by changing an individual DNS setting in isolation.
 
@@ -31,7 +38,8 @@ A DNS lookup can be manipulated at a **client**, **local network**, **recursive 
 
 **Never claim that an unexpected DNS answer alone proves hijacking.** CDNs, split-horizon DNS, load balancing, CNAMEs, geo-routing, DNS64 and caching legitimately yield different results.
 
-## Secure DNS Protocols: What Each Protects
+<a id="secure-dns-protocols-what-each-protects"></a>
+## 🛡️ Secure DNS Protocols: What Each Protects
 
 ![Encrypted DNS transport covers the client-to-resolver hop, while DNSSEC validation checks signed DNS records against a chain of trust](../assets/diagrams/dns-encryption-and-validation-boundaries.svg)
 
@@ -51,7 +59,8 @@ A DNS lookup can be manipulated at a **client**, **local network**, **recursive 
 
 Official standards: [DoH RFC 8484](https://www.rfc-editor.org/rfc/rfc8484), [DoT RFC 7858](https://www.rfc-editor.org/rfc/rfc7858), [DoQ RFC 9250](https://www.rfc-editor.org/rfc/rfc9250), [DNSSEC RFC 4033](https://www.rfc-editor.org/rfc/rfc4033), [ODoH RFC 9230](https://www.rfc-editor.org/rfc/rfc9230) and [Google Public DNS: Secure Transports](https://developers.google.com/speed/public-dns/docs/secure-transports).
 
-## Choosing a DNS Architecture
+<a id="choosing-a-dns-architecture"></a>
+## 🏗️ Choosing A DNS Architecture
 
 | Environment | Recommended Starting Design | Caveat |
 |---|---|---|
@@ -62,7 +71,7 @@ Official standards: [DoH RFC 8484](https://www.rfc-editor.org/rfc/rfc8484), [DoT
 | Zero trust / remote workforce | Trusted encrypted resolver from remote endpoints, appropriate split-DNS | VPN DNS, captive portals and roaming must be tested |
 | Enterprise with internal zones | Private authoritative zones with internal resolver forwarding, DNSSEC validation upstream, robust logging | Do not expose private-zone data publicly; DNSSEC for split-horizon zones needs design review |
 
-### Examples of DNS Platforms & Services
+### Examples Of DNS Platforms & Services
 
 | Tool / Service | Primary Role | Source |
 |---|---|---|
@@ -78,7 +87,8 @@ Official standards: [DoH RFC 8484](https://www.rfc-editor.org/rfc/rfc8484), [DoT
 
 Filtering tools need a secure upstream and clear resolver-policy design; installing Pi-hole alone does **not** provide end-to-end DNS privacy or DNSSEC on every client.
 
-## Endpoint & Router Audit
+<a id="endpoint--router-audit"></a>
+## 📜 Endpoint & Router Audit
 
 ### Safe Local Checks
 
@@ -105,7 +115,8 @@ On Windows, review `Get-DnsClientServerAddress` and enforced browser DNS policy;
 4. Restrict router/gateway and DNS console management behind MFA and management VLANs.
 5. Use a controlled test client and a synthetic unauthorized offer in an isolated VLAN, not on a client network.
 
-## Wireshark & TShark: DNS Hijack Investigation
+<a id="wireshark--tshark-dns-hijack-investigation"></a>
+## 🌐 Wireshark & TShark: DNS Hijack Investigation
 
 **Wireshark display filters below are not capture BPF filters.** Start by determining **which interface actually sees the traffic**—endpoint, gateway TAP/SPAN or switch mirror—and comparing queries against endpoint settings.
 
@@ -132,7 +143,8 @@ tshark -r ./owned-dns-lab.pcapng -Y 'dhcp || bootp || icmpv6.type == 134'
 
 Do not publish a customer DNS query history; domain names can reveal medical, business or personal activities. For other capture/dissector fields, use [Wireshark Master Filters](./wireshark-master-filters.md), [Advanced Capture](./wireshark.md) and [DNS Display Filter Reference](https://www.wireshark.org/docs/dfref/d/dns.html).
 
-## Detection Playbook
+<a id="detection-playbook"></a>
+## 🚨 Detection Playbook
 
 | Signal | Corroborate With | Suggested Severity |
 |---|---|---|
@@ -143,7 +155,8 @@ Do not publish a customer DNS query history; domain names can reveal medical, bu
 | DNS answer drift | TTL, CDN/split DNS, DNS64 and resolver cache | Investigate, often benign |
 | Resolver suddenly queried via unusual host | Endpoint process and firewall logs | Risk-dependent |
 
-## Defense-in-Depth Checklist
+<a id="defense-in-depth-checklist"></a>
+## ☑️ Defense-in-Depth Checklist
 
 - Default-deny unauthorized DHCP server/RA paths at access ports; protect DNS/admin management services.
 - Secure DNS registrar and authoritative zone with MFA, change approval, registry lock and DNSSEC where appropriate.
@@ -153,7 +166,8 @@ Do not publish a customer DNS query history; domain names can reveal medical, bu
 - Harden TLS certificate validation and prohibit click-through of unexpected errors.
 - Monitor resolver logs with privacy minimization, incident retention and SIEM correlation.
 
-## Lab Acceptance & Troubleshooting
+<a id="lab-acceptance--troubleshooting"></a>
+## ✅ Lab Acceptance & Troubleshooting
 
 | Test | Expected Result |
 |---|---|

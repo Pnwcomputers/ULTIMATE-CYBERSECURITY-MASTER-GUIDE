@@ -1,10 +1,17 @@
-# OSINT Investigator — Frequently Asked Questions
+# ❓ OSINT Investigator — Frequently Asked Questions
 
 _Reviewed: 2026-11-11 against the current source tree. This is a feature/usage review, not a live API or compatibility certification._
 
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
+
 **Related Support:** [Troubleshooting](TROUBLESHOOTING.md) · [Installation](INSTALLATION.md) · [Compatibility](COMPATIBILITY.md) · [OSINT Index](../README.md) · [Playbook](../Playbook/README.md).
 
-## General & Scope
+## 🎯 Purpose
+
+Answer common questions about the OSINT Investigator's scope, setup, data sharing and use.
+
+<a id="general--scope"></a>
+## 🔭 General & Scope
 
 **What is the PNWC OSINT toolkit for?**
 
@@ -18,7 +25,8 @@ Lawful use depends on the activity, jurisdiction, data, provider terms, and auth
 
 From the repository root, run `cd OSINT/Playbook && bash osint_investigator.sh --help`. For the interactive menu, run `bash osint_investigator.sh`. Create or load a case, use **Edit Case Indicators** to enter approved values, then run a selected investigation. Review metadata and any failed or skipped lookups before drawing conclusions.
 
-## Installation & Compatibility
+<a id="installation--compatibility"></a>
+## 📦 Installation & Compatibility
 
 **Which Linux distributions are supported?**
 
@@ -32,7 +40,8 @@ No. The main case menu requires Bash and Python 3; optional collectors such as H
 
 Review [Installation](INSTALLATION.md), [PINNING.md](../../Scripts/PINNING.md), and the [installer source](../Playbook/install_dependencies.sh). Run the installer as an ordinary user, **not** with `sudo`; package operations may request approval. Avoid unreviewed third-party install commands, and do not assume a pinned top-level package locks all transitive dependencies.
 
-## API Keys & Data Sharing
+<a id="api-keys--data-sharing"></a>
+## 🔑 API Keys & Data Sharing
 
 **Are API keys required?**
 
@@ -46,7 +55,8 @@ Run `bash osint_investigator.sh --config` to create or update the private local 
 
 Any API call can disclose the submitted domain, IP address, email, phone, username, and request metadata to the provider. The main IP workflow now uses HTTPS RDAP for **network registration**, not geolocation, and still shares the queried IP with the provider. Check provider terms and engagement permissions before a lookup.
 
-## Investigation Workflow
+<a id="investigation-workflow"></a>
+## 🔍 Investigation Workflow
 
 **What's the difference between `osint_investigator.sh` and `scammer_audit.sh`?**
 

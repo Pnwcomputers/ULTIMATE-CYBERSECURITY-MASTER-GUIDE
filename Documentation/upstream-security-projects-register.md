@@ -1,6 +1,10 @@
-# Security Project Source Register and Integration Coverage
+# 🗃️ Security Project Source Register & Integration Coverage
 
 _Last reviewed: 2026-11-28 (supply-chain and Kubernetes rows added; license cells for new rows read from each repository's license file via the GitHub API)_
+
+## 🎯 Purpose
+
+Record the source, license and use of each outside project the guides draw on.
 
 This is a provenance and maintenance register for the **newly curated GitHub
 projects** woven into the Ultimate Cybersecurity Master Guide. The referenced
@@ -43,7 +47,8 @@ cross-linked**, NOT installed, synchronized or production tested.
 | [The-Art-of-Hacking/h4cker](https://github.com/The-Art-of-Hacking/h4cker) | [Source map](awesome-hacking-collections-integration.md), [Proxmox sensor lab](../Homelab/proxmox-security-monitoring-visibility.md), [training pathways](../PlayBooks/security-training-lab-pathways.md) | MIT at root; lab configurations must be validated for current equipment |
 | [vitalysim/Awesome-Hacking-Resources](https://github.com/vitalysim/Awesome-Hacking-Resources) | [Historical training, OSINT, AI and tools mapping](awesome-hacking-collections-integration.md) | GPL-3.0 at root; no scripts/binaries copied |
 
-## What is and is not delivered
+<a id="what-is-and-is-not-delivered"></a>
+## ❓ What Is & Is Not Delivered
 
 - **Delivered:** original, focused PNWC instructions; use-case decisions;
   safety limits; local navigation; outbound citations and source/license notes.
@@ -51,7 +56,8 @@ cross-linked**, NOT installed, synchronized or production tested.
   tenant connection, customer scans, automatic rule deployment, scanner
   configurations, CI integrations or a production assessment service.
 
-## Ongoing update protocol
+<a id="ongoing-update-protocol"></a>
+## 🌐 Ongoing Update Protocol
 
 1. Review the upstream **release/tag and documentation** before changing
    procedural commands. Do not automatically assume the default branch
@@ -66,10 +72,19 @@ cross-linked**, NOT installed, synchronized or production tested.
 6. For a source that becomes stale or breaks, retain historical context
    and replace its recommendation with a maintained alternative after review.
 
-## Main navigation
+<a id="main-navigation"></a>
+## 🗂️ Main Navigation
 
 [Source-backed client workflow](../PlayBooks/assessment-service-integration-map.md) ·
 [Repository style guide](../STYLE_GUIDE.md) ·
+
+## 📎 See Also
+
+- [M5StickC Plus2 — HackStarterPack Lab Integration](../HardwareHacking/m5stickc-plus2-hackstarterpack.md)
+- [Cypherpunk Symposium security-pentesting-toolkit: Curated Integration](cypherpunk-pentesting-toolkit-review.md)
+- [Awesome OSINT List — Curated Tools & Verification Workflows](../OSINT/awesome-osint-list-curated.md)
+- [OWASP Cheat Sheet Series - Integrated Reference](../WebAppSecurity/owasp-cheat-sheet-series.md)
+- [OWASP Standards, Test Cases & Nuclei Template Review](../WebAppSecurity/owasp-assessment-and-nuclei.md)
 
 ---
 

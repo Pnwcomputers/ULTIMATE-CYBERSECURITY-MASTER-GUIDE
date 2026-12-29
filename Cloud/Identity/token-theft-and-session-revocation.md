@@ -25,10 +25,7 @@ When credentials or sessions are compromised, revoke them in an order that actua
 - Responding to a leaked access key, client secret or service account key
 - Suspected compromise of a federation server or SAML token-signing key
 
----
-
 <a id="theft-patterns"></a>
-
 ## 🕳️ Theft Patterns
 
 | Pattern | What is stolen | Why MFA does not stop it | ATT&CK |

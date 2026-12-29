@@ -1,24 +1,29 @@
-# NmapAnalyzer AgentFlow
+# 🔎 NmapAnalyzer AgentFlow
+
+**⚡ Jump to:** [Nmap Command Reference](#️-nmap-command-reference) · [Troubleshooting](#-troubleshooting)
 
 ## 🎯 Purpose
+
 AnythingLLM AgentFlow that reviews supplied Nmap output and organizes observed ports, service/version strings, OS guesses, and candidate CVEs for human triage. The flow does not execute scans, verify vulnerabilities, or authorize actions.
 
 ## ⚙️ Function
+
 Parses supplied Nmap output (XML preferred), separates observations from hypotheses, records uncertainty, and suggests defensive follow-up. Version strings and CVE matches remain unverified leads until checked against exact asset/build details and authoritative vendor guidance.
 
 ## 🏆 Goal
+
 Help a reviewer triage scan observations while preserving evidence, uncertainty, data minimization, and a separate human decision before any follow-up.
 
 ## 📋 When To Use
+
 Reviewing minimized Nmap output from a separately authorized, explicitly scoped assessment; organizing observations for defensive triage.
 
-
-## Flow Information
+<a id="flow-information"></a>
+## 🔄 Flow Information
 
 ![Nmap output passes through written-scope, data-minimization, independent verification, and human-approval gates; the AgentFlow only organizes evidence and does not scan or exploit](../../assets/diagrams/nmap-agentflow-evidence-gates.svg)
 
 *Use this as the review model for the flow. Nmap scans are separately authorized activities; a service banner or CVE match is not a confirmed vulnerability.*
-
 
 **Name:** `NmapAnalyzer`
 
@@ -29,9 +34,8 @@ Reviews supplied Nmap output, separates observations from unverified leads, and 
 
 **Purpose:** Evidence-led analysis of supplied scan output
 
----
-
-## Flow Variables
+<a id="flow-variables"></a>
+## ⚙️ Flow Variables
 
 Define these variables in the "Flow Variables" section:
 
@@ -42,9 +46,8 @@ Define these variables in the "Flow Variables" section:
 | `parsed_findings` | (empty) | Structured observations and unverified leads |
 | `recommendations` | (empty) | Next steps and tool suggestions |
 
----
-
-## Flow Blocks
+<a id="flow-blocks"></a>
+## 🔄 Flow Blocks
 
 ### Block 1: LLM Instruction - Parse Scan Results
 
@@ -106,9 +109,8 @@ Do not provide exploit steps, payloads, credential-guessing guidance, or command
 **Configuration:**
 - Flow will end here and return results
 
----
-
-## Usage Instructions
+<a id="usage-instructions"></a>
+## 🔄 Usage Instructions
 
 ### Basic Usage
 
@@ -144,9 +146,8 @@ A version string is not proof of a vulnerable package. Backports, configuration,
 - Keep any CVE as a candidate until applicability is independently established.
 - Route proposed remediation and any separately scoped validation to the responsible human reviewer.
 
----
-
-## Integration with Other Flows
+<a id="integration-with-other-flows"></a>
+## 🔄 Integration With Other Flows
 
 A bounded defensive workflow is:
 
@@ -156,7 +157,8 @@ A bounded defensive workflow is:
 4. Use **CVELookup** to research a candidate against authoritative sources; this does not establish applicability to the scanned asset.
 5. Use **VulnReportGenerator** to document evidence, uncertainty, limitations, owner, remediation, and retest criteria.
 
-## Nmap Command Reference
+<a id="nmap-command-reference"></a>
+## ⌨️ Nmap Command Reference
 
 > [!CAUTION]
 > The example below sends active probes. `AUTHORIZED_LAB_HOST` is an inert placeholder, not a real target. Replace it only with an exact host listed in the written engagement scope, after confirming ownership, rate limits and stop conditions. Nmap's `-sC` runs default NSE scripts; some may be intrusive, and NSE scripts are not sandboxed. Inspect the selected scripts and their effects before running them. A slower timing option does not make a scan safe or authorized.
@@ -171,9 +173,8 @@ nmap -sV -p 80,443 AUTHORIZED_LAB_HOST -oX scan.xml
 
 This sends active probes. Replace the placeholder only with the exact approved host, confirm the specified ports and rate limits, and stop if the system owner requests it. Do not add full-port sweeps, UDP checks, OS detection, default NSE scripts (`-sC`), or `--script vuln` unless those specific checks have been separately reviewed and explicitly authorized. Nmap scripts are not sandboxed, and some default scripts may be intrusive. Script output or version matches are leads, not proof of a vulnerability.
 
----
-
-## Preparing Output for Review
+<a id="preparing-output-for-review"></a>
+## 🖼️ Preparing Output For Review
 
 - Include `-sV` output only when service identification is approved and relevant. Nmap probes services; reported version strings may be incomplete or inaccurate.
 - Give the AgentFlow only minimized, sanitized output. Remove credentials, personal information, unrelated hosts, and sensitive business context.
@@ -193,13 +194,13 @@ This sends active probes. Replace the placeholder only with the exact approved h
 | No service versions | Check whether approved output includes service detection; do not rerun or broaden a scan without scope review |
 | Incomplete scan | Confirm whether additional ports were in the written scope before requesting or conducting another scan |
 
----
-
-## Reviewing Multiple Result Files
+<a id="reviewing-multiple-result-files"></a>
+## 🖼️ Reviewing Multiple Result Files
 
 If the approved assessment already produced multiple result files, submit only the relevant, minimized files. Identify the approved scope in neutral terms and ask the flow to separate observations from hypotheses. This does not expand the target list or authorize additional scans.
 
-## Post-Flow Actions
+<a id="post-flow-actions"></a>
+## 🔄 Post-Flow Actions
 
 **After analyzing scan output:**
 
@@ -215,9 +216,8 @@ If the approved assessment already produced multiple result files, submit only t
    - Record evidence, confidence, limitations, owner, remediation, and retest criteria.
    - Do not report a candidate as confirmed until applicability is independently established.
 
----
-
-## Integration Examples
+<a id="integration-examples"></a>
+## 🧪 Integration Examples
 
 ### Full Assessment Workflow:
 
@@ -230,15 +230,12 @@ If the approved assessment already produced multiple result files, submit only t
 6. A responsible owner approves remediation and any separately scoped retest.
 ```
 
----
-
-## Version History
+<a id="version-history"></a>
+## 🕰️ Version History
 
 - **v1.0** - Initial flow with parsing and recommendations
 - Purpose: Review supplied Nmap output for defensive triage; the flow does not run Nmap.
 - Reviewed: 2026-11-24
-
----
 
 <a id="related-flows"></a>
 <a id="related-files"></a>

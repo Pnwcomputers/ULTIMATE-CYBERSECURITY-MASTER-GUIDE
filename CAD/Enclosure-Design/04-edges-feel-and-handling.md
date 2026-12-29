@@ -1,12 +1,14 @@
 # ✋ Edges, Feel & Handling
 
-_Last reviewed: 2026-12-27_
-
 *Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
 
-**Navigate:** [Section Index](./README.md) · [Strength](./01-strength-and-reinforcement.md) · [Fit & Function](./02-fit-and-function.md) · [Easy Printing](./03-simple-design-easy-printing.md) · **Edges & Feel** · [Looks](./05-looks-proportion-and-finish.md) · [Checklist](./06-design-checklist.md) · [Library](./07-reference-library.md)
+_Last reviewed: 2026-12-27_
 
 **Evidence status:** source-reviewed. Edge sizes come from human-factors standards written for metal and flight hardware, used here as a guide.
+
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
+
+**Navigate:** [Section Index](./README.md) · [Strength](./01-strength-and-reinforcement.md) · [Fit & Function](./02-fit-and-function.md) · [Easy Printing](./03-simple-design-easy-printing.md) · **Edges & Feel** · [Looks](./05-looks-proportion-and-finish.md) · [Checklist](./06-design-checklist.md) · [Library](./07-reference-library.md)
 
 ## 🎯 Purpose
 
@@ -14,17 +16,17 @@ Make a case with no sharp edges anywhere, that prints cleanly and is comfortable
 
 ## 📑 Table Of Contents
 
-1. [How Round Is Round Enough?](#how-round-is-round-enough)
-2. [The Edge That Touches the Bed](#the-edge-that-touches-the-bed)
-3. [Fillet or Chamfer?](#fillet-or-chamfer)
-4. [Edges People Forget](#edges-people-forget)
-5. [Size & Grip](#size--grip)
-6. [Buttons, Texture & Weight](#buttons-texture--weight)
-7. [Troubleshooting](#-troubleshooting)
+- [How Round Is Round Enough?](#️-how-round-is-round-enough)
+- [The Edge That Touches The Bed](#️-the-edge-that-touches-the-bed)
+- [Fillet Or Chamfer?](#️-fillet-or-chamfer)
+- [Edges People Forget](#-edges-people-forget)
+- [Size & Grip](#️-size--grip)
+- [Buttons, Texture & Weight](#️-buttons-texture--weight)
+- [Troubleshooting](#-troubleshooting)
+- [See Also](#-see-also)
 
----
-
-## How Round Is Round Enough?
+<a id="how-round-is-round-enough"></a>
+## 🖨️ How Round Is Round Enough?
 
 There are two answers: what keeps the edge from being **unsafe**, and what makes it **pleasant**.
 
@@ -51,9 +53,8 @@ All values are least radii. The table was read from NASA's **Rev E**. [Rev F, da
 
 The starter enclosure uses 3 mm on the outside edges and 8 mm on the vertical corners.
 
----
-
-## The Edge That Touches the Bed
+<a id="the-edge-that-touches-the-bed"></a>
+## 🖨️ The Edge That Touches The Bed
 
 A true quarter-round against the bed starts almost flat in mid-air, so the first few layers droop and feel rough. Prusa's advice is the same: [use a chamfer there instead of a fillet](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135). You can have most of the round and still print it:
 
@@ -77,9 +78,8 @@ echo(bed_safe_edge(3)[0]);   // the bed footprint steps in 1.757 mm for R = 3
 
 The bed footprint shrinks by `R × (2 − √2)`, or about 0.59 × R per side. That also hides elephant's foot, because the widest line is no longer on the bed. The [starter enclosure](./examples/starter-enclosure/README.md) stacks these outlines in a `hull()`; copy its `soft_block()` module.
 
----
-
-## Fillet or Chamfer?
+<a id="fillet-or-chamfer"></a>
+## 🖨️ Fillet Or Chamfer?
 
 | Where | Use | Why |
 |---|---|---|
@@ -92,9 +92,8 @@ The bed footprint shrinks by `R × (2 − √2)`, or about 0.59 × R per side. T
 
 Print the top half upside down and both outside edges of the case are bed edges. That is why the starter lid prints face down.
 
----
-
-## Edges People Forget
+<a id="edges-people-forget"></a>
+## 👥 Edges People Forget
 
 - The **rim of the tray** once the lid is off. You touch it every time you open the case.
 - **Port cutouts and vent slots**, inside and outside.
@@ -105,9 +104,8 @@ Print the top half upside down and both outside edges of the case are bed edges.
 
 NASA's rule for this is short: exposed surfaces must be [free of burrs](https://ntrs.nasa.gov/citations/20250004555). It is a good rule for a bench too.
 
----
-
-## Size & Grip
+<a id="size--grip"></a>
+## 🖨️ Size & Grip
 
 NIOSH publishes free [hand-tool guidance](https://www.cdc.gov/niosh/docs/2004-164/pdfs/2004-164.pdf) that transfers well to handheld gadgets:
 
@@ -131,9 +129,8 @@ NIOSH publishes free [hand-tool guidance](https://www.cdc.gov/niosh/docs/2004-16
 - **Avoid finger grooves.** They fit one hand size and force everyone else into the wrong place.
 - **Think left- and right-handed.** Put the thumb controls where both can reach, or choose one on purpose.
 
----
-
-## Buttons, Texture & Weight
+<a id="buttons-texture--weight"></a>
+## 🖨️ Buttons, Texture & Weight
 
 - **Find it without looking.** Recess the power button, raise the one you press most and give one of them a different shape. The same goes for the top and bottom of the case.
 - **Guard buttons that matter.** Set them flush or in a shallow dish so a pocket does not press them.
@@ -141,8 +138,6 @@ NIOSH publishes free [hand-tool guidance](https://www.cdc.gov/niosh/docs/2004-16
 - **Put the weight low and central.** A battery at one end makes a handheld tip out of the hand.
 - **Add feet.** Four small rubber feet stop sliding, protect the desk and lift the vents clear.
 - **Listen to it.** Rattles and creaks make a strong part feel cheap. Foam behind a cable and a tongue at the seam remove most of them.
-
----
 
 ## 🩹 Troubleshooting
 

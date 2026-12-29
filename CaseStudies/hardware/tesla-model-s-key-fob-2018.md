@@ -1,10 +1,15 @@
-# Tesla Model S Key-Fob Cryptanalysis (2018)
-
-**Case type:** Demonstrated authorized security research, not evidence of a specific fleet-wide criminal campaign.
+# 🚗 Tesla Model S Key-Fob Cryptanalysis (2018)
 
 **Source review:** 2026-11-24. Primary research sources checked; no vehicle, key fob, or current over-the-air update status was tested.
 
-## Research & Root Cause
+**Case type:** Demonstrated authorized security research, not evidence of a specific fleet-wide criminal campaign.
+
+## 🎯 Purpose
+
+Summarize the 2018 Tesla Model S key-fob research, its root cause and the defensive lessons.
+
+<a id="research--root-cause"></a>
+## 🔍 Research & Root Cause
 
 In September 2018, KU Leuven/imec researchers published a demonstration against an earlier Tesla Model S passive keyless entry/start system. The work exposed weaknesses in the proprietary **DST40-based** key-fob authentication design. Researchers reported demonstrating the attack on two Model S vehicles and coordinating disclosure with Tesla in August 2017. The team also identified Pektron-based systems in McLaren, Karma Automotive, and Triumph motorcycles as possible related exposure, but said it could not confirm the vulnerability in those vehicles. Treat those models as unverified scope, not confirmed affected products.
 
@@ -14,7 +19,8 @@ An important technical distinction: subsequent Tesla key-fob revisions moved to 
 
 *Original conceptual diagram based on [imec/KU Leuven's 2018 announcement](https://www.imec-int.com/en/articles/security-flaws-in-passive-keyless-entry-and-start-systems). Cloning recovers a secret to impersonate the fob; relaying forwards live exchanges. These mechanisms and their mitigations differ. The figure does not describe every later Tesla system.*
 
-## Defensive Implications
+<a id="defensive-implications"></a>
+## 🛡️ Defensive Implications
 
 | Risk | Architecture & Fleet Review |
 |---|---|

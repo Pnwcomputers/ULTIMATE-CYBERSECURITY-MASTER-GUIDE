@@ -1,15 +1,34 @@
 # 🛡️ Secure Rust Development
 
-**Development reference:** [Practical Programming Techniques](../development-techniques.md).
-
-
 *Part of the [Rust For Cybersecurity](./README.md) section.*
+
+**Development reference:** [Practical Programming Techniques](../development-techniques.md).
 
 **Prerequisites:** [Rust Fundamentals For Security](./rust-fundamentals-for-security.md) and [Cargo, Crates & Supply-Chain Security](./cargo-crates-and-supply-chain.md).
 
+## 🎯 Purpose
+
 Safe Rust removes memory-corruption bugs, but the weaknesses that remain (crashes on hostile input, integer wrap, path traversal, injection, leaked secrets, unsound `unsafe`) still need deliberate engineering. This guide collects those practices, with examples that were compiled and run, and points to the [labs](./labs/README.md) where each one is applied.
 
-## Lint Policy & Toolchain Hygiene
+## 📑 Table Of Contents
+
+- [Lint Policy & Toolchain Hygiene](#️-lint-policy--toolchain-hygiene)
+- [Integer Overflow & Conversions](#️-integer-overflow--conversions)
+- [Panics Are Availability Bugs](#-panics-are-availability-bugs)
+- [Parsing Untrusted Input](#-parsing-untrusted-input)
+- [Output Encoding & Log Injection](#️-output-encoding--log-injection)
+- [Secrets In Memory](#-secrets-in-memory)
+- [Files, Paths & Processes](#️-files-paths--processes)
+- [Unsafe Code Policy](#-unsafe-code-policy)
+- [Testing, Fuzzing & Verification](#-testing-fuzzing--verification)
+- [Release Hardening](#️-release-hardening)
+- [CI Example](#-ci-example)
+- [Weaknesses Mapped To Rust Controls](#-weaknesses-mapped-to-rust-controls)
+- [Standards & Further Reading](#-standards--further-reading)
+- [See Also](#-see-also)
+
+<a id="lint-policy--toolchain-hygiene"></a>
+## 🛠️ Lint Policy & Toolchain Hygiene
 
 Make the compiler and Clippy enforce your rules so code review can focus on logic:
 
@@ -37,7 +56,8 @@ Then run `cargo clippy --workspace --all-targets -- -D warnings` in CI so every 
 
 Keep the toolchain current with `rustup update`: standard-library security fixes such as [CVE-2024-24576](https://blog.rust-lang.org/2024/04/09/cve-2024-24576/) only reach you through a new compiler release. To pin a version for reproducible builds, commit a `rust-toolchain.toml` and update it deliberately ([rustup overrides](https://rust-lang.github.io/rustup/overrides.html)).
 
-## Integer Overflow & Conversions
+<a id="integer-overflow--conversions"></a>
+## ⚔️ Integer Overflow & Conversions
 
 In debug builds, integer overflow panics. In release builds it **wraps silently** unless the profile sets `overflow-checks = true` ([Book](https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow)). Wrapped lengths and offsets are a classic parser bug, so:
 
@@ -61,7 +81,8 @@ fn main() {
 }
 ```
 
-## Panics Are Availability Bugs
+<a id="panics-are-availability-bugs"></a>
+## 💻 Panics Are Availability Bugs
 
 A panic is memory-safe, but in a parser, agent or network service it is a **denial of service** (CWE-400) that an attacker can trigger at will. Common sources:
 
@@ -102,7 +123,8 @@ The [entropy-inspector](./labs/README.md#lab-2-entropy--header-inspector) tests 
 > [!TIP]
 > `panic = "abort"` in a release profile makes binaries smaller and removes unwinding, but it does not prevent the crash. Design for "never panic on input", then choose the panic strategy.
 
-## Parsing Untrusted Input
+<a id="parsing-untrusted-input"></a>
+## 💻 Parsing Untrusted Input
 
 - **Bound every read.** `read_to_end` on a socket or a huge file can exhaust memory (CWE-770). Wrap readers with `Read::take(limit)`; the entropy inspector reads at most 64 MiB by default.
 - **Never trust a length field for allocation.** `Vec::with_capacity(declared_len)` lets one header field allocate gigabytes. Cap it, and let the vector grow as real data arrives.
@@ -140,7 +162,8 @@ fn main() -> io::Result<()> {
 
 **Regular expressions:** the [regex](https://crates.io/crates/regex) crate guarantees linear-time searching, so it is not vulnerable to catastrophic backtracking (ReDoS, CWE-1333). Its documentation still warns that compiling an **untrusted pattern** can be expensive and that iterating over all matches can be slower than a single search; set `RegexBuilder::size_limit` when patterns come from users ([regex: untrusted input](https://docs.rs/regex/latest/regex/#untrusted-input)).
 
-## Output Encoding & Log Injection
+<a id="output-encoding--log-injection"></a>
+## ⚔️ Output Encoding & Log Injection
 
 Attackers control usernames, file names, HTTP headers and log lines. Writing them unchanged to a terminal or a log lets them forge entries or inject terminal escape sequences (CWE-117, CWE-150). Escape on output:
 
@@ -168,7 +191,8 @@ fn main() {
 
 For JSON output, use a real serializer (`serde_json`) or escape quotes, backslashes and control characters as the log-triage lab's `json_escape` does. `{:?}` (Debug) formatting also escapes control characters, which makes it a quick, safe default for diagnostics.
 
-## Secrets In Memory
+<a id="secrets-in-memory"></a>
+## 🔑 Secrets In Memory
 
 | Risk | Control |
 |---|---|
@@ -201,7 +225,8 @@ fn main() {
 
 Zeroizing is best-effort: moves, reallocation and swap can leave earlier copies in memory, so keep secrets in one place and short-lived.
 
-## Files, Paths & Processes
+<a id="files-paths--processes"></a>
+## 🖥️ Files, Paths & Processes
 
 **Path traversal (CWE-22).** `Path::join` with an absolute path *replaces* the base, and `..` components walk out of it. Validate untrusted relative paths component by component:
 
@@ -255,7 +280,8 @@ fn main() {
 
 One exception mattered in practice: on Windows, running `.bat` or `.cmd` files goes through `cmd.exe`, whose parsing rules made argument escaping unsafe before Rust 1.77.2 ([CVE-2024-24576](https://blog.rust-lang.org/2024/04/09/cve-2024-24576/)). Patched versions return an error when an argument cannot be escaped safely. Avoid passing untrusted arguments to batch files at all.
 
-## Unsafe Code Policy
+<a id="unsafe-code-policy"></a>
+## 💻 Unsafe Code Policy
 
 Most security tools need no `unsafe` code. Start with `unsafe_code = "forbid"` and relax it only for a specific crate with a specific need (FFI, a measured hot path).
 
@@ -296,7 +322,8 @@ This example only shows the pattern: `bytes.first().copied()` does the same thin
 
 **FFI checklist:** validate pointers and lengths coming from C; agree who frees each allocation (and with which allocator); convert strings with `CString`/`CStr`; never let a panic unwind across an `extern "C"` boundary; treat the foreign library as part of your attack surface and patch it like any C dependency.
 
-## Testing, Fuzzing & Verification
+<a id="testing-fuzzing--verification"></a>
+## ✅ Testing, Fuzzing & Verification
 
 | Technique | Tool | What It Finds |
 |---|---|---|
@@ -337,7 +364,8 @@ fuzz_target!(|data: &[u8]| {
 
 Miri runs an existing test suite in an interpreter that checks every memory access: `rustup +nightly component add miri`, then `cargo +nightly miri test`.
 
-## Release Hardening
+<a id="release-hardening"></a>
+## 🛡️ Release Hardening
 
 | Setting | Effect | Source |
 |---|---|---|
@@ -357,7 +385,8 @@ Rebuilding with path remapping (PowerShell: `$env:RUSTFLAGS = "--remap-path-pref
 
 Verify the result instead of assuming: run `checksec` (Linux) or inspect the PE header DLL characteristics (Windows) on the binary you actually ship.
 
-## CI Example
+<a id="ci-example"></a>
+## 🧪 CI Example
 
 The proposed [Rust labs workflow](../../.github/workflows/rust-labs.yml) applies this guide's rules on every change to `Rust/labs/`, with read-only permissions, a SHA-pinned checkout action, and no stored credentials (step names and triggers omitted here):
 
@@ -386,7 +415,8 @@ jobs:
 
 Add `cargo audit` or `cargo deny check` as a scheduled job so new advisories are caught even when the code has not changed.
 
-## Weaknesses Mapped To Rust Controls
+<a id="weaknesses-mapped-to-rust-controls"></a>
+## 🎯 Weaknesses Mapped To Rust Controls
 
 | CWE | Weakness | Rust Control |
 |---|---|---|
@@ -403,12 +433,21 @@ Add `cargo audit` or `cargo deny check` as a scheduled job so new advisories are
 | CWE-1333 | Regex denial of service | `regex` crate (linear time), `size_limit` for untrusted patterns |
 | CWE-1357 | Reliance on insufficiently trustworthy component | [Supply-chain controls](./cargo-crates-and-supply-chain.md#supply-chain-controls) |
 
-## Standards & Further Reading
+<a id="standards--further-reading"></a>
+## 📚 Standards & Further Reading
 
 - [ANSSI Secure Rust Guidelines](https://anssi-fr.github.io/rust-guide/): rule-by-rule guidance from France's national cybersecurity agency.
 - [The Rustonomicon](https://doc.rust-lang.org/nomicon/): how to write and review `unsafe` code.
 - [Rust Security Policy](https://www.rust-lang.org/policies/security): reporting vulnerabilities in Rust itself.
 - [Comprehensive Rust](https://google.github.io/comprehensive-rust/): Google's course, including unsafe Rust and Android chapters.
+
+## 📎 See Also
+
+- [Practical Programming Techniques & Code Lifecycle](../development-techniques.md)
+- [Rust Fundamentals For Security](rust-fundamentals-for-security.md)
+- [Cargo, Crates & Supply-Chain Security](cargo-crates-and-supply-chain.md)
+- [Rust In Security Tooling, Platforms & Malware](rust-in-security-tooling.md)
+- [Rust Security Project Ideas](project-ideas.md)
 
 ---
 

@@ -1,4 +1,4 @@
-# VLAN Troubleshooting Playbook
+# 🩹 VLAN Troubleshooting Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-11_
 
-[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
-
-Use this when hosts that should share a VLAN cannot reach each other or their gateway, when a host lands in the wrong network, or when a VLAN works on one switch and not the next.
+**⚡ Jump to:** [Decision Path](#-decision-path) · [Step By Step](#-step-by-step) · [Commands By Platform](#️-commands-by-platform)
 
 > [!NOTE]
 > Every command in the tables displays state. Nothing here was executed on production devices. VLAN changes on a trunk can cut off every network that crosses it; treat them as high-risk changes.
 
-## Decision Path
+[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
+
+## 🎯 Purpose
+
+Use this when hosts that should share a VLAN cannot reach each other or their gateway, when a host lands in the wrong network, or when a VLAN works on one switch and not the next.
+
+<a id="decision-path"></a>
+## 🔀 Decision Path
 
 ```text
 Is the host's switch port in the intended VLAN, untagged?
@@ -29,7 +34,8 @@ Is the host's switch port in the intended VLAN, untagged?
                                       yes -> gateway interface for the VLAN: up, addressed, reachable
 ```
 
-## Step by Step
+<a id="step-by-step"></a>
+## 🔄 Step By Step
 
 1. **Find the port.** Use LLDP or the MAC table to confirm which port the host is really on. Documentation and labels are often wrong.
 2. **Read the access port.** Mode, access VLAN, and whether a voice or native VLAN is also configured.
@@ -38,7 +44,8 @@ Is the host's switch port in the intended VLAN, untagged?
 5. **Check the VLAN itself.** It has to exist and be active on every switch that carries it, including ones that only pass it through.
 6. **Check the gateway.** The routed interface for the VLAN must be up, which on many platforms requires at least one active port in the VLAN.
 
-## Commands by Platform
+<a id="commands-by-platform"></a>
+## ⌨️ Commands By Platform
 
 | Platform | VLANs & Port Membership | Trunks | Learned MACs |
 |---|---|---|---|
@@ -59,7 +66,8 @@ Is the host's switch port in the intended VLAN, untagged?
 
 Neighbor discovery, to confirm what is actually connected: `show lldp neighbors` on IOS XE (with `detail`), EOS, Junos, Dell OS10 and Cisco Business; `show lldp neighbor-info` on AOS-CX; `show lldp table` on SONiC; `/ip/neighbor/print` on RouterOS.
 
-## Reading the Evidence
+<a id="reading-the-evidence"></a>
+## 🧾 Reading The Evidence
 
 | Observation | Likely Cause | Next |
 |---|---|---|
@@ -72,7 +80,8 @@ Neighbor discovery, to confirm what is actually connected: `show lldp neighbors`
 | Same MAC moving between two ports repeatedly | Loop, or a host with two NICs bridged | [Spanning tree](stp.md) |
 | Virtual machine unreachable, host fine | Bridge port lacks the VLAN, or the hypervisor bridge is not VLAN-aware | `bridge vlan show` on the host; see [Proxmox VE](../proxmox-ve.md) |
 
-## In a Capture
+<a id="in-a-capture"></a>
+## 🌐 In A Capture
 
 Capture on a trunk or a mirror of one. A capture on an end host usually does not show tags, because the NIC or driver removes them. See [Ethernet & 802.1Q](../protocols/ethernet-vlan.md).
 
@@ -84,7 +93,8 @@ Capture on a trunk or a mirror of one. A capture on an end host usually does not
 | `vlan.etype == 0x8100` | Frames with two `0x8100` tags, which are unexpected on an ordinary enterprise trunk. Provider QinQ with an outer `0x88a8` tag is not selected by this filter |
 | `arp and vlan.id == 10` | Whether ARP crosses the trunk in that VLAN in both directions |
 
-## Changes That Need Approval
+<a id="changes-that-need-approval"></a>
+## 🆕 Changes That Need Approval
 
 - Changing an access VLAN, port mode, native VLAN or allowed list.
 - Creating or deleting a VLAN.

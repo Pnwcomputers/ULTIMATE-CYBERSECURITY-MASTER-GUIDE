@@ -1,4 +1,4 @@
-# Breach Exposure Check AgentFlow
+# 🚨 Breach Exposure Check AgentFlow
 
 **Section index:** [AnythingLLM Agentflow Documentation](README.md)
 
@@ -9,7 +9,8 @@ Use Have I Been Pwned (HIBP) breach metadata to help an organization or account 
 
 HIBP reports whether an address appears in known breach records and which data classes were involved. Its account and paste endpoints do **not** return stolen passwords, hashes, or dump contents. A match does not prove that an account is currently compromised or that a password is reusable.
 
-## Scope and privacy
+<a id="scope-and-privacy"></a>
+## 🔭 Scope & Privacy
 
 - Check only addresses covered by documented consent or an approved organizational scope.
 - Domain searches require HIBP domain verification and an API key with the appropriate access.
@@ -18,7 +19,8 @@ HIBP reports whether an address appears in known breach records and which data c
 - Store API keys in the platform’s secret store. Do not put secrets in URLs, prompts, flow variables, or exported flow definitions.
 - Review HIBP’s current [API documentation](https://haveibeenpwned.com/scalar/) for authentication, access, response fields, and rate limits.
 
-## Flow inputs and outputs
+<a id="flow-inputs-and-outputs"></a>
+## 🔄 Flow Inputs & Outputs
 
 | Variable | Description |
 |---|---|
@@ -29,13 +31,14 @@ HIBP reports whether an address appears in known breach records and which data c
 
 Do not use one input field interchangeably for an email address and a domain. For verified-domain monitoring, configure the separate `breacheddomain/{domain}` operation and verify the domain through HIBP first.
 
-## Suggested flow
+<a id="suggested-flow"></a>
+## 🔄 Suggested Flow
 
 ![A consent and verified-domain gate precedes an HIBP metadata lookup; results are minimized, interpreted with limits, and routed to account-owner actions](../../assets/diagrams/hibp-breach-metadata-privacy-workflow.svg)
 
 *Conceptual review workflow. The HIBP endpoints return exposure metadata, not proof of current compromise or credential validity.*
 
-### 1. HIBP account breach lookup
+### 1. HIBP Account Breach Lookup
 
 Configure the HTTP/API block to call:
 
@@ -45,7 +48,7 @@ GET https://haveibeenpwned.com/api/v3/breachedaccount/{URL_ENCODED_EMAIL}
 
 Use the `hibp-api-key` header and a descriptive `user-agent` header, with values supplied by the approved secret manager or connector settings. Do not paste a real key into this document. A no-match response may be HTTP 404; handle that as “no matching breach returned,” not as proof that the address is safe.
 
-### 2. Optional paste metadata lookup
+### 2. Optional Paste Metadata Lookup
 
 If the authorized workflow needs this check and the API subscription permits it, call:
 
@@ -55,7 +58,7 @@ GET https://haveibeenpwned.com/api/v3/pasteaccount/{URL_ENCODED_EMAIL}
 
 This returns paste metadata, not paste contents or credentials. Omit this step if the result is not needed for the stated purpose.
 
-### 3. Summarize without exposing raw personal data
+### 3. Summarize Without Exposing Raw Personal Data
 
 Give the model only the fields needed for the report, such as breach name, breach date, and listed data classes. Exclude account addresses where practical, and never include credentials or raw breach material.
 
@@ -73,7 +76,8 @@ review account sign-in activity, and follow the organization’s incident proces
 if there is independent evidence of compromise.
 ```
 
-## Example report
+<a id="example-report"></a>
+## 🧪 Example Report
 
 ```text
 Lookup: completed for an authorized account (address omitted)
@@ -84,7 +88,8 @@ Interpretation: historical exposure metadata; no password or current account acc
 Next steps: account owner should use a unique password and MFA/passkeys; investigate further only if separate evidence warrants it.
 ```
 
-## Operational guidance
+<a id="operational-guidance"></a>
+## 🔄 Operational Guidance
 
 - Verify the account or domain is in scope before querying.
 - Record the authorization basis, lookup date, source, and minimal result needed for the report.

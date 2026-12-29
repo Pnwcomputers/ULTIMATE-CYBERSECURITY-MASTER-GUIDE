@@ -9,14 +9,16 @@ _Last reviewed: 2026-11-20_
 
 [🏠 Classical Index](README.md) · [Alternative Alphabets →](alphabets.md)
 
+## 🎯 Purpose
+
+Look up leetspeak characters, words and usage.
+
 Leet tiers, basic and advanced replacement charts, and leet grammar and slang.
-
----
-
 
 Leetspeak ("elite speak") grew out of 1980s bulletin board systems (BBS) and early hacker, phreaker and gaming culture. It was used to signal in-group status and to slip past keyword filters on boards and chat systems. It works by replacing letters with numbers, punctuation or symbols that share a similar *shape* (or occasionally a similar *sound*).
 
-## The Leet Tiers
+<a id="the-leet-tiers"></a>
+## 🔐 The Leet Tiers
 
 Leet is not one alphabet; it is a spectrum. The further down the table, the harder it is for humans (and naive filters) to read.
 
@@ -29,7 +31,6 @@ Leet is not one alphabet; it is a spectrum. The further down the table, the hard
 | 4 | Symbolic | Unicode/currency look-alikes | `♓₳©₭€®` | `₱₳§§ω()®Ð` |
 | 5 | Mixed / Ultra | Random mix of tiers + case | `\|-\|4(k3Я` | `P@$5\^/0\|2Ð` |
 
-
 ```mermaid
 flowchart LR
     word["Original text: PASSWORD"] -->|"A -> 4"| one["P4SSWORD"]
@@ -40,7 +41,8 @@ flowchart LR
 
 *Leet changes how a word looks; it does not encrypt the text or add a secret key.*
 
-## Basic Leet Chart
+<a id="basic-leet-chart"></a>
+## 🔐 Basic Leet Chart
 
 The most widely recognized one-for-one replacements.
 
@@ -73,7 +75,8 @@ The most widely recognized one-for-one replacements.
 | **Y** | `'/` | `¥` |
 | **Z** | `2` | `7_` |
 
-## Advanced ("Ultra") Leet Chart
+<a id="advanced-ultra-leet-chart"></a>
+## 🔐 Advanced ("Ultra") Leet Chart
 
 Structural leet draws each letter from multiple ASCII strokes. Symbolic leet borrows characters from currency signs, other scripts and symbol blocks.
 
@@ -114,7 +117,8 @@ Structural leet draws each letter from multiple ASCII strokes. Symbolic leet bor
 | Structural | `\|-\|/-\(\|<[-\|2` |
 | Symbolic | `♓₳©₭€®` |
 
-## Leet Grammar and Slang
+<a id="leet-grammar-and-slang"></a>
+## 🔐 Leet Grammar & Slang
 
 Leet also developed its own spelling and grammar conventions:
 

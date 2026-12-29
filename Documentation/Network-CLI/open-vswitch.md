@@ -1,4 +1,4 @@
-# Open vSwitch CLI
+# ⌨️ Open vSwitch CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review of the Open vSwitch 4.0 manual pages and FAQ (3.7 is the long-term support series). Most `ovs-appctl` lines below are composed from command names listed in the `ovs-vswitchd(8)` manual, not copied from worked examples, and nothing was executed. Confirm with `ovs-appctl list-commands` on the installed version.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Open vSwitch.
+
 Scope: Open vSwitch on a Linux host, including hosts where a hypervisor or SDN controller manages it. When OVN, OpenStack or another controller owns the bridge, inspect only; manual changes will be overwritten or will break the controller's view.
 
-## Which Tool Talks to What
+<a id="which-tool-talks-to-what"></a>
+## 🛠️ Which Tool Talks To What
 
 | Tool | Talks To | Use It For |
 |---|---|---|
@@ -22,7 +29,8 @@ Scope: Open vSwitch on a Linux host, including hosts where a hypervisor or SDN c
 | `ovs-appctl` | The running `ovs-vswitchd` daemon | Learned MACs, bonds, LACP, datapath flows, tracing |
 | `ovs-dpctl` | The kernel datapath directly | Rarely needed; the documentation says to prefer `ovs-vsctl` and `ovs-appctl dpctl/...` while `ovs-vswitchd` is running |
 
-## Inspection Cheat Sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -55,7 +63,8 @@ Logs are in `/var/log/openvswitch/ovs-vswitchd.log` on Debian and Red Hat packag
 
 `ovs-vsctl get Interface IFACE ofport` returning `-1` means the interface could not be created.
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 The database holds the desired state. `ovs-vsctl` applies all the commands in one invocation as a single atomic transaction, then waits for `ovs-vswitchd` to reconfigure. Changes persist across restarts because they are in the database; there is no separate save step.
 
@@ -63,7 +72,8 @@ The database holds the desired state. `ovs-vsctl` applies all the commands in on
 - `ovs-appctl` changes, such as choosing the active bond member, are runtime-only and are lost on restart.
 - OpenFlow entries added with `ovs-ofctl` live in the daemon, not the database. They vanish on restart unless a controller or script reinstalls them.
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review. `ovs-vsctl add-port` with the NIC that carries the host's own address cuts the host off the network.
@@ -78,19 +88,22 @@ The database holds the desired state. `ovs-vsctl` applies all the commands in on
 | `ovs-appctl dpctl/flush-conntrack` | Drops connection-tracking state and with it established connections |
 | `ovsdb-client restore` | Replaces the entire database |
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - `ovsdb-client backup > ovs-backup.db` takes a consistent snapshot of the database. Copying the database file is also documented as safe for standalone databases.
 - `ovsdb-client restore` replaces all data, and row UUIDs change. Anything that referenced the old UUIDs needs re-creating.
 - Save `ovs-ofctl dump-flows br0` output before touching flows; it is the only record of manually installed entries.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 - `ovs-vsctl --format=json` and `ovs-appctl --format=json` give structured output. Commands without JSON support return their text wrapped in a JSON document.
 - The database speaks OVSDB JSON-RPC (RFC 7047), which is what controllers use.
 - Version 4.0 changed `fdb/show` JSON to be keyed by bridge name. Pin parsers to a version.
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - A physical port in a bridge should not have an IP address. Put the address on the bridge's internal port.
 - Two NICs to the same upstream switch in one bridge, without a bond, create a loop.
@@ -99,7 +112,8 @@ The database holds the desired state. `ovs-vsctl` applies all the commands in on
 - Datapath flows are a cache. An empty `dpctl/dump-flows` means no recent traffic, not no forwarding.
 - Releases since 2.15 say "member" where older ones said "slave" in bond and LACP commands.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - Exact argument forms of the `ovs-appctl` commands on versions before 4.0.
 - OVN, DPDK and hardware-offload behavior.

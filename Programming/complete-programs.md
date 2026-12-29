@@ -1,10 +1,14 @@
-# Complete Programs, Explained Function By Function
+# 💻 Complete Programs, Explained Function By Function
 
 _Last reviewed: 2026-12-06_
 
 [Programming Hub](./README.md) · [Code Recipes](./code-recipes.md) · [Script Templates](./templates/README.md) · [Security & Operations Uses](./security-and-operations-uses.md)
 
 **Prerequisites:** reading basic Python or Bash; [Languages Compared](./languages-compared.md) for why each program uses its language.
+
+## 🎯 Purpose
+
+Explain seven complete programs function by function, from purpose to sample output.
 
 Seven working programs, each solving a real technician problem. For each one: what it does, how to run it, sample output, a function-by-function breakdown, the design decisions that make it safe, and exercises to extend it. Every program is covered by [`test_programs.py`](./programs/test_programs.py).
 
@@ -22,9 +26,19 @@ Seven working programs, each solving a real technician problem. For each one: wh
 | [Windows Audit Snapshot](#windows-audit-snapshot-powershell) | PowerShell | CIM queries, per-section error isolation, objects to JSON |
 | [TCP Port Policy Check](#tcp-port-policy-check-go) | Go | Bounded concurrency, rate limiting, classifying network errors |
 
----
+## 📑 Table Of Contents
 
-## SSH Authentication Log Triage
+- [SSH Authentication Log Triage](#-ssh-authentication-log-triage)
+- [File Integrity Baseline](#-file-integrity-baseline)
+- [CISA KEV Inventory Matcher](#️-cisa-kev-inventory-matcher)
+- [Folder Organizer With Undo](#️-folder-organizer-with-undo)
+- [Linux Host Snapshot (Bash)](#-linux-host-snapshot-bash)
+- [Windows Audit Snapshot (PowerShell)](#-windows-audit-snapshot-powershell)
+- [TCP Port Policy Check (Go)](#-tcp-port-policy-check-go)
+- [See Also](#-see-also)
+
+<a id="ssh-authentication-log-triage"></a>
+## 🚨 SSH Authentication Log Triage
 
 **File:** [`programs/auth_log_triage.py`](./programs/auth_log_triage.py) · **Use:** defensive review of `auth.log`, `secure` or `journalctl -u ssh` output you are allowed to read.
 
@@ -70,9 +84,8 @@ note: classic syslog lines carry no year or zone; times were assumed UTC for ord
 > [!NOTE]
 > Counting is not attribution. A flagged address may be a NAT gateway shared by many users, a scanner owned by your own team, or an internet background-noise source. Decide on blocking with a person in the loop.
 
----
-
-## File Integrity Baseline
+<a id="file-integrity-baseline"></a>
+## 📊 File Integrity Baseline
 
 **File:** [`programs/file_integrity_baseline.py`](./programs/file_integrity_baseline.py) · **Use:** detect changes in web roots, configuration folders, script libraries or evidence staging areas.
 
@@ -111,9 +124,8 @@ A hash comparison proves the bytes match the baseline. It does not prove the bas
 2. Record `mtime` and report "content changed but mtime did not" (a timestomping hint).
 3. Emit one JSON Lines record per change for SIEM ingestion.
 
----
-
-## CISA KEV Inventory Matcher
+<a id="cisa-kev-inventory-matcher"></a>
+## 🗂️ CISA KEV Inventory Matcher
 
 **File:** [`programs/kev_inventory_match.py`](./programs/kev_inventory_match.py) · **Use:** data collection and assessment. Prioritize patching by checking which products you run appear in CISA's Known Exploited Vulnerabilities catalog.
 
@@ -155,9 +167,8 @@ KEV lists products, not exact affected versions, so every row says *confirm whet
 2. Diff two saved feeds and alert only on entries added since the last run.
 3. Read inventory straight from your RMM or asset system's export.
 
----
-
-## Folder Organizer With Undo
+<a id="folder-organizer-with-undo"></a>
+## ♻️ Folder Organizer With Undo
 
 **File:** [`programs/tidy_folder.py`](./programs/tidy_folder.py) · **Use:** the classic "automate the boring stuff" chore, done safely enough to run on a client's PC.
 
@@ -190,9 +201,8 @@ WOULD MOVE e.unknown -> /home/user/Downloads/Other/e.unknown
 2. Add a `--rename` pattern such as `{date}_{stem}{suffix}`.
 3. Schedule it weekly (see [Code Recipes: schedule a job](./code-recipes.md#schedule-a-job)).
 
----
-
-## Linux Host Snapshot (Bash)
+<a id="linux-host-snapshot-bash"></a>
+## 💻 Linux Host Snapshot (Bash)
 
 **File:** [`programs/host_snapshot.sh`](./programs/host_snapshot.sh) · **Use:** a consistent, read-only "what state is this box in?" record for tickets, before/after change evidence or fleet comparison.
 
@@ -233,9 +243,8 @@ Output (trimmed; host values are illustrative):
 2. Diff two snapshots with `jq` to produce a change report for a maintenance window.
 3. Ship the JSON to your SIEM with a syslog or HTTP forwarder.
 
----
-
-## Windows Audit Snapshot (PowerShell)
+<a id="windows-audit-snapshot-powershell"></a>
+## 📜 Windows Audit Snapshot (PowerShell)
 
 **File:** [`programs/Get-HostAuditSnapshot.ps1`](./programs/Get-HostAuditSnapshot.ps1) · **Use:** the Windows counterpart: the checks a technician makes on every visit, captured as evidence.
 
@@ -267,9 +276,8 @@ Output (trimmed; host values are illustrative):
 2. Compare `local_admins` against an approved list and warn on extras.
 3. Run it remotely with `Invoke-Command` across a list of computers you manage.
 
----
-
-## TCP Port Policy Check (Go)
+<a id="tcp-port-policy-check-go"></a>
+## 🌐 TCP Port Policy Check (Go)
 
 **Folder:** [`programs/port_policy_check/`](./programs/port_policy_check/main.go) · **Use:** firewall and exposure regression testing for hosts you manage: "SSH is reachable on the bastion, RDP is not reachable anywhere."
 

@@ -22,8 +22,6 @@ A dependency map, owned and reviewed, that drives the restore order in the recov
 - After an architecture change that adds a shared service (identity provider, key management, DNS, CI/CD).
 - Before a [functional exercise](./exercises-tabletop-and-functional.md), to choose which dependency chain to test.
 
----
-
 ## 📌 What The Standards Ask For
 
 | Source | Requirement |

@@ -1,7 +1,8 @@
-# 📡 Target Frequencies & Protocols (MASTER LIST)
-### _*Ongoing Work In Progress_
+# 📡 Target Frequencies & Protocols (Master List)
 
----
+<a id="ongoing-work-in-progress"></a>
+
+**Ongoing Work In Progress**
 
 **A practical frequency, protocol, and receiver reference for SDR and authorized wireless assessments.**
 
@@ -10,6 +11,8 @@ Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md) · [SDR section]
 **Version:** 1.1 · **Updated:** November 24, 2026  
 **Regional baseline:** United States, with explicitly labeled international examples.  
 **Scope:** Common signals, device families, and protocol identification starting points. This is a maintained reference, not an exhaustive worldwide allocation table or a list of confirmed local transmitters.
+
+**⚡ Jump to:** [14. Local Survey Worksheet](#-14-local-survey-worksheet)
 
 ## 🎯 Purpose
 
@@ -20,25 +23,27 @@ Frequency is a clue—not a protocol identification. Several unrelated protocols
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-- [1. How to read this list](#1-how-to-read-this-list)
-- [2. Receiver and hardware limits](#2-receiver-and-hardware-limits)
-- [3. LF, HF, RFID, and NFC](#3-lf-hf-rfid-and-nfc)
-- [4. Broadcast and amateur radio](#4-broadcast-and-amateur-radio)
-- [5. Aviation, marine, weather, and land mobile](#5-aviation-marine-weather-and-land-mobile)
-- [6. Sub-GHz remotes, sensors, and telemetry](#6-sub-ghz-remotes-sensors-and-telemetry)
-- [7. LoRa, LoRaWAN, and building networks](#7-lora-lorawan-and-building-networks)
-- [8. Wi-Fi, Bluetooth, and 2.4 GHz protocols](#8-wi-fi-bluetooth-and-24-ghz-protocols)
-- [9. Cellular and DECT](#9-cellular-and-dect)
-- [10. GNSS and satellite reception](#10-gnss-and-satellite-reception)
-- [11. Drones, UWB, radar, and microwave systems](#11-drones-uwb-radar-and-microwave-systems)
-- [12. Capture bandwidth and signal identification](#12-capture-bandwidth-and-signal-identification)
-- [13. Decoder and analysis tool index](#13-decoder-and-analysis-tool-index)
-- [14. Local survey worksheet](#14-local-survey-worksheet)
-- [15. Common reference mistakes](#15-common-reference-mistakes)
-- [16. Repository integration and maintenance](#16-repository-integration-and-maintenance)
-- [17. Primary references](#17-primary-references)
+- [1. How To Read This List](#-1-how-to-read-this-list)
+- [2. Receiver & Hardware Limits](#️-2-receiver--hardware-limits)
+- [3. LF, HF, RFID & NFC](#-3-lf-hf-rfid--nfc)
+- [4. Broadcast & Amateur Radio](#-4-broadcast--amateur-radio)
+- [5. Aviation, Marine, Weather & Land Mobile](#-5-aviation-marine-weather--land-mobile)
+- [6. Sub-GHz Remotes, Sensors & Telemetry](#-6-sub-ghz-remotes-sensors--telemetry)
+- [7. LoRa, LoRaWAN & Building Networks](#️-7-lora-lorawan--building-networks)
+- [8. Wi-Fi, Bluetooth & 2.4 GHz Protocols](#-8-wi-fi-bluetooth--24-ghz-protocols)
+- [9. Cellular & DECT](#-9-cellular--dect)
+- [10. GNSS & Satellite Reception](#-10-gnss--satellite-reception)
+- [11. Drones, UWB, Radar & Microwave Systems](#-11-drones-uwb-radar--microwave-systems)
+- [12. Capture Bandwidth & Signal Identification](#-12-capture-bandwidth--signal-identification)
+- [13. Decoder & Analysis Tool Index](#️-13-decoder--analysis-tool-index)
+- [14. Local Survey Worksheet](#-14-local-survey-worksheet)
+- [15. Common Reference Mistakes](#-15-common-reference-mistakes)
+- [16. Repository Integration & Maintenance](#️-16-repository-integration--maintenance)
+- [17. Primary References](#-17-primary-references)
+- [See Also](#-see-also)
 
-## 1. How to read this list
+<a id="1-how-to-read-this-list"></a>
+## 🔄 1. How To Read This List
 
 | Label | Meaning |
 |---|---|
@@ -65,7 +70,8 @@ flowchart LR
 
 *Frequency matching is only one step; it does not establish that a waveform is captured, decoded, or attributable to a device.*
 
-## 2. Receiver and hardware limits
+<a id="2-receiver-and-hardware-limits"></a>
+## ⚠️ 2. Receiver & Hardware Limits
 
 | Hardware | Useful coverage or role | Material limits |
 |---|---|---|
@@ -84,7 +90,8 @@ Sources: [HackRF One specifications](https://hackrf.readthedocs.io/en/latest/hac
 
 **Protect the receiver:** Verify the device's maximum RF input and any bias-tee voltage before connecting equipment. A nearby transmitter or RFID reader can overload a front end. Direct cable connections require a calculated attenuation arrangement, not just an SMA cable.
 
-## 3. LF, HF, RFID, and NFC
+<a id="3-lf-hf-rfid-and-nfc"></a>
+## 📡 3. LF, HF, RFID & NFC
 
 Companion: [RFID & NFC guide](rfid.md). Reader-to-tag and tag-to-reader signaling are different; passive tags normally respond to a reader field rather than broadcasting continuously.
 
@@ -110,7 +117,8 @@ Protocol references: [NFC Forum technology](https://nfc-forum.org/learn/nfc-tech
 
 **Credential interpretation:** A UID is not a complete credential. NDEF is a data format, not a modulation. Wiegand commonly describes the reader-to-controller interface or credential format; it is not a universal LF RF protocol. A powered card read is an active interrogation, even if no card memory is changed.
 
-## 4. Broadcast and amateur radio
+<a id="4-broadcast-and-amateur-radio"></a>
+## 📡 4. Broadcast & Amateur Radio
 
 | Frequency / type | System | Typical signal | Notes / tools |
 |---|---|---|---|
@@ -130,7 +138,8 @@ Protocol references: [NFC Forum technology](https://nfc-forum.org/learn/nfc-tech
 
 Sources: [NIST station reference](https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-and-frequency-z-u-w), [FCC allocations](https://www.fcc.gov/engineering-technology/policy-and-rules-division/general/radio-spectrum-allocation), [US amateur rules](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97), [ARRL band plans](https://www.arrl.org/band-plan), [WorldDAB technical information](https://www.worlddab.org/standards/specifications/technical-specifications), [ATSC standards](https://www.atsc.org/atsc-documents/).
 
-## 5. Aviation, marine, weather, and land mobile
+<a id="5-aviation-marine-weather-and-land-mobile"></a>
+## 📱 5. Aviation, Marine, Weather & Land Mobile
 
 The entries below support reception planning and recognition. They are not laboratory transmit frequencies.
 
@@ -154,7 +163,7 @@ The entries below support reception planning and recognition. They are not labor
 | **Licensed paging channels — variable** | POCSAG / FLEX | FSK-family paging | Characterize only within authorized scope; unencrypted messages can still be private |
 | **Regional licensed assignments — variable** | TETRA | Commonly 25 kHz channels; π/4-DQPSK in conventional TETRA modes | Not a single global “TETRA frequency”; dedicated receiver/software |
 
-### NOAA Weather Radio exact centers
+### NOAA Weather Radio Exact Centers
 
 | Frequency (MHz) | Frequency (MHz) | Frequency (MHz) |
 |---|---|---|
@@ -164,7 +173,7 @@ The entries below support reception planning and recognition. They are not labor
 
 Use frequency values instead of assuming that different radios number their WX presets identically. Source: [NOAA Weather Radio](https://www.weather.gov/nwr).
 
-### FRS / GMRS center groups
+### FRS / GMRS Center Groups
 
 | Group | Centers (MHz) |
 |---|---|
@@ -177,7 +186,8 @@ Source: [47 CFR Part 95](https://www.ecfr.gov/current/title-47/chapter-I/subchap
 
 Further references: [FAA ADS-B FAQ](https://www.faa.gov/air_traffic/technology/adsb/faq), [USCG AIS FAQ](https://www.navcen.uscg.gov/ais-frequently-asked-questions), [USCG US VHF channels](https://www.navcen.uscg.gov/us-vhf-channel-information), [ACARS decoder](https://github.com/TLeconte/acarsdec), [VDL2 decoder](https://github.com/szpajder/dumpvdl2), [ETSI TETRA](https://www.etsi.org/technologies/tetra).
 
-## 6. Sub-GHz remotes, sensors, and telemetry
+<a id="6-sub-ghz-remotes-sensors-and-telemetry"></a>
+## 🚨 6. Sub-GHz Remotes, Sensors & Telemetry
 
 Companion: [Sub-GHz guide](subghz.md). These are **device examples and search starting points**, not reliable brand identification from frequency alone. For a specific unit, check its label, FCC ID/grant, regional manual, and a repeatable capture.
 
@@ -204,7 +214,8 @@ The [rtl_433 project](https://github.com/merbanan/rtl_433) supplies a maintained
 
 **Security interpretation:** A changing frame is not proof of strong cryptography; an identical frame is not proof that a receiver accepts replay. Record observations separately from conclusions. Consult the [HackRF audit workflow](hackrf.md) for controlled validation.
 
-## 7. LoRa, LoRaWAN, and building networks
+<a id="7-lora-lorawan-and-building-networks"></a>
+## 🛠️ 7. LoRa, LoRaWAN & Building Networks
 
 | Frequency / region | Family | Physical / channel notes | Capture / analysis approach |
 |---|---|---|---|
@@ -220,7 +231,7 @@ The [rtl_433 project](https://github.com/merbanan/rtl_433) supplies a maintained
 | **Regional Sub-GHz bands — variable** | Wi-SUN FAN / IEEE 802.15.4g | FSK/OFDM and other supported PHY options; hopping/channel plans vary | Compatible Wi-SUN tools and network configuration |
 | **Regional Sub-GHz bands — variable** | Sigfox / mioty | Ultra-narrowband or telegram-splitting approaches | Use regional operator/module plan; not LoRaWAN |
 
-### Selected LoRaWAN channel plans
+### Selected LoRaWAN Channel Plans
 
 | Plan / direction | Channel centers | Important distinction |
 |---|---|---|
@@ -232,15 +243,16 @@ The [rtl_433 project](https://github.com/merbanan/rtl_433) supplies a maintained
 
 Source: [LoRaWAN Regional Parameters RP002-1.0.5](https://resources.lora-alliance.org/technical-specifications/rp002-1-0-5-lorawan-regional-parameters). These are selected conventional LoRa channel arrangements, not the complete set of PHY options in the specification.
 
-### Meshtastic configuration matters
+### Meshtastic Configuration Matters
 
 The current documentation gives **906.875 MHz** for the US factory-default LongFast configuration and **869.525 MHz** for EU868 LongFast. Other presets, firmware, overrides, and channel-slot settings can change the center. Record the device configuration rather than treating a default as permanent. Source: [Meshtastic radio settings](https://meshtastic.org/docs/overview/radio-settings/).
 
 Additional references: [Silicon Labs Z-Wave Protocol Controller](https://github.com/SiliconLabsSoftware/z-wave-protocol-controller/blob/main/README.md), [Z-Wave Alliance LR](https://z-wavealliance.org/what-is-z-wave-long-range-and-how-does-it-differ-from-z-wave/), [EnOcean technical documentation](https://www.enocean.com/en/support/), [Wi-SUN Alliance](https://wi-sun.org/), [Sigfox radio configurations](https://build.sigfox.com/sigfox-radio-configurations-rc), [mioty Alliance technology](https://mioty-alliance.com/).
 
-## 8. Wi-Fi, Bluetooth, and 2.4 GHz protocols
+<a id="8-wi-fi-bluetooth-and-24-ghz-protocols"></a>
+## 📡 8. Wi-Fi, Bluetooth & 2.4 GHz Protocols
 
-### Protocol families
+### Protocol Families
 
 | Frequency / type | Protocol | Typical physical behavior | Practical analysis |
 |---|---|---|---|
@@ -259,7 +271,7 @@ Additional references: [Silicon Labs Z-Wave Protocol Controller](https://github.
 
 Primary references: [Bluetooth LE physical layer](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/physical-layer-specification.html), [Bluetooth LE link layer](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/link-layer-specification.html), [NXP 802.15.4 coexistence reference](https://docs.nxp.com/bundle/AN14782/page/topics/coexistence.html), [Thread fundamentals](https://www.threadgroup.org/What-is-Thread/Overview), [CSA Matter](https://csa-iot.org/all-solutions/matter/), [Nordic Enhanced ShockBurst documentation](https://github.com/nrfconnect/sdk-nrf/blob/main/doc/nrf/protocols/esb/index.rst).
 
-### 2.4 GHz Wi-Fi channel centers
+### 2.4 GHz Wi-Fi Channel Centers
 
 For channels 1–13: **center MHz = 2407 + 5 × channel**. Channel 14 is an exception.
 
@@ -275,7 +287,7 @@ For channels 1–13: **center MHz = 2407 + 5 × channel**. Channel 14 is an exce
 
 US deployments normally use 1–11. Channels 12/13 depend on country; channel 14 is a Japan-specific legacy 802.11b case. Centers are only 5 MHz apart, so adjacent channels overlap. Always record channel width as well as channel number.
 
-### Selected 5 GHz Wi-Fi centers
+### Selected 5 GHz Wi-Fi Centers
 
 | Channel group | Centers (MHz), in matching order |
 |---|---|
@@ -288,7 +300,7 @@ US deployments normally use 1–11. Channels 12/13 depend on country; channel 14
 
 These are selected 20 MHz primary centers. Regional availability, DFS, hardware, and use restrictions apply. This table intentionally does not imply that every channel is enabled in every country or that newer regional extensions are included.
 
-### 6 GHz Wi-Fi centers
+### 6 GHz Wi-Fi Centers
 
 For the regular 20 MHz channel grid: **center MHz = 5950 + 5 × channel**, with channel indices **1, 5, 9, …, 233**. The separate channel-2 case at 5935 MHz is not covered by this formula.
 
@@ -302,7 +314,7 @@ For the regular 20 MHz channel grid: **center MHz = 5950 + 5 × channel**, with 
 
 Country and device class determine permitted use. Do not extrapolate US availability to Europe or other regions. Reaching a center frequency also does not guarantee enough clean bandwidth to decode a full channel. Channel math can be cross-checked in the [Linux wireless frequency conversion implementation](https://github.com/torvalds/linux/blob/master/net/wireless/util.c); operating conditions come from [FCC Part 15](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15), not from the formula.
 
-### Bluetooth LE primary advertising channels
+### Bluetooth LE Primary Advertising Channels
 
 | BLE channel | Center (MHz) |
 |---|---|
@@ -312,7 +324,7 @@ Country and device class determine permitted use. Do not extrapolate US availabi
 
 The remaining 37 RF channels support data and secondary advertising. **BLE logical channel numbers are not a simple ascending 2402 + 2 × channel mapping.** A capture on one advertising center does not cover all advertisements or a hopping connection. Source: [Bluetooth link layer channel arrangement](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/low-energy-controller/link-layer-specification.html).
 
-### IEEE 802.15.4 / Zigbee / Thread channel centers
+### IEEE 802.15.4 / Zigbee / Thread Channel Centers
 
 For this 2.4 GHz PHY: **center MHz = 2405 + 5 × (channel − 11)**.
 
@@ -329,11 +341,12 @@ For this 2.4 GHz PHY: **center MHz = 2405 + 5 × (channel − 11)**.
 
 The broader IEEE 802.15.4 family also defines other bands and PHYs; this table is specifically the familiar 2.4 GHz O-QPSK channel set. Source: [NXP channel and coexistence reference](https://docs.nxp.com/bundle/AN14782/page/topics/coexistence.html).
 
-## 9. Cellular and DECT
+<a id="9-cellular-and-dect"></a>
+## 📡 9. Cellular & DECT
 
 Cellular band edges define possible operating spectrum, not one carrier center or one provider. Verify the locally deployed RAT, channel number, channel bandwidth, duplex direction, and operator configuration. **DL** = base station to user equipment; **UL** = user equipment to base station.
 
-### Selected 5G NR FR1 bands
+### Selected 5G NR FR1 Bands
 
 All ranges below are in MHz. These are standard band definitions, not claims that each band is deployed locally.
 
@@ -366,7 +379,8 @@ Source: [3GPP TS 38.101-1 / ETSI V19.3.1, section 5.2](https://www.etsi.org/deli
 
 Use operator-authorized test networks and captures for private cellular analysis. References: [3GPP specifications](https://www.3gpp.org/specifications-technologies/specifications-by-series), [ETSI DECT group](https://www.etsi.org/technical-groups/dect/), [US DECT spectrum specification](https://www.etsi.org/deliver/etsi_ts/102400_102499/102497/01.01.01_60/ts_102497v010101p.pdf), [DECT technical overview](https://www.etsi.org/deliver/etsi_tr/103000_103099/103089/01.01.01_60/tr_103089v010101p.pdf).
 
-## 10. GNSS and satellite reception
+<a id="10-gnss-and-satellite-reception"></a>
+## 📡 10. GNSS & Satellite Reception
 
 | Frequency / type | System | Signal / reception notes | Practical approach |
 |---|---|---|---|
@@ -387,7 +401,8 @@ GNSS signals can be below the apparent noise floor of an ordinary waterfall. A m
 
 References: [ESA GPS signal plan](https://gssc.esa.int/navipedia/index.php/GPS_Signal_Plan), [ESA Galileo signal plan](https://gssc.esa.int/navipedia/index.php/Galileo_Signal_Plan), [GOES-R HRIT/EMWIN](https://www.goes-r.gov/users/hrit.html), [SatDump project](https://github.com/SatDump/SatDump), [AMSAT satellite status](https://www.amsat.org/status/).
 
-## 11. Drones, UWB, radar, and microwave systems
+<a id="11-drones-uwb-radar-and-microwave-systems"></a>
+## 📡 11. Drones, UWB, Radar & Microwave Systems
 
 | Frequency / range | System | Identification notes | Hardware implication |
 |---|---|---|---|
@@ -404,9 +419,10 @@ Sources and implementation references: [Open Drone ID](https://github.com/opendr
 
 A Remote ID message is an identification broadcast, not proof that a device can be controlled or that the broadcast contents are authentic. Absence of a decoded message can reflect receiver limitations, channel coverage, range, or protocol support.
 
-## 12. Capture bandwidth and signal identification
+<a id="12-capture-bandwidth-and-signal-identification"></a>
+## 📡 12. Capture Bandwidth & Signal Identification
 
-### Starting points for receive filters
+### Starting Points For Receive Filters
 
 These are **engineering starting ranges**, not legal emission limits or guaranteed decoder settings. Begin wide enough to see the complete signal, then adjust from measured occupied bandwidth and decoder requirements.
 
@@ -427,7 +443,7 @@ These are **engineering starting ranges**, not legal emission limits or guarante
 
 For complex IQ, sample rate describes the **nominal total captured span**, not twice that span. Keep the desired signal inside the receiver's usable filter passband. For example, 2 MS/s complex IQ nominally spans about 2 MHz, with practical edge loss. Real-only sampling has different Nyquist and representation considerations.
 
-### Evidence ladder
+### Evidence Ladder
 
 1. **Energy observed:** Record time, center, span, gain, antenna, and repeatability.
 2. **Waveform characterized:** Measure occupied bandwidth, burst duration, symbol timing, and hopping behavior.
@@ -440,7 +456,8 @@ Waterfall clues are suggestive: OOK often appears as keyed bursts, FSK as multip
 
 **Sweep limitations:** Sweeps sample different frequencies at different times. They can miss short transmissions and cannot substitute for continuous IQ on a selected channel. “No activity observed” must include the observation window, dwell, receiver sensitivity, antenna, and channel coverage.
 
-## 13. Decoder and analysis tool index
+<a id="13-decoder-and-analysis-tool-index"></a>
+## 🛠️ 13. Decoder & Analysis Tool Index
 
 Check current project documentation, installed version, input sample format, and hardware support. These are workflow choices, not claims that every tool is installed or every mode has been tested with every SDR.
 
@@ -468,7 +485,8 @@ Check current project documentation, installed version, input sample format, and
 
 Core project sources: [GNU Radio](https://www.gnuradio.org/), [URH](https://github.com/jopohl/urh), [inspectrum](https://github.com/miek/inspectrum), [rtl_433](https://github.com/merbanan/rtl_433), [readsb](https://github.com/wiedehopf/readsb), [dump978](https://github.com/flightaware/dump978), [AIS-catcher](https://github.com/jvde-github/AIS-catcher), [Dire Wolf](https://github.com/wb2osz/direwolf), [GNSS-SDR](https://gnss-sdr.org/), [Wireshark](https://www.wireshark.org/docs/), [Kismet](https://www.kismetwireless.net/docs/), [Sniffle](https://github.com/nccgroup/Sniffle).
 
-## 14. Local survey worksheet
+<a id="14-local-survey-worksheet"></a>
+## 📝 14. Local Survey Worksheet
 
 For a Vancouver/Portland or other local survey, populate this from actual station listings, licensed assignments, owned-device records, and measurements. Do not substitute a generic band table for local attribution.
 
@@ -508,7 +526,8 @@ retention_and_redaction: ""
 
 Use the [NOAA station listing](https://www.weather.gov/nwr/station_listing), relevant FAA publications, the device's regulatory records, and authorized network/controller configuration to build a local list. An address, SSID, callsign, or device ID in a decode may be stale or spoofed; corroborate attribution.
 
-## 15. Common reference mistakes
+<a id="15-common-reference-mistakes"></a>
+## 🚫 15. Common Reference Mistakes
 
 | Mistake | Correct interpretation |
 |---|---|
@@ -528,9 +547,10 @@ Use the [NOAA station listing](https://www.weather.gov/nwr/station_listing), rel
 | “A visible carrier proves weak security.” | Security conclusions require protocol and system evidence. |
 | “NOAA-15/18/19 APT are current live targets.” | Those missions ended in 2025; use the frequencies for historical references. |
 
-## 16. Repository integration and maintenance
+<a id="16-repository-integration-and-maintenance"></a>
+## 🛠️ 16. Repository Integration & Maintenance
 
-### Companion guides
+### Companion Guides
 
 | File | Use alongside this list |
 |---|---|
@@ -544,7 +564,7 @@ Use the [NOAA station listing](https://www.weather.gov/nwr/station_listing), rel
 
 The master list is already linked from the [SDR index](README.md#target-frequencies-and-protocols), which is the maintained navigation point for this guide. Update that index when the file is renamed or moved; do not duplicate its existing guide entry.
 
-### Maintenance rules
+### Maintenance Rules
 
 - Add a source and a region to every new numeric frequency entry.
 - Distinguish exact assignments, implementation examples, and broad search spans.
@@ -559,7 +579,8 @@ The master list is already linked from the [SDR index](README.md#target-frequenc
 | 1.0 | 2026-09-15 | Initial master reference; regional channel tables, receiver constraints, protocol distinctions, historical NOAA APT labeling, and companion-guide links. |
 | 1.1 | 2026-11-24 | Added the RF analysis workflow, clarified PN532 lifecycle/replacement links, and corrected the already-integrated index instructions. |
 
-## 17. Primary references
+<a id="17-primary-references"></a>
+## 📚 17. Primary References
 
 Sources appear beside the relevant tables. Use these authorities when resolving a conflict:
 
@@ -573,6 +594,14 @@ Sources appear beside the relevant tables. Use these authorities when resolving 
 | Does this decoder support the observed format? | Current upstream implementation, release notes, and validated captures |
 
 **Verification boundary:** This reference combines standards-based channel definitions, documented device examples, and engineering guidance. It does not claim live RF measurements, local transmitter verification, certification, or end-to-end testing of every listed hardware/software combination. Where a regional or device-specific record disagrees with a generic example here, investigate and update the example rather than forcing the observation to match it.
+
+## 📎 See Also
+
+- [RFID & NFC Access Control Exploration & Card Engineering Guide](rfid.md)
+- [SubGhz RF Exploration & Protocol Engineering Guide](subghz.md)
+- [HackRF RF Spectrum & Wireless Security Audit Playbook](hackrf.md)
+- [Software Defined Radio (SDR)](sdr.md)
+- [HackRF RF Audit: Engagement Run Sheet](../PlayBooks/HackRFAuditPlayBook.md)
 
 ---
 

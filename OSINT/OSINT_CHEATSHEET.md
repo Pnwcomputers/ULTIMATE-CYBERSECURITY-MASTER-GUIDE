@@ -2,31 +2,27 @@
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
 
-
-**Additional OSINT lookup categories:** [Awesome OSINT List curated reference](awesome-osint-list-curated.md) for ICIJ/OCCRP corporate archives, historical imagery, transit feeds and source verification. Use the case playbook for evidence collection.
+**⚡ Jump to:** [Essential Linux Commands For OSINT](#️-essential-linux-commands-for-osint)
 
 > [!IMPORTANT]
 > **Reviewed October 31, 2026.** These are starting points, not guarantees that every external service/API is reachable or offers the same data today. Verify current flags with `tool --help` and follow rate limits, privacy law, written authorization and provider terms. Avoid uploading private evidence, credentials or confidential identifiers to unknown lookup services. Use the [OSINT playbook](./Playbook/README.md) for case setup, [full methodology](./OSINT_GUIDE.md) for context and [privacy/OPSEC](../OPSEC/README.md) before collecting.
 
+**Additional OSINT lookup categories:** [Awesome OSINT List curated reference](awesome-osint-list-curated.md) for ICIJ/OCCRP corporate archives, historical imagery, transit feeds and source verification. Use the case playbook for evidence collection.
+
 ## 🎯 Purpose
+
 Quick-reference OSINT cheat sheet covering tools, commands, and services integrated into the OSINT Investigator Playbook for rapid investigation lookup.
 
-## ⚙️ Function
-Tabular reference for: domain/IP tools (whois, nslookup, Shodan, Censys, theHarvester), email tools (HaveIBeenPwned, Hunter.io, EmailRep), social media OSINT, image OSINT (reverse search, ExifTool), dark web search, and Google dork operators.
-
-## 🏆 Goal
-Serve as a working reference during an active investigation - covering what tool to use for which data type and the key commands/URLs without having to dig through longer guides.
-
 ## 📋 When To Use
+
 - During an active OSINT investigation needing a quick tool lookup
 - Preparing for a recon engagement and reviewing available tools
 - Quick reference for Google dork syntax or API endpoint formats
 
 This page is the **quick-command index** for the five investigation phases; detailed methodologies and tool catalogs live in the links above. Preserve raw results, source URLs, capture times and case IDs before filtering or exporting.
 
----
-
 ## 🎯 Phase 1: Identity & Social Hunting
+
 *Used when you have a **Username**, **Real Name**, or **Email Address**.*
 
 ### Tool Overview
@@ -52,9 +48,8 @@ maigret username                           # Advanced username OSINT
 python blackbird.py --username username    # Additional coverage (run from the source checkout)
 ```
 
----
-
 ## 🌐 Phase 2: Infrastructure & Domain Analysis
+
 *Used when you have a **Domain**, **IP Address**, or **URL**.*
 
 ### Tool Overview
@@ -84,9 +79,8 @@ dig -x 192.0.2.10 +short                   # Reverse DNS lookup
 shodan host 192.0.2.10                     # Service and port identification
 ```
 
----
-
 ## 🕷️ Phase 3: Web Crawling & Historical Analysis
+
 *Used for mapping web assets, finding hidden endpoints, and viewing past versions of sites.*
 
 ### Tool Overview & Commands
@@ -96,9 +90,8 @@ shodan host 192.0.2.10                     # Service and port identification
 | **[waybackurls](https://github.com/tomnomnom/waybackurls)**| Historical URL discovery via Wayback Machine. | `echo example.test \| waybackurls` |
 | **[Wget](https://osintteam.blog/master-real-world-web-app-enumeration-with-curl-wget-and-bash-a-step-by-step-guide-5f74ab34e795)** | Complete website mirroring for offline review. | `wget -r -l 2 -P output/ https://example.test` |
 
----
-
 ## 📱 Phase 4: Communication Intelligence
+
 *Used when you have a **Phone Number**.*
 
 ### Tool Overview & Commands
@@ -107,9 +100,8 @@ shodan host 192.0.2.10                     # Service and port identification
 | **[PhoneInfoga](https://github.com/sundowndev/phoneinfoga)** | Checks carrier, location, and reputation. | `phoneinfoga scan -n <number>` |
 | **[Google Dorking](https://tryhackme.com/room/googledorking)**| Manual lookup for linked social profiles. | `site:facebook.com "number"` |
 
----
-
 ## 📊 Phase 5: Analysis & Automation
+
 *Used for **Visualizing** links and **Automating** the workflow.*
 
 ### Tool Overview
@@ -131,9 +123,8 @@ modules search                             # Search available modules
 spiderfoot -s example.test -u passive       # Without -m/-t/-u, sf.py enables ALL modules (including active ones)
 ```
 
----
-
 ## 💾 Evidence Preservation & Playbook Operations
+
 *Crucial steps for ensuring findings are documented, hashed, and forensically sound.*
 
 ### Investigator Playbook Configuration
@@ -157,9 +148,8 @@ waybackpy --url "https://example.test" --save
 sha256sum evidence_*.html screenshot_*.png > evidence_hashes.txt
 ```
 
----
+## 🛠️ Essential Linux Commands For OSINT
 
-## 🛠️ Essential Linux Commands for OSINT
 Native utilities that are invaluable during an investigation:
 *   **[IPv4 DNS lookup](https://github.com/isc-projects/bind9/blob/main/doc/man/dig.rst)** `dig example.com A +short`
 *   **[Owner Lookup:](https://www.kali.org/tools/whois/)** `whois <domain>`
@@ -169,8 +159,17 @@ Native utilities that are invaluable during an investigation:
 ---
 > **⚠️ Disclaimer:** Use network privacy tools when appropriate, but a VPN or Tor connection does **not** grant authorization, erase service logs, or override lawful processing and access requirements.
 
+## ⚙️ Function
+
+Tabular reference for: domain/IP tools (whois, nslookup, Shodan, Censys, theHarvester), email tools (HaveIBeenPwned, Hunter.io, EmailRep), social media OSINT, image OSINT (reverse search, ExifTool), dark web search, and Google dork operators.
+
+## 🏆 Goal
+
+Serve as a working reference during an active investigation - covering what tool to use for which data type and the key commands/URLs without having to dig through longer guides.
+
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - OSINT section index
 - [OSINT_GUIDE.md](OSINT_GUIDE.md) - Full methodology context
 - [OSINT_TOOLS_CATALOG.md](OSINT_TOOLS_CATALOG.md) - Detailed tool descriptions

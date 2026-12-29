@@ -1,6 +1,6 @@
-<a id="top"></a>
+# 📝 11 — Field Worksheet & Practice Exercises
 
-# 📝 11 — Field Worksheet and Practice Exercises
+<a id="top"></a>
 
 <div align="center">
 
@@ -14,13 +14,21 @@
 
 </div>
 
----
+**⚡ Jump to:** [Part 1 — Measurement Worksheet](#-part-1--measurement-worksheet)
 
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 ## 🎯 Purpose
 
 Provide reusable measurement records and exercises for learning the instrument.
+
+Two things here: a **worksheet** to copy for every job, and a set of
+**exercises** that teach the instrument using known loads rather than guesswork
+on an antenna.
+
+Work the exercises before the first customer job. Each one takes minutes and
+each one inoculates you against a specific mistake that is otherwise expensive
+to learn in the field.
 
 ## ⚙️ Function
 
@@ -35,27 +43,15 @@ Build repeatable habits and preserve enough context to compare future measuremen
 - Documenting a measurement or adjustment session.
 - Practicing calibration, impedance interpretation, or sweep comparisons.
 
----
-
 ## 📑 Table Of Contents
 
-- [Part 1 — Measurement worksheet](#part-1--measurement-worksheet)
-- [Part 2 — Stop and diagnose before trimming if…](#part-2--stop-and-diagnose-before-trimming-if)
-- [Part 3 — Practice exercises](#part-3--practice-exercises)
+- [Part 1 — Measurement Worksheet](#-part-1--measurement-worksheet)
+- [Part 2 — Stop & Diagnose Before Trimming If…](#-part-2--stop--diagnose-before-trimming-if)
+- [Part 3 — Practice Exercises](#️-part-3--practice-exercises)
+- [See Also](#-see-also)
 
----
-
-Two things here: a **worksheet** to copy for every job, and a set of
-**exercises** that teach the instrument using known loads rather than guesswork
-on an antenna.
-
-Work the exercises before the first customer job. Each one takes minutes and
-each one inoculates you against a specific mistake that is otherwise expensive
-to learn in the field.
-
----
-
-## Part 1 — Measurement worksheet
+<a id="part-1--measurement-worksheet"></a>
+## 📝 Part 1 — Measurement Worksheet
 
 Every blank Entry cell is **intentional private operator input**, not a missing instrument specification or an example of an actual result. Supply readings and metadata from the device you used, with units, firmware and observation time; write **Not measured** for skipped measurements and **Not recorded** for unknown history. Never copy a worked-example sweep into a client record as if it came from an analyzer.
 
@@ -80,7 +76,8 @@ most of the point of taking it.
 | System reference impedance | 50 Ω / 75 Ω / other |
 | Goal / acceptance requirement | |
 
-### Setup and calibration
+<a id="setup-and-calibration"></a>
+### Setup & Calibration
 
 | Field | Entry |
 |---|---|
@@ -101,7 +98,8 @@ most of the point of taking it.
 | Nearby objects / vehicle state / enclosure state | |
 | Battery-only or USB-connected? | |
 
-### Baseline and final readings
+<a id="baseline-and-final-readings"></a>
+### Baseline & Final Readings
 
 | Measurement | Baseline | Final |
 |---|---|---|
@@ -129,7 +127,7 @@ most of the point of taking it.
 | Feedline one-way loss (dB @ ____ MHz) | measured: ______ spec: ______ |
 | Known load rechecked after testing | |
 
-### Adjustment log
+### Adjustment Log
 
 One row per change. **One change per row** — that is the whole discipline.
 
@@ -142,7 +140,7 @@ One row per change. **One change per row** — that is the whole discipline.
 | 4 | | | | | | |
 | 5 | Final secured assembly | | | | | |
 
-### Files archived
+### Files Archived
 
 - Baseline `.s1p`:
 - Baseline screenshot:
@@ -160,9 +158,8 @@ One row per change. **One change per row** — that is the whole discipline.
 - Properties **not** measured (gain, efficiency, pattern, power handling):
 - Recommended follow-up:
 
----
-
-## Part 2 — Stop and diagnose before trimming if…
+<a id="part-2--stop-and-diagnose-before-trimming-if"></a>
+## 🩹 Part 2 — Stop & Diagnose Before Trimming If…
 
 A short list worth reading before every adjustment session. Any one of these
 means the measurement is not yet trustworthy, and trimming against an
@@ -181,13 +178,12 @@ the whole intended range.** A reproducible 1.4:1 across the band you actually
 use beats a momentary 1.01:1 that only happens when you hold the coax a
 particular way.
 
----
-
-## Part 3 — Practice exercises
+<a id="part-3--practice-exercises"></a>
+## 🏋️ Part 3 — Practice Exercises
 
 All exercises use passive, unpowered devices. Do them in order.
 
-### Exercise 1 — The known standards
+### Exercise 1 — The Known Standards
 
 **Do:** Calibrate. Then measure the 50 Ω load, the open, and the short in turn,
 looking at both SWR and the Smith chart.
@@ -202,7 +198,7 @@ what your SWR meter was throwing away.
 
 ---
 
-### Exercise 2 — Resonance is not matching
+### Exercise 2 — Resonance Is Not Matching
 
 **Do:** Measure a non-inductive 100 Ω RF resistor in a compact fixture, at a
 frequency low enough that fixture parasitics are small.
@@ -216,7 +212,7 @@ See [05 §5.4](05-antenna-tuning.md#54-fixing-the-match-impedance-transformation
 
 ---
 
-### Exercise 3 — Which way does length move resonance?
+### Exercise 3 — Which Way Does Length Move Resonance?
 
 **Do:** Measure a telescoping whip on a fixed counterpoise. Record the
 fundamental resonance. Extend it by a known amount. Re-measure with everything
@@ -230,7 +226,7 @@ your first real trim is an informed guess rather than a wild one.
 
 ---
 
-### Exercise 4 — The reference plane is real
+### Exercise 4 — The Reference Plane Is Real
 
 **Do:**
 1. Calibrate at the VNA connector. Measure a stable mismatched load (a 100 Ω
@@ -251,7 +247,7 @@ the mismatch much. Calibrating at the load plane removes that transformation.
 
 ---
 
-### Exercise 5 — How attenuation fakes a good match
+### Exercise 5 — How Attenuation Fakes A Good Match
 
 **Do:** Measure a mismatched load directly. Then insert a known matched
 attenuator (6 or 10 dB) ahead of it, keeping the original input-plane
@@ -268,7 +264,7 @@ one with the worst coax. Pair this with the arithmetic in
 
 ---
 
-### Exercise 6 — Find the resolution limit yourself
+### Exercise 6 — Find The Resolution Limit Yourself
 
 **Do:** Take any antenna with a reasonably sharp resonance. Sweep it at the
 widest span your unit offers and find the dip. Then narrow the span in stages,
@@ -284,7 +280,7 @@ or increase the point count to measure it with more samples.
 
 ---
 
-### Exercise 7 — Verify the TDR distance scale
+### Exercise 7 — Verify The TDR Distance Scale
 
 **Do:** Take a coax of accurately known length. Leave the far end open, set up
 TDR per [06 §6.1](06-cables-filters-other-uses.md#61-tdr--time-domain-reflectometry),
@@ -302,7 +298,7 @@ the polarity difference.
 
 ---
 
-### Exercise 8 — Build your first baseline pair
+### Exercise 8 — Build Your First Baseline Pair
 
 **Do:** Pick any antenna. Sweep it, export `.s1p`, and archive it with full
 worksheet metadata. Change something small and reversible — move the coax, add a
@@ -335,6 +331,14 @@ See [tools/README.md](tools/README.md).
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## 📎 See Also
+
+- [05 — Antenna Tuning & Matching](05-antenna-tuning.md)
+- [03 — Calibration & Reference Planes](03-calibration.md)
+- [06 — Cables, Filters & Other Measurements](06-cables-filters-other-uses.md)
+- [10 — Antenna Types & Special Cases](10-antenna-types-and-special-cases.md)
+- [12 — Sources, Scope & Verification Limits](12-sources-and-scope.md)
 
 ---
 

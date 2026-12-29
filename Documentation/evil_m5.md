@@ -1,10 +1,58 @@
-# The M5Cardputer & Evil-M5Project
+# 📟 The M5Cardputer & Evil-M5Project
+
+**⚡ Jump to:** [11. Troubleshooting](#-11-troubleshooting) · [Appendix C; Pre-Flight Compliance Checklist](#️-appendix-c-pre-flight-compliance-checklist)
 
 **Section index:** [Technical Documentation](README.md)
 
 [Portable Device Checkouts](./portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](./portable-device-sd-data.md)
 
-## Official Web Installation & Companion Workflows
+## 🎯 Purpose
+
+Technical guide for the M5Cardputer running Evil-M5Project firmware - a pocket-sized, keyboard-driven wireless security workstation for authorized WiFi penetration testing, captive portal attacks, and network reconnaissance.
+
+## ⚙️ Function
+
+Covers hardware specifications, firmware installation via M5Burner or Arduino IDE compilation, SD card preparation, UI navigation conventions, and module deep-dives: WiFi scanning, wardriving with GPS, deauthentication, evil twin captive portal, handshake capture, BadUSB, EAPOL/deauth detection, BLE device detection (Wall of Flipper, AirTag, skimmers), and the Reverse TCP Tunnel implant mode. Includes an 8-exercise closed-lab playbook and a blue-team attack/defense table.
+
+## 🏆 Goal
+
+Equip security professionals with a discreet, pocket-portable WiFi attack and detection platform for authorized red-team engagements, client demonstrations, and security training.
+
+## 📋 When To Use
+
+- WiFi security assessments requiring a low-profile tool (Cardputer on a lanyard is not a laptop)
+- Client demonstrations of evil twin attacks, deauthentication, and captive portal credential capture
+- Security awareness training: show clients their phone connecting to a rogue AP in real time
+- Wardriving and passive WiFi reconnaissance with GPS-tagged output
+- Defensive monitoring: detecting deauth floods, Flipper Zero BLE, Bluetooth skimmers
+
+> **Reader prerequisites.** This part of the repository assumes working familiarity with [802.11 frame types](https://en.wikipedia.org/wiki/802.11_frame_types) (beacon, probe request/response, deauthentication, EAPOL four-way handshake), basic Linux command-line use, soldering-free hobby electronics, and the legal framework governing wireless testing in your jurisdiction. If any of those are unfamiliar, read the foundations chapters first; the techniques described here can cause real disruption to networks and people if used carelessly or maliciously.
+
+## 📑 Table Of Contents
+
+- [Official Web Installation & Companion Workflows](#-official-web-installation--companion-workflows)
+- [Firmware Catalog & Installers](#-firmware-catalog--installers)
+- [1. Why This Platform Matters](#-1-why-this-platform-matters)
+- [2. Legal & Ethical Framework; Read Before You Flash](#️-2-legal--ethical-framework-read-before-you-flash)
+- [3. The Hardware](#-3-the-hardware)
+- [4. The Software, In Brief](#-4-the-software-in-brief)
+- [5. Installation](#-5-installation)
+- [6. UI Orientation & Navigation Conventions](#️-6-ui-orientation--navigation-conventions)
+- [7. A Note On The Admin WebUI & Reverse TCP Tunnel](#-7-a-note-on-the-admin-webui--reverse-tcp-tunnel)
+- [8. Module Deep-Dives](#-8-module-deep-dives)
+- [9. Playbook; Laboratory Exercises](#️-9-playbook-laboratory-exercises)
+- [Evil-M5 Firmware Qualification & Authorized Deployment Labs](#️-evil-m5-firmware-qualification--authorized-deployment-labs)
+- [Device-Specific Counter-Surveillance & Evidence Correlation](#-device-specific-counter-surveillance--evidence-correlation)
+- [10. Blue Team; Defenses That Actually Work](#-10-blue-team-defenses-that-actually-work)
+- [11. Troubleshooting](#-11-troubleshooting)
+- [12. Appendix A; Adjacent Tools & Where The Cardputer Fits](#️-12-appendix-a-adjacent-tools--where-the-cardputer-fits)
+- [Appendix B; Useful Key Bindings (Cardputer Build)](#-appendix-b-useful-key-bindings-cardputer-build)
+- [Appendix C; Pre-Flight Compliance Checklist](#️-appendix-c-pre-flight-compliance-checklist)
+- [Appendix D; Further Reading & Project Resources](#-appendix-d-further-reading--project-resources)
+- [See Also](#-see-also)
+
+<a id="official-web-installation--companion-workflows"></a>
+## 📦 Official Web Installation & Companion Workflows
 
 The current [Evil-M5Project README](https://github.com/7h30th3r0n3/Evil-M5Project)
 provides [Evil-Flasher](https://7h30th3r0n3.github.io/Evil-Flasher/) as a browser
@@ -18,34 +66,16 @@ below; it does not make every model's feature set identical.
 | [NEMO](./nemo-firmware.md) | Separate compact M5Stack toolkit with its own publisher, SD and USB constraints. |
 | [Pico-Ducky Lab](../HardwareHacking/pico-ducky-lab.md) | Dedicated harmless USB HID setup; CircuitPython files and payload.dd are not Evil-M5 install artifacts. |
 
-## Firmware Catalog & Installers
+<a id="firmware-catalog--installers"></a>
+## 📦 Firmware Catalog & Installers
 
 | Resource | Description |
 |---|---|
 | [ESP32 & Related Firmware Catalog](./esp32-security-firmware-catalog.md) | Primary upstream projects, supported targets, use-cases & dated activity notes |
 | [Firmware Web Flashers](./firmware-web-flashers.md) | Dedicated installers plus a separate multi-device/multi-firmware reference |
 
-## 🎯 Purpose
-Technical guide for the M5Cardputer running Evil-M5Project firmware - a pocket-sized, keyboard-driven wireless security workstation for authorized WiFi penetration testing, captive portal attacks, and network reconnaissance.
-
-## ⚙️ Function
-Covers hardware specifications, firmware installation via M5Burner or Arduino IDE compilation, SD card preparation, UI navigation conventions, and module deep-dives: WiFi scanning, wardriving with GPS, deauthentication, evil twin captive portal, handshake capture, BadUSB, EAPOL/deauth detection, BLE device detection (Wall of Flipper, AirTag, skimmers), and the Reverse TCP Tunnel implant mode. Includes an 8-exercise closed-lab playbook and a blue-team attack/defense table.
-
-## 🏆 Goal
-Equip security professionals with a discreet, pocket-portable WiFi attack and detection platform for authorized red-team engagements, client demonstrations, and security training.
-
-## 📋 When To Use
-- WiFi security assessments requiring a low-profile tool (Cardputer on a lanyard is not a laptop)
-- Client demonstrations of evil twin attacks, deauthentication, and captive portal credential capture
-- Security awareness training: show clients their phone connecting to a rogue AP in real time
-- Wardriving and passive WiFi reconnaissance with GPS-tagged output
-- Defensive monitoring: detecting deauth floods, Flipper Zero BLE, Bluetooth skimmers
-
-> **Reader prerequisites.** This part of the repository assumes working familiarity with [802.11 frame types](https://en.wikipedia.org/wiki/802.11_frame_types) (beacon, probe request/response, deauthentication, EAPOL four-way handshake), basic Linux command-line use, soldering-free hobby electronics, and the legal framework governing wireless testing in your jurisdiction. If any of those are unfamiliar, read the foundations chapters first; the techniques described here can cause real disruption to networks and people if used carelessly or maliciously.
-
----
-
-## 1. Why this platform matters
+<a id="1-why-this-platform-matters"></a>
+## 📝 1. Why This Platform Matters
 
 The [Cardputer](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3) is a compact ESP32-S3 computer with a small integrated display and keyboard. It is the size of a credit card, has a 1.14-inch screen, a 56-key keyboard, an ESP32-S3 microcontroller, and a microSD slot. It does not look like a serious tool. That is precisely the point.
 
@@ -59,9 +89,8 @@ For the practicing security professional, the Cardputer/Evil-M5 combination earn
 
 Nothing in this chapter is novel as wireless attack theory. What is novel is the accessibility. That accessibility is the threat model your defensive controls now have to address.
 
----
-
-## 2. Legal and ethical framework; read before you flash
+<a id="2-legal-and-ethical-framework-read-before-you-flash"></a>
+## ⚖️ 2. Legal & Ethical Framework; Read Before You Flash
 
 Wireless attacks of the kind this firmware performs are regulated in the United States primarily by:
 
@@ -89,9 +118,8 @@ The firmware author publishes the project for educational and authorized red-tea
 
 A practical compliance checklist appears in Appendix C.
 
----
-
-## 3. The hardware
+<a id="3-the-hardware"></a>
+## 🔌 3. The Hardware
 
 ### 3.1 The M5Cardputer
 
@@ -117,7 +145,7 @@ The M5Stack Cardputer is built around the M5StampS3 module; a removable core boa
 
 The "Adv" version (the current SKU at time of writing; M5Stack lists the original as end-of-life) keeps the same ESP32-S3FN8 core but adds an ES8311 audio codec, NS4150B amplifier, 3.5 mm headphone jack, BMI270 6-axis IMU, redesigned 3D antenna, a single 1750 mAh battery (replacing the 120 + 1400 mAh split), and a softer keypress (160 gf vs. 260 gf). Both variants run the Evil-M5 Cardputer firmware. Either is fine; the Adv has noticeably better RF reach thanks to the new antenna.
 
-### 3.2 Required accessories
+### 3.2 Required Accessories
 
 - **microSD card.** FAT32-formatted, 8–16 GB. The card holds the captive-portal site templates, wardriving logs, theme files, and SSID dictionaries. **Many image, site-template, file and logging features require it; basic boot behavior depends on the selected build.**
 - **USB-C data cable** for flashing and BadUSB use. Confirm it is data-capable; charge-only cables will silently fail flashing.
@@ -125,22 +153,20 @@ The "Adv" version (the current SKU at time of writing; M5Stack lists the origina
 - **RFunit module (optional).** Required only for the Tesla / sub-GHz RF features. Sub-GHz transmission has its own legal considerations beyond the scope of this chapter.
 - **A faraday pouch.** Not a joke. You will at some point want to test a behavior without irradiating the neighborhood; a $15 RF-shielded pouch large enough to hold the Cardputer and a victim phone solves that.
 
-### 3.3 The Evil-M5 family
+### 3.3 The Evil-M5 Family
 
 The firmware runs on several M5Stack devices, but feature parity is highest on the Cardputer. The author maintains separate builds for the M5Core2, M5Core3 (CoreS3), AtomS3, Fire, and Evil-Face, with progressively smaller feature sets as device capability declines. The M5StickC Plus 1.1, CYD1USB, and CYD2USB are listed as in-beta targets. The Cardputer build is the canonical target; historical examples referenced `Evil-Cardputer-v1-4-9.ino`, while a November 2026 upstream tree includes `Evil-Cardputer-v1-5-8.ino`, but **source filenames and M5Burner/Evil-Flasher releases change independently**; verify the actual current release and exact board, rather than assuming a fixed version number. Any procedure in this chapter assumes the Cardputer build unless explicitly noted.
 
----
+<a id="4-the-software-in-brief"></a>
+## ⚡ 4. The Software, In Brief
 
-## 4. The software, in brief
 **Separate hardware family:** the [Plus2 HackStarterPack lab](../HardwareHacking/m5stickc-plus2-hackstarterpack.md) is for an ESP32-PICO board. Do not use M5Cardputer firmware binaries, native USB HID assumptions or GPIO maps interchangeably.
-
-
 
 Evil-M5Project began as a port of the author's earlier M5Core2-based "Evil-M5Core2" tool and has grown into a multi-device wireless security framework. It is open source under the MIT License and hosted at `https://github.com/7h30th3r0n3/Evil-M5Project`. Active development is rapid; expect new features and breaking SD-card layout changes every few months.
 
 The firmware's design philosophy is best understood as "Marauder + Pwnagotchi + Flipper Zero, fused into a single keyboard-driven menu." Where the Flipper hides functionality behind app silos and the Pwnagotchi runs a single autonomous loop, Evil-M5 exposes a flat menu of attacks and reconnaissance modes, each with consistent navigation and on-screen status feedback. The Cardputer's keyboard makes the navigation actually tolerable; every other M5Stack form factor relies on three buttons, which is fine for a demo and grueling for a real engagement.
 
-### 4.1 Feature inventory (Cardputer build)
+### 4.1 Feature Inventory (Cardputer Build)
 
 The features fall into seven functional categories. The table below summarizes them; full procedures for the headliners appear in Section 8.
 
@@ -201,13 +227,12 @@ The features fall into seven functional categories. The table below summarizes t
 
 This is not exhaustive. The firmware also includes a SIP toolkit, CCTV toolkit, file manager, file print, printer attack, BLE name flood, autodiscover abuse, and the WiFi Dead Drop covert-storage feature. Treat the chapter as a guided tour of the headline capabilities, not a comprehensive command reference; that reference is the project wiki, which you should bookmark.
 
----
-
-## 5. Installation
+<a id="5-installation"></a>
+## 📦 5. Installation
 
 There are several upstream-documented installation methods. Start with the official Evil-Flasher for a **named supported target**, or use M5Burner/source compilation where those are specifically supported. **Do not treat one universal image or Arduino toolchain as appropriate for every board.**
 
-### Official Evil-Flasher (device-specific browser installer)
+### Official Evil-Flasher (Device-Specific Browser Installer)
 
 1. On a desktop Chromium-based Web Serial browser, open [Evil-Flasher](https://7h30th3r0n3.github.io/Evil-Flasher/). Obtain the correct build for the **exact** board, including Cardputer vs Cardputer ADV, CoreS3/SE, AtomS3, and beta targets.
 2. Back up and stage the upstream `SD-Card-File` content in an `evil/` folder at the SD root before first boot. Save a checksum of any firmware image or SD archive you retain.
@@ -216,7 +241,7 @@ There are several upstream-documented installation methods. Start with the offic
 
 **Model note:** the supported **AWOK Dual ESP32 Mini v2** target is not the same as LAB5 MonsterC5 or AWOK Dual C5 Mini/Touch.
 
-### 5.1 Path A; M5Burner (recommended)
+### 5.1 Path A; M5Burner (Recommended)
 
 M5Burner is the official M5Stack firmware flashing tool. It hides the entire ESP-IDF toolchain behind a one-click flow and is the lowest-friction path to a working device.
 
@@ -230,7 +255,7 @@ M5Burner is the official M5Stack firmware flashing tool. It hides the entire ESP
 
 If the device boots to a blank screen or a "no SD" indicator, that is expected; Step 5.3 below populates the SD card.
 
-### 5.2 Path B; Compile from source
+### 5.2 Path B; Compile From Source
 
 Compile from source when you want to:
 - Track unreleased features on the `main` branch
@@ -275,7 +300,7 @@ Procedure:
 
 If you see `Sketch too big` errors, you missed Step 10's flash-size and partition-scheme configuration. Fix and rebuild.
 
-### 5.3 SD card preparation
+### 5.3 SD Card Preparation
 
 The firmware is split between the on-flash binary and a data layout on the SD card. As of the v1.4.x series, **the SD content must live in a folder named `evil` at the root of the SD card**, not at the root itself. This is a recent change; older guides may show files at the root.
 
@@ -299,7 +324,7 @@ The firmware is split between the on-flash binary and a data layout on the SD ca
 4. Customize `theme.ini` if you want non-default colors. Theming is currently Cardputer-only.
 5. Insert the SD card before powering the device.
 
-### 5.4 First boot verification
+### 5.4 First Boot Verification
 
 Power on. You should see:
 
@@ -309,9 +334,8 @@ Power on. You should see:
 
 If you see only a black screen with the Cardputer power LED on, the firmware did not flash correctly; reflash.
 
----
-
-## 6. UI orientation and navigation conventions
+<a id="6-ui-orientation-and-navigation-conventions"></a>
+## 🗂️ 6. UI Orientation & Navigation Conventions
 
 The firmware uses a consistent set of keyboard conventions on the Cardputer. The hardware keyboard has no dedicated arrow keys; directional input uses the Fn layer documented by the M5Cardputer library. Internalize the mapping once and you can navigate any module:
 
@@ -327,9 +351,8 @@ The firmware uses a consistent set of keyboard conventions on the Cardputer. The
 
 The screen is small. A typical attack view shows a header (mode name), 4–6 lines of live status, and a footer with the active hotkey. Get used to reading dense single-line indicators; `ch6 -42dBm BSSID:aa:bb:cc:dd:ee:ff` is the kind of line you will be parsing constantly.
 
----
-
-## 7. A note on the Admin WebUI and Reverse TCP Tunnel
+<a id="7-a-note-on-the-admin-webui-and-reverse-tcp-tunnel"></a>
+## 🌐 7. A Note On The Admin WebUI & Reverse TCP Tunnel
 
 Two features deserve mention up front because they change the operating posture of the device:
 
@@ -338,13 +361,12 @@ Two features deserve mention up front because they change the operating posture 
 
 Both features are off by default. Leave them off until you have a specific use case.
 
----
-
-## 8. Module deep-dives
+<a id="8-module-deep-dives"></a>
+## 💻 8. Module Deep-Dives
 
 The following sections cover the most consequential modules. Each follows the same structure: what it does, what it produces, how to run it, and what to watch on the wire (or BLE) in parallel for verification.
 
-### 8.1 Wi-Fi network scan
+### 8.1 Wi-Fi Network Scan
 
 **Purpose.** Build a list of nearby 2.4 GHz APs with BSSID, channel, encryption, and RSSI. The list is the starting input for nearly every other attack; clone, deauth, evil-twin, handshake capture all consume an entry from the scan list.
 
@@ -371,11 +393,12 @@ The following sections cover the most consequential modules. Each follows the sa
 
 **Verification.** Drop the CSV into wigle.net's upload form. The site renders captured APs on the map; cross-reference against a known-location AP to confirm GPS calibration.
 
-### 8.3 Channel visualizer
+### 8.3 Channel Visualizer
 
 A spectrum-style overlay of 2.4 GHz channel utilization. Useful for picking a quiet channel to host an evil twin on (you want signal contrast with the legitimate AP, but you do not want a third-party AP camped on top of you). Also useful as a quick "is this corporate Wi-Fi properly planned" diagnostic; a deployment with five APs all on channel 6 advertises itself as poorly tuned.
 
-### 8.4 Probe sniffing and KARMA family
+<a id="84-probe-sniffing-and-karma-family"></a>
+### 8.4 Probe Sniffing & KARMA Family
 
 **Background.** When a Wi-Fi client is not associated with an AP, it broadcasts probe requests asking for any of its "preferred network list" (PNL). Many devices broadcast SSIDs of every network they have ever joined; home, airport, hotel, ex's apartment. Probe sniffing captures these. A KARMA attack stands up an AP that responds affirmatively to any probed SSID, tricking the client into auto-associating with what it believes is a known network.
 
@@ -412,7 +435,7 @@ A spectrum-style overlay of 2.4 GHz channel utilization. Useful for picking a qu
 
 **Critical caveat.** Modern Wi-Fi (802.11w, Protected Management Frames / PMF) was specifically designed to defeat this attack. WPA3 mandates PMF; WPA2 supports it as optional. Against a properly configured corporate WPA2-Enterprise network with PMF required, the Cardputer's deauth has no effect. This is part of why the technique is detectable and increasingly mitigated; and part of why your defensive posture should include enforcing PMF.
 
-### 8.6 Evil Twin (captive portal fake AP + deauth)
+### 8.6 Evil Twin (Captive Portal Fake AP + Deauth)
 
 This is the marquee feature and the one most likely to appear in your book's "what an attacker can do in 60 seconds" demonstrations.
 
@@ -464,7 +487,7 @@ The on-device `Aircrack` module performs limited cracking against small wordlist
 
 **Defensive observation.** Endpoint detection that watches for sudden HID device attachment, especially combined with rapid keystroke entry from an unrecognized vendor ID, catches this trivially. The hardware-level mitigation is to require admin authorization for new HID devices (Windows Device Installation Restrictions or Defender for Endpoint device control, macOS "Allow accessories to connect" on Apple silicon plus MDM, Linux usbguard).
 
-### 8.9 EAPOL / Deauth detection (defensive)
+### 8.9 EAPOL / Deauth Detection (Defensive)
 
 **Purpose.** Sit on a chosen channel and log deauthentication and EAPOL frames. Useful as a portable WIDS sensor.
 
@@ -475,7 +498,7 @@ The on-device `Aircrack` module performs limited cracking against small wordlist
 
 Place the Cardputer near a network you want to monitor and you have a $35 deauth detector. Not a substitute for a real WIDS, but a useful sanity check during incident response and an excellent training aid; students can run the offensive deauth on one Cardputer and see the detection light up on another in real time.
 
-### 8.10 Wall of Flipper, Wall of AirTag, Skimmer Detector
+### 8.10 Wall Of Flipper, Wall Of AirTag, Skimmer Detector
 
 The BLE-side defensive modules:
 
@@ -491,9 +514,8 @@ Sketch only: the device connects outbound to a listener of your choosing, regist
 
 If you are reading this section to decide whether to use it: confirm your ROE explicitly covers persistent remote-access implants before you flip this switch.
 
----
-
-## 9. Playbook; laboratory exercises
+<a id="9-playbook-laboratory-exercises"></a>
+## 🏋️ 9. Playbook; Laboratory Exercises
 
 The following exercises are designed for a closed lab. Each one assumes:
 
@@ -505,7 +527,7 @@ The following exercises are designed for a closed lab. Each one assumes:
 
 Run them in order; each builds on the previous.
 
-### Exercise 1; Passive recon
+### Exercise 1; Passive Recon
 
 **Objective.** Build a baseline inventory of your lab RF environment using only passive techniques.
 
@@ -519,7 +541,8 @@ Run them in order; each builds on the previous.
 
 **Debrief.** Why might the Cardputer miss APs that the observer sees, and vice versa?
 
-### Exercise 2; Probe sniffing and PNL inference
+<a id="exercise-2-probe-sniffing-and-pnl-inference"></a>
+### Exercise 2; Probe Sniffing & PNL Inference
 
 **Objective.** Capture probe requests from a known client device (your own phone) and infer its preferred network list.
 
@@ -532,7 +555,7 @@ Run them in order; each builds on the previous.
 
 **Debrief.** Modern iOS and Android randomize probe MAC addresses and reduce broadcast probing. How does your phone's behavior compare to the documented mitigations? What can a defender infer if they know a specific user's typical PNL (home, office, gym)?
 
-### Exercise 3; Targeted deauth with verification
+### Exercise 3; Targeted Deauth With Verification
 
 **Objective.** Deauth a single client from your own AP and verify the effect on the wire.
 
@@ -550,7 +573,8 @@ Run them in order; each builds on the previous.
 
 **Debrief.** Enable PMF on your AP (if it supports it; most modern routers do, though it is often off by default). Repeat the exercise. What changes?
 
-### Exercise 4; Handshake capture and offline cracking
+<a id="exercise-4-handshake-capture-and-offline-cracking"></a>
+### Exercise 4; Handshake Capture & Offline Cracking
 
 **Objective.** Capture a complete WPA2 four-way handshake against your lab network and crack a known-weak PSK offline.
 
@@ -570,7 +594,7 @@ Run them in order; each builds on the previous.
 
 **Debrief.** Recompute with a 16-character random PSK. How long would brute-force take? Compute the difference using `hashcat -b -m 22000` to benchmark your hardware.
 
-### Exercise 5; Evil Twin demonstration
+### Exercise 5; Evil Twin Demonstration
 
 **Objective.** Mount an evil twin against your lab SSID, capture a credential submission from a device you own, and document what the experience looks like to the user.
 
@@ -586,7 +610,7 @@ Run them in order; each builds on the previous.
 
 **Debrief.** What signals did the device's OS provide that something was off? What would a non-technical user have noticed? How would you, in a client report, communicate this risk in a way that motivates remediation?
 
-### Exercise 6; Detection from the blue side
+### Exercise 6; Detection From The Blue Side
 
 **Objective.** Detect the previous exercise from a detection-only posture.
 
@@ -599,7 +623,7 @@ Run them in order; each builds on the previous.
 
 **Debrief.** What is the smallest practical sensor footprint that would have detected this in a real corporate environment? What does it cost relative to the equipment that produced the attack?
 
-### Exercise 7; BadUSB on a host you own
+### Exercise 7; BadUSB On A Host You Own
 
 **Objective.** Execute a benign Ducky payload on a host you own as a demonstration of HID-injection risk.
 
@@ -622,7 +646,7 @@ Run them in order; each builds on the previous.
 
 **Debrief.** Enable a Windows device-installation restriction policy or macOS "Allow accessories to connect" (Ask for new accessories). Repeat. What changes? What is the residual risk against an unlocked, unattended workstation?
 
-### Exercise 8; Full kill chain on your lab
+### Exercise 8; Full Kill Chain On Your Lab
 
 **Objective.** Chain reconnaissance, evil twin, credential capture, and post-credential network access into a coherent narrative.
 
@@ -637,9 +661,8 @@ Run them in order; each builds on the previous.
 
 **Debrief.** Which controls; at any layer; would have broken the chain? Which of those controls are common in environments you have personally assessed? Which are not?
 
----
-
-## Evil-M5 Firmware Qualification & Authorized Deployment Labs
+<a id="evil-m5-firmware-qualification--authorized-deployment-labs"></a>
+## ⚠️ Evil-M5 Firmware Qualification & Authorized Deployment Labs
 
 _Source-checked against the [maintainer's Evil-M5Project README](https://github.com/7h30th3r0n3/Evil-M5Project) and [wiki](https://github.com/7h30th3r0n3/Evil-M5Project/wiki) on November 11, 2026. These are designed lab exercises, **not a claim of physical testing**._
 
@@ -765,7 +788,8 @@ Capture **authorization ID, scope, exact device/firmware and SD revision, operat
 
 **Adjacent projects:** [Bruce firmware](./bruce_firmware.md), [Standalone Marauder](./WiFiMarauder_Guide.md), [Flipper add-ons](./flipper_zero_guide.md), [LAB5 C5 Monster / JanOS](./microcontroller_wifi_testing.md#lab5-c5-monster--projectzero-janos-field-assessment), [Biscuit](../Wardriving/biscuit.md), [Wi-Fi IDS](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md).
 
-## Device-Specific Counter-Surveillance & Evidence Correlation
+<a id="device-specific-counter-surveillance--evidence-correlation"></a>
+## 🧾 Device-Specific Counter-Surveillance & Evidence Correlation
 
 Evil-M5 firmware is **board/build-dependent**, and the software menu is not proof that an attached radio, USB HID interface or GPS module exists. For a Cardputer/CYD or other ESP32 variant, confirm its supported target, release hash, pins, SD support and radio behavior before drawing conclusions.
 
@@ -780,7 +804,8 @@ Evil-M5 firmware is **board/build-dependent**, and the software menu is not proo
 
 The same indicator can come from routine AP maintenance or a different device. Never identify hardware merely by a management-frame source MAC. [Wireshark Master Filters](./wireshark-master-filters.md), [Counter-Surveillance](./counter-surveillance-wireless-threats.md), [MITM Guide](./mitm-detection-prevention.md), [DNS Security](./dns-hijacking-secure-dns.md) and [SBC Firmware/Addon Matrix](./sbc-radio-addon-compatibility.md) provide practical validation without an active counterattack.
 
-## 10. Blue team; defenses that actually work
+<a id="10-blue-team-defenses-that-actually-work"></a>
+## 👥 10. Blue Team; Defenses That Actually Work
 
 For each major attack class, the table below names the control that defeats it. This is the table that belongs in your book's defensive chapter and in any client deliverable.
 
@@ -798,9 +823,8 @@ For each major attack class, the table below names the control that defeats it. 
 
 The recurring theme: every control here is either free or already deployed in any mature environment. The attacks succeed because the controls are not turned on, not because the controls do not exist.
 
----
-
-## 11. Troubleshooting
+<a id="11-troubleshooting"></a>
+## 🩹 11. Troubleshooting
 
 **Device boots to splash and freezes.** SD card is missing the `evil/` folder or is not FAT32. Reformat, re-populate.
 
@@ -820,9 +844,8 @@ The recurring theme: every control here is either free or already deployed in an
 
 **Reverse TCP tunnel doesn't connect.** Listener address is unreachable (NAT, firewall, ISP block on the chosen port). Test connectivity with `nc` from a regular host first.
 
----
-
-## 12. Appendix A; Adjacent tools and where the Cardputer fits
+<a id="12-appendix-a-adjacent-tools-and-where-the-cardputer-fits"></a>
+## 🛠️ 12. Appendix A; Adjacent Tools & Where The Cardputer Fits
 
 | Tool | Strength | Weakness vs. Cardputer |
 |---|---|---|
@@ -835,7 +858,8 @@ The recurring theme: every control here is either free or already deployed in an
 
 The Cardputer is not the best at any single thing on this list. It is, currently, the most capable tool in the smallest, least conspicuous, lowest-cost form factor. That makes it the right choice for demos, training, and authorized red-team work where size and discretion matter; and the wrong choice for sustained Wi-Fi capture campaigns where you want a Coconut, or for sub-GHz work where you want a Flipper or HackRF.
 
-## Appendix B; Useful key bindings (Cardputer build)
+<a id="appendix-b-useful-key-bindings-cardputer-build"></a>
+## 🔑 Appendix B; Useful Key Bindings (Cardputer Build)
 
 | Context | Keys |
 |---|---|
@@ -846,7 +870,8 @@ The Cardputer is not the best at any single thing on this list. It is, currently
 | Caps lock toggle | `Fn` + `Shift` |
 | Brightness / volume | Settings menu (no hardware shortcut) |
 
-## Appendix C; Pre-flight compliance checklist
+<a id="appendix-c-pre-flight-compliance-checklist"></a>
+## ⚖️ Appendix C; Pre-Flight Compliance Checklist
 
 Before powering up the radio on any engagement, confirm:
 
@@ -861,7 +886,8 @@ Before powering up the radio on any engagement, confirm:
 
 If any line is unchecked, the radio stays off.
 
-## Appendix D; Further reading and project resources
+<a id="appendix-d-further-reading-and-project-resources"></a>
+## 📚 Appendix D; Further Reading & Project Resources
 
 - Project repository: `https://github.com/7h30th3r0n3/Evil-M5Project`
 - Project wiki (per-module documentation): `https://github.com/7h30th3r0n3/Evil-M5Project/wiki`
@@ -872,10 +898,9 @@ If any line is unchecked, the radio stays off.
 - Reference reading on 802.11w / PMF: IEEE 802.11-2016 §11.11
 - Hashcat WPA cracking reference: `https://hashcat.net/wiki/doku.php?id=cracking_wpawpa2`
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [flipper_zero_guide.md](flipper_zero_guide.md) - Flipper Zero: complementary multi-radio tool (Sub-GHz, NFC, RFID, IR, iButton, BLE, BadUSB)
 - [bjorn_pi.md](bjorn_pi.md) - Bjorn Pi: autonomous network-service attacker (pairs with Evil-M5 for RF + network-layer coverage)
 - [bruce_firmware.md](bruce_firmware.md) - Bruce firmware: alternative to Evil-M5 on Cardputer with Sub-GHz, NFC, IR, and FM support

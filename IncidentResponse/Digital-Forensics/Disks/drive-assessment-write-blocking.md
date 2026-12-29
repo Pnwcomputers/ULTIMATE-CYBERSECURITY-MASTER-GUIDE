@@ -1,14 +1,19 @@
-# Drive Assessment & Forensic Write Blocking
+# 🗄️ Drive Assessment & Forensic Write Blocking
 
 **Related reading:** [Portable device SD cards and exports](../../../Documentation/portable-device-sd-data.md) · [Encrypted storage and recovery considerations](../../../Cryptography/encrypted-storage.md)
 
 [Digital Forensics](../README.md) · [Disk Analysis With Autopsy & KAPE](./autopsy_kape.md) · [Hardware Testing](../../../HardwareTesting/README.md) · [Cable & Blocker Selection](../../../HardwareHacking/CircuitDesign/README.md#wiring-network-connectors--data-cables)
 
+## 🎯 Purpose
+
+Choose a safe way to connect, protect and image a drive, whether for evidence or for recovery.
+
 Start with the goal and the condition of the device. An evidence acquisition prioritizes preservation, repeatability and documentation. A recovery job prioritizes readable data and may need to minimize reads on an unstable drive. In both cases, assess and image the source before repairing a filesystem or running stress tests.
 
 ![Drive assessment decision diagram showing when to stop, acquire through a write blocker, or rescue to a mapfile-backed image](../../../assets/diagrams/drive-assessment-paths.svg)
 
-## Identify the Drive & Pick the Connection
+<a id="identify-the-drive--pick-the-connection"></a>
+## 🔀 Identify The Drive & Pick The Connection
 
 | Source | Connection to verify | What can change through an adapter |
 |---|---|---|
@@ -20,7 +25,8 @@ Start with the goal and the condition of the device. An evidence acquisition pri
 
 Record manufacturer, model, serial, physical condition, displayed capacity, logical sector size, connector and bridge. Photograph labels when the evidence workflow calls for it. Mark source and destination cables separately. Disable automount before connecting media. Start with trusted acquisition hardware and keep unknown USB cables out of the evidence path.
 
-## Stable Evidence Acquisition
+<a id="stable-evidence-acquisition"></a>
+## 🧾 Stable Evidence Acquisition
 
 1. **Prepare the path.** Verify that the exact blocker and firmware support the source interface, sector size and host transport. Check its mode before attachment. Use a dedicated destination with room for the acquisition, logs and working copies.
 2. **Validate on sacrificial media.** Record a baseline hash. Connect the test media through the blocker and verify reads succeed. Under a documented lab procedure, attempt a known write to the expendable device, then independently verify its contents remain unchanged. Repeat after changing the blocker, firmware, bridge or interface as appropriate. Use NIST CFTT reports to inform selection and lab validation.
@@ -31,7 +37,8 @@ A validated blocker mediates host writes on supported paths. A USB data blocker 
 
 [NIST CFTT hardware write blocker testing](https://www.nist.gov/itl/csd/secure-systems-and-applications/computer-forensics-tool-testing-program-cftt/cftt-6) · [SWGDE Best Practices for Computer Forensic Acquisition](https://www.swgde.org/documents/published-complete-listing/17-f-002-2-1/)
 
-## Assess a Suspected Failing Drive
+<a id="assess-a-suspected-failing-drive"></a>
+## 🗄️ Assess A Suspected Failing Drive
 
 | Observation | Plausible causes | Next action |
 |---|---|---|
@@ -46,7 +53,8 @@ On Linux, `lsblk -o NAME,MODEL,SERIAL,TRAN,SIZE,LOG-SEC,RO` helps identify the s
 
 [GNU ddrescue manual](https://www.gnu.org/software/ddrescue/manual/ddrescue_manual.html) · [smartmontools](https://www.smartmontools.org/) · [PNWC WinPE recovery triage](../pnwc-winpe-recovery-triage.md) · [PNWC Recovery Console](../../../HardwareTesting/recovery/README.md)
 
-## Equipment & Software
+<a id="equipment--software"></a>
+## 🔌 Equipment & Software
 
 | Tool or device | Job | Selection or verification |
 |---|---|---|
@@ -60,9 +68,18 @@ On Linux, `lsblk -o NAME,MODEL,SERIAL,TRAN,SIZE,LOG-SEC,RO` helps identify the s
 
 [Exterro FTK Downloads](https://www.exterro.com/ftk-downloads) · [Guymager](https://guymager.sourceforge.io/) · [Autopsy](https://www.autopsy.com/)
 
-## Practice With Disposable USB Media
+<a id="practice-with-disposable-usb-media"></a>
+## 🏋️ Practice With Disposable USB Media
 
 Prepare an expendable drive with a known folder and record baseline content hashes. Validate the blocker on that drive, acquire an image, and open a working copy in Autopsy. Confirm that an exported test file matches the baseline. Keep the media identifier, blocker model and firmware, tool version, image hash and verification result in the acquisition notes. In a separate recovery exercise, retain the ddrescue mapfile and compare the fully recovered image with a known source image before practicing interruption and resumption.
+
+## 📎 See Also
+
+- [Portable Device SD Card Data & Resources](../../../Documentation/portable-device-sd-data.md)
+- [Encrypted Drives, Removable Storage & Key Protection](../../../Cryptography/encrypted-storage.md)
+- [Disk Forensics Guide (Autopsy & KAPE)](autopsy_kape.md)
+- [Live Response Collection Guide](../LiveData/live_data_collection.md)
+- [PNWC WinPE: Offline Recovery & Triage](../pnwc-winpe-recovery-triage.md)
 
 ---
 

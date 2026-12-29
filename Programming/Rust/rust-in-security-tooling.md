@@ -1,18 +1,21 @@
 # 🧰 Rust In Security Tooling, Platforms & Malware
 
-> [!CAUTION]
-> **Authorized use only.** The assessment tools and malware-analysis techniques on this page are for systems you own, systems you have explicit written authorization to test, or legal lab and CTF material. Handle malware samples only in an isolated, access-controlled analysis environment. See [LEGAL.md](../../LEGAL.md).
-
 *Part of the [Rust For Cybersecurity](./README.md) section.*
 
-**Prerequisites:** [Rust Fundamentals For Security](./rust-fundamentals-for-security.md). For malware work: [Reverse Engineering](../../ReverseEngineering/README.md) and the [REMnux guide](../../ReverseEngineering/remnux-malware-analysis-guide.md).
-
-Rust already sits inside the tools defenders run, the platforms they protect and the malware they analyze. This page maps those places, links each project to its primary source, and shows how to recognize and triage Rust binaries.
+> [!CAUTION]
+> **Authorized use only.** The assessment tools and malware-analysis techniques on this page are for systems you own, systems you have explicit written authorization to test, or legal lab and CTF material. Handle malware samples only in an isolated, access-controlled analysis environment. See [LEGAL.md](../../LEGAL.md).
 
 > [!NOTE]
 > Projects change quickly. Before deploying any tool, check its current release, maintenance activity, license and security advisories. Listing a project here is not an endorsement.
 
-## Defensive, DFIR & Detection Tools
+**Prerequisites:** [Rust Fundamentals For Security](./rust-fundamentals-for-security.md). For malware work: [Reverse Engineering](../../ReverseEngineering/README.md) and the [REMnux guide](../../ReverseEngineering/remnux-malware-analysis-guide.md).
+
+## 🎯 Purpose
+
+Rust already sits inside the tools defenders run, the platforms they protect and the malware they analyze. This page maps those places, links each project to its primary source, and shows how to recognize and triage Rust binaries.
+
+<a id="defensive-dfir--detection-tools"></a>
+## 🚨 Defensive, DFIR & Detection Tools
 
 | Tool | What It Does | Related Guide |
 |---|---|---|
@@ -27,7 +30,8 @@ Rust already sits inside the tools defenders run, the platforms they protect and
 > [!TIP]
 > Velociraptor, often used alongside these tools, is written in Go, not Rust. Language matters less than a tool's provenance, update cadence and how you validate its output.
 
-## Network, Platform & Infrastructure Components
+<a id="network-platform--infrastructure-components"></a>
+## 🌐 Network, Platform & Infrastructure Components
 
 | Component | Where Rust Is Used | Source |
 |---|---|---|
@@ -43,7 +47,8 @@ Rust already sits inside the tools defenders run, the platforms they protect and
 
 For defenders, this means memory-safety claims now apply to parts of the operating systems and network edge you defend, and that kernel, driver and proxy bugs in Rust code are still possible (see [CVE-2025-68260](./rust-fundamentals-for-security.md#memory-safety-what-rust-prevents--what-it-does-not)).
 
-## Assessment Tools
+<a id="assessment-tools"></a>
+## 🛠️ Assessment Tools
 
 Use these only within a written scope (see the [engagement plan template](../../Cyberdeck/templates/ENGAGEMENT_PLAN.example.md) and the CAUTION notice above).
 
@@ -56,7 +61,8 @@ Use these only within a written scope (see the [engagement plan template](../../
 > [!WARNING]
 > Fast scanners generate a lot of traffic. Rate-limit them, schedule them with the system owner, and expect intrusion detection to notice. The [loopback port-check lab](./labs/README.md#lab-3-loopback-listener-audit) deliberately refuses any target other than the local machine.
 
-## Rust Malware & Reverse Engineering
+<a id="rust-malware--reverse-engineering"></a>
+## 🦠 Rust Malware & Reverse Engineering
 
 Adversaries use Rust for the same reasons developers do: easy cross-compilation to Windows, Linux and macOS, good performance, and few runtime dependencies. Rust binaries are also harder to read for analysts used to C: they are large and statically linked, and the compiler inlines heavily.
 
@@ -115,7 +121,8 @@ Test record (December 4, 2026, yara-x 1.25.0 Python package, Windows 11):
 
 ELF matching was not tested here. An author can rebuild the standard library with remapped paths to evade this rule, so treat a non-match as "unknown", not "not Rust".
 
-## Mapping Rust Tools To This Guide
+<a id="mapping-rust-tools-to-this-guide"></a>
+## 🛠️ Mapping Rust Tools To This Guide
 
 | If You Work On | Rust Tools Or Topics | Start Here |
 |---|---|---|

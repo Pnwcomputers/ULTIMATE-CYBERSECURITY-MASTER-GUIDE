@@ -1,4 +1,4 @@
-# Redundant Network Architecture, WAN Failover & 5G Backup
+# 🏗️ Redundant Network Architecture, WAN Failover & 5G Backup
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,18 +6,34 @@
 
 _Reviewed: 2026-12-15. Primary-source documentation review; conceptual diagrams and deployment plans, not hardware-tested configurations._
 
-**Prerequisites:** [Network segmentation](./network-segmentation-dmz-acl-vlan.md), [multivendor CLI reference](./Network-CLI/README.md), [cabling and physical layer](../Cabling/README.md).
-
 > [!CAUTION]
 > Change only networks you administer or are authorized to test. Take backups, arrange local or independent out-of-band access, schedule an outage window and establish rollback criteria before changing routing, clustering or switching. Do not connect redundant Ethernet links before their loop-prevention or aggregation configuration is ready.
 
-## Purpose & Learning Path
+**Prerequisites:** [Network segmentation](./network-segmentation-dmz-acl-vlan.md), [multivendor CLI reference](./Network-CLI/README.md), [cabling and physical layer](../Cabling/README.md).
+
+<a id="purpose--learning-path"></a>
+## 🎯 Purpose
+
+Plan network redundancy step by step, from a second internet link to a redundant campus.
+
+## 📑 Table Of Contents
+
+- [Learning Path](#️-learning-path)
+- [Level 1 — Single Gateway With WAN & 5G](#-level-1--single-gateway-with-wan--5g)
+- [Level 2 — Redundant Firewall Pair](#️-level-2--redundant-firewall-pair)
+- [Level 3 — Enterprise Campus Reference](#-level-3--enterprise-campus-reference)
+- [Platform Selection & Deployment](#-platform-selection--deployment)
+- [Deployment Profiles & Equipment Planning](#-deployment-profiles--equipment-planning)
+- [Related Network Topologies & Where They Are Used](#️-related-network-topologies--where-they-are-used)
+- [Security, Monitoring & Availability Engineering](#-security-monitoring--availability-engineering)
+- [Acceptance Testing & Recovery](#-acceptance-testing--recovery)
+- [See Also](#-see-also)
+
+## 🗺️ Learning Path
 
 **Architecture companion:** [Network Architecture & Configuration Handbook](./Network-Architecture/README.md) expands this design into sixteen small, medium, large and corporate network profiles, with an illustrated configuration workbook.
 
 **Physical deployment:** [Rack, cabling, fiber & power](./Network-Architecture/physical-infrastructure.md) explains physical failure domains; [industry profiles](./Network-Architecture/specialized-industries.md) and [deployment templates](./Network-Architecture/deployment-templates.md) support site-specific planning.
-
-
 
 A resilient network keeps essential services reachable when an internet circuit, router, switch, cable or power source fails. **Redundancy** provides alternatives; **high availability (HA)** is the coordinated design that detects failures and uses those alternatives. Neither is a guarantee of zero downtime.
 
@@ -29,7 +45,8 @@ A resilient network keeps essential services reachable when an internet circuit,
 | Pick a DIY or turnkey platform | [Platform selection](#platform-selection--deployment) |
 | Prove the design works | [Acceptance testing](#acceptance-testing--recovery) |
 
-## Level 1 — Single Gateway With WAN & 5G
+<a id="level-1--single-gateway-with-wan--5g"></a>
+## 🌐 Level 1 — Single Gateway With WAN & 5G
 
 Start here before buying duplicate equipment. WAN 1 is a fixed internet circuit (fiber, cable or DSL); WAN 2 is an independent cellular service. A multi-WAN firewall checks both paths and prefers the wired connection while it is healthy.
 
@@ -75,7 +92,8 @@ This protects against one WAN outage, not failure of the single firewall, switch
 
 Example planning calculation: sustained 2 Mbit/s of aggregate application traffic for eight hours consumes approximately 7.2 GB (decimal, excluding overhead). Add measured protocol overhead, retransmissions and reserve. Do not assume unlimited plans permit router use or unlimited high-speed tethering.
 
-## Level 2 — Redundant Firewall Pair
+<a id="level-2--redundant-firewall-pair"></a>
+## 🛡️ Level 2 — Redundant Firewall Pair
 
 ```mermaid
 flowchart TD
@@ -99,7 +117,8 @@ For pfSense/OPNsense CARP designs, plan per-node interface addresses plus shared
 
 A cluster sync network must be restricted and protected; configuration, session and DHCP synchronization support differ by product. Use independent power, compatible firmware, backup configuration and a tested split-brain/peer-link recovery procedure. A single downstream switch still remains a failure point.
 
-## Level 3 — Enterprise Campus Reference
+<a id="level-3--enterprise-campus-reference"></a>
+## 🌐 Level 3 — Enterprise Campus Reference
 
 The supplied reference photograph shows a UniFi-style campus HA design: two WAN switches (one ISP marked failed), two Enterprise Firewalls, a horizontal firewall interconnect, two ECS Aggregation switches connected by MC-LAG, two groups of Enterprise Campus 24S PoE switches, Enterprise7 APs with two drawn cables and a UniFi 5G Max attached near the access layer. The photograph illustrates roles and apparent surviving paths; it does not establish exact port settings, firmware, state synchronization behavior or failover timing.
 
@@ -127,7 +146,7 @@ flowchart TD
     S2 --> P2["APs / endpoints B"]
 ```
 
-### Read the Diagram From Top to Bottom
+### Read The Diagram From Top To Bottom
 
 | Layer | Why It Exists | Failure Coverage & Limits |
 |---|---|---|
@@ -150,7 +169,8 @@ Switch stacking and MC-LAG are distinct. A stack may share a control plane; MC-L
 - Access uplink fails: remaining configured path carries traffic. If the endpoint's access port or PoE switch fails, that endpoint can still go offline.
 - Building power fails: service continues only as long as all components along a surviving path are powered, including carrier infrastructure beyond your control.
 
-## Platform Selection & Deployment
+<a id="platform-selection--deployment"></a>
+## 📦 Platform Selection & Deployment
 
 These are implementation routes, not paste-ready configurations. Select exact hardware, installed version, support contract and license before translating them into changes. Do not combine independent vendors' HA protocols merely because their names sound similar.
 
@@ -200,7 +220,8 @@ Primary documentation: [IOS XE ISP failover](https://www.cisco.com/c/en/us/suppo
 - FortiGate: define SD-WAN member interfaces and performance SLA health checks, prioritize wired service and configure rules for critical applications; add a documented compatible HA cluster separately. [Fortinet HA guidance](https://docs.fortinet.com/document/fortigate/7.6.0/best-practices/114990/high-availability-and-redundancy), [SLA checks](https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/584396/sd-wan-performance-sla), [FortiOS CLI](./Network-CLI/fortios.md).
 - Peplink: evaluate a multi-WAN appliance and supported SpeedFusion tunnel for session continuity across transports. The remote tunnel endpoint/service, licensing, overhead and its own availability matter. [SpeedFusion documentation](https://www.peplink.com/technology/speedfusion-vpn/). Vendor continuity claims are not measured results for your applications.
 
-## Deployment Profiles & Equipment Planning
+<a id="deployment-profiles--equipment-planning"></a>
+## 👥 Deployment Profiles & Equipment Planning
 
 | Profile | Example Equipment | Remaining Risks |
 |---|---|---|
@@ -212,7 +233,8 @@ Primary documentation: [IOS XE ISP failover](https://www.cisco.com/c/en/us/suppo
 
 For a DIY build, verify NIC driver support, sustained inspected throughput, thermal behavior, power draw, RAM/storage and spare parts before purchase. Virtual firewalls can be useful for labs but two guests on one hypervisor or shared switch do not eliminate host failure. For turnkey procurement, confirm support lifecycle, subscriptions, HA and modem interoperability, replacement SLA, configuration export, management independence, and three-to-five-year total cost (equipment, licenses, data, support, power and maintenance). No prices or performance figures are asserted here.
 
-## Related Network Topologies & Where They Are Used
+<a id="related-network-topologies--where-they-are-used"></a>
+## 🏗️ Related Network Topologies & Where They Are Used
 
 | Pattern | Layout / Function | Common Environment |
 |---|---|---|
@@ -231,7 +253,8 @@ For a DIY build, verify NIC driver support, sustained inspected throughput, ther
 
 Physical topology, logical topology and security zones are separate axes. SD-WAN is not a switch topology, and BGP multihoming is not equivalent to consumer dual-WAN NAT. Leaf-spine favors east-west connectivity; a hierarchical campus design serves building/user aggregation. See [Cisco network topology](https://www.cisco.com/site/us/en/learn/topics/networking/what-is-network-topology.html), [campus design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html), [BGP multihoming example](https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13768-hsrp-bgp.html) and [routing foundations](../Algorithms/graphs-and-routing.md).
 
-## Security, Monitoring & Availability Engineering
+<a id="security-monitoring--availability-engineering"></a>
+## 🚨 Security, Monitoring & Availability Engineering
 
 - Preserve segmentation and identical least-privilege firewall policy across normal and fallback paths. Treat WAN fan-out, sync, management, guest, IoT, servers and DMZ as separate trust domains.
 - Require authenticated management, protected backups, supported updates, independent recovery access and restricted carrier-modem administration. Avoid exposing router management to the internet.
@@ -243,7 +266,8 @@ Physical topology, logical topology and security zones are separate axes. SD-WAN
 
 See [network discovery and monitoring](./network-device-discovery-comparison.md), [TAP/packet visibility](./network-taps-and-packet-visibility.md), [segmentation](./network-segmentation-dmz-acl-vlan.md) and [unified IDS visibility](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md).
 
-## Acceptance Testing & Recovery
+<a id="acceptance-testing--recovery"></a>
+## ✅ Acceptance Testing & Recovery
 
 Run in an isolated lab first. In production test one fault at a time with local console access, notification to stakeholders and a rollback owner. Test combined faults only after individual tests pass. Use a controlled upstream lab router to simulate a blackhole without removing the Ethernet link.
 

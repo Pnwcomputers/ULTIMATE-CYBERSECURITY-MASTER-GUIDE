@@ -1,11 +1,13 @@
-# Portable Wireless & Field Device Operations for the PNWC Cyberdeck
+# 📡 Portable Wireless & Field Device Operations For The PNWC Cyberdeck
+
+**⚡ Jump to:** [4. Flipper Zero & Marauder Companion Procedure](#-4-flipper-zero--marauder-companion-procedure) · [5. Standalone ESP32 Marauder Procedure](#-5-standalone-esp32-marauder-procedure) · [7. WiFi Pineapple Mark VII / Pager Procedure](#-7-wifi-pineapple-mark-vii--pager-procedure)
+
+> [!CAUTION]
+> **Written authorization & passive-first use.** This is a field workflow for equipment the operator owns or has permission to survey. Nearby wireless networks and users do not automatically become in scope. Radio interference, deauthentication, impersonation, credential capture, unsolicited connection attempts and replay are **not** part of the default process. Review [Legal Terms](../../LEGAL.md), [Wardriving Privacy](../../Wardriving/data-handling.md) and the signed rules of engagement.
 
 [463N7 Signal Sleuth](../../Documentation/portable-device-checkouts.md#signal-sleuth) · [463N7 Cerberus and Sentinel](../../Documentation/portable-device-checkouts.md#cerberus-and-sentinel)
 
 [Portable Device Checkouts](../../Documentation/portable-device-checkouts.md) · [Flipper Firmware Comparison](../../Documentation/flipper-firmware-comparison.md) · [SD Card Data & Resources](../../Documentation/portable-device-sd-data.md)
-
-> [!CAUTION]
-> **Written authorization & passive-first use.** This is a field workflow for equipment the operator owns or has permission to survey. Nearby wireless networks and users do not automatically become in scope. Radio interference, deauthentication, impersonation, credential capture, unsolicited connection attempts and replay are **not** part of the default process. Review [Legal Terms](../../LEGAL.md), [Wardriving Privacy](../../Wardriving/data-handling.md) and the signed rules of engagement.
 
 [Cyberdeck Home](../README.md) · [Build & Operations](BUILD_AND_OPERATIONS.md) · [Architecture](ARCHITECTURE.md) · [Assessment Workflow](ASSESSMENT_WORKFLOW.md) · [Evidence & Privacy](EVIDENCE_AND_PRIVACY.md) · [Qualification Matrix](ACCEPTANCE_TESTS.md)
 
@@ -13,7 +15,12 @@
 
 **Publication & readiness:** This is a public **reference design and operator runbook**, not a deployed device controller. Actual firmware, accessory support, USB/SD export, power and RF behavior must be qualified per unit; the private PNWC portal is not claimed to automatically operate any of these devices.
 
-## 1. Choose The Device & Firmware For The Job
+## 🎯 Purpose
+
+Choose, prepare and use portable wireless devices alongside the cyberdeck.
+
+<a id="1-choose-the-device--firmware-for-the-job"></a>
+## 🔀 1. Choose The Device & Firmware For The Job
 
 | Device / Firmware | Field-Safe Starting Role | Controller & Artifact Path | Specific Reference |
 | --- | --- | --- | --- |
@@ -43,12 +50,12 @@
 
 Refer to [SBC & Radio Add-Ons](../../Documentation/sbc-radio-addon-compatibility.md), [BLE Scanning & Privacy](../../Documentation/bluetooth-passive-scanning-sniffing.md) and [LAN TAPs & Network Visibility](../../Documentation/network-taps-and-packet-visibility.md). A Flipper FAP, an external ESP32 image and a Linux driver are distinct software systems.
 
-## 2. Physical Integration With The Cyberdeck
+<a id="2-physical-integration-with-the-cyberdeck"></a>
+## 📟 2. Physical Integration With The Cyberdeck
 
 ![Four distinct portable-device configurations showing Flipper FAP controlling an external ESP32 Marauder radio, standalone ESP32, alternative M5StickC Plus2 firmware and independent Pineapple interfaces before controlled evidence export](../../assets/diagrams/cyberdeck-portable-device-roles-and-artifacts.svg)
 
 *Conceptual device-role and evidence flow; not a tested hardware wiring diagram.* The [Marauder Flipper companion](https://github.com/justcallmekoko/ESP32Marauder/wiki/Flipper-Zero) uses a separate compatible ESP32 expansion; Flipper's native hardware is not a Wi-Fi radio. [M5Stack's Plus2 specifications](https://docs.m5stack.com/en/core/StickC-Plus2) list onboard 2.4 GHz Wi-Fi, not 5 GHz capability. Keep actual versions, RF permissions and storage/export paths separately qualified.
-
 
 ```text
        APPROVED UPLINK
@@ -84,7 +91,8 @@ This is a **logical workflow**, not a wiring map or claim that the devices have 
 
 **Power & USB caveat:** Measure the actual supply/current budget with all devices running at once. A USB cable may provide only power, or expose a serial adapter, storage or a USB network interface depending on the device. Identify what your OS enumerates; never trust an unexpected new network connection or auto-run behavior.
 
-## 3. Firmware, SD Storage & Preflight Qualification
+<a id="3-firmware-sd-storage--preflight-qualification"></a>
+## 🗄️ 3. Firmware, SD Storage & Preflight Qualification
 
 1. **Authorize first:** select the engagement ID, written asset/SSID/BSSID/area scope, observation type, start/stop window, retention and stop contact. No wireless collection is authorized merely by entering an area.
 2. **Inventory:** record actual model, board revision, serial reference **privately**, firmware image/source/version, controller app revision, power source, storage path, radio bands and accessory wiring. Use the [qualification template](../templates/QUALIFICATION_RECORD.example.md).
@@ -95,7 +103,8 @@ This is a **logical workflow**, not a wiring map or claim that the devices have 
 
 Firmware lists and upstream menu labels change; confirm against the installed version rather than assuming menu names and bundled features from an old screenshot.
 
-## 4. Flipper Zero & Marauder Companion Procedure
+<a id="4-flipper-zero--marauder-companion-procedure"></a>
+## 🔄 4. Flipper Zero & Marauder Companion Procedure
 
 | Step | Operator Action | What to Preserve |
 | --- | --- | --- |
@@ -110,7 +119,8 @@ Firmware lists and upstream menu labels change; confirm against the installed ve
 
 For built-in Flipper NFC/RFID/IR, use **only** owned lab tags/remotes with supported read-only or harmless identification functions. Record what the device actually recognized; do not use cloned workplace credentials, uncontrolled replay, or undisclosed tag contents. See the [dedicated Flipper field guide](../../Documentation/flipper_zero_guide.md).
 
-## 5. Standalone ESP32 Marauder Procedure
+<a id="5-standalone-esp32-marauder-procedure"></a>
+## 🔌 5. Standalone ESP32 Marauder Procedure
 
 1. Select the **exact** standalone board and official release asset. Verify its radio chipset, bands, SD/GPS capabilities and display/CLI variant; C5 dual-band targets and legacy ESP32 2.4 GHz targets are not equivalent.
 2. In an owned fixture environment, confirm startup, display/buttons/serial access, free SD space and valid time/source labeling. If GPS is used, prove an actual fix before claiming coordinates.
@@ -120,7 +130,8 @@ For built-in Flipper NFC/RFID/IR, use **only** owned lab tags/remotes with suppo
 
 The `wardrive` mode and valid GPS positions **require supported hardware**. A sensor scan is not evidence of successful location logging. Public mapping/upload functions should remain disabled unless each upload is specifically approved and privacy-reviewed.
 
-## 6. M5StickC Plus2 With Bruce (Or An Alternative Firmware)
+<a id="6-m5stickc-plus2-with-bruce-or-an-alternative-firmware"></a>
+## 🔀 6. M5StickC Plus2 With Bruce (Or An Alternative Firmware)
 
 | Step | Bruce / Plus2 Field Action | Condition & Outcome |
 | --- | --- | --- |
@@ -135,7 +146,8 @@ The [M5Stack Plus2 specification](https://docs.m5stack.com/en/core/StickC-Plus2)
 
 For Bruce, use the [official project](https://github.com/BruceDevices/firmware), [flasher](https://bruce.computer/flasher), and [PNWC Bruce board-qualification labs](../../Documentation/bruce_firmware.md#exercise-b7--repeatable-bruce-board-qualification). Its feature menu includes disruptive options; leave these **disabled** in this baseline. [Marauder Plus2](https://github.com/justcallmekoko/ESP32Marauder/wiki/Supported-Hardware) and [NEMO](../../Documentation/nemo-firmware.md) require separate flash/requalification; they do not run simultaneously with Bruce.
 
-## 7. WiFi Pineapple Mark VII / Pager Procedure
+<a id="7-wifi-pineapple-mark-vii--pager-procedure"></a>
+## 📡 7. WiFi Pineapple Mark VII / Pager Procedure
 
 **The Mark VII and Pager are different platforms** with different radios, UI, management and payload ecosystems. Use only the model-specific [PNWC Mark VII exercises](../../Wardriving/README.md#wifi-pineapple-mark-vii--authorized-wireless-security-assessment) or [Pager reference](../../Wardriving/README.md#wifi-pineapple-pager--payloads-sideloading--defensive-labs). A Mark VII+AC needs its compatible accessory for 5 GHz capability; do not assume all Pineapple variants have the same band coverage.
 
@@ -152,7 +164,8 @@ For the **Mark VII**, the vendor advertises a browser-based interface, Recon and
 
 See [Official WiFi Pineapple Mark VII](https://shop.hak5.org/products/wifi-pineapple) and [Pineapple Family Comparison](https://shop.hak5.org/pages/wifi-pineapple-collection). The device management address, default network mode, menus and export buttons must be recorded from the **actual** unit; this guide deliberately does not invent a universal default.
 
-## 8. Practical Cyberdeck Assessment Sessions
+<a id="8-practical-cyberdeck-assessment-sessions"></a>
+## 📟 8. Practical Cyberdeck Assessment Sessions
 
 ### Session A — Owned Wireless Inventory & Coverage
 
@@ -183,7 +196,8 @@ See [Official WiFi Pineapple Mark VII](https://shop.hak5.org/products/wifi-pinea
 3. Evaluate clock offsets, sensor coverage and dropped events before interpreting mismatches. A Pineapple or standalone ESP device is not an automatic Wazuh sensor or source.
 4. Document corroborated findings and the monitoring gaps. No alerts must never be described as proof of safety.
 
-## 9. Evidence Import, Review & Reporting
+<a id="9-evidence-import-review--reporting"></a>
+## 🧾 9. Evidence Import, Review & Reporting
 
 **Current public integration is manual.** No Flipper FAP API, Pineapple remote-control driver, Bruce bridge, Marauder serial parser or live Wazuh automation is shipped as part of this Cyberdeck public edition. The private portal's manual device-export capability is not evidence that a particular device format has been validated.
 
@@ -209,7 +223,8 @@ On Windows, use a separately protected output folder appropriate to the environm
 
 **Future private integration adapter (not implemented):** manual drop-folder intake → validate recognized file type and size → parse in an isolated, nonprivileged service with no execution of payloads → associate the approved case/device/run → hash and preserve original → expose **reviewed**, labeled derivative → human sign-off → report. For any parser, create synthetic positive, negative, malformed and out-of-scope fixtures and require an explicit stop path before claiming an operational connector.
 
-## 10. Readiness Gates & Failure Modes
+<a id="10-readiness-gates--failure-modes"></a>
+## 🩹 10. Readiness Gates & Failure Modes
 
 | Gate | PASS Means | Common BLOCKED / FAIL |
 | --- | --- | --- |
@@ -222,7 +237,8 @@ On Windows, use a separately protected output folder appropriate to the environm
 
 A new firmware build, radio addon, chipset, storage device, wiring mode or transport path invalidates the relevant previous qualification until retested. Log failures; do not silently substitute another app, force a target, or publish local SSIDs/locations.
 
-## 11. Further Reading & Ownership
+<a id="11-further-reading--ownership"></a>
+## 💻 11. Further Reading & Ownership
 
 | Subject | Canonical Guide |
 | --- | --- |
@@ -234,6 +250,14 @@ A new firmware build, radio addon, chipset, storage device, wiring mode or trans
 | Cyberdeck staging & evidence | [Build Runbook](BUILD_AND_OPERATIONS.md) · [Qualification Matrix](ACCEPTANCE_TESTS.md) · [Implementation Roadmap](IMPLEMENTATION_ROADMAP.md) |
 
 **Review basis:** device scope and firmware compatibility cross-checked against the linked manufacturer/project references and existing PNWC field guides on 2026-11-12. No physical devices, live captures, external firmware installers, or hardware integrations were exercised by this documentation update.
+
+## 📎 See Also
+
+- [Portable Security Device Field Checkouts](../../Documentation/portable-device-checkouts.md)
+- [Flipper Zero Firmware & App Compatibility](../../Documentation/flipper-firmware-comparison.md)
+- [Portable Device SD Card Data & Resources](../../Documentation/portable-device-sd-data.md)
+- [Wardriving Data Handling, Privacy, Exports & WiGLE](../../Wardriving/data-handling.md)
+- [Build, Bring-Up & Field Operations](BUILD_AND_OPERATIONS.md)
 
 ---
 

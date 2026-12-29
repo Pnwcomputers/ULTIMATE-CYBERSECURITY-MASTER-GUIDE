@@ -1,10 +1,13 @@
-# Practical AI Usage and Interaction Guide
+# 🤖 Practical AI Usage & Interaction Guide
 
 _Last reviewed: 2026-11-24_
 
+## 🎯 Purpose
+
 Use this guide to turn chats into reliable outputs. A model's assertion is not proof, and its statement that it performed an action is not a tool receipt.
 
-## Choose an Interaction Format
+<a id="choose-an-interaction-format"></a>
+## 🔀 Choose An Interaction Format
 
 | Need | Format | Important check |
 |---|---|---|
@@ -17,7 +20,8 @@ Use this guide to turn chats into reliable outputs. A model's assertion is not p
 
 See [Projects, Notebooks and Assistants](ai-workspaces-notebooks-and-assistants.md).
 
-## The Five Instruction Layers
+<a id="the-five-instruction-layers"></a>
+## 🤖 The Five Instruction Layers
 
 ![Mission, context, boundaries, execution, and evidence form a prompt contract; bounded work is verified, approved before side effects, and saved in a handoff](../assets/diagrams/ai-five-layer-prompt-to-evidence-handoff.svg)
 
@@ -51,7 +55,8 @@ Never fabricate citations, actions, access, dates or results.
 
 For quick questions use a short goal, context and output format. For longer projects ask for **facts / assumptions / unknowns** and a bounded checklist. When correcting a false premise, have the assistant recheck dependent conclusions.
 
-## From a Prompt to a Managed Workflow
+<a id="from-a-prompt-to-a-managed-workflow"></a>
+## 🤖 From A Prompt To A Managed Workflow
 
 A reliable project needs different mechanisms for different jobs; none of these is an interchangeable synonym:
 
@@ -77,7 +82,7 @@ A note does **not** automatically persist in model memory, and a hook does **not
 6. **Handoff:** Update `STATUS.md` and `HANDOFF.md` with current SHA, passed/failed tests, pending approvals and the **next safe step**.
 7. **Resume:** Load the approved records, inspect actual live state, reconcile contradictions and continue only within the current authorization.
 
-### Prompt to Load Current Context Before Acting
+### Prompt To Load Current Context Before Acting
 
 ```text
 Load the supplied project charter, authorized scope, milestone plan,
@@ -90,7 +95,7 @@ tests to run and stop conditions. Do not send, deploy, delete or change
 production systems without the required external approval.
 ```
 
-### Prompt to Check a Claimed Milestone
+### Prompt To Check A Claimed Milestone
 
 ```text
 Audit milestone [ID] against its written acceptance contract.
@@ -101,7 +106,8 @@ Do not claim acceptance based on a summary, merged PR or a single local test.
 List gaps and identify who must approve the next phase.
 ```
 
-## Sample Tasks
+<a id="sample-tasks"></a>
+## 🤖 Sample Tasks
 
 **Research:** “Compare options using dated primary sources. Separate supported, disputed and unverified claims.”
 
@@ -111,7 +117,8 @@ List gaps and identify who must approve the next phase.
 
 **Writing:** “Draft a client update from the supplied facts without unsupported promises, dates or prices.”
 
-## Privacy & Completion
+<a id="privacy--completion"></a>
+## 🕶️ Privacy & Completion
 
 Classify inputs (public/internal/confidential/regulated) before use. Do not upload unnecessary client data, keys or tokens; check platform access and retention controls. A local model does not make connected tools, browser/search requests, integrations, message channels, logs, telemetry, memory stores, or backups local—verify the full data path. Long chat context can disappear, so preserve status and handoffs in durable records.
 

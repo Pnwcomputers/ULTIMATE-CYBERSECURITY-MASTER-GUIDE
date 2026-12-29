@@ -1,11 +1,13 @@
-# Military Ciphers & Codes: Enigma, Lorenz, PURPLE, SIGABA & More
+# 🔐 Military Ciphers & Codes: Enigma, Lorenz, PURPLE, SIGABA & More
 
 _Last reviewed: 2026-12-28 (NSA, CIA, National Archives, NHHC and museum sources reviewed; no machine was simulated and no historical traffic was decrypted)_
 
-[Classical index](README.md) · [JN-25](jn-25.md) · [Cryptanalysis](cryptanalysis.md)
+**⚡ Jump to:** [At A Glance](#-at-a-glance)
 
 > [!IMPORTANT]
 > **Historical and educational content.** None of these systems should protect real data today. For that, use [algorithms.md](../algorithms.md) and [applied-crypto.md](../applied-crypto.md).
+
+[Classical index](README.md) · [JN-25](jn-25.md) · [Cryptanalysis](cryptanalysis.md)
 
 ## 🎯 Purpose
 
@@ -22,7 +24,8 @@ A reference to the best-known military and wartime government systems: how each 
 - [Why Systems Failed](#why-systems-failed)
 - [What Replaced Them](#what-replaced-them)
 
-## At A Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | System | User | Era | Type | Outcome |
 |---|---|---|---|---|
@@ -41,7 +44,8 @@ A reference to the best-known military and wartime government systems: how each 
 
 PURPLE, the Zimmermann codes and the Soviet pads carried diplomatic or intelligence traffic rather than battlefield orders. They are here because they are usually studied alongside military systems.
 
-## Codes, Ciphers & Superencipherment
+<a id="codes-ciphers--superencipherment"></a>
+## 🔐 Codes, Ciphers & Superencipherment
 
 | Term | Works on | Example |
 |---|---|---|
@@ -49,7 +53,8 @@ PURPLE, the Zimmermann codes and the Soviet pads carried diplomatic or intellige
 | **Cipher** | Letters, digits or bits, using a rule and a key | Enigma, ADFGVX |
 | **Superenciphered code** | Code groups that are then enciphered | [JN-25](jn-25.md), Soviet pads |
 
-## World War I
+<a id="world-war-i"></a>
+## 🔐 World War I
 
 ### Zimmermann Telegram (Germany, 1917)
 
@@ -69,7 +74,8 @@ French Captain Georges Painvin recovered keys in April and broke the revised ver
 
 The U.S. 142nd Infantry used Choctaw soldiers to pass battle messages in their own language, and the idea was revived in the next war ([National Archives][archives-codetalkers]).
 
-## World War II: Axis Systems
+<a id="world-war-ii-axis-systems"></a>
+## 🔐 World War II: Axis Systems
 
 ### Enigma (Germany)
 
@@ -130,7 +136,8 @@ Decrypts were distributed under the name MAGIC. PURPLE carried diplomats' messag
 
 A codebook plus reused numerical additives. See the [full JN-25 guide](jn-25.md) for a worked example, the Midway `AF` test and a script.
 
-## World War II: Allied Systems
+<a id="world-war-ii-allied-systems"></a>
+## 🔐 World War II: Allied Systems
 
 ### SIGABA / ECM Mark II (United States)
 
@@ -160,7 +167,8 @@ It was also fast, because a trained speaker needed no machine or codebook in the
 
 **Lesson:** it is sometimes called "just a language", which misses the second layer. It also depended on a small trusted group and a short war, so it is not a model for security through obscurity.
 
-## Cold War
+<a id="cold-war"></a>
+## 🔐 Cold War
 
 ### VENONA (Soviet One-Time Pads)
 
@@ -176,7 +184,8 @@ The KL-7 replaced SIGABA in the 1950s and was withdrawn in 1983 ([Crypto Museum]
 
 **Lesson:** strong encryption gives no protection against an insider with the keys.
 
-## Why Systems Failed
+<a id="why-systems-failed"></a>
+## ❓ Why Systems Failed
 
 | Cause | Systems | Modern equivalent |
 |---|---|---|
@@ -189,7 +198,8 @@ The KL-7 replaced SIGABA in the 1950s and was withdrawn in 1983 ([Crypto Museum]
 
 Few of these systems fell to someone trying every key. SIGABA and SIGSALY, the two machine systems here with no known break, relied on unpredictable stepping or never-reused key, plus tight control of key material.
 
-## What Replaced Them
+<a id="what-replaced-them"></a>
+## 🔐 What Replaced Them
 
 U.S. National Security Systems now use published algorithms. NSA's **CNSA 2.0** suite calls for AES-256, ML-KEM-1024 for key establishment, ML-DSA-87 for signatures, and SHA-384 or SHA-512 ([NSA FAQ][cnsa]). Security rests on the key rather than on hiding the design. See [Algorithms](../algorithms.md) and the [post-quantum section](../README.md#-post-quantum-cryptography).
 

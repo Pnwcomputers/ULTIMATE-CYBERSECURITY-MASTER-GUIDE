@@ -1,4 +1,4 @@
-# IPv4 & ICMP
+# 🌐 IPv4 & ICMP
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how IPv4 and ICMP work, and what to look for in a capture.
 
 The IPv4 header that every routed packet carries, and the ICMP messages routers and hosts use to report problems.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | IPv4 | ICMP |
 |---|---|---|
@@ -19,7 +26,8 @@ The IPv4 header that every routed packet carries, and the ICMP messages routers 
 | Header size | 20 bytes without options, up to 60 | 8 bytes plus data |
 | Standards | RFC 791, RFC 2474 (DSCP), RFC 3168 (ECN) | RFC 792, RFC 1191 (path MTU discovery) |
 
-## IPv4 Header
+<a id="ipv4-header"></a>
+## 🌐 IPv4 Header
 
 ```text
  0                   1                   2                   3
@@ -48,7 +56,8 @@ The IPv4 header that every routed packet carries, and the ICMP messages routers 
 | Time to Live | Decremented by each router; the packet is dropped at 0 and an ICMP Time Exceeded is returned |
 | Protocol | 1 ICMP, 6 TCP, 17 UDP, 47 GRE, 50 ESP, 89 OSPF |
 
-## ICMP Messages
+<a id="icmp-messages"></a>
+## 🌐 ICMP Messages
 
 ```text
  0                   1                   2                   3
@@ -87,7 +96,8 @@ Destination Unreachable, Fragmentation Needed (RFC 1191)
 | 8 | 0 | Echo request |
 | 11 | 0 | TTL exceeded in transit (how traceroute finds each hop) |
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -105,7 +115,8 @@ Destination Unreachable, Fragmentation Needed (RFC 1191)
 
 An ICMP error quotes the header of the packet that caused it, and Wireshark applies `ip.` fields to the quoted header as well. A filter on addresses or TTL therefore also selects the ICMP errors about the packets it matches. `ip.ttl < 5` also selects protocols that send TTL 1 on purpose, such as OSPF and LLMNR.
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - No reply to ping does not prove a host is down. ICMP echo is often filtered while the service still works.
 - Type 3 code 4 messages that never reach the sender cause black-hole connections: [MTU playbook](../troubleshooting/mtu.md).
@@ -120,6 +131,12 @@ An ICMP error quotes the header of the packet that caused it, and Wireshark appl
 - [RFC 1191](https://www.rfc-editor.org/rfc/rfc1191)
 - [IANA ICMP parameters](https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml)
 - [Wireshark IPv4 display filter reference](https://www.wireshark.org/docs/dfref/i/ip.html)
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
+- [MTU & Fragmentation Troubleshooting Playbook](../troubleshooting/mtu.md)
+- [Routing Troubleshooting Playbook](../troubleshooting/routing.md)
 
 ---
 

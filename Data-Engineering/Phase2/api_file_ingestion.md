@@ -1,5 +1,7 @@
 # 📥 API & File Ingestion
 
+<a id="purpose"></a>
+
 <div align="center">
 
 **Collect complete, recoverable inputs without confusing a successful request with a successful load**
@@ -16,51 +18,46 @@
 
 </div>
 
----
-
 _Reviewed: 2026-09-11. The local lab was executed with Python 3.12.14 and SQLite 3.53.1. External systems and optional integrations were not exercised; see the Verification Record._
-
-
----
-
-<a id="purpose"></a>
 
 **External security API examples:** [Security API Catalog](../../Documentation/security-public-api-catalog.md) lists suitable read-only feeds (CISA KEV, NVD, GitHub advisories, OSINT providers) for applying this page's source contract, pagination, rate-limit and recovery requirements. Treat errors/throttling as unknown rather than clean results.
 
-## 🎯 Purpose, Function & Goal
-
-**Purpose:** Make ingestion complete, restartable, and accountable when APIs and file producers fail or change.
-
-**Function:** Define authentication boundaries, pagination, retry policy, incremental progress, changed-file detection, and incomplete-download handling. Exercise the recovery logic with a deterministic local simulator.
-
-**Goal:** Recover from an interrupted collection without silently skipping records, advancing progress too early, or publishing incomplete files.
-
-**When to use:** Importing SaaS records, receiving recurring exports, polling operational sources, or diagnosing intermittent data gaps.
-
 **Prerequisites:** [Python Processing](../Phase1/python_data_processing.md), [ETL & ELT](../Phase1/etl_elt_pipeline_design.md), and [Storage & File Formats](./data_storage_file_formats.md).
 
----
+<a id="-purpose-function--goal"></a>
+## 🎯 Purpose
+
+Make ingestion complete, restartable, and accountable when APIs and file producers fail or change.
+
+## ⚙️ Function
+
+Define authentication boundaries, pagination, retry policy, incremental progress, changed-file detection, and incomplete-download handling. Exercise the recovery logic with a deterministic local simulator.
+
+## 🏆 Goal
+
+Recover from an interrupted collection without silently skipping records, advancing progress too early, or publishing incomplete files.
+
+## 📋 When To Use
+
+Importing SaaS records, receiving recurring exports, polling operational sources, or diagnosing intermittent data gaps.
 
 <a id="contents"></a>
-
 ## 📑 Table Of Contents
 
-- [📋 1. Establish the Source Contract](#contract)
-- [🔐 2. Authentication & Transport Boundaries](#auth)
-- [📚 3. Pagination Without Silent Gaps](#pagination)
-- [🔁 4. Rate Limits & Retry Policy](#retries)
-- [📍 5. Watermarks & Commit Boundaries](#progress)
-- [📁 6. Changed Files & Partial Downloads](#files)
-- [🧪 7. Lab: Restartable Pages & File Recovery](#lab)
-- [💥 8. Failure Drills & Operational Checks](#operations)
-- [✅ Verification Record](#verification)
-- [Contributing & Related Guides](#related)
-
----
+- [1. Establish The Source Contract](#-1-establish-the-source-contract)
+- [2. Authentication & Transport Boundaries](#-2-authentication--transport-boundaries)
+- [3. Pagination Without Silent Gaps](#-3-pagination-without-silent-gaps)
+- [4. Rate Limits & Retry Policy](#-4-rate-limits--retry-policy)
+- [5. Watermarks & Commit Boundaries](#-5-watermarks--commit-boundaries)
+- [6. Changed Files & Partial Downloads](#-6-changed-files--partial-downloads)
+- [7. Lab: Restartable Pages & File Recovery](#-7-lab-restartable-pages--file-recovery)
+- [8. Failure Drills & Operational Checks](#-8-failure-drills--operational-checks)
+- [Verification Record](#-verification-record)
+- [Contributing & Related Guides](#-contributing--related-guides)
+- [See Also](#-see-also)
 
 <a id="contract"></a>
-
-## 📋 1. Establish the Source Contract
+## 📋 1. Establish The Source Contract
 
 ![API and file extraction pipeline showing authenticated source contracts, bounded cursor pagination, 429-aware retries, complete batch staging and independent consumer reconciliation](../../assets/diagrams/api-file-ingest-cursor-retry-reconciliation.svg)
 
@@ -80,10 +77,7 @@ Before writing a loop, identify the source's guarantees. A successful response s
 
 Store extraction metadata: source identity, endpoint or export type, query parameters, schema version, start/end time, source version or cursor, input counts, byte counts, and destination batch identity. Redact secrets and sensitive query values from operational logs.
 
----
-
 <a id="auth"></a>
-
 ## 🔐 2. Authentication & Transport Boundaries
 
 Use a dedicated identity with only the read permissions required for the dataset. Obtain secrets through the execution environment's approved secret facility; avoid embedding credentials in source, examples, filenames, or command histories.
@@ -94,10 +88,7 @@ Treat a supplied pagination URL as input, not automatic permission to send crede
 
 Authentication failure should produce an actionable failed job. Repeating an unchanged invalid credential indefinitely consumes the rate limit and hides the actual problem. Refresh only when supported and bound the number of refresh attempts.
 
----
-
 <a id="pagination"></a>
-
 ## 📚 3. Pagination Without Silent Gaps
 
 | Pagination method | Typical state | Important limitation |
@@ -113,10 +104,7 @@ For changing datasets, prefer a provider-supported snapshot or stable incrementa
 
 The lab uses integer cursors `0`, `1`, and terminal `-1`. This is a simulation convention only. Its pages deliberately repeat one record with a newer version, demonstrating why destination identity differs from page identity.
 
----
-
 <a id="retries"></a>
-
 ## 🔁 4. Rate Limits & Retry Policy
 
 Separate failures you can retry from failures that require a change.
@@ -141,10 +129,7 @@ This section covers the client side. For the server side of quotas, `429` and `R
 
 Control the aggregate rate across workers. Ten individually polite workers can still overwhelm one account-level quota. Bound concurrency and track throttles, attempts, bytes, page count, and oldest uncollected data.
 
----
-
 <a id="progress"></a>
-
 ## 📍 5. Watermarks & Commit Boundaries
 
 An incremental extraction watermark means progress through a source. It is different from an event-time watermark used in streaming analytics.
@@ -157,30 +142,24 @@ The lab commits page rows and the next cursor in one SQLite transaction. A simul
 
 Equal versions with different payloads should be treated as a contract violation in a production source. The lab assumes equal versions mean the same state. It does not implement deletes; use a deletion feed, explicit tombstones, or a complete snapshot comparison with a documented deletion policy.
 
----
-
 <a id="files"></a>
-
 ## 📁 6. Changed Files & Partial Downloads
 
 A filename alone is not a durable file identity. Prefer an immutable object version or producer manifest with a trusted checksum. Size and modification time are discovery hints; they can miss rewrites with the same size or timestamp resolution.
 
 Track `(source, path, version or content digest)` and the destination batch that consumed it. Hash large files incrementally. If a producer changes a file during collection, either retrieve a pinned version or discard the attempt and restart from a stable export.
 
-### Publication rule
+### Publication Rule
 
 Download into a job-owned `.part` file. Verify length, digest where supplied, parseability, and schema. Publish the final name only after those checks. Keep the old valid file until its replacement is complete. A changing file requires a new identity and replay policy, not just overwriting history.
 
-### HTTP range recovery
+### HTTP Range Recovery
 
 Persist the validator and total size with the partial download. Resume only against that same representation. Use a byte range and a suitable `If-Range` validator; accept `206` only when `Content-Range` matches the requested start and expected representation. If the server returns `200`, replace the partial bytes instead of appending them. A `416` needs validation of the local size/version or a clean restart. Check the completed content before publication. [HTTP range and conditional request semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
 
 Keep content encoding stable for ranged bytes. Use safe generated local names rather than trusting remote paths. Limit both compressed and decompressed input size. The lab's byte-prefix comparison is **only a local simulation** of a version check; it is not an HTTP resume implementation and reads the small fixture into memory.
 
----
-
 <a id="lab"></a>
-
 ## 🧪 7. Lab: Restartable Pages & File Recovery
 
 The simulator combines two paginated responses, a transient failure, a transaction rollback, process-style database reopening, replay, partial bytes, a changed file, and a bad-checksum refusal. No remote system is contacted.
@@ -355,10 +334,7 @@ On Windows, use `py -3 ingestion_lab.py` if that is how Python is installed. The
 PASS: bounded retry; permanent failure; rollback/restart; replay=3 rows; partial resume; changed file; checksum gate
 ```
 
----
-
 <a id="operations"></a>
-
 ## 💥 8. Failure Drills & Operational Checks
 
 | Drill | Correct behavior |
@@ -374,10 +350,7 @@ Before declaring an integration ready, reconcile a known source export, test tok
 
 **Self-check:** Why is a cursor not a record identity? What remains durable after a failed page? What happens when the source cursor expires? How do you know a file is complete? Can a same-sized file have changed?
 
----
-
 <a id="verification"></a>
-
 ## ✅ Verification Record
 
 | Check | Result |
@@ -393,10 +366,7 @@ Before declaring an integration ready, reconcile a known source export, test tok
 
 This lab is a recovery-policy demonstration. Implement and verify the real transport adapter against the actual API before using it for live ingestion.
 
----
-
 <a id="related"></a>
-
 ## 🤝 Contributing & Related Guides
 
 For a correction, include the section, a synthetic reproducer, your runtime versions, expected behavior, and observed output. Update the Verification Record only for checks you actually perform. Keep credentials and customer records out of examples.
@@ -410,6 +380,14 @@ For a correction, include the section, a synthetic reproducer, your runtime vers
 - [Repository Home](../../README.md)
 
 **[⬆ Back to Contents](#contents)**
+
+## 📎 See Also
+
+- [Security API Catalog & Integration Cookbook](../../Documentation/security-public-api-catalog.md)
+- [Python For Data Processing](../Phase1/python_data_processing.md)
+- [ETL & ELT Pipeline Design](../Phase1/etl_elt_pipeline_design.md)
+- [Data Storage & File Formats](data_storage_file_formats.md)
+- [Rate Limiting & Resource Exhaustion](../../WebAppSecurity/rate-limiting-and-resource-exhaustion.md)
 
 ---
 

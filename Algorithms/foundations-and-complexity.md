@@ -1,8 +1,13 @@
-# Algorithm Fundamentals, Complexity & Data Structures
+# 🧮 Algorithm Fundamentals, Complexity & Data Structures
 
 [Algorithm Index](./README.md) | [Offline Labs](./labs.md)
 
-## What An Algorithm Actually Is
+## 🎯 Purpose
+
+Explain what an algorithm is, how to read complexity claims, and how to pick a data structure for the job.
+
+<a id="what-an-algorithm-actually-is"></a>
+## 🧮 What An Algorithm Actually Is
 
 A useful algorithm specifies **inputs**, **preconditions**, **steps**, **outputs**, **invariants**, and **failure conditions**. For a network alert evaluator, for instance: input is a series of timestamped events; preconditions include valid timestamps and a documented event key; output is a score or alert; a failure may be missing data or an unbounded queue. The algorithm does not magically supply trustworthy data or make the resulting decision correct.
 
@@ -17,7 +22,8 @@ Compare these building blocks:
 | Primitive | Narrow computational/security building block | SHA-256 hash; AES block cipher |
 | System | Many components acting together | Maps application, search engine, SIEM |
 
-## The Five Questions To Ask Before Selecting One
+<a id="the-five-questions-to-ask-before-selecting-one"></a>
+## 🔀 The Five Questions To Ask Before Selecting One
 
 1. **Correctness:** What is the exact result being optimized or checked? Are its premises true?
 2. **Scale:** How many records, edges, bytes, requests, concurrent users, and updates?
@@ -25,7 +31,8 @@ Compare these building blocks:
 4. **Threat model:** Can an adversary choose inputs, induce worst-case behavior, poison labels, or observe timings?
 5. **Validation:** What test case, performance measurement, and monitoring would reveal a failure?
 
-### Algorithm selection and validation flow
+<a id="algorithm-selection-and-validation-flow"></a>
+### Algorithm Selection & Validation Flow
 
 ```mermaid
 flowchart TD
@@ -41,7 +48,8 @@ flowchart TD
 
 *Conceptual decision aid based on the five questions and test guidance below. It does not select an algorithm automatically or replace a workload-specific review.*
 
-## Understanding Big-O Without Confusing It With Benchmarks
+<a id="understanding-big-o-without-confusing-it-with-benchmarks"></a>
+## 🛠️ Understanding Big-O Without Confusing It With Benchmarks
 
 Big-O describes an **asymptotic upper bound** (often used to discuss worst-case growth), not a guaranteed wall-clock time. Average-case and amortized analysis are separate concepts. Constants, allocation, cache locality, I/O, network delay, and adversarial inputs often dominate real outcomes.
 
@@ -58,7 +66,8 @@ Big-O describes an **asymptotic upper bound** (often used to discuss worst-case 
 
 **Space complexity** matters too: an O(n) auxiliary index can speed lookups but consume RAM and require maintenance. A bloom filter trades exact membership for memory and controlled false positives.
 
-## Core Data Structures Worth Recognizing
+<a id="core-data-structures-worth-recognizing"></a>
+## 🗄️ Core Data Structures Worth Recognizing
 
 | Structure | Useful Operations | Where It Appears | Caveat |
 |---|---|---|---|
@@ -75,7 +84,8 @@ Big-O describes an **asymptotic upper bound** (often used to discuss worst-case 
 
 For V vertices and E edges, an adjacency list uses O(V+E) storage and is natural for sparse networks; an adjacency matrix uses O(V²) but supports constant-time edge-presence checks. An algorithm expressed as O((V+E) log V) with a binary heap may perform very differently from a naive O(V²) implementation on the same topology.
 
-## Correctness, Invariants & Test Cases
+<a id="correctness-invariants--test-cases"></a>
+## 🧪 Correctness, Invariants & Test Cases
 
 A binary-search invariant is that any valid match must remain inside the current candidate interval. If the input is not sorted in the chosen comparison order, the invariant is false and the output is unreliable.
 
@@ -93,7 +103,8 @@ A detection-window invariant could state: each event belongs to precisely the in
 | Performance | Measure runtime/memory at realistic input sizes; report environment |
 | Security | Validate malformed input, untrusted metadata & fail-closed decisions |
 
-## Optimization Patterns In Everyday Systems
+<a id="optimization-patterns-in-everyday-systems"></a>
+## 🧮 Optimization Patterns In Everyday Systems
 
 ### Dynamic Programming
 
@@ -115,7 +126,8 @@ Caching trades storage and staleness for lower latency. Least recently used (LRU
 
 The secretary problem's classic approximately 37% observation strategy assumes a specific mathematical model: fixed number of candidates, random order, no recall, and maximizing the probability of selecting the best. It is an illustration of decision-making under uncertainty, **not** a universally optimal hiring, purchasing, or incident-response rule.
 
-## Security Pitfalls Of Algorithm Choice
+<a id="security-pitfalls-of-algorithm-choice"></a>
+## 🚫 Security Pitfalls Of Algorithm Choice
 
 - **Algorithmic complexity denial of service:** Inputs designed to trigger slow regex backtracking, quadratic parsing, heavy graph traversal, or expensive decompression.
 - **Hash collision abuse:** A hash table with weak/unkeyed distribution under attacker-chosen keys can degrade; use language/runtime hardening and input limits.
@@ -124,15 +136,18 @@ The secretary problem's classic approximately 37% observation strategy assumes a
 - **Timing channels:** Secret-dependent branches, comparisons, and memory access may leak information. Use vetted constant-time crypto implementations; a Python teaching demonstration is not one.
 - **Fairness & operational errors:** Score distributions, missing data, and false positives require human review and a documented appeal/rollback route.
 
-## Mini Walkthrough: Search For An Asset
+<a id="mini-walkthrough-search-for-an-asset"></a>
+## 🔍 Mini Walkthrough: Search For An Asset
 
 Suppose an inventory has 8 ordered asset IDs. Binary search compares the middle item, determines whether the target is to its left or right, and repeats until the item is found or the interval is empty. At most four comparisons are needed for a successful lookup in the worst case here; a naive linear scan may inspect eight. In a live asset system, indexing and update costs must also be included.
 
-## Parallel: Complexity Vs Cryptographic Security
+<a id="parallel-complexity-vs-cryptographic-security"></a>
+## 🛡️ Parallel: Complexity vs Cryptographic Security
 
 Algorithmic complexity predicts how work scales with input size, but **cryptographic security** concerns what adversaries can feasibly infer or forge, often using concrete attack work factors. An O(log n) index may search quickly but cannot replace a slow password-verification KDF; a fast hash table and a collision-resistant cryptographic hash target different properties. Secret-dependent execution timing may leak information despite good asymptotic performance. See [Cryptographic Parallels & Side Channels](./cryptography-parallels.md#6-correctness-complexity--side-channel-security) and [Cryptography](../Cryptography/README.md).
 
-## Learn More
+<a id="learn-more"></a>
+## 🎓 Learn More
 
 | Reference | Why It Matters |
 |---|---|

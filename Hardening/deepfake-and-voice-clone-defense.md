@@ -1,4 +1,4 @@
-# Deepfake & Voice-Clone Defense
+# 🛡️ Deepfake & Voice-Clone Defense
 
 *Part of [Hardening & Defensive Baselines](./README.md) · [Master Guide](../README.md)*
 
@@ -9,14 +9,16 @@ _Last reviewed: 2026-12-10_
 
 Prepare staff and processes for AI-generated voice and video impersonation, which defeats the old advice to "call them" or "check it's really them on video."
 
-## Why It Matters
+<a id="why-it-matters"></a>
+## ❓ Why It Matters
 
 - In early 2024, an employee in engineering firm Arup's Hong Kong office joined a video call in which the CFO and colleagues were all deepfakes, then made 15 transfers totaling about $25 million ([WEF interview with Arup's CIO](https://www.weforum.org/stories/2024/07/deepfake-ai-cybercrime-arup/), [Fortune](https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/)).
 - In May 2025 the FBI warned of a campaign using AI-generated voice messages that impersonated senior U.S. officials to get access to personal accounts ([ITPro](https://www.itpro.com/uk/security/the-fbi-says-hackers-are-using-ai-voice-clones-to-impersonate-us-government-officials)).
 - The FBI's 2025 Internet Crime Report counted more than 22,000 complaints referencing AI, with about $893 million in losses ([iTnews](https://www.itnews.com.au/news/ai-assisted-fraud-makes-big-debut-in-fbis-cybercrime-stats-624819)).
 - A voice clone needs only a short public sample: a voicemail greeting, a webinar or a social-media video.
 
-## Principle: Verify The Request, Not The Face Or Voice
+<a id="principle-verify-the-request-not-the-face-or-voice"></a>
+## ✅ Principle: Verify The Request, Not The Face Or Voice
 
 Detection tools help but are unreliable and lag the generators. The durable defense is a process in which no single call, message or meeting can move money, data or access.
 
@@ -33,7 +35,8 @@ flowchart TD
 
 *Original conceptual diagram.*
 
-## Controls
+<a id="controls"></a>
+## 🛡️ Controls
 
 | Control | How |
 |---|---|
@@ -45,7 +48,8 @@ flowchart TD
 | **Limit public voice and video samples** | Executives' voicemail greetings can use a generic message; review what is posted publicly |
 | **Meeting hygiene** | Treat unexpected calls from new accounts or external tenants as unverified, even if names match |
 
-## Spotting Possible Fakes (Supporting Signals Only)
+<a id="spotting-possible-fakes-supporting-signals-only"></a>
+## 📡 Spotting Possible Fakes (Supporting Signals Only)
 
 None of these is proof either way:
 
@@ -54,9 +58,17 @@ None of these is proof either way:
 - Audio and video slightly out of sync, odd lighting at the edges of the face, or a voice that sounds flat on emotion
 - A new phone number, chat account or meeting link
 
-## Tabletop Exercise
+<a id="tabletop-exercise"></a>
+## 🏋️ Tabletop Exercise
 
 A fictional CFO calls the accounts-payable clerk on video, asking for an urgent wire to close an acquisition, and says not to tell anyone. Walk through: Who does the clerk call? What number? Who is the second approver? What gets logged? Use the [tabletop exercise guide](../IncidentResponse/Recovery/exercises-tabletop-and-functional.md) format. Do not create a deepfake of a real colleague for training without their written consent.
+
+<a id="sources"></a>
+## 📚 References
+
+- [WEF: Arup CIO on the deepfake fraud](https://www.weforum.org/stories/2024/07/deepfake-ai-cybercrime-arup/) · [Fortune (2024)](https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/)
+- [ITPro on the FBI voice-clone warning (2025)](https://www.itpro.com/uk/security/the-fbi-says-hackers-are-using-ai-voice-clones-to-impersonate-us-government-officials)
+- [iTnews on AI in the FBI IC3 2025 report](https://www.itnews.com.au/news/ai-assisted-fraud-makes-big-debut-in-fbis-cybercrime-stats-624819)
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -65,13 +77,6 @@ A fictional CFO calls the accounts-payable clerk on video, asking for an urgent 
 - [Security Awareness & Phishing Simulation](./security-awareness-and-phishing-simulation.md)
 - [Offensive AI](../AI/offensive_ai.md)
 - [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
-
-<a id="sources"></a>
-## 📚 References
-
-- [WEF: Arup CIO on the deepfake fraud](https://www.weforum.org/stories/2024/07/deepfake-ai-cybercrime-arup/) · [Fortune (2024)](https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/)
-- [ITPro on the FBI voice-clone warning (2025)](https://www.itpro.com/uk/security/the-fbi-says-hackers-are-using-ai-voice-clones-to-impersonate-us-government-officials)
-- [iTnews on AI in the FBI IC3 2025 report](https://www.itnews.com.au/news/ai-assisted-fraud-makes-big-debut-in-fbis-cybercrime-stats-624819)
 
 ---
 

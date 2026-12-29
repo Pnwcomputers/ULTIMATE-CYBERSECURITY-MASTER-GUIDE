@@ -1,18 +1,26 @@
-# Client Assessment Findings: DefectDojo and Retesting Workflow
+# 🗂️ Client Assessment Findings: DefectDojo & Retesting Workflow
 
 _Last reviewed: 2026-11-02 (documentation review; no issue tracker installed)_
+
+**⚡ Jump to:** [Sources & Linked Procedures](#-sources--linked-procedures)
 
 **Prerequisites:** [Network audit](NetworkAuditPlayBook.md) · [WebApp testing](../WebAppSecurity/owasp-assessment-and-nuclei.md) · [Cloud/SCuBA assessment](../Cloud/m365-scuba-assessment.md).
 
 **Methodology context:** [Penetration Testing Methodology summary](../ultimate_cybersecurity_master_guide.md#penetration-testing-methodology) · [Severity bands and report structure](NetworkAuditPlayBook.md#section-7-post-testing-analysis--reporting).
 
-## Fit for PNWC
+## 🎯 Purpose
+
+Track assessment findings from first record to retest and closure with DefectDojo.
+
+<a id="fit-for-pnwc"></a>
+## 🖨️ Fit For PNWC
 
 [DefectDojo](https://github.com/DefectDojo/django-DefectDojo) is a vulnerability and findings-management platform for organizing scan results, manual observations, duplicates, verification and follow-up. Its [docs](https://docs.defectdojo.com/) explain supported deployment and integrations. It is a potential backend for staged client assessments, not a substitute for authorization or a customer-ready report.
 
 **No DefectDojo installation or automatic scanner import was performed.** Before accepting client information, verify application deployment support, MFA/SSO, client isolation, RBAC, retention, access logging, encrypted backups and export controls.
 
-## End-to-end case process
+<a id="end-to-end-case-process"></a>
+## 🖨️ End-to-End Case Process
 
 1. **Authorize:** record legal entity, approved hosts/accounts, internal/external exclusions, testing methods, maintenance windows, safety contacts and signed rules of engagement.
 2. **Create engagement:** assign client/job ID, assessor, encrypted evidence folder, agreed report recipients and an isolated tracking context.
@@ -28,7 +36,8 @@ _Last reviewed: 2026-11-02 (documentation review; no issue tracker installed)_
 
 *Conceptual workflow for a client assessment. Preserve the original observation and retest record. For a risk exception, record approval, residual risk and the review date.*
 
-## Minimum finding schema
+<a id="minimum-finding-schema"></a>
+## 🗄️ Minimum Finding Schema
 
 | Field | Required record |
 | --- | --- |
@@ -45,15 +54,25 @@ The [vulnerability finding](../Templates/vulnerability-finding.md), [remediation
 
 **Canonical reference:** [Report Templates](../Templates/README.md) — this section is a summary.
 
-## Integration guardrails
+<a id="integration-guardrails"></a>
+## 📘 Integration Guardrails
 
 Avoid automatically uploading raw scans, employee identities, network maps or incident evidence to a hosted service without an approved data processing agreement. For later automation use idempotent import keys based on engagement, asset and check ID; never equate a successful import with a verified flaw. Test retention and restoration before use.
 
-## Sources and linked procedures
+<a id="sources-and-linked-procedures"></a>
+## 📚 Sources & Linked Procedures
 
 - [DefectDojo](https://github.com/DefectDojo/django-DefectDojo) and [official documentation](https://docs.defectdojo.com/) (BSD-3-Clause source repository; verify current per-file terms).
 - [OWASP Cheat Sheet Series finding → fix lookup](../WebAppSecurity/owasp-cheat-sheet-series.md#finding--fix-quick-lookup) for remediation references.
 - [Purple Team validation](purple-team-detection-validation.md) · [DFIR triage](../IncidentResponse/Digital-Forensics/velociraptor-artifact-triage.md) · [API catalog](../Documentation/security-public-api-catalog.md).
+
+## 📎 See Also
+
+- [Wireless & Network Security Audit Playbook](NetworkAuditPlayBook.md)
+- [OWASP Standards, Test Cases & Nuclei Template Review](../WebAppSecurity/owasp-assessment-and-nuclei.md)
+- [Microsoft 365 & Entra Configuration Assessment With CISA ScubaGear](../Cloud/m365-scuba-assessment.md)
+- [OWASP Cheat Sheet Series - Integrated Reference](../WebAppSecurity/owasp-cheat-sheet-series.md)
+- [Purple Team Detection Validation: Atomic Red Team, Sigma & Wazuh](purple-team-detection-validation.md)
 
 ---
 

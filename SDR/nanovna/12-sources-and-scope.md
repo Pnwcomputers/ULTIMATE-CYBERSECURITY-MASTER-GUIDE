@@ -1,6 +1,6 @@
-<a id="top"></a>
+# 📚 12 — Sources, Scope & Verification Limits
 
-# 📚 12 — Sources, Scope, and Verification Limits
+<a id="top"></a>
 
 <div align="center">
 
@@ -14,13 +14,21 @@
 
 </div>
 
----
+**⚡ Jump to:** [12.2 First-Session Verification Checklist](#-122-first-session-verification-checklist) · [12.4 Scope Of What These Procedures Establish](#-124-scope-of-what-these-procedures-establish)
 
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 ## 🎯 Purpose
 
 Separate sourced information, conventions, and unverified device-specific details.
+
+This guide is independently written practical documentation. **It is not a
+SEESII factory manual**, and nobody who wrote it has had the specific units from
+those two Amazon listings on a bench.
+
+That distinction matters when you are billing work against these measurements,
+so this page states plainly what is solid, what is convention, and what you have
+to check yourself.
 
 ## ⚙️ Function
 
@@ -35,30 +43,19 @@ State conclusions that match the evidence and limitations of the measurement.
 - Confirming a hardware or firmware claim.
 - Preparing a report or reviewing what the measurement can establish.
 
----
-
 ## 📑 Table Of Contents
 
-- [12.1 What's verified, what isn't](#121-whats-verified-what-isnt)
-- [12.2 First-session verification checklist](#122-first-session-verification-checklist)
-- [12.3 Primary sources](#123-primary-sources)
-- [12.4 Scope of what these procedures establish](#124-scope-of-what-these-procedures-establish)
+- [12.1 What's Verified, What Isn't](#-121-whats-verified-what-isnt)
+- [12.2 First-Session Verification Checklist](#-122-first-session-verification-checklist)
+- [12.3 Primary Sources](#-123-primary-sources)
+- [12.4 Scope Of What These Procedures Establish](#-124-scope-of-what-these-procedures-establish)
+- [See Also](#-see-also)
 
----
+<a id="121-whats-verified-what-isnt"></a>
+## ✅ 12.1 What's Verified, What Isn't
 
-This guide is independently written practical documentation. **It is not a
-SEESII factory manual**, and nobody who wrote it has had the specific units from
-those two Amazon listings on a bench.
-
-That distinction matters when you are billing work against these measurements,
-so this page states plainly what is solid, what is convention, and what you have
-to check yourself.
-
----
-
-## 12.1 What's verified, what isn't
-
-### Solid — physics and mathematics
+<a id="solid--physics-and-mathematics"></a>
+### Solid — Physics & Mathematics
 
 The RF relationships, conversion tables, worked calculations, matching-network
 designs, and diagnostic logic throughout this guide are standard transmission
@@ -74,7 +71,7 @@ instrument you own:
 Every worked example's arithmetic can be re-derived. If you find one that
 doesn't reproduce, the guide is wrong — fix it.
 
-### Conventional — the H-family ecosystem
+### Conventional — The H-family Ecosystem
 
 Menu labels, port naming, calibration sequence, display formats, and firmware
 behaviour are documented by the upstream NanoVNA project and are consistent
@@ -82,7 +79,7 @@ across most H/H4 firmware. **They are not guaranteed identical in every seller's
 firmware build.** If a function named here doesn't exist on your unit, consult
 the documentation for the firmware version your unit actually reports.
 
-### Unverified — your specific hardware
+### Unverified — Your Specific Hardware
 
 The following could **not** be confirmed for these listings and must be checked
 on the actual units:
@@ -110,7 +107,7 @@ revisions** — specifically as revisions using a replacement mixer after the
 original part was discontinued. That corroborates the revision names in the
 listing titles. It says nothing about what SEESII put in your box.
 
-### Illustrative — every measurement number in this guide
+### Illustrative — Every Measurement Number In This Guide
 
 **All measurement results shown are worked illustrations, not readings from your
 hardware or your antennas.** They are internally consistent and realistic, and
@@ -119,9 +116,8 @@ of what you will see.
 
 Physical dimensions given are **starting estimates**, not finished dimensions.
 
----
-
-## 12.2 First-session verification checklist
+<a id="122-first-session-verification-checklist"></a>
+## ✅ 12.2 First-Session Verification Checklist
 
 Do this once per unit and write the answers into the worksheet in
 [11](11-worksheet-and-exercises.md).
@@ -143,9 +139,8 @@ That last line is the point. **This guide is meant to be edited.** The version
 that's useful in two years is the one with your unit's real numbers in it and
 your own field notes appended.
 
----
-
-## 12.3 Primary sources
+<a id="123-primary-sources"></a>
+## 📚 12.3 Primary Sources
 
 Upstream project and software references, checked **18 September 2026**:
 
@@ -168,9 +163,8 @@ interchangeable. Do not choose firmware because the display looks similar, and
 do not put NanoVNA V2 / SAA-2 firmware on either of these.
 See [08 §8.5](08-pc-software-and-firmware.md#85-firmware).
 
----
-
-## 12.4 Scope of what these procedures establish
+<a id="124-scope-of-what-these-procedures-establish"></a>
+## 🔭 12.4 Scope Of What These Procedures Establish
 
 Worth being precise about, especially in anything that goes to a customer.
 
@@ -195,7 +189,7 @@ They do **not** establish:
   protection, and work-at-height practices are governed by applicable codes and
   site procedures, not by this document.
 
-### Suggested language for customer reports
+### Suggested Language For Customer Reports
 
 > Measurements characterize the antenna system's input impedance match at the
 > stated reference plane, using a vector network analyzer at low test power.
@@ -218,6 +212,14 @@ defensible technical report rather than an assertion.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## 📎 See Also
+
+- [02 — RF Fundamentals & Display Formats](02-rf-fundamentals.md)
+- [05 — Antenna Tuning & Matching](05-antenna-tuning.md)
+- [06 — Cables, Filters & Other Measurements](06-cables-filters-other-uses.md)
+- [01 — Hardware, Controls & Setup](01-hardware-and-setup.md)
+- [11 — Field Worksheet & Practice Exercises](11-worksheet-and-exercises.md)
 
 ---
 

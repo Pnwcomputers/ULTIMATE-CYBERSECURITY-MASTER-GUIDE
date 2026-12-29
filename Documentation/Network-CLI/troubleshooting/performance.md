@@ -1,4 +1,4 @@
-# Network Performance Troubleshooting Playbook
+# 🩹 Network Performance Troubleshooting Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-11_
 
-[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
-
-Use this when things work and are slow: low throughput, high latency, jitter on voice and video, or intermittent stalls. The aim is to separate four causes that look alike to users: a bad link, packet loss on the path, congestion, and a busy device or server.
+**⚡ Jump to:** [Decision Path](#-decision-path) · [Step By Step](#-step-by-step) · [Commands By Platform](#️-commands-by-platform)
 
 > [!NOTE]
 > Commands in the tables display state. Throughput tests are **active**, consume bandwidth, and need explicit approval on a production network. Nothing here was executed on production devices.
 
-## Decision Path
+[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
+
+## 🎯 Purpose
+
+Use this when things work and are slow: low throughput, high latency, jitter on voice and video, or intermittent stalls. The aim is to separate four causes that look alike to users: a bad link, packet loss on the path, congestion, and a busy device or server.
+
+<a id="decision-path"></a>
+## 🔀 Decision Path
 
 ```text
 Is it slow for everyone, or one user, application or site?
@@ -28,7 +33,8 @@ Is it slow for everyone, or one user, application or site?
                                          no  -> measure TCP behavior in a capture
 ```
 
-## Step by Step
+<a id="step-by-step"></a>
+## 🔄 Step By Step
 
 1. **Quantify.** "Slow" needs a number: throughput, round-trip time, loss percentage, and a time of day. Compare with a baseline or with an unaffected path.
 2. **Read interface counters twice,** a known interval apart, on every hop. A counter's absolute value is history; its rate of change is the present.
@@ -37,7 +43,8 @@ Is it slow for everyone, or one user, application or site?
 5. **Check device load:** CPU, memory, session-table size and, on firewalls, whether traffic is being inspected in the slow path.
 6. **Measure latency hop by hop** with a small number of probes. Then, if still unexplained, take a capture at the client and read the TCP analysis.
 
-## Commands by Platform
+<a id="commands-by-platform"></a>
+## ⌨️ Commands By Platform
 
 | Platform | Interface Errors & Drops | Device Load |
 |---|---|---|
@@ -71,7 +78,8 @@ Is it slow for everyone, or one user, application or site?
 
 These tools are standard and were not part of the vendor-documentation review.
 
-## Reading the Evidence
+<a id="reading-the-evidence"></a>
+## 🧾 Reading The Evidence
 
 | Observation | Likely Cause | Next |
 |---|---|---|
@@ -90,7 +98,8 @@ These tools are standard and were not part of the vendor-documentation review.
 | Bursts of loss with MAC flapping in logs | Layer 2 loop or unstable topology | [Spanning tree](stp.md) |
 | Wi-Fi clients only | Radio conditions, channel utilization, roaming | Controller or access-point radio statistics |
 
-## In a Capture
+<a id="in-a-capture"></a>
+## 🌐 In A Capture
 
 Capture at the client and, if you can, at the server at the same time. Wireshark's TCP analysis flags are computed from what the capture point saw, so a capture in the middle can show "lost" segments that were lost before it. See [TCP & UDP](../protocols/tcp-udp.md).
 
@@ -107,7 +116,8 @@ Capture at the client and, if you can, at the server at the same time. Wireshark
 
 Use Statistics, then TCP Stream Graphs, to see a stalled or sawtooth transfer at a glance.
 
-## Changes That Need Approval
+<a id="changes-that-need-approval"></a>
+## 🆕 Changes That Need Approval
 
 - Speed, duplex, QoS, shaping or buffer changes.
 - Replacing cables or optics on a live link.

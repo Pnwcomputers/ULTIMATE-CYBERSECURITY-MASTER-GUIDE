@@ -1,18 +1,26 @@
-# Netgate pfSense — CE and Plus CLI Reference
+# ⌨️ Netgate pfSense — CE & Plus CLI Reference
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet)
+
 [Library](README.md) · [Cross-vendor cheat sheet](cheat-sheet.md) · [Network automation](python-network-automation.md) · [Legal Notice](../../LEGAL.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Netgate pfSense.
 
 Reviewed 2026-12-11 and re-checked 2026-12-12; documentation review, no device execution. The re-check read the FreeBSD manual sources for `pfctl`, `pf.conf`, `carp`, `setkey` and `wg`. Scope: pfSense CE and Plus; FreeBSD/PF shell tools supplement the supported appliance UI. Features, versions, DHCP backends and filesystem layout differ.
 
-## Access
+<a id="access"></a>
+## 🔑 Access
 
 Use an approved console or restricted SSH session. The console menu normally offers option 8 for a shell, option 12 for PHP shell/tools and option 15 for recent configuration restore; read the displayed menu rather than assuming fixed numbering. PHP shell can modify the appliance and is not an ordinary read-only CLI.
 
-## Inspection cheat sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -42,7 +50,8 @@ Use the actual appliance version shown in the dashboard or console banner; /etc/
 
 `wg show` prints private and preshared keys as `(hidden)` unless `WG_HIDE_KEYS=never` is set, but `wg show IF dump`, `wg show IF private-key`, `wg show IF preshared-keys` and `wg showconf IF` print them. `setkey -D` lists IPsec associations and can include key material. Keep that output out of tickets.
 
-## Configuration lifecycle
+<a id="configuration-lifecycle"></a>
+## ⚙️ Configuration Lifecycle
 
 The appliance configuration is authoritative and generates PF rules and service files. Use the GUI for persistent changes; do not hand-edit generated rules, manually reload PF, disable PF or edit config.xml as a routine method. In Diagnostics > Backup & Restore, export an encrypted configuration and confirm that you can restore it. Configuration revision compatibility matters, not just the version name. Keep recovery access and protect backups from disclosure.
 
@@ -59,6 +68,14 @@ Lab: on a disposable VM, create a disabled test rule using the GUI, inspect the 
 - [PHP developer shell](https://docs.netgate.com/pfsense/en/latest/development/php-shell.html)
 
 See [OPNsense](opnsense.md) for the separate API and backend model.
+
+## 📎 See Also
+
+- [Network Device CLI — Cross-Vendor Field Cheat Sheet](cheat-sheet.md)
+- [Python Network Automation — Multivendor Operations](python-network-automation.md)
+- [OPNsense — CLI, PF & API Reference](opnsense.md)
+- [FRRouting CLI](frrouting.md)
+- [OpenBSD Networking CLI](openbsd.md)
 
 ---
 

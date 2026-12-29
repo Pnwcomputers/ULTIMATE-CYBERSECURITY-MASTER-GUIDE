@@ -1,11 +1,13 @@
-# Pico-Ducky: Safe USB HID Setup & Validation
+# 🦆 Pico-Ducky: Safe USB HID Setup & Validation
+
+_Last reviewed: 2026-11-07_
+
+**⚡ Jump to:** [Troubleshooting & Recovery](#-troubleshooting--recovery)
 
 > [!CAUTION]
 > **Authorized use only.** Use owned devices or an explicitly authorized lab.
 > Define permitted collection, transmissions and data retention before testing.
 > Read the [legal notice](../LEGAL.md). Device-owner permission does not override radio law.
-
-_Last reviewed: 2026-11-07_
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -15,7 +17,8 @@ supported Raspberry Pi Pico boards to emulate a USB keyboard. This lab writes a
 fixed phrase in an offline text editor. It needs no shell, credentials, network
 access or third-party payload pack.
 
-## Hardware & Compatibility
+<a id="hardware--compatibility"></a>
+## 🔌 Hardware & Compatibility
 
 | Item | Boundary |
 |---|---|
@@ -24,7 +27,8 @@ access or third-party payload pack.
 | Script format | pico-ducky uses `payload.dd` and a supported DuckyScript subset; Hak5 `inject.bin` is not interchangeable. |
 | Wireless variants | Pico W's runtime WebUI is not an ESP ROM flasher. Storage visibility and defaults differ between board variants. |
 
-## Safe Validation Flow
+<a id="safe-validation-flow"></a>
+## ⚠️ Safe Validation Flow
 
 ```mermaid
 flowchart TD
@@ -41,7 +45,8 @@ flowchart TD
 
 *Conceptual sequence based on the upstream [pico-ducky setup instructions](https://github.com/dbisu/pico-ducky). The jumper suppresses payload execution only when the documented setup mode is correctly established; verify the board pinout and current project instructions.*
 
-## Prepare Without Automatic Keystrokes
+<a id="prepare-without-automatic-keystrokes"></a>
+## 🤖 Prepare Without Automatic Keystrokes
 
 1. Use an owned disposable/offline host and an empty text editor. Unplug the
    board before wiring. Remove any unreviewed example payloads from the staging folder.
@@ -58,7 +63,8 @@ flowchart TD
    visible for this lab; do not enable concealment options. Pico W storage defaults
    can differ, so use the documented setup/recovery path if the drive is absent.
 
-## Fixed-Text Demonstration
+<a id="fixed-text-demonstration"></a>
+## 🔧 Fixed-Text Demonstration
 
 ```text
 REM Authorized offline keyboard-awareness lab only.
@@ -75,7 +81,8 @@ ENTER
 4. Record board, CircuitPython/project version, keyboard layout, script hash and
    observed output. Remove the test script or return to setup mode when finished.
 
-## Troubleshooting & Recovery
+<a id="troubleshooting--recovery"></a>
+## 🩹 Troubleshooting & Recovery
 
 | Symptom | First Checks |
 |---|---|
@@ -83,6 +90,14 @@ ENTER
 | Wrong symbols | Host keyboard layout and the project's supported layout implementation. |
 | Missing storage | Board-specific USB/storage mode, `boot.py` and current upstream recovery instructions; use BOOTSEL only when recovery requires reflashing. |
 | Import error / restart loop | Correct UF2 model, matching library-bundle major version and required project files. Preserve permitted files before recovery. |
+
+<a id="review-scope"></a>
+## 🔭 Review Scope
+
+This is an original PNWC setup and benign validation workflow based on the linked
+primary documentation. Source and navigation were reviewed; no physical board was
+flashed, firmware compiled or radio behavior measured. Confirm current target
+manifests and release notes before use; menu names and build requirements can change.
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -93,13 +108,6 @@ ENTER
 | [Plus2 Lab](./m5stickc-plus2-hackstarterpack.md) | BLE/USB accessory differences on M5Stick hardware |
 | [Firmware Catalog](../Documentation/esp32-security-firmware-catalog.md) | WiFi Duck, Pico WiFi Duck, BLE Keyboard and other distinct projects |
 | [Hardware Hacking Index](./README.md) | Bench and platform navigation |
-
-## Review Scope
-
-This is an original PNWC setup and benign validation workflow based on the linked
-primary documentation. Source and navigation were reviewed; no physical board was
-flashed, firmware compiled or radio behavior measured. Confirm current target
-manifests and release notes before use; menu names and build requirements can change.
 
 ---
 

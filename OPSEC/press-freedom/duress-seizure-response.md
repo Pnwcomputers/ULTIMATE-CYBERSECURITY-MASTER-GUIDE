@@ -1,17 +1,22 @@
-# Duress, Detention, Device Seizure and Emergency Digital-Safety Plan
+# ⚠️ Duress, Detention, Device Seizure & Emergency Digital-Safety Plan
 
 _Last reviewed: 2026-11-18 (guidance cross-checked with FPF, CPJ and Access Now; not legal advice)_
 
-**Prerequisites:** [Press Freedom and Source Security](./README.md) · [Device and Network Security](./device-network-protection.md) · [Data Retention](./data-retention-removal.md)
-
 > [!WARNING]
 > **Physical safety comes first.** A confrontation is not the time to improvise technical countermeasures. This document does not recommend threatening behavior, resistance, covert evidence destruction, wiping on demand, or attempts to circumvent a lawful preservation obligation. Follow qualified local legal advice: the rules on search, compulsory unlocking, source privilege and border crossings are jurisdiction-specific.
+
+**Prerequisites:** [Press Freedom and Source Security](./README.md) · [Device and Network Security](./device-network-protection.md) · [Data Retention](./data-retention-removal.md)
+
+## 🎯 Purpose
+
+Help journalists prepare for detention, device seizure and other emergencies, and recover afterwards.
 
 ![Three-stage conceptual response plan: prepare before an incident, prioritize safety during threat or seizure, then preserve, assess exposure, and recover](../../assets/journalist-seizure-response.svg)
 
 *Conceptual flow: reduce data before an assignment; during a threat, protect people and avoid improvised deletion; afterward, follow the newsroom and legal process to preserve evidence, assess source exposure, and contain accounts.*
 
-## Before an assignment: design for safe failure
+<a id="before-an-assignment-design-for-safe-failure"></a>
+## ⚠️ Before An Assignment: Design For Safe Failure
 
 See the [journalist and source-data lifecycle diagram](../../assets/journalist-source-data-lifecycle.svg) for the distinction between **ordinary policy-approved disposal** and **emergency safety/evidence-preservation response**.
 
@@ -26,7 +31,8 @@ Set up protective defaults **well before** an unexpected confrontation.
 7. **Plan a lawful response to seizure or loss.** Define who evaluates legal notices, checks preservation obligations, informs affected people and revokes compromised access **when lawful and appropriate**.
 8. **Test the plan**, including a communications outage and unavailable primary contact. Do not rehearse dangerous encounters.
 
-## Ordinary security controls versus misleading “panic” claims
+<a id="ordinary-security-controls-versus-misleading-panic-claims"></a>
+## 🛡️ Ordinary Security Controls Versus Misleading “Panic” Claims
 
 | Control | Helpful purpose | Boundary |
 |---|---|---|
@@ -37,13 +43,14 @@ Set up protective defaults **well before** an unexpected confrontation.
 | Preplanned low-retention field device | Reduces sensitive data present at seizure | Remote backups and external records may remain |
 | Duress PIN / secret-wipe claims | Some niche projects advertise them | **Do not rely on unverified panic triggers or hidden deletion.** They can fail, lose lawful records, falsely signal cooperation, or heighten physical and legal risk |
 
-### Verified platform references
+### Verified Platform References
 
 - [Google Android Lockdown](https://support.google.com/android/answer/9075927?hl=en) — use the device's current UI, since manufacturer menus differ.
 - [Apple temporary Face ID disable](https://support.apple.com/guide/iphone/set-up-face-id-iph6d162927a/ios) — separate from Apple's Lockdown Mode.
 - [Apple Lockdown Mode](https://support.apple.com/en-us/105120) — targeted-spyware protection on compatible Apple systems.
 
-## Remote wiping, shutdown triggers, and retention limits
+<a id="remote-wiping-shutdown-triggers-and-retention-limits"></a>
+## ⚠️ Remote Wiping, Shutdown Triggers & Retention Limits
 
 A newsroom may evaluate **remote-wipe management** for a genuinely lost or stolen device as part of a previously approved, legally compliant incident-response policy. Its use must be considered against the risks to people, evidence and preservation duties. Remote wiping is **not reliable after a seizure**: a device may be isolated from networks, and wiping during a legal process may create additional hazards.
 
@@ -51,7 +58,8 @@ For a safety-oriented automatic response, consider **lock or shutdown-only** beh
 
 The [Freedom of the Press Foundation's guide on raids](https://freedom.press/digisec/blog/safeguarding-sources-and-sensitive-information-in-the-event-of-a-raid/) explains the limits of remote wiping, pre-incident minimization and safer encryption practices. Seek legal advice before configuring any destructive response, and do not rely on a panic mechanism to protect a source during confrontation.
 
-## During detention, threat or seizure
+<a id="during-detention-threat-or-seizure"></a>
+## 🎯 During Detention, Threat Or Seizure
 
 1. **Prioritize your personal safety and de-escalation.** Do not physically resist or put anyone at risk to protect a phone or laptop.
 2. **Know and seek legal counsel** as applicable, especially before making decisions about access or disclosures. Do not rely on generalized internet claims about constitutional protections or journalist privileges.
@@ -60,7 +68,8 @@ The [Freedom of the Press Foundation's guide on raids](https://freedom.press/dig
 5. **Activate the prearranged human check-in/escalation plan** when safe; do not expose sources or contacts through insecure communications.
 6. If physically threatened, seek emergency help through locally appropriate services as soon as you safely can.
 
-## After release, device return or suspected compromise
+<a id="after-release-device-return-or-suspected-compromise"></a>
+## ⚔️ After Release, Device Return Or Suspected Compromise
 
 - **Get to safety first.** Notify your editor, newsroom security lead and lawyer; document what happened while memories are fresh.
 - **Treat accessed, seized or modified devices as potentially compromised.** Preserve them for professional examination when evidence or legal holds require; avoid blindly reconnecting the device to sensitive work.
@@ -69,7 +78,8 @@ The [Freedom of the Press Foundation's guide on raids](https://freedom.press/dig
 - **Record chain of custody, legal notices and actions taken.** Preserve originals when required; use clean replacement devices and documented restoration.
 - **Review the risk model.** Determine whether additional spyware triage, travel policy, device segmentation or source-protection training is necessary.
 
-## Incident Response Record Template
+<a id="incident-response-record-template"></a>
+## 🚨 Incident Response Record Template
 
 **Private operator-fill record:** Record an authorized incident number, actual dates, actions and responsible contacts. Use **Not known** or **Not recorded** where evidence is missing; do not imply a person is safe, device is recovered or a source was contacted without confirmation. Keep legal advice, source identities and custody records in secured case storage.
 
@@ -89,7 +99,8 @@ The [Freedom of the Press Foundation's guide on raids](https://freedom.press/dig
 
 Do not store source identities or private legal advice in a broadly accessible incident ticket.
 
-## Source support and professional help
+<a id="source-support-and-professional-help"></a>
+## 🌐 Source Support & Professional Help
 
 - [FPF: Safeguarding sources and sensitive information in the event of a raid](https://freedom.press/digisec/blog/safeguarding-sources-and-sensitive-information-in-the-event-of-a-raid/)
 - [CPJ Safety Kit](https://cpj.org/safety-kit/) — press safety resources and emergency assistance.

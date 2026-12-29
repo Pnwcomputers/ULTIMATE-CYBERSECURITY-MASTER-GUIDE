@@ -1,14 +1,14 @@
-# Device-First Firmware List
+# 💾 Device-First Firmware List
 
-[463N7 Signal Sleuth](./portable-device-checkouts.md#signal-sleuth) · [463N7 Cerberus and Sentinel](./portable-device-checkouts.md#cerberus-and-sentinel)
-
-[Portable Device Checkouts](./portable-device-checkouts.md) · [Flipper Firmware Comparison](./flipper-firmware-comparison.md) · [SD Card Data & Resources](./portable-device-sd-data.md)
+_Last reviewed: 2026-11-07_
 
 > [!CAUTION]
 > **Authorized use only.** Identify the exact board revision, chip, flash size,
 > display and radio peripherals before selecting an image. Read [LEGAL.md](../LEGAL.md).
 
-_Last reviewed: 2026-11-07_
+[463N7 Signal Sleuth](./portable-device-checkouts.md#signal-sleuth) · [463N7 Cerberus and Sentinel](./portable-device-checkouts.md#cerberus-and-sentinel)
+
+[Portable Device Checkouts](./portable-device-checkouts.md) · [Flipper Firmware Comparison](./flipper-firmware-comparison.md) · [SD Card Data & Resources](./portable-device-sd-data.md)
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -18,7 +18,8 @@ workflow. This list complements the [project catalog](./esp32-security-firmware-
 and supersedes broad chip-family checkmarks for selection. It is not a guarantee
 that every project release supports every revision of a listed device.
 
-## Navigation
+<a id="navigation"></a>
+## 🗂️ Navigation
 
 | Resource | Description |
 |---|---|
@@ -30,12 +31,12 @@ that every project release supports every revision of a listed device.
 
 **Host & peripheral compatibility:** The [SBC, Firmware & Radio Add-On Matrix](./sbc-radio-addon-compatibility.md) maps Linux Pi/uConsole hosts, M5Stack/ESP32/Flipper targets, CC1101, PN532/NFC, nRF24, GNSS, Pi HATs and required drivers. Its classifications distinguish native functions, ordinary USB client connectivity and **conditional** monitor/sniffer or GPIO integration. Also see [Passive BLE Scanning](./bluetooth-passive-scanning-sniffing.md) and [LAN TAPs](./network-taps-and-packet-visibility.md).
 
-## How To Read The List
+<a id="how-to-read-the-list"></a>
+## 🔄 How To Read The List
 
 ![Device-first firmware decision flow separating hardware identification, upstream target compatibility, installation format and post-flash qualification](../assets/diagrams/device-firmware-compatibility-selection.svg)
 
 *Conceptual compatibility gate.* A similarly named MCU does not imply the same GPIO, flash size, firmware partition map or accessory support. A Flipper FAP, ESP32 radio firmware and a separate UI controller build are **not interchangeable**. Match the [upstream firmware target matrix](https://github.com/justcallmekoko/ESP32Marauder/wiki/Supported-Hardware) and exact board before any write.
-
 
 Named choices mean the reviewed primary documentation identifies that target or
 a clearly named build. They do not mean all features are present, that the image
@@ -43,7 +44,8 @@ was flashed here, or that every similarly named board works. Follow each project
 target matrix and release notes. For activity and primary authors, use the catalog.
 Generic development libraries require a build; they are not complete appliance images.
 
-## M5Stack Devices
+<a id="m5stack-devices"></a>
+## 🔌 M5Stack Devices
 
 | Device | Radio / Architecture | Documented Firmware Choices | Selection Limits |
 |---|---|---|---|
@@ -58,7 +60,8 @@ Generic development libraries require a build; they are not complete appliance i
 | M5CoreS3 / SE | ESP32-S3 | Bruce, Evil-M5 named CoreS3 builds | Match SE/revision, USB connector and attached hardware; do not flash a Core2 image. |
 | AtomS3 Lite / StampS3 | ESP32-S3 | Bit Pirate named targets; other M5 projects only where exact target is listed | Lite versus screen-equipped Atom and Stamp carrier pins differ. |
 
-## ESP32 Boards & Survey Appliances
+<a id="esp32-boards--survey-appliances"></a>
+## 🔌 ESP32 Boards & Survey Appliances
 
 | Device | Radio / Architecture | Documented Firmware Choices | Selection Limits |
 |---|---|---|---|
@@ -88,7 +91,8 @@ Generic development libraries require a build; they are not complete appliance i
 | 463N7 Signal Sleuth (v1.1) | Dual ESP32-WROOM-32U + BW16 (5 GHz) + ATGM336H GNSS + microSD; Joseph Hewitt Rev3 lineage | [463N7 SignalSleuth](https://github.com/463N7/SignalSleuth) / inherited [Rev3](https://github.com/JosephHewitt/wardriver_rev3/); [bench checkout](./portable-device-checkouts.md#signal-sleuth) | Revision-specific parts and A/B firmware roles; 463N7 recommends a 16 GB-or-smaller FAT32 card. Confirm the BW16 build and pin map for this PCB. |
 | 463N7 Cerberus Dev Board (Sentinel) | ESP32-S3 (touchscreen + storage) with an onboard ESP32-C5 radio | [Sentinel](https://463n7.github.io/Cerberus-Flasher/) via the official installer; [bench checkout](./portable-device-checkouts.md#cerberus-and-sentinel) | Back up each processor's image before flashing. Local-HTTP dashboard and unencrypted SD; keep diagnostics to an isolated lab. |
 
-## Raspberry Pi & USB HID Devices
+<a id="raspberry-pi--usb-hid-devices"></a>
+## 🔌 Raspberry Pi & USB HID Devices
 
 | Device | Software Choices | Installation Format | Limits |
 |---|---|---|---|
@@ -100,7 +104,8 @@ Generic development libraries require a build; they are not complete appliance i
 | Pico / Pico W / Pico 2 / Pico 2 W | [pico-ducky](../HardwareHacking/pico-ducky-lab.md); named FlipperHTTP Pico variants | Matching CircuitPython UF2 plus files, or project-specific image | USB HID, runtime Wi-Fi UI and an ESP browser flasher are different workflows. |
 | ESP8266 + ATmega32U4 WiFi Duck | [Spacehuhn WiFi Duck](https://github.com/SpacehuhnTech/WiFiDuck) | Separate firmware/build for each MCU | ESP8266 supplies Wi-Fi; 32U4 supplies USB HID. Not pico-ducky or a native ESP32 HID build. |
 
-## Dedicated Radio Hardware
+<a id="dedicated-radio-hardware"></a>
+## 📡 Dedicated Radio Hardware
 
 | Device | Firmware / Software | Installation Route | Limits |
 |---|---|---|---|
@@ -117,7 +122,8 @@ Generic development libraries require a build; they are not complete appliance i
 | Heltec WiFi LoRa 32 Expansion Kit V2 / V4-R8, Wio Tracker L2 Pro, Cardputer ADV + Cap LoRa-1262 | ESP32-S3 + SX1262 LoRa, GNSS and microSD per board | [LORA Tunnel](https://github.com/valleytechsolutions/LORA-Tunnel) (separate binary per board) | Wi-Fi/BLE/LoRa wardriving recorder with receive-first mesh decode; verify the LoRa band variant and fitted radio. The single SX1262 cannot receive two mesh profiles at once. |
 | XIAO ESP32-S3/C3 + Heltec LoRa 32 V3 (Mesh-Detect PCB) | Dual-board listener + LoRa relay | [mesh-detect / Mesh Detect Recon](https://github.com/colonelpanichacks/mesh-detect) | Drone Remote ID and surveillance detection carried over a private Meshtastic channel; flash the XIAO, configure the Heltec in the Meshtastic app. |
 
-## Installation Methods
+<a id="installation-methods"></a>
+## 📦 Installation Methods
 
 | Route | Use It For |
 |---|---|
@@ -126,13 +132,22 @@ Generic development libraries require a build; they are not complete appliance i
 | [General web uploaders](./firmware-web-flashers.md#multi-device--multi-firmware-web-flashers) | Compatible user-supplied images/layouts, not automatic trust or board validation |
 | SD / UF2 / DFU / client tools | Pi, Pico, TI, RFID and SDR devices with distinct formats/transports |
 
-## Evidence & Maintenance
+<a id="evidence--maintenance"></a>
+## 🧾 Evidence & Maintenance
 
 This is a source-backed selection list, not an exhaustive or hardware-tested
 support matrix. Upstream references and dated metadata live in the
 [verification snapshot](./firmware-catalog-verification.json). Recheck exact board
 manifests before a purchase or flash. A missing device here means support was not
 established in this review, not that the project cannot support it.
+
+## 📎 See Also
+
+- [Portable Security Device Field Checkouts](portable-device-checkouts.md)
+- [Flipper Zero Firmware & App Compatibility](flipper-firmware-comparison.md)
+- [Portable Device SD Card Data & Resources](portable-device-sd-data.md)
+- [ESP32 & Related Security Firmware Master Catalog](esp32-security-firmware-catalog.md)
+- [SBCs, Portable Security Devices, Firmware & Radio Add-On Compatibility](sbc-radio-addon-compatibility.md)
 
 ---
 

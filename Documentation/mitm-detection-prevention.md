@@ -1,4 +1,4 @@
-# Man-in-the-Middle Detection, Prevention & Packet-Analysis Playbook
+# 🚨 Man-in-the-Middle Detection, Prevention & Packet-Analysis Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,10 +6,17 @@
 
 _Reviewed: 2026-11-24. All exercises use authorized, synthetic evidence or configuration reviews, not interception of production sessions._
 
+**⚡ Jump to:** [Troubleshooting & False Positives](#-troubleshooting--false-positives)
+
 > [!CAUTION]
 > **Defensive scope only.** MITM simulations can intercept credentials, sessions and private content or disable connectivity. Do not install rogue certificates, poison ARP, run evil-twin APs or redirect third-party traffic. Scope every capture and minimize sensitive PCAP retention. See [Legal Notice](../LEGAL.md).
 
-## What "MITM" Means
+## 🎯 Purpose
+
+Show how man-in-the-middle attacks appear in evidence, and how to detect and prevent them.
+
+<a id="what-mitm-means"></a>
+## 📌 What "MITM" Means
 
 A man-in-the-middle (MITM) attack places an unauthorized intermediary in a communications path, often through local-network redirection, rogue Wi-Fi, malicious DNS, a proxy, route manipulation or compromise of a trusted middlebox. **An intermediary may be on-path yet unable to read well-authenticated encrypted application payloads**.
 
@@ -25,7 +32,8 @@ A man-in-the-middle (MITM) attack places an unauthorized intermediary in a commu
 | Session theft / cookie exposure | Suspicious authenticated requests, unusual endpoint or replay | HTTPS everywhere, Secure/HttpOnly/SameSite cookies, short sessions, MFA; see [Session & token lifecycle](../WebAppSecurity/session-and-token-lifecycle.md) |
 | LAN port aggregation/tap misuse | Unauthorized inline device or mirror destination | Physical security, managed port inventory and change logs |
 
-## Data Integrity & Encryption Boundaries
+<a id="data-integrity--encryption-boundaries"></a>
+## ⚠️ Data Integrity & Encryption Boundaries
 
 ![Conceptual MITM path showing what remains visible when TLS validation succeeds and which trust failures can expose application traffic](../assets/diagrams/mitm-path-and-tls-boundaries.svg)
 
@@ -37,7 +45,8 @@ A man-in-the-middle (MITM) attack places an unauthorized intermediary in a commu
 - A VPN encrypts some or all traffic from the endpoint to a tunnel terminator; DNS leaks, split tunnels and malicious endpoints still require policy validation.
 - VLANs separate broadcast domains; inter-VLAN access depends on Layer-3 firewall/ACL enforcement. VLAN tagging by itself is not a complete MITM defense.
 
-## Wireshark Investigation: Where to Capture
+<a id="wireshark-investigation-where-to-capture"></a>
+## 🌐 Wireshark Investigation: Where To Capture
 
 | Capture Location | Strength | Visibility Gap |
 |---|---|---|
@@ -67,7 +76,7 @@ See [LAN TAP & SPAN Hardware](./network-taps-and-packet-visibility.md), [Wi-Fi A
 
 These are **display filters**, not BPF capture filters. Use [Wireshark's master filter list](./wireshark-master-filters.md) and the [Wireshark ARP](https://www.wireshark.org/docs/dfref/a/arp.html), [WLAN](https://www.wireshark.org/docs/dfref/w/wlan.html) and [TLS](https://www.wireshark.org/docs/dfref/t/tls.html) field references for version-dependent details.
 
-### Read an Existing PCAP with TShark
+### Read An Existing PCAP With TShark
 
 ```bash
 # Offline only: the sample file must come from an authorized lab.
@@ -79,7 +88,8 @@ sha256sum ./owned-mitm-lab.pcapng
 
 **Do not commit** PCAPs containing tokens, cookies, client hostnames, DNS histories or decrypted payloads to a public repo.
 
-## Defensive Validation: Five Harmless Exercises
+<a id="defensive-validation-five-harmless-exercises"></a>
+## ✅ Defensive Validation: Five Harmless Exercises
 
 | Exercise | Setup | What Passes |
 |---|---|---|
@@ -91,7 +101,8 @@ sha256sum ./owned-mitm-lab.pcapng
 
 The tests should be conducted through regular clients and administrative review, not by redirecting sessions or introducing a malicious intermediary.
 
-## Detection & Prevention Hardening
+<a id="detection--prevention-hardening"></a>
+## 🚨 Detection & Prevention Hardening
 
 | Layer | Prevention | Detection |
 |---|---|---|
@@ -103,7 +114,8 @@ The tests should be conducted through regular clients and administrative review,
 | Network | Default-deny inter-VLAN ACLs, protected management | Zeek/Suricata flows and configuration drift |
 | Identity | Phishing-resistant MFA, short token lifetimes | Unusual IdP sessions and account changes |
 
-## Incident Response Runbook
+<a id="incident-response-runbook"></a>
+## 🚨 Incident Response Runbook
 
 1. **Preserve** timestamped endpoint configuration, routing/ARP cache, DNS settings, certificate observations and AP/switch logs.
 2. **Confirm** the capture source and clock; distinguish true on-path alteration from normal DHCP renewal, AP roaming, CDN variation or approved proxying.
@@ -112,7 +124,8 @@ The tests should be conducted through regular clients and administrative review,
 5. **Retest** the exact suspected flow and legitimate services; check DAI/RA Guard/ACL/PMF alerts against controlled fixtures.
 6. **Report** observed facts, inference confidence, affected scope, exposure/secret handling and residual uncertainty.
 
-## Troubleshooting & False Positives
+<a id="troubleshooting--false-positives"></a>
+## 🚫 Troubleshooting & False Positives
 
 | Symptom | Benign Alternatives |
 |---|---|

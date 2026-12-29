@@ -1,6 +1,6 @@
-<a id="top"></a>
+# 📡 04 — Antenna Testing & Diagnostics
 
-# 📡 04 — Antenna Testing and Diagnostics
+<a id="top"></a>
 
 <div align="center">
 
@@ -14,7 +14,7 @@
 
 </div>
 
----
+**⚡ Jump to:** [4.2 Standard Antenna Test Procedure](#-42-standard-antenna-test-procedure) · [4.3 Reading The Result — Diagnostic Decision Tree](#-43-reading-the-result--diagnostic-decision-tree) · [4.8 Quick Go/No-Go Field Check](#-48-quick-gono-go-field-check)
 
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
@@ -35,26 +35,22 @@ Produce a documented baseline before deciding whether an antenna needs adjustmen
 - Checking an installed antenna or investigating poor performance.
 - Separating feedline, connector, and common-mode effects.
 
----
-
 ## 📑 Table Of Contents
 
-- [4.1 Before you connect anything](#41-before-you-connect-anything)
-- [4.2 Standard antenna test procedure](#42-standard-antenna-test-procedure)
-- [4.3 Reading the result — diagnostic decision tree](#43-reading-the-result--diagnostic-decision-tree)
-- [4.4 Testing for common-mode current](#44-testing-for-common-mode-current)
-- [4.5 Testing a coax run and an antenna separately](#45-testing-a-coax-run-and-an-antenna-separately)
-- [4.6 Worked example: tuning a 915 MHz LoRa whip](#46-worked-example-tuning-a-915-mhz-lora-whip)
-- [4.7 Worked example: diagnosing a "dead" 2 m base antenna](#47-worked-example-diagnosing-a-dead-2-m-base-antenna)
-- [4.8 Quick go/no-go field check](#48-quick-gono-go-field-check)
+- [4.1 Before You Connect Anything](#-41-before-you-connect-anything)
+- [4.2 Standard Antenna Test Procedure](#-42-standard-antenna-test-procedure)
+- [4.3 Reading The Result — Diagnostic Decision Tree](#-43-reading-the-result--diagnostic-decision-tree)
+- [4.4 Testing For Common-Mode Current](#-44-testing-for-common-mode-current)
+- [4.5 Testing A Coax Run & An Antenna Separately](#-45-testing-a-coax-run--an-antenna-separately)
+- [4.6 Worked Example: Tuning A 915 MHz LoRa Whip](#-46-worked-example-tuning-a-915-mhz-lora-whip)
+- [4.7 Worked Example: Diagnosing A "dead" 2 m Base Antenna](#-47-worked-example-diagnosing-a-dead-2-m-base-antenna)
+- [4.8 Quick Go/No-Go Field Check](#-48-quick-gono-go-field-check)
+- [See Also](#-see-also)
 
----
+<a id="41-before-you-connect-anything"></a>
+## 📡 4.1 Before You Connect Anything
 
----
-
-## 4.1 Before you connect anything
-
-### Safety sequence — every time, no exceptions
+### Safety Sequence — Every Time, No Exceptions
 
 1. **Disconnect the antenna from any transmitter.** Physically unplug it. A
    powered radio with a stuck PTT, a repeater controller, or a co-sited
@@ -73,17 +69,16 @@ Produce a documented baseline before deciding whether an antenna needs adjustmen
 5. **Weather.** Don't measure an outdoor antenna during a thunderstorm. This is
    about you, not the instrument.
 
-### Physical safety
+### Physical Safety
 
 Working at height, near power lines, on rooftops, or around tower-mounted
 hardware carries risk that has nothing to do with RF. Follow whatever site
 procedures apply. Nothing in this guide changes that.
 
----
+<a id="42-standard-antenna-test-procedure"></a>
+## 🧪 4.2 Standard Antenna Test Procedure
 
-## 4.2 Standard antenna test procedure
-
-### Step 1 — Know your target
+### Step 1 — Know Your Target
 
 Write down before you start:
 
@@ -91,7 +86,7 @@ Write down before you start:
 - **Bandwidth** you need to cover
 - **Acceptable VSWR** across that bandwidth (usually ≤ 2:1, sometimes ≤ 1.5:1)
 
-### Step 2 — Set a sweep span
+### Step 2 — Set A Sweep Span
 
 Start **wide enough to find the resonance even if it's badly off**, then narrow.
 
@@ -107,14 +102,14 @@ Rule of thumb: sweep **±20–30%** of target frequency on the first pass.
 | 915 MHz (ISM/LoRa) | 800 – 1050 MHz | 890 – 940 MHz |
 | 1090 MHz (ADS-B) | 950 – 1250 MHz | 1050 – 1130 MHz |
 
-### Step 3 — Calibrate on that span
+### Step 3 — Calibrate On That Span
 
 Full procedure in [03-calibration.md](03-calibration.md). Calibrate at the point
 where you'll attach the antenna.
 
 Verify with the load. **Check for the `C` indicator.**
 
-### Step 4 — Configure the display
+### Step 4 — Configure The Display
 
 For antenna work:
 
@@ -128,7 +123,7 @@ DISPLAY → TRACE → 3 → (turn off)
 Set the SWR scale to something readable — `DISPLAY → SCALE → SCALE/DIV → 1`
 gives you 1:1 through 9:1 across the screen.
 
-### Step 5 — Connect the antenna
+### Step 5 — Connect The Antenna
 
 Mount it the way it will actually be used. This matters enormously:
 
@@ -143,7 +138,7 @@ Mount it the way it will actually be used. This matters enormously:
 - **Feedline dress** matters. Coax routed along the radiating element can carry
   common-mode current and become part of the antenna.
 
-### Step 5a — Establish repeatability BEFORE you believe anything
+### Step 5a — Establish Repeatability BEFORE You Believe Anything
 
 This step is skipped constantly and it is the difference between measuring an
 antenna and measuring your own test setup.
@@ -165,7 +160,7 @@ adjustment you make while the setup is unstable is an adjustment made to noise,
 and you will not be able to tell whether your change or the fixture produced the
 result.
 
-### Step 6 — Find the resonance
+### Step 6 — Find The Resonance
 
 ```
 MARKER → SELECT MARKER → MARKER 1
@@ -179,7 +174,8 @@ Enable **`TRACKING`** under SEARCH and the marker will follow the minimum
 automatically as you adjust the antenna — this is essential for iterative
 trimming, because you can watch the resonance move in real time.
 
-### Step 7 — Narrow the span and refine
+<a id="step-7--narrow-the-span-and-refine"></a>
+### Step 7 — Narrow The Span & Refine
 
 ```
 MARKER → OPERATIONS → →CENTER      (centers the sweep on the marker)
@@ -188,7 +184,7 @@ STIMULUS → SPAN → [narrower value]
 
 **Then re-calibrate on the new span.** Yes, again. Every time.
 
-### Step 8 — Measure the bandwidth
+### Step 8 — Measure The Bandwidth
 
 Place **marker 2** and **marker 3** at the frequencies where SWR crosses your
 threshold (2:1 or 1.5:1). The span between them is your usable bandwidth.
@@ -203,7 +199,7 @@ A useful record for any antenna:
 | Impedance at target frequency (R + jX) | ______ + j______ Ω |
 | 2:1 SWR bandwidth (lower / upper edge) | ______ / ______ MHz |
 
-### Step 9 — Save the result
+### Step 9 — Save The Result
 
 - **H4:** save a screenshot and an `.s1p` file to the microSD
 - **Either unit:** connect NanoVNA-Saver and export Touchstone `.s1p`
@@ -212,11 +208,10 @@ A useful record for any antenna:
 Build a baseline library. Six months later when a customer says "it stopped
 working," the comparison sweep is worth more than any amount of speculation.
 
----
+<a id="43-reading-the-result--diagnostic-decision-tree"></a>
+## 🩹 4.3 Reading The Result — Diagnostic Decision Tree
 
-## 4.3 Reading the result — diagnostic decision tree
-
-### The trace is flat at 1.0:1 across the whole sweep
+### The Trace Is Flat At 1.0:1 Across The Whole Sweep
 
 **You're looking at a dummy load, a dead short with a resistor, or an extremely
 lossy feedline.** Real antennas are not flat. If you're sweeping an installed
@@ -230,7 +225,7 @@ system and see this, suspect:
 Check the Smith chart: a genuine dummy load sits as a tight dot at center. A
 lossy line shows a trace that spirals toward center but wanders.
 
-### The trace is pinned at maximum SWR across the whole sweep
+### The Trace Is Pinned At Maximum SWR Across The Whole Sweep
 
 **Open or short circuit.** Check:
 
@@ -244,7 +239,7 @@ lossy line shows a trace that spirals toward center but wanders.
 Look at the Smith chart: a hard **open** parks at far right, a hard **short**
 parks at far left. That alone tells you which failure mode you have.
 
-### There's a dip, but it's at the wrong frequency
+### There's A Dip, But It's At The Wrong Frequency
 
 This is the normal case and it's the whole point of the exercise.
 
@@ -260,7 +255,7 @@ Confirm with the Smith chart at your *target* frequency:
 
 Amount of correction: see [05-antenna-tuning.md](05-antenna-tuning.md) §5.2.
 
-### There's a dip at the right frequency, but SWR is still high (2.5:1+)
+### There's A Dip At The Right Frequency, But SWR Is Still High (2.5:1+)
 
 The antenna is **resonant but not matched**. Reactance is near zero, but
 resistance isn't 50 Ω.
@@ -276,7 +271,7 @@ Put a marker at resonance and read the Smith impedance:
 Trimming the element **will not fix this.** You need a matching network — see
 [05](05-antenna-tuning.md) §5.4.
 
-### Multiple dips across the sweep
+### Multiple Dips Across The Sweep
 
 Could be legitimate (a multiband antenna, a trap vertical) or could be an
 artifact:
@@ -289,7 +284,7 @@ artifact:
   discontinuity** in the feedline. The spacing tells you the distance:
   `distance (m) = (150 × VF) / Δf(MHz)`. A connector, a splice, or water ingress.
 
-### Broad, shallow dip that never gets good
+### Broad, Shallow Dip That Never Gets Good
 
 Usually **loss**. Something in the system is dissipating energy:
 
@@ -305,15 +300,14 @@ loop is the signature of a lossy system, not a good antenna.
 > **The counterintuitive rule:** a suspiciously good SWR on an old installation
 > is more often a symptom of feedline loss than of a great antenna.
 
----
-
-## 4.4 Testing for common-mode current
+<a id="44-testing-for-common-mode-current"></a>
+## 🧪 4.4 Testing For Common-Mode Current
 
 Common-mode current on the coax shield is the most under-diagnosed antenna
 problem. It causes: unstable SWR readings, RF in the shack, unexpected pattern
 distortion, and interference with nearby equipment.
 
-### The hand test
+### The Hand Test
 
 1. Sweep the antenna, note the resonant frequency and SWR.
 2. Grab the coax about a half-metre back from the feedpoint. Move it around.
@@ -322,7 +316,7 @@ distortion, and interference with nearby equipment.
 **If the SWR or resonance shifts noticeably when you touch or move the coax, you
 have common-mode current.** The shield is part of the radiating system.
 
-### The choke test
+### The Choke Test
 
 1. Baseline sweep.
 2. Add a common-mode choke (ferrite clamp-ons or a coiled-coax choke) at the
@@ -333,19 +327,18 @@ If the resonance moves or the SWR changes materially, the choke was needed and
 is now doing its job. Re-tune the antenna **with the choke in place**, because
 the choke changed the antenna.
 
-### Why it matters for your measurement
+### Why It Matters For Your Measurement
 
 Without a choke, you may be measuring an antenna-plus-feedline system and then
 "tuning" it. As soon as the installation changes — different coax route,
 different length — the tuning is invalidated. **Choke first, then tune.**
 
----
-
-## 4.5 Testing a coax run and an antenna separately
+<a id="45-testing-a-coax-run-and-an-antenna-separately"></a>
+## 🧪 4.5 Testing A Coax Run & An Antenna Separately
 
 The most efficient diagnostic when something's wrong with an installed system:
 
-### Part 1 — Coax alone
+### Part 1 — Coax Alone
 
 1. Disconnect the antenna at the top.
 2. **Leave the far end open.**
@@ -365,7 +358,7 @@ LOGMAG at your frequency of interest. Divide by 2. That is the **one-way loss**
 of the cable. Compare to the manufacturer's spec — if it's more than about 1 dB
 worse, the cable is degraded.
 
-### Part 2 — Antenna alone
+### Part 2 — Antenna Alone
 
 Calibrate at the end of a short jumper, connect directly to the antenna, sweep.
 
@@ -374,9 +367,8 @@ Calibrate at the end of a short jumper, connect directly to the antenna, sweep.
 If the antenna alone is fine and the coax alone is fine but the system is bad,
 the fault is at a connector, the arrestor, or a bulkhead pass-through.
 
----
-
-## 4.6 Worked example: tuning a 915 MHz LoRa whip
+<a id="46-worked-example-tuning-a-915-mhz-lora-whip"></a>
+## 🧪 4.6 Worked Example: Tuning A 915 MHz LoRa Whip
 
 Target: 915 MHz, want ≤ 1.5:1, ISM band 902–928 MHz.
 
@@ -426,9 +418,8 @@ Marker 2 @ 915 MHz: SWR 1.08:1, Z = 48.2 − j3.4 Ω
 
 Done. Record the sweep as the baseline.
 
----
-
-## 4.7 Worked example: diagnosing a "dead" 2 m base antenna
+<a id="47-worked-example-diagnosing-a-dead-2-m-base-antenna"></a>
+## 🧪 4.7 Worked Example: Diagnosing A "dead" 2 m Base Antenna
 
 Customer reports a base station that "stopped hearing anything."
 
@@ -462,9 +453,8 @@ Total diagnostic time: about ten minutes, no climbing.
 **This is the highest-value use of a VNA in service work** — it turns "climb the
 tower and start checking things" into "the fault is 4.1 metres from here."
 
----
-
-## 4.8 Quick go/no-go field check
+<a id="48-quick-gono-go-field-check"></a>
+## ⚡ 4.8 Quick Go/No-Go Field Check
 
 When you just need a thumbs up or down:
 
@@ -490,6 +480,13 @@ full procedure in §4.2.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## 📎 See Also
+
+- [03 — Calibration & Reference Planes](03-calibration.md)
+- [06 — Cables, Filters & Other Measurements](06-cables-filters-other-uses.md)
+- [05 — Antenna Tuning & Matching](05-antenna-tuning.md)
+- [10 — Antenna Types & Special Cases](10-antenna-types-and-special-cases.md)
 
 ---
 

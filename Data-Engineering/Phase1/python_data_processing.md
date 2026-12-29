@@ -1,6 +1,4 @@
-# 🐍 Python for Data Processing
-
-**Section index:** [Phase 1: Data Engineering Foundations](README.md)
+# 🐍 Python For Data Processing
 
 <div align="center">
 
@@ -17,9 +15,11 @@
 
 </div>
 
----
-
 _Last reviewed: 2026-09-11. Examples executed locally on the versions listed in the [Verification Record](#verification-record)._
+
+**⚡ Jump to:** [Quick Links & Related Guides](#-quick-links--related-guides)
+
+**Section index:** [Phase 1: Data Engineering Foundations](README.md)
 
 **Prerequisites:** [Data Engineering Fundamentals](./data_engineering_fundamentals.md) for lifecycle vocabulary, record identity, and quarantine concepts.
 
@@ -43,6 +43,28 @@ Enable a practitioner to write a processing script that handles a multi-gigabyte
 - Converting a single ad-hoc script into a maintainable, tested module.
 - Preparing the transformation layer described in [ETL & ELT Pipeline Design](./etl_elt_pipeline_design.md).
 
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [Audience & Prerequisites](#-audience--prerequisites)
+- [1. Stream, Do Not Load](#-1-stream-do-not-load)
+- [2. Text, Bytes & Encoding](#-2-text-bytes--encoding)
+- [3. CSV & Its Sharp Edges](#-3-csv--its-sharp-edges)
+- [4. JSON & JSON Lines](#-4-json--json-lines)
+- [5. Generator Pipelines](#-5-generator-pipelines)
+- [6. Timestamps Done Correctly](#-6-timestamps-done-correctly)
+- [7. Logging For Pipelines](#-7-logging-for-pipelines)
+- [8. Project Layout & Packaging](#-8-project-layout--packaging)
+- [9. Testing With Fixtures](#-9-testing-with-fixtures)
+- [10. Lab: Build The Package](#-10-lab-build-the-package)
+- [11. Self-Check](#-11-self-check)
+- [Verification Record](#-verification-record)
+- [Contributing](#-contributing)
+- [Resources](#-resources)
+- [Quick Links & Related Guides](#-quick-links--related-guides)
+- [Guide Details](#-guide-details)
+- [See Also](#-see-also)
+
 ## 🧰 Audience & Prerequisites
 
 **Audience:** Practitioners who can write basic Python and now need it to be reliable under production data conditions.
@@ -52,33 +74,7 @@ Enable a practitioner to write a processing script that handles a multi-gigabyte
 > [!NOTE]
 > All examples use synthetic data and run locally. The packaging section builds a local editable install only; nothing is published to an index.
 
----
-
-<a id="table-of-contents"></a>
-
-## 📑 Table Of Contents
-
-- [🌊 1. Stream, Do Not Load](#1-stream-do-not-load)
-- [🔤 2. Text, Bytes, and Encoding](#2-text-bytes-and-encoding)
-- [📄 3. CSV and Its Sharp Edges](#3-csv-and-its-sharp-edges)
-- [🧾 4. JSON and JSON Lines](#4-json-and-json-lines)
-- [🔁 5. Generator Pipelines](#5-generator-pipelines)
-- [🕐 6. Timestamps Done Correctly](#6-timestamps-done-correctly)
-- [📋 7. Logging for Pipelines](#7-logging-for-pipelines)
-- [📦 8. Project Layout and Packaging](#8-project-layout-and-packaging)
-- [🧪 9. Testing with Fixtures](#9-testing-with-fixtures)
-- [🚀 10. Lab: Build the Package](#10-lab-build-the-package)
-- [🎓 11. Self-Check](#11-self-check)
-- [✅ Verification Record](#verification-record)
-- [🤝 Contributing](#contributing)
-- [📚 Resources](#resources)
-- [🔗 Quick Links & Related Guides](#see-also)
-- [📊 Guide Details](#guide-details)
-
----
-
 <a id="1-stream-do-not-load"></a>
-
 ## 🌊 1. Stream, Do Not Load
 
 Reading an entire file into memory can make a pipeline that worked with small test fixtures fail on real inputs.
@@ -111,11 +107,9 @@ A [Python file object](https://docs.python.org/3/tutorial/inputoutput.html#metho
 > [!WARNING]
 > Sorting, grouping, and deduplication are inherently unbounded operations — they must hold state. When the state is the problem, push it into a database (see [SQL & Data Modeling](./sql_data_modeling.md)) rather than a Python dictionary. A `set` of every seen identifier will exhaust memory on a large enough input; a `UNIQUE` index will not.
 
----
-
 <a id="2-text-bytes-and-encoding"></a>
-
-## 🔤 2. Text, Bytes, and Encoding
+<a id="-2-text-bytes-and-encoding"></a>
+## 🔤 2. Text, Bytes & Encoding
 
 Every file on disk is bytes. Text only exists after a decoding decision. When that decision is left implicit, Python uses a platform default that differs between machines — the classic cause of a script that works on one host and raises `UnicodeDecodeError` on another.
 
@@ -129,7 +123,7 @@ with open(path) as fh: ...
 with open(path, encoding="utf-8", newline="") as fh: ...
 ```
 
-### 📘 Handling sources that are not clean UTF-8
+### 📘 Handling Sources That Are Not Clean UTF-8
 
 Real exports from legacy systems contain bytes that are not valid UTF-8. Three strategies, in order of preference:
 
@@ -149,7 +143,7 @@ Option 3 destroys information. If it is used, the number of affected records mus
 > [!TIP]
 > A byte order mark (BOM) at the start of a UTF-8 file becomes a literal `\ufeff` in the first field name, which makes `row["serial"]` raise `KeyError` while the header looks correct in an editor. Use `encoding="utf-8-sig"` when reading files produced by Excel or PowerShell's `Export-Csv`; it strips the BOM if present and behaves like `utf-8` if not.
 
-### 📘 Normalizing text for comparison
+### 📘 Normalizing Text For Comparison
 
 Two visually identical strings can hold different code points. Normalize before using text as a key:
 
@@ -166,11 +160,9 @@ Use `casefold()` rather than `lower()` — it handles cases that `lower()` does 
 > [!NOTE]
 > NFKC folds fullwidth, circled, and mathematical styled letters to ASCII, but **not** small caps or Cyrillic/Greek homoglyphs (Cyrillic `а` stays distinct from Latin `a`). See [filter evasion and normalization](../../Cryptography/Classical/security.md#filter-evasion-and-normalization) for a tested comparison table.
 
----
-
 <a id="3-csv-and-its-sharp-edges"></a>
-
-## 📄 3. CSV and Its Sharp Edges
+<a id="-3-csv-and-its-sharp-edges"></a>
+## 📄 3. CSV & Its Sharp Edges
 
 CSV looks simple and is not. Never parse it by splitting on commas; quoted fields legitimately contain commas and newlines.
 
@@ -182,7 +174,7 @@ with open(path, newline="", encoding="utf-8-sig") as fh:
         ...
 ```
 
-### 📘 The four rules
+### 📘 The Four Rules
 
 | Rule | Reason |
 | --- | --- |
@@ -191,7 +183,7 @@ with open(path, newline="", encoding="utf-8-sig") as fh:
 | Treat every value as a string | The reader does no type conversion; `"007"`, `"1e5"`, and `""` all arrive as `str` |
 | Distinguish empty from missing | `""` is a present empty value; `None` from `DictReader` means the row had fewer fields than the header |
 
-### 📘 Detecting structural problems
+### 📘 Detecting Structural Problems
 
 `DictReader` does not raise when a row's field count differs from the header. It silently produces `None` for missing fields and collects extras under a `restkey`. Make that explicit:
 
@@ -216,7 +208,7 @@ def read_csv_strict(path, expected: tuple[str, ...]):
 
 Note `reader.line_num` rather than a manual counter: it reports the physical line in the file, which stays accurate when a quoted field spans multiple lines — the number a human needs to find the bad record.
 
-### 📘 Writing CSV safely
+### 📘 Writing CSV Safely
 
 ```python
 with open(out_path, "w", newline="", encoding="utf-8") as fh:
@@ -228,11 +220,9 @@ with open(out_path, "w", newline="", encoding="utf-8") as fh:
 > [!CAUTION]
 > A CSV field beginning with `=`, `+`, `-`, or `@` is interpreted as a formula when the file is opened in a spreadsheet application. If the data originates from user or untrusted input and the output will be opened in Excel, this is a live code-execution path (CSV injection). Prefix such values with a single quote, or deliver the data in a format that is not spreadsheet-executable.
 
----
-
 <a id="4-json-and-json-lines"></a>
-
-## 🧾 4. JSON and JSON Lines
+<a id="-4-json-and-json-lines"></a>
+## 🧾 4. JSON & JSON Lines
 
 A single JSON document must be parsed in full before any element is available — unbounded memory and unusable for large data. **JSON Lines** (one complete JSON object per line) fixes this and is the default interchange format for pipeline records.
 
@@ -268,10 +258,7 @@ def write_jsonl(path, records):
 > [!NOTE]
 > JSON numbers do not preserve integer precision beyond 2^53 in many consumers, and `json` will happily emit `NaN` and `Infinity`, which are not valid JSON and are rejected by strict parsers. Pass `allow_nan=False` when the output crosses a system boundary, and serialize large identifiers as strings.
 
----
-
 <a id="5-generator-pipelines"></a>
-
 ## 🔁 5. Generator Pipelines
 
 Compose processing as a chain of generators. Each stage does one thing, is testable in isolation, and holds one record at a time.
@@ -300,7 +287,7 @@ def enrich(records, sites):
 
 Each stage is called with the previous one's output; nothing executes until the final loop pulls records through.
 
-### 📘 Useful `itertools` for bounded work
+### 📘 Useful `itertools` For Bounded Work
 
 ```python
 from itertools import islice, groupby
@@ -320,15 +307,12 @@ Batching database writes is the usual fix for a loader that is correct but slow:
 > [!WARNING]
 > `itertools.groupby` only groups *consecutive* equal keys. It does not sort. Applying it to unsorted input produces multiple groups for the same key and is a frequent source of undercounted aggregates. Either sort first — which is unbounded — or aggregate in SQL.
 
----
-
 <a id="6-timestamps-done-correctly"></a>
-
 ## 🕐 6. Timestamps Done Correctly
 
 Timestamps cause more silent data corruption than any other field type.
 
-### 📘 The three rules
+### 📘 The Three Rules
 
 1. **Store UTC.** Convert at the edge, store one representation, format for display only at presentation time.
 2. **Reject naive timestamps from external sources.** A timestamp without an offset has no defined meaning. Guessing its zone is a decision to be wrong twice a year.
@@ -352,7 +336,8 @@ def now_utc() -> str:
 > [!CAUTION]
 > `datetime.utcnow()` returns a **naive** datetime holding UTC values. Comparing it to an aware datetime raises `TypeError`; passing it to `.astimezone()` silently reinterprets it as local time, shifting every record by the machine's offset. It is deprecated as of Python 3.12. Use `datetime.now(dt.timezone.utc)`.
 
-### 📘 Epoch and non-ISO formats
+<a id="-epoch-and-non-iso-formats"></a>
+### 📘 Epoch & non-ISO Formats
 
 ```python
 import datetime as dt
@@ -375,15 +360,12 @@ Use `zoneinfo` (standard library since 3.9) rather than fixed offsets: `ZoneInfo
 > [!NOTE]
 > Before Python 3.11, `fromisoformat` parsed only the exact format produced by `isoformat()` and rejected a trailing `Z`. On 3.11 and later it accepts the full common ISO-8601 range including `Z`. If code must run on 3.10, normalize first: `value.replace("Z", "+00:00")`.
 
-### 📘 Ambiguity that no library resolves
+### 📘 Ambiguity That No Library Resolves
 
 During a daylight-saving fall-back, a local wall-clock time occurs twice. `ZoneInfo` defaults to the first occurrence via the `fold` attribute. If the source does not record an offset, that hour is genuinely ambiguous and roughly one hour of data per year is unorderable. The only real fix is upstream: require offsets in the contract. See [Data Quality & Schema Contracts](./data_quality_schema_contracts.md).
 
----
-
 <a id="7-logging-for-pipelines"></a>
-
-## 📋 7. Logging for Pipelines
+## 📋 7. Logging For Pipelines
 
 `print()` cannot be filtered, routed, timestamped, or turned off. Use `logging` from the first version of the script.
 
@@ -397,7 +379,7 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 ```
 
-### 📘 What each level means in a pipeline
+### 📘 What Each Level Means In A Pipeline
 
 | Level | Meaning | Example |
 | --- | --- | --- |
@@ -407,7 +389,7 @@ log = logging.getLogger(__name__)
 | `ERROR` | The run failed or produced incomplete output | Destination unreachable |
 | `CRITICAL` | Data integrity is at risk | Reconciliation mismatch after commit |
 
-### 📘 Three habits that matter in production
+### 📘 Three Habits That Matter In Production
 
 ```python
 # 1. Lazy formatting — the string is only built if the level is enabled
@@ -432,11 +414,9 @@ That final summary line is what makes a pipeline observable without extra infras
 > [!CAUTION]
 > Never log credentials, tokens, session identifiers, or unredacted personal data. Logs are frequently retained longer and read more widely than the data itself. When a record must be logged for diagnosis, log its identifier rather than its contents.
 
----
-
 <a id="8-project-layout-and-packaging"></a>
-
-## 📦 8. Project Layout and Packaging
+<a id="-8-project-layout-and-packaging"></a>
+## 📦 8. Project Layout & Packaging
 
 A single script becomes unmaintainable at roughly the point where it needs tests. This layout scales from a hundred lines to a real project and is directly installable.
 
@@ -491,15 +471,12 @@ assetpipe --help
 
 The editable install (`-e`) points at the source tree, so edits take effect without reinstalling. The `[project.scripts]` entry creates the `assetpipe` command.
 
-### 📘 The separation that makes testing possible
+### 📘 The Separation That Makes Testing Possible
 
 Keep `transform.py` free of file and database access. Pure functions — value in, value out — need no fixtures, no temporary directories, and no mocks. Push all input/output to the edges in `readers.py`, `sinks.py`, and `cli.py`. This single rule is the difference between a test suite that runs in milliseconds and one nobody runs.
 
----
-
 <a id="9-testing-with-fixtures"></a>
-
-## 🧪 9. Testing with Fixtures
+## 🧪 9. Testing With Fixtures
 
 Test the cases that actually break pipelines, not the happy path that already works.
 
@@ -557,11 +534,8 @@ python3 -m unittest discover -s tests -v
 > [!TIP]
 > Keep fixture files tiny — five to ten rows containing every defect you care about. A fixture that must be scrolled is a fixture nobody reads, and a test suite that takes minutes is one that gets skipped before a deadline. `pytest` offers a more concise syntax and is worth adopting, but `unittest` requires no dependency, which matters for tooling that must run on locked-down hosts.
 
----
-
 <a id="10-lab-build-the-package"></a>
-
-## 🚀 10. Lab: Build the Package
+## 🚀 10. Lab: Build The Package
 
 Assemble the pieces into a working, installable, tested package.
 
@@ -717,7 +691,8 @@ if __name__ == "__main__":
 
 Create an empty `src/assetpipe/__init__.py`, then add the `pyproject.toml` from §8.
 
-### 🧪 Step 5: Fixture and tests
+<a id="-step-5-fixture-and-tests"></a>
+### 🧪 Step 5: Fixture & Tests
 
 `tests/fixtures/assets_small.csv`:
 
@@ -746,10 +721,7 @@ INFO assetpipe run_summary {"accepted": 2, "quarantined": 2, "read": 4, "source"
 
 Two records are accepted with `sn-1002` normalized to `SN-1002` and its `Z` suffix converted to `+00:00`; two are quarantined — one for the missing hostname and one for the timestamp with no offset. Inspect both output files to confirm.
 
----
-
 <a id="11-self-check"></a>
-
 ## 🎓 11. Self-Check
 
 1. Why does `newline=""` matter when opening a CSV file, and what breaks without it?
@@ -761,10 +733,7 @@ Two records are accepted with `sn-1002` normalized to `SN-1002` and its `Z` suff
 7. A record has `"last_seen": "2026-09-11T14:00:00"`. Why is quarantining it better than assuming UTC?
 8. Which functions in the lab package can be tested with no filesystem access, and why is that the design goal?
 
----
-
 <a id="verification-record"></a>
-
 ## ✅ Verification Record
 
 | Area | Verification performed | Limitation |
@@ -779,10 +748,7 @@ Two records are accepted with `sn-1002` normalized to `SN-1002` and its `Z` suff
 
 Local checks used Python 3.12.3 on Ubuntu with setuptools from the active virtual environment. These identify the verification environment and are not a recommendation to pin to those versions.
 
----
-
 <a id="contributing"></a>
-
 ## 🤝 Contributing
 
 **Submission Guidelines:**
@@ -794,10 +760,7 @@ Local checks used Python 3.12.3 on Ubuntu with setuptools from the active virtua
 5. Report what you executed and the exact output observed.
 6. Update the [section index](../README.md) when adding a guide.
 
----
-
 <a id="resources"></a>
-
 ## 📚 Resources
 
 | Area | Official References |
@@ -811,10 +774,7 @@ Local checks used Python 3.12.3 on Ubuntu with setuptools from the active virtua
 | 📦 Packaging | [Packaging User Guide](https://packaging.python.org/en/latest/) · [pyproject.toml specification](https://packaging.python.org/en/latest/specifications/pyproject-toml/) |
 | 🧪 Testing | [unittest](https://docs.python.org/3/library/unittest.html) · [pytest](https://docs.pytest.org/) |
 
----
-
 <a id="see-also"></a>
-
 ## 🔗 Quick Links & Related Guides
 
 - [🗄️ Data Engineering Section Index](../README.md)
@@ -826,10 +786,7 @@ Local checks used Python 3.12.3 on Ubuntu with setuptools from the active virtua
 - [📊 Log Aggregation & Visibility](../../IncidentResponse/log_agg.md)
 - [📖 Repository Glossary](../../GLOSSARY.md)
 
----
-
 <a id="guide-details"></a>
-
 ## 📊 Guide Details
 
 | Item | Details |
@@ -858,6 +815,14 @@ Local checks used Python 3.12.3 on Ubuntu with setuptools from the active virtua
 ⭐ **Star the repository if you find it useful!** ⭐
 
 </div>
+
+## 📎 See Also
+
+- [Data Engineering Fundamentals](data_engineering_fundamentals.md)
+- [ETL & ELT Pipeline Design](etl_elt_pipeline_design.md)
+- [SQL & Data Modeling](sql_data_modeling.md)
+- [Security Relevance](../../Cryptography/Classical/security.md)
+- [Data Quality & Schema Contracts](data_quality_schema_contracts.md)
 
 ---
 

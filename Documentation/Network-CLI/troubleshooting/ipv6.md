@@ -1,4 +1,4 @@
-# IPv6 Troubleshooting Playbook
+# 🩹 IPv6 Troubleshooting Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-11_
 
-[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
-
-Use this when IPv4 works and IPv6 does not, when hosts get no global IPv6 address or the wrong one, when connections are slow to start on dual-stack hosts, or when IPv6 works where nobody intended it to.
+**⚡ Jump to:** [Decision Path](#-decision-path) · [Step By Step](#-step-by-step) · [Commands By Platform](#️-commands-by-platform)
 
 > [!NOTE]
 > Every command in the tables displays state. Nothing here was executed on production devices.
 
-## What Is Different From IPv4
+[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
+
+## 🎯 Purpose
+
+Use this when IPv4 works and IPv6 does not, when hosts get no global IPv6 address or the wrong one, when connections are slow to start on dual-stack hosts, or when IPv6 works where nobody intended it to.
+
+<a id="what-is-different-from-ipv4"></a>
+## 🌐 What Is Different From IPv4
 
 - **Neighbor discovery replaces ARP** and runs over ICMPv6. A firewall that blocks all ICMPv6 breaks IPv6 completely, including on the local link.
 - **Routers announce themselves.** Hosts learn their default gateway and usually their prefix from router advertisements, not from DHCP. DHCPv6 cannot supply a default gateway.
@@ -22,7 +27,8 @@ Use this when IPv4 works and IPv6 does not, when hosts get no global IPv6 addres
 - **Routers do not fragment.** Only the sender does, so path MTU discovery is mandatory; see [MTU](mtu.md).
 - **There is usually no NAT.** Reachability is controlled by the firewall alone. An IPv6 policy that was never written may be wide open or fully closed, depending on the platform's default.
 
-## Decision Path
+<a id="decision-path"></a>
+## 🔀 Decision Path
 
 ```text
 Does the host have a link-local address?
@@ -38,7 +44,8 @@ Does the host have a link-local address?
                              yes -> Routing, filtering and MTU, as for IPv4, with the IPv6 tables
 ```
 
-## Step by Step
+<a id="step-by-step"></a>
+## 🔄 Step By Step
 
 1. **Read the host's addresses and their state.** Look for a global address that is not tentative or duplicate, and for the router's link-local address as default gateway.
 2. **Look for router advertisements** on the segment. Check the prefix, the autonomous and managed flags, and the router lifetime.
@@ -47,7 +54,8 @@ Does the host have a link-local address?
 5. **Check the IPv6 firewall policy** separately from IPv4. On many platforms they are distinct rule sets.
 6. **Check DNS.** A name with an AAAA record sends dual-stack clients to IPv6 first. If IPv6 is half-working, every connection waits for a timeout before falling back.
 
-## Commands by Platform
+<a id="commands-by-platform"></a>
+## ⌨️ Commands By Platform
 
 | Platform | Addresses | Neighbors | Routes |
 |---|---|---|---|
@@ -74,7 +82,8 @@ IPv6 firewall rules are listed separately on several platforms, for example `/ip
 
 **Active** tests from an authorized host: `ping -6 -c 3 2001:db8::1` and `traceroute -6 -n 2001:db8::20` on Linux; `Test-NetConnection 2001:db8::1` on Windows. To ping a link-local address on Linux, name the interface: `ping -6 -c 3 fe80::1%eth0`.
 
-## Reading the Evidence
+<a id="reading-the-evidence"></a>
+## 🧾 Reading The Evidence
 
 | Observation | Likely Cause | Next |
 |---|---|---|
@@ -89,7 +98,8 @@ IPv6 firewall rules are listed separately on several platforms, for example `/ip
 | IPv6 reachable from outside when it should not be | No IPv6 firewall policy; there is no NAT to hide behind | Write the policy (change); see [segmentation design](../../network-segmentation-dmz-acl-vlan.md) |
 | Privacy addresses change and break allow-lists | Temporary addresses are working as designed | Allow by prefix, or use stable addresses on servers |
 
-## In a Capture
+<a id="in-a-capture"></a>
+## 🌐 In A Capture
 
 See [IPv6 & Neighbor Discovery](../protocols/ipv6-ndp.md) and [DHCP](../protocols/dhcp.md) for DHCPv6.
 
@@ -104,7 +114,8 @@ See [IPv6 & Neighbor Discovery](../protocols/ipv6-ndp.md) and [DHCP](../protocol
 | `icmpv6.type == 2` | Packet too big |
 | `ipv6.src == fe80::/10 and icmpv6.type == 134` | RAs, which must come from a link-local source; one from an unexpected MAC is a rogue router |
 
-## Changes That Need Approval
+<a id="changes-that-need-approval"></a>
+## 🆕 Changes That Need Approval
 
 - Enabling or changing router advertisements, prefixes or DHCPv6.
 - Changing IPv6 firewall policy or RA guard.

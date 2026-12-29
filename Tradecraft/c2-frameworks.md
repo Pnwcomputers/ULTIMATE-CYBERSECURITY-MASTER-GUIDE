@@ -1,39 +1,41 @@
-# C2 Frameworks - Deep Dive
-
+# ⚔️ C2 Frameworks - Deep Dive
 
 > **Scope:** Cobalt Strike, Sliver, and Havoc - defensive architecture review, detection engineering, and network/endpoint controls. This guide does not include deployment, implant generation, listener setup, or command execution.
 
+## 🎯 Purpose
+
+Defensive reference for recognizing common C2 architecture patterns and improving network and endpoint monitoring for Cobalt Strike, Sliver, and Havoc.
+
 ✅ **Quick-reference checklist:** [Command and Control](../Checklists/command-and-control.md)
 
----
+## ⚙️ Function
+
+Covers C2 architecture, framework-specific behavioral artifacts, traffic analysis, infrastructure logging, and defensive countermeasures. Pair it with the defensive [Command & Control checklist](../Checklists/command-and-control.md) and [AV/EDR detection guide](av-edr-evasion.md).
+
+## 🏆 Goal
+
+A defender can map C2 components, correlate network and endpoint evidence, and identify controls that limit and detect unauthorized command channels.
+
+## 📋 When To Use
+
+When reviewing C2 alerts, assessing egress controls, or building detections and hunts.
 
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-1. [C2 Architecture Fundamentals](#c2-architecture-fundamentals)
-2. [Cobalt Strike](#cobalt-strike)
-3. [Sliver](#sliver)
-4. [Havoc](#havoc)
-5. [Malleable C2 & Traffic Shaping](#malleable-c2--traffic-shaping)
-6. [Infrastructure OpSec](#infrastructure-opsec)
-7. [Detection & Hunting](#detection--hunting)
-8. [Defensive Countermeasures](#defensive-countermeasures)
+- [C2 Architecture Fundamentals](#️-c2-architecture-fundamentals)
+- [Cobalt Strike](#️-cobalt-strike)
+- [Sliver](#️-sliver)
+- [Havoc](#️-havoc)
+- [Malleable C2 & Traffic Shaping](#️-malleable-c2--traffic-shaping)
+- [Infrastructure OpSec](#️-infrastructure-opsec)
+- [Detection & Hunting](#-detection--hunting)
+- [Defensive Countermeasures](#️-defensive-countermeasures)
+- [References](#-references)
+- [See Also](#-see-also)
 
----
-
-## 🎯 Purpose
-Defensive reference for recognizing common C2 architecture patterns and improving network and endpoint monitoring for Cobalt Strike, Sliver, and Havoc.
-
-## ⚙️ Function
-Covers C2 architecture, framework-specific behavioral artifacts, traffic analysis, infrastructure logging, and defensive countermeasures. Pair it with the defensive [Command & Control checklist](../Checklists/command-and-control.md) and [AV/EDR detection guide](av-edr-evasion.md).
-
-## 🏆 Goal
-A defender can map C2 components, correlate network and endpoint evidence, and identify controls that limit and detect unauthorized command channels.
-
-## 📋 When To Use
-When reviewing C2 alerts, assessing egress controls, or building detections and hunts.
-
-## C2 Architecture Fundamentals
+<a id="c2-architecture-fundamentals"></a>
+## 🏗️ C2 Architecture Fundamentals
 
 A Command and Control (C2) framework provides operators with a persistent channel to interact with compromised hosts. Core components:
 
@@ -69,23 +71,25 @@ flowchart LR
 - TCP (raw, fast, noisier)
 - WebSockets / gRPC (emerging, harder to inspect)
 
----
-
-## Cobalt Strike
+<a id="cobalt-strike"></a>
+## ⚔️ Cobalt Strike
 
 Cobalt Strike is a commercial adversary-simulation platform whose Beacon behavior is widely represented in threat research. For defense, focus on process lineage, memory-resident code, periodic network activity, protocol metadata, and unexpected outbound connections. This guide intentionally omits team-server setup and Beacon commands.
 
-## Sliver
+<a id="sliver"></a>
+## ⚔️ Sliver
 
 Sliver is an open-source adversary-simulation framework. Its transports and implant artifacts vary by version and configuration. Treat encrypted transport as observable network activity, not as proof of benignness or invisibility.
 
 **Defensive review:** correlate DNS/TLS/HTTP metadata, destination reputation and first-seen time with process ancestry, signer, executable memory, and user activity. Pin threat-intelligence claims to specific versions and samples.
 
-## Havoc
+<a id="havoc"></a>
+## ⚔️ Havoc
 
 Havoc is an open-source framework with a team server, listeners, and endpoint components. For defense, identify unexpected listener exposure, unapproved services, process injection behaviors, and unusual certificate or domain combinations. Do not expose management interfaces to public networks.
 
-## Malleable C2 & Traffic Shaping
+<a id="malleable-c2--traffic-shaping"></a>
+## ⚔️ Malleable C2 & Traffic Shaping
 
 Traffic may be configured to resemble common protocols, but traffic appearance alone is not a reliable detection or evasion verdict. Defenders should compare flow timing, byte counts, TLS certificate/SNI/JA3-like metadata where available, DNS history, destination age, and endpoint process activity against a host's baseline.
 
@@ -96,7 +100,8 @@ Traffic may be configured to resemble common protocols, but traffic appearance a
 | Unusual TLS or HTTP metadata | Compare against software inventory and known baselines | Metadata can be incomplete or shared |
 | Process-to-network mismatch | Investigate a process with unexpected egress | Parent/child relationships vary by application |
 
-## Infrastructure OpSec
+<a id="infrastructure-opsec"></a>
+## 🕶️ Infrastructure OpSec
 
 For a defender, infrastructure analysis means mapping and restricting outbound paths:
 
@@ -116,7 +121,8 @@ flowchart LR
     E --> F[Contain under incident response plan]
 ```
 
-## Detection & Hunting
+<a id="detection--hunting"></a>
+## 🚨 Detection & Hunting
 
 ### Network-Based Detections
 
@@ -205,9 +211,8 @@ Avoid using generic strings or a short byte pattern as a standalone Cobalt Strik
 - Indirect syscall patterns in memory (gadget chains in non-standard modules)
 - Sleep obfuscation: encrypted RX memory regions that flip permissions
 
----
-
-## Defensive Countermeasures
+<a id="defensive-countermeasures"></a>
+## 🛡️ Defensive Countermeasures
 
 ### Network Controls
 
@@ -233,8 +238,6 @@ Avoid using generic strings or a short byte pattern as a standalone Cobalt Strik
 | Medium | DNS TXT record volume spikes | DNS C2 |
 | Low | Go binary section signatures | Sliver implants |
 
----
-
 <a id="references"></a>
 ## 📚 References
 
@@ -247,6 +250,7 @@ Avoid using generic strings or a short byte pattern as a standalone Cobalt Strik
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Tradecraft section index
 - [active-directory.md](active-directory.md) - Post-exploitation via C2 in AD environments
 - [av-edr-evasion.md](av-edr-evasion.md) - Evasion techniques for C2 payload delivery

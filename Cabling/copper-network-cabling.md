@@ -1,4 +1,4 @@
-# Copper Network Cabling: Categories, Pinouts, Shielding & PoE
+# 🔌 Copper Network Cabling: Categories, Pinouts, Shielding & PoE
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-06_
 
+**⚡ Jump to:** [Categories At A Glance](#-categories-at-a-glance)
+
 [Cabling Hub](./README.md) · [Fiber & Transceivers](./fiber-optics-and-transceivers.md) · [Power & Loss](./power-signal-loss-and-amplification.md) · [Installation Environments](./installation-environments.md)
+
+## 🎯 Purpose
+
+Choose, terminate and test twisted-pair copper cable for Ethernet and Power over Ethernet.
 
 Twisted-pair copper ("Ethernet cable") carries almost every desk, camera, phone and access point connection. Four pairs of wires are twisted at different rates to cancel interference, terminated in 8P8C ("RJ45") connectors, and tested as a **channel** of up to 100 metres.
 
-## Categories At A Glance
+<a id="categories-at-a-glance"></a>
+## ⚡ Categories At A Glance
 
 ![Bar chart of twisted-pair categories by rated bandwidth: Cat 5e 100 MHz, Cat 6 250 MHz, Cat 6A 500 MHz, Cat 7 600 MHz, Cat 7A 1000 MHz and Cat 8 2000 MHz, annotated with the Ethernet speed and distance each is normally planned for.](../assets/diagrams/cabling-copper-categories.svg)
 
@@ -29,7 +36,8 @@ Sources: [Fluke Networks: Ethernet cable history](https://www.flukenetworks.com/
 
 **Picking for a new job:** Cat 6 for homes and small offices where 1–2.5 Gb/s is the target; Cat 6A for commercial work, Wi-Fi 6E/7 access points, 10 Gb/s, and high-power PoE bundles (thicker conductors run cooler); Cat 8 only for short data-center links that need 25/40GBASE-T.
 
-## Cable Construction
+<a id="cable-construction"></a>
+## 🛠️ Cable Construction
 
 ### Solid vs Stranded
 
@@ -73,7 +81,8 @@ A shield only helps when the whole system is shielded and **bonded** correctly: 
 
 A higher rating can replace a lower one (CMP can go anywhere CMR or CM can), never the reverse. Local electrical and fire codes decide what is required; confirm with the authority having jurisdiction.
 
-## Pinouts: T568A And T568B
+<a id="pinouts-t568a-and-t568b"></a>
+## 🔌 Pinouts: T568A And T568B
 
 ![Front view of two 8P8C plugs with clip facing away, showing pins 1 to 8. T568B: white-orange, orange, white-green, blue, white-blue, green, white-brown, brown. T568A swaps the orange and green pairs: white-green, green, white-orange, blue, white-blue, orange, white-brown, brown. Below, a straight-through cable uses the same standard on both ends, a crossover uses A on one end and B on the other, and a console rollover reverses pin order.](../assets/diagrams/cabling-t568-pinouts.svg)
 
@@ -93,7 +102,8 @@ A higher rating can replace a lower one (CMP can go anywhere CMR or CM can), nev
 - **Split pairs** (wires in the right pin positions but not twisted together as pairs) pass a simple continuity test and fail under load. A wiremap tester that checks pairing catches them.
 - **Console "rollover" cables** reverse the pin order (1↔8, 2↔7 …). They are for serial consoles, not Ethernet. See [Serial & Console Cabling](./video-audio-and-peripheral-cabling.md#serial-console--control-cabling).
 
-## Channel, Permanent Link & Length
+<a id="channel-permanent-link--length"></a>
+## 📡 Channel, Permanent Link & Length
 
 ![Typical Ethernet channel: switch patch cord, up to 90-meter permanent link between patch panel and outlet, then endpoint patch cord, with the entire channel up to 100 meters under the assumed design.](../assets/diagrams/cable-ethernet-channel.svg)
 
@@ -101,7 +111,8 @@ A higher rating can replace a lower one (CMP can go anywhere CMR or CM can), nev
 - **Channel:** permanent link plus patch cords at both ends, up to **100 m** total, assuming the cords are within the allowance (about 10 m) and normal temperatures.
 - Beyond 100 m: add a switch (each switch port starts a new 100 m channel), use fiber, or use a purpose-built extender. Every extra connector, coupler or splice eats margin.
 
-## Power Over Ethernet (PoE)
+<a id="power-over-ethernet-poe"></a>
+## 🌐 Power Over Ethernet (PoE)
 
 ![Power flow from a PoE switch to a powered device: the switch port sources its class power, some is lost as heat in the cable, and the device receives the guaranteed minimum; values shown for 802.3af Type 1 (15.4 W to 12.95 W), 802.3at Type 2 (30 W to 25.5 W), 802.3bt Type 3 (60 W to 51 W) and Type 4 (90 W to 71.3 W).](../assets/diagrams/cabling-poe-power-budget.svg)
 
@@ -121,7 +132,8 @@ Per-class device power under 802.3bt: Class 1 3.84 W, Class 2 6.49 W, Class 3 13
 3. **Cable heating:** large bundles of cables all carrying high PoE warm up, which raises resistance and loss. Cat 6A and 23 AWG help; follow the cable maker's bundle guidance.
 4. **Passive PoE is different.** Fixed-voltage injectors (common with some outdoor radios) apply power without the IEEE detection handshake and can damage equipment that does not expect it. Match exactly.
 
-## Testing & Certification
+<a id="testing--certification"></a>
+## 🧪 Testing & Certification
 
 | Test Level | What It Proves | Tool |
 |---|---|---|
@@ -132,7 +144,8 @@ Per-class device power under 802.3bt: Class 1 3.84 W, Class 2 6.49 W, Class 3 13
 
 A link light only proves the link negotiated at some speed at this moment.
 
-## Residential, Commercial & Server-Room Choices
+<a id="residential-commercial--server-room-choices"></a>
+## ☁️ Residential, Commercial & Server-Room Choices
 
 | Setting | Typical Spec |
 |---|---|
@@ -142,7 +155,8 @@ A link light only proves the link negotiated at some speed at this moment.
 
 Full practices: [Installation Environments](./installation-environments.md).
 
-## Field Faults & Fixes
+<a id="field-faults--fixes"></a>
+## 🩹 Field Faults & Fixes
 
 | Symptom | Likely Cause | Check |
 |---|---|---|

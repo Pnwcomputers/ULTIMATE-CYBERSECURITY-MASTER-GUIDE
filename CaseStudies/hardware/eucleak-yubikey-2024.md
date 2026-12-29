@@ -1,19 +1,24 @@
-# EUCLEAK: ECDSA Side-Channel Exposure in Infineon Secure Elements (2024)
+# 🔑 EUCLEAK: ECDSA Side-Channel Exposure In Infineon Secure Elements (2024)
 
 **Case type:** Published physical side-channel vulnerability with a coordinated vendor advisory. **CVE:** CVE-2024-45678. **Disclosure:** September 3, 2024. **Source review:** November 24, 2026.
 
-## What Was Demonstrated
+## 🎯 Purpose
+
+Summarize the EUCLEAK side-channel research and what it means for owners of affected security keys.
+
+<a id="what-was-demonstrated"></a>
+## 📰 What Was Demonstrated
 
 NinjaLab researchers reported an electromagnetic side-channel weakness in an Infineon cryptographic library's **non-constant-time modular inversion** during ECDSA operations. They demonstrated recovery of a signing secret from a YubiKey 5Ci under controlled conditions. Because a cryptographic library may be reused across hardware products, its implementation can undermine security even when key storage is designed to resist direct extraction.
 
 Yubico's YSA-2024-03 advisory lists these affected ranges: YubiKey 5, 5 FIPS, 5 CSPN and Security Key Series before firmware **5.7.0**; YubiKey Bio before **5.7.2**; and YubiHSM 2 and 2 FIPS before **2.4.0**. Verify the exact model and revision against the [vendor advisory](https://www.yubico.com/support/security-advisories/ysa-2024-03/). Yubico does not provide in-place firmware updates for YubiKeys, so an affected token cannot simply be patched by its owner; if risk decisions require removing the exposure, plan a controlled migration to an unaffected device.
 
-
 ![ECDSA produces an intended signature while electromagnetic leakage during computation creates a separate information channel](../../assets/diagrams/eucleak-intended-output-vs-em-leakage.svg)
 
 *Original conceptual diagram based on [NinjaLab's EUCLEAK research](https://ninjalab.io/eucleak/). The unintended information channel is separate from the normal signature output. No plotted signal or measured trace is implied; physical access and specialist analysis remain prerequisites.*
 
-## Threat Model & Defensive Response
+<a id="threat-model--defensive-response"></a>
+## 🚨 Threat Model & Defensive Response
 
 | Prerequisite or Concern | Interpretation |
 |---|---|

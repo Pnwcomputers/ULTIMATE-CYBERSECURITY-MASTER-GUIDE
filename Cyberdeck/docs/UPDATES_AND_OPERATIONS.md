@@ -1,11 +1,18 @@
-# Updates, Launchers & Headless Operation
+# 🔄 Updates, Launchers & Headless Operation
 
-[Cyberdeck Home](../README.md) · [Build & Operations](BUILD_AND_OPERATIONS.md) · [Orchestrated Runs](ORCHESTRATED_RUNS.md) · [Threat-Intel Integration](THREAT_INTEL_INTEGRATION.md) · [Acceptance Tests](ACCEPTANCE_TESTS.md)
+**⚡ Jump to:** [Health Panel Checklist](#️-health-panel-checklist)
 
 > [!NOTE]
 > Generic patterns for keeping several cyberdeck hosts (for example a Windows operator console, a Linux laptop and a headless small-board server) on the same code from a **private** Git repository, and for starting everything from one launcher. Adapt names and paths to your own build.
 
-## Git-Pull Updates
+[Cyberdeck Home](../README.md) · [Build & Operations](BUILD_AND_OPERATIONS.md) · [Orchestrated Runs](ORCHESTRATED_RUNS.md) · [Threat-Intel Integration](THREAT_INTEL_INTEGRATION.md) · [Acceptance Tests](ACCEPTANCE_TESTS.md)
+
+## 🎯 Purpose
+
+Describe how cyberdeck hosts are updated, launched and run without a display.
+
+<a id="git-pull-updates"></a>
+## 💻 Git-Pull Updates
 
 ### Per-Device Read-Only Deploy Keys
 
@@ -27,7 +34,7 @@ git remote set-url origin git@github-deck:OWNER/REPO.git
 
 On Windows, Git for Windows reads the same `%USERPROFILE%\.ssh\config`. A passphrase is advisable on portable hosts; an unattended update **check** on a headless box needs a key it can use without a prompt.
 
-### What an Update Script Should Do
+### What An Update Script Should Do
 
 | Behavior | Reason |
 | --- | --- |
@@ -39,14 +46,15 @@ On Windows, Git for Windows reads the same `%USERPROFILE%\.ssh\config`. A passph
 | Never touch case data or ignored local key files | Updates and evidence stay separate |
 | `--check` mode that only fetches and lists pending commits | Safe to schedule |
 
-### Make a Plain `git pull` Run It
+### Make A Plain `git pull` Run It
 
 Git runs a `post-merge` hook after a successful `git pull` (not when the merge stops on conflicts). Keep the hook **in the repository** (for example `.githooks/post-merge`) and enable it once per host with `git config core.hooksPath .githooks`. The hook calls the update script's post-update step. On Windows, Git for Windows runs hooks in its bundled bash, which can hand off to PowerShell.
 
 > [!WARNING]
 > Do not update during an active collection. Stop services, update, re-run tests and restart. Hooks execute repository code automatically: enable them only on repositories you control.
 
-## One Launcher per Host
+<a id="one-launcher-per-host"></a>
+## ☁️ One Launcher Per Host
 
 A small menu script (for example `deck` on Linux, `deck.ps1` on Windows) that wraps existing scripts keeps field use simple:
 
@@ -59,7 +67,8 @@ A small menu script (for example `deck` on Linux, `deck.ps1` on Windows) that wr
 
 Install a desktop/app-menu shortcut that runs `open`, which starts the portal if needed and opens the browser. Shortcuts that run PowerShell scripts remain subject to your execution-policy and signing procedure; do not add a bypass.
 
-## Headless Host as a Service
+<a id="headless-host-as-a-service"></a>
+## ☁️ Headless Host As A Service
 
 On a systemd-based headless host, run the portal as a **user** service bound to loopback, plus a timer that only **checks** for updates:
 
@@ -102,7 +111,8 @@ ssh -L 8765:127.0.0.1:8765 operator@headless-host   # then browse to http://127.
 
 If case storage lives on an encrypted volume, have the service verify the volume is mounted before starting rather than writing to the underlying directory.
 
-## Health Panel Checklist
+<a id="health-panel-checklist"></a>
+## ☑️ Health Panel Checklist
 
 | Area | Check |
 | --- | --- |
@@ -111,6 +121,14 @@ If case storage lives on an encrypted volume, have the service verify the volume
 | Tools | Scanner and capture tools present (absence degrades runs, it does not break them) |
 | Storage | Free space thresholds, owner-only permissions, mount point of case storage |
 | Intel | Key file present and private, providers configured, plaintext-only providers blocked |
+
+## 📎 See Also
+
+- [Build, Bring-Up & Field Operations](BUILD_AND_OPERATIONS.md)
+- [One-Click Orchestrated Runs & Result-Driven Pivots](ORCHESTRATED_RUNS.md)
+- [Threat-Intel API Integration Pattern](THREAT_INTEL_INTEGRATION.md)
+- [Acceptance & Qualification Matrix](ACCEPTANCE_TESTS.md)
+- [Hardware Roles & Implementation Status](HARDWARE_AND_STATUS.md)
 
 ---
 

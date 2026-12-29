@@ -1,6 +1,8 @@
-# Docker Operations, Diagnostics and Hardening Cheat Sheet
+# 🐳 Docker Operations, Diagnostics & Hardening Cheat Sheet
 
 _Last reviewed: 2026-11-20 (primary documentation and visual review; no Docker commands or daemon actions executed)_
+
+**⚡ Jump to:** [Field Troubleshooting Sequence](#-field-troubleshooting-sequence)
 
 > [!CAUTION]
 > **Authorized environments only.** Docker daemon access can grant
@@ -22,7 +24,12 @@ destructive commands; prefer the official current manuals where they differ.
 [Kubernetes security](kubernetes.md) · [Homelab](../Homelab/README.md) ·
 [Main guide](../README.md)
 
-## Before you touch a Docker host
+## 🎯 Purpose
+
+Give safe Docker commands for triage, inspection, Compose work and hardening on hosts you administer.
+
+<a id="before-you-touch-a-docker-host"></a>
+## ⚠️ Before You Touch A Docker Host
 
 ![Context metadata, environment and flags select a local or remote daemon; inspection and planned changes affect that host](../assets/diagrams/docker-operations-context-control.svg)
 
@@ -47,7 +54,8 @@ could affect production. Context selection can be overridden by environment and 
 `docker info` and `docker inspect` may disclose
 internal topology; handle outputs as restricted operational artifacts.
 
-## Container and process triage
+<a id="container-and-process-triage"></a>
+## 🚨 Container & Process Triage
 
 ```bash
 docker ps                             # Running containers
@@ -68,7 +76,8 @@ reported healthy status is not proof that the application is secure.
 
 `docker events` is not a complete audit archive: Docker documents a limited recent-event buffer (last 256 events), and event scope depends on the object and node. Logging-driver behavior and application logging also affect `docker logs` visibility. Preserve appropriate external audit/log sources for investigations. See [daemon events](https://docs.docker.com/reference/cli/docker/system/events/).
 
-## Images and provenance
+<a id="images-and-provenance"></a>
+## 🧾 Images & Provenance
 
 ![Image references, content identifiers and trust or runtime suitability require separate checks](../assets/diagrams/docker-operations-image-review.svg)
 
@@ -97,7 +106,8 @@ docker image ls --digests
   as a default runbook. Prefer the
   [official installation instructions](https://docs.docker.com/engine/install/).
 
-## Network and storage inspection
+<a id="network-and-storage-inspection"></a>
+## 🗄️ Network & Storage Inspection
 
 ![Container layers, volumes and bind-mounted host paths have distinct lifetimes and removal implications](../assets/diagrams/docker-operations-data-lifetimes.svg)
 
@@ -116,7 +126,8 @@ The host firewall, published binding addresses and routing behavior require sepa
 when a container is stopped; the presence of a container snapshot is not a
 substitute for tested application-consistent backups.
 
-## Docker Compose
+<a id="docker-compose"></a>
+## ☁️ Docker Compose
 
 ```bash
 docker compose version
@@ -145,7 +156,8 @@ State-changing operations such as `docker compose up -d`,
 `docker compose down --volumes` require a planned update, impact review,
 backups and a maintenance window. **`down --volumes` removes declared named volumes and attached anonymous volumes; external volumes are not removed by Compose.** Bind-mounted host data has a separate lifecycle. Do not use volume removal as a routine refresh operation. See [Compose down](https://docs.docker.com/reference/cli/docker/compose/down/).
 
-## Runtime security and resource boundaries
+<a id="runtime-security-and-resource-boundaries"></a>
+## ⚠️ Runtime Security & Resource Boundaries
 
 | Control | Why it matters | Official documentation |
 | --- | --- | --- |
@@ -181,7 +193,8 @@ read-only inspection command. It may pull a missing image, and it does not itsel
 production, define an approved image digest, expected command, resource
 budget, required files and explicit writable paths.
 
-## Cleanup, recovery and destructive operations
+<a id="cleanup-recovery-and-destructive-operations"></a>
+## ♻️ Cleanup, Recovery & Destructive Operations
 
 **Inspect before any removal.** The following are safe inventory
 commands; they do not delete resources. Here, `dangling=true` on volumes means unreferenced by containers, not disposable or empty:
@@ -206,7 +219,8 @@ context, record required tags/digests and schedule the downtime. See
 [Docker prune documentation](https://docs.docker.com/engine/manage-resources/pruning/)
 and [Storage volumes](https://docs.docker.com/engine/storage/volumes/) and [volume prune](https://docs.docker.com/reference/cli/docker/volume/prune/).
 
-## Field troubleshooting sequence
+<a id="field-troubleshooting-sequence"></a>
+## 🩹 Field Troubleshooting Sequence
 
 1. Review context metadata, environment/flag overrides and the intended endpoint, then use `docker info` only after confirming that target.
 2. Read `docker ps -a` and recent, sanitized `docker logs`.

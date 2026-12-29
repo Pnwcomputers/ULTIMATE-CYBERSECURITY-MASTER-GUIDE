@@ -1,4 +1,4 @@
-# Zero Trust Architecture
+# 🏗️ Zero Trust Architecture
 
 *Part of [Hardening & Defensive Baselines](./README.md) · [Master Guide](../README.md)*
 
@@ -9,7 +9,8 @@ _Last reviewed: 2026-12-10_
 
 Explain what "zero trust" means in the NIST sense, separate it from marketing, and lay out a practical path for a small or mid-sized organization.
 
-## What It Is (And Is Not)
+<a id="what-it-is-and-is-not"></a>
+## ❓ What It Is (And Is Not)
 
 Zero trust removes **implicit** trust based on network location. Being on the office LAN or VPN no longer grants access by itself; every request is decided on identity, device health and context, and access is limited to what the task needs.
 
@@ -21,7 +22,8 @@ Zero trust removes **implicit** trust based on network location. Being on the of
 
 NIST followed up in June 2025 with [SP 1800-35, *Implementing a Zero Trust Architecture*](https://csrc.nist.gov/pubs/sp/1800/35/final), a practice guide documenting 19 example builds with 24 industry collaborators and mappings to CSF 2.0 and SP 800-53 ([NIST news](https://nist.gov/news-events/news/2025/06/nist-offers-19-ways-build-zero-trust-architectures)).
 
-## Core Tenets (Paraphrasing SP 800-207)
+<a id="core-tenets-paraphrasing-sp-800-207"></a>
+## 🛡️ Core Tenets (Paraphrasing SP 800-207)
 
 1. Every data source and service is a resource, wherever it is hosted.
 2. All communication is secured regardless of network location.
@@ -31,7 +33,8 @@ NIST followed up in June 2025 with [SP 1800-35, *Implementing a Zero Trust Archi
 6. Authentication and authorization happen before access and are re-evaluated.
 7. The organization collects telemetry and uses it to improve policy.
 
-## Logical Components
+<a id="logical-components"></a>
+## 🔌 Logical Components
 
 ```mermaid
 flowchart LR
@@ -45,11 +48,13 @@ flowchart LR
 
 *Original conceptual diagram of the SP 800-207 logical model.*
 
-## The CISA Maturity Model
+<a id="the-cisa-maturity-model"></a>
+## 🤖 The CISA Maturity Model
 
 CISA's [Zero Trust Maturity Model v2.0](https://www.cisa.gov/zero-trust-maturity-model) (2023) organizes work into five pillars (Identity, Devices, Networks, Applications & Workloads, Data) and three cross-cutting capabilities (Visibility & Analytics, Automation & Orchestration, Governance), each rated Traditional → Initial → Advanced → Optimal. It is written for federal agencies but works as a self-assessment for anyone.
 
-## A Practical Path For A Small Organization
+<a id="a-practical-path-for-a-small-organization"></a>
+## 🔄 A Practical Path For A Small Organization
 
 Most small businesses already own the building blocks through Microsoft 365 or Google Workspace licensing.
 
@@ -64,7 +69,8 @@ Most small businesses already own the building blocks through Microsoft 365 or G
 | 7 | Data | Label sensitive data; restrict external sharing defaults | — |
 | 8 | Visibility | Send identity, endpoint and firewall logs to one place and alert on anomalies | [SIEM](../IncidentResponse/SIEM/README.md) |
 
-## Validation
+<a id="validation"></a>
+## ✅ Validation
 
 | Test | Pass Criterion |
 |---|---|
@@ -72,6 +78,12 @@ Most small businesses already own the building blocks through Microsoft 365 or G
 | Use a legacy protocol (IMAP/POP basic auth) | Blocked |
 | Plug an unknown laptop into a staff network port | Lands on a quarantine/guest VLAN or gets no access |
 | Admin role assigned permanently | None found in a quarterly access review |
+
+<a id="sources"></a>
+## 📚 References
+
+- [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) · [NIST SP 1800-35 (June 2025)](https://csrc.nist.gov/pubs/sp/1800/35/final) · [NIST: 19 ways to build ZTAs](https://nist.gov/news-events/news/2025/06/nist-offers-19-ways-build-zero-trust-architectures)
+- [CISA Zero Trust Maturity Model](https://www.cisa.gov/zero-trust-maturity-model)
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -81,12 +93,6 @@ Most small businesses already own the building blocks through Microsoft 365 or G
 - [Unified Network Visibility Architecture](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md)
 - [OAuth 2.0 & OpenID Connect Implementation](../WebAppSecurity/oauth-oidc-implementation.md)
 - [Hardware Security Keys, FIDO2, Passkeys, and Certification Levels](../Cryptography/security-keys-passkeys.md)
-
-<a id="sources"></a>
-## 📚 References
-
-- [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) · [NIST SP 1800-35 (June 2025)](https://csrc.nist.gov/pubs/sp/1800/35/final) · [NIST: 19 ways to build ZTAs](https://nist.gov/news-events/news/2025/06/nist-offers-19-ways-build-zero-trust-architectures)
-- [CISA Zero Trust Maturity Model](https://www.cisa.gov/zero-trust-maturity-model)
 
 ---
 

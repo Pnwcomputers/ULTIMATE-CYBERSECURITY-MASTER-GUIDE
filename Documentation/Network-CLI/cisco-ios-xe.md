@@ -1,4 +1,4 @@
-# Cisco IOS & IOS XE CLI Instructions & Reference
+# ⌨️ Cisco IOS & IOS XE CLI Instructions & Reference
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,9 +6,14 @@
 
  [Library](README.md) · [Master Guide](../../README.md) · [Legal Notice](../../LEGAL.md)
 
+## 🎯 Purpose
+
+Give inspection commands, a small safe change example and rollback steps for Cisco IOS and IOS XE.
+
 Scope: common IOS/IOS XE routing and Catalyst switching. Model, license and release matter; Catalyst examples are not universal IOS router commands. IOS XR, NX-OS, ASA/FTD, Meraki and Cisco Business switches have separate command references. Determine actual OS with show version.
 
-## Modes and navigation
+<a id="modes-and-navigation"></a>
+## 🔄 Modes & Navigation
 
 | Prompt (illustrative) | Meaning | Transition |
 |---|---|---|
@@ -20,7 +25,8 @@ Scope: common IOS/IOS XE routing and Catalyst switching. Model, license and rele
 
 Prompts are not part of commands. Use ? for contextual help and Tab completion. Use full syntax in documentation and automation. `terminal length 0` disables pagination for the current session on supported platforms; restore the prior setting or close session. Use SSH, not Telnet; verify device identity and privilege.
 
-## Read-only reference (privileged EXEC)
+<a id="read-only-reference-privileged-exec"></a>
+## ⚔️ Read-Only Reference (Privileged EXEC)
 
 | Command | Purpose |
 |---|---|
@@ -53,7 +59,8 @@ Prompts are not part of commands. Use ? for contextual help and Tab completion. 
 
 Use output filtering such as `show running-config | include ^hostname` where supported. Confirm actual interfaces and features with context help. Avoid broad debug commands or counter-clearing on production equipment. ACL existence alone does not prove correct attachment, direction or forwarding behavior.
 
-## Small configuration change (isolated lab)
+<a id="small-configuration-change-isolated-lab"></a>
+## 🧪 Small Configuration Change (Isolated Lab)
 
 Record the actual original interface description and status. Choose an unused lab port (example Catalyst interface shown). Do not paste prompts.
 
@@ -69,11 +76,13 @@ This changes running configuration immediately. Restore the recorded description
 
 VLAN configuration is device-specific. On an isolated Catalyst lab, the commands vlan 20, name LAB, switchport mode access and switchport access vlan 20 are used in their respective global/VLAN/interface modes. Before moving any port, confirm management path, VLAN existence, trunk allowed/native VLANs, STP and VTP behavior. A trunk change may disconnect clients. See the vendor configuration guide below for complete procedures.
 
-## Backup and rollback
+<a id="backup-and-rollback"></a>
+## ♻️ Backup & Rollback
 
 Check filesystem names with `show file systems`. Use a supported secure destination for an authorized running configuration copy. On supported systems, archive configuration and configure replace can restore a complete saved configuration; consult model-specific documentation and test rollback before use. Copying a configuration into running-config generally merges it, rather than replacing it. Merely exiting configuration mode does not undo edits; a reload is disruptive and may not restore the expected state. Do not erase startup configuration, reset, reload or change management access without explicit approval and recovery access.
 
-## Automation and platform distinctions
+<a id="automation-and-platform-distinctions"></a>
+## 🤖 Automation & Platform Distinctions
 
 Use supported IOS XE NETCONF/RESTCONF and YANG models where appropriate; CLI over SSH requires prompt, privilege and paging handling. NX-OS has its own feature enablement, interface names and checkpoint/rollback model; IOS XR uses commit-oriented configuration; ASA has security-appliance-specific ACL/NAT semantics. Do not reuse configuration scripts across these platforms without adapting and testing.
 

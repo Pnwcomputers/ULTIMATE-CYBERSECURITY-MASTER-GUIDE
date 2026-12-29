@@ -2,6 +2,8 @@
 
 _Last reviewed: 2026-11-28_
 
+**⚡ Jump to:** [Peer Review Checklist](#-peer-review-checklist)
+
 **Prerequisites:** [Detection Engineering index](./README.md) · [Detection content validation](../SIEM/detection-content-validation.md).
 
 ## 🎯 Purpose

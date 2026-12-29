@@ -1,10 +1,17 @@
-# Installation Guide
+# 📦 Installation Guide
+
+**⚡ Jump to:** [Quick Install (Debian/Ubuntu/Kali)](#-quick-install-debianubuntukali)
 
 **Related reading:** [Platform compatibility](COMPATIBILITY.md) · [Installation troubleshooting](TROUBLESHOOTING.md)
 
 **Section index:** [OSINT (Open Source Intelligence) Resources](../README.md)
 
-## System Requirements
+## 🎯 Purpose
+
+Install and check the OSINT Investigator and its tools.
+
+<a id="system-requirements"></a>
+## 🗺️ System Requirements
 
 ### Minimum Requirements
 - **Operating System**: Tsurugi Linux, Kali Linux, Ubuntu 22.04+, Debian 12+, Parrot OS, or Arch/Manjaro
@@ -17,9 +24,8 @@
 - **Storage**: SSD for faster nmap/nuclei output writing
 - **Network**: Broadband connection (10+ Mbps) for parallel API queries
 
----
-
-## Quick Install (Debian/Ubuntu/Kali)
+<a id="quick-install-debianubuntukali"></a>
+## 📦 Quick Install (Debian/Ubuntu/Kali)
 
 ```bash
 git clone https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE.git
@@ -29,11 +35,10 @@ bash OSINT/Playbook/install_dependencies.sh
 
 Run the installer as your normal user; it refuses to run as root and may request only the specific administrative actions it needs. Review the script before use. It auto-detects supported package managers.
 
----
+<a id="manual-installation"></a>
+## 📦 Manual Installation
 
-## Manual Installation
-
-### Step 1 — Core system packages
+### Step 1 — Core System Packages
 
 **Debian / Ubuntu / Kali / Tsurugi**
 ```bash
@@ -69,7 +74,7 @@ sudo pacman -Syu \
 # your AUR helper if needed.
 ```
 
-### Step 2 — Python OSINT tools
+### Step 2 — Python OSINT Tools
 
 Use an isolated virtual environment for Python command-line tools. This keeps
 OS-managed Python packages intact and avoids bypassing the distribution's
@@ -88,7 +93,7 @@ python -m pip install \
     shodan censys
 ```
 
-### Step 3 — Go tools (ProjectDiscovery suite)
+### Step 3 — Go Tools (ProjectDiscovery Suite)
 
 ```bash
 export GOPATH="${HOME}/go"
@@ -119,7 +124,7 @@ it on your `PATH`. Avoid piping a moving `master`-branch script directly into a
 shell. If you use the project's installer, download and inspect the script first,
 then verify the release artifact against its published checksum.
 
-### Step 5 — theHarvester (from source)
+### Step 5 — theHarvester (From Source)
 
 Current upstream source no longer ships `requirements/base.txt` or a top-level
 `theHarvester.py`; its [README](https://github.com/laramies/theHarvester) requires
@@ -134,7 +139,7 @@ uv sync
 uv run theHarvester -h
 ```
 
-### Step 6 — Optional tools
+### Step 6 — Optional Tools
 
 **SpiderFoot**
 ```bash
@@ -155,9 +160,8 @@ documented installation process and inspect the source before use. Do not pipe a
 moving branch directly into a privileged system path; verify a pinned release and
 its published checksums or signatures when available.
 
----
-
-## Configure API Keys
+<a id="configure-api-keys"></a>
+## 🔑 Configure API Keys
 
 Use the script's interactive configuration command. It creates or updates the
 private user config at `~/.config/osint-investigator/api_keys.conf` and applies
@@ -169,9 +173,8 @@ restrictive permissions.
 
 Do not store real API keys in the repository or edit a tracked configuration file.
 
----
-
-## Verify Installation
+<a id="verify-installation"></a>
+## ✅ Verify Installation
 
 ```bash
 ./OSINT/Playbook/osint_investigator.sh --status
@@ -179,15 +182,20 @@ Do not store real API keys in the repository or edit a tracked configuration fil
 
 This checks all tools and API key status in one pass.
 
----
-
-## Update Nuclei Templates
+<a id="update-nuclei-templates"></a>
+## 📝 Update Nuclei Templates
 
 ```bash
 nuclei -ut
 ```
 
 Run this periodically to keep vulnerability templates current.
+
+## 📎 See Also
+
+- [Platform Compatibility](COMPATIBILITY.md)
+- [OSINT Investigator — Troubleshooting & Failure Diagnosis](TROUBLESHOOTING.md)
+- [OSINT Investigator — Frequently Asked Questions](FAQ.md)
 
 ---
 

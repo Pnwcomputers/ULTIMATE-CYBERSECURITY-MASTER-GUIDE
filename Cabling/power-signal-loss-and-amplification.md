@@ -1,12 +1,15 @@
-# Power, Signal Loss & Amplification: Run Lengths, Budgets, Boosters & Extenders
+# 🔋 Power, Signal Loss & Amplification: Run Lengths, Budgets, Boosters & Extenders
 
 _Last reviewed: 2026-12-06_
 
 [Cabling Hub](./README.md) · [Copper](./copper-network-cabling.md) · [Fiber](./fiber-optics-and-transceivers.md) · [RF & Coax](./rf-antenna-and-coax.md) · [Video & Audio](./video-audio-and-peripheral-cabling.md)
 
+## 🎯 Purpose
+
 Every cable wastes something: voltage in a power run, watts in a PoE link, decibels in a coax feedline or a fiber. This page shows how to calculate that loss *before* installing, and when an amplifier, repeater or extender actually helps.
 
-## Voltage Drop In DC Power Runs
+<a id="voltage-drop-in-dc-power-runs"></a>
+## 🔋 Voltage Drop In DC Power Runs
 
 ![Line chart of voltage drop on a 12-volt, 1-ampere DC run against one-way length from 0 to 50 meters for 22, 18, 16, 14 and 12 AWG copper, with a shaded band marking the common 3 to 5 percent design limit; 22 AWG crosses 5 percent before 6 meters while 12 AWG stays under 5 percent past 50 meters.](../assets/diagrams/cabling-voltage-drop.svg)
 
@@ -33,7 +36,8 @@ Copper resistance at 20 °C ([HyperPhysics wire gauge table](https://hyperphysic
 
 Common design targets keep drop under about 3–5%, but the device's minimum input voltage is the real limit. Measure voltage **at the device, under its peak load**.
 
-## PoE Budget Math
+<a id="poe-budget-math"></a>
+## 📊 PoE Budget Math
 
 PoE is the same physics at higher voltage. The IEEE numbers come straight from it:
 
@@ -51,7 +55,8 @@ That is why the standard guarantees less at the device than the switch sources: 
 3. **Bundle heating** for many high-power ports in one bundle (prefer Cat 6A, follow the cable maker's bundle guidance).
 4. **PoE extenders** take power from the incoming PoE, keep some for themselves and pass the rest; budget the device at the far end from what the extender can actually output.
 
-## Decibels Without Tears
+<a id="decibels-without-tears"></a>
+## 📡 Decibels Without Tears
 
 ![Decibel ladder: 0 dB keeps 100 percent of power, 1 dB keeps 79 percent, 3 dB keeps half, 6 dB a quarter, 10 dB a tenth, 20 dB one percent and 30 dB one tenth of one percent; beside it, a dBm scale from +30 dBm (1 watt) through 0 dBm (1 milliwatt) down to −90 dBm, with typical Wi-Fi transmit power, good and usable receive signal, and the noise floor marked.](../assets/diagrams/cabling-db-scale.svg)
 
@@ -79,7 +84,8 @@ That is why the standard guarantees less at the device than the switch sources: 
 
 If the receiver needs −82 dBm for the desired data rate, the link has about 21 dB of margin before obstacles, rain, foliage and Fresnel-zone clearance take their share. Swap the LMR-400 for 20 ft of RG-174 on each end (≈ 7.6 dB each) and the margin falls to about 8 dB. Cable choice alone moved the link from "solid" to "marginal".
 
-## Where Signals Go: Causes Of Loss
+<a id="where-signals-go-causes-of-loss"></a>
+## 📡 Where Signals Go: Causes Of Loss
 
 | Cause | Affects | What You See | Prevention |
 |---|---|---|---|
@@ -92,7 +98,8 @@ If the receiver needs −82 dBm for the desired data rate, the link has about 21
 | **Contamination & damage** | Fiber, RF connectors | Sudden loss after maintenance | Inspect and clean, dust caps, strain relief |
 | **Voltage drop** | DC and PoE | Device resets under load | Gauge, voltage, distance |
 
-## Repeaters, Extenders & Converters
+<a id="repeaters-extenders--converters"></a>
+## 🔌 Repeaters, Extenders & Converters
 
 | Problem | Device | What It Does | Limits |
 |---|---|---|---|
@@ -107,7 +114,8 @@ If the receiver needs −82 dBm for the desired data rate, the link has about 21
 | Weak antenna signal | **LNA** (low-noise amplifier) at the antenna | Adds gain before cable loss | Can overload on strong signals; receive-only |
 | Weak cellular indoors | **Certified consumer signal booster** | Two-way amplifier between outside and inside antennas | Regulated; poor installs interfere with the network |
 
-## When A Booster Helps & When It Hurts
+<a id="when-a-booster-helps--when-it-hurts"></a>
+## 🔀 When A Booster Helps & When It Hurts
 
 ![Two receive chains compared: in the first, the antenna feeds 6.8 decibels of cable loss before a receiver with a 6-decibel noise figure, giving a system noise figure of about 12.8 decibels; in the second, a 20-decibel low-noise amplifier with a 1-decibel noise figure sits at the antenna before the same cable and receiver, giving a system noise figure of about 1.6 decibels.](../assets/diagrams/cabling-amplifier-placement.svg)
 
@@ -126,7 +134,8 @@ The Friis noise formula shows why. With 6.8 dB of feedline loss in front of a re
 
 **Cellular boosters (U.S.):** consumer signal boosters must be FCC-certified and registered with your wireless provider, and installers must follow the kit's antenna separation and gain rules (47 CFR § 20.21; [FCC signal booster FAQ](https://www.fcc.gov/wireless/bureau-divisions/mobility-division/signal-boosters/signal-boosters-faq)). Other countries have their own rules.
 
-## Measuring Instead Of Guessing
+<a id="measuring-instead-of-guessing"></a>
+## 📊 Measuring Instead Of Guessing
 
 | Medium | Tool | What It Tells You |
 |---|---|---|

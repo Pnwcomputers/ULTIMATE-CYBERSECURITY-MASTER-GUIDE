@@ -1,10 +1,15 @@
-# Mary, Queen of Scots: Ciphers, Codebreaking, and Compromised Letters
+# 👑 Mary, Queen Of Scots: Ciphers, Codebreaking & Compromised Letters
 
 _Last reviewed: 2026-11-20 (archival and research sources reviewed; no historical cipher transcription was independently reproduced)_
 
 [Classical index](README.md) · [Deciphering workbook](deciphering-workbook.md)
 
-## Why this case matters
+## 🎯 Purpose
+
+Use the ciphers of Mary, Queen of Scots to show how codebreaking and compromised channels work.
+
+<a id="why-this-case-matters"></a>
+## 🖨️ Why This Case Matters
 
 Mary Stuart's correspondence connects cipher design with the security of an
 entire communication process. A message can be encrypted yet intercepted,
@@ -16,7 +21,8 @@ the discovery of the Babington Plot in 1586. A surviving cipher sheet uses
 symbols for letters and entries for frequently mentioned names, including
 political and religious figures. [1]
 
-## Two different codebreaking stories
+<a id="two-different-codebreaking-stories"></a>
+## 🔐 Two Different Codebreaking Stories
 
 | Case | Correspondence | Decipherment |
 | :--- | :--- | :--- |
@@ -27,7 +33,7 @@ The 2023 research was not the first decipherment of the Babington Plot letters.
 Do not use a key from one correspondence to explain another without evidence
 that the same system and settings were used.
 
-### Two distinct correspondence timelines
+### Two Distinct Correspondence Timelines
 
 The diagram separates the **1586 Babington Plot correspondence** from the
 **1578–1584 letters** deciphered by researchers in 2023. They are different
@@ -50,7 +56,8 @@ flowchart LR
 
 *Case comparison based on [the British Library's account of the Babington channel](https://www.bl.uk/stories/blogs/posts/the-gallows-letter), [The National Archives' cipher-sheet description](https://www.nationalarchives.gov.uk/education/teaching-resources/elizabeth-i-monarchy-part-two/), and the [2023 Cryptologia research](https://doi.org/10.1080/01611194.2022.2160677). The diagram is a timeline aid, not an independent archival reconstruction.*
 
-## How the cipher family works
+<a id="how-the-cipher-family-works"></a>
+## 🔐 How The Cipher Family Works
 
 A **nomenclator** combines letter substitution with code entries for whole
 words or names. This describes the mixed letter-and-name structure visible
@@ -73,7 +80,8 @@ special rules. This guide deliberately does not invent a historical alphabet.
 For the Babington correspondence specifically, the British Library article
 includes an image of a cipher bearing Babington's signed acknowledgment. [2]
 
-## The Babington Plot and Thomas Phelippes
+<a id="the-babington-plot-and-thomas-phelippes"></a>
+## 🔐 The Babington Plot & Thomas Phelippes
 
 In 1586, Walsingham's network controlled a concealed correspondence channel
 using beer barrels. Letters were intercepted, opened, deciphered, resealed,
@@ -89,7 +97,8 @@ sent to Babington was burned. [2]
 Mary was tried for treason in October 1586 and executed at Fotheringhay
 on 8 February 1587. [3]
 
-### What we can and cannot infer about the attack
+<a id="what-we-can-and-cannot-infer-about-the-attack"></a>
+### What We Can & Cannot Infer About The Attack
 
 The archival accounts establish interception and Phelippes's decipherment.
 They do not provide a complete, reproducible record of each statistical step
@@ -97,7 +106,8 @@ he used. Frequency analysis, repeated patterns, cribs, and codebook inference
 are useful ways to study this cipher family, but the teaching workflow below
 is not a claim to reproduce his exact historical procedure.
 
-## A modern analysis workflow for this kind of document
+<a id="a-modern-analysis-workflow-for-this-kind-of-document"></a>
+## 📝 A Modern Analysis Workflow For This Kind Of Document
 
 1. **Identify the document and version.** Record the archive reference, date,
    language hypothesis, and whether the image is an original, copy, key,
@@ -124,7 +134,8 @@ This workflow is an original teaching synthesis. For the mathematical tools,
 see [Cryptanalysis](cryptanalysis.md) and the
 [Deciphering Workbook](deciphering-workbook.md).
 
-## Original practice example
+<a id="original-practice-example"></a>
+## 🏋️ Original Practice Example
 
 **This miniature system is invented for this guide. It is not Mary's actual
 cipher, a historical quotation, or a reconstruction of a surviving letter.**
@@ -169,7 +180,8 @@ The message is too short to justify reliable frequency-only recovery.
 name. The ciphertext can still be perfectly well-formed. Syntax and successful
 decoding alone do not authenticate the intended sender or the original message.
 
-## The letters deciphered in 2023
+<a id="the-letters-deciphered-in-2023"></a>
+## 🔐 The Letters Deciphered In 2023
 
 Lasry, Biermann, and Tomokiyo published *Deciphering Mary Stuart's lost letters
 from 1578–1584* in *Cryptologia* in February 2023. Their work concerns documents
@@ -183,7 +195,8 @@ counterexample to the idea that every old cipher falls instantly to a frequency
 counter. Recognizing symbols, testing language hypotheses, and resolving
 historical references matter alongside automated search. [5]
 
-## Lessons for modern security
+<a id="lessons-for-modern-security"></a>
+## 🛡️ Lessons For Modern Security
 
 These are present-day interpretations, not claims that Tudor correspondents
 used modern security terminology:
@@ -199,7 +212,8 @@ Encryption alone does not answer all five questions. Continue with
 [Applied Cryptography](../applied-crypto.md) for modern authenticated encryption,
 key management, and protocol guidance.
 
-## Sources and further reading
+<a id="sources-and-further-reading"></a>
+## 📚 Sources & Further Reading
 
 1. The National Archives,
    [Ciphers used by Mary Queen of Scots](https://www.nationalarchives.gov.uk/education/resources/elizabeth-monarchy/ciphers-used-by-mary-queen-of-scots/).
@@ -216,6 +230,13 @@ key management, and protocol guidance.
 5. Nils Kopal, CrypTool,
    [Report on the Mary Stuart decipherment](https://www.cryptool.org/en/posts/marystuartciphers/),
    7 February 2023. Includes a link to George Lasry's research talk.
+
+## 📎 See Also
+
+- [Cipher Types & A Practical Deciphering Workbook](deciphering-workbook.md)
+- [Cryptanalysis](cryptanalysis.md)
+- [Applied Cryptography](../applied-crypto.md)
+- [Military Ciphers & Codes: Enigma, Lorenz, PURPLE, SIGABA & More](military-ciphers.md)
 
 ---
 

@@ -1,4 +1,4 @@
-# BGP — Border Gateway Protocol
+# 🌐 BGP — Border Gateway Protocol
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how BGP sessions exchange routes, and what to look for in a capture.
 
 Path-vector routing between autonomous systems, and increasingly inside data centers. Sessions are explicit, long-lived TCP connections.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | Value |
 |---|---|
@@ -21,7 +28,8 @@ Path-vector routing between autonomous systems, and increasingly inside data cen
 | Authentication | TCP MD5 (RFC 2385) or TCP-AO (RFC 5925) |
 | Standards | RFC 4271, RFC 4760 (multiprotocol), RFC 6793 (4-byte AS), RFC 8212 (default deny for eBGP) |
 
-## Message Header
+<a id="message-header"></a>
+## 🌐 Message Header
 
 ```text
  0                   1                   2                   3
@@ -72,7 +80,8 @@ Offset  Bytes  Field
 | 5 | Finite state machine error |
 | 6 | Cease (subcodes include maximum prefixes reached and administrative shutdown) |
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -91,7 +100,8 @@ Offset  Bytes  Field
 
 Sessions protected with TCP MD5 or TCP-AO still dissect as BGP. A SYN that is silently ignored when everything else looks right is the usual sign of a key mismatch.
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - Use the session state to decide where to look. Active means fix reachability and filters before touching BGP configuration: [routing playbook](../troubleshooting/routing.md).
 - Read the NOTIFICATION. It names the error, and the side that sent it is the side that objected.
@@ -106,6 +116,11 @@ Sessions protected with TCP MD5 or TCP-AO still dissect as BGP. A SYN that is si
 - [IANA BGP parameters](https://www.iana.org/assignments/bgp-parameters/bgp-parameters.xhtml)
 - [FRRouting BGP documentation](https://docs.frrouting.org/en/latest/bgp.html)
 - [Wireshark BGP display filter reference](https://www.wireshark.org/docs/dfref/b/bgp.html)
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
+- [Routing Troubleshooting Playbook](../troubleshooting/routing.md)
 
 ---
 

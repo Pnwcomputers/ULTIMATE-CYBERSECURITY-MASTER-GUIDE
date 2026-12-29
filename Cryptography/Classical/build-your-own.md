@@ -2,6 +2,8 @@
 
 _Last reviewed: 2026-11-20_
 
+**⚡ Jump to:** [Design Checklist For Your Own Leet/Symbol Alphabet](#️-design-checklist-for-your-own-leetsymbol-alphabet)
+
 > [!IMPORTANT]
 > **Historical and educational content.** Nothing in this section is secure for real
 > data. For protecting information, use the modern algorithms in
@@ -9,14 +11,16 @@ _Last reviewed: 2026-11-20_
 
 [← Classical Ciphers](ciphers.md) · [🏠 Classical Index](README.md) · [Cryptanalysis →](cryptanalysis.md)
 
+## 🎯 Purpose
+
+Design your own substitution alphabet or classical cipher, for learning and puzzles.
+
 Construction methods, keyed alphabets, homophonic substitution, and a design checklist.
-
----
-
 
 Every alphabet in this guide is built from one or more of the methods below. Combine them to create your own.
 
-## Construction Methods
+<a id="construction-methods"></a>
+## 🛠️ Construction Methods
 
 | Method | How it works | Example |
 | :--- | :--- | :--- |
@@ -30,7 +34,8 @@ Every alphabet in this guide is built from one or more of the methods below. Com
 | **Binary/steganographic** | Two states hide five bits per letter | Baconian (bold/italic, upper/lower) |
 | **Layering** | Apply two or more methods in sequence | Atbash, then leet |
 
-## Keyed (Keyword) Alphabet
+<a id="keyed-keyword-alphabet"></a>
+## 🔐 Keyed (Keyword) Alphabet
 
 Write a keyword, drop repeated letters, then append the remaining letters of the alphabet in order. With keyword **ZEBRAS**:
 
@@ -44,11 +49,13 @@ Write a keyword, drop repeated letters, then append the remaining letters of the
 
 `ATTACK AT DAWN` → `ZQQZBH ZQ RZVK`
 
-## Homophonic Substitution
+<a id="homophonic-substitution"></a>
+## 🔐 Homophonic Substitution
 
 The weakness of every one-for-one alphabet is that it preserves letter frequency (see [Breaking Simple Substitution](cryptanalysis.md#breaking-simple-substitution)). Homophonic ciphers counter this by giving common letters multiple symbols in proportion to their frequency. For example, `E` (≈13%) might get 13 different symbols while `Z` gets one. The ciphertext frequency then looks nearly flat.
 
-## Design Workflow
+<a id="design-workflow"></a>
+## 🏗️ Design Workflow
 
 ```mermaid
 flowchart TD
@@ -65,7 +72,8 @@ flowchart TD
 
 *The flow summarizes the checklist below. It describes reliable decoding and display, not cryptographic security.*
 
-## Design Checklist for Your Own Leet/Symbol Alphabet
+<a id="design-checklist-for-your-own-leetsymbol-alphabet"></a>
+## ☑️ Design Checklist For Your Own Leet/Symbol Alphabet
 
 1. **Reversibility:** Can every symbol be decoded to exactly one letter? `1` meaning both `I` and `L` (and `|3` vs `13`) creates ambiguity. That is acceptable for leet, but not for a cipher.
 2. **Tokenization:** Multi-character symbols (`|-|`, `|\/|`) need separators, or a decoder cannot tell where one letter ends.

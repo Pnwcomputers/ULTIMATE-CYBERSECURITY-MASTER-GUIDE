@@ -1,18 +1,17 @@
-# Domain Persistence
+# ⚔️ Domain Persistence
 
-**Purpose:** Once Domain Admin (or equivalent) is achieved, this checklist covers ways to keep that access alive through password rotations, incident response, and partial remediation - response may range from targeted remediation and credential rotation to forest recovery, depending on the compromised material, scope, trusted backups, and specialist incident assessment. A full rebuild is not an automatic requirement. See [Microsoft's forest recovery guidance](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-determine-how-to-recover). Every item here is specifically an AD-native persistence mechanism, not a general Windows backdoor.
+**⚡ Jump to:** [Checklist](#️-checklist)
 
-**Function:** Entries span a spectrum of stealth and durability: Golden Certificate and Golden Ticket forge Kerberos trust material directly from the krbtgt/CA keys, surviving individual password resets; AdminSDHolder and machine account abuse hijack legitimate AD protection mechanisms to silently maintain privileged group membership; Shadow Credentials and Diamond Ticket are additional paths defenders should inventory; detectability depends on implementation, telemetry, and environment, so validate detection notes against your own lab and data.
+## 🎯 Purpose
 
-**Goal:** Help defenders inventory domain persistence paths and validate recovery coverage. In an explicitly approved exercise, simulate only the minimum needed to test detection and remediation, preferably in an isolated lab or dedicated test domain, with a documented rollback and cleanup check.
+Once Domain Admin (or equivalent) is achieved, this checklist covers ways to keep that access alive through password rotations, incident response, and partial remediation - response may range from targeted remediation and credential rotation to forest recovery, depending on the compromised material, scope, trusted backups, and specialist incident assessment. A full rebuild is not an automatic requirement. See [Microsoft's forest recovery guidance](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-determine-how-to-recover). Every item here is specifically an AD-native persistence mechanism, not a general Windows backdoor.
 
-**When & how to use this:** Use once you already hold Domain Admin or equivalent rights, as the natural next step after [Domain Escalation](./Domain-Escalation.md). For a red-team exercise, use an isolated lab or a specifically approved simulation with explicit target, technique, duration, rollback, and cleanup criteria. Do not treat deployment of multiple live persistence mechanisms as a default test step. During defensive work, use this as your "did we actually get all of it" checklist after any AD compromise.
+## 📋 When To Use
 
-![Persistence control validation workflow: define scope, simulate one approved mechanism, observe controls, then remove it and verify restoration](../assets/diagrams/authorized-persistence-validation.svg)
+Use once you already hold Domain Admin or equivalent rights, as the natural next step after [Domain Escalation](./Domain-Escalation.md). For a red-team exercise, use an isolated lab or a specifically approved simulation with explicit target, technique, duration, rollback, and cleanup criteria. Do not treat deployment of multiple live persistence mechanisms as a default test step. During defensive work, use this as your "did we actually get all of it" checklist after any AD compromise.
 
-#### 📖 Full deep-dive with detection/defense guidance: [Tradecraft/active-directory.md](../Tradecraft/active-directory.md)
-#### 📄 PDF references: [AD_Attacks_.pdf](../PDF/AD_Attacks_.pdf) · [AD_Post_Exploitation.pdf](../PDF/AD_Post_Exploitation.pdf)
----
+## ☑️ Checklist
+
 | Code | Technique | MITRE ATT&CK |
 |------|-----------|---------------|
 | DP-01 | [Golden Certificate](https://pentestlab.blog/2021/11/15/golden-certificate/) | [T1649 — Steal or Forge Authentication Certificates](https://attack.mitre.org/techniques/T1649/) |
@@ -25,7 +24,29 @@
 
 “Not mapped here” means this checklist does not assign a direct ATT&CK technique ID; it does not mean the behavior is harmless or absent from every ATT&CK analysis.
 
----
+## ⚙️ Function
+
+Entries span a spectrum of stealth and durability: Golden Certificate and Golden Ticket forge Kerberos trust material directly from the krbtgt/CA keys, surviving individual password resets; AdminSDHolder and machine account abuse hijack legitimate AD protection mechanisms to silently maintain privileged group membership; Shadow Credentials and Diamond Ticket are additional paths defenders should inventory; detectability depends on implementation, telemetry, and environment, so validate detection notes against your own lab and data.
+
+![Persistence control validation workflow: define scope, simulate one approved mechanism, observe controls, then remove it and verify restoration](../assets/diagrams/authorized-persistence-validation.svg)
+
+## 🏆 Goal
+
+Help defenders inventory domain persistence paths and validate recovery coverage. In an explicitly approved exercise, simulate only the minimum needed to test detection and remediation, preferably in an isolated lab or dedicated test domain, with a documented rollback and cleanup check.
+
+<a id="related-files"></a>
+## 📎 See Also
+
+<a id="-full-deep-dive-with-detectiondefense-guidance-tradecraftactive-directorymd"></a>
+
+**📖 Full deep-dive with detection/defense guidance:** [Tradecraft/active-directory.md](../Tradecraft/active-directory.md)
+
+<a id="-pdf-references-ad_attackspdf--ad_post_exploitationpdf"></a>
+
+**📄 PDF references:** [AD_Attacks_.pdf](../PDF/AD_Attacks_.pdf) · [AD_Post_Exploitation.pdf](../PDF/AD_Post_Exploitation.pdf)
+
+- [README.md](README.md) - Checklists section index
+- [Persistence Checklist](./Persistence.md)
 
 <div align="center">
 
@@ -48,10 +69,6 @@
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-<a id="related-files"></a>
-## 📎 See Also
-- [README.md](README.md) - Checklists section index
-- [Persistence Checklist](./Persistence.md)
 
 ---
 

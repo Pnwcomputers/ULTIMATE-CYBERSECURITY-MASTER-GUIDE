@@ -1,27 +1,31 @@
-# 🚀 Practical AI Prompting: Techniques, Evaluation, and Limits
+# 🚀 Practical AI Prompting: Techniques, Evaluation & Limits
 
 _Last reviewed: 2026-11-20_
 
-A practical reference for writing and evaluating prompts. Prompt techniques are starting points: test them against the actual model, task, and failure cases. The official vendor references below change over time; check them before applying platform-specific behavior.
+**⚡ Jump to:** [4. Platform-Specific Quick Tips](#-4-platform-specific-quick-tips) · [10. Final Prompt Health & Ethics Checklist](#-10-final-prompt-health--ethics-checklist)
 
 > [!IMPORTANT]
 > For long-running or consequential work, use [AI Usage and Interaction](ai-usage-interaction-guide.md), [Project and Agent Workflows](agent-project-workflows.md), [Independent Fact-Checking and AI Audits](verification-and-ai-audits.md), and [Projects, Notebooks, GPTs and Plugins](ai-workspaces-notebooks-and-assistants.md). Prompt wording cannot guarantee accuracy, security or execution.
 
 ## 🎯 Purpose
+
 Platform-neutral prompting techniques, reusable templates, and evaluation guidance. Distinct from the OpenClaw `use_cases.md` and `agent_skill_config.md`, which focus on security workflows. Techniques still vary by model and task.
 
+A practical reference for writing and evaluating prompts. Prompt techniques are starting points: test them against the actual model, task, and failure cases. The official vendor references below change over time; check them before applying platform-specific behavior.
+
 ## ⚙️ Function
+
 The guide moves from official references through task framing, structured inputs, multimodal requests, reusable templates, and a debugging/evaluation loop. Prompt edits alone cannot repair missing permissions, weak evidence, or unsuitable models.
 
 ## 🏆 Goal
+
 Have ready-to-use prompt templates and debugging techniques on hand so you're not re-deriving prompt structure from scratch for every new task or AI tool.
 
 ## 📋 When To Use
+
 - Writing a system prompt for a new AI agent or workflow (Section 3's reusable task template)
 - An AI response is hallucinating, being lazy, or making logic errors (Section 7's debugging protocol)
 - Working across multiple LLM platforms and needing to know which tactics apply where (Section 4)
-
----
 
 ## 📚 1. Core Documentation & Resources
 
@@ -40,8 +44,6 @@ Official platform guidance: [Anthropic prompt engineering](https://platform.clau
 ### 🛠️ Community Standards
 - [Fabric (Daniel Miessler)](https://github.com/danielmiessler/Fabric) - A systematic approach to "Patterns" and identity-based prompting.
 
----
-
 ## 🧠 2. Advanced Prompting Strategies
 
 ### 🏗️ Tool-Assisted Prompting
@@ -50,14 +52,14 @@ A prompt can describe a bounded workflow, but the host controls whether tools ar
 - **Preview and approval:** Ask for a preview before consequential changes; enforce authorization and approval in the host.
 - **Checkable plan:** Request a short plan or progress summary when useful, then verify actual tool results.
 
-### ⛓️ Reasoning Summaries and Verification
+<a id="️-reasoning-summaries-and-verification"></a>
+### ⛓️ Reasoning Summaries & Verification
 - Ask for a concise answer, key assumptions, supporting evidence, and important unknowns. Do not request private reasoning transcripts.
 - For verification, extract claims that can be checked, compare them with primary sources or independent tools, and revise the answer to reflect conflicts and gaps.
 - A model checking its own draft can catch some errors, but it is not independent verification.
 
----
-
 ## 🛠️ 3. Reusable Task Prompt Template
+
 *Adapt this template to the instruction or task fields your platform provides. Field names and precedence vary by host.*
 
 ```text
@@ -80,7 +82,6 @@ Your goal is to provide high-utility, accurate, and concise responses.
 3. VERIFICATION: State tests, evidence, uncertainty and required approvals.
 
 ```
----
 
 ## 📝 4. Platform-Specific Quick Tips
 
@@ -91,18 +92,18 @@ Your goal is to provide high-utility, accurate, and concise responses.
 | **Gemini** | **Source grounding** | Ask it to use supplied sources and identify gaps; verify source coverage and claims independently. |
 | **Fabric** | **Patterns** | Uses headers like `# IDENTITY` to give the model a clear structural roadmap. |
 
----
+<a id="-5-prompt-clarity-and-context"></a>
+## 🧠 5. Prompt Clarity & Context
 
-## 🧠 5. Prompt Clarity and Context
 Two practical considerations can improve clarity, but neither is a guarantee:
 
 * **Role and context:** A role label can set a useful perspective or format, but it does not establish expertise or make claims reliable.
 * **Long-context placement:** Models and tasks can differ in how they use information across a long input. Put important constraints where the platform recommends and evaluate placement with representative cases.
 * **Instruction placement:** Put stable behavioral rules in the host's supported instruction layer and keep task-specific context close to its data. Position alone is no guarantee.
 
----
+<a id="️-6-image-and-audio-requests"></a>
+## 🖼️ 6. Image & Audio Requests
 
-## 🖼️ 6. Image and Audio Requests
 Image and audio inputs vary by model, interface, and task. State the question, relevant regions or time ranges, and required output; verify important transcriptions or interpretations against the media.
 
 ### Vision Prompting (Image Analysis)
@@ -112,9 +113,8 @@ Image and audio inputs vary by model, interface, and task. State the question, r
 ### Voice & Audio Prompting
 * **Voice output:** State tone, pace, and pauses when supported by the interface, then listen to the result; voice controls differ by product.
 
----
-
 ## 🛠️ 7. The "Prompt Debugging" Protocol
+
 Even the best prompts can fail. Fix a hallucinating or stubborn AI with these three steps:
 
 | Symptom | Diagnosis | Treatment |
@@ -123,9 +123,8 @@ Even the best prompts can fail. Fix a hallucinating or stubborn AI with these th
 | **Incomplete work** | Missing scope or acceptance criteria | Define a bounded deliverable, required sections, and verifiable completion criteria. |
 | **Logic errors** | Reasoning or calculation not checked | Recalculate with a suitable independent method, such as a calculator or test case; a self-review prompt is only a weak check. |
 
----
-
 ## 🏗️ 8. Advanced Structural Patterns
+
 Beyond Fabric, there are specific "architectures" you can use to build your prompts.
 
 ### The "Chain of Density" (For Summarization)
@@ -140,9 +139,8 @@ This is a drafting aid; check coverage against the source.
 Instead of asking for an answer, ask the AI to teach you.
 > “I want to learn [Topic]. Do not give me the answer. Ask me a series of questions, one at a time, to help me derive the answer myself. Start with the most basic concept.”
 
----
-
 ## 📝 9. High-Assurance Task Template
+
 *Use for higher-risk work with independent validation. No prompt guarantees zero errors.*
 
 ```markdown
@@ -171,6 +169,7 @@ A successful response will be:
 Begin.
 
 ```
+
 ## ✅ 10. Final Prompt Health & Ethics Checklist
 
 - [ ] **Positive Framing:** Told the AI what *to do* instead of what *not* to do.
@@ -180,9 +179,8 @@ Begin.
 - [ ] **Data minimization:** Remove unnecessary personal or sensitive data; follow the data classification, authorization, and provider rules that apply.
 - [ ] **Verify output:** Check consequential or unfamiliar claims against suitable primary sources, tests, or qualified reviewers.
 
----
-
-## 11. When a Prompt Is Not Enough
+<a id="11-when-a-prompt-is-not-enough"></a>
+## 🤖 11. When A Prompt Is Not Enough
 
 A strong prompt defines the task, but **context, tools, permissions, schema enforcement and evidence** determine whether an AI workflow is safe to operate.
 
@@ -204,7 +202,7 @@ A strong prompt defines the task, but **context, tools, permissions, schema enfo
 | Retrieved text overrides instructions | Data/instruction separation and enforced policy | [Agent Security](agent-threat-modeling-and-security.md) |
 | AI says a task is finished without proof | Tool traces plus independent milestone acceptance | [Observability](ai-observability-and-auditing.md) · [Milestones](milestones-and-acceptance-criteria.md) |
 
-### Prompt for a Safe Tool-Assisted Task
+### Prompt For A Safe Tool-Assisted Task
 
 ```text
 MISSION: [One measurable outcome].
@@ -221,6 +219,7 @@ A prompt can request these controls; the host application and service integratio
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - AI/ section index
 - [OpenClaw/use_cases.md](OpenClaw/use_cases.md) - Security-domain prompt examples that apply these techniques
 - [OpenClaw/agent_skill_config.md](OpenClaw/agent_skill_config.md) - Agent persona/system prompts built using the reusable task template here

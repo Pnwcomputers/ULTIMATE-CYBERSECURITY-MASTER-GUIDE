@@ -1,12 +1,17 @@
-# Hermes Agent Learning, Model Routing & Weight Training
+# 🎓 Hermes Agent Learning, Model Routing & Weight Training
+
+**⚡ Jump to:** [6. Initial Office/Lab Checklist](#️-6-initial-officelab-checklist)
 
 [AI Hub](README.md) · [Model Routing](model-routing-and-cost-management.md) · [Unsloth Training](unsloth-model-training.md) · [Hugging Face](hugging-face-guide.md) · [Agent Evaluation](ai-evaluation-and-regression-testing.md)
 
-**Purpose:** Teach a Nous Research Hermes Agent repeatable, evidence-based IT and defensive cybersecurity workflows, configure appropriate model roles, and prepare validated training data if adapting the underlying model is justified.
-
 **Evidence status:** Official Hermes documentation and the linked training framework references consulted on 2026-12-22. Commands and configuration shapes below are documentation-reviewed examples, not executed against a particular Hermes installation or GPU. Record the installed Hermes release/commit and model IDs; check the matching release's command help and docs before applying changes. Features can vary between releases and surfaces.
 
-## 1. Agent Learning Versus Model Weight Training
+## 🎯 Purpose
+
+Teach a Nous Research Hermes Agent repeatable, evidence-based IT and defensive cybersecurity workflows, configure appropriate model roles, and prepare validated training data if adapting the underlying model is justified.
+
+<a id="1-agent-learning-versus-model-weight-training"></a>
+## 🎓 1. Agent Learning Versus Model Weight Training
 
 Hermes Agent is an orchestration application that connects to inference models, including locally served models; it is distinct from Nous Research's Hermes model family. An agent can improve its behavior through saved context, tools and procedures without retraining a language model.
 
@@ -31,7 +36,8 @@ Hermes Agent is an orchestration application that connects to inference models, 
 
 Sources: [Hermes Agent project](https://github.com/NousResearch/hermes-agent) · [Hermes Skills](https://hermesagent.com/docs/user-guide/features/skills) · [Hermes Memory](https://hermesagent.com/docs/user-guide/features/memory) · [Hermes Context Files](https://hermesagent.com/docs/user-guide/features/context-files) · [Hugging Face PEFT](https://huggingface.co/docs/transformers/peft) · [TRL SFT](https://huggingface.co/docs/trl/sft_trainer).
 
-## 2. Safe Setup & Learning Controls
+<a id="2-safe-setup--learning-controls"></a>
+## ⚠️ 2. Safe Setup & Learning Controls
 
 1. Identify the active instance/profile, installed version, model provider, exact model ID and runtime/tool permissions. Save the nonsecret portion of the configuration and maintain a secure backup of the active profile before experimenting.
 2. Establish a dedicated lab workspace containing synthetic or licensed, sanitized examples; exclude customer records, credentials, API keys, network captures with private data, and nonpublic material. Avoid uploading data to a provider without approval.
@@ -53,7 +59,8 @@ For skill proposals, inspect the diff with `/skills diff <id>`, then use `/skill
 
 Current reference: [Skills & Write Approval](https://hermesagent.com/docs/user-guide/features/skills) · [Memory Explained](https://hermesagent.com/docs/getting-started/memory-explained) · [Slash Commands](https://hermesagent.com/docs/reference/slash-commands) · [Security](https://hermesagent.com/docs/user-guide/security).
 
-## 3. Teach the Agent With /learn, /refine & Instructions
+<a id="3-teach-the-agent-with-learn-refine--instructions"></a>
+## 🎓 3. Teach The Agent With /learn, /refine & Instructions
 
 The documented `/learn` command asks Hermes to convert an identified source or demonstrated procedure into a skill. It may use its configured tools to fetch or read material and persist a skill; restrict tool permissions and use approved sources. `/refine` asks the background review process to capture useful lessons from the current conversation, while `/review` evaluates a work product and is not a learning command. The current reference describes the reviewer as having broad privileges; use an isolated read-only test environment if using it, and never rely on a prompt alone to constrain tools.
 
@@ -136,7 +143,8 @@ is missing. Do not perform any external or system-changing action.
 
 Compare the candidate against a rubric written before training. Test similar but nonidentical examples. If a learned skill is defective, reject the pending proposal or revert the reviewed change from backup; rerun the regression set before re-enabling it. Do not treat accumulating more memory as progress.
 
-## 4. Weight Model Roles & Configure Hybrid Routing
+<a id="4-weight-model-roles--configure-hybrid-routing"></a>
+## 👥 4. Weight Model Roles & Configure Hybrid Routing
 
 Here, assigning a model greater influence means **choosing roles, acceptance criteria or an externally calculated routing score**, not changing its neural weights. Use [Model Orchestration Patterns](model-routing-and-cost-management.md#model-orchestration-patterns) to compare single-model, strong-first, lightweight-first and hybrid policies.
 
@@ -174,7 +182,8 @@ Hermes also documents [Mixture of Agents](https://hermesagent.com/docs/user-guid
 
 **Example external routing score:** after privacy, permission, latency-budget and minimum-quality gates, an operator might score eligible models using 70% validated task correctness, 20% normalized cost efficiency and 10% normalized latency efficiency, each on a 0–1 scale where higher is better. These arbitrary example weights are not Hermes config keys or a recommended universal setting. Adjust to your workload, freeze the scoring rubric before evaluation, and keep high-risk verification and mandatory constraints outside the weighted sum. If no model passes the hard gates, stop.
 
-## 5. From Hermes Trajectories to Actual Weight Training
+<a id="5-from-hermes-trajectories-to-actual-weight-training"></a>
+## 🎓 5. From Hermes Trajectories To Actual Weight Training
 
 The [Hermes Batch Processing](https://hermesagent.com/docs/user-guide/features/batch-processing) and [Trajectory Format](https://hermesagent.com/docs/developer-guide/trajectory-format) documentation describe a batch runner generating JSONL conversations and a programmatic trajectory-saving mechanism. The ordinary chat CLI does not expose the trajectory-saving flag described for the developer runner. Collection creates data, **not a trained model**. A conversation marked complete does not prove that the answer was correct.
 
@@ -245,7 +254,8 @@ Useful task families for this guide:
 
 Use [AI Evaluation & Regression Testing](ai-evaluation-and-regression-testing.md) to build the held-out test suite and [Verification & AI Audits](verification-and-ai-audits.md) to distinguish source checks, actual runtime results and acceptance.
 
-## 6. Initial Office/Lab Checklist
+<a id="6-initial-officelab-checklist"></a>
+## ☑️ 6. Initial Office/Lab Checklist
 
 - [ ] Inventory Hermes version, available models, provider policies and configured tools; back up the lab profile.
 - [ ] Enable and test memory/skill approval and test user-facing commands in the installed version.

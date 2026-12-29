@@ -1,8 +1,15 @@
-# Foundational Books & Historical Incident Comparisons
+# 🕰️ Foundational Books & Historical Incident Comparisons
 
 _Reviewed: 2026-12-16. Comparative study prompts grounded in publisher descriptions, institutional records and existing case studies; not complete reviews of every book._
 
-## Fiction, Textbooks and Evidence
+**⚡ Jump to:** [Comparative Study Procedure](#-comparative-study-procedure)
+
+## 🎯 Purpose
+
+Compare the fiction with documented incidents and textbooks, so readers can separate story from evidence.
+
+<a id="fiction-textbooks-and-evidence"></a>
+## 🧾 Fiction, Textbooks & Evidence
 
 | Work | Contribution | How To Read With Stealing the Network |
 |---|---|---|
@@ -14,7 +21,8 @@ _Reviewed: 2026-12-16. Comparative study prompts grounded in publisher descripti
 
 These are reading recommendations based on scope and publisher/author descriptions. They are not claims that the books cite one another or that the same procedures appear in each.
 
-## Compare With Documented Incidents
+<a id="compare-with-documented-incidents"></a>
+## 🚨 Compare With Documented Incidents
 
 ![Evidence comparison: fictional scenario, primary incident evidence and current guidance feed a bounded control hypothesis and validation](../../assets/diagrams/stn-evidence-comparison.svg)
 
@@ -29,7 +37,8 @@ These are reading recommendations based on scope and publisher/author descriptio
 
 These are comparisons of defensive lessons, not evidence that any fictional story describes those incidents. Use the event date separately from report publication date. Attribution requires evidence beyond a source IP, account or software name.
 
-## Comparative Study Procedure
+<a id="comparative-study-procedure"></a>
+## 🎓 Comparative Study Procedure
 
 1. Identify the fictional scenario and write one bounded security hypothesis.
 2. Read a foundational reference to establish the relevant protocol or design principle.

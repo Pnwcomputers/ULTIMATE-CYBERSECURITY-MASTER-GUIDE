@@ -1,24 +1,27 @@
-# Offline Canary Detection Evidence Validator
-
-**Section index:** [Technical Documentation](README.md)
+# 🧾 Offline Canary Detection Evidence Validator
 
 _Introduced November 11, 2026. This is an **evidence comparison tool**, **not** an attack engine, Wazuh emulator, SIEM connection, or hardware certification._
 
+**Section index:** [Technical Documentation](README.md)
+
 **Canonical reference:** [Detection Engineering Labs](../IncidentResponse/DetectionEngineering/README.md) — engine-observed fixture results (Suricata, Wazuh logtest, Sigma, YARA-X) are recorded in each lab's evidence manifest. This page remains the reference for `tools/lab_detection_validator.py`, its input contracts and verdict semantics; lab evidence is not fed through this validator.
 
-## Purpose & When To Use
+<a id="purpose--when-to-use"></a>
+## 🎯 Purpose
 
 Use `tools/lab_detection_validator.py` to compare an investigator's **declared positive and benign-negative controls** against a small normalized telemetry/alert export. It does not issue network requests, run active tests, read real environments automatically or verify who created the input.
 
 The included fixture uses invented IDs and timestamps. It is safe for unit tests but **cannot** establish real endpoint/IDS coverage.
 
-## Evidence Levels & Live-Lab Verification
+<a id="evidence-levels--live-lab-verification"></a>
+## 🧾 Evidence Levels & Live-Lab Verification
 
 ![Comparison of synthetic fixture tests, imported unverified evidence, and conditionally verified live-lab results, including collection, native-rule, alert and negative-control gates](../assets/diagrams/detection-evidence-verification-gates.svg)
 
 *Conceptual evidence taxonomy.* The current tool only evaluates records supplied to it. **No real SIEM or EDR has been validated by the diagram or fixture.** A particular deployment may only be called verified when the source, event capture, actual backend evaluation, alert routing, benign control and independent review have been documented.
 
-## Run the Offline Demonstration
+<a id="run-the-offline-demonstration"></a>
+## 🚀 Run The Offline Demonstration
 
 From the repository root:
 
@@ -32,7 +35,8 @@ python3 -B tools/lab_detection_validator.py \
 
 **Expected fixture-only assessment:** one true positive and one true negative. `real_siem_validated` remains `false` by design, even when the evaluator accepts imported events. The CI suite verifies the command and strict negative, missing telemetry, duplicate and latency cases. It does not prove current Wazuh/Splunk/Elastic compatibility.
 
-## Input Contracts
+<a id="input-contracts"></a>
+## 💼 Input Contracts
 
 Both inputs are **JSONL** (one JSON object per nonblank line, with unique keys in each object). Never put credentials, names, IP addresses or real customer data in committed fixtures.
 
@@ -47,7 +51,8 @@ Use `--output` with a new path to save the report. The tool rejects an existing 
 
 The export adapter is **not included**. Collect a separately authorized test from an actual product, then transform it to this narrow schema **locally**. An imported file is `--evidence-origin imported-unverified` until its exporter, environment, engine version, hashes and alert mapping have been independently recorded.
 
-## Verdict Semantics
+<a id="verdict-semantics"></a>
+## 📌 Verdict Semantics
 
 | Verdict | Meaning | Caveat |
 |---|---|---|
@@ -59,7 +64,8 @@ The export adapter is **not included**. Collect a separately authorized test fro
 
 This strict validator rejects timezone-less or malformed timestamps, mismatched sources, unknown test IDs, missing paired controls, duplicate expected rule IDs, nonfinite latency limits and bad field types. A real SIEM export may contain **multiple legitimate telemetry records**; normalize/deduplicate them with an explicitly documented adapter and preserve originals privately. The tool does **not** implement full statistical detection precision, Wazuh correlation timing or event attribution.
 
-## Live-Lab Evidence Still Required For Issue #190
+<a id="live-lab-evidence-still-required-for-issue-190"></a>
+## 🧾 Live-Lab Evidence Still Required For Issue #190
 
 1. Obtain written authorization for a specific isolated canary/VM and note the change window, stop criteria, sensor location and rollback procedure.
 2. Capture product/OS/firmware versions, Git commit, actual rule revision, UTC time sync and cryptographic hashes of the test fixtures.

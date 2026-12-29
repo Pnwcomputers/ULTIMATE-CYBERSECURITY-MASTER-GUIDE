@@ -1,14 +1,18 @@
-# Offline Algorithm Labs: Pathfinding, Search, Detection & Data Integrity
+# 🧪 Offline Algorithm Labs: Pathfinding, Search, Detection & Data Integrity
+
+**⚡ Jump to:** [Reproducibility Checklist](#️-reproducibility-checklist)
 
 [Algorithm Index](./README.md) | [Lab Source Code](./labs/algorithm_lab.py)
 
-## Purpose & Scope
+<a id="purpose--scope"></a>
+## 🎯 Purpose
 
 These hands-on exercises use **synthetic data only**, the **Python 3 standard library**, and no network connections or privileged operations. The included source file is a teaching implementation, not a production router, SIEM, crypto library, or rate-limiting service.
 
 **Prerequisites:** Python 3.10+ and a local checkout of this repository. The script uses typing annotations and data structures from the standard library. No pip install is required.
 
-## Run The Exercises
+<a id="run-the-exercises"></a>
+## 🏋️ Run The Exercises
 
 From the repository root:
 
@@ -22,7 +26,8 @@ On a system where Python is invoked as **python** rather than **python3**, repla
 > [!NOTE]
 > **Validation status:** The exercises include self-contained unit tests and deterministic fixtures. They should be executed in CI or locally before merging; the presence of tests is not a claim that they have already run successfully.
 
-## Exercise 1: Dijkstra & A* On A Four-Node Network
+<a id="exercise-1-dijkstra--a-on-a-four-node-network"></a>
+## 🏋️ Exercise 1: Dijkstra & A* On A Four-Node Network
 
 Read [Graphs & Routing](./graphs-and-routing.md). The script stores a directed graph:
 
@@ -40,7 +45,8 @@ The table matches the explicit graph dictionary in the lab source.
 
 **Try:** Increase B → C from 1 to 10; rerun the tests. Which route is now optimal? Adjust the expected result deliberately and show both the path and total. Then test an unreachable destination. Do not change OSPF costs on a production router for this exercise.
 
-## Exercise 2: Binary Search & Ordered Records
+<a id="exercise-2-binary-search--ordered-records"></a>
+## 🏋️ Exercise 2: Binary Search & Ordered Records
 
 Read [Search & Indexing](./search-sorting-and-indexing.md). The lab implements a **lower-bound** binary search and compares it against Python's bisect_left:
 
@@ -54,7 +60,8 @@ expected lower-bound index = 1
 
 **Security application:** ordered asset identifiers, bounded lookup in a locally cached reference set, or locating the earliest event meeting a timestamp condition. In a production database, study the query plan and actual index rather than assuming it literally invokes this function.
 
-## Exercise 3: Sliding Windows & Baselines
+<a id="exercise-3-sliding-windows--baselines"></a>
+## 🏋️ Exercise 3: Sliding Windows & Baselines
 
 Read [Detection & Streaming](./detection-and-recommendations.md).
 
@@ -72,7 +79,8 @@ The event exactly at 0 has exited the window by time 10. This **open-left, close
 
 **Try:** Model an innocent scheduled backup that causes an event spike. Would the baseline alone justify an emergency block? It would not. Attach context and investigate false positives.
 
-## Exercise 4: Token Bucket Rate Limiting
+<a id="exercise-4-token-bucket-rate-limiting"></a>
+## 🏋️ Exercise 4: Token Bucket Rate Limiting
 
 A token bucket has a **refill rate** and a **burst capacity**.
 
@@ -80,7 +88,8 @@ Default fixture: capacity 2, rate 1 token/second. Two requests at time 0 are all
 
 **Try:** Increase capacity while keeping the rate constant. Observe that bursts become larger but sustained allowance stays bounded. Then model many users behind one NAT: why can a single-IP limiter block innocent requests? Review identity, distributed coordination and failure policy before transferring the idea to a production system.
 
-## Exercise 5: Compression & SHA-256
+<a id="exercise-5-compression--sha-256"></a>
+## 🏋️ Exercise 5: Compression & SHA-256
 
 The lab compresses a repeated **synthetic** byte string using Python zlib, checks that decompression returns identical bytes, and computes SHA-256. The test asserts that the repetitive input compresses smaller under this selected fixture.
 
@@ -88,7 +97,8 @@ The lab compresses a repeated **synthetic** byte string using Python zlib, check
 
 **Trust question:** If a threat actor controls both a download and its advertised digest, does a match prove the file came from a trustworthy publisher? **No.** See [Compression, Hashing & Cryptography](./compression-hashing-and-crypto.md) and [Applied Cryptography](../Cryptography/applied-crypto.md).
 
-## Exercise 6: Build A Detection Evaluation Table
+<a id="exercise-6-build-a-detection-evaluation-table"></a>
+## 🏋️ Exercise 6: Build A Detection Evaluation Table
 
 Without accessing any real user or client logs, invent 1,000 events: 10 positive and 990 negative. Suppose a detector finds 9 positives but also flags 20 negatives. Compute:
 
@@ -100,7 +110,8 @@ Without accessing any real user or client logs, invent 1,000 events: 10 positive
 
 This illustrates how base rate affects operator workload even when recall is high. Change the threshold in your hypothetical detector; record precision, recall, operating costs and missed detections.
 
-## Visual Review & Further Learning
+<a id="visual-review--further-learning"></a>
+## 🎓 Visual Review & Further Learning
 
 | Diagram | What To Check |
 |---|---|
@@ -113,7 +124,8 @@ This illustrates how base rate affects operator workload even when recall is hig
 
 For deeper security-specific comparisons, read [Cryptographic Algorithm Parallels](./cryptography-parallels.md).
 
-## Reproducibility Checklist
+<a id="reproducibility-checklist"></a>
+## ☑️ Reproducibility Checklist
 
 - Record interpreter version (**python3 --version**) and exact commit SHA.
 - Run the included tests on a clean checkout; archive success/failure output.
@@ -123,7 +135,8 @@ For deeper security-specific comparisons, read [Cryptographic Algorithm Parallel
 - Keep test data private, synthetic and clearly labeled; do not introduce production secrets.
 - Require review and rollback controls before turning a toy score into a blocking rule.
 
-## Extension Ideas
+<a id="extension-ideas"></a>
+## 🗺️ Extension Ideas
 
 | Extension | What You Would Measure |
 |---|---|

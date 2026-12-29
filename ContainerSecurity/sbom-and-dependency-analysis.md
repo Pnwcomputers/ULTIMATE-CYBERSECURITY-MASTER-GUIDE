@@ -5,35 +5,36 @@ _Last reviewed: 2026-11-28 (Syft and Grype behaviour observed in [supply-chain l
 **Prerequisites:** [Container security](containers.md) · [Software supply-chain assessment](software-supply-chain-assessment.md) · [Glossary](../GLOSSARY.md).
 
 ## 🎯 Purpose
+
 Explain how to produce a Software Bill of Materials (SBOM), check that it is usable, match it against vulnerability data, and record what the match does and does not prove.
 
 ## ⚙️ Function
+
 Covers the two common SBOM formats (SPDX and CycloneDX), generating them with [Syft](https://github.com/anchore/syft), matching them with [Grype](https://github.com/anchore/grype), the limits of version-based matching, reachability analysis, and Vulnerability Exploitability eXchange (VEX) statements.
 
 ## 🏆 Goal
+
 Let a reader generate a reproducible SBOM for a pinned artifact, gate a pipeline on vulnerability severity without mistaking a tool error for a clean scan, and document exceptions with VEX instead of silent ignores.
 
 ## 📋 When To Use
+
 - Building or reviewing an SBOM step in CI
 - Triaging a vulnerability scan of a container image or source tree
 - Deciding whether a reported CVE needs a fix, a VEX statement, or more analysis
 
----
-
 ## 📑 Table Of Contents
 
-- [SBOM Formats](#sbom-formats)
-- [Generating SBOMs With Syft](#generating-sboms-with-syft)
-- [Checking An SBOM Before You Trust It](#checking-an-sbom-before-you-trust-it)
-- [Vulnerability Matching With Grype](#vulnerability-matching-with-grype)
-- [Limits Of Version Matching](#limits-of-version-matching)
-- [Reachability Analysis](#reachability-analysis)
-- [VEX: Recording Exploitability Decisions](#vex-recording-exploitability-decisions)
+- [SBOM Formats](#-sbom-formats)
+- [Generating SBOMs With Syft](#-generating-sboms-with-syft)
+- [Checking An SBOM Before You Trust It](#-checking-an-sbom-before-you-trust-it)
+- [Vulnerability Matching With Grype](#-vulnerability-matching-with-grype)
+- [Limits Of Version Matching](#️-limits-of-version-matching)
+- [Reachability Analysis](#-reachability-analysis)
+- [VEX: Recording Exploitability Decisions](#️-vex-recording-exploitability-decisions)
 - [See Also](#-see-also)
 
----
-
-## SBOM Formats
+<a id="sbom-formats"></a>
+## 📦 SBOM Formats
 
 An SBOM is an inventory of the components in a piece of software. The NTIA report [The Minimum Elements For a Software Bill of Materials](https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom) (July 2021) is the commonly cited baseline for what one should contain.
 
@@ -46,7 +47,8 @@ The current SPDX specification is [3.0.1](https://spdx.github.io/spdx-spec/v3.0.
 
 Package URLs ([purl](https://github.com/package-url/purl-spec)) are the identifiers that make matching work. In the lab, the Python fixture produced `pkg:pypi/pyyaml@5.3.1`, and the OCI image fixture produced `pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12&upstream=zlib`.
 
-## Generating SBOMs With Syft
+<a id="generating-sboms-with-syft"></a>
+## 📦 Generating SBOMs With Syft
 
 ### Install A Pinned Release
 
@@ -90,7 +92,8 @@ For an image, the CycloneDX `metadata.component` was type `container` with the m
 
 `syft convert` (marked experimental in its help text) converts between SPDX, CycloneDX and Syft JSON. Upstream documents data loss between formats in the [format-conversion wiki page](https://github.com/anchore/syft/wiki/format-conversion), so generate each format from the artifact when you can rather than converting.
 
-## Checking An SBOM Before You Trust It
+<a id="checking-an-sbom-before-you-trust-it"></a>
+## 📦 Checking An SBOM Before You Trust It
 
 An SBOM is evidence produced by a tool, not ground truth. Before you publish or gate on one:
 
@@ -100,7 +103,8 @@ An SBOM is evidence produced by a tool, not ground truth. Before you publish or 
 4. **Validate against the schema.** Both projects publish JSON schemas ([CycloneDX](https://github.com/CycloneDX/specification), [SPDX](https://github.com/spdx/spdx-spec)). This repository has not run a schema validator, so no specific tool is recommended here.
 5. **Sign or attest it** if others will rely on it. See [Signing & provenance](signing-and-provenance.md).
 
-## Vulnerability Matching With Grype
+<a id="vulnerability-matching-with-grype"></a>
+## 🎯 Vulnerability Matching With Grype
 
 Grype matches packages from an image, directory or SBOM against its vulnerability database. Scanning the SBOM rather than the artifact again means the inventory you reviewed is the inventory that was matched.
 
@@ -139,7 +143,8 @@ Results depend on the database as much as on the SBOM. From `grype config` (v0.1
 
 For reproducible or air-gapped runs, `grype db import` accepts a local archive or URL, and per its help text a `?checksum=sha256:...` query parameter verifies it. The lab did not pin or import a database.
 
-## Limits Of Version Matching
+<a id="limits-of-version-matching"></a>
+## ⚠️ Limits Of Version Matching
 
 A match means "a package with this name and version appears in an advisory's affected range". It does not mean:
 
@@ -150,7 +155,8 @@ A match means "a package with this name and version appears in an advisory's aff
 
 Treat severity as the advisory's rating, not your risk. Prioritise with exploit data such as the [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) and with exposure (is the service reachable, does it handle untrusted input).
 
-## Reachability Analysis
+<a id="reachability-analysis"></a>
+## 📊 Reachability Analysis
 
 Reachability analysis asks whether your code can actually call the vulnerable function. It needs symbol-level advisory data and a call graph, so support is language-specific.
 
@@ -165,7 +171,8 @@ Honest limits of any reachability result:
 
 Use reachability to order the work and to support a VEX `not_affected` statement. Do not use it to close a finding with no record.
 
-## VEX: Recording Exploitability Decisions
+<a id="vex-recording-exploitability-decisions"></a>
+## ⚔️ VEX: Recording Exploitability Decisions
 
 VEX lets a supplier state, per product and vulnerability, whether the product is affected. It replaces ad-hoc ignore files with a document that has an author, a timestamp and a reason. Formats include [OpenVEX](https://github.com/openvex/spec), CycloneDX VEX and CSAF VEX.
 
@@ -184,8 +191,6 @@ Pass VEX documents to Grype with `--vex <file>` so suppressed matches are explai
 
 > [!TIP]
 > Review VEX statements like code: a `not_affected` statement that nobody re-checks after a dependency upgrade becomes a false negative.
-
----
 
 <a id="see-also"></a>
 <a id="related-files"></a>

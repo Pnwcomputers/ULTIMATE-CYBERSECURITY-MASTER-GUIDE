@@ -1,8 +1,13 @@
-# Detection, Streaming, Recommendation & Decision Algorithms
+# 🚨 Detection, Streaming, Recommendation & Decision Algorithms
 
 [Algorithm Index](./README.md) | [Foundations](./foundations-and-complexity.md) | [Offline Labs](./labs.md)
 
-## From Raw Events To A Defensible Decision
+## 🎯 Purpose
+
+Show how pattern matching, time windows, rate limits and scoring turn raw events into detections and recommendations.
+
+<a id="from-raw-events-to-a-defensible-decision"></a>
+## 🛡️ From Raw Events To A Defensible Decision
 
 A security system rarely uses just one algorithm. Consider a network IDS and SIEM pipeline:
 
@@ -19,7 +24,8 @@ SPAN/TAP or endpoint sensor
 
 **Where an algorithm runs matters:** encrypted payloads may not be visible, dropped packets may bias counts, application-layer parsing may fail, sensors may observe different VLANs or channels, and missing endpoint data cannot be reconstructed from a single capture. Review [LAN TAPs & SPAN](../Documentation/network-taps-and-packet-visibility.md), [Wireshark](../Documentation/wireshark-defensive-investigations.md), and [Unified Network Visibility](../IncidentResponse/IDS%26IPS/unified-network-visibility-architecture.md).
 
-## 1. String & Multi-Pattern Matching
+<a id="1-string--multi-pattern-matching"></a>
+## 💻 1. String & Multi-Pattern Matching
 
 | Algorithm | Idea | Security Application | Caution |
 |---|---|---|---|
@@ -38,7 +44,8 @@ SPAN/TAP or endpoint sensor
 
 A rule such as "alert when a test string appears" is deterministic but may miss new variants; a threshold such as "more than 20 failures from one synthetic actor within 5 minutes" is behavioral but may fire for legitimate outages. Both need scope, event definitions, baselines, and tuning. Never equate a single match with a confirmed compromise.
 
-## 2. Windows, Counters & Time-Series Anomalies
+<a id="2-windows-counters--time-series-anomalies"></a>
+## 🖥️ 2. Windows, Counters & Time-Series Anomalies
 
 **Sliding windows** count events in the most recent duration. A fixed-time bucket (for example 12:00–12:05) may behave differently from a truly sliding five-minute interval (12:01–12:06). Define whether boundaries are inclusive/exclusive, whether timestamps are event time or ingest time, and how late events are handled.
 
@@ -64,7 +71,8 @@ Other useful tools:
 
 **Example:** A 5-minute increase in deauthentication management frames can be a useful wireless anomaly, but RF loss, channel hopping and legitimate station transitions may change observed counts. Validate with [Kismet](../Wardriving/kismet.md), [nzyme](../IncidentResponse/IDS%26IPS/nzyme_wids.md), and [802.11 Detection](../Documentation/wifi-deauthentication-detection.md); corroboration matters more than a dramatic threshold.
 
-## 3. Rate Limiting & Queueing
+<a id="3-rate-limiting--queueing"></a>
+## 🧮 3. Rate Limiting & Queueing
 
 A **token bucket** stores up to a configured number of tokens and refills them at a specified rate. A request spends a token (or a cost-weighted number); requests without available tokens are limited or queued according to policy.
 
@@ -80,7 +88,8 @@ Contrast this with a **leaky bucket** that smooths departures, a **fixed window*
 
 An authentication service shows a spike in failures. A responsible workflow is: verify timestamp normalization; group by user and source IP; account for shared gateways; inspect outcome ratios; compare expected service activity; review allow/deny controls; rate-limit only under approved change control; measure collateral impact; and retain original logs.
 
-## 4. Recommendations & Personalized Feeds
+<a id="4-recommendations--personalized-feeds"></a>
+## 👥 4. Recommendations & Personalized Feeds
 
 **Collaborative filtering** predicts preferences from relationships among users/items:
 - **User-based** methods find people with similar historical behavior.
@@ -101,7 +110,8 @@ An authentication service shows a spike in failures. A responsible workflow is: 
 
 **Cybersecurity crossover:** similar techniques can rank alerts by correlated attributes or recommend relevant triage playbooks. These recommendations are decision aids, **not evidence** that one source is malicious or one action is safe.
 
-## 5. Classification, Scores & False Positives
+<a id="5-classification-scores--false-positives"></a>
+## 🚫 5. Classification, Scores & False Positives
 
 Threat-detection models commonly produce scores; a **threshold** converts a score into an action. Before relying on it, define:
 
@@ -118,11 +128,13 @@ Threat-detection models commonly produce scores; a **threshold** converts a scor
 
 **Safe automation:** begin with alerts only; tune and review with synthetic test events. If considering automated firewall actions, add human approval, time limits, exceptions, audit logs, monitoring and rollback. Never block hosts based solely on an unvalidated experimental anomaly score.
 
-## Cryptographic Parallels In Detection Pipelines
+<a id="cryptographic-parallels-in-detection-pipelines"></a>
+## 🚨 Cryptographic Parallels In Detection Pipelines
 
 Detection and cryptography intersect in multiple distinct ways: **cryptographic hashes** can identify exact known files but do not replace fuzzy content detection; **HMACs or signatures** can authenticate telemetry from a trusted source but do not ensure the event description is true; **TLS** protects telemetry in transit but can reduce passive packet inspection visibility; and **constant-time cryptographic code** serves a different goal from low-average-latency alert processing. See [Cryptography Parallels](./cryptography-parallels.md) and [Applied Cryptography](../Cryptography/applied-crypto.md) for the relevant security boundaries.
 
-## 6. Threat Modeling The Detection Algorithm Itself
+<a id="6-threat-modeling-the-detection-algorithm-itself"></a>
+## 🎯 6. Threat Modeling The Detection Algorithm Itself
 
 1. **Inputs:** Who controls them? Could untrusted headers or URLs trigger expensive parsing?
 2. **Normalization:** Are casing, Unicode, encodings, clock offsets and fragmented packets normalized consistently?
@@ -133,7 +145,8 @@ Detection and cryptography intersect in multiple distinct ways: **cryptographic 
 7. **Evaluation:** Are detection rules tested with benign and malicious **synthetic** cases? Do you measure false positives?
 8. **Operation:** Are drift, stale reference sets, deployment changes and version rollbacks monitored?
 
-## Practice Labs & Investigations
+<a id="practice-labs--investigations"></a>
+## 🏋️ Practice Labs & Investigations
 
 | Lab | Demonstrated Concept | Validation Question |
 |---|---|---|

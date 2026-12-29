@@ -1,14 +1,21 @@
-# SigRoam + Flipper Zero + PINGEQUA Scout Lite
+# 🔌 SigRoam + Flipper Zero + PINGEQUA Scout Lite
 
 _Last reviewed: 2026-10-22_
+
+**⚡ Jump to:** [11. Field Deployment Checklist](#️-11-field-deployment-checklist) · [12. Troubleshooting](#-12-troubleshooting)
+
+> **Use policy:** Survey only networks and locations where you have permission to operate. Treat collected BSSIDs, SSIDs, and precise locations as sensitive information. SigRoam's dedicated survey capture is passive, but uploading results uses an ordinary Wi-Fi connection. Some Marauder wardrive implementations may transmit probe/beacon traffic; verify the installed firmware's actual behavior before claiming a fully passive survey.
+
+## 🎯 Purpose
+
+Set up, test and recover SigRoam on a PINGEQUA Scout Lite used with a Flipper Zero.
 
 **Setup, configuration, testing, deployment, and recovery guide**  
 **Updated:** 2026-10-22  
 **Scope:** Authorized wireless surveying and GPS-tagged inventory collection.
 
-> **Use policy:** Survey only networks and locations where you have permission to operate. Treat collected BSSIDs, SSIDs, and precise locations as sensitive information. SigRoam's dedicated survey capture is passive, but uploading results uses an ordinary Wi-Fi connection. Some Marauder wardrive implementations may transmit probe/beacon traffic; verify the installed firmware's actual behavior before claiming a fully passive survey.
-
-## 1. System overview
+<a id="1-system-overview"></a>
+## 🖼️ 1. System Overview
 
 | Component | Function |
 |---|---|
@@ -22,7 +29,8 @@ _Last reviewed: 2026-10-22_
 
 The ESP32-C5 has one Wi-Fi radio; 2.4 GHz and 5 GHz observations are not simultaneous dual-radio captures. The GPS receiver is wired to Scout Lite, and a separate NMEA output can be exposed to the Flipper on GPIO 15/16.
 
-## 2. Equipment and prerequisites
+<a id="2-equipment-and-prerequisites"></a>
+## 🔌 2. Equipment & Prerequisites
 
 - [ ] Flipper Zero with charged battery and microSD card
 - [ ] PINGEQUA Scout Lite and included dual-band SMA antenna
@@ -35,16 +43,17 @@ The ESP32-C5 has one Wi-Fi radio; 2.4 GHz and 5 GHz observations are not simulta
 
 **Before changing anything:** record the Flipper firmware version, Scout Lite firmware version, installed SigRoam version, and whether the current board is running Marauder. Keep a backup of existing logs and configuration.
 
-## 3. Select a deployment mode
+<a id="3-select-a-deployment-mode"></a>
+## 📦 3. Select A Deployment Mode
 
-### Mode A — Complete SigRoam workflow (recommended for dedicated surveys)
+### Mode A — Complete SigRoam Workflow (Recommended For Dedicated Surveys)
 
 - Install dedicated **SigRoam scanner firmware** on Scout Lite.
 - Install the compatible **SigRoam `.fap`** on Flipper Zero.
 - Survey Wi-Fi/BLE with GPS; CSV files remain on Scout Lite's microSD.
 - Configure optional automatic WiGLE upload after a successful survey STOP; retry from the Upload screen if necessary.
 
-### Mode B — Keep factory ESP32 Marauder
+### Mode B — Keep Factory ESP32 Marauder
 
 - Leave Scout Lite's factory Marauder firmware intact.
 - Use the Marauder Flipper companion app, or a compatible SigRoam dashboard.
@@ -55,7 +64,8 @@ The ESP32-C5 has one Wi-Fi radio; 2.4 GHz and 5 GHz observations are not simulta
 
 *Conceptual flow; use only the upload and credential handling supported by the installed firmware release.*
 
-## 4. Prepare the hardware
+<a id="4-prepare-the-hardware"></a>
+## 🔌 4. Prepare The Hardware
 
 1. Power off the Flipper Zero.
 2. Attach the supplied dual-band antenna to Scout Lite's SMA connector **before operating the radio**.
@@ -65,7 +75,8 @@ The ESP32-C5 has one Wi-Fi radio; 2.4 GHz and 5 GHz observations are not simulta
 6. Power on the Flipper. The Scout Lite uses the Flipper GPIO interface and serial communication on pins 13/14.
 7. Do not attempt to power the scanner from Flipper GPIO pin 9 (3.3 V).
 
-## 5. Install or update the Flipper app
+<a id="5-install-or-update-the-flipper-app"></a>
+## 📦 5. Install Or Update The Flipper App
 
 1. Check your Flipper firmware version under the device settings.
 2. Open the official installer: https://flash.pingequa.com/devices/flipper-sigroam
@@ -78,7 +89,8 @@ The ESP32-C5 has one Wi-Fi radio; 2.4 GHz and 5 GHz observations are not simulta
 
 **Version note (verify at installation):** On 2026-11-28 the SigRoam browser installer offered v0.9.1, with distinct builds for Momentum/Official 1.4.3 (API 87.1) and Official 1.5.1/Unleashed/RogueMaster (API 88.2). Release compatibility may change. Never ignore an API mismatch warning.
 
-## 6. Flash dedicated SigRoam firmware to Scout Lite (Mode A)
+<a id="6-flash-dedicated-sigroam-firmware-to-scout-lite-mode-a"></a>
+## 💾 6. Flash Dedicated SigRoam Firmware To Scout Lite (Mode A)
 
 > Flashing the Scout Lite is **not** required for Mode B. The Flipper `.fap` and ESP32-C5 scanner image are not interchangeable.
 
@@ -94,7 +106,8 @@ The ESP32-C5 has one Wi-Fi radio; 2.4 GHz and 5 GHz observations are not simulta
 
 **Advanced manual flashing:** Some SigRoam 0.6 instructions specify `sigroam_lite.bin` at address `0x20000`. Do **not** assume that address is valid for later releases or for Marauder: use the flash layout documented for the exact binary. Prefer the vendor web flasher.
 
-## 7. Configure GPS and serial communications
+<a id="7-configure-gps-and-serial-communications"></a>
+## ⚙️ 7. Configure GPS & Serial Communications
 
 1. Set **Settings → System → Log Device → Off** on the Flipper.
 2. Launch SigRoam and open **Probe firmware**. Confirm the scanner responds.
@@ -103,7 +116,8 @@ The ESP32-C5 has one Wi-Fi radio; 2.4 GHz and 5 GHz observations are not simulta
 5. Optional, if using the Flipper's **native GPS app** with Momentum: configure **MNTM → Protocols → GPIO Pins → NMEA GPS UART → Extra 15,16**. This remap is not required for Scout Lite to tag its own wardrive logs.
 6. In SigRoam **Settings**, adjust available sound, vibration, backlight, stealth/LED, and new-network alert preferences. Keep the default serial baud unless the firmware documentation specifies otherwise.
 
-## 8. Configure WiGLE uploads (Mode A only)
+<a id="8-configure-wigle-uploads-mode-a-only"></a>
+## ⚙️ 8. Configure WiGLE Uploads (Mode A Only)
 
 Create a WiGLE account and obtain a dedicated, revocable upload token. Use only a dedicated guest/upload network with a unique password; do not place a household, corporate, or shared network PSK on the scanner. These settings are secrets while present on removable media or in device storage. On a trusted computer, create the four plain-text files at the **root of Scout Lite's microSD**:
 
@@ -128,11 +142,13 @@ Use UTF-8/plain text, with no labels, quotes, or extra whitespace. Ensure the na
 
 **Privacy:** Uploading GPS-tagged observations to WiGLE may publish information about networks and locations. Confirm your organization's sharing policy and WiGLE privacy settings before uploading. For internal-only assessments, keep CSVs local instead.
 
-## 9. Configure Marauder uploads (Mode B only)
+<a id="9-configure-marauder-uploads-mode-b-only"></a>
+## ⚙️ 9. Configure Marauder Uploads (Mode B Only)
 
 Marauder uses its **own** upload process. The documented credentials files are `wigle_api_name.txt` and `wigle_api_token.txt` on the Scout Lite card. Use Marauder's AP scan / **Join WiFi** and upload menu to connect and send files, or copy the CSV off the card and upload manually at https://wigle.net/ . Do not use SigRoam's four-file automatic-upload instructions as proof that Marauder will import those same settings.
 
-## 10. Bench acceptance test
+<a id="10-bench-acceptance-test"></a>
+## ✅ 10. Bench Acceptance Test
 
 Use a network you own or are explicitly permitted to inventory. Record actual outcomes rather than marking tests as passed in advance.
 
@@ -153,9 +169,10 @@ Use a network you own or are explicitly permitted to inventory. Record actual ou
 
 **Important controls:** In the documented dashboard, press **OK** on `Dash` to start and **OK again** to stop. **Back** leaves the screen but does **not** stop scanning. Do not remove the microSD or disconnect power while data is being written or uploaded.
 
-## 11. Field deployment checklist
+<a id="11-field-deployment-checklist"></a>
+## ☑️ 11. Field Deployment Checklist
 
-### Before leaving
+### Before Leaving
 
 - [ ] Confirm permission, survey boundaries, and data-handling policy.
 - [ ] Charge Flipper; inspect GPIO connection and antenna.
@@ -165,7 +182,7 @@ Use a network you own or are explicitly permitted to inventory. Record actual ou
 - [ ] Set WiGLE upload off/unconfigured if data must stay private.
 - [ ] Record deployment ID, operator, firmware versions, and expected route.
 
-### During the survey
+### During The Survey
 
 1. Mount the Scout Lite securely and keep its antenna unobstructed.
 2. Wait for a valid GPS fix in an open-sky location.
@@ -176,7 +193,7 @@ Use a network you own or are explicitly permitted to inventory. Record actual ou
 7. Stay within the authorized collection area.
 8. Press **OK** to **STOP**, then wait for the session to finish saving.
 
-### After the survey
+### After The Survey
 
 - [ ] Confirm the session stopped and data was saved.
 - [ ] Confirm the CSV exists on Scout Lite microSD.
@@ -186,7 +203,8 @@ Use a network you own or are explicitly permitted to inventory. Record actual ou
 - [ ] Record completion status, firmware versions, GPS issues, and anomalies.
 - [ ] Remove or redact sensitive fields before sharing reports publicly.
 
-## 12. Troubleshooting
+<a id="12-troubleshooting"></a>
+## 🩹 12. Troubleshooting
 
 | Symptom | Likely cause / action |
 |---|---|
@@ -203,7 +221,8 @@ Use a network you own or are explicitly permitted to inventory. Record actual ou
 | Marauder cannot auto-upload after STOP | Expected: that automatic workflow is specific to dedicated SigRoam scanner firmware |
 | Browser cannot see Scout Lite | Use supported desktop browser, data cable, BOOT download mode and correct serial port |
 
-## 13. Recovery and rollback
+<a id="13-recovery-and-rollback"></a>
+## ♻️ 13. Recovery & Rollback
 
 1. Stop scanning and back up the Scout Lite card's CSV files.
 2. Power off the Flipper and detach Scout Lite.
@@ -213,7 +232,8 @@ Use a network you own or are explicitly permitted to inventory. Record actual ou
 6. Reboot, remount the board, and repeat T01–T09 before field reuse.
 7. If changing between firmware families, review their different flash layouts, CSV formats, upload behavior, and credential import process. Never write a `.fap` to the ESP32-C5.
 
-## 14. Deployment record template
+<a id="14-deployment-record-template"></a>
+## 📦 14. Deployment Record Template
 
 ```text
 Deployment ID:
@@ -234,7 +254,8 @@ Outstanding issues:
 Final acceptance: PASS / FAIL
 ```
 
-## 15. Official references
+<a id="15-official-references"></a>
+## 📚 15. Official References
 
 - SigRoam application and release notes: https://github.com/pingequalab/sigroam-wardriving
 - SigRoam latest releases: https://github.com/pingequalab/sigroam-wardriving/releases/latest

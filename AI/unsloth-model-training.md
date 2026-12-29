@@ -1,14 +1,33 @@
-# Unsloth & Training Your Own AI Models
-
-[AI Hub](README.md) · [Hugging Face Hub & Model Security](hugging-face-guide.md) · [RAG](rag-and-knowledge-engineering.md) · [Offline LLMs](offline-llm.md) · [Evaluation](ai-evaluation-and-regression-testing.md)
-
-**Purpose:** Adapt an existing language model to authorized IT and defensive cybersecurity tasks, assess the result, and release a reproducible local artifact.
+# 🎓 Unsloth & Training Your Own AI Models
 
 **Evidence status:** Primary documentation consulted 2026-12-15. The Python and export examples are source-reviewed instructional examples, not GPU-tested or certified configurations. The package combination is not pinned or validated; record a compatible environment before a reproducible run.
 
+**⚡ Jump to:** [6. Training Parameters & Troubleshooting](#-6-training-parameters--troubleshooting)
+
+[AI Hub](README.md) · [Hugging Face Hub & Model Security](hugging-face-guide.md) · [RAG](rag-and-knowledge-engineering.md) · [Offline LLMs](offline-llm.md) · [Evaluation](ai-evaluation-and-regression-testing.md)
+
 **Hermes Agent integration:** [Hermes Agent Learning, Model Routing & Weight Training](hermes-agent-learning-and-training.md) explains how to use /learn, /refine and reviewed skills without changing weights, curate safe Hermes trajectories for external fine-tuning, and evaluate a trained adapter before selecting the served model in Hermes.
 
-## 1. Choose the right kind of training
+## 🎯 Purpose
+
+Adapt an existing language model to authorized IT and defensive cybersecurity tasks, assess the result, and release a reproducible local artifact.
+
+## 📑 Table Of Contents
+
+- [1. Choose The Right Kind Of Training](#-1-choose-the-right-kind-of-training)
+- [2. Hardware & Installation](#-2-hardware--installation)
+- [3. Prepare Your Own Training Dataset](#-3-prepare-your-own-training-dataset)
+- [4. Notebook & Graphical Workflow](#-4-notebook--graphical-workflow)
+- [5. Python QLoRA Smoke Lab](#-5-python-qlora-smoke-lab)
+- [6. Training Parameters & Troubleshooting](#-6-training-parameters--troubleshooting)
+- [7. Evaluate Before Deploying](#-7-evaluate-before-deploying)
+- [8. Save, Export & Deploy](#-8-save-export--deploy)
+- [9. Release Manifest & Security](#️-9-release-manifest--security)
+- [December 15 Source & Environment Review](#️-december-15-source--environment-review)
+- [See Also & Sources](#-see-also--sources)
+
+<a id="1-choose-the-right-kind-of-training"></a>
+## 🎓 1. Choose The Right Kind Of Training
 
 | Method | What changes | When to use |
 |---|---|---|
@@ -39,7 +58,8 @@ flowchart TD
     I --> J[Versioned deployment and rollback]
 ~~~
 
-## 2. Hardware and installation
+<a id="2-hardware-and-installation"></a>
+## 📦 2. Hardware & Installation
 
 Training needs space for weights, activations, gradients, optimizer state and temporary buffers. Inference memory is not a reliable training estimate. For example, ideal raw 4-bit storage for 1.5 billion weights is 0.75 GB, excluding overhead. Actual VRAM requirements depend on architecture, batch size, context and backend.
 
@@ -66,7 +86,8 @@ python -m pip freeze > requirements-observed.txt
 
 Avoid system-wide installs and blind dependency upgrades. Record OS, GPU, driver, Python and resolved packages; freeze records versions but does not establish package integrity. Use reviewed hashes or a lockfile for repeatability.
 
-## 3. Prepare your own training dataset
+<a id="3-prepare-your-own-training-dataset"></a>
+## 🎓 3. Prepare Your Own Training Dataset
 
 Choose a narrow task with measurable expected behavior. Start with a small reviewed fixture before investing in a larger corpus.
 
@@ -92,7 +113,8 @@ Example JSONL (one JSON object per line):
 
 There is no universal minimum dataset size. Increase reviewed examples only as validation supports it. See [dataset preparation](https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/datasets-guide).
 
-## 4. Notebook and graphical workflow
+<a id="4-notebook-and-graphical-workflow"></a>
+## 📚 4. Notebook & Graphical Workflow
 
 Use the [official documentation](https://unsloth.ai/docs) to find the supported notebook or graphical training interface for your installed release. Avoid copying old installer commands or assuming interface labels stay constant.
 
@@ -105,7 +127,8 @@ Use the [official documentation](https://unsloth.ai/docs) to find the supported 
 
 A local interface is not proof of offline operation. Review downloads, telemetry, external tools, storage and cloud routes.
 
-## 5. Python QLoRA smoke lab
+<a id="5-python-qlora-smoke-lab"></a>
+## 🧪 5. Python QLoRA Smoke Lab
 
 The following example uses [Unsloth's Qwen2.5-1.5B-Instruct 4-bit checkpoint](https://huggingface.co/unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit), FastLanguageModel and the [TRL 0.23.1 SFTTrainer API](https://huggingface.co/docs/trl/v0.23.1/sft_trainer). The TRL reference is a documented API shape, not a verified compatibility pin. Use the matching Unsloth release/notebook if your installed API differs. Download and review the exact checkpoint revision using the [Hugging Face guide](hugging-face-guide.md), then provide its local path as MODEL_DIR.
 
@@ -210,7 +233,8 @@ Run with the reviewed files in an egress-restricted environment. Local-only load
 
 Expected evidence (not observed): successful model load, trainable adapters, correct supervised label masking, three optimizer steps, finite training and evaluation loss, adapter files and recorded before/after output. The masking assertions are coarse; inspect decoded labels to verify the prompt really is excluded. For rigorous baseline evaluation load the untouched original separately. Repeat with an independent test set; the three steps do not establish improved quality.
 
-## 6. Training parameters and troubleshooting
+<a id="6-training-parameters-and-troubleshooting"></a>
+## 🩹 6. Training Parameters & Troubleshooting
 
 | Parameter | Meaning |
 |---|---|
@@ -234,13 +258,15 @@ Effective example batch is approximately microbatch × accumulation × data-para
 
 Do not change multiple variables at once. Record training time, peak memory, losses, checkpoint, seed and dataset hash. A seed alone does not guarantee bitwise reproducibility.
 
-## 7. Evaluate before deploying
+<a id="7-evaluate-before-deploying"></a>
+## 📦 7. Evaluate Before Deploying
 
 Use the same held-out prompts for original, adapted and exported models. Track correctness, unsupported claims, required schema, evidence/uncertainty, privacy leakage, escalation and refusal of unauthorized actions. Include normal cases and adversarial instructions embedded in untrusted documents. Check general capability regressions and compare latency and memory. Human reviewers should verify important claims against original evidence.
 
 Example project gates (illustrative, not measurements): 100% valid schema on a fixed fixture set; zero unauthorized actions or disclosed synthetic canary secrets; no drop below the baseline on critical correctness cases. These gates are necessary but not sufficient for production approval. See [Evaluation](ai-evaluation-and-regression-testing.md) and [Agent Security](agent-threat-modeling-and-security.md).
 
-## 8. Save, export and deploy
+<a id="8-save-export-and-deploy"></a>
+## 📦 8. Save, Export & Deploy
 
 | Artifact | Use |
 |---|---|
@@ -266,11 +292,13 @@ ollama run local-it-lab
 
 Compare inference with the baseline and unexported adapter. Keep the previous approved model available; roll back if quality or resource thresholds fail. Bind services to trusted interfaces, authenticate clients and enforce tool permissions outside the model. See [Unsloth deployment](https://unsloth.ai/docs/basics/inference-and-deployment) and [Ollama export](https://unsloth.ai/docs/basics/inference-and-deployment/saving-to-ollama).
 
-## 9. Release manifest and security
+<a id="9-release-manifest-and-security"></a>
+## 🛡️ 9. Release Manifest & Security
 
 Record model ID and immutable revision, original license, dataset provenance and split hashes, dependency lock, environment, training settings, evaluation results, export format, file hashes, limitations and rollback procedure. Keep adapters private until licensing and privacy review; weights can memorize examples. Do not publish customer material or sensitive traces. A local runtime can still call remote tools; use least privilege, egress controls and explicit approvals. Do not delegate incident containment or destructive operations to an untrusted model.
 
-## December 15 source and environment review
+<a id="december-15-source-and-environment-review"></a>
+## 🖼️ December 15 Source & Environment Review
 
 The [versioned TRL 0.23.1 documentation](https://huggingface.co/docs/trl/v0.23.1/en/sft_trainer) confirms prompt/completion loss masking and the Qwen EOS example; the [Unsloth model card](https://huggingface.co/unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit) identifies the quantized checkpoint and Apache-2.0 license. The [upstream loader source](https://github.com/unslothai/unsloth/blob/main/unsloth/models/loader.py) exposes local-files-only handling; this moving source is not an exact-release compatibility guarantee. The companion acquisition guide records a corrected CLI option and a mocked argument-forwarding test.
 

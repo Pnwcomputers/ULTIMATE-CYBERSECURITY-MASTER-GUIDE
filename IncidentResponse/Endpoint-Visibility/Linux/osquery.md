@@ -1,19 +1,25 @@
 # 🔎 Osquery Deployment Guide
 
-**Section index:** [Endpoint Visibility (Edr / Telemetry)](../README.md)
-
 _Last reviewed: 2026-11-24_
 
+**⚡ Jump to:** [Part 9: Troubleshooting](#-part-9-troubleshooting) · [Quick Reference](#-quick-reference)
+
+**Section index:** [Endpoint Visibility (Edr / Telemetry)](../README.md)
+
 ## 🎯 Purpose
+
 Osquery deployment and query guide - covering installation, configuration, and SQL-based queries for Linux endpoint visibility, threat hunting, and security monitoring.
 
 ## ⚙️ Function
+
 Covers: osquery installation (Linux/macOS/Windows), osqueryd configuration (scheduled queries, FIM, logger configuration), essential tables (processes, users, listening_ports, file, hash, shell_history, authorized_keys), osquery packs, threat hunting queries, and fleet management with osquery.
 
 ## 🏆 Goal
+
 Deploy osquery as a host-based security monitoring tool that enables SQL-based querying of system state for incident response triage, threat hunting, and compliance monitoring.
 
 ## 📋 When To Use
+
 - Setting up host-based monitoring on Linux servers for SOC visibility
 - Writing osquery queries to hunt for specific attacker behaviors
 - Triage: querying a suspected compromised host for IOCs
@@ -23,7 +29,23 @@ Deploy osquery as a host-based security monitoring tool that enables SQL-based q
 
 This guide covers osquery on Windows and Linux. Package availability and table support vary by release and platform; validate each query against the installed build before scheduling it.
 
----
+## 📑 Table Of Contents
+
+- [Why Osquery?](#-why-osquery)
+- [Prerequisites](#-prerequisites)
+- [Part 1: Installation](#️-part-1-installation)
+- [Part 2: Interactive Mode (osqueryi)](#️-part-2-interactive-mode-osqueryi)
+- [Part 3: Daemon Configuration (osqueryd)](#️-part-3-daemon-configuration-osqueryd)
+- [Part 4: Start The Daemon](#-part-4-start-the-daemon)
+- [Part 5: Forward Logs To SIEM](#-part-5-forward-logs-to-siem)
+- [Part 6: Enterprise Deployment](#-part-6-enterprise-deployment)
+- [Part 7: Threat Hunting Queries](#-part-7-threat-hunting-queries)
+- [Part 8: Osquery Tables Reference](#-part-8-osquery-tables-reference)
+- [Part 9: Troubleshooting](#-part-9-troubleshooting)
+- [Part 10: Security Hardening](#️-part-10-security-hardening)
+- [Part 11: Additional Resources](#-part-11-additional-resources)
+- [Quick Reference](#-quick-reference)
+- [See Also](#-see-also)
 
 ## 🎯 Why Osquery?
 
@@ -52,8 +74,6 @@ This guide covers osquery on Windows and Linux. Package availability and table s
 | **Configuration** | Startup items, scheduled tasks, services |
 | **Containers** | Docker containers, images, volumes |
 
----
-
 ## 🧰 Prerequisites
 
 ### Supported Operating Systems
@@ -63,8 +83,6 @@ osquery publishes packages and binaries by release. Supported OS versions, distr
 ### System Requirements
 
 There is no universal resource minimum for every deployment. Query cost, event subscriptions, monitored paths, logging volume, retention, and endpoint workload all affect resource use. Start with a small schedule, measure on representative hosts, and tune before broad deployment.
-
----
 
 ## 🛠️ Part 1: Installation
 
@@ -95,8 +113,6 @@ On Windows, use PowerShell:
 ```powershell
 & "C:\Program Files\osquery\osqueryi.exe" --version
 ```
-
----
 
 ## 🖥️ Part 2: Interactive Mode (osqueryi)
 
@@ -182,7 +198,8 @@ JOIN processes p ON s.pid = p.pid
 WHERE s.remote_address NOT IN ('', '0.0.0.0', '::');
 ```
 
-#### User and Authentication
+<a id="user-and-authentication"></a>
+#### User & Authentication
 
 ```sql
 -- Logged in users
@@ -288,8 +305,6 @@ SELECT * FROM firefox_addons;
 --   Windows: %LOCALAPPDATA%\Google\Chrome\User Data\Default\History
 -- Use direct SQLite access or an EDR/forensic tool to query it.
 ```
-
----
 
 ## ⚙️ Part 3: Daemon Configuration (osqueryd)
 
@@ -541,9 +556,7 @@ This is a Linux `file_events` example. FIM events are disabled by default: enabl
 
 `file_accesses` is separate from file-integrity events; enable it only when access auditing is specifically required. On Linux it can produce substantial event volume and performance overhead. This FIM example intentionally does not enable it.
 
----
-
-## 🚀 Part 4: Start the Daemon
+## 🚀 Part 4: Start The Daemon
 
 ### Linux
 
@@ -572,7 +585,7 @@ Set-Service osqueryd -StartupType Automatic
 Get-Service osqueryd
 ```
 
-### Verify Daemon is Running
+### Verify Daemon Is Running
 
 ```bash
 # Check if daemon is generating logs
@@ -582,9 +595,7 @@ tail /var/log/osquery/osqueryd.results.log
 # {"name":"processes","hostIdentifier":"hostname","calendarTime":"Mon Jan 15 12:00:00 2024 UTC","unixTime":1705320000,"epoch":0,"counter":0,"numerics":false,"columns":{"cmdline":"/usr/sbin/sshd -D","name":"sshd","path":"/usr/sbin/sshd","pid":"1234"},"action":"added"}
 ```
 
----
-
-## 📤 Part 5: Forward Logs to SIEM
+## 📤 Part 5: Forward Logs To SIEM
 
 ### Option 1: Filebeat
 
@@ -649,11 +660,9 @@ For managing multiple endpoints, consider [Fleet](https://fleetdm.com/):
 # https://fleetdm.com/docs/deploying/introduction
 ```
 
----
-
 ## 🏢 Part 6: Enterprise Deployment
 
-### Windows Deployment via GPO
+### Windows Deployment Via GPO
 
 #### Create Deployment Package
 
@@ -670,7 +679,7 @@ For managing multiple endpoints, consider [Fleet](https://fleetdm.com/):
 5. Browse to MSI on network share
 6. Select **Assigned**
 
-#### Deploy Configuration via GPO
+#### Deploy Configuration Via GPO
 
 Use GPO Preferences to copy config files:
 
@@ -678,7 +687,7 @@ Use GPO Preferences to copy config files:
 2. Add source: `\\fileserver\osquery$\osquery.conf`
 3. Add destination: `C:\Program Files\osquery\osquery.conf`
 
-### Linux Deployment via Ansible
+### Linux Deployment Via Ansible
 
 Create `deploy_osquery.yml`:
 
@@ -750,8 +759,6 @@ Run deployment:
 ```bash
 ansible-playbook -i inventory.ini deploy_osquery.yml
 ```
-
----
 
 ## 🔍 Part 7: Threat Hunting Queries
 
@@ -883,8 +890,6 @@ WHERE (name LIKE '%defender%'
   AND status != 'RUNNING';
 ```
 
----
-
 ## 📊 Part 8: Osquery Tables Reference
 
 ### Process Tables
@@ -955,8 +960,6 @@ WHERE (name LIKE '%defender%'
 | `drivers` | Loaded drivers | Windows |
 | `uptime` | System uptime | All |
 
----
-
 ## ❗ Part 9: Troubleshooting
 
 ### Osquery Won't Start
@@ -1015,8 +1018,6 @@ ls -la /var/log/osquery/
 ls -la /var/osquery/
 ```
 
----
-
 ## 🛡️ Part 10: Security Hardening
 
 ### Protect Configuration Files
@@ -1030,7 +1031,7 @@ sudo chmod 600 /etc/osquery/osquery.conf
 sudo chmod 700 /var/osquery/
 ```
 
-### Enable TLS for Fleet
+### Enable TLS For Fleet
 
 This example is for a standalone `osqueryd` client using Fleet's osquery TLS endpoints. It includes the enrollment, configuration, and logging endpoint paths required by the TLS plugins. Fleet-managed `fleetd` deployments should use Fleet's current package and agent configuration; do not duplicate these connection flags in a second local setup.
 
@@ -1062,8 +1063,6 @@ Fleet endpoint paths and certificate handling depend on the server/proxy deploym
 -w /usr/bin/osqueryd -p x -k osquery_daemon
 ```
 
----
-
 ## 📚 Part 11: Additional Resources
 
 ### Documentation
@@ -1087,8 +1086,6 @@ Fleet endpoint paths and certificate handling depend on the server/proxy deploym
 
 - [Osquery community resources and Slack links](https://github.com/osquery/osquery#information-and-resources)
 - [Osquery GitHub Discussions](https://github.com/osquery/osquery/issues)
-
----
 
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
@@ -1148,6 +1145,7 @@ Fleet endpoint paths and certificate handling depend on the server/proxy deploym
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [auditd_syslog.md](auditd_syslog.md) - Kernel-level auditing to pair with osquery
 - [../Windows/sysmon.md](../Windows/sysmon.md) - Windows equivalent endpoint visibility

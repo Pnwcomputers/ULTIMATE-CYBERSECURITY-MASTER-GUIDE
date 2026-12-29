@@ -1,10 +1,15 @@
-# OSINT Investigator — Troubleshooting & Failure Diagnosis
+# 🩹 OSINT Investigator — Troubleshooting & Failure Diagnosis
 
 [OSINT Index](../README.md) · [FAQ](FAQ.md) · [Installation](INSTALLATION.md) · [Compatibility](COMPATIBILITY.md) · [Investigator Playbook](../Playbook/README.md)
 
 **Scope:** This supports the partially implemented OSINT Investigator toolkit as documented in November 2026. It does not establish that a third-party service, optional package, or every platform works today. Use authorized systems and keep all client records private.
 
-## Safe Initial Checks
+## 🎯 Purpose
+
+Diagnose OSINT Investigator failures by symptom, and report them in a way others can reproduce.
+
+<a id="safe-initial-checks"></a>
+## ⚠️ Safe Initial Checks
 
 From the repository root, inspect commands and local dependencies without submitting any lookup:
 
@@ -20,7 +25,8 @@ command -v curl || true
 
 Use an ordinary, non-root account. Do not run the installer with `sudo` to work around a failing tool: the documented installer may request scoped permission for individual system operations.
 
-## Diagnose By Symptom
+<a id="diagnose-by-symptom"></a>
+## 🩹 Diagnose By Symptom
 
 | Symptom | Verify & Correct | Result Classification |
 | --- | --- | --- |
@@ -38,7 +44,8 @@ Use an ordinary, non-root account. Do not run the installer with `sudo` to work 
 | `--web` or Web menu fails | `web_interface.py` is absent from this repository | No working web UI shipped |
 | IP results do not show location | Current main IP routine uses HTTPS RDAP for registration details, **not geolocation** | Expected scope limitation |
 
-## Evidence & Privacy
+<a id="evidence--privacy"></a>
+## 🧾 Evidence & Privacy
 
 The toolkit documents local case folders under `~/OSINT_Cases` and user-restricted JSON state. A case record or output hash alone does not independently certify its source. Before interpreting a result, review its raw stdout/stderr, metadata, status, UTC timestamps, provider and collection limits. Treat `partial`, `not_run`, missing data, or failed calls as **unverified**, never as a confirmed negative finding.
 
@@ -46,7 +53,8 @@ Optional providers may receive searched IPs, emails, domains, usernames and othe
 
 Use the documented configuration flow and protect private settings (including `~/.config/osint-investigator/api_keys.conf` where applicable). Do not paste API keys, real names, client data, contact details, raw captures, or private case files into public issues.
 
-## Escalate With A Reproducible Report
+<a id="escalate-with-a-reproducible-report"></a>
+## 🌐 Escalate With A Reproducible Report
 
 If the problem persists, open a [GitHub issue using an appropriate template](../../.github/CONTRIBUTING.md#-reporting-issues). Provide the OS and tool versions, the exact **redacted** command, exit code, observed vs expected result, relevant sanitized stderr, and whether evidence was marked `complete`, `partial`, or `not_run`.
 

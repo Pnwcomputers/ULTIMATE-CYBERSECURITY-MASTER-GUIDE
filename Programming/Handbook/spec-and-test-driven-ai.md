@@ -1,12 +1,17 @@
-# Specification-Driven & Test-Driven AI Development
+# 🧪 Specification-Driven & Test-Driven AI Development
 
 _Last source review: 2026-12-08._
 
 [Handbook](README.md) · [AI operating model](ai-development-operating-model.md) · [Multi-agent workflows](multi-agent-development.md) · [Templates](project-templates.md)
 
+## 🎯 Purpose
+
+Drive AI-written code with specifications and failing tests, so that results can be checked.
+
 Specification-driven development (SDD) records what software must do and carries requirements into design, tasks and acceptance. Test-driven development (TDD) uses a failing test, minimal implementation and refactoring. They complement each other; neither guarantees correctness, and AI-generated tests require independent review.
 
-## Workflow
+<a id="workflow"></a>
+## 🔄 Workflow
 
 1. Write current behavior, desired behavior, non-goals, assumptions, interfaces, security and performance constraints.
 2. Assign stable requirement IDs and a test/evidence mapping.
@@ -18,7 +23,8 @@ Specification-driven development (SDD) records what software must do and carries
 
 GitHub Spec Kit is one optional open-source harness for structured SDD; follow its current documentation for existing projects and commands. A plain Markdown spec and ordinary test runner also work. Do not install or overwrite project scaffolding without reviewing changes.
 
-## Worked lab: deterministic deployment plan
+<a id="worked-lab-deterministic-deployment-plan"></a>
+## 🧪 Worked Lab: Deterministic Deployment Plan
 
 Requirement R1: return missing package names in sorted order. R2: duplicates do not produce repeated actions. R3: empty or already-satisfied desired state returns an empty list. R4: inputs are not mutated; no package installation occurs. Non-goal: resolving package versions or making system changes.
 
@@ -72,13 +78,15 @@ Rerun the same test command; all four test methods should pass. This contract as
 | R3 | test_satisfied |
 | R4 | test_no_mutation plus inspection of the pure function |
 
-## Guard against AI test gaming
+<a id="guard-against-ai-test-gaming"></a>
+## 🧪 Guard Against AI Test Gaming
 
 Freeze acceptance criteria and independently written tests before implementation; review test changes as carefully as production code. Keep holdout fixtures separate from the implementation agent where practical. Reject deleted assertions, disabled checks, overbroad exception swallowing or hardcoded outputs for known examples. Test negative cases, malformed inputs, permission denial and partial failures. Test coverage is a signal, not a correctness guarantee.
 
 If an acceptance criterion changes, document who approved it and why, update the spec and tests, then rerun affected gates. Never call a test passing if it was only suggested or skipped.
 
-## Apply to firmware and business automation
+<a id="apply-to-firmware-and-business-automation"></a>
+## 🤖 Apply To Firmware & Business Automation
 
 Firmware: specify locked/read-only/read-write transitions and invalid transitions; host logic tests plus real board tests. Business API: specify duplicate event, timeout-after-acceptance, timezone and draft-only behavior; use synthetic fixtures and mocks, then approved integration tests. For each, distinguish logical success from hardware/provider success.
 

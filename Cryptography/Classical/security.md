@@ -16,12 +16,14 @@ _Last reviewed: 2026-11-20_
 
 [← Cryptanalysis](cryptanalysis.md) · [🏠 Classical Index](README.md)
 
+## 🎯 Purpose
+
+Explain how character substitution affects passwords, domain names and content filters, and how to defend against it.
+
 Leet in password cracking, IDN homograph attacks, and filter evasion versus Unicode normalization.
 
----
-
-
-## Leet in Passwords
+<a id="leet-in-passwords"></a>
+## 🔑 Leet In Passwords
 
 Leet substitutions should not be treated as meaningful password strength: cracking tools can apply them automatically as **rules** to every word in a wordlist. Hashcat's upstream repository includes [`leetspeak.rule`](https://github.com/hashcat/hashcat/blob/master/rules/leetspeak.rule), [`unix-ninja-leetspeak.rule`](https://github.com/hashcat/hashcat/blob/master/rules/unix-ninja-leetspeak.rule), and [`Incisive-leetspeak.rule`](https://github.com/hashcat/hashcat/blob/master/rules/Incisive-leetspeak.rule):
 
@@ -32,7 +34,8 @@ hashcat -a 0 -m 1000 hashes.txt wordlist.txt -r rules/unix-ninja-leetspeak.rule
 
 Choose the mode that matches the hash format; Hashcat's [example-hash reference](https://hashcat.net/wiki/doku.php?id=example_hashes) lists mode 1000 for NTLM. A leet-styled password such as `P@55w0rd` may still match a wordlist entry after common rule transformations, so substitutions alone do not make a password strong. Prefer long, unique passwords generated and stored by a password manager.
 
-## Homograph (IDN) Attacks
+<a id="homograph-idn-attacks"></a>
+## ⚔️ Homograph (IDN) Attacks
 
 Internationalized Domain Names (IDNs) allow Unicode labels, which can be visually confusable with other names. A look-alike can use mixed scripts or be written entirely in one script; for example, a Cyrillic-only label such as `ѕсоре` can resemble Latin `scope`. Preserve the original Unicode hostname and its canonical ASCII/Punycode form (A-label), then assess both using an IDN policy appropriate to the application.
 
@@ -45,7 +48,8 @@ Internationalized Domain Names (IDNs) allow Unicode labels, which can be visuall
 
 *Keep the submitted Unicode hostname and canonical ASCII/Punycode form; use script and confusable checks as context signals, not as replacements for the identifier.*
 
-## Filter Evasion and Normalization
+<a id="filter-evasion-and-normalization"></a>
+## ⚔️ Filter Evasion & Normalization
 
 Content filters often apply **Unicode NFKC normalization** before matching. It folds many styled alphabets back to plain ASCII, but not all of them:
 

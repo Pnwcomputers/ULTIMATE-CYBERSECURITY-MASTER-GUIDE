@@ -1,4 +1,4 @@
-# Incident Response Playbook (Enhanced)
+# 🚨 Incident Response Playbook (Enhanced)
 
 ## 🎯 Purpose
 
@@ -26,9 +26,8 @@ Provide an auditable incident-response **starting template** with named owners, 
 
 Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual team coverage hours, sensors, asset scope, escalation owners and operational dependencies; do not assume 24×7 monitoring is deployed.
 
----
-
-## 2. Roles & Responsibilities
+<a id="2-roles--responsibilities"></a>
+## 👥 2. Roles & Responsibilities
 
 | Role | Responsibilities |
 |------|-----------------|
@@ -40,9 +39,8 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
 | **Remediation Engineer** | Implements containment & remediation with Carbon Black EDR, Microsoft Defender. |
 | **Communications Officer** | Manages notifications (in-house Legal counsel, PR agency, external regulators). |
 
----
-
-## 3. Preparation
+<a id="3-preparation"></a>
+## 🚀 3. Preparation
 
 ### 1. Asset Inventory
 - CMDB (ServiceNow) tracking all servers, endpoints, applications, network segments, business owners.
@@ -55,7 +53,7 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
 ### 3. Tooling & Access
 - Ensure IR team has privileged SSH/RDP, admin accounts on forensic workstations, evidence locker (Azure Blob/SharePoint), VPN jump boxes, and ticketing (ServiceNow/Jira Service Desk).
 
-### Escalation Contacts (fill in before any incident)
+### Escalation Contacts (Fill In Before Any Incident)
 
 | Stakeholder | Responsible owner | Email / channel | Verified phone |
 |---|---|---|---|
@@ -70,9 +68,8 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
 ### 4. Playbook Testing
 - Quarterly tabletop exercises following NIST SP 800-84: phishing, ransomware, insider threat, DDoS scenarios.
 
----
-
-## 4. Identification
+<a id="4-identification"></a>
+## 🔍 4. Identification
 
 ### 4.1 Alert Triage
 
@@ -116,9 +113,8 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
   contain the original packet payloads.
 - Query Suricata EVE JSON logs for matching `sid` or `threshold`.
 
----
-
-## 5. Containment
+<a id="5-containment"></a>
+## 🚨 5. Containment
 
 ### 5.1 Short-Term
 
@@ -136,9 +132,8 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
 **Patching:**
 - Emergency patch management via WSUS/Intune or Red Hat Satellite for Linux.
 
----
-
-## 6. Eradication
+<a id="6-eradication"></a>
+## 🚨 6. Eradication
 
 **Persistence Removal:**
 - Remove malicious services, scheduled tasks, WMI filters; clean registry Run keys.
@@ -146,9 +141,8 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
 **Forensic Validation:**
 - Re-scan with updated CrowdStrike/Defender signatures; verify absence of artifacts in `%ProgramData%`, `HKLM\Software\Microsoft\Windows\CurrentVersion\Run`.
 
----
-
-## 7. Recovery
+<a id="7-recovery"></a>
+## ♻️ 7. Recovery
 
 **System Restoration:**
 - Restore from Veeam or Rubrik backups tagged "known-good."
@@ -164,9 +158,8 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
 
 **Canonical reference:** [Backup & Restore Recovery Lab](../IncidentResponse/Recovery/labs/backup-restore/README.md) — this section is a summary; the lab shows a CI-observed restore test (pre-event snapshot verified by SHA-256, `restic check --read-data`) that maps to NIST CSF 2.0 RC.RP-03 and RC.RP-05.
 
----
-
-## 8. Lessons Learned
+<a id="8-lessons-learned"></a>
+## 🎓 8. Lessons Learned
 
 1. **After-Action Review (AAR):**
    - Convene within 7 days of closure; follow ISO/IEC 27035-2 guidelines.
@@ -180,9 +173,8 @@ Intended to be adapted to authorized on-prem, cloud and OT assets. Verify actual
 4. **Training:**
    - SOC refresher on new TTPs-e.g., host-based hunting labs via RangeForce or Cyberbit.
 
----
-
-## 9. Appendices
+<a id="9-appendices"></a>
+## 📘 9. Appendices
 
 ### A. Sample SIEM Queries
 
@@ -218,9 +210,8 @@ GET /logs-dns-*/_search
 - ☐ Volatile data: memory dump, pagefile, swap
 - ☐ Non-volatile data: event logs, Windows registry hives, application logs
 
----
-
-## Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+## ⚠️ Security & Ethical Considerations
 
 **IMPORTANT**: Use these tools only for authorized security testing. Activity outside
 your authorization may violate applicable law, contracts, or policy; requirements
@@ -236,9 +227,9 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Testing your own home or lab network security.
 * Security research in isolated lab environments.
 
----
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - PlayBooks section index
 - [Incident Response Playbook](./BlueTeam_IncResp_Simple.md)
 - [Ransomware Response Playbook](./ransomware-response-playbook.md)

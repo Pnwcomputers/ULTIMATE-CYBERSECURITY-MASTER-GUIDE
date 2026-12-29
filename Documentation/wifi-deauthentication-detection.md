@@ -1,10 +1,12 @@
-# Wi-Fi Deauthentication and Disassociation: Protocol Analysis and Defensive Detection
+# 📡 Wi-Fi Deauthentication & Disassociation: Protocol Analysis & Defensive Detection
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
 _Last reviewed: 2026-10-31 · IEEE 802.11 · Blue Team / wireless forensics_
+
+**⚡ Jump to:** [6. Wireshark Display Filters](#-6-wireshark-display-filters) · [Troubleshooting](#-troubleshooting)
 
 > [!CAUTION]
 > This guide covers **authorized, passive observation** and defensive analysis. Capture only where permitted; do not inject frames, disrupt client connectivity, collect credentials, or publish sensitive station identifiers. See [legal terms](../LEGAL.md), the [wireless field workflow](../Wardriving/field-workflow.md), and [data handling](../Wardriving/data-handling.md).
@@ -16,7 +18,24 @@ Learn to interpret 802.11 deauthentication and disassociation packets, separate 
 
 **Critical distinction:** The presence of a deauthentication packet is **not** proof of an attack. Neither its MAC address nor its reason code verifies the transmitter's true identity. Strong conclusions require channel-correct capture and corroboration with access-point (AP) and client logs.
 
-## 1. How connection state works
+## 📑 Table Of Contents
+
+- [1. How Connection State Works](#-1-how-connection-state-works)
+- [2. How Attackers Misuse These Frames](#️-2-how-attackers-misuse-these-frames)
+- [3. Frame Fields: What They Prove (and Do Not Prove)](#-3-frame-fields-what-they-prove-and-do-not-prove)
+- [4. PMF / IEEE 802.11w](#-4-pmf--ieee-80211w)
+- [5. Capture Prerequisites: Avoid False Negatives](#-5-capture-prerequisites-avoid-false-negatives)
+- [6. Wireshark Display Filters](#-6-wireshark-display-filters)
+- [7. Kismet As A Fixed Wireless IDS Sensor](#-7-kismet-as-a-fixed-wireless-ids-sensor)
+- [8. Distinguishing Valid Disconnects From Attacks](#️-8-distinguishing-valid-disconnects-from-attacks)
+- [Preventing Forged Deauthentication vs Detecting Radio Interference](#-preventing-forged-deauthentication-vs-detecting-radio-interference)
+- [9. Response & Hardening](#-9-response--hardening)
+- [10. Reproducible, Non-Disruptive Lab](#-10-reproducible-non-disruptive-lab)
+- [Troubleshooting](#-troubleshooting)
+- [See Also & Sources](#-see-also--sources)
+
+<a id="1-how-connection-state-works"></a>
+## 📌 1. How Connection State Works
 
 ![802.11 state flow from authentication and association through normal data to disassociation or deauthentication, with PMF applicability and independently reviewed AP/client telemetry](../assets/diagrams/wifi-deauth-disassoc-pmf-corroboration.svg)
 
@@ -28,7 +47,8 @@ Learn to interpret 802.11 deauthentication and disassociation packets, separate 
 - A local client Wi-Fi disconnect may occur **without** an over-the-air deauthentication packet. Channel hopping or packet loss can also hide packets from the sensor.
 - 802.11v **BSS Transition Management** is different from a deauth frame; not every roam involves deauth.
 
-### Legitimate uses and likely causes
+<a id="legitimate-uses-and-likely-causes"></a>
+### Legitimate Uses & Likely Causes
 
 | Scenario | What you might see | Corroboration |
 | --- | --- | --- |
@@ -41,7 +61,8 @@ Learn to interpret 802.11 deauthentication and disassociation packets, separate 
 
 **Do not assume** that high volume automatically means an attack: AP restart and configuration changes can disconnect many stations simultaneously.
 
-## 2. How attackers misuse these frames
+<a id="2-how-attackers-misuse-these-frames"></a>
+## ⚔️ 2. How Attackers Misuse These Frames
 
 On networks or client associations **without negotiated Protected Management Frames (PMF)**, a transmitter can forge the apparent source MAC address of some management frames. An attacker can attempt to:
 
@@ -52,7 +73,8 @@ On networks or client associations **without negotiated Protected Management Fra
 
 **A captured handshake is not equivalent to a recovered password.** Wi-Fi protocol-layer deauthentication is also **not** the same physical technique as RF noise jamming. No attack-generation instructions are needed to diagnose these behaviors.
 
-## 3. Frame fields: what they prove (and do not prove)
+<a id="3-frame-fields-what-they-prove-and-do-not-prove"></a>
+## 🚫 3. Frame Fields: What They Prove (and Do Not Prove)
 
 | Field | Analyst's question | Caution |
 | --- | --- | --- |
@@ -66,7 +88,7 @@ On networks or client associations **without negotiated Protected Management Fra
 | RSN capabilities | Is PMF offered or required? | AP advertisement is not proof that a given client negotiated PMF |
 | Client and AP/controller logs | Did trusted endpoints accept or reject a disconnect? | Vary by vendor and must be time-aligned |
 
-### Common reason codes (selected examples)
+### Common Reason Codes (Selected Examples)
 
 | Code | Broad meaning | Investigation tip |
 | --- | --- | --- |
@@ -84,7 +106,8 @@ On networks or client associations **without negotiated Protected Management Fra
 
 This list is **not exhaustive**. Some descriptions explicitly concern disassociation. An invalid code can be caused by a bug; a valid code can be forged. The reason code is a claim, not an authentication mechanism.
 
-## 4. PMF / IEEE 802.11w
+<a id="4-pmf--ieee-80211w"></a>
+## 📡 4. PMF / IEEE 802.11w
 
 Protected Management Frames (PMF) protect specified *robust* management frames—including deauthentication and disassociation—**once PMF has been negotiated and the relevant keys are established**.
 
@@ -103,7 +126,8 @@ wlan.rsn.capabilities.mfpr == 1
 
 **MFPC** = capable; **MFPR** = required. Verify the station's *negotiated* PMF state using its association exchange and trusted AP/client information. Seeing an unprotected deauth that claims a PMF-required AP is suspicious **only in context**: the sensor may not have witnessed the actual association, and seeing a frame does not mean the client accepted it. Protected disconnect payloads might not reveal a plain-text reason code without decryption.
 
-## 5. Capture prerequisites: avoid false negatives
+<a id="5-capture-prerequisites-avoid-false-negatives"></a>
+## 🚫 5. Capture Prerequisites: Avoid False Negatives
 
 To capture raw 802.11 management frames, use an **authorized monitor-mode Wi-Fi adapter**, supported chipset/driver, correct channel and band, plus adequate sensor placement. A typical **wired Ethernet capture, managed-mode laptop WLAN capture, port mirror, or VM virtual NIC does not contain the original over-the-air 802.11 management frames**. For Proxmox-based Snort/Wazuh monitoring, use an independent Wi-Fi sensor or AP/controller logs, then forward relevant *events* to the SIEM.
 
@@ -139,7 +163,8 @@ Some drivers/network managers require a different workflow. See [Wireshark WLAN 
 sha256sum authorized-wifi.pcapng
 ~~~
 
-## 6. Wireshark display filters
+<a id="6-wireshark-display-filters"></a>
+## 🌐 6. Wireshark Display Filters
 
 Paste **one expression at a time** in the Wireshark display filter bar:
 
@@ -181,7 +206,7 @@ Observe WPA key negotiation for relevant connection context; EAPOL alone is not 
 
 **Review sequence:** timestamp → subtype → source/destination/BSSID → reason (if decodable) → protected flag → nearby authentication/association/EAPOL → AP/client logs → baseline. Use Wireshark's time sorting and **Statistics → I/O Graphs** to visualize bursts. If an unprotected frame is suspicious, verify that the *receiving* device actually disconnected, instead of relying on the claimed sender address.
 
-### Read an existing PCAP with TShark (passive)
+### Read An Existing PCAP With TShark (Passive)
 
 ~~~bash
 tshark -r authorized-wifi.pcapng \
@@ -195,7 +220,8 @@ tshark -r authorized-wifi.pcapng \
 
 Output is tab-separated field data. Empty reason codes on protected frames can be expected. Fields are verified in the [official Wireshark IEEE 802.11 field reference](https://www.wireshark.org/docs/dfref/w/wlan.html).
 
-## 7. Kismet as a fixed wireless IDS sensor
+<a id="7-kismet-as-a-fixed-wireless-ids-sensor"></a>
+## 📡 7. Kismet As A Fixed Wireless IDS Sensor
 
 Kismet supports passive wireless alerting with a suitable monitor-capable radio. For **detection**, configure stationary/fixed-channel observation and review the alert view and relevant PCAP/KismetDB logs. **Do not conflate this with** the inventory-oriented **wardrive overlay** in the [Kismet wardriving guide](../Wardriving/kismet.md).
 
@@ -211,7 +237,8 @@ Check the [official Kismet alert documentation](https://www.kismetwireless.net/d
 
 For SIEM integration, export Kismet alert metadata or AP/controller security events using the **version-supported** logging/API integration rather than guessing fixed event schemas. Normalize fields such as timestamp, sensor, channel, BSSID, claimed source, destination scope, event type, PMF state and confidence.
 
-## 8. Distinguishing valid disconnects from attacks
+<a id="8-distinguishing-valid-disconnects-from-attacks"></a>
+## ⚔️ 8. Distinguishing Valid Disconnects From Attacks
 
 There is no perfect packet-only authenticity test for **unprotected** Wi-Fi management frames; legitimate-looking MAC/reason values are spoofable. Use this evidence-driven procedure:
 
@@ -223,7 +250,7 @@ There is no perfect packet-only authenticity test for **unprotected** Wi-Fi mana
 6. **Investigate compound signs:** persistent bursts targeting several clients, no corresponding trusted AP actions, simultaneous rogue SSID/BSSID, repeated forced reconnects, client rejection of invalid frames, or multi-sensor anomalies.
 7. **Record a confidence level:** normal/expected; likely misconfiguration/RF; suspicious; or confirmed (corroborated).
 
-### Examples (illustrative, not real incidents)
+### Examples (Illustrative, Not Real Incidents)
 
 | Observations | Working interpretation |
 | --- | --- |
@@ -235,7 +262,8 @@ There is no perfect packet-only authenticity test for **unprotected** Wi-Fi mana
 
 Avoid equating arbitrary OUI, signal strength, sequence numbers, or any one disconnect code with the physical attacker's identity. Use separate observers only as supporting evidence.
 
-## Preventing Forged Deauthentication vs Detecting Radio Interference
+<a id="preventing-forged-deauthentication-vs-detecting-radio-interference"></a>
+## 🚨 Preventing Forged Deauthentication vs Detecting Radio Interference
 
 **Blocking is not universal:** Protected Management Frames (PMF / 802.11w) cryptographically protect **certain robust management frames after association**, including relevant deauthentication/disassociation exchanges when fully negotiated. It does **not** stop an RF jammer, all unprotected pre-association frames, channel interference or every availability attack. WPA3 generally requires PMF; WPA2/WPA3 transition networks can have weaker client compatibility settings.
 
@@ -258,7 +286,8 @@ Avoid equating arbitrary OUI, signal strength, sequence numbers, or any one disc
 
 See [Counter-Surveillance](./counter-surveillance-wireless-threats.md), [Wireshark Advanced Capture](./wireshark.md), [Wi-Fi Adapter Selection](./wifi-adapter-selection-guide.md), [MITM Detection](./mitm-detection-prevention.md) and [Network Segmentation](./network-segmentation-dmz-acl-vlan.md). Do not attempt to "block" a suspected attacker through retaliatory deauthentication.
 
-## 9. Response and hardening
+<a id="9-response-and-hardening"></a>
+## 🚨 9. Response & Hardening
 
 - Preserve original PCAP and AP/client logs, timestamps, hashes, and case notes; do not share neighboring stations' identifiers.
 - Consider **PMF required** for compatible WPA2/WPA3 deployments; test IoT and legacy-client compatibility before changing production policy.
@@ -267,7 +296,8 @@ See [Counter-Surveillance](./counter-surveillance-wireless-threats.md), [Wiresha
 - Use a fixed-channel wireless IDS for critical networks; align sensor alerts to Wazuh/SIEM with suppression for planned restarts.
 - Do not “fight back” with deauth injection against suspected attackers or nearby networks.
 
-## 10. Reproducible, non-disruptive lab
+<a id="10-reproducible-non-disruptive-lab"></a>
+## 🧪 10. Reproducible, Non-Disruptive Lab
 
 1. Set up an owned AP and owned client on a documented channel and PMF configuration.
 2. Start fixed-channel passive capture and timestamp-aligned AP/client logs.
@@ -294,7 +324,6 @@ See [Counter-Surveillance](./counter-surveillance-wireless-threats.md), [Wiresha
 ## 📎 See Also & Sources
 
 For a second wireless detector that baselines disconnect-frame volume per protected network, see [nzyme + Wazuh integration](../IncidentResponse/IDS%26IPS/nzyme-wazuh-integration.md) and the [nzyme WIDS deployment guide](../IncidentResponse/IDS%26IPS/nzyme_wids.md). nzyme's webhook events are grouped detections, not authenticated proofs of a transmitter or packet-by-packet records.
-
 
 For a hands-on, defensive **Kismet + Wazuh implementation** with alert ingestion, Wazuh XML rules, dashboard panels and optional passive packet-burst correlation, follow the [Kismet + Wazuh Wireless IDS Lab](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md).
 

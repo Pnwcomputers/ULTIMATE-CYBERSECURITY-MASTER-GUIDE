@@ -8,31 +8,37 @@ _Last reviewed: 2026-11-28_
 **Prerequisites:** [Web application testing methodology](methodology.md) · [Glossary](../GLOSSARY.md) for API, BOLA, SSRF and related acronyms.
 
 ## 🎯 Purpose
+
 Give developers one repeatable way to draw the trust boundaries of an API and list the threats at each boundary for REST, GraphQL, gRPC and inbound webhooks. Each threat is mapped to the [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) and to the guide in this folder that covers the control.
 
 ## ⚙️ Function
+
 Defines the trust boundaries common to most APIs. Lists threats per interface style, with the API Top 10 2023 category for each. Points each threat to the control guide and, where one exists, to the [Secure API lab](labs/secure-api/README.md) case that shows the flaw and the fix side by side.
 
 ## 🏆 Goal
+
 A threat model that names every entry point, the identity and authorization decision made there, and the test that proves the decision. The aim is that no route, resolver, RPC method or webhook handler ships without an owner, a policy and a negative test.
 
 ## 📋 When To Use
+
 - Designing a new API, or adding a GraphQL, gRPC or webhook interface to an existing one
 - Reviewing a pull request that adds routes, fields, RPC methods or third-party callbacks
 - Preparing the scope for an authorized API assessment
 - Planning which negative tests a CI pipeline must run
 
----
-
 ## 📑 Table Of Contents
-- [Trust Boundaries](#trust-boundaries)
-- [Modeling Steps](#modeling-steps)
-- [Threats by Interface Style](#threats-by-interface-style)
-- [OWASP API Security Top 10 2023 Mapping](#owasp-api-security-top-10-2023-mapping)
-- [Verification Tests](#verification-tests)
-- [What the Lab Does & Does Not Show](#what-the-lab-does--does-not-show)
 
-## Trust Boundaries
+- [Trust Boundaries](#️-trust-boundaries)
+- [Modeling Steps](#-modeling-steps)
+- [Threats By Interface Style](#-threats-by-interface-style)
+- [OWASP API Security Top 10 2023 Mapping](#️-owasp-api-security-top-10-2023-mapping)
+- [Verification Tests](#-verification-tests)
+- [What The Lab Does & Does Not Show](#️-what-the-lab-does--does-not-show)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="trust-boundaries"></a>
+## ⚠️ Trust Boundaries
 
 Every arrow that crosses a dashed box below is a place where input is untrusted and an identity and authorization decision is needed.
 
@@ -78,7 +84,8 @@ flowchart LR
 | Application to third-party API | Data your code did not produce | Validate responses as untrusted input, timeouts, egress allowlists (API10:2023) |
 | Application to authorization server | Codes, tokens, keys | Exact redirect URIs, PKCE, `state` or `nonce`, issuer and audience checks |
 
-## Modeling Steps
+<a id="modeling-steps"></a>
+## 🤖 Modeling Steps
 
 1. **Inventory every entry point.** List each REST route and method, GraphQL type and field with a resolver, gRPC service and method, and webhook URL. Include versions, beta hosts and internal-only routes (API9:2023 Improper Inventory Management). Generate the list from code or the router where possible, and compare it with the published OpenAPI document, schema or `.proto` files.
 2. **Name the caller and credential** for each entry point: anonymous, session cookie, OAuth access token, mTLS client certificate, or webhook signature.
@@ -88,7 +95,8 @@ flowchart LR
 6. **Decide the failure mode**: what the endpoint does when the policy service, database or IdP is unavailable. The default answer is to deny ([secure error handling](secure-error-handling.md)).
 7. **Write one negative test per threat** and run it in CI. A threat without a test is an assumption.
 
-## Threats by Interface Style
+<a id="threats-by-interface-style"></a>
+## 🎯 Threats By Interface Style
 
 ### REST
 
@@ -130,7 +138,8 @@ GraphQL puts many objects behind one URL, so route-level checks are not enough. 
 | Replayed event | API10 | Timestamp tolerance and a store of delivery IDs |
 | Trusting event content for state changes | API10 | Treat the payload as a hint; re-read the object from the provider's API where it matters |
 
-## OWASP API Security Top 10 2023 Mapping
+<a id="owasp-api-security-top-10-2023-mapping"></a>
+## 🛡️ OWASP API Security Top 10 2023 Mapping
 
 The category names below are copied from the [2023 edition](https://owasp.org/API-Security/editions/2023/en/0x11-t10/), which is still the current edition as of the review date. The lab column names the [Secure API lab](labs/secure-api/README.md) cases that show the flaw and the fix. A dash means the lab has no case for it.
 
@@ -147,7 +156,8 @@ The category names below are copied from the [2023 edition](https://owasp.org/AP
 | API9:2023 Improper Inventory Management | This guide, [Modeling Steps](#modeling-steps) | - |
 | API10:2023 Unsafe Consumption of APIs | [Webhooks](webhooks-graphql-and-grpc.md) | `webhook-*` |
 
-## Verification Tests
+<a id="verification-tests"></a>
+## ✅ Verification Tests
 
 For each entry point in the inventory, the minimum test set is:
 
@@ -162,11 +172,13 @@ For each entry point in the inventory, the minimum test set is:
 
 The lab's runner is a working example of this pattern. Each check returns `flaw_detected` and `sanity_ok`, and a case only passes if the vulnerable twin shows the flaw, the fixed twin does not, and a legitimate request works on both. Mirror that in your own tests: always pair a negative test with a positive one, so a route that rejects everything does not pass by accident.
 
-## What the Lab Does & Does Not Show
+<a id="what-the-lab-does--does-not-show"></a>
+## ⚠️ What The Lab Does & Does Not Show
 
 The [Secure API lab](labs/secure-api/README.md) passed 67 of 67 cases in [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46241150192). That shows each check told one planted flaw apart from one fix in synthetic, illustrative teaching code on loopback. It is not an assessment of any framework or production system. The lab has no gRPC service and no SSRF, business-flow (API6) or inventory (API9) cases.
 
 ## 📚 References
+
 - [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/)
 - [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0): V4 API and Web Service, V8 Authorization
 - [RFC 6750: Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
@@ -175,6 +187,7 @@ The [Secure API lab](labs/secure-api/README.md) passed 67 of 67 cases in [CI run
 <a id="see-also"></a>
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#secure-design-architecture--sdlc): threat modeling, abuse case and attack surface cheat sheets
 - [API authorization](api-authorization.md)
 - [OAuth & OIDC implementation](oauth-oidc-implementation.md)

@@ -1,4 +1,6 @@
-# ThreatIntelCheck AgentFlow
+# 🎯 ThreatIntelCheck AgentFlow
+
+**⚡ Jump to:** [Provider Lookups](#-provider-lookups)
 
 **Section index:** [AnythingLLM Agentflow Documentation](README.md)
 
@@ -13,7 +15,8 @@ Summarize provider-reported observations about one authorized IP address or doma
 
 *Conceptual workflow. External lookups disclose the indicator to each selected provider; use only approved provider access and data handling.*
 
-## Scope and data handling
+<a id="scope-and-data-handling"></a>
+## 🔭 Scope & Data Handling
 
 - Confirm the indicator and its collection are authorized before querying. Do not submit confidential or client indicators to a third party without approval.
 - Do not send private, reserved, or internal-only addresses to public lookup services. Use internal telemetry and approved internal sources for those indicators.
@@ -23,7 +26,8 @@ Summarize provider-reported observations about one authorized IP address or doma
 - Review the configured LLM provider and retention settings too. An indicator placed in an LLM prompt may be disclosed to that model provider.
 - Treat provider responses and model output as untrusted data. Preserve provider, source URL, retrieval time, response status, and analysis timestamp.
 
-## Flow inputs
+<a id="flow-inputs"></a>
+## 🔄 Flow Inputs
 
 | Variable | Description |
 |---|---|
@@ -35,11 +39,12 @@ Summarize provider-reported observations about one authorized IP address or doma
 
 Validate and normalize the indicator before inserting it into a request URL. URL-encode path/query values. If your installed flow blocks cannot reliably validate and encode an indicator, route through a small approved validation service or omit the external request; do not interpolate arbitrary input into a URL.
 
-## Provider lookups
+<a id="provider-lookups"></a>
+## 🔍 Provider Lookups
 
 Check the current [AnythingLLM API Call block documentation](https://docs.anythingllm.com/agent-flows/blocks/api-call) and your installed release before configuring these examples. Block availability and variable syntax can vary.
 
-### VirusTotal (IP or domain)
+### VirusTotal (IP Or Domain)
 
 Use only API access allowed for your purpose. The VirusTotal Public API has a 4 requests/minute and 500 requests/day limit and is prohibited for commercial products/services and business workflows that do not contribute new files. Incident-response enrichment is a business workflow; do not use the public community key for it. Obtain approved licensed access or use a different approved source. See [VirusTotal's current API policy](https://docs.virustotal.com/reference/public-vs-premium-api).
 
@@ -52,7 +57,7 @@ Use only API access allowed for your purpose. The VirusTotal Public API has a 4 
 
 Do not infer threat actors, C2, botnet membership, VPN/Tor use, victim profile, or active compromise unless the retrieved source explicitly provides relevant evidence and an analyst corroborates it.
 
-### AbuseIPDB (public IP only)
+### AbuseIPDB (Public IP Only)
 
 Use the official API rather than scraping the public web page:
 
@@ -64,13 +69,15 @@ Use the official API rather than scraping the public web page:
 
 The AbuseIPDB confidence score summarizes reports in the selected time window. It is not the probability that the IP is malicious and does not establish that your organization was targeted. A shared or reassigned IP may represent unrelated activity. Check the provider's [CHECK endpoint, parameters, rate limits, and error handling](https://docs.abuseipdb.com/).
 
-### Error and empty-result handling
+<a id="error-and-empty-result-handling"></a>
+### Error & Empty-Result Handling
 
 - Preserve HTTP status and provider error details needed for troubleshooting, but do not pass API keys or sensitive request headers into an LLM.
 - A timeout, authentication error, quota response, unavailable API, malformed response, or no matching record means **unknown or no record returned**. It does not mean clean or safe.
 - Follow the provider's documented retry headers and backoff. Do not evade quotas, rotate accounts to bypass limits, or scrape when an API is unavailable.
 
-## LLM instruction — summarize only supplied fields
+<a id="llm-instruction--summarize-only-supplied-fields"></a>
+## 🤖 LLM Instruction — Summarize Only Supplied Fields
 
 Treat this as a drafting block, not a detection or decision engine:
 
@@ -100,7 +107,8 @@ interpretation and state that reputation data may be stale, shared, or wrong.
 
 **Result Variable:** `summary`
 
-## Analyst review
+<a id="analyst-review"></a>
+## 🖼️ Analyst Review
 
 Use the summary to guide investigation, not as the incident finding by itself:
 
@@ -112,7 +120,8 @@ Use the summary to guide investigation, not as the incident finding by itself:
 
 Do not apply universal score thresholds or fixed response deadlines from this example. Use the organization’s policy and incident context.
 
-## Example inputs
+<a id="example-inputs"></a>
+## 🧪 Example Inputs
 
 Documentation-only examples (reserved address/domain):
 
@@ -130,7 +139,8 @@ indicator_type: Domain
 
 These are placeholders, not live lookup targets. Do not run them against provider services.
 
-## Example output
+<a id="example-output"></a>
+## 🧪 Example Output
 
 ```text
 Indicator type: IP (value omitted)

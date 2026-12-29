@@ -1,27 +1,32 @@
-# AI Project Milestones, Acceptance Criteria & Evidence-Driven Progress
-
-**Advanced developer handbook:** [Specification & test-driven AI](../Programming/Handbook/spec-and-test-driven-ai.md).
+# 🧾 AI Project Milestones, Acceptance Criteria & Evidence-Driven Progress
 
 _Last reviewed: 2026-11-24_
 
-Milestones turn a large AI-assisted project into **specific outcomes that can be independently checked**. They protect against vague "almost done" claims, lost context between sessions, premature releases, and agents working outside authorization. This is a hands-on implementation guide for a solo operator or multi-agent team.
-
 > **Core principle:** A milestone is **not** a task list, a deadline, a message saying "completed," or a Git commit by itself. It is an agreed outcome with defined acceptance criteria and inspectable evidence.
+
+**Advanced developer handbook:** [Specification & test-driven AI](../Programming/Handbook/spec-and-test-driven-ai.md).
+
+## 🎯 Purpose
+
+Break AI-assisted projects into milestones with acceptance criteria that someone can check independently.
+
+Milestones turn a large AI-assisted project into **specific outcomes that can be independently checked**. They protect against vague "almost done" claims, lost context between sessions, premature releases, and agents working outside authorization. This is a hands-on implementation guide for a solo operator or multi-agent team.
 
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-| Topic | Outcome |
-|---|---|
-| [Milestones Explained](#milestones-explained) | Distinguish goals, projects, phases, tasks, deliverables and gates |
-| [Design a Good Milestone](#design-a-good-milestone) | Define scope, criteria, proof, approvals and failure paths |
-| [A Complete Six-Stage Workflow](#a-complete-six-stage-workflow) | Apply inventory, design, implementation, verification and release |
-| [Example: Defensive Detection Pipeline](#example-defensive-detection-pipeline) | Plan a realistic, authorized cybersecurity lab project |
-| [Templates You Can Reuse](#templates-you-can-reuse) | Create project, milestone, status, evidence and handoff records |
-| [Agents, Dependencies & Progress](#agents-dependencies--progress) | Delegate safely and track concurrent work |
-| [Review, Release & Recovery](#review-release--recovery) | Verify, accept, resume and roll back correctly |
+- [Milestones Explained](#-milestones-explained): Distinguish goals, projects, phases, tasks, deliverables and gates
+- [Design A Good Milestone](#️-design-a-good-milestone): Define scope, criteria, proof, approvals and failure paths
+- [A Complete Six-Stage Workflow](#-a-complete-six-stage-workflow): Apply inventory, design, implementation, verification and release
+- [Example: Defensive Detection Pipeline](#-example-defensive-detection-pipeline): Plan a realistic, authorized cybersecurity lab project
+- [Templates You Can Reuse](#-templates-you-can-reuse): Create project, milestone, status, evidence and handoff records
+- [Agents, Dependencies & Progress](#-agents-dependencies--progress): Delegate safely and track concurrent work
+- [Review, Release & Recovery](#️-review-release--recovery): Verify, accept, resume and roll back correctly
+- [Frequent Failure Modes](#-frequent-failure-modes)
+- [See Also](#-see-also)
 
-## Milestones Explained
+<a id="milestones-explained"></a>
+## 📖 Milestones Explained
 
 ![Milestone quality gate showing a project outcome contract, delivered tasks, tests, independent review, accepted state and a blocked-retest feedback path](../assets/diagrams/ai-milestone-independent-acceptance-gate.svg)
 
@@ -46,9 +51,10 @@ A **task can be complete while its milestone remains blocked**. For example, wri
 
 GitHub **Milestones** group issues and pull requests, and GitHub's progress view summarizes how many associated items remain open. This is useful project tracking, but issue closure does not prove that technical acceptance tests passed. Put acceptance criteria and evidence links in the milestone description, a tracking issue, or source-controlled project records. Treat the [GitHub progress display](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/viewing-your-milestones-progress) as project metadata, not technical attestation.
 
-## Design a Good Milestone
+<a id="design-a-good-milestone"></a>
+## 🏗️ Design A Good Milestone
 
-### Step 1 — Write the Desired End State
+### Step 1 — Write The Desired End State
 
 Use an observable state rather than a vague action.
 
@@ -59,7 +65,7 @@ Use an observable state rather than a vague action.
 | "AI checks everything" | "An independent reviewer verifies the listed claims using identified sources and records unresolved exceptions" |
 | "Deploy system" | "Approved change is applied to the intended environment and a separate readback confirms the target configuration" |
 
-### Step 2 — Define the Contract
+### Step 2 — Define The Contract
 
 For each milestone include **all** of:
 
@@ -74,19 +80,20 @@ For each milestone include **all** of:
 9. **Approval requirement:** What needs human sign-off before a subsequent phase.
 10. **Status & timestamp:** One current status tied to evidence, not model confidence.
 
-### Step 3 — Split Large Work at Meaningful Boundaries
+### Step 3 — Split Large Work At Meaningful Boundaries
 
 A milestone should be large enough to represent an outcome yet small enough to verify without an open-ended investigation. Prefer bounded stages or a few independently testable deliverables over one "complete the entire system" milestone. Avoid splitting solely by the number of files or hours spent.
 
-### Step 4 — Specify What Counts as Failure
+### Step 4 — Specify What Counts As Failure
 
 Examples: wrong environment, missing owner authorization, stale source, failed test, unknown event coverage, unsupported configuration, absent rollback path, or unverified user/client impact. Document how the project should stop and who resolves the problem.
 
-### Step 5 — Freeze the Acceptance Contract Before Execution
+### Step 5 — Freeze The Acceptance Contract Before Execution
 
 When requirements change, record the change in `DECISIONS.md`, update affected milestones and get the appropriate review. Do not silently weaken an acceptance criterion to make the work appear complete.
 
-## A Complete Six-Stage Workflow
+<a id="a-complete-six-stage-workflow"></a>
+## 🔄 A Complete Six-Stage Workflow
 
 This is a **reference pattern**, not a mandatory fixed set of milestones. Projects may use fewer or more stages, but should retain clear gates.
 
@@ -99,7 +106,7 @@ This is a **reference pattern**, not a mandatory fixed set of milestones. Projec
 | **M4 — Release Decision & Controlled Rollout** | Is the change authorized and ready for the target environment? | Change plan, approvals, rollback, release artifact | Human approval and target-state readback |
 | **M5 — Close, Monitor & Handoff** | Is the result maintainable and recoverable? | Operational record, ownership, monitoring and handoff | Owner accepts evidence and remaining risks |
 
-### What Not to Infer
+### What Not To Infer
 
 - A successful local test does **not** prove production availability or security.
 - A clean test run does **not** prove that untested negative cases are safe.
@@ -108,7 +115,8 @@ This is a **reference pattern**, not a mandatory fixed set of milestones. Projec
 - Agent self-review does **not** equal an independent test or human authorization.
 - A milestone's percent complete is **not** a substitute for its acceptance gate.
 
-## Example: Defensive Detection Pipeline
+<a id="example-defensive-detection-pipeline"></a>
+## 🧪 Example: Defensive Detection Pipeline
 
 **Scenario:** Build an AI-assisted triage workflow for synthetic suspicious SSH authentication events using Wazuh and optional read-only AI summarization. Only an explicitly authorized lab is in scope.
 
@@ -152,7 +160,8 @@ Check each acceptance criterion separately and report:
 Do not claim the milestone is accepted; only the named owner can approve it.
 ```
 
-## Templates You Can Reuse
+<a id="templates-you-can-reuse"></a>
+## 📝 Templates You Can Reuse
 
 All templates below are **illustrative Markdown/text files**, not platform-mandated APIs. Choose a small set of records, keep one active source of truth, and preserve history.
 
@@ -245,7 +254,7 @@ NEXT SAFE ACTION: [...]
 STOP IF: [...] (e.g., scope changed or branch advanced)
 ```
 
-### How to Actually Use the Templates
+### How To Actually Use The Templates
 
 1. Create the charter and milestone contracts **before** implementation.
 2. Record the current version/commit in `STATUS.md`.
@@ -258,7 +267,8 @@ STOP IF: [...] (e.g., scope changed or branch advanced)
 
 Keep confidential evidence out of a public repo; store its sanitized reference, not a copy of sensitive records.
 
-## Agents, Dependencies & Progress
+<a id="agents-dependencies--progress"></a>
+## 🤖 Agents, Dependencies & Progress
 
 ### Assign Clear Work Lanes
 
@@ -288,7 +298,8 @@ Use consistent states such as `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `READY FO
 
 If a dashboard needs a percent, derive it transparently from **accepted** criteria or tracked tasks and disclose what the percentage measures. Never infer an acceptance percentage from narrative confidence. A milestone with nine of ten criteria satisfied is not necessarily safe to release if the tenth is an authorization or rollback gate.
 
-## Review, Release & Recovery
+<a id="review-release--recovery"></a>
+## ♻️ Review, Release & Recovery
 
 ### Gate Review Procedure
 
@@ -304,7 +315,7 @@ For each criterion, ask:
 
 **Result:** `ACCEPTED` only when all required criteria and approval gates are met. Otherwise `BLOCKED` or `READY FOR REVIEW`, with precise missing items.
 
-### Recover After an Interrupted Session
+### Recover After An Interrupted Session
 
 ```text
 RESUME:
@@ -323,7 +334,8 @@ Never rerun a destructive step just because the handoff is ambiguous. Read back 
 
 A release should document exact target, artifact/version, authorization, rollout order, monitoring, stop conditions, rollback owner and tested reversal approach. After release, verify the **target state**. If readback fails, do not mark the release milestone accepted. For alerting/automation changes, include checks for false positives, unwanted notifications, duplicates, data retention and ability to disable the integration.
 
-## Frequent Failure Modes
+<a id="frequent-failure-modes"></a>
+## 🩹 Frequent Failure Modes
 
 | Failure | Why It Happens | Correction |
 |---|---|---|

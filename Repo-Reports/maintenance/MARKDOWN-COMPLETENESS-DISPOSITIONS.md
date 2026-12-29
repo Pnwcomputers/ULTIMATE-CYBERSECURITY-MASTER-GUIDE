@@ -1,8 +1,13 @@
-# Empty Tables, Placeholders & Missing Instructions
+# 🗂️ Empty Tables, Placeholders & Missing Instructions
 
 _Review baseline: November 11, 2026 · The offline audit reported roughly 166 empty-table candidates. Those are **candidates**, not 166 verified defects. This guide defines dispositions and provides operator instructions, not fictional data._
 
-## Triage For Each Candidate
+## 🎯 Purpose
+
+Record how empty table cells and placeholders are reviewed, and which ones are left blank on purpose.
+
+<a id="triage-for-each-candidate"></a>
+## 🚨 Triage For Each Candidate
 
 | Classification | Real Meaning | Required Treatment |
 |---|---|---|
@@ -13,7 +18,8 @@ _Review baseline: November 11, 2026 · The offline audit reported roughly 166 em
 | Parser false positive | Empty cell created by escaped `\|`, inline code, separator or non-table prose | Improve scanner/ignore legitimate syntax rather than changing correct source |
 | Unresolved | Context/source unknown and no client/hardware access | Leave a review candidate linked to file/line; do not close it or invent operational evidence |
 
-## Instructions For Intentional Blanks
+<a id="instructions-for-intentional-blanks"></a>
+## 📋 Instructions For Intentional Blanks
 
 **Assessment and consent forms:** engagement owner supplies legal entity, scoped IPs/hostnames, dates, authorized methods, excluded assets, escalation contacts and sign-off **before** any active test. Blank scope is not consent. Store signed forms and private environment names outside the public repository.
 
@@ -23,11 +29,13 @@ _Review baseline: November 11, 2026 · The offline audit reported roughly 166 em
 
 **Configuration examples:** placeholders such as `YOUR_KEY`, `HOST_IP`, `example.com`, `CVE-YYYY-NNNN` remain deliberately incomplete. Explain substitution, bounds, privileges, secure storage and expected errors; do not use real API keys or customer targets in examples.
 
-## Completed Baseline Review
+<a id="completed-baseline-review"></a>
+## 🖼️ Completed Baseline Review
 
 The [November 11, 2026 complete 167-candidate review](../audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.md) and [line-by-line manifest](../audits/MARKDOWN-EMPTY-CELL-REVIEW-2026-11-11.json) record **51 structural documentation defects corrected** and **116 intentional operator-entry cells preserved**. All entries retain their baseline location, classification, and reason. This is not evidence of hardware or client testing.
 
-## Machine-Readable Review Queue
+<a id="machine-readable-review-queue"></a>
+## 🖼️ Machine-Readable Review Queue
 
 Run from a checked-out repository:
 

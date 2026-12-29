@@ -22,8 +22,6 @@ A backup design in which a compromised production host or backup client cannot d
 - Writing the restore-test procedure that satisfies CSF 2.0 PR.DS-11 ("Backups of data are created, protected, maintained, and tested") and RC.RP-03.
 - Choosing a restore point during recovery.
 
----
-
 ## 📐 Copy Rules
 
 | Rule | What it says | Status |

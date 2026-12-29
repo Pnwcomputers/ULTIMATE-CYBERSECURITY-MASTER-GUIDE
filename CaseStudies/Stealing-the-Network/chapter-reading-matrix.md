@@ -1,10 +1,14 @@
-# Series & Chapter Reading Matrix
+# 🔀 Series & Chapter Reading Matrix
 
 _Reviewed: 2026-12-15. Chapter numbers follow the 2009 collector's edition, not the numbering of individual volumes._
 
-The [collector's contents](https://www.oreilly.com/library/view/stealing-the-network/9781597492997/toc.xhtml) establishes the chapter sequence. The [Box contents](https://www.oreilly.com/library/view/stealing-the-network/9781931836876/OEBPS/9780080481111_toc.htm) and [Shadow contents](https://www.oreilly.com/library/view/stealing-the-network/9781597490818/xhtml/9780080517759_toc.htm) expose some subheadings. The [first chapter preview](https://www.oreilly.com/library/view/stealing-the-network/9781597492997/B9781597492997000015.xhtml) explicitly discusses configuration weaknesses. [Identity contents](https://www.oreilly.com/library/view/stealing-the-network/9781597490061/) identifies its behind-the-scenes section.
-
 **Evidence levels:** excerpt = actual visible prose; headings = topic indicators only; title = bibliographic pointer only. The questions below are original learning prompts, not summaries of unread chapter bodies. Topic prompts for title-only rows are deliberately marked as unverified or broad volume context.
+
+## 🎯 Purpose
+
+Track what has been read and checked in each book of the series, chapter by chapter.
+
+The [collector's contents](https://www.oreilly.com/library/view/stealing-the-network/9781597492997/toc.xhtml) establishes the chapter sequence. The [Box contents](https://www.oreilly.com/library/view/stealing-the-network/9781931836876/OEBPS/9780080481111_toc.htm) and [Shadow contents](https://www.oreilly.com/library/view/stealing-the-network/9781597490818/xhtml/9780080517759_toc.htm) expose some subheadings. The [first chapter preview](https://www.oreilly.com/library/view/stealing-the-network/9781597492997/B9781597492997000015.xhtml) explicitly discusses configuration weaknesses. [Identity contents](https://www.oreilly.com/library/view/stealing-the-network/9781597490061/) identifies its behind-the-scenes section.
 
 | Chapter | Evidence available | Supported topic / limit | Independent defensive reading question |
 |---:|---|---|---|
@@ -51,11 +55,13 @@ The [collector's contents](https://www.oreilly.com/library/view/stealing-the-net
 | 41 | Title only | Shadow volume | Which device trust assumptions require validation? |
 | 42 | Publisher description | Concluding chapter | What unresolved technical questions remain after the narrative ends? |
 
-## Reading Record Template
+<a id="reading-record-template"></a>
+## 🗄️ Reading Record Template
 
 For each chapter record edition, chapter and page/section locator; observed claim in your own words; whether it is fictional narrative, historical technology or an independently documented fact; official contemporary source; prerequisites and limitations; affected asset/trust boundary; defensive controls and telemetry; lab evidence or NOT_RUN; confidence and unresolved questions. Do not paste the book's prose, screenshots, code or illustrations into the public repository.
 
-## Verification Backlog
+<a id="verification-backlog"></a>
+## ✅ Verification Backlog
 
 Full-text review of all chapters remains open. Verify each historical tool occurrence and version against a lawfully accessed copy; confirm original product/standards documentation; update the evidence status and avoid inferring a technical procedure from a chapter title. Review the appendix separately in [security principles](./laws-of-security.md). No DVD content has been reviewed.
 

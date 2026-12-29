@@ -8,32 +8,38 @@ _Last reviewed: 2026-11-28_
 **Prerequisites:** [API threat modeling](api-threat-modeling.md) · [API authorization](api-authorization.md) · [Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md)
 
 ## 🎯 Purpose
+
 Cover the three API styles whose risks differ most from plain REST: inbound webhooks (authenticating a third party's call), GraphQL (one endpoint, caller-shaped queries) and gRPC (HTTP/2 with protobuf, channel and call credentials).
 
 ## ⚙️ Function
+
 - **Webhooks:** signature and replay checks per [GitHub](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries), [Stripe](https://docs.stripe.com/webhooks) and the [Standard Webhooks specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md).
 - **GraphQL:** limits and introspection controls per the [OWASP GraphQL Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html), [graphql.org](https://graphql.org/learn/security/) and ASVS 5.0.0 V4.3, using graphql-core 3.3.2.
 - **gRPC:** transport and call authentication and reflection per the [gRPC authentication](https://grpc.io/docs/guides/auth/) and [reflection](https://grpc.io/docs/guides/reflection/) guides.
 
 ## 🏆 Goal
+
 - Webhook handlers process only authentic, fresh, first-time deliveries.
 - GraphQL documents are bounded before execution, and production schemas are not self-describing.
 - gRPC servers use TLS, authenticate every call and authorize every method.
 
 ## 📋 When To Use
+
 - Receiving events from a payment provider, VCS, SaaS or your own services
 - Exposing or reviewing a GraphQL API
 - Building or reviewing gRPC services and their deployment
 
----
-
 ## 📑 Table Of Contents
-- [Webhooks](#webhooks)
-- [GraphQL](#graphql)
-- [gRPC](#grpc)
-- [Verification Tests](#verification-tests)
 
-## Webhooks
+- [Webhooks](#-webhooks)
+- [GraphQL](#-graphql)
+- [gRPC](#-grpc)
+- [Verification Tests](#-verification-tests)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="webhooks"></a>
+## 🤖 Webhooks
 
 ### Provider Schemes
 
@@ -127,7 +133,8 @@ The `seen` dictionary works for one process only, like the lab's replay cache. W
 
 In the lab, the vulnerable twin compared signatures with `==` (`compare_digest` calls: 0), processed a one-hour-old delivery, and processed the same delivery twice. The fixed twin called `compare_digest`, refused the stale delivery (401), and processed the duplicate once. The constant-time case is instrumented: it counts `compare_digest` calls and does not measure timing.
 
-## GraphQL
+<a id="graphql"></a>
+## 💻 GraphQL
 
 ### Controls
 
@@ -171,7 +178,8 @@ check("{ me { idd } }")
 
 For depth and aliases, the fixed lab adds two custom `ValidationRule` classes (`MaxDepthRule` follows fragment spreads; `MaxAliasesRule` counts aliased fields) in [`_graphql_rules`](labs/secure-api/impl/fixed_api.py). It also masks resolver errors as `"internal error"`. In CI, it refused a depth-8 query with "query depth 8 exceeds the limit of 5" and 30 aliases with "30 aliases exceed the limit of 10", and refused `__schema`. The vulnerable twin executed all three. A token cap and alias limit do not replace per-object rate limits on login or OTP mutations.
 
-## gRPC
+<a id="grpc"></a>
+## 💻 gRPC
 
 The lab has **no gRPC service**, and gRPC is not part of its CI evidence. The API names below were checked against `src/python/grpcio/grpc/__init__.py` in the grpc/grpc repository and the gRPC guides. The interceptor was run once locally with grpcio 1.81.2 on Python 3.12.13, over a plaintext test port on `127.0.0.1` only. TLS credentials were not exercised.
 
@@ -230,7 +238,8 @@ The deny handlers are unary-unary, which matches the gRPC example. A service wit
 - `grpc.server(thread_pool, ..., maximum_concurrent_rpcs=N)` returns `RESOURCE_EXHAUSTED` above N concurrent RPCs. The channel argument `grpc.max_receive_message_length` caps inbound message size. Set client deadlines on every call.
 - Server reflection (`grpc.reflection.v1.ServerReflection`) lets tools such as `grpcurl` list services. It is enabled explicitly, for example with `reflection.enable_server_reflection(SERVICE_NAMES, server)` from `grpc_reflection`. The reflection guide says: "If your gRPC API is accessible to public users, you may _not_ want to expose the reflection service". Register it only in development builds or on an internal listener.
 
-## Verification Tests
+<a id="verification-tests"></a>
+## ✅ Verification Tests
 
 | Area | Test | Expected |
 | --- | --- | --- |
@@ -252,6 +261,7 @@ The deny handlers are unary-unary, which matches the gRPC example. A service wit
 The webhook and GraphQL rows that match lab cases passed in [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46241150192). That is evidence for the synthetic teaching code only. The observed gRPC statuses are the ones in the table under the interceptor, from one local run on plaintext loopback, not from CI. The "plaintext channel" and "reflection on a public listener" rows are expected results that were not exercised: TLS was not configured, and reflection was only probed as a method missing from the policy.
 
 ## 📚 References
+
 - [GitHub: validating webhook deliveries](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [GitHub: best practices for webhooks](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)
 - [Stripe webhooks](https://docs.stripe.com/webhooks)
 - [Standard Webhooks specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md)
@@ -262,6 +272,7 @@ The webhook and GraphQL rows that match lab cases passed in [CI run 46241150192]
 <a id="see-also"></a>
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#apis-web-services--abuse-resistance): webhook, GraphQL, gRPC and WebSocket cheat sheets
 - [API threat modeling](api-threat-modeling.md)
 - [Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md)

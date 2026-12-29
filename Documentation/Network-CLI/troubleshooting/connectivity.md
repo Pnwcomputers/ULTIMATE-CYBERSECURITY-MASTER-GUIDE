@@ -1,4 +1,4 @@
-# Connectivity Troubleshooting Playbook
+# 🩹 Connectivity Troubleshooting Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-11_
 
-[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
-
-Use this when a host, subnet or service cannot be reached and the cause is not yet known. It narrows the fault to a layer and hands off to a specific playbook.
+**⚡ Jump to:** [Decision Path](#-decision-path) · [Step By Step](#-step-by-step) · [Commands By Platform](#️-commands-by-platform)
 
 > [!NOTE]
 > Every command in the tables displays state. Steps marked **active** send a small amount of test traffic and need to be within your authorization. Nothing here was executed on production devices.
 
-## Decision Path
+[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
+
+## 🎯 Purpose
+
+Use this when a host, subnet or service cannot be reached and the cause is not yet known. It narrows the fault to a layer and hands off to a specific playbook.
+
+<a id="decision-path"></a>
+## 🔀 Decision Path
 
 ```text
 Is the host's link up, with an address in the right subnet?
@@ -27,7 +32,8 @@ Is the host's link up, with an address in the right subnet?
                              yes -> step 5: names, MTU, application  -> DNS & DHCP, MTU playbooks
 ```
 
-## Step by Step
+<a id="step-by-step"></a>
+## 🔄 Step By Step
 
 1. **Link and addressing.** Confirm the interface is up, the speed and duplex are what both ends expect, error counters are not rising, and the host has an address, mask and gateway in the intended subnet. An address from 169.254.0.0/16, or only a link-local IPv6 address, means address assignment failed: go to [DNS & DHCP](dns-dhcp.md).
 2. **The first hop.** Check that the host has a neighbor entry for its gateway and the gateway has one for the host. No entry, or an incomplete one, on a link that is up points to the wrong VLAN, a blocked port or a filter on ARP or neighbor discovery: go to [VLAN](vlan.md), or [IPv6](ipv6.md) for neighbor discovery.
@@ -35,7 +41,8 @@ Is the host's link up, with an address in the right subnet?
 4. **The port.** If addresses are reachable and one port is not, look for a filter, a NAT rule or a service that is not listening. Check firewall logs and counters before assuming a block: go to [NAT](nat.md).
 5. **Above the network.** If the port answers and the application still fails, check name resolution and whether only large transfers fail: go to [DNS & DHCP](dns-dhcp.md) or [MTU](mtu.md).
 
-## Commands by Platform
+<a id="commands-by-platform"></a>
+## ⌨️ Commands By Platform
 
 | Platform | Link & Errors | Addresses & Neighbors | Routes |
 |---|---|---|---|
@@ -70,7 +77,8 @@ Is the host's link up, with an address in the right subnet?
 | Find where the path stops | `traceroute -n 198.51.100.20` or `tracepath -n 198.51.100.20` | `tracert -d 198.51.100.20` |
 | Test one TCP port | `nc -vz -w 3 198.51.100.20 443` | `Test-NetConnection 198.51.100.20 -Port 443` |
 
-## Reading the Evidence
+<a id="reading-the-evidence"></a>
+## 🧾 Reading The Evidence
 
 | Observation | Likely Cause | Next |
 |---|---|---|
@@ -87,7 +95,8 @@ Is the host's link up, with an address in the right subnet?
 
 A trace that shows timeouts in the middle and then continues is normal: many routers rate-limit or do not send the replies a trace depends on. Only the last responding hop is evidence.
 
-## In a Capture
+<a id="in-a-capture"></a>
+## 🌐 In A Capture
 
 Capture at the source and, if possible, just before the destination. See [ARP](../protocols/arp.md), [IPv4 & ICMP](../protocols/ipv4-icmp.md) and [TCP & UDP](../protocols/tcp-udp.md).
 
@@ -99,7 +108,8 @@ Capture at the source and, if possible, just before the destination. See [ARP](.
 | `tcp.flags.syn == 1 and tcp.flags.ack == 0` | Connection attempts; repeated ones with no answer mean a silent drop |
 | `tcp.flags.reset == 1` | Something actively refused or tore down the connection |
 
-## Changes That Need Approval
+<a id="changes-that-need-approval"></a>
+## 🆕 Changes That Need Approval
 
 - Enabling, disabling or bouncing an interface.
 - Changing a VLAN, address, route, ACL or firewall rule.

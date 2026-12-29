@@ -1,30 +1,52 @@
-# Bash Scripting Cheat Sheet
+# 💻 Bash Scripting Cheat Sheet
+
+<a id="bash-scripting-cheat-sheet"></a>
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](../../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). For related copyable `find`, `grep`, `curl` and CLI diagnostics, see the [CLI Field Cheat Sheet](../../Documentation/devhints-cli-field-reference.md). Use [CLI Programming & Automation](../../Data-Engineering/CLI-Programming/README.md) when you want complete scripts, worked examples and guidance on passing data between Bash and other runtimes.
+
+**⚡ Jump to:** [Quick Tips](#-quick-tips)
 
 > [!IMPORTANT]
 > **Reviewed October 31, 2026.** Bash snippets are examples, not production-hardened scripts. Run `bash -n script.sh` and `shellcheck script.sh`; quote expansions, validate input and protect credentials. Do **not** execute remote scripts directly from an unreviewed URL. Offensive lab snippets further down are **not** general-purpose admin commands. Start with the [Linux cheat sheet](../../Documentation/LinuxCheatSheet.md) or [security script pinning policy](../PINNING.md) when building installers.
 
-
-![Bash script validation flow separates argument bounds, safe expansion, syntax and static checks, and explicit approval of changes before running a script](../../assets/diagrams/bash-script-input-validation-and-dry-run-gates.svg)
-
-*Conceptual safety gates.* The [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html) documents positional parameters, filename expansion and quoting. Several examples in this cheat sheet are **syntax fragments** requiring variable definitions or surrounding script code. They must not be treated as a single runnable script; `bash -n` checks syntax, not safety or correctness.
-
 ## 🎯 Purpose
+
 Bash scripting reference for security professionals - covering the patterns, syntax, and idioms commonly needed for writing security automation scripts, log parsing tools, and recon helpers.
 
-## ⚙️ Function
-Covers: execution and shebang patterns, variables and arrays, control flow, functions, string/file/numeric operations, process substitution, here-docs, error handling, and common one-liners for security tasks.
-
-## 🏆 Goal
-Provide a go-to reference that reduces lookup time when writing or debugging bash scripts for security automation, making common patterns immediately accessible.
-
 ## 📋 When To Use
+
 - Writing a new security automation script in bash
 - Debugging a failing bash script (checking syntax, traps, exit codes)
 - Quick lookup for specific bash syntax (arrays, parameter expansion, conditionals)
 
-## Basic Execution
+## 📑 Table Of Contents
+
+- [Basic Execution](#-basic-execution)
+- [Loops](#-loops)
+- [User Input & Output](#-user-input--output)
+- [Variables](#️-variables)
+- [Comparisons](#-comparisons)
+- [File Operations](#-file-operations)
+- [Functions](#-functions)
+- [Text Processing](#️-text-processing)
+- [Network Operations](#-network-operations)
+- [Process Management](#️-process-management)
+- [System Information](#-system-information)
+- [Security Testing Patterns](#-security-testing-patterns)
+- [Web Application Security Patterns](#️-web-application-security-patterns)
+- [Error Handling](#-error-handling)
+- [Arrays](#-arrays)
+- [String Manipulation](#-string-manipulation)
+- [One-Liners](#️-one-liners)
+- [Useful Tools](#️-useful-tools)
+- [Quick Tips](#-quick-tips)
+- [Security & Responsible Use](#️-security--responsible-use)
+- [Function](#️-function)
+- [Goal](#-goal)
+- [See Also](#-see-also)
+
+<a id="basic-execution"></a>
+## 💻 Basic Execution
 
 ```bash
 #!/bin/bash                          # Shebang
@@ -33,9 +55,8 @@ chmod +x script.sh                   # Make executable
 ./script.sh                          # Run standalone
 ```
 
----
-
-## Loops
+<a id="loops"></a>
+## 💻 Loops
 
 ### IF-ELSE-IF Statement
 ```bash
@@ -114,9 +135,8 @@ for file in /path/*.txt; do
 done
 ```
 
----
-
-## User Input & Output
+<a id="user-input--output"></a>
+## 💻 User Input & Output
 
 ### Basic Input
 ```bash
@@ -131,28 +151,27 @@ read -r lastname
 echo "Your name is ${firstname} ${lastname}"
 ```
 
-### Silent Input (passwords)
+### Silent Input (Passwords)
 ```bash
 read -sp "Enter password: " password
 echo
 ```
 
-### Prompt with Default
+### Prompt With Default
 ```bash
 read -rp "Host [localhost]: " host
 host=${host:-localhost}
 ```
 
-### Prompt for a Value
+### Prompt For A Value
 ```bash
 read -rp "Enter target IP: " target   # -p shows a prompt; -r keeps backslashes literal
 ```
 
 Prefer `read -r`: without `-r`, a backslash escapes the next character and is removed from the input, and a trailing backslash joins the next line.
 
----
-
-## Variables
+<a id="variables"></a>
+## ⚙️ Variables
 
 ### Variable Assignment
 ```bash
@@ -170,7 +189,8 @@ IP_ADDRESS="$(hostname -I | awk '{print $1}')"     # First address reported by h
 
 `hostname -I` is a Linux `hostname` option (for example on Debian/Ubuntu); it is not available on macOS/BSD, and its man page warns not to assume any order of the listed addresses. For a specific interface, read it explicitly, e.g. `ip -4 -o addr show dev eth0`.
 
-### Positional Arguments and Usage Message
+<a id="positional-arguments-and-usage-message"></a>
+### Positional Arguments & Usage Message
 ```bash
 #!/usr/bin/env bash
 TARGET="${1:-}"
@@ -213,10 +233,8 @@ These are Bash expansions, **not** commands to type on their own:
 | `$$` | PID of the current shell process (in a subshell, still the invoking shell's PID) |
 | `$!` | PID of the most recently started asynchronous command, when applicable |
 
-
----
-
-## Comparisons
+<a id="comparisons"></a>
+## 🔀 Comparisons
 
 The following `if [[ ... ]]; then` statements are **individual condition headers**, not a complete executable program. Put the desired body and a matching `fi` after each condition; define the referenced variables first. Integer operators `-eq`, `-gt`, etc. are arithmetic comparisons, not string comparisons.
 
@@ -261,9 +279,8 @@ fi
 
 Use `EUID` (set by Bash to the effective user ID) rather than comparing `$USER` to `root`: `USER` is an ordinary environment variable that the caller can change, and it may be unset in cron or minimal environments.
 
----
-
-## File Operations
+<a id="file-operations"></a>
+## 🔄 File Operations
 
 ### File Search
 ```bash
@@ -311,7 +328,7 @@ tar -czf "${ARCHIVE}" -C "${STAGING_DIR}" .
 printf 'Archive created: %s\n' "${ARCHIVE}"
 ```
 
-### Read a File Line by Line
+### Read A File Line By Line
 ```bash
 while IFS= read -r line || [[ -n "${line}" ]]; do
     printf 'Processing: %s\n' "${line}"
@@ -320,6 +337,7 @@ done < wordlist.txt
 
 `IFS=` keeps leading and trailing whitespace, `-r` keeps backslashes, and the `|| [[ -n "${line}" ]]` test still processes a final line that has no trailing newline. To load the whole file into an array instead, see `mapfile -t` under [Arrays](#arrays).
 
+<a id="file-operations-1"></a>
 ### File Operations
 ```bash
 cat file.txt                         # Display contents
@@ -338,9 +356,8 @@ echo "text" > file.txt               # Overwrite
 echo "text" >> file.txt              # Append
 ```
 
----
-
-## Functions
+<a id="functions"></a>
+## 💻 Functions
 
 ### Basic Function
 ```bash
@@ -354,7 +371,7 @@ my_function() {
 my_function "first" "second"
 ```
 
-### Function with Return Value
+### Function With Return Value
 ```bash
 get_value() {
     echo "return_value"
@@ -364,9 +381,8 @@ result=$(get_value)
 echo "${result}"
 ```
 
----
-
-## Text Processing
+<a id="text-processing"></a>
+## 🖥️ Text Processing
 
 ### grep - Search Text
 ```bash
@@ -398,9 +414,8 @@ cut -d: -f1 /etc/passwd              # First field, colon delimiter
 cut -c1-10 file.txt                  # Characters 1-10
 ```
 
----
-
-## Network Operations
+<a id="network-operations"></a>
+## 🌐 Network Operations
 
 ### cURL
 ```bash
@@ -440,9 +455,8 @@ netstat -tulpn                       # Alternative
 ping -c 4 192.168.1.1                # Ping 4 times
 ```
 
----
-
-## Process Management
+<a id="process-management"></a>
+## 🖥️ Process Management
 
 ```bash
 ps aux                               # List all processes
@@ -459,9 +473,8 @@ bg %1                                # Resume job 1 in background
 nohup command &                      # Run immune to hangups
 ```
 
----
-
-## System Information
+<a id="system-information"></a>
+## 💻 System Information
 
 ```bash
 whoami                               # Current user
@@ -479,9 +492,8 @@ which command                        # Locate binary
 whereis command                      # Locate binary/man page
 ```
 
----
-
-## Security Testing Patterns
+<a id="security-testing-patterns"></a>
+## 🧪 Security Testing Patterns
 
 Keep security testing within an explicitly authorized scope. For routine
 connectivity troubleshooting, check a single service on a host you administer
@@ -515,7 +527,7 @@ identify the service or establish that it is secure. For broader assessment,
 define written scope, rate limits, test windows, data-handling rules, and stop
 conditions first.
 
-### ICMP Ping Sweep (authorized /24 only)
+### ICMP Ping Sweep (Authorized /24 Only)
 
 Run this only against a range that is listed in your written scope. The example
 uses the documentation range `192.0.2.0/24` (TEST-NET-1) as its placeholder.
@@ -549,9 +561,8 @@ done
 - The loop is sequential, so an unresponsive /24 can take about four minutes.
 - No reply does **not** prove a host is down: firewalls commonly drop ICMP echo. Treat results as "replied" versus "no reply", not "up" versus "down".
 
----
-
-## Web Application Security Patterns
+<a id="web-application-security-patterns"></a>
+## 🛡️ Web Application Security Patterns
 
 Do not expose an HTTP endpoint that accepts a command, passes it to a shell, or
 renders a template with an execution hook. That design creates remote command
@@ -585,7 +596,8 @@ For upload handling, generate a server-side filename, enforce size limits, check
 content using appropriate libraries, store files outside the web root, and
 authorize access to them. Do not build a shell command from a request parameter.
 
-## Error Handling
+<a id="error-handling"></a>
+## 💻 Error Handling
 
 ```bash
 # Exit on error
@@ -616,9 +628,8 @@ command 2>&1                     # Combine stdout/stderr
 command > output.txt 2>&1        # Redirect both to file
 ```
 
----
-
-## Arrays
+<a id="arrays"></a>
+## 💻 Arrays
 
 ```bash
 # Define array
@@ -641,9 +652,8 @@ done
 mapfile -t lines < file.txt
 ```
 
----
-
-## String Manipulation
+<a id="string-manipulation"></a>
+## 💻 String Manipulation
 
 ```bash
 # Length
@@ -667,9 +677,8 @@ ${string^^}                        # Uppercase
 ${string,,}                        # Lowercase
 ```
 
----
-
-## One-Liners
+<a id="one-liners"></a>
+## ⌨️ One-Liners
 
 ```bash
 # Find SUID files
@@ -706,9 +715,8 @@ printf '%s' "text with spaces" | jq -sRr @uri
 # Do not set a hard-coded password in a script or create unapproved accounts.
 ```
 
----
-
-## Useful Tools
+<a id="useful-tools"></a>
+## 🛠️ Useful Tools
 
 ```bash
 # Encode/Decode
@@ -740,9 +748,8 @@ smbclient                            # SMB client
 ldapsearch                           # LDAP queries
 ```
 
----
-
-## Quick Tips
+<a id="quick-tips"></a>
+## ⚡ Quick Tips
 
 - Use `"${variable}"` to prevent unintended word splitting in ordinary command arguments (arrays and patterns have different rules)
 - Use `[[` instead of `[` for better syntax
@@ -754,9 +761,8 @@ ldapsearch                           # LDAP queries
 - Use `timeout` to prevent hanging commands
 - Avoid logging secrets or personal data: `script.sh 2>&1 | tee output.log` can expose sensitive values; redact/limit logs and restrict access
 
----
-
-## Security and Responsible Use
+<a id="security-and-responsible-use"></a>
+## 🛡️ Security & Responsible Use
 
 Examples that interact with systems should be run only within an approved scope. A general
 authorization warning does not make every tool or technique appropriate: define permitted
@@ -767,8 +773,21 @@ purpose-built defensive tooling and a controlled lab for security education.
 > **Safety reference:** for authorized validation boundaries and response practices, see
 > [Safe Validation Workflow](../../advanced_techniques_supplement.md#safe-validation-workflow).
 
+## ⚙️ Function
+
+Covers: execution and shebang patterns, variables and arrays, control flow, functions, string/file/numeric operations, process substitution, here-docs, error handling, and common one-liners for security tasks.
+
+![Bash script validation flow separates argument bounds, safe expansion, syntax and static checks, and explicit approval of changes before running a script](../../assets/diagrams/bash-script-input-validation-and-dry-run-gates.svg)
+
+*Conceptual safety gates.* The [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html) documents positional parameters, filename expansion and quoting. Several examples in this cheat sheet are **syntax fragments** requiring variable definitions or surrounding script code. They must not be treated as a single runnable script; `bash -n` checks syntax, not safety or correctness.
+
+## 🏆 Goal
+
+Provide a go-to reference that reduces lookup time when writing or debugging bash scripts for security automation, making common patterns immediately accessible.
+
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../README.md](../README.md) - Scripts section index
 - [BashBunny/README.md](BashBunny/README.md) - Bash Bunny payloads written in bash
 - [../../Documentation/LinuxCheatSheet.md](../../Documentation/LinuxCheatSheet.md) - Linux commands context

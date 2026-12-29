@@ -1,17 +1,23 @@
-# Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs
+# 🎣 Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs
 
 _Upstream project & repository metadata reviewed: 2026-11-21. No phishing page was deployed._
 
 > [!CAUTION]
 > **Defensive research only.** Zphisher is designed to generate imitation login pages and can capture credentials. Do not deploy real brand impersonation, distribute phishing links or collect usernames, passwords, session tokens or visitor IPs. Use approved, non-deceptive synthetic training instead. See [Legal Notice](../LEGAL.md).
 
-## Overview & Threat Model
+## 🎯 Purpose
+
+Explain how Zphisher phishing pages work, so that defenders can detect them and train users.
+
+<a id="overview--threat-model"></a>
+## 🎯 Overview & Threat Model
 
 [Zphisher](https://github.com/htr-tech/zphisher) is an automated phishing framework with prebuilt page templates and hosting/tunneling integration. Its existence is useful to understand because attackers can shorten the time between an impersonated page and credential collection. This guide documents how to **recognize, investigate and defend against** such campaigns; it intentionally does not provide operational phishing instructions.
 
 The upstream README describes login-page templates, URL masking and tunnel support. These capabilities make source authentication, credential protection and incident triage more important. Upstream documentation is **not a trust endorsement**, and author disclaimers do not replace authorization.
 
-## How a Credential-Phishing Event Unfolds
+<a id="how-a-credential-phishing-event-unfolds"></a>
+## 📧 How A Credential-Phishing Event Unfolds
 
 | Phase | Observed Behavior | Defensible Evidence |
 |---|---|---|
@@ -23,7 +29,8 @@ The upstream README describes login-page templates, URL masking and tunnel suppo
 
 A lookalike page alone does not establish that Zphisher specifically generated it. Avoid attribution based only on superficial HTML, URL structure or an indicator copied into a template.
 
-## Safe Awareness Exercise (No Credential Collection)
+<a id="safe-awareness-exercise-no-credential-collection"></a>
+## ⚠️ Safe Awareness Exercise (No Credential Collection)
 
 1. Create a **clearly identified, fictitious** web page in an isolated lab or static document, not a real login lookalike.
 2. Show participants a synthetic message and ask them to inspect the sender, URL hostname and password-manager behavior.
@@ -33,7 +40,8 @@ A lookalike page alone does not establish that Zphisher specifically generated i
 
 Avoid public hosting, brand impersonation, cloaked redirects, tunnel deployment or credential-collection simulation. The educational objective is user decision-making and defender telemetry, not testing whether someone can be tricked into submitting a password.
 
-## Investigation Playbook
+<a id="investigation-playbook"></a>
+## 🔍 Investigation Playbook
 
 - **Preserve:** Export the original message with headers; record UTC and screenshot before links are removed.
 - **Analyze offline:** Extract URLs as text and inspect their domains through approved threat-intelligence services. Avoid submitting private customer URLs to public tools without permission.
@@ -42,7 +50,8 @@ Avoid public hosting, brand impersonation, cloaked redirects, tunnel deployment 
 - **Recover:** If credentials were submitted, revoke active sessions, reset affected secrets from a clean device and review account changes.
 - **Retest:** Use synthetic messages or replayed log fixtures to confirm alerts without sending another live phishing lure.
 
-## Detection & Defensive Controls
+<a id="detection--defensive-controls"></a>
+## 🚨 Detection & Defensive Controls
 
 | Signal | Suggested Control | Caveat |
 |---|---|---|
@@ -52,11 +61,13 @@ Avoid public hosting, brand impersonation, cloaked redirects, tunnel deployment 
 | Unexpected MFA prompt after suspicious email | User reporting & helpdesk escalation | May reflect normal sign-in |
 | Reused password in a fraudulent form | Passkeys, FIDO2 & password managers | MFA is not equally phishing resistant |
 
-## Reporting Template
+<a id="reporting-template"></a>
+## 📝 Reporting Template
 
 Document source message, timestamps, normalized URL/hostname, screenshots with secrets removed, telemetry IDs, confidence, impacted users (stored privately), containment actions and analyst attribution caveats. Never publish live phishing URLs that may still collect credentials.
 
-## Further Reading & Sources
+<a id="further-reading--sources"></a>
+## 📚 Further Reading & Sources
 
 - [Phishing Analysis SOP](../PlayBooks/sop_phishing_analysis.md) — investigation & response
 - [Security Keys, FIDO2 & Passkeys](../Cryptography/security-keys-passkeys.md) — phishing-resistant authentication
@@ -68,6 +79,14 @@ Document source message, timestamps, normalized URL/hostname, screenshots with s
 - [Security Awareness & Phishing Simulation](../Hardening/security-awareness-and-phishing-simulation.md)
 - [Email Authentication & BEC Defense](../Hardening/email-authentication-and-bec.md)
 - [Deepfake & Voice-Clone Defense](../Hardening/deepfake-and-voice-clone-defense.md)
+
+## 📎 See Also
+
+- [SOP: Phishing Email Analysis](../PlayBooks/sop_phishing_analysis.md)
+- [Hardware Security Keys, FIDO2, Passkeys & Certification Levels](../Cryptography/security-keys-passkeys.md)
+- [Initial Access](../Checklists/Initial-Access.md)
+- [Seeker: Browser Geolocation Abuse, Privacy & Detection](seeker-geolocation-threat-analysis.md)
+- [Security Awareness & Phishing Simulation](../Hardening/security-awareness-and-phishing-simulation.md)
 
 ---
 

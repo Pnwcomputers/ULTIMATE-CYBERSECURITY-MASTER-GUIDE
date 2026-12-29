@@ -1,8 +1,10 @@
-# Five, Nine & Fourteen Eyes: Intelligence-Sharing Alliances Explained
-
-**Section index:** [OPSEC (Operational Security)](README.md)
+# 👁️ Five, Nine & Fourteen Eyes: Intelligence-Sharing Alliances Explained
 
 _Last reviewed: 2026-12-07_
+
+**⚡ Jump to:** [Quick Answers](#-quick-answers)
+
+**Section index:** [OPSEC (Operational Security)](README.md)
 
 **Prerequisites:** none. Read this before choosing a VPN, cloud or messaging provider "because of its jurisdiction", and before writing a threat model that names state-level adversaries. Pairs with [Anonymity Layering](./anonymity-layering.md) and the [VPN recommendations](./README.md#whonix-vs-tails).
 
@@ -17,7 +19,8 @@ Explain what the "Eyes" alliances are, who belongs to them, what they actually d
 
 *The rings show how the groupings are usually described. Only the inner ring is defined by a published treaty text.*
 
-## Quick Answers
+<a id="quick-answers"></a>
+## ⚡ Quick Answers
 
 | Question | Short Answer |
 |---|---|
@@ -27,7 +30,8 @@ Explain what the "Eyes" alliances are, who belongs to them, what they actually d
 | Is it a single surveillance system? | No. Each agency collects under its own national law and shares selected intelligence with partners |
 | Does avoiding member countries make a VPN private? | Not by itself. The provider's logging, ownership, security and the laws that reach it matter more (see [What This Means For You](#what-this-means-for-you)) |
 
-## History & The UKUSA Agreement
+<a id="history--the-ukusa-agreement"></a>
+## 🕰️ History & The UKUSA Agreement
 
 | Year | Event | Source |
 |---|---|---|
@@ -43,7 +47,8 @@ Explain what the "Eyes" alliances are, who belongs to them, what they actually d
 | 2013 | Snowden documents published by journalists describe Five Eyes collection programs and the wider SSEUR membership | [electrospaces.net analysis](https://www.electrospaces.net/2019/09/?m=0) |
 | 2018 onward | The Five Eyes Intelligence Oversight and Review Council (FIORC) meets annually under its charter; the earliest published executive summary covers Canberra, October 2018 | [ODNI: FIORC](https://www.dni.gov/index.php/who-we-are/organizations/icig/icig-partnerships/icig-fiorc) |
 
-## Who Is In Which Group
+<a id="who-is-in-which-group"></a>
+## 👥 Who Is In Which Group
 
 ### Five Eyes (UKUSA Second Parties)
 
@@ -67,7 +72,8 @@ ASD lists its Five Eyes partners as CSE, GCHQ, GCSB and NSA ([ASD](https://asd.g
 
 Other groupings appear in reporting (for example a European SIGINT group called "Maximator" and a wartime coalition sometimes called "41 Eyes"). They are not needed for most threat models and are not shown in the diagram.
 
-## What The Alliances Actually Do
+<a id="what-the-alliances-actually-do"></a>
+## 🕶️ What The Alliances Actually Do
 
 | Activity | Description | Publicly Visible Example |
 |---|---|---|
@@ -78,7 +84,8 @@ Other groupings appear in reporting (for example a European SIGINT group called 
 
 For defenders, the most practical output is the joint advisories: they are free, vendor-neutral and often include detection guidance. See [OSINT & Threat Intel tradecraft](../Tradecraft/osint-threat-intel.md) and [Detection Engineering](../IncidentResponse/DetectionEngineering/README.md) for turning them into detections.
 
-## Oversight & Controversy
+<a id="oversight--controversy"></a>
+## ⚖️ Oversight & Controversy
 
 **Oversight.** Each country oversees its own agencies through its own legislature, courts and inspectors. The **Five Eyes Intelligence Oversight and Review Council (FIORC)** links the non-political oversight bodies of the five countries; its charter describes a forum for exchanging views and best practice, says the council meets in person at least once a year, and states that the charter is not legally binding ([IGIS charter](https://igis.gov.au/sites/default/files/2024-05/fiorc_charter_-_signatures_removed.pdf), [IGIS: FIORC](https://igis.gov.au/about/cooperation/fiorc)).
 
@@ -90,7 +97,8 @@ For defenders, the most practical output is the joint advisories: they are free,
 
 Supporters argue that the partnership spreads the cost of collection, provides warning of military and terrorist threats, and underpins joint cyber defense, and that national oversight regimes have been strengthened since 2013. Both views are represented in the sources above.
 
-## Myths vs Facts
+<a id="myths-vs-facts"></a>
+## 🚫 Myths vs Facts
 
 | Claim Often Seen Online | What The Evidence Supports |
 |---|---|
@@ -100,7 +108,8 @@ Supporters argue that the partnership spreads the cost of collection, provides w
 | "Nine and Fourteen Eyes are official treaty alliances." | No public treaty defines them. They are labels for working groups described in leaked documents |
 | "Five Eyes is a law-enforcement data-sharing pact." | Its origin is SIGINT. Law-enforcement access runs through separate channels such as mutual legal assistance treaties and US CLOUD Act agreements |
 
-## What This Means For You
+<a id="what-this-means-for-you"></a>
+## ❓ What This Means For You
 
 The alliances matter to ordinary security decisions in three narrow ways: **which laws can compel your provider**, **whether end-to-end encryption protects you from the provider**, and **how much you should trust jurisdiction-based marketing**.
 
@@ -124,7 +133,8 @@ These describe the legal position as reported at the review date. They are not l
 | **Threat modeling** | State-level SIGINT is relevant to journalists, activists, diplomats and some businesses ([Press Freedom](./press-freedom/README.md)); most small organizations face criminals first | Letting alliance anxiety displace patching, MFA and backups |
 | **Staying current** | Follow joint Five Eyes advisories as defensive threat intelligence | Treating VPN marketing pages as a source on alliance membership |
 
-## Glossary
+<a id="glossary"></a>
+## 📖 Glossary
 
 [Five Eyes (FVEY)](../GLOSSARY.md#general--governance), [UKUSA](../GLOSSARY.md#general--governance), [SIGINT](../GLOSSARY.md#osint--threat-intel) and [SSEUR](../GLOSSARY.md#osint--threat-intel) are defined in the repository glossary.
 

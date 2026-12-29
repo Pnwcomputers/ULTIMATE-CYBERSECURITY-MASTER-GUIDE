@@ -1,5 +1,7 @@
 # 🟦 Azure & Entra ID Security
 
+**Source and visual review:** November 20, 2026. Reviewed this guide and its three existing conceptual diagrams. No tenant enumeration, policy changes, or log export was performed.
+
 > [!CAUTION]
 > **Authorized use only.** The techniques below are for authorized assessment,
 > education, and defensive research. Test only tenants/subscriptions you own or
@@ -9,40 +11,40 @@
 
 **M365 companion:** [CISA ScubaGear + SCuBA assessment](m365-scuba-assessment.md) covers consent, baseline deviations and retesting; Microsoft 365/Entra tenant assessments differ from Azure subscription checks.
 
-**Source and visual review:** November 20, 2026. Reviewed this guide and its three existing conceptual diagrams. No tenant enumeration, policy changes, or log export was performed.
-
 ## 🎯 Purpose
+
 Microsoft Azure and **Entra ID** (formerly Azure AD) security reference - the
 identity model, the recurring attack paths, assessment tooling, and hardening.
 
 ## ⚙️ Function
+
 Covers the Entra ID / Azure RBAC split, common identity attacks (illicit consent
 grants, over-privileged app registrations, role abuse), enumeration tooling
 (ROADtools, AzureHound), and the hardening/detection baseline (Conditional Access,
 PIM, Defender for Cloud).
 
 ## 🏆 Goal
+
 Let a reader assess an Azure/Entra environment and recommend concrete hardening
 mapped to Microsoft-native controls and the CIS Microsoft Azure Benchmark.
 
 ## 📋 When To Use
+
 - Authorized review or penetration test of an Azure subscription / Entra tenant
 - Looking up Entra ID attack paths (consent, app registrations, role abuse)
 - Building an Azure/Entra hardening and monitoring baseline
 
----
-
 ## 📑 Table Of Contents
 
-- [Entra ID vs Azure RBAC](#entra-id-vs-azure-rbac)
-- [Common Identity Attacks](#common-identity-attacks)
-- [Enumeration & Assessment](#enumeration--assessment)
-- [Hardening & Detection](#hardening--detection)
+- [Entra ID vs Azure RBAC](#-entra-id-vs-azure-rbac)
+- [Common Identity Attacks](#️-common-identity-attacks)
+- [Enumeration & Assessment](#-enumeration--assessment)
+- [Hardening & Detection](#-hardening--detection)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## Entra ID vs Azure RBAC
+<a id="entra-id-vs-azure-rbac"></a>
+## 🔑 Entra ID vs Azure RBAC
 
 Microsoft Entra roles govern directory administration; Azure RBAC governs Azure
 resource access. A principal may be powerful in one system and limited in the
@@ -74,9 +76,8 @@ access. Separate control-plane `Actions` from data-plane `DataActions`; a
 management role does not directly describe every data permission or indirect
 access path. [Role definitions](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-definitions).
 
----
-
-## Common Identity Attacks
+<a id="common-identity-attacks"></a>
+## ⚔️ Common Identity Attacks
 
 - **Illicit consent grants:** A user or administrator may approve inappropriate app permissions. Delegated and application permissions have different consent and access models; a grant does not automatically confer every user's data. Review grants and app credentials as well as user sessions. [Microsoft guidance](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/detect-and-remediate-illicit-consent-grants).
 - **Over-privileged applications:** Review Microsoft Graph permissions, app-role assignments, ownership and credential lifetime. App registration presence alone does not establish exposure.
@@ -86,9 +87,8 @@ access path. [Role definitions](https://learn.microsoft.com/en-us/azure/role-bas
 
 **Canonical reference:** [Cloud Identity Security](Identity/README.md) — this section is a summary. Consent and app investigation: [OAuth consent and app investigation](Identity/oauth-consent-and-app-investigation.md); Conditional Access and legacy authentication: [Conditional Access and workload identities](Identity/conditional-access-and-workload-identities.md); role abuse and PIM: [Identity lifecycle and privileged access](Identity/identity-lifecycle-and-privileged-access.md); session and token compromise: [Token theft and session revocation](Identity/token-theft-and-session-revocation.md).
 
----
-
-## Enumeration & Assessment
+<a id="enumeration--assessment"></a>
+## 🔍 Enumeration & Assessment
 
 Choose a tool for the specific review question and follow the selected release's authentication and permission guidance. Confirm the tenant, subscription, collection categories, and owner-approved identity before making API requests. Directory and resource exports can contain sensitive identity, relationship, and infrastructure data.
 
@@ -115,9 +115,9 @@ distinct from “no issue found.” Validate candidate findings against the rele
 effective policies and service context. A configuration report is a point-in-time
 view, not a penetration test or proof of effective runtime enforcement. Apply the
 engagement's access, retention, and deletion rules to raw exports and reports.
----
 
-## Hardening & Detection
+<a id="hardening--detection"></a>
+## 🚨 Hardening & Detection
 
 - **Identity:** Prefer phishing-resistant authentication where supported. Scope and test Conditional Access before enforcing it; feature/licensing requirements vary. Review exclusions and emergency-access procedures. [Conditional Access overview](https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview).
 - **Privilege:** Use least privilege and appropriate PIM activation controls. Review both directory and resource roles; user MFA does not substitute for workload-identity credential controls.
@@ -152,8 +152,6 @@ privileges. Never infer working collection merely from a visible dashboard.
 
 Entra sign-in and audit table names, fields, activity names and retention by license are collected in [Identity log sources](Identity/identity-log-sources.md); tested Sigma rules for these sources are in [Identity detections](Identity/detections/README.md).
 
----
-
 ## 📚 Resources
 
 - [Microsoft Penetration Testing Rules of Engagement](https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement)
@@ -162,10 +160,9 @@ Entra sign-in and audit table names, fields, activity names and retention by lic
 - [Entra ID security operations guide](https://learn.microsoft.com/en-us/entra/architecture/security-operations-introduction)
 - [MITRE ATT&CK Cloud (Identity Provider / Office Suite)](https://attack.mitre.org/matrices/enterprise/cloud/)
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Cloud Security section index
 - [aws.md](aws.md) - Amazon Web Services security
 - [gcp.md](gcp.md) - Google Cloud Platform security

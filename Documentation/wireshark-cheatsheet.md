@@ -1,4 +1,4 @@
-# Wireshark Field Cheat Sheet
+# ⌨️ Wireshark Field Cheat Sheet
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,9 +6,16 @@
 
 *Reviewed: October 31, 2026 · For Wireshark/TShark 4.x*
 
+**⚡ Jump to:** [Copy/Paste Display Filters](#-copypaste-display-filters) · [TShark Command Crib](#️-tshark-command-crib)
+
 [**Master guide**](./wireshark-master-filters.md) · [133 searchable display filters (TSV)](./wireshark-filter-catalog.tsv) · [Advanced captures](./wireshark.md) · [PDF reference (legacy)](../PDF/Wireshark_Cheat_Sheet.pdf) · [Documentation index](./README.md)
 
-## The two filter languages
+## 🎯 Purpose
+
+Give Wireshark and TShark filters and commands for quick use on a client visit or during an incident.
+
+<a id="the-two-filter-languages"></a>
+## 🌐 The Two Filter Languages
 
 | Situation | Display filter (Wireshark / `tshark -Y`) | Capture filter (pcap BPF / `tshark -f`) |
 | --- | --- | --- |
@@ -20,7 +27,8 @@
 
 **Display** = show/hide packets **already collected**. **Capture** = determine which traffic is saved. Neither changes the traffic on the network. Replace sample IPs with actual in-scope addresses.
 
-## Copy/paste display filters
+<a id="copypaste-display-filters"></a>
+## 🌐 Copy/Paste Display Filters
 
 | Investigating | Expression |
 | --- | --- |
@@ -69,7 +77,8 @@
 
 **Cross-domain workflows:** [Wireshark Defensive Investigations](./wireshark-defensive-investigations.md) extends this quick sheet with authorized deauth, rogue AP, MITM, DHCP/ARP, DNS hijack, VLAN, BLE and TAP/SPAN evidence tables. For correct capture hardware, use [Wi-Fi Adapters](./wifi-adapter-selection-guide.md), [Bluetooth RF Sniffers](./bluetooth-radio-adapter-guide.md) and [LAN TAPs](./network-taps-and-packet-visibility.md). This cheat sheet remains the short copy/paste filter reference.
 
-## In a client visit or blue-team incident
+<a id="in-a-client-visit-or-blue-team-incident"></a>
+## 👥 In A Client Visit Or Blue-Team Incident
 
 1. **Find device:** `ip.addr == 192.0.2.10` → Statistics → Conversations.
 2. **Find broken connection:** SYN and SYN-ACK filters → resets → retransmissions → TCP stream.
@@ -77,7 +86,8 @@
 4. **Assess suspicious access:** prioritize destinations and repeated failed attempts, not individual ports.
 5. **Assess Wi-Fi disconnects:** a proper **monitor-mode, fixed-channel** capture is required; check AP/controller and PMF evidence. See [wireless packet investigation](./wifi-deauthentication-detection.md).
 
-## Most useful menus
+<a id="most-useful-menus"></a>
+## 🌐 Most Useful Menus
 
 | Wireshark menu | Why |
 | --- | --- |
@@ -89,7 +99,8 @@
 | **Right-click a packet → Follow → TCP Stream** | Trace visible application conversation |
 | **Analyze → Display Filters…** | Save named display filters for reuse |
 
-## TShark command crib
+<a id="tshark-command-crib"></a>
+## ⌨️ TShark Command Crib
 
 ~~~bash
 # Discover interfaces

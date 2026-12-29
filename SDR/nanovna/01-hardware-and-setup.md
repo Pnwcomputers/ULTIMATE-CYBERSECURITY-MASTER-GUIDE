@@ -1,6 +1,6 @@
-<a id="top"></a>
+# 🔧 01 — Hardware, Controls & Setup
 
-# 🔧 01 — Hardware, Controls, and Setup
+<a id="top"></a>
 
 <div align="center">
 
@@ -14,42 +14,13 @@
 
 </div>
 
----
+**⚡ Jump to:** [1.8 First Power-on Checklist](#️-18-first-power-on-checklist)
 
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 ## 🎯 Purpose
 
 Explain the H/H4 hardware families, ports, controls, and essential accessories.
-
-## ⚙️ Function
-
-Connect model identification and menu navigation to the first-power-on checklist.
-
-## 🏆 Goal
-
-Start with a known configuration and protect the analyzer while making connections.
-
-## 📋 When To Use
-
-- Setting up a new NanoVNA-H or H4.
-- Identifying connectors, menu controls, and measurement accessories.
-
----
-
-## 📑 Table Of Contents
-
-- [1.1 What these instruments actually are](#11-what-these-instruments-actually-are)
-- [1.2 Model comparison](#12-model-comparison)
-- [1.3 Ports and what connects where](#13-ports-and-what-connects-where)
-- [1.4 Controls](#14-controls)
-- [1.5 Menu map](#15-menu-map)
-- [1.6 What's in the box, and what you should add](#16-whats-in-the-box-and-what-you-should-add)
-- [1.7 Things that will destroy your NanoVNA](#17-things-that-will-destroy-your-nanovna)
-- [1.8 First power-on checklist](#18-first-power-on-checklist)
-- [1.9 Battery and power notes](#19-battery-and-power-notes)
-
----
 
 > **Read this before believing any spec on this page.** The tables below
 > describe the NanoVNA-H and H4 families as the upstream project documents
@@ -64,9 +35,34 @@ Start with a known configuration and protect the analyzer while making connectio
 > to match. Write the real numbers in the worksheet in
 > [11-worksheet-and-exercises.md](11-worksheet-and-exercises.md).
 
----
+## ⚙️ Function
 
-## 1.1 What these instruments actually are
+Connect model identification and menu navigation to the first-power-on checklist.
+
+## 🏆 Goal
+
+Start with a known configuration and protect the analyzer while making connections.
+
+## 📋 When To Use
+
+- Setting up a new NanoVNA-H or H4.
+- Identifying connectors, menu controls, and measurement accessories.
+
+## 📑 Table Of Contents
+
+- [1.1 What These Instruments Actually Are](#-11-what-these-instruments-actually-are)
+- [1.2 Model Comparison](#-12-model-comparison)
+- [1.3 Ports & What Connects Where](#-13-ports--what-connects-where)
+- [1.4 Controls](#️-14-controls)
+- [1.5 Menu Map](#️-15-menu-map)
+- [1.6 What's In The Box & What You Should Add](#-16-whats-in-the-box--what-you-should-add)
+- [1.7 Things That Will Destroy Your NanoVNA](#-17-things-that-will-destroy-your-nanovna)
+- [1.8 First Power-on Checklist](#️-18-first-power-on-checklist)
+- [1.9 Battery & Power Notes](#-19-battery--power-notes)
+- [See Also](#-see-also)
+
+<a id="11-what-these-instruments-actually-are"></a>
+## 🔌 1.1 What These Instruments Actually Are
 
 A NanoVNA is a **two-port vector network analyzer**. It generates a signal,
 sweeps it across a frequency range, and measures both the **magnitude and phase**
@@ -92,9 +88,8 @@ Output power is roughly **−13 dBm** (about 50 µW). This is why the NanoVNA is
 safe for antennas but is also why it is *not* a spectrum analyzer or a signal
 generator for anything meaningful.
 
----
-
-## 1.2 Model comparison
+<a id="12-model-comparison"></a>
+## 🤖 1.2 Model Comparison
 
 | Feature | **NanoVNA-H (HW 3.7)** | **NanoVNA-H4 (V4.4)** |
 |---|---|---|
@@ -131,9 +126,8 @@ measurements there meet any accuracy spec. Other firmware can differ.
 > the PCB revision and the factory firmware build. Verify what your specific unit
 > reports under **CONFIG → VERSION** before doing anything firmware-related.
 
----
-
-## 1.3 Ports and what connects where
+<a id="13-ports-and-what-connects-where"></a>
+## 🌐 1.3 Ports & What Connects Where
 
 ```
    ┌──────────────────────────────┐
@@ -156,7 +150,7 @@ measurements there meet any accuracy spec. Other firmware can differ.
 
 For antenna work, **you will use CH0 almost exclusively.**
 
-### Connector care
+### Connector Care
 
 The SMA connectors on a NanoVNA are the weakest mechanical point on the
 instrument. They are soldered to the PCB and they will eventually tear loose if
@@ -168,9 +162,8 @@ you crank torque on them.
   Never hold the body of the VNA and twist the cable.
 - Always rotate the **nut**, never the cable body.
 
----
-
-## 1.4 Controls
+<a id="14-controls"></a>
+## 🛡️ 1.4 Controls
 
 ### NanoVNA-H (3.7)
 
@@ -187,7 +180,7 @@ you crank torque on them.
 - Larger touch target area — the touchscreen is the primary interface here
 - **microSD** slot on the edge
 
-### Touch calibration
+### Touch Calibration
 
 If taps land in the wrong place — which they will out of the box:
 
@@ -197,9 +190,8 @@ CONFIG → TOUCH TEST → scribble to verify tracking
 CONFIG → SAVE CONFIG   ← do not skip this, or it resets on reboot
 ```
 
----
-
-## 1.5 Menu map
+<a id="15-menu-map"></a>
+## 🖼️ 1.5 Menu Map
 
 Press the jog switch or tap the right edge of the screen to open the top-level
 menu. Structure on current DiSlord-based firmware:
@@ -239,7 +231,7 @@ CONFIG
 └── DFU             ← firmware update mode
 ```
 
-### The four default traces
+### The Four Default Traces
 
 Out of the box you get:
 
@@ -261,18 +253,17 @@ For antenna work, a far more useful layout is:
 
 Turning off trace 3 and CH1 declutters the screen considerably on the 2.8" H.
 
----
+<a id="16-whats-in-the-box-and-what-you-should-add"></a>
+## ❓ 1.6 What's In The Box & What You Should Add
 
-## 1.6 What's in the box, and what you should add
-
-### Usually included
+### Usually Included
 
 - SOLT calibration kit: **OPEN**, **SHORT**, **50 Ω LOAD** (three SMA male caps)
 - One or two SMA male-to-male coax jumpers
 - USB cable
 - Sometimes an SMA-to-BNC or SMA-to-N adapter
 
-### What you should buy immediately
+### What You Should Buy Immediately
 
 | Item | Why |
 |---|---|
@@ -290,9 +281,8 @@ Turning off trace 3 and CH1 declutters the screen considerably on the 2.8" H.
 > swapped. Forcing an RP-SMA antenna onto a standard SMA port can bend or crush
 > the VNA's center contact. Keep dedicated RP-SMA↔SMA adapters and label them.
 
----
-
-## 1.7 Things that will destroy your NanoVNA
+<a id="17-things-that-will-destroy-your-nanovna"></a>
+## 🔌 1.7 Things That Will Destroy Your NanoVNA
 
 This is the most important section in this guide. The CH0 bridge and the CH1
 mixer are **directly exposed** to the SMA connectors. There is no protection
@@ -319,7 +309,7 @@ on any band, destroys the front end. If you find yourself calculating whether
 some source is under the limit, you are already in the wrong posture — add an
 attenuator or disconnect the source.
 
-### The static discharge habit
+### The Static Discharge Habit
 
 Before connecting any outdoor or long-run coax to the NanoVNA:
 
@@ -330,9 +320,8 @@ Before connecting any outdoor or long-run coax to the NanoVNA:
 
 Do this every single time. It costs three seconds and saves the instrument.
 
----
-
-## 1.8 First power-on checklist
+<a id="18-first-power-on-checklist"></a>
+## ☑️ 1.8 First Power-on Checklist
 
 1. Slide the power switch on. Let it boot.
 2. **CONFIG → VERSION** — note the firmware string and board type. Write it down.
@@ -350,9 +339,8 @@ Do this every single time. It costs three seconds and saves the instrument.
 7. **CAL → SAVE → slot 0** with a broad general-purpose calibration. Slot 0 is
    what loads automatically at boot.
 
----
-
-## 1.9 Battery and power notes
+<a id="19-battery-and-power-notes"></a>
+## 🔋 1.9 Battery & Power Notes
 
 - Both units use a single Li-ion cell with onboard charging. Charging draws
   around 500 mA; a laptop USB port is fine.
@@ -376,6 +364,13 @@ Do this every single time. It costs three seconds and saves the instrument.
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## 📎 See Also
+
+- [11 — Field Worksheet & Practice Exercises](11-worksheet-and-exercises.md)
+- [03 — Calibration & Reference Planes](03-calibration.md)
+- [02 — RF Fundamentals & Display Formats](02-rf-fundamentals.md)
+- [12 — Sources, Scope & Verification Limits](12-sources-and-scope.md)
 
 ---
 

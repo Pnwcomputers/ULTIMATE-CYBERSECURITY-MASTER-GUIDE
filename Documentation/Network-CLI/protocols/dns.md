@@ -1,4 +1,4 @@
-# DNS — Domain Name System
+# 🌐 DNS — Domain Name System
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how DNS resolves names, and what to look for in a capture.
 
 Name resolution. Most "the network is down" reports that are not link failures turn out to be DNS.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | Value |
 |---|---|
@@ -20,7 +27,8 @@ Name resolution. Most "the network is down" reports that are not link failures t
 | Header size | 12 bytes |
 | Standards | RFC 1034, RFC 1035, RFC 6891 (EDNS0), RFC 7858 (DoT), RFC 8484 (DoH) |
 
-## Message Header
+<a id="message-header"></a>
+## 🌐 Message Header
 
 ```text
  0                   1                   2                   3
@@ -60,7 +68,8 @@ Name resolution. Most "the network is down" reports that are not link failures t
 | SRV | 33 | Service location, used heavily by Active Directory |
 | HTTPS | 65 | Service binding for HTTPS endpoints |
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -78,7 +87,8 @@ Name resolution. Most "the network is down" reports that are not link failures t
 | `dns and tcp` | DNS carried over TCP |
 | `mdns or llmnr` | Link-local name resolution fallbacks |
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - Queries leaving with no response: wrong resolver address, a filter on UDP 53, or the resolver is down. Follow the [DNS and DHCP playbook](../troubleshooting/dns-dhcp.md).
 - A response from an address the client did not query is either NAT or interception. See [DNS hijacking and secure DNS](../../dns-hijacking-secure-dns.md).
@@ -93,6 +103,12 @@ Name resolution. Most "the network is down" reports that are not link failures t
 - [RFC 6891](https://www.rfc-editor.org/rfc/rfc6891)
 - [IANA DNS parameters](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml)
 - [Wireshark DNS display filter reference](https://www.wireshark.org/docs/dfref/d/dns.html)
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
+- [DNS & DHCP Troubleshooting Playbook](../troubleshooting/dns-dhcp.md)
+- [DNS Hijacking, Secure DNS, DNSSEC, DoH, DoT & Resolver Defense](../../dns-hijacking-secure-dns.md)
 
 ---
 

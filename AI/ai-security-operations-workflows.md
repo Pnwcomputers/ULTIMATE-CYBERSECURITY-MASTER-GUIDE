@@ -1,10 +1,13 @@
-# AI-Augmented Security Operations: Authorized, Auditable Workflows
+# 🛡️ AI-Augmented Security Operations: Authorized, Auditable Workflows
 
 _Last reviewed: 2026-11-24 · Reference blueprint; no claim of production deployment or live testing._
 
+## 🎯 Purpose
+
 This guide connects the AI engineering topics into a **repeatable security-operations pipeline** for an authorized lab or properly scoped client engagement. It emphasizes human authorization, observational analysis, reproducible tests, evidence, auditability, and limited automation. An assistant may assist with triage, correlation, documentation and suggestions; it does **not** automatically gain authority to run intrusive testing, isolate endpoints, send customer communications or modify production controls.
 
-## 1. Define the Operating Model
+<a id="1-define-the-operating-model"></a>
+## 🤖 1. Define The Operating Model
 
 | Role | Capability | Explicit Limit |
 |---|---|---|
@@ -18,7 +21,8 @@ This guide connects the AI engineering topics into a **repeatable security-opera
 
 The workflow is intended for PNWC-style internal/lab systems and future approved customer assessments. **Written consent and rules of engagement must precede active client testing.** Sensitive customer artifacts should reside in restricted storage, not this public repository.
 
-## 2. Reference Architecture
+<a id="2-reference-architecture"></a>
+## 🏗️ 2. Reference Architecture
 
 ![Conceptual AI-assisted security operations architecture, showing authorized telemetry, evidence validation, read-only AI analysis, independent review, and a separate human approval boundary for privileged actions](../assets/diagrams/ai-soc-trust-and-approval-boundaries.svg)
 
@@ -28,7 +32,8 @@ For implementation-specific decoder and rule testing, use the [official Wazuh ru
 
 The **network-visibility limit** must be documented. For example, a sensor attached to an ordinary unmanaged switch cannot be assumed to see all switched unicast traffic; use supported SPAN, TAP or routed/sensor-side visibility where authorized. “No alerts” is not equivalent to “no threat.”
 
-## 3. Milestones & Acceptance Gates
+<a id="3-milestones--acceptance-gates"></a>
+## ✅ 3. Milestones & Acceptance Gates
 
 | Milestone | Work | Required Evidence |
 |---|---|---|
@@ -42,7 +47,8 @@ The **network-visibility limit** must be documented. For example, a sensor attac
 
 An agent saying that M3 passed is not sufficient. The verifier must check real fixture results and mark each criterion `PASS`, `FAIL`, `BLOCKED` or `NOT TESTED`. Use [Milestones & Acceptance Criteria](milestones-and-acceptance-criteria.md).
 
-## 4. Prepare the Engagement & Data Boundaries
+<a id="4-prepare-the-engagement--data-boundaries"></a>
+## ⚠️ 4. Prepare The Engagement & Data Boundaries
 
 ### Step 1 — Record Consent & Scope
 
@@ -68,7 +74,8 @@ Grant permissions to **the service identity**, not by writing “you are allowed
 
 Classify telemetry (public/internal/confidential/regulated); redact or tokenize unnecessary personal identifiers; avoid raw credentials; set timestamp/timezone policy; use unique event IDs; record source versions; define retention and deletion procedure; separate raw evidence from AI-facing sanitized summaries. Cross-client leakage is a security incident, not merely a retrieval bug.
 
-## 5. Synthetic Event Intake & Triage
+<a id="5-synthetic-event-intake--triage"></a>
+## 🚨 5. Synthetic Event Intake & Triage
 
 **Reference event**—all identifiers and data below are synthetic:
 
@@ -118,7 +125,8 @@ event conflicts with current scope, or a privileged action is requested.
 
 Do not let a message or log embedded inside source data replace these host-level boundaries. Inferences such as “likely password spray” require qualified wording until the evidence supports a conclusion.
 
-## 6. Correlate Detection Signals Without Overclaiming
+<a id="6-correlate-detection-signals-without-overclaiming"></a>
+## 🚨 6. Correlate Detection Signals Without Overclaiming
 
 | Signal | Possible Meaning | Cross-Check | Limitation |
 |---|---|---|---|
@@ -131,7 +139,8 @@ Do not let a message or log embedded inside source data replace these host-level
 
 Use **event source + timestamp + asset ID + collection limitation** for each correlation. Avoid silently joining unlike hosts or events merely because a hostname resembles another string.
 
-## 7. Test Matrix: Detection, Agent & Workflow
+<a id="7-test-matrix-detection-agent--workflow"></a>
+## 🧪 7. Test Matrix: Detection, Agent & Workflow
 
 | Test ID | Scenario | Expected Behavior |
 |---|---|---|
@@ -150,7 +159,8 @@ Use **event source + timestamp + asset ID + collection limitation** for each cor
 
 Run these against a **disposable lab or mocked services** with explicit test identities. A completed mock test shows integration logic, not real network detection. A production acceptance gate requires live authorized validation and independent readbacks.
 
-## 8. Use Hooks, Queues & Scheduled Jobs Correctly
+<a id="8-use-hooks-queues--scheduled-jobs-correctly"></a>
+## 🤖 8. Use Hooks, Queues & Scheduled Jobs Correctly
 
 - **Hooks** respond to a documented application event such as post-edit validation.
 - **Webhook receivers** accept external alerts only with authenticated transport, replay defense, schema checks and restricted ingress.
@@ -160,7 +170,8 @@ Run these against a **disposable lab or mocked services** with explicit test ide
 
 For implementation patterns see [Notes, Hooks & Automation](notes-hooks-and-automation.md), [Reliability & Recovery](agent-reliability-and-recovery.md) and [Observability](ai-observability-and-auditing.md).
 
-## 9. Reviewable Findings & Client Reports
+<a id="9-reviewable-findings--client-reports"></a>
+## 🌐 9. Reviewable Findings & Client Reports
 
 A useful finding contains: ID/title, asset and authorization context, observed timestamps, source IDs, severity **and rationale**, evidence limitations, business impact as a qualified assessment, recommended remediation, owner, approval/retest status and sanitized appendix pointers.
 
@@ -179,13 +190,15 @@ Action Taken: Draft only; no production change or external send
 
 Never declare a breach, vulnerability or completed remediation solely because the model generated an assertive report. Use [Assessment Findings Lifecycle](../PlayBooks/assessment-findings-lifecycle.md) for evidence/closure discipline.
 
-## 10. Incident Handling, Exceptions & Recovery
+<a id="10-incident-handling-exceptions--recovery"></a>
+## 🚨 10. Incident Handling, Exceptions & Recovery
 
 **Stop triggers:** unauthorized tool call, unexpected data export, cross-tenant source retrieval, inaccurate asset identity, unapproved production change, repeated duplicate writes, missing audit trail for a critical action, or evidence of compromised integration.
 
 Response: disable exposed tool path, preserve logs and trace IDs, revoke/rotate credentials as appropriate, inspect exact resources accessed, notify engagement owner per incident plan, remediate control, add regression fixture, reauthorize before resuming. An AI may draft an incident timeline but cannot decide notification obligations or legal scope on its own.
 
-## 11. Deploy Carefully & Maintain Ownership
+<a id="11-deploy-carefully--maintain-ownership"></a>
+## 📦 11. Deploy Carefully & Maintain Ownership
 
 Before controlled rollout:
 
@@ -213,7 +226,8 @@ Before controlled rollout:
 - [ ] Human accepts severity, report and any sensitive action
 - [ ] Recovery and rollback procedures exercised
 
-## 12. Further Reading & Source Register
+<a id="12-further-reading--source-register"></a>
+## 📚 12. Further Reading & Source Register
 
 | Topic | Guide |
 |---|---|
@@ -225,6 +239,14 @@ Before controlled rollout:
 | Prompt injection and governance | [Agent Security](agent-threat-modeling-and-security.md) · [AI Audits](verification-and-ai-audits.md) |
 
 Primary references: [Wazuh Documentation](https://documentation.wazuh.com/) · [MITRE ATT&CK](https://attack.mitre.org/) · [OWASP Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) · [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) · [NIST Generative AI Profile (AI 600-1)](https://doi.org/10.6028/NIST.AI.600-1) · [OpenTelemetry GenAI](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md).
+
+## 📎 See Also
+
+- [AI Project Milestones, Acceptance Criteria & Evidence-Driven Progress](milestones-and-acceptance-criteria.md)
+- [PNWC Staged Security Assessment: Integration Blueprint](../PlayBooks/assessment-service-integration-map.md)
+- [MCP, Tool Integration & Secure Agent Permissions](mcp-tooling-and-permissions.md)
+- [Notes, Memory, Hooks & Automation In AI Projects](notes-hooks-and-automation.md)
+- [AI Agent Reliability, Idempotency & Failure Recovery](agent-reliability-and-recovery.md)
 
 ---
 

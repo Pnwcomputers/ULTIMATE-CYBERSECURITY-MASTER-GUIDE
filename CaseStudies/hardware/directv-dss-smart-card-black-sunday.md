@@ -1,4 +1,4 @@
-# DirecTV DSS Smart-Card Cracking & Black Sunday
+# 📺 DirecTV DSS Smart-Card Cracking & Black Sunday
 
 > [!CAUTION]
 > **Authorized use only.** This historical case study supports education and defensive research. Any hands-on work requires an owned or explicitly authorized lab system. See [Legal Notice](../../LEGAL.md).
@@ -21,7 +21,8 @@ Read alongside hardware threat modeling when evaluating removable security modul
 
 **Evidence review:** November 24, 2026. Historical primary-source review; no card, receiver, firmware, or satellite-service reproduction performed.
 
-## System & Documented Events
+<a id="system--documented-events"></a>
+## 🖨️ System & Documented Events
 
 The historical system used a dish, integrated receiver/decoder (IRD), and microprocessor-based access card. The card governed which purchased programming the receiver could descramble; pay-per-view information could return through the receiver's telephone modem. This made the card part of the authorization boundary, not merely a printed account identifier. [1]
 
@@ -33,12 +34,12 @@ The historical system used a dish, integrated receiver/decoder (IRD), and microp
 
 In these records, **ECM means electronic countermeasure**. Do not silently substitute the separate conditional-access term *entitlement control message* simply because it has the same abbreviation.
 
-
 ![A removable DSS access card controls receiver descrambling; an inset summarizes altered cards, Black Sunday and later counterdevices](../../assets/diagrams/directv-dss-authorization-boundary.svg)
 
 *Original conceptual diagram of the architecture and event sequence described in court records [1], [2]. The authorization module sits in a customer-controlled physical environment. The figure is not a circuit diagram or proof that a broadcast cipher was mathematically broken.*
 
-## What Was Actually Broken?
+<a id="what-was-actually-broken"></a>
+## 📰 What Was Actually Broken?
 
 The supported finding is compromise of the **access-control implementation around programmable cards**, followed by operator countermeasures and circumvention devices. These sources do not establish a mathematical break of the broadcast encryption algorithm, nor one identical vulnerability across every card generation.
 
@@ -46,7 +47,8 @@ The hardware lesson is that an authorization decision must survive an adversary 
 
 Anderson and Kuhn's 1996 research provides broader contemporary context: smart-card tamper resistance was imperfect, and logical interfaces and physical manipulation both mattered. That paper is **background research, not evidence that every technique it describes was used in this DirecTV event**. [3]
 
-## Evidence Boundaries & Common Retellings
+<a id="evidence-boundaries--common-retellings"></a>
+## ⚠️ Evidence Boundaries & Common Retellings
 
 | Claim | Treatment In This Case Study |
 |---|---|
@@ -59,7 +61,8 @@ Anderson and Kuhn's 1996 research provides broader contemporary context: smart-c
 
 Court opinions document evidence in particular disputes, rather than independent laboratory reproductions. For example, the Price opinion discusses unanswered requests for admission. Read that procedural context before treating every statement as a universally measured technical fact. [2]
 
-## Defensive Lessons & Review Exercise
+<a id="defensive-lessons--review-exercise"></a>
+## 🏋️ Defensive Lessons & Review Exercise
 
 The following are **engineering lessons drawn from the case**, not claims about DirecTV's present implementation.
 

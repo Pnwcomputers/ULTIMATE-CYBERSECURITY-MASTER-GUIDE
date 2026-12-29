@@ -1,10 +1,15 @@
-# Historical Tools & Modern Study Equivalents
+# 🕰️ Historical Tools & Modern Study Equivalents
 
 _Reviewed: 2026-12-15. Historical source evidence and contemporary study suggestions are separate._
 
 **Evidence supplement:** [Historical tool verification & lineage](./historical-tool-verification.md) verifies Paketto/Scanrand release history and distinguishes Nmap, Ethereal/Wireshark and Bro/Zeek relationships from book occurrences.
 
-## Historical Evidence
+## 🎯 Purpose
+
+List the historical tools in the series beside modern equivalents for study.
+
+<a id="historical-evidence"></a>
+## 🧾 Historical Evidence
 
 | Item | Evidence | Interpretation |
 |---|---|---|
@@ -23,7 +28,8 @@ Source: [Box contents](https://www.oreilly.com/library/view/stealing-the-network
 
 Nmap was discussed in the earlier thematic overview, but its exact occurrence/version was not established by the inspected headings; treat it as a modern study option until confirmed. Do not infer that any tool below appears in the book.
 
-## Modern Study Catalog
+<a id="modern-study-catalog"></a>
+## 🎓 Modern Study Catalog
 
 | Discipline | Example Tools | Authorized Study Output |
 |---|---|---|
@@ -45,9 +51,15 @@ Nmap was discussed in the earlier thematic overview, but its exact occurrence/ve
 
 These are functional study alternatives, not exact replacements or a verified version/support matrix. Use installed-version documentation; review licenses, provenance and security advisories before installing. No live tool execution or compatibility testing was performed here. See [OSINT catalog](../../OSINT/OSINT_TOOLS_CATALOG.md), [network CLI](../../Documentation/Network-CLI/README.md), [reverse engineering](../../ReverseEngineering/README.md) and [incident response](../../IncidentResponse/README.md) for existing tool guides.
 
-## Historical-to-Modern Technology Shifts
+<a id="historical-to-modern-technology-shifts"></a>
+## 🕰️ Historical-to-Modern Technology Shifts
 
 Early perimeter-centric designs now coexist with cloud services, federated identity and distributed applications. Password-only login is increasingly supplemented or replaced by MFA and passkeys; endpoint and network signatures are supplemented by behavioral telemetry; cloud, container and API boundaries require additional inventory and policy. Legacy systems persist, so identify the actual asset rather than assuming modern protections are present.
+
+## 📎 See Also
+
+- [Historical Tool Verification & Lineage](historical-tool-verification.md)
+- [Core OSINT Toolkit](../../OSINT/OSINT_TOOLS_CATALOG.md)
 
 ---
 

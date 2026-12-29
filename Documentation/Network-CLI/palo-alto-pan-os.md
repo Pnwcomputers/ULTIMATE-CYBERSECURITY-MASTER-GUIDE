@@ -1,4 +1,4 @@
-# Palo Alto Networks PAN-OS CLI
+# ⌨️ Palo Alto Networks PAN-OS CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,21 @@
 
 _Last reviewed: 2026-12-11_
 
-[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Commands That Change State](#️-commands-that-change-state)
 
 > [!NOTE]
 > Documentation review of the PAN-OS CLI Quick Start and the 11.1 and 11.2 command hierarchies. Commands were read on the cited pages and were not executed on firewalls. A second pass on 2026-12-12 used search-engine extracts of the vendor's documentation and knowledge base because the vendor site could not be opened directly. A PAN-OS 12.1 operational command hierarchy is published, but its contents were not compared, so 12.x parity is unverified.
 
+[Network CLI library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Palo Alto Networks firewalls.
+
 Scope: PAN-OS next-generation firewalls. Panorama-managed firewalls receive policy and templates from Panorama. Pushed rules cannot be edited locally, and a push made with Force Template Values replaces local overrides of template settings.
 
-## Modes
+<a id="modes"></a>
+## 🔄 Modes
 
 | Prompt | Mode | Used For |
 |---|---|---|
@@ -22,7 +29,8 @@ Scope: PAN-OS next-generation firewalls. Panorama-managed firewalls receive poli
 
 `run COMMAND` executes an operational command from configuration mode.
 
-## Inspection Cheat Sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 Operational mode.
 
@@ -61,7 +69,8 @@ Operational mode.
 
 Session and traffic filters accept many arguments; use `?` after `show session all filter` and `show log traffic` on the firewall for the forms the installed release supports.
 
-## Testing Without Sending Traffic
+<a id="testing-without-sending-traffic"></a>
+## 🧪 Testing Without Sending Traffic
 
 The `test` commands (`test security-policy-match`, `test nat-policy-match` and `test routing fib-lookup`) ask the firewall what it would do with a described flow. They generate no packets and change nothing. That is true of these three only. Other `test` commands act on the network: `test vpn ike-sa gateway NAME` and `test vpn ipsec-sa tunnel NAME` start a negotiation with the peer.
 
@@ -73,7 +82,8 @@ test routing fib-lookup virtual-router default ip 198.51.100.20
 
 Zone, virtual-router and application names are examples. Type `?` after each command to see the fields the installed release accepts. `test routing fib-lookup` belongs to the legacy virtual-router tree; with Advanced Routing enabled, look under `test advanced-routing` with `?`.
 
-## Configuration Model & Change Control
+<a id="configuration-model--change-control"></a>
+## 🛡️ Configuration Model & Change Control
 
 Every change is written first to the candidate configuration. `commit` applies the candidate to the running configuration, and each commit creates a configuration version.
 
@@ -87,7 +97,8 @@ Every change is written first to the candidate configuration. `commit` applies t
 
 `set cli config-output-format set` is a session display setting; it renders configuration as `set` commands, which is easier to compare and review.
 
-## Commands That Change State
+<a id="commands-that-change-state"></a>
+## ⌨️ Commands That Change State
 
 > [!CAUTION]
 > None of these belongs in a read-only review.
@@ -107,17 +118,20 @@ Every change is written first to the candidate configuration. `commit` applies t
 | `request high-availability state suspend` | Takes this member out of the high-availability pair |
 | `request system private-data-reset` | Erases logs and configuration |
 
-## Backup & Rollback
+<a id="backup--rollback"></a>
+## ♻️ Backup & Rollback
 
 - `save config to NAME` before a change, then export with `scp export configuration from NAME to USER@HOST:PATH`. Store exports as sensitive.
 - Reverting to a snapshot or earlier version changes only the candidate. Nothing changes in the dataplane until the next commit.
 - Take a commit lock for a planned change so that another administrator cannot commit a half-finished candidate: `request commit-lock add comment TEXT`.
 
-## Automation
+<a id="automation"></a>
+## 🤖 Automation
 
 PAN-OS has an XML API and a REST API for objects and policies, both authenticated with API keys. Use a read-only administrator role for collection. `show` output is not designed for parsing; prefer the API for anything scheduled.
 
-## Pitfalls
+<a id="pitfalls"></a>
+## 🚫 Pitfalls
 
 - The candidate configuration is shared. A commit applies every administrator's pending changes, and `revert config` discards all of them.
 - A commit lock is released automatically when the administrator who set it commits. A config lock stays until its owner or a superuser removes it. Vendor articles differ on the edge cases, so run `show commit-locks` and `show config-locks` when you finish and release what is yours.
@@ -125,7 +139,8 @@ PAN-OS has an XML API and a REST API for objects and policies, both authenticate
 - `set system setting target-vsys` does not persist across sessions; confirm the virtual system at the start of each one.
 - `show routing ...` and `show advanced-routing ...` are separate command trees. An empty table can mean you are looking at the wrong one.
 
-## Not Verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - A `commit confirmed` or timed-rollback form was not found in the pages read.
 - The argument to `show arp` (`all` or an interface name) and the full argument list of `test nat-policy-match` were not captured from the hierarchy pages.

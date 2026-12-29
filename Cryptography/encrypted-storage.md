@@ -1,10 +1,12 @@
-# Encrypted Drives, Removable Storage, and Key Protection
+# 🔐 Encrypted Drives, Removable Storage & Key Protection
 
-**Related reading:** [Write-blocked drive assessment](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md)
+Part of [Cryptography](./README.md) in the [Ultimate Cybersecurity Master Guide](../README.md).
 
 _Last reviewed: 2026-11-20 (primary-source and visual review; no hardware, mount, key, or encryption operations performed)_
 
-Part of [Cryptography](./README.md) in the [Ultimate Cybersecurity Master Guide](../README.md).
+**⚡ Jump to:** [Threat Model & Selection Checklist](#️-threat-model--selection-checklist) · [Operational Procedure For A Client Engagement](#-operational-procedure-for-a-client-engagement)
+
+**Related reading:** [Write-blocked drive assessment](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md)
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -14,7 +16,8 @@ Select, set up, and evaluate encrypted drives for portable workflows, secure bac
 > [!IMPORTANT]
 > Encryption protects a **locked** volume against certain offline access threats. It does not make an unlocked host trustworthy, guarantee data integrity, erase host-side traces, or replace backups. Verify regulatory and client-specific requirements before storing evidence or protected information.
 
-## Choose the right design
+<a id="choose-the-right-design"></a>
+## 🔀 Choose The Right Design
 
 ![Locked versus unlocked encrypted storage and its limits](../assets/encrypted-storage-protection-boundaries.svg)
 
@@ -29,7 +32,7 @@ Select, set up, and evaluate encrypted drives for portable workflows, secure bac
 | Experimental DIY vault | [PNWC ESP32-S3 Encrypted Vault](https://github.com/Pnwcomputers/esp32-s3-encrypted-vault) | Hands-on embedded-storage cryptography lab | Development project; validate its threat model and tests; not production storage |
 | Hardware authentication / cryptographic token | [SoloKeys, YubiKey, Nitrokey](./security-keys-passkeys.md) | Protect authentication or signing keys; some models also support OpenPGP/PIV cryptographic operations | **Not a general-purpose storage drive**; FIDO2 itself does not encrypt disks |
 
-### Encryption is not the same as authentication
+### Encryption Is Not The Same As Authentication
 
 - **Storage encryption:** a secret or key-encryption key controls access to drive contents.
 - **FIDO2/WebAuthn:** a private signing key authenticates to a service using origin-bound public-key challenges. It does **not** automatically unlock or encrypt a disk.
@@ -38,7 +41,8 @@ Select, set up, and evaluate encrypted drives for portable workflows, secure bac
 
 Read [Security Keys and Passkeys](./security-keys-passkeys.md) before selecting a token to complement a storage workflow.
 
-## Threat model and selection checklist
+<a id="threat-model-and-selection-checklist"></a>
+## ☑️ Threat Model & Selection Checklist
 
 Before purchasing or initializing any drive, record:
 
@@ -53,11 +57,12 @@ Before purchasing or initializing any drive, record:
 > [!WARNING]
 > AES-XTS is a common disk encryption mode for confidentiality, **not authenticated encryption**. [NIST SP 800-38E](https://csrc.nist.gov/pubs/sp/800/38/e/final) explicitly excludes data/source authentication. Do not infer tamper detection, integrity, or plausible deniability from an AES-256 label or a hidden partition. NIST published a **draft revision** in September 2026 that retains this limitation; it is not a final replacement for SP 800-38E. Recheck the final publication when issued: [SP 800-38E Rev. 1 draft](https://csrc.nist.gov/pubs/sp/800/38/e/r1/ipd).
 
-## Safe inventory: identify a drive without altering it
+<a id="safe-inventory-identify-a-drive-without-altering-it"></a>
+## ⚠️ Safe Inventory: Identify A Drive Without Altering It
 
 Use a **disposable test drive first**, confirm the identifier and capacity, and never run format, partition, or encryption-initialization commands against a drive with valuable files.
 
-### Windows (PowerShell; read-only)
+### Windows (PowerShell; Read-Only)
 
 ~~~powershell
 Get-Disk | Select-Object Number,FriendlyName,SerialNumber,Size,PartitionStyle
@@ -76,7 +81,7 @@ available, as described in [Microsoft's FAQ](https://learn.microsoft.com/en-us/w
 Do not infer offline protection from percentage encrypted alone, and do not
 change protectors as part of a read-only inventory.
 
-### Linux (read-only inventory)
+### Linux (Read-Only Inventory)
 
 ~~~bash
 lsblk -o NAME,SIZE,MODEL,TRAN,FSTYPE,TYPE,MOUNTPOINTS
@@ -92,7 +97,8 @@ sudo cryptsetup luksDump /dev/disk/by-id/YOUR-VERIFIED-DEVICE
 
 Never infer the correct target from /dev/sdX lettering alone; identifiers can change as drives are attached. Treat identifiers and header/keyslot metadata as sensitive assessment records; these inventory examples were not executed in this review.
 
-## Operational procedure for a client engagement
+<a id="operational-procedure-for-a-client-engagement"></a>
+## 🔄 Operational Procedure For A Client Engagement
 
 **Before collection:** verify written scope and retention policy; inventory the drive; check the available capacity and current lock state; confirm the backup and recovery method; record operator and serial number. Prefer vetted encryption over a demonstration build.
 
@@ -100,7 +106,8 @@ Never infer the correct target from /dev/sdX lettering alone; identifiers can ch
 
 **After collection:** safely dismount and lock; verify the intended protection and lock state, including approved auto-unlock paths; preserve recovery materials separately; move evidence into approved storage; test restoration on a spare device; log disposition and retention date.
 
-### Recovery components and historical credentials
+<a id="recovery-components-and-historical-credentials"></a>
+### Recovery Components & Historical Credentials
 
 ![Unlock credentials, format-specific header metadata and independent data backups address different failure modes](../assets/diagrams/encrypted-storage-recovery-components.svg)
 
@@ -116,7 +123,7 @@ Distinguish a credential-change operation from changing the volume's underlying
 data-encryption key. Follow the exact product/version recovery process and test
 on disposable copies; this guide does not supply a universal key-rotation command.
 
-### Suggested acceptance tests (disposable dummy data only)
+### Suggested Acceptance Tests (Disposable Dummy Data Only)
 
 - [ ] Device and firmware model identified accurately
 - [ ] Intended locked/protection state recorded, with auto-unlock and other approved paths accounted for
@@ -128,24 +135,14 @@ on disposable copies; this guide does not supply a universal key-rotation comman
 - [ ] Credentials, header metadata and data backups are inventoried separately; required recovery materials are not stored only on the protected volume
 - [ ] Applicable compliance and product certification claims independently verified
 
-## Storage technology notes
+<a id="storage-technology-notes"></a>
+## 🗄️ Storage Technology Notes
 
 - **BitLocker / BitLocker To Go:** manage protectors and recovery information through supported Windows and enterprise policy; do not assume removable-drive settings mirror OS-drive defaults.
 - **LUKS2/dm-crypt:** securely retain recovery information and, where appropriate, protected header backups. Loss of all usable metadata/key material can make data unrecoverable; metadata backups are not file backups and can preserve historical unlock capability.
 - **VeraCrypt:** evaluate encrypted containers and volume support on all intended platforms, plus backup, header recovery, and mount-time exposure.
 - **Hardware-encrypted USB:** investigate on-device PIN throttling, failure lockout, key destruction policy, supply-chain and firmware updates. Verify each specific model rather than trusting broad marketing terms.
 - **PhantomDrive:** see [the research-specific guide](./phantomdrive-guide.md) for its AES-XTS/CTR build variants and unlock caveats.
-
-<a id="see-also"></a>
-## 📎 See Also
-
-- [PhantomDrive research and safe evaluation](./phantomdrive-guide.md)
-- [Security keys, FIDO2, passkeys and certification](./security-keys-passkeys.md)
-- [SoloKeys setup and verification](./solokeys-guide.md)
-- [Applied Cryptography](./applied-crypto.md)
-- [OPSEC and portable workstations](../OPSEC/README.md)
-- [PNWC Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md)
-- [PNWC ESP32-S3 Encrypted Vault](https://github.com/Pnwcomputers/esp32-s3-encrypted-vault)
 
 <a id="official-references"></a>
 ## 📚 References
@@ -160,6 +157,17 @@ on disposable copies; this guide does not supply a universal key-rotation comman
 - [Microsoft BitLocker documentation](https://learn.microsoft.com/windows/security/operating-system-security/data-protection/bitlocker/)
 - [cryptsetup project](https://gitlab.com/cryptsetup/cryptsetup)
 - [VeraCrypt documentation](https://veracrypt.io/en/Documentation.html)
+
+<a id="see-also"></a>
+## 📎 See Also
+
+- [PhantomDrive research and safe evaluation](./phantomdrive-guide.md)
+- [Security keys, FIDO2, passkeys and certification](./security-keys-passkeys.md)
+- [SoloKeys setup and verification](./solokeys-guide.md)
+- [Applied Cryptography](./applied-crypto.md)
+- [OPSEC and portable workstations](../OPSEC/README.md)
+- [PNWC Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md)
+- [PNWC ESP32-S3 Encrypted Vault](https://github.com/Pnwcomputers/esp32-s3-encrypted-vault)
 
 ---
 

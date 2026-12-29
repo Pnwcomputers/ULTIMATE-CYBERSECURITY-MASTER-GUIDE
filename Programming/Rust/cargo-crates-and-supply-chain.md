@@ -4,9 +4,12 @@
 
 **Prerequisites:** [Rust Fundamentals For Security](./rust-fundamentals-for-security.md). For language-neutral controls, see [Software Supply-Chain Assessment](../../ContainerSecurity/software-supply-chain-assessment.md) and [SBOM & Dependency Analysis](../../ContainerSecurity/sbom-and-dependency-analysis.md).
 
+## 🎯 Purpose
+
 Cargo is Rust's build tool and package manager, and [crates.io](https://crates.io/) is its public registry. This guide covers how Cargo resolves and pins dependencies, which crates are worth knowing for security work, how the ecosystem has been attacked, and the controls that reduce that risk.
 
-## Cargo Essentials
+<a id="cargo-essentials"></a>
+## 💻 Cargo Essentials
 
 | Term | Meaning |
 |---|---|
@@ -30,7 +33,8 @@ Day-to-day commands ([Cargo Book](https://doc.rust-lang.org/cargo/)):
 | `cargo vendor` | Copy all dependency sources into the repository for air-gapped builds |
 | `cargo metadata --format-version 1` | Machine-readable dependency graph for your own tooling |
 
-## Anatomy Of A Security-Minded Workspace
+<a id="anatomy-of-a-security-minded-workspace"></a>
+## 🛡️ Anatomy Of A Security-Minded Workspace
 
 This is the manifest of the [lab workspace](./labs/README.md), with its comments removed:
 
@@ -80,14 +84,16 @@ Member crates opt in with `[lints] workspace = true` and `edition.workspace = tr
 sha2 = { version = "0.11", default-features = false }
 ```
 
-## Versions, Features, Editions & MSRV
+<a id="versions-features-editions--msrv"></a>
+## 🆕 Versions, Features, Editions & MSRV
 
 - **Semantic versioning.** `"0.11"` means `^0.11`, which accepts any compatible release (`0.11.0` up to, but not including, `0.12.0`). A new compatible release is picked up by `cargo update`, not by an ordinary build, because `Cargo.lock` pins the exact version ([specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)).
 - **Features** are compile-time switches. They are additive: if any crate in the graph enables a feature, everyone gets it. Turning off `default-features` shrinks the code you compile and audit ([features](https://doc.rust-lang.org/cargo/reference/features.html)).
 - **Editions** change language rules per crate, not per ecosystem, so a 2024-edition tool can depend on a 2018-edition crate.
 - **MSRV:** the resolver can only honor `rust-version` for crates that declare one. On the first build of the labs, Cargo reported `Locking 9 packages to highest Rust 1.88 compatible versions`.
 
-## Evaluating A Crate Before You Depend On It
+<a id="evaluating-a-crate-before-you-depend-on-it"></a>
+## 💻 Evaluating A Crate Before You Depend On It
 
 Every dependency is code that runs on your build machine and ships to your users. Before adding one, check:
 
@@ -104,7 +110,8 @@ Every dependency is code that runs on your build machine and ships to your users
 
 Community curation helps: [blessed.rs](https://blessed.rs/crates) lists widely recommended crates, [lib.rs](https://lib.rs/) adds categories and activity information, and [docs.rs](https://docs.rs/) hosts documentation built from the published source. Download counts show popularity, not safety.
 
-## Security-Relevant Crates By Task
+<a id="security-relevant-crates-by-task"></a>
+## 🛡️ Security-Relevant Crates By Task
 
 All crate names below were confirmed on crates.io. Inclusion is not an endorsement or an audit, so evaluate each one with the checklist above.
 
@@ -165,7 +172,8 @@ All crate names below were confirmed on crates.io. Inclusion is not an endorseme
 | [cyclonedx-bom](https://crates.io/crates/cyclonedx-bom) | Read and write CycloneDX SBOM documents |
 | [esp-hal](https://crates.io/crates/esp-hal), [embassy-executor](https://crates.io/crates/embassy-executor) | Embedded Rust for Espressif chips; async executor for microcontrollers |
 
-## Supply-Chain Threats In The Rust Ecosystem
+<a id="supply-chain-threats-in-the-rust-ecosystem"></a>
+## 🎯 Supply-Chain Threats In The Rust Ecosystem
 
 A dependency can run code in three places: in a **build script** (`build.rs`) on the build machine, in a **procedural macro** inside the compiler, and in your program at run time. Cargo does not sandbox build scripts or procedural macros.
 
@@ -182,7 +190,8 @@ Since February 2026, crates.io removals for malware are always published as [Rus
 > [!NOTE]
 > The `arrayref` case carries the main lesson: a trusted, long-lived crate became malicious through a compromised publisher. Pinning with `Cargo.lock`, reviewing lockfile changes and waiting a few days before adopting brand-new releases each stop a project from picking up a release that is live for only 86 minutes.
 
-## Supply-Chain Controls
+<a id="supply-chain-controls"></a>
+## 🛡️ Supply-Chain Controls
 
 ![Five-stage control flow for Rust dependencies: choose, pin, check, trust, ship](../../assets/diagrams/rust-crate-supply-chain-controls.svg)
 
@@ -201,7 +210,8 @@ Since February 2026, crates.io removals for malware are always published as [Rus
 | Dependabot or Renovate | Opens pull requests for new versions and advisories so updates get reviewed | [GitHub Docs](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) |
 | `cargo vendor` + `--offline` | Builds from reviewed, stored sources with no registry access | [Cargo Book](https://doc.rust-lang.org/cargo/commands/cargo-vendor.html) |
 
-## Hands-On: Auditing The Lab Workspace
+<a id="hands-on-auditing-the-lab-workspace"></a>
+## 🧪 Hands-On: Auditing The Lab Workspace
 
 The labs ship a [deny.toml](./labs/deny.toml) policy that allows only MIT and Apache-2.0 licenses, denies wildcard version requirements, and denies any source other than crates.io:
 
@@ -255,7 +265,8 @@ The "13 crate dependencies" are the four lab crates plus nine third-party crates
 > [!TIP]
 > Treat a changed `13 crate dependencies` count as a review trigger: something entered or left the dependency graph.
 
-## Publishing Crates Safely
+<a id="publishing-crates-safely"></a>
+## 💻 Publishing Crates Safely
 
 If you publish your own security tools:
 

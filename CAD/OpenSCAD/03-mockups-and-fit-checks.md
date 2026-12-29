@@ -1,8 +1,10 @@
 # 📐 Mocking Up Hardware & Proving It Fits
 
+*Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
 _Last reviewed: 2026-11-14_
 
-*Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+**⚡ Jump to:** [Fit-Check Checklist](#️-fit-check-checklist)
 
 **Navigate:** [OpenSCAD Hub](./README.md) · [Fundamentals](./01-fundamentals.md) · [Project Structure](./02-project-structure.md) · **Mockups & Fit Checks** · [GPS Cradle Tutorial](./04-tutorial-gps-cradle.md) · [Design for Printing](./05-design-for-printing.md) · [Shortcuts](./06-keyboard-shortcuts.md) · [Mechanical Movements](./07-mechanical-movements.md)
 
@@ -18,24 +20,22 @@ Cases, cradles, adapters and mounts fail for one reason: something real did not 
 
 ![Four-stage hardware fit-check workflow: measure the real unit, choose a fixed datum, add clearance and keep-out volumes, then validate with a small test coupon](./images/fit-check-workflow.svg)
 
----
-
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-1. [Measure First](#measure-first)
-2. [How Detailed Should a Mockup Be?](#how-detailed-should-a-mockup-be)
-3. [Mockup Recipes](#mockup-recipes)
-4. [Keep-Out Volumes](#keep-out-volumes)
-5. [Looking: Ghosts, Highlights & Sections](#looking-ghosts-highlights--sections)
-6. [Clash Testing](#clash-testing)
-7. [Numeric Design Checks](#numeric-design-checks)
-8. [Test Coupons (Gauges)](#test-coupons-gauges)
-9. [Fit-Check Checklist](#fit-check-checklist)
+- [Measure First](#-measure-first)
+- [How Detailed Should A Mockup Be?](#️-how-detailed-should-a-mockup-be)
+- [Mockup Recipes](#️-mockup-recipes)
+- [Keep-Out Volumes](#️-keep-out-volumes)
+- [Looking: Ghosts, Highlights & Sections](#️-looking-ghosts-highlights--sections)
+- [Clash Testing](#-clash-testing)
+- [Numeric Design Checks](#️-numeric-design-checks)
+- [Test Coupons (Gauges)](#-test-coupons-gauges)
+- [Fit-Check Checklist](#️-fit-check-checklist)
+- [See Also](#-see-also)
 
----
-
-## Measure First
+<a id="measure-first"></a>
+## 📊 Measure First
 
 | Source | Trust Level | Use It For |
 |---|---|---|
@@ -54,9 +54,8 @@ Practical measuring rules:
 > [!TIP]
 > If a position is only estimated, design the feature generously (a window rather than a hole, a slot rather than a pin) and make it a parameter you can nudge after the first gauge print.
 
----
-
-## How Detailed Should a Mockup Be?
+<a id="how-detailed-should-a-mockup-be"></a>
+## 🖨️ How Detailed Should A Mockup Be?
 
 Model **what can collide or must align**, nothing else.
 
@@ -69,9 +68,8 @@ Model **what can collide or must align**, nothing else.
 
 A mockup made of five cubes that is *right* beats an imported, detailed STEP model that is *wrong* (or slow). If you do have a vendor STL, `import("board.stl")` works; wrap it in `%` and still add your own simple keep-outs on top.
 
----
-
-## Mockup Recipes
+<a id="mockup-recipes"></a>
+## 🖨️ Mockup Recipes
 
 All recipes live in [`examples/gps-cradle/lib/mockups.scad`](./examples/gps-cradle/lib/mockups.scad) and [`lib/utils.scad`](./examples/gps-cradle/lib/utils.scad). Each mockup documents its **local frame** so placement is a single `translate()`. The snippets below are condensed; open the files for the complete modules.
 
@@ -148,9 +146,8 @@ Define the path with **named, derived points** (`[cable_x, port_y, port_z - 2]`)
 > [!WARNING]
 > Real cables need a **bend radius**. A sharp corner in a mockup is a promise you cannot keep with a 1.13 mm coax pigtail. Leave several millimeters around every bend in the path and treat that space as a keep-out.
 
----
-
-## Keep-Out Volumes
+<a id="keep-out-volumes"></a>
+## 🖨️ Keep-Out Volumes
 
 A keep-out is an invisible solid that says "nothing printed may be here". Examples:
 
@@ -161,9 +158,8 @@ A keep-out is an invisible solid that says "nothing printed may be here". Exampl
 
 In the tutorial the SMA keep-out is an 11 mm cylinder inside the pod wall. It is included in the clash test, so if you move the SMA hole too close to the board or the far wall, the test fails.
 
----
-
-## Looking: Ghosts, Highlights & Sections
+<a id="looking-ghosts-highlights--sections"></a>
+## ☁️ Looking: Ghosts, Highlights & Sections
 
 | Technique | Code | What It Shows |
 |---|---|---|
@@ -189,9 +185,8 @@ Apply it to each colored item separately so preview colors survive (the tutorial
   <img src="./images/section-view.png" alt="Section view of the GPS cradle at x = 0 showing the board, latch and SMA hardware inside the pod" width="600"/>
 </p>
 
----
-
-## Clash Testing
+<a id="clash-testing"></a>
+## 🧪 Clash Testing
 
 The intersection of a printed part and a mockup **should be empty**. If it is not, the leftover solid is the clash, at its exact size and position.
 
@@ -229,9 +224,8 @@ clash result unknown. Read `out/clash.log` and resolve the error before printing
 ./check.sh
 ```
 
----
-
-## Numeric Design Checks
+<a id="numeric-design-checks"></a>
+## 🏗️ Numeric Design Checks
 
 Some rules are easier to state as math than as geometry. Put them in `assert()` so a bad parameter stops the build with a useful message:
 
@@ -251,9 +245,8 @@ assert(lid_strain < max_strain && latch_strain < max_strain,
 
 Good candidates: board corners inside rounded cavities, connector keep-outs vs. walls, stack heights vs. pod depth, snap-fit strain ([Design for Printing](./05-design-for-printing.md#snap-fits)), minimum wall thickness after a recess is cut.
 
----
-
-## Test Coupons (Gauges)
+<a id="test-coupons-gauges"></a>
+## 🧪 Test Coupons (Gauges)
 
 The last check is physical. Print small slices that contain the critical fits before the full part:
 
@@ -269,9 +262,8 @@ The last check is physical. Print small slices that contain the critical fits be
 
 Feed the result back into the parameters (`fit_gap`, `sma_hole_d`), note the printer and material in a comment, and re-run the clash test.
 
----
-
-## Fit-Check Checklist
+<a id="fit-check-checklist"></a>
+## ☑️ Fit-Check Checklist
 
 - [ ] Every hardware dimension has a source comment (measured / datasheet / estimated)
 - [ ] Mockups include mated plugs, not just bare sockets
@@ -281,8 +273,6 @@ Feed the result back into the parameters (`fit_gap`, `sma_hole_d`), note the pri
 - [ ] Section view inspected through every connector and snap
 - [ ] Gauge / hole-ladder coupons printed and parameters updated
 - [ ] Cable paths have bend room and an exit that does not pinch
-
----
 
 <a id="see-also"></a>
 ## 📎 See Also

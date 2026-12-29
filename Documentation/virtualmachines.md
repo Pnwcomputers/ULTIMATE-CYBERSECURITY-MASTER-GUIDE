@@ -1,16 +1,21 @@
-# Cybersecurity Virtual Machines and Lab Environments
+# 🖥️ Cybersecurity Virtual Machines & Lab Environments
 
 _Last reviewed: 2026-11-18_
 
-A security distribution is a tool set, not a security boundary. Choose the guest, hypervisor, storage, and network together. A VM shares a host and hypervisor; it does not make untrusted malware safe to run on a personal computer.
-
 **Related:** [Docker operations and diagnostics](../ContainerSecurity/docker-cli-operations-reference.md) · [Container security](../ContainerSecurity/containers.md) · [Whonix and Kicksecure setup notes](../OPSEC/whonix-kicksecure-usb-guide.md) · [Deliberately vulnerable systems & practice ranges](./vulnerable-lab-targets.md)
 
-## Purpose and selection
+<a id="purpose-and-selection"></a>
+## 🎯 Purpose
+
+Choose, isolate and prepare virtual machines for security lab work.
+
+A security distribution is a tool set, not a security boundary. Choose the guest, hypervisor, storage, and network together. A VM shares a host and hypervisor; it does not make untrusted malware safe to run on a personal computer.
+
+## 🔀 Selection
 
 This catalog groups project-maintained operating systems and lab environments by task. The links identify upstream project sources; they do not imply that every release was tested here or is currently maintained. Before downloading, check the release date, supported architecture, integrity-verification method, licensing, minimum hardware, and official installation notes.
 
-### Select by task
+### Select By Task
 
 | Need | Possible starting point | Key limitation to plan for |
 |---|---|---|
@@ -25,9 +30,8 @@ This catalog groups project-maintained operating systems and lab environments by
 
 Other projects such as BlackArch, BackBox, Commando VM, CAINE, and other community images may be useful in a specific workflow. Check each project’s current release and provenance before use. Older catalog entries such as Buscador, RedHunt-OS, and ThreatPursuit VM should be treated as historical or availability-unverified until their upstream release and maintenance status are confirmed. Do not use old download instructions that embed credentials in URLs.
 
----
-
-## VM network modes and isolation
+<a id="vm-network-modes-and-isolation"></a>
+## 🌐 VM Network Modes & Isolation
 
 ![Conceptual comparison of host-only, NAT, bridged, and isolated virtual machine networks](../assets/diagrams/vm-network-isolation-modes.svg)
 
@@ -42,9 +46,8 @@ Use the narrowest network needed. Do not bridge a vulnerable target VM to a home
 
 Qubes OS, Whonix, and Tails have different designs and assumptions; use their own security documentation rather than applying generic hypervisor advice. See [Qubes security design goals](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html), [Whonix architecture](https://www.whonix.org/wiki/Whonix), and [Tails virtualization documentation](https://tails.net/doc/advanced_topics/virtualization/).
 
----
-
-## Download and prepare an image
+<a id="download-and-prepare-an-image"></a>
+## 💾 Download & Prepare An Image
 
 1. Navigate from the project's official site to the download or release page. Avoid third-party mirrors unless the project explicitly documents them.
 2. Verify signatures or checksums using the project's current instructions and a trusted key obtained independently from the image.
@@ -56,32 +59,33 @@ Qubes OS, Whonix, and Tails have different designs and assumptions; use their ow
 
 For forensic acquisition, do not boot or update the evidence image unless the collection plan explicitly allows it. Work from verified copies and preserve the original evidence.
 
----
+<a id="project-notes"></a>
+## 📝 Project Notes
 
-## Project notes
-
-### Privacy and compartmentalization
+<a id="privacy-and-compartmentalization"></a>
+### Privacy & Compartmentalization
 
 - **Tails** is a live operating system designed around amnesia and Tor routing. Persistence is optional; host, firmware, network, and user behavior remain part of the threat model. Virtualizing Tails adds the host and hypervisor to the trusted computing base.
 - **Whonix** pairs a Whonix-Gateway with a Whonix-Workstation on a designed network. Keep the Workstation attached only to the intended internal network and follow the current [download guidance](https://www.whonix.org/wiki/Download).
 - **Qubes OS** uses security domains to separate activities. Isolation is not absolute: the host, hypervisor, shared clipboard/file-transfer paths, and activity within one domain still matter. Check hardware compatibility in the [official documentation](https://www.qubes-os.org/doc/).
 
-### OSINT and security distributions
+<a id="osint-and-security-distributions"></a>
+### OSINT & Security Distributions
 
 - **Trace Labs OSINT VM** was built for OSINT training and Search Party events. Trace Labs publishes the [current VM project and release information](https://github.com/tracelabs/tlosint-vm). Confirm the age of any image and the event rules directly with the organizer.
 - **Tsurugi Linux** combines digital-forensics and OSINT tooling; use its [official downloads](https://tsurugi-linux.org/downloads.php) and current project guidance.
 - **Kali Linux**, **Parrot OS**, and **BlackArch** are general security distributions. Select by workflow and package support, then verify the source image and isolate lab targets.
 - **Buscador** is referenced in older materials but should not be treated as a current maintained image without an upstream release to confirm. Do not use the historical authenticated URL or script shown in older copies of this guide.
 
-### Forensics, malware analysis, and defense
+<a id="forensics-malware-analysis-and-defense"></a>
+### Forensics, Malware Analysis & Defense
 
 - **SIFT Workstation**, **CAINE**, and **CSI Linux** are candidate forensic environments. Confirm version, acquisition support, and evidence-handling procedures from each project before use.
 - **REMnux** and **FLARE-VM** provide malware-analysis tooling. For live samples, disable shared folders and clipboard as appropriate, snapshot the environment, and use a controlled network with explicit DNS, egress, and sinkhole behavior.
 - **Security Onion** is a monitoring platform, not a generic desktop VM. Follow its current [installation and verification documentation](https://docs.securityonion.net/en/3/main/).
 
----
-
-## Container lab: Black Hat Bash
+<a id="container-lab-black-hat-bash"></a>
+## 🧪 Container Lab: Black Hat Bash
 
 [Black Hat Bash](https://github.com/dolevf/Black-Hat-Bash) is a Docker-based training lab, not a VM image. This guide no longer republishes its privileged installation and cleanup scripts. Those scripts can modify the host, install third-party tools, remove Docker volumes or images, and build or run vulnerable containers; review the current upstream source before using it.
 
@@ -114,17 +118,15 @@ docker volume ls
 
 Review the rendered Compose configuration for unintended exposed ports, host mounts, secrets, and egress. Treat output as sensitive if it contains interpolated credentials. Use the current project instructions to start or remove containers; avoid copying root scripts or global Docker cleanup commands from an old guide.
 
----
-
-## Third-party setup scripts
+<a id="third-party-setup-scripts"></a>
+## 📦 Third-Party Setup Scripts
 
 An old Buscador install command embedded a username and password in the URL. That method is removed: URL credentials can be recorded in shell history, logs, and process listings. Do not use that old command or run a replacement installer unless the upstream project currently publishes it and its source, integrity, and effects have been reviewed.
 
 [Pimp My Kali](https://github.com/Dewalt-arch/pimpmykali) is an independent, privileged maintenance script. Its repository documents operations that can change system settings, including boot mitigations and root-login behavior. It is not required for a fresh Kali VM and is not a universal hardening tool. Review the exact menu choice and code, take a snapshot, and confirm the effect is acceptable before running any function with elevated privileges. Do not use automated mode on a system you need to preserve.
 
----
-
-## Requirements and management
+<a id="requirements-and-management"></a>
+## 🗺️ Requirements & Management
 
 There is no reliable universal RAM, disk, or CPU minimum for “a cybersecurity VM.” Check current requirements from the selected distribution and hypervisor, then leave capacity for the host operating system, snapshots, memory analysis, and packet capture.
 
@@ -136,11 +138,13 @@ There is no reliable universal RAM, disk, or CPU minimum for “a cybersecurity 
 - Shut down using the project's per-lab procedure. Inspect volume removal before deleting data.
 - For evidence, follow the case's chain-of-custody and write-protection plan; do not snapshot or modify the original as a substitute.
 
-## Authorization and safety
+<a id="authorization-and-safety"></a>
+## ⚠️ Authorization & Safety
 
 Use security tools only against systems you own or have explicit written authorization to test. A prebuilt toolkit does not authorize targets. Keep lab traffic inside the defined environment, do not scan public systems from Tor or a shared VPN exit, and do not upload client or forensic data to third-party services without approval.
 
-## Further reading
+<a id="further-reading"></a>
+## 📚 Further Reading
 
 - [Qubes OS documentation](https://www.qubes-os.org/doc/)
 - [Whonix overview and security documentation](https://www.whonix.org/wiki/Whonix)

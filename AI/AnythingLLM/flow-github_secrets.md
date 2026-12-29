@@ -1,11 +1,23 @@
-# GitHubSecrets AgentFlow
+# 🔑 GitHubSecrets AgentFlow
+
+**⚡ Jump to:** [Approved Scanner Metadata Filters](#️-approved-scanner-metadata-filters) · [Optimization & Troubleshooting](#-optimization--troubleshooting)
 
 <a id="purpose"></a>
 ## 🎯 Purpose
 
 Review **pre-redacted secret-scanning alert metadata** from repositories owned by the organization or explicitly included in written assessment scope. The flow organizes findings for the authorized repository owner; it does not scan code, validate credentials, or handle secret values.
 
-## Scope and safety
+<a id="when-to-use"></a>
+## 📋 When To Use
+
+- The repository owner needs a summarized view of redacted alerts.
+- An explicitly scoped assessment needs the owner-approved scanner's metadata reported without exposing credential values.
+- An incident team needs a draft summary from alerts already reviewed and redacted in the restricted scanner environment.
+
+Do not use this flow to discover or scan repositories belonging to an unrelated organization.
+
+<a id="scope-and-safety"></a>
+## ⚠️ Scope & Safety
 
 - Confirm repository ownership or written scope before using an approved scanner. A public repository is not automatically in scope.
 - Keep scanner access least-privileged and store its token or API key in the approved secret manager.
@@ -20,16 +32,8 @@ Review **pre-redacted secret-scanning alert metadata** from repositories owned b
 
 *Conceptual workflow. The AgentFlow only reviews sanitized alert metadata; scanner configuration and credential response stay in authorized systems.*
 
-<a id="when-to-use"></a>
-## 📋 When To Use
-
-- The repository owner needs a summarized view of redacted alerts.
-- An explicitly scoped assessment needs the owner-approved scanner's metadata reported without exposing credential values.
-- An incident team needs a draft summary from alerts already reviewed and redacted in the restricted scanner environment.
-
-Do not use this flow to discover or scan repositories belonging to an unrelated organization.
-
-## Flow variables
+<a id="flow-variables"></a>
+## ⚙️ Flow Variables
 
 Populate all variables only with locally redacted metadata:
 
@@ -43,9 +47,10 @@ Populate all variables only with locally redacted metadata:
 
 Do not pass raw API responses directly. GitHub alert APIs and scanner exports must be inspected and redacted locally first.
 
-## Flow blocks
+<a id="flow-blocks"></a>
+## 🔄 Flow Blocks
 
-### Block 1: Authorized scanner input — outside the AgentFlow
+### Block 1: Authorized Scanner Input — Outside The AgentFlow
 
 1. Confirm each repository is owned by the organization or named in the signed assessment scope.
 2. Use GitHub secret scanning or another owner-approved scanner with the minimum permissions needed.
@@ -55,13 +60,13 @@ Do not pass raw API responses directly. GitHub alert APIs and scanner exports mu
 
 **Do not scrape code-search results, commit pages, raw scanner exports, or source snippets into AnythingLLM.**
 
-### Block 2: Historical alert metadata — outside the AgentFlow
+### Block 2: Historical Alert Metadata — Outside The AgentFlow
 
 Use owner-approved scanner history results if historical review is in scope. Provide only redacted identifiers and metadata. Do not include the matched string, prefix/suffix, source line, private key, or raw alert response.
 
 Deleting a file in a later commit does not remove the earlier content from reachable history. The owner may decide to coordinate history cleanup using GitHub's current sensitive-data-removal process. Rewriting history can disrupt collaborators and does not clean other clones, forks, or cached references; it does not replace credential revocation or rotation.
 
-### Block 3: LLM instruction — organize redacted alerts
+### Block 3: LLM Instruction — Organize Redacted Alerts
 
 **Block Type:** LLM Instruction
 
@@ -97,7 +102,7 @@ notifications or change alert state.
 
 **Result Variable:** `secret_findings`
 
-### Block 4: LLM instruction — draft owner review summary
+### Block 4: LLM Instruction — Draft Owner Review Summary
 
 **Block Type:** LLM Instruction
 
@@ -126,9 +131,10 @@ actions or send messages.
 
 Return the redacted draft for human review. A responsible owner decides the response.
 
-## Usage instructions
+<a id="usage-instructions"></a>
+## 🔄 Usage Instructions
 
-### Basic usage
+### Basic Usage
 
 ```text
 @agent use GitHubSecrets flow
@@ -139,7 +145,7 @@ historical_alerts: [optional locally redacted history metadata]
 
 The AgentFlow does not scan the listed repositories. Collection and redaction must already be complete in an approved environment.
 
-### Expected output
+### Expected Output
 
 The flow returns a draft containing:
 
@@ -150,7 +156,8 @@ The flow returns a draft containing:
 
 It must not contain any secret value or a claim that a pattern match was validated.
 
-## Integration with other flows
+<a id="integration-with-other-flows"></a>
+## 🔄 Integration With Other Flows
 
 1. **CompanyOSINT** may suggest a repository lead; confirm ownership and written scope before any scanning.
 2. **GitHubSecrets** reviews redacted scanner metadata produced within that authorized scope.
@@ -159,15 +166,18 @@ It must not contain any secret value or a claim that a pattern match was validat
 
 Email account checks and technical domain discovery are separate workflows. Discovery by another flow does not extend repository scope or authorize scanning.
 
-## Approved scanner metadata filters
+<a id="approved-scanner-metadata-filters"></a>
+## 🗄️ Approved Scanner Metadata Filters
 
 An owner-approved scanner may look for its supported secret categories only in authorized repositories. Review alerts within the restricted scanner environment and export metadata only: alert ID, category, repository, path, line, commit, status, and confidence where available.
 
 Do not assume an alert API or scanner export is redacted. Inspect fields locally before sharing. Keep access tokens in a secret manager and use the minimum permissions needed. Follow the provider's rate limits and backoff guidance.
 
-## Notes and considerations
+<a id="notes-and-considerations"></a>
+## 📝 Notes & Considerations
 
-### Authorization and handling
+<a id="authorization-and-handling"></a>
+### Authorization & Handling
 
 - Public accessibility does not authorize unrestricted scanning, processing, credential use, or disclosure.
 - Use the repository owner's approved reporting channel and data-handling policy.
@@ -175,14 +185,14 @@ Do not assume an alert API or scanner export is redacted. Inspect fields locally
 - Never test a discovered value by authenticating with it. The credential owner can check status through provider records and audit logs.
 - Do not include unnecessary employee or personal details in the report.
 
-### Interpreting alerts
+### Interpreting Alerts
 
 - Scanner categories and confidence are tool outputs, not proof of validity or compromise.
 - Scanners may have false positives and incomplete coverage. A clean scan is not proof that no secret was exposed.
 - History, forks, archived repositories, disabled rules, and scanner support vary. Record the scanner, scope, and known coverage limitations.
 - Do not infer data breach, financial, compliance, or reputational impact without independent evidence.
 
-### Common false positives or limitations
+### Common False Positives Or Limitations
 
 - Example or demo values
 - Test credentials confirmed by the owner
@@ -190,7 +200,8 @@ Do not assume an alert API or scanner export is redacted. Inspect fields locally
 - Unsupported or unindexed repository content
 - Findings outside the authorized repository list
 
-## Optimization and troubleshooting
+<a id="optimization-and-troubleshooting"></a>
+## 🩹 Optimization & Troubleshooting
 
 | Issue | Safe next step |
 |---|---|
@@ -201,7 +212,8 @@ Do not assume an alert API or scanner export is redacted. Inspect fields locally
 | Repository inaccessible | Confirm written scope and the approved integration's minimum required permissions |
 | Redaction uncertain | Stop the flow and redo redaction in the restricted environment |
 
-## Post-flow actions
+<a id="post-flow-actions"></a>
+## 🔄 Post-Flow Actions
 
 1. Have a human review the draft and verify repository ownership, alert evidence, and recipient.
 2. Notify the authorized owner through the approved incident channel using redacted metadata only.
@@ -209,11 +221,13 @@ Do not assume an alert API or scanner export is redacted. Inspect fields locally
 4. Coordinate any history rewrite using GitHub's current documentation. Do not treat history cleanup as a substitute for rotation.
 5. Record what was verified and what remains unknown; update prevention controls where appropriate.
 
-## Scanner coverage notes
+<a id="scanner-coverage-notes"></a>
+## 📝 Scanner Coverage Notes
 
 The owner may configure an approved scanner for supported secret categories and relevant file/history scope. Keep matches and values in its restricted environment. Send only redacted alert metadata to AnythingLLM.
 
-## Synthetic redacted examples
+<a id="synthetic-redacted-examples"></a>
+## 🧪 Synthetic Redacted Examples
 
 These fictional examples contain no credential values and do not claim that a secret is valid.
 
@@ -241,7 +255,8 @@ Action: Record the confirmation; do not attempt authentication.
 - [Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) — rotation, coordinated history cleanup, and retained copies.
 - [GitHub REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) — current rate-limit handling.
 
-## Version history
+<a id="version-history"></a>
+## 🕰️ Version History
 
 - **v3.0** — Limit the AgentFlow to redacted scanner metadata; add source scope, owner verification, uncertainty, and response gates.
 - Purpose: Draft owner-facing triage without ingesting or disclosing credential values.

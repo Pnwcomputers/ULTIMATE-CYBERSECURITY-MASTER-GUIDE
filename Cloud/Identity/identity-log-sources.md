@@ -22,8 +22,6 @@ Make sure the evidence an identity investigation needs is being collected and re
 - Writing or porting an identity detection and checking field names
 - Starting an investigation and working out how far back the logs go
 
----
-
 ## 📊 Cross-Provider Comparison
 
 ![Three stages for identity telemetry: identify the expected provider event, configure collection, and read the matching event back at the destination.](../../assets/diagrams/identity-logs-coverage-readback.svg)

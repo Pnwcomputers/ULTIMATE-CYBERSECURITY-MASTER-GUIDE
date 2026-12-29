@@ -1,5 +1,13 @@
 # 🦠 vx-underground: Malware Research Library
 
+<div align="center">
+
+**Where to get real malware, source, and research papers, and how to handle them without hurting yourself**
+
+*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md) · [Reverse Engineering](./README.md)*
+
+</div>
+
 _Last reviewed: 2026-11-20_
 
 > [!CAUTION]
@@ -10,16 +18,6 @@ _Last reviewed: 2026-11-20_
 > production host, a client network, or a machine with personal data. Laws on
 > possessing or distributing malicious code vary by jurisdiction. See
 > [LEGAL.md](../LEGAL.md).
-
-<div align="center">
-
-**Where to get real malware, source, and research papers, and how to handle them without hurting yourself**
-
-*Part of the [ULTIMATE CYBERSECURITY MASTER GUIDE](../README.md) · [Reverse Engineering](./README.md)*
-
-</div>
-
----
 
 ## 🎯 Purpose
 
@@ -56,9 +54,8 @@ or a write-up.
 basic Linux CLI, and hashing/VM-snapshot habits. If you have never analyzed a
 binary, start with [Part I of the Ghidra guide](./ghidra-guide-index.md#part-i-getting-started).
 
----
-
-## What vx-underground Is
+<a id="what-vx-underground-is"></a>
+## 🖨️ What vx-underground Is
 
 - Started in **May 2019**; describes itself as the largest collection of
   malware source code, samples, and papers on the internet.
@@ -74,7 +71,7 @@ binary, start with [Part I of the Ghidra guide](./ghidra-guide-index.md#part-i-g
 > official domain and the official GitHub org listed below. Treat any "vx-underground"
 > file sent to you directly as hostile.
 
-### Official channels
+### Official Channels
 
 | Channel | URL | Notes |
 | --- | --- | --- |
@@ -82,9 +79,8 @@ binary, start with [Part I of the Ghidra guide](./ghidra-guide-index.md#part-i-g
 | GitHub org | <https://github.com/vxunderground> | Source code, papers, tooling |
 | X / Twitter | <https://x.com/vxunderground> | News, leak verification, new uploads |
 
----
-
-## Site Collections
+<a id="site-collections"></a>
+## 🗂️ Site Collections
 
 | Section | What's in it | Typical use |
 | --- | --- | --- |
@@ -96,9 +92,8 @@ binary, start with [Part I of the Ghidra guide](./ghidra-guide-index.md#part-i-g
 | **Best Of** | Curated highlights | Starting point when browsing |
 | **Torrents** | Bulk collection downloads | Large offline corpora (plan storage first) |
 
----
-
-## Official GitHub Repositories
+<a id="official-github-repositories"></a>
+## 💻 Official GitHub Repositories
 
 | Repository | Purpose | Use in this repo's workflows |
 | --- | --- | --- |
@@ -111,9 +106,8 @@ binary, start with [Part I of the Ghidra guide](./ghidra-guide-index.md#part-i-g
 > Repo contents and star counts change. Check each repo's README for current
 > layout and license before scripting against it.
 
----
-
-## Safe Intake Workflow
+<a id="safe-intake-workflow"></a>
+## ⚠️ Safe Intake Workflow
 
 ```text
 1. Lab ready?      isolated VM, host-only/no network, clean snapshot taken
@@ -126,7 +120,7 @@ binary, start with [Part I of the Ghidra guide](./ghidra-guide-index.md#part-i-g
 8. Revert          roll the VM back to the clean snapshot
 ```
 
-### 1. Lab requirements
+### 1. Lab Requirements
 
 - Dedicated analysis VM (e.g., [FLARE-VM](https://github.com/mandiant/flare-vm)
   for Windows samples, [REMnux](https://remnux.org/) for Linux tooling) with a
@@ -145,7 +139,7 @@ binary, start with [Part I of the Ghidra guide](./ghidra-guide-index.md#part-i-g
 
 *Conceptual workflow; verify the network and host-integration settings in your own hypervisor.*
 
-### 2–4. Download, move, verify
+### 2–4. Download, Move, Verify
 
 Keep archives encrypted until they are inside the lab. On the analysis VM:
 
@@ -190,7 +184,7 @@ find ~/cases/<case-id>/raw -type f -exec sha256sum {} + | tee ~/cases/<case-id>/
 | Memory artifacts after detonation | [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md) |
 | Host telemetry while detonating | [Endpoint Visibility](../IncidentResponse/Endpoint-Visibility/README.md) |
 
-### 7. Produce something defensive
+### 7. Produce Something Defensive
 
 - **YARA:** write the rule against the sample, then test it against a clean
   corpus to check false positives.
@@ -201,9 +195,8 @@ find ~/cases/<case-id>/raw -type f -exec sha256sum {} + | tee ~/cases/<case-id>/
 - **ATT&CK mapping:** tag behaviors with [MITRE ATT&CK](https://attack.mitre.org/)
   technique IDs so the write-up lines up with the APT reports.
 
----
-
-## Using the APT Collection for Threat Intel
+<a id="using-the-apt-collection-for-threat-intel"></a>
+## 🎯 Using The APT Collection For Threat Intel
 
 1. Pick the actor or campaign relevant to your sector.
 2. Read the vendor reports in the APT folder for that year.
@@ -216,9 +209,8 @@ This is the same intelligence cycle described in
 [osint-threat-intel.md](../Tradecraft/osint-threat-intel.md#osint-methodology),
 with real samples as the collection source.
 
----
-
-## Complementary Sample Sources
+<a id="complementary-sample-sources"></a>
+## 📚 Complementary Sample Sources
 
 | Source | Strength |
 | --- | --- |
@@ -227,9 +219,8 @@ with real samples as the collection source.
 | [VirusTotal](https://www.virustotal.com/) | Reputation, relationships, retrohunt (sample download requires paid tiers) |
 | [theZoo](https://github.com/ytisf/theZoo) | Small, curated live-malware repo for teaching |
 
----
-
-## Risks and Rules
+<a id="risks-and-rules"></a>
+## 🎯 Risks & Rules
 
 > [!CAUTION]
 > - **Builders and VX-API produce working malicious capability.** Use them only
@@ -242,8 +233,6 @@ with real samples as the collection source.
 >   local computer-misuse law. Document why you hold each sample.
 > - Disable cloud sample submission in any AV you run in the lab unless you
 >   intend to share the file.
-
----
 
 <a id="references"></a>
 ## 📚 References

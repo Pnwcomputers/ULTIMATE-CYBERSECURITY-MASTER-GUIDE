@@ -1,51 +1,61 @@
-# Penetration Testing Home Lab Guide
+# 🧪 Penetration Testing Home Lab Guide
+
+**⚡ Jump to:** [Appendix: Quick Reference](#-appendix-quick-reference)
 
 ## 🎯 Purpose
+
 Reference build guide for an explicitly scoped cybersecurity training lab - covering hardware selection, network architecture (VLANs, isolated subnets), hypervisor setup (Proxmox, VMware, VirtualBox), vulnerable VM deployment (Metasploitable, DVWA, VulnHub), and ongoing lab maintenance.
 
 ## ⚙️ Function
+
 Organized as a progressive build from beginner (single-machine VirtualBox) to advanced (dedicated bare-metal Proxmox cluster with VLAN isolation). Covers: hardware planning, network topology design, hypervisor installation, security tool VM deployment, target VM catalog, and lab hardening to prevent accidental internet exposure.
 
 ## 🏆 Goal
+
 Design and verify an isolated, explicitly authorized lab that reduces risk to production and external systems; no VM or network control guarantees the absence of escape, operator error, or legal exposure.
 
 ## 📋 When To Use
+
 - Setting up a new lab environment for security training or research
 - Adding a new vulnerable target VM (Metasploitable3, DVWA, VulnHub) to an existing lab
 - Designing network isolation (VLANs, firewall rules) to prevent lab escape to the internet
 - Choosing hardware for a Proxmox homelab build
 
-## Isolated Cybersecurity Training Lab
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [Isolated Cybersecurity Training Lab](#-isolated-cybersecurity-training-lab)
+- [Executive Overview](#️-executive-overview)
+- [Hardware Options & Planning](#️-hardware-options--planning)
+- [Network Architecture & Topology](#️-network-architecture--topology)
+- [Security Segmentation Strategy](#️-security-segmentation-strategy)
+- [Virtualization Platform Configuration](#️-virtualization-platform-configuration)
+- [Attack & Target VM Deployment](#️-attack--target-vm-deployment)
+- [Advanced Lab Scenarios](#-advanced-lab-scenarios)
+- [Tool Arsenal Integration](#️-tool-arsenal-integration)
+- [Automation & Infrastructure As Code](#-automation--infrastructure-as-code)
+- [Monitoring & Blue Team Integration](#-monitoring--blue-team-integration)
+- [Hardware Integration Strategies](#-hardware-integration-strategies)
+- [Practice Scenarios & Certifications](#️-practice-scenarios--certifications)
+- [OPSEC & Safety Protocols](#️-opsec--safety-protocols)
+- [Continuous Learning Path](#-continuous-learning-path)
+- [Conclusion](#-conclusion)
+- [Appendix: Quick Reference](#-appendix-quick-reference)
+- [Final Thoughts](#-final-thoughts)
+- [Security & Ethical Considerations](#️-security--ethical-considerations)
+- [See Also](#-see-also)
+
+<a id="isolated-cybersecurity-training-lab"></a>
+## 🧪 Isolated Cybersecurity Training Lab
 
 > **For:** Security professionals, students, researchers, and enthusiasts  
 > **Reviewed:** November 20, 2026  
 > **Scope:** Isolation, network examples, software references, and safety guidance reviewed; verify release-specific installation steps against current vendor documentation.
 
----
+<a id="executive-overview"></a>
+## 🖼️ Executive Overview
 
-<a id="table-of-contents"></a>
-## 📑 Table Of Contents
-
-1. [Executive Overview](#executive-overview)
-2. [Hardware Options & Planning](#hardware-options--planning)
-3. [Network Architecture & Topology](#network-architecture--topology)
-4. [Security Segmentation Strategy](#security-segmentation-strategy)
-5. [Virtualization Platform Configuration](#virtualization-platform-configuration)
-6. [Attack & Target VM Deployment](#attack--target-vm-deployment)
-7. [Advanced Lab Scenarios](#advanced-lab-scenarios)
-8. [Tool Arsenal Integration](#tool-arsenal-integration)
-9. [Automation & Infrastructure as Code](#automation--infrastructure-as-code)
-10. [Monitoring & Blue Team Integration](#monitoring--blue-team-integration)
-11. [Hardware Integration Strategies](#hardware-integration-strategies)
-12. [Practice Scenarios & Certifications](#practice-scenarios--certifications)
-13. [OPSEC & Safety Protocols](#opsec--safety-protocols)
-14. [Continuous Learning Path](#continuous-learning-path)
-
----
-
-## Executive Overview
-
-### Why Build a Penetration Testing Lab?
+### Why Build A Penetration Testing Lab?
 
 A carefully scoped lab can support repeatable learning and defensive research when its systems, routes, and recovery steps are reviewed. It does not guarantee safety or legal authorization. Possible uses include:
 
@@ -94,9 +104,8 @@ Treat prices, model availability, and performance as time- and region-dependent.
 6. Review custom tools and scripts before use, and keep them within the exercise scope.
 7. Study hardware security with simulators or dedicated, owner-controlled devices.
 
----
-
-## Hardware Options & Planning
+<a id="hardware-options--planning"></a>
+## ⚙️ Hardware Options & Planning
 
 ### Minimum vs. Recommended Specifications
 
@@ -113,7 +122,7 @@ Choose resources based on host capacity and the guests you intend to run. Leave 
 
 Add memory and storage for the guest operating systems, monitoring stack, and snapshots you plan to keep. A managed switch and a dedicated firewall can help teach VLAN and policy concepts, but neither makes a lab isolated by itself. Test actual routes and firewall behavior.
 
-#### Multi-host Lab
+#### Multi-Host Lab
 
 Multiple hosts, shared storage, and high-speed networking add operational complexity. Validate hardware support, storage redundancy, cluster quorum, backup and restore, power, cooling, noise, and lifecycle before purchase. Do not assume a particular host count, VM count, or budget guarantees capacity.
 
@@ -160,21 +169,21 @@ Small computers can host monitoring, network services, or disposable firmware ta
 
 These examples are starting points, not product recommendations or performance guarantees. Adjust resources for the operating systems and tools used, and check current vendor support and licensing.
 
-#### Single-host exercise
+#### Single-Host Exercise
 
 - One supported host with sufficient free memory and storage
 - One disposable attacker VM and one target VM
 - An internal virtual switch with no physical uplink, NAT, or default route
 - Transfer verified updates through a separate approved path; disconnect it before vulnerable-target or malware-analysis exercises
 
-#### VLAN learning setup
+#### VLAN Learning Setup
 
 - A hypervisor and VLAN-capable switch or virtual bridges
 - Separate management, exercise, target, and monitoring segments
 - A firewall with documented default-deny inter-segment rules
 - A dedicated management host or jump point allowed only to specific management endpoints
 
-#### Multi-host lab
+#### Multi-Host Lab
 
 - Multiple hypervisor/storage nodes only when required by the exercise
 - Documented backup, restore, quorum, power, cooling, and lifecycle plans
@@ -209,14 +218,12 @@ Before building your lab, assess what you have:
 
 Based on your assessment, choose the appropriate tier and begin planning your build!
 
----
-
-## Network Architecture & Topology
+<a id="network-architecture--topology"></a>
+## 🏗️ Network Architecture & Topology
 
 ![Comparison of disconnected internal virtual switches, host-only networks that include host access, separately routed lab networks and production-network boundaries](../assets/diagrams/homelab-virtual-network-isolation-paths.svg)
 
 *Conceptual virtualization traffic boundaries.* Internal networks and host-only networks are **not equivalent**: for example, [VirtualBox internal networking](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html) can connect selected guests without a host interface, whereas its host-only mode provides a host-connected virtual interface. The meaning of a bridge, port group, VLAN or firewall route is hypervisor-specific. Verify IPv4/IPv6 egress, guest-to-host traffic and any extra NIC rather than assuming the name of a network mode guarantees isolation.
-
 
 ### Network Design Principles
 
@@ -471,9 +478,8 @@ qm set 410 --net0 virtio,bridge=vmbr1,tag=40
 
 **Example only:** A hypervisor can attach guests to VLAN-tagged lab networks and a firewall VM can route among them under explicit rules. Keep the firewall's upstream interface absent by default. VM capacity and isolation depend on hardware, configuration, and tested policy.
 
----
-
-## Security Segmentation Strategy
+<a id="security-segmentation-strategy"></a>
+## 🛡️ Security Segmentation Strategy
 
 ### Firewall Rules (OPNsense Configuration)
 
@@ -502,9 +508,8 @@ OPNsense rules are attached to interfaces and, by default, filter inbound traffi
 **Local-rule workflow**:
 Use the OPNsense IDS/IPS interface and the installed Suricata version's documentation to manage rules. The examples previously shown here relied on brittle payload strings, incomplete protocol matching, and generic signatures that could not reliably identify Nmap, Metasploit, SQLMap, or credential-dumping tools. For a training rule, define the observable behavior and expected false positives, validate syntax against the installed engine, replay a known benign test capture, and confirm the resulting alert in logs before enabling prevention. OPNsense documents IDS/IPS modes, interface selection, rulesets, and alert handling in its [Intrusion Prevention System manual](https://docs.opnsense.org/manual/ips.html).
 
----
-
-## Virtualization Platform Configuration
+<a id="virtualization-platform-configuration"></a>
+## ⚙️ Virtualization Platform Configuration
 
 ### Proxmox VE Cluster Setup
 
@@ -535,7 +540,7 @@ ha-manager add vm:<vmid> --max_restart 3
 ha-manager rules add node-affinity ha-rule-<vmid> --resources vm:<vmid> --nodes <node1>,<node2>
 ```
 
-#### Network Configuration in Proxmox
+#### Network Configuration In Proxmox
 
 In this example, `vmbr1` is an internal virtual bridge with no physical port. The `vmbr0` management and `vmbr2` storage links shown below must use separate, restricted networks without an Internet gateway. If using a physical lab switch, dedicate it to the lab and verify that it has no router, wireless bridge, or cable to production or upstream networks.
 
@@ -620,9 +625,8 @@ Use the current TrueNAS interface and documentation for the installed release to
 
 **Snapshot schedule:** Set frequency and retention from recovery objectives and available storage. Snapshots do not replace independent, tested backups; document when snapshots expire and how restores are verified.
 
----
-
-## Attack & Target VM Deployment
+<a id="attack--target-vm-deployment"></a>
+## ⚔️ Attack & Target VM Deployment
 
 ### Attack VMs
 
@@ -907,9 +911,8 @@ qm set 330 --name vulnhub-mrrobot --net0 virtio,bridge=vmbr1,tag=30
 # IPs: 10.30.30.80-90 for custom targets
 ```
 
----
-
-## Advanced Lab Scenarios
+<a id="advanced-lab-scenarios"></a>
+## 🧪 Advanced Lab Scenarios
 
 Use these exercises to practice detection, response, and remediation. Keep every target on the isolated virtual switch described above. Use synthetic accounts and data, restore a clean snapshot between exercises, and retain logs needed for review.
 
@@ -942,7 +945,8 @@ Use these exercises to practice detection, response, and remediation. Keep every
 
 Plan the exercise with [NIST SP 800-84](https://doi.org/10.6028/NIST.SP.800-84) (Section 4 covers tabletop exercises; Appendix A has sample tabletop documentation) and the [CISA Tabletop Exercise Packages](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages), whose [scenario list](https://www.cisa.gov/resources-tools/resources/cybersecurity-scenarios) includes a Ransomware CTEP Situation Manual (September 2023). For the restore step, the [Backup & Restore Recovery Lab](../IncidentResponse/Recovery/labs/backup-restore/README.md) shows a scripted restore test on synthetic files with observed CI results.
 
-### Scenario 4: IoT and Embedded Device Segmentation
+<a id="scenario-4-iot-and-embedded-device-segmentation"></a>
+### Scenario 4: IoT & Embedded Device Segmentation
 
 **Objective:** Review inventory and containment controls.
 
@@ -951,7 +955,8 @@ Plan the exercise with [NIST SP 800-84](https://doi.org/10.6028/NIST.SP.800-84) 
 - Confirm IoT devices cannot reach management interfaces or unrelated lab segments.
 - Document owner, business purpose, supported update path, and retirement plan for each device.
 
-### Scenario 5: Red and Blue Team Coordination
+<a id="scenario-5-red-and-blue-team-coordination"></a>
+### Scenario 5: Red & Blue Team Coordination
 
 **Objective:** Practice authorization, telemetry review, and incident communication.
 
@@ -971,9 +976,11 @@ flowchart LR
     Lab -. no route .- Prod[Production / Internet]
 ```
 
-## Tool Arsenal Integration
+<a id="tool-arsenal-integration"></a>
+## 🛠️ Tool Arsenal Integration
 
-### Tool References and Controlled Access
+<a id="tool-references-and-controlled-access"></a>
+### Tool References & Controlled Access
 
 #### Reconnaissance & OSINT
 
@@ -1084,7 +1091,8 @@ Prefer a simulator such as [WiFiForge](https://github.com/blackhillsinfosec/Wifi
 
 **Automated wireless tools:** Do not run automated capture, authentication disruption, or credential-testing tools against real access points. Use a purpose-built virtual training environment or an explicitly authorized, isolated wireless exercise plan.
 
-## Automation & Infrastructure as Code
+<a id="automation--infrastructure-as-code"></a>
+## 💻 Automation & Infrastructure As Code
 
 ### Vagrant Lab Automation
 
@@ -1092,7 +1100,7 @@ Vagrant can create repeatable labs, but its VirtualBox provider normally adds a 
 
 For repeatable provisioning, pin box and provisioner versions, verify image provenance, and retrieve updates through a separate approved staging path. Avoid destructive Vagrant commands unless the exact workspace and disposable VM data are confirmed.
 
-### Terraform with Proxmox Provider
+### Terraform With Proxmox Provider
 
 **Install Terraform**:
 ```bash
@@ -1226,7 +1234,7 @@ terraform apply
 # plan and confirm backups and the exact workspace before proceeding.
 ```
 
-### Ansible Playbooks for Configuration
+### Ansible Playbooks For Configuration
 
 **Inventory** (`inventory.ini`):
 ```ini
@@ -1328,7 +1336,8 @@ security-onion ansible_host=10.40.40.10 ansible_user=LAB_ADMIN ansible_ssh_priva
 ansible-playbook -i inventory.ini setup-lab.yml
 ```
 
-### Manual Lab Reset and Evidence Retention
+<a id="manual-lab-reset-and-evidence-retention"></a>
+### Manual Lab Reset & Evidence Retention
 
 > [!CAUTION]
 > Rolling a VM back to a snapshot discards changes made after that snapshot.
@@ -1363,9 +1372,8 @@ policy; use a separate synthetic lab dataset when a clean dashboard is needed.
 
 No cron or unattended reset is provided.
 
----
-
-## Monitoring & Blue Team Integration
+<a id="monitoring--blue-team-integration"></a>
+## 👥 Monitoring & Blue Team Integration
 
 ### Security Onion Deployment
 
@@ -1519,9 +1527,8 @@ For API integrations, use the current [NetAlertX API documentation](https://gith
 
 For small deployments, prefer the product's documented notifications or supported integrations before writing a custom polling script. If automation is needed, test against synthetic inventory first and avoid automatic device blocking or deletion until those actions have explicit approval and recovery steps.
 
----
-
-## Hardware Integration Strategies
+<a id="hardware-integration-strategies"></a>
+## 🔌 Hardware Integration Strategies
 
 ### ZimaBoard, ZimaBlade, ZimaBoard2 Use Cases
 
@@ -1584,9 +1591,8 @@ Benchmarks vary by hash mode, driver/runtime, power and thermal limits. Use synt
 
 For an approved physical wireless exercise, document the test SSID, owner-controlled clients, location, time window, permitted traffic, and stop condition. Keep the AP on a lab-only network and verify that no bridge, guest network, or upstream route exposes it to production. Do not imitate a third-party SSID or collect bystander traffic.
 
----
-
-## Practice Scenarios & Certifications
+<a id="practice-scenarios--certifications"></a>
+## 🏋️ Practice Scenarios & Certifications
 
 ### Certification-Oriented Practice
 
@@ -1623,9 +1629,8 @@ For directory-services practice, use a disposable synthetic domain and focus on 
 
 This guide does not define CRTP prerequisites or establish course/exam equivalence. Check the provider's current curriculum and rules. If building a directory-services simulator, use synthetic identities, isolated networks, supported host versions, and a clean snapshot. Select exercises from provider-authorized materials and include a defensive telemetry and recovery objective.
 
----
-
-## OPSEC & Safety Protocols
+<a id="opsec--safety-protocols"></a>
+## ⚠️ OPSEC & Safety Protocols
 
 ### Critical Safety Rules
 
@@ -1674,7 +1679,8 @@ From a target VM, confirm it has no default route and no new cross-segment flow 
    - Do not connect vulnerable targets or malware-analysis guests to other VLANs or upstream links.
    - Prefer tabletop or synthetic-event exercises when sample execution is unnecessary.
 
-### Client Engagement and Data Handling
+<a id="client-engagement-and-data-handling"></a>
+### Client Engagement & Data Handling
 
 1. Follow the signed scope, approved time window, client contacts, stop conditions, and rules of engagement.
 2. Use only client-approved source addresses and egress paths. Do not route engagement traffic through a public hotspot, personal VPN, or other unapproved network to conceal its origin.
@@ -1752,9 +1758,8 @@ Emergency Contact: [phone], [email]
 Signature: _____________________ Date: _________
 ```
 
----
-
-## Continuous Learning Path
+<a id="continuous-learning-path"></a>
+## 🎓 Continuous Learning Path
 
 ### Recommended Progression
 
@@ -1801,7 +1806,7 @@ Use the phases below as a planning framework, not a timeline or a claim that ski
 - Wide variety of difficulty levels
 - Community-driven CTF challenges
 
-### Books from Your ULTIMATE-CYBERSECURITY-MASTER-GUIDE
+### Books From Your Ultimate-Cybersecurity-Master-Guide
 
 **Must-Read (Available in Your Guide)**:
 
@@ -1845,11 +1850,10 @@ Use the phases below as a planning framework, not a timeline or a claim that ski
 - BSides (local chapters worldwide)
 - ShmooCon (Washington DC; the January 2025 event was the final edition, as organizers announced in 2024)
 
----
+<a id="conclusion"></a>
+## 🏁 Conclusion
 
-## Conclusion
-
-### Applying the Reference Design
+### Applying The Reference Design
 
 This guide describes example configurations, not a record of equipment deployed or a guarantee of isolation, capacity, or professional readiness. Adapt it to supported hardware and software, then verify every route, interface, firewall rule, storage permission, and backup process in the lab before use.
 
@@ -1886,9 +1890,8 @@ Use the repository's related guides as starting points. Verify each linked docum
 
 For setup problems, compare the procedure with the current vendor documentation, record the exact version and error, and seek help using sanitized details.
 
----
-
-## Appendix: Quick Reference
+<a id="appendix-quick-reference"></a>
+## ⚡ Appendix: Quick Reference
 
 ### VM Quick Reference
 
@@ -1972,13 +1975,12 @@ qm delsnapshot <vmid> <snapshot-name>
 - rockyou.txt: `/mnt/pentest-data/wordlists/rockyou.txt`
 - SecLists: `/mnt/pentest-data/wordlists/SecLists/`
 
----
-
-## Final Thoughts
+<a id="final-thoughts"></a>
+## 🏁 Final Thoughts
 
 This is an illustrative reference design, not a record of a deployed lab or a guarantee of isolation, capacity, certification readiness, or professional competence. Adapt it to supported hardware and software, then verify routes, interfaces, firewall policy, storage permissions, and recovery procedures in the actual environment.
 
-### Suggested next steps
+### Suggested Next Steps
 
 1. Choose one learning objective and one disposable target.
 2. Confirm written authorization, scope, route boundaries, and recovery steps.
@@ -1992,7 +1994,8 @@ Use related guides and tools only after verifying that the linked file exists, i
 
 *****
 
-## Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+## ⚠️ Security & Ethical Considerations
 
 **IMPORTANT**: Use these tools only within your authority and the agreed scope. Unauthorized activity may violate laws, contracts, or policy; the outcome depends on conduct and jurisdiction.
 
@@ -2007,6 +2010,7 @@ Use related guides and tools only after verifying that the linked file exists, i
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Homelab section index: Proxmox, TrueNAS, and lab architecture overview
 - [../Documentation/virtualmachines.md](../Documentation/virtualmachines.md) - VM catalog (Kali, Metasploitable, DVWA, Tails, etc.) deployed in this lab environment
 - [../IncidentResponse/log_agg.md](../IncidentResponse/log_agg.md) - Log aggregation infrastructure that runs in this homelab

@@ -1,12 +1,6 @@
-# Purple Team Playbook (Detailed)
+# 👥 Purple Team Playbook (Detailed)
 
 **Repeatable detection lab:** [Atomic Red Team/Sigma/Wazuh validation guide](purple-team-detection-validation.md) defines safe test selection, positive/negative evidence and cleanup; [SIEM rule verification](../IncidentResponse/SIEM/detection-content-validation.md) covers platform-specific conversion, false positives and alert coverage.
-
-## Purple Team Detection Lifecycle
-
-![Conceptual Purple Team pipeline linking source verification, human approval, isolated canary execution, event collection, detection evaluation, and rule tuning](../assets/diagrams/purple-team-emulation-detection-loop.svg)
-
-*Conceptual workflow only.* Live emulation and vendor detections must be verified with the [controlled validation procedure](purple-team-detection-validation.md); no live results are implied.
 
 ## 🎯 Purpose
 
@@ -30,9 +24,15 @@ Produce measurable, repeatable purple team exercises across the full attack life
 
 Only explicitly approved Windows, Linux, macOS, cloud, application and network assets within a documented test window. Confirm actual SIEM/EDR/NDR coverage rather than assuming 24×7 monitoring. Exclude production-impacting techniques, external destinations, credentials and data unless the signed rules of engagement specifically permit them; prefer disposable targets and reversible, non-destructive tests.
 
----
+<a id="purple-team-detection-lifecycle"></a>
+## 👥 Purple Team Detection Lifecycle
 
-## Key Tools & Frameworks
+![Conceptual Purple Team pipeline linking source verification, human approval, isolated canary execution, event collection, detection evaluation, and rule tuning](../assets/diagrams/purple-team-emulation-detection-loop.svg)
+
+*Conceptual workflow only.* Live emulation and vendor detections must be verified with the [controlled validation procedure](purple-team-detection-validation.md); no live results are implied.
+
+<a id="key-tools--frameworks"></a>
+## 🔑 Key Tools & Frameworks
 
 | Category | Tool / Framework | Purpose |
 |----------|-----------------|---------|
@@ -44,9 +44,8 @@ Only explicitly approved Windows, Linux, macOS, cloud, application and network a
 | **Lab Automation** | Docker, Vagrant, Ansible, Packer | Build reproducible test environments |
 | **Reporting & Metrics** | Splunk SOAR (formerly Phantom), TheHive, Elastic dashboards | Draft reporting and evidence-linked metrics; verify installed version and permissions |
 
----
-
-## Process Workflow
+<a id="process-workflow"></a>
+## 🖥️ Process Workflow
 
 ![Conceptual CTI-to-safe-emulation preparation, from source review and ATT&CK mapping through benign test selection, written authorization, and evidence requirements](../assets/diagrams/cti-to-approved-emulation-gates.svg)
 
@@ -84,11 +83,12 @@ Remove lab artifacts, revert snapshots when planned, verify sensor and rule stat
 
 Schedule subsequent exercises according to risk and approval, not automatically on every commit. Track the denominator of **actually executed and assessable** tests; report excluded, blocked and inconclusive tests separately. Detection timing is meaningful only if clocks and source timestamps are reliable.
 
-## Example Playbook Entries
+<a id="example-playbook-entries"></a>
+## 🧪 Example Playbook Entries
 
 These are **test designs**, not completed exercises. The results below are acceptance criteria to evaluate only after an authorized lab run; no alerts, rules, SIEM configurations, or deployments are claimed to have been verified.
 
-### PowerShell command-line telemetry — [T1059.001](https://attack.mitre.org/techniques/T1059/001/)
+### PowerShell Command-Line Telemetry — [T1059.001](https://attack.mitre.org/techniques/T1059/001/)
 
 | Field | Reviewed Design |
 |---|---|
@@ -130,7 +130,8 @@ A command-line flag alone is not a malicious verdict. Consider process ancestry,
 
 Microsoft defines [5140 as a network-share access event](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5140) and [5145 as a detailed access-check event](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5145). Availability depends on enabled policy and operating-system logging. YARA is suited to file and memory patterns and is **not** a native rule for detecting an SMB session opening.
 
-## Advanced Enhancements
+<a id="advanced-enhancements"></a>
+## 🗺️ Advanced Enhancements
 
 ### CI & Controlled Lab Runs
 
@@ -144,7 +145,8 @@ Ingest vetted reports from MISP, OTX, vendor advisories and [MITRE ATT&CK](https
 
 Produce a reviewed evidence bundle: source CTI version, scope and operator, test ID and implementation revision, host/agent health, raw/normalized telemetry, native rule and alert IDs, negative control, limitations, approval and follow-up owner. Separate tested technique coverage from full adversary coverage, and preserve both successful and failed cases. An AI-generated score must be traceable to those records, not invented from ATT&CK tags or rule counts.
 
-## Collaboration & Governance
+<a id="collaboration--governance"></a>
+## 💼 Collaboration & Governance
 
 ### Stakeholder Briefings:
 Monthly "Purple Team Sync" with SOC, IR, Engineering, and Risk teams to review metrics and roadmap
@@ -155,15 +157,15 @@ Ensure tests reflect corporate security policies (CIS Benchmarks, NIST 800-53) a
 ### Knowledge Base:
 Maintain a shared Confluence/Git repo of scripts, detection rules, exercise logs, and remediation guides
 
----
-
-## Security & Ethical Considerations
+<a id="security--ethical-considerations"></a>
+## ⚖️ Security & Ethical Considerations
 
 A technique name, generated payload or public Atomic Red Team test is **not authorization**. Obtain written rules of engagement, review commands and their side effects, use disposable targets and synthetic credentials, and protect log exports from customer exposure. Require an approved operator, a defined time window, a reliable stop procedure and a rollback/readback plan before any active action. No automated source content may grant itself privileged tool access.
 
 For verified results, use the [offline canary validator](../Documentation/CANARY-DETECTION-VALIDATOR.md), [SIEM detection-content validation](../IncidentResponse/SIEM/detection-content-validation.md) and [assessment findings lifecycle](assessment-findings-lifecycle.md). Neither a fixture-only test nor a diagram constitutes proof of live EDR/SIEM detection.
 
-## Primary Verification Sources
+<a id="primary-verification-sources"></a>
+## ✅ Primary Verification Sources
 
 | Source | Verified Distinction |
 |---|---|
@@ -173,7 +175,8 @@ For verified results, use the [offline canary validator](../Documentation/CANARY
 | [YARA overview](https://docs.virustotal.com/docs/what-is-yara) | YARA's file/memory pattern focus; not a native SMB session event detector. |
 | [Wazuh rule testing](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) | Testing parser/rule logic differs from verifying full collection and alert delivery. |
 
-## Conclusion
+<a id="conclusion"></a>
+## 🏁 Conclusion
 
 This playbook describes **how to design and evaluate** Purple Team exercises. Its examples are unexecuted reference plans; the documented sensor evidence, benign controls, attribution and human acceptance—not generated text—determine whether a detection can be called validated.
 

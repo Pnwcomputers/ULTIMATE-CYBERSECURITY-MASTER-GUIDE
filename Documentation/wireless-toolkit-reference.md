@@ -1,4 +1,4 @@
-# Wireless Security Tools: Wi-Fi, Bluetooth, BLE & Sub-GHz Reference
+# 🛡️ Wireless Security Tools: Wi-Fi, Bluetooth, BLE & Sub-GHz Reference
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -9,7 +9,12 @@ _Reference research: 2026-11-21. This is an index and tool-selection guide. Exis
 > [!CAUTION]
 > **Authorized use only.** Passive observation and active radio transmission are different methods with different risks. Use written scope, known lab hardware, permitted frequencies and safe data retention. This reference does **not** authorize disruption, unauthorized authentication, spoofing or location tracking. See [Legal Notice](../LEGAL.md).
 
-## Choose the Right Tool By Goal
+## 🎯 Purpose
+
+Route readers to the right Wi-Fi, Bluetooth, BLE or sub-GHz tool for the job.
+
+<a id="choose-the-right-tool-by-goal"></a>
+## 🛠️ Choose The Right Tool By Goal
 
 | Goal | Canonical Guide | Scope |
 |---|---|---|
@@ -27,7 +32,8 @@ _Reference research: 2026-11-21. This is an index and tool-selection guide. Exis
 | Legacy BT identity changes | [Spooftooph](./spooftooph-guide.md) | Defensive spoofing threat model |
 | Historical BT suite | [BlueMaho](./bluemaho-guide.md) | Legacy code/source review |
 
-## Companion Hardware & Capture Paths
+<a id="companion-hardware--capture-paths"></a>
+## 🌐 Companion Hardware & Capture Paths
 
 | Reference | Purpose |
 |---|---|
@@ -35,7 +41,8 @@ _Reference research: 2026-11-21. This is an index and tool-selection guide. Exis
 | [SBC, Portable Firmware & Radio Add-Ons](./sbc-radio-addon-compatibility.md) | Pi/uConsole/Flipper/ESP32, CC1101, NFC, GPS, HATs and compatibility |
 | [LAN TAPs, SPAN & Packet Visibility](./network-taps-and-packet-visibility.md) | Great Scott Throwing Star, active copper/fiber, aggregation and IDS sensor placement |
 
-## Wider Wi-Fi Tool Ecosystem
+<a id="wider-wi-fi-tool-ecosystem"></a>
+## 🛠️ Wider Wi-Fi Tool Ecosystem
 
 | Tool | Official Project | Intended Role | Caution |
 |---|---|---|---|
@@ -54,7 +61,8 @@ _Reference research: 2026-11-21. This is an index and tool-selection guide. Exis
 | airgeddon | [Project](https://github.com/v1s1t0r1sh3r3/airgeddon) | Wrapper around multiple wireless tools | Do not mistake menu automation for non-invasive testing |
 | hostapd / wpa_supplicant | [Hostap](https://w1.fi/) | Build authentic owned AP/client test fixtures | Use dummy credentials and isolated network |
 
-## Wider Bluetooth & BLE Ecosystem
+<a id="wider-bluetooth--ble-ecosystem"></a>
+## 📡 Wider Bluetooth & BLE Ecosystem
 
 | Tool | Official Source | Role & Limits |
 |---|---|---|
@@ -71,7 +79,8 @@ _Reference research: 2026-11-21. This is an index and tool-selection guide. Exis
 | BlueMaho | [Historical Project](https://github.com/zenware/bluemaho) | Historical scan/exploit GUI; do not assume current compatibility |
 | Kismet BLE | [Datasources](https://www.kismetwireless.net/docs/readme/datasources/) | Compatible BLE capture sources and sighting logs |
 
-## Other Radio Types: Keep Their Categories Accurate
+<a id="other-radio-types-keep-their-categories-accurate"></a>
+## 📡 Other Radio Types: Keep Their Categories Accurate
 
 | Device / Tool | Actual Domain | Relationship |
 |---|---|---|
@@ -82,7 +91,8 @@ _Reference research: 2026-11-21. This is an index and tool-selection guide. Exis
 | ESP32 (model-dependent) | Wi-Fi / BLE development MCU | Board-specific firmware; not a drop-in PC monitor/injection NIC |
 | nRF52 / EFR32 / CC26xx | BLE and/or other protocols, by chip | Need **appropriate sniffer firmware** for over-air analysis |
 
-## Prerequisite Matrix
+<a id="prerequisite-matrix"></a>
+## 🔀 Prerequisite Matrix
 
 | Capability | Wi-Fi Monitor NIC | Normal HCI BT Dongle | Nordic BLE Sniffer | YARD Stick One |
 |---|---|---|---|---|
@@ -93,7 +103,8 @@ _Reference research: 2026-11-21. This is an index and tool-selection guide. Exis
 | BLE connection capture | No | Not guaranteed | Conditional | No |
 | Sub-GHz signal analysis | No | No | No | Yes, supported bands only |
 
-## Common Lab & Evidence Workflow
+<a id="common-lab--evidence-workflow"></a>
+## 🧾 Common Lab & Evidence Workflow
 
 1. Identify what **protocol** and **radio band** the task requires, rather than choosing a product by marketing name.
 2. Check OS, kernel, driver, board revision, USB/serial access and antenna requirements.
@@ -103,13 +114,22 @@ _Reference research: 2026-11-21. This is an index and tool-selection guide. Exis
 6. Correlate observations against AP configuration, application logs or device firmware before claiming a vulnerability.
 7. Restore the interface, firmware, service state and evidence retention settings.
 
-## Additional Repository Routes
+<a id="additional-repository-routes"></a>
+## 🌐 Additional Repository Routes
 
 - [Kismet + Wazuh WIDS](../IncidentResponse/IDS%26IPS/kismet-wazuh-wireless-lab.md)
 - [Wi-Fi PMF & Deauthentication Detection](./wifi-deauthentication-detection.md)
 - [Wardriving](../Wardriving/README.md)
 - [Cyberdeck Portable Wireless Devices](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md)
 - [Security Firmware Catalog](./esp32-security-firmware-catalog.md)
+
+## 📎 See Also
+
+- [Wi-Fi Adapters: Chipsets, Drivers, Monitor Mode & Compatibility](wifi-adapter-selection-guide.md)
+- [Bluetooth, BLE & Adjacent RF Hardware: Adapter Comparison & Compatibility](bluetooth-radio-adapter-guide.md)
+- [Advanced Aircrack-Ng Commands 📡](Aircrack-ng_Commands.md)
+- [Kismet: Linux Wireless Surveys & Wardrive Mode](../Wardriving/kismet.md)
+- [Fern WiFi Cracker: GUI Wireless Auditing & Risk Assessment](fern-wifi-cracker-guide.md)
 
 ---
 

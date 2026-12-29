@@ -8,31 +8,37 @@ _Last reviewed: 2026-11-28_
 **Prerequisites:** [API threat modeling](api-threat-modeling.md) · [Client-side retry policy (429, Retry-After)](../Data-Engineering/Phase2/api_file_ingestion.md)
 
 ## 🎯 Purpose
+
 Show how an API limits what one caller can consume: request rate, body size, page size, query cost, decompressed size, message size and concurrency. Also covers how to signal those limits with standard HTTP status codes and headers.
 
 ## ⚙️ Function
+
 Covers OWASP API Security Top 10 2023 API4 (Unrestricted Resource Consumption) and API6 (Unrestricted Access to Sensitive Business Flows), ASVS 5.0.0 2.4.1, [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585) §4 (429), and [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) §10.2.3 (`Retry-After`) and §15.5.14 (413). Notes the status of the IETF `RateLimit` header draft. Code comes from the lab's [`impl/fixed_api.py`](labs/secure-api/impl/fixed_api.py) and a tested stdlib limiter.
 
 ## 🏆 Goal
+
 Every input that costs CPU, memory, storage, money or a human's attention has a documented limit. The limit is enforced before the expensive work starts, answered with the right status code, and covered by a test.
 
 ## 📋 When To Use
+
 - Adding a search, export, list, upload, GraphQL or batch endpoint
 - Protecting login, OTP, password reset, signup, checkout or invitation flows
 - Choosing gateway versus application-level limits
 - Responding to a scraping, credential-stuffing or cost-spike incident
 
----
-
 ## 📑 Table Of Contents
-- [Limits Every API Needs](#limits-every-api-needs)
-- [Signaling Limits Over HTTP](#signaling-limits-over-http)
-- [Rate Limiter Implementation](#rate-limiter-implementation)
-- [Size, Page & Cost Limits](#size-page--cost-limits)
-- [Sensitive Business Flows: API6](#sensitive-business-flows-api6)
-- [Verification Tests](#verification-tests)
 
-## Limits Every API Needs
+- [Limits Every API Needs](#️-limits-every-api-needs)
+- [Signaling Limits Over HTTP](#️-signaling-limits-over-http)
+- [Rate Limiter Implementation](#-rate-limiter-implementation)
+- [Size, Page & Cost Limits](#️-size-page--cost-limits)
+- [Sensitive Business Flows: API6](#-sensitive-business-flows-api6)
+- [Verification Tests](#-verification-tests)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="limits-every-api-needs"></a>
+## ⚠️ Limits Every API Needs
 
 | Resource | Limit | Where | Lab case |
 | --- | --- | --- | --- |
@@ -46,7 +52,8 @@ Every input that costs CPU, memory, storage, money or a human's attention has a 
 
 The OWASP Denial of Service Cheat Sheet adds two design rules worth copying: use "validation that is cheap in resources first", and set a minimum ingress data rate with request-read timeouts against slow HTTP attacks.
 
-## Signaling Limits Over HTTP
+<a id="signaling-limits-over-http"></a>
+## ⚠️ Signaling Limits Over HTTP
 
 | Situation | Response | Source |
 | --- | --- | --- |
@@ -65,7 +72,8 @@ return problem(429, "Too Many Requests", f"limit is {RATE_LIMIT} per {RATE_WINDO
 > [!NOTE]
 > **`RateLimit` header fields are still a draft.** [`draft-ietf-httpapi-ratelimit-headers-12`](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) (November 2026) defines `RateLimit-Policy` (for example `burst;q=100;w=60,"daily";q=1000;w=86400`) and `RateLimit` (for example `default;a=50;w=30`). The `a` parameter is the available quota. Older drafts and blog posts use different syntax, so do not copy it. If both `Retry-After` and `RateLimit` are sent, §5 says `Retry-After` "SHOULD NOT reference a point in time earlier than the end of the effective window". The draft is an Internet-Draft, not an RFC. Clients should rely on 429 and `Retry-After`.
 
-## Rate Limiter Implementation
+<a id="rate-limiter-implementation"></a>
+## 🌐 Rate Limiter Implementation
 
 A sliding-window limiter keyed by access token. The clock is injected so tests do not sleep. Run as written on Python 3.14.10:
 
@@ -106,7 +114,8 @@ Production notes:
 - **Lockout abuse.** The OWASP DoS sheet warns that user lockout can itself be used for denial of service. Prefer slowing down or step-up challenges over hard lockout.
 - **Retries.** The draft's §9.5 suggests adding jitter to the effective window, so that clients whose quota resets at the same moment do not all return at once.
 
-## Size, Page & Cost Limits
+<a id="size-page--cost-limits"></a>
+## ⚠️ Size, Page & Cost Limits
 
 **Body size, before reading.** The fixed lab refuses on the declared length, so no byte of an oversized body is buffered:
 
@@ -131,7 +140,8 @@ In `max-page-size`, `limit=100000` returned all 500 items from the vulnerable tw
 
 **gRPC.** `grpc.server(..., maximum_concurrent_rpcs=N)` returns `RESOURCE_EXHAUSTED` above N concurrent RPCs. The channel argument `grpc.max_receive_message_length` caps inbound message size. Set deadlines on every client call.
 
-## Sensitive Business Flows: API6
+<a id="sensitive-business-flows-api6"></a>
+## 🔄 Sensitive Business Flows: API6
 
 API6:2023 is about automated abuse of a legitimate flow: buying out stock, mass account creation, referral fraud, scraping. Rate limits help, but the control is a business rule. ASVS 2.4.1 asks for "anti-automation controls" against excessive calls that could cause data exfiltration, garbage data, quota exhaustion or overuse of costly resources. ASVS 2.3.2 asks for business-logic limits as documented. Typical measures:
 
@@ -141,7 +151,8 @@ API6:2023 is about automated abuse of a legitimate flow: buying out stock, mass 
 
 The lab has no API6 case; these measures are not tested here.
 
-## Verification Tests
+<a id="verification-tests"></a>
+## ✅ Verification Tests
 
 | Test | Expected |
 | --- | --- |
@@ -156,6 +167,7 @@ The lab has no API6 case; these measures are not tested here.
 In [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46241150192), the lab's fixed twin answered 3 of 8 searches with 429 and `Retry-After: 60`, capped the page at 50, and refused the 1 MiB body with 413. The limits (5 per 60 s, 50 items, 16 KiB) are lab values chosen for teaching, not values taken from a standard.
 
 ## 📚 References
+
 - [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/): API4, API6
 - [OWASP Denial of Service Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html)
 - [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585) · [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)
@@ -165,6 +177,7 @@ In [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-M
 <a id="see-also"></a>
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#apis-web-services--abuse-resistance): denial-of-service and bot-management cheat sheets
 - [API ingestion client retry policy](../Data-Engineering/Phase2/api_file_ingestion.md): the client side of 429 and `Retry-After`
 - [File upload & parser boundaries](file-upload-and-parser-boundaries.md)

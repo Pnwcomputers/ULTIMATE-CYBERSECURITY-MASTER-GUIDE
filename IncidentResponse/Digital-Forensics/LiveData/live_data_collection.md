@@ -1,17 +1,23 @@
 # 🚨 Live Response Collection Guide
 
+**⚡ Jump to:** [Quick Reference](#-quick-reference)
+
 **Section index:** [Digital Forensics (DFIR)](../README.md)
 
 ## 🎯 Purpose
+
 Live data collection and triage guide for capturing volatile evidence from a running system during incident response - covering memory acquisition, network state, process state, and persistence mechanisms before powering down.
 
 ## ⚙️ Function
+
 Covers: volatile data priority order, memory acquisition (WinPmem, DumpIt, avml for Linux), network state capture (netstat, ss, active connections), process listing and hash verification, prefetch/amcache, registry hive export, browser artifacts, and chain of custody documentation.
 
 ## 🏆 Goal
+
 Collect the most relevant, authorized time-sensitive evidence with minimal avoidable changes while protecting incident response, business operations, privacy and the integrity of later forensic acquisition. Live capture is a trade-off, not a universal requirement to delay isolation, shutdown or containment.
 
 ## 📋 When To Use
+
 - First responder arriving at a suspected compromised system
 - Remote IR triage via EDR or RMM tool
 - Time-constrained incident response (system must stay up for business reasons)
@@ -23,7 +29,17 @@ For a **portable Windows-first field toolkit** with SyMenu, validated collection
 
 This guide covers live response methodology, tools, and scripts for Windows and Linux systems.
 
----
+## 📑 Table Of Contents
+
+- [Why Live Response?](#-why-live-response)
+- [Prerequisites](#-prerequisites)
+- [Part 1: Windows Live Response](#️-part-1-windows-live-response)
+- [Part 2: Linux Live Response](#-part-2-linux-live-response)
+- [Part 3: Memory Acquisition](#-part-3-memory-acquisition)
+- [Part 4: Documentation](#-part-4-documentation)
+- [Part 5: Best Practices](#-part-5-best-practices)
+- [Quick Reference](#-quick-reference)
+- [See Also](#-see-also)
 
 ## 🎯 Why Live Response?
 
@@ -41,7 +57,7 @@ This guide covers live response methodology, tools, and scripts for Windows and 
 | DNS cache | Installed software |
 | Routing table | File system metadata |
 
-### Order of Volatility
+### Order Of Volatility
 
 ![Live-response evidence triage showing authorization, case-dependent volatile data priorities, hash and custody preservation, and later analysis of volatile and persistent evidence](../../../assets/diagrams/live-response-volatility-evidence-gates.svg)
 
@@ -57,8 +73,6 @@ Example volatility considerations (adapt to the actual incident, acquisition acc
 6. **Remote logging** (SIEM data)
 7. **Physical configuration**
 8. **Archival media** (backups)
-
----
 
 ## 🧰 Prerequisites
 
@@ -93,8 +107,6 @@ E:\IR_Toolkit\
     ├── Chain_of_Custody.docx
     └── Collection_Notes.txt
 ```
-
----
 
 ## 🖥️ Part 1: Windows Live Response
 
@@ -613,8 +625,6 @@ Get-ChildItem -Path $OutputDir -Recurse -File | ForEach-Object {
 .\kape.exe --tsource C: --tdest E:\Cases\%m --target !SANS_Triage --vss --mdest E:\Cases\%m\Parsed --module !EZParser
 ```
 
----
-
 ## 🐧 Part 2: Linux Live Response
 
 ### Linux Collection Script
@@ -902,8 +912,6 @@ chmod +x linux_live_response.sh
 sudo ./linux_live_response.sh IR-2024-001
 ```
 
----
-
 ## 💾 Part 3: Memory Acquisition
 
 ### Windows Memory Acquisition
@@ -972,11 +980,9 @@ make
 sudo insmod lime-$(uname -r).ko "path=/media/ir-usb/memory.lime format=lime"
 ```
 
----
-
 ## 📋 Part 4: Documentation
 
-### Chain of Custody Form
+### Chain Of Custody Form
 
 ```
 CHAIN OF CUSTODY FORM
@@ -1047,8 +1053,6 @@ HASH VERIFICATION
 Collection Hash (SHA256): _________________
 ```
 
----
-
 ## ❗ Part 5: Best Practices
 
 ### Before Collection
@@ -1074,8 +1078,6 @@ Collection Hash (SHA256): _________________
 3. **Document transfer** - Chain of custody
 4. **Make working copies** - Analyze copies, preserve originals
 5. **Store securely** - Follow evidence handling procedures
-
----
 
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
@@ -1117,7 +1119,7 @@ Collection Hash (SHA256): _________________
 | AVML | Linux | Memory acquisition |
 | LiME | Linux | Memory acquisition |
 
-### File Locations to Collect
+### File Locations To Collect
 
 **Windows:**
 - `C:\Windows\System32\winevt\Logs\` (Event logs)
@@ -1139,6 +1141,7 @@ Collection Hash (SHA256): _________________
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../../../README.md](../../../README.md) - IncidentResponse section index
 - [../Disks/autopsy_kape.md](../Disks/autopsy_kape.md) - Disk forensics after live data collected
 - [../Memory/volatility_cheatsheet.md](../Memory/volatility_cheatsheet.md) - Analyzing the memory dump captured here

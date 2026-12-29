@@ -25,8 +25,6 @@ End the attacker's access across every provider the identity touches, remove the
 - A user reports MFA prompts they did not start, or approving an app they did not expect
 - A provider risk signal (Entra ID Protection, Workspace `suspicious_login`) marks an account
 
----
-
 ## 🧭 Scope Of This Playbook
 
 | Incident type | Typical first signal | Main guide |
@@ -39,7 +37,8 @@ End the attacker's access across every provider the identity touches, remove the
 
 For on-premises and endpoint-side unauthorized access (Windows event logs, SSH, brute force), use the [unauthorized access playbook](../../PlayBooks/unauth_access.md) alongside this one.
 
-## 1️⃣ Triage
+<a id="1️⃣-triage"></a>
+## 🚨 1️⃣ Triage
 
 1. **Confirm the alert against the raw record.** Open the event in the provider log (Entra `AuditLogs`/`SigninLogs`, CloudTrail, Cloud Audit Logs or Workspace reports), not only the SIEM summary.
 2. **Identify the identity and its reach.** Which human or workload; which tenants, AWS accounts and Google Cloud projects it can reach through federation, Identity Center assignments or service account impersonation.
@@ -49,7 +48,8 @@ For on-premises and endpoint-side unauthorized access (Windows event logs, SSH, 
 
 Correlate with endpoint and email evidence through the [alert-to-case correlation guide](../../IncidentResponse/DetectionEngineering/alert-to-case-correlation.md).
 
-## 2️⃣ Contain
+<a id="2️⃣-contain"></a>
+## 🚨 2️⃣ Contain
 
 Act in this order so the attacker cannot re-enter between steps. Details and limits are in [token theft & session revocation](token-theft-and-session-revocation.md).
 
@@ -63,7 +63,8 @@ Act in this order so the attacker cannot re-enter between steps. Details and lim
 > [!WARNING]
 > Every revocation has a residual window: Entra notes a delay of a few minutes for session revocation and does not recall issued access tokens; AWS denies sessions issued before a point about 30 seconds ahead; disabling a Google service account key does not revoke short-lived credentials already issued from it. Keep monitoring through that window.
 
-## 3️⃣ Eradicate
+<a id="3️⃣-eradicate"></a>
+## 🚨 3️⃣ Eradicate
 
 Remove everything the attacker may have added. Review the full incident window, not just the first alert.
 
@@ -74,7 +75,8 @@ Remove everything the attacker may have added. Review the full incident window, 
 - **Trust changes:** "Set federation settings on domain", "Set domain authentication", "Add unverified domain"; new IAM OIDC providers or role trust policies; Workload Identity Federation pool changes (`WorkloadIdentityPools.SetIamPolicy`). If a SAML token-signing key may be exposed, follow the two-certificate emergency rotation.
 - **Mail and data persistence:** for Microsoft 365, mailbox rules and forwarding (see the [unauthorized access playbook](../../PlayBooks/unauth_access.md)).
 
-## 4️⃣ Recover
+<a id="4️⃣-recover"></a>
+## ♻️ 4️⃣ Recover
 
 1. Reset the user's password and require re-registration with a phishing-resistant method; see [phishing-resistant authentication](phishing-resistant-authentication.md).
 2. Re-enable the account only after eradication is complete, and remove the user ID from the AWS deny SCP no sooner than 12 hours after it was added.
@@ -82,7 +84,8 @@ Remove everything the attacker may have added. Review the full incident window, 
 4. Rotate any secrets the compromised identity could read (vaults, parameter stores, CI variables).
 5. Watch the identity closely for at least the longest token or session lifetime in play.
 
-## 5️⃣ Lessons Learned
+<a id="5️⃣-lessons-learned"></a>
+## 🎓 5️⃣ Lessons Learned
 
 - Which detection fired first, and how long after the initial access? Add or tune a rule for the earliest event you found; the [detections](detections/README.md) show the expected structure and test evidence.
 - Were logs missing or expired? Fix diagnostic settings, trails, sinks and retention.

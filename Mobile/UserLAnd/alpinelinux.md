@@ -1,4 +1,6 @@
-# Alpine Linux Network Auditing Toolkit Guide
+# 🏔️ Alpine Linux Network Auditing Toolkit Guide
+
+**⚡ Jump to:** [5. Command Options Explained](#️-5-command-options-explained) · [12. Troubleshooting](#-12-troubleshooting)
 
 **Related reading:** [Linux CLI reference](../../Documentation/devhints-cli-field-reference.md)
 
@@ -32,21 +34,23 @@ The original conversation has been consolidated, duplicate versions removed, and
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-1. [Alpine and UserLAnd basics](#1-alpine-and-userland-basics)
-2. [Install and maintain the toolkit](#2-install-and-maintain-the-toolkit)
-3. [Choose the right script](#3-choose-the-right-script)
-4. [Client networks and output folders](#4-client-networks-and-output-folders)
-5. [Command options explained](#5-command-options-explained)
-6. [Baseline script: network_audit.py](#6-baseline-script-network_auditpy)
-7. [Advanced script: advanced_audit.py](#7-advanced-script-advanced_auditpy)
-8. [Run an audit and review the results](#8-run-an-audit-and-review-the-results)
-9. [Packet capture and offline analysis](#9-packet-capture-and-offline-analysis)
-10. [Additional Nmap NSE checks](#10-additional-nmap-nse-checks)
-11. [Transfer reports off Android](#11-transfer-reports-off-android)
-12. [Troubleshooting](#12-troubleshooting)
-13. [Corrections to the original notes](#13-corrections-to-the-original-notes)
+- [1. Alpine & UserLAnd Basics](#-1-alpine--userland-basics)
+- [2. Install & Maintain The Toolkit](#-2-install--maintain-the-toolkit)
+- [3. Choose The Right Script](#-3-choose-the-right-script)
+- [4. Client Networks & Output Folders](#-4-client-networks--output-folders)
+- [5. Command Options Explained](#️-5-command-options-explained)
+- [6. Baseline Script: network_audit.py](#-6-baseline-script-network_auditpy)
+- [7. Advanced Script: advanced_audit.py](#-7-advanced-script-advanced_auditpy)
+- [8. Run An Audit & Review The Results](#-8-run-an-audit--review-the-results)
+- [9. Packet Capture & Offline Analysis](#-9-packet-capture--offline-analysis)
+- [10. Additional Nmap NSE Checks](#️-10-additional-nmap-nse-checks)
+- [11. Transfer Reports Off Android](#-11-transfer-reports-off-android)
+- [12. Troubleshooting](#-12-troubleshooting)
+- [13. Corrections To The Original Notes](#-13-corrections-to-the-original-notes)
+- [See Also](#-see-also)
 
-## 1. Alpine and UserLAnd basics
+<a id="1-alpine-and-userland-basics"></a>
+## 📖 1. Alpine & UserLAnd Basics
 
 Alpine is a compact Linux distribution built around musl libc, BusyBox, and the `apk` package manager. UserLAnd runs a Linux userspace on Android using PRoot. The Linux filesystem and its apparent root account do not provide the same privileges as root on the Android host. [PRoot documentation](https://proot-me.github.io/)
 
@@ -75,9 +79,10 @@ flowchart LR
 
 Even a privileged packet capture only sees traffic available at its capture interface. Capturing on a phone or laptop does not automatically expose all traffic on a switched client network.
 
-## 2. Install and maintain the toolkit
+<a id="2-install-and-maintain-the-toolkit"></a>
+## 📦 2. Install & Maintain The Toolkit
 
-### Check your installation
+### Check Your Installation
 
 Run package-management commands from a session that can manage Alpine packages. Add your configured `sudo` or `doas` prefix if the session requires it.
 
@@ -96,7 +101,7 @@ apk add nano
 nano /etc/apk/repositories
 ```
 
-### Update Alpine packages
+### Update Alpine Packages
 
 ```sh
 apk update
@@ -105,7 +110,7 @@ apk upgrade
 
 This refreshes indexes and updates packages within the configured repositories. Moving to another Alpine release is a separate procedure.
 
-### Install the baseline
+### Install The Baseline
 
 ```sh
 apk add python3 nmap iproute2 nano curl git
@@ -113,7 +118,7 @@ apk add python3 nmap iproute2 nano curl git
 
 Use `python3`, not the unavailable generic `python` package from the original notes. `iproute2` supplies the JSON-capable `ip` command used for optional interface-based subnet detection. No third-party Python modules are required by the two audit scripts.
 
-### Check optional packages before installation
+### Check Optional Packages Before Installation
 
 The commands below search your configured repositories. Install each optional group only after confirming that its packages are available.
 
@@ -143,7 +148,7 @@ apk search -x masscan
 
 Ncrack is not a dependency of this guide. The source reported it unavailable on the user's configured installation; that is not evidence that it can never exist on any Alpine branch. No source compilation or distribution change is required for this workflow.
 
-### Verify installed tools
+### Verify Installed Tools
 
 ```sh
 python3 --version
@@ -159,7 +164,7 @@ nikto -Help
 tshark --version
 ```
 
-### Package-management quick reference
+### Package-Management Quick Reference
 
 | Task | Command |
 | --- | --- |
@@ -174,7 +179,8 @@ tshark --version
 
 For Docker images, the compact installation pattern is `RUN apk add --no-cache curl`. Docker image maintenance is separate from this UserLAnd workflow.
 
-## 3. Choose the right script
+<a id="3-choose-the-right-script"></a>
+## 💻 3. Choose The Right Script
 
 | Capability | `network_audit.py` | `advanced_audit.py` |
 | --- | --- | --- |
@@ -196,9 +202,10 @@ Both scripts work independently and run their own inventory scan. The advanced s
 
 Masscan is retained as an optional supplementary stage. Its output is saved separately; it does **not** feed a reduced target list into Nmap in this implementation. The advanced script therefore makes no automatic large-network speedup claim.
 
-## 4. Client networks and output folders
+<a id="4-client-networks-and-output-folders"></a>
+## 🌐 4. Client Networks & Output Folders
 
-### Specify the network accurately
+### Specify The Network Accurately
 
 A local address alone does not identify its subnet mask. The earlier scripts selected an outbound address and appended `/24`, which could miss devices or scan the wrong range.
 
@@ -225,7 +232,7 @@ The script accepts interface detection only when it finds one unambiguous IPv4 n
 
 The examples accept one IPv4 address or CIDR per run. They do not discover every VLAN, handle IPv6 inventory, or implement exclusion lists. For networks with excluded equipment, use individual approved targets or separate approved CIDRs. VPNs and guest Wi-Fi may expose a different network from the client LAN you intend to inspect.
 
-### Output structure
+### Output Structure
 
 Each run creates a private folder under `./workspace`, grouped by client and a UTC timestamp. The timestamp includes microseconds, and an existing run folder is never intentionally reused.
 
@@ -250,9 +257,10 @@ workspace/ACME_CORP/20260902T150000_123456Z_network/
 
 Choose another output parent with `--output /path/to/audits`. Keep working files inside the Linux filesystem; shared Android storage may not preserve Unix permission restrictions. Credential evidence and PCAPs can contain sensitive client data, so review them separately from the customer-facing summary.
 
-## 5. Command options explained
+<a id="5-command-options-explained"></a>
+## ⚙️ 5. Command Options Explained
 
-### Nmap inventory
+### Nmap Inventory
 
 The scripts use the following baseline:
 
@@ -274,7 +282,7 @@ nmap --unprivileged -sT -Pn -n -sV --version-light -F \
 
 `-Pn` can make large or mostly unused ranges slow because every address is attempted. `-F` is a limited inventory, not all-port coverage: ordinary Nmap defaults cover 1,000 common ports, while `-p-` selects all ports from 1 through 65,535. [Nmap host discovery](https://nmap.org/book/man-host-discovery.html), [port selection](https://nmap.org/book/man-port-specification.html)
 
-### Hydra credential checks
+### Hydra Credential Checks
 
 The corrected pattern uses a real password-list file:
 
@@ -287,7 +295,8 @@ hydra -l approved_account -P /path/to/approved-passwords.txt \
 
 Enable credential testing only for the client-approved scope and account list, accounting for the client's lockout policy. A single concurrent attempt can still trigger lockout after repeated failures. The script requires both credential arguments to enable this stage and writes raw results to separate evidence files.
 
-### Nikto, Masscan, and capture
+<a id="nikto-masscan-and-capture"></a>
+### Nikto, Masscan & Capture
 
 Nikto must receive the correct `http://` or `https://` URL. `-Format txt` selects the report format and `-output` selects its destination. IP-based requests may reach a default virtual host; use the actual hostname when reviewing name-based sites. [Nikto option reference](https://github.com/sullo/nikto/wiki/Annotated-Option-List)
 
@@ -295,7 +304,8 @@ Masscan's `--rate` controls transmission speed, not privileges. The example rate
 
 The advanced script checks whether it can open a raw packet socket before attempting Masscan or tcpdump. A successful check does not guarantee that a particular interface or capture driver will work; tool logs remain authoritative. Unsupported stages are recorded as skipped.
 
-## 6. Baseline script: network_audit.py
+<a id="6-baseline-script-network_auditpy"></a>
+## 💻 6. Baseline Script: network_audit.py
 
 Create `network_audit.py` and paste the entire code block below. It provides:
 
@@ -306,7 +316,6 @@ Create `network_audit.py` and paste the entire code block below. It provides:
 - Separate credential evidence and an explicit distinction between incomplete tests and tests that reported no matches.
 
 The wrapper uses Python's standard library but depends on the installed command-line tools. It does not install packages during a scan. Its Nmap subprocess timeout is 30 minutes, and each credential check has a two-minute limit. Larger scopes may need smaller runs or a deliberate timeout adjustment.
-
 
 ```python
 #!/usr/bin/env python3
@@ -523,7 +532,7 @@ if __name__ == "__main__":
         raise SystemExit(f"Audit stopped: {error}")
 ```
 
-### Baseline usage
+### Baseline Usage
 
 Inventory and protocol review:
 
@@ -542,14 +551,14 @@ The password list is supplied by you; the script does not generate or download o
 
 Hydra's structured output distinguishes execution success from credentials found. An incomplete result must not be interpreted as proof that passwords are strong. [Hydra output documentation](https://github.com/vanhauser-thc/thc-hydra)
 
-## 7. Advanced script: advanced_audit.py
+<a id="7-advanced-script-advanced_auditpy"></a>
+## 💻 7. Advanced Script: advanced_audit.py
 
 Create `advanced_audit.py` and paste this entire block into it. This second program is independent of `network_audit.py`. It provides the same basic inventory setup and separate options for web assessment, selected NSE scripts, capture, and supplementary Masscan discovery.
 
 Optional checks run sequentially after inventory, except tcpdump, which runs in the background until 500 packets are captured or the workflow finishes. Cleanup also stops capture when the foreground workflow raises an exception or receives a normal keyboard interrupt. A forced process termination cannot guarantee cleanup.
 
 The subprocess limits are 30 minutes for inventory, 10 minutes for Masscan, 5 minutes per Nikto target, and 3 minutes per NSE target. No periodic scheduler is installed or enabled.
-
 
 ```python
 #!/usr/bin/env python3
@@ -820,7 +829,7 @@ if __name__ == "__main__":
         raise SystemExit(f"Audit stopped: {error}")
 ```
 
-### Advanced usage
+### Advanced Usage
 
 Inventory only:
 
@@ -846,9 +855,10 @@ Replace `eth0` with the actual capture interface. These packet options are retai
 
 The advanced report points to individual tool reports rather than embedding every raw line. A finished Nmap process does not prove that every possible vulnerability was tested, and a finished NSE process may contain no output from a script that did not apply to a service.
 
-## 8. Run an audit and review the results
+<a id="8-run-an-audit-and-review-the-results"></a>
+## 📜 8. Run An Audit & Review The Results
 
-### Practical sequence
+### Practical Sequence
 
 1. Connect to the intended client network and establish the target range, exclusions, and applicable test scope.
 2. Verify the needed packages and choose one script based on the intended checks.
@@ -865,7 +875,7 @@ python3 network_audit.py --help
 python3 advanced_audit.py --help
 ```
 
-### Interpret observations accurately
+### Interpret Observations Accurately
 
 | Observation | What it establishes | Follow-up |
 | --- | --- | --- |
@@ -881,7 +891,7 @@ python3 advanced_audit.py --help
 
 An open port alone is not proof of a vulnerability, and an inventory is scoped to the scanner's network position. [Nmap port-state definitions](https://nmap.org/book/man-port-scanning-basics.html)
 
-### Client summary outline
+### Client Summary Outline
 
 Use the generated reports as evidence for a concise customer-facing write-up:
 
@@ -897,9 +907,10 @@ Use the generated reports as evidence for a concise customer-facing write-up:
 
 Avoid copying recovered passwords or unrelated captured content into the customer report.
 
-## 9. Packet capture and offline analysis
+<a id="9-packet-capture-and-offline-analysis"></a>
+## 🌐 9. Packet Capture & Offline Analysis
 
-### Obtain a capture
+### Obtain A Capture
 
 In unrooted UserLAnd, the practical workflow is to analyze a capture collected on a router, firewall, mirrored switch port, or workstation with capture permissions. Import the PCAP using one of the transfer methods in Section 11.
 
@@ -911,7 +922,7 @@ tcpdump -i eth0 -nn -s 0 -c 500 -w audit_traffic.pcap 'net 10.0.1.0/24'
 
 `-c 500` stops after a packet count, not after a number of seconds. Use Ctrl+C to stop a quiet manual capture. The advanced script handles capture shutdown when its workflow ends. An empty or very small PCAP may reflect a short capture, restricted visibility, or capture failure—check the accompanying log.
 
-### Inspect a capture in the terminal
+### Inspect A Capture In The Terminal
 
 Replace `audit_traffic.pcap` with the actual file path. TShark's `-r` reads an existing capture; `-Y` applies a display filter; `-T fields` and `-e` select tabular fields. [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html)
 
@@ -949,7 +960,7 @@ tshark -r audit_traffic.pcap \
 
 Treat this as a review filter, not an exhaustive TLS assessment. ClientHello and compatibility fields alone can be misleading, and a capture may not include the relevant handshake. Use a targeted TLS assessment to determine what a server currently supports.
 
-### Interactive Termshark review
+### Interactive Termshark Review
 
 ```sh
 termshark -r audit_traffic.pcap
@@ -966,7 +977,8 @@ Use arrow keys to move between packet records and Tab to move between panes. Use
 
 The audit itself generates traffic, so a capture taken during a scan contains the scanner's connections as well as any other traffic visible at the capture point.
 
-## 10. Additional Nmap NSE checks
+<a id="10-additional-nmap-nse-checks"></a>
+## 🖼️ 10. Additional Nmap NSE Checks
 
 Nmap's scripting engine provides targeted protocol checks. On Alpine, script files and libraries may be separate packages:
 
@@ -982,7 +994,8 @@ nmap --script-help http-title,http-security-headers,smb-protocols,smb2-security-
 
 The `--nse` option in `advanced_audit.py` uses the named HTTP and SMB checks below. It does not launch broad vulnerability wildcards.
 
-### HTTP title and security headers
+<a id="http-title-and-security-headers"></a>
+### HTTP Title & Security Headers
 
 ```sh
 nmap --unprivileged -sT -Pn -n -sV -p 80,443 \
@@ -991,7 +1004,8 @@ nmap --unprivileged -sT -Pn -n -sV -p 80,443 \
 
 Review the results in the context of the application and the page tested. Header absence alone does not establish an exploitable vulnerability.
 
-### SMB dialects and signing
+<a id="smb-dialects-and-signing"></a>
+### SMB Dialects & Signing
 
 ```sh
 nmap --unprivileged -sT -Pn -n -p 445 \
@@ -1000,7 +1014,7 @@ nmap --unprivileged -sT -Pn -n -p 445 \
 
 `SMBv1` support needs particular attention; an open port 445 does not by itself establish which dialect is enabled. SMBv2 and SMBv3 should not be labeled obsolete merely because they are detected. [Nmap SMB protocol enumeration](https://nmap.org/nsedoc/scripts/smb-protocols.html)
 
-### TLS configuration
+### TLS Configuration
 
 ```sh
 nmap --unprivileged -sT -Pn -n -sV -p 443 \
@@ -1011,11 +1025,12 @@ Run this separately when TLS testing is appropriate for the target. `ssl-enum-ci
 
 Wildcard selections such as `http-vuln*` or `smb-vuln*` can include intrusive checks. A `safe` category label is also not an absolute guarantee that a script has no operational impact. Inspect the individual script descriptions before selecting them. [Nmap NSE usage and categories](https://nmap.org/book/nse-usage.html)
 
-## 11. Transfer reports off Android
+<a id="11-transfer-reports-off-android"></a>
+## 🌐 11. Transfer Reports Off Android
 
 Use the actual run-folder path printed by your script. The paths and hostnames below are examples to replace.
 
-### Method A: SCP or SFTP
+### Method A: SCP Or SFTP
 
 The simplest direction is often to send files from UserLAnd to a workstation that already accepts SSH connections:
 
@@ -1063,7 +1078,7 @@ wormhole receive
 
 Enter the code shown by the sender. Share that code only with the intended recipient.
 
-### Method C: Android shared storage
+### Method C: Android Shared Storage
 
 UserLAnd documents storage bindings under `/storage/internal` and, where available, `/storage/sdcard`. Inspect the locations your session actually exposes:
 
@@ -1080,7 +1095,8 @@ cp -r ./workspace/ACME_CORP /storage/internal/AuditReports/
 
 Use Android's file picker or UserLAnd document provider to access the exported files. Do not assume `/sdcard/Download` is a valid binding. Copy anything you need to retain outside UserLAnd's app-scoped storage before uninstalling the app. [UserLAnd file import/export guide](https://github.com/CypherpunkArmory/UserLAnd/wiki/Importing-and-exporting-files-in-UserLAnd)
 
-## 12. Troubleshooting
+<a id="12-troubleshooting"></a>
+## 🩹 12. Troubleshooting
 
 | Symptom | Likely issue | Next step |
 | --- | --- | --- |
@@ -1100,7 +1116,8 @@ Use Android's file picker or UserLAnd document provider to access the exported f
 | Existing results seem mixed together | Old scripts reused static output paths | Use the timestamped run directories in this guide. |
 | Android stops a long-running session | Background-process or battery-management restrictions | Keep the session active or perform longer audits from a suitable workstation. |
 
-## 13. Corrections to the original notes
+<a id="13-corrections-to-the-original-notes"></a>
+## 📝 13. Corrections To The Original Notes
 
 This consolidation preserves the requested two-script organization while resolving the following contradictions and code defects:
 

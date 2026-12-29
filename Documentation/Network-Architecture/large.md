@@ -1,4 +1,4 @@
-# Large Networks — Architecture & Configuration Profiles
+# 🏢 Large Networks — Architecture & Configuration Profiles
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,18 +6,23 @@
 
 _Reviewed: 2026-12-15. Design references reviewed; examples are illustrative and not executed on hardware._
 
-[Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Segmentation](../network-segmentation-dmz-acl-vlan.md)
-
-Illustrative hundreds to thousands of endpoints, multiple buildings or high-throughput computing. These are infrastructure patterns rather than company-size standards. The four examples are representative, not a measured popularity ranking. Adapt addressing, port counts, performance and support to your actual site.
-
 > [!CAUTION]
 > Use an approved change window, local recovery access, known-good backups and staged tests. The diagrams show logical connectivity, not exact ports or guaranteed failure coverage. Never connect parallel Ethernet links without compatible loop prevention or aggregation.
+
+[Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Segmentation](../network-segmentation-dmz-acl-vlan.md)
+
+## 🎯 Purpose
+
+Compare network designs for multiple buildings, data centers and hundreds to thousands of endpoints.
+
+Illustrative hundreds to thousands of endpoints, multiple buildings or high-throughput computing. These are infrastructure patterns rather than company-size standards. The four examples are representative, not a measured popularity ranking. Adapt addressing, port counts, performance and support to your actual site.
 
 ![Four large networks topology examples: Three-Tier Campus, Multi-Building Fiber Campus, Data Center Leaf-Spine, Regional Enterprise WAN](../../assets/diagrams/network-architecture-large.svg)
 
 The accompanying text is authoritative for trust boundaries, supported mechanisms and failure behavior. Blue lines are logical connectivity; the zero-trust panel also uses dashed logical policy relationships. An edge is not permission to communicate.
 
-## 1. Three-Tier Campus
+<a id="1-three-tier-campus"></a>
+## 🌐 1. Three-Tier Campus
 
 **Where & why:** Universities, hospitals, major office buildings; access, distribution and core are distinct.
 
@@ -29,7 +34,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Test each core/distribution path, route convergence, permitted/denied inter-zone flows, wireless controller failover and service dependencies.
 
-## 2. Multi-Building Fiber Campus
+<a id="2-multi-building-fiber-campus"></a>
+## 🛠️ 2. Multi-Building Fiber Campus
 
 **Where & why:** Municipal sites, business parks, school campuses and hospital complexes; building fault domains.
 
@@ -41,7 +47,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Test one fiber path or building uplink at a time, optical levels, route convergence and local services during isolation. Shared duct cuts can defeat apparent redundancy.
 
-## 3. Data Center Leaf-Spine
+<a id="3-data-center-leaf-spine"></a>
+## 🗄️ 3. Data Center Leaf-Spine
 
 **Where & why:** Virtualization clusters, data centers, storage and private clouds; predictable fabric paths.
 
@@ -53,7 +60,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Test spine loss, leaf loss impact on single-homed hosts, ECMP, overlay reachability, MTU, tenant isolation and border failover.
 
-## 4. Regional Enterprise WAN
+<a id="4-regional-enterprise-wan"></a>
+## 🌐 4. Regional Enterprise WAN
 
 **Where & why:** Healthcare groups, regional finance and distributed enterprises; multiple branches and recovery sites.
 
@@ -65,7 +73,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Fail primary hub, primary branch WAN and tunnel independently; check route loops, convergence, reachability of DR services and unauthorized east-west traffic.
 
-## Deployment Sequence
+<a id="deployment-sequence"></a>
+## 📦 Deployment Sequence
 
 1. Inventory endpoints, applications, dependencies, existing addresses and cabling; agree on uptime, throughput and security goals.
 2. Draw physical and logical layouts separately. Record VLANs/subnets, gateway location, trunks, route advertisements, trust boundaries, WAN handoffs and power domains.
@@ -74,11 +83,19 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 5. Apply least-privilege routing/firewall policy, deploy wireless authentication and guest isolation, then test representative clients and prohibited flows. Introduce redundancy only after baseline connectivity passes.
 6. Measure application availability, failover, failback and recovery against agreed targets. Save sanitized as-built diagrams, config versions and evidence; revert on policy bypass, outage or loss of management.
 
-## Platform & Design References
+<a id="platform--design-references"></a>
+## 📝 Platform & Design References
 
 [Cisco campus design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html) · [Cisco VXLAN BGP EVPN fabric](https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-vxlan-bgp-evpn-design-and-implementation-guide.html) · [Meraki SD-WAN](https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_SD-WAN)
 
 For model-specific deployment and commands see [multivendor CLI](../Network-CLI/README.md), [WAN failover & 5G guide](../redundant-network-architecture.md), [cabling](../../Cabling/README.md), [network monitoring](../network-device-discovery-comparison.md) and [network audit playbook](../../PlayBooks/NetworkAuditPlayBook.md). No device configuration or performance is claimed tested here.
+
+## 📎 See Also
+
+- [Small Networks — Architecture & Configuration Profiles](small.md)
+- [Medium Networks — Architecture & Configuration Profiles](medium.md)
+- [Corporate & Enterprise Networks — Architecture & Configuration Profiles](corporate.md)
+- [Network Configuration Design Workbook](configuration-workbook.md)
 
 ---
 

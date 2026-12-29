@@ -1,8 +1,8 @@
 # 📚 Enclosure Design Reference Library
 
-_Last reviewed: 2026-12-27_
-
 *Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+_Last reviewed: 2026-12-27_
 
 **Navigate:** [Section Index](./README.md) · [Strength](./01-strength-and-reinforcement.md) · [Fit & Function](./02-fit-and-function.md) · [Easy Printing](./03-simple-design-easy-printing.md) · [Edges & Feel](./04-edges-feel-and-handling.md) · [Looks](./05-looks-proportion-and-finish.md) · [Checklist](./06-design-checklist.md) · **Library**
 
@@ -14,19 +14,19 @@ Books, free PDFs, standards, tutorials and code that are worth your time for enc
 
 ## 📑 Table Of Contents
 
-1. [Start With These](#start-with-these)
-2. [Free Guides & PDFs](#free-guides--pdfs)
-3. [Books: Strength, Fit & Making](#books-strength-fit--making)
-4. [Looks & Product Design](#looks--product-design)
-5. [Standards & Human Factors](#standards--human-factors)
-6. [OpenSCAD Libraries](#openscad-libraries)
-7. [Case Generators & Other CAD Tools](#case-generators--other-cad-tools)
-8. [Open Hardware to Study](#open-hardware-to-study)
-9. [Using Other People's Work](#using-other-peoples-work)
+- [Start With These](#-start-with-these)
+- [Free Guides & PDFs](#️-free-guides--pdfs)
+- [Books: Strength, Fit & Making](#️-books-strength-fit--making)
+- [Looks & Product Design](#️-looks--product-design)
+- [Standards & Human Factors](#-standards--human-factors)
+- [OpenSCAD Libraries](#️-openscad-libraries)
+- [Case Generators & Other CAD Tools](#️-case-generators--other-cad-tools)
+- [Open Hardware To Study](#-open-hardware-to-study)
+- [Using Other People's Work](#-using-other-peoples-work)
+- [See Also](#-see-also)
 
----
-
-## Start With These
+<a id="start-with-these"></a>
+## 🚀 Start With These
 
 | If You Want | Go To |
 |---|---|
@@ -38,9 +38,8 @@ Books, free PDFs, standards, tutorials and code that are worth your time for enc
 | A ready-made case from your board's dimensions | [YAPP_Box](https://github.com/mrWheel/YAPP_Box) |
 | Rounded shapes and clips in OpenSCAD | [BOSL2](https://github.com/BelfrySCAD/BOSL2) |
 
----
-
-## Free Guides & PDFs
+<a id="free-guides--pdfs"></a>
+## 🖨️ Free Guides & PDFs
 
 | Resource | Good For |
 |---|---|
@@ -62,9 +61,8 @@ Books, free PDFs, standards, tutorials and code that are worth your time for enc
 
 The Bayer PDFs are copies on third-party sites, because the original publisher's pages are gone or were not found. The copy of *Part and Mold Design* gives no clear publication date.
 
----
-
-## Books: Strength, Fit & Making
+<a id="books-strength-fit--making"></a>
+## 🖨️ Books: Strength, Fit & Making
 
 | Book | Good For |
 |---|---|
@@ -78,9 +76,8 @@ The Bayer PDFs are copies on third-party sites, because the original publisher's
 | Alan Cohen, [*Prototype to Product*](https://www.oreilly.com/library/view/prototype-to-product/9781449362959/), O'Reilly, 2015 | What happens between a working board and a finished product |
 | Gohde & Kintel, [*Programming with OpenSCAD*](https://nostarch.com/programmingopenscad), No Starch, 2021 | Learning OpenSCAD from a book; Kintel is one of its maintainers |
 
----
-
-## Looks & Product Design
+<a id="looks--product-design"></a>
+## 🏗️ Looks & Product Design
 
 | Book Or Page | Good For |
 |---|---|
@@ -96,9 +93,8 @@ The Bayer PDFs are copies on third-party sites, because the original publisher's
 | 📖 [Rowena Reed Kostellow Fund: rectilinear exercise](https://www.rowenagroup.org/methodology/rectilinear) | A free look at the dominant, subdominant and subordinate idea |
 | 📖 [Plasticity: continuity explained](https://doc.plasticity.xyz/cad-essentials/continuity-curve-and-surface) | What G1, G2 and G3 corners are |
 
----
-
-## Standards & Human Factors
+<a id="standards--human-factors"></a>
+## 👥 Standards & Human Factors
 
 | Document | Good For |
 |---|---|
@@ -113,9 +109,8 @@ The Bayer PDFs are copies on third-party sites, because the original publisher's
 
 MIL-STD-1472H, HF-STD-001B and the NASA handbook are listed as places to look. Only a 1472F edge-radius figure is used in these guides, and none of the three was read in full.
 
----
-
-## OpenSCAD Libraries
+<a id="openscad-libraries"></a>
+## 🖨️ OpenSCAD Libraries
 
 Read [Project Structure](../OpenSCAD/02-project-structure.md) for how to install and pin a library.
 
@@ -129,9 +124,8 @@ Read [Project Structure](../OpenSCAD/02-project-structure.md) for how to install
 | [Gridfinity Rebuilt](https://github.com/kennetek/gridfinity-rebuilt-openscad) | MIT | Cases and holders that sit on a Gridfinity base |
 | 📖 [OpenSCAD's own library list](https://openscad.org/libraries.html) | Various | Finding others |
 
----
-
-## Case Generators & Other CAD Tools
+<a id="case-generators--other-cad-tools"></a>
+## 🛠️ Case Generators & Other CAD Tools
 
 | Tool | License | Good For |
 |---|---|---|
@@ -145,9 +139,8 @@ Read [Project Structure](../OpenSCAD/02-project-structure.md) for how to install
 
 **Why look past OpenSCAD?** Rounding an edge after the fact is one click or one line in tools with a solid-modeling kernel, and laborious in OpenSCAD. If looks are the main goal, that alone can justify trying one.
 
----
-
-## Open Hardware to Study
+<a id="open-hardware-to-study"></a>
+## 🎓 Open Hardware To Study
 
 | Project | What to Look At |
 |---|---|
@@ -157,14 +150,21 @@ Read [Project Structure](../OpenSCAD/02-project-structure.md) for how to install
 | [Raspberry Pi 5 documents](https://pip.raspberrypi.com/categories/892-raspberry-pi-5) | Board outline and hole positions |
 | [GPS cradle](../OpenSCAD/examples/gps-cradle/README.md) and [starter enclosure](./examples/starter-enclosure/README.md) | Both are in this repository, with checks you can run |
 
----
-
-## Using Other People's Work
+<a id="using-other-peoples-work"></a>
+## 👥 Using Other People's Work
 
 - **Link, don't copy.** Being free to download does not make a PDF free to republish. The Rams principles, for example, are published under a no-derivatives license.
 - **Read the license before you remix a model.** "NC" means no selling, and "SA" and GPL mean your version carries the same terms.
 - **Old scans on public servers may not be there with permission.** Prefer the publisher or a library.
 - **Credit what you used** in the header of your `.scad` file.
+
+## 📎 See Also
+
+- [Strength & Reinforcement For Printed Enclosures](01-strength-and-reinforcement.md)
+- [Fit & Function: Boards, Ports, Lids & Fasteners](02-fit-and-function.md)
+- [Simple Design, Easy Printing](03-simple-design-easy-printing.md)
+- [Edges, Feel & Handling](04-edges-feel-and-handling.md)
+- [Looks: Proportion, Seams & Finish](05-looks-proportion-and-finish.md)
 
 ---
 

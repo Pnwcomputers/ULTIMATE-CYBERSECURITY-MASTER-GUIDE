@@ -12,6 +12,10 @@
 Distinguish cryptographic roles and identify candidate algorithms and parameters,
 including legacy restrictions and post-quantum migration concerns.
 
+![Cryptographic roles differ: AEAD, MAC, signature, fingerprint, password verifier and key establishment are not interchangeable](../assets/diagrams/crypto-algorithms-primitive-roles.svg)
+
+*Original conceptual role map. A hash needs a trusted comparison value; a signature needs a trusted verification key. The diagram is a design-review aid, not a secure protocol specification.*
+
 ## ⚙️ Function
 
 Summarize symmetric encryption, key establishment, signatures, hashes and password
@@ -33,22 +37,18 @@ questions without treating a primitive name as a complete security design.
 exhaustive algorithm catalog. No cryptographic deployment or operational key
 change was performed.
 
----
-
 ## 📑 Table Of Contents
 
-- [Symmetric Encryption](#symmetric-encryption)
-- [Asymmetric Cryptography](#asymmetric-cryptography)
-- [Hash Functions](#hash-functions)
-- [Key Derivation Functions (Passwords)](#key-derivation-functions-passwords)
-- [Post-Quantum Algorithms](#post-quantum-algorithms)
+- [Symmetric Encryption](#-symmetric-encryption)
+- [Asymmetric Cryptography](#-asymmetric-cryptography)
+- [Hash Functions](#-hash-functions)
+- [Key Derivation Functions (Passwords)](#-key-derivation-functions-passwords)
+- [Post-Quantum Algorithms](#-post-quantum-algorithms)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
-![Cryptographic roles differ: AEAD, MAC, signature, fingerprint, password verifier and key establishment are not interchangeable](../assets/diagrams/crypto-algorithms-primitive-roles.svg)
-
-*Original conceptual role map. A hash needs a trusted comparison value; a signature needs a trusted verification key. The diagram is a design-review aid, not a secure protocol specification.*
-
-## Symmetric Encryption
+<a id="symmetric-encryption"></a>
+## 🔐 Symmetric Encryption
 
 A shared secret key supports efficient bulk protection. Prefer an authenticated
 encryption construction supported by the protocol rather than composing modes
@@ -73,7 +73,8 @@ random generation is always sufficient. Reject authentication failure without
 releasing unauthenticated plaintext. AEAD does not alone establish peer identity
 or prevent replay.
 
-## Asymmetric Cryptography
+<a id="asymmetric-cryptography"></a>
+## 🔐 Asymmetric Cryptography
 
 Public/private key schemes have **different roles**: key agreement or
 encapsulation establishes secret material; signatures authenticate messages under
@@ -100,7 +101,8 @@ that all PKCS #1 v1.5 signatures are broken.
 These classical public-key families require a post-quantum transition plan.
 Increasing RSA or elliptic-curve key sizes does not make them quantum-resistant.
 
-## Hash Functions
+<a id="hash-functions"></a>
+## 🔐 Hash Functions
 
 A hash is a deterministic digest, not encryption and not sender authentication.
 Integrity comparison is useful only when the expected digest is itself trusted.
@@ -117,7 +119,8 @@ Use a supported MAC such as HMAC, a signature, or an AEAD construction when
 authentication is required. The appropriate choice depends on shared-key versus
 public-verification requirements. A bare digest does not supply those properties.
 
-## Key Derivation Functions (Passwords)
+<a id="key-derivation-functions-passwords"></a>
+## 🔑 Key Derivation Functions (Passwords)
 
 A password verifier needs a salted, deliberately expensive password function.
 A fast digest can make offline guesses cheap; the actual guessing difficulty also
@@ -140,7 +143,8 @@ keying material; it is not a deliberately slow password-hardening replacement.
 Consult the [password-storage guide](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 and applicable validated-module policy when selecting an implementation.
 
-## Post-Quantum Algorithms
+<a id="post-quantum-algorithms"></a>
+## 🔐 Post-Quantum Algorithms
 
 NIST's first three finalized PQC standards were published in August 2024:
 

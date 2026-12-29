@@ -1,10 +1,12 @@
-# Purple Team Detection Validation: Atomic Red Team, Sigma and Wazuh
+# ✅ Purple Team Detection Validation: Atomic Red Team, Sigma & Wazuh
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
 <!-- /networking-navigation -->
 
 _Last reviewed: 2026-11-02 (references only; no attack simulations run)_
+
+**⚡ Jump to:** [Validation Worksheet](#-validation-worksheet)
 
 > [!CAUTION]
 > Use **isolated, client-approved test systems** only. Obtain written authorization,
@@ -16,7 +18,12 @@ _Last reviewed: 2026-11-02 (references only; no attack simulations run)_
 [SIEM index](../IncidentResponse/SIEM/README.md) ·
 [Endpoint Visibility](../IncidentResponse/Endpoint-Visibility/README.md).
 
-## Purple Team Execution & Feedback Loop
+## 🎯 Purpose
+
+Run a controlled Atomic Red Team test, and record whether the expected detection fired.
+
+<a id="purple-team-execution--feedback-loop"></a>
+## 👥 Purple Team Execution & Feedback Loop
 
 ![Conceptual Purple Team flow from reviewed threat intelligence through authorized canary emulation, real sensor telemetry, SIEM/EDR rule checks, evidence review, and human-approved rule tuning](../assets/diagrams/purple-team-emulation-detection-loop.svg)
 
@@ -26,7 +33,8 @@ _Last reviewed: 2026-11-02 (references only; no attack simulations run)_
 
 **Benign companion exercise:** [STN packet and purple-team lab](../CaseStudies/Stealing-the-Network/purple-team-exercise.md) provides paired PCAP, file and log fixtures, native rule checks and a mitigation/recovery scorecard without live attack emulation.
 
-## A repeatable detection experiment
+<a id="a-repeatable-detection-experiment"></a>
+## 🧪 A Repeatable Detection Experiment
 
 1. Choose one control gap and MITRE ATT&CK technique from a **current**
    [ATT&CK technique](https://attack.mitre.org/) page.
@@ -50,7 +58,8 @@ _Last reviewed: 2026-11-02 (references only; no attack simulations run)_
    to measure false positives. Submit final results to the
    [findings lifecycle](assessment-findings-lifecycle.md).
 
-## Validation worksheet
+<a id="validation-worksheet"></a>
+## ✅ Validation Worksheet
 
 | Field | Example of what to record |
 | --- | --- |
@@ -63,7 +72,8 @@ _Last reviewed: 2026-11-02 (references only; no attack simulations run)_
 | Quality | True positive, false negative or inconclusive; benign negative controls |
 | Follow-up | Tuning owner, regression test, retest date |
 
-## Important SIEM integration distinctions
+<a id="important-siem-integration-distinctions"></a>
+## 🚨 Important SIEM Integration Distinctions
 
 - A rule's existence does **not** prove a functioning sensor; ensure events
   reach the correct index/decoder and survive field normalization.

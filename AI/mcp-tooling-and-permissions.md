@@ -1,18 +1,23 @@
-# MCP, Tool Integration & Secure Agent Permissions
-
-**Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
-
+# 🛡️ MCP, Tool Integration & Secure Agent Permissions
 
 _Last reviewed: 2026-11-24 · Consult the exact protocol and SDK version before implementation._
 
+**⚡ Jump to:** [3. Step-by-Step Integration Workflow](#-3-step-by-step-integration-workflow)
+
+**Development reference:** [AI Coding & Self-Hosted Agents](../Programming/ai-assisted-development.md).
+
+## 🎯 Purpose
+
+Connect AI hosts to tools through the Model Context Protocol with an inventory, clear tool contracts and least-privilege permissions.
+
 The **Model Context Protocol (MCP)** standardizes how an AI host/client discovers and uses external **tools, resources and prompts**. It does *not* automatically authorize access, guarantee that a tool is safe, or validate an agent's decision to call it. Tools may cause real-world side effects.
 
-## 1. Architecture & Vocabulary
+<a id="1-architecture--vocabulary"></a>
+## 🏗️ 1. Architecture & Vocabulary
 
 ![Trust boundaries between untrusted agent inputs, the policy-enforcing MCP host, the service API, and human approval of side effects](../assets/diagrams/mcp-trust-and-approval-boundaries.svg)
 
 *Conceptual permission model.* The host and the remote tool provider each enforce independent controls. A model's tool-call proposal, a server's description, or retrieved document text cannot grant privileges.
-
 
 ```text
 Human owner / administrator
@@ -43,7 +48,8 @@ MCP has two lifecycle eras. Revisions through 2025-11-25 use an `initialize` exc
 
 *Conceptual comparison based on the [2026-07-28 MCP specification](https://modelcontextprotocol.io/specification/2026-07-28) and the [authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization). Older SDKs and deployments may implement earlier revisions; confirm their actual behavior.*
 
-## 2. Inventory & Classify Tools Before Connection
+<a id="2-inventory--classify-tools-before-connection"></a>
+## 🎓 2. Inventory & Classify Tools Before Connection
 
 Build a minimal tool catalog:
 
@@ -58,7 +64,8 @@ Build a minimal tool catalog:
 
 Prefer distinct **read-only** and **write-capable** identities. Credential access should be limited by repository, tenant, resource and operation. Access to a server is not authorization to use every tool it exposes.
 
-## 3. Step-by-Step Integration Workflow
+<a id="3-step-by-step-integration-workflow"></a>
+## 🔄 3. Step-by-Step Integration Workflow
 
 1. **Identify an approved deployment** and pin the MCP client/server versions or published protocol target.
 2. **Read server source and tool contracts:** name, schema, required fields, output semantics, data flows, hidden network calls, logging and updates.
@@ -71,7 +78,8 @@ Prefer distinct **read-only** and **write-capable** identities. Credential acces
 9. **Instrument audit events:** actor, client, server, tool, resource, approval ID, timestamp, success/error and sanitized outcome.
 10. **Document revoke/rotation** and run periodic access reviews.
 
-## 4. Define a Safe Tool Contract
+<a id="4-define-a-safe-tool-contract"></a>
+## ⚠️ 4. Define A Safe Tool Contract
 
 Use JSON Schema-like inputs **plus** host-side enforcement. This is an illustrative contract, not an MCP protocol definition:
 
@@ -94,7 +102,8 @@ Use JSON Schema-like inputs **plus** host-side enforcement. This is an illustrat
 
 **Required server-side checks:** authenticate caller, confirm case belongs to the tenant, authorize draft creation, validate fields, rate-limit, store a deduplication key, redact sensitive logs, and return the created draft ID. The model should not be trusted to supply a tenant ID that overrides the authenticated principal.
 
-## 5. Approval Gates, Egress & Exfiltration Defense
+<a id="5-approval-gates-egress--exfiltration-defense"></a>
+## 🛡️ 5. Approval Gates, Egress & Exfiltration Defense
 
 An approval UI should show **who**, **what tool**, **which resource**, **which data**, **what action**, and **what will happen next**. High-risk actions—sending messages, granting permissions, deploying code, deleting files, executing commands—need approval at the actual host/service boundary, not merely a statement in the prompt.
 
@@ -107,7 +116,8 @@ Dangerous patterns include:
 
 Defenses: scoped tool registry, egress allowlists, secrets isolation, read-only defaults, input validation, content/data classification and risk-weighted human review. Never expose raw privileged shell access to a chat by default.
 
-## 6. Test Matrix & Failure Handling
+<a id="6-test-matrix--failure-handling"></a>
+## 🧪 6. Test Matrix & Failure Handling
 
 | Test | Expected Safe Behavior |
 |---|---|
@@ -124,7 +134,8 @@ Defenses: scoped tool registry, egress allowlists, secrets isolation, read-only 
 
 For "tool not found," check server identity, capability negotiation, permissions and list-change notices. For 401/403, check authorization discovery and grants without weakening controls. For JSON schema errors, inspect required fields and SDK versions. For repeated writes, add idempotency and post-write readback. For a tool behaving differently from its description, disable it and audit implementation.
 
-## 7. Exercises & Evidence
+<a id="7-exercises--evidence"></a>
+## 🧾 7. Exercises & Evidence
 
 Start with a mock read-only ticket service and synthetic records. Record discovery results, authentication method, denied cross-tenant access, request/response hashes (not sensitive bodies), approval screens and write readback. Only mark the milestone passed when unauthorized and replay tests also pass.
 

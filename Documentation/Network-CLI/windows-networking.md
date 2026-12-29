@@ -1,14 +1,21 @@
-# Windows Networking — PowerShell and CMD
+# 🪟 Windows Networking — PowerShell & CMD
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet)
+
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Windows networking.
 
 Scope: Windows 11 and Windows Server with inbox networking modules; check installed cmdlet availability. Documentation-based reference, reviewed 2026-12-11; not executed on devices. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.
 
-## Inspection cheat sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -30,7 +37,8 @@ Scope: Windows 11 and Windows Server with inbox networking modules; check instal
 | `ipconfig /all` | CMD-compatible adapter details |
 | `route print` | CMD-compatible routes |
 
-## Object-oriented inspection
+<a id="object-oriented-inspection"></a>
+## 📌 Object-Oriented Inspection
 
 PowerShell returns objects: filter using Where-Object, select named properties and export approved data with ConvertTo-Json or Export-Csv. Do not parse formatted tables as a stable data contract. Rule port/address conditions live in associated filter objects; rule name alone does not establish actual traffic behavior. Check active profile, policy source, VPN and Hyper-V context.
 
@@ -41,6 +49,11 @@ Lab: take a read-only snapshot with Get-NetIPConfiguration, Get-NetRoute and Get
 
 - [NetTCPIP module](https://learn.microsoft.com/en-us/powershell/module/nettcpip/?view=windowsserver2025-ps)
 - [Firewall profile command](https://learn.microsoft.com/en-us/powershell/module/netsecurity/get-netfirewallprofile)
+
+## 📎 See Also
+
+- [Network Device CLI — Cross-Vendor Field Cheat Sheet](cheat-sheet.md)
+- [Python Network Automation — Multivendor Operations](python-network-automation.md)
 
 ---
 

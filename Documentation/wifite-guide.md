@@ -1,4 +1,4 @@
-# Wifite2 & Wifite3: Wireless Audit Automation & Safe Tool Selection
+# 📡 Wifite2 & Wifite3: Wireless Audit Automation & Safe Tool Selection
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](README.md)
@@ -6,10 +6,17 @@
 
 _Upstream repository guidance reviewed: 2026-11-21. No scans or attacks were executed._
 
+**⚡ Jump to:** [Troubleshooting & Defensive Checks](#-troubleshooting--defensive-checks)
+
 > [!CAUTION]
 > **Authorized use only.** Wifite automates potentially disruptive Wi-Fi security tests and can invoke tools that transmit management frames or attempt WPS PIN recovery. Never point automation at open-ended or unapproved radio environments. See [Legal Notice](../LEGAL.md).
 
-## Version / Project Distinctions
+## 🎯 Purpose
+
+Compare Wifite2 and Wifite3, and describe a controlled audit of a wireless network you own.
+
+<a id="version--project-distinctions"></a>
+## 🆕 Version / Project Distinctions
 
 The upstream [Wifite2](https://github.com/derv82/wifite2) README now points readers to [Wifite3](https://github.com/derv82/wifit3) and recommends the [kimocoder/Wifite2 branch](https://github.com/kimocoder/wifite2) for supported Wifite2 use. **Do not imply they are the same program or support the same hardware.** Older Wifite1 is a separate historical project.
 
@@ -20,7 +27,8 @@ The upstream [Wifite2](https://github.com/derv82/wifite2) README now points read
 | [Wifite2 (community-maintained)](https://github.com/kimocoder/wifite2) | Package/tool-dependent Linux automation | Check project docs | Installed tools/options may differ |
 | [Wifite3](https://github.com/derv82/wifit3) | Own supported USB drivers in userspace | Linux/Windows for listed adapters | **Restricted supported-hardware matrix** |
 
-## Audit Modules & Dependencies
+<a id="audit-modules--dependencies"></a>
+## 📜 Audit Modules & Dependencies
 
 | Feature Family | Common Dependency | Key Risk |
 |---|---|---|
@@ -32,7 +40,8 @@ The upstream [Wifite2](https://github.com/derv82/wifite2) README now points read
 
 Never assume Wifite's automated "target selection" respects client boundaries on its own. Any active mode requires preapproval for exact BSSID, channels, protocols and stop conditions.
 
-## Safe Preflight & Orientation
+<a id="safe-preflight--orientation"></a>
+## ⚠️ Safe Preflight & Orientation
 
 ```bash
 # No wireless transmission, no tool execution against an AP:
@@ -45,7 +54,8 @@ wifite --help 2>&1 | head -n 45
 
 Only use `wifite --help` with an installed vetted build; help behavior is not identical across forks. In a VM, USB passthrough is essential. A guest-visible `eth0` bridge is not a Wi-Fi monitor radio.
 
-## Lab Process & Risk Gates
+<a id="lab-process--risk-gates"></a>
+## 🧪 Lab Process & Risk Gates
 
 | Gate | Required Evidence |
 |---|---|
@@ -58,7 +68,8 @@ Only use `wifite --help` with an installed vetted build; help behavior is not id
 
 For ordinary network inventory, prefer [Kismet](../Wardriving/kismet.md) or a bounded [Aircrack-ng capture workflow](./Aircrack-ng_Commands.md). For WPS resilience, first inspect AP settings and firmware; do not use brute-force automation as a substitute for configuration evidence.
 
-## Troubleshooting & Defensive Checks
+<a id="troubleshooting--defensive-checks"></a>
+## 🩹 Troubleshooting & Defensive Checks
 
 | Problem | Explanation / Response |
 |---|---|

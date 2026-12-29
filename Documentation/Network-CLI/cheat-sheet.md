@@ -1,10 +1,16 @@
-# Network Device CLI — Cross-Vendor Field Cheat Sheet
+# ⌨️ Network Device CLI — Cross-Vendor Field Cheat Sheet
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Enterprise & Host CLI Quick Reference](#️-enterprise--host-cli-quick-reference)
+
 [Library](README.md) · [OpenWrt](openwrt.md) · [MikroTik](mikrotik-routeros.md) · [Cisco](cisco-ios-xe.md) · [Troubleshooting playbooks](troubleshooting/README.md) · [Protocol library](protocols/README.md) · [Printable sheets](printables/README.md)
+
+## 🎯 Purpose
+
+Put the everyday inspection commands of the main network platforms side by side.
 
 Read-only inspection unless labeled otherwise. Cisco examples target IOS/IOS XE; switch features are Catalyst-specific. OpenWrt utilities may need packages. RouterOS paths target v7. Use real device/interface names. See individual guides for version and privilege notes.
 
@@ -29,7 +35,8 @@ Read-only inspection unless labeled otherwise. Cisco examples target IOS/IOS XE;
 | Config change review | `uci changes` | `/system/history/print` | Compare running and startup configs securely |
 | Active lab ping | `ping -c 3 192.0.2.2` | `/ping 192.0.2.2 count=3` | `ping 192.0.2.2` |
 
-## Additional platforms — operational inspection
+<a id="additional-platforms--operational-inspection"></a>
+## 🏗️ Additional Platforms — Operational Inspection
 
 | Task | UniFi Linux shell (if available) | EdgeOS operational mode | Junos operational mode |
 |---|---|---|---|
@@ -55,7 +62,8 @@ Read-only inspection unless labeled otherwise. Cisco examples target IOS/IOS XE;
 
 See [UniFi](unifi.md), [EdgeOS](edgeos.md), [pfSense](pfsense.md), [OPNsense](opnsense.md), [Junos](juniper-junos.md) and [Python automation](python-network-automation.md) for platform boundaries and sources.
 
-## Enterprise and host CLI quick reference
+<a id="enterprise-and-host-cli-quick-reference"></a>
+## ⌨️ Enterprise & Host CLI Quick Reference
 
 | Platform | Version / status | Interfaces | Routes / policy |
 |---|---|---|---|
@@ -81,7 +89,8 @@ See [UniFi](unifi.md), [EdgeOS](edgeos.md), [pfSense](pfsense.md), [OPNsense](op
 | [FRRouting](frrouting.md) | `show version` | `show interface brief` | `show ip route` |
 | [OpenBSD](openbsd.md) | — | `ifconfig` | `route -n show -inet`; `pfctl -sr` |
 
-## Change-control reminders
+<a id="change-control-reminders"></a>
+## 🛡️ Change-Control Reminders
 
 | Task (state-changing or sensitive) | OpenWrt | RouterOS | IOS/XE |
 |---|---|---|---|
@@ -100,6 +109,14 @@ See [UniFi](unifi.md), [EdgeOS](edgeos.md), [pfSense](pfsense.md), [OPNsense](op
 Do not execute a save, reload, reset, restore, package install, firewall modification or VLAN change without explicit scope, backups and recovery access. Config exports and logs may expose secrets. Verify with independent authorized endpoint tests, not counters alone.
 
 Source and verification notes: see each platform guide. No live-device tests performed.
+
+## 📎 See Also
+
+- [OpenWrt CLI Instructions & Reference](openwrt.md)
+- [MikroTik RouterOS v7 CLI Instructions & Reference](mikrotik-routeros.md)
+- [Cisco IOS & IOS XE CLI Instructions & Reference](cisco-ios-xe.md)
+- [Ubiquiti UniFi — Gateway & Device CLI Reference](unifi.md)
+- [Ubiquiti EdgeRouter — EdgeOS CLI Reference](edgeos.md)
 
 ---
 

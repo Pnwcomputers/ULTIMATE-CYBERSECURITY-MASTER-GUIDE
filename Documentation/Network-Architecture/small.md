@@ -1,4 +1,4 @@
-# Small Networks — Architecture & Configuration Profiles
+# 🏢 Small Networks — Architecture & Configuration Profiles
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,18 +6,23 @@
 
 _Reviewed: 2026-12-15. Design references reviewed; examples are illustrative and not executed on hardware._
 
-[Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Segmentation](../network-segmentation-dmz-acl-vlan.md)
-
-Illustrative 1–50 users, usually one premises. Device count, applications and outage cost matter more than employee count. The four examples are representative, not a measured popularity ranking. Adapt addressing, port counts, performance and support to your actual site.
-
 > [!CAUTION]
 > Use an approved change window, local recovery access, known-good backups and staged tests. The diagrams show logical connectivity, not exact ports or guaranteed failure coverage. Never connect parallel Ethernet links without compatible loop prevention or aggregation.
+
+[Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Segmentation](../network-segmentation-dmz-acl-vlan.md)
+
+## 🎯 Purpose
+
+Compare network designs for homes and offices of roughly 1 to 50 users.
+
+Illustrative 1–50 users, usually one premises. Device count, applications and outage cost matter more than employee count. The four examples are representative, not a measured popularity ranking. Adapt addressing, port counts, performance and support to your actual site.
 
 ![Four small networks topology examples: Home / SOHO, Segmented Office / Retail, Dual-WAN Small Business, Prosumer / Homelab](../../assets/diagrams/network-architecture-small.svg)
 
 The accompanying text is authoritative for trust boundaries, supported mechanisms and failure behavior. Blue lines are logical connectivity; the zero-trust panel also uses dashed logical policy relationships. An edge is not permission to communicate.
 
-## 1. Home / SOHO
+<a id="1-home--soho"></a>
+## 📌 1. Home / SOHO
 
 **Where & why:** Homes, sole proprietors and very small offices; simple star; low cost and easy support.
 
@@ -29,7 +34,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Verify DHCP, DNS, internet, guest-to-LAN deny, firmware updates and configuration restore. One ISP and router failure disconnect internet.
 
-## 2. Segmented Office / Retail
+<a id="2-segmented-office--retail"></a>
+## 💼 2. Segmented Office / Retail
 
 **Where & why:** Shops, cafes, small clinics and offices; managed star with dedicated policy boundary.
 
@@ -41,7 +47,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Test access-port VLAN assignments, tagged AP uplink, guest isolation, POS transactions and management ACLs. A switch failure affects attached devices.
 
-## 3. Dual-WAN Small Business
+<a id="3-dual-wan-small-business"></a>
+## 🌐 3. Dual-WAN Small Business
 
 **Where & why:** Businesses dependent on SaaS, VoIP, cloud POS or remote support; prioritized WAN failover.
 
@@ -53,7 +60,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Disconnect wired WAN and simulate upstream blackhole with link up; measure new-session recovery, existing calls/VPN behavior, failback and data consumption.
 
-## 4. Prosumer / Homelab
+<a id="4-prosumer--homelab"></a>
+## 📌 4. Prosumer / Homelab
 
 **Where & why:** Power users, IT professionals and isolated practice environments; services and testing separated.
 
@@ -65,7 +73,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Verify lab cannot reach trusted devices or unauthorized internet destinations, restore a VM, validate VPN permissions and local console access.
 
-## Deployment Sequence
+<a id="deployment-sequence"></a>
+## 📦 Deployment Sequence
 
 1. Inventory endpoints, applications, dependencies, existing addresses and cabling; agree on uptime, throughput and security goals.
 2. Draw physical and logical layouts separately. Record VLANs/subnets, gateway location, trunks, route advertisements, trust boundaries, WAN handoffs and power domains.
@@ -74,11 +83,19 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 5. Apply least-privilege routing/firewall policy, deploy wireless authentication and guest isolation, then test representative clients and prohibited flows. Introduce redundancy only after baseline connectivity passes.
 6. Measure application availability, failover, failback and recovery against agreed targets. Save sanitized as-built diagrams, config versions and evidence; revert on policy bypass, outage or loss of management.
 
-## Platform & Design References
+<a id="platform--design-references"></a>
+## 📝 Platform & Design References
 
 [Cisco campus LAN and WLAN design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html)
 
 For model-specific deployment and commands see [multivendor CLI](../Network-CLI/README.md), [WAN failover & 5G guide](../redundant-network-architecture.md), [cabling](../../Cabling/README.md), [network monitoring](../network-device-discovery-comparison.md) and [network audit playbook](../../PlayBooks/NetworkAuditPlayBook.md). No device configuration or performance is claimed tested here.
+
+## 📎 See Also
+
+- [Medium Networks — Architecture & Configuration Profiles](medium.md)
+- [Large Networks — Architecture & Configuration Profiles](large.md)
+- [Corporate & Enterprise Networks — Architecture & Configuration Profiles](corporate.md)
+- [Network Configuration Design Workbook](configuration-workbook.md)
 
 ---
 

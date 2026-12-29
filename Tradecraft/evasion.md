@@ -1,31 +1,40 @@
-# Evasion Engineering — Defensive Analysis
+# ⚔️ Evasion Engineering — Defensive Analysis
+
+**⚡ Jump to:** [Quick Reference Cheat Sheet](#️-quick-reference-cheat-sheet)
+
+> This guide explains evasion behaviors so defenders can recognize, investigate, and reduce them. It does not provide payload loaders, bypass code, injection procedures, or commands for disabling security controls. Behavior and telemetry vary by operating system, product, version, and configuration; no single signal proves malicious activity.
 
 **Section index:** [Tradecraft](README.md)
 
-> This guide explains evasion behaviors so defenders can recognize, investigate, and reduce them. It does not provide payload loaders, bypass code, injection procedures, or commands for disabling security controls. Behavior and telemetry vary by operating system, product, version, and configuration; no single signal proves malicious activity.
+## 🎯 Purpose
+
+Explain common evasion techniques from a defender's point of view, with the telemetry that reveals them.
 
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-- [Part I — Foundations & Mindset](#part-i--foundations--mindset)
-- [Part II — Windows Internals for Evasion](#part-ii--windows-internals-for-evasion)
-- [Part III — Static Evasion](#part-iii--static-evasion)
-- [Part IV — Dynamic & Behavioral Evasion](#part-iv--dynamic--behavioral-evasion)
-- [Part V — EDR Evasion](#part-v--edr-evasion)
-- [Part VI — Process Injection](#part-vi--process-injection)
-- [Part VII — Memory Evasion](#part-vii--memory-evasion)
-- [Part VIII — Network & C2 Evasion](#part-viii--network--c2-evasion)
-- [Part IX — Living Off the Land](#part-ix--living-off-the-land)
-- [Part X — Building Custom Tools](#part-x--building-custom-tools)
-- [Quick Reference Cheat Sheet](#quick-reference-cheat-sheet)
+- [Part I — Foundations & Mindset](#-part-i--foundations--mindset)
+- [Part II — Windows Internals For Evasion](#️-part-ii--windows-internals-for-evasion)
+- [Part III — Static Evasion](#️-part-iii--static-evasion)
+- [Part IV — Dynamic & Behavioral Evasion](#️-part-iv--dynamic--behavioral-evasion)
+- [Part V — EDR Evasion](#️-part-v--edr-evasion)
+- [Part VI — Process Injection](#️-part-vi--process-injection)
+- [Part VII — Memory Evasion](#️-part-vii--memory-evasion)
+- [Part VIII — Network & C2 Evasion](#️-part-viii--network--c2-evasion)
+- [Part IX — Living Off The Land](#️-part-ix--living-off-the-land)
+- [Part X — Building Custom Tools](#️-part-x--building-custom-tools)
+- [Quick Reference Cheat Sheet](#️-quick-reference-cheat-sheet)
+- [See Also](#-see-also)
 
-## Part I — Foundations & Mindset
+<a id="part-i--foundations--mindset"></a>
+## 📖 Part I — Foundations & Mindset
 
-### Chapter 1 — Introduction to Evasion Engineering
+### Chapter 1 — Introduction To Evasion Engineering
 
 Evasion describes attempts to avoid, delay, or confuse security controls. These behaviors can be detected through multiple independent sources, but detection is never guaranteed. Defenders should use layered prevention, endpoint telemetry, identity signals, network monitoring, and tested incident response. Evaluate controls against documented behaviors and known blind spots without assuming that any single product or technique always succeeds.
 
-## Part II — Windows Internals for Evasion
+<a id="part-ii--windows-internals-for-evasion"></a>
+## ⚔️ Part II — Windows Internals For Evasion
 
 ### Chapter 2 — Windows Architecture & The Execution Environment
 
@@ -39,7 +48,8 @@ Portable Executable metadata can help analysts understand a file's architecture,
 
 Applications use documented APIs and operating-system interfaces to request work. The specific path can vary by build and implementation. Defenders should correlate process behavior, memory changes, image loads, call-stack or kernel telemetry where available, and resulting system effects. A particular interface path should not be treated as a reliable bypass or a universal detection signature.
 
-## Part III — Static Evasion
+<a id="part-iii--static-evasion"></a>
+## ⚔️ Part III — Static Evasion
 
 ### Chapter 5 — Signature-Based Detection & Bypassing It
 
@@ -49,7 +59,8 @@ File signatures and reputation are useful but incomplete. Indicators defenders c
 
 A loader is software that prepares or starts another component. From a defender's perspective, investigate unusual memory allocation and protection changes, executable content without a corresponding trusted file, unexpected network retrieval, and suspicious parent-child process relationships. Prefer application control, constrained scripting, egress filtering, and endpoint monitoring. Do not construct or deploy loaders as part of this guide.
 
-## Part IV — Dynamic & Behavioral Evasion
+<a id="part-iv--dynamic--behavioral-evasion"></a>
+## ⚔️ Part IV — Dynamic & Behavioral Evasion
 
 ### Chapter 7 — Anti-Analysis & Sandbox Evasion
 
@@ -59,7 +70,8 @@ Some software delays or changes behavior when it detects an analysis environment
 
 Debugging interference and environment checks may appear in legitimate software, protectors, or malicious programs. Analysts should document the observed behavior, compare it with signed vendor releases, and correlate it with other evidence. Use approved, isolated analysis systems; do not disable endpoint protections on production devices to make analysis easier.
 
-## Part V — EDR Evasion
+<a id="part-v--edr-evasion"></a>
+## ⚔️ Part V — EDR Evasion
 
 ### Chapter 9 — How EDRs Work (Userland Hooking)
 
@@ -77,7 +89,8 @@ System-call paths vary across operating-system versions and security products. A
 
 Antimalware scanning and event tracing provide different kinds of visibility. Attempts to disable, patch, or interfere with these controls may create configuration, memory, service, or event-provider anomalies. Protect logging policy, forward records to a separately administered collector, alert on unexpected changes, and preserve evidence if coverage disappears.
 
-## Part VI — Process Injection
+<a id="part-vi--process-injection"></a>
+## ⚔️ Part VI — Process Injection
 
 ### Chapter 13 — Classic Injection Techniques
 
@@ -87,13 +100,15 @@ Process injection is a broad category describing code or data placed into anothe
 
 More complex process-manipulation behavior can complicate attribution, but still produces effects that may be visible to endpoint, kernel, memory, or behavioral sensors. Review process lineage, memory permissions, thread state, loaded modules, and subsequent network or file activity. Use vendor-supported telemetry and controlled test fixtures to validate alert quality.
 
-## Part VII — Memory Evasion
+<a id="part-vii--memory-evasion"></a>
+## ⚔️ Part VII — Memory Evasion
 
 ### Chapter 15 — Evading Memory Scanners
 
 Memory inspection can miss short-lived or transformed content, and can also produce false positives. Improve coverage with repeated or event-triggered collection, memory-protection and allocation telemetry, process behavior correlation, and trusted baselines. Preserve volatile evidence according to incident-response policy and record collection limitations.
 
-## Part VIII — Network & C2 Evasion
+<a id="part-viii--network--c2-evasion"></a>
+## ⚔️ Part VIII — Network & C2 Evasion
 
 ### Chapter 16 — Command & Control Communication Evasion
 
@@ -109,19 +124,22 @@ flowchart LR
     Contain --> Improve[Update controls and detections]
 ```
 
-## Part IX — Living Off the Land
+<a id="part-ix--living-off-the-land"></a>
+## ⚔️ Part IX — Living Off The Land
 
 ### Chapter 17 — LOLBins & Trusted Binary Abuse
 
 Legitimate operating-system utilities can be misused, so a trusted signature alone does not establish benign intent. Review unusual command lines, script hosts, parent processes, destination URLs, downloaded files, and changes to scheduled or management tasks. Apply application control and least privilege, and correlate activity with approved administrative workflows. This guide intentionally omits download, execution, persistence, and concealment commands.
 
-## Part X — Building Custom Tools
+<a id="part-x--building-custom-tools"></a>
+## 🛠️ Part X — Building Custom Tools
 
 ### Chapter 18 — Custom Tool Development Philosophy
 
 Build defensive tooling to collect only necessary data, use documented interfaces, handle errors safely, protect secrets, and emit auditable logs. Test against synthetic fixtures and known benign examples. Review dependencies and permissions, and keep collection and retention limits explicit. Do not create stealth, bypass, credential-harvesting, or payload-delivery tools from this guide.
 
-## Quick Reference Cheat Sheet
+<a id="quick-reference-cheat-sheet"></a>
+## ⌨️ Quick Reference Cheat Sheet
 
 ### Evasion Decision Tree
 

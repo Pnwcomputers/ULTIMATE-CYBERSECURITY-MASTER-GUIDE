@@ -1,21 +1,29 @@
-# AWOK Dynamics Dual C5: Biscuit and Independent Firmware Roles
-
-[Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
-
-See [Circuit Design & Device Engineering](../HardwareHacking/CircuitDesign/README.md#community-projects-as-design-references) for the hardware design decisions behind community handhelds and a worked logger architecture.
+# 🍪 AWOK Dynamics Dual C5: Biscuit & Independent Firmware Roles
 
 _Last reviewed: 2026-10-22_
+
+**⚡ Jump to:** [Troubleshooting & Recovery](#-troubleshooting--recovery)
 
 > [!CAUTION]
 > Only flash firmware built for the exact **hardware model and USB-connected ESP32-C5**. A dual-chip board has two independently programmable targets. Preserve a recovery path and existing data first. This guide's survey workflow is for authorized observation only. [Legal notice](../LEGAL.md).
 
-## Hardware overview
+[Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
+
+## 🎯 Purpose
+
+Set up Biscuit on the AWOK Dynamics Dual C5, and keep the role of each processor clear.
+
+See [Circuit Design & Device Engineering](../HardwareHacking/CircuitDesign/README.md#community-projects-as-design-references) for the hardware design decisions behind community handhelds and a worked logger architecture.
+
+<a id="hardware-overview"></a>
+## 🔌 Hardware Overview
 
 AWOK Dynamics sells the [Dual C5 Mini](https://awokdynamics.com/products/dual-c5-mini) and [Dual C5 Touch](https://awokdynamics.com/). Unlike an ordinary single-chip Biscuit DIY board, the Dual C5 has **two ESP32-C5 devices**. The Mini's vendor listing describes a multi-constellation Airoha 3335 GNSS module connected to both chips, dual 2.4/5 GHz antennas, and hardware sold **without firmware**. The Mini has a screen and physical controls; the Touch uses touchscreen hardware. **Neither has a built-in microSD slot**, per the Biscuit documentation.
 
 The **white** and **orange** USB ports address different C5 sides, not alternative sockets for exactly the same firmware. Follow the hardware-specific flasher's target/port instructions rather than assuming either port is interchangeable.
 
-## Decide on your build before flashing
+<a id="decide-on-your-build-before-flashing"></a>
+## 🛠️ Decide On Your Build Before Flashing
 
 | Configuration | White/screen side | Orange/secondary side | Operational note |
 | --- | --- | --- | --- |
@@ -26,7 +34,8 @@ The **white** and **orange** USB ports address different C5 sides, not alternati
 > [!IMPORTANT]
 > A GNSS receiver physically wired to both ESP32s **does not mean** Biscuit's phone-controlled wardrive automatically consumes the board's GNSS. Biscuit DIY documentation uses the **phone GPS** for its saved app session, and it should be tested as such.
 
-## Flash Biscuit on the supported side
+<a id="flash-biscuit-on-the-supported-side"></a>
+## 💾 Flash Biscuit On The Supported Side
 
 1. Record model (Mini versus Touch), board revision, both C5 firmware versions and the current role of **each** USB port.
 2. Save any files, settings and board images you are entitled to retain before reflashing.
@@ -39,7 +48,8 @@ The **white** and **orange** USB ports address different C5 sides, not alternati
 
 **Do not** copy the Mini's sample Koko `DUAL_MINI_C5.bin` image to a Touch board or an orange C5 without confirming exact compatibility.
 
-## First authorized wardrive
+<a id="first-authorized-wardrive"></a>
+## ⚠️ First Authorized Wardrive
 
 1. Open **Biscuit Manager → Wardrive**, choose WiFi Only (or scoped BT Only/All).
 2. Allow the **phone** to acquire GNSS and place it near the board.
@@ -50,7 +60,8 @@ The **white** and **orange** USB ports address different C5 sides, not alternati
 
 **Storage caveat:** Neither AWOK Dual C5 model has onboard microSD. Do not rely on instructions written for Scout Lite's or other boards' microSD-based GPS CSV workflows.
 
-## Dual-MCU Field Validation & Deployment Examples
+<a id="dual-mcu-field-validation--deployment-examples"></a>
+## ✅ Dual-MCU Field Validation & Deployment Examples
 
 The [Biscuit ecosystem assessment labs](./biscuit.md#ecosystem-assessment-labs--deployment-examples) cover app pairing, BLE/Wi-Fi/GPS surveys, Node distinctions and WIDS correlation. These **AWOK-specific** steps focus on two independently programmable C5 chips, the separate USB ports and the absence of built-in SD.
 
@@ -62,7 +73,7 @@ The [Biscuit ecosystem assessment labs](./biscuit.md#ecosystem-assessment-labs--
 4. Check whether existing files, firmware images or settings must be preserved; do not overwrite a dual-radio product with the same generic image on both sides.
 5. Confirm a matching recovery image and flasher route for **each** MCU and exact Mini versus Touch hardware.
 
-### AWOK 2 — Biscuit DIY Firmware on Supported C5
+### AWOK 2 — Biscuit DIY Firmware On Supported C5
 
 1. Use the **orange/secondary** interface with the Biscuit flasher's exact **AWOK Dual C5 Mini** or **AWOK Dual C5 Touch** target—not an unrelated DIY DevKit profile.
 2. Follow the documented BOOT/RESET flow and verify flash success only on that port. Reattach power and pair the **Biscuit side** with Biscuit Manager using phone Bluetooth/Location permissions.
@@ -87,7 +98,8 @@ The [Biscuit ecosystem assessment labs](./biscuit.md#ecosystem-assessment-labs--
 
 **Hardware distinction:** an AWOK dual C5 may be physically capable of two independent scans; this does not turn the secondary Biscuit DIY image into a Pro/Ultra **Node Manager**, and it does not add an SD slot or shared firmware state. Follow separate [Marauder hardware targets](https://github.com/justcallmekoko/ESP32Marauder/wiki/Supported-Hardware) if choosing that firmware for the non-Biscuit side.
 
-## Troubleshooting and recovery
+<a id="troubleshooting-and-recovery"></a>
+## 🩹 Troubleshooting & Recovery
 
 | Symptom | Check |
 | --- | --- |

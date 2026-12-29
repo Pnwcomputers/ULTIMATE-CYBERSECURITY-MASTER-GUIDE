@@ -1,7 +1,15 @@
-# Argus Recon Toolkit - Installation Guide
+# 📦 Argus Recon Toolkit - Installation Guide
 
 **Source and visual review:** November 17, 2026. No toolkit installation,
 launch, target scan, API use or personal investigation was performed.
+
+**⚡ Jump to:** [Step-by-Step Setup](#-step-by-step-setup) · [Quick Start Summary](#-quick-start-summary)
+
+## 🎯 Purpose
+
+Provide a source-reviewed Debian/Ubuntu setup path using an isolated Python
+package environment. This is a single-tool installation reference, not a
+general OSINT methodology or a verified field-assessment procedure.
 
 This guide covers the Python-based [Argus reconnaissance toolkit](https://github.com/divinelabio/Argus).
 The older `jasonxtn/argus` link redirects there. At review, GitHub reported the
@@ -13,12 +21,6 @@ software integrity or compatibility with a particular host.
 The inspected [package metadata](https://github.com/divinelabio/Argus/blob/f51c0442802f1a557220943c72fb2584c7c99fa4/pyproject.toml) declares Python
 **>=3.10**, not a requirement for Python 3.12+. Validate the interpreter and
 dependency resolution for the revision you actually select.
-
-## 🎯 Purpose
-
-Provide a source-reviewed Debian/Ubuntu setup path using an isolated Python
-package environment. This is a single-tool installation reference, not a
-general OSINT methodology or a verified field-assessment procedure.
 
 ## ⚙️ Function
 
@@ -53,13 +55,14 @@ Native build tools and development headers may be needed if a dependency
 must compile from source. Install the packages required by the actual error
 and host distribution; they do not guarantee a successful build.
 
-## Step-by-Step Setup
+<a id="step-by-step-setup"></a>
+## 📦 Step-by-Step Setup
 
 ![Select the source and Python version, create a virtual environment, install with its pip and launch with the same interpreter](../assets/diagrams/argus-osint-environment-selection.svg)
 
 *Figure 1 — Original conceptual environment-selection diagram based on [Python's venv documentation](https://docs.python.org/3/library/venv.html). It is not a tested installation record.*
 
-### 1. Clone the Repository
+### 1. Clone The Repository
 
 Choose a working directory, then clone into the explicitly named directory:
 
@@ -73,7 +76,7 @@ Review and record the selected revision and its dependency files. The examples
 below run from that checkout. A later clone of `main` can contain different code
 from the reviewed snapshot.
 
-### 2. Create a Virtual Environment
+### 2. Create A Virtual Environment
 
 ```bash
 python3 -m venv .venv
@@ -85,7 +88,7 @@ changes. It does not require every Linux Python use to happen in a virtual
 environment. A venv is the approach used here; do not work around the marker
 with a system-wide forced pip install.
 
-### 3. Activate the Environment
+### 3. Activate The Environment
 
 Activation is optional when using the environment's interpreter explicitly.
 For Bash/Zsh convenience:
@@ -136,7 +139,8 @@ resolve differently over time. [`pip freeze`](https://pip.pypa.io/en/stable/cli/
 records installed packages; it does not calculate a lockfile or certify that
 the same environment can be rebuilt on another platform.
 
-## Running Argus
+<a id="running-argus"></a>
+## 🔍 Running Argus
 
 The inspected [module entry point](https://github.com/divinelabio/Argus/blob/f51c0442802f1a557220943c72fb2584c7c99fa4/argus/__main__.py) supports:
 
@@ -153,7 +157,8 @@ that external providers or every module are available.
 
 *Figure 2 — Original conceptual module-review model. The [upstream project](https://github.com/divinelabio/Argus/blob/f51c0442802f1a557220943c72fb2584c7c99fa4/README.md) includes both data lookups and direct network/web analysis; the diagram is not a record of any run or a claim that a module's results are correct.*
 
-## Quick Start Summary
+<a id="quick-start-summary"></a>
+## ⚡ Quick Start Summary
 
 Return to the **actual** checkout path, not an assumed `~/argus` location:
 
@@ -167,7 +172,8 @@ No activation is required for this explicit interpreter path. If the checkout
 or environment moved, recreate and validate the environment rather than
 assuming a copied venv is portable.
 
-## Sources And Validation Limits
+<a id="sources-and-validation-limits"></a>
+## ⚠️ Sources And Validation Limits
 
 - [Canonical upstream repository](https://github.com/divinelabio/Argus) and the pinned source links above establish the inspected identity and code layout.
 - [Python venv](https://docs.python.org/3/library/venv.html) explains activation, interpreter paths and environment limitations.

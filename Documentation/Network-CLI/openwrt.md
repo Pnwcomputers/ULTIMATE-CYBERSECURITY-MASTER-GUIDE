@@ -1,4 +1,4 @@
-# OpenWrt CLI Instructions & Reference
+# ⌨️ OpenWrt CLI Instructions & Reference
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,13 +6,19 @@
 
  [Library](README.md) · [Master Guide](../../README.md) · [Legal Notice](../../LEGAL.md)
 
+## 🎯 Purpose
+
+Give read-only commands and the UCI change process for OpenWrt.
+
 Scope: OpenWrt 24.10/25.12, typical Linux/BusyBox shell, netifd, UCI and firewall4. Board, image, installed packages and interface names vary. Older firewall3/iptables and swconfig devices require their own references.
 
-## Access and syntax
+<a id="access-and-syntax"></a>
+## 🔑 Access & Syntax
 
 Connect from an approved management host with SSH, for example `ssh root@192.0.2.1` (documentation address; replace with the real management IP). OpenWrt commonly uses Dropbear. Verify the host key. Root is highly privileged; do not expose SSH on WAN. BusyBox applets can differ from GNU utilities; consult each command's help. Use Tab completion and quote shell arguments.
 
-## Read-only reference
+<a id="read-only-reference"></a>
+## 📚 Read-Only Reference
 
 | Command | Purpose |
 |---|---|
@@ -40,7 +46,8 @@ Connect from an approved management host with SSH, for example `ssh root@192.0.2
 
 Logical names like lan/wan are not necessarily kernel device names. Review both configured and operational states; hardware offload may affect visibility. Check zone input/forward/output policies, forwarding pairs, NAT and rule order. Read-only commands can still expose sensitive data.
 
-## UCI change lifecycle (lab only)
+<a id="uci-change-lifecycle-lab-only"></a>
+## 🧪 UCI Change Lifecycle (Lab Only)
 
 UCI syntax is package.section.option. Named sections are preferable to anonymous indexes in automation. Run `uci show system` to confirm the first system section before using the example below. The example changes only the hostname on a disposable router; verify no concurrent edits.
 
@@ -54,7 +61,8 @@ uci revert system.@system[0].hostname
 
 To keep an approved change instead, stage it again, review changes, run `uci commit system` and apply with `/etc/init.d/system reload` if supported by the image. Verify configuration and runtime separately. UCI revert does not undo an already committed change. Restore the recorded value or backup and apply the relevant service to roll back. Network reloads and firewall changes can disconnect management.
 
-## Package and firmware maintenance
+<a id="package-and-firmware-maintenance"></a>
+## 🛠️ Package & Firmware Maintenance
 
 | Task | 24.10 and older opkg images | 25.12 and newer apk images |
 |---|---|---|

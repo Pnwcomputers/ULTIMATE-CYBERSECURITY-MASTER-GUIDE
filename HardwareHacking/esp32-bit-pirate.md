@@ -1,11 +1,13 @@
-# ESP32 Bit Pirate: Protocol Bench Setup
+# 📦 ESP32 Bit Pirate: Protocol Bench Setup
+
+_Last reviewed: 2026-11-07_
+
+**⚡ Jump to:** [Troubleshooting & Extension](#-troubleshooting--extension)
 
 > [!CAUTION]
 > **Authorized use only.** Use owned devices or an explicitly authorized lab.
 > Define permitted collection, transmissions and data retention before testing.
 > Read the [legal notice](../LEGAL.md). Device-owner permission does not override radio law.
-
-_Last reviewed: 2026-11-07_
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -19,7 +21,8 @@ and commands must not be assumed compatible.
 **Prerequisites:** [Electrical fundamentals](./Chapter2.md), known target voltage,
 current-limited power where appropriate, a meter and the exact board pin map.
 
-## Board & Interface Selection
+<a id="board--interface-selection"></a>
+## 🔀 Board & Interface Selection
 
 | Item | Supported Starting Point / Limit |
 |---|---|
@@ -28,7 +31,8 @@ current-limited power where appropriate, a meter and the exact board pin map.
 | Wired protocols | UART, SPI, I2C, 1-Wire, JTAG/SWD and other modes depend on connections and configuration. Protocol support is not electrical protection. |
 | Radio / CAN / RFID | External transceivers, level translation, termination and antennas may be needed. An S3 firmware image alone does not add 5 GHz or 802.15.4 radio hardware. |
 
-## Install & Establish A Baseline
+<a id="install--establish-a-baseline"></a>
+## 📦 Install & Establish A Baseline
 
 1. Record the board model, flash size, USB port and existing firmware. Disconnect
    the target hardware while flashing and verify the recovery/download-mode procedure.
@@ -41,7 +45,8 @@ current-limited power where appropriate, a meter and the exact board pin map.
 5. Check the [hardware guide](https://geo-tp.github.io/ESP32-Bit-Pirate/hardware/)
    for the chosen target and map every signal before attaching another board.
 
-## First Lab: Read An Owned UART Output
+<a id="first-lab-read-an-owned-uart-output"></a>
+## 🧪 First Lab: Read An Owned UART Output
 
 ```mermaid
 flowchart TD
@@ -67,7 +72,8 @@ flowchart TD
 6. Save the transcript with board/firmware, pin map, voltage, baud and timestamps.
    Return to idle/high impedance and power down before changing connections.
 
-## Troubleshooting & Extension
+<a id="troubleshooting--extension"></a>
+## 🩹 Troubleshooting & Extension
 
 | Finding | Response |
 |---|---|
@@ -75,6 +81,14 @@ flowchart TD
 | Unexpected heat / reset | Remove power immediately; inspect shorts, voltage compatibility and back-power paths. |
 | Need I2C / SPI next | Use a sacrificial documented sensor/EEPROM; confirm pull-ups, address/chip select and mode before a read-only baseline. |
 | Need write or debug access | Make a verified backup and define restore criteria first. JTAG, flash writes and glitching need a separate approved test plan. |
+
+<a id="review-scope"></a>
+## 🔭 Review Scope
+
+This is an original PNWC setup and benign validation workflow based on the linked
+primary documentation. Source and navigation were reviewed; no physical board was
+flashed, firmware compiled or radio behavior measured. Confirm current target
+manifests and release notes before use; menu names and build requirements can change.
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -85,13 +99,6 @@ flowchart TD
 | [Bus Pirate](./BusPirate.md) | Separate dedicated multi-protocol hardware |
 | [Firmware Catalog](../Documentation/esp32-security-firmware-catalog.md) | Alternative firmware and target boundaries |
 | [GhostESP](../Documentation/ghostesp-revival.md) | Wireless observation rather than wired bus analysis |
-
-## Review Scope
-
-This is an original PNWC setup and benign validation workflow based on the linked
-primary documentation. Source and navigation were reviewed; no physical board was
-flashed, firmware compiled or radio behavior measured. Confirm current target
-manifests and release notes before use; menu names and build requirements can change.
 
 ---
 

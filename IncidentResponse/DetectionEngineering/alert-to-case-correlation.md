@@ -2,6 +2,8 @@
 
 _Last reviewed: 2026-11-28_
 
+**⚡ Jump to:** [IR Procedures In This Repository](#-ir-procedures-in-this-repository)
+
 **Prerequisites:** [Detection Engineering index](./README.md) · [Incident Response playbook (enhanced)](../../PlayBooks/BlueTeam_IncResp_Enhanced.md) · [Tuning & false positives](./tuning-and-false-positives.md).
 
 ## 🎯 Purpose

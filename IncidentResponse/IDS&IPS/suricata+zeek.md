@@ -1,6 +1,4 @@
-# 🛡️ Intrusion Detection & Intrusion Prevention with Suricata & Zeek
-
-**Section index:** [IDS & IPS Deployment Guides](readme.md)
+# 🛡️ Intrusion Detection & Intrusion Prevention With Suricata & Zeek
 
 <div align="center">
 
@@ -14,18 +12,22 @@
 
 </div>
 
----
+**Section index:** [IDS & IPS Deployment Guides](readme.md)
 
 ## 🎯 Purpose
+
 Guide for deploying an open-source network Intrusion Detection/Prevention System. Suricata for signature-based detection and inline blocking, Zeek for protocol-level network security monitoring (NSM). Run on Linux, through OPNsense's integrated IDS/IPS service, or through pfSense's add-on package; capture modes and setup differ by platform.
 
 ## ⚙️ Function
+
 Covers choosing IDS-only (passive/tap) vs IPS (inline/blocking) deployment mode, standalone Suricata install on Debian/Ubuntu, OPNsense's integrated IDS/IPS interface, and the separate pfSense Suricata add-on, rule management, Zeek as a complementary NSM layer, validation/testing, and the gotchas that actually cost time during a real build.
 
 ## 🏆 Goal
+
 Get a homelab or small-network operator from bare hardware to a validated, alert-tuned IDS with a clear, informed path to IPS (active blocking) only after the detection side has been proven safe.
 
 ## 📋 When To Use
+
 - Standing up network-level threat detection from scratch, on a dedicated box or a firewall VM
 - Deciding whether to run Suricata inline (IPS) or as a passive tap (IDS only)
 - An update or package install on a Suricata-hosting firewall VM hangs or behaves oddly
@@ -33,23 +35,20 @@ Get a homelab or small-network operator from bare hardware to a validated, alert
 
 > 📝 **Note:** This guide is informational/educational, covering the general deployment path rather than one specific live network. Where a real build surfaced a non-obvious gotcha, it's called out explicitly.
 
----
-
 ## 📑 Table Of Contents
 
 - [IDS vs IPS: What You're Actually Choosing](#-ids-vs-ips-what-youre-actually-choosing)
 - [Engine Comparison](#️-engine-comparison)
 - [Deployment Workflow](#-deployment-workflow)
 - [Standalone Suricata (Debian/Ubuntu)](#-standalone-suricata-debianubuntu)
-- [Suricata on OPNsense/pfSense](#-suricata-on-opnsensepfsense)
+- [Suricata On OPNsense/pfSense](#-suricata-on-opnsensepfsense)
 - [Rule Management](#-rule-management)
-- [Zeek as a Complementary NSM Layer](#-zeek-as-a-complementary-nsm-layer)
+- [Zeek As A Complementary NSM Layer](#-zeek-as-a-complementary-nsm-layer)
 - [Validation & Testing](#-validation--testing)
 - [Common Gotchas](#-common-gotchas)
-- [⚠️ Security Notes](#️-security-notes)
+- [Security Notes](#️-security-notes)
 - [Resources](#-resources)
-
----
+- [See Also](#-see-also)
 
 ## 🎯 IDS vs IPS: What You're Actually Choosing
 
@@ -59,8 +58,6 @@ Get a homelab or small-network operator from bare hardware to a validated, alert
 | **IPS** (Intrusion *Prevention*) | Sits inline, actively drops/rejects matching traffic in real time | Fails differently depending on config; can fail open (bypass) or fail closed (outage) | Inline bridge, or Linux-specific `af-packet`/NFQUEUE IPS modes |
 
 **The practical rule:** validate in passive or alert-only mode first. Move to blocking only after confirming capture coverage, ruleset behavior, expected and benign traffic, throughput, update and rollback procedures, and an explicit change window. There is no universal observation period; use representative traffic and risk-based acceptance criteria. Inline failure behavior depends on the capture method and firewall/bypass configuration.
-
----
 
 ## 🗂️ Engine Comparison
 
@@ -112,9 +109,6 @@ Suricata can provide signature-based IDS/IPS and protocol-aware outputs; Zeek pr
    └─> Forward events to a SIEM when useful.
 ```
 
-
----
-
 ## 🔧 Standalone Suricata (Debian/Ubuntu)
 
 ### Install
@@ -131,7 +125,7 @@ ip -br link
 ```
 
 Don't assume `eth0`
-Cloud images, Proxmox VMs (`ens18`, `enp6s18`, etc.), and physical NICs on different distros all name interfaces differently. 
+Cloud images, Proxmox VMs (`ens18`, `enp6s18`, etc.), and physical NICs on different distros all name interfaces differently.
 Confirm it before editing config.
 
 ### Configure `af-packet` Capture
@@ -154,7 +148,7 @@ af-packet:
 
 This runs Suricata in **passive IDS mode** — It inspects a copy of traffic and alerts, without sitting inline.
 
-### For IPS Inline Blocking on Standalone Linux
+### For IPS Inline Blocking On Standalone Linux
 
 Two common patterns:
 
@@ -174,7 +168,8 @@ Before applying a queue rule, keep an out-of-band management path where possible
 
 Either way, **do not enable inline mode until you've validated in IDS/alert-only mode first** (see [Validation & Testing](#-validation--testing)).
 
-### Enable and Start
+<a id="enable-and-start"></a>
+### Enable & Start
 
 ```bash
 sudo suricata-update
@@ -182,11 +177,9 @@ sudo systemctl enable --now suricata
 sudo systemctl status suricata
 ```
 
----
+## 🔩 Suricata On OPNsense/pfSense
 
-## 🔩 Suricata on OPNsense/pfSense
-
-### OPNsense (integrated IDS/IPS service)
+### OPNsense (Integrated IDS/IPS Service)
 
 OPNsense includes Suricata through its IDS/IPS interface; you do not install the pfSense add-on package there. The current [OPNsense IDS/IPS manual](https://docs.opnsense.org/manual/ips.html) names these capture modes:
 
@@ -209,15 +202,13 @@ Choose the interface that actually sees the traffic. Capturing on WAN behind NAT
 
 Use the IDS/IPS ruleset page to review the providers available in the installed release. Install/enable the sources and policies you need, then apply the configuration. Availability varies by release and installed plugins; do not assume a fixed provider list or update time. Avoid copying Linux `af-packet` YAML into OPNsense.
 
-### pfSense (Suricata add-on package)
+### pfSense (Suricata Add-on Package)
 
 pfSense provides Suricata as an add-on package through **System → Packages → Available Packages**. The package list and UI can vary by release; use the current [Netgate package documentation](https://docs.netgate.com/pfsense/en/latest/packages/list.html) and [IDS/IPS package guidance](https://docs.netgate.com/pfsense/en/latest/packages/snort/index.html) before installing or changing capture mode.
 
 The menu and available options differ from OPNsense. Use the installed Suricata package's interface/rules pages, and verify inline-mode support for the exact NIC, driver, and release before enabling it. Do not apply OPNsense menu paths or Linux `af-packet` examples to pfSense.
 
 On either firewall, begin in IDS/alert-only mode. Move to blocking only after validating coverage, rule behavior against expected and benign traffic, throughput, update handling, and rollback procedures. Use a defined change window and retain a recovery path for management access.
-
----
 
 ## 📜 Rule Management
 
@@ -240,9 +231,7 @@ suricata -T -c /etc/suricata/suricata.yaml
 
 For writing custom rules, tuning performance (CPU affinity, `af-packet` ring sizing), and a working set of example detection rules (C2 stagers, DNS tunneling, download cradles), see the full reference: **[Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md)** — this guide intentionally doesn't duplicate that material.
 
----
-
-## 🔍 Zeek as a Complementary NSM Layer
+## 🔍 Zeek As A Complementary NSM Layer
 
 Zeek is a passive network analysis platform, not an inline blocker. It can produce structured protocol logs such as `conn.log`, `dns.log`, `http.log`, `ssl.log` and `files.log`; the available fields depend on protocol visibility, analyzers, plugins and configuration. TLS encryption limits application payload visibility, while metadata can remain observable. Zeek does not extract every file merely because it logs a file-analysis event. If Suricata and Zeek share a mirror feed, confirm the switch and sensor can sustain the combined packet rate and monitor capture-loss indicators; shared placement does not guarantee full coverage.
 
@@ -277,8 +266,6 @@ If you only have a single NIC on a VM/appliance and no mirror port available, ru
 
 For the full log reference table, `zeek-cut` analysis one-liners, JA3/JA3S fingerprinting, and Zeek detection scripts, see **[Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md)** — again, not duplicated here.
 
----
-
 ## ✅ Validation & Testing
 
 Replay an approved synthetic or sanitized capture offline with a lab configuration and a version-matched ruleset. Replace the two paths with local files:
@@ -298,8 +285,6 @@ fi
 
 The [Suricata CLI reference](https://docs.suricata.io/en/latest/command-line-options.html) documents offline PCAP mode. Check the configured alert output and record expected and observed rule IDs, input timestamps, and benign control results. Separately validate a live sensor's monitored interface and delivery to the SIEM when a lab is available. See the [Lab Verification Matrix](../../Documentation/LAB-VERIFICATION-MATRIX.md).
 
----
-
 ## 🩹 Common Gotchas
 
 | Symptom | Cause | Fix |
@@ -309,8 +294,6 @@ The [Suricata CLI reference](https://docs.suricata.io/en/latest/command-line-opt
 | Firmware/package update hangs on a Suricata-hosting firewall VM | IDS/IPS (and similar deep-inspection packages) can be memory-hungry; a VM sized for basic routing runs out of headroom during package installs | Check actual free RAM (not just what's allocated) before assuming a network/mirror problem; temporarily stopping the IDS service during updates can free enough memory to complete them |
 | Legitimate traffic gets blocked right after enabling IPS mode | A rule or policy blocks a legitimate workflow, or promotion criteria were incomplete | Revert to alert-only, inspect the matching rule and affected flow, tune/disable narrowly, repeat representative validation, then use a reviewed change window and rollback plan |
 | High CPU or capture loss under load | Traffic exceeds available capture, CPU, memory, or storage capacity; capture-mode-specific tuning may also be needed | Check engine statistics and capture-loss indicators, then benchmark a representative load. Suricata is multi-threaded, but tuning depends on the OS, NIC/driver, and capture mode; see [Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md) |
-
----
 
 ## ⚠️ Security Notes
 
@@ -337,8 +320,6 @@ The [Suricata CLI reference](https://docs.suricata.io/en/latest/command-line-opt
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 📚 Resources
 
 - **Suricata IPS concepts:** [IPS mode](https://docs.suricata.io/en/latest/ips/ips-concept.html) · [Linux inline setup](https://docs.suricata.io/en/latest/ips/setting-up-ipsinline-for-linux.html)
@@ -358,6 +339,7 @@ The [Suricata CLI reference](https://docs.suricata.io/en/latest/command-line-opt
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md) - Rule writing, Zeek log analysis, C2/lateral-movement detection deep dive (the depth this guide intentionally doesn't duplicate)
 - [IncidentResponse/SIEM/wazuh.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/SIEM/wazuh.md) - Forward Suricata/Zeek alerts into a SIEM for correlation and dashboards
 - [IncidentResponse/log_agg.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/log_agg.md) - Centralized log collection, including firewall log forwarding

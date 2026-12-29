@@ -1,16 +1,19 @@
-# OSINT & Threat Intelligence: A Deep Dive
-
+# 🎯 OSINT & Threat Intelligence: A Deep Dive
 
 ## 🎯 Purpose
+
 OSINT methodology and threat intelligence deep-dive - covering passive recon, people/organization research, infrastructure mapping, social media OSINT, threat intel platform operationalization, and attribution methodology.
 
 ## ⚙️ Function
+
 Covers: OSINT framework (OSINT Framework, Maltego, Spiderfoot), passive recon (Shodan, Censys, crt.sh, BGPView), people research (LinkedIn, email format discovery, social media correlation), infrastructure mapping (ASN, WHOIS, passive DNS), threat intel platforms (MISP, OpenCTI, VirusTotal), and IOC operationalization.
 
 ## 🏆 Goal
+
 Enable practitioners to build comprehensive target intelligence pictures using only public sources, and to operationalize threat intelligence from external feeds into actionable detection and hunting workflows.
 
 ## 📋 When To Use
+
 - Passive reconnaissance during an authorized engagement scoping phase
 - Threat intelligence research on a suspected threat actor or campaign
 - Building a threat intel feed ingestion pipeline (MISP/OpenCTI)
@@ -19,25 +22,27 @@ Enable practitioners to build comprehensive target intelligence pictures using o
 > **Scope:** Open-source intelligence methodology, tooling, and threat intelligence platforms. Covers passive recon, active enumeration, people/organization research, infrastructure mapping, and threat intel operationalization.
 
 ### [Click Here For The Basic/General OSINT Guide](../OSINT/OSINT_GUIDE.md)
----
- 
+
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
- 
-1. [OSINT Methodology](#osint-methodology)
-2. [Passive Reconnaissance](#passive-reconnaissance)
-3. [DNS & Infrastructure Enumeration](#dns--infrastructure-enumeration)
-4. [Web & Application Recon](#web--application-recon)
-5. [People & Organization Intelligence](#people--organization-intelligence)
-6. [Social Media Intelligence (SOCMINT)](#social-media-intelligence-socmint)
-7. [Dark Web & Breach Data](#dark-web--breach-data)
-8. [Threat Intelligence Platforms](#threat-intelligence-platforms)
-9. [Threat Intel Operationalization](#threat-intel-operationalization)
-10. [OPSEC for Investigators](#opsec-for-investigators)
-11. [Defensive Applications](#defensive-applications)
----
- 
-## OSINT Methodology
+
+- [OSINT Methodology](#-osint-methodology)
+- [Passive Reconnaissance](#-passive-reconnaissance)
+- [DNS & Infrastructure Enumeration](#-dns--infrastructure-enumeration)
+- [Web & Application Recon](#-web--application-recon)
+- [People & Organization Intelligence](#-people--organization-intelligence)
+- [Social Media Intelligence (SOCMINT)](#-social-media-intelligence-socmint)
+- [Dark Web & Breach Data](#-dark-web--breach-data)
+- [Threat Intelligence Platforms](#-threat-intelligence-platforms)
+- [Threat Intel Operationalization](#-threat-intel-operationalization)
+- [OPSEC For Investigators](#️-opsec-for-investigators)
+- [Defensive Applications](#️-defensive-applications)
+- [OSINT Tool Platform Reference](#️-osint-tool-platform-reference)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="osint-methodology"></a>
+## 🔍 OSINT Methodology
 
 ### The Intelligence Cycle
 
@@ -45,19 +50,17 @@ Enable practitioners to build comprehensive target intelligence pictures using o
 
 *Conceptual analytical workflow.* [MITRE ATT&CK's Threat Intelligence Program mitigation](https://attack.mitre.org/mitigations/M1019/) and [ATT&CK's published research methodology](https://attack.mitre.org/docs/ATTACK_Design_and_Philosophy_March_2020.pdf) distinguish evidence-supported behavior mapping from unsupported attribution. An indicator match is a lead, not proof of an actor or successful detection.
 
- 
- 
 ### Defining Requirements
- 
+
 Before starting any OSINT collection:
- 
+
 - **Key Intelligence Questions (KIQs):** What do you need to answer?
 - **Scope:** Target organization(s), individuals, infrastructure, time range
 - **Legal authorization:** Confirm you have legal standing for investigation
 - **Source prioritization:** Which sources are most relevant to the target?
 - **OPSEC requirements:** How sensitive is the investigation?
 ### Intelligence Types
- 
+
 | Type | Description | Examples |
 |---|---|---|
 | OSINT | Open-source intelligence | Web, social media, public records |
@@ -65,15 +68,14 @@ Before starting any OSINT collection:
 | HUMINT | Human intelligence | Social engineering, interviews |
 | GEOINT | Geospatial intelligence | Satellite imagery, maps |
 | FININT | Financial intelligence | Corporate filings, transactions |
- 
----
- 
-## Passive Reconnaissance
- 
+
+<a id="passive-reconnaissance"></a>
+## 🔍 Passive Reconnaissance
+
 Passive reconnaissance normally uses third-party datasets without directly querying target infrastructure. A search engine or archive can still log queries or disclose the investigated identifier; some so-called passive tools contact targets depending on their mode. Verify the actual behavior before classifying collection as passive.
- 
+
 ### Google Dorking
- 
+
 ```
 # Site-specific search
 site:example.test
@@ -103,13 +105,13 @@ site:example.test intitle:"index of"
 # Find tech stack clues
 site:example.test intext:"powered by" OR intext:"built with"
 ```
- 
+
 Google's [Search Central update log](https://developers.google.com/search/updates) confirms that the former `cache:` operator no longer works. Archive lookup can still disclose the searched URL or material to an archive provider; verify available captures and their actual dates rather than claiming such methods always evade target logging.
 
 ### Shodan
 
 The marked reference blocks mix provider query syntax, interactive prompts and local-tool examples. Verify provider access and current field definitions before using any scoped lookup.
- 
+
 ```text
 # Search by organization
 org:"AUTHORIZED_ORG_NAME"
@@ -135,9 +137,9 @@ shodan search --fields ip_str,port,org,hostnames "org:Target"
 shodan host <IP>
 shodan domain example.test
 ```
- 
+
 ### Censys
- 
+
 ```text
 # Search certificates
 names: example.test
@@ -152,9 +154,9 @@ services.software.product: "Microsoft Exchange"
 censys search "names: example.test" --index-type certificates
 censys view <IP>
 ```
- 
+
 ### WHOIS & Registration Data
- 
+
 ```text
 # WHOIS lookup
 whois example.test
@@ -171,11 +173,11 @@ whois -h whois.arin.net <IP>     # ARIN (Americas)
 whois -h whois.ripe.net <IP>     # RIPE (Europe)
 whois -h whois.apnic.net <IP>    # APNIC (Asia-Pacific)
 ```
- 
+
 ### Certificate Transparency
- 
+
 CT logs record certificates issued by publicly trusted CAs (browsers require this), which makes them useful for subdomain discovery; certificates from private/internal CAs and self-signed certificates do not appear:
- 
+
 ```bash
 # crt.sh
 curl -s "https://crt.sh/?q=%25.example.test&output=json" | jq -r '.[].name_value' | sort -u
@@ -187,13 +189,12 @@ subfinder -d example.test -silent
 # certspotter
 curl -s "https://api.certspotter.com/v1/issuances?domain=example.test&include_subdomains=true&expand=dns_names" | jq -r '.[].dns_names[]'
 ```
- 
----
- 
-## DNS & Infrastructure Enumeration
- 
+
+<a id="dns--infrastructure-enumeration"></a>
+## 🌐 DNS & Infrastructure Enumeration
+
 ### Subdomain Enumeration
- 
+
 ```bash
 # Passive (no direct contact with target)
 amass enum -d example.test   # passive is the default in Amass v5
@@ -211,9 +212,9 @@ gobuster dns -d example.test -w /opt/SecLists/Discovery/DNS/bitquark-subdomains-
 # Combine and deduplicate
 cat amass.txt subfinder.txt assetfinder.txt | sort -u > all_subdomains.txt
 ```
- 
+
 ### DNS Records
- 
+
 ```text
 # Full DNS enumeration
 dig example.test ANY
@@ -235,9 +236,9 @@ passivedns.mnemonic.no
 ```
 
 Microsoft documented August 1, 2026 as the [standalone Defender TI retirement date](https://github.com/MicrosoftDocs/learn/blob/5a943178128ea3434b1df90fd8d842b1bbc08054/learn-pr/wwl-sci/describe-threat-protection-with-microsoft-365-defender/includes/6b-describe-defender-threat-intelligence.md). Verify access to the successor threat intelligence features in your tenant before planning to use their data.
- 
+
 ### ASN & IP Range Mapping
- 
+
 ```bash
 # Find ASN from organization name
 # https://bgp.he.net - search by org name
@@ -252,9 +253,9 @@ nmap -sL 192.168.1.0/24 | grep "Nmap scan report"
 # shodan
 shodan search "net:192.168.1.0/24"
 ```
- 
+
 ### MX Records & Email Infrastructure
- 
+
 ```bash
 # Identify email service providers
 dig example.test MX
@@ -278,13 +279,12 @@ dig _dmarc.example.test TXT
 # p=reject → reject failing mail (strongest)
 # SPF uses mechanisms: -all (hard fail), ~all (soft fail), +all, ?all
 ```
- 
----
- 
-## Web & Application Recon
- 
+
+<a id="web--application-recon"></a>
+## 🌐 Web & Application Recon
+
 ### Technology Fingerprinting
- 
+
 ```bash
 # whatweb
 whatweb -a 3 https://example.test
@@ -300,9 +300,9 @@ curl -I https://example.test | grep -i "server\|x-powered-by\|x-aspnet\|via"
 # Nikto (active scan)
 nikto -h https://example.test -ssl
 ```
- 
+
 ### Web Archive & Historical Data
- 
+
 ```bash
 # Wayback Machine CDX index (public capture metadata, illustrative example)
 curl --fail --show-error --location --proto '=https' --proto-redir '=https' \
@@ -317,11 +317,11 @@ cat wayback_urls.txt | grep -i "admin\|login\|backup\|config\|\.env\|\.git"
 # gau - get all URLs from multiple sources
 gau example.test | sort -u
 ```
- 
+
 The [Internet Archive CDX reference](https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md) explains query parameters and JSON output. API responses may be unavailable, incomplete or rate-limited; missing results do not establish that a resource was never archived. Review archived URLs before making any active requests.
 
 ### Git & Source Code Exposure
- 
+
 ```bash
 # Search GitHub for target
 # https://github.com/search?q=example.test&type=code
@@ -340,26 +340,25 @@ gitrob AUTHORIZED_ORG_SLUG
 # site:github.com "example.test" secret
 # site:pastebin.com "example.test"
 ```
- 
-### Job Postings as Intelligence
- 
+
+### Job Postings As Intelligence
+
 Job postings reveal technology stack, internal tools, infrastructure, and team structure:
- 
+
 ```
 "We use Kubernetes, Terraform, and AWS" → Cloud infrastructure details
 "Experience with CrowdStrike required" → EDR vendor
 "Our data team uses Snowflake and dbt"  → Data stack
 "Familiarity with Jira/Confluence"      → Ticketing/wiki platform
 ```
- 
+
 Search: `site:linkedin.com/jobs OR site:indeed.com "target company" "engineer"`
- 
----
- 
-## People & Organization Intelligence
- 
+
+<a id="people--organization-intelligence"></a>
+## 👥 People & Organization Intelligence
+
 ### Corporate Structure
- 
+
 ```bash
 # SEC EDGAR (US public companies)
 # https://efts.sec.gov/LATEST/search-index?q="target+company"
@@ -379,9 +378,9 @@ https://www.crunchbase.com/organization/target-company
 # FOIA requests (US federal entities; FOIAonline was decommissioned 2023-09-30)
 https://www.foia.gov/
 ```
- 
+
 ### Email Permutation & Verification
- 
+
 ```bash
 # Hunter.io - find email format and addresses
 curl "https://api.hunter.io/v2/domain-search?domain=example.test&api_key=KEY"
@@ -395,9 +394,9 @@ curl "https://api.hunter.io/v2/domain-search?domain=example.test&api_key=KEY"
 # Prefer an authorized directory/API or provider test service where available.
 smtp-user-enum -M RCPT -u firstname.lastname -D example.test -t mail.example.test   # -d is debug output, not domain
 ```
- 
+
 ### Key Personnel Research
- 
+
 ```bash
 # LinkedIn profile enumeration
 # Search: site:linkedin.com/in "target company" "security engineer"
@@ -411,13 +410,12 @@ smtp-user-enum -M RCPT -u firstname.lastname -D example.test -t mail.example.tes
 # Conference talks: Find presentations by target employees
 # site:youtube.com OR site:slideshare.net "target company" devcon security
 ```
- 
----
- 
-## Social Media Intelligence (SOCMINT)
- 
+
+<a id="social-media-intelligence-socmint"></a>
+## 👥 Social Media Intelligence (SOCMINT)
+
 ### Twitter/X
- 
+
 ```bash
 # Advanced search operators
 from:username since:2023-01-01 until:2024-01-01
@@ -436,9 +434,9 @@ snscrape twitter-user username > tweets.json
 # ExifTool on downloaded images
 exiftool image.jpg | grep -i "GPS\|Location\|Latitude\|Longitude"
 ```
- 
+
 ### Instagram / Facebook / LinkedIn
- 
+
 ```bash
 # Instagram
 # Picuki.com - view without account
@@ -453,9 +451,9 @@ exiftool image.jpg | grep -i "GPS\|Location\|Latitude\|Longitude"
 # Search without login: site:linkedin.com/in "John Smith" "AUTHORIZED_ORG_NAME"
 # Proxycurl API - shut down July 2025 after LinkedIn litigation (no longer available)
 ```
- 
+
 ### Image Reverse Search & Geolocation
- 
+
 ```bash
 # Reverse image search
 # Google Images: images.google.com (drag/drop or URL)
@@ -468,13 +466,12 @@ exiftool image.jpg | grep -i "GPS\|Location\|Latitude\|Longitude"
 # PeakFinder - identify mountains
 # GeoGuessr-style techniques: signs, foliage, architecture, road markings
 ```
- 
----
- 
-## Dark Web & Breach Data
- 
+
+<a id="dark-web--breach-data"></a>
+## 🚨 Dark Web & Breach Data
+
 ### Breach Data Sources
- 
+
 ```bash
 # HaveIBeenPwned API
 curl "https://haveibeenpwned.com/api/v3/breachedaccount/user@example.test" \
@@ -492,9 +489,9 @@ curl "https://haveibeenpwned.com/api/v3/breachedaccount/user@example.test" \
 # Flare.io (commercial)
 # SpyCloud (commercial)
 ```
- 
+
 ### Dark Web Monitoring
- 
+
 ```bash
 # Tor Browser for manual investigation
 # OnionSearch - search dark web indexes
@@ -510,13 +507,12 @@ curl "https://ahmia.fi/search/?q=target+company"
 # Commercial services:
 # Recorded Future, Flashpoint, Intel 471
 ```
- 
----
- 
-## Threat Intelligence Platforms
- 
+
+<a id="threat-intelligence-platforms"></a>
+## 🎯 Threat Intelligence Platforms
+
 ### Open Source / Free
- 
+
 | Platform | URL | Strengths |
 |---|---|---|
 | VirusTotal | virustotal.com | File/URL/IP/domain reputation |
@@ -531,9 +527,9 @@ curl "https://ahmia.fi/search/?q=target+company"
 | MISP | misp-project.org | Threat sharing platform |
 | vx-underground | vx-underground.org | Malware samples, source code, APT reports, papers ([guide](../ReverseEngineering/vx-underground.md)) |
 | MalwareBazaar | bazaar.abuse.ch | Fresh tagged malware samples, hash exports, API |
- 
+
 ### Commercial
- 
+
 | Platform | Strengths |
 |---|---|
 | Recorded Future | Comprehensive, predictive intel |
@@ -542,9 +538,9 @@ curl "https://ahmia.fi/search/?q=target+company"
 | Flashpoint | Criminal forum monitoring |
 | Intel 471 | Threat actor profiling |
 | ReliaQuest GreyMatter Digital Risk Protection (formerly Digital Shadows SearchLight) | Attack surface + dark web |
- 
+
 ### VirusTotal Workflows
- 
+
 ```text
 # CLI usage
 vt file <hash>
@@ -561,9 +557,9 @@ vt search "behaviour_network:malicious.example"
 # Hunt for similar malware samples
 vt search "tag:trojan AND size:50kb+ AND type:peexe AND fs:2024-01-01+"
 ```
- 
+
 ### MISP Integration
- 
+
 ```python
 # Pull IOCs from MISP for SIEM ingestion
 from pymisp import PyMISP
@@ -580,17 +576,16 @@ for event in events:
 iocs = misp.search(type_attribute='ip-dst', to_ids=True, pythonify=True)
 ips = [attr.value for event in iocs for attr in event.attributes]
 ```
- 
----
- 
-## Threat Intel Operationalization
- 
+
+<a id="threat-intel-operationalization"></a>
+## 🎯 Threat Intel Operationalization
+
 ### IOC Lifecycle
- 
+
 ```
 Collection → Validation → Enrichment → Scoring → Deployment → Expiration
 ```
- 
+
 **IOC Scoring Factors:**
 - Source reliability (1–5 scale)
 - Recency (fresh IOCs score higher)
@@ -598,7 +593,7 @@ Collection → Validation → Enrichment → Scoring → Deployment → Expirati
 - Confidence (corroborated by multiple sources?)
 - Fidelity (high false-positive potential?)
 ### IOC Formats
- 
+
 ```json
 {
   "type": "indicator",
@@ -615,7 +610,7 @@ Collection → Validation → Enrichment → Scoring → Deployment → Expirati
 ```
 
 *Illustrative STIX 2.1 indicator with a reserved documentation address, not a real IOC or actor attribution.* Validate required fields, UUIDs and timestamp types with the pinned [OASIS STIX 2.1 specification](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html) before using this template in an integration. STIX is JSON, not XML.
- 
+
 ```bash
 # TAXII - transport protocol for STIX feeds
 # cabby - TAXII 1.0/1.1 client only; for STIX 2.x over TAXII 2.1 use OASIS taxii2-client
@@ -623,11 +618,11 @@ Collection → Validation → Enrichment → Scoring → Deployment → Expirati
 taxii-discovery --host taxii.example.com --port 443 --https --path /DISCOVERY_SERVICE_PATH
 taxii-collections --host taxii.example.com --port 443 --https --path /COLLECTION_MANAGEMENT_PATH
 ```
- 
+
 ### Threat Actor Profiling
- 
+
 When building a threat actor profile, document:
- 
+
 ```
 Name / Aliases:
 Suspected origin:
@@ -649,13 +644,12 @@ Campaign history:
 Detection rules: (Sigma, YARA, Snort)
 References:
 ```
- 
----
- 
-## OPSEC for Investigators
- 
+
+<a id="opsec-for-investigators"></a>
+## 🕶️ OPSEC For Investigators
+
 ### Isolation Architecture
- 
+
 ```
 [Analyst Workstation] 
     → [VPN / Tor] 
@@ -663,14 +657,14 @@ References:
             → [Burner accounts / Sock puppets] 
                 → [Target investigation]
 ```
- 
+
 - Select network egress based on the documented threat model, client authorization, provider rules and privacy implications; no route is inherently anonymous
 - Use dedicated VMs that can be snapshotted/restored
 - Separate browsers per investigation
 - Use temporary email/phone for account creation
 - Do not log into personal accounts on investigation infrastructure
 ### Browser OPSEC
- 
+
 ```bash
 # Firefox hardening for OSINT
 # Extensions:
@@ -683,9 +677,9 @@ References:
 # Tor Browser - for anonymized browsing
 # Whonix - OS-level Tor routing
 ```
- 
+
 ### Operational Security Checklist
- 
+
 ```
 ☐ Verify the chosen approved network route for the specific applications in use; VPN and Tor do not make every program anonymous
 ☐ Using dedicated VM, not host OS
@@ -696,15 +690,14 @@ References:
 ☐ Notes are dated, sourced, and attributed
 ☐ Evidence is hashed for integrity (sha256sum)
 ```
- 
----
- 
-## Defensive Applications
- 
+
+<a id="defensive-applications"></a>
+## 🛡️ Defensive Applications
+
 ### External Attack Surface Mapping
- 
+
 Run the same passive recon against your own organization:
- 
+
 ```bash
 # Map your own attack surface
 amass enum -d example.com   # passive by default in Amass v5
@@ -713,9 +706,9 @@ shodan search org:"Your Company"
 certspotter example.com
 trufflehog github --org=yourcompany   # Find leaked credentials
 ```
- 
-### Threat Intel Integration with SIEM
- 
+
+### Threat Intel Integration With SIEM
+
 ```bash
 # Convert MISP IOCs to Suricata/Snort rules
 # (there is no standard "misp2suri" tool; MISP exports Suricata rules via restSearch returnFormat "suricata")
@@ -733,9 +726,9 @@ curl -s -H "Authorization: KEY" -H "Accept: application/json" -H "Content-Type: 
 #   List URL: https://urlhaus.abuse.ch/downloads/hostfile/
 pihole -g
 ```
- 
+
 ### Proactive Brand Monitoring
- 
+
 ```bash
 # Monitor for new domains typosquatting your brand
 dnstwist --registered example.com
@@ -748,19 +741,18 @@ python3 certstream_monitor.py --keyword yourcompany
 # Pastebin, GitHub Gist, JustPaste.it
 # Commercial: PwnDB, Spycloud
 ```
- 
----
- 
-## OSINT Tool Platform Reference
- 
+
+<a id="osint-tool-platform-reference"></a>
+## 🛠️ OSINT Tool Platform Reference
+
 Most OSINT tools are Linux-native but many run on Windows. This section clarifies platform availability and Windows-specific setup for the full toolset.
- 
+
 ### Windows OSINT Environment
- 
+
 **Buscador VM** (deprecated but concept lives on) - A dedicated OSINT Linux VM preconfigured with tools. The modern equivalent is building your own via a base Ubuntu VM + the tools below. On Windows, use WSL2 or a dedicated VM.
- 
+
 **OSINT on Windows - recommended setup:**
- 
+
 ```powershell
 # Install WSL2 for Linux tool access on Windows
 wsl --install -d Ubuntu
@@ -788,11 +780,11 @@ go install github.com/tomnomnom/assetfinder@latest
 go install github.com/lc/gau/v2/cmd/gau@latest
 go install github.com/tomnomnom/waybackurls@latest
 ```
- 
+
 ### Maltego (Windows/Linux/macOS)
- 
+
 Maltego is one of the few OSINT tools that runs better on Windows than Linux - it's a Java-based GUI platform for link analysis and relationship mapping.
- 
+
 ```
 # Download: https://www.maltego.com/downloads/
 # Available for Windows (installer), Linux (AppImage/deb), macOS
@@ -819,11 +811,11 @@ Maltego is one of the few OSINT tools that runs better on Windows than Linux - i
 # 3. Follow relationships to uncover infrastructure, personnel, accounts
 # 4. Export graph as image or report
 ```
- 
+
 ### SpiderFoot (Windows/Linux)
- 
+
 SpiderFoot automates OSINT collection from 200+ sources. Has both a web UI and CLI.
- 
+
 ```powershell
 # Install (SpiderFoot is not on PyPI): clone the repo, then
 # pip3 install -r requirements.txt
@@ -841,11 +833,11 @@ spiderfoot -s example.test -t INTERNET_NAME -o tab > results.txt
 # Investigate - active checks (port scan, crawl, brute force subdomains)
 # Passive     - no direct contact with target
 ```
- 
-### Recon-ng (Windows/Linux)
- 
+
+### Recon-Ng (Windows/Linux)
+
 A full-featured web reconnaissance framework with a console interface similar to Metasploit.
- 
+
 ```text
 # Windows: recon-ng is not on PyPI; clone the repo (below) or use WSL/Kali
 recon-ng
@@ -870,11 +862,11 @@ cd recon-ng && pip3 install -r REQUIREMENTS
 # recon/profiles-profiles/namechk       - username availability check
 # reporting/html                        - generate HTML report
 ```
- 
+
 ### theHarvester (Windows/Linux)
- 
+
 Passive email, subdomain, and name harvesting from public sources.
- 
+
 ```powershell
 # Windows (PyPI "theHarvester" is a stale 2019 0.0.1 upload; upstream uses git clone + uv sync)
 # git clone https://github.com/laramies/theHarvester && cd theHarvester && uv sync
@@ -897,9 +889,9 @@ theHarvester -d example.test -b all -f report    # writes report.xml + report.js
 # dnsdumpster                  - DNS records
 # all                          - all sources (slow but thorough)
 ```
- 
+
 ### Shodan CLI (Windows/Linux)
- 
+
 ```powershell
 # Install on Windows or Linux
 pip install shodan
@@ -922,9 +914,9 @@ shodan search --fields ip_str,port,org,hostnames "org:Target" > shodan_results.c
 shodan alert create "Target Monitor" 1.2.3.4/24
 shodan alert list
 ```
- 
+
 ### Censys CLI (Windows/Linux)
- 
+
 ```text
 # Install
 pip install censys
@@ -950,11 +942,11 @@ for host in results:
     print(host['ip'], host.get('services', []))
 EOF
 ```
- 
+
 ### amass (Windows/Linux)
- 
+
 The most comprehensive subdomain enumeration tool. Runs on both platforms.
- 
+
 ```powershell
 # Windows install
 # Download binary from https://github.com/owasp-amass/amass/releases
@@ -979,11 +971,11 @@ amass enum -active -brute -d example.test -w /usr/share/wordlists/subdomains.txt
 amass viz -d3 -d example.test -o viz_out/   # Interactive D3 graph (-o is an output directory in v5)
 amass viz -dot -d example.test -o viz_out/  # Graphviz format
 ```
- 
+
 ### trufflehog (Windows/Linux)
- 
+
 Scans git repositories and other sources for leaked credentials and secrets.
- 
+
 ```powershell
 # Windows install
 # TruffleHog v3 is a Go binary, not a pip package. Download a pinned official release, inspect it, and verify its published checksum/signature before running.
@@ -1008,11 +1000,11 @@ trufflehog s3 --bucket=target-bucket
 trufflehog github --org=AUTHORIZED_ORG_SLUG --json    # machine-readable
 # (TruffleHog has no --csv option; convert the --json output if a spreadsheet is needed)
 ```
- 
+
 ### dnstwist (Windows/Linux)
- 
+
 Finds typosquatting, phishing, and lookalike domains targeting your brand.
- 
+
 ```powershell
 # Windows
 pip install dnstwist
@@ -1046,11 +1038,11 @@ dnstwist --registered --format json example.test > lookalikes.json
 
 > [!TIP]
 > Beyond ASCII look-alikes (`rn` vs `m`), internationalized domains allow Cyrillic/Greek homoglyphs that render identically. See the [homoglyph chart](../Cryptography/Classical/alphabets.md#homoglyphs) and [homograph (IDN) attacks](../Cryptography/Classical/security.md#homograph-idn-attacks).
- 
+
 ### h8mail (Windows/Linux)
- 
+
 Searches breach databases for email addresses associated with a target domain.
- 
+
 ```powershell
 # Install on Windows or Linux
 pip install h8mail
@@ -1071,11 +1063,11 @@ h8mail -t example.test -q domain -c h8mail_config.ini
 # Output to file (CSV)
 h8mail -t employee@example.test -c h8mail_config.ini --output results.csv
 ```
- 
+
 ### OSINT VM Setup (Trace Labs / Kali)
- 
+
 For a fully pre-configured Linux OSINT environment:
- 
+
 ```bash
 # Kali Linux - includes most OSINT tools under information-gathering
 sudo apt install kali-tools-information-gathering
@@ -1089,9 +1081,9 @@ sudo apt install kali-tools-information-gathering
 # https://www.tracelabs.org/initiatives/osint-vm
 # Based on Kali, adds investigation-specific tools and workflows
 ```
- 
+
 ### Tool Platform Summary
- 
+
 | Tool | Windows | Linux | Notes |
 |---|---|---|---|
 | **Maltego** | ✅ native installer | ✅ AppImage/deb | Best on Windows - Java GUI |
@@ -1109,12 +1101,10 @@ sudo apt install kali-tools-information-gathering
 | **waybackurls** | ✅ Go binary | ✅ Go binary | Historical URL harvest |
 | **gau** | ✅ Go binary | ✅ Go binary | URL harvest from multiple sources |
 | **OSINT VM (Kali)** | ❌ (use WSL2 or VM) | ✅ native | Full pre-configured environment |
- 
----
- 
+
 <a id="references"></a>
 ## 📚 References
- 
+
 - [OSINT Framework](https://osintframework.com/)
 - [Bellingcat OSINT Toolkit](https://docs.google.com/spreadsheets/d/18rtqh8EG2q1xBo2cLNyhIDuK9jrPGwYr9DI2UncoqJQ/edit)
 - [MITRE ATT&CK: Reconnaissance](https://attack.mitre.org/tactics/TA0043/)
@@ -1135,6 +1125,7 @@ sudo apt install kali-tools-information-gathering
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Tradecraft section index
 - [../OSINT/OSINT_GUIDE.md](../OSINT/OSINT_GUIDE.md) - Full OSINT methodology and tools catalog
 - [../OSINT/OSINT_TOOLS_CATALOG.md](../OSINT/OSINT_TOOLS_CATALOG.md) - Comprehensive tool list

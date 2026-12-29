@@ -1,15 +1,21 @@
-# BlackArch Linux Reference
+# 🖥️ BlackArch Linux Reference
+
+**⚡ Jump to:** [10. Pacman Quick Reference](#-10-pacman-quick-reference) · [16. Arch Maintenance Checklist](#️-16-arch-maintenance-checklist)
 
 ## 🎯 Purpose
+
 Quick-reference commands for bootstrapping and maintaining a BlackArch or Arch-based penetration testing environment - covering repository installation, network adapter activation, pacman keyring management, mirror optimization, tool category installation, and full system upgrades.
 
 ## ⚙️ Function
+
 Covers: adding the BlackArch repository to Arch/Manjaro via `strap.sh` or manual method, installing tools by category or individually, bringing up network adapters and DHCP, enabling NetworkManager, clearing/regenerating GNUPG keyring, setting BlackArch and Arch mirrors, removing conflicting packages, running full system updates, and searching for tools.
 
 ## 🏆 Goal
+
 Serve as a copy-paste command reference for the initial BlackArch setup steps, tool category installation, and routine maintenance tasks that are easily forgotten between uses.
 
 ## 📋 When To Use
+
 - Initial setup after installing Arch or Manjaro to add the BlackArch repository overlay
 - Adding BlackArch as a repository to an existing Arch/Manjaro install
 - Recovering from broken pacman keyring errors
@@ -17,9 +23,28 @@ Serve as a copy-paste command reference for the initial BlackArch setup steps, t
 - Activating a new wireless or USB network adapter in a live environment
 - Installing tools by category for a specific engagement type
 
----
+## 📑 Table Of Contents
 
-## 1. Add the BlackArch Repository
+- [1. Add The BlackArch Repository](#-1-add-the-blackarch-repository)
+- [2. Identify & Bring Up Network Adapters](#-2-identify--bring-up-network-adapters)
+- [3. Enable NetworkManager](#-3-enable-networkmanager)
+- [4. Fix Pacman Keyring](#-4-fix-pacman-keyring)
+- [5. Optimize Mirrors](#-5-optimize-mirrors)
+- [6. Full System Update](#-6-full-system-update)
+- [7. Resolve Package Conflicts](#-7-resolve-package-conflicts)
+- [8. Install BlackArch Tools](#-8-install-blackarch-tools)
+- [9. Search For Tools](#️-9-search-for-tools)
+- [10. Pacman Quick Reference](#-10-pacman-quick-reference)
+- [11. AUR Helpers](#-11-aur-helpers)
+- [12. makepkg & PKGBUILD](#️-12-makepkg--pkgbuild)
+- [13. pacman Cache Management (paccache)](#-13-pacman-cache-management-paccache)
+- [14. Kernel & Module Management](#-14-kernel--module-management)
+- [15. pacman.conf Reference](#-15-pacmanconf-reference)
+- [16. Arch Maintenance Checklist](#️-16-arch-maintenance-checklist)
+- [See Also](#-see-also)
+
+<a id="1-add-the-blackarch-repository"></a>
+## 📌 1. Add The BlackArch Repository
 
 BlackArch is used as a **repository overlay** on top of a standard Arch Linux or Manjaro install. You do not need to install a separate distro.
 
@@ -58,9 +83,8 @@ sudo pacman-key --lsign-key 4345771566D76038C7FEB43863EC0ADBEA87E4E3
 sudo pacman -Syu
 ```
 
----
-
-## 2. Identify and Bring Up Network Adapters
+<a id="2-identify-and-bring-up-network-adapters"></a>
+## 🌐 2. Identify & Bring Up Network Adapters
 
 Reference blocks with angle-bracket fields document command forms. Replace the fields with locally verified values and confirm your distribution uses the named tools.
 
@@ -76,9 +100,8 @@ sudo dhclient <dev>
 sudo dhclient -v <dev>
 ```
 
----
-
-## 3. Enable NetworkManager
+<a id="3-enable-networkmanager"></a>
+## 🌐 3. Enable NetworkManager
 
 ```bash
 # Enable and start NetworkManager at boot
@@ -88,9 +111,8 @@ sudo systemctl enable --now NetworkManager
 sudo nmtui
 ```
 
----
-
-## 4. Fix Pacman Keyring
+<a id="4-fix-pacman-keyring"></a>
+## 🩹 4. Fix Pacman Keyring
 
 Do not delete `/etc/pacman.d/gnupg` as a routine repair step, and do not install
 keyrings with a database-only sync (`-Sy`). First check that the system clock is
@@ -109,11 +131,10 @@ sudo pacman -Syu archlinux-keyring blackarch-keyring
 Arch-based distributions differ in their keyring recovery steps. Follow the
 instructions for the installed distribution and avoid partial upgrades.
 
----
+<a id="5-optimize-mirrors"></a>
+## 📌 5. Optimize Mirrors
 
-## 5. Optimize Mirrors
-
-### Arch/Manjaro Mirrors (via reflector)
+### Arch/Manjaro Mirrors (Via Reflector)
 
 ```bash
 sudo pacman -S reflector
@@ -130,9 +151,8 @@ Server = https://www.blackarch.org/blackarch/$repo/os/$arch
 
 A full mirror list is at: https://blackarch.org/downloads.html#mirror-list
 
----
-
-## 6. Full System Update
+<a id="6-full-system-update"></a>
+## 🆕 6. Full System Update
 
 Review package changes before confirming a full system upgrade; avoid `--noconfirm` so you can inspect the transaction.
 
@@ -142,15 +162,13 @@ sudo pacman -Syu
 
 Do not use a global `--overwrite '*'` or `-Rdd` as a general repair step. `--overwrite` bypasses file-conflict checks, while `-Rdd` disables dependency checks. For a conflict, stop, inspect the exact package/file and transaction, back up affected data, and follow the [pacman manual](https://man.archlinux.org/man/pacman.8) and package-maintainer guidance. Use only the narrowest justified recovery action after understanding its effects.
 
----
-
-## 7. Resolve Package Conflicts
+<a id="7-resolve-package-conflicts"></a>
+## 📌 7. Resolve Package Conflicts
 
 Do not remove packages preemptively. Identify the specific conflicting file and package with pacman output and database queries, then resolve it using the distribution's documented package transaction and a tested backup/rollback plan.
 
----
-
-## 8. Install BlackArch Tools
+<a id="8-install-blackarch-tools"></a>
+## 📦 8. Install BlackArch Tools
 
 BlackArch provides ~2,800+ tools organized by category. Install individually or by group.
 
@@ -160,7 +178,7 @@ BlackArch provides ~2,800+ tools organized by category. Install individually or 
 sudo pacman -S blackarch
 ```
 
-### Install by Category (Recommended)
+### Install By Category (Recommended)
 
 Install only the tools relevant to your work:
 
@@ -190,7 +208,7 @@ sudo pacman -S blackarch-malware         # Malware analysis
 sudo pacman -S blackarch-misc            # Miscellaneous tools
 ```
 
-### Install a Specific Tool
+### Install A Specific Tool
 
 ```text
 sudo pacman -S <toolname>
@@ -203,9 +221,8 @@ sudo pacman -S wireshark-qt
 sudo pacman -S nmap
 ```
 
----
-
-## 9. Search for Tools
+<a id="9-search-for-tools"></a>
+## 🛠️ 9. Search For Tools
 
 ```text
 # Search in BlackArch repo by name
@@ -221,9 +238,8 @@ pacman -Ss wireless | grep blackarch
 pacman -Sl blackarch | grep '\[installed\]'
 ```
 
----
-
-## 10. Pacman Quick Reference
+<a id="10-pacman-quick-reference"></a>
+## ⚡ 10. Pacman Quick Reference
 
 | Command | Purpose |
 |---------|---------|
@@ -240,9 +256,8 @@ pacman -Sl blackarch | grep '\[installed\]'
 | `sudo pacman -Scc` | Clean entire cache |
 | `sudo paccache -r` | Keep only last 3 versions in cache |
 
----
-
-## 11. AUR Helpers
+<a id="11-aur-helpers"></a>
+## 📌 11. AUR Helpers
 
 The Arch User Repository (AUR) contains community-maintained build scripts for virtually any Linux software. AUR helpers automate the build/install process.
 
@@ -254,7 +269,7 @@ git clone https://aur.archlinux.org/yay.git
 cd yay && makepkg -si
 ```
 
-### Install paru (Rust-based, stricter PKGBUILD review)
+### Install paru (Rust-Based, Stricter PKGBUILD Review)
 
 ```bash
 git clone https://aur.archlinux.org/paru.git
@@ -273,9 +288,8 @@ cd paru && makepkg -si
 | Update git-tracked AUR | `yay --devel -Syu` | `paru --devel -Syu` | — |
 | Open PKGBUILD before build | — | `paru --fm nvim -S <pkg>` | — |
 
----
-
-## 12. makepkg and PKGBUILD
+<a id="12-makepkg-and-pkgbuild"></a>
+## 🛠️ 12. makepkg & PKGBUILD
 
 Build packages manually from AUR or custom PKGBUILDs.
 
@@ -329,9 +343,8 @@ package() {
 }
 ```
 
----
-
-## 13. pacman Cache Management (paccache)
+<a id="13-pacman-cache-management-paccache"></a>
+## 📌 13. pacman Cache Management (paccache)
 
 ```bash
 # Install paccache (part of pacman-contrib)
@@ -350,9 +363,8 @@ sudo paccache -ruk0
 sudo systemctl enable --now paccache.timer
 ```
 
----
-
-## 14. Kernel and Module Management
+<a id="14-kernel-and-module-management"></a>
+## 💻 14. Kernel & Module Management
 
 ```text
 # List installed kernels
@@ -395,9 +407,8 @@ sudo dkms autoinstall
 sudo mkinitcpio -P
 ```
 
----
-
-## 15. pacman.conf Reference
+<a id="15-pacmanconf-reference"></a>
+## 📚 15. pacman.conf Reference
 
 Key options in `/etc/pacman.conf`:
 
@@ -429,9 +440,8 @@ sudo nvim /etc/pacman.conf
 sudo pacman -Syu
 ```
 
----
-
-## 16. Arch Maintenance Checklist
+<a id="16-arch-maintenance-checklist"></a>
+## ☑️ 16. Arch Maintenance Checklist
 
 Run these periodically to keep an Arch/Manjaro/BlackArch system healthy:
 
@@ -462,10 +472,9 @@ sudo journalctl --vacuum-size=500M
 sudo dkms autoinstall
 ```
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [LinuxCheatSheet.md](LinuxCheatSheet.md) - Full Debian/apt + Arch/pacman combined reference; WSL2 section
 - [ArchLinux_CheatSheet.md](ArchLinux_CheatSheet.md) - Arch-flavored version of LinuxCheatSheet.md: same 15-section structure, all commands tailored for Arch/pacman

@@ -1,8 +1,10 @@
 # 🎨 Looks: Proportion, Seams & Finish
 
+*Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
 _Last reviewed: 2026-12-27_
 
-*Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 **Navigate:** [Section Index](./README.md) · [Strength](./01-strength-and-reinforcement.md) · [Fit & Function](./02-fit-and-function.md) · [Easy Printing](./03-simple-design-easy-printing.md) · [Edges & Feel](./04-edges-feel-and-handling.md) · **Looks** · [Checklist](./06-design-checklist.md) · [Library](./07-reference-library.md)
 
@@ -14,21 +16,21 @@ Explain why one box looks designed and another looks like a box, in terms you ca
 
 ## 📑 Table Of Contents
 
-1. [Seven Changes That Do Most of the Work](#seven-changes-that-do-most-of-the-work)
-2. [Decide What Leads](#decide-what-leads)
-3. [Proportion](#proportion)
-4. [Visual Weight](#visual-weight)
-5. [One Family of Radii](#one-family-of-radii)
-6. [Split Lines](#split-lines)
-7. [Layer Lines & the Z Seam](#layer-lines--the-z-seam)
-8. [Texture & Color](#texture--color)
-9. [Labels & Icons](#labels--icons)
-10. [How to Study a Product You Like](#how-to-study-a-product-you-like)
-11. [Troubleshooting](#-troubleshooting)
+- [Seven Changes That Do Most Of The Work](#-seven-changes-that-do-most-of-the-work)
+- [Decide What Leads](#️-decide-what-leads)
+- [Proportion](#️-proportion)
+- [Visual Weight](#️-visual-weight)
+- [One Family Of Radii](#️-one-family-of-radii)
+- [Split Lines](#️-split-lines)
+- [Layer Lines & The Z Seam](#️-layer-lines--the-z-seam)
+- [Texture & Color](#️-texture--color)
+- [Labels & Icons](#️-labels--icons)
+- [How To Study A Product You Like](#-how-to-study-a-product-you-like)
+- [Troubleshooting](#-troubleshooting)
+- [See Also](#-see-also)
 
----
-
-## Seven Changes That Do Most of the Work
+<a id="seven-changes-that-do-most-of-the-work"></a>
+## 🆕 Seven Changes That Do Most Of The Work
 
 ![The same case twice: a plain square box on the left, and on the right rounded edges, a shadow line below the lid and one orange accent bar](./images/starter-before-after.png)
 
@@ -44,9 +46,8 @@ In rough order of effect for effort (*judgment*):
 
 The right-hand case above uses every one of these except hidden screws, and adds no printed parts beyond the thin accent.
 
----
-
-## Decide What Leads
+<a id="decide-what-leads"></a>
+## 🖨️ Decide What Leads
 
 ![Three sketches of device faces: scattered features with no order, the same features arranged with one leader on shared guide lines, and two equal boxes where an off-center seam makes one look slimmer](./images/visual-hierarchy.svg)
 
@@ -62,9 +63,8 @@ If you can't say which feature leads, neither can the person looking at it. Make
 
 **Then line them up.** Draw three or four construction lines across the face, such as the screw line, the screen edge and the centerline. Every feature should sit on at least one. The starter case's accent bar shares its line with the screws and ends on the centerline.
 
----
-
-## Proportion
+<a id="proportion"></a>
+## 🖨️ Proportion
 
 The same teaching material asks you to look at three things: [each part's own proportions, how the parts compare, and the whole seen from every side](https://www.rowenagroup.org/methodology/rectilinear).
 
@@ -73,9 +73,8 @@ The same teaching material asks you to look at three things: [each part's own pr
 - **Don't chase the golden ratio.** It is one pleasant rectangle among many. Clear differences and good alignment matter more.
 - **View it at real size.** Set the CAD view to life size or print the outline on paper. A 3 mm radius looks huge on a zoomed screen and modest in the hand.
 
----
-
-## Visual Weight
+<a id="visual-weight"></a>
+## 🖼️ Visual Weight
 
 Ways to make a thick case look lighter without moving the board:
 
@@ -90,9 +89,8 @@ Ways to make a thick case look lighter without moving the board:
 
 Going the other way, a darker, wider base and square lower edges make a desk device look planted.
 
----
-
-## One Family of Radii
+<a id="one-family-of-radii"></a>
+## 🖨️ One Family Of Radii
 
 Mixed radii are the quickest way to look unplanned. Choose one plan radius and derive the others:
 
@@ -114,9 +112,8 @@ linear_extrude(height = 12) superellipse([71, 48], n = 5);
 
 It takes more room at the corners than a small fillet, so repeat the [corner check](./02-fit-and-function.md#room-around-the-board). On a matte printed part with 0.2 mm layers the difference from a plain large radius is subtle. Spend the effort on proportion first.
 
----
-
-## Split Lines
+<a id="split-lines"></a>
+## 🖨️ Split Lines
 
 ![Four seam sections: a flush seam that shows any step, two chamfers, a shadow gap, and a tongue inside](./images/seam-options.svg)
 
@@ -128,18 +125,16 @@ Two printed halves never match perfectly, so a seam that pretends not to be ther
 - **Run the seam to somewhere.** Let it meet the top of a port or follow an edge, and don't let it cut through the middle of an opening or a logo.
 - **Keep it level all the way round.** A step in the seam should happen for a reason you can point to.
 
----
-
-## Layer Lines & the Z Seam
+<a id="layer-lines--the-z-seam"></a>
+## 🖨️ Layer Lines & The Z Seam
 
 - **Choose which face shows layers.** The bed face copies the plate, walls show even lines, and shallow curves facing up show steps like a contour map.
 - **A shallow dome on top looks worse than a flat top with chamfered edges.** Keep gentle curves in the plan view, where the printer draws them smoothly.
 - **Give the Z seam a home.** Every closed loop has to start and stop somewhere. Bambu's wiki explains that a seam [cannot be avoided but can be hidden](https://wiki.bambulab.com/en/software/bambu-studio/seam) on a corner, and it offers aligned, back, nearest and random placement plus a scarf seam. A case that is round everywhere has no corner to hide it, so paint the seam onto the back.
 - **Big flat walls show ringing and small faults.** A shadow line, a slight curve or [fuzzy skin](https://wiki.bambulab.com/en/software/bambu-studio/parameter/fuzzy-skin) breaks them up.
 
----
-
-## Texture & Color
+<a id="texture--color"></a>
+## 🖨️ Texture & Color
 
 - **Contrast texture before color.** Smooth top, fuzzy or ribbed sides: one filament, no waste, better grip.
 - **Two colors, plus at most one accent.** The accent belongs on whatever you touch or look for first.
@@ -147,9 +142,8 @@ Two printed halves never match perfectly, so a seam that pretends not to be ther
 - **Keep the accent on the first two layers** when printing with an AMS. See the [printer profiles](./03-simple-design-easy-printing.md#two-worked-printer-profiles).
 - **Color for meaning beats color for decoration.** Red for transmit, or a colored ring around the one port that takes 12 V, is useful and looks intentional.
 
----
-
-## Labels & Icons
+<a id="labels--icons"></a>
+## 🖨️ Labels & Icons
 
 | Rule | Starting Point | Source |
 |---|---|---|
@@ -164,9 +158,8 @@ Two printed halves never match perfectly, so a seam that pretends not to be ther
 - **Text on the bed face must be mirrored** in the print pose. Check it in the slicer preview.
 - **Print a test tile** with the real text before the full lid.
 
----
-
-## How to Study a Product You Like
+<a id="how-to-study-a-product-you-like"></a>
+## 🎓 How To Study A Product You Like
 
 Learning by looking is quicker than reading. Take one object you enjoy using and write down:
 
@@ -181,8 +174,6 @@ Then borrow the *decisions*, not the design. Copying another product's shape, lo
 
 > [!TIP]
 > Dieter Rams' [ten principles for good design](https://www.vitsoe.com/us/about/good-design) take two minutes to read. Read them again just before you add one more feature.
-
----
 
 ## 🩹 Troubleshooting
 

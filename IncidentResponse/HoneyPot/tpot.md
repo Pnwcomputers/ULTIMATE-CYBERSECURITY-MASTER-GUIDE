@@ -12,26 +12,26 @@
 
 </div>
 
----
-
 **Operational integration:** [Proxmox Honeynet](./proxmox-vm-honeynet.md) covers segmentation and resource planning. [Honeypot → Wazuh](./wazuh-honeypot-integration.md) explains why T-Pot's own Elastic pipeline should not be blindly duplicated. Review installers before execution and avoid blanket passwordless sudo on internet-exposed sensor hosts.
 
 ## 🎯 Purpose
+
 Guide for deploying [T-Pot](https://github.com/telekom-security/tpotce), a community-driven, multiarch (amd64/arm64) all-in-one honeypot platform that bundles 20+ individual honeypots (Cowrie, Dionaea, Honeytrap, and more) plus Elastic Stack dashboards, an animated attack map, and supporting security tools, all orchestrated via Docker.
 
 ## ⚙️ Function
+
 Covers hardware/OS sizing, the supported-distro installation path, the difference between Hive and Sensor (distributed) deployments, first-start and remote access, customizing which honeypots run, and the maintenance model — updates, backups, and known issues.
 
 ## 🏆 Goal
+
 Get from a clean OS install to a fully dashboarded multi-honeypot deployment, understanding the resource commitment and placement decisions T-Pot requires *before* you start rather than discovering them mid-install.
 
 ## 📋 When To Use
+
 - You've validated the honeypot concept with something lighter (e.g. [OpenCanary](./opencanary.md)) and want broader protocol coverage with less manual config
 - You want out-of-the-box dashboards and an attack map rather than building your own log analysis
 - You have a spare machine with real resources (8-16 GB RAM, 128+ GB disk) to dedicate
 - You're running a distributed deployment: honeypots on remote **Sensors**, dashboards centralized on a **Hive**
-
----
 
 ## 📑 Table Of Contents
 
@@ -44,10 +44,9 @@ Get from a clean OS install to a fully dashboarded multi-honeypot deployment, un
 - [Customizing Which Honeypots Run](#️-customizing-which-honeypots-run)
 - [Maintenance](#-maintenance)
 - [Common Gotchas](#-common-gotchas)
-- [⚠️ Security Notes](#️-security-notes)
+- [Security Notes](#️-security-notes)
 - [Resources](#-resources)
-
----
+- [See Also](#-see-also)
 
 ## 🎯 What T-Pot Actually Is
 
@@ -61,8 +60,6 @@ T-Pot isn't a single honeypot — it's an orchestration layer. It runs Docker im
 
 This is the "go big" option in the [Honeypots](readme.md) comparison — where [OpenCanary](./opencanary.md) gives you broad-but-shallow service emulation on minimal hardware, T-Pot gives you deep, per-protocol honeypots plus a full analysis stack, at the cost of real resources and a dedicated, isolated machine.
 
----
-
 ## 🖥️ System Requirements
 
 | T-Pot Type | RAM | Storage | Description |
@@ -74,21 +71,18 @@ Also required: a **single NIC** (T-Pot is designed around one interface with the
 
 **Supported OS images** (must be a **minimal/netinstall/server** install — never a desktop environment, which conflicts with T-Pot's ports): current releases of Debian, Ubuntu Server, AlmaLinux, Fedora Server, openSUSE Tumbleweed, Rocky Linux, and RHEL 10. Raspberry Pi 4 (8 GB) is supported via Raspberry Pi OS 64-bit Lite.
 
----
-
 ## 📍 Placement
 
 Get familiar with T-Pot in a VM first before exposing anything to the internet — a fresh deployment on an isolated network segment is the right starting point. Once ready for production placement: **T-Pot only captures attacks if it's actually reachable by attackers.** Put it in an unfiltered zone where TCP/UDP traffic is forwarded to it, but protect the *management* ports specifically — forward the honeypot port range to T-Pot while restricting ports above 64000 (SSH, WebUI) to trusted IPs only.
 
----
-
 ## 🔧 Installation
 
-### Avoid piping a mutable remote installer directly into a shell
+### Avoid Piping A Mutable Remote Installer Directly Into A Shell
 
 Do **not** execute a network-fetched script in one command. Clone the official source, review the version-specific installation procedure and installer contents, then install on a dedicated isolated VM. Pin a vetted release or commit for repeatability.
 
-### Clone and inspect first
+<a id="clone-and-inspect-first"></a>
+### Clone & Inspect First
 
 ```bash
 git clone https://github.com/telekom-security/tpotce
@@ -115,7 +109,7 @@ Follow the prompts, check the installer's output for port conflicts, then reboot
 sudo reboot
 ```
 
-### Unattended installation
+### Unattended Installation
 
 For automated/cloud provisioning:
 
@@ -124,8 +118,6 @@ For automated/cloud provisioning:
 ```
 
 Available `-t` presets and unattended `-s` behavior can change by release: verify with the *reviewed, pinned installer* before using these flags. **Do not grant unrestricted NOPASSWD:ALL sudo** on a honeypot just to make unattended installation work. Use an approved, least-privilege provisioning process and review upstream installation requirements instead.
-
----
 
 ## 🏗️ Hive vs. Sensor (Distributed) Deployment
 
@@ -153,8 +145,6 @@ ssh -p 64295 <sensor_ssh_user>@<sensor_ip>
 ./deploy.sh
 ```
 
----
-
 ## 🚀 First Start & Remote Access
 
 After reboot, log in and check container status:
@@ -175,8 +165,6 @@ dim       # locally available images, with age
 
 Note the **two separate account types** — this is, per T-Pot's own docs, the single most common source of authentication confusion: your **OS user** (set during OS install, used for SSH) is distinct from the **WEB_USER** (set via `genuser.sh`, used for every web-based tool).
 
----
-
 ## 🎛️ Customizing Which Honeypots Run
 
 The default Standard/Hive install runs a broad selection. To run a specific subset:
@@ -195,8 +183,6 @@ sudo systemctl start tpot
 ```
 
 Pre-built compose profiles also exist in `~/tpotce/compose/` for common cases: `mini.yml` (lighter footprint), `sensor.yml`, `mobile.yml`, `tarpit.yml`, `llm.yml` (Beelzebub/Galah).
-
----
 
 ## 🔧 Maintenance
 
@@ -217,8 +203,6 @@ cd ~/tpotce && git reset --hard
 
 T-Pot adds a **daily reboot** by default (`sudo crontab -e` to adjust) to clean up Docker resources. `update.sh` backs up your `.env`, `docker-compose.yml`, and the data that lives nowhere else (install UUID, nginx cert, host keys) before touching anything — read its output, it explains exactly what it's doing at each step.
 
----
-
 ## 🩹 Common Gotchas
 
 | Symptom | Cause | Fix |
@@ -229,8 +213,6 @@ T-Pot adds a **daily reboot** by default (`sudo crontab -e` to adjust) to clean 
 | Elastic Stack keeps crashing or never receives logs | Elasticsearch and Logstash are RAM-hungry; this is almost always a resource problem, not a config problem | `docker logs -f <container>` on `logstash`/`elasticsearch`, check RAM with `htop`, verify you meet the sizing table above |
 | `update.sh` seems to loop, repeatedly restarting itself | Known issue on 24.04.0 comparing itself against the wrong branch reference; current versions fix this | If you hit it, `Ctrl-C`, then restore `.env` from the *first* backup written during the loop before re-running a current `update.sh -y -b master` |
 | Distributed Sensor won't connect to Hive | Logstash strictly validates the Hive's cert; the default self-signed cert is only valid for the single IP it was generated against | Regenerate the Hive's cert with all relevant IPs/domains as SANs *before* deploying any Sensor, per the Planning and Certificates step above |
-
----
 
 ## ⚠️ Security Notes
 
@@ -261,8 +243,6 @@ T-Pot adds a **daily reboot** by default (`sudo crontab -e` to adjust) to clean 
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 📚 Resources
 
 - **T-Pot GitHub:** [github.com/telekom-security/tpotce](https://github.com/telekom-security/tpotce)
@@ -276,6 +256,7 @@ T-Pot adds a **daily reboot** by default (`sudo crontab -e` to adjust) to clean 
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [Honeypots/README.md](readme.md) - Sub-section index and platform comparison
 - [Honeypots/opencanary.md](./opencanary.md) - The lighter-weight starting point this guide's "go big" option builds on
 - [Honeypots/cowrie.md](./cowrie.md) - T-Pot bundles Cowrie as one of its 20+ honeypots; this is the standalone deployment

@@ -1,15 +1,21 @@
-# SDR Hacking Advanced: Reversing and Exploiting Wireless Communications
+# ⚔️ SDR Hacking Advanced: Reversing & Exploiting Wireless Communications
+
+**⚡ Jump to:** [Quick Reference](#-quick-reference)
 
 ## 🎯 Purpose
+
 Advanced SDR security guide - extending sdr.md fundamentals with offensive techniques: SIGINT signal identification, GNU Radio flowgraph optimization, protocol reverse engineering with URH, LoRaWAN implementation review, TEMPEST EM side-channel, firmware vulnerability analysis, and custom RF baseband exploitation.
 
 ## ⚙️ Function
+
 Organized in four parts: (1) SIGINT, GNU Radio mastery, signal reversing; (2) Wireless protocol vulnerabilities (LoRa, Zigbee, BLE, NRF24, GPS spoofing); (3) Advanced exploitation (baseband firmware analysis, RF fuzzing, Unicorn/Qiling emulation, MouseJack); (4) TEMPEST and EM side-channel attacks. Sections distinguish conceptual mechanisms, source references and lab prerequisites. Unvalidated executable sketches have been replaced with analysis guidance; no hardware reproduction is claimed.
 
 ## 🏆 Goal
+
 Perform authorized RF security assessments against IoT, industrial, and wireless access control targets - capturing, reversing, and exploiting wireless protocols beyond what a basic SDR tutorial covers.
 
 ## 📋 When To Use
+
 - Protocol reversing: unknown wireless signal on 433MHz, 915MHz, or 2.4GHz requires identification and decoding
 - LoRaWAN/Zigbee/BLE security review with explicit protocol, version and provisioning evidence
 - TEMPEST/EM side-channel work on a hardware target with RF emissions
@@ -23,33 +29,33 @@ Perform authorized RF security assessments against IoT, industrial, and wireless
 >
 > **Legal notice:** All offensive techniques are presented for authorized security research, CTF competition, and defensive understanding only. Apply only against systems you own or have written authorization to test. RF operating authority depends on jurisdiction, equipment and emissions; device ownership or an amateur license is not blanket authorization for arbitrary transmissions. See [LEGAL.md](../LEGAL.md).
 
----
-
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-- [Part 1: SIGINT, GNU Radio Mastery, and Signal Reversing](#part-1-sigint-gnu-radio-mastery-and-signal-reversing)
+- [Part 1: SIGINT, GNU Radio Mastery & Signal Reversing](#-part-1-sigint-gnu-radio-mastery--signal-reversing)
   - [Chapter 1: Key Radio Concepts Review](#chapter-1-key-radio-concepts-review)
-  - [Chapter 2: Devices - Spectrum Analyzers, SDRs, and Special RF Chips](#chapter-2-devices---spectrum-analyzers-sdrs-and-special-rf-chips)
+  - [Chapter 2: Devices - Spectrum Analyzers, SDRs & Special RF Chips](#chapter-2-devices---spectrum-analyzers-sdrs--special-rf-chips)
   - [Chapter 3: SIGINT - Identifying Targeted Transmissions](#chapter-3-sigint---identifying-targeted-transmissions)
   - [Chapter 4: GNU Radio - Advanced Flowgraphs](#chapter-4-gnu-radio---advanced-flowgraphs)
-  - [Chapter 5: SDR Tools and Fuzzing](#chapter-5-sdr-tools-and-fuzzing)
-- [Part 2: Attacking Real Targets](#part-2-attacking-real-targets)
+  - [Chapter 5: SDR Tools & Fuzzing](#chapter-5-sdr-tools--fuzzing)
+- [Part 2: Attacking Real Targets](#️-part-2-attacking-real-targets)
   - [Chapter 6: Reverse Engineering Remote Controls](#chapter-6-reverse-engineering-remote-controls)
   - [Chapter 7: Attacking Receivers](#chapter-7-attacking-receivers)
   - [Chapter 8: Reversing Custom Signals](#chapter-8-reversing-custom-signals)
-  - [Chapter 9: Firmware Analysis with Ghidra](#chapter-9-firmware-analysis-with-ghidra)
+  - [Chapter 9: Firmware Analysis With Ghidra](#chapter-9-firmware-analysis-with-ghidra)
   - [Chapter 10: Exploiting RF Baseband Vulnerabilities](#chapter-10-exploiting-rf-baseband-vulnerabilities)
-  - [Chapter 11: Industrial Protocols and LoRa](#chapter-11-industrial-protocols-and-lora)
-- [Bonus Topics](#bonus-topics)
+  - [Chapter 11: Industrial Protocols & LoRa](#chapter-11-industrial-protocols--lora)
+- [Bonus Topics](#-bonus-topics)
   - [Chapter 12: TEMPEST](#chapter-12-tempest)
   - [Chapter 13: EM Side-Channel Attacks](#chapter-13-em-side-channel-attacks)
   - [Chapter 14: ZigBee](#chapter-14-zigbee)
   - [Chapter 15: Wi-Fi RF Security](#chapter-15-wi-fi-rf-security)
+- [Quick Reference](#-quick-reference)
+- [Further Reading](#-further-reading)
+- [See Also](#-see-also)
 
----
-
-## Part 1: SIGINT, GNU Radio Mastery, and Signal Reversing
+<a id="part-1-sigint-gnu-radio-mastery-and-signal-reversing"></a>
+## 📡 Part 1: SIGINT, GNU Radio Mastery & Signal Reversing
 
 ### Chapter 1: Key Radio Concepts Review
 
@@ -114,7 +120,8 @@ as one 4B5B example.
 
 The previous pair-only decoder was not a general encoding detector and is omitted.
 
-#### Integrity and Encryption in Wireless Protocols
+<a id="integrity-and-encryption-in-wireless-protocols"></a>
+#### Integrity & Encryption In Wireless Protocols
 
 Wireless protocols differ in integrity and confidentiality protection. Assess the exact implementation rather than inferring security from a consumer or industrial label. Understanding what's actually being protected (and what isn't) is critical for attack planning.
 
@@ -131,9 +138,11 @@ Wireless protocols differ in integrity and confidentiality protection. Assess th
 
 ---
 
-### Chapter 2: Devices - Spectrum Analyzers, SDRs, and Special RF Chips
+<a id="chapter-2-devices---spectrum-analyzers-sdrs-and-special-rf-chips"></a>
+### Chapter 2: Devices - Spectrum Analyzers, SDRs & Special RF Chips
 
-#### Spectrum and Signal Analyzers
+<a id="spectrum-and-signal-analyzers"></a>
+#### Spectrum & Signal Analyzers
 
 Spectrum analyzers, SDR receivers and vector network analyzers answer different questions.
 A VNA measures reflection/transmission against a calibrated reference; it is not a
@@ -151,7 +160,8 @@ rather than treated as stable specifications.
 Begin with an instrument-appropriate baseline, record settings, and keep a sweep
 distinct from simultaneous IQ recording.
 
-#### Special RF Chips and Their Attack Surface
+<a id="special-rf-chips-and-their-attack-surface"></a>
+#### Special RF Chips & Their Attack Surface
 
 A radio chip does not establish a whole product's protocol or vulnerability.
 Transceivers, SoCs and host-controlled frontends have different responsibilities.
@@ -229,7 +239,8 @@ Step 3: Look at temporal behavior
 
 ---
 
-#### SIGINT Tools and Libraries
+<a id="sigint-tools-and-libraries"></a>
+#### SIGINT Tools & Libraries
 
 **Inspectrum** - Primary tool for visual binary analysis:
 
@@ -249,7 +260,8 @@ For Baudline, use a supported input representation and document spectral scaling
 
 ---
 
-#### Machine and Deep Learning for Signal Identification
+<a id="machine-and-deep-learning-for-signal-identification"></a>
+#### Machine & Deep Learning For Signal Identification
 
 Automated signal classification using ML has become practical for SIGINT workflows.
 
@@ -269,7 +281,7 @@ Record sample datatype and rate in SigMF global metadata; record tuning/time at 
 
 ---
 
-#### Building a SIGINT Analysis Environment
+#### Building A SIGINT Analysis Environment
 
 Build the environment around a preserved sample file, its validated SigMF metadata, a reproducible tool/version inventory and a separate results directory. Test importing a known sample before interpreting an unknown recording.
 
@@ -281,7 +293,7 @@ Build the environment around a preserved sample file, its validated SigMF metada
 
 *Figure 2 — Original conceptual wiring diagram. Compare actual block interfaces and item types with the [GNU Radio source](https://github.com/gnuradio/gnuradio); this is not a tested flowgraph for a specific release.*
 
-#### Building a Signal Analyzer Flowgraph
+#### Building A Signal Analyzer Flowgraph
 
 A multi-view analyzer can display time, frequency, constellation and envelope information. Shared input does not imply that every display is time-aligned or calibrated:
 
@@ -314,7 +326,7 @@ In GRC, add a QT GUI Range block:
 
 Connect to osmocom Source's `center_freq` parameter via the variable name. The slider updates the SDR tuning in real time.
 
-#### Interfacing with Radio Channels - Channel Models
+#### Interfacing With Radio Channels - Channel Models
 
 For testing demodulators and decoders against realistic impairments, GNU Radio's channel model blocks simulate real propagation:
 
@@ -334,7 +346,8 @@ For testing demodulators and decoders against realistic impairments, GNU Radio's
 
 For a complex signal with measured mean power (P_s), a target linear SNR implies noise power (P_n=P_s/SNR); independent I/Q Gaussian components each have variance (P_n/2). Keep normalization and units explicit, record random seeds, and distinguish this synthetic model from a measured RF channel.
 
-#### Reversing Analog and Digital Communications in GNU Radio
+<a id="reversing-analog-and-digital-communications-in-gnu-radio"></a>
+#### Reversing Analog & Digital Communications In GNU Radio
 
 **CTF-style analog reversing workflow:**
 
@@ -375,7 +388,7 @@ Step 4: Parse protocol
   Find preamble/sync; identify length fields; checksum position
 ```
 
-#### Optimizing Flowgraphs for Performance
+#### Optimizing Flowgraphs For Performance
 
 Real-time processing of high-sample-rate data challenges CPU performance. Optimization techniques:
 
@@ -402,9 +415,10 @@ Use the installed VOLK documentation for kernel profiling. Profiling selects imp
 
 ---
 
-### Chapter 5: SDR Tools and Fuzzing
+<a id="chapter-5-sdr-tools-and-fuzzing"></a>
+### Chapter 5: SDR Tools & Fuzzing
 
-#### Accelerating RE with Specialized Tools
+#### Accelerating RE With Specialized Tools
 
 **rtl_433 - protocol decoder:**
 
@@ -414,7 +428,7 @@ Use [rtl_433's upstream input/output documentation](https://github.com/merbanan/
 
 An automation workflow must pin the installed URH version, identify its supported interface and verify results against known inputs. An internal Python method name copied from another build is not a stable API contract.
 
-#### Dumb Fuzzing of Communications
+#### Dumb Fuzzing Of Communications
 
 Dumb fuzzing applies random mutations to known-good packets and transmits them to observe target behavior. Effective against parsers with no or weak input validation.
 
@@ -456,9 +470,8 @@ Before any hardware fuzzing, define an offline parser harness, mutation boundari
 [osmocom Sink]             ← Transmit (HackRF)
 ```
 
----
-
-## Part 2: Attacking Real Targets
+<a id="part-2-attacking-real-targets"></a>
+## ⚔️ Part 2: Attacking Real Targets
 
 ### Chapter 6: Reverse Engineering Remote Controls
 
@@ -524,7 +537,8 @@ portable measurements. Evaluate receiver health with permitted, controlled lab
 conditions and independent observations; do not treat unexplained packet loss as
 proof of intentional jamming.
 
-#### Signal Injection and Spoofing
+<a id="signal-injection-and-spoofing"></a>
+#### Signal Injection & Spoofing
 
 A captured frame, a well-formed packet and an accepted command are different
 findings. Test parser correctness offline first. RF acceptance testing needs a
@@ -585,7 +599,8 @@ Capture the same action multiple times; capture different actions; compare.
 
 Compare aligned complete frames from controlled input changes. Constant and changing positions are observations, not proof of an identifier or counter; handle unequal lengths and missing data explicitly.
 
-#### CRC Identification and Calculation
+<a id="crc-identification-and-calculation"></a>
+#### CRC Identification & Calculation
 
 Finding the CRC algorithm used in a protocol:
 
@@ -593,7 +608,7 @@ Treat candidate CRC matches as hypotheses. Verify coverage, byte order, bit refl
 
 ---
 
-### Chapter 9: Firmware Analysis with Ghidra
+### Chapter 9: Firmware Analysis With Ghidra
 
 Once a target device is identified, analyzing its firmware is often the fastest path to finding exploitable vulnerabilities in the wireless stack.
 
@@ -610,11 +625,11 @@ Once a target device is identified, analyzing its firmware is often the fastest 
 
 Select supported extraction and entropy options from the installed [Binwalk documentation](https://github.com/ReFirmLabs/binwalk). High entropy can reflect compression, encryption or other data; it does not prove encryption. Run extractors on a disposable analysis environment and preserve the original image.
 
-#### Ghidra Setup for RF Firmware
+#### Ghidra Setup For RF Firmware
 
 Follow the Java and extension requirements bundled with the exact [Ghidra release](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md). A string or library-call cross-reference is a starting point for data-flow review, not automatic taint analysis or proof of a vulnerability.
 
-#### Analyzing RF Baseband Code in Ghidra
+#### Analyzing RF Baseband Code In Ghidra
 
 Receive paths can contain parsing, state handling and authorization weaknesses. A suspicious function call alone does not prove an exploitable vulnerability.
 
@@ -651,7 +666,7 @@ A Ghidra script can locate candidate call sites or data references for manual re
 
 ### Chapter 10: Exploiting RF Baseband Vulnerabilities
 
-#### Exploit Development for RF Targets
+#### Exploit Development For RF Targets
 
 Some parser flaws can be reached over a radio link; exploitability also depends on framing, authentication, reachability, memory protections and implementation. Static suspicion, a reproducible crash and controlled execution are distinct findings.
 
@@ -679,7 +694,7 @@ Some parser flaws can be reached over a radio link; exploitability also depends 
 [Achieve impact]                   ← Code execution, crash, authentication bypass
 ```
 
-#### Stack Overflow via Malicious Packet - Walkthrough
+#### Stack Overflow Via Malicious Packet - Walkthrough
 
 The former overflow and ROP snippets assumed a fictional stack layout, gadget
 addresses, executable-memory policy and packet checksum. Those assumptions do not
@@ -693,7 +708,8 @@ requires separate, scoped reproduction with a recovery plan.
 
 No generic shellcode, return address or RF delivery recipe is provided here.
 
-### Chapter 11: Industrial Protocols and LoRa
+<a id="chapter-11-industrial-protocols-and-lora"></a>
+### Chapter 11: Industrial Protocols & LoRa
 
 #### LoRa / LoRaWAN Overview
 
@@ -723,14 +739,15 @@ by itself bypass the message integrity code. This applies to unconfirmed uplinks
 "unconfirmed" does not mean "unauthenticated." A 32-bit MIC is not an AES-key crack
 and is not a weakness unique to Class B devices.
 
-#### Join procedure (OTAA - Over-The-Air Activation)
+#### Join Procedure (OTAA - Over-The-Air Activation)
 
 Evaluate version-specific nonce, join/rejoin, counter persistence and reset behavior
 against the actual server and device. Reusing an observed request does not imply that
 the server accepts it, that keys become predictable, or that an attacker learns a
 root key.
 
-#### LoRa Signal Reception and Decoding
+<a id="lora-signal-reception-and-decoding"></a>
+#### LoRa Signal Reception & Decoding
 
 Use a compatible receiver and a version-matched, documented decoder. A network
 server such as ChirpStack consumes supported gateway traffic; it is not an arbitrary
@@ -748,7 +765,7 @@ failure require different evidence.
 Specification details: [LoRaWAN 1.0.4](https://lora-alliance.org/wp-content/uploads/2021/11/LoRaWAN-Link-Layer-Specification-v1.0.4.pdf), [LoRaWAN 1.1](https://lora-alliance.org/resource_hub/lorawan-specification-v1-1/). Primary context: [LoRa Alliance security guidance](https://lora-alliance.org/resource_hub/lorawan-is-secure-but-implementation-matters/).
 No session-key recovery or bypass is demonstrated here.
 
-#### Fuzzing with Unicorn/Qiling
+#### Fuzzing With Unicorn/Qiling
 
 [Unicorn](https://github.com/unicorn-engine/unicorn) and
 [Qiling](https://github.com/qilingframework/qiling) can support controlled emulation,
@@ -758,7 +775,8 @@ Neither a search for zero-filled memory nor a catch-all exception handler reliab
 identifies a target crash. Firmware with unmodeled hardware may not run faithfully.
 The former sketches are omitted rather than presented as usable harnesses.
 
-## Bonus Topics
+<a id="bonus-topics"></a>
+## 📡 Bonus Topics
 
 ### Chapter 12: TEMPEST
 
@@ -919,8 +937,6 @@ Pilot phase differences across frequency are affected by channel delay and sampl
 
 RSSI-to-distance inversion is a calibrated propagation model, not a direct range measurement. Multipath, antenna patterns, unknown transmit power and obstacles can dominate the estimate. Report uncertainty and independently measured ground truth; an optimizer result alone does not establish location.
 
----
-
 <a id="quick-reference"></a>
 ## ⚡ Quick Reference
 
@@ -968,9 +984,8 @@ Wide flat    Noise-like      Constant       DSSS (GPS, 802.11b, etc.)
 | Offline parser testing | Version-matched emulator/harness | Peripheral and timing models may be incomplete |
 | EM side-channel | RTL-SDR/SDR + near-field probe | Hardware and synchronization must match the leakage question |
 
----
-
-## Further Reading
+<a id="further-reading"></a>
+## 📚 Further Reading
 
 **Review boundaries:** The four figures are original static teaching diagrams. The review corrected modulation/encoding attribution, receiver/tool capabilities, LoRaWAN integrity and key-handling claims, source/sink wiring, metadata handling, and unsupported firmware/EM/ML formulas. Unvalidated executable sketches were replaced with explicit implementation boundaries. No hardware or exploit reproduction is claimed.
 
@@ -1000,6 +1015,7 @@ Wide flat    Noise-like      Constant       DSSS (GPS, 802.11b, etc.)
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [sdr.md](sdr.md) - Foundational SDR guide: required reading before this advanced guide
 - [README.md](README.md) - SDR section index with hardware comparison table
 - [../HardwareHacking/Chapter4.md](../HardwareHacking/Chapter4.md) - Power/EM side-channel theory: TEMPEST and EM analysis use the same fundamentals

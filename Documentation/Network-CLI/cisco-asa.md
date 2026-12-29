@@ -1,14 +1,21 @@
-# Cisco ASA — Security Appliance CLI
+# 🛡️ Cisco ASA — Security Appliance CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet)
+
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Cisco ASA firewalls.
 
 Scope: ASA software, following the current Cisco Secure Firewall ASA Series Command Reference, which is not tied to one release; FTD managed by FMC/FDM uses a different configuration authority. Documentation-based reference, reviewed 2026-12-11 and re-checked 2026-12-12; not executed on devices. The re-check used search-engine extracts of Cisco's command reference because the vendor site could not be opened directly. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.
 
-## Inspection cheat sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -34,7 +41,8 @@ Scope: ASA software, following the current Cisco Secure Firewall ASA Series Comm
 | `show running-config` | Sensitive configuration |
 | `show logging` | Log configuration and buffer |
 
-## Policy and change workflow
+<a id="policy-and-change-workflow"></a>
+## 🔄 Policy & Change Workflow
 
 Verify single/multiple-context mode, active/standby status, interface security levels, ACL direction and NAT rule ordering. Existing connections may behave differently from new connections after a policy change. Use supported inspection before changing anything. Avoid clearing connections or translations.
 
@@ -50,7 +58,8 @@ ASA CLI changes normally take effect in running configuration; `write memory` pe
 - [ASA Series Command Reference, pa to pn commands](https://www.cisco.com/c/en/us/td/docs/security/asa/asa-cli-reference/I-R/asa-command-ref-I-R/pa-pn-commands.html)
 - [Debug packet and flow drops with the show asp drop command](https://www.cisco.com/c/en/us/td/docs/security/asa/asa-cli-reference/show_asp_drop_command_usage/show-asp-drop-command-usage.html)
 
-## Not verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - `show mode` and the exact output of `show failover` were not re-read on 2026-12-12; only their index entries were seen.
 - Options of `packet-tracer`, and which of them transmit a real packet.

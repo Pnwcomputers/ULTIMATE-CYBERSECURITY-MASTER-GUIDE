@@ -1,10 +1,10 @@
-# ChimeraBLE: Board Setup & Owned-Device BLE Inspection
+# 📡 ChimeraBLE: Board Setup & Owned-Device BLE Inspection
+
+_Last reviewed: 2026-11-07_
 
 > [!CAUTION]
 > **Authorized use only.** Use owned hardware and explicitly scoped lab devices.
 > Review the [legal notice](../LEGAL.md), radio limits and data-sharing settings.
-
-_Last reviewed: 2026-11-07_
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -14,7 +14,8 @@ reverse-engineering firmware by Matthew KuKanich. Its central, peripheral and
 proxy functions are different activities; this guide starts with bounded discovery
 and owned-device metadata inspection, not cloning or interception.
 
-## Targets & Installation
+<a id="targets--installation"></a>
+## 📦 Targets & Installation
 
 | Build Environment | Documented Target |
 |---|---|
@@ -33,7 +34,8 @@ and owned-device metadata inspection, not cloning or interception.
 4. Open the selected serial monitor or Cardputer UI and inspect `help`. The
    documented serial speed is 115200; verify it for the selected release.
 
-## Harmless First Check
+<a id="harmless-first-check"></a>
+## 🚀 Harmless First Check
 
 1. Prepare an owned BLE beacon in a controlled area and record its known identity.
    Upstream describes `scan` as **active scanning**, which sends requests; this is
@@ -48,7 +50,8 @@ and owned-device metadata inspection, not cloning or interception.
    and expected reads separately. GATT enumeration is an active connection; it is
    not equivalent to over-the-air Sniffle capture or automatic decryption.
 
-## Interpretation & Recovery
+<a id="interpretation--recovery"></a>
+## ♻️ Interpretation & Recovery
 
 | Finding | Meaning / Next Check |
 |---|---|
@@ -56,6 +59,13 @@ and owned-device metadata inspection, not cloning or interception.
 | RSSI rises | Rough signal trend affected by body shielding and multipath, not calibrated location or angle of arrival. |
 | Files disappeared | Check whether filesystem provisioning reformatted LittleFS. |
 | Missing UI | Serial versus Cardputer environment selection and exact board support. |
+
+<a id="verification-scope"></a>
+## 🔭 Verification Scope
+
+Primary project documentation and links were reviewed. No firmware build, flash,
+hardware compatibility test or radio test was performed. Follow the selected
+release's target manifest and recovery instructions, and preserve original logs.
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -66,12 +76,6 @@ and owned-device metadata inspection, not cloning or interception.
 | [GhostESP](./ghostesp-revival.md) | Broader Wi-Fi/BLE platform |
 | [Device Firmware List](./device-firmware-list.md) | Board-first selection |
 | [Documentation Index](./README.md) | Section navigation |
-
-## Verification Scope
-
-Primary project documentation and links were reviewed. No firmware build, flash,
-hardware compatibility test or radio test was performed. Follow the selected
-release's target manifest and recovery instructions, and preserve original logs.
 
 ---
 

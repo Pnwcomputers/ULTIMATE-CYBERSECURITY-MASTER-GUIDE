@@ -1,18 +1,21 @@
-
 # 💽 Disk Forensics Guide (Autopsy & KAPE)
+
+## 🎯 Purpose
+
+Disk forensics guide covering evidence acquisition practices, Autopsy (image and logical-source analysis), and KAPE (Kroll Artifact Parser and Extractor - targeted artifact collection and processing). KAPE collection is not a bit-for-bit disk image.
 
 Start with [Drive Assessment & Forensic Write Blocking](./drive-assessment-write-blocking.md) to choose an acquisition path and validate the blocker before examining a working copy.
 
-## 🎯 Purpose
-Disk forensics guide covering evidence acquisition practices, Autopsy (image and logical-source analysis), and KAPE (Kroll Artifact Parser and Extractor - targeted artifact collection and processing). KAPE collection is not a bit-for-bit disk image.
-
 ## ⚙️ Function
+
 Covers: write-protected or otherwise authorized disk-image acquisition, Autopsy case setup and analysis, KAPE targets/modules for artifact collection and processing, timeline analysis, file carving, hash verification, and reporting. Exact coverage depends on the evidence source, selected collection targets, and configured ingest modules.
 
 ## 🏆 Goal
+
 Enable IR practitioners to acquire disk evidence correctly and efficiently analyze it with Autopsy or KAPE to identify attacker activity, persistence mechanisms, and data access during an incident.
 
 ## 📋 When To Use
+
 - Disk forensics during incident response (compromised workstation or server)
 - Rapid triage with KAPE before full Autopsy analysis
 - Evidence preservation and chain of custody documentation
@@ -22,9 +25,14 @@ Enable IR practitioners to acquire disk evidence correctly and efficiently analy
 
 Together, these tools support targeted artifact triage and deeper image or logical-source analysis. They serve different roles: KAPE selects and processes artifacts; Autopsy analyzes supported evidence sources. Neither tool choice guarantees complete collection or recovery.
 
----
+## 📑 Table Of Contents
 
-## 🎯 Autopsy vs KAPE: When to Use Each
+- [Autopsy vs KAPE: When To Use Each](#-autopsy-vs-kape-when-to-use-each)
+- [Part A: KAPE (Kroll Artifact Parser & Extractor)](#-part-a-kape-kroll-artifact-parser--extractor)
+- [Part B: Autopsy](#️-part-b-autopsy)
+- [See Also](#-see-also)
+
+## 🎯 Autopsy vs KAPE: When To Use Each
 
 | Scenario | Tool | Reason |
 |----------|------|--------|
@@ -44,9 +52,9 @@ Together, these tools support targeted artifact triage and deeper image or logic
 *Conceptual workflows. KAPE collects selected artifacts; it does not create a complete disk image. Live collection can change the source depending on how tools, temporary files, and destinations are configured.*
 
 Autopsy supports multiple source types, while its selected ingest modules determine which content is analyzed. Logical-file sources do not include unallocated space. See the [Autopsy data-source documentation](https://www.sleuthkit.org/autopsy/docs/user-docs/4.8.0/ds_page.html) and [ingest-module documentation](https://www.sleuthkit.org/autopsy/docs/user-docs/4.8.0/ingest_page.html).
----
 
-## Part A: KAPE (Kroll Artifact Parser and Extractor)
+<a id="part-a-kape-kroll-artifact-parser-and-extractor"></a>
+## 🧾 Part A: KAPE (Kroll Artifact Parser & Extractor)
 
 ### 📋 KAPE Overview
 
@@ -69,14 +77,15 @@ KAPE is a triage tool designed to:
 
 ### 📥 KAPE Installation
 
-#### Step 1: Confirm permission, then download KAPE
+#### Step 1: Confirm Permission, Then Download KAPE
 
 > [!IMPORTANT]
 > **Check Kroll's current license before using KAPE.** As checked November 25, 2026, Kroll says free use is available to government agencies, for education/research, and for internal company use; it is **not available for commercial use on a third-party network or as part of a paid engagement**. If the planned use is outside those stated categories, do not proceed unless Kroll's current terms or a separate written license authorize it. This repository is not a substitute for reviewing the [current KAPE End User License Agreement](https://www.kroll.com/en/kape-license-agreement).
 
 - [Kroll KAPE usage and download page](https://www.kroll.com/en/services/cyber/reactive-services/kroll-artifact-parser-and-extractor-kape)
 
-#### Step 2: Extract and Organize
+<a id="step-2-extract-and-organize"></a>
+#### Step 2: Extract & Organize
 
 ```powershell
 # Extract to a dedicated folder
@@ -90,7 +99,8 @@ Expand-Archive -Path "kape.zip" -DestinationPath "C:\Tools\KAPE"
 # └── Documentation\
 ```
 
-#### Step 3: Update Targets and Modules
+<a id="step-3-update-targets-and-modules"></a>
+#### Step 3: Update Targets & Modules
 
 KAPE uses community-maintained targets and modules. The built-in way to refresh them is `kape.exe --sync` (or **Sync with GitHub** in gkape), which updates Target and Module configurations from the KapeFiles repository ([KAPE docs: Getting started](https://github.com/EricZimmerman/KapeDocs/blob/master/Pages/2.-Getting-started.md)). Manual alternative:
 
@@ -142,7 +152,7 @@ Targets:
         Recursive: false
 ```
 
-#### Essential Targets for IR
+#### Essential Targets For IR
 
 | Target | What It Collects |
 |--------|------------------|
@@ -218,7 +228,7 @@ Targets:
 .\kape.exe --tsource C: --tdest E:\Cases\Case001\Collection --target EventLogs,RegistryHives,Prefetch,Amcache
 ```
 
-#### Example 6: Collect from Mounted Image
+#### Example 6: Collect From Mounted Image
 
 ```powershell
 # Mount forensic image as E:
@@ -255,7 +265,7 @@ Processors:
         ExportFormat: csv
 ```
 
-#### Essential Modules for IR
+#### Essential Modules For IR
 
 | Module | What It Processes |
 |--------|-------------------|
@@ -292,7 +302,7 @@ Processors:
 .\kape.exe --msource <source> --mdest <destination> --module <module_name>
 ```
 
-#### Example 1: Process All with EZParser
+#### Example 1: Process All With EZParser
 
 ```powershell
 .\kape.exe --msource E:\Cases\Case001\Collection --mdest E:\Cases\Case001\Parsed --module !EZParser
@@ -364,9 +374,8 @@ KAPE includes a GUI for easier use:
 3. **Options:** VSS, VHDX creation, flush settings
 4. **Command Preview:** See the command before running
 
----
-
-## Part B: Autopsy
+<a id="part-b-autopsy"></a>
+## 🗂️ Part B: Autopsy
 
 ### 📋 Autopsy Overview
 
@@ -405,7 +414,7 @@ For large cases, increase Java heap:
 
 ---
 
-### 🆕 Creating a New Case
+### 🆕 Creating A New Case
 
 #### Step 1: Start Autopsy
 
@@ -460,7 +469,7 @@ Launch Autopsy and select **Create New Case**
 
 Ingest modules automatically analyze data as it's added.
 
-#### Essential Modules for IR
+#### Essential Modules For IR
 
 | Module | Purpose | Enable? |
 |--------|---------|---------|
@@ -646,7 +655,8 @@ Autopsy has no built-in "Search Online"/VirusTotal context-menu action. Copy the
 
 ---
 
-### 🏷️ Tagging and Bookmarking
+<a id="️-tagging-and-bookmarking"></a>
+### 🏷️ Tagging & Bookmarking
 
 #### Create Tags
 
@@ -892,7 +902,7 @@ Other actions (keyword search, tagging with other tags, report generation) are r
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-### Adjacent PNWC recovery workflow — separate from forensics
+### Adjacent PNWC Recovery Workflow — Separate From Forensics
 
 [PNWC Fix-DriveAccess](https://github.com/Pnwcomputers/Fix-DriveAccess) helps technicians assess and rescue customer data from Windows volumes with orphaned file-owner SIDs and inaccessible ACLs. Its read-only assessment and copy-to-another-volume approach are useful for a **consented repair/recovery job**, but this is **not forensic acquisition**: ownership/permission repair writes metadata to the source and can alter evidence. For investigations, acquire and verify a protected image before applying any ACL changes, follow chain-of-custody procedures and never mistake NTFS permissions for BitLocker decryption.
 
@@ -901,6 +911,13 @@ Other actions (keyword search, tagging with other tags, report generation) are r
 - [../Memory/volatility_cheatsheet.md](../Memory/volatility_cheatsheet.md) - Memory forensics to pair with disk analysis
 - [../LiveData/live_data_collection.md](../LiveData/live_data_collection.md) - Live response before disk imaging
 - [../../SIEM/splunk.md](../../SIEM/splunk.md) - SIEM for correlating disk forensics findings
+
+## 📎 See Also
+
+- [Drive Assessment & Forensic Write Blocking](drive-assessment-write-blocking.md)
+- [Volatility 3 Memory Forensics Guide](../Memory/volatility_cheatsheet.md)
+- [Live Response Collection Guide](../LiveData/live_data_collection.md)
+- [Splunk SIEM Deployment Guide](../../SIEM/splunk.md)
 
 ---
 

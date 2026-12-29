@@ -1,11 +1,6 @@
-<a id="top"></a>
-
 # 📋 07 — Quick Reference Card
 
-**Reference index and audit status:** [Reviewed cheat sheets and references](../../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
-
-> [!NOTE]
-> **Selected formula and usage audit: October 31, 2026.** Numeric values are rounded; dynamic range, resonance, calibration and band limits depend on exact NanoVNA hardware, clones, firmware and test fixtures. Do not assume a calibration at one sweep range is valid across arbitrary spans. See the [NanoVNA index](./README.md) and [calibration procedures](./03-calibration.md) for required prerequisites.
+<a id="top"></a>
 
 <div align="center">
 
@@ -19,7 +14,12 @@
 
 </div>
 
----
+**Reference index and audit status:** [Reviewed cheat sheets and references](../../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md).
+
+**⚡ Jump to:** [Troubleshooting Flowchart](#-troubleshooting-flowchart) · [Display Format Quick Pick](#-display-format-quick-pick)
+
+> [!NOTE]
+> **Selected formula and usage audit: October 31, 2026.** Numeric values are rounded; dynamic range, resonance, calibration and band limits depend on exact NanoVNA hardware, clones, firmware and test fixtures. Do not assume a calibration at one sweep range is valid across arbitrary spans. See the [NanoVNA index](./README.md) and [calibration procedures](./03-calibration.md) for required prerequisites.
 
 [← NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
@@ -27,44 +27,34 @@
 
 Provide a compact companion to the detailed measurement chapters.
 
-## ⚙️ Function
-
-Collect checklists, conversion tables, formulas, presets, and troubleshooting references.
-
-## 🏆 Goal
-
-Find the relevant operating reminder quickly during a measurement session.
+Print this. Tape it inside the case lid.
 
 ## 📋 When To Use
 
 - Working at the bench or reviewing the field checklist.
 - Looking up a formula, marker operation, or display format.
 
----
-
 ## 📑 Table Of Contents
 
-- [Pre-flight (every measurement)](#pre-flight-every-measurement)
-- [The 90-second calibration](#the-90-second-calibration)
-- [VSWR ↔ reflection ↔ reflected power](#vswr--reflection--reflected-power)
-- [Smith chart — instant diagnosis](#smith-chart--instant-diagnosis)
-- [Key formulas](#key-formulas)
-- [Velocity factors](#velocity-factors)
-- [Band presets](#band-presets)
-- [Troubleshooting flowchart](#troubleshooting-flowchart)
-- [Stop and diagnose before trimming if…](#stop-and-diagnose-before-trimming-if)
-- [Display format quick pick](#display-format-quick-pick)
-- [Marker operations](#marker-operations)
-- [Dynamic range by band](#dynamic-range-by-band)
-- [Things that kill the instrument](#things-that-kill-the-instrument)
+- [Pre-Flight (Every Measurement)](#-pre-flight-every-measurement)
+- [The 90-second Calibration](#️-the-90-second-calibration)
+- [VSWR ↔ Reflection ↔ Reflected Power](#-vswr--reflection--reflected-power)
+- [Smith Chart — Instant Diagnosis](#-smith-chart--instant-diagnosis)
+- [Key Formulas](#-key-formulas)
+- [Velocity Factors](#-velocity-factors)
+- [Band Presets](#-band-presets)
+- [Troubleshooting Flowchart](#-troubleshooting-flowchart)
+- [Stop & Diagnose Before Trimming If…](#-stop--diagnose-before-trimming-if)
+- [Display Format Quick Pick](#-display-format-quick-pick)
+- [Marker Operations](#-marker-operations)
+- [Dynamic Range By Band](#-dynamic-range-by-band)
+- [Things That Kill The Instrument](#-things-that-kill-the-instrument)
+- [Function](#️-function)
+- [Goal](#-goal)
+- [See Also](#-see-also)
 
----
-
-Print this. Tape it inside the case lid.
-
----
-
-## Pre-flight (every measurement)
+<a id="pre-flight-every-measurement"></a>
+## 📊 Pre-Flight (Every Measurement)
 
 ```
 □ Radio physically DISCONNECTED
@@ -79,9 +69,8 @@ Print this. Tape it inside the case lid.
 **Max input: +10 dBm (community figure, no verified spec). That is 1/100 W.
 Any transmitter, any power, destroys the front end.**
 
----
-
-## The 90-second calibration
+<a id="the-90-second-calibration"></a>
+## ⚙️ The 90-second Calibration
 
 ```
 1.  STIMULUS → START / STOP
@@ -96,9 +85,8 @@ Any transmitter, any power, destroys the front end.**
 10. Compare a check device against its expected response
 ```
 
----
-
-## VSWR ↔ reflection ↔ reflected power
+<a id="vswr--reflection--reflected-power"></a>
+## 📡 VSWR ↔ Reflection ↔ Reflected Power
 
 **Sign convention:** the screen's S11 LOGMAG is **negative** (more negative =
 better). Return loss quoted positively is the same number flipped (larger =
@@ -120,9 +108,8 @@ better). `S11 LOGMAG = −(return loss)`. Never say "−20 dB return loss."
 > `SEARCH → MINIMUM` finds the best match on **SWR or LOGMAG**. If your display
 > plots positive return loss, the best match is a **MAXIMUM**.
 
----
-
-## Smith chart — instant diagnosis
+<a id="smith-chart--instant-diagnosis"></a>
+## 🩹 Smith Chart — Instant Diagnosis
 
 ```
          INDUCTIVE  (+jX)  →  diagnose: may be too long for simple resonant wire
@@ -137,9 +124,8 @@ SHORT│          ● 50Ω         │OPEN
   Right of center on centerline → R > 50Ω, needs step-down
 ```
 
----
-
-## Key formulas
+<a id="key-formulas"></a>
+## 🔑 Key Formulas
 
 ```
 Γ          = (Z − 50) / (Z + 50)
@@ -184,9 +170,8 @@ TDR, sweep bandwidth B and step Δf, c = 299,792,458 m/s:
   distance from round trip   = VF × c × t / 2
 ```
 
----
-
-## Velocity factors
+<a id="velocity-factors"></a>
+## 📡 Velocity Factors
 
 | Cable / Construction | Approximate VF |
 |---|---:|
@@ -200,9 +185,8 @@ TDR, sweep bandwidth B and step Δf, c = 299,792,458 m/s:
 | Hardline | 0.88 |
 | Ladder line | 0.90–0.95 |
 
----
-
-## Band presets
+<a id="band-presets"></a>
+## 📡 Band Presets
 
 λ/4 uses the practical constant (71.3/f). **Start long.**
 
@@ -228,9 +212,8 @@ TDR, sweep bandwidth B and step Δf, c = 299,792,458 m/s:
 > Sweep spans are measurement suggestions, **not band-allocation statements**.
 > Recalibrate after narrowing.
 
----
-
-## Troubleshooting flowchart
+<a id="troubleshooting-flowchart"></a>
+## 🩹 Troubleshooting Flowchart
 
 ```
 Sweep looks wrong
@@ -270,9 +253,8 @@ Sweep looks wrong
                                       match on a 50 Ω instrument. Don't "fix" it.
 ```
 
----
-
-## Stop and diagnose before trimming if…
+<a id="stop-and-diagnose-before-trimming-if"></a>
+## 🩹 Stop & Diagnose Before Trimming If…
 
 ```
 ✗ The calibration load does not read correctly
@@ -283,9 +265,8 @@ Sweep looks wrong
 ✗ A complex antenna has no documented adjustment method
 ```
 
----
-
-## Display format quick pick
+<a id="display-format-quick-pick"></a>
+## ⚡ Display Format Quick Pick
 
 | I want to… | Use |
 |---|---|
@@ -298,9 +279,8 @@ Sweep looks wrong
 | Match cable lengths | **CH1 PHASE** |
 | Find a cable fault | **TRANSFORM → LOW PASS IMPULSE** |
 
----
-
-## Marker operations
+<a id="marker-operations"></a>
+## 🔄 Marker Operations
 
 ```
 MARKER → SEARCH → MINIMUM      drop marker on the SWR/RL minimum
@@ -312,9 +292,8 @@ MARKER → OPERATIONS → →EDELAY  auto-set electrical delay from marker
 MARKER → SELECT → DELTA        show differences between markers
 ```
 
----
-
-## Dynamic range by band
+<a id="dynamic-range-by-band"></a>
+## 📡 Dynamic Range By Band
 
 | Range | Usable range | Notes |
 |---|---|---|
@@ -326,9 +305,8 @@ MARKER → SELECT → DELTA        show differences between markers
 
 **These units do not usefully cover 2.4 GHz Wi-Fi/BLE or 5 GHz.**
 
----
-
-## Things that kill the instrument
+<a id="things-that-kill-the-instrument"></a>
+## 🔌 Things That Kill The Instrument
 
 ```
 ✗ Transmitting into it (any power)
@@ -352,6 +330,22 @@ More: [worked examples](09-worked-examples-by-band.md) · [special antenna types
 [↑ Back to Top](#top) · [NanoVNA Index](README.md) · [SDR & RF](../README.md)
 
 </div>
+
+## ⚙️ Function
+
+Collect checklists, conversion tables, formulas, presets, and troubleshooting references.
+
+## 🏆 Goal
+
+Find the relevant operating reminder quickly during a measurement session.
+
+## 📎 See Also
+
+- [03 — Calibration & Reference Planes](03-calibration.md)
+- [06 — Cables, Filters & Other Measurements](06-cables-filters-other-uses.md)
+- [08 — PC Software, Data Export & Firmware](08-pc-software-and-firmware.md)
+- [09 — Worked Tuning Examples By Band](09-worked-examples-by-band.md)
+- [10 — Antenna Types & Special Cases](10-antenna-types-and-special-cases.md)
 
 ---
 

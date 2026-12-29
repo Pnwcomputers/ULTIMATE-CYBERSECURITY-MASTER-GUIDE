@@ -1,46 +1,48 @@
 # 🟩 GCP Security
 
+**Source and visual review:** November 20, 2026. Reviewed this guide and its three existing conceptual diagrams. No cloud enumeration, impersonation, policy modification, or log export was performed.
+
 > [!CAUTION]
 > **Authorized use only.** The techniques below are for authorized assessment,
 > education, and defensive research. Test only GCP projects/organizations you own
 > or have **explicit written permission** to assess. Google's [Cloud Security FAQ](https://support.google.com/cloud/answer/6262505) says prior notification is not required for testing your own Cloud Platform infrastructure; this does not authorize testing other customers or override the
 > [Acceptable Use Policy](https://cloud.google.com/terms/aup). See [LEGAL.md](../LEGAL.md).
 
-**Source and visual review:** November 20, 2026. Reviewed this guide and its three existing conceptual diagrams. No cloud enumeration, impersonation, policy modification, or log export was performed.
-
 ## 🎯 Purpose
+
 Google Cloud Platform security reference - the IAM and service-account model, the
 recurring privilege-escalation paths, assessment tooling, and hardening.
 
 ## ⚙️ Function
+
 Covers GCP IAM (principals, roles, bindings), service accounts and impersonation,
 common privilege-escalation primitives, storage exposure, assessment tooling
 (Prowler, ScoutSuite), and the hardening/detection baseline (Security Command
 Center, Cloud Audit Logs, Organization Policy).
 
 ## 🏆 Goal
+
 Let a reader assess a GCP project/org and recommend concrete hardening mapped to
 GCP-native controls and the CIS Google Cloud Benchmark.
 
 ## 📋 When To Use
+
 - Authorized review or penetration test of a GCP project or organization
 - Looking up service-account impersonation / IAM privesc paths
 - Building a GCP hardening and monitoring baseline
 
----
-
 ## 📑 Table Of Contents
 
-- [IAM & Service Accounts](#iam--service-accounts)
-- [Privilege Escalation Paths](#privilege-escalation-paths)
-- [Storage & Metadata Exposure](#storage--metadata-exposure)
-- [Enumeration & Assessment](#enumeration--assessment)
-- [Hardening & Detection](#hardening--detection)
+- [IAM & Service Accounts](#-iam--service-accounts)
+- [Privilege Escalation Paths](#-privilege-escalation-paths)
+- [Storage & Metadata Exposure](#-storage--metadata-exposure)
+- [Enumeration & Assessment](#-enumeration--assessment)
+- [Hardening & Detection](#-hardening--detection)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## IAM & Service Accounts
+<a id="iam--service-accounts"></a>
+## 🔑 IAM & Service Accounts
 
 IAM allow policies bind **principals** to **roles** on a **resource**. Review
 organization/folder ancestors as well as project and resource policies.
@@ -61,9 +63,8 @@ scope; custom does not automatically mean least privilege.
 
 **See also:** Workspace/Cloud Identity users, super-admin protection and 2-Step Verification are covered in [Identity lifecycle and privileged access](Identity/identity-lifecycle-and-privileged-access.md) and [Phishing-resistant authentication](Identity/phishing-resistant-authentication.md); Workload Identity Federation attribute conditions in [Conditional Access and workload identities](Identity/conditional-access-and-workload-identities.md). This section stays canonical for resource IAM and service-account privilege paths.
 
----
-
-## Privilege Escalation Paths
+<a id="privilege-escalation-paths"></a>
+## 🚨 Privilege Escalation Paths
 
 ![Attaching a service account to a workload differs from creating short-lived credentials for it](../assets/diagrams/gcp-security-service-account-routes.svg)
 
@@ -83,18 +84,16 @@ a checklist where one matching permission proves compromise. Review necessity
 before changing delegation; policy updates need approved impact and recovery
 plans.
 
----
-
-## Storage & Metadata Exposure
+<a id="storage--metadata-exposure"></a>
+## 🎯 Storage & Metadata Exposure
 
 - **Cloud Storage:** Review IAM and, where still enabled, ACLs. `allUsers` and `allAuthenticatedUsers` are broad principals. [Public access prevention](https://cloud.google.com/storage/docs/public-access-prevention) blocks their public grants, but does not block access through signed URLs.
 - **Uniform bucket-level access:** [This feature disables ACLs in favor of IAM](https://cloud.google.com/storage/docs/uniform-bucket-level-access); it does not by itself make a bucket private. Review ACL-dependent workloads before migration.
 - **Metadata and workload identity:** A compromised application or SSRF path may expose credentials if it can make the required metadata requests. Impact depends on the attached service account and applicable access controls, not hostname reachability alone. Minimize workload privilege and untrusted request paths. See [Compute Engine service-account authorization](https://cloud.google.com/compute/docs/access/service-accounts#authorization).
 - **Encryption keys:** CMEK can meet key-control requirements; it does not replace authorization, exposure review or recovery planning.
 
----
-
-## Enumeration & Assessment
+<a id="enumeration--assessment"></a>
+## 🔍 Enumeration & Assessment
 
 Source-reviewed read examples, not a complete effective-permission assessment:
 
@@ -130,9 +129,9 @@ flowchart LR
 Record failed, denied and skipped checks separately from passing controls.
 Protect identity/policy exports as assessment evidence. No scanner output alone
 establishes exploitability or a secure deployment.
----
 
-## Hardening & Detection
+<a id="hardening--detection"></a>
+## 🚨 Hardening & Detection
 
 - **IAM:** Prefer narrow roles and scopes. Reduce unnecessary service-account attachment, token creation and key administration; user MFA is not a substitute for workload credential protection.
 - **Service-account keys:** Prefer supported keyless workload identity approaches. Verify effective organization-policy constraints and exceptions; blocking new keys does not remediate existing keys. Inventory and retire existing credentials through a planned migration. [Key-management guidance](https://cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys). Disabling or deleting a key does not revoke short-lived credentials already issued from it; see [Token theft and session revocation](Identity/token-theft-and-session-revocation.md).
@@ -172,8 +171,6 @@ alone prove no activity occurred.
 
 IAM audit method names, Workspace login and OAuth token events, and bucket retention are collected in [Identity log sources](Identity/identity-log-sources.md).
 
----
-
 ## 📚 Resources
 
 - [Google Cloud Security Best Practices](https://cloud.google.com/security/best-practices)
@@ -181,10 +178,9 @@ IAM audit method names, Workspace login and OAuth token events, and bucket reten
 - [Prowler](https://github.com/prowler-cloud/prowler) / [ScoutSuite](https://github.com/nccgroup/ScoutSuite)
 - [MITRE ATT&CK Cloud (IaaS)](https://attack.mitre.org/matrices/enterprise/cloud/iaas/)
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Cloud Security section index
 - [aws.md](aws.md) - Amazon Web Services security
 - [azure.md](azure.md) - Microsoft Azure & Entra ID security

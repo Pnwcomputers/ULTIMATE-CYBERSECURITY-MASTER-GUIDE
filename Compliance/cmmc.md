@@ -1,4 +1,4 @@
-# CMMC (Cybersecurity Maturity Model Certification)
+# ⚖️ CMMC (Cybersecurity Maturity Model Certification)
 
 *Part of [Compliance & GRC](./README.md) · [Master Guide](../README.md)*
 
@@ -12,7 +12,8 @@ _Last reviewed: 2026-12-10_
 
 Explain what CMMC requires of Department of Defense (now styled Department of War) contractors and subcontractors, where the rollout stands, and how a small supplier prepares.
 
-## Who It Applies To
+<a id="who-it-applies-to"></a>
+## ⚖️ Who It Applies To
 
 Any company in the defense supply chain, prime or subcontractor, that handles:
 
@@ -21,7 +22,8 @@ Any company in the defense supply chain, prime or subcontractor, that handles:
 
 Contracts solely for commercially available off-the-shelf (COTS) items are excluded.
 
-## The Three Levels
+<a id="the-three-levels"></a>
+## ⚖️ The Three Levels
 
 | Level | Protects | Requirements | How Assessed | Frequency |
 |---|---|---|---|---|
@@ -31,7 +33,8 @@ Contracts solely for commercially available off-the-shelf (COTS) items are exclu
 
 SPRS = Supplier Performance Risk System. A senior official must affirm continuing compliance; inaccurate affirmations create False Claims Act risk.
 
-## Rollout Timeline
+<a id="rollout-timeline"></a>
+## 🕰️ Rollout Timeline
 
 | Phase | Planned Start | What It Adds | Status (December 2026) |
 |---|---|---|---|
@@ -42,7 +45,8 @@ SPRS = Supplier Performance Risk System. A senior official must affirm continuin
 
 Rules: 32 CFR Part 170 (program rule, effective December 2024) and the DFARS acquisition rule at 48 CFR (effective November 10, 2025), which added clause 252.204-7021 ([Cooley](https://www.cooley.com/news/insight/2025/2025-09-25-dod-releases-long-awaited-final-rule-implementing-cybersecurity-maturity-model-certification-contract-clause)).
 
-## How A Small Supplier Prepares
+<a id="how-a-small-supplier-prepares"></a>
+## 💼 How A Small Supplier Prepares
 
 | Step | Action | Related Guide |
 |---|---|---|
@@ -63,14 +67,6 @@ Rules: 32 CFR Part 170 (program rule, effective December 2024) and the DFARS acq
 - Shared accounts; no access reviews
 - Incident reporting: DFARS 252.204-7012 already requires reporting cyber incidents to DoD within **72 hours**
 
-<a id="related-guides"></a>
-## 📎 See Also
-
-- [Compliance Frameworks](./frameworks.md) (NIST SP 800-171 overview)
-- [Small-Business Security Program](../Hardening/small-business-security-program.md)
-- [Vendor & Third-Party Risk](../Hardening/vendor-and-third-party-risk.md)
-- [macOS mSCP baselines include CMMC Level 1 & 2](../Hardening/linux-and-macos-hardening.md#macos-baseline)
-
 <a id="sources"></a>
 ## 📚 References
 
@@ -78,6 +74,14 @@ Rules: 32 CFR Part 170 (program rule, effective December 2024) and the DFARS acq
 - [Cooley: DFARS CMMC final rule and phases (2025)](https://www.cooley.com/news/insight/2025/2025-09-25-dod-releases-long-awaited-final-rule-implementing-cybersecurity-maturity-model-certification-contract-clause)
 - [Holland & Knight: Phase II suspension (July 2026)](https://hklaw.com/en/insights/publications/2026/07/dow-suspends-cmmc-phase-ii-requirements) · [DLA Piper: what the suspension does and does not change](https://www.dlapiper.com/en/insights/publications/2026/08/department-of-war-suspends-cmmc-phase-2-assessment-requirements-top-points) · [SC Media: no new Phase 2 date](https://www.scworld.com/perspective/cmmc-phase-2-suspended-what-defense-contractors-need-to-know)
 - [NIST SP 800-171 Rev. 2](https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final)
+
+<a id="related-guides"></a>
+## 📎 See Also
+
+- [Compliance Frameworks](./frameworks.md) (NIST SP 800-171 overview)
+- [Small-Business Security Program](../Hardening/small-business-security-program.md)
+- [Vendor & Third-Party Risk](../Hardening/vendor-and-third-party-risk.md)
+- [macOS mSCP baselines include CMMC Level 1 & 2](../Hardening/linux-and-macos-hardening.md#macos-baseline)
 
 ---
 

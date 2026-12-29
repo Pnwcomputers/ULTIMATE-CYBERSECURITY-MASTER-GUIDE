@@ -1,14 +1,21 @@
-# Cisco Nexus — NX-OS CLI
+# ⌨️ Cisco Nexus — NX-OS CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet)
+
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Cisco Nexus switches running NX-OS.
 
 Scope: Nexus 9000 NX-OS standalone mode; ACI-managed switches and other Nexus families differ. Documentation-based reference, reviewed 2026-12-11; not executed on devices. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.
 
-## Inspection cheat sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -28,7 +35,8 @@ Scope: Nexus 9000 NX-OS standalone mode; ACI-managed switches and other Nexus fa
 | `show checkpoint summary` | Checkpoint inventory |
 | `show logging logfile` | Logs |
 
-## Configuration model
+<a id="configuration-model"></a>
+## ⚙️ Configuration Model
 
 Configuration changes generally apply immediately; copy running-config startup-config saves them. Features may require explicit enablement; do not enable features during inventory. Check VDC, VRF and vPC peer context. ACI-managed fabric uses its own controller model.
 

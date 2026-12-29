@@ -1,16 +1,19 @@
-
-# Chapter 5: Power Analysis - Practical Techniques
+# 🔋 Chapter 5: Power Analysis - Practical Techniques
 
 ## 🎯 Purpose
+
 A practical overview of authorized power-analysis evaluation, including safe measurement setup, trace provenance, preprocessing limits, CPA interpretation, and leakage testing.
 
 ## ⚙️ Function
+
 Covers target-dependent shunt and probe selection, controlled trace collection, signal-processing cautions, correlation power analysis (CPA), visualization, and Test Vector Leakage Assessment (TVLA).
 
 ## 🏆 Goal
+
 Determine whether a documented implementation leaks information under a defined lab setup, preserve enough evidence to reproduce the result, and report both findings and limits.
 
 ## 📋 When To Use
+
 - Evaluating a cryptographic implementation on owned or explicitly authorized development hardware
 - Planning measurement setup after reviewing the fundamentals in Chapter 2
 - Learning how collection and preprocessing choices affect leakage analysis
@@ -57,7 +60,8 @@ ChipWhisperer hardware and API defaults vary by capture platform, firmware, targ
 
 For an end-to-end example, use the [current ChipWhisperer SCA101 capture notebooks](https://chipwhisperer.readthedocs.io/en/sca101/). Their examples are tied to specified target and capture hardware; adapt only after checking the exact configuration.
 
-### Filtering and Signal Processing
+<a id="filtering-and-signal-processing"></a>
+### Filtering & Signal Processing
 
 Preprocessing can make traces easier to compare, but it can also remove leakage, introduce artifacts, or create misleading correlations. Preserve raw data and record every transformation so results can be reproduced.
 
@@ -85,7 +89,8 @@ A Pearson-correlation peak is a candidate, not standalone confirmation. Review t
 
 Useful review plots include raw trace overlays, candidate correlation over sample position, candidate rank or guessing entropy as traces accumulate, and fixed-versus-random TVLA statistics. Label axes with the actual instrument units and analysis settings. High variance, a large correlation peak, or visual similarity to a published trace does not by itself establish secret leakage.
 
-### Higher-Order Analysis, Profiling, and TVLA
+<a id="higher-order-analysis-profiling-and-tvla"></a>
+### Higher-Order Analysis, Profiling & TVLA
 
 #### Higher-Order Analysis
 
@@ -105,6 +110,7 @@ TVLA assesses a statistical difference under a specific test. It does not direct
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [Chapter4.md](Chapter4.md) - Theory foundation: timing, DPA, CPA, and EM side-channel concepts used in this chapter
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals: target-dependent shunt selection, probe loading, and safe measurement setup
 - [Chapter3.md](Chapter3.md) - Fault injection: a distinct active technique with different measurement and evaluation requirements

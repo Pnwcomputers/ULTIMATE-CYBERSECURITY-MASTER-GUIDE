@@ -8,40 +8,42 @@
 > See [LEGAL.md](../LEGAL.md).
 
 ## 🎯 Purpose
+
 AWS security reference - the IAM model, the recurring misconfigurations, how an
 account is enumerated and escalated in an authorized test, and how to harden and
 monitor it.
 
 ## ⚙️ Function
+
 Covers IAM (users, roles, policies, privilege escalation paths), S3 exposure,
 instance metadata (IMDS), SSRF exposure, and role-credential risk; enumeration and assessment tooling
 (Prowler, ScoutSuite, Pacu), and the hardening/logging baseline (CloudTrail,
 GuardDuty, Security Hub, IAM Access Analyzer).
 
 ## 🏆 Goal
+
 Let a reader assess an AWS account methodically and recommend concrete hardening
 mapped to AWS-native controls and the CIS AWS Benchmark.
 
 ## 📋 When To Use
+
 - Authorized configuration review or penetration test of an AWS account
 - Looking up IAM privilege-escalation paths or S3/IMDS issues
 - Building an AWS hardening and monitoring baseline
 
----
-
 ## 📑 Table Of Contents
 
-- [Identity & Access Management](#identity--access-management)
-- [S3 Storage Exposure](#s3-storage-exposure)
-- [IMDS, SSRF, and Role Credentials](#imds-ssrf-and-role-credentials)
-- [Enumeration & Assessment](#enumeration--assessment)
-- [Privilege Escalation Paths](#privilege-escalation-paths)
-- [Hardening & Detection](#hardening--detection)
+- [Identity & Access Management](#-identity--access-management)
+- [S3 Storage Exposure](#-s3-storage-exposure)
+- [IMDS, SSRF & Role Credentials](#-imds-ssrf--role-credentials)
+- [Enumeration & Assessment](#-enumeration--assessment)
+- [Privilege Escalation Paths](#-privilege-escalation-paths)
+- [Hardening & Detection](#-hardening--detection)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## Identity & Access Management
+<a id="identity--access-management"></a>
+## 🔑 Identity & Access Management
 
 ![Request context and applicable policy types lead to a per-request authorization decision](../assets/diagrams/aws-request-policy-evaluation.svg)
 
@@ -61,9 +63,8 @@ policies, create keys, or pass a privileged role).
 
 **See also:** human identity, root-user protection, IAM Identity Center and emergency access are covered in [Identity lifecycle and privileged access](Identity/identity-lifecycle-and-privileged-access.md); GitHub OIDC trust policies and `AssumeRoleWithWebIdentity` in [Conditional Access and workload identities](Identity/conditional-access-and-workload-identities.md). This section stays canonical for policy evaluation and resource IAM.
 
----
-
-## S3 Storage Exposure
+<a id="s3-storage-exposure"></a>
+## 🎯 S3 Storage Exposure
 
 ![Access controls, stored-data protection and selected logging address separate S3 risks](../assets/diagrams/aws-s3-independent-controls.svg)
 
@@ -76,9 +77,9 @@ policies, create keys, or pass a privileged role).
 - **Protect data at rest:** S3 automatically applies SSE-S3 to new object uploads by default. Choose SSE-KMS where the use case needs customer-managed key controls, and review existing-object requirements separately. Encryption does not prevent an authorized principal from reading data.
 - **Plan recovery deliberately:** Versioning can preserve prior object versions after overwrites or deletes. Enable it where the recovery and retention requirements justify the storage, lifecycle, and data-handling consequences; versioning alone is not a backup or immutable-retention plan.
 - **Select access logging intentionally:** CloudTrail trails and event data stores do not log S3 object-level data events by default, and data events incur charges. Select the required buckets and API operations, then verify delivery, retention, and access to the resulting logs.
----
 
-## IMDS, SSRF, and Role Credentials
+<a id="imds-ssrf-and-role-credentials"></a>
+## 👥 IMDS, SSRF & Role Credentials
 
 ![IMDSv2 session token acquisition precedes token-bearing metadata requests; AWS role credentials are a separate artifact](../assets/diagrams/aws-imdsv2-token-boundary.svg)
 
@@ -103,9 +104,8 @@ This example stops after listing the role name. It does **not** request or displ
 hop limit for the workload network path (AWS recommends `2` for containers), and
 scope instance-role permissions tightly. See [AWS metadata options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html).
 
----
-
-## Enumeration & Assessment
+<a id="enumeration--assessment"></a>
+## 🔍 Enumeration & Assessment
 
 Start with the approved account, regions, services, and collection purpose. Use a dedicated assessment identity with the minimum permissions needed for the selected checks. Confirming the caller identity does not show its effective permissions; listing a user's attached policies omits permissions inherited through groups, roles, resource policies, permission boundaries, session policies, and organization controls.
 
@@ -128,9 +128,9 @@ flowchart LR
 Validate candidate IAM findings against the complete request context and all applicable policy types; AWS's [policy evaluation model](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) describes how these controls interact. Document failed or unavailable checks rather than interpreting missing data as a secure result.
 
 Protect collected account inventory and reports under the engagement's data-handling rules. No account configuration should be changed during discovery unless that change is separately approved and recorded.
----
 
-## Privilege Escalation Paths
+<a id="privilege-escalation-paths"></a>
+## 🚨 Privilege Escalation Paths
 
 Potential privilege-escalation paths depend on resource scope, policy conditions, trust relationships, applicable limits, and additional service permissions. Examples to review:
 
@@ -142,9 +142,8 @@ Potential privilege-escalation paths depend on resource scope, policy conditions
 
 **Assess:** collect identity, resource, trust, session and organization policy evidence for specific candidate actions; a scanner's permission enumeration may be incomplete. **Defend:** restrict privileged actions and `PassRole` to justified targets/conditions. Use boundaries and organization controls where applicable without assuming they grant permissions or cover every principal identically.
 
----
-
-## Hardening & Detection
+<a id="hardening--detection"></a>
+## 🚨 Hardening & Detection
 
 ![CloudTrail event history covers recent regional management events, while selected data events require configured collection and delivery verification](../assets/diagrams/aws-cloudtrail-event-coverage.svg)
 
@@ -171,8 +170,6 @@ as `GetObject` and `PutObject` are data events. [AWS Event history limits](https
   source ranges; avoid exposing management ports to `0.0.0.0/0` or `::/0`.
 - Benchmark against the [CIS AWS Foundations Benchmark](https://www.cisecurity.org/benchmark/amazon_web_services).
 
----
-
 ## 📚 Resources
 
 **Source and visual review:** November 20, 2026. Reviewed this guide and its three existing conceptual diagrams. No AWS API calls, account assessment, scanner execution, or exploit reproduction was performed. Tool versions and deployment-specific policy behavior require separate validation.
@@ -183,10 +180,9 @@ as `GetObject` and `PutObject` are data events. [AWS Event history limits](https
 - [Prowler](https://github.com/prowler-cloud/prowler) / [ScoutSuite](https://github.com/nccgroup/ScoutSuite)
 - [MITRE ATT&CK Cloud (IaaS)](https://attack.mitre.org/matrices/enterprise/cloud/iaas/)
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Cloud Security section index
 - [azure.md](azure.md) - Azure & Entra ID security
 - [gcp.md](gcp.md) - Google Cloud Platform security

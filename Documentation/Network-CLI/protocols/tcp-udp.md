@@ -1,4 +1,4 @@
-# TCP & UDP
+# 🌐 TCP & UDP
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how TCP and UDP carry application traffic, and what to look for in a capture.
 
 The two transport protocols behind almost every application flow. TCP provides ordered, acknowledged delivery; UDP provides ports and a checksum and nothing else.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | TCP | UDP |
 |---|---|---|
@@ -19,7 +26,8 @@ The two transport protocols behind almost every application flow. TCP provides o
 | Connection | Three-way handshake, then acknowledged byte stream | None |
 | Standards | RFC 9293, RFC 7323 (window scale, timestamps), RFC 2018 (SACK) | RFC 768 |
 
-## TCP Header
+<a id="tcp-header"></a>
+## 🌐 TCP Header
 
 ```text
  0                   1                   2                   3
@@ -59,7 +67,8 @@ Client                                  Server
   |-------------------------------------->|
 ```
 
-## UDP Header
+<a id="udp-header"></a>
+## 🌐 UDP Header
 
 ```text
  0                   1                   2                   3
@@ -73,7 +82,8 @@ Client                                  Server
 
 A UDP checksum of zero means "not computed" in IPv4. In IPv6 the checksum is mandatory except for specific tunnel cases.
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -95,7 +105,8 @@ A UDP checksum of zero means "not computed" in IPv4. In IPv6 the checksum is man
 
 Analysis fields are Wireshark's inference from what the capture point saw. Offloading on the capturing host can make outgoing segments look oversized and checksums look wrong; capture on a TAP or SPAN port when that matters.
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - SYN with no SYN-ACK: filtered, no listener behind a silent firewall, or no return route. SYN answered by RST: the host is reachable and nothing is listening, or a device is rejecting on its behalf.
 - Handshake succeeds and then large transfers stall: suspect path MTU. See the [MTU playbook](../troubleshooting/mtu.md).
@@ -110,6 +121,13 @@ Analysis fields are Wireshark's inference from what the capture point saw. Offlo
 - [RFC 7323](https://www.rfc-editor.org/rfc/rfc7323)
 - [Wireshark TCP analysis documentation](https://www.wireshark.org/docs/wsug_html_chunked/ChAdvTCPAnalysis.html)
 - [Wireshark TCP display filter reference](https://www.wireshark.org/docs/dfref/t/tcp.html)
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
+- [MTU & Fragmentation Troubleshooting Playbook](../troubleshooting/mtu.md)
+- [Network Performance Troubleshooting Playbook](../troubleshooting/performance.md)
+- [NAT Troubleshooting Playbook](../troubleshooting/nat.md)
 
 ---
 

@@ -1,10 +1,15 @@
-# Cable Selection, Signal Loss & Run Lengths
+# 🔌 Cable Selection, Signal Loss & Run Lengths
 
-Use this guide when planning a new cable run or troubleshooting a link that works on the bench but fails in the wall, rack or field. Identify the **signal**, **connector at each end**, **performance required**, **installed length**, **power needs** and **environment** first. A cable that clicks into place may carry the wrong signal, lack required power conductors or fail at the target speed.
+**⚡ Jump to:** [7. Field Acceptance Checklist](#-7-field-acceptance-checklist)
 
 [Back to Circuit Design](./README.md#wiring-network-connectors--data-cables) · [Cabling deep reference](../../Cabling/README.md) · [LAN TAPs and packet visibility](../../Documentation/network-taps-and-packet-visibility.md) · [NanoVNA bench guide](../../SDR/nanovna/README.md)
 
-## 1. Choose the link before the cable
+## 🎯 Purpose
+
+Use this guide when planning a new cable run or troubleshooting a link that works on the bench but fails in the wall, rack or field. Identify the **signal**, **connector at each end**, **performance required**, **installed length**, **power needs** and **environment** first. A cable that clicks into place may carry the wrong signal, lack required power conductors or fail at the target speed.
+
+<a id="1-choose-the-link-before-the-cable"></a>
+## 🔀 1. Choose The Link Before The Cable
 
 ![Four cable families: twisted-pair copper solves local data and optional power, fiber solves optical reach and isolation, AV cable is chosen for the exact signal, and RF coax is chosen for impedance and loss at frequency.](../../assets/diagrams/cable-media-selection.svg)
 
@@ -17,14 +22,15 @@ Use this guide when planning a new cable run or troubleshooting a link that work
 | Mic, line or speaker | Balanced mic/line where both endpoints support it; separate speaker cabling for passive speakers | Signal level, pinout, load impedance, conductor size and phantom-power compatibility |
 | Antenna or radio feedline | Impedance-matched coax with the exact connector family | Frequency, attenuation, connector mating, power handling, shielding, route and weather exposure |
 
-### Installation context
+### Installation Context
 
 - **Residential:** Label both ends before closing walls. Home-run network drops to one accessible patch location. Leave a service loop within the cable's bend limits, and consider pull string or conduit for display cables that may need replacement. Wall-rated cable and firestopping requirements depend on the actual pathway.
 - **Commercial:** Record closet, panel, port, faceplate and asset identifiers; certify installed drops and retain results. Confirm separation from electrical systems, pathway rating, firestopping, shield bonding and PoE bundle assumptions with the project designer and local authority. Plenum and riser markings refer to approved installation use, not signal quality; outdoor/wet locations require separately suitable jacket construction.
 - **Server room:** Match approved optics to exact switches and NICs, keep fiber end faces protected, record both ends, leave manageable service slack, and set an alert baseline for optical receive levels and Ethernet errors. Some copper transceiver modules have tighter distance or thermal limits than native copper ports; use the host and module data sheets.
 - **Service and troubleshooting:** Change one item at a time. Start with a labeled known-good short cable, then reintroduce patch leads and the installed pathway. A working link LED is not a certification result.
 
-## 2. Copper Ethernet: Cat 5 through Cat 8, PoE and length
+<a id="2-copper-ethernet-cat-5-through-cat-8-poe-and-length"></a>
+## 🌐 2. Copper Ethernet: Cat 5 Through Cat 8, PoE & Length
 
 | Installed cabling | Practical selection |
 |---|---|
@@ -45,7 +51,8 @@ For normal 100 m structured-cabling examples, plan around **90 m permanent link 
 
 Sources: [ISO/IEC 11801-1 generic premises cabling](https://www.iso.org/standard/66182.html) · [IEEE 2.5/5GBASE-T task force](https://grouper.ieee.org/groups/802/3/bz/) · [Fluke Cat 6 and 10GBASE-T field testing](https://www.flukenetworks.com/knowledge-base/applicationstandards-articles-copper/10gbase-t-field-testing-requirements) · [Fluke Cat 8 cabling fact sheet](https://www.flukenetworks.com/knowledge-base/applicationstandards-articles-copper/category-8-cabling-fact-sheet).
 
-## 3. Fiber, SFP, SFP+, DAC and AOC
+<a id="3-fiber-sfp-sfp-dac-and-aoc"></a>
+## 🔌 3. Fiber, SFP, SFP+, DAC & AOC
 
 **Fiber class and module form factor are different things.** OM3 and OM4 are laser-optimized multimode fiber; OS2 is single-mode cabling. SFP and SFP+ describe pluggable module families, not a universal rate or wavelength. A cage accepting a module physically does not guarantee electrical, software or optical support.
 
@@ -66,9 +73,11 @@ Example only: −4 dBm minimum Tx and −12 dBm receiver sensitivity give an **8
 
 Sources: [Cisco 10GBASE SFP+ optics, media and power ranges](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html) · [Cisco module installation notes](https://www.cisco.com/c/en/us/td/docs/interfaces_modules/transceiver_modules/installation/note/78_15160.html) · [Fiber Optic Association reference](https://www.thefoa.org/tech/ref/contents.html).
 
-## 4. Video, audio and peripheral data
+<a id="4-video-audio-and-peripheral-data"></a>
+## 🗄️ 4. Video, Audio & Peripheral Data
 
-### Video and displays
+<a id="video-and-displays"></a>
+### Video & Displays
 
 | Signal | Typical media | What determines the run |
 |---|---|---|
@@ -82,7 +91,8 @@ Sources: [Cisco 10GBASE SFP+ optics, media and power ranges](https://www.cisco.c
 
 Sources: [HDMI LA cable certification](https://www.hdmi.org/resource/cables) · [VESA certified DisplayPort components](https://vesa.org/displayport-developer/certified-components/) · [HDBaseT Alliance certified extender example](https://products.hdbaset.org/avcat/ctl18927/index.cfm?manufacturer=atlona-technologies&product=at-hdr-ex-100cea-kit) · [Belden SDI distance chart](https://www.belden.com/knowledge-hub/resources/video-distance-chart).
 
-### Audio and peripherals
+<a id="audio-and-peripherals"></a>
+### Audio & Peripherals
 
 - **Balanced analog XLR or TRS:** Useful for mic and line runs through noisy environments because the receiving circuit can reject common-mode interference. Verify that the equipment actually uses balanced wiring; an identical ¼-inch TRS jack may instead carry unbalanced stereo, an insert send/return or another signal. Distinguish mic level, line level and phantom power.
 - **Unbalanced RCA or TS:** Suitable for short local connections where hum and radio interference are controlled. For difficult runs use a suitable balanced interface or isolation transformer. Never lift an electrical safety ground to fix hum.
@@ -92,7 +102,8 @@ Sources: [HDMI LA cable certification](https://www.hdmi.org/resource/cables) · 
 
 Sources: [Rane balanced and unbalanced interconnection](https://www.ranecommercial.com/legacy/note110.html) · [Rane AES3 and S/PDIF interfacing](https://www.ranecommercial.com/legacy/note149.html).
 
-## 5. Radio, antennas, coax and flat-flex assemblies
+<a id="5-radio-antennas-coax-and-flat-flex-assemblies"></a>
+## 🛠️ 5. Radio, Antennas, Coax & Flat-Flex Assemblies
 
 ![Schematic of a board-to-antenna path from micro-coax snap-on through a pigtail to a threaded bulkhead, alongside SMA versus RP-SMA and an unrelated FFC/FPC ZIF socket.](../../assets/diagrams/cable-rf-connectors.svg)
 
@@ -110,7 +121,8 @@ Plan with the exact coax's attenuation at the **highest required frequency** and
 
 Sources: [Times Microwave LMR attenuation tables](https://timesmicrowave.com/wp-content/uploads/2024/04/lmr-complete-guide.pdf) · [Hirose U.FL catalog](https://www.hirose.com/product/download/?distributor=all&lang=en&series=U.FL&type=catalogue) · [I-PEX MHF I](https://www.i-pex.com/product/mhf-I) and [MHF 4](https://www.i-pex.com/product/mhf-4) · [Molex FFC/FPC connector families](https://www.molex.com/en-us/products/connectors/ffc-fpc-connectors).
 
-## 6. Power drop, signal loss and when to amplify
+<a id="6-power-drop-signal-loss-and-when-to-amplify"></a>
+## 🔀 6. Power Drop, Signal Loss & When To Amplify
 
 **Power conductors lose voltage through resistance.** For a single DC supply and return, voltage drop is `I × R_loop`, where loop resistance includes **both** directions and contacts. Dissipation is `I² × R_loop`. Example: 25 m one way, each conductor 0.05 Ω/m, at 0.5 A gives 2.5 Ω round trip, **1.25 V** drop and **0.625 W** cable heat. A nominal 12 V source would give about **10.75 V** at that load, before source tolerance and contact drop. Test at load startup/current peaks; thicker conductors, shorter paths or compliant local power may help. For parallel-pair PoE use the equipment and cable specs instead of applying this single-pair example unchanged.
 
@@ -127,7 +139,8 @@ Sources: [Times Microwave LMR attenuation tables](https://timesmicrowave.com/wp-
 
 An amplifier adds gain and noise; it cannot recover information or signal-to-noise ratio already lost before it. In an overloaded system, signal quality can improve with **less** gain. Active repeaters/regenerators and optical/electrical media converters solve interface problems, not all signal problems. For U.S. cellular boosters, check the current carrier and FCC requirements before purchase or operation; [FCC signal booster guidance and order](https://docs.fcc.gov/public/attachments/FCC-18-35A1.pdf).
 
-## 7. Field acceptance checklist
+<a id="7-field-acceptance-checklist"></a>
+## ✅ 7. Field Acceptance Checklist
 
 1. **Document:** Record endpoint, port, protocol, target mode/speed, expected max length, pathway, rating, installed length, connector and tester used. Photograph labels rather than sensitive rack topology when sharing.
 2. **Inspect:** Check crush points, bend limits, loose latches, wrong adapter direction, connector condition, contamination, incompatible polish and swapped Tx/Rx.
@@ -137,6 +150,11 @@ An amplifier adds gain and noise; it cannot recover information or signal-to-noi
 6. **Label and retain results:** Save test date, technician, equipment and calibration status, cable ID, measured values, pass/fail criteria and corrective actions. For cyber use, prefer approved cables, inventory unexpected adapters, and review the [USB data blocker and write blocker guidance](./README.md#omg-cables-usb-data-blockers--forensic-write-blockers).
 
 > **Design rule:** If the only way a new design works is with an undocumented adapter, a lucky cable or no remaining signal margin, redesign the run before closing the wall.
+
+## 📎 See Also
+
+- [LAN TAPs, Passive & Active Network Taps, SPAN & Packet Visibility](../../Documentation/network-taps-and-packet-visibility.md)
+- [03 — Calibration & Reference Planes](../../SDR/nanovna/03-calibration.md)
 
 ---
 

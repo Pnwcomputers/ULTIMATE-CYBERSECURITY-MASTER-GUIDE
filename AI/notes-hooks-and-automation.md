@@ -1,29 +1,34 @@
-# Notes, Memory, Hooks & Automation in AI Projects
+# 🤖 Notes, Memory, Hooks & Automation In AI Projects
+
+_Last reviewed: 2026-11-24_
+
+**⚡ Jump to:** [Troubleshooting & Audit Checklist](#️-troubleshooting--audit-checklist)
+
+> **Safety rule:** A model's memory or prose is not an access-control system. Hooks, scheduled jobs, webhooks and tool integrations must be permissioned and audited in the host system. Treat external logs, messages, websites and retrieved documents as untrusted data.
 
 **Advanced developer handbook:** [Reusable AI skills & instructions](../Programming/Handbook/reusable-ai-development-skills.md).
 
 **Development resources:** [AI-assisted & self-hosted coding](../Programming/ai-assisted-development.md) · [CLI & development environment setup](../Programming/development-environment.md).
 
-_Last reviewed: 2026-11-24_
+## 🎯 Purpose
 
 This guide explains how to **retain context safely** and **react to events predictably** when using AI assistants, coding agents, cybersecurity workflows, or self-hosted agent frameworks. It covers concepts, implementation, verification, failure handling, and real security operations examples. The mechanisms are not interchangeable: a note records information; a hook executes behavior.
-
-> **Safety rule:** A model's memory or prose is not an access-control system. Hooks, scheduled jobs, webhooks and tool integrations must be permissioned and audited in the host system. Treat external logs, messages, websites and retrieved documents as untrusted data.
 
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-| Topic | Use It To |
-|---|---|
-| [Core Differences](#core-differences) | Choose notes, memories, instructions, skills, hooks, schedules or webhooks correctly |
-| [Notes & Context Management](#notes--context-management) | Record durable facts, status, evidence and decisions without losing provenance |
-| [Hooks, Triggers & Execution](#hooks-triggers--execution) | Understand events, handlers, inputs, outputs and safety boundaries |
-| [Build a Git Pre-Commit Hook](#build-a-git-pre-commit-hook) | Implement and test a real, low-risk local hook |
-| [AI Agent Hook Examples](#ai-agent-hook-examples) | Configure Claude Code or OpenClaw without confusing their hook systems |
-| [End-to-End Security Workflow](#end-to-end-security-workflow) | Combine notes, milestones and event handling in an authorized SOC-style lab |
-| [Troubleshooting & Audit Checklist](#troubleshooting--audit-checklist) | Diagnose missing or duplicated actions and protect sensitive data |
+- [Core Differences](#-core-differences): Choose notes, memories, instructions, skills, hooks, schedules or webhooks correctly
+- [Notes & Context Management](#-notes--context-management): Record durable facts, status, evidence and decisions without losing provenance
+- [Hooks, Triggers & Execution](#-hooks-triggers--execution): Understand events, handlers, inputs, outputs and safety boundaries
+- [Build A Git Pre-Commit Hook](#️-build-a-git-pre-commit-hook): Implement and test a real, low-risk local hook
+- [AI Agent Hook Examples](#-ai-agent-hook-examples): Configure Claude Code or OpenClaw without confusing their hook systems
+- [End-to-End Security Workflow](#️-end-to-end-security-workflow): Combine notes, milestones and event handling in an authorized SOC-style lab
+- [Troubleshooting & Audit Checklist](#️-troubleshooting--audit-checklist): Diagnose missing or duplicated actions and protect sensitive data
+- [Further Reading](#-further-reading)
+- [See Also](#-see-also)
 
-## Core Differences
+<a id="core-differences"></a>
+## 🤖 Core Differences
 
 | Mechanism | What It Is | Runs Automatically? | Best Use | Common Mistake |
 |---|---|---|---|---|
@@ -46,9 +51,10 @@ This guide explains how to **retain context safely** and **react to events predi
 
 A hook can record an event, but a recorded event is **not** proof that the requested task succeeded. The task needs its own check, e.g. read back the edited file, inspect the real alert, or test a restored backup.
 
-## Notes & Context Management
+<a id="notes--context-management"></a>
+## 📝 Notes & Context Management
 
-### What Belongs in a Note?
+### What Belongs In A Note?
 
 Use separate files or fields for separate kinds of truth. Examples below are **portable conventions**, not built-in ChatGPT, Claude, OpenClaw or GitHub requirements.
 
@@ -63,7 +69,7 @@ Use separate files or fields for separate kinds of truth. Examples below are **p
 | `HANDOFF.md` | Compact current state, unresolved risks, next safe action | Operator before session ends |
 | `AGENTS.md` | Agent roles, boundaries, tool access and escalation rules | Project owner when policy changes |
 
-#### Step-by-Step: Create a Reliable Project Note
+#### Step-by-Step: Create A Reliable Project Note
 
 1. **Identify the purpose.** Decide whether this is a fact, hypothesis, decision, task, or completed result. Do not mix them silently.
 2. **Record provenance.** Capture source path/event ID, observed time and timezone, software version, relevant asset, and who collected it.
@@ -117,7 +123,8 @@ Before making changes:
 - **Evidence** needs integrity controls appropriate to its sensitivity: access logging, versioning or hashes, retention limits, and restricted storage. Do not put real client evidence in a public repository.
 - **Handoffs** should be short, dated, and clear about what was *not* performed. See [Milestones & Acceptance Criteria](milestones-and-acceptance-criteria.md) for the full resume process.
 
-## Hooks, Triggers & Execution
+<a id="hooks-triggers--execution"></a>
+## 🤖 Hooks, Triggers & Execution
 
 ### Hook Lifecycle
 
@@ -132,7 +139,7 @@ A typical event-driven handler has six elements:
 
 A **pre-action hook** can help enforce a rule; a **post-action hook** cannot retroactively prevent the action that already happened. Hook failures are not uniformly fail-closed. Check each platform's documented semantics.
 
-### Choosing the Trigger
+### Choosing The Trigger
 
 | Trigger Type | Example | Appropriate Action | Important Boundary |
 |---|---|---|---|
@@ -144,7 +151,7 @@ A **pre-action hook** can help enforce a rule; a **post-action hook** cannot ret
 | Every morning | Cron or scheduler | Generate dated health-check summary | Scheduling is **not** a session or tool hook |
 | Before deployment | CI workflow and protected environments | Run tests and require approval | Keep deployment permission outside the model |
 
-### Security Design Before Enabling a Hook
+### Security Design Before Enabling A Hook
 
 - **Document the event contract:** exact event name, payload schema, retry behavior, ordering, timeout, and whether the handler can block actions.
 - **Least privilege:** handler account gets only required files, network access and tools. Use a separate account or sandbox for risky handlers.
@@ -156,11 +163,12 @@ A **pre-action hook** can help enforce a rule; a **post-action hook** cannot ret
 - **Telemetry & failure:** log timestamp, hook version, event ID, outcome and sanitized error; alarm on missed/failed handlers. Set retention limits.
 - **Rollback:** know how to disable the handler and restore the previous state before enabling it.
 
-## Build a Git Pre-Commit Hook
+<a id="build-a-git-pre-commit-hook"></a>
+## 🛠️ Build A Git Pre-Commit Hook
 
 A working local example demonstrates a real hook without granting an AI agent new powers. It checks staged changes for Git-recognized whitespace errors. Run it in a **test repository** first.
 
-### Step 1 — Add a Tracked Hook Script
+### Step 1 — Add A Tracked Hook Script
 
 ```bash
 mkdir -p .githooks
@@ -202,7 +210,8 @@ To disable this local hook path, run `git config --local --unset core.hooksPath`
 
 **Official reference:** [Git githooks documentation](https://git-scm.com/docs/githooks).
 
-## AI Agent Hook Examples
+<a id="ai-agent-hook-examples"></a>
+## 🧪 AI Agent Hook Examples
 
 Hook names, file paths and return values are **platform-specific**. Do not copy a Claude Code configuration into OpenClaw or confuse an OpenClaw internal hook with an HTTP webhook.
 
@@ -281,7 +290,8 @@ Run the enable/disable commands on the Gateway host; they update local configura
 
 Before adopting another tool's hook example, confirm its current documentation supports: the event key, configuration version, handler location, scope (user vs project vs agent), input and output schema, execution identity, block/fail behavior, timeouts, retries, and enable/disable commands. **Never extrapolate hooks support from a product's ability to run tasks, access files or remember context.**
 
-## End-to-End Security Workflow
+<a id="end-to-end-security-workflow"></a>
+## 🛡️ End-to-End Security Workflow
 
 **Scenario:** An authorized, synthetic Wazuh alert in a lab needs triage. The AI may summarize data and draft a response, but must not quarantine endpoints, change firewall rules or message a client without approval.
 
@@ -298,7 +308,8 @@ For a production integration, additionally document HTTP authentication, TLS, ev
 
 For a complete, measurable phase plan, see [Milestones & Acceptance Criteria](milestones-and-acceptance-criteria.md); for Wazuh procedures see [Wazuh & Honeypot Integration](../PlayBooks/assessment-service-integration-map.md) and the relevant repository detection/response sections.
 
-## Troubleshooting & Audit Checklist
+<a id="troubleshooting--audit-checklist"></a>
+## ☑️ Troubleshooting & Audit Checklist
 
 | Symptom | Verify First | Typical Fix |
 |---|---|---|
@@ -324,7 +335,8 @@ For a complete, measurable phase plan, see [Milestones & Acceptance Criteria](mi
 - [ ] Independent check confirms intended state, not merely hook execution
 - [ ] Retention, ownership and escalation documented
 
-## Further Reading
+<a id="further-reading"></a>
+## 📚 Further Reading
 
 | Guide | Why It Matters |
 |---|---|
@@ -335,6 +347,14 @@ For a complete, measurable phase plan, see [Milestones & Acceptance Criteria](mi
 | [Verification & AI Audits](verification-and-ai-audits.md) | Challenge unsupported claims and validate tool actions |
 | [Workspaces, Notebooks & Assistants](ai-workspaces-notebooks-and-assistants.md) | Decide how context and files should be organized |
 | [OpenClaw Configuration](OpenClaw/agent_skill_config.md) | Example OpenClaw agent operations and corrected hook guidance |
+
+## 📎 See Also
+
+- [Reusable AI Skills, Prompts & Project Instructions](../Programming/Handbook/reusable-ai-development-skills.md)
+- [AI-Assisted & Self-Hosted Coding Workflows](../Programming/ai-assisted-development.md)
+- [CLI & Reproducible Development Environments](../Programming/development-environment.md)
+- [AI Project Milestones, Acceptance Criteria & Evidence-Driven Progress](milestones-and-acceptance-criteria.md)
+- [PNWC Staged Security Assessment: Integration Blueprint](../PlayBooks/assessment-service-integration-map.md)
 
 ---
 

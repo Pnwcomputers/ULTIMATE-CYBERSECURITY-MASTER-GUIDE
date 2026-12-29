@@ -1,7 +1,5 @@
 # 🔍 Ghidra Master Guide
 
-Last reviewed: 2026-11-24
-
 *Part of the [Reverse Engineering section](./README.md) · [Master Index](../README.md)*
 
 > [!CAUTION]
@@ -32,49 +30,49 @@ SRE practice. It is not a reproduction of any commercial book.
 > lists **Ghidra 12.2** as the latest public release. Its tagged [Getting Started guide](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/GhidraDocs/GettingStarted.md)
 > requires a **64-bit Java 25 Runtime and Development Kit**. Requirements can change between releases; follow the Getting Started file bundled with the exact archive you install.
 
----
+Last reviewed: 2026-11-24
 
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-- [Part I: Getting Started](#part-i-getting-started)
-  - [Chapter 1: Introduction to Disassembly](#chapter-1-introduction-to-disassembly)
-  - [Chapter 2: Reversing and Disassembly Tools](#chapter-2-reversing-and-disassembly-tools)
+- [Part I: Getting Started](#️-part-i-getting-started)
+  - [Chapter 1: Introduction To Disassembly](#chapter-1-introduction-to-disassembly)
+  - [Chapter 2: Reversing & Disassembly Tools](#chapter-2-reversing--disassembly-tools)
   - [Chapter 3: Meet Ghidra](#chapter-3-meet-ghidra)
-- [Part II: Basic Ghidra Usage](#part-ii-basic-ghidra-usage)
+- [Part II: Basic Ghidra Usage](#-part-ii-basic-ghidra-usage)
   - [Chapter 4: Beginning Your Analysis](#chapter-4-beginning-your-analysis)
   - [Chapter 5: Exploring Ghidra's Data Displays](#chapter-5-exploring-ghidras-data-displays)
-  - [Chapter 6: Making Sense of a Disassembly](#chapter-6-making-sense-of-a-disassembly)
-  - [Chapter 7: Refining a Disassembly](#chapter-7-refining-a-disassembly)
-  - [Chapter 8: Working with Data Types and Data Structures](#chapter-8-working-with-data-types-and-data-structures)
+  - [Chapter 6: Making Sense Of A Disassembly](#chapter-6-making-sense-of-a-disassembly)
+  - [Chapter 7: Refining A Disassembly](#chapter-7-refining-a-disassembly)
+  - [Chapter 8: Working With Data Types & Data Structures](#chapter-8-working-with-data-types--data-structures)
   - [Chapter 9: Understanding Cross-References](#chapter-9-understanding-cross-references)
   - [Chapter 10: Using Graph Views](#chapter-10-using-graph-views)
-- [Part III: Customizing and Extending Ghidra](#part-iii-customizing-and-extending-ghidra)
+- [Part III: Customizing & Extending Ghidra](#️-part-iii-customizing--extending-ghidra)
   - [Chapter 11: Using Ghidra Collaboratively](#chapter-11-using-ghidra-collaboratively)
   - [Chapter 12: Customizing Ghidra](#chapter-12-customizing-ghidra)
   - [Chapter 13: Extending Ghidra's Worldview](#chapter-13-extending-ghidras-worldview)
-  - [Chapter 14: Basic Scripting with Ghidra and PyGhidra](#chapter-14-basic-scripting-with-ghidra-and-pyghidra)
-  - [Chapter 15: Integrated Scripting with Eclipse and GhidraDev](#chapter-15-integrated-scripting-with-eclipse-and-ghidradev)
-  - [Chapter 16: Running Ghidra in Headless Mode](#chapter-16-running-ghidra-in-headless-mode)
-- [Part IV: A Deeper Dive](#part-iv-a-deeper-dive)
+  - [Chapter 14: Basic Scripting With Ghidra & PyGhidra](#chapter-14-basic-scripting-with-ghidra--pyghidra)
+  - [Chapter 15: Integrated Scripting With Eclipse & GhidraDev](#chapter-15-integrated-scripting-with-eclipse--ghidradev)
+  - [Chapter 16: Running Ghidra In Headless Mode](#chapter-16-running-ghidra-in-headless-mode)
+- [Part IV: A Deeper Dive](#️-part-iv-a-deeper-dive)
   - [Chapter 17: Loaders](#chapter-17-loaders)
   - [Chapter 18: Processors](#chapter-18-processors)
   - [Chapter 19: The Decompiler](#chapter-19-the-decompiler)
   - [Chapter 20: Compiler Variations](#chapter-20-compiler-variations)
-- [Part V: Real-World Applications](#part-v-real-world-applications)
-  - [Chapter 21: Obfuscation and Emulation](#chapter-21-obfuscation-and-emulation)
+- [Part V: Real-World Applications](#️-part-v-real-world-applications)
+  - [Chapter 21: Obfuscation & Emulation](#chapter-21-obfuscation--emulation)
   - [Chapter 22: Patching Binaries](#chapter-22-patching-binaries)
-  - [Chapter 23: BSim and Other Comparison Tools](#chapter-23-bsim-and-other-comparison-tools)
-- [Appendix: Ghidra for IDA Users](#appendix-ghidra-for-ida-users)
+  - [Chapter 23: BSim & Other Comparison Tools](#chapter-23-bsim--other-comparison-tools)
+- [Appendix: Ghidra For IDA Users](#️-appendix-ghidra-for-ida-users)
 - [References](#-references)
+- [See Also](#-see-also)
 
----
+<a id="part-i-getting-started"></a>
+## 🗂️ Part I: Getting Started
 
-# Part I: Getting Started
+### Chapter 1: Introduction To Disassembly
 
-## Chapter 1: Introduction to Disassembly
-
-### What a binary actually is
+#### What A Binary Actually Is
 
 A compiler and linker turn source into a container: headers, sections or segments,
 symbols (sometimes stripped), relocations, imports/exports, and raw bytes. The CPU
@@ -85,7 +83,7 @@ Disassembly is the reconstruction of *possible* instructions from those bytes.
 Decompilation is a later reconstruction of *possible* C-like control flow and data
 flow. Both are hypotheses. Your job is to test them.
 
-### Why analysts disassemble
+#### Why Analysts Disassemble
 
 Typical authorized reasons:
 
@@ -97,7 +95,7 @@ Typical authorized reasons:
 | Compiler / toolchain validation | Did the compiler emit what the language rules promised? |
 | Crash / debug analysis | What was executing at this RIP/PC? |
 
-### Two classical algorithms
+#### Two Classical Algorithms
 
 **Linear sweep** walks the file from a start offset, decoding the next instruction
 after the previous one. Fast. Fragile when data sits between code, when the ISA is
@@ -116,7 +114,7 @@ and more). Think of auto-analysis as "a strong first hypothesis," not a verdict.
 
 *Original conceptual analysis workflow, based on the [Ghidra project](https://github.com/NationalSecurityAgency/ghidra) and [Getting Started documentation](https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/GettingStarted.md). A decompiler result is a hypothesis, not recovered source code or confirmation that a function executed.*
 
-### The unit of work
+#### The Unit Of Work
 
 You will constantly move between four layers:
 
@@ -127,7 +125,7 @@ You will constantly move between four layers:
 
 If a listing looks wrong, ask which layer is lying.
 
-### Checkpoint
+#### Checkpoint
 
 - If two adjacent bytes can be a 2-byte instruction *or* the end of one instruction
   plus the start of another, which algorithm is more likely to pick the wrong split?
@@ -135,12 +133,13 @@ If a listing looks wrong, ask which layer is lying.
 
 ---
 
-## Chapter 2: Reversing and Disassembly Tools
+<a id="chapter-2-reversing-and-disassembly-tools"></a>
+### Chapter 2: Reversing & Disassembly Tools
 
 Ghidra is not the whole lab. Use cheap, specialized tools first so you know what
 you are importing.
 
-### Classification (what is this file?)
+#### Classification (What Is This File?)
 
 ```bash
 file ./sample
@@ -155,7 +154,7 @@ readelf -S ./sample
 `file` uses magic bytes. It can be wrong on packed or truncated samples. Treat it
 as a hint.
 
-### Inventory (what is inside?)
+#### Inventory (What Is Inside?)
 
 ```bash
 strings -a -n 8 ./sample | less
@@ -174,7 +173,8 @@ dumpbin /exports sample.exe
 `c++filt` (or `llvm-cxxfilt`) recovers readable names from Itanium/MSVC mangling
 when symbols exist.
 
-### Disassemblers and related suites
+<a id="disassemblers-and-related-suites"></a>
+#### Disassemblers & Related Suites
 
 | Tool | Strength | Typical use |
 | --- | --- | --- |
@@ -185,7 +185,7 @@ when symbols exist.
 | Capstone / Keystone | Libraries, not full SRE suites | Custom tooling |
 | objdump / llvm-objdump | Everywhere | Quick sanity check |
 
-### A sane intake order
+#### A Sane Intake Order
 
 1. Hash and store the original (`sha256sum`). Never analyze the only copy.
 2. Classify format and architecture.
@@ -193,7 +193,7 @@ when symbols exist.
 4. Extract strings and imports. Many questions die here.
 5. Only then open Ghidra.
 
-### Checkpoint
+#### Checkpoint
 
 - `objdump -d` and Ghidra disagree on where a function ends. Which one should you
   distrust first, and what evidence would settle it?
@@ -201,9 +201,9 @@ when symbols exist.
 
 ---
 
-## Chapter 3: Meet Ghidra
+### Chapter 3: Meet Ghidra
 
-### What you are installing
+#### What You Are Installing
 
 Ghidra is a Java application plus native components. There is no installer. You
 extract a zip and launch a script.
@@ -212,7 +212,7 @@ Official source: [NationalSecurityAgency/ghidra](https://github.com/NationalSecu
 Download the asset named `ghidra_<version>_PUBLIC_<date>.zip`. The two GitHub
 "Source Code" archives are *not* the release.
 
-### Requirements (verify against *your* zip)
+#### Requirements (Verify Against *Your* Zip)
 
 The table summarizes NSA's [Ghidra 12.2 release](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build)
 and its tagged [Getting Started guide](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/GhidraDocs/GettingStarted.md).
@@ -241,7 +241,7 @@ flowchart LR
 
 The bundled `GettingStarted.md` is authoritative if a later release changes these requirements.
 
-### Install
+#### Install
 
 ```bash
 # Confirm Java *before* you launch
@@ -265,7 +265,7 @@ ghidraRun.bat
 Backup projects before upgrading: copy the `.gpr` file *and* the sibling `.rep`
 directory.
 
-### Layout of an install
+#### Layout Of An Install
 
 | Path | Role |
 | --- | --- |
@@ -279,7 +279,7 @@ directory.
 | `GhidraDocs/` | Getting Started, GhidraClass, help extras |
 | `Extensions/` | Optional / community extensions |
 
-### First launch
+#### First Launch
 
 1. Accept the license.
 2. The **Project Window** opens. Ghidra is project-oriented: nothing is analyzed
@@ -290,26 +290,25 @@ directory.
    **Debugger** is a separate default tool you can import via
    **Tools → Import Default Tools**.
 
-### Support channels
+#### Support Channels
 
 - In-app Help (`Help → Contents`) — the primary reference
 - [GitHub issues](https://github.com/NationalSecurityAgency/ghidra/issues)
 - [ghidra-sre.org](https://ghidra-sre.org) (points at official releases)
 - Built-in `GhidraDocs/GhidraClass` student material
 
-### Checkpoint
+#### Checkpoint
 
 - Why does Ghidra refuse to work without a project?
 - If `ghidraRun` says it cannot find a supported JDK, which two places do you
   check before reinstalling Java?
 
----
+<a id="part-ii-basic-ghidra-usage"></a>
+## 🔄 Part II: Basic Ghidra Usage
 
-# Part II: Basic Ghidra Usage
+### Chapter 4: Beginning Your Analysis
 
-## Chapter 4: Beginning Your Analysis
-
-### Create a project
+#### Create A Project
 
 **File → New Project** (or `Ctrl+N` / `Cmd+N`).
 
@@ -319,7 +318,7 @@ directory.
 Pick a path with no `!` or `^`. Name the project after the engagement, not after
 a single file — projects hold many programs.
 
-### Import a file
+#### Import A File
 
 **File → Import File**, drag-and-drop onto the project window, or `I`.
 
@@ -337,7 +336,8 @@ Options worth knowing:
 - **Add to program** later for overlays
 - Language search if auto-detect picks the 32-bit variant of a 64-bit file
 
-### Open CodeBrowser and analyze
+<a id="open-codebrowser-and-analyze"></a>
+#### Open CodeBrowser & Analyze
 
 Double-click the program in the project tree. CodeBrowser asks whether to
 analyze. First time on a format: **Yes**, then review the analyzer list.
@@ -352,7 +352,7 @@ Useful first-pass discipline:
 Status bar shows busy analyzers. Do not rename aggressively until the first
 full pass finishes.
 
-### The first ten minutes
+#### The First Ten Minutes
 
 1. **Symbol Tree → Imports / Exports / Functions.** What does this program talk to?
 2. **Defined Strings.** Error messages and URLs often name features.
@@ -360,7 +360,7 @@ full pass finishes.
 4. Decompiler on `main`. Does the C look like a real program or like a stub
    that unpacks the rest?
 
-### Checkpoint
+#### Checkpoint
 
 - Auto-detect chose `x86:LE:32` but `file` said `ELF 64-bit`. What breaks if you
   proceed anyway?
@@ -368,12 +368,12 @@ full pass finishes.
 
 ---
 
-## Chapter 5: Exploring Ghidra's Data Displays
+### Chapter 5: Exploring Ghidra's Data Displays
 
 CodeBrowser is a set of linked windows. Clicking an address in one moves the
 others.
 
-### Core windows
+#### Core Windows
 
 | Window | What it shows | Why you open it |
 | --- | --- | --- |
@@ -389,7 +389,7 @@ others.
 | Register / Equates | Named constants | Decode flags |
 | Script Manager | Java / Python scripts | Automation |
 
-### Listing columns
+#### Listing Columns
 
 A listing row is typically:
 
@@ -399,7 +399,7 @@ You can add or hide fields with the Listing listing-field editor (right-click
 the header). Useful extras: operand scalars as hex, function offsets, xref
 counts.
 
-### Decompiler pane
+#### Decompiler Pane
 
 The decompiler is not a second listing. It is a *translation* that can be
 wrong when types are wrong. Clicking a token jumps the listing. Middle-click
@@ -408,12 +408,12 @@ or hover often shows the underlying p-code / address.
 If listing and decompiler disagree, believe the listing until you fix types
 (Chapter 8) or control flow (Chapter 7).
 
-### Docking
+#### Docking
 
 Drag window tabs. Save a working layout with **File → Save Tool**. Team
 layouts can be exported as `.tool` files.
 
-### Checkpoint
+#### Checkpoint
 
 - You click a local variable in the decompiler and the listing jumps to a stack
   offset, not a mnemonic. What does that tell you about how Ghidra stores that
@@ -423,9 +423,9 @@ layouts can be exported as `.tool` files.
 
 ---
 
-## Chapter 6: Making Sense of a Disassembly
+### Chapter 6: Making Sense Of A Disassembly
 
-### Functions first
+#### Functions First
 
 Ghidra's function is the primary analysis object: body, stack frame, calling
 convention, signature, and thunk flag.
@@ -437,7 +437,7 @@ Signs a function boundary is wrong:
 - A "function" that contains an ASCII table
 - Cross-references into the middle of the body that look like new entries
 
-### Calling conventions
+#### Calling Conventions
 
 x86-64 System V (Linux/macOS): integer/pointer args in `RDI, RSI, RDX, RCX, R8, R9`,
 return in `RAX`. Windows x64: `RCX, RDX, R8, R9` plus shadow space. 32-bit
@@ -446,7 +446,7 @@ return in `RAX`. Windows x64: `RCX, RDX, R8, R9` plus shadow space. 32-bit
 If the decompiler shows `param_1` used as a `FILE*` but typed as `int`, the
 convention or signature is incomplete — not the CPU.
 
-### Comments are evidence
+#### Comments Are Evidence
 
 Ghidra comment types:
 
@@ -460,14 +460,14 @@ Ghidra comment types:
 Write *why*, not *what*. "`cmp eax, 0x5a`" does not need a comment that says
 "compare eax to 0x5A". "`0x5A == max retries from config blob at DAT_00xx`" does.
 
-### Names
+#### Names
 
 `L` (or right-click → Rename) on functions, labels, and data. Good names are
 the highest-leverage edit you can make. Prefer `parse_tlv_header` over `FUN_00401230`.
 
 Namespaces keep vendor / library code out of your analysis namespace.
 
-### Reading a function without drowning
+#### Reading A Function Without Drowning
 
 1. Signature and calling convention
 2. Early returns and error paths
@@ -476,7 +476,7 @@ Namespaces keep vendor / library code out of your analysis namespace.
 5. Writes to globals
 6. Only then the clever middle
 
-### Checkpoint
+#### Checkpoint
 
 - A function has one incoming xref but five `RET` sites. Is that automatically
   five functions?
@@ -484,11 +484,11 @@ Namespaces keep vendor / library code out of your analysis namespace.
 
 ---
 
-## Chapter 7: Refining a Disassembly
+### Chapter 7: Refining A Disassembly
 
 Auto-analysis will be wrong. Fixing it is the job.
 
-### Common repairs
+#### Common Repairs
 
 | Symptom | Typical fix |
 | --- | --- |
@@ -500,7 +500,7 @@ Auto-analysis will be wrong. Fixing it is the job.
 | Wrong instruction length | Undefine the range, disassemble from the correct start |
 | Delay slots / odd ISA | Check language ID before "fixing" bytes |
 
-### Key actions
+#### Key Actions
 
 Default bindings per the cheat sheet and source shipped with Ghidra 12.2 (rebindable under **Edit → Tool Options → Key Bindings**):
 
@@ -516,19 +516,19 @@ Default bindings per the cheat sheet and source shipped with Ghidra 12.2 (rebind
 Re-run selected analyzers from **Analysis → Auto Analyze** rather than
 re-importing.
 
-### Function signatures
+#### Function Signatures
 
 **Edit Function** sets name, calling convention, varargs, inline/noreturn,
 custom storage. Noreturn matters: if `exit` is not marked noreturn, every
 caller looks like it keeps executing into garbage.
 
-### When to stop polishing
+#### When To Stop Polishing
 
 Stop when additional edits no longer change a decision you have to make
 (IOC, vulnerability class, capability). Perfect listings are not a deliverable.
 Correct enough listings are.
 
-### Checkpoint
+#### Checkpoint
 
 - You press `D` in the middle of an x86 instruction and the next twenty
   instructions become nonsense. What invariant did you break?
@@ -537,12 +537,13 @@ Correct enough listings are.
 
 ---
 
-## Chapter 8: Working with Data Types and Data Structures
+<a id="chapter-8-working-with-data-types-and-data-structures"></a>
+### Chapter 8: Working With Data Types & Data Structures
 
 Types are how Ghidra turns bytes into meaning. The decompiler is a type
 consumer. Garbage types in, garbage C out.
 
-### Where types live
+#### Where Types Live
 
 **Data Type Manager** archives:
 
@@ -553,14 +554,14 @@ consumer. Garbage types in, garbage C out.
 
 Commit reusable structs to an archive, not only to one program.
 
-### Apply types
+#### Apply Types
 
 - Listing: `T` on a data address
 - Decompiler: `Ctrl+L` (Retype Variable) on a variable
 - **Apply data type** to a memory range
 - Create arrays (`[` in many bindings) when you see counted repetition
 
-### Structures
+#### Structures
 
 Right-click in Data Type Manager → **New → Structure**. Add fields, set
 offsets explicitly when the compiler inserted padding. Use **Unpack** /
@@ -570,19 +571,20 @@ For PE/ELF, apply well-known structs (`IMAGE_NT_HEADERS`, `Elf64_Ehdr`)
 only in regions that *are* those headers. Do not paint file headers onto
 heap snapshots.
 
-### Pointers and typedefs
+<a id="pointers-and-typedefs"></a>
+#### Pointers & Typedefs
 
 `typedef` a `DWORD` that is really an `NTSTATUS`. Create a pointer type
 `FOO *` rather than leaving `undefined8` so xrefs and the decompiler
 propagate the pointed-to struct.
 
-### Function definitions as types
+#### Function Definitions As Types
 
 Function-definition types belong on function pointers in vtables and
 callback tables. That is how a listing of addresses becomes a table of
 named operations.
 
-### Checkpoint
+#### Checkpoint
 
 - The decompiler shows `*(param_1 + 0x18)`. What single type edit often
   turns that into `param_1->length`?
@@ -591,11 +593,11 @@ named operations.
 
 ---
 
-## Chapter 9: Understanding Cross-References
+### Chapter 9: Understanding Cross-References
 
 A cross-reference (xref) is Ghidra's record that address A uses address B.
 
-### Kinds you will see
+#### Kinds You Will See
 
 | Kind | Meaning |
 | --- | --- |
@@ -609,7 +611,7 @@ A cross-reference (xref) is Ghidra's record that address A uses address B.
 `Ctrl+Shift+F` (Find References To) on an address lists incoming references. The listing also shows a compact
 xref suffix on many rows.
 
-### How to use them
+#### How To Use Them
 
 - **From a string** to the code that prints it
 - **From an import** to every caller of `WinHttpSendRequest` / `connect`
@@ -620,13 +622,13 @@ Missing xrefs are normal for obfuscated or computed control flow. Extra
 xrefs appear when a constant happens to equal an address. Confirm in
 context.
 
-### Reference management
+#### Reference Management
 
 You can add or delete references when you have proven a target the
 analyzers missed (jump tables, handwritten dispatch). Do that sparingly
 and comment why.
 
-### Checkpoint
+#### Checkpoint
 
 - A constant `0x401000` is both an address and a magic size. How do you
   decide whether an xref should exist?
@@ -635,9 +637,9 @@ and comment why.
 
 ---
 
-## Chapter 10: Using Graph Views
+### Chapter 10: Using Graph Views
 
-### Function Graph
+#### Function Graph
 
 Basic-block graph of the current function. Each node is a straight-line
 sequence; edges are branches. Use it when nested `if`/`goto` soup hides
@@ -647,7 +649,7 @@ dispatch nodes with many out-edges (switches).
 Layout options matter on large functions. Isolated nodes often mean
 analysis thinks code is reachable when it is not, or the reverse.
 
-### Function Call Graph
+#### Function Call Graph
 
 Functions as nodes, calls as edges. Start from `main`, `DllMain`, or an
 interesting import and walk *out* (callees) or *in* (callers).
@@ -655,30 +657,29 @@ interesting import and walk *out* (callees) or *in* (callers).
 This is a map, not a proof. Indirect calls may be missing. Thunks can
 make libraries look like local code.
 
-### Other graphs
+#### Other Graphs
 
 Ghidra also exposes data-flow / p-code oriented views in some tools and
 in the Debugger. Use them when the listing is correct but you still
 cannot see *why* a value reaches a call.
 
-### Practical habit
+#### Practical Habit
 
 Graph to choose a region, listing to verify bytes, decompiler to explain
 the region, types to make the explanation stable.
 
-### Checkpoint
+#### Checkpoint
 
 - A Function Graph shows a block with no predecessors and no successors.
   What are the two most likely causes?
 - When is a call graph *more* misleading than no graph at all?
 
----
+<a id="part-iii-customizing-and-extending-ghidra"></a>
+## ⚙️ Part III: Customizing & Extending Ghidra
 
-# Part III: Customizing and Extending Ghidra
+### Chapter 11: Using Ghidra Collaboratively
 
-## Chapter 11: Using Ghidra Collaboratively
-
-### Why a server exists
+#### Why A Server Exists
 
 Ghidra was built for teams that must share a large program database:
 check-out / check-in, merging of user markup (names, comments, types),
@@ -686,7 +687,7 @@ and a shared repository instead of emailing `.gzf` archives.
 
 Docs live in the install: `server/svrREADME.html`.
 
-### Roles
+#### Roles
 
 - **Server process:** hosts repositories, authenticates users
 - **Shared project:** client view of a repository
@@ -695,7 +696,7 @@ Docs live in the install: `server/svrREADME.html`.
 Not everything merges cleanly. Coordinate who owns a function range
 during a live incident.
 
-### Client workflow (conceptually)
+#### Client Workflow (Conceptually)
 
 1. Admin stands up the server and creates a repository.
 2. Analysts create a **Shared Project** pointing at `ghidra://host:port/repo`.
@@ -705,13 +706,13 @@ during a live incident.
 Headless can import and commit to a server with `-connect`, `-p`, and
 `-commit` (Chapter 16).
 
-### When not to use a server
+#### When Not To Use A Server
 
 Solo CTF, disposable malware detonation, or classified material that
 cannot leave a single host. Use a non-shared project and archive the
 `.gpr` + `.rep` pair.
 
-### Checkpoint
+#### Checkpoint
 
 - What exactly is being shared: the original bytes, the analysis
   database, or both?
@@ -719,9 +720,9 @@ cannot leave a single host. Use a non-shared project and archive the
 
 ---
 
-## Chapter 12: Customizing Ghidra
+### Chapter 12: Customizing Ghidra
 
-### Tools vs. projects vs. programs
+#### Tools vs. Projects vs. Programs
 
 - **Program:** one imported binary plus its analysis DB
 - **Project:** container of programs and folders
@@ -730,7 +731,7 @@ cannot leave a single host. Use a non-shared project and archive the
 Save your docking layout and key bindings into the tool. Export `.tool`
 files for the team.
 
-### Configuration surfaces
+#### Configuration Surfaces
 
 | Surface | What you change |
 | --- | --- |
@@ -742,17 +743,18 @@ files for the team.
 Raise heap for large firmwares, for example by adding a `VMARGS=-Xmx` line
 in `launch.properties` (read the comments in that file first).
 
-### Analyzer defaults
+#### Analyzer Defaults
 
 If you always disable an analyzer that wrecks a certain firmware family,
 change the default for *your* tool, not ad hoc every import.
 
-### Themes and fonts
+<a id="themes-and-fonts"></a>
+#### Themes & Fonts
 
 High-density listing work needs a monospace font you can read for four
 hours. Set it once. Contrast matters more than aesthetics.
 
-### Checkpoint
+#### Checkpoint
 
 - You enabled a plugin and CodeBrowser will not start. What is the
   recovery path that does not delete your project?
@@ -760,12 +762,12 @@ hours. Set it once. Contrast matters more than aesthetics.
 
 ---
 
-## Chapter 13: Extending Ghidra's Worldview
+### Chapter 13: Extending Ghidra's Worldview
 
 "Worldview" means: what Ghidra is allowed to know about formats, types,
 and processors it did not ship with.
 
-### Extension points (conceptual)
+#### Extension Points (Conceptual)
 
 | Extension | You add this when… |
 | --- | --- |
@@ -776,7 +778,7 @@ and processors it did not ship with.
 | Exporter | You need a non-standard output |
 | Script (Ch. 14) | The task is one-off or batch |
 
-### Installing extensions
+#### Installing Extensions
 
 Official and community extensions drop into the user extension directory
 or are built with Gradle against a Ghidra install. Enable them from the
@@ -785,12 +787,12 @@ front-end **File → Install Extensions**. Restart the tool.
 Only install extensions you can review. They run with Ghidra's privileges
 on the files you import.
 
-### Type archives as the first extension
+#### Type Archives As The First Extension
 
 Before you write Java, export a `.gdt` of the structs you keep rebuilding.
 That is an extension of worldview in the smallest sense.
 
-### Checkpoint
+#### Checkpoint
 
 - A script, an analyzer, and a loader can all create functions. How do
   you choose which one to write?
@@ -798,9 +800,10 @@ That is an extension of worldview in the smallest sense.
 
 ---
 
-## Chapter 14: Basic Scripting with Ghidra and PyGhidra
+<a id="chapter-14-basic-scripting-with-ghidra-and-pyghidra"></a>
+### Chapter 14: Basic Scripting With Ghidra & PyGhidra
 
-### Two runtimes
+#### Two Runtimes
 
 **Java GhidraScript** is the native plugin language. Scripts extend
 `GhidraScript`, implement `run()`, and get `currentProgram`,
@@ -810,13 +813,13 @@ That is an extension of worldview in the smallest sense.
 with `support/pyghidraRun`, or use `pyghidra` as a library. Jython-era
 scripts may need edits.
 
-### Script Manager
+#### Script Manager
 
 **Window → Script Manager.** Filter by category. Run, edit, or bundle
 scripts. User scripts live in your Ghidra user directory so they survive
 re-installs.
 
-### Java skeleton
+#### Java Skeleton
 
 ```java
 // Rename selected functions with a prefix.
@@ -844,7 +847,7 @@ public class PrefixSelectedFunctions extends GhidraScript {
 }
 ```
 
-### PyGhidra as a library
+#### PyGhidra As A Library
 
 ```python
 # Requires a matching Ghidra install and pyghidra package.
@@ -870,22 +873,23 @@ python3 -m pip install --no-index \
   pyghidra
 ```
 
-### Rules that keep scripts safe
+#### Rules That Keep Scripts Safe
 
 - Honor `monitor.isCancelled()`.
 - Do not hard-code absolute addresses from one sample into a "generic" script.
 - Log what you change. Markup without a trail is how teams fight themselves.
 
-### Checkpoint
+#### Checkpoint
 
 - Why might a Jython script that "worked in 2020" fail under PyGhidra?
 - When is a script the wrong tool compared to a type archive?
 
 ---
 
-## Chapter 15: Integrated Scripting with Eclipse and GhidraDev
+<a id="chapter-15-integrated-scripting-with-eclipse-and-ghidradev"></a>
+### Chapter 15: Integrated Scripting With Eclipse & GhidraDev
 
-### Why an IDE
+#### Why An IDE
 
 Script Manager is enough for twenty-line fixes. The moment you need
 breakpoints, Java language services, or a module with several classes,
@@ -895,7 +899,7 @@ Official path: the **GhidraDev** Eclipse plugin, documented under
 `Extensions/Eclipse/GhidraDev/` in a release. Ghidra can also generate a
 **VS Code module project** from **Tools → Create VSCode Module project**.
 
-### Typical Eclipse loop
+#### Typical Eclipse Loop
 
 1. Install a supported Eclipse and the GhidraDev plugin.
 2. Point GhidraDev at your Ghidra installation.
@@ -903,7 +907,7 @@ Official path: the **GhidraDev** Eclipse plugin, documented under
 4. Launch CodeBrowser or Headless from a run configuration so the
    classpath matches the target Ghidra version.
 
-### Modules vs. scripts
+#### Modules vs. Scripts
 
 | Feature | Script | Module / extension |
 | --- | --- | --- |
@@ -914,7 +918,7 @@ Official path: the **GhidraDev** Eclipse plugin, documented under
 
 Build extensions against the *same* Ghidra minor version you run.
 
-### Checkpoint
+#### Checkpoint
 
 - Your module compiles and does nothing in CodeBrowser. Which
   configuration step is easy to skip?
@@ -922,7 +926,7 @@ Build extensions against the *same* Ghidra minor version you run.
 
 ---
 
-## Chapter 16: Running Ghidra in Headless Mode
+### Chapter 16: Running Ghidra In Headless Mode
 
 Headless analysis is how you put Ghidra in a pipeline: ingest a folder,
 analyze, run scripts, write artifacts, optionally delete the scratch
@@ -931,7 +935,7 @@ project.
 Launcher: `support/analyzeHeadless` (`.bat` on Windows).
 Full flag list: `support/analyzeHeadlessREADME.html` in the install.
 
-### Shape of the command
+#### Shape Of The Command
 
 ```text
 analyzeHeadless <project_location> <project_name>[/<folder>]
@@ -946,7 +950,7 @@ analyzeHeadless <project_location> <project_name>[/<folder>]
     [-connect <user>] [-p] [-commit ["comment"]]
 ```
 
-### Local examples
+#### Local Examples
 
 ```bash
 # Import and analyze one file into a new/existing project
@@ -971,7 +975,7 @@ analyzeHeadless <project_location> <project_name>[/<folder>]
   -postScript ListFunctions.java
 ```
 
-### Shell traps
+#### Shell Traps
 
 Quote wildcards so the *shell* does not expand them:
 
@@ -979,7 +983,7 @@ Quote wildcards so the *shell* does not expand them:
 ./support/analyzeHeadless /projects Lab1 -process 'a*' -recursive
 ```
 
-### Server example
+#### Server Example
 
 ```bash
 ./support/analyzeHeadless \
@@ -990,29 +994,28 @@ Quote wildcards so the *shell* does not expand them:
   -commit "Initial auto analysis"
 ```
 
-### What headless is bad at
+#### What Headless Is Bad At
 
 Anything that needs a human to resolve an indirect jump. Use headless for
 triage and extraction; reserve CodeBrowser for the functions that matter.
 
-### Checkpoint
+#### Checkpoint
 
 - `-import` versus `-process`: which one expects the file to already live
   in the project?
 - Why is `-deleteProject` useful in CI and dangerous on an analyst
   workstation?
 
----
+<a id="part-iv-a-deeper-dive"></a>
+## 🗂️ Part IV: A Deeper Dive
 
-# Part IV: A Deeper Dive
-
-## Chapter 17: Loaders
+### Chapter 17: Loaders
 
 A **loader** maps a file into Ghidra's memory model: blocks with
 addresses, permissions, names, symbols, entry points, and format-specific
 metadata.
 
-### What a loader must decide
+#### What A Loader Must Decide
 
 - Image base and whether relocations apply
 - Which byte ranges become initialized blocks
@@ -1022,13 +1025,13 @@ metadata.
 
 If the loader is wrong, every later analyzer is decorating fiction.
 
-### Built-in loaders
+#### Built-in Loaders
 
 PE, ELF, Mach-O, COFF, Java class/DEX (where shipped), Intel Hex, raw
 binary, and many firmware-adjacent formats. The importer list on your
 install is the authority.
 
-### Raw binaries
+#### Raw Binaries
 
 Firmware often arrives with no container. You provide:
 
@@ -1039,14 +1042,14 @@ Firmware often arrives with no container. You provide:
 Wrong base address is the classic firmware failure: every pointer in the
 listing is consistently skewed.
 
-### Writing a loader (when you must)
+#### Writing A Loader (When You Must)
 
 A custom loader is a Ghidra module that recognizes a magic header and
 creates `MemoryBlock`s. Do this only after a one-off raw import plus
 scripts has proven the layout. Loaders are for formats you will see
 again.
 
-### Checkpoint
+#### Checkpoint
 
 - Two RAM blocks overlap after import. Which component is at fault —
   processor, decompiler, or loader?
@@ -1055,13 +1058,13 @@ again.
 
 ---
 
-## Chapter 18: Processors
+### Chapter 18: Processors
 
 A **processor module** (language) teaches Ghidra how bytes become
 instructions. Ghidra languages are specified in **SLEIGH**: constructors
 that map bit patterns to p-code.
 
-### Language IDs
+#### Language IDs
 
 Example: `x86:LE:64:default`
 
@@ -1074,7 +1077,7 @@ The **compiler spec** (`gcc`, `windows`, `appchar`) sits beside the
 language and describes ABI details: stack pointer, calling conventions,
 relocations.
 
-### P-code
+#### P-code
 
 P-code is Ghidra's internal RISC-like IR. Each machine instruction
 lifts to one or more p-code ops (`COPY`, `INT_ADD`, `LOAD`, `STORE`,
@@ -1084,7 +1087,7 @@ not x86.
 If SLEIGH lifts a conditional move incorrectly, the decompiler will lie
 in a very consistent way.
 
-### When languages are incomplete
+#### When Languages Are Incomplete
 
 Symptoms:
 
@@ -1094,7 +1097,7 @@ Symptoms:
 
 Fix path: correct or extend SLEIGH, do not patch the decompiler first.
 
-### Checkpoint
+#### Checkpoint
 
 - ARM Thumb code imported as ARM ARM will still "disassemble." Why is
   that worse than a hard failure?
@@ -1102,9 +1105,9 @@ Fix path: correct or extend SLEIGH, do not patch the decompiler first.
 
 ---
 
-## Chapter 19: The Decompiler
+### Chapter 19: The Decompiler
 
-### Pipeline (conceptual)
+#### Pipeline (Conceptual)
 
 1. Lift instructions to p-code
 2. Recover control flow (blocks, loops, switches)
@@ -1114,13 +1117,13 @@ Fix path: correct or extend SLEIGH, do not patch the decompiler first.
 Every stage depends on the previous one. Bad function bounds (Ch. 7)
 or bad types (Ch. 8) show up as unreadable C.
 
-### What "good C" means
+#### What "good C" Means
 
 Readable decompiler output is a *consistency check*, not source recovery.
 Identical C from two functions does not mean identical source. It means
 similar p-code after normalization.
 
-### Common failure modes
+#### Common Failure Modes
 
 | Output | Likely cause |
 | --- | --- |
@@ -1130,7 +1133,7 @@ similar p-code after normalization.
 | Infinite nested casts | Wrong pointer depth or structure |
 | Function does not return | Missing `noreturn` or fall-through into data |
 
-### Working with the decompiler
+#### Working With The Decompiler
 
 - Click through to listing before you trust a call target
 - Fix types at the *source* of a value, not only at the use
@@ -1139,7 +1142,7 @@ similar p-code after normalization.
 - Commit comments and names in the program DB; the C text itself is
   generated on demand
 
-### Checkpoint
+#### Checkpoint
 
 - Why does renaming a struct field change decompiler output in functions
   you did not touch?
@@ -1147,12 +1150,12 @@ similar p-code after normalization.
 
 ---
 
-## Chapter 20: Compiler Variations
+### Chapter 20: Compiler Variations
 
 Compilers are opinionated stylists. The same `if` becomes different
 bytes under GCC, Clang, MSVC, ICC, and different optimization levels.
 
-### Patterns worth recognizing
+#### Patterns Worth Recognizing
 
 | Source idea | Frequent compiled shape |
 | --- | --- |
@@ -1164,43 +1167,44 @@ bytes under GCC, Clang, MSVC, ICC, and different optimization levels.
 | Exception-heavy C++ | Personality functions, LSDA tables, filter thunks |
 | PIC / PIE | RIP-relative LEA on x86-64; GOT/PLT on ELF |
 
-### Inlining and thunks
+<a id="inlining-and-thunks"></a>
+#### Inlining & Thunks
 
 Aggressive inlining deletes the function you expected to xref. Thunks
 (`JMP target`) exist for imports, tail calls, and incremental linking.
 Mark thunks as thunks so call graphs skip the trampoline.
 
-### Stack cookies, CFG, CET
+#### Stack Cookies, CFG, CET
 
 Security instrumentation adds calls you must not confuse with product
 logic: `__security_check_cookie`, CFG dispatch, CET landing pads.
 Type them and name them early so they disappear from your mental load.
 
-### Matching a compiler spec
+#### Matching A Compiler Spec
 
 Wrong compiler spec → wrong calling convention → wrong decompiler
 arguments. If a Windows driver was imported with `gcc`, fix the spec
 before "fixing" every function.
 
-### Checkpoint
+#### Checkpoint
 
 - A loop increments a pointer by 16 each iteration. What C is more
   likely than `i++` on an `int`?
 - Why do two binaries from the same source and different `-O` levels
   defeat naive byte-level diffing?
 
----
+<a id="part-v-real-world-applications"></a>
+## 🗂️ Part V: Real-World Applications
 
-# Part V: Real-World Applications
-
-## Chapter 21: Obfuscation and Emulation
+<a id="chapter-21-obfuscation-and-emulation"></a>
+### Chapter 21: Obfuscation & Emulation
 
 > [!CAUTION]
 > This chapter is about *recognizing and working through* protective
 > layers on binaries you are authorized to analyze. It is not a recipe
 > for building packers or evading defenses.
 
-### What obfuscation does to Ghidra
+#### What Obfuscation Does To Ghidra
 
 Obfuscation attacks the assumptions in Chapters 1, 7, 9, and 19:
 
@@ -1210,7 +1214,7 @@ Obfuscation attacks the assumptions in Chapters 1, 7, 9, and 19:
   opaque predicates, bogus loops)
 - A small stub is the only real code until something unpacks the rest
 
-### Analyst sequence (authorized lab)
+#### Analyst Sequence (Authorized Lab)
 
 1. Prove you are looking at a stub: tiny `main`, imports like
    `VirtualAlloc` / `mprotect` / `mmap`, encrypted payload section.
@@ -1222,7 +1226,7 @@ Obfuscation attacks the assumptions in Chapters 1, 7, 9, and 19:
 4. Re-analyze the dumped image. Do not spend days deobfuscating the
    stub if the payload is sitting in memory after one run.
 
-### Emulation inside the SRE workflow
+#### Emulation Inside The SRE Workflow
 
 Ghidra's p-code can drive emulation-style reasoning (and the Debugger
 can drive real processes). Emulation is useful when you need to
@@ -1231,13 +1235,14 @@ evaluate a decoder loop without giving the sample a live network.
 Keep emulation in the lab VM. Treat emulator traces as evidence that
 still needs confirmation on the dumped bytes.
 
-### Opaque predicates and junk
+<a id="opaque-predicates-and-junk"></a>
+#### Opaque Predicates & Junk
 
 If a branch is statically always taken, undefine the dead side so the
 function graph and decompiler stop pretending it matters. If you cannot
 prove it, leave it and bookmark it.
 
-### Checkpoint
+#### Checkpoint
 
 - Why is "the decompiler looks ugly" not the same as "the binary is
   packed"?
@@ -1246,7 +1251,7 @@ prove it, leave it and bookmark it.
 
 ---
 
-## Chapter 22: Patching Binaries
+### Chapter 22: Patching Binaries
 
 > [!CAUTION]
 > Patching changes program behavior. Only patch binaries you are
@@ -1254,13 +1259,14 @@ prove it, leave it and bookmark it.
 > articles). Shipping a patched third-party binary can violate license
 > and integrity policies even when the analysis was legal.
 
-### What Ghidra patches
+#### What Ghidra Patches
 
 Ghidra patches the **program database** first: the bytes in a memory
 block. Exporting those bytes back to a loadable file is a separate
 step.
 
-### Instruction and data patching
+<a id="instruction-and-data-patching"></a>
+#### Instruction & Data Patching
 
 From the Listing:
 
@@ -1276,7 +1282,7 @@ Shortcut commonly bound: `Ctrl+Shift+G` for Patch Instruction
 The assembler quality depends on the processor module. Languages rated
 below Platinum may reject legal encodings or pick unexpected variants.
 
-### Practical constraints
+#### Practical Constraints
 
 - Replacement instruction must usually fit the original length, or you
   must relocate and add a jump. Ghidra will not magically expand a PE
@@ -1286,13 +1292,13 @@ below Platinum may reject legal encodings or pick unexpected variants.
 - Relocations, checksums, signatures (Authenticode), and packed
   payloads can all undo or reject a patch at runtime.
 
-### Getting bytes back out
+#### Getting Bytes Back Out
 
 Use a built-in exporter that matches the format, or a script that
 writes a block range to disk. Verify the export with `sha256sum`
 against the original and with `file` / a loader test in the lab.
 
-### Checkpoint
+#### Checkpoint
 
 - You replaced a 2-byte instruction with a 5-byte one in place. What
   did you almost certainly overwrite?
@@ -1301,9 +1307,11 @@ against the original and with `file` / a loader test in the lab.
 
 ---
 
-## Chapter 23: BSim and Other Comparison Tools
+<a id="chapter-23-bsim-and-other-comparison-tools"></a>
+### Chapter 23: BSim & Other Comparison Tools
 
-### Version tracking and diffs
+<a id="version-tracking-and-diffs"></a>
+#### Version Tracking & Diffs
 
 Ghidra can compare two programs (Version Tracking / Program Diff) to
 match functions after a patch release, a rebuild, or light
@@ -1317,7 +1325,7 @@ Workflow idea:
 3. Propagate via call-graph context.
 4. Inspect unmatched functions — that is the behavioral delta.
 
-### BSim (Behavioral Similarity)
+#### BSim (Behavioral Similarity)
 
 [BSim](https://github.com/NationalSecurityAgency/ghidra/tree/master/GhidraDocs/GhidraClass/BSim)
 is a Ghidra feature that indexes **decompiler-derived feature vectors**
@@ -1341,13 +1349,13 @@ Official class outline:
 4. Evaluate matches (score is similarity, not identity)
 5. Optional: command-line ingest, filters, feature visualizer
 
-### How to think about a match
+#### How To Think About A Match
 
 A high BSim score means "these lifted behaviors share many features."
 It does not mean "same author" or "same malware family" by itself.
 Combine with strings, types, and call-graph neighborhood.
 
-### Other comparison tools in the same lab
+#### Other Comparison Tools In The Same Lab
 
 | Tool | Compares | Weakness |
 | --- | --- | --- |
@@ -1357,15 +1365,14 @@ Combine with strings, types, and call-graph neighborhood.
 | YARA | Byte / string patterns | Needs a human-written rule |
 | BSim | Decompiler features | Needs good decompilation first |
 
-### Checkpoint
+#### Checkpoint
 
 - Why does BSim get *worse* if you skip type cleanup before ingest?
 - When is a whole-file hash the right comparison tool, and when is it
   theater?
 
----
-
-# Appendix: Ghidra for IDA Users
+<a id="appendix-ghidra-for-ida-users"></a>
+## 🗂️ Appendix: Ghidra For IDA Users
 
 A mapping, not a value judgment.
 
@@ -1400,7 +1407,7 @@ Mental-model shifts that save a week:
 
 ---
 
-## Lab appendix: first-session checklist
+### Lab Appendix: First-Session Checklist
 
 Use a binary you are allowed to analyze (your own build, a packaged
 GhidraClass exercise, or a public corpus with a clear license).
@@ -1417,8 +1424,6 @@ GhidraClass exercise, or a public corpus with a clear license).
 9. Open that function in the Function Graph. Bookmark the error path.
 10. Export a `.gdt` of any struct you created. That is your first
     reusable artifact.
-
----
 
 <a id="official-sources"></a>
 ## 📚 References

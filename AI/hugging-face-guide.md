@@ -1,14 +1,19 @@
-# Hugging Face: Model Hub, Datasets & Secure AI Development
+# 🛡️ Hugging Face: Model Hub, Datasets & Secure AI Development
+
+**⚡ Jump to:** [9. Acceptance Checklist](#-9-acceptance-checklist)
 
 [AI Hub](README.md) · [Unsloth Training](unsloth-model-training.md) · [Offline LLMs](offline-llm.md) · [Agent Security](agent-threat-modeling-and-security.md)
-
-**Purpose:** Discover, inspect, download, use and publish AI models and datasets without confusing availability with trust or permission.
 
 **Evidence status:** Official Hub and library documentation consulted 2026-12-15. CLI and Python snippets are instructional, not runtime-tested in this contribution. Use the installed release's help and documentation; hosted features, quotas and pricing may change.
 
 **Hermes Agent integration:** [Hermes Agent Learning & Weight Training](hermes-agent-learning-and-training.md) connects agent skills and memory to approved trajectory datasets, Unsloth/TRL fine-tuning, model provenance and held-out evaluation.
 
-## 1. What is Hugging Face?
+## 🎯 Purpose
+
+Discover, inspect, download, use and publish AI models and datasets without confusing availability with trust or permission.
+
+<a id="1-what-is-hugging-face"></a>
+## ❓ 1. What Is Hugging Face?
 
 Hugging Face is an AI platform and software ecosystem. Its Hub hosts versioned repositories for models, datasets and applications (Spaces). It also maintains libraries used to download, train, evaluate and serve models. Think of the Hub as an AI artifact registry with discovery and collaboration features, not as one particular AI model.
 
@@ -27,7 +32,8 @@ Hugging Face is an AI platform and software ecosystem. Its Hub hosts versioned r
 
 Unsloth is a separate project that uses this ecosystem. You can acquire a base model from the Hub, fine-tune locally with Unsloth, save an adapter, evaluate it, and optionally publish a reviewed artifact. You do not need to publish a model to run it locally.
 
-## 2. Select a model
+<a id="2-select-a-model"></a>
+## 🤖 2. Select A Model
 
 Start at [Models](https://huggingface.co/models). Filter for task (text generation, embeddings, classification, speech or vision), architecture, library and license. Compare model cards and actual files.
 
@@ -43,7 +49,8 @@ Start at [Models](https://huggingface.co/models). Filter for task (text generati
 
 An open-weight model is not automatically open-source under every definition. Public access does not imply commercial or redistribution rights. Gated repositories may require login, agreement, data sharing or approval; gating is not equivalent to a private repository. Check base model and derivative licenses, dataset rights and any acceptable-use restrictions.
 
-## 3. Supply-chain threat model
+<a id="3-supply-chain-threat-model"></a>
+## 🎯 3. Supply-Chain Threat Model
 
 ~~~mermaid
 flowchart TD
@@ -70,7 +77,8 @@ flowchart TD
 
 The Hub provides security scans and access controls; their presence does not certify every repository, dependency, tensor or output. Safetensors addresses one serialization risk, not harmful model behavior or implementation vulnerabilities. A pinned revision makes a reviewed snapshot repeatable, not automatically trustworthy.
 
-## 4. Safe download using the CLI
+<a id="4-safe-download-using-the-cli"></a>
+## ⚠️ 4. Safe Download Using The CLI
 
 Use a non-administrator account in a disposable lab or isolated environment. Avoid mounting personal files, production credentials, SSH agents or container-engine sockets. Install packages from reviewed sources in a dedicated environment.
 
@@ -114,7 +122,8 @@ sha256sum -c reviewed-qwen.sha256
 
 This locally generated manifest detects subsequent changes; it does not prove authenticity unless compared with a trustworthy upstream record. Retain the repository ID, revision, inventory, reviewer and review date.
 
-## 5. Local inference with Transformers
+<a id="5-local-inference-with-transformers"></a>
+## 🤖 5. Local Inference With Transformers
 
 This separate example uses the reviewed non-quantized [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), not the quantized Unsloth training checkpoint. Download the reviewed revision using the procedure above and store it at models/reviewed-base. Install a compatible PyTorch and Transformers release in an isolated environment. The example uses CPU for portability; it can be slow and requires sufficient system memory.
 
@@ -146,7 +155,8 @@ Expect generated text, not guaranteed correct advice. If required files are miss
 
 For GGUF inference see [Offline LLMs](offline-llm.md). GGUF is not the normal input format for the QLoRA lab in this repository.
 
-## 6. Work with datasets
+<a id="6-work-with-datasets"></a>
+## 🗄️ 6. Work With Datasets
 
 Start at [Datasets](https://huggingface.co/datasets). Examine the dataset card, source and license, sample rows, split definitions, coverage, known biases, personal information, duplication and intended use. Availability is not consent to process identifiable information.
 
@@ -169,13 +179,15 @@ print(data.column_names, len(data))
 
 For downloaded datasets prefer reviewed non-executable data formats such as JSONL, CSV or Parquet. Avoid unreviewed dataset-loading code and arbitrary external URLs. Treat dataset text as untrusted content, not commands. For training, split by source/scenario before tuning and reserve a final untouched evaluation set. See [Unsloth training](unsloth-model-training.md).
 
-## 7. Spaces, hosted inference and local alternatives
+<a id="7-spaces-hosted-inference-and-local-alternatives"></a>
+## 🤖 7. Spaces, Hosted Inference & Local Alternatives
 
 Spaces are useful for demonstrations, Gradio/Streamlit or Docker applications where supported. Review the actual app source and dependencies before running a Space locally. A hosted Space can process or forward submitted files and prompts; do not enter credentials, sensitive logs or customer documents. Private visibility is not an assurance that an application never sends data elsewhere.
 
 Hosted inference can be useful for testing without local GPUs, but verify provider identity, routing, retention, region, cost and authorization. A local Transformers, Ollama or llama.cpp deployment avoids sending prompts to a hosted inference provider only if the rest of the application, tools and network paths also remain local. See [Model Routing](model-routing-and-cost-management.md).
 
-## 8. Publish an adapter or dataset responsibly
+<a id="8-publish-an-adapter-or-dataset-responsibly"></a>
+## 🗄️ 8. Publish An Adapter Or Dataset Responsibly
 
 Start private; explicitly review every tracked file. A model card should document the base model ID and revision, license, intended use, training method, data provenance, limitations, evaluation and contact/reporting path. A dataset card should cover consent, sources, transformations, schema, splits, limitations and rights. Do not include raw client tickets, logs, tokens, checkpoint optimizer state, local paths containing personal details, or private training fixtures.
 
@@ -197,7 +209,8 @@ api.upload_folder(
 
 Use a new repository and review its privacy and inventory after upload. The allowlist is an example for an adapter; adjust only to include approved files required by the actual tokenizer/model. Never assume deleting a file removes it from Git history, caches, forks or downloaded copies. Revoke exposed credentials immediately and follow incident response procedures.
 
-## 9. Acceptance checklist
+<a id="9-acceptance-checklist"></a>
+## ✅ 9. Acceptance Checklist
 
 - [ ] Publisher, base, license, revision and files reviewed.
 - [ ] Minimal read credential or anonymous download; no secrets committed.
@@ -207,7 +220,8 @@ Use a new repository and review its privacy and inventory after upload. The allo
 - [ ] Data provenance, output limitations and human approval recorded.
 - [ ] Publication private by default and explicitly approved; rollback documented.
 
-## December 15 acquisition review
+<a id="december-15-acquisition-review"></a>
+## 🖼️ December 15 Acquisition Review
 
 The installed `huggingface_hub 1.16.1` CLI was checked using a mocked snapshot downloader (no network request). The old single `--include` followed by six values forwarded only five filename patterns, dropping the safetensors glob and emitting a warning. Repeating the option forwarded all six intended patterns without that warning. Two argument-forwarding assertions passed. The test runner reported an `Exit(0)` exception for both invocations, so this is not an end-to-end CLI exit-status test. No checkpoint download, upload or actual inference was executed. The [download API reference](https://huggingface.co/docs/huggingface_hub/package_reference/file_download) provides a programmatic alternative with explicit `allow_patterns`.
 
@@ -226,6 +240,14 @@ The installed `huggingface_hub 1.16.1` CLI was checked using a mocked snapshot d
 - [Datasets documentation](https://huggingface.co/docs/datasets)
 - [PEFT documentation](https://huggingface.co/docs/peft)
 - [TRL documentation](https://huggingface.co/docs/trl)
+
+## 📎 See Also
+
+- [Unsloth & Training Your Own AI Models](unsloth-model-training.md)
+- [Build A Local LLM System With Dolphin, Ollama & AnythingLLM](offline-llm.md)
+- [AI Agent Threat Modeling, Guardrails & Defense In Depth](agent-threat-modeling-and-security.md)
+- [Hermes Agent Learning, Model Routing & Weight Training](hermes-agent-learning-and-training.md)
+- [AI Model Selection, Routing, Privacy & Cost Management](model-routing-and-cost-management.md)
 
 ---
 

@@ -1,4 +1,4 @@
-# ARTEX Agent Architecture & How To Build The Same Patterns In Hermes
+# 🏗️ ARTEX Agent Architecture & How To Build The Same Patterns In Hermes
 
 _Last reviewed: 2026-12-28_
 
@@ -35,7 +35,22 @@ Explain what ARTEX is, how its planner, workers, shared state, loop and goals fi
 - [Defending Against Tools Like This](#defending-against-tools-like-this)
 - [Limitations](#️-limitations)
 
-## Who, What, When, Where & Why
+## 📑 Table Of Contents
+
+- [Who, What, When, Where & Why](#-who-what-when-where--why)
+- [How The Agents Are Set Up](#-how-the-agents-are-set-up)
+- [ARTEX Concepts Mapped To Hermes](#-artex-concepts-mapped-to-hermes)
+- [Set It Up In Hermes](#-set-it-up-in-hermes)
+- [Choosing Local & Cloud Models](#-choosing-local--cloud-models)
+- [Worked Example: Active Defense](#-worked-example-active-defense)
+- [Worked Example: Development](#-worked-example-development)
+- [Defending Against Tools Like This](#️-defending-against-tools-like-this)
+- [Limitations](#️-limitations)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="who-what-when-where--why"></a>
+## 🔀 Who, What, When, Where & Why
 
 | Question | Answer |
 |---|---|
@@ -48,7 +63,8 @@ Explain what ARTEX is, how its planner, workers, shared state, loop and goals fi
 > [!WARNING]
 > Any copy you find is a fork by someone other than the author. ARTEX.sh, itself an unofficial guide, reports a login bypass in v0.3.14 and more than 1,600 internet-exposed consoles counted by the FBI in November 2026. That count was not checked against the FBI notice for this page.
 
-## How The Agents Are Set Up
+<a id="how-the-agents-are-set-up"></a>
+## 📦 How The Agents Are Set Up
 
 ```mermaid
 flowchart TD
@@ -114,7 +130,8 @@ Every tool call passes a guard that can block it or hold it for human approval. 
 - The optional LLM judge and per-target approval gate are off by default ([Exaforce][exaforce]).
 - Scope appears to be enforced by software rules and model instructions, not at the network ([Dr. Chaos][drchaos]). An instruction is not a boundary.
 
-## ARTEX Concepts Mapped To Hermes
+<a id="artex-concepts-mapped-to-hermes"></a>
+## 📖 ARTEX Concepts Mapped To Hermes
 
 | ARTEX | Hermes equivalent | Difference to know |
 |---|---|---|
@@ -133,7 +150,8 @@ References: [Kanban][h-kanban], [Goals][h-goals], [Delegation][h-delegation], [P
 
 **Delegation or Kanban?** Use `delegate_task` for quick helpers inside one session. Use Kanban when work must survive a restart, needs different models per role, or needs a visible record. This pattern needs Kanban.
 
-## Set It Up In Hermes
+<a id="set-it-up-in-hermes"></a>
+## 🤖 Set It Up In Hermes
 
 Run this in a lab profile first. Replace every `UPPERCASE` value.
 
@@ -238,7 +256,8 @@ Put the script in `~/.hermes/scripts/`. If its last line is `{"wakeAgent": false
 
 For a short-lived loop inside an open chat, `/loop` repeats a prompt on an interval.
 
-## Choosing Local & Cloud Models
+<a id="choosing-local--cloud-models"></a>
+## 🤖 Choosing Local & Cloud Models
 
 | Role | Good default | Why |
 |---|---|---|
@@ -254,7 +273,8 @@ For a short-lived loop inside an open chat, `/loop` repeats a prompt on an inter
 
 **One GPU:** parallel agents on one card take turns or push each other's models out of memory. Start with `max_in_progress: 1` and one shared local model, measure, then raise it. See [Model Selection & Routing](model-routing-and-cost-management.md).
 
-## Worked Example: Active Defense
+<a id="worked-example-active-defense"></a>
+## 🧪 Worked Example: Active Defense
 
 "Active defense" here means finding, confirming and containing activity **on systems you own or are authorized to manage**. It does not mean hacking back.
 
@@ -278,7 +298,8 @@ What carries over from ARTEX:
 
 Start with synthetic alerts using [AI-Augmented Security Operations](ai-security-operations-workflows.md).
 
-## Worked Example: Development
+<a id="worked-example-development"></a>
+## 🧪 Worked Example: Development
 
 **Goal:** a feature is complete when its acceptance tests pass and a second model finds no blocking issue.
 
@@ -297,7 +318,8 @@ hermes kanban create "Review the diff and rerun the tests from a clean checkout"
 
 The same shape suits documentation: a local worker collects claims and sources, a second model checks each claim against its source, and a person approves the change. This repository's [workflow catalog](../.github/workflows/README.md) lists the checks that already run on GitHub.
 
-## Defending Against Tools Like This
+<a id="defending-against-tools-like-this"></a>
+## 🛠️ Defending Against Tools Like This
 
 Sources agree that no single request identifies ARTEX. Behavior is a better signal.
 

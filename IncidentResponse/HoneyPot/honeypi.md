@@ -12,7 +12,36 @@
 
 </div>
 
----
+## 🎯 Purpose
+
+Guide for deploying the original [mattymcfatty/HoneyPi](https://github.com/mattymcfatty/HoneyPi) (TrustFoundry, 2017) — a simple honeypot combining [PSAD](https://github.com/mrash/psad) (Port Scan Attack Detection) with a small Python script that opens enticing-looking ports, purpose-built for **internal**-network intrusion detection rather than internet-facing threat intelligence collection.
+
+## ⚙️ Function
+
+Covers what makes this honeypot's philosophy different (internal placement, port-scan detection as a first-class signal), the interactive whiptail-based installer, the real script issues you're likely to hit on a modern OS, and email alerting via msmtp.
+
+## 🏆 Goal
+
+Get a working internal-network tripwire running, while being upfront that this is a **2017, largely unmaintained** project — set expectations accordingly, and know when to fall back to [OpenCanary](./opencanary.md) instead.
+
+## 📋 When To Use
+
+- You specifically want **port-scan detection** as a signal — most other low-interaction honeypots in this repo don't treat scanning itself as a first-class event the way PSAD does
+- You want something for the **internal** network (catching lateral movement / an already-present attacker), not an internet-facing decoy
+- You're prepared to troubleshoot an unmaintained, several-years-old codebase, or willing to fall back to OpenCanary if it doesn't cooperate
+
+## 📑 Table Of Contents
+
+- [Read This First: There Are Multiple Unrelated "HoneyPi" Projects](#️-read-this-first-there-are-multiple-unrelated-honeypi-projects)
+- [Why This Honeypot Exists](#-why-this-honeypot-exists)
+- [Deployment Workflow](#-deployment-workflow)
+- [Installation](#-installation)
+- [The Interactive Installer](#️-the-interactive-installer)
+- [Common Gotchas](#-common-gotchas)
+- [If It Doesn't Cooperate](#-if-it-doesnt-cooperate)
+- [Security Notes](#️-security-notes)
+- [Resources](#-resources)
+- [See Also](#-see-also)
 
 ## ⚠️ Read This First: There Are Multiple Unrelated "HoneyPi" Projects
 
@@ -32,35 +61,6 @@ Before anything else — **the name "HoneyPi" is genuinely ambiguous on GitHub**
 
 **Additional guides:** [Raspberry Pi Honeypot Lab](./raspberry-pi-honeypot-lab.md) compares current Pi options; [Wazuh Honeypot Reporting](./wazuh-honeypot-integration.md) explains that HoneyPi/PSAD logging formats vary by fork and must be checked before enabling Wazuh rules.
 
-## 🎯 Purpose
-Guide for deploying the original [mattymcfatty/HoneyPi](https://github.com/mattymcfatty/HoneyPi) (TrustFoundry, 2017) — a simple honeypot combining [PSAD](https://github.com/mrash/psad) (Port Scan Attack Detection) with a small Python script that opens enticing-looking ports, purpose-built for **internal**-network intrusion detection rather than internet-facing threat intelligence collection.
-
-## ⚙️ Function
-Covers what makes this honeypot's philosophy different (internal placement, port-scan detection as a first-class signal), the interactive whiptail-based installer, the real script issues you're likely to hit on a modern OS, and email alerting via msmtp.
-
-## 🏆 Goal
-Get a working internal-network tripwire running, while being upfront that this is a **2017, largely unmaintained** project — set expectations accordingly, and know when to fall back to [OpenCanary](./opencanary.md) instead.
-
-## 📋 When To Use
-- You specifically want **port-scan detection** as a signal — most other low-interaction honeypots in this repo don't treat scanning itself as a first-class event the way PSAD does
-- You want something for the **internal** network (catching lateral movement / an already-present attacker), not an internet-facing decoy
-- You're prepared to troubleshoot an unmaintained, several-years-old codebase, or willing to fall back to OpenCanary if it doesn't cooperate
-
----
-
-## 📑 Table Of Contents
-
-- [Why This Honeypot Exists](#-why-this-honeypot-exists)
-- [Deployment Workflow](#-deployment-workflow)
-- [Installation](#-installation)
-- [The Interactive Installer](#️-the-interactive-installer)
-- [Common Gotchas](#-common-gotchas)
-- [If It Doesn't Cooperate](#-if-it-doesnt-cooperate)
-- [⚠️ Security Notes](#️-security-notes)
-- [Resources](#-resources)
-
----
-
 ## 🎯 Why This Honeypot Exists
 
 Per the original author's own reasoning (TrustFoundry, 2017): most honeypots are built for the *external* perimeter — collecting threat intelligence from internet-wide scanning. HoneyPi was built for the opposite problem: catching an attacker who is **already on the internal network**, which is exactly what a penetration tester does during lateral movement. It flags four specific TTPs (Tactics, Techniques, and Procedures):
@@ -71,8 +71,6 @@ Per the original author's own reasoning (TrustFoundry, 2017): most honeypots are
 4. VNC connection attempts
 
 **PSAD does most of the actual work** — it's a mature, standalone port-scan-detection tool that HoneyPi wraps with an installer and a small Python decoy script. If you outgrow HoneyPi's simplicity, PSAD itself remains a legitimate standalone tool worth knowing.
-
----
 
 ## 🚀 Deployment Workflow
 
@@ -102,8 +100,6 @@ Per the original author's own reasoning (TrustFoundry, 2017): most honeypots are
        is unmaintained since 2017 and predates current Python 3.
 ```
 
----
-
 ## 🔧 Installation
 
 ```bash
@@ -115,8 +111,6 @@ sudo ./honeyPiInstaller.sh
 ```
 
 **Before running this:** understand that it will change your `iptables` configuration and install several packages system-wide. Don't run it on a Pi you're using for anything else.
-
----
 
 ## 🖥️ The Interactive Installer
 
@@ -131,8 +125,6 @@ sudo ./honeyPiInstaller.sh
 
 **Gmail app password gotcha (applies here too):** if you choose email notification and use Gmail, the app password must be entered without spaces even though Google's UI displays it with spaces for readability — the same trap documented in the [OpenCanary guide](./opencanary.md#-email-alerting).
 
----
-
 ## 🩹 Common Gotchas
 
 | Symptom | Cause | Fix |
@@ -141,8 +133,6 @@ sudo ./honeyPiInstaller.sh
 | The bundled Python decoy script (`mattshoneypot.py`) throws syntax errors or encoding issues | The project was written in 2017 for Python 2 (the installer launches it with `python` and installs `python-twisted`); the last upstream commit is from February 2022, and modern Raspberry Pi OS ships only Python 3 | Inspect the script's shebang/encoding declaration first; patching a few years-old syntax issues is sometimes faster than debugging further, but if it snowballs, treat this as a sign to fall back to a maintained project |
 | PSAD is "tricky to set up" (the original author's own words) | PSAD itself is a mature, capable, but non-trivial tool with its own configuration depth | Read PSAD's own documentation directly if HoneyPi's wrapper doesn't get you where you need — treating PSAD as the real tool and HoneyPi as a thin convenience layer around it sets expectations correctly |
 | `iptables` rules from the installer conflict with existing firewall config | The installer assumes a relatively clean Pi | Run this only on a dedicated, otherwise-unused Pi, exactly as the installer's own warning states |
-
----
 
 ## 🔀 If It Doesn't Cooperate
 
@@ -153,8 +143,6 @@ This is a genuinely old, unmaintained project. If you hit repeated script failur
 - **[Cowrie](./cowrie.md)** if what you actually want is deep SSH/Telnet session capture rather than simple connection logging.
 
 There's no shame in swapping tools mid-troubleshooting — the real build history behind this repo's [OpenCanary guide](./opencanary.md) did exactly that after both HoneyPi and Cowrie hit dead ends in the same session.
-
----
 
 ## ⚠️ Security Notes
 
@@ -184,8 +172,6 @@ There's no shame in swapping tools mid-troubleshooting — the real build histor
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 📚 Resources
 
 - **HoneyPi (the real one) GitHub:** [github.com/mattymcfatty/HoneyPi](https://github.com/mattymcfatty/HoneyPi)
@@ -198,6 +184,7 @@ There's no shame in swapping tools mid-troubleshooting — the real build histor
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [Honeypots/README.md](readme.md) - Sub-section index and platform comparison
 - [Honeypots/opencanary.md](./opencanary.md) - The actively-maintained fallback if this project doesn't cooperate on a modern OS
 - [Honeypots/cowrie.md](./cowrie.md) - For deep SSH/Telnet session capture instead of simple connection logging

@@ -1,14 +1,12 @@
-# Purple Team Playbook (Simple)
-
-This playbook is designed to be modular and expandable - so you can plug in new techniques, scripts, and lessons learned over time. It's practical and organized for your own lab or for professional purple team exercises.
+# 👥 Purple Team Playbook (Simple)
 
 **Your living guide for designing, executing, and improving detection and defense.**
-
----
 
 ## 🎯 Purpose
 
 Integrate offensive and defensive techniques to continuously test, measure, and improve detection and response capabilities.
+
+This playbook is designed to be modular and expandable - so you can plug in new techniques, scripts, and lessons learned over time. It's practical and organized for your own lab or for professional purple team exercises.
 
 ## ⚙️ Function
 
@@ -30,9 +28,8 @@ Get a small team or individual practitioner running a first purple team exercise
 - Tune and test SIEM rules, EDR alerts, and response playbooks
 - Document tests and outcomes for audit & improvement
 
----
-
-## Roles
+<a id="roles"></a>
+## 👥 Roles
 
 | Role | Responsibility |
 |------|----------------|
@@ -40,9 +37,8 @@ Get a small team or individual practitioner running a first purple team exercise
 | 🛡️ Blue Analyst | Monitor SIEM, review alerts, fine-tune detection |
 | 🤝 Purple Facilitator | Coordinate exercises, document findings, drive improvements |
 
----
-
-## Lab Environment
+<a id="lab-environment"></a>
+## 🧪 Lab Environment
 
 ### ✅ Components:
 
@@ -52,9 +48,8 @@ Get a small team or individual practitioner running a first purple team exercise
 - SIEM ingesting logs
 - C2 / automation tools (Atomic Red Team, CALDERA, Metta)
 
----
-
-## Common Tools
+<a id="common-tools"></a>
+## 🛠️ Common Tools
 
 | Category | Tool | Purpose |
 |----------|------|---------|
@@ -64,9 +59,8 @@ Get a small team or individual practitioner running a first purple team exercise
 | EDR | Microsoft Defender for Endpoint, CrowdStrike | Endpoint telemetry |
 | Scripting | Python, PowerShell | Custom tests & automations |
 
----
-
-## Execution Workflow
+<a id="execution-workflow"></a>
+## 🔄 Execution Workflow
 
 ### 🗂️ Step 1 - Select TTP
 
@@ -121,9 +115,8 @@ Record:
 
 ✅ Re-run until detection is reliable.
 
----
-
-## Example Playbook Entries
+<a id="example-playbook-entries"></a>
+## 🧪 Example Playbook Entries
 
 ### ✅ Playbook Entry - Brute Force Test
 
@@ -161,9 +154,8 @@ Record:
 | Expected | Alert or log spike |
 | Notes | Validate against legit big TXT queries (CDN, etc) |
 
----
-
-## Reporting & Metrics
+<a id="reporting--metrics"></a>
+## 📝 Reporting & Metrics
 
 | Metric | Goal |
 |--------|------|
@@ -172,20 +164,18 @@ Record:
 | ⏱️ Response Time | Time from detection to triage |
 | 📑 Documentation | Detailed test evidence per TTP |
 
----
+<a id="improvement--backlog"></a>
+## 📘 Improvement & Backlog
 
-## Improvement & Backlog
-
-### ✅ Maintain a Purple Team Backlog:
+### ✅ Maintain A Purple Team Backlog:
 
 | TTP | Status | Next Test Date | Notes |
 |-----|--------|----------------|-------|
 | T1003 - OS Credential Dumping | Not Tested | July 2025 | Needs lab config |
 | T1547 - Boot or Logon Autostart Execution | Tested | Quarterly | Verify detection resilience |
 
----
-
-## Automation Ideas
+<a id="automation-ideas"></a>
+## 🤖 Automation Ideas
 
 ### ✅ Use:
 
@@ -199,8 +189,6 @@ Record:
 0 2 * * * python3 ~/purple/run_tests.py
 ```
 
----
-
 ## 🔑 Tips
 
 ✅ Test in a safe, isolated lab  
@@ -208,8 +196,6 @@ Record:
 ✅ Version-control scripts & rules  
 ✅ Share findings with blue team for tuning  
 ✅ Log everything - repeatable evidence is gold!
-
----
 
 ## 📎 Template: New Playbook Entry
 
@@ -229,9 +215,8 @@ Use this for each new TTP test. The empty cells are engagement-specific and must
 | Improvement | |
 | Next Steps | |
 
----
-
-## Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+## ⚠️ Security & Ethical Considerations
 
 **IMPORTANT**: Use these tools only for authorized security testing. Activity outside
 your authorization may violate applicable law, contracts, or policy; requirements
@@ -247,9 +232,9 @@ scope, and see [LEGAL.md](../LEGAL.md).
 * Testing your own home or lab network security.
 * Security research in isolated lab environments.
 
----
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - PlayBooks section index
 - [Purple Team Playbook - Multi-Platform Scripts](./PurpleTeam_Multi-Scrip.md)
 - [Purple Team Playbook (Detailed)](./PurpleTeam_Detailed.md)

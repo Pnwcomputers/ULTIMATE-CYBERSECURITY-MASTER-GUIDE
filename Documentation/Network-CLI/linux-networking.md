@@ -1,14 +1,21 @@
-# Linux Networking — iproute2, nftables and Namespaces
+# 🐧 Linux Networking — iproute2, nftables & Namespaces
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet)
+
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Linux hosts.
 
 Scope: Linux hosts with iproute2 and optional nftables, systemd-resolved, NetworkManager and ethtool; installed utilities vary. Documentation-based reference, reviewed 2026-12-11; not executed on devices. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.
 
-## Inspection cheat sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -29,7 +36,8 @@ Scope: Linux hosts with iproute2 and optional nftables, systemd-resolved, Networ
 | `nmcli device status` | NetworkManager devices if installed |
 | `ethtool eth0` | Example device link characteristics |
 
-## Persistence and isolated lab
+<a id="persistence-and-isolated-lab"></a>
+## 🧪 Persistence & Isolated Lab
 
 ip commands modify runtime kernel state; persistent configuration may belong to NetworkManager, systemd-networkd, Netplan or another manager. nft rules also require a supported persistence mechanism. Do not modify a remote management interface without out-of-band access.
 

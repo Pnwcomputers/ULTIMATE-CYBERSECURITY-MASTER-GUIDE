@@ -1,19 +1,25 @@
-# Tsurugi Linux OSINT Investigation & Workstation Guide
+# 🔍 Tsurugi Linux OSINT Investigation & Workstation Guide
+
+**⚡ Jump to:** [7. Apply OSINT Investigation Procedures](#-7-apply-osint-investigation-procedures) · [10. Troubleshooting & Maintenance](#-10-troubleshooting--maintenance)
 
 > **Platform:** Tsurugi Linux [LAB] 26.03 (released 2026-04-04) · **Verified:** 2026-10-26
 >
 > **Scope:** Deploy a Tsurugi OSINT workstation, apply this repository's existing investigation methodology in its native menus and terminal, preserve evidence, and report results. This is a platform-specific companion—not a replacement for the [OSINT master guide](OSINT_GUIDE.md) or the [investigation procedures](Playbook/investigation_guide.md).
 
 ## 🎯 Purpose
+
 Provide a repeatable, defensible OSINT workflow on Tsurugi Linux for authorized fraud investigations, infrastructure intelligence, public-source research, and DFIR-related evidence review.
 
 ## ⚙️ Function
+
 Covers verified installation methods and OSINT profile behavior; workstation isolation and tool inventory; domain/IP, email, username/social, phone, web, image, and IOC workflows; local evidence handling; and integration with PNWC's existing OSINT documentation.
 
 ## 🏆 Goal
+
 Go from a clean workstation and scoped question to reproducible, source-attributed findings **without confusing passive OSINT, active probing, or unimplemented toolkit features**.
 
 ## 📋 When To Use
+
 - Setting up Tsurugi specifically as an OSINT analysis VM or dedicated workstation.
 - Following the [OSINT intelligence cycle](OSINT_GUIDE.md) with Tsurugi's menus and bundled tools.
 - Investigating a suspicious domain, message, public profile, image, or other indicator lawfully.
@@ -21,21 +27,22 @@ Go from a clean workstation and scoped question to reproducible, source-attribut
 
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
-1. [What Tsurugi Is](#1-what-tsurugi-is)
-2. [Acquire, Verify, and Deploy](#2-acquire-verify-and-deploy)
-3. [First Boot and OSINT Profile](#3-first-boot-and-osint-profile)
-4. [Secure the Workstation](#4-secure-the-workstation)
-5. [Identify the Available Tools](#5-identify-the-available-tools)
-6. [Create a Case and Record Evidence](#6-create-a-case-and-record-evidence)
-7. [Apply OSINT Investigation Procedures](#7-apply-osint-investigation-procedures)
-8. [Analyze, Correlate, and Report](#8-analyze-correlate-and-report)
-9. [Integrate PNWC's Playbook and Scripts](#9-integrate-pnwcs-playbook-and-scripts)
-10. [Troubleshooting and Maintenance](#10-troubleshooting-and-maintenance)
-11. [References and Related Guides](#11-references-and-related-guides)
 
----
+- [1. What Tsurugi Is](#-1-what-tsurugi-is)
+- [2. Acquire, Verify & Deploy](#-2-acquire-verify--deploy)
+- [3. First Boot & OSINT Profile](#-3-first-boot--osint-profile)
+- [4. Secure The Workstation](#️-4-secure-the-workstation)
+- [5. Identify The Available Tools](#️-5-identify-the-available-tools)
+- [6. Create A Case & Record Evidence](#-6-create-a-case--record-evidence)
+- [7. Apply OSINT Investigation Procedures](#-7-apply-osint-investigation-procedures)
+- [8. Analyze, Correlate & Report](#-8-analyze-correlate--report)
+- [9. Integrate PNWC's Playbook & Scripts](#-9-integrate-pnwcs-playbook--scripts)
+- [10. Troubleshooting & Maintenance](#-10-troubleshooting--maintenance)
+- [11. References & Related Guides](#-11-references--related-guides)
+- [See Also](#-see-also)
 
-## 1. What Tsurugi Is
+<a id="1-what-tsurugi-is"></a>
+## 🔍 1. What Tsurugi Is
 
 **Tsurugi Linux [LAB]** is a 64-bit digital forensics and incident response distribution that also provides substantial OSINT, malware-analysis, image-analysis, and reporting capabilities. Release **26.03**, published **April 4, 2026**, is based on **Ubuntu 24.04.3 LTS** and a customized **6.19.10** kernel. The official project documents a kernel-level storage **write blocker**: preserve original evidence and do not assume ordinary Linux disk-write behavior. [Official overview](https://tsurugi-linux.org/tsurugi_linux.php) · [Changelog](https://tsurugi-linux.org/documentation_tsurugi_linux_changelog.php).
 
@@ -49,7 +56,8 @@ Go from a clean workstation and scoped question to reproducible, source-attribut
 
 The **OSINT profile is a menu/workspace change, not a sandbox, VPN, Tor configuration, or a separate installed OS**. It hides unrelated DFIR menu entries and changes the wallpaper. Tools are not inherently rendered safe, passive, or anonymous by selecting this profile.
 
-## 2. Acquire, Verify, and Deploy
+<a id="2-acquire-verify-and-deploy"></a>
+## ✅ 2. Acquire, Verify & Deploy
 
 ![Tsurugi Linux OSINT acquisition path from official downloaded image and signed checksum validation through isolated workstation and protected case evidence](../assets/diagrams/tsurugi-osint-image-provenance-case-flow.svg)
 
@@ -64,7 +72,7 @@ The **OSINT profile is a menu/workspace change, not a sandbox, VPN, Tor configur
 
 **Minimum documented recommendation:** 4 GHz dual-core CPU, 4 GB RAM, and **110 GB of free drive space**. Many analysis tasks require more. For a practical VM, allocate more RAM/CPU if available and leave room for growing case data; these are recommendations, not new official minimums. [Official installation documentation](https://tsurugi-linux.org/documentation_tsurugi_linux_1.php).
 
-### 2.1 Verify the image before running it
+### 2.1 Verify The Image Before Running It
 
 The project publishes a **signed SHA-512 manifest** and a PGP public key (key ID `0x116AD57C`) on its downloads page. Do not trust a short key ID by itself: independently confirm the full public-key fingerprint through the project's authenticated channels. Verify the signature before relying on any digest; then compare your ISO/OVA SHA-512 digest against the **matching filename** in the verified manifest.
 
@@ -81,7 +89,7 @@ gpg --verify signed_hashes.sha512
 
 **Do not treat `gpg --verify` as sufficient if the signing key's identity has not been independently authenticated.** If the manifest's format, download links, or key change, follow the current official verification instructions rather than forcing these example commands. Do not install an image whose hash mismatches.
 
-### 2.2 VirtualBox / VMware / other hypervisors
+### 2.2 VirtualBox / VMware / Other Hypervisors
 
 1. Import the **official OVA** into a compatible hypervisor. Tsurugi's documented virtualization testing covers **VirtualBox 7.2** and **VMware**; other platforms are *not* guaranteed.
 2. Put the VM on an isolated virtual network with the minimum connectivity required. Avoid bridging it into a sensitive LAN by default.
@@ -92,13 +100,15 @@ gpg --verify signed_hashes.sha512
 
 **Proxmox/KVM:** Tsurugi may work as a guest, but the official instructions do not document a validated Proxmox-specific conversion process. Test guest networking, display, disks, and Tsurugi write-blocker behavior in a disposable VM before operational use; do not describe an untested import path as supported.
 
-### 2.3 Live mode and installed mode
+<a id="23-live-mode-and-installed-mode"></a>
+### 2.3 Live Mode & Installed Mode
 
 Tsurugi supports live boot and an installed LAB workstation. For ISO installation, boot **into live mode first**; the official guide instructs unlocking the destination device's read-only protection due to the forensic kernel patch, then starting the red desktop installer/menu entry. Select the **installation target** carefully; never unlock or alter an evidence source drive accidentally.
 
 **Important:** The installer workflow is distinct from normal evidence collection. Keep suspect/source media disconnected during OS installation.
 
-## 3. First Boot and OSINT Profile
+<a id="3-first-boot-and-osint-profile"></a>
+## 👥 3. First Boot & OSINT Profile
 
 The official OVA's default password is **`tsurugi`**. The live session uses user **`tsurugi`** with a **blank password**. Change credentials on persistent installations and do not expose the default VM to untrusted networks.
 
@@ -124,7 +134,8 @@ profile_switcher_tsurugi --rebuild
 
 Run them only when appropriate. [Official special features](https://tsurugi-linux.org/documentation_tsurugi_linux_special_features.php).
 
-## 4. Secure the Workstation
+<a id="4-secure-the-workstation"></a>
+## 🛡️ 4. Secure The Workstation
 
 - **Scope & authorization:** Define the case purpose, target identifiers, allowable sources, retention schedule, and whether *any* direct scanning/contact is permitted. Public availability does not automatically authorize collection or republication.
 - **Isolation:** Use a dedicated case VM/profile and network. Treat untrusted documents, sites, and downloaded files as potentially malicious; open in suitable containment.
@@ -134,7 +145,8 @@ Run them only when appropriate. [Official special features](https://tsurugi-linu
 - **Updates:** Make a snapshot first, follow Tsurugi's official update guidance, and use Ubuntu package tools only with awareness that this distribution has a **custom kernel and special forensic configurations**. Avoid an automatic Ubuntu release upgrade or generic one-line “install everything” scripts.
 - **Write blocking:** Tsurugi's kernel-level protection helps with attached evidence devices, but it is **not** a replacement for a verified acquisition plan, dedicated hardware write blocker where required, or evidence validation.
 
-## 5. Identify the Available Tools
+<a id="5-identify-the-available-tools"></a>
+## 🛠️ 5. Identify The Available Tools
 
 The official [25.11 tool inventory](https://tsurugi-linux.org/documentation_tsurugi_linux_tools_listing_2025.php) lists the following OSINT-related applications. **It is a historical 25.11 listing, not a verified exhaustive inventory of 26.03**; the 26.03 changelog reports tool changes. A menu entry may open a GUI, wrapper, or a command with a different executable name.
 
@@ -170,7 +182,8 @@ command -v phoneinfoga >/dev/null && phoneinfoga --help
 
 Some tools are deliberately invoked through the OSINT menu, not by guessing CLI names. If missing, consult upstream instructions and Tsurugi release notes before installing; use isolated Python environments for third-party Python tools.
 
-## 6. Create a Case and Record Evidence
+<a id="6-create-a-case-and-record-evidence"></a>
+## 🧾 6. Create A Case & Record Evidence
 
 Start each investigation with a case ID, question, authority, authorized targets, time range, collection method, and evidence-retention policy. Work **outside the cloned GitHub repository**.
 
@@ -210,11 +223,13 @@ After placing **lawfully obtained** files in `evidence/`, create a reproducible 
 
 A manifest **alone does not establish legal chain of custody**. Maintain an access/transfer log, protect manifests from tampering (for example sign and store independent copies), and follow the evidentiary standards of your jurisdiction.
 
-## 7. Apply OSINT Investigation Procedures
+<a id="7-apply-osint-investigation-procedures"></a>
+## 🔍 7. Apply OSINT Investigation Procedures
 
 Use the existing [manual investigation procedures](Playbook/investigation_guide.md) as the overall methodology. The steps below explain **where and how to carry them out in Tsurugi**. Begin with passive collection; promote any activity to active scanning only after separately approving that change of scope.
 
-### 7.1 Domain and IP investigations — passive first
+<a id="71-domain-and-ip-investigations--passive-first"></a>
+### 7.1 Domain & IP Investigations — Passive First
 
 1. Open **OSINT → Network** for network-oriented research. Gather domain registration/RDAP data, DNS, certificate transparency, and historical public records.
 2. In the Tsurugi terminal, query DNS for a domain within your scope. Replace `example.com` with an authorized domain; the sample is a documentation placeholder.
@@ -236,7 +251,8 @@ DOMAIN="example.com"
 
 Further procedure: [Domain/IP Recon](scripts/Domain_IP_Recon.md) and [advanced threat intelligence](../Tradecraft/osint-threat-intel.md). **Caution:** the Domain/IP Recon reference includes *active scanning* stages—review and disable them unless separately authorized.
 
-### 7.2 Phishing and email investigation — preserve originals
+<a id="72-phishing-and-email-investigation--preserve-originals"></a>
+### 7.2 Phishing & Email Investigation — Preserve Originals
 
 1. Obtain the message or `.eml` file legitimately from the owner/incident-response process. Don't forward it to public online tools without permission.
 2. Copy into `evidence/` without opening attachments or visiting links. Hash the raw message.
@@ -269,7 +285,8 @@ PY
 
 Further procedure: [Email OSINT](scripts/Email_OSINT.md) and the [phishing analysis SOP](../PlayBooks/sop_phishing_analysis.md).
 
-### 7.3 Username and social-media correlation
+<a id="73-username-and-social-media-correlation"></a>
+### 7.3 Username & Social-Media Correlation
 
 1. From **OSINT → Social**, choose a username tool such as Sherlock or Maigret **only if installed and permitted under platform policies**.
 2. Start with an organization's **own test handle**, an authorized public profile, or a training dataset.
@@ -287,7 +304,7 @@ fi
 
 Further procedure: [Social Media OSINT](OSINT_socialmedia.md).
 
-### 7.4 Phone-number leads
+### 7.4 Phone-Number Leads
 
 1. Start with a number voluntarily supplied in a fraud report or an authorized business case.
 2. Locate **OSINT → Phone Numbers → PhoneInfoga** if present and check the installed command's help or GUI instructions.
@@ -297,7 +314,8 @@ Further procedure: [Social Media OSINT](OSINT_socialmedia.md).
 
 Further procedure: [Phone OSINT](scripts/Phone_OSINT.md).
 
-### 7.5 Images, metadata, and geolocation
+<a id="75-images-metadata-and-geolocation"></a>
+### 7.5 Images, Metadata & Geolocation
 
 1. Obtain and hash the original image with authorization. Analyze a **copy**; edited screenshots or social-media recompression may remove EXIF data.
 2. From **Picture Analysis**, use ExifTool for local metadata inspection. The presence/absence of GPS EXIF is not proof of real-world location.
@@ -318,19 +336,22 @@ fi
 
 Avoid publishing home addresses or identifying private individuals in public reports.
 
-### 7.6 Web archives and public records
+<a id="76-web-archives-and-public-records"></a>
+### 7.6 Web Archives & Public Records
 
 Use the **OSINT browser** or other suitable browser to capture public pages, preserving the **exact URL**, **UTC observation time**, screenshot or saved page, and notes describing any dynamic content. The Internet Archive and search engine caches may preserve older versions, but pages can be removed or changed and archival services are incomplete.
 
 Do not log in with personal accounts in the case profile; avoid untrusted downloads; respect robots, access conditions, platform terms, and rate limits. Visiting a target's live website **is an observable interaction**, not a completely passive lookup.
 
-### 7.7 IOC enrichment and threat intelligence
+<a id="77-ioc-enrichment-and-threat-intelligence"></a>
+### 7.7 IOC Enrichment & Threat Intelligence
 
 For a suspicious domain, IP, certificate, or file hash, use reputable public threat-intelligence portals within their terms. **Prefer hash/metadata lookups first.** Uploading a customer's private file or proprietary attachment to a public scanner can disclose it to third parties; obtain explicit authorization before submission.
 
 Check dates, false positives, source quality, shared infrastructure, and confidence. Keep raw IOC evidence and analytical judgments distinct. Continue with [OSINT & Threat Intelligence](../Tradecraft/osint-threat-intel.md).
 
-## 8. Analyze, Correlate, and Report
+<a id="8-analyze-correlate-and-report"></a>
+## 🌐 8. Analyze, Correlate & Report
 
 Within Tsurugi's **Reporting** category, a local note-taking tool (for example CherryTree) can record timelines and sources. Maltego or SpiderFoot can assist relationship analysis, but link visualization does **not** establish factual association.
 
@@ -353,7 +374,8 @@ CASE-ID/
 
 **No automatic tool result should be described as court-ready evidence** without documented collection, validation, custody, and appropriate legal review.
 
-## 9. Integrate PNWC's Playbook and Scripts
+<a id="9-integrate-pnwcs-playbook-and-scripts"></a>
+## 💻 9. Integrate PNWC's Playbook & Scripts
 
 This page is the **Tsurugi execution environment** for the workflows in the repository—not a duplicate or a promise that all external scripts work out of the box.
 
@@ -372,7 +394,8 @@ This page is the **Tsurugi execution environment** for the workflows in the repo
 
 If you elect to test any PNWC installer, do so **first in a disposable VM snapshot as a normal user**, read its pinning and compatibility notes, and check that it will not overwrite Tsurugi's packaged tools or custom configuration. It is not required to use the manual methods above.
 
-## 10. Troubleshooting and Maintenance
+<a id="10-troubleshooting-and-maintenance"></a>
+## 🩹 10. Troubleshooting & Maintenance
 
 | Symptom | First check |
 |---|---|
@@ -386,9 +409,10 @@ If you elect to test any PNWC installer, do so **first in a disposable VM snapsh
 
 **Maintenance procedure:** check the project's [downloads](https://tsurugi-linux.org/downloads.php) and [changelog](https://tsurugi-linux.org/documentation_tsurugi_linux_changelog.php), record release/patch level and tool versions, snapshot/backup the VM, apply only understood updates, re-test commands and integrations, and update this guide when observed behavior changes.
 
-## 11. References and Related Guides
+<a id="11-references-and-related-guides"></a>
+## 📚 11. References & Related Guides
 
-### Official Tsurugi project sources
+### Official Tsurugi Project Sources
 - [Project and LAB overview](https://tsurugi-linux.org/tsurugi_linux.php)
 - [Official downloads / signed SHA-512 manifest / PGP key](https://tsurugi-linux.org/downloads.php)
 - [Installation and default credentials](https://tsurugi-linux.org/documentation_tsurugi_linux_1.php)
@@ -397,7 +421,7 @@ If you elect to test any PNWC installer, do so **first in a disposable VM snapsh
 - [25.11 tool listing (historical; verify tools in 26.03)](https://tsurugi-linux.org/documentation_tsurugi_linux_tools_listing_2025.php)
 - [Changelog / release notes](https://tsurugi-linux.org/documentation_tsurugi_linux_changelog.php)
 
-### PNWC repository navigation
+### PNWC Repository Navigation
 - [OSINT section README](README.md) · [OSINT Guide](OSINT_GUIDE.md) · [Tools Catalog](OSINT_TOOLS_CATALOG.md) · [Cheatsheet](OSINT_CHEATSHEET.md)
 - [Investigation procedures](Playbook/investigation_guide.md) · [Playbook prototype status](Playbook/README.md)
 - [Social media](OSINT_socialmedia.md) · [Email](scripts/Email_OSINT.md) · [Phone](scripts/Phone_OSINT.md) · [Domain/IP](scripts/Domain_IP_Recon.md)
@@ -408,6 +432,14 @@ If you elect to test any PNWC installer, do so **first in a disposable VM snapsh
 > **Ethical and legal use:** These methods are for lawful public-source research, defensive investigations, and clearly authorized work. Do not stalk, harass, dox, bypass authentication, access private accounts, run unauthorized scans, or disclose sensitive personal information. Confirm local legal requirements, platform rules, and a valid collection purpose. This material is educational; adjust it to the actual tool versions and case authority.
 
 *Maintained by Pacific Northwest Computers · Reviewed against official project documentation on 2026-10-26.*
+
+## 📎 See Also
+
+- [OSINT (Open Source Intelligence) Basic/General Guide](OSINT_GUIDE.md)
+- [OSINT Investigation Procedures Guide](Playbook/investigation_guide.md)
+- [Domain / IP Recon Investigation Script](scripts/Domain_IP_Recon.md)
+- [OSINT & Threat Intelligence: A Deep Dive](../Tradecraft/osint-threat-intel.md)
+- [Email OSINT Investigation Script](scripts/Email_OSINT.md)
 
 ---
 

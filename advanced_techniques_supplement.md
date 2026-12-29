@@ -1,4 +1,4 @@
-# Advanced Cybersecurity Techniques: Defensive Supplement
+# 🛡️ Advanced Cybersecurity Techniques: Defensive Supplement
 
 > This guide explains how to recognize and reduce risk from advanced attack
 > techniques. Use security tools only in an authorized, isolated lab or within a
@@ -16,17 +16,19 @@ Directory, networks, and web applications.
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-- [Container boundary and Docker daemon risk](#container-boundary-and-docker-daemon-risk)
-- [Detection and response reference](#detection-and-response-reference)
-- [Metasploit and remote administration tools](#metasploit-and-remote-administration-tools)
-- [Cloud identity and storage](#cloud-identity-and-storage)
-- [Active Directory identity abuse](#active-directory-identity-abuse)
-- [Payload and endpoint defense](#payload-and-endpoint-defense)
-- [Network and web application controls](#network-and-web-application-controls)
-- [Safe validation workflow](#safe-validation-workflow)
+- [Container Boundary & Docker Daemon Risk](#️-container-boundary--docker-daemon-risk)
+- [Detection & Response Reference](#-detection--response-reference)
+- [Metasploit & Remote Administration Tools](#️-metasploit--remote-administration-tools)
+- [Cloud Identity & Storage](#-cloud-identity--storage)
+- [Active Directory Identity Abuse](#️-active-directory-identity-abuse)
+- [Payload & Endpoint Defense](#-payload--endpoint-defense)
+- [Network & Web Application Controls](#️-network--web-application-controls)
+- [Safe Validation Workflow](#️-safe-validation-workflow)
 - [References](#-references)
+- [See Also](#-see-also)
 
-## Container Boundary and Docker Daemon Risk
+<a id="container-boundary-and-docker-daemon-risk"></a>
+## ⚠️ Container Boundary & Docker Daemon Risk
 
 A container is an isolation boundary managed by the host kernel and Docker daemon.
 A service that accepts untrusted input and can control the daemon may let that
@@ -62,7 +64,8 @@ and investigate host-level changes. For runtime detection tooling, see
 [Container runtime detection](ContainerSecurity/container-runtime-detection.md); for image and runtime
 hardening, see [Container Image & Runtime Security](ContainerSecurity/containers.md).
 
-## Detection and Response Reference
+<a id="detection-and-response-reference"></a>
+## 🚨 Detection & Response Reference
 
 | Technique family | Defensive signals to investigate | Risk-reducing controls |
 |---|---|---|
@@ -79,7 +82,8 @@ These signals are investigation leads, not proof of compromise. Correlate identi
 host, network, and cloud audit events with the known change window and application
 behavior.
 
-## Metasploit and Remote Administration Tools
+<a id="metasploit-and-remote-administration-tools"></a>
+## 🛠️ Metasploit & Remote Administration Tools
 
 Security frameworks can generate legitimate test activity as well as behavior
 that resembles intrusion. Before a controlled assessment, agree on the systems,
@@ -105,7 +109,8 @@ Rapid7 sources are maintained in the canonical
 master guide's [Metasploit Framework Mastery](ultimate_cybersecurity_master_guide.md#metasploit-framework-mastery)
 section is the beginner lab walkthrough.
 
-## Cloud Identity and Storage
+<a id="cloud-identity-and-storage"></a>
+## 🔑 Cloud Identity & Storage
 
 Cloud security review should focus on effective permissions and exposure rather
 than attempting privilege escalation. Use read-only inventory where possible and
@@ -127,7 +132,8 @@ AWS recommends least-privilege policies and provides IAM Access Analyzer feature
 for policy validation and access review. See [AWS IAM policy guidance](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html)
 and [IAM security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html).
 
-## Active Directory Identity Abuse
+<a id="active-directory-identity-abuse"></a>
+## ⚔️ Active Directory Identity Abuse
 
 Credential and directory attacks often abuse excessive privileges, weak service
 account secrets, or poorly monitored directory operations. Defenders can reduce
@@ -149,7 +155,8 @@ and directory replication activity. Treat such alerts as investigation leads and
 validate them against the organization's audit configuration and change records:
 [Defender for Identity alerts](https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr).
 
-## Payload and Endpoint Defense
+<a id="payload-and-endpoint-defense"></a>
+## 🦠 Payload & Endpoint Defense
 
 Payload generators, loaders, and memory-resident execution can evade controls when
 organizations rely on a single signature or allow overly broad scripting access.
@@ -166,7 +173,8 @@ Defensive priorities include:
 Use harmless vendor-provided test files or purpose-built training labs to validate
 controls. Do not generate or deploy live payloads on production systems.
 
-## Network and Web Application Controls
+<a id="network-and-web-application-controls"></a>
+## 🛡️ Network & Web Application Controls
 
 For network boundaries, document permitted flows, restrict unnecessary outbound
 connections, and alert on new tunnels, listeners, or traffic to unusual destinations.
@@ -186,7 +194,8 @@ For web applications:
 
 **Canonical reference:** [File upload & parser boundaries](WebAppSecurity/file-upload-and-parser-boundaries.md) for upload handling.
 
-## Safe Validation Workflow
+<a id="safe-validation-workflow"></a>
+## ⚠️ Safe Validation Workflow
 
 1. Write down the authorized scope, systems, identities, time window, and stop rules.
 2. Prefer configuration review, read-only inventory, and vendor-supported

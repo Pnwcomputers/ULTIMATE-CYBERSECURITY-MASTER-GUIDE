@@ -1,17 +1,23 @@
-# Seeker: Browser Geolocation Abuse, Privacy & Detection
+# 📍 Seeker: Browser Geolocation Abuse, Privacy & Detection
 
 _Upstream repository reviewed: 2026-11-21. No location collection or live deployment performed._
 
 > [!CAUTION]
 > **Defensive research & consent only.** The Seeker project uses social engineering and imitation web pages to induce browser geolocation permission. Never trick a person into sharing their location or expose coordinates, IP addresses or device fingerprints. See [Legal Notice](../LEGAL.md).
 
-## What Seeker Demonstrates
+## 🎯 Purpose
+
+Explain how Seeker abuses browser location prompts, and how to recognize and block it.
+
+<a id="what-seeker-demonstrates"></a>
+## ❓ What Seeker Demonstrates
 
 [Seeker](https://github.com/thewhiteh4t/seeker) is a proof-of-concept for eliciting browser location permission on deceptive pages. Its upstream README discusses geolocation fields and device/browser metadata. The relevant issue is **consent and origin trust**, not a universal ability to locate devices secretly.
 
 The browser Geolocation API normally requires a secure context and user permission. Location accuracy varies widely with device capabilities, sensors, Wi-Fi positioning, browser settings and permission state. An IP geolocation estimate is **not equivalent to GPS coordinates**, and neither guarantees a person's precise position.
 
-## Data & Exposure Model
+<a id="data--exposure-model"></a>
+## 🎯 Data & Exposure Model
 
 | Data Type | Privacy Concern | Validation / Caveat |
 |---|---|---|
@@ -21,7 +27,8 @@ The browser Geolocation API normally requires a secure context and user permissi
 | Public IP | Network/ISP metadata | May be VPN, CGNAT or shared address |
 | Browser/device fingerprint hints | Cross-session tracking risk | Claims about uniqueness may be overstated |
 
-## Defensive Lab: Inspect Permissions Without Requesting Location
+<a id="defensive-lab-inspect-permissions-without-requesting-location"></a>
+## 🧪 Defensive Lab: Inspect Permissions Without Requesting Location
 
 A harmless local exercise can illustrate browser controls without obtaining coordinates:
 
@@ -40,7 +47,8 @@ navigator.permissions.query({ name: "geolocation" })
 
 This query does not request a position. Browser permission states can differ from OS-level location controls or permissions inherited from an existing origin.
 
-## Recognizing a Suspicious Location Prompt
+<a id="recognizing-a-suspicious-location-prompt"></a>
+## 🤖 Recognizing A Suspicious Location Prompt
 
 - A link in an unsolicited message leads to a page unrelated to a legitimate location service.
 - A page demands location access as a precondition for unrelated content.
@@ -49,11 +57,13 @@ This query does not request a position. Browser permission states can differ fro
 
 A permission prompt is not automatically malicious. Evaluate whether the request is necessary, whether the site identity is expected and whether location is optional.
 
-## Incident & Privacy Response
+<a id="incident--privacy-response"></a>
+## 🚨 Incident & Privacy Response
 
 If someone unintentionally granted access, revoke the site's permission, close the page, review browser site data and notify the appropriate security/privacy team. For organizational incidents, preserve URLs, logs and timestamps **without retaining unnecessary precise-location data**. Browser history or DNS queries may show page access but do not by themselves prove that coordinates were sent.
 
-## Detection, Training & Hardening
+<a id="detection-training--hardening"></a>
+## 🎓 Detection, Training & Hardening
 
 | Control | Practical Application |
 |---|---|

@@ -25,8 +25,6 @@ A trusted directory, restored in isolation, with attacker-known secrets (krbtgt,
 - Planning which DC backups to keep and how to test them.
 - A cloud tenant's users, groups, applications or Conditional Access policies were changed or deleted in bulk.
 
----
-
 ## 🏛️ Active Directory Forest Recovery
 
 Source: [AD Forest Recovery Guide](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-guide). The step pages cited here carry ms.date 2023-07-10 on Microsoft Learn ("Determine how to recover" was updated 2025-09-11 and "Perform initial recovery" 2026-02-16).

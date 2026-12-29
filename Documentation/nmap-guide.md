@@ -1,4 +1,4 @@
-# Nmap: Network Discovery, Service Inventory & Defensive Validation
+# 🔎 Nmap: Network Discovery, Service Inventory & Defensive Validation
 
 <!-- networking-navigation -->
 [Networking Hub](../Networking/README.md) · [Parent Section](./README.md)
@@ -6,10 +6,17 @@
 
 _Upstream documentation reviewed: 2026-11-21. Examples are illustrative; no live scan was executed for this guide._
 
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
+
 > [!CAUTION]
 > **Authorized use only.** Run active scans only against assets, ports, methods & times expressly covered by written permission. Even discovery may stress embedded devices or trigger alerts. See [Legal & Responsible Use](../LEGAL.md).
 
-## Overview & Use Cases
+## 🎯 Purpose
+
+Discover hosts and services with Nmap inside an approved scope, and turn the results into a checked inventory.
+
+<a id="overview--use-cases"></a>
+## 🖼️ Overview & Use Cases
 
 [Nmap](https://nmap.org/) (Network Mapper) is an open-source scanner for discovering reachable hosts, TCP/UDP services, service hints and selected configuration data. Use it for asset inventories, change detection, firewall verification and controlled security assessments. It **does not prove a host is safe, a service is exploitable, or an OS fingerprint is correct**.
 
@@ -21,7 +28,8 @@ _Upstream documentation reviewed: 2026-11-21. Examples are illustrative; no live
 | Inspect selected configurations | Nmap Scripting Engine (NSE) | Review each script's network effects before use |
 | Preserve inventory | XML/normal/grepable output (`-oA`) | Treat hostnames, IPs & banners as sensitive |
 
-## Prerequisites & Installation
+<a id="prerequisites--installation"></a>
+## 📦 Prerequisites & Installation
 
 Install from [official Nmap downloads](https://nmap.org/download.html) or your trusted OS package repository, verify the version, and review the platform's privilege requirements. Scan from an isolated, routed lab with a documented target list.
 
@@ -33,7 +41,8 @@ mkdir -p ./nmap-evidence
 
 The reserved TEST-NET address `192.0.2.10` below is a **placeholder**. Replace it only with an address assigned to a personally controlled lab VM. An unassigned documentation address will not produce a meaningful result.
 
-## A Bounded Lab Workflow
+<a id="a-bounded-lab-workflow"></a>
+## 🧪 A Bounded Lab Workflow
 
 ![Nmap validation workflow: confirm written scope, baseline the authorized host, run a bounded scan, corroborate observations with host and network evidence, then report limitations and findings](../assets/diagrams/nmap-bounded-validation-workflow.svg)
 
@@ -76,7 +85,8 @@ nmap -sT -p 80 --script http-title 192.0.2.10
 
 Do not blindly run whole NSE categories or scripts labeled `intrusive`, `brute`, `dos` or `exploit`. Even a nominally informational script may generate traffic or affect poorly implemented systems.
 
-## Reading & Correlating Results
+<a id="reading--correlating-results"></a>
+## 📊 Reading & Correlating Results
 
 | Finding | Possible Explanation | Validation |
 |---|---|---|
@@ -88,7 +98,8 @@ Do not blindly run whole NSE categories or scripts labeled `intrusive`, `brute`,
 
 Keep the observed state and the analyst's hypothesis separate. Version matching alone is not a CVE finding. Avoid treating missed hosts as evidence of complete coverage.
 
-## Evidence & Detection
+<a id="evidence--detection"></a>
+## 🧾 Evidence & Detection
 
 Save the XML file and SHA-256 checksum; record source interface, command line and scan approval. In an isolated lab, correlate firewall accept/deny logs, Zeek connection records, endpoint listening-port inventory and IDS events. Changes in Nmap output may arise from ACLs, NAT, rate limiting, ephemeral services or transient network failures.
 

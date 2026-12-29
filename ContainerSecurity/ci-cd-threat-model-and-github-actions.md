@@ -1,46 +1,48 @@
 # 🔧 CI/CD Threat Model & GitHub Actions Hardening
 
+_Last reviewed: 2026-11-28 (zizmor and actionlint behaviour observed in [supply-chain lab](labs/supply-chain/README.md) CI run 46226817429 on two sample workflows; GitHub behaviour is from GitHub documentation)_
+
+**⚡ Jump to:** [Review Checklist](#️-review-checklist)
+
 **Advanced developer handbook:** [Automated release engineering](../Programming/Handbook/release-engineering.md) · [Compiler optimization & build caching](../Programming/Handbook/compiler-optimization-and-caching.md).
 
 **Development reference:** [Testing & Release Workflow](../Programming/development-workflow.md).
 
-
-_Last reviewed: 2026-11-28 (zizmor and actionlint behaviour observed in [supply-chain lab](labs/supply-chain/README.md) CI run 46226817429 on two sample workflows; GitHub behaviour is from GitHub documentation)_
-
 **Prerequisites:** [Software supply-chain assessment](software-supply-chain-assessment.md) · [Conditional access & workload identities](../Cloud/Identity/conditional-access-and-workload-identities.md) · [Glossary](../GLOSSARY.md).
 
 ## 🎯 Purpose
+
 Describe how a build pipeline is attacked and how to harden GitHub Actions workflows: token permissions, action pinning, risky triggers, script injection, OpenID Connect (OIDC) to clouds, secrets and linting.
 
 ## ⚙️ Function
+
 Maps the CI/CD trust boundaries, then gives the workflow-side controls with the GitHub documentation behind each one, and shows what [zizmor](https://github.com/zizmorcore/zizmor) and [actionlint](https://github.com/rhysd/actionlint) reported on a deliberately unsafe sample. Cloud-side OIDC trust policy stays in the [Cloud identity guide](../Cloud/Identity/conditional-access-and-workload-identities.md#-workload-identity-federation-for-github-actions).
 
 ## 🏆 Goal
+
 Let a reader review or write a workflow that runs untrusted pull request code without secrets or write tokens, pins every third-party dependency, and requests cloud credentials only where needed.
 
 ## 📋 When To Use
+
 - Reviewing a pull request that adds or changes `.github/workflows/`
 - Assessing a repository's CI before trusting its releases
 - Adding a deploy or signing job that needs cloud credentials
 
----
-
 ## 📑 Table Of Contents
 
-- [Threat Model](#threat-model)
-- [Token Permissions](#token-permissions)
-- [Pin Actions By Commit SHA](#pin-actions-by-commit-sha)
-- [Risky Triggers](#risky-triggers)
-- [Script Injection](#script-injection)
-- [OIDC To Cloud Providers](#oidc-to-cloud-providers)
-- [Secrets Handling](#secrets-handling)
-- [Linting Workflows](#linting-workflows)
-- [Review Checklist](#review-checklist)
+- [Threat Model](#-threat-model)
+- [Token Permissions](#-token-permissions)
+- [Pin Actions By Commit SHA](#-pin-actions-by-commit-sha)
+- [Risky Triggers](#-risky-triggers)
+- [Script Injection](#️-script-injection)
+- [OIDC To Cloud Providers](#️-oidc-to-cloud-providers)
+- [Secrets Handling](#-secrets-handling)
+- [Linting Workflows](#-linting-workflows)
+- [Review Checklist](#️-review-checklist)
 - [See Also](#-see-also)
 
----
-
-## Threat Model
+<a id="threat-model"></a>
+## 🎯 Threat Model
 
 | Stage | Asset at risk | Typical attack | Primary control |
 | --- | --- | --- | --- |
@@ -53,7 +55,8 @@ Let a reader review or write a workflow that runs untrusted pull request code wi
 
 The [SLSA v1.2 threats](https://slsa.dev/spec/v1.2/threats) page gives a fuller model across source, build and dependencies.
 
-## Token Permissions
+<a id="token-permissions"></a>
+## 🔑 Token Permissions
 
 GitHub's [secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) says to make sure "the `GITHUB_TOKEN` is granted the minimum required permissions", and that permissions "can then be increased, as required, for individual jobs". Set a read-only default at the top and raise it per job:
 
@@ -75,7 +78,8 @@ This repository's own lab workflows use top-level `permissions: contents: read` 
 > [!NOTE]
 > In the lab, zizmor's default (`regular`) persona reported a **job-level** `permissions: write-all` as `excessive-permissions` (High). During research, a **workflow-level** `write-all` on a single-job workflow was reported only under `--persona pedantic`. Review permissions by hand as well as with the linter.
 
-## Pin Actions By Commit SHA
+<a id="pin-actions-by-commit-sha"></a>
+## 🔌 Pin Actions By Commit SHA
 
 GitHub's guidance is to "pin references to actions to a commit SHA", because "a tag can be moved or deleted if a bad actor gains access to the repository storing the action". Pin the full-length SHA from the action's own repository (not a fork) and keep the version as a comment so update tooling and reviewers can read it. Pins used across this repository's workflows:
 
@@ -89,7 +93,8 @@ GitHub's guidance is to "pin references to actions to a commit SHA", because "a 
 
 A SHA pin fixes the action's code, but not what that code downloads at run time (container images, release binaries, scripts). Pin those by digest or checksum too, as the labs here do for kind, kubectl, Syft, Grype, Cosign and actionlint.
 
-## Risky Triggers
+<a id="risky-triggers"></a>
+## 🎯 Risky Triggers
 
 | Trigger | Runs in the context of | Token & secrets for fork PRs (GitHub docs) |
 | --- | --- | --- |
@@ -100,7 +105,8 @@ A SHA pin fixes the action's code, but not what that code downloads at run time 
 
 If you need both, split them: build untrusted code under `pull_request` with no secrets, upload the result as an artifact, and have a separate privileged workflow treat that artifact as untrusted data.
 
-## Script Injection
+<a id="script-injection"></a>
+## ⚔️ Script Injection
 
 `${{ }}` expressions are expanded into the script text **before** the shell runs. A pull request title such as `"; curl …` becomes shell code. The fix from the secure use reference is to pass untrusted values through an intermediate environment variable, so the shell sees a variable instead of generated code.
 
@@ -118,7 +124,8 @@ The lab's unsafe and hardened samples (never placed in `.github/workflows`):
 
 Treat every attacker-controllable context field as untrusted: pull request and issue titles and bodies, comment bodies, branch names, commit messages and author names.
 
-## OIDC To Cloud Providers
+<a id="oidc-to-cloud-providers"></a>
+## ☁️ OIDC To Cloud Providers
 
 OIDC replaces long-lived cloud keys stored as secrets with short-lived tokens. On the workflow side you need one permission, ideally on only the job that deploys:
 
@@ -138,7 +145,8 @@ The security of OIDC depends on the **cloud-side trust policy**: which `sub` and
 - Use GitHub environments with protection rules for production deploys, and make the cloud trust require that environment's subject.
 - The [CloudTrail web-identity detection](../Cloud/Identity/detections/README.md) in this repository looks for unexpected subjects.
 
-## Secrets Handling
+<a id="secrets-handling"></a>
+## 🔑 Secrets Handling
 
 From the [secure use reference](https://docs.github.com/en/actions/reference/security/secure-use):
 
@@ -151,7 +159,8 @@ Also:
 - Use `persist-credentials: false` on `actions/checkout` unless a later step must push. Otherwise the token stays in `.git/config`, where an artifact upload can capture it (zizmor's `artipacked` audit).
 - Prefer OIDC over stored cloud keys. Rotate any secret that a compromised workflow could have read.
 
-## Linting Workflows
+<a id="linting-workflows"></a>
+## 🔄 Linting Workflows
 
 | Tool | Pinned in lab | Install |
 | --- | --- | --- |
@@ -196,7 +205,8 @@ From `docs/usage.md` at tag v1.33.1:
 
 A local offline run against this repository's `.github/workflows/` on 2026-11-28 reported one medium finding, `artipacked` at `auto_changelog.yml:29` (checkout without `persist-credentials: false`), with the other findings suppressed by the default persona. That workflow was later replaced by `housekeeping.yml`, which sets `persist-credentials: false`, and zizmor now runs as a CI gate in `code-quality.yml` (medium severity and above).
 
-## Review Checklist
+<a id="review-checklist"></a>
+## ☑️ Review Checklist
 
 - [ ] Top-level `permissions:` is read-only; write scopes and `id-token: write` appear only on the jobs that need them.
 - [ ] Every `uses:` is a full commit SHA with a version comment; downloads inside steps are pinned by checksum or digest.
@@ -205,8 +215,6 @@ A local offline run against this repository's `.github/workflows/` on 2026-11-28
 - [ ] `actions/checkout` uses `persist-credentials: false` unless a push step follows.
 - [ ] Cloud trust policies pin `sub` and `aud` (see the [Cloud identity checklist](../Cloud/Identity/conditional-access-and-workload-identities.md)).
 - [ ] zizmor and actionlint run on changes to `.github/workflows/`.
-
----
 
 <a id="see-also"></a>
 <a id="related-files"></a>

@@ -1,15 +1,19 @@
-# Chapter 1: Threat Modeling for Hardware Security
+# 🎯 Chapter 1: Threat Modeling For Hardware Security
 
 ## 🎯 Purpose
+
 A framework for scoping hardware security risks by identifying assets, reachable interfaces, attacker capabilities, lifecycle conditions, controls, and residual risk.
 
 ## ⚙️ Function
+
 Applies threat-modeling questions to embedded systems, including physical access, debug interfaces, firmware, side channels, fault injection, supply chain, and manufacturing or service states.
 
 ## 🏆 Goal
+
 Produce a documented, evidence-based threat model that guides authorized assessment and practical design or operational controls.
 
 ## 📋 When To Use
+
 - Scoping an authorized hardware security review
 - Designing or procuring an embedded product
 - Reviewing a device lifecycle, debug, update, service, or recovery process
@@ -88,7 +92,8 @@ Avoid writing an attack path as a guaranteed result. For instance, a debug port 
 
 Select controls for the documented threat model and verify them on the target design and lifecycle. No single physical, silicon, or firmware control covers every fault, probing, leakage, update, or supply-chain scenario.
 
-#### Silicon and Platform Controls
+<a id="silicon-and-platform-controls"></a>
+#### Silicon & Platform Controls
 
 | Control | Potential contribution | Limits to assess |
 |---------|------------------------|------------------|
@@ -101,7 +106,8 @@ Select controls for the documented threat model and verify them on the target de
 
 A TRNG provides random values for designs that consume them; its presence alone does not randomize execution or prevent power-analysis leakage.
 
-#### Firmware and Key Management
+<a id="firmware-and-key-management"></a>
+#### Firmware & Key Management
 
 - **Authenticated updates and recovery:** Verify signatures, authorization, rollback policy, and recovery behavior across all update paths.
 - **Lifecycle-aware debug policy:** Restrict production debug access while preserving documented and controlled service or recovery mechanisms.
@@ -110,7 +116,8 @@ A TRNG provides random values for designs that consume them; its presence alone 
 - **Fault-aware checks:** Validate important results and fail safely, then assess the design against scoped fault models and common-mode behavior.
 - **Secure diagnostics:** Avoid exposing secrets or security state in logs, crash reports, test interfaces, or service tools.
 
-#### Physical and Operational Controls
+<a id="physical-and-operational-controls"></a>
+#### Physical & Operational Controls
 
 | Control | Potential contribution | Limits to assess |
 |---------|------------------------|------------------|
@@ -160,6 +167,7 @@ Keep assumptions separate from observations. Mark an interface as reachable, a k
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [Hardware Security Case Studies](../CaseStudies/README.md) - Onity, Unsaflok, Tesla key-fob and EUCLEAK research to inform physical-access threat models
 - [Chapter2.md](Chapter2.md) - Electrical fundamentals: the physical layer knowledge underlying every threat in this model
 - [JTAGulator.md](JTAGulator.md) - Interface pin-discovery tool; results require verification and do not imply debug access

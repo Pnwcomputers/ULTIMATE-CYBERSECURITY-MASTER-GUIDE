@@ -1,6 +1,10 @@
-# The Laws of Security — Modern Interpretation
+# ⚖️ The Laws Of Security — Modern Interpretation
 
 _Reviewed: 2026-12-15. Original commentary inspired by the appendix headings, not a reproduction of the appendix._
+
+## 🎯 Purpose
+
+Read the series' eleven laws of security against current engineering practice.
 
 The [original Box table of contents](https://www.oreilly.com/library/view/stealing-the-network/9781931836876/OEBPS/9780080481111_toc.htm) identifies eleven security propositions. Some use absolute wording characteristic of their era. The following is a modern engineering interpretation, not a quotation or endorsement of every historical claim.
 
@@ -18,7 +22,8 @@ The [original Box table of contents](https://www.oreilly.com/library/view/steali
 | Independent audit | Independent review improves assurance but cannot prove absence of all vulnerabilities | Record scope, evidence, limitations and remediation retest |
 | Obscurity | Reduced exposure can help, but obscurity cannot substitute for authentication or authorization | Verify controls even when design details are known |
 
-## Engineering Takeaways
+<a id="engineering-takeaways"></a>
+## ⚡ Engineering Takeaways
 
 Document assumptions, choose maintained implementations, separate privilege and failure domains, plan for credential lifecycle and recovery, and continuously verify the controls that protect critical services. A security claim should include threat model, configuration or version, test evidence and explicit limitations.
 

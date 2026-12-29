@@ -1,10 +1,14 @@
-# Code Recipes: Common Tasks In Python, Bash, PowerShell & Go
-
-**Development resources:** [Programming Techniques & Code Lifecycle](./development-techniques.md) · [Debugging, Testing & Secure Delivery](./testing-and-delivery.md) · [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md).
+# 💻 Code Recipes: Common Tasks In Python, Bash, PowerShell & Go
 
 _Last reviewed: 2026-12-06_
 
+**⚡ Jump to:** [Parse Command-Line Arguments](#️-parse-command-line-arguments)
+
+**Development resources:** [Programming Techniques & Code Lifecycle](./development-techniques.md) · [Debugging, Testing & Secure Delivery](./testing-and-delivery.md) · [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md).
+
 [Programming Hub](./README.md) · [Complete Programs](./complete-programs.md) · [Script Templates](./templates/README.md) · [Combining Languages](./combining-languages.md)
+
+## 🎯 Purpose
 
 Copy-ready snippets for the jobs that come up in almost every script. Each recipe shows the safe idiom first and names the common mistake. Python, Bash and Go snippets were run while writing this page; PowerShell snippets are written for PowerShell 7 and noted where Windows PowerShell 5.1 differs.
 
@@ -16,7 +20,27 @@ Copy-ready snippets for the jobs that come up in almost every script. Each recip
 | [Extract IP addresses](#extract--validate-ip-addresses) | [Temporary files](#temporary-files--cleanup) | [Keep records in SQLite](#keep-records-in-sqlite) |
 | [Hash a file](#hash-a-file) | [Walk a directory tree](#walk-a-directory-tree) | [Schedule a job](#schedule-a-job) |
 
-## Parse Command-Line Arguments
+## 📑 Table Of Contents
+
+- [Parse Command-Line Arguments](#️-parse-command-line-arguments)
+- [Read A CSV File Safely](#-read-a-csv-file-safely)
+- [Read & Write JSON](#-read--write-json)
+- [Extract & Validate IP Addresses](#-extract--validate-ip-addresses)
+- [Hash A File](#-hash-a-file)
+- [Walk A Directory Tree](#️-walk-a-directory-tree)
+- [Run Another Program Safely](#-run-another-program-safely)
+- [HTTP GET With Timeout & Retries](#-http-get-with-timeout--retries)
+- [Timestamps In UTC](#-timestamps-in-utc)
+- [Temporary Files & Cleanup](#️-temporary-files--cleanup)
+- [Write A File Atomically](#-write-a-file-atomically)
+- [Log To Stderr](#-log-to-stderr)
+- [Run Work In Parallel With A Limit](#️-run-work-in-parallel-with-a-limit)
+- [Keep Records In SQLite](#️-keep-records-in-sqlite)
+- [Schedule A Job](#-schedule-a-job)
+- [See Also](#-see-also)
+
+<a id="parse-command-line-arguments"></a>
+## ⌨️ Parse Command-Line Arguments
 
 **Mistake to avoid:** reading `sys.argv[1]` / `$1` directly with no help text or validation.
 
@@ -63,7 +87,8 @@ if flag.NArg() != 1 || (*format != "json" && *format != "csv") {
 }
 ```
 
-## Read A CSV File Safely
+<a id="read-a-csv-file-safely"></a>
+## 💻 Read A CSV File Safely
 
 **Mistake to avoid:** splitting lines on commas. `"web, public"` is one legal CSV field.
 
@@ -99,7 +124,8 @@ for {
 }
 ```
 
-## Read & Write JSON
+<a id="read--write-json"></a>
+## 📝 Read & Write JSON
 
 **Mistakes to avoid:** building JSON with string concatenation; PowerShell's default `ConvertTo-Json` depth of 2.
 
@@ -129,7 +155,8 @@ if err := json.Unmarshal(raw, &data); err != nil {
 out, _ := json.MarshalIndent(data, "", "  ")
 ```
 
-## Extract & Validate IP Addresses
+<a id="extract--validate-ip-addresses"></a>
+## ✅ Extract & Validate IP Addresses
 
 **Mistake to avoid:** trusting a regex alone. `999.1.1.1` matches the pattern but is not an address.
 
@@ -171,7 +198,8 @@ for _, tok := range candidate.FindAllString(text, -1) {
 }
 ```
 
-## Hash A File
+<a id="hash-a-file"></a>
+## 🔐 Hash A File
 
 **Mistake to avoid:** reading the whole file into memory; using MD5 or SHA-1 for new integrity records.
 
@@ -203,7 +231,8 @@ if _, err := io.Copy(h, f); err != nil {   // streams the file
 return hex.EncodeToString(h.Sum(nil)), nil
 ```
 
-## Walk A Directory Tree
+<a id="walk-a-directory-tree"></a>
+## 🗂️ Walk A Directory Tree
 
 **Mistakes to avoid:** following symlinks out of the tree; breaking on file names with spaces or newlines.
 
@@ -238,7 +267,8 @@ filepath.WalkDir("reports", func(path string, d fs.DirEntry, err error) error {
 })
 ```
 
-## Run Another Program Safely
+<a id="run-another-program-safely"></a>
+## 💻 Run Another Program Safely
 
 **Mistake to avoid:** building a command string and handing it to a shell (`os.system`, `shell=True`, `Invoke-Expression`, `eval`). A file name containing `; rm -rf ~` becomes a command.
 
@@ -268,7 +298,8 @@ out, err := exec.CommandContext(ctx, "git", "-C", repo, "rev-parse", "HEAD").Out
 
 Also pin the executable (full path or a trusted `PATH`) when running with elevated privileges.
 
-## HTTP GET With Timeout & Retries
+<a id="http-get-with-timeout--retries"></a>
+## 🌐 HTTP GET With Timeout & Retries
 
 **Mistakes to avoid:** no timeout (the script hangs forever); retrying instantly in a tight loop; retrying errors that will never succeed (404, 401).
 
@@ -321,7 +352,8 @@ for i := 0; i < attempts; i++ {
 
 Respect `Retry-After` headers when an API sends them, and follow the provider's published rate limits.
 
-## Timestamps In UTC
+<a id="timestamps-in-utc"></a>
+## 💻 Timestamps In UTC
 
 **Mistake to avoid:** local time strings without an offset in logs and reports.
 
@@ -344,7 +376,8 @@ date -u +%Y-%m-%dT%H:%M:%SZ
 fmt.Println(time.Now().UTC().Format(time.RFC3339))
 ```
 
-## Temporary Files & Cleanup
+<a id="temporary-files--cleanup"></a>
+## ♻️ Temporary Files & Cleanup
 
 **Mistake to avoid:** fixed names like `/tmp/out.txt` (another user can pre-create or read them).
 
@@ -375,7 +408,8 @@ if err != nil {
 defer os.RemoveAll(dir)
 ```
 
-## Write A File Atomically
+<a id="write-a-file-atomically"></a>
+## 📝 Write A File Atomically
 
 **Mistake to avoid:** writing a report in place; a crash leaves a truncated file that looks valid.
 
@@ -411,7 +445,8 @@ tmp.Close()
 return os.Rename(tmp.Name(), path)
 ```
 
-## Log To Stderr
+<a id="log-to-stderr"></a>
+## 📜 Log To Stderr
 
 **Mistake to avoid:** `print("Starting...")` on stdout, which corrupts JSON for the next program in the pipe.
 
@@ -438,7 +473,8 @@ logger := slog.New(slog.NewTextHandler(os.Stderr, nil))
 logger.Info("starting", "hosts", 3)
 ```
 
-## Run Work In Parallel With A Limit
+<a id="run-work-in-parallel-with-a-limit"></a>
+## ⚠️ Run Work In Parallel With A Limit
 
 **Mistake to avoid:** unbounded parallelism against network targets or a shared disk.
 
@@ -481,7 +517,8 @@ for _, h := range hosts {
 wg.Wait()
 ```
 
-## Keep Records In SQLite
+<a id="keep-records-in-sqlite"></a>
+## 🗄️ Keep Records In SQLite
 
 **Mistake to avoid:** formatting values into SQL text. Always bind parameters.
 
@@ -501,7 +538,8 @@ with sqlite3.connect("records.db") as db:
 
 PowerShell and Go have no built-in SQLite. Use a vetted module or driver (for example the PSSQLite module, or `modernc.org/sqlite` for pure-Go builds), pin its version, and keep parameter binding. For quick record keeping in PowerShell, `Export-Csv -Append` is often enough. More: [SQLite recipe in the CLI labs](../Data-Engineering/CLI-Programming/recipes-and-templates.md#recipe-sqlite-for-repeatable-record-review).
 
-## Schedule A Job
+<a id="schedule-a-job"></a>
+## 🤖 Schedule A Job
 
 **Linux cron** (`crontab -e`), daily at 06:30:
 

@@ -1,10 +1,15 @@
-# ESP32 and Other Tiny DIY Honeypots
+# 🍯 ESP32 & Other Tiny DIY Honeypots
 
 _Last reviewed: 2026-10-31 · ESP32/ESP32-C5/C6, isolated IoT lab_
 
 **ESP32-S3-specific projects:** [ShadowSentry S3 and HoneyMire](./esp32-s3-honeypots.md) cover two open-source hardware honeypots with different capabilities and important management/privacy caveats. See that guide before selecting firmware or assuming direct Wazuh compatibility.
 
-## What an ESP32 can and cannot do
+## 🎯 Purpose
+
+Explain what a honeypot on an ESP32 or similar small board can do, and how to deploy one safely.
+
+<a id="what-an-esp32-can-and-cannot-do"></a>
+## ⚠️ What An ESP32 Can & Cannot Do
 
 An ESP32 can present a low-interaction decoy TCP listener, simulated Telnet/HTTP service, or log unauthorized connection attempts with modest power usage. It cannot safely replace a full Cowrie shell emulator, a high-interaction malware sandbox, or a production WIDS. Choose firmware **specifically for your board and radio**; GPIO, flash partitioning and Wi-Fi bands differ by model.
 
@@ -12,7 +17,8 @@ A concrete reference is [NanoC6-ESP32-Honeypot](https://github.com/7h30th3r0n3/N
 
 **Do not claim that the stock firmware emits structured deauth information or works with this repository's UART bridge.** This is a *service decoy*, not a passive wireless frame-capture sensor.
 
-## Lab deployment and protection
+<a id="lab-deployment-and-protection"></a>
+## 🧪 Lab Deployment & Protection
 
 1. Use an ESP32 board with known supported firmware; confirm chip family, flash size, antenna, power, version and board-specific instructions on the project's upstream page.
 2. Connect it only to an **isolated IoT/decoy SSID and VLAN**, not the trusted home/office LAN. Restrict all device-to-LAN egress and administrative interfaces.
@@ -22,7 +28,8 @@ A concrete reference is [NanoC6-ESP32-Honeypot](https://github.com/7h30th3r0n3/N
 6. Review SPIFFS wear, log retention and power-reset behavior. Embedded memory and storage are not durable evidence repositories.
 7. Do not assume all "ESP32" boards support 5 GHz or monitor mode.
 
-## Reporting to Wazuh: two clearly different modes
+<a id="reporting-to-wazuh-two-clearly-different-modes"></a>
+## 📝 Reporting To Wazuh: Two Clearly Different Modes
 
 **Stock NanoC6 firmware:** The public project documents a JSON webhook shaped like a single string under content, aimed at Discord-style integrations. This is **not** the normalized event structure in the [Wazuh honeypot rules](./wazuh-honeypot-integration.md). To centralize it, create a *separately reviewed, authenticated HTTPS gateway* or serial export that validates messages and produces an operator-defined schema. Do not expose the Wazuh manager or an unauthenticated webhook directly to untrusted devices. Never parse arbitrary strings as proof of a particular source IP.
 
@@ -63,7 +70,8 @@ For a real Wazuh setup, move the output file into a protected persistent path su
 
 **The existing DIY rules target integration = diy_http, not esp32_serial.** To classify ESP32 events, install the companion Wazuh rule 100402 in the main [honeypot rules](./lab/honeypot_rules.xml), and test it via wazuh-logtest. It should remain a low-confidence/medium-priority event until corroborated with access-point records. Never treat source IP inside a custom embedded log as an authenticated identity.
 
-## Alternatives worth considering
+<a id="alternatives-worth-considering"></a>
+## 🔀 Alternatives Worth Considering
 
 | Option | Deployment | Practical use |
 | --- | --- | --- |
@@ -75,9 +83,18 @@ For a real Wazuh setup, move the output file into a protected persistent path su
 
 Never distribute a decoy appliance that phones home with private addresses, credentials or visitor activity to a third-party webhook without appropriate consent.
 
-## Validation
+<a id="validation"></a>
+## ✅ Validation
 
 Test a single benign TCP connection in a closed lab and confirm **device log → local bridge JSONL → Wazuh agent → Wazuh manager rule → dashboard**. If the firmware has no structured output, stop at device-local reporting until you have built and tested a secure adapter. Check time sync at the gateway, event loss on serial resets and WAN/production egress denial.
+
+## 📎 See Also
+
+- [ESP32-S3 Honeypots: ShadowSentry S3 & HoneyMire](esp32-s3-honeypots.md)
+- [Honeypot Telemetry In Wazuh: OpenCanary, Cowrie, DIY & IoT](wazuh-honeypot-integration.md)
+- [DIY Minimal HTTP Honeypot: Raspberry Pi, VM & Mini PC](diy-sensor-lab.md)
+- [Raspberry Pi Honeypot Lab: OpenCanary, Cowrie & Tiny HTTP Decoys](raspberry-pi-honeypot-lab.md)
+- [Proxmox VM Honeynet: Isolation, Decoys & Wazuh](proxmox-vm-honeynet.md)
 
 ---
 

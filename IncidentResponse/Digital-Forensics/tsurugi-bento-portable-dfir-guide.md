@@ -1,4 +1,6 @@
-# 🧰 Tsurugi Bento — Portable DFIR and Live-Response Field Guide
+# 🧰 Tsurugi Bento — Portable DFIR & Live-Response Field Guide
+
+**⚡ Jump to:** [6. Procedure A: Live Windows System & Network Snapshot](#-6-procedure-a-live-windows-system--network-snapshot) · [7. Procedure B: Persistence, Processes & Suspicious Executables](#️-7-procedure-b-persistence-processes--suspicious-executables) · [8. Procedure C: Collect Original Windows Event Logs](#-8-procedure-c-collect-original-windows-event-logs) · [9. Procedure D: Memory Capture & Acquisition](#️-9-procedure-d-memory-capture--acquisition) · [10. Procedure E: File/Disk Acquisitions & Hashes](#-10-procedure-e-filedisk-acquisitions--hashes) · [11. Procedure F: Browser, USB & User-Activity Artifacts](#-11-procedure-f-browser-usb--user-activity-artifacts)
 
 > [!CAUTION]
 > **Authorized incident response and evidence handling only.** Running portable applications on a live computer **changes that computer** (USB/PnP artifacts, process execution, memory, logs, timestamps, potentially Defender alerts). Bento is **not** a forensic write blocker, a read-only boot environment, a full forensic workstation or a guarantee of court-admissible evidence. Before using it, obtain authorization, define scope, record your actions, and plan safe evidence storage. See [LEGAL.md](../../LEGAL.md) and [Live Response Collection](./LiveData/live_data_collection.md).
@@ -34,25 +36,25 @@ Move from **an approved incident** to a **documented, limited, integrity-checked
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-1. [Understand Bento versus Tsurugi LAB and Acquire](#1-understand-bento-versus-tsurugi-lab-and-acquire)
-2. [Download, verify, and prepare the kit](#2-download-verify-and-prepare-the-kit)
-3. [First launch, SyMenu, and tool availability](#3-first-launch-symenu-and-tool-availability)
-4. [Field readiness and legal authorization](#4-field-readiness-and-legal-authorization)
-5. [Create a case and safely select the evidence destination](#5-create-a-case-and-safely-select-the-evidence-destination)
-6. [Procedure A: live Windows system and network snapshot](#6-procedure-a-live-windows-system-and-network-snapshot)
-7. [Procedure B: persistence, processes and suspicious executables](#7-procedure-b-persistence-processes-and-suspicious-executables)
-8. [Procedure C: collect original Windows event logs](#8-procedure-c-collect-original-windows-event-logs)
-9. [Procedure D: memory capture and acquisition](#9-procedure-d-memory-capture-and-acquisition)
-10. [Procedure E: file/disk acquisitions and hashes](#10-procedure-e-filedisk-acquisitions-and-hashes)
-11. [Procedure F: browser, USB and user-activity artifacts](#11-procedure-f-browser-usb-and-user-activity-artifacts)
-12. [Practice a complete safe lab exercise](#12-practice-a-complete-safe-lab-exercise)
-13. [Preserve, verify and report](#13-preserve-verify-and-report)
-14. [Troubleshooting and limitations](#14-troubleshooting-and-limitations)
-15. [Sources and adjacent PNWC guides](#15-sources-and-adjacent-pnwc-guides)
+- [1. Understand Bento Versus Tsurugi LAB & Acquire](#-1-understand-bento-versus-tsurugi-lab--acquire)
+- [2. Download, Verify & Prepare The Kit](#-2-download-verify--prepare-the-kit)
+- [3. First Launch, SyMenu & Tool Availability](#️-3-first-launch-symenu--tool-availability)
+- [4. Field Readiness & Legal Authorization](#️-4-field-readiness--legal-authorization)
+- [5. Create A Case & Safely Select The Evidence Destination](#-5-create-a-case--safely-select-the-evidence-destination)
+- [6. Procedure A: Live Windows System & Network Snapshot](#-6-procedure-a-live-windows-system--network-snapshot)
+- [7. Procedure B: Persistence, Processes & Suspicious Executables](#️-7-procedure-b-persistence-processes--suspicious-executables)
+- [8. Procedure C: Collect Original Windows Event Logs](#-8-procedure-c-collect-original-windows-event-logs)
+- [9. Procedure D: Memory Capture & Acquisition](#️-9-procedure-d-memory-capture--acquisition)
+- [10. Procedure E: File/Disk Acquisitions & Hashes](#-10-procedure-e-filedisk-acquisitions--hashes)
+- [11. Procedure F: Browser, USB & User-Activity Artifacts](#-11-procedure-f-browser-usb--user-activity-artifacts)
+- [12. Practice A Complete Safe Lab Exercise](#️-12-practice-a-complete-safe-lab-exercise)
+- [13. Preserve, Verify & Report](#-13-preserve-verify--report)
+- [14. Troubleshooting & Limitations](#️-14-troubleshooting--limitations)
+- [15. Sources & Adjacent PNWC Guides](#-15-sources--adjacent-pnwc-guides)
+- [See Also](#-see-also)
 
----
-
-## 1. Understand Bento versus Tsurugi LAB and Acquire
+<a id="1-understand-bento-versus-tsurugi-lab-and-acquire"></a>
+## 🧪 1. Understand Bento Versus Tsurugi LAB & Acquire
 
 The Tsurugi project maintains **three different products**; do not mix their operational assumptions.
 
@@ -70,9 +72,10 @@ Although the project lists some **Linux and macOS utilities**, Bento is **primar
 - Related platform: [Tsurugi LAB](https://tsurugi-linux.org/tsurugi_linux.php) (separate OS; not installed by Bento).
 - For subsequent deep analysis, use [Disk Forensics](./Disks/autopsy_kape.md), [Memory Forensics](./Memory/volatility_cheatsheet.md), or [Reverse Engineering](../../ReverseEngineering/README.md).
 
-## 2. Download, verify, and prepare the kit
+<a id="2-download-verify-and-prepare-the-kit"></a>
+## ✅ 2. Download, Verify & Prepare The Kit
 
-### 2.1 Get the official archive
+### 2.1 Get The Official Archive
 
 1. Open the [Tsurugi downloads](https://tsurugi-linux.org/downloads.php) page and **choose a listed official mirror**.
 2. Identify the current **Bento** archive. When checked on **2026-10-26**, the live downloads page showed **`bento_2026.10.7z`** (October 19, 2026), with an automatic-update capability. Its separate *tools listing and changelog pages* still describe **2025.8**, so do not equate their catalog with a verified 2026.10 executable inventory. **Do not confuse the 26.03 Tsurugi LAB release with the Bento archive version.**
@@ -94,7 +97,7 @@ Get-FileHash -LiteralPath 'C:\Downloads\bento_2026.10.7z' -Algorithm SHA512 |
 
 **Never hard-code** a stale expected digest: the official archive may be replaced or updated. Validate files recovered from a backup as well as newly downloaded archives.
 
-### 2.2 Build a dedicated response drive
+### 2.2 Build A Dedicated Response Drive
 
 Prefer **two separate purposes**:
 
@@ -106,9 +109,10 @@ Keep the **toolkit itself** out of the original evidence folder. Back up the kno
 > [!WARNING]
 > Portable applications may create logs, temporary files, caches, registry keys and other side effects **on the host being investigated**. Do not advertise Bento as "forensically invisible" or "no installation, therefore no changes." Starting the toolkit or attaching USB media alters live evidence.
 
-## 3. First launch, SyMenu, and tool availability
+<a id="3-first-launch-symenu-and-tool-availability"></a>
+## 🛠️ 3. First Launch, SyMenu & Tool Availability
 
-### 3.1 Open the menu in a staging Windows VM
+### 3.1 Open The Menu In A Staging Windows VM
 
 1. Extract the archive on a clean preparation system and read any bundled README and application licenses.
 2. Find and launch the **SyMenu launcher included in that archive**. Do not assume the launcher's path or executable name without checking the extracted release.
@@ -119,7 +123,7 @@ Keep the **toolkit itself** out of the original evidence folder. Back up the kno
 
 **Important:** The official **2025.8 changelog** notes that **Sysinternals tools can be retrieved through the update process**; don't assume they already exist in the archive. Anti-malware software may flag some digital forensic tools; verify provenance and investigate alerts **rather than disabling endpoint protection or adding blanket exclusions**.
 
-### 3.2 Choose tools by forensic objective
+### 3.2 Choose Tools By Forensic Objective
 
 This table is based on the official menu inventory **still labeled 2025.8**, not a confirmed 2026.10 package manifest; actual bundled binaries depend on what you've installed.
 
@@ -138,7 +142,8 @@ This table is based on the official menu inventory **still labeled 2025.8**, not
 
 **Excluded by default:** credentials/password recovery modules (Mimikatz, LaZagne, browser password viewers and similar entries), credential disclosure, destructive Sysinternals tools, and indiscriminate bulk personal-data gathering. Such tooling needs a **separate documented need, legal authority and protection plan**, not a default triage step.
 
-## 4. Field readiness and legal authorization
+<a id="4-field-readiness-and-legal-authorization"></a>
+## ⚖️ 4. Field Readiness & Legal Authorization
 
 **Before attaching the kit to any customer's device**, document:
 
@@ -151,7 +156,8 @@ This table is based on the official menu inventory **still labeled 2025.8**, not
 
 **Practical rule:** preserve volatile data early if doing so is safe and justified, but **do not keep using a live compromised machine solely to collect more data** if continued activity is likely to destroy evidence or spread damage. Use the incident response lead's decision tree and [order-of-volatility guide](./LiveData/live_data_collection.md).
 
-## 5. Create a case and safely select the evidence destination
+<a id="5-create-a-case-and-safely-select-the-evidence-destination"></a>
+## 🧾 5. Create A Case & Safely Select The Evidence Destination
 
 ![Verified Bento tool media supports collection from an authorized live source into a separate protected evidence destination](../../assets/diagrams/bento-live-response-media-boundaries.svg)
 
@@ -213,7 +219,8 @@ Findings (observed vs inferred), disposition and retention:
 
 **Access control:** the case directory inherits the evidence volume's permissions. Encrypt the entire volume and apply restrictive ACLs according to the organization's policy; the folder-creation commands alone do **not** secure the folder.
 
-## 6. Procedure A: live Windows system and network snapshot
+<a id="6-procedure-a-live-windows-system-and-network-snapshot"></a>
+## 🌐 6. Procedure A: Live Windows System & Network Snapshot
 
 **Scenario:** A user reports a suspicious remote-access session or unexpected outbound connection. Begin with a small, read-focused snapshot **before** remediation. Use PowerShell native commands if preferred; corresponding Bento GUI tools can corroborate results.
 
@@ -252,7 +259,8 @@ Get-NetTCPConnection |
 
 **Interpretation:** Associate PIDs with process start times and parent processes. PIDs are reused; a connection may close between snapshots. Some command lines and process paths reveal sensitive information—restrict report access.
 
-## 7. Procedure B: persistence, processes and suspicious executables
+<a id="7-procedure-b-persistence-processes-and-suspicious-executables"></a>
+## ⚔️ 7. Procedure B: Persistence, Processes & Suspicious Executables
 
 **Scenario:** A machine repeatedly launches an unfamiliar process after logon.
 
@@ -289,7 +297,8 @@ For signatures/reputation, prefer **local certificate and file-hash inspection f
 
 **Follow-up:** [Live Response Collection](./LiveData/live_data_collection.md), [phishing SOP](../../PlayBooks/sop_phishing_analysis.md), [malware/RE guides](../../ReverseEngineering/README.md).
 
-## 8. Procedure C: collect original Windows event logs
+<a id="8-procedure-c-collect-original-windows-event-logs"></a>
+## 📜 8. Procedure C: Collect Original Windows Event Logs
 
 **Scenario:** Confirm whether service failures, suspicious logons or remote-access installation occurred around a known incident.
 
@@ -314,7 +323,8 @@ Get-ChildItem -LiteralPath "$Case\raw" -Filter '*.evtx' |
 
 For **non-destructive time-scoped review**, open the exported EVTX in a separate forensic workstation, or use a controlled query on an authorized log. Don't infer a complete incident timeline from a limited channel export or a single Event ID.
 
-## 9. Procedure D: memory capture and acquisition
+<a id="9-procedure-d-memory-capture-and-acquisition"></a>
+## 🗄️ 9. Procedure D: Memory Capture & Acquisition
 
 **Scenario:** A credible active compromise may require volatile memory for malicious processes, injected code, network sessions or encryption state.
 
@@ -346,9 +356,10 @@ Get-CimInstance Win32_ComputerSystem |
 
 **Linux/macOS:** Bento is not a cross-platform universal wrapper. For Linux host acquisition, refer to the repository's [Linux live response section](./LiveData/live_data_collection.md), confirm AVML availability and kernel support in that environment, and use native documented instructions. For macOS use compatible forensic collection tools and current platform-specific guidance.
 
-## 10. Procedure E: file/disk acquisitions and hashes
+<a id="10-procedure-e-filedisk-acquisitions-and-hashes"></a>
+## 🔐 10. Procedure E: File/Disk Acquisitions & Hashes
 
-### 10.1 Full physical disk imaging (not a routine "portable file copy")
+### 10.1 Full Physical Disk Imaging (Not A Routine "portable file copy")
 
 **Use when:** a complete disk/volume acquisition is specifically justified and safe, with adequate storage, source write-protection policy and legal authority.
 
@@ -362,7 +373,7 @@ Get-CimInstance Win32_ComputerSystem |
 
 **Never** run partition repair, `chkdsk /f`, permissions/ownership changes, delete/recovery, antivirus cleaning, or file "optimization" on an evidence source before preserving it.
 
-### 10.2 Focused file-level collection (when full imaging is not necessary)
+### 10.2 Focused File-Level Collection (When Full Imaging Is Not Necessary)
 
 A logical file copy collects **selected files only**, not unallocated space, deleted data, alternate data streams or all filesystem metadata. Do not call it a forensic disk image.
 
@@ -395,7 +406,8 @@ if ((Test-Path -LiteralPath $SourceFile -PathType Leaf) -and
 }
 ~~~
 
-## 11. Procedure F: browser, USB and user-activity artifacts
+<a id="11-procedure-f-browser-usb-and-user-activity-artifacts"></a>
+## 🧾 11. Procedure F: Browser, USB & User-Activity Artifacts
 
 The official Bento menu lists **BrowsingHistoryView, ChromeHistoryView, FirefoxDownloadsView, JumpListsView, LastActivityView, USBDeview/USBLogView, ShellBagsView, UserAssistView** and more, subject to presence and Windows compatibility.
 
@@ -417,7 +429,8 @@ Use these with **a specific incident hypothesis** rather than gathering everythi
 5. Normalize timestamp semantics: browser epoch formats, local time, Windows FILETIME and UTC are **not interchangeable**.
 6. Avoid extracting stored browser passwords, cookies, OAuth tokens or unrelated browsing history without separate case approval. Do not place sensitive artifacts in screenshots or publicly shared reports.
 
-## 12. Practice a complete safe lab exercise
+<a id="12-practice-a-complete-safe-lab-exercise"></a>
+## ⚠️ 12. Practice A Complete Safe Lab Exercise
 
 Use a **throwaway Windows test VM you own**, with a known-good Bento copy and separate (virtual) evidence disk. This exercise **does not involve real malware, third-party machines or stealth access**.
 
@@ -436,9 +449,10 @@ Use a **throwaway Windows test VM you own**, with a known-good Bento copy and se
 
 **Completion criteria:** a second investigator can identify every tool/version and dataset, reproduce hash verification, distinguish observed data from interpretation, and see exactly which live-host changes occurred.
 
-## 13. Preserve, verify and report
+<a id="13-preserve-verify-and-report"></a>
+## ✅ 13. Preserve, Verify & Report
 
-### 13.1 Generate an independent manifest
+### 13.1 Generate An Independent Manifest
 
 Run only **after** acquisition/export processes finish. Hash the contents of `raw/`, and store the manifest in `reports/` so it doesn't hash itself. Do **not** treat a hash file as a signed custody record.
 
@@ -479,7 +493,7 @@ $Check | Format-Table -AutoSize
 
 If the manifest and evidence reside on the same writable device, both could be altered. Follow organizational policy for **tamper-evident storage, signatures, immutable/offline copies, and documented custody**. Never publish unredacted customer evidence.
 
-### 13.2 Minimal field report outline
+### 13.2 Minimal Field Report Outline
 
 ~~~text
 CASE-2026-001/
@@ -509,7 +523,8 @@ Report:
 - **Custody**: who possessed media; transfer time, purpose, hash, location.
 - **Response plan**: preserve, isolate, escalate to IR lead, analyze on a dedicated workstation, and recommend follow-on collections/containment.
 
-## 14. Troubleshooting and limitations
+<a id="14-troubleshooting-and-limitations"></a>
+## ⚠️ 14. Troubleshooting & Limitations
 
 | Issue | Safe first check |
 |---|---|
@@ -524,7 +539,7 @@ Report:
 | Windows/macOS/Linux portability confusion | Bento is **Windows-first**; Linux/macOS utilities have separate dependencies and workflows. |
 | Examiner needs timeline/deep reverse engineering | Export and verify evidence, then use [Disk Forensics](./Disks/autopsy_kape.md), [Memory Forensics](./Memory/volatility_cheatsheet.md) or [Reverse Engineering](../../ReverseEngineering/README.md). |
 
-### Operational limitations to disclose
+### Operational Limitations To Disclose
 
 - A live-host response **cannot make all collection read-only** or freeze volatile state.
 - Running additional code can **disturb evidence** and trigger endpoint controls.
@@ -533,9 +548,11 @@ Report:
 - **Credential and password tools** appear in Bento's inventory but are not part of this general-purpose triage workflow.
 - This document is a **reviewed procedure**, not a certification that a particular kit build, tool or case method has been field-tested and validated. Pilot test using non-sensitive lab data first.
 
-## 15. Sources and adjacent PNWC guides
+<a id="15-sources-and-adjacent-pnwc-guides"></a>
+## 📚 15. Sources & Adjacent PNWC Guides
 
-### Official Bento and vendor references
+<a id="official-bento-and-vendor-references"></a>
+### Official Bento & Vendor References
 - [Tsurugi Bento documentation and scope](https://tsurugi-linux.org/documentation_bento_toolkit.php)
 - [Official Bento download/release information](https://tsurugi-linux.org/downloads.php)
 - [Bento menu inventory (published page labeled 2025.8)](https://tsurugi-linux.org/documentation_bento_toolkit_tools_listing.php)
@@ -545,7 +562,7 @@ Report:
 - [Microsoft: Get-NetTCPConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection)
 - [Microsoft: wevtutil](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil)
 
-### Cross-references in the PNWC guide
+### Cross-References In The PNWC Guide
 - [Digital Forensics index](./README.md) · [Incident Response index](../README.md)
 - [Live Response Collection](./LiveData/live_data_collection.md) · [Disk Acquisition and Autopsy/KAPE](./Disks/autopsy_kape.md)
 - [Volatility Memory Forensics](./Memory/volatility_cheatsheet.md) · [Phishing Analysis SOP](../../PlayBooks/sop_phishing_analysis.md)
@@ -556,6 +573,14 @@ Report:
 ---
 
 *Maintained by Pacific Northwest Computers. Source documentation checked October 26, 2026. All command examples are written for an authorized Windows lab/response environment; no claim is made that commands were executed on a specific Bento-equipped machine. Verify the current app versions, vendor licenses, destination identity, collection completeness and custody requirements before operational use.*
+
+## 📎 See Also
+
+- [Live Response Collection Guide](LiveData/live_data_collection.md)
+- [Disk Forensics Guide (Autopsy & KAPE)](Disks/autopsy_kape.md)
+- [Volatility 3 Memory Forensics Guide](Memory/volatility_cheatsheet.md)
+- [SOP: Phishing Email Analysis](../../PlayBooks/sop_phishing_analysis.md)
+- [Incident Response Playbook (Enhanced)](../../PlayBooks/BlueTeam_IncResp_Enhanced.md)
 
 ---
 

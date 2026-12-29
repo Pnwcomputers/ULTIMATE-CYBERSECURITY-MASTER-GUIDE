@@ -1,30 +1,32 @@
-# HCXTools & Hashcat Cheat Sheet ⚡
+# ⚡ HCXTools & Hashcat Cheat Sheet
 
 ## 🎯 Purpose
+
 Practical reference for properly authorized WPA-PSK capture evidence, offline PMKID/EAPOL conversion and bounded password-strength validation with Hashcat. Capture behavior must be independently verified; this is not a passive-only hcxdumptool recipe.
 
 ## ⚙️ Function
+
 Organized around authorization/mode review, preserved packet evidence, supported offline conversion and applicable PBKDF2 audit cases. The **hcxtools** utilities have different purposes: `hcxdumptool` operates a radio and may use active behavior, whereas `hcxpcapngtool` reads an existing capture offline.
 
 See [Aircrack-ng_Commands.md](Aircrack-ng_Commands.md) for the traditional active-deauth workflow, WEP attacks, and WPS attacks.
 
 ## 🏆 Goal
+
 Validate captured PSK-derived PMKID/EAPOL records from approved test systems and, where authorized, assess the resilience of known lab passphrases. Explicitly document cases where protocol, packet coverage or key-derivation assumptions prevent a meaningful test.
 
 ## 📋 When To Use
+
 - For an authorized PSK lab capture that includes an applicable PMKID record; availability depends on the AP and protocol
 - When comparing truly receive-only packet observation to active wireless testing, after confirming the chosen program's behavior
 - When reviewing an automated capture rig such as Pwnagotchi; check whether the selected fork/mode transmits or interacts with the WLAN (see [pwnagotchi_cheatsheet.md](pwnagotchi_cheatsheet.md))
 - When you have a `.pcapng` from any source and need to convert it to Hashcat format
 
----
-
-## Basic Workflow: PMKID & Handshake Capture
+<a id="basic-workflow-pmkid--handshake-capture"></a>
+## 🌐 Basic Workflow: PMKID & Handshake Capture
 
 ![Authorized Wi-Fi PSK audit separates radio active/passive behavior review, preserved PCAPNG evidence, validated PMKID/EAPOL conversion and applicable Hashcat 22000 PBKDF2 testing](../assets/diagrams/wpa-pmkid-eapol-hc22000-protocol-boundaries.svg)
 
 *Conceptual format and authorization boundaries, not a live RF capture.* The upstream [hcxdumptool project](https://github.com/ZerBea/hcxdumptool) supports active monitoring and modes/settings change across releases. **Never assume a command is passive merely because it does not explicitly request deauthentication.** The [Hashcat 22000 source module](https://github.com/hashcat/hashcat/blob/master/src/modules/module_22000.c) handles WPA-PBKDF2-PMKID/EAPOL material; it does not automatically crack WPA3-SAE-only handshakes or enterprise EAP credentials.
-
 
 **1. Confirm capture policy and installed versions**
 
@@ -56,10 +58,8 @@ An output file or a conversion success status does **not** establish that a vali
 | WPA3-SAE-only | Do not label it crackable by Hashcat WPA-PBKDF2 mode 22000 without a separate documented applicability proof |
 | Conversion/reporting | Preserve original capture, tool version, output warnings and authorization |
 
-
----
-
-## Hashcat Cracking (Mode 22000)
+<a id="hashcat-cracking-mode-22000"></a>
+## 🔐 Hashcat Cracking (Mode 22000)
 
 Mode 22000 is identified by Hashcat as **WPA-PBKDF2-PMKID+EAPOL**. It consolidates legacy PBKDF2 PMKID and EAPOL formats (formerly 16800 and 2500); it is **not a generic WPA3-SAE password-recovery method**. Check the installed Hashcat release and the actual capture's key-derivation type.
 
@@ -95,9 +95,8 @@ hashcat --session=mysession --restore
 hashcat -m 22000 hash.hc22000 --show
 ```
 
----
-
-## Preserve Captures & Inspect Derived Files
+<a id="preserve-captures--inspect-derived-files"></a>
+## 🌐 Preserve Captures & Inspect Derived Files
 
 The upstream hcxtools project warns against editing, merging, or converting PCAPNG captures because optional packet-comment metadata can be lost. It also cautions against third-party capture-cleaning tools (except Wireshark/TShark). Keep the original capture unchanged, convert each source separately, and record any transformation performed on a working copy.
 
@@ -113,11 +112,12 @@ Do not treat an unfiltered `hcxhashtool -i input -o output` invocation as a dedu
 
 ---
 
-### Related wireless assessment projects
+### Related Wireless Assessment Projects
 
 [AngryOxide](https://github.com/Ragnt/AngryOxide) is an actively developed Rust 802.11 assessment tool that can combine surveying with **active Wi-Fi attack/capture features**. It is a distinct toolchain, not part of the `hcxdumptool`/`hcxtools` command examples above. Use a deliberately isolated, authorized RF lab, confirm adapter support and firmware before testing, and avoid active interference during ordinary [wardriving](../Wardriving/README.md).
 
-### Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+### Security & Ethical Considerations ⚠️
 
 **IMPORTANT**: Use these tools only for authorized security testing. Activity outside
 your authorization may violate applicable law, contracts, or policy; requirements
@@ -145,6 +145,14 @@ scope, and see [LEGAL.md](../LEGAL.md).
 - [pwnagotchi_cheatsheet.md](pwnagotchi_cheatsheet.md) - Fork-aware automated capture guidance; some modes actively interact with wireless networks
 - [WifiMarauder_CheatSheet.md](WifiMarauder_CheatSheet.md) - ESP32-based WiFi attacks (different hardware path)
 - [../Cryptography/Classical/security.md](../Cryptography/Classical/security.md) - Leet substitutions and hashcat leet rule files
+
+## 📎 See Also
+
+- [Advanced Aircrack-Ng Commands 📡](Aircrack-ng_Commands.md)
+- [Pwnagotchi Fork-Aware Setup & Capture Reference](pwnagotchi_cheatsheet.md)
+- [Security Relevance](../Cryptography/Classical/security.md)
+- [Hashcat: Offline Password Auditing & Recovery](hashcat-guide.md)
+- [Wordlists, Candidate Generation & Ethical Password Auditing](wordlists-password-auditing.md)
 
 ---
 

@@ -1,17 +1,19 @@
-# ASCII, Unicode & Character Encoding
+# 🔤 ASCII, Unicode & Character Encoding
 
 *Part of the [Algorithms & Computational Foundations](./README.md) section.*
 
 > [!CAUTION]
 > Use synthetic inputs and authorized datasets. Do not paste untrusted control sequences into an interactive terminal, or sensitive evidence into an online decoder. See [LEGAL.md](../LEGAL.md).
 
-## Purpose & Fundamentals
+<a id="purpose--fundamentals"></a>
+## 🎯 Purpose
 
 ASCII (American Standard Code for Information Interchange) maps 128 codes, 0–127, to characters and control functions. It is a 7-bit character set normally stored in 8-bit bytes. It is different from hexadecimal, which represents numeric values. The same byte 0x41 is decimal 65 and represents uppercase A when interpreted as ASCII.
 
 Printable ASCII is 0x20–0x7E (space plus letters, numbers and punctuation); 0x00–0x1F and 0x7F are controls. Bytes 0x80–0xFF are not ASCII. “Extended ASCII” is an ambiguous label for incompatible 8-bit encodings such as Windows-1252 and ISO-8859-1.
 
-## Reading ASCII & Control Characters
+<a id="reading-ascii--control-characters"></a>
+## 🛡️ Reading ASCII & Control Characters
 
 | Hex | Decimal | Name | Security Relevance |
 |---|---:|---|---|
@@ -28,7 +30,8 @@ Printable ASCII is 0x20–0x7E (space plus letters, numbers and punctuation); 0x
 
 Example: `48 45 4C 4C 4F 0D 0A` becomes HELLO followed by CRLF. A text number "123" is three bytes 31 32 33; binary unsigned integer 123 is 7B in one byte. A control byte is not equivalent to a visible two-character escape such as backslash and n.
 
-## Unicode, UTF-8 & UTF-16
+<a id="unicode-utf-8--utf-16"></a>
+## 💻 Unicode, UTF-8 & UTF-16
 
 Unicode assigns code points; encodings describe how those values are represented as bytes. UTF-8 is ASCII-compatible and uses one to four bytes per Unicode scalar value. UTF-16 uses 16-bit code units (one or two for a scalar value), with byte-order variants. Code point, byte length and user-perceived character count are not interchangeable.
 
@@ -50,10 +53,10 @@ flowchart LR
 
 *Conceptual example: visually equivalent text can have different code-point and byte sequences. Normalization changes representation; preserve original bytes when evidence or signatures depend on them.*
 
-
 A byte-order mark (BOM) may occur at the start of text: UTF-8 EF BB BF, UTF-16LE FF FE, UTF-16BE FE FF. Its absence does not prove the encoding. The visually similar é forms in the table differ in raw bytes. Unicode normalization (e.g. NFC) can make them comparable under a defined text policy; never silently normalize raw evidence or signed content.
 
-## Encoding, Escaping, Compression & Encryption
+<a id="encoding-escaping-compression--encryption"></a>
+## 🔐 Encoding, Escaping, Compression & Encryption
 
 | Representation | Example For A | What It Does |
 |---|---|---|
@@ -65,7 +68,8 @@ A byte-order mark (BOM) may occur at the start of text: UTF-8 EF BB BF, UTF-16LE
 
 These are reversible representations, not confidentiality protections. Hashing is a one-way digest operation, encryption requires a cryptographic scheme and key, and compression reduces redundancy. Decode only according to the documented format and processing order; repeated decoding and ambiguous interpretation can introduce application security bugs.
 
-## Software & Tools
+<a id="software--tools"></a>
+## 🛠️ Software & Tools
 
 | Tool | Practical Use |
 |---|---|
@@ -81,7 +85,8 @@ These are reversible representations, not confidentiality protections. Hashing i
 
 Text editor encoding conversion can change actual bytes; re-open with the correct encoding before editing and preserve a copy. Do not trust an extension or an automatic encoding guess.
 
-## CLI & Python Interpretation
+<a id="cli--python-interpretation"></a>
+## 💻 CLI & Python Interpretation
 
 Use the invented fixture from the [field lab](./hex-ascii-field-reference.md). GNU strings options shown here may not exist on every BSD/macOS version; consult the installed manual.
 
@@ -114,7 +119,8 @@ except UnicodeDecodeError:
 
 Use strict decoding where format validity matters. Replacement characters and ignored errors are lossy; keep raw bytes and record the transformation. For display of untrusted strings, use escaped representations and avoid passing them directly into shells, terminals or log formats.
 
-## Cybersecurity & Penetration Testing Workflows
+<a id="cybersecurity--penetration-testing-workflows"></a>
+## 🧪 Cybersecurity & Penetration Testing Workflows
 
 | Task | Practical Use |
 |---|---|

@@ -1,14 +1,17 @@
-# Debugging, Testing, Secure Delivery & Maintenance
+# 🧪 Debugging, Testing, Secure Delivery & Maintenance
 
 **Advanced developer handbook:** [Automated release engineering](Handbook/release-engineering.md) · [Specification & test-driven AI](Handbook/spec-and-test-driven-ai.md).
 
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/project-playbooks.md).
 
-Make changes measurable, reviewable and reversible for IT scripts, firmware, documentation and AI-generated patches. This reference expands the testing and delivery gates in the [issue-to-release workflow](./development-workflow.md).
-
 [Programming Hub](./README.md) · [Development Techniques](./development-techniques.md) · [Development Environment](./development-environment.md) · [AI Coding](./ai-assisted-development.md)
 
-## Tests That Catch Different Defects
+## 🎯 Purpose
+
+Make changes measurable, reviewable and reversible for IT scripts, firmware, documentation and AI-generated patches. This reference expands the testing and delivery gates in the [issue-to-release workflow](./development-workflow.md).
+
+<a id="tests-that-catch-different-defects"></a>
+## 🧪 Tests That Catch Different Defects
 
 | Method | Example | Limitation |
 |---|---|---|
@@ -26,13 +29,15 @@ Make changes measurable, reviewable and reversible for IT scripts, firmware, doc
 
 Use [pytest](https://docs.pytest.org/en/stable/) fixtures and parametrization, [Hypothesis](https://hypothesis.readthedocs.io/en/latest/) for property-based testing, or language equivalents. Exclude customer records and credentials.
 
-## Debugging Systematically
+<a id="debugging-systematically"></a>
+## 🩹 Debugging Systematically
 
 Reproduce, record a redacted error, isolate a minimal input, test a hypothesis, fix the cause and add a regression test. Record OS, runtime, dependency versions, commit and expected versus actual results. Use a debugger for state and a profiler for performance.
 
 Git bisect narrows a regression between known good and bad commits. In a clean disposable worktree start with `git bisect start`, mark the bad revision with `git bisect bad` and mark a known good revision using `git bisect good COMMIT` (replace COMMIT). Test each selected revision, mark it good/bad based on the result, or `git bisect skip` if untestable. Finish with `git bisect reset`. See [git bisect](https://git-scm.com/docs/git-bisect).
 
-## Secure Delivery Pipeline
+<a id="secure-delivery-pipeline"></a>
+## 🛡️ Secure Delivery Pipeline
 
 | Gate | Evidence |
 |---|---|
@@ -49,7 +54,8 @@ CI runners executing untrusted code must not expose production secrets. Restrict
 
 Local hooks can be bypassed; enforce essential gates in CI and branch protection. SBOMs and clean scanners do not prove security. Signatures are meaningful only when verification checks the intended trust policy.
 
-## Operational Definition Of Done
+<a id="operational-definition-of-done"></a>
+## ✅ Operational Definition Of Done
 
 - Scope, authorization and affected files are documented.
 - Dependencies and setup steps are reproducible for the intended environment.
@@ -62,7 +68,8 @@ Local hooks can be bypassed; enforce essential gates in CI and branch protection
 
 The [offline lifecycle lab](./labs/README.md) demonstrates fault injection, deterministic output and repeat-run tests with Python's standard-library `unittest` and `unittest.mock`. See [unittest.mock](https://docs.python.org/3/library/unittest.mock.html).
 
-## Repository-Specific Checks
+<a id="repository-specific-checks"></a>
+## 💻 Repository-Specific Checks
 
 From the master guide root:
 
@@ -72,19 +79,6 @@ python tools/audit_documentation_reachability.py --require-discovery
 ```
 
 These commands are documented in the [Programming Hub](./README.md) and [Style Guide](../STYLE_GUIDE.md). Inspect CI for internal links, Markdown lint and code quality. Do not report unexecuted tests as passing.
-
-<a id="related-guides"></a>
-## 📎 See Also
-
-- [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md)
-- [GitHub Security Playbooks & DevSecOps Resources](../PlayBooks/GitHubPlaybooks.md)
-
-- [Container security](../ContainerSecurity/README.md)
-- [Supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md)
-- [Web application security](../WebAppSecurity/README.md)
-- [Rust](Rust/README.md)
-- [Algorithms](../Algorithms/README.md)
-- [Cyberdeck reference](../Cyberdeck/README.md)
 
 <a id="primary-references"></a>
 ## 📚 References
@@ -98,6 +92,19 @@ These commands are documented in the [Programming Hub](./README.md) and [Style G
 - [SLSA specification](https://slsa.dev/spec/)
 
 **Verification status (2026-12-07):** Primary references and existing repository commands checked; runtime and CI verification are separate.
+
+<a id="related-guides"></a>
+## 📎 See Also
+
+- [Program Lifecycle & Self-Cleanup](./program-lifecycle-and-cleanup.md)
+- [GitHub Security Playbooks & DevSecOps Resources](../PlayBooks/GitHubPlaybooks.md)
+
+- [Container security](../ContainerSecurity/README.md)
+- [Supply-chain assessment](../ContainerSecurity/software-supply-chain-assessment.md)
+- [Web application security](../WebAppSecurity/README.md)
+- [Rust](Rust/README.md)
+- [Algorithms](../Algorithms/README.md)
+- [Cyberdeck reference](../Cyberdeck/README.md)
 
 ---
 

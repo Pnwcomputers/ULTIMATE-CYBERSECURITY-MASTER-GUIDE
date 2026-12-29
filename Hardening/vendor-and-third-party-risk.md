@@ -1,4 +1,4 @@
-# Vendor & Third-Party Risk
+# 🎯 Vendor & Third-Party Risk
 
 *Part of [Hardening & Defensive Baselines](./README.md) · [Master Guide](../README.md)*
 
@@ -9,11 +9,13 @@ _Last reviewed: 2026-12-10_
 
 Decide which suppliers can reach your data or systems, how much to check them, and what to require in writing, scaled to a small organization.
 
-## Why It Matters
+<a id="why-it-matters"></a>
+## ❓ Why It Matters
 
 Your IT provider, payroll service, line-of-business SaaS and remote-support tools often hold more access than any employee. A breach at one of them becomes your incident. NIST CSF 2.0 made supply chain risk a named category under the new **Govern** function (GV.SC), and its small-business guide asks you to assess suppliers *before* entering formal relationships (GV.SC-06) ([NIST SP 1300](https://csrc.nist.gov/pubs/sp/1300/final)).
 
-## 1. Inventory & Tier Your Vendors
+<a id="1-inventory--tier-your-vendors"></a>
+## 🗂️ 1. Inventory & Tier Your Vendors
 
 | Tier | Typical Vendors | Review Depth |
 |---|---|---|
@@ -24,7 +26,8 @@ Your IT provider, payroll service, line-of-business SaaS and remote-support tool
 
 For each vendor record: owner, data shared, access type (none / user / admin / network), contract end date, and how to cut off access quickly.
 
-## 2. Ask For Evidence, Not Promises
+<a id="2-ask-for-evidence-not-promises"></a>
+## 🧾 2. Ask For Evidence, Not Promises
 
 | Evidence | What It Tells You |
 |---|---|
@@ -44,7 +47,8 @@ For each vendor record: owner, data shared, access type (none / user / admin / n
 6. How do you back up our data, and how do we get it back if we leave?
 7. When was your last independent security assessment?
 
-## 3. Put It In The Contract
+<a id="3-put-it-in-the-contract"></a>
+## 💼 3. Put It In The Contract
 
 | Clause | Why |
 |---|---|
@@ -55,14 +59,16 @@ For each vendor record: owner, data shared, access type (none / user / admin / n
 | Data return and deletion at termination | Avoid orphaned copies |
 | Cyber-insurance requirement for critical vendors | Someone can pay for their mistakes |
 
-## 4. Control Their Access
+<a id="4-control-their-access"></a>
+## 🛡️ 4. Control Their Access
 
 - Give vendors named accounts, never shared credentials.
 - Require MFA on every vendor account; prefer just-in-time access that you approve.
 - Restrict remote-support tools to approved vendors and log sessions. Remote management tools are a frequent attack path when an MSP is compromised.
 - Remove access the same day a contract ends or a vendor employee leaves.
 
-## 5. Monitor & Re-Review
+<a id="5-monitor--re-review"></a>
+## 🚨 5. Monitor & Re-Review
 
 | Activity | Cadence |
 |---|---|
@@ -70,6 +76,13 @@ For each vendor record: owner, data shared, access type (none / user / admin / n
 | Access review (who from which vendor has what) | Quarterly |
 | Watch vendor security advisories and breach news | Continuous |
 | Include critical vendors in incident-response contact lists and tabletop exercises (GV.SC-08) | Yearly |
+
+<a id="sources"></a>
+## 📚 References
+
+- [NIST SP 1300: CSF 2.0 Small Business Quick-Start Guide (2024)](https://csrc.nist.gov/pubs/sp/1300/final) · [NIST SP 1305: CSF 2.0 C-SCRM Quick-Start Guide (October 2024)](https://csrc.nist.gov/pubs/sp/1305/final)
+- [NIST small-business supply chain resources](https://www.nist.gov/itl/smallbusinesscyber/guidance-topic/supply-chain)
+- [FTC: Safeguards Rule notification amendment](https://www.ftc.gov/node/85367)
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -79,13 +92,6 @@ For each vendor record: owner, data shared, access type (none / user / admin / n
 - [Identity Lifecycle & Privileged Access](../Cloud/Identity/identity-lifecycle-and-privileged-access.md)
 - [CMMC (Cybersecurity Maturity Model Certification)](../Compliance/cmmc.md)
 - [HIPAA Security Rule: Current Requirements & The Proposed Update](../Compliance/hipaa-security-rule.md)
-
-<a id="sources"></a>
-## 📚 References
-
-- [NIST SP 1300: CSF 2.0 Small Business Quick-Start Guide (2024)](https://csrc.nist.gov/pubs/sp/1300/final) · [NIST SP 1305: CSF 2.0 C-SCRM Quick-Start Guide (October 2024)](https://csrc.nist.gov/pubs/sp/1305/final)
-- [NIST small-business supply chain resources](https://www.nist.gov/itl/smallbusinesscyber/guidance-topic/supply-chain)
-- [FTC: Safeguards Rule notification amendment](https://www.ftc.gov/node/85367)
 
 ---
 

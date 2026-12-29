@@ -1,11 +1,18 @@
-# Hex & ASCII Field Reference & Offline Labs
+# 🧪 Hex & ASCII Field Reference & Offline Labs
 
-**Prerequisites:** [Hexadecimal](./hexadecimal-and-binary-analysis.md) & [ASCII](./ascii-and-character-encoding.md).
+**⚡ Jump to:** [Quick Conversion & Inspection](#-quick-conversion--inspection) · [Complete ASCII Lookup Table](#-complete-ascii-lookup-table) · [Evidence & Reporting Checklist](#-evidence--reporting-checklist)
 
 > [!CAUTION]
 > All labs use invented data on your own computer, without external traffic or real credentials. Run in a new disposable directory. Never modify original evidence.
 
-## Quick Conversion & Inspection
+**Prerequisites:** [Hexadecimal](./hexadecimal-and-binary-analysis.md) & [ASCII](./ascii-and-character-encoding.md).
+
+## 🎯 Purpose
+
+Give a quick hex and ASCII lookup with offline labs for reading, creating and editing binary records.
+
+<a id="quick-conversion--inspection"></a>
+## ⚡ Quick Conversion & Inspection
 
 | Need | Command Or Tool |
 |---|---|
@@ -23,7 +30,8 @@
 | GUI editing | ImHex, HxD, Hex Fiend; overwrite on a working copy |
 | Capture analysis | Wireshark Packet Bytes pane; select fields and inspect hex + ASCII |
 
-## Complete ASCII Lookup Table
+<a id="complete-ascii-lookup-table"></a>
+## 🔍 Complete ASCII Lookup Table
 
 Decimal and hexadecimal values for the entire 7-bit ASCII range. SP = space; PIPE = vertical bar; GRAVE = backtick; BACKSLASH = reverse solidus. Control names are abbreviations.
 
@@ -62,7 +70,8 @@ Decimal and hexadecimal values for the entire 7-bit ASCII range. SP = space; PIP
 | 30 | 1E | RS | 62 | 3E | > | 94 | 5E | ^ | 126 | 7E | ~ |
 | 31 | 1F | US | 63 | 3F | ? | 95 | 5F | _ | 127 | 7F | DEL |
 
-## Lab 1 — Create, Parse & Edit A Synthetic Binary Record
+<a id="lab-1--create-parse--edit-a-synthetic-binary-record"></a>
+## 🧪 Lab 1 — Create, Parse & Edit A Synthetic Binary Record
 
 Requires Python 3.8+; save as lab.py in an empty directory. The invented format uses magic LAB1 (4 bytes), version (1), flags (1), little-endian payload length (2), payload (variable), then a fixed four-byte trailer. The following parser rejects inconsistent lengths and unexpected magic/version/trailer, and enforces a toy maximum payload length. It does not represent a production protocol.
 
@@ -108,7 +117,8 @@ print("PASS: round-trip interpretation, one-byte edit, malformed-input rejection
 
 Run `python lab.py` (or python3). Expected: two distinct 64-digit SHA-256 values and PASS. Re-running in the same directory intentionally fails rather than overwriting fixtures. GUI and CLI exercises in the companion guides use these files.
 
-## Lab 2 — Safe Character Encoding Validation
+<a id="lab-2--safe-character-encoding-validation"></a>
+## ⚠️ Lab 2 — Safe Character Encoding Validation
 
 ```python
 import unicodedata
@@ -125,7 +135,8 @@ for raw in samples:
 
 Expected: C3 A9 is two bytes but one code point; 65 CC 81 is three bytes and two code points before NFC; FF is rejected; NUL is valid UTF-8 but may be disallowed by the application. Use the application specification to decide acceptance.
 
-## Lab 3 — Byte & Text Detection With YARA
+<a id="lab-3--byte--text-detection-with-yara"></a>
+## 🧪 Lab 3 — Byte & Text Detection With YARA
 
 Save as lab-marker.yar and run with an installed classic YARA CLI. This toy rule identifies the specific 16-byte original fixture and does not represent malware.
 
@@ -147,7 +158,8 @@ yara lab-marker.yar lab-edited.bin
 
 Expected: the first emits PNWC_Lab_Record and the second has no match. A tool error is not a negative match. Test a benign unrelated fixture too. In real detection engineering, measure false positives, version compatibility, and context. See [YARA documentation](https://yara.readthedocs.io/en/stable/writingrules.html) and [YARA-X lab](../ReverseEngineering/yara-x-rule-lab.md).
 
-## Lab 4 — Packet Bytes Without Live Network Traffic
+<a id="lab-4--packet-bytes-without-live-network-traffic"></a>
+## 🧪 Lab 4 — Packet Bytes Without Live Network Traffic
 
 Save this invented Ethernet frame to a plain text file; offsets are hexadecimal.
 
@@ -162,7 +174,8 @@ Save this invented Ethernet frame to a plain text file; offsets are hexadecimal.
 3. Compare raw and interpreted data. Locate TEST at frame offset 42 (0x2A). Try display filter `udp.dstport == 10001`; do not confuse display filters with capture filters.
 4. Save the synthetic capture separately if needed. Do not transmit it. See [Wireshark User Guide](https://www.wireshark.org/docs/wsug_html/) and [master filters](../Documentation/wireshark-master-filters.md).
 
-## Evidence & Reporting Checklist
+<a id="evidence--reporting-checklist"></a>
+## 🧾 Evidence & Reporting Checklist
 
 | Record | Why |
 |---|---|

@@ -8,30 +8,36 @@ _Last reviewed: 2026-11-28_
 **Prerequisites:** [API threat modeling](api-threat-modeling.md) · [Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md)
 
 ## 🎯 Purpose
+
 Treat every parser as a trust boundary: file uploads, archives (zip, tar), XML, and the content type a browser will infer when the file is served back. The guide shows how to accept only what you expect and process it without letting it choose a path, a size or an entity.
 
 ## ⚙️ Function
+
 Turns the [OWASP File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) and [XXE Prevention](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html) cheat sheets and ASVS 5.0.0 V5 (File Handling) into code. Uses Python's `zipfile`, `tarfile` extraction filters and `defusedxml` 0.7.1. Each snippet was run as written; the upload and zip handlers are from the lab's [`impl/fixed_api.py`](labs/secure-api/impl/fixed_api.py).
 
 ## 🏆 Goal
+
 Uploads are size-capped, type-checked by content, renamed by the server and stored where they cannot execute. Archives are checked before extraction. XML parsers refuse DTDs. Every served file has an explicit `Content-Type` and `X-Content-Type-Options: nosniff`.
 
 ## 📋 When To Use
+
 - Adding an avatar, document, import or attachment upload
 - Extracting zip or tar archives from users or third parties
 - Parsing XML (SAML, SOAP, SVG, Office formats, RSS, sitemaps)
 - Serving user-supplied files back to browsers
 
----
-
 ## 📑 Table Of Contents
-- [Upload Handling](#upload-handling)
-- [Archives: Zip Slip & Decompression Bombs](#archives-zip-slip--decompression-bombs)
-- [XML: XXE & Entity Expansion](#xml-xxe--entity-expansion)
-- [Serving Files Back](#serving-files-back)
-- [Verification Tests](#verification-tests)
 
-## Upload Handling
+- [Upload Handling](#-upload-handling)
+- [Archives: Zip Slip & Decompression Bombs](#-archives-zip-slip--decompression-bombs)
+- [XML: XXE & Entity Expansion](#-xml-xxe--entity-expansion)
+- [Serving Files Back](#-serving-files-back)
+- [Verification Tests](#-verification-tests)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="upload-handling"></a>
+## 🌐 Upload Handling
 
 | Control | Source |
 | --- | --- |
@@ -62,7 +68,8 @@ In `upload-type-by-content`, HTML named `avatar.png` was stored by the vulnerabl
 
 If the web server reads per-directory configuration (`.htaccess`, `web.config`), an uploaded config file can change how the upload directory is served. The cheat sheet's second layer of defense is to disable per-directory overrides on upload directories (for example Apache `AllowOverride None`), in addition to storing uploads outside the webroot.
 
-## Archives: Zip Slip & Decompression Bombs
+<a id="archives-zip-slip--decompression-bombs"></a>
+## 🌐 Archives: Zip Slip & Decompression Bombs
 
 Zip slip, [disclosed by Snyk in June 2018](https://github.com/snyk/zip-slip-vulnerability), is an archive member named like `../../evil.sh` that is written outside the target directory. ASVS 5.3.3 asks that decompression "ignores user-provided path information to prevent vulnerabilities such as zip slip". ASVS 5.2.3 asks for checks of the maximum uncompressed size and file count **before** uncompressing. ASVS 5.2.5 asks that archives with symlinks are refused unless needed.
 
@@ -103,7 +110,8 @@ with tempfile.TemporaryDirectory() as d, tarfile.open(fileobj=buf) as tar:
         print("refused:", type(exc).__name__)      # refused: OutsideDestinationError
 ```
 
-## XML: XXE & Entity Expansion
+<a id="xml-xxe--entity-expansion"></a>
+## 🌐 XML: XXE & Entity Expansion
 
 The OWASP XXE Prevention Cheat Sheet's general rule is to disable DTDs where possible and keep XInclude disabled. For Python it says to use the [defusedxml](https://github.com/tiran/defusedxml) parsing interfaces for untrusted XML and to set `forbid_dtd=True` when DTDs are not needed. It adds that Expat versions below 2.7.2 may be affected by entity-expansion and related denial-of-service problems, so check `pyexpat.EXPAT_VERSION` in the deployed interpreter.
 
@@ -128,13 +136,15 @@ What the lab shows and does not show:
 - Entity expansion ("billion laughs") is not a lab case. In local runs (not CI), the standard-library `ElementTree` parser refused a nested-entity document with "limit on input amplification factor (from DTD and entities) breached" on `expat_2.8.1` and `expat_2.10.0`, so the vulnerable side would not show a flaw. The CI runner recorded `expat_2.9.0`, but no expansion test ran there. Python's XML documentation says Expat versions lower than 2.7.2 may be vulnerable; check `pyexpat.EXPAT_VERSION`.
 - Keep a byte cap on XML input. defusedxml rejects constructs; it does not replace size limits.
 
-## Serving Files Back
+<a id="serving-files-back"></a>
+## 🌐 Serving Files Back
 
 - Send an explicit `Content-Type` that matches the content (ASVS 4.1.1) and `X-Content-Type-Options: nosniff` on all responses (ASVS 3.4.4), so a browser does not sniff an "image" as HTML.
 - Send `Content-Disposition: attachment` with a server-chosen file name for downloads, encoded per RFC 6266 (ASVS 5.4.1, 5.4.2).
 - Serve user content from a separate origin where possible, so a file that is rendered as HTML cannot read the main site's cookies.
 
-## Verification Tests
+<a id="verification-tests"></a>
+## ✅ Verification Tests
 
 | Test | Expected |
 | --- | --- |
@@ -151,6 +161,7 @@ What the lab shows and does not show:
 The lab's `upload-type-by-content`, `archive-zip-slip`, `archive-decompression-bomb` and `xml-external-entity` cases passed in [CI run 46241150192](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/actions/runs/46241150192), on synthetic, illustrative teaching code only.
 
 ## 📚 References
+
 - [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 - [OWASP XML External Entity Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)
 - [OWASP ASVS 5.0.0 V5 File Handling](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x14-V5-File-Handling.md)
@@ -160,6 +171,7 @@ The lab's `upload-type-by-content`, `archive-zip-slip`, `archive-decompression-b
 <a id="see-also"></a>
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [OWASP Cheat Sheet Series](./owasp-cheat-sheet-series.md#input-handling-parsers--server-side-requests): file upload, XXE, path traversal and document-rendering cheat sheets
 - [Rate limiting & resource exhaustion](rate-limiting-and-resource-exhaustion.md)
 - [Secure error handling](secure-error-handling.md): what to return when a parser refuses input

@@ -1,13 +1,15 @@
-# Piglet Wardriver: Standalone & Mesh Survey Setup
+# 🐷 Piglet Wardriver: Standalone & Mesh Survey Setup
 
-[Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
+_Last reviewed: 2026-11-07_
+
+**⚡ Jump to:** [Troubleshooting](#-troubleshooting)
 
 > [!CAUTION]
 > **Authorized use only.** Use owned devices or an explicitly authorized lab.
 > Define permitted collection, transmissions and data retention before testing.
 > Read the [legal notice](../LEGAL.md). Device-owner permission does not override radio law.
 
-_Last reviewed: 2026-11-07_
+[Portable Device Checkouts](../Documentation/portable-device-checkouts.md#other-listed-platforms) · [SD Card Data & Resources](../Documentation/portable-device-sd-data.md)
 
 <a id="purpose"></a>
 ## 🎯 Purpose
@@ -17,7 +19,8 @@ surveying, GPS, SD WiGLE CSV logs and a local WebUI. It includes distinct mesh
 roles and a minimal PigletNode image. Treat upload automation and mesh forwarding
 as separate choices from local collection.
 
-## Match The Build To The Job
+<a id="match-the-build-to-the-job"></a>
+## 🛠️ Match The Build To The Job
 
 | Choice | Hardware & Logging Boundary |
 |---|---|
@@ -27,7 +30,8 @@ as separate choices from local collection.
 | PigletNode image | Minimal XIAO C5 build in its own folder; no display/GPS/SD needed locally. It is not the full standalone firmware. |
 | Position provenance | Record which device supplied each coordinate. A coordinator's location can differ from the node's radio observation location. |
 
-## Install & Configure Without Automatic Sharing
+<a id="install--configure-without-automatic-sharing"></a>
+## 📦 Install & Configure Without Automatic Sharing
 
 1. Choose the exact hardware variant and use its upstream wiring table. Identify
    power and logic levels before connecting GPS, SD or display modules.
@@ -45,7 +49,8 @@ as separate choices from local collection.
 6. Configure the correct board profile, GPS and SD. Use a private bench network
    for WebUI access and change default access settings where supported.
 
-## Validate Data Before Field Use
+<a id="validate-data-before-field-use"></a>
+## ✅ Validate Data Before Field Use
 
 1. Record an owned AP's BSSID/channel and the approved location/time window.
 2. Obtain a trustworthy GPS fix, start a short survey and inspect display/status
@@ -58,7 +63,8 @@ as separate choices from local collection.
    observations and produces the expected log; record node identity, role and
    coordinate source. Mesh forwarding via ESP-NOW transmits radio traffic.
 
-## Counter-Surveillance, RF Privacy & Wireshark Validation
+<a id="counter-surveillance-rf-privacy--wireshark-validation"></a>
+## ✅ Counter-Surveillance, RF Privacy & Wireshark Validation
 
 Piglet's ordinary survey observations are **not automatically attacks**. An owned AP may appear in a Piglet record without an association or intrusive action. Mesh/ESP-NOW, local SoftAP and certain status/upload functions **do transmit**, however; classify actual traffic rather than labeling every mode "passive."
 
@@ -82,6 +88,14 @@ Piglet's ordinary survey observations are **not automatically attacks**. An owne
 | Unexpected upload | Boot-upload count, stored credentials, home-return, live/dock features and startup configuration; disable sharing before reconnecting. |
 | Missing 5 GHz | Confirm the C5 build and lawful channel plan; another XIAO model cannot add the missing radio band. |
 
+<a id="review-scope"></a>
+## 🔭 Review Scope
+
+This is an original PNWC setup and benign validation workflow based on the linked
+primary documentation. Source and navigation were reviewed; no physical board was
+flashed, firmware compiled or radio behavior measured. Confirm current target
+manifests and release notes before use; menu names and build requirements can change.
+
 <a id="related-guides"></a>
 ## 📎 See Also
 
@@ -91,13 +105,6 @@ Piglet's ordinary survey observations are **not automatically attacks**. An owne
 | [Data Handling](./data-handling.md) | Sensitive identifiers, coordinate provenance and sharing |
 | [Field Workflow](./field-workflow.md) | Planning and repeatable observation checks |
 | [Wardriving Index](./README.md) | Platform comparison |
-
-## Review Scope
-
-This is an original PNWC setup and benign validation workflow based on the linked
-primary documentation. Source and navigation were reviewed; no physical board was
-flashed, firmware compiled or radio behavior measured. Confirm current target
-manifests and release notes before use; menu names and build requirements can change.
 
 ---
 

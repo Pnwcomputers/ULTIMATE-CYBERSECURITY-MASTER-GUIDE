@@ -1,10 +1,17 @@
-# AI Agent Observability, Tracing, Audit Trails & SIEM Integration
+# 🚨 AI Agent Observability, Tracing, Audit Trails & SIEM Integration
 
 _Last reviewed: 2026-11-24 · Runtime details vary by model, agent framework and telemetry provider._
 
+**⚡ Jump to:** [7. Operational Troubleshooting](#-7-operational-troubleshooting)
+
+## 🎯 Purpose
+
+Record what an AI agent did, who authorized it and with what result, in a form that can be reviewed and sent to a SIEM.
+
 Observability answers **what actually happened inside an agent workflow**, while an audit record answers **who authorized what action, against which resource, and with which outcome**. A trace, log, metric and evidence report serve different purposes and must not be conflated.
 
-## 1. The Four Evidence Surfaces
+<a id="1-the-four-evidence-surfaces"></a>
+## 🧾 1. The Four Evidence Surfaces
 
 | Surface | What It Shows | Use | Limitation |
 |---|---|---|---|
@@ -21,7 +28,8 @@ Capture required audit events at the authorization and outcome boundaries. Keep 
 
 Collect only the fields needed for each destination. Trace sampling can reduce diagnostic volume, but sampled traces cannot demonstrate complete audit coverage. Omit prompts, credentials, and client logs by default, and verify filtering before export. [OpenTelemetry sampling](https://opentelemetry.io/docs/concepts/sampling/) · [OpenTelemetry handling of sensitive data](https://opentelemetry.io/docs/security/handling-sensitive-data/)
 
-## 2. Define a Trace & Audit Schema
+<a id="2-define-a-trace--audit-schema"></a>
+## 📜 2. Define A Trace & Audit Schema
 
 ```json
 {
@@ -47,7 +55,8 @@ Production schemas should also capture tool/server version, request shape/versio
 
 **Prefer correlating by IDs** rather than copying payloads. An event can be traced across an orchestrator, worker, MCP server, queue and destination service without exporting raw messages.
 
-## 3. Instrument an Agent Run
+<a id="3-instrument-an-agent-run"></a>
+## 🤖 3. Instrument An Agent Run
 
 1. Assign a unique **run ID** and **task ID** at ingress; propagate them across all services.
 2. Record current code commit, model/provider identifier, tool/schema version, workspace and tenant boundary.
@@ -86,7 +95,8 @@ audit("LAB-001", "wazuh.read_alert", "success", "TRACE-LAB-001", "ALERT-LAB-001"
 
 Pass approved field values from the host's authorization context. String conversion alone leaves any sensitive contents intact. For real deployments add authenticated transports, schema validation, length checks, redaction, integrity-protected durable storage, access control and retention enforcement. The example's stream handler writes the formatted record to standard error.
 
-## 4. Metrics & Operational SLIs
+<a id="4-metrics--operational-slis"></a>
+## 📊 4. Metrics & Operational SLIs
 
 | Indicator | Definition | Alert Example |
 |---|---|---|
@@ -102,7 +112,8 @@ Pass approved field values from the host's authorization context. String convers
 
 For low-volume systems, thresholds should use minimum counts and sensible windows to avoid misleading rates.
 
-## 5. Integrate With Wazuh/SIEM Safely
+<a id="5-integrate-with-wazuhsiem-safely"></a>
+## 🚨 5. Integrate With Wazuh/SIEM Safely
 
 A practical approach is to write **sanitized JSON security events** from your agent application and use a supported log shipper/Wazuh agent or ingestion method to collect them. Do not assume Wazuh automatically recognizes your custom schema as an alert.
 
@@ -116,13 +127,15 @@ A practical approach is to write **sanitized JSON security events** from your ag
 
 **Example rule concept (not a Wazuh XML drop-in):** "If `event_type=agent_tool_authorization` and `decision=denied` and `risk=critical`, raise a security event and route it to human review; never automatically approve or invoke the denied tool." Verify real decoder/rule syntax with the supported Wazuh documentation before deploying.
 
-## 6. Privacy, Retention & Incident Review
+<a id="6-privacy-retention--incident-review"></a>
+## 🚨 6. Privacy, Retention & Incident Review
 
 Treat model prompts, user content, retrieved passages, tool arguments, tool responses and raw traces as potentially confidential. Minimize content capture, scrub tokens/PII, set retention schedules, encrypt at rest/transit, enforce role-based access, and keep an integrity-protected audit trail. OpenAI Agents SDK tracing can record model-generation and function-tool inputs and outputs; in its Python SDK, `RunConfig(trace_include_sensitive_data=False)` retains spans while excluding those payloads. Tracing can also be disabled with SDK-specific controls such as `OPENAI_AGENTS_DISABLE_TRACING=1`; verify the setting and behavior for the exact SDK/runtime. OpenAI documents tracing as unavailable for organizations operating under a ZDR policy, so confirm the product-specific contract before enabling any vendor trace export. Disabling tracing and excluding sensitive span payloads are separate controls.
 
 If an incident occurs, preserve trace IDs and evidence pointers before disabling risky connections. Assess whether data crossed organizational boundaries; avoid deleting evidence prematurely. For regulated workflows follow the applicable legal and contractual retention/notification policy.
 
-## 7. Operational Troubleshooting
+<a id="7-operational-troubleshooting"></a>
+## 🩹 7. Operational Troubleshooting
 
 | Symptom | Likely Cause | Safe Investigation |
 |---|---|---|
@@ -133,7 +146,8 @@ If an incident occurs, preserve trace IDs and evidence pointers before disabling
 | Private data appears in trace | Content capture enabled | Stop export, restrict access, redact/rotate as needed |
 | Latency spikes | Tool queue, token size, provider throttling | Compare span durations and retry counters |
 
-## 8. Acceptance Exercise
+<a id="8-acceptance-exercise"></a>
+## ✅ 8. Acceptance Exercise
 
 Instrument a synthetic triage workflow. Trigger a normal read, denied unauthorized write, duplicate event and timeout. Confirm each has a trace/correlation ID, safe event log, correct aggregate metric and a visible Wazuh alert only where intended. Document which evidence exists and which tools were **not** run.
 

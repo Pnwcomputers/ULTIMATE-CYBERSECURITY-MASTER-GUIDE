@@ -2,16 +2,22 @@
 
 **Source and visual review:** November 17, 2026. No source logs read, services configured, packets sent, listeners started or SIEM rules executed. Examples require version-specific validation and an approved deployment plan.
 
+**⚡ Jump to:** [Part 11: Troubleshooting](#-part-11-troubleshooting) · [Quick Reference](#-quick-reference)
+
 ## 🎯 Purpose
+
 Centralized logging reference for wireless sensors, DHCP, RADIUS/NAC, switches, firewalls, DNS, rsyslog and selected SIEM integration points.
 
 ## ⚙️ Function
+
 Twelve parts cover architecture, source collection, rsyslog receiving, SIEM adapters, verification, troubleshooting and security. Examples illustrate selected rsyslog, Windows and product-specific integration points; this is not a complete syslog-ng, Windows Event Forwarding or cloud-logging deployment. Paths, parsers, permissions and transport settings require validation for the selected release.
 
 ## 🏆 Goal
+
 Build a documented collection and investigation pipeline with known source coverage, parsing, time and retention limits. Centralization supports correlation but does not guarantee complete visibility or automatic incident detection.
 
 ## 📋 When To Use
+
 - Setting up a new homelab SIEM or IR environment from scratch
 - Adding a new device type (pfSense, Windows DC, Apache) to an existing log pipeline
 - Troubleshooting missing log sources when an incident reveals a visibility gap
@@ -21,7 +27,25 @@ Build a documented collection and investigation pipeline with known source cover
 
 This guide focuses on configuring critical log sources to feed into your SIEM (Wazuh, ELK Stack, Splunk, or similar).
 
----
+## 📑 Table Of Contents
+
+- [Why Log Aggregation Matters](#-why-log-aggregation-matters)
+- [Required Log Sources Overview](#-required-log-sources-overview)
+- [Part 1: Architecture Overview](#️-part-1-architecture-overview)
+- [Part 2: Wireless IDS (Kismet)](#-part-2-wireless-ids-kismet)
+- [Part 3: DHCP Server Logging](#-part-3-dhcp-server-logging)
+- [Part 4: RADIUS / NAC Logging](#-part-4-radius--nac-logging)
+- [Part 5: Network Switch Logging](#-part-5-network-switch-logging)
+- [Part 6: Firewall Logging](#-part-6-firewall-logging)
+- [Part 7: DNS Server Logging](#️-part-7-dns-server-logging)
+- [Part 8: Central Rsyslog Server Configuration](#-part-8-central-rsyslog-server-configuration)
+- [Part 9: SIEM-Specific Configuration](#-part-9-siem-specific-configuration)
+- [Part 10: Verification & Testing](#-part-10-verification--testing)
+- [Part 11: Troubleshooting](#-part-11-troubleshooting)
+- [Part 12: Security Considerations](#️-part-12-security-considerations)
+- [Additional Resources](#-additional-resources)
+- [Quick Reference](#-quick-reference)
+- [See Also](#-see-also)
 
 ## 🎯 Why Log Aggregation Matters
 
@@ -32,8 +56,6 @@ This guide focuses on configuring critical log sources to feed into your SIEM (W
 | Evidence lost due to rotation | Configured retention and recoverability |
 | Attackers can clear local logs | Separate storage can reduce shared failure; integrity needs its own controls |
 | Reactive incident discovery | Detection opportunities if relevant events and rules exist |
-
----
 
 ## 📋 Required Log Sources Overview
 
@@ -47,8 +69,6 @@ This guide focuses on configuring critical log sources to feed into your SIEM (W
 | DNS Servers | query logs | Unusual queries; Known-bad domains; High-entropy names (DGA) |
 | Active Directory | Security Event Log | Authentication events; Group changes; Privilege escalation |
 | Endpoints (Sysmon) | Sysmon Operational | Process creation; Network connections; File/Registry changes |
-
----
 
 ## 🏗️ Part 1: Architecture Overview
 
@@ -91,8 +111,6 @@ These are common defaults, not a firewall policy or proof a listener exists. Ver
 | Wazuh Agent | Typically 1514/TCP | Agent protocol; distinct from the optional syslog listener |
 | SNMP Traps | 162 | Network device alerts |
 
----
-
 ## 📡 Part 2: Wireless IDS (Kismet)
 
 Kismet provides passive wireless monitoring to detect rogue access points, deauthentication attacks, and unauthorized devices.
@@ -110,7 +128,7 @@ A Raspberry Pi running Kismet positioned to monitor your wireless environment, f
 | Storage | 32GB+ SD card |
 | Power | PoE HAT or standard power supply |
 
-### Step 2.1: Install Kismet on Raspberry Pi
+### Step 2.1: Install Kismet On Raspberry Pi
 
 Use [Kismet's current installation guidance](https://www.kismetwireless.net/docs/readme/installing/)
 for the exact OS, architecture and repository. Do not construct a repository URL
@@ -131,7 +149,7 @@ database is not syslog text. The former `alertsyslog` and bare alert-directive
 examples were not verified for a current build and are not a supported recipe.
 Preserve original alert records and map fields explicitly.
 
-### Step 2.4: Forward Kismet Alerts via Rsyslog
+### Step 2.4: Forward Kismet Alerts Via Rsyslog
 
 Feed only the validated export into a scoped collector input. Select framing,
 parser and transport for that representation; a `local5` facility is a site choice,
@@ -145,7 +163,7 @@ paths, config, privileges, writable directories and service behavior in the lab.
 
 Primary reference: [Kismet logging](https://www.kismetwireless.net/docs/readme/logging/logging/).
 
-### Key Kismet Alerts to Monitor
+### Key Kismet Alerts To Monitor
 
 | Alert | Indication |
 |-------|------------|
@@ -154,8 +172,6 @@ Primary reference: [Kismet logging](https://www.kismetwireless.net/docs/readme/l
 | Timestamp anomaly | Possible clock/reset/spoofing behavior requiring investigation |
 | Channel change | Could be authorized channel selection or an anomaly |
 | Ad-hoc conflict alert when supported | Compare actual alert definition, baseline and capture quality |
-
----
 
 ## 🌐 Part 3: DHCP Server Logging
 
@@ -170,7 +186,7 @@ maintaining an existing deployment and plan migration. `log-facility local7;`
 selects a facility; it does not turn on a universal verbose mode. Do not add or
 change subnet pools merely to enable logging. See [ISC status](https://www.isc.org/dhcp/).
 
-#### Step 3.2: Configure Rsyslog for DHCP
+#### Step 3.2: Configure Rsyslog For DHCP
 
 Route the actual server's events to an approved local file or collector. Facilities
 can collide across programs; use source/application metadata and retain originals.
@@ -199,7 +215,7 @@ Use [Microsoft's audit-log settings](https://learn.microsoft.com/en-us/powershel
 and [Wazuh localfile documentation](https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/localfile.html).
 The former unauthenticated NXLog UDP example is not a production deployment.
 
-### Suspicious DHCP Hostnames to Alert On
+### Suspicious DHCP Hostnames To Alert On
 
 The following strings can be low-confidence inventory clues only. They neither identify an OS reliably nor establish malicious intent. Apply baseline exceptions and correlate authorized labs, DHCP/NAC and endpoint evidence.
 
@@ -213,8 +229,6 @@ The following strings can be low-confidence inventory clues only. They neither i
 | `flare*` | FLARE VM |
 | `remnux*` | REMnux |
 | `attack*` | Generic attack system |
-
----
 
 ## 🔐 Part 4: RADIUS / NAC Logging
 
@@ -279,7 +293,7 @@ a generic syslog label does not decode every NPS file format. Keep authenticatio
 outcomes distinct from accounting and validate path, encoding and rotation.
 See [Microsoft NPS accounting](https://learn.microsoft.com/en-us/windows-server/networking/technologies/nps/nps-accounting-configure).
 
-### Key RADIUS Events to Monitor
+### Key RADIUS Events To Monitor
 
 | Event | Indication |
 |-------|------------|
@@ -288,8 +302,6 @@ See [Microsoft NPS accounting](https://learn.microsoft.com/en-us/windows-server/
 | MAC not in database | Unknown device |
 | MAC/User mismatch | Potential MAC spoofing |
 | Auth from unusual location | Candidate anomaly; verify location, timing and identity |
-
----
 
 ## 🔌 Part 5: Network Switch Logging
 
@@ -318,7 +330,7 @@ Use authenticated SNMPv3 where supported and appropriate; the former shared
 `public` SNMPv2 community example should not be used as a default. Syslog and traps
 have different formats, reliability and parser requirements.
 
-### Key Switch Events to Monitor
+### Key Switch Events To Monitor
 
 Message identifiers and trap support depend on platform and enabled features; these are event classes to map, not portable parser rules.
 
@@ -329,8 +341,6 @@ Message identifiers and trap support depend on platform and enabled features; th
 | MAC Move | Platform-specific MAC-move event | Could reflect mobility, topology, duplication or spoofing; investigate |
 | STP Topology Change | Platform-specific STP event | Compare approved topology and change records |
 | VLAN Change | Platform-specific configuration/audit event | Verify actual committed configuration and operator identity |
-
----
 
 ## 🔥 Part 6: Firewall Logging
 
@@ -347,14 +357,14 @@ expect the UI to preserve it.
 
 ### iptables/nftables (Linux)
 
-#### Enable Logging for Dropped Packets
+#### Enable Logging For Dropped Packets
 
 Add logging only at the intended existing policy decision point, with appropriate
 rate limits and counters. A logging guide must not append unconditional INPUT
 DROP rules. Logging is not itself a DROP verdict; an nftables `log` statement and
 a terminating verdict are separate rule behavior.
 
-#### Configure Rsyslog for Firewall Logs
+#### Configure Rsyslog For Firewall Logs
 
 Match the actual kernel/firewall prefix or structured fields and route the result
 through an approved collector action. Test quoting, rate limits and duplicates;
@@ -369,7 +379,7 @@ a string prefix alone is not an authenticated source identity.
 Set-NetFirewallProfile -Profile Domain,Public,Private -LogBlocked True -LogAllowed True -LogFileName "%systemroot%\system32\LogFiles\Firewall\pfirewall.log" -LogMaxSizeKilobytes 32767
 ```
 
-#### Forward via Wazuh Agent
+#### Forward Via Wazuh Agent
 
 This collects lines only where supported; a Windows firewall log is not automatically decoded because it uses `log_format=syslog`. Test headers, fields, rotation and parser errors with actual sample records.
 
@@ -381,8 +391,6 @@ Add to `ossec.conf`:
     <log_format>syslog</log_format>
 </localfile>
 ```
-
----
 
 ## 🖥️ Part 7: DNS Server Logging
 
@@ -415,7 +423,7 @@ logging {
 };
 ```
 
-#### Forward DNS Logs via Rsyslog
+#### Forward DNS Logs Via Rsyslog
 
 Create `/etc/rsyslog.d/55-dns.conf`:
 
@@ -438,14 +446,14 @@ query-event collection and Wazuh/Windows event-channel compatibility must be
 validated for the actual capture path; enabling a plugin diagnostic flag is not
 equivalent to enabling the analytic channel.
 
-#### Forward via Wazuh
+#### Forward Via Wazuh
 
 Choose a supported event channel or exported file path with the correct log format
 and parser. Verify event production and the collector's ability to read it,
 including channel permissions and volume impact.
 See [Microsoft DNS logging and diagnostics](https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-logging-and-diagnostics).
 
-### Suspicious DNS Patterns to Alert On
+### Suspicious DNS Patterns To Alert On
 
 | Pattern | Indication |
 |---------|------------|
@@ -454,8 +462,6 @@ See [Microsoft DNS logging and diagnostics](https://learn.microsoft.com/en-us/wi
 | Queries to known-bad domains | Malware callback |
 | High query volume from single host | Candidate anomaly, retry, load or possible exfiltration |
 | Queries for special-use or alternative names | Application/resolver behavior; not proof of Tor use |
-
----
 
 ## 🔄 Part 8: Central Rsyslog Server Configuration
 
@@ -472,7 +478,7 @@ sudo apt update
 sudo apt install -y rsyslog rsyslog-gnutls
 ```
 
-### Step 8.2: Configure Rsyslog to Receive Remote Logs
+### Step 8.2: Configure Rsyslog To Receive Remote Logs
 
 **Local plaintext illustration only:** this loopback TCP input demonstrates an
 input bound to a dedicated ruleset; it is not a remote secure receiver. Load a
@@ -514,7 +520,8 @@ Test reopen behavior, permissions, compression and the reader's handling of
 renamed/truncated files. Local rotation and SIEM index retention are independent
 policies; neither is a backup.
 
-### Step 8.5: Start and Enable Rsyslog
+<a id="step-85-start-and-enable-rsyslog"></a>
+### Step 8.5: Start & Enable Rsyslog
 
 Use a separately approved deployment sequence after an offline configuration
 check, for example `rsyslogd -N1` with the installed binary and intended
@@ -599,9 +606,8 @@ Choose the installed Graylog version's supported input and secure transport. The
    - Port: `514`
    - Store full message: Yes
 
----
-
-## ✅ Part 10: Verification and Testing
+<a id="-part-10-verification-and-testing"></a>
+## ✅ Part 10: Verification & Testing
 
 ### Verify Log Flow
 
@@ -611,7 +617,7 @@ Choose the installed Graylog version's supported input and secure transport. The
 
 These are examples for a separately authorized test, not commands run during this review. Use a unique synthetic marker without secrets, verify each stage and delete/retain test artifacts according to policy. A socket check, local parse test or a fixed wait does not establish end-to-end delivery.
 
-#### Test Syslog from Linux Host
+#### Test Syslog From Linux Host
 
 ```bash
 # Send a test message
@@ -620,14 +626,14 @@ logger --udp -n 192.0.2.50 -P 514 -t LOG_FLOW_TEST "synthetic-marker-001"
 
 `192.0.2.50` is a documentation address; substitute an explicitly in-scope configured lab receiver and match its actual transport/port. The example sends UDP and cannot confirm receipt by itself.
 
-#### Test from Network Device
+#### Test From Network Device
 
 Use the installed platform and release documentation to generate an approved
 synthetic log event. Test commands and severity syntax differ across IOS, IOS XE,
 NX-OS and other vendors; do not assume a generic `send log` example is portable.
 Record the unique marker and verify the configured destination and severity filter.
 
-#### Check Reception on Central Server
+#### Check Reception On Central Server
 
 For the fixed-file loopback example in Part 8, inspect that exact destination:
 
@@ -649,7 +655,6 @@ proves that stage only; record transport peer metadata separately from message f
 ### Verify SIEM Ingestion
 
 #### Wazuh
-
 
 ```bash
 # Offline decoder/rule evaluation of a provided sample; not an ingestion query.
@@ -760,8 +765,6 @@ clock timezone UTC 0
 service timestamps log datetime msec localtime show-timezone
 ```
 
----
-
 ## 🛡️ Part 12: Security Considerations
 
 ### Encrypt Log Transport
@@ -815,8 +818,6 @@ and agent permissions together; do not broaden access merely to make collection 
 - [Elastic Common Schema](https://www.elastic.co/guide/en/ecs/current/index.html)
 - [NIST SP 800-92 — Guide to Computer Security Log Management](https://csrc.nist.gov/pubs/sp/800/92/final)
 
----
-
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
 
@@ -855,6 +856,7 @@ These facilities are **site-selected routing examples**, not universal source id
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - IncidentResponse section index: all IR and forensics guides
 - [network_intrusion.md](network_intrusion.md) - Network intrusion IR playbook: the log sources configured here are what feeds that detection
 - [../Documentation/wireshark.md](../Documentation/wireshark.md) - Wireshark complements log aggregation: captures what syslog misses at the packet level

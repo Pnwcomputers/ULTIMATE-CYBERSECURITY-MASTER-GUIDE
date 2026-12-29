@@ -2,28 +2,34 @@
 
 **Reference index and audit status:** [Reviewed cheat sheets and references](../Repo-Reports/audits/CHEATSHEET-REFERENCE-AUDIT-2026-10-31.md). For `find`, `grep`, `curl`, `rsync`, GnuPG and Docker quick commands, see the [CLI Field Cheat Sheet](./devhints-cli-field-reference.md).
 
+**⚡ Jump to:** [Arch Linux Quick Reference:](#-arch-linux-quick-reference)
+
 > [!IMPORTANT]
 > **Reviewed October 31, 2026.** These commands depend on the distribution version, actual hardware, privileges and package availability; do not paste large installation blocks without checking their changes. Debian 12+/recent Ubuntu often implement [externally managed Python environments](https://pipx.pypa.io/latest/how-to/install-pipx.html): prefer system packages, `pipx` for applications or `python3 -m venv` for projects, not global `pip3 install`. See [Arch reference](./ArchLinux_CheatSheet.md), [network reference](./references.md), and [Wireshark capture and filter reference](./wireshark.md).
 
-This document serves as a quick reference for common system administration, networking, security auditing, and hardware hacking commands on Debian/Ubuntu-based systems. It covers both **bare-metal/VM Linux** and **WSL2 (Windows Subsystem for Linux)** environments, including the differences between them.
-
 ## 🎯 Purpose
+
 General-purpose Linux command reference spanning package management (Arch/pacman and Debian/apt), diagnostics, wireless adapter setup, fresh-install tool bundles, and a full bare-metal-vs-WSL2 comparison for hardware hacking work. Distinct from [blackarch.md](blackarch.md) and/or [ArchLinux_CheatSheet.md](ArchLinux_CheatSheet.md) (BlackArch/Arch-specific first-boot sequences) in that this file is a general [Debian](https://distrowatch.com/search.php?ostype=Linux&category=All&origin=All&basedon=Debian&notbasedon=None&desktop=All&architecture=All&package=All&rolling=All&isosize=All&netinstall=All&language=All&defaultinit=All&status=Active#simpleresults) reference, not a single distro's post-install checklist.
 
-## ⚙️ Function
-Fifteen numbered sections moving from basic sysadmin commands through package repair, storage, networking/wireless, fresh-install one-liners, and a dedicated WSL2 section (12) that flags exactly what does and doesn't work under WSL (monitor mode, DKMS drivers, GPU passthrough) versus bare-metal Linux. Section 13 doubles as a tool-purpose glossary for everything installed in Section 11's one-liners. Section 15 is a condensed OSINT tool quick-reference - for full methodology see [OSINT/OSINT_GUIDE.md](../OSINT/OSINT_GUIDE.md) and [OSINT/OSINT_CHEATSHEET.md](../OSINT/OSINT_CHEATSHEET.md).
-
-## 🏆 Goal
-Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for security/hardware-hacking work in one pass, and know in advance which hardware-hacking capabilities (monitor mode, DKMS, live USB device access) will or won't work under WSL2 before wasting time troubleshooting.
+This document serves as a quick reference for common system administration, networking, security auditing, and hardware hacking commands on Debian/Ubuntu-based systems. It covers both **bare-metal/VM Linux** and **WSL2 (Windows Subsystem for Linux)** environments, including the differences between them.
 
 ## 📋 When To Use
+
 - Provisioning a new Linux VM, bare-metal box, or WSL2 distro for security/hardware work
 - Deciding whether a given hardware-hacking task needs bare-metal Linux instead of WSL2 (Section 12.1's capability table)
 - Quick command lookup for package management, wireless adapter setup, or the OSINT tool quick-reference (Section 15)
 
----
+## 📑 Table Of Contents
 
-## Arch Linux Quick Reference:
+- [Arch Linux Quick Reference:](#-arch-linux-quick-reference)
+- [Debian/General Linux Reference Guide:](#️-debiangeneral-linux-reference-guide)
+- [Function](#️-function)
+- [Goal](#-goal)
+- [See Also](#-see-also)
+
+<a id="arch-linux-quick-reference"></a>
+## ⚡ Arch Linux Quick Reference:
+
 [Arch](https://archlinux.org/) Linux uses [`pacman`](https://wiki.archlinux.org/title/Pacman) for its official repositories; Manjaro also provides [`pamac`](https://github.com/manjaro/pamac), which can access the [Arch User Repository (AUR)](https://aur.archlinux.org/). The AUR is a community-maintained collection of build descriptions (`PKGBUILD`s), not an official repository or a guarantee that every Linux program is available. AUR helpers such as [yay](https://aur.archlinux.org/packages/yay) and [paru](https://github.com/Morganamilo/paru) automate package preparation, but they do not make build scripts trustworthy. Inspect the `PKGBUILD` and referenced files before building, and use official distribution packages when suitable.
 
 | Command | Purpose | Explanation |
@@ -35,13 +41,13 @@ Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for secur
 | `sudo pacman -Sc` | **Clean Cache** | Clears out the local cache of downloaded package files. |
 | `pamac build [pkg]` | **Install from AUR** | Builds and installs a community package from the Arch User Repository (e.g., proprietary benchmarks). |
 
----
-
-## Debian/General Linux Reference Guide:
+<a id="debiangeneral-linux-reference-guide"></a>
+## 🖥️ Debian/General Linux Reference Guide:
 
 [Debian](https://www.debian.org/) Linux maintains massive, heavily vetted official [repositories](https://github.com/InfoSecWarrior/Linux-Essentials/blob/main/Package-Management/Understanding-Repositories.md). If a piece of software isn't in the official repos (short for repositories), check package availability and distribution support before adding any third-party repositories or PPAs [(Personal Package Archives)](https://documentation.ubuntu.com/launchpad/user/reference/packaging/ppas/ppa/). Debian Linux uses [`apt`](https://linuxize.com/post/how-to-use-apt-command/) for its package installation and management. For a graphical interface, users can also use the [Synaptic Package Manager](https://www.nongnu.org/synaptic/) to easily find and install applications on their system.
 
-### 1. SSH and File Permissions
+<a id="1-ssh-and-file-permissions"></a>
+### 1. SSH & File Permissions
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -63,7 +69,8 @@ Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for secur
 
 ---
 
-### 3. Diagnostics and System Info
+<a id="3-diagnostics-and-system-info"></a>
+### 3. Diagnostics & System Info
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -82,7 +89,8 @@ Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for secur
 
 ---
 
-### 4. Storage and File System Management
+<a id="4-storage-and-file-system-management"></a>
+### 4. Storage & File System Management
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -93,7 +101,8 @@ Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for secur
 
 ---
 
-### 5. Network Configuration and Scanning
+<a id="5-network-configuration-and-scanning"></a>
+### 5. Network Configuration & Scanning
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -137,7 +146,8 @@ sudo make dkms_install
 
 ---
 
-### 7. System Services and Control
+<a id="7-system-services-and-control"></a>
+### 7. System Services & Control
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -168,7 +178,8 @@ sudo make dkms_install
 
 ---
 
-### 10. System Stress and Temperature Monitoring
+<a id="10-system-stress-and-temperature-monitoring"></a>
+### 10. System Stress & Temperature Monitoring
 
 | Command | Purpose | Explanation |
 | :--- | :--- | :--- |
@@ -236,7 +247,7 @@ gh pandoc imagemagick ffmpeg
 sudo usermod -aG plugdev,dialout,wireshark,tty,uucp $USER
 ```
 
-#### 11.3 Python Tools via pipx (Bare-Metal)
+#### 11.3 Python Tools Via pipx (Bare-Metal)
 
 These tools are not in apt or are too out-of-date there. Install in user space:
 
@@ -272,7 +283,7 @@ Follow [Adoptium's signed Linux package instructions](https://adoptium.net/insta
 
 ---
 
-### 12. Fresh Install - WSL2 (Windows Subsystem for Linux)
+### 12. Fresh Install - WSL2 (Windows Subsystem For Linux)
 
 WSL2 has some critical differences from bare-metal Linux that affect hardware hacking workflows. This section covers the Windows-side prerequisites, WSL configuration changes, and the corrected install commands that account for what does and doesn't work under WSL.
 
@@ -309,7 +320,7 @@ usbipd attach --wsl --busid $usbBusId
 
 When finished, release the device with `usbipd detach --busid $usbBusId`.
 
-#### 12.3 Enable systemd in WSL
+#### 12.3 Enable systemd In WSL
 
 systemd is required for `udev` rules to fire properly - without it, HackRF, Ubertooth, RTL-SDR, and most USB tools demand `sudo` for everything.
 
@@ -325,7 +336,7 @@ EOF
 
 Then from PowerShell: `wsl --shutdown`, and reopen your WSL terminal.
 
-#### 12.4 Base System Tools for WSL (One-Liner)
+#### 12.4 Base System Tools For WSL (One-Liner)
 
 This is the bare-metal one-liner from Section 11.1, **adjusted for WSL**:
 - `linux-cpupower` removed (no kernel support)
@@ -379,7 +390,7 @@ linux-tools-generic hwdata
 sudo usermod -aG plugdev,dialout,wireshark,tty,uucp $USER
 ```
 
-#### 12.6 Register the WSL `usbip` Client
+#### 12.6 Register The WSL `usbip` Client
 
 The `usbip` binary lives in a kernel-version-specific path. Register it as an alternative:
 
@@ -390,7 +401,7 @@ sudo update-alternatives --install /usr/local/bin/usbip usbip \
 
 > Most of the time you won't need this - `usbipd attach --wsl` from the Windows side handles the Linux end automatically. Only needed if attaching to a remote `usbipd` host manually.
 
-#### 12.7 Python Tools via pipx (WSL)
+#### 12.7 Python Tools Via pipx (WSL)
 
 Same as bare-metal - these are user-space and work identically:
 
@@ -407,7 +418,7 @@ pipx install unblob
 pipx install rfcat
 ```
 
-#### 12.8 Build-from-Source for WSL
+#### 12.8 Build-from-Source For WSL
 
 **`kalibrate-hackrf`** (not packaged):
 ```bash
@@ -706,7 +717,8 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
 ---
 
-### Security and Ethical Considerations ⚠️
+<a id="security-and-ethical-considerations-️"></a>
+### Security & Ethical Considerations ⚠️
 
 **IMPORTANT**: Use these tools within applicable authority and scope. Before active testing, confirm target ownership/authorization, permitted methods, data handling, and stop conditions; document the scope where law, policy, contract, or engagement requirements call for it.
 - Only test networks you own or have explicit authorization to test
@@ -731,6 +743,22 @@ go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 - [../Scripts/pnwc_install_tools.sh](../Scripts/pnwc_install_tools.sh) - Automated installer for cybersecurity tools on Kali/Debian and Arch/Manjaro
 
 *Last Updated: 06-08-2026*
+
+## ⚙️ Function
+
+Fifteen numbered sections moving from basic sysadmin commands through package repair, storage, networking/wireless, fresh-install one-liners, and a dedicated WSL2 section (12) that flags exactly what does and doesn't work under WSL (monitor mode, DKMS drivers, GPU passthrough) versus bare-metal Linux. Section 13 doubles as a tool-purpose glossary for everything installed in Section 11's one-liners. Section 15 is a condensed OSINT tool quick-reference - for full methodology see [OSINT/OSINT_GUIDE.md](../OSINT/OSINT_GUIDE.md) and [OSINT/OSINT_CHEATSHEET.md](../OSINT/OSINT_CHEATSHEET.md).
+
+## 🏆 Goal
+
+Get a fresh Debian/Ubuntu, Arch, or WSL2 environment fully provisioned for security/hardware-hacking work in one pass, and know in advance which hardware-hacking capabilities (monitor mode, DKMS, live USB device access) will or won't work under WSL2 before wasting time troubleshooting.
+
+## 📎 See Also
+
+- [CLI Field Cheat Sheet: Devhints-Informed Quick Reference](devhints-cli-field-reference.md)
+- [Arch Linux Command Cheat Sheet & Reference](ArchLinux_CheatSheet.md)
+- [Security & Networking Reference Guide](references.md)
+- [Wireshark Advanced Capture & Protocol Reference](wireshark.md)
+- [BlackArch Linux Reference](blackarch.md)
 
 ---
 

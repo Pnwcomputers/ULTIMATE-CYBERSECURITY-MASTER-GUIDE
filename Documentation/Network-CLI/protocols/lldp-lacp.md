@@ -1,4 +1,4 @@
-# LLDP, CDP & LACP
+# 🌐 LLDP, CDP & LACP
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how LLDP, CDP and LACP work between neighbors, and what to look for in a capture.
 
 Link-local control protocols. LLDP and CDP tell you what is on the other end of a cable; LACP negotiates which links form an aggregate. None of them cross a switch.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | LLDP | CDP | LACP |
 |---|---|---|---|
@@ -19,7 +26,8 @@ Link-local control protocols. LLDP and CDP tell you what is on the other end of 
 | Default interval | 30 s, hold 120 s | 60 s, hold 180 s | 30 s slow, 1 s fast |
 | Standard | IEEE 802.1AB | Cisco proprietary | IEEE 802.1AX |
 
-## LLDP Data Unit
+<a id="lldp-data-unit"></a>
+## 🗄️ LLDP Data Unit
 
 An LLDP frame is a sequence of type-length-value elements.
 
@@ -46,7 +54,8 @@ An LLDP frame is a sequence of type-length-value elements.
 
 Discovery protocols advertise software versions, addresses and VLANs to anyone connected. Disable them on untrusted and user-facing ports unless a phone or access point needs them.
 
-## LACP Actor State
+<a id="lacp-actor-state"></a>
+## 🌐 LACP Actor State
 
 Each LACPDU carries the sender's (actor) view and its view of the partner: system ID, key, port number and one state byte.
 
@@ -63,7 +72,8 @@ Each LACPDU carries the sender's (actor) view and its view of the partner: syste
 
 A healthy member shows Synchronization, Collecting and Distributing set on both actor and partner. Two passive ends never form an aggregate.
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 | Filter | Shows |
 |---|---|
@@ -79,7 +89,8 @@ A healthy member shows Synchronization, Collecting and Distributing set on both 
 | `lacp.actor.state.activity == 0` | Passive-mode senders |
 | `eth.type == 0x8809` | Slow protocols frames, in case the dissector is not applied |
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - The neighbor shown by LLDP or CDP is the ground truth for cabling. Compare it with documentation before any VLAN or trunk change: [VLAN playbook](../troubleshooting/vlan.md).
 - Different partner system IDs on members of one aggregate mean the links go to two different devices that are not a multi-chassis pair.

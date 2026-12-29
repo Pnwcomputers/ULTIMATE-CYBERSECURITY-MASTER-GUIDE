@@ -12,8 +12,6 @@
 
 </div>
 
----
-
 ## 🎯 Purpose
 
 _Reviewed: 2026-11-24. Installation guidance was checked against current official Snort and Suricata documentation; package versions remain distribution-specific._
@@ -21,12 +19,15 @@ _Reviewed: 2026-11-24. Installation guidance was checked against current officia
 Guide for deploying [Snort](https://www.snort.org/), the original open-source signature-based IDS/IPS, now maintained by Cisco. Covers every install path people actually try, honestly documents where the official packaging currently falls short, and gives the informed choice between sticking with Snort and moving to [Suricata](./suricata+zeek.md) instead.
 
 ## ⚙️ Function
+
 Covers version-aware installation choices, the Snort 2 and Snort 3 configuration split, rules, passive versus inline operation, and how to decide whether Suricata better fits the platform and deployment.
 
 ## 🏆 Goal
+
 Get a working decision, not just a working install: know which install path is worth trying first on your platform, and recognize quickly when Snort's current packaging friction means your time is better spent on Suricata.
 
 ## 📋 When To Use
+
 - You specifically need Snort (existing rule sets, organizational standard, familiarity) rather than an open choice of engine
 - `sudo apt install snort` fails or isn't available on your distro and you need the alternative paths
 - You hit `gpg: no valid OpenPGP data found` adding Snort's official repository — this guide's gotcha section covers it directly
@@ -34,21 +35,19 @@ Get a working decision, not just a working install: know which install path is w
 
 > 📝 **Note:** A real attempt at this exact install hit a broken official repository key and ultimately moved to Suricata successfully instead. That outcome is documented honestly below rather than glossed over — this guide will get you a working Snort if the paths below work for your platform, but won't pretend the path is as smooth as Suricata's currently is.
 
----
-
 ## 📑 Table Of Contents
 
 - [Snort vs. Suricata — The Honest Comparison](#-snort-vs-suricata--the-honest-comparison)
 - [Deployment Workflow](#-deployment-workflow)
 - [Installation](#-installation)
 - [Configuration](#️-configuration)
-- [Running in IDS vs. IPS Mode](#️-running-in-ids-vs-ips-mode)
+- [Snort 3 Complete Lab & Validation Workflow](#-snort-3-complete-lab--validation-workflow)
+- [Running In IDS vs. IPS Mode](#️-running-in-ids-vs-ips-mode)
 - [Common Gotchas](#-common-gotchas)
-- [When to Pivot to Suricata](#-when-to-pivot-to-suricata)
-- [⚠️ Security Notes](#️-security-notes)
+- [When To Pivot To Suricata](#-when-to-pivot-to-suricata)
+- [Security Notes](#️-security-notes)
 - [Resources](#-resources)
-
----
+- [See Also](#-see-also)
 
 ## 🎯 Snort vs. Suricata — The Honest Comparison
 
@@ -65,8 +64,6 @@ Both are capable engines. This repository records a past Snort package/repositor
 ![Snort 2 and Snort 3 use different configuration formats; after validating the version-matched setup, traffic can be inspected passively or, with a supported inline DAQ and network placement, handled inline.](../../assets/diagrams/snort-generation-and-traffic-modes.svg)
 
 *Conceptual version and traffic-mode map; paths and module names depend on the installed release and platform.*
-
----
 
 ## 🚀 Deployment Workflow
 
@@ -97,13 +94,11 @@ Both are capable engines. This repository records a past Snort package/repositor
    └─> Understand this requires inline placement (NFQUEUE or AF_PACKET).
 ```
 
----
-
 ## 🔧 Installation
 
 Choose the engine generation and platform first. Snort 2 and Snort 3 use different configuration formats and DAQ generations; package names and supported binaries vary by operating system. Avoid mixing a Snort 2 tutorial with a Snort 3 package.
 
-### Snort 3 (recommended for new deployments)
+### Snort 3 (Recommended For New Deployments)
 
 Use the [official Snort downloads and Snort 3 installation documentation](https://www.snort.org/downloads). Follow the instructions for the exact operating system and release you are running, including the required Snort 3 DAQ and dependencies. The official page lists current source releases and separate platform resources; it does not guarantee a matching prebuilt package for every distribution.
 
@@ -114,15 +109,14 @@ snort -V
 snort --daq-list
 ```
 
-### Snort 2 (legacy compatibility)
+### Snort 2 (Legacy Compatibility)
 
 Use Snort 2 only when a rule set, platform, or existing deployment specifically requires it. The official site keeps Snort 2 sources and releases separate from Snort 3. Confirm the release and its dependency documentation on the [official downloads page](https://www.snort.org/downloads); do not use a Snort 2 `snort.conf` as a Snort 3 configuration.
 
-### Repository and package caution
+<a id="repository-and-package-caution"></a>
+### Repository & Package Caution
 
 This guide previously included a fixed apt repository recipe, a specific 2.9.20 source build, and an example GitHub `.deb` filename. Those instructions are distribution- and release-dependent and are not a universal current install path. Check the official downloads for the current files and supported platforms before installing. A failed repository-key fetch is a report from one past attempt, not proof that the same endpoint is currently broken.
-
----
 
 ## ⚙️ Configuration
 
@@ -144,15 +138,14 @@ snort -c /path/to/snort.lua -R /path/to/local.rules -r sample.pcap
 
 A Snort 3 `snort.lua` can configure networks and rule loading. Consult the installed defaults and the [Snort 3 configuration guide](https://docs.snort.org/start/configuration) before copying settings between installations. If Snort 2 and Snort 3 are both installed, their DAQ modules can be separate; Snort 3 may need an explicit `--daq-dir`. Use `snort --daq-list` to confirm which modules are available.
 
-### Snort 2 compatibility
+### Snort 2 Compatibility
 
 Snort 2 uses the legacy `snort.conf` format and familiar `HOME_NET`, `EXTERNAL_NET`, and `include $RULE_PATH/local.rules` directives. Do not paste this file into a Snort 3 installation. Snort 3 provides `snort2lua` to help convert older configuration files, but review and validate the converted output before use.
 
 Rule syntax and supported options can differ across releases. Keep rules matched to the engine generation and validate against a packet capture and representative traffic before relying on alerts.
 
----
-
-## Snort 3 Complete Lab & Validation Workflow
+<a id="snort-3-complete-lab--validation-workflow"></a>
+## ✅ Snort 3 Complete Lab & Validation Workflow
 
 **Version boundary:** Snort 3 uses Lua configuration and current Snort 3 rule/DAQ behavior; do not copy Snort 2 command lines blindly. First verify [Snort 3's official installation](https://docs.snort.org/start/installation), [configuration](https://docs.snort.org/start/configuration) and [alert logging](https://docs.snort.org/start/alert_logging). The existing installation paths above remain intact.
 
@@ -168,7 +161,7 @@ Rule syntax and supported options can differ across releases. Keep rules matched
 
 Snort's core strength is packet/flow signatures; use [nzyme](./nzyme_wids.md) or [Kismet](../../Wardriving/kismet.md) for dedicated 802.11 management-frame defense. See [LAN TAPs & SPAN](../../Documentation/network-taps-and-packet-visibility.md).
 
-### Inspect a Installed Snort 3 Build
+### Inspect A Installed Snort 3 Build
 
 ```bash
 snort -V
@@ -223,7 +216,7 @@ The exact DAQ/PCAP compatibility and output flags depend on the installed Snort 
 
 [Wireshark Casework](../../Documentation/wireshark-defensive-investigations.md) · [Wazuh Manager & Agents](../SIEM/wazuh.md) · [nzyme WIDS](./nzyme_wids.md) · [NetAlertX Inventory](../../Documentation/netalertx-device-discovery-monitoring.md) · [Proxmox Visibility](../../Homelab/proxmox-security-monitoring-visibility.md)
 
-## ▶️ Running in IDS vs. IPS Mode
+## ▶️ Running In IDS vs. IPS Mode
 
 Start with passive observation. For Snort 3, validate the configuration, then test against a packet capture or a monitored interface. The paths below are examples; use the configuration, DAQ module, and interface names from the local installation.
 
@@ -241,8 +234,6 @@ snort -Q --daq afpacket -i "eth0:eth1"
 
 Do not add `-Q` to a one-interface monitoring command and assume that traffic will be blocked. Validate rules, interface pairing, fail-open/fail-closed behavior, and a recovery path in a controlled lab before putting inline blocking on a production path. See the [Snort 3 traffic inspection guide](https://docs.snort.org/start/inspection) and the general [IDS & IPS guide](readme.md).
 
----
-
 ## 🩹 Common Gotchas
 
 | Symptom | Likely cause | Next step |
@@ -253,9 +244,7 @@ Do not add `-Q` to a one-interface monitoring command and assume that traffic wi
 | Inline mode starts but does not block the expected path | The DAQ is not inline-capable or traffic is not traversing the paired sensor interfaces | Verify the DAQ mode, topology, and inline test in a controlled lab before relying on blocking. |
 | A package or download name from a guide is unavailable | Release assets and platform support change over time | Select the matching current release from the [official Snort downloads](https://www.snort.org/downloads) and follow its platform-specific instructions. |
 
----
-
-## 🔀 When to Pivot to Suricata
+## 🔀 When To Pivot To Suricata
 
 If the current official instructions do not support your platform, or the install is not a good fit for the deployment, compare the options and consider Suricata. A prior attempt recorded in this guide moved to Suricata after package/repository friction on one setup; that report is specific to its date and environment, not proof that Snort's current download path is broken. Suricata:
 
@@ -264,8 +253,6 @@ If the current official instructions do not support your platform, or the instal
 - Has its own full deployment guide in this repo: **[IDS & IPS: Suricata & Zeek](./suricata+zeek.md)**
 
 This isn't a blanket "always use Suricata instead" — if you have an organizational reason to standardize on Snort specifically (existing Talos rule licensing, existing infrastructure, team familiarity), the paths above will get you there. But if you're choosing an engine freely and just hit the packaging wall, that's a legitimate signal, not a reason to keep fighting the installer.
-
----
 
 ## ⚠️ Security Notes
 
@@ -294,8 +281,6 @@ This isn't a blanket "always use Suricata instead" — if you have an organizati
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 📚 Resources
 
 - **Snort official site:** [snort.org](https://www.snort.org/)
@@ -312,6 +297,7 @@ This isn't a blanket "always use Suricata instead" — if you have an organizati
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [IDS&IPS/README.md](readme.md) - Sub-section index and platform comparison
 - [IDS&IPS/suricata+zeek.md](./suricata%2Bzeek.md) - The modern alternative this guide's real-world attempt pivoted to
 - [Tradecraft/network-detection.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Tradecraft/network-detection.md) - Rule-writing depth that transfers directly from Suricata syntax to Snort's

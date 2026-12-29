@@ -1,10 +1,69 @@
 # 🐬 Flipper Zero: Ultimate Field Guide
 
+**⚡ Jump to:** [Appendix: Quick Command Reference](#️-appendix-quick-command-reference)
+
 [Firmware Comparison & Migration](flipper-firmware-comparison.md) · [SD Card Data & Resources](portable-device-sd-data.md)
 
 **PNWC Cyberdeck field operations:** [Flipper, WiFi Pineapple, Bruce & Marauder workflow](../Cyberdeck/docs/PORTABLE_WIRELESS_FIELD_DEVICES.md) explains companion firmware, scoped surveys, evidence transfer and qualification, not hardware-hacking bench techniques.
 
-## FlipperHTTP Network Companion
+## 🎯 Purpose
+
+Field guide for the Flipper Zero multi-tool device covering all built-in radios and interfaces for authorized physical penetration testing, IT administration, and security assessment workflows.
+
+## ⚙️ Function
+
+Organized by hardware module: Sub-GHz radio, NFC (13.56 MHz), 125kHz RFID, Infrared, iButton, BadUSB, GPIO, Bluetooth, and WiFi via the ESP32 Dev Board. Covers firmware options (Official, Unleashed, Momentum, RogueMaster), initial setup, the full app catalog, pentesting and IT-admin workflows, and field kit integration with tools like HackRF, Bus Pirate, and ProxMark3.
+
+## 🏆 Goal
+
+Enable IT professionals and penetration testers to use the Flipper Zero effectively across the full range of physical security assessment tasks - from access control badge cloning to wireless handshake capture to BadUSB payload delivery.
+
+## 📋 When To Use
+
+- Physical access control assessments (125kHz RFID/NFC badge reading and cloning)
+- Wireless assessments (Sub-GHz fixed-code replay, WiFi handshake capture via Marauder)
+- USB HID attacks (BadUSB payloads) during authorized red-team engagements
+- IT admin console access to routers and switches via GPIO UART
+- Client security awareness demonstrations (BLE spam, IR disruption, unlocked workstation demos)
+
+<a id="for-authorized-it-and-penetration-testing-use-only"></a>
+### *For Authorized IT & Penetration Testing Use Only*
+
+---
+
+> ⚠️ **Legal and Authorization Note:** For active testing, device interaction, or transmission, use assets you own or have explicit permission to assess, and define the permitted scope. Written authorization is a strong engagement safeguard; applicable legal requirements depend on the conduct, device, and jurisdiction. The CFAA addresses specified computer-access conduct, while the ECPA's interception provisions apply to defined communications and conduct. Their application is fact-specific; neither label makes every act of receiving, copying, cloning, or testing a radio or access-control signal automatically lawful or unlawful. Radio-transmission, access-device, privacy, and state/local rules may also apply. Check the rules for the exact protocol and activity before proceeding. See the [CFAA](https://uscode.house.gov/us/usc/t18/s1030/) and [18 U.S.C. §§ 2510–2523](https://uscode.house.gov/us/usc/t18/s2511/). PNWC accepts no liability for misuse of the information contained herein.
+
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [FlipperHTTP Network Companion](#-flipperhttp-network-companion)
+- [Firmware & Accessory Update Boundaries](#️-firmware--accessory-update-boundaries)
+- [1. Hardware Overview](#-1-hardware-overview)
+- [2. Firmware](#-2-firmware)
+- [Awesome-Flipper.com Firmware Comparison Guide](#-awesome-flippercom-firmware-comparison-guide)
+- [3. Initial Setup](#-3-initial-setup)
+- [4. Sub-GHz Radio](#-4-sub-ghz-radio)
+- [5. NFC (13.56 MHz)](#-5-nfc-1356-mhz)
+- [6. 125kHz RFID](#-6-125khz-rfid)
+- [7. Infrared](#-7-infrared)
+- [8. iButton](#-8-ibutton)
+- [9. BadUSB](#-9-badusb)
+- [10. U2F / FIDO2](#-10-u2f--fido2)
+- [11. GPIO & Hardware Interfaces](#-11-gpio--hardware-interfaces)
+  - [Flipper Zero Expansion Boards: Selection, Setup & Field Assessment Labs](#flipper-zero-expansion-boards-selection-setup--field-assessment-labs)
+- [12. Bluetooth](#-12-bluetooth)
+- [13. WiFi - ESP32 Dev Board](#-13-wifi---esp32-dev-board)
+- [14. Apps - Full Catalog](#️-14-apps---full-catalog)
+- [15. Pentesting Workflows](#-15-pentesting-workflows)
+- [16. IT Admin Workflows](#-16-it-admin-workflows)
+- [17. Field Kit Integration](#-17-field-kit-integration)
+- [18. SD Card Organization](#️-18-sd-card-organization)
+- [19. Resources & References](#-19-resources--references)
+- [Appendix: Quick Command Reference](#️-appendix-quick-command-reference)
+- [See Also](#-see-also)
+
+<a id="flipperhttp-network-companion"></a>
+## 🌐 FlipperHTTP Network Companion
 
 [FlipperHTTP](https://github.com/jblanked/FlipperHTTP) supplies target-specific
 network-bridge firmware and a library used by separate Flipper applications.
@@ -13,7 +72,8 @@ the exact board-directory installation/wiring instructions, match the companion
 app, and keep network credentials out of shared backups. It is a different role
 from Marauder or GhostESP survey/capture firmware.
 
-## Firmware & Accessory Update Boundaries
+<a id="firmware--accessory-update-boundaries"></a>
+## ⚠️ Firmware & Accessory Update Boundaries
 
 Update the Flipper and its radio accessory as separate devices. The Flipper
 itself has no Wi-Fi scanning radio; a firmware change on the Flipper does not add
@@ -29,60 +89,10 @@ one. Preserve logs and match companion applications to the accessory firmware.
 | [Scout Lite / SigRoam](../Wardriving/sigroam-scout-lite.md) | Vendor-specific scanner/controller pairing; never write a FAP as an ESP image. |
 | [CC1101, nRF24, AWOK, BW16 & Poltergeist Field Labs](#flipper-zero-expansion-boards-selection-setup--field-assessment-labs) | Board selection, GPIO/power safety, app/firmware distinctions and eight authorized labs. |
 
-## 🎯 Purpose
-Field guide for the Flipper Zero multi-tool device covering all built-in radios and interfaces for authorized physical penetration testing, IT administration, and security assessment workflows.
-
-## ⚙️ Function
-Organized by hardware module: Sub-GHz radio, NFC (13.56 MHz), 125kHz RFID, Infrared, iButton, BadUSB, GPIO, Bluetooth, and WiFi via the ESP32 Dev Board. Covers firmware options (Official, Unleashed, Momentum, RogueMaster), initial setup, the full app catalog, pentesting and IT-admin workflows, and field kit integration with tools like HackRF, Bus Pirate, and ProxMark3.
-
-## 🏆 Goal
-Enable IT professionals and penetration testers to use the Flipper Zero effectively across the full range of physical security assessment tasks - from access control badge cloning to wireless handshake capture to BadUSB payload delivery.
-
-## 📋 When To Use
-- Physical access control assessments (125kHz RFID/NFC badge reading and cloning)
-- Wireless assessments (Sub-GHz fixed-code replay, WiFi handshake capture via Marauder)
-- USB HID attacks (BadUSB payloads) during authorized red-team engagements
-- IT admin console access to routers and switches via GPIO UART
-- Client security awareness demonstrations (BLE spam, IR disruption, unlocked workstation demos)
-
-### *For authorized IT and penetration testing use only*
-
----
-
-> ⚠️ **Legal and Authorization Note:** For active testing, device interaction, or transmission, use assets you own or have explicit permission to assess, and define the permitted scope. Written authorization is a strong engagement safeguard; applicable legal requirements depend on the conduct, device, and jurisdiction. The CFAA addresses specified computer-access conduct, while the ECPA's interception provisions apply to defined communications and conduct. Their application is fact-specific; neither label makes every act of receiving, copying, cloning, or testing a radio or access-control signal automatically lawful or unlawful. Radio-transmission, access-device, privacy, and state/local rules may also apply. Check the rules for the exact protocol and activity before proceeding. See the [CFAA](https://uscode.house.gov/us/usc/t18/s1030/) and [18 U.S.C. §§ 2510–2523](https://uscode.house.gov/us/usc/t18/s2511/). PNWC accepts no liability for misuse of the information contained herein.
-
----
-
-<a id="table-of-contents"></a>
-## 📑 Table Of Contents
-
-1. [Hardware Overview](#1-hardware-overview)
-2. [Firmware](#2-firmware)
-3. [Initial Setup](#3-initial-setup)
-4. [Sub-GHz Radio](#4-sub-ghz-radio)
-5. [NFC (13.56 MHz)](#5-nfc-1356-mhz)
-6. [125kHz RFID](#6-125khz-rfid)
-7. [Infrared](#7-infrared)
-8. [iButton](#8-ibutton)
-9. [BadUSB](#9-badusb)
-10. [U2F / FIDO2](#10-u2f--fido2)
-11. [GPIO & Hardware Interfaces](#11-gpio--hardware-interfaces)
-    - [Expansion Board Setup & Field Labs](#flipper-zero-expansion-boards-selection-setup--field-assessment-labs)
-12. [Bluetooth](#12-bluetooth)
-13. [WiFi - ESP32 Dev Board](#13-wifi---esp32-dev-board)
-14. [Apps - Full Catalog](#14-apps---full-catalog)
-15. [Pentesting Workflows](#15-pentesting-workflows)
-16. [IT Admin Workflows](#16-it-admin-workflows)
-17. [Field Kit Integration](#17-field-kit-integration)
-18. [SD Card Organization](#18-sd-card-organization)
-19. [Resources & References](#19-resources--references)
-
----
-
-## 1. Hardware Overview
+<a id="1-hardware-overview"></a>
+## 🔌 1. Hardware Overview
 
 > **Wi-Fi wardriving requires an external scanner:** A Flipper Zero does not include a native Wi-Fi survey radio. For the PINGEQUA Scout Lite ESP32-C5 board, compatible SigRoam Flipper app/board firmware and microSD/GNSS workflow, see [SigRoam Wardriving](../Wardriving/sigroam-scout-lite.md). For alternate board firmware see [ESP32 Marauder](../Wardriving/esp32-marauder.md) and the [Wardriving overview](../Wardriving/README.md).
-
 
 ### Physical Layout
 
@@ -140,9 +150,8 @@ Key pins for common use:
 - **Pin 1** - +5V: supplied from USB when connected; on battery it is off until enabled via GPIO → 5V on GPIO (max 1.2 A)
 - **Pin 9** - +3.3V output, on by default (max 1.2 A); each I/O pin can source up to 20 mA
 
----
-
-## 2. Firmware
+<a id="2-firmware"></a>
+## 💾 2. Firmware
 
 ### Firmware Comparison
 
@@ -153,7 +162,8 @@ Key pins for common use:
 | **Momentum** | ★★★★☆ | Highest | ✅ (opt-in setting) | ✅ | Feature-rich builds |
 | **RogueMaster** | ★★★☆☆ | Highest | ✅ | ✅ | Max features, less stable |
 
-## [Awesome-Flipper.com Firmware Comparison Guide](https://awesome-flipper.com/firmware/)
+<a id="awesome-flippercom-firmware-comparison-guide"></a>
+## 🔀 [Awesome-Flipper.com Firmware Comparison Guide](https://awesome-flipper.com/firmware/)
 
 ### [Official Firmware](https://github.com/flipperdevices/flipperzero-firmware)
 - **Source**: flipper.net / qFlipper auto-update
@@ -207,9 +217,8 @@ ufbt flash_usb               # flashes the matching firmware to a USB-connected 
 
 Install individual apps from the official [Flipper Lab app catalog](https://lab.flipper.net/apps) (qFlipper/Flipper Mobile App/web) or copy compatible `.fap` files into `SD:/apps/<category>/` with qFlipper File Manager. Apps must match your firmware's API version. Momentum ships no separate resources/extra-apps package; Unleashed offers an `e` (extra apps) update variant.
 
----
-
-## 3. Initial Setup
+<a id="3-initial-setup"></a>
+## 📦 3. Initial Setup
 
 ### First Boot Checklist
 
@@ -255,9 +264,8 @@ Available on iOS and Android. Enables:
 - App catalog browsing
 - firmware update over BLE
 
----
-
-## 4. Sub-GHz Radio
+<a id="4-sub-ghz-radio"></a>
+## 📡 4. Sub-GHz Radio
 
 ### Overview
 
@@ -371,9 +379,8 @@ Frequency: 390000000
 | Ansonic | Fixed | Various remotes |
 | StarLine | Fixed segments | Russian automotive |
 
----
-
-## 5. NFC (13.56 MHz)
+<a id="5-nfc-1356-mhz"></a>
+## 📡 5. NFC (13.56 MHz)
 
 ### Overview
 
@@ -382,15 +389,16 @@ The Flipper's NFC reader (ST25R3916) supports ISO 14443A/B and ISO 15693, coveri
 **Supported card types:**
 | Card Type | Common Use | Read | Clone | Emulate |
 |---|---|---|---|---|
-| Mifare Classic 1K/4K | Access control (very common) | ✅ | ✅* | ✅ |
+| Mifare Classic 1K/4K | Access control (very common) | ✅ | ✅\* | ✅ |
 | Mifare Ultralight | Transit, events | ✅ | ✅ | ✅ |
 | Mifare DESFire | High-security access | UID only | ❌ | UID only |
 | NTAG 203/213/215/216 | NFC tags, Amiibo | ✅ | ✅ | ✅ |
 | EMV (bank cards) | Payment | UID + metadata | ❌ | ❌ |
-| ISO 15693 (iClass) | Corporate access | ✅** | ✅** | ✅** |
+| ISO 15693 (iClass) | Corporate access | ✅\*\* | ✅\*\* | ✅\*\* |
 
-*Requires key recovery (MFKey/Mifare Nested app)
-**Requires Picopass app
+\*Requires key recovery (MFKey/Mifare Nested app)
+
+\*\*Requires Picopass app
 
 ### Reading NFC Cards
 
@@ -453,7 +461,7 @@ HID iClass is a 13.56 MHz standard common in corporate environments. Not support
 - Save and emulate credentials
 - iClass Elite key bruteforce (if Elite key is unknown)
 
-### NFC Workflows for Pentesting
+### NFC Workflows For Pentesting
 
 **Physical Access Assessment Workflow:**
 1. Covertly read target badge (NFC → Read, brief contact sufficient)
@@ -469,9 +477,8 @@ HID iClass is a 13.56 MHz standard common in corporate environments. Not support
 - Sector keys can be recovered from captured reader nonces with Flipper's own MFKey app (Flipper's docs note it takes several minutes on-device), or via the Flipper mobile app / Flipper Lab
 - Upgrade path: Mifare DESFire EV2/EV3 or SEOS
 
----
-
-## 6. 125kHz RFID
+<a id="6-125khz-rfid"></a>
+## 📡 6. 125kHz RFID
 
 ### Overview
 
@@ -534,9 +541,8 @@ Iterates through credential ranges for a given protocol. Useful for:
 
 **Common client scenario**: Visitor badges at front desk use the same format as employee badges - capture visitor badge UID, clone it, present at secured doors.
 
----
-
-## 7. Infrared
+<a id="7-infrared"></a>
+## 📡 7. Infrared
 
 ### Overview
 
@@ -578,9 +584,8 @@ The UberGuidoZ repo (`github.com/UberGuidoZ/Flipper/tree/main/Infrared`) contain
 
 Iterates through all known codes for a given device type/brand. Useful for unlocking hotel TVs, testing IR receiver security.
 
----
-
-## 8. iButton
+<a id="8-ibutton"></a>
+## 📡 8. iButton
 
 ### Overview
 
@@ -609,9 +614,8 @@ Flipper presents the key credential via the iButton pad. Hold Flipper to the rea
 
 Writes to blank RW1990 writable keys. Cheap and widely available.
 
----
-
-## 9. BadUSB
+<a id="9-badusb"></a>
+## 🔌 9. BadUSB
 
 ### Overview
 
@@ -685,9 +689,8 @@ See the PNWC BadUSB library (separate document) for a complete set of ready-to-d
 - Client intake form auto-fill
 - Rapid IT remediation
 
----
-
-## 10. U2F / FIDO2
+<a id="10-u2f--fido2"></a>
+## 📌 10. U2F / FIDO2
 
 ### Overview
 
@@ -709,9 +712,8 @@ The Flipper can act as a FIDO U2F hardware security key for two-factor authentic
 - Test whether services properly enforce MFA
 - Emergency backup factor for personal accounts
 
----
-
-## 11. GPIO & Hardware Interfaces
+<a id="11-gpio--hardware-interfaces"></a>
+## 🔌 11. GPIO & Hardware Interfaces
 
 ### Overview
 
@@ -972,7 +974,8 @@ The [Rabbit-Labs Poltergeist](https://rabbit-labs.com/product/rabbit-labs-polter
 - [Rabbit-Labs Poltergeist and manufacturer warnings](https://rabbit-labs.com/product/rabbit-labs-poltergeist-5ghz-wifi-board/) · [GhostESP project](https://github.com/GhostESP-Revival/GhostESP).
 - [Marauder for Flipper](#flipper-marauder-companion-deployment-labs) · [SigRoam](../Wardriving/sigroam-scout-lite.md) · [Sub-GHz & nRF24 overview](../SDR/subghz.md#-6-dedicated-hardware-chips-cc1101-vs-nrf24l01) · [wireless survey index](../Wardriving/README.md).
 
-## 12. Bluetooth
+<a id="12-bluetooth"></a>
+## 📡 12. Bluetooth
 
 ### Overview
 
@@ -1011,13 +1014,12 @@ BLE HID keyboard injection - connects wirelessly and injects keystrokes, same as
 
 **Use case:** USB ports blocked or disabled on target workstation, but Bluetooth is available.
 
-### BLE Scanner (via Marauder)
+### BLE Scanner (Via Marauder)
 
 With the WiFi Dev Board, Marauder can perform detailed BLE scanning - see BLE section under WiFi Dev Board.
 
----
-
-## 13. WiFi - ESP32 Dev Board
+<a id="13-wifi---esp32-dev-board"></a>
+## 📡 13. WiFi - ESP32 Dev Board
 
 ### Overview
 
@@ -1078,7 +1080,7 @@ Real-time channel-by-channel packet activity visualization. Useful for identifyi
 - Presence of hidden networks
 - Anomalous traffic patterns
 
-#### BLE Scanning (via Marauder)
+#### BLE Scanning (Via Marauder)
 BLE features require a **separate Bluetooth-capable ESP32 accessory and supported Marauder build**. The stock ESP32-S2 Flipper WiFi Dev Board has no Bluetooth support. On supported BLE hardware, observed advertisements may expose manufacturer/service data; availability and logging depend on firmware.
 
 ### Marauder Companion App (Flipper)
@@ -1186,9 +1188,8 @@ hashcat -m 22000 hash.hc22000 rockyou.txt -r /usr/share/hashcat/rules/best64.rul
 hashcat -m 22000 pmkid.hc22000 rockyou.txt -a 0
 ```
 
----
-
-## 14. Apps - Full Catalog
+<a id="14-apps---full-catalog"></a>
+## 🗂️ 14. Apps - Full Catalog
 
 ### NFC Apps
 
@@ -1298,12 +1299,11 @@ hashcat -m 22000 pmkid.hc22000 rockyou.txt -a 0
 | **Text Viewer** | Flipper Lab | Read text files from SD card |
 | **HEX Viewer** | Flipper Lab | Inspect binary files on SD card |
 
-### Games (Non-pentesting)
+### Games (Non-Pentesting)
 Portal of Flipper, Doom, Tetris, Snake, Flappy Bird - various on Flipper Lab. Useful for social engineering "hey look at this" openers.
 
----
-
-## 15. Pentesting Workflows
+<a id="15-pentesting-workflows"></a>
+## 🧪 15. Pentesting Workflows
 
 ### Pre-Engagement Prep
 
@@ -1408,9 +1408,8 @@ Always run `win-cleanup.txt` after any engagement to remove:
 - Registry persistence keys
 - Temp PowerShell scripts
 
----
-
-## 16. IT Admin Workflows
+<a id="16-it-admin-workflows"></a>
+## 🔄 16. IT Admin Workflows
 
 ### Onsite Client Visit
 
@@ -1477,9 +1476,8 @@ Keep this reference on your phone or printed in your bag:
 | Quick fixes | win-rapid-remediation.txt |
 | Clean up | win-cleanup.txt |
 
----
-
-## 17. Field Kit Integration
+<a id="17-field-kit-integration"></a>
+## 📌 17. Field Kit Integration
 
 ### Flipper + Existing Toolkit
 
@@ -1511,9 +1509,8 @@ Keep this reference on your phone or printed in your bag:
 **Home Assistant:**
 - IR blaster integration: Flipper IR files compatible with HA `broadlink` format (with conversion)
 
----
-
-## 18. SD Card Organization
+<a id="18-sd-card-organization"></a>
+## 🗄️ 18. SD Card Organization
 
 ### Recommended Structure
 
@@ -1557,7 +1554,7 @@ SD:/
 └── logs/
 ```
 
-### Signal Databases to Add
+### Signal Databases To Add
 
 **Sub-GHz signals (UberGuidoZ):**
 ```
@@ -1576,9 +1573,8 @@ Place in `SD:/infrared/`
 github.com/UberGuidoZ/Flipper/tree/main/NFC
 ```
 
----
-
-## 19. Resources & References
+<a id="19-resources--references"></a>
+## 📚 19. Resources & References
 
 ### Official Resources
 
@@ -1632,9 +1628,8 @@ github.com/UberGuidoZ/Flipper/tree/main/NFC
 - [Washington State RCW 9A.90 - Washington Cybercrime Act](https://app.leg.wa.gov/RCW/default.aspx?cite=9A.90) (RCW 9A.52.110 was repealed in 2016; current law is RCW 9A.90.040 computer trespass 1st degree, RCW 9A.90.050 2nd degree)
 - [FCC Part 15 - Unlicensed RF devices](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15)
 
----
-
-## Appendix: Quick Command Reference
+<a id="appendix-quick-command-reference"></a>
+## ⌨️ Appendix: Quick Command Reference
 
 ### Sub-GHz Frequencies
 
@@ -1690,10 +1685,9 @@ clearlist -c         Clear station list
 clearlist -s         Clear SSID list
 ```
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Documentation section index: all guides and cheat sheets in this directory
 - [evil_m5.md](evil_m5.md) - M5Cardputer with Evil-M5Project: complementary ESP32-based WiFi attack tool
 - [bjorn_pi.md](bjorn_pi.md) - Bjorn Pi: network-service brute-force and exfiltration tool (network layer vs. Flipper's RF layer)

@@ -1,4 +1,4 @@
-# Security Awareness & Phishing Simulation
+# 🎣 Security Awareness & Phishing Simulation
 
 *Part of [Hardening & Defensive Baselines](./README.md) · [Master Guide](../README.md)*
 
@@ -12,7 +12,8 @@ _Last reviewed: 2026-12-10_
 
 Run an awareness program that measurably changes the few behaviors that matter (reporting, verifying payment requests, not reusing passwords), without the "gotcha" culture that makes staff stop reporting.
 
-## Technical Controls Come First
+<a id="technical-controls-come-first"></a>
+## 🛡️ Technical Controls Come First
 
 These stop attacks that training will not:
 
@@ -24,7 +25,8 @@ These stop attacks that training will not:
 | Attachment and link sandboxing, ASR rules | [Windows Endpoint Hardening](./windows-endpoint-hardening.md) |
 | Payment-change verification process | Stops BEC and [deepfake](./deepfake-and-voice-clone-defense.md) requests regardless of how convincing they are |
 
-## Behaviors To Train
+<a id="behaviors-to-train"></a>
+## 🛡️ Behaviors To Train
 
 Focus on a short list and repeat it:
 
@@ -36,7 +38,8 @@ Focus on a short list and repeat it:
 | **Handle data** | Know which data is sensitive and where it may be shared |
 | **Lost device or "I clicked"** | Report immediately; no punishment for honest, quick reports |
 
-## Program Design
+<a id="program-design"></a>
+## 💻 Program Design
 
 | Element | Recommendation |
 |---|---|
@@ -47,7 +50,8 @@ Focus on a short list and repeat it:
 | Culture | No public shaming; repeated clickers get support, not punishment |
 | Compliance | Keep records: some regulations and most cyber-insurance applications ask for proof of training |
 
-## Running A Phishing Simulation (If You Choose To)
+<a id="running-a-phishing-simulation-if-you-choose-to"></a>
+## 🧪 Running A Phishing Simulation (If You Choose To)
 
 | Step | Action |
 |---|---|
@@ -60,7 +64,8 @@ Focus on a short list and repeat it:
 
 Open-source option for a lab: GoPhish. Commercial platforms bundle training content. Only send simulations to people in your organization with authorization; see [LEGAL.md](../LEGAL.md).
 
-## Measuring Success
+<a id="measuring-success"></a>
+## 📊 Measuring Success
 
 | Metric | Good Direction |
 |---|---|
@@ -68,6 +73,11 @@ Open-source option for a lab: GoPhish. Commercial platforms bundle training cont
 | Median time from delivery to first report | Down |
 | Payment-change requests verified by callback | 100% |
 | Real incidents involving a reused or phished password | Down |
+
+<a id="sources"></a>
+## 📚 References
+
+- [UC San Diego news release (2025)](https://today.ucsd.edu/story/cybersecurity-training-programs-dont-prevent-employees-from-falling-for-phishing-scams) · [Ho et al., "Understanding the Efficacy of Phishing Training in Practice," IEEE S&P 2025](https://sysnet.ucsd.edu/~voelker/pubs/phishtrain-oakland25.pdf) · [UChicago summary](https://cs.uchicago.edu/news/new-study-reveals-gaps-in-common-types-of-cybersecurity-training/)
 
 <a id="related-guides"></a>
 ## 📎 See Also
@@ -77,11 +87,6 @@ Open-source option for a lab: GoPhish. Commercial platforms bundle training cont
 - [Security Training Lab Pathways](../PlayBooks/security-training-lab-pathways.md)
 - [Seeker: Browser Geolocation Abuse, Privacy & Detection](../Tradecraft/seeker-geolocation-threat-analysis.md)
 - [Zphisher: Phishing Framework Analysis, Detection & Safe Awareness Labs](../Tradecraft/zphisher-threat-analysis.md)
-
-<a id="sources"></a>
-## 📚 References
-
-- [UC San Diego news release (2025)](https://today.ucsd.edu/story/cybersecurity-training-programs-dont-prevent-employees-from-falling-for-phishing-scams) · [Ho et al., "Understanding the Efficacy of Phishing Training in Practice," IEEE S&P 2025](https://sysnet.ucsd.edu/~voelker/pubs/phishtrain-oakland25.pdf) · [UChicago summary](https://cs.uchicago.edu/news/new-study-reveals-gaps-in-common-types-of-cybersecurity-training/)
 
 ---
 

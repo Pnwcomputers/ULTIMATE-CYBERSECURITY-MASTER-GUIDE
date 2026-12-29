@@ -1,13 +1,20 @@
-# The Zodiac Ciphers: How Z408 & Z340 Were Broken
+# 🔐 The Zodiac Ciphers: How Z408 & Z340 Were Broken
 
 _Last reviewed: 2026-12-10 (primary paper, FBI statement coverage and contemporary reporting reviewed; ciphertexts not reproduced here)_
 
-[Classical index](README.md) · [Cryptanalysis](cryptanalysis.md) · [Case study: the Zodiac ciphers](../../CaseStudies/zodiac-killer-ciphers.md)
+**⚡ Jump to:** [The Four Ciphers At A Glance](#-the-four-ciphers-at-a-glance)
 
 > [!NOTE]
 > This page covers the cryptography only. The [case study](../../CaseStudies/zodiac-killer-ciphers.md) covers the history and investigation. The Zodiac murders remain unsolved; nothing here identifies a suspect, and the plaintexts are summarized rather than quoted at length out of respect for the victims.
 
-## The Four Ciphers At A Glance
+[Classical index](README.md) · [Cryptanalysis](cryptanalysis.md) · [Case study: the Zodiac ciphers](../../CaseStudies/zodiac-killer-ciphers.md)
+
+## 🎯 Purpose
+
+Explain how the Zodiac ciphers work, and how Z408 and Z340 were solved.
+
+<a id="the-four-ciphers-at-a-glance"></a>
+## 🔐 The Four Ciphers At A Glance
 
 | Cipher | Sent | Length | Method (Where Known) | Status |
 |---|---|---|---|---|
@@ -18,13 +25,13 @@ _Last reviewed: 2026-12-10 (primary paper, FBI statement coverage and contempora
 
 Sources: [Oranchak, Blake & Van Eycke (2024)](https://arxiv.org/abs/2403.17350) · [Foxon, "On the 32-Character Zodiac Cipher"](https://eprint.iacr.org/2023/982.pdf).
 
----
-
-## Homophonic Substitution In One Paragraph
+<a id="homophonic-substitution-in-one-paragraph"></a>
+## 🔐 Homophonic Substitution In One Paragraph
 
 A simple substitution maps each plaintext letter to one symbol, so the most common symbol is probably `E` and [frequency analysis](cryptanalysis.md) breaks it. A **homophonic** cipher gives common letters several symbols ("homophones"), so `E` might be written with any of five different marks. That flattens single-letter frequencies, but it does not hide *which letters follow which*: word patterns, repeated words and two- or three-letter combinations still leak. See [Building Your Own Alphabet](build-your-own.md#homophonic-substitution) for how such keys are built.
 
-## How Z408 Was Broken (1969, By Hand)
+<a id="how-z408-was-broken-1969-by-hand"></a>
+## 🔐 How Z408 Was Broken (1969, By Hand)
 
 Z408 used about 50 symbols for 26 letters, so it was clearly not a one-to-one substitution. Donald Harden, a Salinas teacher, and his wife Bettye worked on it after it appeared in the newspapers; reports say it took them roughly 20 hours ([Virginia Tech](https://news.vt.edu/articles/2021/02/eng-cryptographer-rdr.html), [History.com](https://www.history.com/news/the-zodiac-ciphers-what-we-know)).
 
@@ -38,13 +45,15 @@ Later analysts have noted that the homophones were not used evenly, which left e
 
 **Lesson:** more symbols do not make a cipher strong if the attacker can guess words.
 
-## Why Z340 Resisted For 51 Years
+<a id="why-z340-resisted-for-51-years"></a>
+## 🔐 Why Z340 Resisted For 51 Years
 
 Z340 looked like Z408 (similar symbols, 63 distinct ones) but homophonic solvers produced nothing. The reason: the writer had also **transposed** (reordered) the text before or while writing it out, which destroyed the letter-to-letter relationships that homophonic attacks depend on ([Wolfram blog](https://blog.wolfram.com/2021/03/24/the-solution-of-the-zodiac-killers-340-character-cipher/)).
 
 A key clue was the **period-19** pattern: symbols that repeat at a distance of 19 positions occur far more often than chance, which suggests the text was written along diagonals of the 17-column grid (moving down one row and across two columns each step). The pattern was noticed independently by a forum user and by Van Eycke.
 
-## How Z340 Was Broken (2020, With Software)
+<a id="how-z340-was-broken-2020-with-software"></a>
+## 🔐 How Z340 Was Broken (2020, With Software)
 
 ```mermaid
 flowchart LR
@@ -80,7 +89,8 @@ The decrypted message taunts police and the public, rejects a TV-show caller who
 
 This works on homophonic ciphers because, once the text is in the right order, English n-grams emerge as the key improves. If the order is wrong, no key produces English, which is why Z340 failed until the transposition was undone.
 
-## Why Z13 & Z32 Are Probably Unsolvable
+<a id="why-z13--z32-are-probably-unsolvable"></a>
+## ❓ Why Z13 & Z32 Are Probably Unsolvable
 
 Claude Shannon's **unicity distance** is roughly the minimum ciphertext length needed for only one meaningful plaintext to fit. For substitution ciphers with large keys, it is far longer than 13 or 32 characters. With so little text, many different keys produce plausible English, so a "solution" cannot be verified from the ciphertext alone.
 
@@ -91,7 +101,8 @@ Claude Shannon's **unicity distance** is roughly the minimum ciphertext length n
 
 Treat any new claim as unverified unless it explains the method, works on the whole ciphertext without arbitrary choices, and is confirmed by investigators.
 
-## Try It: A Toy Homophonic + Diagonal Cipher
+<a id="try-it-a-toy-homophonic--diagonal-cipher"></a>
+## 🏋️ Try It: A Toy Homophonic + Diagonal Cipher
 
 This original example shows why transposition hides homophonic patterns. It uses invented plaintext and its own random key, not the Zodiac key.
 
@@ -133,7 +144,8 @@ print("Repeated bigrams after transposition: ", bigram_repeats(transposed))
 
 Run it and compare the counts: the transposed text usually shows fewer repeated adjacent pairs, which is the signal a homophonic solver needs. Undo the transposition and the signal returns.
 
-## Exercises
+<a id="exercises"></a>
+## 🏋️ Exercises
 
 1. Change `COLS` and the diagonal step. Which settings hide the most repeated pairs?
 2. Encrypt your own paragraph with [the toolkit](cipher_toolkit.py) and a homophonic key, then try to break it with cribs only.
@@ -148,6 +160,13 @@ Run it and compare the counts: the transposed text usually shows fewer repeated 
 - [History.com: Craig P. Bauer on the Zodiac ciphers](https://www.history.com/news/the-zodiac-ciphers-what-we-know)
 - Foxon, ["On the 32-Character Zodiac Cipher"](https://eprint.iacr.org/2023/982.pdf), IACR ePrint 2023/982
 - [Klaus Schmeh's Cipherbrain on the solution](https://scienceblogs.de/klausis-krypto-kolumne/readers-of-this-blog-solve-zodiac-killer-message-after-51-years/)
+
+## 📎 See Also
+
+- [Cryptanalysis](cryptanalysis.md)
+- [The Zodiac Killer Ciphers (1969–2020)](../../CaseStudies/zodiac-killer-ciphers.md)
+- [Building Your Own Alphabet](build-your-own.md)
+- [Military Ciphers & Codes: Enigma, Lorenz, PURPLE, SIGABA & More](military-ciphers.md)
 
 ---
 

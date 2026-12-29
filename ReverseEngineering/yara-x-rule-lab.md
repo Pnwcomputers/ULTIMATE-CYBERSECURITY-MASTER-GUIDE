@@ -1,4 +1,4 @@
-# YARA-X Rule Authoring and Malware Triage Lab
+# 🧪 YARA-X Rule Authoring & Malware Triage Lab
 
 _Last reviewed: 2026-11-17 (source/docs and visual review; no binaries downloaded, rules compiled or samples scanned)_
 
@@ -10,7 +10,12 @@ _Last reviewed: 2026-11-17 (source/docs and visual review; no binaries downloade
 
 **Prerequisites:** [Reverse Engineering](README.md) · [REMnux](remnux-malware-analysis-guide.md) · [Digital Forensics](../IncidentResponse/Digital-Forensics/README.md).
 
-## Project role
+## 🎯 Purpose
+
+Write and test YARA-X rules against safe synthetic samples.
+
+<a id="project-role"></a>
+## 👥 Project Role
 
 [VirusTotal YARA-X](https://github.com/VirusTotal/yara-x) is a newer YARA
 implementation in Rust with its own version and compatibility considerations.
@@ -27,7 +32,8 @@ Existing YARA rules from other projects (including
 for license, condition syntax, dependencies, false positives and YARA-X
 compatibility before use. Do not bulk-import unreviewed rules.
 
-## Safe synthetic lab
+<a id="safe-synthetic-lab"></a>
+## ⚠️ Safe Synthetic Lab
 
 ![Define intended detection, compile and inspect warnings, test bounded fixtures, then record and revise the rule](../assets/diagrams/yara-rule-lifecycle.svg)
 
@@ -52,7 +58,8 @@ compatibility before use. Do not bulk-import unreviewed rules.
    chain-of-custody and perform independent triage rather than trusting
    a single signature result.
 
-### Original toy rule and fixture plan
+<a id="original-toy-rule-and-fixture-plan"></a>
+### Original Toy Rule & Fixture Plan
 
 This intentionally narrow rule recognizes an invented lab record, not a malware
 family. Save the rule as `pnwc_lab.yar` only in a reviewed synthetic workspace:
@@ -105,7 +112,8 @@ hash and observed result. Keep errors, skipped files and incomplete/time-limited
 scans distinct from a completed no-match result. Do not suppress warnings or
 ignore unsupported modules to make a compatibility failure disappear.
 
-## Detection-quality matrix
+<a id="detection-quality-matrix"></a>
+## 🚨 Detection-Quality Matrix
 
 | Check | Desired result |
 | --- | --- |

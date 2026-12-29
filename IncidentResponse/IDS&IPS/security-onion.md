@@ -12,23 +12,23 @@
 
 </div>
 
----
-
 ## 🎯 Purpose
+
 Guide for deploying [Security Onion](https://securityonion.net/), a free and open-source platform for network security monitoring. It manages Suricata and Zeek sensors, Elastic-based log and search services, optional endpoint log collection, and analyst workflows through Security Onion Console (SOC). Available components and node roles depend on the selected installation type and release.
 
 ## ⚙️ Function
+
 Covers representative node roles, hardware sizing, ISO installation, management and sniffing interface planning, and the data path from sensor capture to searchable events and analyst access. Role names and exact components vary by release.
 
 ## 🏆 Goal
+
 Give operators the sizing and architecture facts to check before installing Security Onion; its published minimums are resource-intensive and vary by node role.
 
 ## 📋 When To Use
+
 - You've already worked with standalone Suricata/Zeek and want the integrated dashboards, alerting, and case-management layer without building it yourself
 - You want the NSM (network security monitoring) equivalent of what [T-Pot](../HoneyPot/tpot.md) is for honeypots — pre-integrated, appliance-style, dashboards included
 - You have dedicated hardware to spare (this is **not** a Raspberry Pi project — see sizing below) and want full packet capture retention alongside alerts
-
----
 
 ## 📑 Table Of Contents
 
@@ -37,12 +37,11 @@ Give operators the sizing and architecture facts to check before installing Secu
 - [Hardware Sizing](#️-hardware-sizing)
 - [Installation](#-installation)
 - [Post-Install Configuration](#️-post-install-configuration)
-- [Where the Pieces You Already Know Live](#-where-the-pieces-you-already-know-live)
+- [Where The Pieces You Already Know Live](#-where-the-pieces-you-already-know-live)
 - [Common Gotchas](#-common-gotchas)
-- [⚠️ Security Notes](#️-security-notes)
+- [Security Notes](#️-security-notes)
 - [Resources](#-resources)
-
----
+- [See Also](#-see-also)
 
 ## 🎯 What Security Onion Actually Is
 
@@ -56,8 +55,6 @@ Security Onion isn't a new detection engine — it's the same Suricata and Zeek 
 - **IDH (Intrusion Detection Honeypot)** nodes run honeypot services and join an existing Security Onion grid as a dedicated node
 
 Think of it as: everything you'd otherwise assemble by hand from this repo's Suricata/Zeek and SIEM guides, pre-wired together and given a management console.
-
----
 
 ## 🏗️ Architecture & Node Types
 
@@ -91,8 +88,6 @@ For a distributed deployment, configure the manager first, then join sensor, sea
 
 *Conceptual distributed data path; exact services and storage placement depend on the selected node roles and release.*
 
----
-
 ## 🖥️ Hardware Sizing
 
 These are published minimums, not sizing recommendations. Actual needs increase with enabled services, traffic volume, and log sources:
@@ -122,8 +117,6 @@ These are published minimums, not sizing recommendations. Actual needs increase 
 
 **CPU architecture:** Security Onion supports x86-64 only; ARM devices such as Raspberry Pi are unsupported, including as IDH nodes. IDH has lower resource requirements but still needs to join a supported Security Onion grid.
 
----
-
 ## 🔧 Installation
 
 1. **Review Hardware and Release Notes** on the [official docs](https://docs.securityonion.net/en/3/main/hardware/) before downloading anything — confirm your target hardware actually meets the node type you're planning.
@@ -144,8 +137,6 @@ sudo SecurityOnion/setup/so-setup iso
 
 For a distributed deployment, install and fully configure the **Manager** node first, then join **Sensor**/**Search** nodes to it — nodes are approved via **Administration → Grid Members** on the Manager after they attempt to join.
 
----
-
 ## ⚙️ Post-Install Configuration
 
 - **Security Onion Console (SOC)** is your main web UI — alerts, dashboards, hunt, cases, detections, PCAP retrieval, and grid administration all live here.
@@ -153,9 +144,7 @@ For a distributed deployment, install and fully configure the **Manager** node f
 - Add host-level visibility with **Elastic Agent** or supported syslog sources. On Windows, Sysmon can add endpoint events that Elastic Agent transports to Security Onion.
 - Detections are managed centrally but run in different engines: NIDS rules in Suricata, Sigma in ElastAlert, and YARA in Strelka. Their configuration and update behavior differ.
 
----
-
-## 🔗 Where the Pieces You Already Know Live
+## 🔗 Where The Pieces You Already Know Live
 
 If you've already worked through this repo's other guides, Security Onion's components map directly:
 
@@ -168,8 +157,6 @@ If you've already worked through this repo's other guides, Security Onion's comp
 
 This is the practical value proposition: if you understand Suricata, Zeek, and ELK from this repo's other guides already, you're not learning new detection concepts here — you're learning how Security Onion wires the pieces together and manages them centrally.
 
----
-
 ## 🩹 Common Gotchas
 
 | Symptom | Cause | Fix |
@@ -180,8 +167,6 @@ This is the practical value proposition: if you understand Suricata, Zeek, and E
 | Distributed sensor won't join the manager | Node approval step skipped | Check **Administration → Grid Members → Pending Members** on the Manager and explicitly Review/Accept the joining node |
 | Running out of disk far faster than expected | Packet capture retention wasn't sized against traffic and capture settings | Recalculate from representative traffic and configured capture behavior, then add a safety margin |
 | Tried it on a Raspberry Pi or other ARM hardware | Security Onion supports x86-64 only, including for IDH nodes | Use a supported x86-64 host; IDH's low resource minimum does not make it ARM-compatible, and an IDH node joins a Security Onion grid |
-
----
 
 ## ⚠️ Security Notes
 
@@ -212,8 +197,6 @@ This is the practical value proposition: if you understand Suricata, Zeek, and E
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 📚 Resources
 
 - **Security Onion docs:** [docs.securityonion.net](https://docs.securityonion.net/en/3/main/)
@@ -232,6 +215,7 @@ This is the practical value proposition: if you understand Suricata, Zeek, and E
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [IDS&IPS/README.md](readme.md) - Sub-section index and platform comparison
 - [IDS&IPS/suricata+zeek.md](./suricata%2Bzeek.md) - The standalone version of this platform's core detection engines
 - [Honeypots/tpot.md](../HoneyPot/tpot.md) - The honeypot-domain equivalent of this "everything pre-integrated" approach

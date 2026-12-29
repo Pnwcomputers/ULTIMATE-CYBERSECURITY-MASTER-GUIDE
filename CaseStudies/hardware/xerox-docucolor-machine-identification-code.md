@@ -1,4 +1,4 @@
-# Xerox DocuColor Machine Identification Code Decoding
+# 🖨️ Xerox DocuColor Machine Identification Code Decoding
 
 ## 🎯 Purpose
 
@@ -18,7 +18,8 @@ Use this case when assessing printer privacy, interpreting document evidence, or
 
 **Evidence review:** November 24, 2026. EFF's 2005 announcement and DocuColor decoding guide were checked as primary sources; no physical printer or paper sample was tested. The exercise below is proposed, not lab-verified.
 
-## Discovery & Scope
+<a id="discovery--scope"></a>
+## 🔭 Discovery & Scope
 
 In October 2005, EFF announced that its team had decoded identifying information in Xerox DocuColor output. Researchers compared supporter-supplied print samples to associate changes in dot patterns with underlying data. EFF described the tracking system as an anti-counterfeiting arrangement involving manufacturers and the U.S. Secret Service, while highlighting its broader privacy implications. [1]
 
@@ -37,7 +38,8 @@ This was **reverse engineering of a hidden encoding**, not a demonstrated crypto
 
 The 2005 announcement explicitly limited the decoded format to DocuColor. It was not a universal decoder for every Xerox copier or every manufacturer's printer. [1]
 
-## The Published Dot Format
+<a id="the-published-dot-format"></a>
+## 📰 The Published Dot Format
 
 ![User-supplied overview of machine identification codes, a dot grid, magnification, and decoding](../../assets/printerdotsbasic%20breakdown.jpg)
 
@@ -59,7 +61,8 @@ EFF documented a repeated **15-column × 8-row** grid, more visible with magnifi
 
 The serial may have six or eight digits; the printer clock can be inaccurate or use UTC. Unknown fields should remain unknown. These rules apply to the documented format, not arbitrary yellow-dot patterns. [2]
 
-## Worked Example: Decode & Check Separately
+<a id="worked-example-decode--check-separately"></a>
+## 🧪 Worked Example: Decode & Check Separately
 
 ![Synthetic 15-column by 8-row DocuColor grid with parity and column labels; minute dots at weights 32, 16, and 2 sum to 50](../../assets/diagrams/xerox-docucolor-grid.svg)
 
@@ -69,7 +72,8 @@ The serial may have six or eight digits; the printer clock can be inaccurate or 
 
 Parity checks consistency, not provenance. A valid codeword does not prove that a page is genuine, that its clock was correct, or that a named person operated the printer. Those are separate evidentiary questions. A successful decode should therefore report both the interpreted fields and the assumptions used to obtain them.
 
-## Controlled Observation Exercise
+<a id="controlled-observation-exercise"></a>
+## 🏋️ Controlled Observation Exercise
 
 ![Preserve original evidence, observe complete patterns, decode matching fields and parity, then corroborate against independent records](../../assets/diagrams/xerox-docucolor-evidence-flow.svg)
 
@@ -84,7 +88,8 @@ This suggested workflow uses your own non-sensitive test pages. It is an evidenc
 5. Check parity, then interpret fields. Compare results against the known test conditions. If parity fails, revisit orientation, grid boundaries, and image quality before reporting a decode.
 6. Retain the original sample, transcription, working images, and discrepancies together. Report **not detected under these conditions** when inspection finds nothing; that result is not a privacy certification.
 
-## Impact, Response & Limitations
+<a id="impact-response--limitations"></a>
+## ⚠️ Impact, Response & Limitations
 
 EFF's response was to publish its findings and a decoding guide, bringing a previously obscure identification channel into public view. The cited announcement does not establish that Xerox removed the feature or issued a privacy patch. [1]
 
@@ -98,7 +103,8 @@ EFF's response was to publish its findings and a decoding guide, bringing a prev
 
 **Assessment lessons:** include printed output in a data-flow review; protect collected pages and serial numbers as potentially identifying evidence; corroborate attribution with independent records. Keep output-format decoding distinct from [network or firmware compromise](../../HardwareHacking/README.md). This assessment does not establish a current inventory of affected products or a guaranteed method of producing anonymous documents.
 
-## Image Provenance & Further Viewing
+<a id="image-provenance--further-viewing"></a>
+## 🧾 Image Provenance & Further Viewing
 
 | Visual | Provenance and limits |
 |---|---|

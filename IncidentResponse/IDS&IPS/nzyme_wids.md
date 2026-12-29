@@ -1,8 +1,4 @@
-# 📡 DIY WiFi Intrusion Detection with Nzyme
-
-**Section index:** [IDS & IPS Deployment Guides](readme.md)
-
-**Alternative wireless SIEM integration:** [Kismet + Wazuh Wireless IDS Lab](./kismet-wazuh-wireless-lab.md) provides fixed-channel passive deauthentication detection, customized Wazuh rules, offline PCAP burst analysis and dashboard steps. It complements this nzyme deployment.
+# 📡 DIY WiFi Intrusion Detection With Nzyme
 
 <div align="center">
 
@@ -16,39 +12,44 @@
 
 </div>
 
----
+**Section index:** [IDS & IPS Deployment Guides](readme.md)
+
+**Alternative wireless SIEM integration:** [Kismet + Wazuh Wireless IDS Lab](./kismet-wazuh-wireless-lab.md) provides fixed-channel passive deauthentication detection, customized Wazuh rules, offline PCAP burst analysis and dashboard steps. It complements this nzyme deployment.
 
 **Complementary deception:** [ESP32-S3 ShadowSentry/HoneyMire](../HoneyPot/esp32-s3-honeypots.md) provides low-power service honeypots, whereas nzyme taps monitor RF/network behavior. Compare detections in [Wazuh honeypot reporting](../HoneyPot/wazuh-honeypot-integration.md); treat claimed single-frame detection cautiously and corroborate AP/controller logs.
 
 ## 🎯 Purpose
+
 Guide for deploying [nzyme](https://nzyme.org), an open-source WiFi/network defense platform, as a self-hosted Wireless Intrusion Detection System (WIDS) — node on a VM, sensors on Raspberry Pi taps with USB adapters.
 
 ## ⚙️ Function
+
 Covers node install on Ubuntu Server + PostgreSQL, tap deployment on Pi 3B hardware with Alfa USB adapters, the 2.4/5 GHz band-split sensor strategy, out-of-tree driver fixes for chipsets that crash under channel hopping, and alert-tuning heuristics for telling real rogue-AP activity from RF noise.
 
 ## 🏆 Goal
+
 Get a homelab operator from bare hardware to a working, alert-tuned WIDS without re-discovering the driver and Postgres gotchas that eat the most time.
 
 ## 📋 When To Use
+
 - Standing up wireless network visibility from scratch on Pi + Proxmox hardware
 - A tap's Access Points page stays empty despite the adapter showing `type monitor`
 - Triaging a WiFi alert and deciding whether it's a real rogue AP or environmental noise
-
----
 
 ## 📑 Table Of Contents
 
 - [Architecture](#-architecture)
 - [Hardware & Adapter Reference](#️-hardware--adapter-reference)
+- [Current nzyme Versions, Radio Coverage & Defensive Setup](#️-current-nzyme-versions-radio-coverage--defensive-setup)
 - [Deployment Workflow](#-deployment-workflow)
-- [Node Install](#-node-install-ubuntu-server-2404)
+- [Node Install (Ubuntu Server 24.04)](#-node-install-ubuntu-server-2404)
 - [Tap Driver & Config](#-tap-driver--config)
 - [Common Failure Modes](#-common-failure-modes)
 - [Alert Triage](#-alert-triage)
-- [⚠️ Security Note on Third-Party Fixes](#️-security-note-on-third-party-fixes)
+- [Forwarding nzyme Alerts To Wazuh](#-forwarding-nzyme-alerts-to-wazuh)
+- [Security Note On Third-Party Fixes](#️-security-note-on-third-party-fixes)
 - [Resources](#-resources)
-
----
+- [See Also](#-see-also)
 
 ## 🎯 Architecture
 
@@ -74,8 +75,6 @@ A spare board (e.g. a Pi 5) could be used as an Ethernet tap off a mirror/SPAN p
 
 *Conceptual topology based on nzyme's documented architecture and this guide's example band split; actual capture depends on adapter, driver, channel plan, and placement.*
 
----
-
 ## 🗂️ Hardware & Adapter Reference
 
 ### Minimum Specs
@@ -95,9 +94,8 @@ A spare board (e.g. a Pi 5) could be used as an Ethernet tap off a mirror/SPAN p
 
 The adapter list matches the [nzyme requirements page](https://docs.nzyme.org/getting-started/requirements/) (officially tested, community-reported and known-problem adapters, checked 2026-11-28); re-check it for your release, since support depends on the exact chipset, kernel, driver, regulatory domain and nzyme-tap version. The MediaTek **AWUS036ACM** (`mt76` driver) is a reported plug-and-play option in this setup. Realtek 8812AU/8821AU adapters may need a driver change; see [Tap Driver & Config](#-tap-driver--config).
 
----
-
-## Current nzyme Versions, Radio Coverage & Defensive Setup
+<a id="current-nzyme-versions-radio-coverage--defensive-setup"></a>
+## 🛡️ Current nzyme Versions, Radio Coverage & Defensive Setup
 
 **Source check (2026-11-24):** The linked [nzyme 2.0.0-alpha.20 release notice](https://www.nzyme.org/news/2026/10/12/release-v200-alpha-20) dates that prerelease to October 12, 2026; it does not guarantee that alpha.20 remains the newest build. Check the [official downloads](https://go.nzyme.org/downloads) and the exact release notes before installing. Node/tap configuration, secret-file permission checks, metrics and `nzyme-util` may differ between releases. Treat the hardware/Ubuntu example below as a **version-specific reference**, not a one-command deployment guarantee. Before installation consult [official requirements](https://docs.nzyme.org/getting-started/requirements/) and [upgrade notes](https://docs.nzyme.org/getting-started/upgrading/upgrading/).
 
@@ -174,8 +172,6 @@ Use the [existing nzyme→Wazuh integration](./nzyme-wazuh-integration.md), [Kis
    └─> Tune alerts against real traffic — see Alert Triage below.
 ```
 
----
-
 ## 🔧 Node Install (Ubuntu Server 24.04)
 
 ### PostgreSQL
@@ -238,11 +234,9 @@ sudo journalctl -u nzyme -f     # wait for "Started web interface and REST API a
 
 Visit `https://10.0.1.x:22900/` from the approved management network (the self-signed certificate warning is expected) and create your first admin user.
 
----
-
 ## 🔩 Tap Driver & Config
 
-### 1. Identify the actual chipset/driver
+### 1. Identify The Actual Chipset/Driver
 
 Don't trust the adapter's marketing name — the same USB product ID can bind to different kernel drivers.
 
@@ -252,7 +246,7 @@ iw dev
 readlink -f /sys/class/net/wlan1/device/driver
 ```
 
-### 2. Test monitor mode directly
+### 2. Test Monitor Mode Directly
 
 ```bash
 sudo iw list | grep -A 12 "Supported interface modes"
@@ -267,7 +261,7 @@ iw dev wlan1 info
 | `type monitor` shows cleanly | Stock driver handles it — skip to tap config |
 | `set type monitor` errors (`Operation not supported (-95)`) | Out-of-tree driver required — see below |
 
-### 3. Fix a driver that crashes under hopping
+### 3. Fix A Driver That Crashes Under Hopping
 
 An adapter can report `type monitor` fine and even capture briefly, while the tap's Access Points page stays empty. Check for kernel oopses:
 
@@ -313,7 +307,8 @@ lsmod | grep -E "8821|8812|rtw88|rtl8xxxu"
 
 > ⚠️ **Kernel-drift trap:** DKMS builds against the kernel running *at install time*. If `apt upgrade` staged a newer kernel than the one currently booted, the Pi reboots into a kernel the module wasn't built for. DKMS should auto-rebuild — verify with `sudo dkms status`, and if needed: `sudo dkms autoinstall && sudo modprobe 8821au`. **This recurs on every future kernel update** — check this first if a tap goes dark after a routine `apt upgrade`.
 
-### 4. Create the tap and configure
+<a id="4-create-the-tap-and-configure"></a>
+### 4. Create The Tap & Configure
 
 In the node UI: **Settings → Authentication → Organizations → Default Organization → Tenants → Default Tenant → Taps → Create.** Copy the generated leader secret.
 
@@ -322,7 +317,7 @@ sudo dpkg -i nzyme-tap_<version>.deb
 sudo nano /etc/nzyme/nzyme-tap.conf
 ```
 
-### Tap-to-node TLS trust
+### Tap-to-Node TLS Trust
 
 The default nzyme-node certificate is self-signed. nzyme documents two choices: accept that certificate risk with `accept_insecure_certs = true`, or install a certificate the tap can trust. For production, use a properly trusted certificate and leave verification enabled (`false`). Accepting an untrusted certificate still encrypts traffic, but it does not reliably authenticate the node and can allow an on-path attacker to impersonate it. Keep the node listener restricted to the management network either way.
 
@@ -397,8 +392,6 @@ Clean startup:
 
 No kernel trace interrupting it, "Node hello submitted" at the end. **WiFi → Access Points** populates within a few minutes (reporting is batched — give it time).
 
----
-
 ## 🩹 Common Failure Modes
 
 | Symptom | Cause | Fix |
@@ -406,8 +399,6 @@ No kernel trace interrupting it, "Node hello submitted" at the end. **WiFi → A
 | Adapter shows up, libpcap reports it down immediately | `wpa_supplicant`/NetworkManager fighting nzyme-tap for the interface | Stop `wpa_supplicant`, or exclude the tap's interface specifically from NetworkManager (not a blanket mask, if the Pi needs WiFi elsewhere) |
 | `journalctl -u nzyme-tap` shows `-- No entries --` | Raspberry Pi OS Lite's non-persistent, in-RAM journal wiped on restart | Check `systemctl status nzyme-tap` for real uptime; `ls -la /var/log/journal/` to check persistence |
 | Access Points empty, driver unclear | Need ground truth on whether the radio hears anything at all | `sudo timeout 15 tcpdump -i wlan1 -c 30` after `iw dev wlan1 set channel 6` — beacons scrolling = driver/radio fine, problem is upstream |
-
----
 
 ## 🎯 Alert Triage
 
@@ -419,9 +410,7 @@ No kernel trace interrupting it, "Node hello submitted" at the end. **WiFi → A
 
 **Principle:** tune thresholds around clustering, not individual blips. A lone alert of one type on a confirmed-owned BSSID is noise far more often than it's an attack.
 
----
-
-## 📊 Forwarding nzyme Alerts to Wazuh
+## 📊 Forwarding nzyme Alerts To Wazuh
 
 The [nzyme + Wazuh integration lab](./nzyme-wazuh-integration.md) builds on this deployment with a **localhost-only webhook-to-JSONL receiver**, service template, custom Wazuh severity rules, synthetic tests and a shared dashboard alongside [Kismet](./kismet-wazuh-wireless-lab.md). It uses native nzyme **Actions / Subscriptions**, so the existing nzyme-node/taps require no replacement or unsupported patched binaries.
 
@@ -430,9 +419,7 @@ Before forwarding alerts, configure **WiFi → Monitoring** for authorized netwo
 - [Official nzyme threshold and monitored network documentation](https://docs.nzyme.org/wifi/monitoring/network-monitoring/)
 - [Official nzyme Webhook/Syslog Action formats](https://docs.nzyme.org/configuration/alerting/action_types/)
 
----
-
-## ⚠️ Security Note on Third-Party Fixes
+## ⚠️ Security Note On Third-Party Fixes
 
 ```
 ═══════════════════════════════════════════════════════════════
@@ -454,8 +441,6 @@ are the right venue for bugs without a known fix.
 ═══════════════════════════════════════════════════════════════
 ```
 
----
-
 ## 📚 Resources
 
 - **nzyme docs:** [docs.nzyme.org](https://docs.nzyme.org)
@@ -470,6 +455,7 @@ are the right venue for bugs without a known fix.
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [network_intrusion.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/network_intrusion.md) - Wireless intrusion / rogue AP IR procedure once nzyme raises an alert
 - [log_agg.md](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/IncidentResponse/log_agg.md) - Feeding nzyme alerts into a broader SIEM pipeline
 - [Homelab/](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/blob/main/Homelab) - Homelab infrastructure this WIDS deployment lives in

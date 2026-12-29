@@ -1,17 +1,24 @@
-# Installation Environments: Residential, Commercial & Server Rooms
+# 🏢 Installation Environments: Residential, Commercial & Server Rooms
 
 _Last reviewed: 2026-12-06_
 
-[Cabling Hub](./README.md) · [Copper](./copper-network-cabling.md) · [Fiber](./fiber-optics-and-transceivers.md) · [RF & Coax](./rf-antenna-and-coax.md) · [Homelab](../Homelab/README.md)
+**⚡ Jump to:** [Residential vs Commercial vs Server Room At A Glance](#-residential-vs-commercial-vs-server-room-at-a-glance)
 
 > [!WARNING]
 > Electrical, fire and building codes decide what is allowed where you work. This page describes common practice, not code compliance. Confirm cable ratings, fire-stopping, separation and grounding with the authority having jurisdiction and, for commercial projects, the project's designer.
+
+[Cabling Hub](./README.md) · [Copper](./copper-network-cabling.md) · [Fiber](./fiber-optics-and-transceivers.md) · [RF & Coax](./rf-antenna-and-coax.md) · [Homelab](../Homelab/README.md)
+
+## 🎯 Purpose
+
+Plan cable installation for homes, commercial buildings and server rooms, including pathways, labeling and jacket ratings.
 
 The same Cat 6A cable is installed very differently in a house, an office tower and a data center. The environment decides the jacket rating, the pathway, how it is labeled and tested, and who will maintain it after you leave.
 
 ![Three panels comparing installation environments. Residential: home runs from rooms to one structured media panel, CMR or CMX cable, conduit or pull strings for future runs. Commercial: telecom rooms per floor, plenum-rated cable in air-handling ceilings, cable trays and J-hooks, certified links and standardized labels. Server room: racks with patch panels, short color-coded cords, DAC and fiber trunks, hot-aisle and cold-aisle airflow, overhead or underfloor pathways.](../assets/diagrams/cabling-installation-environments.svg)
 
-## Residential
+<a id="residential"></a>
+## 🔌 Residential
 
 | Topic | Good Practice |
 |---|---|
@@ -23,7 +30,8 @@ The same Cat 6A cable is installed very differently in a house, an office tower 
 | **Power** | Keep low-voltage cable away from mains wiring; cross at right angles; never share a box without a listed divider |
 | **Handover** | Label both ends (room + jack number), photograph the open walls before drywall, and leave the homeowner a one-page map |
 
-## Commercial Offices & Shared Buildings
+<a id="commercial-offices--shared-buildings"></a>
+## 🛠️ Commercial Offices & Shared Buildings
 
 | Topic | Good Practice |
 |---|---|
@@ -40,7 +48,8 @@ The same Cat 6A cable is installed very differently in a house, an office tower 
 
 Telecommunications spaces in commercial buildings need a bonding system: a grounding busbar in each telecom room bonded back to the building's electrical ground, with racks, cable tray and shielded cabling bonded to it (described in TIA-607). Shielded twisted-pair systems only work properly when bonded at the panel; outdoor antenna and coax systems are bonded at the building entry ([RF page](./rf-antenna-and-coax.md#outdoor-runs-weatherproofing-grounding--lightning)). Have an electrician or the project designer verify bonding.
 
-## Server Rooms & Data Centers
+<a id="server-rooms--data-centers"></a>
+## 🗄️ Server Rooms & Data Centers
 
 | Topic | Good Practice |
 |---|---|
@@ -54,7 +63,8 @@ Telecommunications spaces in commercial buildings need a bonding system: a groun
 | **Out-of-band** | Separate management network and serial console servers so you can recover equipment when the production network is down |
 | **Documentation** | Every cable in a database or DCIM tool: both ends, type, length, purpose, install date, test result |
 
-## Labeling & Documentation Template
+<a id="labeling--documentation-template"></a>
+## 📝 Labeling & Documentation Template
 
 A label that only says "Office 2" will be wrong within a year. Record enough to trace a fault without opening a ceiling:
 
@@ -66,7 +76,8 @@ Record:               TR2-RACKA-PP03-17 <-> 2F-214-A | Cat 6A U/UTP CMP | 63 m |
 
 Keep the record in the client's documentation system, export a copy with each project, and include photos of the rack before and after. For fiber, use the [worked acceptance record](./fiber-optics-and-transceivers.md#worked-fiber-acceptance-record) to retain per-strand loss readings and retests alongside the labels.
 
-## Residential vs Commercial vs Server Room At A Glance
+<a id="residential-vs-commercial-vs-server-room-at-a-glance"></a>
+## ⚡ Residential vs Commercial vs Server Room At A Glance
 
 | Decision | Residential | Commercial | Server Room |
 |---|---|---|---|

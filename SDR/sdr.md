@@ -1,15 +1,19 @@
-# Software Defined Radio (SDR)
+# 📡 Software Defined Radio (SDR)
 
 ## 🎯 Purpose
+
 Foundational SDR guide covering theory and practice from first principles through advanced signal intelligence - IQ sampling, GNU Radio flowgraph design, hardware selection, antenna fundamentals, and application chapters on Wi-Fi, Bluetooth, cellular, GPS, and satellite signal analysis.
 
 ## ⚙️ Function
+
 Organized in five parts: (I) Foundations; (II) GNU Radio; (III) signal processing; (IV) protocol applications; and (V) advanced techniques. Examples distinguish illustrative mathematics, offline analysis, source-reviewed workflows and hardware-dependent procedures.
 
 ## 🏆 Goal
+
 Build the RF knowledge base needed to capture, decode, and analyze wireless signals across the spectrum - from 433MHz ISM band through cellular and satellite - for security research and authorized assessments.
 
 ## 📋 When To Use
+
 - Starting SDR work: read Part I-II before touching hardware
 - Analyzing a specific protocol (BLE advertisement, LoRa, APRS) - go to the relevant Part III chapter
 - Setting up wideband monitoring for a red-team engagement - Part V
@@ -26,38 +30,39 @@ Build the RF knowledge base needed to capture, decode, and analyze wireless sign
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-- [Part I: Foundations](#part-i-foundations)
-  - [Chapter 1: What is SDR?](#chapter-1-what-is-sdr)
-  - [Chapter 2: IQ Sampling and the Complex Signal Model](#chapter-2-iq-sampling-and-the-complex-signal-model)
+- [Part I: Foundations](#-part-i-foundations)
+  - [Chapter 1: What Is SDR?](#chapter-1-what-is-sdr)
+  - [Chapter 2: IQ Sampling & The Complex Signal Model](#chapter-2-iq-sampling--the-complex-signal-model)
   - [Chapter 3: SDR Hardware](#chapter-3-sdr-hardware)
-  - [Chapter 4: Antennas and RF Front End](#chapter-4-antennas-and-rf-front-end)
-- [Part II: GNU Radio Companion](#part-ii-gnu-radio-companion)
+  - [Chapter 4: Antennas & RF Front End](#chapter-4-antennas--rf-front-end)
+- [Part II: GNU Radio Companion](#-part-ii-gnu-radio-companion)
   - [Chapter 5: GNU Radio Fundamentals](#chapter-5-gnu-radio-fundamentals)
-  - [Chapter 6: Building an AM Receiver](#chapter-6-building-an-am-receiver)
-  - [Chapter 7: Building an FM Receiver](#chapter-7-building-an-fm-receiver)
-  - [Chapter 8: Building a Transmitter](#chapter-8-building-a-transmitter)
-- [Part III: Signal Processing Deep Dive](#part-iii-signal-processing-deep-dive)
-  - [Chapter 9: Filters and Gain Control](#chapter-9-filters-and-gain-control)
-  - [Chapter 10: Modulation and Demodulation](#chapter-10-modulation-and-demodulation)
-  - [Chapter 11: Digital Signal Processing in Python](#chapter-11-digital-signal-processing-in-python)
-- [Part IV: Protocols and Applications](#part-iv-protocols-and-applications)
-  - [Chapter 12: Trunked Radio and APRS](#chapter-12-trunked-radio-and-aprs)
-  - [Chapter 13: Wi-Fi, Bluetooth, and Short-Range RF](#chapter-13-wi-fi-bluetooth-and-short-range-rf)
+  - [Chapter 6: Building An AM Receiver](#chapter-6-building-an-am-receiver)
+  - [Chapter 7: Building An FM Receiver](#chapter-7-building-an-fm-receiver)
+  - [Chapter 8: Building A Transmitter](#chapter-8-building-a-transmitter)
+- [Part III: Signal Processing Deep Dive](#-part-iii-signal-processing-deep-dive)
+  - [Chapter 9: Filters & Gain Control](#chapter-9-filters--gain-control)
+  - [Chapter 10: Modulation & Demodulation](#chapter-10-modulation--demodulation)
+  - [Chapter 11: Digital Signal Processing In Python](#chapter-11-digital-signal-processing-in-python)
+- [Part IV: Protocols & Applications](#-part-iv-protocols--applications)
+  - [Chapter 12: Trunked Radio & APRS](#chapter-12-trunked-radio--aprs)
+  - [Chapter 13: Wi-Fi, Bluetooth & Short-Range RF](#chapter-13-wi-fi-bluetooth--short-range-rf)
   - [Chapter 14: Cellular Communications](#chapter-14-cellular-communications)
-  - [Chapter 15: GPS and Satellite Signals](#chapter-15-gps-and-satellite-signals)
-- [Part V: Advanced Techniques](#part-v-advanced-techniques)
-  - [Chapter 16: SIGINT and Signal Reversal](#chapter-16-sigint-and-signal-reversal)
-  - [Chapter 17: Wideband Monitoring and High-Speed Converters](#chapter-17-wideband-monitoring-and-high-speed-converters)
-  - [Chapter 18: FPGA and High-Speed DSP Acceleration](#chapter-18-fpga-and-high-speed-dsp-acceleration)
-  - [Chapter 19: Cognitive Radio and Adaptive Waveforms](#chapter-19-cognitive-radio-and-adaptive-waveforms)
-- [Appendix A: Frequency Reference](#appendix-a-frequency-reference)
-- [Appendix B: Recommended Software Stack](#appendix-b-recommended-software-stack)
+  - [Chapter 15: GPS & Satellite Signals](#chapter-15-gps--satellite-signals)
+- [Part V: Advanced Techniques](#️-part-v-advanced-techniques)
+  - [Chapter 16: SIGINT & Signal Reversal](#chapter-16-sigint--signal-reversal)
+  - [Chapter 17: Wideband Monitoring & High-Speed Converters](#chapter-17-wideband-monitoring--high-speed-converters)
+  - [Chapter 18: FPGA & High-Speed DSP Acceleration](#chapter-18-fpga--high-speed-dsp-acceleration)
+  - [Chapter 19: Cognitive Radio & Adaptive Waveforms](#chapter-19-cognitive-radio--adaptive-waveforms)
+- [Appendix A: Frequency Reference](#-appendix-a-frequency-reference)
+- [Appendix B: Recommended Software Stack](#️-appendix-b-recommended-software-stack)
+- [Further Reading](#-further-reading)
+- [See Also](#-see-also)
 
----
+<a id="part-i-foundations"></a>
+## 📖 Part I: Foundations
 
-## Part I: Foundations
-
-### Chapter 1: What is SDR?
+### Chapter 1: What Is SDR?
 
 ![Antenna, analog frontend, digitization and transport constrain the samples software can process](../assets/diagrams/sdr-fundamentals-receiver-boundaries.svg)
 
@@ -124,7 +129,8 @@ RF Environment
 
 ---
 
-### Chapter 2: IQ Sampling and the Complex Signal Model
+<a id="chapter-2-iq-sampling-and-the-complex-signal-model"></a>
+### Chapter 2: IQ Sampling & The Complex Signal Model
 
 ![A synthetic IQ phasor illustrates I and Q coordinates, magnitude, phase and the importance of convention](../assets/diagrams/sdr-fundamentals-iq-coordinates.svg)
 
@@ -132,13 +138,14 @@ RF Environment
 
 Understanding IQ (In-phase / Quadrature) sampling is the single most important conceptual foundation for SDR work. Everything in the software domain operates on IQ data.
 
-#### Why Not Just Sample the RF Signal Directly?
+#### Why Not Just Sample The RF Signal Directly?
 
 Conventional first-Nyquist-zone sampling of a band extending to 100 MHz requires a real sample rate above 200 MS/s. Bandpass-sampling architectures can use other rates with suitable analog filtering; carrier frequency alone does not determine every valid sampling strategy. These sample rates are expensive and generate enormous data streams.
 
 Instead, SDR hardware **down-converts** the desired signal to near-DC (baseband) before sampling. The RF tuner acts as a mixer, multiplying the incoming RF signal by a local oscillator (LO) at the desired center frequency. The result is a baseband signal whose frequency is the offset between the original signal and the LO.
 
-#### The I and Q Components
+<a id="the-i-and-q-components"></a>
+#### The I & Q Components
 
 When down-converting to baseband, you need to capture **two** quadrature components to preserve complete information about the original signal (both amplitude and phase):
 
@@ -162,7 +169,7 @@ The key insight: **a complex (IQ) sample represents a rotating phasor in the com
        │
 ```
 
-#### Why IQ Matters for SDR Work
+#### Why IQ Matters For SDR Work
 
 | Application | What IQ Tells You |
 |-------------|-------------------|
@@ -265,7 +272,8 @@ Hardware support is not a certification of permitted RF operation.
 needed. Confirm host throughput. Use [documented gain steps](https://hackrf.readthedocs.io/en/latest/setting_gain.html)
 and validate fresh captures instead of copying high-gain presets.
 
-#### Research Grade: USRP and Others
+<a id="research-grade-usrp-and-others"></a>
+#### Research Grade: USRP & Others
 
 USRP, LimeSDR, Pluto and RFSoC platforms have model-specific clocks, frontends,
 converter rates and transport limits. Consult their vendor manuals rather than
@@ -298,7 +306,8 @@ overload performance (see the Chapter 3 introduction).
 
 ---
 
-### Chapter 4: Antennas and RF Front End
+<a id="chapter-4-antennas-and-rf-front-end"></a>
+### Chapter 4: Antennas & RF Front End
 
 #### Antenna Fundamentals
 
@@ -353,7 +362,8 @@ Highly directional, high-gain. A driven element plus multiple parasitic director
 
 Use for: satellite tracking, weak signal DXing, point-to-point microwave, signal direction-finding when combined with rotation.
 
-#### Patch and Panel Antennas
+<a id="patch-and-panel-antennas"></a>
+#### Patch & Panel Antennas
 
 Flat, moderate-gain directional antennas. Common for 1.2 GHz, 1.575 GHz (GPS L1), 2.4 GHz, and 5.8 GHz.
 
@@ -361,7 +371,7 @@ Flat, moderate-gain directional antennas. Common for 1.2 GHz, 1.575 GHz (GPS L1)
 - **2.4 GHz panel** - Good for Wi-Fi monitoring; 10–15 dBi typical
 - **L-band patch** - Iridium, GPS, weather satellite reception
 
-#### Recommended Antenna Kit by Use Case
+#### Recommended Antenna Kit By Use Case
 
 | Use Case | Selection Evidence |
 |---|---|
@@ -409,13 +419,12 @@ setup; do not reuse the former approximate table as a design specification.
 **Design check:** minimize unnecessary loss before the first low-noise stage,
 while also protecting that stage against blockers and excessive input power.
 
----
-
-## Part II: GNU Radio Companion
+<a id="part-ii-gnu-radio-companion"></a>
+## 📡 Part II: GNU Radio Companion
 
 ### Chapter 5: GNU Radio Fundamentals
 
-#### What is GNU Radio?
+#### What Is GNU Radio?
 
 GNU Radio is an open-source signal processing framework and visual programming environment. It provides:
 
@@ -519,7 +528,7 @@ This produces a live spectrum display showing all signals within the SDR's curre
 
 ---
 
-### Chapter 6: Building an AM Receiver
+### Chapter 6: Building An AM Receiver
 
 ![Rate-labeled AM and mono WBFM examples prevent accidental duplicate decimation](../assets/diagrams/sdr-fundamentals-receiver-rate-accounting.svg)
 
@@ -600,7 +609,7 @@ Multiplies received signal by a phase-locked copy of the carrier; more noise-res
 
 ---
 
-### Chapter 7: Building an FM Receiver
+### Chapter 7: Building An FM Receiver
 
 #### How FM Works
 
@@ -645,7 +654,7 @@ GNU Radio 3.10.12's [WBFM Receive](https://github.com/gnuradio/gnuradio/blob/v3.
 - Quadrature Rate: 480000 (must equal input sample rate)
 - Audio Decimation: 10 (480000/10 = 48000 output)
 
-#### WBFM Receiver in Python (RTL-SDR, Receive-Only)
+#### WBFM Receiver In Python (RTL-SDR, Receive-Only)
 
 A Python equivalent of the WBFM flowgraph at different, explicitly chained
 rates: 1.92 MS/s → channel filter and decimate by 5 → 384 kS/s →
@@ -735,7 +744,7 @@ Branch the signal before audio filtering and decimation. The 48 kSa/s mono outpu
 
 ---
 
-### Chapter 8: Building a Transmitter
+### Chapter 8: Building A Transmitter
 
 Transmitter architecture is distinct from authority to radiate. A compliant test
 requires the actual band, equipment, emissions, power and jurisdiction to be
@@ -760,13 +769,14 @@ Validate a synthetic source into software displays or files first. A hardware
 sink is a separate transmit path; output amplitude, DAC scaling, gain, filtering
 and the conducted/contained test path require explicit review.
 
----
+<a id="part-iii-signal-processing-deep-dive"></a>
+## 📡 Part III: Signal Processing Deep Dive
 
-## Part III: Signal Processing Deep Dive
+<a id="chapter-9-filters-and-gain-control"></a>
+### Chapter 9: Filters & Gain Control
 
-### Chapter 9: Filters and Gain Control
-
-#### Filter Types and Applications
+<a id="filter-types-and-applications"></a>
+#### Filter Types & Applications
 
 Filters are the most-used DSP building block in SDR work. Every signal extraction involves filtering to isolate the desired signal from noise and interference.
 
@@ -797,7 +807,8 @@ Finite impulse response (FIR) filters are built from a set of tap coefficients. 
 
 In GNU Radio: the Low Pass Filter block accepts Window Type as a parameter. For most receive work, **Kaiser** or **Hamming** is appropriate.
 
-#### Decimation and Interpolation
+<a id="decimation-and-interpolation"></a>
+#### Decimation & Interpolation
 
 Decimation (reducing sample rate) and interpolation (increasing sample rate) are essential for managing computational load and matching interface requirements.
 
@@ -845,7 +856,8 @@ In GNU Radio: `AGC` block for single-channel, `AGC2` for faster attack/slower de
 
 ---
 
-### Chapter 10: Modulation and Demodulation
+<a id="chapter-10-modulation-and-demodulation"></a>
+### Chapter 10: Modulation & Demodulation
 
 #### Analog Modulations
 
@@ -889,7 +901,7 @@ a candidate modulation; confirm with measurement and demodulation (see
 | **QAM** | Grid of amplitude-and-phase points on a recovered constellation |
 | **OFDM** | Wide, flat-topped block made of many closely spaced subcarriers |
 
-#### Building a BPSK Demodulator
+#### Building A BPSK Demodulator
 
 BPSK uses two phases (0° and 180°) to encode binary data. A complete BPSK demodulator chain in GNU Radio:
 
@@ -919,11 +931,11 @@ BPSK uses two phases (0° and 180°) to encode binary data. A complete BPSK demo
 
 ---
 
-### Chapter 11: Digital Signal Processing in Python
+### Chapter 11: Digital Signal Processing In Python
 
 Working outside GNU Radio - Python with NumPy, SciPy, and PySDR enables flexible offline analysis of captured IQ files.
 
-#### Command-Line Capture with rtl-sdr Tools
+#### Command-Line Capture With rtl-sdr Tools
 
 Receive-only examples checked against the [osmocom rtl-sdr](https://github.com/osmocom/rtl-sdr)
 source usage text. Option sets differ between forks and packages, so confirm with
@@ -971,7 +983,8 @@ finally:
 Load the `.cu8` file with `load_rtlsdr_iq()` below, and the `.cf32` file with
 `load_gnuradio_iq()`.
 
-#### Reading and Processing IQ Files
+<a id="reading-and-processing-iq-files"></a>
+#### Reading & Processing IQ Files
 
 ```python
 import numpy as np
@@ -1061,11 +1074,11 @@ The previous short Python routine lacked channel/audio filtering and silently
 rounded rate ratios; it was not a complete WBFM receiver. Use the rate-explicit
 Chapter 7 flowgraph and test it with a known recording before hardware input.
 
----
+<a id="part-iv-protocols-and-applications"></a>
+## 🌐 Part IV: Protocols & Applications
 
-## Part IV: Protocols and Applications
-
-### Chapter 12: Trunked Radio and APRS
+<a id="chapter-12-trunked-radio-and-aprs"></a>
+### Chapter 12: Trunked Radio & APRS
 
 #### Trunked Radio Systems
 
@@ -1089,7 +1102,7 @@ tuners, Java/runtime requirements, decoder capabilities and installation.
 Do not assume every SDR driver or encrypted voice mode is supported. Database
 import features can require a provider subscription; check current access terms.
 
-#### Scanning Workflow with SDR
+#### Scanning Workflow With SDR
 
 A frequency sweep or retuning loop observes different bands at different times.
 Allow tuner settling, record coverage gaps and avoid labeling uncalibrated
@@ -1148,7 +1161,8 @@ position or identity.
 
 ---
 
-### Chapter 13: Wi-Fi, Bluetooth, and Short-Range RF
+<a id="chapter-13-wi-fi-bluetooth-and-short-range-rf"></a>
+### Chapter 13: Wi-Fi, Bluetooth & Short-Range RF
 
 #### Wi-Fi (802.11) Monitoring
 
@@ -1274,9 +1288,10 @@ print('Callsign:', r.get('callsign'))
 
 ---
 
-### Chapter 15: GPS and Satellite Signals
+<a id="chapter-15-gps-and-satellite-signals"></a>
+### Chapter 15: GPS & Satellite Signals
 
-#### GNSS Reception with SDR
+#### GNSS Reception With SDR
 
 GNSS acquisition uses correlation and tracking of specified signal structures,
 not ordinary audio demodulation. Signal bandwidth, sample representation,
@@ -1306,11 +1321,11 @@ recording an FM-demodulated audio stream is not a generic substitute.
 Use the matching [SatDump project and usage notes](https://github.com/SatDump/SatDump) and an
 archived test recording before live reception.
 
----
+<a id="part-v-advanced-techniques"></a>
+## 🗂️ Part V: Advanced Techniques
 
-## Part V: Advanced Techniques
-
-### Chapter 16: SIGINT and Signal Reversal
+<a id="chapter-16-sigint-and-signal-reversal"></a>
+### Chapter 16: SIGINT & Signal Reversal
 
 ![Observation, decoding, assessment and attribution are separate evidentiary steps](../assets/diagrams/sdr-fundamentals-evidence-ladder.svg)
 
@@ -1445,7 +1460,8 @@ rather than assuming current driver or OS support.
 
 ---
 
-### Chapter 17: Wideband Monitoring and High-Speed Converters
+<a id="chapter-17-wideband-monitoring-and-high-speed-converters"></a>
+### Chapter 17: Wideband Monitoring & High-Speed Converters
 
 #### Wideband Spectrum Monitoring
 
@@ -1550,9 +1566,10 @@ def tdoa_localization(positions, timestamps, c=3e8):
 
 ---
 
-### Chapter 18: FPGA and High-Speed DSP Acceleration
+<a id="chapter-18-fpga-and-high-speed-dsp-acceleration"></a>
+### Chapter 18: FPGA & High-Speed DSP Acceleration
 
-#### Why FPGAs for SDR?
+#### Why FPGAs For SDR?
 
 General-purpose CPUs process data sequentially. FPGAs implement parallel logic - hundreds or thousands of operations in the same clock cycle. For real-time SDR at high sample rates, FPGA acceleration is often essential.
 
@@ -1574,7 +1591,7 @@ General-purpose CPUs process data sequentially. FPGAs implement parallel logic -
 | **USRP X310** | Kintex-7 | 14-bit | UHD + RFNoC | Professional |
 | **RFSoC ZCU111** | Zynq UltraScale+ | 4 GSa/s / 12-bit | PYNQ + custom | State of art |
 
-#### GNU Radio with FPGA Acceleration (RFNoC)
+#### GNU Radio With FPGA Acceleration (RFNoC)
 
 [RFNoC](https://files.ettus.com/manual/page_rfnoc.html) uses supported USRP FPGA
 images, UHD graph control and compatible host integration. It is not an arbitrary
@@ -1584,7 +1601,7 @@ graph and CLI were not a validated setup.
 
 ---
 
-#### HLS (High-Level Synthesis) for Custom DSP Blocks
+#### HLS (High-Level Synthesis) For Custom DSP Blocks
 
 **Illustrative code only:** no synthesis, timing closure, fixed-point overflow or RF integration validation is claimed. Pragma placement and attainable initiation interval depend on the target toolchain.
 
@@ -1632,9 +1649,10 @@ void fir_filter(
 
 ---
 
-### Chapter 19: Cognitive Radio and Adaptive Waveforms
+<a id="chapter-19-cognitive-radio-and-adaptive-waveforms"></a>
+### Chapter 19: Cognitive Radio & Adaptive Waveforms
 
-#### What is Cognitive Radio?
+#### What Is Cognitive Radio?
 
 A conceptual adaptive radio senses, analyzes and changes configured parameters.
 Sensing a quiet band is not proof that a primary user is absent, nor operating
@@ -1659,18 +1677,18 @@ alarms, sensing gaps and channel-occupancy history must be assessed independentl
 The previous endless-loop transmitter placeholder was not an operational DSA
 implementation and has been removed.
 
-#### Adaptive Modulation and Coding (AMC)
+<a id="adaptive-modulation-and-coding-amc"></a>
+#### Adaptive Modulation & Coding (AMC)
 
 Modulation/coding thresholds depend on channel, receiver and target error rate;
 there is no universal SNR lookup table. A difference between total received power
 and a noise estimate is not automatically signal-only SNR. Calibrate the estimator
 and validate error-rate behavior for the actual link.
 
----
+<a id="appendix-a-frequency-reference"></a>
+## 📡 Appendix A: Frequency Reference
 
-## Appendix A: Frequency Reference
-
-### Frequency Allocations by Band
+### Frequency Allocations By Band
 
 This is a regional orientation table, not operating authority or a complete channel plan. Use the [maintained frequency reference](target_frequencies_protocols.md) and current regulator/product information for the actual region.
 
@@ -1705,9 +1723,8 @@ This is a regional orientation table, not operating authority or a complete chan
 | 2.4–2.4835 GHz | ISM | Wi-Fi 2.4 GHz; Bluetooth; ZigBee |
 | 5.15–5.85 GHz | U-NII / ISM | Wi-Fi 5 GHz |
 
----
-
-## Appendix B: Recommended Software Stack
+<a id="appendix-b-recommended-software-stack"></a>
+## 🗂️ Appendix B: Recommended Software Stack
 
 ### SDR Receiver Applications
 
@@ -1765,9 +1782,8 @@ unverified package names, global pip installation and incomplete source builds.
 Record versions, use a suitable isolated environment and verify device permissions
 against the installed package rather than assuming a group change is always needed.
 
----
-
-## Further Reading
+<a id="further-reading"></a>
+## 📚 Further Reading
 
 **Books and Online Courses:**
 - *PySDR: A Guide to SDR and DSP using Python* - pysdr.org (free online; highly recommended)
@@ -1792,6 +1808,7 @@ against the installed package rather than assuming a group change is always need
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [sdr_hacking.md](sdr_hacking.md) - Advanced guide: assumes sdr.md fundamentals; covers SIGINT, protocol reversing, baseband exploitation
 - [README.md](README.md) - SDR section index with hardware comparison and tool ecosystem overview
 - [../SpaceSecurity/](../SpaceSecurity/) - Satellite and space signal analysis - applies the SDR techniques from this guide

@@ -1,8 +1,10 @@
 # ✅ Enclosure Design Checklist & Quick Numbers
 
+*Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
 _Last reviewed: 2026-12-27_
 
-*Part of the [Enclosure & Case Design Reference](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+**⚡ Jump to:** [Quick Numbers](#-quick-numbers)
 
 **Navigate:** [Section Index](./README.md) · [Strength](./01-strength-and-reinforcement.md) · [Fit & Function](./02-fit-and-function.md) · [Easy Printing](./03-simple-design-easy-printing.md) · [Edges & Feel](./04-edges-feel-and-handling.md) · [Looks](./05-looks-proportion-and-finish.md) · **Checklist** · [Library](./07-reference-library.md)
 
@@ -10,9 +12,8 @@ _Last reviewed: 2026-12-27_
 
 One page to keep open while designing and to run through before a long print. Sources and reasons are in the linked guides.
 
----
-
-## Quick Numbers
+<a id="quick-numbers"></a>
+## ⚡ Quick Numbers
 
 Starting points for a 0.4 mm nozzle, 0.45 mm lines and 0.2 mm layers. Your own gauge print beats every number here.
 
@@ -38,9 +39,8 @@ Starting points for a 0.4 mm nozzle, 0.45 mm lines and 0.2 mm layers. Your own g
 > [!IMPORTANT]
 > Insert sizes vary by maker. Use the table that came with yours.
 
----
-
-## Before You Model
+<a id="before-you-model"></a>
+## 🤖 Before You Model
 
 - [ ] I know what it is for, where it will live and the worst drop, squeeze and temperature it will see
 - [ ] Every part is measured, or scaled from a photo with a ruler in it, and one known dimension checks out
@@ -48,7 +48,8 @@ Starting points for a 0.4 mm nozzle, 0.45 mm lines and 0.2 mm layers. Your own g
 - [ ] I know which features a person touches and how often the case will be opened
 - [ ] I know which printer and filament the final part will use
 
-## Strength
+<a id="strength"></a>
+## 🖨️ Strength
 
 - [ ] Every load has a path into a wall, rib or post
 - [ ] Nothing that bends does so across layers
@@ -57,7 +58,8 @@ Starting points for a 0.4 mm nozzle, 0.45 mm lines and 0.2 mm layers. Your own g
 - [ ] Flat faces have ribs, a curve or a step
 - [ ] Wall and rib sizes are whole numbers of lines
 
-## Fit & Function
+<a id="fit--function"></a>
+## 💻 Fit & Function
 
 - [ ] The board can actually be put in and taken out, with cables attached
 - [ ] Openings are sized for the plug body, and plugs seat fully
@@ -68,7 +70,8 @@ Starting points for a 0.4 mm nozzle, 0.45 mm lines and 0.2 mm layers. Your own g
 - [ ] Warm parts have low inlets and high outlets that a desk or hand won't block
 - [ ] The case can be opened without prying
 
-## Printing
+<a id="printing"></a>
+## 🖨️ Printing
 
 - [ ] Each part has one obvious flat face for the bed
 - [ ] No supports, or I can say exactly why one is worth it
@@ -76,14 +79,16 @@ Starting points for a 0.4 mm nozzle, 0.45 mm lines and 0.2 mm layers. Your own g
 - [ ] Color changes are limited to a few layers
 - [ ] A gauge of the riskiest features printed well on the final printer
 
-## Edges & Feel
+<a id="edges--feel"></a>
+## 🖨️ Edges & Feel
 
 - [ ] No sharp edge anywhere, including inside the rim, ports, vents and countersinks
 - [ ] It feels right as a cardboard or foam mockup
 - [ ] Buttons can be found without looking and won't get pressed in a bag
 - [ ] It does not slide, tip or rattle
 
-## Looks
+<a id="looks"></a>
+## 🖨️ Looks
 
 - [ ] One feature leads, and I can name it
 - [ ] Features share a few common lines
@@ -93,12 +98,21 @@ Starting points for a 0.4 mm nozzle, 0.45 mm lines and 0.2 mm layers. Your own g
 - [ ] The Z seam is on the back or in a corner
 - [ ] I looked at it at real size
 
-## Before You Share It
+<a id="before-you-share-it"></a>
+## 🖨️ Before You Share It
 
 - [ ] Files render cleanly and the units are millimeters
 - [ ] Notes list the printer, filament, layer height, wall count, screws and inserts
 - [ ] Third-party models and libraries are credited and their licenses allow my use
 - [ ] "Print-tested" appears only if someone printed it and wrote down the result
+
+## 📎 See Also
+
+- [Strength & Reinforcement For Printed Enclosures](01-strength-and-reinforcement.md)
+- [Fit & Function: Boards, Ports, Lids & Fasteners](02-fit-and-function.md)
+- [Simple Design, Easy Printing](03-simple-design-easy-printing.md)
+- [Edges, Feel & Handling](04-edges-feel-and-handling.md)
+- [Looks: Proportion, Seams & Finish](05-looks-proportion-and-finish.md)
 
 ---
 

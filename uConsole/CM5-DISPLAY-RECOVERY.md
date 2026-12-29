@@ -12,8 +12,6 @@
 
 </div>
 
----
-
 ## 🎯 Purpose
 
 Help recover a Rex CM5 image that displayed correctly before running `uconsole-cm5-setup.sh`, but now has a rotated
@@ -37,17 +35,16 @@ Restore the image's intended desktop and display configuration without guessing 
 - An Xorg rotation workaround improves orientation but does not restore the desktop.
 - A system without an AIO board received AIO configuration.
 
----
-
 ## 📑 Table Of Contents
 
 - [Findings](#-findings)
-- [Collect evidence](#-collect-evidence)
-- [Recovery decisions](#️-recovery-decisions)
-- [Revised installer](#-revised-installer)
-- [Device validation](#-device-validation)
-- [Reply for affected users](#-reply-for-affected-users)
+- [Collect Evidence](#-collect-evidence)
+- [Recovery Decisions](#️-recovery-decisions)
+- [Revised Installer](#-revised-installer)
+- [Device Validation](#-device-validation)
+- [Reply For Affected Users](#-reply-for-affected-users)
 - [References](#-references)
+- [See Also](#-see-also)
 
 ## 🔎 Findings
 
@@ -74,7 +71,7 @@ operating system in its [repository documentation](https://www.kali.org/docs/gen
 
 **Version correction:** Trixie is **Debian 13**. Verify the reported “Debian 14 Trixie” using `/etc/os-release`. Record the actual kernel using `uname -r`; do not infer it from an older image-thread title. [Debian release information](https://www.debian.org/releases/trixie/)
 
-## 🧾 Collect evidence
+## 🧾 Collect Evidence
 
 Stop rerunning v1.3 and avoid further upgrades while diagnosing. Connect through an already configured SSH
 connection or switch to a text console with `Ctrl+Alt+F3` (an external keyboard may help). If neither works, shut
@@ -138,13 +135,13 @@ desktop. User-journal output may be unavailable on some installations; also insp
 Review logs before sharing: redact usernames, IP addresses, Wi-Fi details, credentials in repository URLs, and
 unrelated private data. Share relevant error lines and package transactions, not an unreviewed full system dump.
 
-## 🛠️ Recovery decisions
+## 🛠️ Recovery Decisions
 
 ![uConsole CM5 display recovery gates from preserving state and checking the exact image to distinguishing desktop-session issues, display rotation and package/boot changes, then device validation](../assets/diagrams/uconsole-cm5-display-diagnostic-recovery.svg)
 
 *Conceptual fault-triage workflow.* The checked [v1.5 CM5 setup script](./scripts/uconsole-cm5-setup.sh) is conservative by default but **does not repair** a previous v1.3 installation. A blank desktop with a pointer and a rotated display may have different causes; only restore known settings for the installed Rex image and validate on actual CM5 hardware.
 
-### 1. Save the current state before changing it
+### 1. Save The Current State Before Changing It
 
 Make a full storage backup if practical, especially before package recovery. A configuration copy alone cannot roll back a package upgrade.
 
@@ -169,7 +166,7 @@ Also back up the affected user's `~/.config` and `~/.dmrc` if present. Newly cre
 state; only a **pre-setup** backup can directly restore the previous configuration. Old script versions did not
 consistently save those files.
 
-### 2. Separate session failure from rotation
+### 2. Separate Session Failure From Rotation
 
 For a blank screen with a cursor, compare the selected session with the session on the original, matching Rex
 image. Check its `.desktop` file and the `Exec=` program. In Labwc, inspect the image's session wrapper and its
@@ -195,7 +192,7 @@ already installed and run in that session. Neither `DSI-1` nor `DSI-2`, nor one 
 First restore the intended session, then configure orientation in the layer that controls it. [wlr-randr
 upstream](https://gitlab.freedesktop.org/emersion/wlr-randr)
 
-### 3. Check for cross-distribution package changes
+### 3. Check For Cross-Distribution Package Changes
 
 On **Debian**, inspect APT source files and the relevant upgrade transaction. Version strings and `apt-cache
 policy` help, but do not reconstruct all historical origins on their own.
@@ -222,7 +219,7 @@ If many core packages changed or no reliable original versions/configuration are
 data and restoring a known-good Rex image is a more predictable recovery path. Confirm the desktop works before
 installing anything else. Keep the affected storage copy/logs for diagnosis. Do not run v1.3 again after reimaging.
 
-### 4. Review boot changes separately
+### 4. Review Boot Changes Separately
 
 For a CM5 without the AIO board, compare `config.txt` and `cmdline.txt` with a pre-setup backup or the **same image
 release**. The old script added an “AIO v2 Board Configuration (CM5)” block and could remove
@@ -238,7 +235,7 @@ Hardware configuration is image/board dependent. The reports do not prove which 
 
 Reboot only after saving work and reviewing changes. Restarting a display manager terminates graphical sessions; it is not required merely to collect diagnostics.
 
-## 🔧 Revised installer
+## 🔧 Revised Installer
 
 The current [v1.5 setup script](./scripts/uconsole-cm5-setup.sh) deliberately reduces automated changes:
 
@@ -276,7 +273,7 @@ v1.3 phases across reboots.
 information before enabling `--install-wifi-dkms`; check that headers match `uname -r`. No Wi-Fi driver replacement
 is needed to diagnose the desktop.
 
-## ✅ Device validation
+## ✅ Device Validation
 
 Software checks cover shell syntax and isolated regressions for defaults, mixed-source rejection, release
 detection, command failures, state handling and dry-run behavior. They do **not** validate CM5 graphics or package
@@ -291,7 +288,7 @@ Before merging/recommending broadly, use spare media or a recoverable image back
 5. On a separate fitted-AIO system, inspect the package simulation, then test `--with-aio` and review package-maintainer changes.
 6. Test native Kali tool installation separately; do not infer Debian or other image compatibility from it.
 
-## 💬 Reply for affected users
+## 💬 Reply For Affected Users
 
 > Thanks for the detailed reports. I found problems in my setup script that could explain this: it can replace the image's desktop session with plain Labwc, add Kali repositories to Debian before an upgrade, and configure AIO hardware even when the board is absent. A rotation-only workaround would not restore missing desktop components.
 >

@@ -21,8 +21,6 @@ No restored system reintroduces the attacker's code, accounts or persistence, an
 - After containment and eradication, when the recovery plan moves from "stop the damage" to "bring services back".
 - When preparing golden images, IaC templates and offline software copies in advance.
 
----
-
 ## 🧱 Trusted Sources
 
 | Layer | Trusted source | Guidance |

@@ -25,8 +25,6 @@ No standing privilege that is not needed, no orphaned accounts after people leav
 - Moving administrators from permanent roles to eligible or time-bound access
 - Creating or reviewing break-glass accounts and their test schedule
 
----
-
 ## 🔄 Joiner, Mover & Leaver
 
 Drive identity changes from one authoritative source (HR system or IdP), not from individual cloud consoles. For each event, record who approved it and keep the provider audit record.

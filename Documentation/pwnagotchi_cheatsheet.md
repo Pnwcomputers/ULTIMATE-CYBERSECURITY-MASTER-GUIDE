@@ -1,11 +1,16 @@
-# Pwnagotchi Fork-Aware Setup & Capture Reference
+# 📦 Pwnagotchi Fork-Aware Setup & Capture Reference
 
 > **Source review: November 11, 2026.** This page compares project documentation;
 > it does not record a firmware build, flash, radio test or hardware test. Check
 > the release-specific documentation before installation because the original
 > project and its forks differ.
 
-## Identify The Project & Hardware First
+## 🎯 Purpose
+
+Give setup, mode, plugin and capture reference for Pwnagotchi and its forks.
+
+<a id="identify-the-project--hardware-first"></a>
+## 🔌 Identify The Project & Hardware First
 
 “Pwnagotchi” refers to multiple software lineages. Their supported boards,
 images, AI behavior, configuration and capture paths are not interchangeable.
@@ -21,7 +26,8 @@ processor family. Select the exact model, image architecture, fork and release
 before flashing. The repository's [device-first firmware references](../firmware-hardware-compatibility.md)
 provide additional selection links.
 
-## Modes & Radio Behavior
+<a id="modes--radio-behavior"></a>
+## 📡 Modes & Radio Behavior
 
 The original project's [usage guide](https://pwnagotchi.ai/usage/) documents
 MANU, AUTO and AI behavior for that lineage: MANU does not capture handshakes;
@@ -35,7 +41,8 @@ selected release's radio settings and mode before use. Only observe networks
 you own or have explicit authorization to assess, and avoid transmitting unless
 the authorization specifically covers it.
 
-## Displays, Plugins & Configuration
+<a id="displays-plugins--configuration"></a>
+## ⚙️ Displays, Plugins & Configuration
 
 Display types, plugin names, settings and configuration paths can vary by
 lineage and release. The original project's
@@ -57,7 +64,8 @@ For a current fork:
 not a Pwnagotchi image or radio stack. A theme does not change the device's
 radio behavior.
 
-## Capture Files & Offline Analysis
+<a id="capture-files--offline-analysis"></a>
+## 🌐 Capture Files & Offline Analysis
 
 The jayofelony README describes captures as **PCAPNG** and lists PMKIDs and
 full or half WPA handshakes among the supported material. Do not assume old
@@ -71,7 +79,8 @@ material must be within the same approved scope. Do not enable automatic
 third-party upload plugins unless the owner has explicitly approved the
 destination and data handling.
 
-## Install, Update & Recover
+<a id="install-update--recover"></a>
+## ♻️ Install, Update & Recover
 
 - Download the image from the chosen project's official release page.
 - Match the image to the exact device and architecture; verify the published
@@ -87,7 +96,8 @@ destination and data handling.
 - If boot or display fails, restore the known-good image and follow the
   version-specific recovery guide before changing more variables.
 
-## Verification Status
+<a id="verification-status"></a>
+## ✅ Verification Status
 
 **Verified: source** means upstream pages were reviewed on the date above.
 No device was flashed and no capture was produced during this review. Any
@@ -95,7 +105,8 @@ hardware or runtime claim requires a dated record of the exact board, image,
 release, configuration and observed result, as described in the
 [Repository Verification Protocol](../Repo-Reports/maintenance/REPOSITORY-VERIFICATION-PROTOCOL.md).
 
-## Defensive Detection, Wireshark & Portable Build Qualification
+<a id="defensive-detection-wireshark--portable-build-qualification"></a>
+## 🚨 Defensive Detection, Wireshark & Portable Build Qualification
 
 Pwnagotchi is not a uniquely identifiable wireless signature: passive 802.11 capture is normally silent, while **some** active firmware modes can generate authentication, association or deauthentication traffic. Do not assume every fork uses the same defaults. FancyGotchi themes **do not** independently enable or disable RF behavior. Match the exact Pi, image, display, USB OTG host and driver before claiming a working build.
 

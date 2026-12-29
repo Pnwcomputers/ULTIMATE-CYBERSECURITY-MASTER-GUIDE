@@ -1,8 +1,10 @@
-# Video, Audio & Peripheral Cabling: HDMI, DisplayPort, Audio, USB & Serial
+# 🖥️ Video, Audio & Peripheral Cabling: HDMI, DisplayPort, Audio, USB & Serial
 
 _Last reviewed: 2026-12-06_
 
 [Cabling Hub](./README.md) · [Copper Network Cabling](./copper-network-cabling.md) · [Power, Signal Loss & Amplification](./power-signal-loss-and-amplification.md) · [Installation Environments](./installation-environments.md)
+
+## 🎯 Purpose
 
 Display, audio and peripheral links fail differently from network links: there is usually no retransmission, so a marginal cable shows up as sparkles, blank screens, hum, crackle or a device that disconnects. The rule is the same as everywhere else in this section: **match the cable to the exact signal mode, and respect the length that mode allows.**
 
@@ -10,7 +12,8 @@ Display, audio and peripheral links fail differently from network links: there i
 
 *An identical plug can carry different signals: an RJ45 can be Ethernet or HDBaseT, and a ¼-inch TRS jack can be balanced mono or unbalanced stereo.*
 
-## Digital Video
+<a id="digital-video"></a>
+## 🔌 Digital Video
 
 ### HDMI Cable Certification Tiers
 
@@ -58,7 +61,8 @@ USB-C is a connector, not a protocol. Video over USB-C is usually **DisplayPort 
 > [!WARNING]
 > An HDBaseT RJ45 port is **not** an Ethernet switch port. Plugging HDBaseT into a switch (or a switch into HDBaseT) will not work and some HDBaseT ports carry power. Label HDBaseT jacks clearly in wall plates.
 
-## Analog Audio
+<a id="analog-audio"></a>
+## 🔌 Analog Audio
 
 | Connector / Cable | Balanced? | Typical Signal | Notes |
 |---|---|---|---|
@@ -99,7 +103,8 @@ Formula: length = (0.05 × impedance) ÷ (2 × Ω per metre). Commercial backgro
 
 An adapter that changes the plug does not convert the signal: AES3 (110 Ω balanced) and S/PDIF (75 Ω unbalanced) need a proper interface between them.
 
-## USB & Thunderbolt Lengths
+<a id="usb--thunderbolt-lengths"></a>
+## 🔌 USB & Thunderbolt Lengths
 
 | Generation | Data Rate | Passive Cable Guidance |
 |---|---|---|
@@ -112,7 +117,8 @@ Sources: [Infineon: USB Type-C cable length guidance](https://community.infineon
 
 Beyond these: active repeater cables, a powered hub at the far end, or USB-over-Cat/fiber extenders. For forensics and untrusted ports, see [USB data blockers and write blockers](../HardwareHacking/CircuitDesign/README.md#omg-cables-usb-data-blockers--forensic-write-blockers).
 
-## Serial, Console & Control Cabling
+<a id="serial-console--control-cabling"></a>
+## 🛡️ Serial, Console & Control Cabling
 
 | Interface | Signal | Typical Reach | Where You Meet It |
 |---|---|---|---|
@@ -129,7 +135,8 @@ Sources: [Campbell Scientific: RS-232 and RS-485 distances](https://s.campbellsc
 > [!CAUTION]
 > **Never connect RS-232 to a TTL UART pin.** RS-232 voltages (up to ±15 V) can destroy 3.3 V logic. Identify the interface and use the right adapter (a 3.3 V USB-UART for debug headers).
 
-## Residential, Commercial & Server-Room Notes
+<a id="residential-commercial--server-room-notes"></a>
+## ☁️ Residential, Commercial & Server-Room Notes
 
 | Setting | Practice |
 |---|---|

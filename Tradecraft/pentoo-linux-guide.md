@@ -1,4 +1,6 @@
-# 🐉 Pentoo Linux — Installation and Penetration-Testing Field Guide
+# 🐉 Pentoo Linux — Installation & Penetration-Testing Field Guide
+
+**⚡ Jump to:** [9. Troubleshooting](#-9-troubleshooting)
 
 > [!CAUTION]
 > **Authorized testing only.** Conduct reconnaissance, vulnerability testing, wireless assessment, and exploitation only against systems explicitly included in a written scope or a controlled lab. A tool being available in Pentoo does not authorize using it. See [LEGAL.md](../LEGAL.md) and [the operational playbooks](../PlayBooks/README.md).
@@ -28,20 +30,20 @@ Move from a clean Pentoo workstation to a reproducible and auditable assessment 
 <a id="contents"></a>
 ## 📑 Table Of Contents
 
-1. [Choose the Pentoo deployment](#1-choose-the-pentoo-deployment)
-2. [Download, verify and boot](#2-download-verify-and-boot)
-3. [Gentoo foundations and updates](#3-gentoo-foundations-and-updates)
-4. [Harden and baseline your workstation](#4-harden-and-baseline-your-workstation)
-5. [Discover Pentoo tools](#5-discover-pentoo-tools)
-6. [Assessment workflow on Pentoo](#6-assessment-workflow-on-pentoo)
-7. [Wireless assessment considerations](#7-wireless-assessment-considerations)
-8. [Evidence and reporting](#8-evidence-and-reporting)
-9. [Troubleshooting](#9-troubleshooting)
-10. [References and related material](#10-references-and-related-material)
+- [1. Choose The Pentoo Deployment](#-1-choose-the-pentoo-deployment)
+- [2. Download, Verify & Boot](#-2-download-verify--boot)
+- [3. Gentoo Foundations & Updates](#-3-gentoo-foundations--updates)
+- [4. Harden & Baseline Your Workstation](#️-4-harden--baseline-your-workstation)
+- [5. Discover Pentoo Tools](#️-5-discover-pentoo-tools)
+- [6. Assessment Workflow On Pentoo](#-6-assessment-workflow-on-pentoo)
+- [7. Wireless Assessment Considerations](#-7-wireless-assessment-considerations)
+- [8. Evidence & Reporting](#-8-evidence--reporting)
+- [9. Troubleshooting](#-9-troubleshooting)
+- [10. References & Related Material](#-10-references--related-material)
+- [See Also](#-see-also)
 
----
-
-## 1. Choose the Pentoo deployment
+<a id="1-choose-the-pentoo-deployment"></a>
+## 📦 1. Choose The Pentoo Deployment
 
 ![Pentoo deployment choice separates a live Core or Full image, a persistent installation and an existing Gentoo host with the Pentoo Portage overlay; all require source validation before supported assessment](../assets/diagrams/pentoo-gentoo-deployment-profile-safety.svg)
 
@@ -60,7 +62,8 @@ The [Pentoo downloads page](https://www.pentoo.ch/downloads/) includes **release
 
 **Virtualization note:** Virtual machines are convenient for general network and web security training. Direct USB wireless-adapter passthrough, monitor mode, packet injection, OpenCL/GPU tools and driver-specific features may work differently or not at all. For wireless field testing, dedicated supported hardware is often more suitable.
 
-## 2. Download, verify and boot
+<a id="2-download-verify-and-boot"></a>
+## ✅ 2. Download, Verify & Boot
 
 1. Select a current build from the [official downloads listing](https://www.pentoo.ch/downloads/) or an official mirror linked there. Identify **Core vs Full**, **amd64 vs x86**, and release type.
 2. Use checksums and signing metadata **provided alongside the exact selected image**. Calculate a local SHA-256 digest and compare it to a **trusted published digest for the same ISO**; do not invent a hard-coded expected value.
@@ -83,11 +86,13 @@ date -u '+%Y-%m-%dT%H:%M:%SZ'
 
 Do not presume a default live-user password or that the Live environment is encrypted. Treat a USB stick as sensitive removable media.
 
-## 3. Gentoo foundations and updates
+<a id="3-gentoo-foundations-and-updates"></a>
+## 📖 3. Gentoo Foundations & Updates
 
 **Important:** Pentoo is **not** an apt/dpkg distribution. Do not use `apt install` or blindly run Kali-focused installers. Verify whether you're using the live session (which may discard changes), an installed Pentoo, or ordinary Gentoo with the Pentoo overlay.
 
-### 3.1 Inspect the profile and repositories
+<a id="31-inspect-the-profile-and-repositories"></a>
+### 3.1 Inspect The Profile & Repositories
 
 ~~~bash
 eselect profile show
@@ -97,7 +102,7 @@ emerge --version
 command -v emerge
 ~~~
 
-### 3.2 Install the Pentoo overlay on *existing Gentoo* only
+### 3.2 Install The Pentoo Overlay On *Existing Gentoo* Only
 
 The overlay's [current README](https://github.com/pentoo/pentoo-overlay#adding-the-overlay) recommends modern **eselect-repository**, replacing old documentation built around `layman`. These commands change system configuration: review first, use a snapshot/backup and run from an appropriately privileged shell.
 
@@ -123,7 +128,7 @@ emerge --pretend --verbose pentoo/pentoo
 > [!WARNING]
 > A full Pentoo metapackage/profile may pull in many packages, kernel choices, unsupported toolchains or package keyword changes. **Do not** switch Gentoo profiles merely to follow this guide. Old Pentoo wiki examples that install via `layman -a pentoo` or hard-code historic profile paths may be stale.
 
-### 3.3 Update installed systems deliberately
+### 3.3 Update Installed Systems Deliberately
 
 ~~~bash
 # Only when network access is approved and the OS is persistent:
@@ -136,7 +141,8 @@ eselect news list
 
 Review the plan, blocked packages, preserved libraries, USE flag changes, kernel/bootloader updates, and rebuild instructions **before confirming**. Do not run unattended system upgrades during an active engagement. Reboot and retest adapters/tools in a maintenance window. See the [Gentoo Handbook](https://wiki.gentoo.org/wiki/Handbook:Main_Page) and Pentoo overlay's current documentation.
 
-## 4. Harden and baseline your workstation
+<a id="4-harden-and-baseline-your-workstation"></a>
+## 🛡️ 4. Harden & Baseline Your Workstation
 
 - Maintain separate lab, assessment and personal identities; do not mix browser sync, client passwords or personal accounts.
 - Apply current security updates **before** collecting engagement evidence.
@@ -163,7 +169,8 @@ chmod 700 "$HOME/pentoo-audits"
 } > "$HOME/pentoo-audits/baseline/workstation.txt"
 ~~~
 
-## 5. Discover Pentoo tools
+<a id="5-discover-pentoo-tools"></a>
+## 🛠️ 5. Discover Pentoo Tools
 
 Pentoo's overlay includes penetration-testing packages across **network analysis, wireless, application testing, forensics, radio, debugging and exploitation**. Tool versions and dependencies vary by ISO, live profile and overlay state; **never claim every Pentoo build has every listed tool installed**.
 
@@ -190,9 +197,10 @@ done
 emerge --search nmap
 ~~~
 
-## 6. Assessment workflow on Pentoo
+<a id="6-assessment-workflow-on-pentoo"></a>
+## 🔄 6. Assessment Workflow On Pentoo
 
-### 6.1 Pre-engagement
+### 6.1 Pre-Engagement
 
 Follow [PNWC's Network Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md) for scoping, asset inventory, approvals, backout plan, evidence and customer report. Create a **case ID** and save a copy of the scope **outside the Git repository**.
 
@@ -208,7 +216,8 @@ date -u '+%Y-%m-%dT%H:%M:%SZ' > "$CASE/logs/start_utc.txt"
 
 Use only a target from your approved list. The reserved **192.0.2.0/24** test network in the example below is a documentation placeholder, not a real scan target; replace it with a reachable asset on your **own isolated lab** or the customer's *authorized* engagement.
 
-### 6.2 Validate network discovery and services
+<a id="62-validate-network-discovery-and-services"></a>
+### 6.2 Validate Network Discovery & Services
 
 ~~~bash
 # Substitute a specific authorized lab IP and document approval FIRST.
@@ -224,7 +233,7 @@ The commented command performs **active** TCP connection and service-version pro
 
 Afterward correlate **confirmed** open ports with asset owners, firewall rules, exposed management services and software versions. A banner alone is not proof of a vulnerability. Use [the network-detection guide](./network-detection.md) to design complementary blue-team validation.
 
-### 6.3 Web assessment (test app, staging or production by authorization)
+### 6.3 Web Assessment (Test App, Staging Or Production By Authorization)
 
 1. Configure the browser to use an authorized intercepting proxy if installed (Burp Suite or ZAP); turn capture off when using unrelated accounts.
 2. Define in-scope hosts, paths, authentication roles, exclusions and test limits.
@@ -241,15 +250,16 @@ curl --help | head -20
 
 Detailed procedures: [Web Application Security Methodology](../WebAppSecurity/methodology.md) and [OWASP Top 10](../WebAppSecurity/owasp-top-10.md).
 
-### 6.4 Evidence-based vulnerability validation
+### 6.4 Evidence-Based Vulnerability Validation
 
 Map a suspected weakness to its prerequisites, affected version/configuration, compensating controls, and potential impact. Prefer non-destructive tests and vendor advisories. Separate **observed facts**, **test-derived evidence**, and **hypotheses**. If exploitation is explicitly authorized, follow a separately approved test plan, avoid persistence, and implement a rollback path. Do not run automated exploitation on production by default.
 
-### 6.5 Blue/purple-team follow-through
+### 6.5 Blue/Purple-Team Follow-Through
 
 Pair confirmed exposures with a defense and detection check: identify expected DNS, flow, IDS, HTTP, authentication, host or EDR signals; verify those logs actually existed during the approved test; record false negatives. Refer to [Incident Response](../IncidentResponse/README.md), [Network Detection](./network-detection.md), and [SIEM](../IncidentResponse/SIEM/README.md).
 
-## 7. Wireless assessment considerations
+<a id="7-wireless-assessment-considerations"></a>
+## 📡 7. Wireless Assessment Considerations
 
 Pentoo is well suited for radio-specific lab and field research, but capabilities depend on physical adapter chipset, firmware, kernel, interface/driver and regulatory domain.
 
@@ -268,7 +278,8 @@ lsusb
 
 Related hardware/tools: [Kismet](../Wardriving/kismet.md), [ESP32 Marauder](../Wardriving/esp32-marauder.md), and [wireless security guide](../Wardriving/README.md).
 
-## 8. Evidence and reporting
+<a id="8-evidence-and-reporting"></a>
+## 🧾 8. Evidence & Reporting
 
 Save native tool outputs plus command, UTC time, tool version, target, authorization scope and analyst annotations. Keep originals unedited, create working derivatives separately and restrict access.
 
@@ -284,7 +295,8 @@ Save native tool outputs plus command, UTC time, tool version, target, authoriza
 
 **Recommended report:** executive summary; scope and exclusions; timeline; tools/versions; assets; findings with severity and validated evidence; defensive controls; prioritized remediation; retest plan; evidence hashes, custody, and limitations. Hashes are necessary for integrity verification but do not alone prove chain of custody.
 
-## 9. Troubleshooting
+<a id="9-troubleshooting"></a>
+## 🩹 9. Troubleshooting
 
 | Problem | Check |
 |---|---|
@@ -295,7 +307,8 @@ Save native tool outputs plus command, UTC time, tool version, target, authoriza
 | Wi-Fi monitor mode unavailable | Verify chipset, USB passthrough, driver, regulatory domain and `iw list`; do not assume all adapters support injection. |
 | The system is unstable after an update | Revisit kernel/module state and preserved libraries; use snapshots/backups and current Gentoo/Pentoo documentation. |
 
-## 10. References and related material
+<a id="10-references-and-related-material"></a>
+## 📚 10. References & Related Material
 
 **Primary sources:** [Pentoo website](https://www.pentoo.ch/) · [Downloads](https://www.pentoo.ch/downloads/) · [Pentoo overlay README](https://github.com/pentoo/pentoo-overlay) · [Pentoo overlay repository](https://github.com/pentoo/pentoo-overlay/tree/master/pentoo) · [Gentoo Handbook](https://wiki.gentoo.org/wiki/Handbook:Main_Page). Historical Pentoo wiki articles may predate the move from layman to eselect-repository.
 
@@ -304,6 +317,14 @@ Save native tool outputs plus command, UTC time, tool version, target, authoriza
 ---
 
 *Pacific Northwest Computers — reviewed against the currently published official project pages on 2026-10-26. Commands are documented examples; hardware-specific installation and engagement-specific test procedures require validation in the actual Pentoo build.*
+
+## 📎 See Also
+
+- [Wireless & Network Security Audit Playbook](../PlayBooks/NetworkAuditPlayBook.md)
+- [Web Application Penetration Testing Methodology](../WebAppSecurity/methodology.md)
+- [OSINT & Threat Intelligence: A Deep Dive](osint-threat-intel.md)
+- [Network Detection & Packet Analysis - Deep Dive](network-detection.md)
+- [OWASP Top 10 - Deep Dive](../WebAppSecurity/owasp-top-10.md)
 
 ---
 

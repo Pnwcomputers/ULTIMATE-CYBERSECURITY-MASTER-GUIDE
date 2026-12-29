@@ -1,8 +1,8 @@
 # ⌨️ OpenSCAD Keyboard & Mouse Cheat Sheet
 
-_Last reviewed: 2026-11-14_
-
 *Part of the [OpenSCAD Design & Prototyping Guide](./README.md) · [CAD & 3D Printing](../README.md) · [ULTIMATE CYBERSECURITY MASTER GUIDE](../../README.md)*
+
+_Last reviewed: 2026-11-14_
 
 **Navigate:** [OpenSCAD Hub](./README.md) · [Fundamentals](./01-fundamentals.md) · [Project Structure](./02-project-structure.md) · [Mockups & Fit Checks](./03-mockups-and-fit-checks.md) · [GPS Cradle Tutorial](./04-tutorial-gps-cradle.md) · [Design for Printing](./05-design-for-printing.md) · **Shortcuts** · [Mechanical Movements](./07-mechanical-movements.md)
 
@@ -17,9 +17,8 @@ The shortcuts worth memorizing, on one printable sheet. Every entry was read fro
 > [!NOTE]
 > **macOS:** Qt shows `Ctrl` shortcuts as **⌘ Cmd**. Laptop function keys may need **Fn**. `F3` (extra Reload key) is not added on macOS. **Windows:** Find & Replace is `Ctrl+Shift+F` instead of `Ctrl+Alt+F`.
 
----
-
-## The Five You Will Use Constantly
+<a id="the-five-you-will-use-constantly"></a>
+## 🔄 The Five You Will Use Constantly
 
 | Key | Action | Why It Matters |
 |---|---|---|
@@ -29,9 +28,8 @@ The shortcuts worth memorizing, on one printable sheet. Every entry was read fro
 | `Ctrl+D` / `Ctrl+Shift+D` | Comment / uncomment | Switch features on and off while debugging. |
 | `Ctrl+Shift+V` | View All | Find the model again after you zoom off into space. |
 
----
-
-## Build & Export
+<a id="build--export"></a>
+## 🛠️ Build & Export
 
 | Shortcut | Action |
 |---|---|
@@ -45,7 +43,8 @@ The shortcuts worth memorizing, on one printable sheet. Every entry was read fro
 > [!TIP]
 > With an external editor, turn on **Design → Automatic Reload and Preview**. Saving in your editor then triggers a preview without touching OpenSCAD.
 
-## Camera Views
+<a id="camera-views"></a>
+## 🕰️ Camera Views
 
 | Shortcut | View |
 |---|---|
@@ -57,7 +56,8 @@ The shortcuts worth memorizing, on one printable sheet. Every entry was read fro
 | `Ctrl+]` / `Ctrl+[` | Zoom in / out |
 | `Ctrl+Shift+V` | View All |
 
-## Display Toggles
+<a id="display-toggles"></a>
+## 🖼️ Display Toggles
 
 | Shortcut | Action | Version |
 |---|---|---|
@@ -69,7 +69,8 @@ The shortcuts worth memorizing, on one printable sheet. Every entry was read fro
 | `F10` | Surfaces display mode | 2021.01 only |
 | `F11` | Wireframe display mode | 2021.01 only |
 
-## Code Editor
+<a id="code-editor"></a>
+## 💻 Code Editor
 
 | Shortcut | Action |
 |---|---|
@@ -84,7 +85,8 @@ The shortcuts worth memorizing, on one printable sheet. Every entry was read fro
 | `Ctrl+Shift+C` | Copy viewport image to the clipboard |
 | `Ctrl+T` | Copy viewport translation (paste into `$vpt` or `--camera`) |
 
-## Find & Navigate
+<a id="find--navigate"></a>
+## 🔍 Find & Navigate
 
 | Shortcut | Action |
 |---|---|
@@ -96,7 +98,8 @@ The shortcuts worth memorizing, on one printable sheet. Every entry was read fro
 | `Ctrl+F2` | Toggle bookmark |
 | `F2` / `Shift+F2` | Next / previous bookmark |
 
-## Files & Tabs
+<a id="files--tabs"></a>
+## 🖨️ Files & Tabs
 
 | Shortcut | Action |
 |---|---|
@@ -106,7 +109,8 @@ The shortcuts worth memorizing, on one printable sheet. Every entry was read fro
 | `Ctrl+Tab` / `Ctrl+Shift+Tab` | Next / previous tab |
 | `Ctrl+Q` | Quit |
 
-## Mouse in the 3D View
+<a id="mouse-in-the-3d-view"></a>
+## 🖨️ Mouse In The 3D View
 
 Default mapping. It is the same in 2021.01 and in the snapshots' default **OpenSCAD** mouse preset; snapshots also offer *OpenSCAD (Mac OS)*, *Blender*, *Fusion* and *Custom* presets in Preferences.
 
@@ -120,7 +124,8 @@ Default mapping. It is the same in 2021.01 and in the snapshots' default **OpenS
 | `Shift` + right/middle drag | Zoom |
 | Double-click on the model | Re-center the view on that point |
 
-## Newer Snapshots Only
+<a id="newer-snapshots-only"></a>
+## 🖨️ Newer Snapshots Only
 
 | Shortcut | Action |
 |---|---|
@@ -129,7 +134,8 @@ Default mapping. It is the same in 2021.01 and in the snapshots' default **OpenS
 | `Ctrl+Alt+Up` / `Ctrl+Alt+Down` | Move line up / down |
 | `Ctrl+J` | Jump To |
 
-## Code Modifiers
+<a id="code-modifiers"></a>
+## 💻 Code Modifiers
 
 Not keyboard shortcuts, but you will type them constantly. Prefix any statement:
 
@@ -140,14 +146,20 @@ Not keyboard shortcuts, but you will type them constantly. Prefix any statement:
 | `!` | Root | Show only this subtree |
 | `*` | Disable | Remove this subtree |
 
----
-
 <a id="sources"></a>
 ## 📚 References
 
 - OpenSCAD 2021.01 source: [menu shortcuts](https://github.com/openscad/openscad/blob/openscad-2021.01/src/MainWindow.ui), [GUI export and render handling](https://github.com/openscad/openscad/blob/openscad-2021.01/src/mainwin.cc), `src/QGLView.cc`
 - OpenSCAD source, `master` as of 2026-11-14: `src/gui/MainWindow.ui`, `src/gui/MainWindow.cc`, `src/gui/QGLView.cc`, `src/core/MouseConfig.h`
 - [OpenSCAD repository](https://github.com/openscad/openscad) · [OpenSCAD Cheat Sheet (language)](https://openscad.org/cheatsheet/)
+
+## 📎 See Also
+
+- [OpenSCAD Fundamentals: Shapes, Transforms & Booleans](01-fundamentals.md)
+- [OpenSCAD Project Structure, Parameters & Libraries](02-project-structure.md)
+- [Mocking Up Hardware & Proving It Fits](03-mockups-and-fit-checks.md)
+- [Tutorial: T-Embed CC1101 Sleeve With GT-U7 GPS Pod](04-tutorial-gps-cradle.md)
+- [Design For 3D Printing: Tolerances, Orientation & Snap Fits](05-design-for-printing.md)
 
 ---
 

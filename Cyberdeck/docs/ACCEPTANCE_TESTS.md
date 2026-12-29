@@ -1,6 +1,10 @@
-# Acceptance & Qualification Matrix
+# ✅ Acceptance & Qualification Matrix
 
 [Cyberdeck Home](../README.md) · [Field Device Qualification](PORTABLE_WIRELESS_FIELD_DEVICES.md#10-readiness-gates--failure-modes) · [Bring-Up Runbook](BUILD_AND_OPERATIONS.md) · [Qualification Record](../templates/QUALIFICATION_RECORD.example.md)
+
+## 🎯 Purpose
+
+Define the manual checks a cyberdeck must pass on owned lab equipment before it is called qualified.
 
 These are manual qualification procedures for owned lab fixtures. No checks below have been performed on physical hardware by this public edition. Software tests qualify only the behaviors they exercise.
 
@@ -33,7 +37,8 @@ Use PASS, FAIL, BLOCKED or NOT TESTED. NOT APPLICABLE requires a reason and revi
 
 For deny tests, an unreachable destination alone is weak evidence: first show that the intended listener is healthy from an allowed path and corroborate enforcement with router/configuration evidence. For an IDS check, independently prove the event reached the sensor before interpreting a missing alert.
 
-## Completion Definitions
+<a id="completion-definitions"></a>
+## 📖 Completion Definitions
 
 ![Qualified Cyberdeck capabilities require an in-scope test, observed evidence, and a passing result for the actual setup](../../assets/diagrams/cyberdeck-qualification-evidence-gate.svg)
 
@@ -45,6 +50,14 @@ as unverified until an observed result supports it. Reassess the affected rows a
 **Private lab ready:** inventory, topology and relevant Q01–Q11 records are complete for the actual build; restore and stop procedures are repeatable. Failures have owners and client connection remains blocked where applicable.
 
 **Private field ready:** the lab gates plus engagement-specific authorization, Q12 for any execution feature, Q13 delivery checks, reviewed report and a documented operating envelope. Repeat affected qualification after firmware, topology, storage, power or execution-policy changes.
+
+## 📎 See Also
+
+- [Portable Wireless & Field Device Operations For The PNWC Cyberdeck](PORTABLE_WIRELESS_FIELD_DEVICES.md)
+- [Build, Bring-Up & Field Operations](BUILD_AND_OPERATIONS.md)
+- [Threat-Intel API Integration Pattern](THREAT_INTEL_INTEGRATION.md)
+- [One-Click Orchestrated Runs & Result-Driven Pivots](ORCHESTRATED_RUNS.md)
+- [Updates, Launchers & Headless Operation](UPDATES_AND_OPERATIONS.md)
 
 ---
 

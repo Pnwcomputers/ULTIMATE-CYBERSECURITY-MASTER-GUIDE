@@ -1,4 +1,4 @@
-# Routing Troubleshooting Playbook
+# 🩹 Routing Troubleshooting Playbook
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,14 +6,19 @@
 
 _Last reviewed: 2026-12-11_
 
-[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
-
-Use this when a destination has no route, the wrong route, a route that comes and goes, or when traffic reaches the destination and the replies do not come back.
+**⚡ Jump to:** [Decision Path](#-decision-path) · [Step By Step](#-step-by-step) · [Commands By Platform](#️-commands-by-platform)
 
 > [!NOTE]
 > Every command in the tables displays state. Nothing here was executed on production devices. Resetting a routing protocol session is never a diagnostic step.
 
-## Decision Path
+[Playbook index](README.md) · [Network CLI library](../README.md) · [Protocol library](../protocols/README.md) · [Field cheat sheet](../cheat-sheet.md)
+
+## 🎯 Purpose
+
+Use this when a destination has no route, the wrong route, a route that comes and goes, or when traffic reaches the destination and the replies do not come back.
+
+<a id="decision-path"></a>
+## 🔀 Decision Path
 
 ```text
 Does the device have a route to the destination?
@@ -30,7 +35,8 @@ Does the device have a route to the destination?
                     yes -> Repeat at the next hop. Then check the route back to the source.
 ```
 
-## Step by Step
+<a id="step-by-step"></a>
+## 🔄 Step By Step
 
 1. **Look up the exact destination**, not the whole table. Note the matching prefix, the protocol that supplied it, the next hop and the outgoing interface.
 2. **Apply longest-prefix match yourself.** A more specific route always wins over a shorter one, whatever the metric. A stray /32 or /25 explains many "the route is there and it still goes the wrong way" cases.
@@ -39,7 +45,8 @@ Does the device have a route to the destination?
 5. **Walk it back.** Look up the original source address from the destination end. Asymmetric paths are legal, and they break stateful firewalls and reverse-path filters.
 6. **If a learned route is missing**, check the protocol neighbor state before anything else, then whether the prefix is in the protocol's own table, then filters.
 
-## Commands by Platform
+<a id="commands-by-platform"></a>
+## ⌨️ Commands By Platform
 
 | Platform | Route Table | OSPF Neighbors | BGP Peers |
 |---|---|---|---|
@@ -63,7 +70,8 @@ Does the device have a route to the destination?
 | [Windows](../windows-networking.md) | `Get-NetRoute`, `route print` | Not applicable | Not applicable |
 | [Proxmox VE](../proxmox-ve.md), a [Linux](../linux-networking.md) host | `ip route show table all` | FRRouting, when SDN uses it | FRRouting, when SDN uses it |
 
-## Reading the Evidence
+<a id="reading-the-evidence"></a>
+## 🧾 Reading The Evidence
 
 | Observation | Likely Cause | Next |
 |---|---|---|
@@ -80,7 +88,8 @@ Does the device have a route to the destination?
 | Route appears and disappears | Flapping link or adjacency, or two routers redistributing into each other | Interface and neighbor logs with timestamps |
 | Route in the routing daemon and not in the kernel | Install failure or a conflicting kernel route | Compare `show ip route` in FRRouting with `ip route show` |
 
-## In a Capture
+<a id="in-a-capture"></a>
+## 🌐 In A Capture
 
 See [OSPF](../protocols/ospf.md) and [BGP](../protocols/bgp.md).
 
@@ -93,7 +102,8 @@ See [OSPF](../protocols/ospf.md) and [BGP](../protocols/bgp.md).
 | `tcp.port == 179 and tcp.flags.syn == 1` | Whether the BGP connection attempt leaves and is answered |
 | `icmp.type == 5` | Redirects, which reveal a router sending hosts to a better next hop |
 
-## Changes That Need Approval
+<a id="changes-that-need-approval"></a>
+## 🆕 Changes That Need Approval
 
 - Adding, removing or changing a static route, redistribution, summarization or route policy.
 - Changing protocol timers, areas, authentication or interface costs.

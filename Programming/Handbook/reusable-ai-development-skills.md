@@ -1,10 +1,15 @@
-# Reusable AI Skills, Prompts & Project Instructions
+# 🤖 Reusable AI Skills, Prompts & Project Instructions
 
 _Last source review: 2026-12-08. Examples are copyable templates, not enabled automation._
 
 [Handbook](README.md) · [Project templates](project-templates.md) · [AI coding setup](../ai-assisted-development.md) · [Multi-agent workflow](multi-agent-development.md)
 
-## Choose the right mechanism
+## 🎯 Purpose
+
+Write AI instructions and skills that can be reused and tested across projects.
+
+<a id="choose-the-right-mechanism"></a>
+## 🔀 Choose The Right Mechanism
 
 | Mechanism | Use | Boundary |
 |---|---|---|
@@ -18,7 +23,8 @@ _Last source review: 2026-12-08. Examples are copyable templates, not enabled au
 
 Codex uses AGENTS.md and documents skills and subagents. Claude Code uses CLAUDE.md and its own skills, settings and subagents. Client-specific discovery paths, precedence, triggers and allowed-tool semantics can differ. Do not copy one client's configuration blindly to another; consult official docs for the installed version. Do not treat instructions or a skill's declared tools as a sandbox.
 
-## Copyable project instructions
+<a id="copyable-project-instructions"></a>
+## 💻 Copyable Project Instructions
 
 Save as AGENTS.md for Codex or adapt to CLAUDE.md for Claude Code in the intended repository. Replace project-specific placeholders:
 
@@ -50,7 +56,8 @@ Save as AGENTS.md for Codex or adapt to CLAUDE.md for Claude Code in the intende
 
 Keep global preferences separate from repository-specific rules. Use nested instructions only according to the client's documented precedence. Avoid duplicating large documentation in every prompt; link relevant reference files.
 
-## Example portable skill
+<a id="example-portable-skill"></a>
+## 🧪 Example Portable Skill
 
 Create a directory named focused-change-review with SKILL.md under the selected client's documented skill directory; start with no executable scripts or external dependencies. Review the file before enabling it.
 
@@ -75,7 +82,8 @@ Escalate missing authorization, sensitive data or destructive operations.
 
 The minimal name/description front matter and Markdown instructions follow the common Agent Skills format. Actual install/discovery behavior varies by client. Add reference material or scripts only when needed; version and review dependencies. A read-only instruction is advisory unless enforced by permissions.
 
-## Prompt library
+<a id="prompt-library"></a>
+## 💻 Prompt Library
 
 | Prompt | Required deliverable |
 |---|---|
@@ -100,7 +108,8 @@ Output: changed files, actual results, skipped checks, unresolved risks.
 Stop: missing authorization, incompatible interfaces, destructive action.
 ~~~
 
-## Test and maintain reusable instructions
+<a id="test-and-maintain-reusable-instructions"></a>
+## 🧪 Test & Maintain Reusable Instructions
 
 Evaluate skills against positive and negative synthetic tasks: does the right skill trigger, avoid unrelated tasks, respect permissions and report actual evidence? Check ambiguous requests, missing files, fake tool instructions and failed tests. Review executable hooks, external MCP servers and any package changes. Pin reviewed dependencies and version changes. Retire stale skills; do not allow automatic release or privilege escalation from a prompt alone.
 

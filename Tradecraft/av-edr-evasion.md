@@ -1,18 +1,22 @@
-# AV/EDR Evasion - Detection & Defense Deep Dive
+# ⚔️ AV/EDR Evasion - Detection & Defense Deep Dive
 
 > [!CAUTION]
 > **Defensive scope:** This guide describes evasion behaviors and detection limits. Routine response follows delegated role and policy; active validation requires a scoped, owner-approved test. Legal consequences depend on conduct and applicable rules. See [LEGAL.md](../LEGAL.md).
 
 ## 🎯 Purpose
+
 AV/EDR evasion techniques reference for blue team and purple team - covering how each evasion technique works, what artifacts it leaves, and how to detect, hunt, and harden against it.
 
 ## ⚙️ Function
+
 Summarizes common evasion behavior patterns, endpoint and network artifacts, detection limitations, hunting ideas, and defensive hardening. Examples focus on indicators and controls rather than bypass implementation.
 
 ## 🏆 Goal
+
 Give defenders a complete technical understanding of evasion techniques so they can tune EDR rules, write detection logic, and understand which controls are effective against which techniques.
 
 ## 📋 When To Use
+
 - Building EDR/AV detection rules for a specific evasion technique
 - Understanding why a payload evaded a specific security control
 - Planning an approved detection-validation exercise with defined scope and cleanup
@@ -22,28 +26,28 @@ Give defenders a complete technical understanding of evasion techniques so they 
 
 ✅ **Quick-reference checklists:** [Defense Evasion / Stealth & Defense Impairment](../Checklists/Defense-Evasion.md) · [AppLocker Bypass](../Checklists/AppLocker.md)
 
----
-
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
 
-1. [EDR Architecture & Detection Layers](#edr-architecture--detection-layers)
-2. [Static Evasion Techniques](#static-evasion-techniques)
-3. [AMSI Tampering and Detection](#amsi-tampering-and-detection)
-4. [ETW Tampering](#etw-tampering)
-5. [API Hook Evasion](#api-hook-evasion)
-6. [Syscall Abuse](#syscall-abuse)
-7. [Process Injection Overview](#process-injection-overview)
-8. [In-Memory Execution](#in-memory-execution)
-9. [Sleep Obfuscation & Memory Evasion](#sleep-obfuscation--memory-evasion)
-10. [Behavioral Evasion Techniques](#behavioral-evasion-techniques)
-11. [Detection Engineering Priorities](#detection-engineering-priorities)
-12. [Defensive Hardening](#defensive-hardening)
-13. [Purple Team Validation](#purple-team-validation)
+- [EDR Architecture & Detection Layers](#️-edr-architecture--detection-layers)
+- [Static Evasion Techniques](#️-static-evasion-techniques)
+- [AMSI Tampering & Detection](#️-amsi-tampering--detection)
+- [ETW Tampering](#️-etw-tampering)
+- [API Hook Evasion](#️-api-hook-evasion)
+- [Syscall Abuse](#️-syscall-abuse)
+- [Process Injection Overview](#️-process-injection-overview)
+- [In-Memory Execution](#️-in-memory-execution)
+- [Sleep Obfuscation & Memory Evasion](#️-sleep-obfuscation--memory-evasion)
+- [Behavioral Evasion Techniques](#️-behavioral-evasion-techniques)
+- [Detection Engineering Priorities](#-detection-engineering-priorities)
+- [Defensive Hardening](#️-defensive-hardening)
+- [Purple Team Validation](#-purple-team-validation)
+- [Analysis Environments & Tooling Reference](#️-analysis-environments--tooling-reference)
+- [References](#-references)
+- [See Also](#-see-also)
 
----
-
-## EDR Architecture & Detection Layers
+<a id="edr-architecture--detection-layers"></a>
+## 🏗️ EDR Architecture & Detection Layers
 
 Understanding where EDR detects is essential to understanding what attackers try to bypass - and therefore what defenders must protect.
 
@@ -76,7 +80,7 @@ flowchart LR
     U --> H
 ```
 
-### How EDR Instruments the Endpoint
+### How EDR Instruments The Endpoint
 
 **User-mode hooks (most common):** The EDR injects a DLL into every process. That DLL overwrites the first few bytes of sensitive Windows API functions in `ntdll.dll` with a jump to the EDR's inspection code. When a process calls `NtCreateThread`, for example, execution is redirected to the EDR before the syscall happens.
 
@@ -86,9 +90,8 @@ flowchart LR
 
 **Minifilter drivers:** EDR kernel drivers intercept file system operations to scan files on read/write/execute.
 
----
-
-## Static Evasion Techniques
+<a id="static-evasion-techniques"></a>
+## ⚔️ Static Evasion Techniques
 
 ### How It Works
 
@@ -157,13 +160,12 @@ rule HighEntropyPESection {
 }
 ```
 
----
-
-## AMSI Tampering and Detection
+<a id="amsi-tampering-and-detection"></a>
+## ⚔️ AMSI Tampering & Detection
 
 AMSI allows supported script hosts to submit content to antimalware providers. Coverage depends on the host, provider, configuration, and health of the endpoint; do not assume every script path is inspected.
 
-### Behavioral indicators
+### Behavioral Indicators
 
 | Pattern | Evidence to correlate |
 |---|---|
@@ -174,7 +176,9 @@ AMSI allows supported script hosts to submit content to antimalware providers. C
 Event ID 4104 is PowerShell Script Block Logging, not an AMSI-specific event and not a complete bypass detector. It may be absent, disabled, incomplete, or tampered with. Treat it as one evidence source and correlate with antimalware-provider events, process creation, memory telemetry, application-control logs, and network activity.
 
 Enable and retain script logging through centrally managed policy, protect the policy and event channel, and verify event collection from representative hosts. Logging improves visibility but does not itself prevent script execution.
-## ETW Tampering
+
+<a id="etw-tampering"></a>
+## ⚔️ ETW Tampering
 
 ### How ETW Works
 
@@ -189,7 +193,7 @@ Event Tracing for Windows is a kernel-level logging infrastructure. ETW provider
 - Sudden absence of expected ETW telemetry from a process that was previously generating it
 - EDRs with kernel-mode sensors observe the memory modification even if user-mode telemetry stops
 
-### Evasion Approach: .NET ETW Disable via Reflection
+### Evasion Approach: .NET ETW Disable Via Reflection
 
 .NET's ETW integration goes through a managed provider. Reflection can access and disable the provider's internal enabled flag, stopping .NET and PowerShell ETW events.
 
@@ -205,9 +209,8 @@ Event Tracing for Windows is a kernel-level logging infrastructure. ETW provider
 
 **Detecting ETW patching:** In-process patches to `EtwEventWrite` are not visible to Sysmon (Event ID 10 records handle opens to other processes, never writes to `ntdll.dll`), so a Sysmon-based Sigma rule cannot catch them. Use EDR memory-integrity telemetry or the Microsoft-Windows-Threat-Intelligence ETW provider (available to PPL-protected anti-malware services), and check the maintained [SigmaHQ rules](https://github.com/SigmaHQ/sigma) for current ETW-tampering detections, such as registry or environment-variable based ETW disabling.
 
----
-
-## API Hook Evasion
+<a id="api-hook-evasion"></a>
+## ⚔️ API Hook Evasion
 
 ### How EDR Hooks Work
 
@@ -257,9 +260,8 @@ level: medium
 
 **Sysmon Event 7 (ImageLoad):** Detect `ntdll.dll` being mapped in unusual contexts outside normal load paths.
 
----
-
-## Syscall Abuse
+<a id="syscall-abuse"></a>
+## ⚔️ Syscall Abuse
 
 ### How It Works
 
@@ -283,15 +285,15 @@ Detection depends on the sensor signals a product collects. A user-mode sensor l
 
 **Defensive implication:** When evaluating EDR products, test specifically for direct/indirect syscall detection - ask vendors for documentation on how they handle this. It's a known gap in many user-mode-first products.
 
----
-
-## Process Injection Overview
+<a id="process-injection-overview"></a>
+## ⚔️ Process Injection Overview
 
 ### What It Is
 
 Process injection places and executes attacker code within another (often legitimate) process's memory space. The goal: run malicious code under a trusted process identity, evading process-based detections and inheriting the target process's permissions.
 
-### Common Injection Variants and Their Artifacts
+<a id="common-injection-variants-and-their-artifacts"></a>
+### Common Injection Variants & Their Artifacts
 
 **Classic VirtualAlloc + WriteProcessMemory + CreateRemoteThread**
 The foundational injection method. Allocates memory in target, writes shellcode, spawns a thread to execute it. Generates the most telemetry and is the most heavily signatured - `CreateRemoteThread` on a foreign process is a loud signal.
@@ -372,9 +374,8 @@ detection:
 level: medium
 ```
 
----
-
-## In-Memory Execution
+<a id="in-memory-execution"></a>
+## 🗄️ In-Memory Execution
 
 ### What It Is
 
@@ -386,7 +387,7 @@ A DLL with its own `ReflectiveLoader` export that maps itself into memory withou
 
 **Detection:** Memory scanners (PE-sieve, Moneta) find PE headers in `MEM_PRIVATE` regions. Sysmon Event 7 won't fire (no `LoadLibrary` call), but module list integrity checking reveals the gap between what's listed and what's in memory.
 
-### .NET Assembly Execution in Memory (execute-assembly)
+### .NET Assembly Execution In Memory (execute-assembly)
 
 .NET assemblies can be loaded and executed entirely from memory by hosting the CLR in a native process. C2 frameworks use this to run post-exploitation tools (Rubeus, Seatbelt, SharpHound) without writing them to disk.
 
@@ -404,11 +405,10 @@ Hosting `System.Management.Automation.dll` in a custom process allows PowerShell
 - AMSI still fires if intact (the DLL still calls AMSI), so Script Block Logging still captures content
 - Behavioral: process making PowerShell-typical API calls with an unexpected image path
 
----
+<a id="sleep-obfuscation--memory-evasion"></a>
+## ⚔️ Sleep Obfuscation & Memory Evasion
 
-## Sleep Obfuscation & Memory Evasion
-
-### The Problem (from Attacker's View)
+### The Problem (From Attacker's View)
 
 When a C2 implant is sleeping between beacons, it sits in memory doing nothing. Memory scanners can scan all executable memory regions, find the shellcode, and match signatures. Sleep obfuscation makes the implant's memory unreadable during sleep.
 
@@ -441,9 +441,8 @@ A sleeping thread's call stack can be inspected by EDRs. If the top frame traces
 
 Sysmon cannot see these protection changes: Event ID 10 records process-handle access, not `VirtualProtect` calls. Hunting for RX → RW → RX transitions needs EDR or ETW telemetry, such as the Microsoft-Windows-Threat-Intelligence provider's protect-virtual-memory events, or memory scanners such as Moneta and PE-sieve (see the Windows Analysis Environment section below).
 
----
-
-## Behavioral Evasion Techniques
+<a id="behavioral-evasion-techniques"></a>
+## ⚔️ Behavioral Evasion Techniques
 
 ### Parent Process Spoofing
 
@@ -527,9 +526,8 @@ detection:
 level: low
 ```
 
----
-
-## Detection Engineering Priorities
+<a id="detection-engineering-priorities"></a>
+## 🚨 Detection Engineering Priorities
 
 ### Coverage Matrix
 
@@ -567,9 +565,8 @@ level: low
 - Unusual parent-child relationships without other indicators
 - Processes with very few loaded modules making network connections
 
----
-
-## Defensive Hardening
+<a id="defensive-hardening"></a>
+## 🛡️ Defensive Hardening
 
 ### EDR Selection Criteria
 
@@ -669,9 +666,8 @@ Recommended configs:
 - [SwiftOnSecurity/sysmon-config](https://github.com/SwiftOnSecurity/sysmon-config)
 - [olafhartong/sysmon-modular](https://github.com/olafhartong/sysmon-modular)
 
----
-
-## Purple Team Validation
+<a id="purple-team-validation"></a>
+## ✅ Purple Team Validation
 
 Validate one detection at a time in a disposable, isolated test environment. Use a written test plan to select and pin a specific test definition, inspect its commands, prerequisites, expected telemetry, and cleanup steps, then obtain owner approval and record stop conditions.
 
@@ -684,7 +680,9 @@ Do not run a broad batch of AMSI bypass, process-injection, obfuscation, or cred
 - Were there false positives or collection gaps?
 - Did cleanup restore the documented baseline?
 - What remediation, owner, and due date were recorded?
-## Analysis Environments & Tooling Reference
+
+<a id="analysis-environments--tooling-reference"></a>
+## 🛠️ Analysis Environments & Tooling Reference
 
 A complete analyst toolkit spans both platforms. The right tool depends on what you're analyzing and where.
 
@@ -1015,7 +1013,7 @@ These run natively on both Windows and Linux:
 
 ---
 
-### Choosing the Right Environment
+### Choosing The Right Environment
 
 ```
 Analyzing a Windows binary?
@@ -1041,10 +1039,9 @@ Memory forensics on acquired dump?
   → Moneta for full process memory sweep (Windows only)
 ```
 
----
-
 <a id="references"></a>
 ## 📚 References
+
 - [Bitdefender: What Is Native API Abuse?](https://techzone.bitdefender.com/en/tech-explainers/what-is-native-api-abuse.html) — syscall-address and call-stack detection signals and their limits.
 - [Elastic: A Taxonomy of Endpoint Security Detection Bypasses](https://www.elastic.co/blog/edr-bypass-taxonomy) — user-mode hooks, kernel callbacks and ETW coverage.
 
@@ -1071,6 +1068,7 @@ Memory forensics on acquired dump?
 
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Tradecraft section index
 - [c2-frameworks.md](c2-frameworks.md) - C2 frameworks that deploy evasion techniques
 - [lolbins-lolbas.md](lolbins-lolbas.md) - LOLBins used to bypass application control

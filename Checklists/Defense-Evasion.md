@@ -1,24 +1,42 @@
-# Process Lineage Detection Validation
+# ✅ Process Lineage Detection Validation
+
+**⚡ Jump to:** [Checklist](#️-checklist)
 
 > [!NOTE]
 > **ATT&CK naming (v19+, April 2026):** the former *Defense Evasion* tactic (TA0005) is now split into **Stealth** (keeps TA0005) and **Defense Impairment** (TA0112). This file keeps its original name and path so existing links work. See [ATT&CK v19 release notes](https://attack.mitre.org/resources/updates/updates-april-2026/).
 _A defensive checklist for reviewing process-lineage telemetry and detection coverage. The linked material is historical context, not an implementation guide._
 
-**Purpose:** Assess whether detection logic relies too heavily on a reported parent-process field, and whether other telemetry can reveal inconsistent process lineage.
+## 🎯 Purpose
 
-**Function:** Review the authorized endpoint's available process-creation sources, field semantics, collection gaps, and rule logic. Parent-process spoofing is one ATT&CK technique; it does not make every process field forgeable in the same way or guarantee evasion.
+Assess whether detection logic relies too heavily on a reported parent-process field, and whether other telemetry can reveal inconsistent process lineage.
 
-**Goal:** Document which telemetry is collected, what behavior the detection covers, and what remains unverified. A missing alert alone does not prove a bypass; validate event collection and rule conditions first.
+## 📋 When To Use
 
-**When & how to use this:** Use for defensive rule review or an approved purple-team exercise in an isolated environment. Prefer vendor-supported simulations or synthetic event data. Correlate process lineage across available ETW, Security 4688, and Sysmon data, accounting for product configuration and version. Do not deploy spoofing code on production endpoints.
+Use for defensive rule review or an approved purple-team exercise in an isolated environment. Prefer vendor-supported simulations or synthetic event data. Correlate process lineage across available ETW, Security 4688, and Sysmon data, accounting for product configuration and version. Do not deploy spoofing code on production endpoints.
 
-#### Related defensive reference: [AV/EDR monitoring and hardening](../Tradecraft/av-edr-evasion.md)
----
+## ☑️ Checklist
+
 |Code     |Technique               |Mitre     |
 |---------|------------------------|----------|
 |DE-001   |[Parent PID Spoofing](https://pentestlab.blog/2020/02/24/parent-pid-spoofing/)|[T1134.004](https://attack.mitre.org/techniques/T1134/004/)|
 
----
+## ⚙️ Function
+
+Review the authorized endpoint's available process-creation sources, field semantics, collection gaps, and rule logic. Parent-process spoofing is one ATT&CK technique; it does not make every process field forgeable in the same way or guarantee evasion.
+
+## 🏆 Goal
+
+Document which telemetry is collected, what behavior the detection covers, and what remains unverified. A missing alert alone does not prove a bypass; validate event collection and rule conditions first.
+
+<a id="related-files"></a>
+## 📎 See Also
+
+<a id="related-defensive-reference-avedr-monitoring-and-hardening"></a>
+
+**Related defensive reference:** [AV/EDR monitoring and hardening](../Tradecraft/av-edr-evasion.md)
+
+- [README.md](README.md) - Checklists section index
+- [Evasion Engineering — Defensive Analysis](../Tradecraft/evasion.md)
 
 <div align="center">
 
@@ -41,10 +59,6 @@ _A defensive checklist for reviewing process-lineage telemetry and detection cov
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
-<a id="related-files"></a>
-## 📎 See Also
-- [README.md](README.md) - Checklists section index
-- [Evasion Engineering — Defensive Analysis](../Tradecraft/evasion.md)
 
 ---
 

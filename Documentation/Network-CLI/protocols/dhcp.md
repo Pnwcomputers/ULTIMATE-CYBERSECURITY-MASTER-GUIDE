@@ -1,4 +1,4 @@
-# DHCP — Dynamic Host Configuration Protocol
+# 🌐 DHCP — Dynamic Host Configuration Protocol
 
 <!-- networking-navigation -->
 [Networking Hub](../../../Networking/README.md) · [Parent Section](README.md)
@@ -6,11 +6,18 @@
 
 _Last reviewed: 2026-12-11_
 
+**⚡ Jump to:** [At A Glance](#-at-a-glance) · [Wireshark Display Filters](#-wireshark-display-filters) · [What To Check](#-what-to-check)
+
 [Protocol library](README.md) · [Network CLI library](../README.md) · [Troubleshooting playbooks](../troubleshooting/README.md) · [Wireshark cheat sheet](../../wireshark-cheatsheet.md)
+
+## 🎯 Purpose
+
+Explain how DHCP hands out addresses and settings, and what to look for in a capture.
 
 Leases addresses and hands out the gateway, resolver and other settings a host needs to start talking.
 
-## At a Glance
+<a id="at-a-glance"></a>
+## ⚡ At A Glance
 
 | Item | DHCPv4 | DHCPv6 |
 |---|---|---|
@@ -20,7 +27,8 @@ Leases addresses and hands out the gateway, resolver and other settings a host n
 | Crossing routers | Needs a relay agent (IP helper) on the client's gateway | Needs a DHCPv6 relay |
 | Standards | RFC 2131, RFC 2132, RFC 3046 (option 82) | RFC 8415 |
 
-## DHCPv4 Message
+<a id="dhcpv4-message"></a>
+## 📌 DHCPv4 Message
 
 ```text
  0                   1                   2                   3
@@ -84,7 +92,8 @@ Client                     Relay (if any)                   Server
 
 Other options seen in most leases: 1 subnet mask, 3 router, 6 DNS servers, 15 domain name, 51 lease time, 54 server identifier, 82 relay agent information.
 
-## Wireshark Display Filters
+<a id="wireshark-display-filters"></a>
+## 🌐 Wireshark Display Filters
 
 Wireshark 3.0 and later name the protocol `dhcp`. Older releases used `bootp`.
 
@@ -104,7 +113,8 @@ Wireshark 3.0 and later name the protocol `dhcp`. Older releases used `bootp`.
 | `dhcpv6` | All DHCPv6 |
 | `dhcpv6.msgtype == 1` | DHCPv6 Solicit |
 
-## What To Check
+<a id="what-to-check"></a>
+## ❓ What To Check
 
 - Discover with no Offer: no server or relay in that VLAN, the scope is exhausted, or DHCP snooping is dropping it. Follow the [DNS and DHCP playbook](../troubleshooting/dns-dhcp.md).
 - Offers from an unexpected source address are a rogue DHCP server. Preserve the capture and treat it as a security event.
@@ -120,6 +130,11 @@ Wireshark 3.0 and later name the protocol `dhcp`. Older releases used `bootp`.
 - [RFC 8415](https://www.rfc-editor.org/rfc/rfc8415)
 - [IANA BOOTP and DHCP parameters](https://www.iana.org/assignments/bootp-dhcp-parameters/bootp-dhcp-parameters.xhtml)
 - [Wireshark DHCP display filter reference](https://www.wireshark.org/docs/dfref/d/dhcp.html)
+
+## 📎 See Also
+
+- [Wireshark Field Cheat Sheet](../../wireshark-cheatsheet.md)
+- [DNS & DHCP Troubleshooting Playbook](../troubleshooting/dns-dhcp.md)
 
 ---
 

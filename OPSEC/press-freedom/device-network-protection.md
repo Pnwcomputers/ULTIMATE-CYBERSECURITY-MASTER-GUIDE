@@ -1,10 +1,17 @@
-# Journalist Device, Mobile, Account and Network Protection
+# 🛡️ Journalist Device, Mobile, Account & Network Protection
 
 _Last reviewed: 2026-11-18 (official Apple and Google platform guidance checked; verify menus and capability against the device and OS release)_
 
+**⚡ Jump to:** [Field Validation Checklist](#-field-validation-checklist)
+
 **Prerequisites:** [Press Freedom and Source Security](./README.md) · [Encrypted Drives](../../Cryptography/encrypted-storage.md) · [Security Keys](../../Cryptography/security-keys-passkeys.md)
 
-## Why endpoints matter
+## 🎯 Purpose
+
+Help journalists protect their computers, phones, accounts and connections.
+
+<a id="why-endpoints-matter"></a>
+## ❓ Why Endpoints Matter
 
 A well-encrypted message is still exposed to someone controlling either endpoint. A reporter's laptop or phone may disclose source identities through contacts, message previews, app backups, location metadata, synchronized photo libraries, browser histories and Wi-Fi association records. Assess **accounts and backups**, not just the phone.
 
@@ -12,7 +19,8 @@ A well-encrypted message is still exposed to someone controlling either endpoint
 
 *Conceptual map: device encryption, secure messaging, account protection, and network routing cover different parts of the workflow. Sync and backups create additional copies that need their own review.*
 
-## Laptop and desktop protection
+<a id="laptop-and-desktop-protection"></a>
+## 🛡️ Laptop & Desktop Protection
 
 ### Windows
 
@@ -33,7 +41,8 @@ A well-encrypted message is still exposed to someone controlling either endpoint
 - Use up-to-date packages, least privilege and a firewall; check remote-access services, mounted network shares, USB automount and SSH keys.
 - For temporary research work, evaluate [Tails](../tails-usb-setup-guide.md); for separated persistent workspaces evaluate [Whonix + Kicksecure](../whonix-kicksecure-usb-guide.md). Neither protects against compromised host hardware or exposed online accounts.
 
-## Android phones
+<a id="android-phones"></a>
+## 🖥️ Android Phones
 
 - Install manufacturer security updates and use a strong PIN or password instead of a short predictable PIN; configure fast auto-lock and keep notifications private on the lock screen.
 - Review **Google account sync**, photo and messaging backups, notification-access permissions, device-administrator apps, accessibility services, sideloading, USB debugging, location and permissions.
@@ -41,14 +50,16 @@ A well-encrypted message is still exposed to someone controlling either endpoint
 - Avoid assuming that manufacturer secure folders, work profiles or second users defeat forensic extraction or coercion. Validate the actual device/OS and attacker model.
 - When a phone is confiscated or searched, treat all signed-in accounts and copied identifiers as potentially exposed and follow the [incident plan](./duress-seizure-response.md).
 
-## iPhone and iPad
+<a id="iphone-and-ipad"></a>
+## 📱 iPhone & iPad
 
 - Enable a strong device passcode and short auto-lock; review iCloud, Photos, Messages, backups, shared albums, Find My, location sharing, lock-screen previews and trusted devices.
 - Apple's **Lockdown Mode** is an optional **anti-spyware attack-surface reduction** mode for people at unusually high risk of targeted attacks: Settings → Privacy & Security → Lockdown Mode, on supported systems. It can limit attachments, calls, links and app functionality; it is **not** a covert or emergency wipe feature.
 - **Temporarily disabling Face ID** is a different action. On supported Face ID iPhones, Apple documents holding Side + either Volume for about two seconds until sliders appear, then pressing Side to lock; the next unlock requires the passcode. See [Apple's Face ID guide](https://support.apple.com/guide/iphone/set-up-face-id-iph6d162927a/ios). Do not assume equivalent steps for every hardware revision.
 - High-risk users should review [Apple Lockdown Mode documentation](https://support.apple.com/en-us/105120) before deployment and test compatibility with necessary reporting tools.
 
-## Account and communication hardening
+<a id="account-and-communication-hardening"></a>
+## 🛡️ Account & Communication Hardening
 
 1. Use phishing-resistant **FIDO2/WebAuthn** where the service supports it, and enroll a second independent security key or recovery method when feasible for email, cloud storage, password managers, code repositories and newsroom identity providers.
 2. Use distinct personal, newsroom and source-contact identities where the reporting threat model requires separation.
@@ -59,7 +70,8 @@ A well-encrypted message is still exposed to someone controlling either endpoint
 
 **Proxy caution:** Do not transmit confidential-source communications, login sessions or documents through unknown public proxies or [Froxy-discovered proxy lists](../proxy-reference-froxy.md). Use vetted privacy tooling and the newsroom's approved threat model; IP masking alone is not source protection.
 
-## Network protections and travel
+<a id="network-protections-and-travel"></a>
+## 🛡️ Network Protections & Travel
 
 - Upgrade router and access-point firmware, disable remote administration unless needed, use WPA2-AES/WPA3 and unique credentials, and place guest/IoT devices on separate networks.
 - Treat public Wi-Fi as untrusted: prefer HTTPS, verify captive-portal addresses and use a trusted VPN where appropriate. **VPN does not guarantee anonymity or secure a compromised device.**
@@ -67,7 +79,8 @@ A well-encrypted message is still exposed to someone controlling either endpoint
 - Carry a **minimal-data travel device** for high-risk assignments when feasible; prepare it before travel and arrange secure access to only what is needed.
 - For field travel, share a check-in plan with someone trusted without placing source or story details into insecure location-sharing services.
 
-## Field validation checklist
+<a id="field-validation-checklist"></a>
+## ✅ Field Validation Checklist
 
 - [ ] Encryption enabled and recovery tested
 - [ ] Restart/shutdown lock state evaluated

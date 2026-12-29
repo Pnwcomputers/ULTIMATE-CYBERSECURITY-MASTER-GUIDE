@@ -9,38 +9,40 @@ _Last reviewed: 2026-11-20 (targeted version and scope review against primary so
 > [section notice](README.md#️-important-notice).
 
 ## 🎯 Purpose
+
 A working reference to the major security control frameworks - what each is, when
 it applies, how it is structured, and how they relate.
 
 ## ⚙️ Function
+
 Covers NIST CSF 2.0, ISO/IEC 27001:2022, SOC 2, PCI DSS 4.0.1, CIS Controls v8.1 (retaining versioned references to v8 where applicable), and
 NIST SP 800-53 / SP 800-171, with versions checked against authoritative sources.
 
 ## 🏆 Goal
+
 Let a reader pick the right framework, understand its structure, and see how a
 single set of technical controls maps across several of them.
 
 ## 📋 When To Use
+
 - Selecting or comparing frameworks
 - Preparing for a SOC 2 examination, an ISO/IEC 27001 certification audit, or PCI DSS validation
 - Mapping technical controls to a framework's requirements
 
----
-
 ## 📑 Table Of Contents
 
-- [NIST Cybersecurity Framework (CSF) 2.0](#nist-cybersecurity-framework-csf-20)
-- [ISO/IEC 27001:2022](#isoiec-270012022)
-- [SOC 2](#soc-2)
-- [PCI DSS 4.0.1](#pci-dss-401)
-- [CIS Controls v8.1](#cis-controls-v81)
-- [NIST SP 800-53 & 800-171](#nist-sp-800-53--800-171)
-- [How They Relate](#how-they-relate)
+- [NIST Cybersecurity Framework (CSF) 2.0](#️-nist-cybersecurity-framework-csf-20)
+- [ISO/IEC 27001:2022](#️-isoiec-270012022)
+- [SOC 2](#️-soc-2)
+- [PCI DSS 4.0.1](#️-pci-dss-401)
+- [CIS Controls v8.1](#️-cis-controls-v81)
+- [NIST SP 800-53 & 800-171](#️-nist-sp-800-53--800-171)
+- [How They Relate](#️-how-they-relate)
 - [Resources](#-resources)
+- [See Also](#-see-also)
 
----
-
-## NIST Cybersecurity Framework (CSF) 2.0
+<a id="nist-cybersecurity-framework-csf-20"></a>
+## 🛡️ NIST Cybersecurity Framework (CSF) 2.0
 
 Released **2024**; the widely used, voluntary, risk-based framework. CSF 2.0's
 headline change is a new **Govern** function, making **six** core functions:
@@ -58,9 +60,8 @@ headline change is a new **Govern** function, making **six** core functions:
 
 Use the **Current Profile** to describe the CSF outcomes the organization achieves or is working toward within a defined scope. Use the **Target Profile** to identify priority outcomes for the same scope. Compare the profiles, prioritize the gaps, and update the profiles as the plan progresses. Tiers can add context about the rigor of risk governance and management. [NIST CSF 2.0, Sections 3.1 and 3.2](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final)
 
----
-
-## ISO/IEC 27001:2022
+<a id="isoiec-270012022"></a>
+## ⚖️ ISO/IEC 27001:2022
 
 The leading **international, certifiable** standard for an Information Security
 Management System (ISMS). The **2022** revision supersedes 2013.
@@ -75,9 +76,8 @@ Management System (ISMS). The **2022** revision supersedes 2013.
   clause 4.1 and whether interested parties have related requirements under clause
   4.2; verify current certification-body guidance in the [ISO amendment](https://www.iso.org/standard/88435.html).
 
----
-
-## SOC 2
+<a id="soc-2"></a>
+## ⚖️ SOC 2
 
 An **attestation report** (not a certification) under the AICPA's **Trust Services
 Criteria** - common for SaaS/service organizations to assure customers.
@@ -87,9 +87,8 @@ Criteria** - common for SaaS/service organizations to assure customers.
 - **Type I** - design assessed as of a specified date; **Type II** - design and operating effectiveness over a specified period. Read the report's actual scope, period, exceptions, and complementary user-entity controls; do not infer them from the label.
 - **Use it for:** demonstrating control effectiveness to customers/partners.
 
----
-
-## PCI DSS 4.0.1
+<a id="pci-dss-401"></a>
+## ⚖️ PCI DSS 4.0.1
 
 **Practical implementation:** [PCI DSS Scoping & Segmentation Field Guide](pci-dss-scoping.md) and [Scope Review Worksheet](pci-scope-review-template.md) describe how to inventory account-data flows, connected-to/security-impacting systems, vendor responsibilities, segmentation evidence and recurring scope confirmation. Use the current PCI SSC standard and confirm acceptance/reporting with the acquirer; the guides do not determine compliance.
 
@@ -105,9 +104,8 @@ PCI DSS addresses entities that store, process, or transmit cardholder/sensitive
   program determines the required validation route; this can be an eligible SAQ or,
   where required, a Report on Compliance (ROC) assessment by a QSA.
 
----
-
-## CIS Controls v8.1
+<a id="cis-controls-v81"></a>
+## 🛡️ CIS Controls v8.1
 
 The current [CIS material](https://www.cisecurity.org/controls) is **v8.1**; retain exact version IDs when using older v8 mappings. The 18 prioritized, prescriptive controls are broken into safeguards and grouped into **Implementation Groups (IG1-IG3)**
 by organizational risk profile and resources. IG2 includes IG1; IG3 includes all safeguards. They are implementation priorities, not certification or maturity scores ([CIS IG guidance](https://www.cisecurity.org/controls/implementation-groups)).
@@ -117,9 +115,8 @@ by organizational risk profile and resources. IG2 includes IG1; IG3 includes all
 - Pairs with the **CIS Benchmarks** (per-technology hardening) referenced in the
   [Cloud](../Cloud/README.md) and endpoint guides.
 
----
-
-## NIST SP 800-53 & 800-171
+<a id="nist-sp-800-53--800-171"></a>
+## ⚖️ NIST SP 800-53 & 800-171
 
 - **SP 800-53 (Rev 5)** - a comprehensive security/privacy **control catalog**, organized into families and used by federal and other organizations. **SP 800-53B** supplies control baselines; selection, tailoring, and assessment are separate tasks ([NIST RMF Select](https://csrc.nist.gov/projects/risk-management/about-rmf/select-step)).
 - **SP 800-171 (Rev 3)** - published requirements for protecting CUI confidentiality in nonfederal systems. A publication superseding an older NIST revision does **not** automatically change the revision incorporated into a contract or CMMC assessment. Check the governing rule, contract clauses, transition dates, and [official CMMC guidance](https://dodcio.defense.gov/CMMC/FAQs/); record the version actually applicable to the assessment.
@@ -128,9 +125,8 @@ by organizational risk profile and resources. IG2 includes IG1; IG3 includes all
 
 See [CMMC](./cmmc.md) for levels, rollout phases and current status.
 
----
-
-## How They Relate
+<a id="how-they-relate"></a>
+## ⚖️ How They Relate
 
 These resources overlap in security objectives, but differ in scope, prescriptiveness, assessment method, and evidence. CSF describes outcomes; it does not prescribe a universal technical checklist. Certification, attestation, contractual validation, and a control catalog are different things. Practical guidance:
 
@@ -153,8 +149,6 @@ These resources overlap in security objectives, but differ in scope, prescriptiv
 
 *Mappings are indicative; use an authoritative crosswalk (NIST OLIR, SCF) for audit work.*
 
----
-
 ## 📚 Resources
 
 - [NIST CSF 2.0 (final)](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final)
@@ -165,10 +159,9 @@ These resources overlap in security objectives, but differ in scope, prescriptiv
 - [NIST SP 800-53 Rev 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) / [SP 800-171](https://csrc.nist.gov/pubs/sp/800/171/r3/final)
 - [NIST OLIR crosswalks](https://csrc.nist.gov/projects/olir)
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - Compliance & GRC section index
 - [regulations.md](regulations.md) - data-protection regulations
 - [../IncidentResponse/SIEM/README.md](../IncidentResponse/SIEM/README.md) - logging/monitoring controls (CSF Detect, PCI Req. 10)

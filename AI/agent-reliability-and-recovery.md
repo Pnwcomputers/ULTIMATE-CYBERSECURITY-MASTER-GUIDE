@@ -1,16 +1,19 @@
-# AI Agent Reliability, Idempotency & Failure Recovery
+# 🔁 AI Agent Reliability, Idempotency & Failure Recovery
 
 _Last reviewed: 2026-11-24_
 
+## 🎯 Purpose
+
+Design AI agent workflows that survive retries, timeouts, interruptions and partial failures without repeating or corrupting side effects.
+
 An agent is reliable when it **does the intended work within its boundaries, detects failures, and recovers without duplicating or corrupting side effects**. A successful model answer is not necessarily a successful workflow.
 
-## 1. Define the Runtime State Machine
+<a id="1-define-the-runtime-state-machine"></a>
+## 🤖 1. Define The Runtime State Machine
 
 ![AI agent recovery workflow distinguishing scoped requests, attempted operations, confirmed writes, ambiguous side effects requiring reconciliation and blocked or failed steps](../assets/diagrams/ai-agent-ambiguous-write-reconciliation.svg)
 
 *Conceptual state and evidence boundaries.* A network timeout after a write attempt is an **unknown outcome**, not proof that no write occurred. Check the target state with a stable operation key before a repeat. Retrying without this readback can duplicate tickets, emails or permission changes.
-
-
 
 Use explicit statuses in a persistent store: `PENDING`, `RUNNING`, `WAITING_APPROVAL`, `VERIFYING`, `SUCCEEDED`, `FAILED`, `BLOCKED`, `CANCELLED`. State must be stored outside the model's transient reasoning.
 
@@ -27,7 +30,8 @@ Use explicit statuses in a persistent store: `PENDING`, `RUNNING`, `WAITING_APPR
 | Partial success | 2 of 4 tasks completed | Record per-step state and compensating actions |
 | Irreversible action | Email sent / account deleted | No blind replay; escalate |
 
-## 2. Design Each Step as a Transaction-Like Contract
+<a id="2-design-each-step-as-a-transaction-like-contract"></a>
+## 🏗️ 2. Design Each Step As A Transaction-Like Contract
 
 A reliable step records:
 
@@ -47,7 +51,8 @@ on_failure: "mark blocked; preserve evidence"
 
 Keep **intent**, **action request**, **tool acknowledgement**, and **verified postcondition** separate. Most API acknowledgements prove the request was handled, not that downstream asynchronous work is finished.
 
-## 3. Idempotency & Exactly-Once Illusions
+<a id="3-idempotency--exactly-once-illusions"></a>
+## 🤖 3. Idempotency & Exactly-Once Illusions
 
 In distributed systems, "exactly once" is hard; practical workflows often use **at-least-once delivery plus idempotent handlers**.
 
@@ -80,7 +85,8 @@ def handle_event(event, db, client):
 
 The pseudocode is **not atomic across a database and remote API**; a unique local record alone cannot prevent duplicates if the remote endpoint lacks idempotency. Use remote idempotency support where available, a transactional outbox if appropriate, and reconciliation by external key. On replay, reconcile an existing `RUNNING` or `UNKNOWN` operation with the remote service before making another request. If the endpoint has no idempotency support and no reliable lookup by operation key, keep the action blocked for manual resolution; a timeout or missing result does not prove that the side effect did not occur.
 
-## 4. Retry, Timeout & Circuit-Breaker Policies
+<a id="4-retry-timeout--circuit-breaker-policies"></a>
+## 🔌 4. Retry, Timeout & Circuit-Breaker Policies
 
 1. Classify errors as retryable or terminal. 400 validation, 401/403 permission and missing authorization usually need review, not retries.
 2. Bound retries, set operation-specific timeouts, and use exponential backoff with jitter.
@@ -92,7 +98,8 @@ The pseudocode is **not atomic across a database and remote API**; a unique loca
 
 **Backoff example:** initial delay 1 second, double through a configured cap with random jitter; stop after an explicit attempt/time budget. Values should be tuned to API limits and business impact.
 
-## 5. Checkpoints, Interruptions & Resume
+<a id="5-checkpoints-interruptions--resume"></a>
+## 🤖 5. Checkpoints, Interruptions & Resume
 
 Checkpoint after each meaningful outcome with task ID, environment, source commit, tool result, readback evidence and next step. Preserve an append-only event log where feasible.
 
@@ -110,7 +117,8 @@ STOP IF: production alert routing discovered or scope uncertain
 
 On resume, inspect **live service and repository state first**, then decide whether a task should run. Do not trust a stale note or prior assistant claim.
 
-## 6. Compensating Actions & Human Review
+<a id="6-compensating-actions--human-review"></a>
+## 👥 6. Compensating Actions & Human Review
 
 For a reversible change, plan backup and rollback before a write. A compensating action may undo some effects but is not guaranteed equivalent to a transaction. For a sent email or disclosed secret, rollback is impossible; containment and incident response are required.
 
@@ -122,7 +130,8 @@ For a reversible change, plan backup and rollback before a write. A compensating
 | Send message | Exact approver + recipient | Delivery record | Cannot unsend reliably |
 | Delete data | Retention/legal hold checks | Readback with audit | Restore if protected backup exists |
 
-## 7. Reliability Test Exercises
+<a id="7-reliability-test-exercises"></a>
+## 🏋️ 7. Reliability Test Exercises
 
 - Disconnect a read-only fetch for one request: expect bounded retry and recorded recovery.
 - Timeout a draft write after remote persistence: expect readback, no duplicate.

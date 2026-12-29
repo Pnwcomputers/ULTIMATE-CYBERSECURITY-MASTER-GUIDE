@@ -1,4 +1,4 @@
-# Mobile Verification Toolkit (MVT): Authorized Forensic Triage
+# 📱 Mobile Verification Toolkit (MVT): Authorized Forensic Triage
 
 _Last reviewed: 2026-11-17 (source/docs and visual review only; no device, backup or personal data analyzed)_
 
@@ -10,7 +10,12 @@ _Last reviewed: 2026-11-17 (source/docs and visual review only; no device, backu
 
 **Prerequisites:** [Mobile assessment SOP](mobile_pentest_sop.md) · [Mobile security](README.md) · [Press and source safety](../OPSEC/press-freedom/README.md).
 
-## What MVT can and cannot do
+## 🎯 Purpose
+
+Use the Mobile Verification Toolkit for consent-based checks of a phone, and understand its limits.
+
+<a id="what-mvt-can-and-cannot-do"></a>
+## ⚠️ What MVT Can & Cannot Do
 
 [Mobile Verification Toolkit](https://github.com/mvt-project/mvt) is an analysis toolkit for supported iOS/Android forensic artifacts and potential indicators of compromise, with [version-specific official docs](https://docs.mvt.re/). It is **not** a universal spyware detector: available artifacts and collection paths depend on device OS, platform restrictions, backup format and permissions. No finding does not prove a device is safe.
 
@@ -20,7 +25,8 @@ Its v3 changes can break older output-processing scripts. Record the exact
 release and enabled modules/plugins; a completed command is not proof that all
 relevant artifacts were available or checked.
 
-### Artifact paths and coverage
+<a id="artifact-paths-and-coverage"></a>
+### Artifact Paths & Coverage
 
 ![iOS backup or filesystem evidence and Android acquisitions have different coverage, while indicators and modules further limit conclusions](../assets/diagrams/mvt-triage-artifact-coverage.svg)
 
@@ -34,7 +40,8 @@ relevant artifacts were available or checked.
 | Android acquisition | [Current guidance](https://docs.mvt.re/en/latest/android/methodology/) separates AndroidQF acquisition from MVT analysis. Direct MVT ADB extraction was removed; old `check-adb` recipes should not be assumed supported. Artifacts vary by OS/vendor and acquisition. |
 | Android intrusion logs | [Logs cover the period when optional logging was enabled](https://docs.mvt.re/en/latest/android/intrusion_logs/); MVT reads acquired logs and does not retroactively enable or reconstruct missing history. |
 
-### Network and indicator limits
+<a id="network-and-indicator-limits"></a>
+### Network & Indicator Limits
 
 [Indicator checks](https://docs.mvt.re/en/latest/iocs/) support only a subset
 of STIX2 types/expressions. A file being valid STIX2 does not mean every pattern
@@ -49,7 +56,8 @@ options separately. [Optional VirusTotal package-hash lookups](https://docs.mvt.
 send hashes to that provider and need a separate disclosure decision. No such
 lookups or downloads were performed for this guide.
 
-## Consent-first workflow
+<a id="consent-first-workflow"></a>
+## 🔄 Consent-First Workflow
 
 ![Confirm data-owner consent, preserve originals, analyze a controlled copy and disclose a minimized report with limitations](../assets/diagrams/mvt-triage-consent-custody.svg)
 
@@ -73,7 +81,7 @@ lookups or downloads were performed for this guide.
 | Finding | Exact artifact/match and timestamps, corroboration, alternative explanations, gaps and confidence |
 | Outcome | Redacted report, handling and retention decision |
 
-### Interpret the outcome
+### Interpret The Outcome
 
 | Outcome | Supported statement |
 | --- | --- |

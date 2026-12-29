@@ -1,17 +1,22 @@
-# AnythingLLM AgentFlow Workflow Examples
+# 🧪 AnythingLLM AgentFlow Workflow Examples
+
+**⚡ Jump to:** [Quick Flow Combinations](#-quick-flow-combinations)
 
 ## 🎯 Purpose
+
 Analyst-run examples for sequencing AnythingLLM AgentFlows during authorized security work. Each external query and active scan needs its own scope, privacy, and provider-use review.
 
 ## ⚙️ Function
+
 Shows how an analyst may hand off minimized results between DomainRecon, authorized email or breach checks, threat-intelligence lookups, vulnerability research, and reporting. It does not assume automatic flow-to-flow execution.
 
 ## 🏆 Goal
+
 Support repeatable analyst-reviewed workflows with explicit scope, source verification, provider disclosure review, and approval before consequential actions.
 
 ## 📋 When To Use
-Planning an analyst-run sequence for an authorized assessment; deciding what data can pass between steps; identifying where a human must verify scope, privacy, and evidence.
 
+Planning an analyst-run sequence for an authorized assessment; deciding what data can pass between steps; identifying where a human must verify scope, privacy, and evidence.
 
 <a id="overview"></a>
 ## 🧭 Overview
@@ -32,9 +37,8 @@ The following custom AgentFlows are referenced in these workflows:
 - **VulnReportGenerator** - Creates professional vulnerability reports
 - **ThreatIntelCheck** - Checks IP/domain reputation against threat intelligence
 
----
-
-## Common Workflow Patterns
+<a id="common-workflow-patterns"></a>
+## 🔄 Common Workflow Patterns
 
 ### 1. Pre-Engagement OSINT
 
@@ -103,9 +107,8 @@ The following custom AgentFlows are referenced in these workflows:
 
 **Output:** An incident investigation summary with corroborated indicators, scope, and uncertainty. A reputation match or model summary alone does not establish threat-actor attribution or impact.
 
----
-
-## Quick Flow Combinations
+<a id="quick-flow-combinations"></a>
+## ⚡ Quick Flow Combinations
 
 ### Analyst-Guided Vulnerability Triage
 **Use Case:** Organize authorized scan evidence and prioritize questions for verification
@@ -180,9 +183,8 @@ Compile into final report
 
 **Output:** A bounded report of collected leads, sources, uncertainties, and unsearched areas.
 
----
-
-## Usage Notes
+<a id="usage-notes"></a>
+## 📝 Usage Notes
 
 ### Best Practices
 
@@ -201,7 +203,7 @@ These workflows can be:
 - **Abbreviated** for time-sensitive tasks
 - **Extended** with additional flows as needed
 
-### Tips for Effective Use
+### Tips For Effective Use
 
 1. **Start broad, narrow down** - Begin with OSINT, then focus on discovered assets
 2. **Prioritize findings** - Use NmapAnalyzer and CVELookup to identify critical issues first
@@ -209,9 +211,8 @@ These workflows can be:
 4. **Verify results** - Cross-reference flow outputs with manual testing
 5. **Iterate as needed** - Loop back through workflows when new information emerges
 
----
-
-## Example Complete Engagement
+<a id="example-complete-engagement"></a>
+## 🧪 Example Complete Engagement
 
 **Scenario:** Illustrative external assessment of a fictional organization; replace placeholders only with assets and accounts listed in written scope.
 
@@ -254,20 +255,22 @@ Client presentation preparation
 **Author:** Pacific Northwest Computers  
 **Purpose:** AnythingLLM AgentFlow workflow reference guide
 
-<a id="related-files"></a>
-## 📎 See Also
-- [README.md](README.md) - AnythingLLM AgentFlow documentation index
-- [flow-domain_recon.md](flow-domain_recon.md) - First flow in the standard recon chain
-- [flow-vulnreport_gen.md](flow-vulnreport_gen.md) - Final output flow for report generation
-- [../ai_prompts.md](../ai_prompts.md) - Prompt patterns used within each flow
-
-## Analyst-Gated Workflow Map
+<a id="analyst-gated-workflow-map"></a>
+## 🖼️ Analyst-Gated Workflow Map
 
 A sequence of flow examples is not automatically an orchestrated workflow. Unless a supported flow-to-flow mechanism is configured and tested in your release, invoke each step under analyst control. Recheck scope and provider disclosure at every handoff.
 
 ![Conceptual workflow: approve scope and data class, query only approved sources, treat results as untrusted, require analyst verification before another flow, and stop when scope, privacy, or evidence checks fail](../../assets/diagrams/anythingllm-analyst-gated-handoffs.svg)
 
 *Conceptual workflow; it does not show a live AnythingLLM deployment or a tested integration.*
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [README.md](README.md) - AnythingLLM AgentFlow documentation index
+- [flow-domain_recon.md](flow-domain_recon.md) - First flow in the standard recon chain
+- [flow-vulnreport_gen.md](flow-vulnreport_gen.md) - Final output flow for report generation
+- [../ai_prompts.md](../ai_prompts.md) - Prompt patterns used within each flow
 
 ---
 

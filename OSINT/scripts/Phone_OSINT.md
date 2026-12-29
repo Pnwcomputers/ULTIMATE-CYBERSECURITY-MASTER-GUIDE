@@ -1,19 +1,23 @@
-# Phone Number OSINT Investigation Script
+# 💻 Phone Number OSINT Investigation Script
 
 **Section index:** [OSINT (Open Source Intelligence) Resources](../README.md)
 
-Script for automated phone number OSINT - carrier lookup, breach history, spam database checks, and reverse lookup URL generation. Supports single numbers, comma-separated lists, or a file of numbers.
-
 ## 🎯 Purpose
+
 Self-contained Bash script for phone-number provider lookups, leak correlation, and manually reviewed search links. Provider line-type data is approximate metadata; it does not establish identity, burner-app use, or fraud. The phone-only counterpart to [Email_OSINT.md](Email_OSINT.md) and [Domain_IP_Recon.md](Domain_IP_Recon.md).
 
+Script for automated phone number OSINT - carrier lookup, breach history, spam database checks, and reverse lookup URL generation. Supports single numbers, comma-separated lists, or a file of numbers.
+
 ## ⚙️ Function
+
 A single bash script accepting one or more phone numbers (or a file), querying multiple carrier-validation APIs for redundancy (since free tiers are rate-limited), correlating against breach/leak databases, and generating ready-to-click reverse-lookup URLs for manual services (Truecaller, etc.) that don't offer a public API.
 
 ## 🏆 Goal
+
 Run authorized provider lookups and organize their returned metadata for human review. A line-type result is not proof of who controls a number or whether it was used fraudulently.
 
 ## 📋 When To Use
+
 - Phone-only investigation step in a scam/fraud case (see `../Playbook/investigation_guide.md`'s Phone Investigation Procedure)
 - Reviewing provider-reported line-type metadata as an uncertain clue; it cannot prove burner-app use, identity, or fraud.
 
@@ -991,8 +995,13 @@ log ""
 log "${GREEN}Investigation completed: $(date)${NC}"
 ```
 
+## 📑 Table Of Contents
+
+- [See Also](#-see-also)
+
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [../Playbook/README.md](../Playbook/README.md) - Playbook that calls this script
 - [Domain_IP_Recon.md](Domain_IP_Recon.md) - Domain investigation script
 - [Email_OSINT.md](Email_OSINT.md) - Email investigation script

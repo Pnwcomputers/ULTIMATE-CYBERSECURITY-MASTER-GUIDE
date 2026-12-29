@@ -1,6 +1,8 @@
-# rtl_433 Passive IoT Telemetry and Detection Lab
+# 🧪 rtl_433 Passive IoT Telemetry & Detection Lab
 
 _Last reviewed: 2026-11-17 (source and visual review; no RF reception performed)_
+
+**⚡ Jump to:** [Controlled Lab Procedure](#-controlled-lab-procedure)
 
 > [!CAUTION]
 > **Receive-only and authorized environment.** Check local laws, privacy
@@ -13,7 +15,12 @@ _Last reviewed: 2026-11-17 (source and visual review; no RF reception performed)
 [Target Frequencies & Protocols](target_frequencies_protocols.md) ·
 [SIEM integrations](../IncidentResponse/SIEM/README.md).
 
-## Project role and hardware fit
+## 🎯 Purpose
+
+Receive and study IoT sensor telemetry passively with rtl_433, and turn it into test data.
+
+<a id="project-role-and-hardware-fit"></a>
+## 👥 Project Role & Hardware Fit
 
 [rtl_433](https://github.com/merbanan/rtl_433) is a receiver/decoder
 for various unlicensed-band device signals; its name is historical and it
@@ -26,7 +33,8 @@ It can decode some wireless sensors and telemetry but cannot decode every
 protocol or encrypted transmission. Observing RF telemetry is **not**
 equivalent to authenticating the sender or confirming malicious activity.
 
-## Controlled lab procedure
+<a id="controlled-lab-procedure"></a>
+## 🧪 Controlled Lab Procedure
 
 ![Receive or file input passes through protocol-specific decoding, normalization and schema validation before reaching a lab collector](../assets/diagrams/rtl433-decoder-to-collector.svg)
 
@@ -59,7 +67,7 @@ equivalent to authenticating the sender or confirming malicious activity.
    observe different protocols and can produce independent false positives.
 
 <a id="tpms-identifiers-and-privacy"></a>
-## TPMS identifiers and privacy
+## 🕶️ TPMS Identifiers & Privacy
 
 Tire Pressure Monitoring System sensors commonly transmit near 315 MHz
 (North America) or 433.92 MHz (Europe). Research on deployed systems found
@@ -83,7 +91,8 @@ rtl_433 -f 315M -F json:tpms-lab.json
 Treat sensor IDs as tracking identifiers: do not correlate them with passing
 vehicles, and alias or remove them before sharing logs or reports.
 
-## Test data shape
+<a id="test-data-shape"></a>
+## 🧪 Test Data Shape
 
 ![An unexpected telemetry event is checked against benign behavior, duplicates and parser changes before independent corroboration](../assets/diagrams/rtl433-alert-evidence-limits.svg)
 
@@ -117,6 +126,14 @@ before building parser contracts. Keep observation time separate from any sensor
 
 **Status:** guide only. No RF data collected, service enabled, decoder
 installed, radio transmissions or client monitoring performed.
+
+## 📎 See Also
+
+- [SubGhz RF Exploration & Protocol Engineering Guide](subghz.md)
+- [Target Frequencies & Protocols (Master List)](target_frequencies_protocols.md)
+- [Kismet: Linux Wireless Surveys & Wardrive Mode](../Wardriving/kismet.md)
+- [Snort: Signature-Based IDS/IPS](../IncidentResponse/IDS&IPS/snort.md)
+- [Software Defined Radio (SDR)](sdr.md)
 
 ---
 

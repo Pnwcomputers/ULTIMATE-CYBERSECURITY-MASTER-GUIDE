@@ -1,14 +1,17 @@
-# AI-Assisted & Self-Hosted Coding Workflows
+# 💻 AI-Assisted & Self-Hosted Coding Workflows
 
 **Advanced developer handbook:** [Local AI coding benchmarks](Handbook/local-ai-coding-benchmarks.md) · [Multi-agent development](Handbook/multi-agent-development.md) · [Reusable AI skills & instructions](Handbook/reusable-ai-development-skills.md).
 
 **Developer handbook:** [Software Engineering & Developer Productivity Handbook](Handbook/README.md) · [Applied reference](Handbook/ai-development-operating-model.md).
 
-Use hosted or local coding assistants while retaining ownership of design, privacy, testing and release decisions.
-
 [Programming Hub](./README.md) · [AI Engineering Resources](../AI/README.md) · [Development Environment](./development-environment.md) · [Testing & Delivery](./testing-and-delivery.md)
 
-## Select A Coding Workflow
+## 🎯 Purpose
+
+Use hosted or local coding assistants while retaining ownership of design, privacy, testing and release decisions.
+
+<a id="select-a-coding-workflow"></a>
+## 💻 Select A Coding Workflow
 
 | Tool / layer | Best fit | Official documentation |
 |---|---|---|
@@ -24,7 +27,8 @@ Use hosted or local coding assistants while retaining ownership of design, priva
 
 The coding agent and model runtime are distinct layers. Local inference does not automatically make an agent offline, private, trustworthy or sandboxed. Check telemetry, network, permissions and fallback configuration.
 
-## Effective Agent Workflow
+<a id="effective-agent-workflow"></a>
+## 🤖 Effective Agent Workflow
 
 Specify goal, affected paths, current behavior, constraints, test commands and acceptance criteria. Ask for a narrow plan for nontrivial changes.
 
@@ -52,13 +56,15 @@ flowchart LR
 
 Select relevant files rather than loading the entire repository. Assign parallel agents disjoint tasks and review integration. Measure net time saved, including review, reruns and debugging, rather than lines generated.
 
-## Instructions, Skills & Tools
+<a id="instructions-skills--tools"></a>
+## 🛠️ Instructions, Skills & Tools
 
 Use [AGENTS.md](https://agents.md/) for supported coding agents to communicate setup, architecture, tests and conventions. Claude Code uses `CLAUDE.md` and its own [settings and skills](https://code.claude.com/docs/en/settings); tool-specific files and precedence vary. Keep instructions short and link deeper procedures. Use reviewed deterministic hooks for checks; begin MCP access read-only. Instructions are not permission enforcement.
 
 Reusable skills and prompts should describe bounded workflows and verification. Plugins and Model Context Protocol (MCP) servers are dependencies: inspect provenance, code and configuration, scope permissions, and require approval for privileged or irreversible operations. Never place credentials in instruction files.
 
-## Self-Hosted Coding Lab
+<a id="self-hosted-coding-lab"></a>
+## 🧪 Self-Hosted Coding Lab
 
 ```text
 Developer / agent (restricted user)
@@ -112,7 +118,8 @@ For shared servers, use an authenticated private gateway, restricted firewall ru
 
 With the corresponding clients installed, Ollama documents `ollama launch opencode` and `ollama launch codex`. Choose a locally installed model explicitly; these integrations can also offer cloud models. Confirm actual routing and tool support. `ollama ps` reports running models and processor/context information. Ollama recommends at least 64k context for coding/agent workflows, but model and hardware limits vary. See [Codex integration](https://docs.ollama.com/integrations/codex), [OpenCode integration](https://docs.ollama.com/integrations/opencode), and [Codex CLI](https://developers.openai.com/codex/cli).
 
-## Hardware & Evaluation
+<a id="hardware--evaluation"></a>
+## 🔌 Hardware & Evaluation
 
 Parameter count, weight quantization, context length, KV cache, runtime overhead and concurrency affect memory. Seven billion parameters at four bits is approximately 3.5 GB of raw weight data before overhead. Actual files and memory usage vary. Benchmark CPU and GPU options on representative tasks instead of assuming a fixed hardware requirement.
 
@@ -128,7 +135,8 @@ Compare models with identical synthetic tasks: passing regression tests, invalid
 
 Quantization can reduce quality. Record model ID, quantization, runtime version and context settings; see [Ollama context length](https://docs.ollama.com/context-length).
 
-## Security Boundaries
+<a id="security-boundaries"></a>
+## ⚠️ Security Boundaries
 
 | Risk | Control |
 |---|---|
@@ -144,8 +152,21 @@ Prompt instructions alone cannot reliably enforce security. Use OS and repositor
 
 A useful first agent exercise is the [offline lifecycle lab](./labs/README.md): ask an agent to explain the invariant, review the code, run the existing tests and propose one additional test without changing behavior. Keep edits in a reviewed worktree and verify the actual test output.
 
+<a id="primary-references"></a>
+## 📚 References
+
+- [Codex workflows](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex)
+- [MCP security documentation](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
+- [OWASP secure coding with AI](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html)
+- [OWASP agent and MCP security](https://owasp.github.io/DevSecOpsGuideline/2-Process/2-2-Develop/2-2-5-AI-Agent-and-MCP-Security/)
+- [OWASP prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
+- [NIST SSDF AI community profile](https://csrc.nist.gov/pubs/sp/800/218/a/final) (foundation-model development scope)
+
+**Verification status (2026-12-07):** Official documentation checked. No local model downloaded, benchmarked or deployed; compatibility, permissions and egress require validation on the target host.
+
 <a id="related-guides"></a>
 ## 📎 See Also
+
 - [Unsloth model training](../AI/unsloth-model-training.md) — fine-tuning versus retrieval, evaluation and export
 - [Hugging Face model acquisition and safety](../AI/hugging-face-guide.md) — inspect artifacts before using them in local coding workflows
 - [Agent Loops, Graphs & Self-Improving Systems](../AI/agent-loops-and-graphs.md)
@@ -167,18 +188,6 @@ A useful first agent exercise is the [offline lifecycle lab](./labs/README.md): 
 - [Homelab](../Homelab/README.md)
 - [Container security](../ContainerSecurity/README.md)
 - [Development techniques](./development-techniques.md)
-
-<a id="primary-references"></a>
-## 📚 References
-
-- [Codex workflows](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex)
-- [MCP security documentation](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
-- [OWASP secure coding with AI](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html)
-- [OWASP agent and MCP security](https://owasp.github.io/DevSecOpsGuideline/2-Process/2-2-Develop/2-2-5-AI-Agent-and-MCP-Security/)
-- [OWASP prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
-- [NIST SSDF AI community profile](https://csrc.nist.gov/pubs/sp/800/218/a/final) (foundation-model development scope)
-
-**Verification status (2026-12-07):** Official documentation checked. No local model downloaded, benchmarked or deployed; compatibility, permissions and egress require validation on the target host.
 
 ---
 

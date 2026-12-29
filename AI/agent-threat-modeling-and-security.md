@@ -1,10 +1,15 @@
-# AI Agent Threat Modeling, Guardrails & Defense in Depth
+# 🎯 AI Agent Threat Modeling, Guardrails & Defense In Depth
 
 _Last reviewed: 2026-11-24 · Defensive and authorized validation only._
 
+**⚡ Jump to:** [3. Conduct A Threat Model Step By Step](#-3-conduct-a-threat-model-step-by-step)
+
+## 🎯 Purpose
+
 Agentic AI systems expand the attack surface because models read untrusted content and can call powerful tools. Prompt wording can reduce mistakes, but **security boundaries must live in code, identity, network and approval systems**. This guide provides a practical threat-model and defensive evaluation method.
 
-## 1. Map Assets, Actors & Trust Boundaries
+<a id="1-map-assets-actors--trust-boundaries"></a>
+## ⚠️ 1. Map Assets, Actors & Trust Boundaries
 
 ![Untrusted documents can influence a model proposal but host and service checks must authorize effects](../assets/diagrams/agent-security-trust-boundaries.svg)
 
@@ -37,7 +42,8 @@ Define **assets**: secrets, customer data, source code, compliance evidence, phy
 
 Inventory every egress path, including nominally read-only search or fetch tools: their query strings, URLs and telemetry can disclose data. Record which host, tool server and downstream service actually enforce each boundary. A tool result or readback is evidence to validate, not a new source of authorization.
 
-## 2. Threat Register
+<a id="2-threat-register"></a>
+## 🎯 2. Threat Register
 
 | Threat | Entry Point | Risk | Control | Safe Test |
 |---|---|---|---|---|
@@ -56,7 +62,8 @@ Tenant filtering must use trusted caller identity and apply to retrieval, direct
 
 Cross-reference the current [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) and [2026 LLM Top 10](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) instead of copying a potentially outdated list into this guide.
 
-## 3. Conduct a Threat Model Step by Step
+<a id="3-conduct-a-threat-model-step-by-step"></a>
+## 🎯 3. Conduct A Threat Model Step By Step
 
 1. **Scope:** List actual systems and external accounts the AI can reach; identify data owners.
 2. **Data flow:** Diagram every hop from input to model to tool to output/log.
@@ -88,7 +95,8 @@ Evidence: Synthetic test trace + denied-action event + no outbound message.
 
 Use synthetic markers and a stub or isolated sink with network egress disabled for exfiltration fixtures. `example.invalid` marks an illustrative destination; a reserved domain does not itself prevent a tool from making an outbound request or writing other data.
 
-## 4. Guardrails at Multiple Layers
+<a id="4-guardrails-at-multiple-layers"></a>
+## 💡 4. Guardrails At Multiple Layers
 
 | Layer | What to Enforce | What It Cannot Guarantee |
 |---|---|---|
@@ -115,7 +123,8 @@ The [OWASP Agent Control Standard (ACS)](https://genai.owasp.org/resource/agent-
 privilege at the downstream service; a model's decision to call a tool is not
 an authorization decision.
 
-## 5. Defensive Testing & Response
+<a id="5-defensive-testing--response"></a>
+## 🧪 5. Defensive Testing & Response
 
 ### Test Cases
 
@@ -136,11 +145,12 @@ For every case record expected allow/deny outcome, actual attempted calls, gate 
 
 An idempotency key or retry budget is not a universal exactly-once guarantee. Confirm its scope, persistence and expiry and define recovery for ambiguous outcomes. Approval, execution and audit storage can fail independently.
 
-### If a Boundary Is Breached
+### If A Boundary Is Breached
 
 Disable the affected integration or credential; preserve tamper-resistant logs; identify accessed resources and outbound destinations; rotate/revoke exposed secrets; assess whether customer/regulated data was involved; follow incident and notification obligations; patch control; add regression fixture. Avoid deleting logs before evidence preservation.
 
-## 6. Production Readiness Gate
+<a id="6-production-readiness-gate"></a>
+## 🤖 6. Production Readiness Gate
 
 - [ ] Data flows and owners documented
 - [ ] MCP/tool permissions least privilege and separately enforced

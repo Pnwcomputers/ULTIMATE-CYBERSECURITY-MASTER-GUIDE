@@ -1,5 +1,7 @@
 # 🦁 Wazuh Deployment Guide
 
+**⚡ Jump to:** [Part 8: Troubleshooting](#-part-8-troubleshooting) · [Quick Reference](#-quick-reference)
+
 **Section index:** [SIEM Deployment Guides](README.md)
 
 **Wireless monitoring integration:** For a practical end-to-end Kismet WIDS → Wazuh agent → custom severity rules → dashboards lab, see the [Kismet + Wazuh Wireless IDS Lab](../IDS%26IPS/kismet-wazuh-wireless-lab.md). It includes example scripts, JSON log paths and correlation tests; a wired VM interface cannot directly capture Wi-Fi management frames. For a complementary nzyme wireless sensor with native webhook forwarding, custom Wazuh rules and shared dashboards, see [nzyme + Wazuh Integration](../IDS%26IPS/nzyme-wazuh-integration.md).
@@ -7,15 +9,19 @@
 **Deception sensor integration:** [OpenCanary/Cowrie/DIY → Wazuh](../HoneyPot/wazuh-honeypot-integration.md) supplies native JSON log sources, custom severity rules and dashboard guidance. Includes [Pi](../HoneyPot/raspberry-pi-honeypot-lab.md), [Proxmox](../HoneyPot/proxmox-vm-honeynet.md), and [ESP32-S3](../HoneyPot/esp32-s3-honeypots.md) deployment options. Correlate with wireless Kismet/nzyme using independent AP/client evidence.
 
 ## 🎯 Purpose
+
 Wazuh SIEM and XDR deployment guide - covering the Wazuh Docker stack, agent deployment across Windows/Linux, verification, and hardening. Vulnerability detection, active response, and compliance modules are Wazuh features this guide does not configure; see the [Wazuh documentation](https://documentation.wazuh.com/current/).
 
 ## ⚙️ Function
+
 Covers the Wazuh 4.14 Docker stack, agent enrollment, log collection and file integrity monitoring (FIM) checks, troubleshooting, and deployment hardening.
 
 ## 🏆 Goal
+
 Deploy Wazuh as a unified SIEM/XDR platform that combines log management, endpoint detection, vulnerability assessment, and compliance monitoring in a single open-source solution.
 
 ## 📋 When To Use
+
 - Building a comprehensive SIEM/XDR stack for a homelab or small organization
 - Needing compliance monitoring (PCI-DSS, CIS, GDPR) alongside threat detection
 - Setting up endpoint agent-based monitoring across mixed Windows/Linux environments
@@ -25,7 +31,23 @@ Deploy Wazuh as a unified SIEM/XDR platform that combines log management, endpoi
 
 This guide covers deploying the Wazuh Manager using Docker and installing agents on Windows and Linux endpoints.
 
----
+## 📑 Table Of Contents
+
+- [Prerequisites](#-prerequisites)
+- [Current Version Selection & Security Architecture (2026-11-28)](#️-current-version-selection--security-architecture-2026-11-28)
+- [Part 1: Preparing The Server](#️-part-1-preparing-the-server)
+- [Part 2: Deploying The Wazuh Manager (Docker)](#-part-2-deploying-the-wazuh-manager-docker)
+- [Part 3: Firewall Configuration](#-part-3-firewall-configuration)
+- [Part 4: Windows Agent Deployment](#️-part-4-windows-agent-deployment)
+- [Part 5: Linux Agent Deployment](#-part-5-linux-agent-deployment)
+- [Part 6: Verification & Testing](#-part-6-verification--testing)
+- [Part 7: Common Configuration Tasks](#-part-7-common-configuration-tasks)
+- [Part 8: Troubleshooting](#-part-8-troubleshooting)
+- [Part 9: Security Hardening](#️-part-9-security-hardening)
+- [Additional Resources](#-additional-resources)
+- [Quick Reference](#-quick-reference)
+- [Data Flow & Trust Boundaries](#️-data-flow--trust-boundaries)
+- [See Also](#-see-also)
 
 ## 🧰 Prerequisites
 
@@ -58,9 +80,8 @@ The [pinned Compose file](https://github.com/wazuh/wazuh-docker/blob/v4.14.11/si
 | 9200 | TCP | Indexer API. Keep on the Compose network for the example. |
 | 514 | UDP | Optional Syslog collector. Remove the host mapping when unused. |
 
----
-
-## Current Version Selection & Security Architecture (2026-11-28)
+<a id="current-version-selection--security-architecture-2026-11-28"></a>
+## 🏗️ Current Version Selection & Security Architecture (2026-11-28)
 
 The existing installation walkthrough provides a **Docker-oriented Wazuh 4.x deployment reference**. Official [Wazuh 4.x release notes](https://documentation.wazuh.com/current/release-notes/index-4x.html) list **4.14.11 (2026-11-25)**; Wazuh **5.0 prereleases** have appeared but are **not interchangeable** with 4.x manager/agent rules, configuration or container layouts. Pin a tested release family and image tags rather than mixing `latest` packages. Confirm the actual stable status before any new installation.
 
@@ -130,9 +151,9 @@ Verify permitted logs reach the agent, manager and dashboard *separately*. Use [
 
 **Full companion guides:** [NetAlertX](../../Documentation/netalertx-device-discovery-monitoring.md), [Snort 3](../IDS%26IPS/snort.md), [nzyme](../IDS%26IPS/nzyme_wids.md), [Wireshark Casework](../../Documentation/wireshark-defensive-investigations.md), [Segmentation & SPAN](../../Documentation/network-segmentation-dmz-acl-vlan.md).
 
-## 🛠️ Part 1: Preparing the Server
+## 🛠️ Part 1: Preparing The Server
 
-### Step 1.1: Prepare the host
+### Step 1.1: Prepare The Host
 
 Apply the host's approved security updates and record its kernel and architecture. On Windows with Docker Desktop, use the WSL 2 backend.
 
@@ -147,14 +168,12 @@ docker --version
 docker compose version
 ```
 
----
-
-## 🚀 Part 2: Deploying the Wazuh Manager (Docker)
+## 🚀 Part 2: Deploying The Wazuh Manager (Docker)
 
 > [!NOTE]
 > This guide pins the single-node Docker example to Wazuh `4.14.11`, with matching agent packages, using the [official Docker tag](https://github.com/wazuh/wazuh-docker/tree/v4.14.11/single-node). Check the [official release list](https://github.com/wazuh/wazuh/releases) and [Docker deployment requirements](https://documentation.wazuh.com/4.14/deployment-options/docker/wazuh-container.html) before deploying; newer releases can change compose files and defaults. Treat prereleases as evaluation builds.
 
-### Step 2.1: Clone the Wazuh Docker Repository
+### Step 2.1: Clone The Wazuh Docker Repository
 
 ```bash
 git clone https://github.com/wazuh/wazuh-docker.git --branch v4.14.11 --single-branch
@@ -181,7 +200,7 @@ docker compose -f generate-indexer-certs.yml run --rm generator
 
 The generator writes certificates and private keys under `config/wazuh_indexer_ssl_certs/`. Keep those files private and retain the CA separately from the Compose checkout.
 
-### Step 2.4: Start the Wazuh Stack
+### Step 2.4: Start The Wazuh Stack
 
 Before starting the stack, apply the [port restrictions below](#-part-3-firewall-configuration) and prepare the [release-specific credential changes](https://documentation.wazuh.com/4.14/deployment-options/docker/changing-default-password.html). Start on an isolated host that is reachable only by the administrator during setup.
 
@@ -189,7 +208,7 @@ Before starting the stack, apply the [port restrictions below](#-part-3-firewall
 docker compose config --quiet && docker compose up -d
 ```
 
-### Step 2.5: Verify the services
+### Step 2.5: Verify The Services
 
 ```bash
 docker compose ps
@@ -198,7 +217,7 @@ docker compose logs --tail=80 wazuh.manager wazuh.indexer wazuh.dashboard
 
 Look for the `wazuh.manager`, `wazuh.indexer` and `wazuh.dashboard` services. Container names depend on the Compose project name. Confirm that the dashboard starts and can reach both the indexer and manager API. Check logs for initialization errors, failed authentication, or certificate errors. A running container alone only confirms that its process started.
 
-### Step 2.6: Access the Dashboard
+### Step 2.6: Access The Dashboard
 
 Open your browser and navigate to:
 
@@ -208,15 +227,11 @@ https://<SERVER-IP>
 
 **Bootstrap credentials:** Use the credentials generated or documented for the exact Wazuh release and installation method; do not reuse a sample password. Rotate them before making the dashboard reachable beyond the isolated setup host, then store them in the approved secrets manager. The dashboard and API should be restricted to an administrative VPN/subnet.
 
----
-
 ## 🔥 Part 3: Firewall Configuration
 
 Before running Compose, remove unused host port publications and bind necessary ports to the intended host addresses. Keep indexer traffic on the Compose network. Limit dashboard access to the administrator network and agent traffic to approved endpoint networks. Apply the same scope at the upstream network firewall.
 
 On Linux, [Docker's published-port rules](https://docs.docker.com/engine/network/packet-filtering-firewalls/) can bypass UFW intake rules. Apply restrictions at a control point that sees forwarded container traffic, and verify both allowed and denied paths using approved administrative test hosts. Keep console access for firewall recovery.
-
----
 
 ## 🖥️ Part 4: Windows Agent Deployment
 
@@ -231,7 +246,7 @@ On Linux, [Docker's published-port rules](https://docs.docker.com/engine/network
 
 ### Method 2: Manual Installation
 
-#### Step 4.1: Download the Agent
+#### Step 4.1: Download The Agent
 
 Download from an elevated PowerShell prompt. Before installation, compare the downloaded MSI's SHA-512 hash with the pinned package entry in the [official Wazuh package list](https://documentation.wazuh.com/current/installation-guide/packages-list.html#wazuh-agent); stop if it differs.
 
@@ -241,7 +256,7 @@ Invoke-WebRequest -Uri 'https://packages.wazuh.com/4.x/windows/wazuh-agent-4.14.
 Get-FileHash -LiteralPath $wazuhAgentMsi -Algorithm SHA512
 ```
 
-#### Step 4.2: Install with Configuration
+#### Step 4.2: Install With Configuration
 
 ```powershell
 $wazuhInstallArgs = '/i "{0}" /qn /norestart WAZUH_MANAGER="<MANAGER-IP>" WAZUH_REGISTRATION_SERVER="<MANAGER-IP>" WAZUH_AGENT_NAME="<HOSTNAME>"' -f $wazuhAgentMsi
@@ -251,7 +266,7 @@ $wazuhInstall.ExitCode
 
 Use the same elevated PowerShell session after verifying the hash. Replace `<MANAGER-IP>` with the manager address and `<HOSTNAME>` with a unique agent name. Exit code `0` means success. Follow the endpoint restart policy if Windows Installer returns `3010` (success, restart required). Investigate other exit codes before enabling the service.
 
-#### Step 4.3: Start the Wazuh Service
+#### Step 4.3: Start The Wazuh Service
 
 ```powershell
 NET START WazuhSvc
@@ -271,15 +286,13 @@ Get-Service WazuhSvc
 | Configuration File | `C:\Program Files (x86)\ossec-agent\ossec.conf` |
 | Log File | `C:\Program Files (x86)\ossec-agent\ossec.log` |
 
----
-
 ## 🐧 Part 5: Linux Agent Deployment
 
-### Step 5.1: Add the Wazuh Repository
+### Step 5.1: Add The Wazuh Repository
 
 Use the signed package repository for the endpoint's distribution. Follow the repository setup in the [Wazuh 4.14 Linux agent documentation](https://documentation.wazuh.com/4.14/installation-guide/wazuh-agent/wazuh-agent-package-linux.html). Use the package version shown below on supported Debian/Ubuntu or DNF-based systems once the repository is configured.
 
-### Step 5.2: Install the Agent
+### Step 5.2: Install The Agent
 
 **Debian/Ubuntu:**
 
@@ -293,7 +306,8 @@ sudo WAZUH_MANAGER="<MANAGER-IP>" apt install -y wazuh-agent=4.14.11-1
 sudo WAZUH_MANAGER="<MANAGER-IP>" dnf install wazuh-agent-4.14.11-1
 ```
 
-### Step 5.3: Enable and Start the Service
+<a id="step-53-enable-and-start-the-service"></a>
+### Step 5.3: Enable & Start The Service
 
 ```bash
 sudo systemctl daemon-reload
@@ -314,17 +328,16 @@ systemctl status wazuh-agent
 | Configuration File | `/var/ossec/etc/ossec.conf` |
 | Log File | `/var/ossec/logs/ossec.log` |
 
----
+<a id="-part-6-verification-and-testing"></a>
+## 🔍 Part 6: Verification & Testing
 
-## 🔍 Part 6: Verification and Testing
-
-### Check Agent Status in Dashboard
+### Check Agent Status In Dashboard
 
 1. Log into the Wazuh Dashboard
 2. Navigate to **Agents**
 3. Verify your agent appears with status **Active**
 
-### Generate a Test Alert
+### Generate A Test Alert
 
 On the Windows agent, trigger a test alert by creating a test file:
 
@@ -343,11 +356,9 @@ logger -t wazuh-smoke-test "Synthetic log-pipeline validation"
 
 Check the configured collection path for the test file or log message. Raw events are searchable only when the corresponding archiving and indexing are enabled. After recording the FIM result, remove the temporary file you created with `Remove-Item -LiteralPath $wazuhSmokePath`. Use the [synthetic-rule validation procedure](../../Documentation/WAZUH-SYNTHETIC-RULE-VALIDATION.md) to verify alert logic and delivery.
 
----
-
 ## 🔧 Part 7: Common Configuration Tasks
 
-### Changing the Admin Password
+### Changing The Admin Password
 
 Use the [Wazuh 4.14 Docker password rotation procedure](https://documentation.wazuh.com/4.14/deployment-options/docker/changing-default-password.html). Keep indexer-user credentials, credentials used by dependent services, and manager API user credentials synchronized with the deployed configuration. Verify dashboard sign-in and inter-service authentication after each change.
 
@@ -368,8 +379,6 @@ Edit the `ossec.conf` file on the agent to customize:
 - Active response settings
 
 After changes, restart the agent service.
-
----
 
 ## ❗ Part 8: Troubleshooting
 
@@ -412,11 +421,9 @@ docker compose logs wazuh.dashboard
 docker compose restart
 ```
 
-### Re-enrolling an Agent
+### Re-Enrolling An Agent
 
 Diagnose connectivity, duplicate identity and certificate errors with the [Wazuh enrollment troubleshooting guidance](https://documentation.wazuh.com/4.14/user-manual/agent/agent-enrollment/troubleshooting.html). Before changing an agent's identity, preserve the existing endpoint and manager records in restricted storage and plan the association with historical alerts. Use the enrollment procedure for the diagnosed condition and verify that the endpoint reconnects under the intended identity.
-
----
 
 ## 🛡️ Part 9: Security Hardening
 
@@ -436,16 +443,12 @@ Keep the API on the internal Compose network for dashboard use. If an approved A
 
 Select a supported target release. Review [Wazuh's Docker upgrade instructions](https://documentation.wazuh.com/4.14/deployment-options/docker/upgrading-wazuh-docker.html), take a recoverable backup and stage the target release's Compose and configuration changes together. Pulling existing pinned tags retrieves those same versions. Verify agent connectivity, indexing, dashboard access and restore readiness before closing the change.
 
----
-
 ## 📚 Additional Resources
 
 - [Wazuh Documentation](https://documentation.wazuh.com/)
 - [Wazuh GitHub Repository](https://github.com/wazuh/wazuh)
 - [Wazuh Ruleset](https://github.com/wazuh/wazuh/tree/main/ruleset) *(the standalone `wazuh-ruleset` repo is archived; rules now ship in the main repo)*
 - [Wazuh Slack Community](https://wazuh.com/community/join-us-on-slack/)
-
----
 
 <a id="️-quick-reference"></a>
 ## ⚡ Quick Reference
@@ -471,17 +474,8 @@ Select a supported target release. Review [Wazuh's Docker upgrade instructions](
 
 *Part of the Incident Response & Log Aggregation Branch*
 
-<a id="related-files"></a>
-## 📎 See Also
-- [../README.md](../README.md) - IncidentResponse section index
-- [elk_stack.md](elk_stack.md) - separate Elastic Stack deployment reference
-- [splunk.md](splunk.md) - Splunk as Wazuh SIEM alternative
-- [graylog.md](graylog.md) - Graylog alternative
-- [../Endpoint-Visibility/Windows/sysmon.md](../Endpoint-Visibility/Windows/sysmon.md) - Sysmon data source for Wazuh agents
-- [Fail2Ban: Log-Triggered Automatic Banning](../IDS%26IPS/fail2ban.md)
-- [Unified Network Visibility: Wazuh, Snort 3, nzyme, NetAlertX, Kismet & Wireshark](../IDS%26IPS/unified-network-visibility-architecture.md)
-
-## Data Flow & Trust Boundaries
+<a id="data-flow--trust-boundaries"></a>
+## ⚠️ Data Flow & Trust Boundaries
 
 This logical view shows the three components on one Docker host in the example named `single-node` by the Wazuh Docker repository. Restrict enrollment, agent, API, and dashboard access to their intended endpoint or administrator networks, and use the release-specific TLS configuration.
 
@@ -506,6 +500,17 @@ flowchart LR
     G[Untrusted networks] -. blocked .-> D
     G -. blocked .-> E
 ```
+
+<a id="related-files"></a>
+## 📎 See Also
+
+- [../README.md](../README.md) - IncidentResponse section index
+- [elk_stack.md](elk_stack.md) - separate Elastic Stack deployment reference
+- [splunk.md](splunk.md) - Splunk as Wazuh SIEM alternative
+- [graylog.md](graylog.md) - Graylog alternative
+- [../Endpoint-Visibility/Windows/sysmon.md](../Endpoint-Visibility/Windows/sysmon.md) - Sysmon data source for Wazuh agents
+- [Fail2Ban: Log-Triggered Automatic Banning](../IDS%26IPS/fail2ban.md)
+- [Unified Network Visibility: Wazuh, Snort 3, nzyme, NetAlertX, Kismet & Wireshark](../IDS%26IPS/unified-network-visibility-architecture.md)
 
 ---
 

@@ -1,8 +1,15 @@
-# Historical Tool Verification & Lineage
+# ✅ Historical Tool Verification & Lineage
 
 _Reviewed: 2026-12-16. Source verification of named tools and documented lineages, not a full-text extraction or compatibility test._
 
-## Evidence Register
+**⚡ Jump to:** [Source Verification Checklist](#-source-verification-checklist)
+
+## 🎯 Purpose
+
+Record what could be confirmed about the historical tools in the series, and point to a suitable modern tool.
+
+<a id="evidence-register"></a>
+## 🧾 Evidence Register
 
 | Tool / technology | Historical evidence and date | Relationship to modern tools | Book occurrence |
 |---|---|---|---|
@@ -17,7 +24,8 @@ _Reviewed: 2026-12-16. Source verification of named tools and documented lineage
 
 The Kaminsky site is a reconstructed historical archive; its [about page](https://www.dankaminsky.org/page/about) explains why the original domain is no longer authoritative. Use the archived announcement as historical evidence, not as a software download or security recommendation. No legacy binaries were acquired or run. A release date establishes that a tool existed, not that a fictional character used that release.
 
-## Select a Modern Tool by Required Evidence
+<a id="select-a-modern-tool-by-required-evidence"></a>
+## 🧾 Select A Modern Tool By Required Evidence
 
 | Task | Appropriate study route | Limitations |
 |---|---|---|
@@ -29,7 +37,8 @@ The Kaminsky site is a reconstructed historical archive; its [about page](https:
 
 Use the [modern tool catalog](./tools-and-technologies.md) for additional categories. Tool-specific versions, maintenance status and output must be recorded at execution time; this review establishes documented history and purpose only.
 
-## Source Verification Checklist
+<a id="source-verification-checklist"></a>
+## ✅ Source Verification Checklist
 
 Record source URL, publisher/author, source date, review date, locator, exact claim in your own words, relationship type (same project / functional alternative / protocol topic), book-occurrence evidence, observed version and test status. Mark unsupported claims unknown. Do not equate public source-code availability with safety or present maintenance.
 

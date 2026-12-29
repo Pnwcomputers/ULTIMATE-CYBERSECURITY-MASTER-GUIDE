@@ -1,4 +1,4 @@
-# Medium Networks — Architecture & Configuration Profiles
+# 🏢 Medium Networks — Architecture & Configuration Profiles
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
@@ -6,18 +6,23 @@
 
 _Reviewed: 2026-12-15. Design references reviewed; examples are illustrative and not executed on hardware._
 
-[Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Segmentation](../network-segmentation-dmz-acl-vlan.md)
-
-Illustrative 50–300 users or several sites. A medium warehouse or school can have many more devices than staff. The four examples are representative, not a measured popularity ranking. Adapt addressing, port counts, performance and support to your actual site.
-
 > [!CAUTION]
 > Use an approved change window, local recovery access, known-good backups and staged tests. The diagrams show logical connectivity, not exact ports or guaranteed failure coverage. Never connect parallel Ethernet links without compatible loop prevention or aggregation.
+
+[Architecture handbook](./README.md) · [WAN/5G & HA](../redundant-network-architecture.md) · [Segmentation](../network-segmentation-dmz-acl-vlan.md)
+
+## 🎯 Purpose
+
+Compare network designs for roughly 50 to 300 users or several sites.
+
+Illustrative 50–300 users or several sites. A medium warehouse or school can have many more devices than staff. The four examples are representative, not a measured popularity ranking. Adapt addressing, port counts, performance and support to your actual site.
 
 ![Four medium networks topology examples: Single-Site Collapsed Core, Multi-Branch SMB, School / Clinic / Multi-Wing, Warehouse / Light Industrial](../../assets/diagrams/network-architecture-medium.svg)
 
 The accompanying text is authoritative for trust boundaries, supported mechanisms and failure behavior. Blue lines are logical connectivity; the zero-trust panel also uses dashed logical policy relationships. An edge is not permission to communicate.
 
-## 1. Single-Site Collapsed Core
+<a id="1-single-site-collapsed-core"></a>
+## 📌 1. Single-Site Collapsed Core
 
 **Where & why:** Professional offices with multiple access closets; two-tier hierarchical design simplifies growth.
 
@@ -29,7 +34,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Test primary WAN, firewall and each uplink failure; verify STP or routing state, DHCP relay, voice calls, deny rules and PoE headroom.
 
-## 2. Multi-Branch SMB
+<a id="2-multi-branch-smb"></a>
+## 🌐 2. Multi-Branch SMB
 
 **Where & why:** Two to ten illustrative sites, regional business or multiple professional offices; hub-and-spoke or SD-WAN.
 
@@ -41,7 +47,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Test WAN/tunnel/hub failures, route advertisements, DNS resolution, local breakout and forbidden branch-to-branch traffic.
 
-## 3. School / Clinic / Multi-Wing
+<a id="3-school--clinic--multi-wing"></a>
+## 📌 3. School / Clinic / Multi-Wing
 
 **Where & why:** Schools, outpatient clinics and multi-suite facilities; wireless-heavy two-tier design.
 
@@ -53,7 +60,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Validate roaming and capacity during busy periods, guest isolation, authentication fallback, printer exceptions, voice, and closet outage impact.
 
-## 4. Warehouse / Light Industrial
+<a id="4-warehouse--light-industrial"></a>
+## 🔄 4. Warehouse / Light Industrial
 
 **Where & why:** Warehouses, distribution and light manufacturing; mixed IT/operational technology (OT) zones.
 
@@ -65,7 +73,8 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 
 **Acceptance & failure checks:** Validate inventory transactions, scanner roaming, controlled zone communication and approved recovery with operations staff; never interrupt safety-critical equipment for a generic test.
 
-## Deployment Sequence
+<a id="deployment-sequence"></a>
+## 📦 Deployment Sequence
 
 1. Inventory endpoints, applications, dependencies, existing addresses and cabling; agree on uptime, throughput and security goals.
 2. Draw physical and logical layouts separately. Record VLANs/subnets, gateway location, trunks, route advertisements, trust boundaries, WAN handoffs and power domains.
@@ -74,11 +83,19 @@ The accompanying text is authoritative for trust boundaries, supported mechanism
 5. Apply least-privilege routing/firewall policy, deploy wireless authentication and guest isolation, then test representative clients and prohibited flows. Introduce redundancy only after baseline connectivity passes.
 6. Measure application availability, failover, failback and recovery against agreed targets. Save sanitized as-built diagrams, config versions and evidence; revert on policy bypass, outage or loss of management.
 
-## Platform & Design References
+<a id="platform--design-references"></a>
+## 📝 Platform & Design References
 
 [Cisco campus design](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html) · [Meraki SD-WAN](https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_SD-WAN) · [NIST OT security](https://www.nist.gov/publications/guide-operational-technology-ot-security)
 
 For model-specific deployment and commands see [multivendor CLI](../Network-CLI/README.md), [WAN failover & 5G guide](../redundant-network-architecture.md), [cabling](../../Cabling/README.md), [network monitoring](../network-device-discovery-comparison.md) and [network audit playbook](../../PlayBooks/NetworkAuditPlayBook.md). No device configuration or performance is claimed tested here.
+
+## 📎 See Also
+
+- [Small Networks — Architecture & Configuration Profiles](small.md)
+- [Large Networks — Architecture & Configuration Profiles](large.md)
+- [Corporate & Enterprise Networks — Architecture & Configuration Profiles](corporate.md)
+- [Network Configuration Design Workbook](configuration-workbook.md)
 
 ---
 

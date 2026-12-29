@@ -1,4 +1,4 @@
-# Portable Device SD Card Data & Resources
+# 🗄️ Portable Device SD Card Data & Resources
 
 **Related reading:** [USB and SD evidence acquisition](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md)
 
@@ -6,9 +6,14 @@
 
 [Portable Device Checkouts](portable-device-checkouts.md) · [Flipper Firmware Comparison](flipper-firmware-comparison.md) · [Cyberdeck Evidence & Privacy](../Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md)
 
+## 🎯 Purpose
+
+Help readers choose, prepare and check SD card contents for portable devices.
+
 ![Device examples arranged by media and export destination](../assets/diagrams/portable-device-data-paths.svg)
 
-## Match Storage To The Device
+<a id="match-storage-to-the-device"></a>
+## 🗄️ Match Storage To The Device
 
 | Device or project | What belongs where | Documentation and resources |
 | --- | --- | --- |
@@ -24,7 +29,8 @@
 | Signal Sleuth v1.1 | SPI microSD for survey records. 463N7 recommends 16 GB or smaller. Joseph Hewitt Rev3 documents FAT32, CSV logs and optional `cfg.txt`. Confirm file layout and card format against the installed Signal Sleuth build. Back up config separately from location-tagged logs. | [v1.1 hardware and card guidance](https://463n7.io/products/signal-sleuth-pcb) · [Rev3 docs](https://github.com/JosephHewitt/wardriver_rev3/) · [Signal Sleuth checkout](portable-device-checkouts.md#signal-sleuth) |
 | Cerberus with Sentinel | Onboard microSD and flash settings are distinct. Confirm card type and export layout for the installed Sentinel release. Save browser installer diagnostics separately. Both the SD data and any diagnostic export with board identifiers need private storage. | [Hardware reference](https://github.com/463N7/Cerberus-Dev-Board) · [Installer and report documentation](https://github.com/463N7/Cerberus-Flasher) · [Cerberus and Sentinel checkout](portable-device-checkouts.md#cerberus-and-sentinel) |
 
-## Build A Verified Spare
+<a id="build-a-verified-spare"></a>
+## ✅ Build A Verified Spare
 
 1. Record device and board revision, firmware/app versions, card format and which device owns the files. Use the platform's supported filesystem. Formatting overwrites the selected media.
 2. Stop recording and safely unmount or shut down. Copy user files to approved encrypted storage. Preserve original directory structure and hidden files. Use the vendor image to rebuild boot media. A drag-and-drop copy of a boot partition will not recreate a bootable Linux card.
@@ -32,12 +38,21 @@
 4. Test the spare independently. Verify mount, reboot, app loading and one harmless file read/write. Preserve the original as a rollback until the spare passes.
 5. If a card stops reading, preserve it and test a known-good spare to isolate the slot or firmware. If the original data matters, avoid in-place formatting and filesystem repair before acquisition. Consult the [evidence-handling guide](../Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md).
 
-## Choose Resources By Type
+<a id="choose-resources-by-type"></a>
+## 🔀 Choose Resources By Type
 
 - **App binaries and databases.** Prefer the vendor catalog or exact maintainer release. Compare the version and install path against the core firmware or app ABI.
 - **Themes and assets.** Use the firmware project's own pack specification and review the archive first. Test on a spare and keep the package's source and license.
 - **Analysis fixtures.** Use a small synthetic capture or an approved lab export. The [Wireshark reference](wireshark-master-filters.md) shows how to inspect saved data. Keep client captures and live identifiers out of public archives.
 - **Configuration.** Use upstream examples with placeholder values. Export only the necessary settings and keep live credentials, pairing material and keys in protected storage.
+
+## 📎 See Also
+
+- [Drive Assessment & Forensic Write Blocking](../IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md)
+- [Portable Security Device Field Checkouts](portable-device-checkouts.md)
+- [Flipper Zero Firmware & App Compatibility](flipper-firmware-comparison.md)
+- [Evidence, Privacy & Integrity](../Cyberdeck/docs/EVIDENCE_AND_PRIVACY.md)
+- [M5Stack CardputerZero Field Guide](../Cyberdeck/docs/CARDPUTERZERO.md)
 
 ---
 

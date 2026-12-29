@@ -1,8 +1,12 @@
-# Tool pinning policy
+# 📌 Tool Pinning Policy
 
 **Related reading:** [Dependency provenance and verification](../ContainerSecurity/software-supply-chain-assessment.md)
 
 **Section index:** [Security Scripts & Tools](README.md)
+
+## 🎯 Purpose
+
+Explain how third-party tool versions are pinned, checked and updated.
 
 `Scripts/pnwc_install_tools.sh` and `OSINT/Playbook/install_dependencies.sh`
 install third-party tools only at versions recorded in `Scripts/tool_pins.conf`.
@@ -10,7 +14,8 @@ The file is **data, not code**: it is parsed line by line against a strict
 pattern and is never `source`d. Both installers refuse a pins file or helper
 library that is a symlink or is group/world-writable.
 
-## Restored manifest: October 31, 2026
+<a id="restored-manifest-october-31-2026"></a>
+## ♻️ Restored Manifest: October 31, 2026
 
 The original `Scripts/tool_pins.conf` was unintentionally absent from GitHub (see [issue #142](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/issues/142)). The repository's broad `*.conf` ignore rule is now narrowly overridden for **only** this data-only, reviewed manifest; other private configuration files remain ignored.
 
@@ -25,7 +30,8 @@ The replacement pins were **rebuilt**, not claimed to be a recovery of the origi
 
 This fix restores a safely tracked manifest and testable supply-chain controls; it does **not** claim all optional tools now install, that every source has been security-audited, or that hashes have been validated by downloading them on a target machine.
 
-## Installer refresh: November 30, 2026
+<a id="installer-refresh-november-30-2026"></a>
+## 📦 Installer Refresh: November 30, 2026
 
 - Updated **feroxbuster to v2.14.0** (amd64/arm64) and **jadx to v1.5.7**, pairing each version with the SHA-256 in the exact asset's official GitHub release metadata: [feroxbuster release](https://github.com/epi052/feroxbuster/releases/tag/v2.14.0), [jadx release](https://github.com/skylot/jadx/releases/tag/v1.5.7). Ghidra 12.2 and Apktool 3.0.3 already match their latest releases.
 - Restored **PhoneInfoga v2.11.0** Linux amd64/arm64 hashes from its [official checksum manifest](https://github.com/sundowndev/phoneinfoga/releases/download/v2.11.0/phoneinfoga_checksums.txt); those downloads no longer skip for a missing digest.
@@ -34,7 +40,8 @@ This fix restores a safely tracked manifest and testable supply-chain controls; 
 - Missing pins now reach the skip/failure summary under `set -e`. Invalid or duplicate gem/cargo pins cannot fall back to the lab-only unpinned mode.
 - Source consumers only build, install or link a checkout after the shared helper marks it ready. Dirty or mismatched pinned checkouts remain untouched and are reported. Python source launchers explicitly use the tool virtualenv without changing tracked file permissions.
 
-## Key format
+<a id="key-format"></a>
+## 🔑 Key Format
 
 | Key | Value | Used for |
 |---|---|---|
@@ -47,7 +54,8 @@ This fix restores a safely tracked manifest and testable supply-chain controls; 
 | `dl:<name>:commit` | full 40-hex commit | raw files served from a repository (URL is built from the commit, never a moving branch) |
 | `dl:<name>:sha256:<amd64\|arm64\|any>` | 64-hex SHA-256 | the file that is downloaded |
 
-## Behaviour
+<a id="behaviour"></a>
+## 💻 Behaviour
 
 ![Flow diagram showing strict pin lookup, fail-closed handling, and checksum verification](../assets/diagrams/script-pin-validation-flow.svg)
 
@@ -64,7 +72,8 @@ This fix restores a safely tracked manifest and testable supply-chain controls; 
 * The installers exit non-zero if any tool failed or (OSINT installer) any
   expected tool is missing.
 
-## Adding or updating a pin
+<a id="adding-or-updating-a-pin"></a>
+## 🔌 Adding Or Updating A Pin
 
 1. Choose the version from the project's official release page or package index
    and read its release notes.
@@ -77,7 +86,8 @@ This fix restores a safely tracked manifest and testable supply-chain controls; 
    a dry run: it performs the install and then prints suggested pins for any
    unpinned items, so use it only on a disposable lab machine.)
 
-## Known limits
+<a id="known-limits"></a>
+## ⚠️ Known Limits
 
 * **Current tracked pins were reconstructed October 31, 2026**, as documented above. Earlier notes referring to a fully resolved October 12 manifest describe historical work that did **not** make it into Git; do not interpret them as verification of today's complete installer inventory.
 * `git:theHarvester` and `git:metagoofil` were removed on 2026-11-28 because no installer clones them any more (both are distro-package/MANUAL entries); `tool_pins.conf` records their former commits in a comment.
@@ -92,6 +102,11 @@ This fix restores a safely tracked manifest and testable supply-chain controls; 
   (`pip-compile --generate-hashes`) and install with `--require-hashes`.
 * `pnwc_install_tools.sh` still runs as root for system package and `/opt`
   installs; the OSINT installer refuses to run as root.
+
+## 📎 See Also
+
+- [Software Supply-Chain Assessment & SBOM Workflow](../ContainerSecurity/software-supply-chain-assessment.md)
+- [Security Scripts & Tools](README.md)
 
 ---
 

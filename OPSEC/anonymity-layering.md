@@ -1,10 +1,8 @@
-# Anonymity Layering for OSINT & Active Engagements
-
-**Section index:** [OPSEC (Operational Security)](README.md)
+# 🕶️ Anonymity Layering For OSINT & Active Engagements
 
 _Last reviewed: 2026-10-09_
 
-**Proxy and Froxy research companion:** [Proxy types, DNS leaks and Froxy](./proxy-reference-froxy.md) explains why free public lists should not be treated as a trusted anonymity layer. The Froxy package is documented for isolated research only, not as an engagement egress.
+**⚡ Jump to:** [Quick Decision Gut-Check](#-quick-decision-gut-check)
 
 > [!CAUTION]
 > **Authorized use only.** The techniques below are for authorized security
@@ -14,6 +12,10 @@ _Last reviewed: 2026-10-09_
 > written authorization where required. See [LEGAL.md](../LEGAL.md),
 > [18 U.S.C. § 1030](https://uscode.house.gov/us/usc/119-124/t18/s1030/), and the
 > [DOJ CFAA charging policy](https://www.justice.gov/jm/jm-9-48000-computer-fraud).
+
+**Section index:** [OPSEC (Operational Security)](README.md)
+
+**Proxy and Froxy research companion:** [Proxy types, DNS leaks and Froxy](./proxy-reference-froxy.md) explains why free public lists should not be treated as a trusted anonymity layer. The Froxy package is documented for isolated research only, not as an engagement egress.
 
 **Prerequisites:** A defined network threat model and suitable compartmentalization. A VPN is optional; do not add one to Tor/Whonix by default. See the
 [General OPSEC Guide](./OPSEC_guide.md), [VPN setup](../Documentation/VPN.md), and
@@ -44,7 +46,8 @@ Match egress and isolation to the task, document the expected route, and validat
 
 *Conceptual decision aid; it does not verify a live route, provider practices, permission, or anonymity. Confirm scope and the behavior of the specific apps and services you use.*
 
-## Threat Model First
+<a id="threat-model-first"></a>
+## 🎯 Threat Model First
 
 > [!IMPORTANT]
 > "More anonymity" is not one thing. Decide what you're defeating **before** you add
@@ -60,18 +63,16 @@ Match egress and isolation to the task, document the expected route, and validat
 | Active authorized testing (scan, auth'd) | **Attribution management + scope compliance**, not anonymity | Your own VPS exit, whitelisted by the client |
 | Viewing a hostile/sketchy site | Reduce exposure of your network address while limiting fingerprint variation | Tor Browser (or [Whonix](./whonix-kicksecure-usb-guide.md)); avoid identity-bearing logins |
 
----
-
-## Optional VPN: Its role in the trust model
+<a id="optional-vpn-its-role-in-the-trust-model"></a>
+## 👥 Optional VPN: Its Role In The Trust Model
 
 A VPN is one possible routing control, not a baseline requirement. Before adding another network provider, identify what a VPN would hide and what would remain visible.
 A correctly configured VPN hides the direct connection to destination services from the local network; the network can still see the VPN endpoint and traffic patterns. Destination services see the VPN exit address. Trust shifts to the VPN provider, which can observe connection metadata; HTTPS separately protects web content in transit. A VPN does not protect identity-bearing logins, browser fingerprints, or traffic from apps outside the tunnel. Provider features, server availability, and settings change; consult the provider's current documentation. [Mullvad's current app guide](https://mullvad.net/en/help/using-mullvad-vpn-app) documents its own options, including DAITA and multihop, with configuration and availability caveats.
 
 Provider features, including port forwarding, can change; check current documentation when a task depends on them. Adding another VPN changes which providers and networks you trust, but does not by itself establish anonymity. Provider jurisdiction is one input, not a verdict: [Five, Nine & Fourteen Eyes](./five-nine-fourteen-eyes.md) explains the alliances and the lawful-access laws that matter more than alliance membership.
 
----
-
-## Layer by Task
+<a id="layer-by-task"></a>
+## 🕶️ Layer By Task
 
 ### Passive OSINT
 
@@ -96,9 +97,8 @@ Provider features, including port forwarding, can change; check current document
 - **[Tails](./tails-usb-setup-guide.md)** — an amnesic-by-default live system with optional encrypted Persistent Storage. A live session does not erase every possible trace from hardware, firmware, or externally stored data.
 - **Qubes OS** — uses Xen-based virtualization to separate security domains. Compartments reduce some cross-activity risks but do not make apps within a compartment safe or provide anonymity. [Qubes OS security design](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html).
 
----
-
-## Priority Order (What to Add First)
+<a id="priority-order-what-to-add-first"></a>
+## ❓ Priority Order (What To Add First)
 
 1. Define the investigation's identity, account, and network boundary; use separate browser profiles or a disposable VM when useful. These controls reduce crossover but do not provide anonymity.
 2. A paid residential proxy contract for the few OSINT cases needing non-datacenter
@@ -106,19 +106,17 @@ Provider features, including port forwarding, can change; check current document
 3. Use Whonix when Gateway-based Tor routing is part of the requirement; use Qubes OS when compartmentalization between activities is the requirement. They solve different problems and neither removes the need to validate the chosen network route.
 4. Your own VPS exits for active engagements — never free proxies.
 
----
-
 <a id="build-4--your-own-vps-exit-do-this-first"></a>
-## Build #4 — Your Own VPS Exit (Do This First)
+## 🛠️ Build #4 — Your Own VPS Exit (Do This First)
 
 One option is a VPS you control, an SSH dynamic tunnel, and a local SOCKS client. This keeps proxy software off the server, while leaving the VPS, SSH configuration, host firewall, provider, and test scope in the trust boundary.
 
-### Stand Up the Exit
+### Stand Up The Exit
 
 - Pick a provider/region that fits the engagement. A **separate instance per client** can make the source address easier to identify in logs; it does not by itself prove who operated it or authorize the activity.
 - Harden it: key-only SSH, no password authentication, and inbound access limited to SSH from approved management addresses. Restrict outbound traffic to the engagement scope when feasible, with a documented exception window if the authorized test requires broader egress. This box's IP goes in the client's allowlist — treat it as part of the deliverable.
 
-### Open the SOCKS Tunnel From Your Workstation
+### Open The SOCKS Tunnel From Your Workstation
 
 ```bash
 # -D: local SOCKS5 proxy on loopback; -N: no remote shell
@@ -142,7 +140,7 @@ session when the peer stops responding. Autossh's default startup gate can also
 exit early after certain initial failures; review its [startup behavior](https://www.harding.motd.ca/autossh/README.txt)
 before using it under a service manager.
 
-### Point proxychains-ng at It
+### Point proxychains-ng At It
 
 Install Proxychains-NG from your distribution's trusted package repository; package names and default configuration paths vary. Create `~/.proxychains` if needed, then copy the package's example configuration to a user-owned file such as `~/.proxychains/proxychains.conf` and invoke it with `-f`:
 
@@ -178,10 +176,8 @@ References: [autossh behavior](https://www.harding.motd.ca/autossh/README.txt), 
 
 > **Alternative:** run an approved tool on the VPS over SSH when the client has authorized that source address and the host has been configured for the test. This avoids local proxy-hook behavior; it does not remove DNS, host configuration, provider, logging, or scope risks. Verify the command's egress and disclose the VPS as the test source.
 
----
-
 <a id="build-2--paid-residential-proxy-contract"></a>
-## Build #2 — Paid Residential Proxy Contract
+## 🛠️ Build #2 — Paid Residential Proxy Contract
 
 For passive OSINT where a target geofences or flags VPS/VPN ranges.
 
@@ -193,7 +189,7 @@ For passive OSINT where a target geofences or flags VPS/VPN ranges.
 endpoint. You connect to one `host:port` with credentials; the provider rotates the
 exit IP (per-request, or a sticky session held for N minutes).
 
-### Choosing a Provider
+### Choosing A Provider
 
 - Evaluate providers using current primary documentation and contract terms. A registration or KYC process is not proof that addresses were collected with informed consent or that a pool is appropriate for your use.
 - Verify how end-user participation and consent work, how addresses are sourced, what traffic is allowed, how abuse and complaints are handled, how credentials and logs are protected, and which jurisdictions and subcontractors are involved.
@@ -216,28 +212,25 @@ socks5 gateway.provider.example 7777 your-username your-password
 
 Use only a browser or client that documents support for the selected proxy protocol. Keep identities and credentials within the authorized scope; a proxy and sticky session do not hide a logged-in identity or guarantee a separate browser fingerprint.
 
-### Stacking With the VPN
+### Stacking With The VPN
 
 If a documented workflow combines a VPN and a proxy, map which party observes the connection and destination, then validate the actual route. A VPN may hide the proxy connection from the local network while the proxy provider can still observe requests routed through it; this does not create anonymity. Tor/VPN combinations have separate tradeoffs; follow the [Tor Project guidance](https://support.torproject.org/tor-browser/general/vpn-with-tor/) instead of stacking services by default.
 
----
-
-## Legal / Ethical Note for Professional Work
+<a id="legal--ethical-note-for-professional-work"></a>
+## ⚖️ Legal / Ethical Note For Professional Work
 
 > [!CAUTION]
 > Network egress affects both the client's view and your evidence trail. For authorized engagements, use **client-approved, attributable egress** and retain only logs permitted by the scope and applicable policy. Do not use residential proxy pools for active testing. For OSINT, choose a route that matches the source terms and threat model; extra layers do not establish non-attribution. See [LEGAL.md](../LEGAL.md).
 
----
-
-## Quick Decision Gut-Check
+<a id="quick-decision-gut-check"></a>
+## ⚡ Quick Decision Gut-Check
 
 - Read-only source blocks your ordinary egress → first check the source's terms and choose an authorized network path; a proxy is not a way around access restrictions.
 - Authorized active work → use only client-approved, documented egress with an explicit scope and test window.
 - General browsing → use a maintained browser and network configuration appropriate to the threat model; add layers only for a defined reason.
 
----
-
-## Further Reading
+<a id="further-reading"></a>
+## 📚 Further Reading
 
 - [Tor Project: VPNs with Tor](https://support.torproject.org/tor-browser/general/vpn-with-tor/) — configuration tradeoffs.
 - [Tor Browser safety guidance](https://support.torproject.org/tor-browser/security/using-tb-safely/) and [fingerprinting protections](https://support.torproject.org/tor-browser/features/fingerprinting-protections/).

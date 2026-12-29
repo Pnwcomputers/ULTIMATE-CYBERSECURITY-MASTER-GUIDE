@@ -1,23 +1,38 @@
 # 🛡️ Start Here - Your Complete Cybersecurity Guide Collection
 
-**Developer handbook:** [Software Engineering & Developer Productivity Handbook](Programming/Handbook/README.md).
-
-**Additional development resources:** [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) · [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md).
-
-> **Role- and Goal-Based Navigation Guide**  
-> Direct paths to readable guide pages for every practitioner role (Red Team, Blue Team, OSINT, Forensics, Homelab, Career), without browsing GitHub's Code file list.
-
 <p align="center">
   <img src="assets/cybersecurityguide.png" alt="PNWC Ultimate Cybersecurity Master Guide" width="600"/>
 </p>
 
-## 🎯 Purpose & Function
+**⚡ Jump to:** [Quick Start](#-quick-start)
+
+> **Role- and Goal-Based Navigation Guide**  
+> Direct paths to readable guide pages for every practitioner role (Red Team, Blue Team, OSINT, Forensics, Homelab, Career), without browsing GitHub's Code file list.
+
+**Developer handbook:** [Software Engineering & Developer Productivity Handbook](Programming/Handbook/README.md).
+
+**Additional development resources:** [Program Lifecycle & Self-Cleanup](./Programming/program-lifecycle-and-cleanup.md) · [Debugging, Testing & Secure Delivery](./Programming/testing-and-delivery.md).
+
+<a id="-purpose--function"></a>
+## 🎯 Purpose
+
 Routes readers by role and objective (beginner, pentester, OSCP candidate, blue team, red team, OSINT investigator, hardware hacker) straight to the relevant subset of **human-readable section indexes and guides**. Differs from [README.md](README.md) (flat catalog) by curating a structured path rather than listing everything.
 
 ## 📋 When To Use
+
 - **First Visit:** Start here to find your role-specific reading list.
 - **Orientation:** When asking "what should I read next for X goal?" rather than looking up a specific command or tool.
 
+## 📑 Table Of Contents
+
+- [Quick Start](#-quick-start)
+- [Your Complete Library](#-your-complete-library)
+- [Choose Your Path](#-choose-your-path)
+- [What You'll Learn](#-what-youll-learn)
+- [Get Started Now](#-get-started-now)
+- [Legal & Ethical Use Only](#️-legal--ethical-use-only)
+- [You're Ready](#-youre-ready)
+- [See Also](#-see-also)
 
 ## ⚡ Quick Start
 
@@ -129,8 +144,6 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 
 **Featured Blue Team Sequence:** [Incident Response](IncidentResponse/README.md) → [SIEM/Wazuh](IncidentResponse/SIEM/README.md) → [Wireless IDS](IncidentResponse/IDS%26IPS/readme.md) → [Honeypots](IncidentResponse/HoneyPot/readme.md) → [Honeypot-to-Wazuh Reporting](IncidentResponse/HoneyPot/wazuh-honeypot-integration.md).
 
----
-
 ## 📚 Your Complete Library
 
 ### 🏆 Primary Guides
@@ -204,8 +217,6 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | 🗄️ **[Data Engineering](Data-Engineering/README.md)** | Phased learning path, ingestion, storage, orchestration, observability, testing, and recovery |
 | 📄 **[PDF Resources](PDF/README.md)** | Curated PDF references and guides |
 | 📚 **[Documentation](Documentation/README.md)** | Supplemental technical documentation and cheat sheets |
-
----
 
 ## 🎯 Choose Your Path
 
@@ -290,7 +301,6 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 | 4 | [Practice Labs](Documentation/Network-CLI/labs/README.md); Isolated, text-defined topologies · [Lab platforms compared](Documentation/Network-CLI/labs/lab-platforms.md) |
 | 5 | [netkit Toolkit](Documentation/Network-CLI/toolkit/README.md); Review saved device output offline before touching a device |
 | 6 | [Printable Sheets](Documentation/Network-CLI/printables/README.md); US Letter references for the bench or the field |
----
 
 ## 🏆 What You'll Learn
 
@@ -309,8 +319,6 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 ✅ Python and Bash security automation  
 ✅ Professional report writing  
 ✅ Legal and ethical considerations  
-
----
 
 ## 🚀 Get Started Now
 
@@ -332,8 +340,6 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 - Complete 5 CTF machines
 - Start certification study
 
----
-
 ## ⚠️ Legal & Ethical Use Only
 
 🚫 **NEVER** test systems without written permission  
@@ -343,8 +349,6 @@ Choose your goal, follow the linked guides, and return here for the next stage. 
 ✅ **ALWAYS** follow the law  
 
 See [LEGAL.md](LEGAL.md) for full terms of use.
-
----
 
 ## 💪 You're Ready
 

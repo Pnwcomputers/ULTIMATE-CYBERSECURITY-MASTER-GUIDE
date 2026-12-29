@@ -1,45 +1,50 @@
-# Cybersecurity OPSEC Guide
+# 🛡️ Cybersecurity OPSEC Guide
 
 _Last reviewed: 2026-11-17 (documentation and architecture review; no lab containment or anonymity testing performed)._
 
 **Proxy risk companion:** [Proxy types, leak checks and Froxy research](./proxy-reference-froxy.md). Public proxies are untrusted intermediaries; prefer explicit, approved network routing and Tor/Whonix where appropriate for the threat model.
 
 ## 🎯 Purpose
+
 Practical OPSEC guide for cybersecurity professionals - covering the specific virtualized environment setup, identity management, and operational discipline needed for pentesting, malware research, and privacy-sensitive security work.
 
 ## ⚙️ Function
+
 Documents planning considerations for a virtualized security research setup: supported hosts and hypervisors, VM compartmentalization, network boundaries, identity separation, storage, and communications. VPN/Tor combinations are treated as task-specific exceptions, not a default chain.
 
 ## 🏆 Goal
+
 Plan a repeatable research environment with explicit host, network, identity, and evidence boundaries for authorized work. These controls reduce some accidental cross-use; they cannot guarantee anonymity or prevent attribution.
 
 ## 📋 When To Use
+
 - Initial setup of a new security research workstation
 - Auditing your current OPSEC posture for gaps
 - Preparing for an engagement requiring high-confidentiality operational security
 - Training yourself or a team on professional OPSEC practices
 
-## Professional Virtualized Setup for Pentesting, Malware Research, and Privacy
-
----
-
 <a id="table-of-contents"></a>
 ## 📑 Table Of Contents
-1. [Executive Overview](#executive-overview)
-2. [Host OS Setup](#host-os-setup)
-3. [Host and Hypervisor Selection](#choose-a-host-os-and-hypervisor)
-4. [Network Architecture](#network-architecture)
-5. [VM Architecture](#vm-architecture)
-6. [OPSEC Rules](#opsec-rules)
-7. [High-Security Configurations](#high-security-configurations)
-8. [Field Edition (Portable OPSEC)](#field-edition-portable-opsec)
-9. [Home Lab Edition (Persistent Setup)](#home-lab-edition-persistent-setup)
-10. [Recommended Tools](#recommended-tools)
-11. [Appendix: VM Folder Structure](#appendix-vm-folder-structure)
 
----
+- [Professional Virtualized Setup For Pentesting, Malware Research & Privacy](#-professional-virtualized-setup-for-pentesting-malware-research--privacy)
+- [Executive Overview](#️-executive-overview)
+- [Host OS Setup](#-host-os-setup)
+  - [Choose A Host OS & Hypervisor](#choose-a-host-os--hypervisor)
+- [Network Architecture](#️-network-architecture)
+- [VM Architecture](#️-vm-architecture)
+- [OPSEC Rules](#️-opsec-rules)
+- [High Security Configurations](#️-high-security-configurations)
+- [Field Edition (Portable OPSEC)](#️-field-edition-portable-opsec)
+- [Home Lab Edition (Persistent Setup)](#-home-lab-edition-persistent-setup)
+- [Recommended Tools](#️-recommended-tools)
+- [Appendix: VM Folder Structure](#️-appendix-vm-folder-structure)
+- [See Also](#-see-also)
 
-## Executive Overview
+<a id="professional-virtualized-setup-for-pentesting-malware-research-and-privacy"></a>
+## 🧪 Professional Virtualized Setup For Pentesting, Malware Research & Privacy
+
+<a id="executive-overview"></a>
+## 🖼️ Executive Overview
 
 This guide outlines workload separation for a cybersecurity environment. Suitability depends on the host, hypervisor, routing, and handling procedures; VM labels alone do not enforce separation. This is a planning reference, not a validated host configuration. Workloads include:
 
@@ -55,13 +60,13 @@ Two modes are provided:
 - **Field Use Mode** → portable, encrypted storage with an explicit evidence-retention plan  
 - **Home Lab Mode** → fully virtualized infrastructure with VLANs, IDS/IPS, SIEM
 
----
-
-## Host OS Setup
+<a id="host-os-setup"></a>
+## 📦 Host OS Setup
 
 Your host operating system and hypervisor are part of the trusted control plane. A compromised host can undermine every guest; higher-risk malware work may require a separate physical machine.
 
-### Choose a host OS and hypervisor
+<a id="choose-a-host-os-and-hypervisor"></a>
+### Choose A Host OS & Hypervisor
 
 The host OS, firmware, hypervisor, and management network are part of the trusted control plane. A guest compromise may affect shared services, devices, or data; a host or hypervisor compromise can undermine every guest. For malware work with consequential risk, consider a dedicated physical analysis host and specialist review.
 
@@ -78,9 +83,8 @@ On Windows, keep supported security features enabled where hardware, policy, and
 
 For multi-VM platforms, protect the management plane separately from guest and analysis networks. Storage options such as ZFS can help with integrity and snapshots when configured and maintained correctly; they are not required for every deployment and do not replace backups or access controls.
 
----
-
-## Network Architecture
+<a id="network-architecture"></a>
+## 🏗️ Network Architecture
 
 ### Baseline Routing Model
 
@@ -98,7 +102,8 @@ Research VM → virtual NAT → host routing/firewall → optional VPN → desti
 
 *Networking comparison: [VMware's network definitions](https://knowledge.broadcom.com/external/article?legacyId=1006480) explain why NAT and host-only are not synonyms for an isolated malware network. Other hypervisors have different names and defaults; inspect actual adapters, forwarding, and firewall rules.*
 
-## VM Architecture
+<a id="vm-architecture"></a>
+## 🏗️ VM Architecture
 
 ### Recommended VM Set
 
@@ -112,9 +117,8 @@ Research VM → virtual NAT → host routing/firewall → optional VPN → desti
 | Tor-routed workload | Whonix Gateway + Workstation | Tor-routed applications with explicit limits; see upstream threat model |
 | Utility | Windows Admin VM | Windows-only tools |
 
----
-
-## OPSEC Rules
+<a id="opsec-rules"></a>
+## 🕶️ OPSEC Rules
 
 ### Critical VM Configuration Rules
 
@@ -144,9 +148,8 @@ Compartmentalization can reduce accidental cross-use. Personal logins, browser b
 - Document the required network route and evidence handling. A different VPN exit IP alone does not prevent correlation.
 - Review reused usernames, recovery addresses, cookies, device identifiers, time patterns, and uploaded documents for cross-links.  
 
----
-
-## High Security Configurations
+<a id="high-security-configurations"></a>
+## 🛡️ High Security Configurations
 
 ### Malware Lab Isolation (Proxmox)
 
@@ -162,9 +165,8 @@ Rules:
 - Disable unnecessary shared folders, clipboard, USB and PCI passthrough. Virtual drivers and RAM settings are compatibility/resource decisions, not proof of isolation.
 - Test boundaries with benign traffic before introducing a sample; snapshots restore guest state but cannot undo host compromise or external communication.  
 
----
-
-## Field Edition (Portable OPSEC)
+<a id="field-edition-portable-opsec"></a>
+## 🕶️ Field Edition (Portable OPSEC)
 
 This mode is for **authorized work on the go**, at client sites, or during travel. Encryption and an ephemeral guest do not guarantee deniability or removal of host, provider, or service records.
 
@@ -202,9 +204,8 @@ An encrypted container protects stored contents while locked, within its threat 
 - Mix personal accounts, shared browser synchronization, or personal credentials into research guests  
 - Use bridged networking  
 
----
-
-## Home Lab Edition (Persistent Setup)
+<a id="home-lab-edition-persistent-setup"></a>
+## 🧪 Home Lab Edition (Persistent Setup)
 
 This mode is for **full home lab deployments**, learning, testing networks, SOC practice, and running a personal cyber range.
 
@@ -231,7 +232,6 @@ This mode is for **full home lab deployments**, learning, testing networks, SOC 
 
 These are **roles**, not security properties of bridge names. A Linux bridge behaves like a virtual switch; review physical ports, host addresses, VLAN tags, guest adapters, and forwarding rules. See the [Proxmox network documentation source](https://github.com/proxmox/pve-docs/blob/master/pve-network.adoc).
 
-
 - Example role: management/LAN bridge, restricted to trusted administrative access  
 - Example role: isolated malware segment with no physical uplink or unapproved routing  
 - Example role: blue-team test segment with deliberately configured routing and monitoring  
@@ -248,9 +248,8 @@ These are **roles**, not security properties of bridge names. A Linux bridge beh
 - Sliver / Cobalt Strike lab  
 - AD attack lab with Windows DC + clients  
 
----
-
-## Recommended Tools
+<a id="recommended-tools"></a>
+## 🛠️ Recommended Tools
 
 ### Host Tools
 - A VPN service only when required by policy or threat model; compare current provider claims and trust boundaries in the [VPN guide](../Documentation/VPN.md).
@@ -279,9 +278,8 @@ These are **roles**, not security properties of bridge names. A Linux bridge beh
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
 - [Cuckoo Sandbox documentation](https://cuckoo.readthedocs.io/en/latest/) (legacy/version-specific reference; validate current maintenance and platform support before choosing a sandbox)
 
----
-
-## Appendix: VM Folder Structure
+<a id="appendix-vm-folder-structure"></a>
+## ☁️ Appendix: VM Folder Structure
 
 ```
 /VMs
@@ -306,8 +304,8 @@ These are **roles**, not security properties of bridge names. A Linux bridge beh
       └── qcow2-base-images/
 ```
 
-
-### Sources and review limits
+<a id="sources-and-review-limits"></a>
+### Sources & Review Limits
 
 - [Microsoft: memory integrity and VBS](https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity)
 - [Broadcom: hosted VM networking types](https://knowledge.broadcom.com/external/article?legacyId=1006480)
@@ -329,6 +327,14 @@ This revision checks documentation and explains trust boundaries. It does not ce
 - [../Mobile/README.md](../Mobile/README.md) - Mobile security section (mobile OPSEC, device hardening)
 - [../Mobile/mobile_pentest_sop.md](../Mobile/mobile_pentest_sop.md) - Mobile pentest SOP (MAC randomization, covert operation procedures)
 - [Seeker: Browser Geolocation Abuse, Privacy & Detection](../Tradecraft/seeker-geolocation-threat-analysis.md)
+
+## 📎 See Also
+
+- [Proxy Types, DNS Leaks & Froxy Research Reference](proxy-reference-froxy.md)
+- [Whonix + Kicksecure: Encrypted Operating System Setup Guide](whonix-kicksecure-usb-guide.md)
+- [VPN Security Guide](../Documentation/VPN.md)
+- [Tor Browser & Tor Network Guide](../Documentation/TOR.md)
+- [Cybersecurity Virtual Machines & Lab Environments](../Documentation/virtualmachines.md)
 
 ---
 

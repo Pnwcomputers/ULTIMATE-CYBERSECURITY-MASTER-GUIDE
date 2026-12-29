@@ -1,10 +1,14 @@
-# Network Configuration Management and Drift Detection
+# 🚨 Network Configuration Management & Drift Detection
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+## 🎯 Purpose
+
+Set up configuration backups and drift detection for network devices.
 
 Reviewed 2026-12-11. Distinguish intended configuration, collected running state, startup configuration and verified forwarding behavior.
 
@@ -16,7 +20,8 @@ Reviewed 2026-12-11. Distinguish intended configuration, collected running state
 | Git | Versioned review and diff history | Not a secret vault or automatic rollback engine |
 | Ansible/Nornir | Orchestration and validation | Writes require separate approval and platform-specific recovery |
 
-## Design
+<a id="design"></a>
+## 🏗️ Design
 
 1. Maintain a scoped inventory with stable device IDs, model, OS, management address, owner and site.
 2. Render expected configuration from reviewed templates and inventory data; version both.
@@ -25,7 +30,8 @@ Reviewed 2026-12-11. Distinguish intended configuration, collected running state
 5. Compare observed versus intended state and classify drift as approved change, unauthorized change, expected runtime difference or unknown/collection failure.
 6. Send a redacted diff and review ticket; never automatically restore a historical configuration merely because it differs.
 
-## Operational cautions
+<a id="operational-cautions"></a>
+## ⚠️ Operational Cautions
 
 A successful configuration backup does not establish restore compatibility or complete policy enforcement. Preserve encrypted off-device backups and test restoration. Limit collector credentials, isolate customer inventories and protect job logs. Never silently remove secrets from a backup that is intended for recovery; separate protected original from redacted evidence. Treat missed collection as unknown, not compliant.
 

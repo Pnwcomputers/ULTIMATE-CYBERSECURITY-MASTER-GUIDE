@@ -1,11 +1,18 @@
-# THC Hydra: Authentication Security & Controlled Credential Auditing
+# 🐉 THC Hydra: Authentication Security & Controlled Credential Auditing
 
 _Upstream reference reviewed: 2026-11-21. Commands were not executed against a service._
+
+**⚡ Jump to:** [Troubleshooting & Limits](#️-troubleshooting--limits)
 
 > [!CAUTION]
 > **Authorized use only.** Online authentication testing can lock accounts, trigger incidents or deny service. Use **dedicated lab accounts and a strict attempt budget**. Do not perform credential stuffing, password spraying or unapproved enumeration. See [Legal Notice](../LEGAL.md).
 
-## What Hydra Does
+## 🎯 Purpose
+
+Explain what THC Hydra tests, how to use it only in a controlled lab, and how to defend login services.
+
+<a id="what-hydra-does"></a>
+## ⚔️ What Hydra Does
 
 [THC Hydra](https://github.com/vanhauser-thc/thc-hydra) is a network-login testing utility supporting numerous authentication protocols. It tests supplied credential candidates against network services; it **does not recover stored password hashes**, bypass multi-factor authentication or establish the legitimacy of a discovered account.
 
@@ -16,7 +23,8 @@ _Upstream reference reviewed: 2026-11-21. Commands were not executed against a s
 | Concurrent tasks | Parallel login attempts | Would rate limits / IDS detect abnormal volumes? |
 | Failed-login telemetry | Server, IAM, MFA & network logs | Can attempts be correlated by user, source & time? |
 
-## Installation & Local Verification
+<a id="installation--local-verification"></a>
+## ✅ Installation & Local Verification
 
 Prefer a distribution-maintained package or review the [upstream README](https://github.com/vanhauser-thc/thc-hydra) and manual before a source build. Confirm the installed protocol modules and syntax rather than assuming every build contains the same features.
 
@@ -27,7 +35,8 @@ hydra -U ssh
 
 These commands display help without contacting another host. Module support, TLS behavior & option names vary with the installed build.
 
-## Safe Lab Design
+<a id="safe-lab-design"></a>
+## ⚠️ Safe Lab Design
 
 1. Use an isolated SSH or HTTP authentication fixture, **one disposable synthetic account**, a known test password and separate logs.
 2. Specify maximum attempts, allowed source IP and test window in writing. Check lockout policies before testing.
@@ -45,7 +54,8 @@ hydra -l training_user -p definitely-wrong -t 1 -f ssh://127.0.0.1
 
 This is not a production audit recipe. Do not apply password lists or large candidate sets to customer accounts without separately scoped approval, owner-approved lockout controls and a recovery plan.
 
-## Evidence Interpretation
+<a id="evidence-interpretation"></a>
+## 🧾 Evidence Interpretation
 
 A reported accepted credential must be independently validated within the approved lab and could reflect test misconfiguration or protocol-specific behavior. A failed attempt does not prove a robust password policy. Consider passwordless sign-in, MFA, SSO enforcement, account lockout, adaptive throttling, generic error messages and notification policies.
 
@@ -56,7 +66,8 @@ A reported accepted credential must be independently validated within the approv
 | Successful login after failures | Sequence correlation | A legitimate user recovering access |
 | Burst from one source | Rate limiting & alerting | Authorized health checks / QA tests |
 
-## Defensive Hardening & Remediation
+<a id="defensive-hardening--remediation"></a>
+## 🛡️ Defensive Hardening & Remediation
 
 - Enforce MFA or phishing-resistant passkeys where supported; disallow legacy/password-only paths.
 - Limit guessing attempts at identity and application layers, while avoiding predictable user lockouts as a denial-of-service vector.
@@ -64,7 +75,8 @@ A reported accepted credential must be independently validated within the approv
 - Restrict remote administration to approved networks, monitor SSH authentication and disable unused protocols.
 - Store no real passwords in shell histories, tickets or public repository artifacts.
 
-## Troubleshooting & Limits
+<a id="troubleshooting--limits"></a>
+## ⚠️ Troubleshooting & Limits
 
 Hydra results depend on protocol implementation, redirects, response interpretation, network latency and account state. Avoid concluding that credentials are correct without an independent server-side audit. For web-login forms, custom error strings and CSRF flows complicate interpretation; prefer instrumented application tests to high-volume attempts.
 

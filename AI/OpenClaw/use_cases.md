@@ -1,13 +1,32 @@
-# OpenClaw Use Cases and Prompt Examples
-
-Practical, editable prompts for personal, business, IT support, and defensive security work. These are starting points, not tested automations or guarantees of correctness. Adapt them to the installed OpenClaw version, configured channel, selected model, tool permissions, and data-handling policy.
+# 🤖 OpenClaw Use Cases & Prompt Examples
 
 <a id="purpose"></a>
 ## 🎯 Purpose
 
 Show how to ask for bounded help from an already configured OpenClaw agent. See [README.md](README.md) for the repository's installation context and [agent_skill_config.md](agent_skill_config.md) for agent and workspace setup.
 
-## Before using a prompt
+Practical, editable prompts for personal, business, IT support, and defensive security work. These are starting points, not tested automations or guarantees of correctness. Adapt them to the installed OpenClaw version, configured channel, selected model, tool permissions, and data-handling policy.
+
+<a id="table-of-contents"></a>
+## 📑 Table Of Contents
+
+- [Before Using A Prompt](#-before-using-a-prompt)
+- [Personal Use](#-personal-use)
+- [Business Work](#-business-work)
+- [IT Support](#-it-support)
+- [IT Service Operations](#-it-service-operations)
+- [Homelab Operations](#-homelab-operations)
+- [Blue Team & Incident Response](#-blue-team--incident-response)
+- [Authorized Security Assessments](#️-authorized-security-assessments)
+- [Purple Team & Detection Validation](#-purple-team--detection-validation)
+- [Organization-Level OSINT](#-organization-level-osint)
+- [Choosing A Model & Tool Set](#️-choosing-a-model--tool-set)
+- [Prompt Writing Tips](#-prompt-writing-tips)
+- [References](#-references)
+- [See Also](#-see-also)
+
+<a id="before-using-a-prompt"></a>
+## 🤖 Before Using A Prompt
 
 ![Classify request data, confirm channel access and scope, use least-privilege tools, verify the draft, and require human approval for messages or system changes](../../assets/diagrams/openclaw-use-case-safety-workflow.svg)
 
@@ -18,27 +37,10 @@ Show how to ask for bounded help from an already configured OpenClaw agent. See 
 - Check the selected model's provider and data path. Local inference does not make connected tools, channels, logs, memory, telemetry, or backups local.
 - Verify claims, commands, sources, and tool results before acting. A confident answer is not evidence that a task succeeded.
 
-<a id="table-of-contents"></a>
-## 📑 Table Of Contents
+<a id="personal-use"></a>
+## 👥 Personal Use
 
-- [Personal use](#personal-use)
-- [Business work](#business-work)
-- [IT support](#it-support)
-- [IT service operations](#it-service-operations)
-- [Homelab operations](#homelab-operations)
-- [Blue team and incident response](#blue-team-and-incident-response)
-- [Authorized security assessments](#authorized-security-assessments)
-- [Purple team and detection validation](#purple-team-and-detection-validation)
-- [Organization-level OSINT](#organization-level-osint)
-- [Choosing a model and tool set](#choosing-a-model-and-tool-set)
-- [Prompt writing tips](#prompt-writing-tips)
-- [References](#-references)
-
----
-
-## Personal use
-
-### Daily briefing
+### Daily Briefing
 
 ```text
 Summarize today's calendar and weather using only the connected sources I authorize.
@@ -53,16 +55,17 @@ Explain VLAN trunking for a Network+ learner. Use one analogy, then give five
 practice questions and an answer key. Point out where the analogy has limits.
 ```
 
-### Shopping list
+### Shopping List
 
 ```text
 Organize this parts list into a checklist. If current prices are unavailable from
 the approved sources, say so rather than estimating them.
 ```
 
-## Business work
+<a id="business-work"></a>
+## 💼 Business Work
 
-### Email draft
+### Email Draft
 
 ```text
 Draft a friendly follow-up to an anonymized client about a network-upgrade quote.
@@ -70,7 +73,7 @@ Do not send it. Leave price, client name, and appointment details as placeholder
 for me to verify.
 ```
 
-### Meeting preparation
+### Meeting Preparation
 
 ```text
 Prepare discovery questions for a small business IT consultation. Keep questions
@@ -78,7 +81,7 @@ general and distinguish technical assessment from legal or compliance advice.
 Do not infer weaknesses about a named organization.
 ```
 
-### Contract review
+### Contract Review
 
 ```text
 Summarize the supplied contract's renewal, termination, liability, and data-handling
@@ -86,7 +89,7 @@ terms. Quote section numbers, identify ambiguities, and flag questions for couns
 Do not treat the summary as legal advice or send the document to an unapproved service.
 ```
 
-### Service report draft
+### Service Report Draft
 
 ```text
 Turn these redacted work notes into a service report. Separate work performed,
@@ -94,9 +97,10 @@ observed result, unresolved items, and customer-approved next steps. Do not add
 work, test results, prices, or guarantees that are not in the notes.
 ```
 
-## IT support
+<a id="it-support"></a>
+## 🌐 IT Support
 
-### Printer troubleshooting
+### Printer Troubleshooting
 
 ```text
 A Windows workstation reports that an office printer is offline. Give me a
@@ -104,7 +108,7 @@ read-only-first diagnostic checklist. State what each check establishes and paus
 before recommending a driver reinstall, queue deletion, or other change.
 ```
 
-### Slow video calls
+### Slow Video Calls
 
 ```text
 The user's speed test is near the subscribed rate, but video calls drop. List
@@ -112,14 +116,14 @@ likely causes and low-impact observations to collect first. Ask before suggestin
 changes to the router, firewall, or endpoint.
 ```
 
-### Command lookup
+### Command Lookup
 
 ```text
 Give me a read-only PowerShell command to check whether real-time protection is
 enabled on a Windows endpoint. Explain prerequisites and scope. Do not run it.
 ```
 
-### Remote support preparation
+### Remote Support Preparation
 
 ```text
 Create a first-five-minutes checklist for a production server issue. Start with
@@ -127,13 +131,14 @@ service-owner communication, impact, current state, and evidence preservation.
 Separate read-only checks from changes and require approval for each change.
 ```
 
-## IT service operations
+<a id="it-service-operations"></a>
+## 🔄 IT Service Operations
 
-### Route planning
+### Route Planning
 
 Use approximate areas and the technician's approved schedule. Do not include client names or exact addresses unless the connected service is approved to process them.
 
-### Ticket triage
+### Ticket Triage
 
 ```text
 Using this redacted ticket list and its timestamps, identify items that may be near
@@ -141,7 +146,7 @@ the stated response target. Show the calculation and uncertainties; do not conta
 customers or change ticket status.
 ```
 
-### Onboarding checklist
+### Onboarding Checklist
 
 ```text
 Draft an onboarding checklist for a small business IT service. Include owner-approved
@@ -149,16 +154,17 @@ inventory, network documentation, backup and recovery evidence, identity control
 and review dates. Mark each item as a request or a verified result.
 ```
 
-### Quote support
+### Quote Support
 
 ```text
 Organize these supplied parts and labor estimates into a draft quote. Do not invent
 current prices, markups, taxes, or travel charges. Leave missing values for review.
 ```
 
-## Homelab operations
+<a id="homelab-operations"></a>
+## 🔄 Homelab Operations
 
-### Health summary
+### Health Summary
 
 ```text
 Summarize the read-only health data I provide for storage, VMs, services, and backups.
@@ -166,7 +172,7 @@ Report timestamps, unknown checks, and differences from the supplied baseline.
 Do not restart services, prune snapshots, or change configuration.
 ```
 
-### Network monitoring
+### Network Monitoring
 
 ```text
 Review these redacted device-inventory changes. Distinguish new observations from
@@ -174,7 +180,7 @@ confirmed unauthorized devices. Recommend owner review; do not block or isolate
 devices automatically.
 ```
 
-### Backup review
+### Backup Review
 
 ```text
 Compare these backup-job results with the supplied recovery objective. Identify
@@ -182,11 +188,12 @@ missing evidence and propose a restore test for the owner to schedule. Do not de
 snapshots or trigger replication.
 ```
 
-## Blue team and incident response
+<a id="blue-team-and-incident-response"></a>
+## 👥 Blue Team & Incident Response
 
 Use redacted data where possible. Preserve original evidence in the approved case system. Do not paste secrets, full personal data, or complete customer records into a model unless the service and processing path are explicitly approved.
 
-### Alert triage
+### Alert Triage
 
 ```text
 Triage these redacted alert fields. Separate confirmed facts, hypotheses, benign
@@ -194,7 +201,7 @@ alternatives, confidence, and missing evidence. Recommend what an analyst should
 review next. Do not contain hosts, disable accounts, or notify anyone automatically.
 ```
 
-### Log review
+### Log Review
 
 ```text
 Review this minimized authentication-log sample for patterns that merit investigation.
@@ -202,7 +209,7 @@ Mask unrelated user names and addresses. Explain the limits of the sample; do no
 identify individuals or generate firewall rules without an owner-reviewed change plan.
 ```
 
-### Detection engineering
+### Detection Engineering
 
 ```text
 Draft a detection rule for the supplied telemetry schema. Explain expected false
@@ -210,7 +217,7 @@ positives, required fields, and a synthetic test plan. Do not run the rule or as
 that a test proves production coverage.
 ```
 
-### Incident response
+### Incident Response
 
 ```text
 Help structure a response plan for suspected command-and-control activity. Prioritize
@@ -219,7 +226,7 @@ State which steps require incident-lead approval; do not run commands or contact
 external parties.
 ```
 
-### Vulnerability management
+### Vulnerability Management
 
 ```text
 Summarize these redacted scanner findings. For each, distinguish observation from
@@ -228,11 +235,13 @@ evidence still needed. Do not infer exploitability from a version string or rank
 findings solely by public proof-of-concept availability.
 ```
 
-## Authorized security assessments
+<a id="authorized-security-assessments"></a>
+## ⚠️ Authorized Security Assessments
 
 Use only within a written engagement scope. Keep test planning, active execution, and reporting as separate steps. Avoid prompts requesting stealth, evasion, credential theft, persistence, or access beyond the approved test plan.
 
-### Scope and methodology
+<a id="scope-and-methodology"></a>
+### Scope & Methodology
 
 ```text
 Help organize this signed rules-of-engagement document into in-scope assets,
@@ -241,7 +250,7 @@ and evidence requirements. Quote the source section for each extracted rule.
 Do not add targets or recommend tests not present in the agreement.
 ```
 
-### Assessment notes
+### Assessment Notes
 
 ```text
 Turn these redacted, analyst-verified notes into a draft finding. Label observed,
@@ -250,7 +259,7 @@ Do not create an exploit payload or claim a test succeeded unless the supplied
 evidence explicitly supports it.
 ```
 
-### Tool selection
+### Tool Selection
 
 ```text
 Compare these proposed tools against the written scope and explain which activities
@@ -258,16 +267,18 @@ they would perform, what data they may collect, and the changes they could make.
 Do not provide commands or launch tools. Flag any action needing separate approval.
 ```
 
-### CTF and lab learning
+<a id="ctf-and-lab-learning"></a>
+### CTF & Lab Learning
 
 ```text
 For this self-contained CTF/lab challenge, give one hint at a time and explain the
 relevant concept. Keep the answer within the supplied lab environment.
 ```
 
-## Purple team and detection validation
+<a id="purple-team-and-detection-validation"></a>
+## ✅ Purple Team & Detection Validation
 
-### Tabletop exercise
+### Tabletop Exercise
 
 ```text
 Create a tabletop scenario using synthetic details for a small organization.
@@ -275,7 +286,7 @@ Add discussion questions about decision authority, evidence, communications, and
 recovery. Do not provide operational attack steps or contact real employees.
 ```
 
-### Detection coverage review
+### Detection Coverage Review
 
 ```text
 Map these analyst-provided behaviors to our documented telemetry sources and
@@ -283,7 +294,7 @@ detections. Identify evidence gaps and false-positive considerations. Propose a
 lab-only validation plan for human approval; do not provide commands or run tests.
 ```
 
-### Safe control validation
+### Safe Control Validation
 
 ```text
 Help design a bounded lab test from the supplied control objective and vendor
@@ -292,11 +303,12 @@ telemetry, rollback, and an explicit approval gate. Do not enable a control test
 in production or perform the test.
 ```
 
-## Organization-level OSINT
+<a id="organization-level-osint"></a>
+## 🔍 Organization-Level OSINT
 
 Limit collection to public organization-level information needed for an authorized purpose. Do not profile individuals, infer personal email addresses, conduct background checks, or craft pretexts.
 
-### Business-source summary
+### Business-Source Summary
 
 ```text
 Summarize these approved public company pages. For each fact, include the source URL
@@ -304,7 +316,7 @@ and retrieval date. Separate organization statements from third-party claims and
 flag stale or conflicting information. Do not collect employee details.
 ```
 
-### Domain observations
+### Domain Observations
 
 ```text
 Organize these public-source domain observations for one domain already in written
@@ -313,7 +325,7 @@ rank hosts as targets, or recommend active scans; discovered names require separ
 ownership and scope confirmation.
 ```
 
-### Breach exposure
+### Breach Exposure
 
 ```text
 Summarize metadata returned for an account owner or verified-domain workflow that
@@ -321,7 +333,7 @@ is already authorized. Include only the fields needed by the owner. Do not searc
 for employees, infer passwords, or treat a match as proof of current compromise.
 ```
 
-### Threat actor research
+### Threat Actor Research
 
 ```text
 Summarize this threat actor's publicly documented behavior using primary sources
@@ -329,7 +341,7 @@ where available. Give publication dates, confidence, attribution caveats, and
 defensive relevance. Do not provide operational intrusion instructions.
 ```
 
-### Brand monitoring
+### Brand Monitoring
 
 ```text
 Review these owner-provided brand-monitoring alerts. Separate lookalike indicators
@@ -337,7 +349,8 @@ from confirmed impersonation. Do not contact domains, send messages, or accuse a
 operator; route candidates to the brand owner for review.
 ```
 
-## Choosing a model and tool set
+<a id="choosing-a-model-and-tool-set"></a>
+## 🛠️ Choosing A Model & Tool Set
 
 Model names, availability, capabilities, and provider handling change. Select from the models configured on the current Gateway and check the installed release's documentation. A listed model is not proof that credentials, entitlements, or safe tool use are configured.
 
@@ -351,7 +364,8 @@ Model names, availability, capabilities, and provider handling change. Select fr
 
 OpenClaw's local models documentation notes that local models may not provide hosted providers' safety filters. Test the exact workload and keep tool permissions narrow.
 
-## Prompt writing tips
+<a id="prompt-writing-tips"></a>
+## 🤖 Prompt Writing Tips
 
 - State the task, allowed inputs, output shape, and what must not happen.
 - Ask the agent to distinguish facts from hypotheses and cite sources or evidence IDs.
@@ -362,11 +376,12 @@ OpenClaw's local models documentation notes that local models may not provide ho
 - Treat output as a draft. Verify important claims against original evidence and current documentation.
 - Do not infer an action completed from a generated summary. Inspect the authorized tool result and final system state.
 
-### Model selection
+### Model Selection
 
 Use the current model picker or `/model <provider/model> -s` for a session-scoped choice when supported. Check the installed release's model documentation. Do not assume aliases such as `@groq`, `@opus`, or `@ollama` exist unless they are configured for your Gateway.
 
-### Local inference and privacy
+<a id="local-inference-and-privacy"></a>
+### Local Inference & Privacy
 
 A local model can keep model inference on a machine you control, but that alone does not make the workflow local. Browser/web tools, integrations, messaging channels, plugins, telemetry, logs, and backups may send data elsewhere. Verify the full data path and disable external tools when the task requires local-only processing.
 

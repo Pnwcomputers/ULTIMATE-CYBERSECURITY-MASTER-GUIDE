@@ -9,12 +9,6 @@ _Last reviewed: 2026-11-20_
 
 [← Alternative Alphabets](alphabets.md) · [🏠 Classical Index](README.md) · [Building Your Own Alphabet →](build-your-own.md)
 
-Substitution master chart, transposition, Playfair, Vigenère and its variants, and the one-time pad.
-
-![Classical cipher families: substitution changes symbols, transposition changes positions, repeating keys have statistical clues and a one-time pad requires a unique random key](../../assets/diagrams/classical-cipher-swap-position-and-one-time-pad.svg)
-
-*Conceptual taxonomy.* The substitution table also includes **encodings** (such as alphabetic numbers and five-bit binary), not just security ciphers. See [cryptanalysis](cryptanalysis.md) for historical frequency and key-period attacks and [applied cryptography](../applied-crypto.md) for modern data protection.
-
 **On this page:**
 
 - [Classical Substitution Master Chart](#classical-substitution-master-chart)
@@ -23,9 +17,18 @@ Substitution master chart, transposition, Playfair, Vigenère and its variants, 
 - [Polyalphabetic: The Vigenère Cipher](#polyalphabetic-the-vigenère-cipher)
 - [The One-Time Pad](#the-one-time-pad)
 
----
+## 🎯 Purpose
 
-## Classical Substitution Master Chart
+Explain the main classical ciphers and how each one encrypts and decrypts.
+
+Substitution master chart, transposition, Playfair, Vigenère and its variants, and the one-time pad.
+
+![Classical cipher families: substitution changes symbols, transposition changes positions, repeating keys have statistical clues and a one-time pad requires a unique random key](../../assets/diagrams/classical-cipher-swap-position-and-one-time-pad.svg)
+
+*Conceptual taxonomy.* The substitution table also includes **encodings** (such as alphabetic numbers and five-bit binary), not just security ciphers. See [cryptanalysis](cryptanalysis.md) for historical frequency and key-period attacks and [applied cryptography](../applied-crypto.md) for modern data protection.
+
+<a id="classical-substitution-master-chart"></a>
+## 🎓 Classical Substitution Master Chart
 
 This table compares eight historical substitution **and encoding conventions**. Several entries (A1Z26, tap code and a five-bit binary encoding) are simple representations of letters, not cryptographic protections. Substitution ciphers replace symbols while preserving their original order:
 
@@ -83,9 +86,8 @@ These grids intentionally merge **different** pairs: the Polybius example repres
  5  V W X Y Z           5  V W X Y Z
 ```
 
----
-
-## Transposition Ciphers
+<a id="transposition-ciphers"></a>
+## 🔐 Transposition Ciphers
 
 Transposition ciphers keep every letter but **scramble the order**. Letter frequency is unchanged (a clue that you are looking at a transposition, not a substitution).
 
@@ -117,9 +119,8 @@ W N
 
 Combining substitution **and** transposition (as in the WWI German ADFGVX cipher) can frustrate attacks on either stage alone. Composition does not automatically guarantee security; the details matter.
 
----
-
-## Polygraphic: The Playfair Cipher
+<a id="polygraphic-the-playfair-cipher"></a>
+## 🔐 Polygraphic: The Playfair Cipher
 
 Playfair (Charles Wheatstone, 1854, promoted by Lord Playfair) encrypts **pairs of letters** with a 5×5 keyed square (I/J combined). Because it works on digraphs, single-letter frequency analysis no longer applies directly. Key square for keyword **MONARCHY**:
 
@@ -137,9 +138,8 @@ U V W X Z
 2. **Same column:** Take the letter below each (wrapping).
 3. **Rectangle:** Take the letter in the same row but in the other letter's column.
 
----
-
-## Polyalphabetic: The Vigenère Cipher
+<a id="polyalphabetic-the-vigenère-cipher"></a>
+## 🔐 Polyalphabetic: The Vigenère Cipher
 
 The Vigenère cipher encrypts using a series of interwoven Caesar ciphers chosen by the letters of a keyword. Repeat the keyword over the message, then use the **Tabula Recta** (a 26×26 grid of shifted alphabets) to find the intersection of the plaintext letter and the key letter. Mathematically, `C = (P + K) mod 26`.
 
@@ -163,7 +163,7 @@ The Vigenère cipher encrypts using a series of interwoven Caesar ciphers chosen
 | **Keyword** | K | E | Y | K | E | Y |
 | **Ciphertext** | R | M | B | N | I | L |
 
-### Why It's Harder to Crack
+### Why It's Harder To Crack
 
 1. **Flattened frequencies:** Because the shift changes with the key, `E` encrypts to several different letters.
 2. **Same letter, different output:** The double `D` in `HIDDEN` became `B` and `N`.
@@ -178,9 +178,8 @@ The Vigenère cipher encrypts using a series of interwoven Caesar ciphers chosen
 | **Running key** | The key is a long passage from a book. It is still breakable, because both key and plaintext are natural language. |
 | **Gronsfeld** | The key is digits (shifts 0–9) instead of letters. |
 
----
-
-## The One-Time Pad
+<a id="the-one-time-pad"></a>
+## 🔐 The One-Time Pad
 
 If a Vigenère-style cipher uses a **uniformly random, independent, secret** key at least as long as the message, and the key is **never reused**, it becomes the **One-Time Pad (OTP)**, which is provably unbreakable.
 

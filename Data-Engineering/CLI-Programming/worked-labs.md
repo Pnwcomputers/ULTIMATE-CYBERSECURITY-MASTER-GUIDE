@@ -1,10 +1,15 @@
-# Worked labs: local inventory, backup review and saved HTML
+# 🧪 Worked Labs: Local Inventory, Backup Review & Saved HTML
 
 [CLI Programming](./README.md) · [Languages and contracts](./language-and-interoperability.md) · [Recipes](./recipes-and-templates.md)
 
+## 🎯 Purpose
+
+Work through complete, offline command-line programs function by function.
+
 These programs have no third-party dependencies and make no network requests. Their inputs are synthetic. They don't inspect a host, verify any backup actually restores, or trigger a client or production action. The examples target Python 3.10+, Node 18+ and Bash with the standard Unix utilities used by the wrapper. Use a currently supported runtime; these are syntax/feature floors, not support recommendations.
 
-## Run the complete workflow
+<a id="run-the-complete-workflow"></a>
+## 🔄 Run The Complete Workflow
 
 From the repository root in Bash:
 
@@ -39,9 +44,11 @@ fi
 
 Expected: `line 3: invalid or duplicate asset_id` on stderr, no summary on stdout, and status 1 from the wrapper. A status of 2 is reserved by the Bash wrapper and Python argument parser for usage errors.
 
-## Follow the functions
+<a id="follow-the-functions"></a>
+## 💻 Follow The Functions
 
-### 1. Python: validate and normalize the input
+<a id="1-python-validate-and-normalize-the-input"></a>
+### 1. Python: Validate & Normalize The Input
 
 Read [the complete producer](./offline_records.py). Run just this stage to inspect its output:
 
@@ -57,7 +64,7 @@ python3 offline_records.py inventory fixtures/inventory.csv
 
 Sample shape: `{"asset_id":"APP-03","backup_status":"unknown","kind":"inventory","owner":"Operations","schema_version":1,"source_sha256":"<digest>"}`. The `owner` field is a fictional team name here. Do not publish personally identifying values just because an export contains them.
 
-### 2. Node.js: read a contract, not Python internals
+### 2. Node.js: Read A Contract, Not Python Internals
 
 Read [the complete consumer](./backup_summary.mjs). Use it with records you already saved to a private location:
 
@@ -69,13 +76,13 @@ node backup_summary.mjs < checked-inventory.jsonl
 - `summarize` checks schema version, record kind, field types and allowed statuses. It rejects duplicate assets, mixed source digests, and zero rows. It counts `stale` and `unknown` separately rather than reporting either as a confirmed backup failure.
 - The entry point emits one JSON summary after all validation succeeds. Parsing, contract or limit failures produce stderr and status 1. The consumer verifies consistency of the reported digests but cannot authenticate the input without separately obtaining the original file and comparing its hash.
 
-### 3. Bash: gate each stage on success
+### 3. Bash: Gate Each Stage On Success
 
 Read [the complete wrapper](./run_inventory.sh). Argument and dependency checks fail before staging. The wrapper resolves script-relative paths, uses a private temporary file and arranges cleanup with a trap. Beginning the Node step only after successful Python execution avoids accidental reports from partial output.
 
 The pattern is useful for working notes and record keeping: collect → verify → summarize → hand off for review. Keep the original outside the cleanup path; the wrapper deletes only its own temporary file. A force-kill or machine crash can prevent trap cleanup. Use an appropriate temporary storage and retention policy for real records.
 
-### 4. PowerShell: swap the consumer without changing the Python producer
+### 4. PowerShell: Swap The Consumer Without Changing The Python Producer
 
 Read [the complete PowerShell consumer](./Get-BackupSummary.ps1). From this chapter in PowerShell, run the same synthetic CSV through Python and hand the output to PowerShell via a UTF-8 file:
 
@@ -104,7 +111,8 @@ To verify it on either shell edition, run `python -m unittest discover -s . -p t
 
 Primary references: [PowerShell character encoding](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding) · [ConvertFrom-Json](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json).
 
-## Lab 2: extract data from saved HTML
+<a id="lab-2-extract-data-from-saved-html"></a>
+## 🧪 Lab 2: Extract Data From Saved HTML
 
 ~~~bash
 python3 offline_records.py html fixtures/sample.html
@@ -114,7 +122,8 @@ Expected: one JSON Lines object with `kind: "html"` and `title: "Operations & Ba
 
 `TitleParser` uses start-tag, end-tag and data callbacks rather than a regex. The project deliberately requires an explicit closing title tag and nonempty title; malformed or JavaScript-generated page structure can yield no result. Extend it on an authorized saved export by changing the target to provider-documented metadata and adding malformed/missing-field fixtures. Prefer a documented, permissioned API or export to scraping a live site; where live collection is appropriate, check the site's terms, scope, allowed request rate and data minimization requirements. Robots instructions are not a grant of access. Maintain provenance and avoid republishing collected sensitive data.
 
-## Next exercises
+<a id="next-exercises"></a>
+## 🏋️ Next Exercises
 
 - Add a synthetic quoted comma in the owner column and verify the count does not change.
 - Make two separate saved exports and compare status changes using the asset IDs as strings. Don't count an asset omitted from either export as current.
@@ -123,9 +132,16 @@ Expected: one JSON Lines object with `kind: "html"` and `title: "Operations & Ba
 
 Primary references: [Python CSV module](https://docs.python.org/3/library/csv.html), [Python HTMLParser](https://docs.python.org/3/library/html.parser.html), [Node.js process streams](https://nodejs.org/api/process.html), [Microsoft: about Pipelines](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines).
 
-## Verify the examples
+<a id="verify-the-examples"></a>
+## ✅ Verify The Examples
 
 Run `python3 test_workflow.py` from this directory with Python, Bash and Node on PATH. The regression suite checks successful output and provenance, HTML parsing, malformed and oversized inputs, a schema mismatch, empty data, and the read-only template. Run the separate PowerShell suite above for native PowerShell coverage. Neither suite exercises a live site or production dataset.
+
+## 📎 See Also
+
+- [Choose A CLI Language & Make Tools Interoperate](language-and-interoperability.md)
+- [CLI Recipes & Reusable Templates](recipes-and-templates.md)
+- [Existing Scripts & Programs By Purpose & Language](script-map.md)
 
 ---
 

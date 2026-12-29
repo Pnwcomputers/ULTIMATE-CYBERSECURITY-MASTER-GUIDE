@@ -1,14 +1,21 @@
-# Fortinet FortiGate — FortiOS CLI
+# ⌨️ Fortinet FortiGate — FortiOS CLI
 
 <!-- networking-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](README.md)
 <!-- /networking-navigation -->
 
+**⚡ Jump to:** [Inspection Cheat Sheet](#️-inspection-cheat-sheet) · [Active Tests & Commands That Change State](#-active-tests--commands-that-change-state)
+
 [Library](README.md) · [Field cheat sheet](cheat-sheet.md) · [Python automation](python-network-automation.md) · [Legal notice](../../LEGAL.md)
+
+## 🎯 Purpose
+
+Give inspection commands and a safe approach to configuration changes for Fortinet FortiGate firewalls.
 
 Scope: FortiOS 7.4, 7.6 and 8.0 documentation families; FortiSwitch and FortiManager differ. Documentation-based reference, reviewed 2026-12-11 and re-checked 2026-12-12; not executed on devices. The re-check used search-engine extracts of Fortinet's documentation because the vendor site could not be opened directly, so treat exact syntax as needing `?` on the installed release. Confirm installed version, model, role and privilege before using commands. Examples assume approved lab or administered systems.
 
-## Inspection cheat sheet
+<a id="inspection-cheat-sheet"></a>
+## ⌨️ Inspection Cheat Sheet
 
 | Command | Purpose |
 |---|---|
@@ -34,7 +41,8 @@ Scope: FortiOS 7.4, 7.6 and 8.0 documentation families; FortiSwitch and FortiMan
 
 On a unit with VDOMs enabled, enter `config vdom` and `edit NAME`, or `config global`, first. Most `get`, `show` and `diagnose` output is scoped to the VDOM you are in.
 
-## Active tests and commands that change state
+<a id="active-tests-and-commands-that-change-state"></a>
+## 🧪 Active Tests & Commands That Change State
 
 None of these belongs in a read-only review.
 
@@ -46,7 +54,8 @@ None of these belongs in a read-only review.
 | `execute cfg save` | In manual or revert save mode, makes the changes made so far persistent |
 | `execute cfg reload` | In manual or revert save mode, goes back to the last saved configuration |
 
-## Context and change control
+<a id="context-and-change-control"></a>
+## 🛡️ Context & Change Control
 
 FortiOS uses config, edit, set, next and end; use question mark for contextual syntax. Identify VDOM, VRF, HA role and save mode. The save mode is `cfg-save` under `config system global`. In `automatic` mode, the default, a change persists once the `end` or `next` that completes it is entered. In `manual` mode a change takes effect immediately and survives a reboot only after `execute cfg save`. In `revert` mode a change takes effect and is rolled back after `cfg-revert-timeout` unless it is saved. Do not assume Cisco-style running/startup semantics. Use supported encrypted configuration backups, verify compatibility, and rehearse restoration. Inspect policy attachment and order; hardware offload may limit visibility. Do not clear sessions, reset counters or run unbounded debug in production.
 
@@ -61,12 +70,20 @@ Lab: use a disposable FortiGate VM under appropriate licensing. Record the basel
 - [Using a session table](https://docs.fortinet.com/document/fortigate/latest/administration-guide/562859/using-a-session-table)
 - [Check HA synchronization status](https://docs.fortinet.com/document/fortigate/7.6.2/administration-guide/63913/check-ha-synchronization-status)
 
-## Not verified
+<a id="not-verified"></a>
+## ⚠️ Not Verified
 
 - Whether `execute cfg reload` restarts the unit on a given release.
 - The `diagnose sys session clear` behaviour with no filter is long-standing Fortinet guidance and was not re-read on 2026-12-12.
 - A policy-lookup command that answers "which policy would match this flow" was not confirmed; the vendor's policy lookup is documented for the web interface.
 - Hardware-offloaded (NPU) sessions and per-model differences.
+
+## 📎 See Also
+
+- [Network Device CLI — Cross-Vendor Field Cheat Sheet](cheat-sheet.md)
+- [Python Network Automation — Multivendor Operations](python-network-automation.md)
+- [Check Point Gaia CLI](check-point-gaia.md)
+- [Palo Alto Networks PAN-OS CLI](palo-alto-pan-os.md)
 
 ---
 

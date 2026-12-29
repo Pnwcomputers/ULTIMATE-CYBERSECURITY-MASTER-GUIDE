@@ -8,28 +8,33 @@
 > scope. See [LEGAL.md](../LEGAL.md).
 
 ## 🎯 Purpose
+
 Space segment attack and defense guide - covering onboard computer (OBC) architecture, flight software (FSW) vulnerabilities, RTOS security (VxWorks, RTEMS, FreeRTOS), memory corruption in space-grade processors, and supply chain risks in COTS satellite components.
 
 ## ⚙️ Function
+
 Covers: spacecraft software architecture layering (mission apps/FSW/RTOS/BSP), memory protection unit limitations, RTOS-specific vulnerabilities, FSW patching constraints (bandwidth-limited uplinks), SEU/radiation-induced fault injection, and CubeSat COTS hardware attack surface.
 
 ## 🏆 Goal
+
 Understand the mission-specific constraints of space-segment software security, including update opportunities, processor and memory protections, and responses to single-event upsets (SEUs). Treat fault effects as reliability and security risks to investigate; do not assume an upset is exploitable without mission-specific evidence.
 
 ## 📋 When To Use
+
 - Assessing a spacecraft FSW codebase for vulnerabilities before launch
 - Understanding why space software security differs from terrestrial embedded systems
 - Red-teaming a CubeSat or small satellite with COTS OBC hardware
 
-## Chapter 8: Onboard Software
+<a id="chapter-8-onboard-software"></a>
+## 📦 Chapter 8: Onboard Software
 
-#### Spacecraft Software Architecture
+### Spacecraft Software Architecture
 
 ![Illustrative NASA cFS-like layered spacecraft flight-software stack separating mission applications, executive services, RTOS/OS abstraction, device drivers and onboard processor trust boundaries](../assets/diagrams/spaceflight-fsw-cfs-security-layers.svg)
 
 *Architectural example, not an assertion that every spacecraft uses NASA cFS.* The [NASA cFS project](https://github.com/nasa/cFS) documents modular mission applications, the [core Flight Executive](https://github.com/nasa/cFE) and supported platform/OS abstractions. Every mission's code, RTOS, update mechanism, memory protection and deployed access controls require separate evidence.
 
-#### RTOS Vulnerability Applicability
+### RTOS Vulnerability Applicability
 
 Published vulnerability records are examples to investigate, not evidence that a mission is affected. Applicability depends on the exact product and component version, enabled features, configuration, reachability, vendor patches, and the mission's software bill of materials.
 
@@ -41,7 +46,8 @@ Published vulnerability records are examples to investigate, not evidence that a
 | **Linux** | Review the deployed kernel, selected drivers, support status, and update/rollback path | Do not infer patch status from the spacecraft context alone. |
 | **INTEGRITY (Green Hills Software)** | Review the mission-specific product version, configuration, and vendor advisories | Public vulnerability visibility is not a measure of actual security. |
 
-#### Flight Software Languages and Vulnerability Classes
+<a id="flight-software-languages-and-vulnerability-classes"></a>
+### Flight Software Languages & Vulnerability Classes
 
 Language choice alone does not determine assurance. Review the actual code, compiler/toolchain, libraries, build settings, memory protections, and verification evidence.
 
@@ -52,7 +58,7 @@ Language choice alone does not determine assurance. Review the actual code, comp
 | **Python** | Review parser/input boundaries, dependency provenance, and how ground tooling connects to mission systems. |
 | **Rust** | Review `unsafe` blocks, FFI, panic behavior, dependencies, and target-specific runtime/toolchain assumptions. |
 
-#### Software Upload Security
+### Software Upload Security
 
 Flight-software and parameter uploads can have safety and availability impact. Review the mission's actual design rather than assuming a universal upload mechanism:
 
@@ -77,15 +83,13 @@ flowchart LR
 
 *Conceptual review aid only; it does not describe a specific spacecraft or claim every mission supports rollback. Confirm verification, activation, recovery, and telemetry behavior in the mission's approved design and test evidence.*
 
----
-
-### Chapter 9---
-
-### Chapter 9: Spacecraft Hacking
+<a id="chapter-9---"></a>
+<a id="chapter-9-spacecraft-hacking"></a>
+## 🛰️ Chapter 9: Spacecraft Hacking
 
 > **Context:** Direct spacecraft hacking in the wild requires either compromise of the ground segment command chain or physical/RF proximity with a transmitter. The scenarios below apply to authorized research, CTF environments, and red team engagements with spacecraft operators.
 
-#### Defensive Assessment Scenarios
+### Defensive Assessment Scenarios
 
 **Scenario 1: Command-path assurance review**
 - Review command authorization, input validation, safety inhibits, and audit trails in an operator-approved simulator or lab.
@@ -100,7 +104,7 @@ flowchart LR
 - Use owner-provided or public sample recordings and assess what fields reveal, whether integrity/provenance is available, and how analysts distinguish observation from inference.
 - Do not infer operator staffing, mission intent, or exploitable spacecraft state from telemetry alone.
 
-#### CubeSat Security Research
+### CubeSat Security Research
 
 CubeSat security work should begin with the operator, mission owner, or a purpose-built simulator/CTF. Publicly listed frequencies, protocols, or telemetry do not grant authority to interact with command systems or submit data to community services.
 
@@ -111,7 +115,7 @@ The example below is receive-only and decodes a local recording. Check the insta
 gr_satellites SATELLITE_NAME --wavfile capture.wav
 ```
 
-#### Hardening the Space Segment
+### Hardening The Space Segment
 
 | Control | Detail |
 |---------|--------|
@@ -136,10 +140,9 @@ gr_satellites SATELLITE_NAME --wavfile capture.wav
 
 **Maintained by**: [Pacific Northwest Computers](https://github.com/Pnwcomputers)
 
----
-
 <a id="related-files"></a>
 ## 📎 See Also
+
 - [README.md](README.md) - SpaceSecurity section index
 - [PartII.md](PartII.md) - Ground segment: the uplink path to the FSW
 - [PartIV.md](PartIV.md) - User segment: the downstream satellite services
