@@ -1,9 +1,9 @@
 PYTHON ?= python3
 
-.PHONY: help audit audit-strict docs tests links lint freshness claims sources stats rust-labs verify
+.PHONY: help audit audit-strict docs mistakes tests links lint freshness claims sources stats rust-labs verify
 
 help:
-	@printf '%s\n' 'make audit        - inventory non-executing code syntax and Markdown review candidates' 'make audit-strict - require maintained Python and shell syntax to parse' 'make docs         - check page layout, navigation, numbered lists, duplicates and guide metadata' 'make tests        - run isolated hardening and tool regression tests' 'make links        - offline Markdown file and anchor check (requires lychee)' 'make lint         - actionlint, zizmor, ShellCheck and Ruff gates (see tools/requirements-code-quality.txt)' 'make freshness    - print the content freshness review queue' 'make claims       - list claims added on this branch without a source nearby' 'make sources      - check the status of cited CVEs, RFCs, projects and versions (network; set GITHUB_TOKEN)' 'make stats        - refresh the README statistics block' 'make rust-labs    - format, Clippy and tests for the Rust security labs (requires cargo)' 'make verify      - audit-strict, docs and tests (not a live/hardware certification)'
+	@printf '%s\n' 'make audit        - inventory non-executing code syntax and Markdown review candidates' 'make audit-strict - require maintained Python and shell syntax to parse' 'make docs         - check page layout, navigation, numbered lists, duplicates and guide metadata' 'make mistakes     - look for known wrong commands, commented-out command blocks and uncredited copied scripts' 'make tests        - run isolated hardening and tool regression tests' 'make links        - offline Markdown file and anchor check (requires lychee)' 'make lint         - actionlint, zizmor, ShellCheck and Ruff gates (see tools/requirements-code-quality.txt)' 'make freshness    - print the content freshness review queue' 'make claims       - list claims added on this branch without a source nearby' 'make sources      - check the status of cited CVEs, RFCs, projects and versions (network; set GITHUB_TOKEN)' 'make stats        - refresh the README statistics block' 'make rust-labs    - format, Clippy and tests for the Rust security labs (requires cargo)' 'make verify      - audit-strict, docs, mistakes and tests (not a live/hardware certification)'
 
 audit:
 	$(PYTHON) -B tools/repository_quality_audit.py --max-items 120
@@ -19,6 +19,9 @@ docs:
 	$(PYTHON) -B tools/guide_metadata.py --check
 	$(PYTHON) -B tools/check_markdown_numbered_lists.py
 	$(PYTHON) -B tools/check_markdown_code_blocks.py .
+
+mistakes:
+	$(PYTHON) -B tools/known_mistakes.py
 
 tests:
 	$(PYTHON) -B Algorithms/labs/algorithm_lab.py
@@ -56,4 +59,4 @@ rust-labs:
 	cd Programming/Rust/labs && cargo clippy --workspace --all-targets --locked -- -D warnings
 	cd Programming/Rust/labs && cargo test --workspace --locked
 
-verify: audit-strict docs tests
+verify: audit-strict docs mistakes tests

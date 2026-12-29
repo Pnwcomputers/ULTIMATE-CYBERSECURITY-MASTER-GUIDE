@@ -1478,20 +1478,33 @@ sudo /opt/splunkforwarder/bin/splunk add monitor /var/log
 
 Field names and indexes depend on the installed add-ons, sourcetypes, and field extractions. Validate each query against a small set of known synthetic events first. A literal tool-name match is a triage lead and can be absent or benign; it does not prove tool execution or compromise.
 
+Failed login attempts:
+
 ```spl
-# Failed login attempts
 index=windows EventCode=4625 | stats count by src_ip, user
+```
 
-# PowerShell execution
+PowerShell execution:
+
+```spl
 index=windows EventCode=4104 | stats count by host user
+```
 
-# New process creation (potential malware)
+New process creation (potential malware):
+
+```spl
 index=windows EventCode=4688 | search NewProcessName="*powershell.exe*" OR NewProcessName="*cmd.exe*"
+```
 
-# Network connections
+Network connections:
+
+```spl
 index=linux sourcetype=syslog "connection" | stats count by src_ip, dest_ip, dest_port
+```
 
-# Example volume review only; calibrate indexes, extracted fields, and baseline
+Example volume review only; calibrate indexes, extracted fields, and baseline:
+
+```spl
 index=network_traffic | stats dc(dest_port) as port_count by src_ip | where port_count > 100
 ```
 

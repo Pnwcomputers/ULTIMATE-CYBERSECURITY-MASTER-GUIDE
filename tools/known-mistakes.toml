@@ -1,0 +1,237 @@
+# Known mistakes: things that were wrong in this guide once and must not come back.
+# Read by tools/known_mistakes.py. Pull requests fail on a match; the weekly
+# housekeeping pull request applies the entries that have a "fix".
+#
+# Add an entry like this:
+#
+#   [[mistake]]
+#   id      = "short-name"
+#   why     = "What goes wrong, in one sentence."
+#   source  = "https://... the page that proves it"
+#   pattern = 'regular expression, matched line by line'
+#   bad     = 'a line it must catch'
+#   good    = 'the corrected line, which it must leave alone'
+#
+# Optional keys:
+#   fix     = replacement text. ONLY when there is one safe answer that needs no
+#             judgement: the weekly job applies it by itself. \1 is group 1.
+#   langs   = ["sql"]  look only inside code blocks with these language labels.
+#             Without it, code blocks and scripts are searched, not prose.
+#   prose   = true     search ordinary text as well.
+#   unless  = 'regex'  no finding when this matches anywhere in the same file, for
+#             steps that are fine as long as their warning is on the page.
+#
+# A page that quotes a mistake on purpose needs this comment on the line before it
+# (or before the code block); in a script use "# known-mistake-ok: ...":
+#   <!-- known-mistake-ok: short-name because the page explains the error -->
+#
+# Scripts/GO (archived), the changelog and dated reports are never searched.
+
+# --- Simple swaps: fixed automatically -------------------------------------
+
+[[mistake]]
+id = "lsusb-nn"
+why = "lsusb has no -n option, so it prints its usage text and lists nothing. Plain lsusb already shows vendor and product IDs."
+source = "https://manpages.debian.org/testing/usbutils/lsusb.8.en.html"
+pattern = '\blsusb\s+-nn\b'
+prose = true
+fix = 'lsusb'
+bad = 'lsusb -nn'
+good = 'lsusb'
+
+[[mistake]]
+id = "mggraph-switch-value"
+why = "AccountEnabled is a switch, so a value after a space is not bound to it and the sign-in is not blocked."
+source = "https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser"
+pattern = '-AccountEnabled\s+\$(true|false)\b'
+prose = true
+fix = '-AccountEnabled:$\1'
+bad = 'Update-MgUser -UserId user@example.test -AccountEnabled $false'
+good = 'Update-MgUser -UserId user@example.test -AccountEnabled:$false'
+
+[[mistake]]
+id = "tcp-flags-rst"
+why = "Wireshark has no tcp.flags.rst field; the reset flag is tcp.flags.reset, so the filter is rejected."
+source = "https://www.wireshark.org/docs/dfref/t/tcp.html"
+pattern = '\btcp\.flags\.rst\b'
+prose = true
+fix = 'tcp.flags.reset'
+bad = 'tcp.flags.rst == 1'
+good = 'tcp.flags.reset == 1'
+
+[[mistake]]
+id = "gobuster-dns-d"
+why = "In gobuster 3.8, -d sets a delay in dns mode. --domain works in old and new versions."
+source = "https://github.com/OJ/gobuster/blob/master/cli/dns/dns.go"
+pattern = '\bgobuster\s+dns\s+-d\s+'
+fix = 'gobuster dns --domain '
+bad = 'gobuster dns -d example.test -w words.txt'
+good = 'gobuster dns --domain example.test -w words.txt'
+
+[[mistake]]
+id = "kql-hash-comment"
+why = "KQL comments start with //. A # line makes the pasted query fail."
+source = "https://learn.microsoft.com/en-us/kusto/query/comment"
+langs = ["kql", "kusto"]
+pattern = '^(\s*)#+\s'
+unless = '(?i)\bkibana\b'   # Kibana's KQL is a different language, without comments
+fix = '\1// '
+bad = '# Failed logins'
+good = '// Failed logins'
+
+# --- Needs a person: reported, never changed -------------------------------
+
+[[mistake]]
+id = "spl-hash-comment"
+why = "Splunk searches for the words of a # line instead of ignoring it. Put the note above the block, or use triple backticks inside the search."
+source = "https://help.splunk.com/en/splunk-enterprise/search/search-manual/10.0/search-overview/add-comments-to-searches"
+langs = ["spl", "splunk"]
+pattern = '^\s*#+\s'
+bad = '# All activity from the account'
+good = 'index=* user="jsmith"'
+
+[[mistake]]
+id = "best64-rule"
+why = "hashcat 7 renamed best64.rule to best66.rule, so the command stops with a missing file."
+source = "https://github.com/hashcat/hashcat/blob/master/docs/changes.txt"
+pattern = '-r\s+\S*best64\.rule'
+bad = 'hashcat -m 22000 hash wordlist -r rules/best64.rule'
+good = 'hashcat -m 22000 hash wordlist -r rules/best66.rule   # on 6.x the file is best64.rule'
+
+[[mistake]]
+id = "sqlite-double-backslash"
+why = "SQLite and osquery do not treat a backslash as an escape, so a doubled one never matches a Windows path and the hunt comes back empty."
+source = "https://www.sqlite.org/lang_expr.html"
+langs = ["sql"]
+pattern = '''\bLIKE\s+'[^']*\\\\'''
+bad = '''WHERE path LIKE '%\\Temp\\%' '''
+good = '''WHERE path LIKE '%\Temp\%' '''
+
+[[mistake]]
+id = "audit-log-default-size"
+why = "Search-UnifiedAuditLog returns only 100 records unless -ResultSize is set, so evidence is cut off without a warning."
+source = "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/search-unifiedauditlog"
+langs = ["powershell", "ps1"]
+pattern = '^(?!\s*#)(?!.*-ResultSize)(?!.*`\s*$).*\bSearch-UnifiedAuditLog\s+-'
+bad = 'Search-UnifiedAuditLog -StartDate $a -EndDate $b -UserIds user@example.test'
+good = 'Search-UnifiedAuditLog -StartDate $a -EndDate $b -UserIds user@example.test -ResultSize 5000'
+
+[[mistake]]
+id = "grep-character-class"
+why = "Without -F, grep reads [PARENTDIR] as any one of those letters, so almost every page looks like a directory listing."
+source = "https://www.gnu.org/software/grep/manual/html_node/Character-Classes-and-Bracket-Expressions.html"
+pattern = '\bgrep\b(?!\s+-\w*F).*\[PARENTDIR\]'
+bad = 'grep -q -e "Index of /" -e "[PARENTDIR]"'
+good = 'grep -qF -e "Index of /" -e "[PARENTDIR]"'
+
+[[mistake]]
+id = "tshark-conv-awk"
+why = "tshark prints conversation sizes with units, such as 2005 kB, so comparing a column in awk misses the large ones."
+source = "https://github.com/wireshark/wireshark/blob/master/ui/cli/tap-iousers.c"
+pattern = 'tshark\b.*-z\s+conv,\S+.*\|\s*awk'
+bad = '''tshark -r a.pcap -q -z conv,tcp | awk '$7 > 1000000' '''
+good = '''tshark -r a.pcap -T fields -e ip.src -e frame.len | awk '{b[$1]+=$2}' '''
+
+[[mistake]]
+id = "zeek-tx-hosts"
+why = "files.log no longer has a tx_hosts column by default, so the output is missing it."
+source = "https://github.com/zeek/zeek/blob/master/NEWS"
+pattern = 'zeek-cut\b.*\b[tr]x_hosts\b'
+bad = 'cat files.log | zeek-cut mime_type sha256 tx_hosts'
+good = 'cat files.log | zeek-cut mime_type sha256 id.orig_h id.resp_h'
+
+[[mistake]]
+id = "routeros-limit-accept"
+why = "Accepting traffic within a limit on the input chain opens the router's own services to anyone. Use a separate chain with action=return."
+source = "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/ddos-protection"
+pattern = 'chain=input\b(?=.*\blimit=)(?=.*\baction=accept\b)'
+bad = '/ip firewall filter add chain=input protocol=tcp limit=25,5:packet action=accept'
+good = '/ip firewall filter add chain=syn-limit limit=25,5:packet action=return'
+
+[[mistake]]
+id = "ufw-with-iptables-persistent"
+why = "ufw declares that it breaks iptables-persistent, so installing one removes the other."
+source = "https://bugs.launchpad.net/ubuntu/+source/ufw/+bug/2061891"
+pattern = '\binstall\b(?=.*\bufw\b)(?=.*\biptables-persistent\b)'
+bad = 'sudo apt install ufw iptables-persistent'
+good = 'sudo apt install ufw'
+
+[[mistake]]
+id = "hackrf-low-sample-rate"
+why = "Below 8 MS/s the HackRF cannot filter nearby signals, so they fold into the recording. Record at 8 MS/s and reduce it in software."
+source = "https://hackrf.readthedocs.io/en/latest/sampling_rate.html"
+pattern = '\bhackrf_transfer\b.*\s-s\s+[1-7]\d{6}\b'
+bad = 'hackrf_transfer -r capture.iq -f 437500000 -s 2000000'
+good = 'hackrf_transfer -r capture.iq -f 437500000 -s 8000000'
+
+[[mistake]]
+id = "runasppl-uefi-lock"
+why = "With Secure Boot, RunAsPPL=1 is stored in firmware and cannot be undone from the registry. Use 2 while testing, and explain 1."
+source = "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection"
+pattern = '^(?!\s*#).*\bRunAsPPL\b.*(-Value|/d)\s+1\b'
+bad = 'Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa" -Name "RunAsPPL" -Value 1'
+good = 'Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa" -Name "RunAsPPL" -Value 2'
+
+# --- Fine only when the warning is on the same page -------------------------
+
+[[mistake]]
+id = "ch341a-voltage"
+why = "Common black CH341A boards drive the data lines at nearly 5 V, which can damage a 3.3 V chip. Say so on the page."
+source = "https://www.flashrom.org/supported_hw/supported_prog/ch341ab.html"
+pattern = '\bflashrom\b.*\bch341a_spi\b'
+unless = '(?i)ch341a[\s\S]{0,400}\b5\s?V\b'
+bad = 'flashrom -p ch341a_spi -r dump.bin'
+good = 'flashrom -p buspirate_spi:dev=/dev/ttyUSB0 -r dump.bin'
+
+[[mistake]]
+id = "kape-paid-work"
+why = "KAPE has not been available for paid engagements since January 1, 2026. Say so on any page that runs it."
+source = "https://ericzimmerman.github.io/KapeDocs/#!Pages%5C50-Frequently-asked-questions.md"
+pattern = '\bkape(\.exe)?\s+--tsource\b'
+unless = '(?i)paid engagement'
+bad = '.\kape.exe --tsource C: --tdest E:\out'
+good = 'velociraptor.exe artifacts collect Windows.KapeFiles.Targets'
+
+[[mistake]]
+id = "sandbox-networking"
+why = "Windows Sandbox has networking on by default, so malware run in it can reach the local network. Show the setting that turns it off."
+source = "https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file"
+pattern = 'Containers-DisposableClientVM'
+unless = '<Networking>Disable</Networking>'
+bad = 'Enable-WindowsOptionalFeature -FeatureName "Containers-DisposableClientVM" -Online'
+good = '<Networking>Disable</Networking>'
+
+[[mistake]]
+id = "unbound-rpz-module"
+why = "Unbound's RPZ needs the respip module; without it the block list does nothing."
+source = "https://nlnetlabs.nl/documentation/unbound/unbound.conf/"
+pattern = '^\s*rpz:\s*$'
+unless = 'module-config:\s*"[^"]*respip'
+bad = 'rpz:'
+good = 'module-config: "respip validator iterator"'
+
+[[mistake]]
+id = "windows-11-vm-tpm"
+why = "Windows 11 setup stops without UEFI and TPM 2.0. Add --bios ovmf, --efidisk0 and --tpmstate0."
+source = "https://pve.proxmox.com/pve-docs/chapter-qm.html"
+pattern = 'WIN11_ISO\}?"'
+langs = ["bash", "sh", "shell"]
+unless = '--tpmstate0'
+bad = '--cdrom "local:iso/$WIN11_ISO"'
+good = '--tpmstate0 local-lvm:1,version=v2.0'
+
+# --- Commands pasted as comments --------------------------------------------
+# A shell block in which every line is a comment does nothing when pasted. It is
+# reported when a commented line starts with one of these commands.
+
+[commented_commands]
+why = "Every line of this block is a comment, so pasting it runs nothing. Remove the leading # (use sudo where root is needed)."
+source = "https://www.gnu.org/software/bash/manual/html_node/Comments.html"
+commands = [
+  "aireplay-ng", "aircrack-ng", "airmon-ng", "airodump-ng", "amass", "apt", "apt-get", "arp-scan",
+  "bloodhound-python", "curl", "dig", "dnsenum", "dnsrecon", "docker", "enum4linux", "ffuf", "fierce",
+  "git", "gobuster", "hashcat", "hcxdumptool", "hcxpcapngtool", "hydra", "ip", "iw", "iwconfig", "john",
+  "kismet", "masscan", "netdiscover", "nikto", "nmap", "nxc", "openssl", "ping", "responder", "script",
+  "smbclient", "snmp-check", "snmpwalk", "sqlmap", "ssh", "sslscan", "sublist3r", "sudo", "systemctl",
+  "tcpdump", "testssl.sh", "theHarvester", "tshark", "wash", "wget", "whois",
+]
