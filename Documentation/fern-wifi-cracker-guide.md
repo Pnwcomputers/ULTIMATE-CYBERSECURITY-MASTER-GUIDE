@@ -37,7 +37,7 @@ On an isolated Kali VM with a compatible USB Wi-Fi adapter, inspect the [Kali pa
 ```bash
 apt-cache policy fern-wifi-cracker
 python3 --version
-lsusb -nn
+lsusb
 iw dev
 ```
 

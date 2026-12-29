@@ -729,7 +729,7 @@ Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" | Where-Object {$_.
 <a id="related-files"></a>
 ## 📎 See Also
 
-- [../../../README.md](../../../README.md) - IncidentResponse section index
+- [../../README.md](../../README.md) - IncidentResponse section index
 - [../Linux/auditd_syslog.md](../Linux/auditd_syslog.md) - Linux equivalent: auditd
 - [../Linux/osquery.md](../Linux/osquery.md) - Cross-platform endpoint visibility
 - [../../SIEM/splunk.md](../../SIEM/splunk.md) - Splunk for Sysmon event analysis

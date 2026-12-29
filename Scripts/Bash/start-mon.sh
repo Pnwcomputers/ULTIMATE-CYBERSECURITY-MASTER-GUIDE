@@ -117,10 +117,16 @@ select action in "${options[@]}"; do
             echo -e "${YELLOW}[~] Starting monitor mode on $int...${NC}"
             (airmon-ng start $int > /dev/null 2>&1) &
             spinner $!
-            echo -e "${GREEN}[✓] $int is now in monitor mode${NC}"
+            
+            # Check the result: airmon-ng can fail without an error status
+            new_int=$(iwconfig 2>/dev/null | grep "Mode:Monitor" | awk '{print $1}' | grep "^${int%mon}" | head -n1)
+            if [ -z "$new_int" ]; then
+                echo -e "${RED}[!] $int did not enter monitor mode. Run 'airmon-ng start $int' by hand to see why.${NC}"
+                exit 1
+            fi
+            echo -e "${GREEN}[✓] $new_int is now in monitor mode${NC}"
             
             # Show new interface name if changed
-            new_int=$(iwconfig 2>/dev/null | grep "Mode:Monitor" | awk '{print $1}')
             if [ "$new_int" != "$int" ] && [ ! -z "$new_int" ]; then
                 echo -e "${CYAN}[i] Interface renamed to: $new_int${NC}"
             fi

@@ -90,15 +90,15 @@ Menu: GPS -> GPS POI -> Mark POI
 <a id="post-capture-workflow-requires-linuxkali"></a>
 ## 🌐 Post-Capture Workflow (Requires Linux/Kali)
 
-After capturing the `.pcapng` file on the Marauder's SD card, transfer it to a Linux machine to process it for cracking.
+After capturing the `.pcap` file on the Marauder's SD card, transfer it to a Linux machine to process it for cracking.
 
-**1. Convert Marauder PCAPNG to Hashcat Format**
+**1. Convert Marauder PCAP to Hashcat Format**
 ```bash
 # hcxpcapngtool replaced hcxpcaptool, which was removed from hcxtools in Sept 2020 (before v6.1.2)
 # Hashcat 22000 is the WPA-PBKDF2-PMKID+EAPOL format for compatible captures,
 # NOT a general password recovery method for WPA3-SAE.
 # -o: output file, -E: create ESSID list for targeted cracking
-hcxpcapngtool -o marauder_hash.hc22000 -E essid_list.txt /path/to/marauder/capture.pcapng
+hcxpcapngtool -o marauder_hash.hc22000 -E essid_list.txt /path/to/marauder/capture.pcap
 ```
 
 **2. WPA/WPA2/WPA3 Cracking with Hashcat**
@@ -119,13 +119,14 @@ hashcat --session=last_run --restore
 # Show info on the captured file: hcxpcapngtool prints a summary (frame/EAPOL/PMKID counts)
 # for every input; --csv writes per-AP details. (The old wlanhcxinfo was removed in 2020;
 # --info=stdout is an hcxhashtool option for an existing .hc22000 file, not for pcaps.)
-hcxpcapngtool --csv=aps.csv /path/to/marauder/capture.pcapng
+hcxpcapngtool --csv=aps.csv /path/to/marauder/capture.pcap
 hcxhashtool -i marauder_hash.hc22000 --info=stdout
 ```
 
-### Merge Multiple Capture Files Before Conversion
+### Convert Multiple Capture Files Together
 ```bash
-mergecap -w merged.pcapng capture-*.pcapng
+# Pass every file to the converter; hcxtools warns that merging captures first destroys hash values
+hcxpcapngtool -o all_hashes.hc22000 capture-*.pcap
 ```
 
 *****
@@ -149,11 +150,11 @@ scope, and see [LEGAL.md](../LEGAL.md).
 
 ## ⚙️ Function
 
-Organized in two phases: on-device capture using the Marauder menu system (AP scanning, handshake/PMKID capture, deauth, beacon spam, GPS wardriving), and post-capture processing using hcxpcapngtool to convert `.pcapng` files to Hashcat mode 22000 format for cracking. See [WiFiMarauder_Guide.md](WiFiMarauder_Guide.md) for the full guide with hardware selection, installation, and advanced scenarios.
+Organized in two phases: on-device capture using the Marauder menu system (AP scanning, handshake/PMKID capture, deauth, beacon spam, GPS wardriving), and post-capture processing using hcxpcapngtool to convert `.pcap` files to Hashcat mode 22000 format for cracking. See [WiFiMarauder_Guide.md](WiFiMarauder_Guide.md) for the full guide with hardware selection, installation, and advanced scenarios.
 
 ## 🏆 Goal
 
-Capture WPA2 handshakes and PMKIDs from target networks (authorized testing only), transfer the `.pcapng` to a Linux workstation, and crack the pre-shared key with Hashcat.
+Capture WPA2 handshakes and PMKIDs from target networks (authorized testing only), transfer the `.pcap` to a Linux workstation, and crack the pre-shared key with Hashcat.
 
 <a id="related-files"></a>
 ## 📎 See Also

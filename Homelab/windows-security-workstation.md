@@ -137,11 +137,12 @@ powershell -ExecutionPolicy Bypass -File .\Scripts\PowerShell\install-windows-ho
 | Tool | Use | Group |
 |---|---|---|
 | [Git](https://git-scm.com/), [Python 3.13](https://www.python.org/downloads/windows/), [Visual Studio Code](https://code.visualstudio.com/), [7-Zip](https://www.7-zip.org/) | Utilities | Core |
-| [Temurin JDK 21](https://adoptium.net/) | Java runtime for ZAP and Ghidra | Core |
+| [Temurin JDK 21](https://adoptium.net/) | Java runtime for ZAP | Core |
+| [Temurin JDK 25](https://adoptium.net/) | Java for Ghidra 12.2 and newer | Core |
 | [Burp Suite Community](https://portswigger.net/burp/communitydownload) | Intercepting web proxy | Web |
 | [ZAP](https://www.zaproxy.org/download/) | Web application scanner | Web |
 | [ffuf](https://github.com/ffuf/ffuf) | Content discovery and fuzzing | Web |
-| [Nessus Essentials](https://www.tenable.com/products/nessus/nessus-essentials) | Vulnerability scanning (free for 16 IPs) | Scanning |
+| [Nessus Essentials](https://www.tenable.com/products/nessus/nessus-essentials) | Vulnerability scanning (free for 5 IPs) | Scanning |
 | [x64dbg](https://x64dbg.com/) | User-mode debugger | ReverseEngineering |
 | [dnSpyEx](https://github.com/dnSpyEx/dnSpy) | .NET decompiler and debugger | ReverseEngineering |
 | [Detect It Easy](https://github.com/horsicq/Detect-It-Easy) | File type, packer and compiler identification | ReverseEngineering |
@@ -155,14 +156,14 @@ powershell -ExecutionPolicy Bypass -File .\Scripts\PowerShell\install-windows-ho
 | Tool | Why It Is Manual |
 |---|---|
 | [Nmap + Npcap](https://nmap.org/download.html) | winget package is outdated (7.80). |
-| [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) | Not on winget. Unzip and run `ghidraRun.bat`; uses the Temurin JDK. See the [Reverse Engineering index](../ReverseEngineering/README.md). |
+| [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases) | Not on winget. Unzip and run `ghidraRun.bat`; uses Temurin JDK 25 (Ghidra 12.2 needs Java 25). See the [Reverse Engineering index](../ReverseEngineering/README.md). |
 | [John the Ripper](https://www.openwall.com/john/) | Not on winget. CPU cracking; GPU cracking stays on the host. |
 | [CyberChef](https://gchq.github.io/CyberChef/) | Use the offline download in isolated VMs. |
 | [Velociraptor](https://github.com/Velocidex/velociraptor/releases) | winget only carries 0.65.3. See [Velociraptor artifact triage](../IncidentResponse/Digital-Forensics/velociraptor-artifact-triage.md). |
 | [Hayabusa](https://github.com/Yamato-Security/hayabusa/releases) | Not on winget. Event log threat hunting. |
 | [Chainsaw](https://github.com/WithSecureLabs/chainsaw/releases) | Not on winget. Event log threat hunting. |
 | [Eric Zimmerman tools](https://ericzimmerman.github.io/) | `Get-ZimmermanTools.ps1` downloads the whole set. |
-| KAPE | Kroll registration form. See [Autopsy & KAPE](../IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md). |
+| KAPE | Kroll registration form. Not available for paid engagements since January 1, 2026. See [Autopsy & KAPE](../IncidentResponse/Digital-Forensics/Disks/autopsy_kape.md). |
 | [FTK Imager](https://www.exterro.com/digital-forensics-software/ftk-imager) | Vendor registration form. |
 | [PingCastle](https://www.pingcastle.com/download/) | Active Directory (AD) risk report. Check license terms for client use. |
 | [Purple Knight](https://www.purple-knight.com/) | AD and Entra ID assessment. Requires registration. |

@@ -33,6 +33,7 @@ Scope: FortiOS 7.4, 7.6 and 8.0 documentation families; FortiSwitch and FortiMan
 | `show firewall central-snat-map` | Central SNAT if configured |
 | `diagnose sys session stat` | Session summary |
 | `diagnose sys session list` | Session entries, including the policy and translation each one used; set a filter first, because the unfiltered list can be very large |
+| `diagnose firewall iprope lookup 192.0.2.10 12345 198.51.100.20 443 tcp port2` | Which policy would match this flow: source IP, source port, destination IP, destination port, protocol, incoming interface. Policy ID 0 means none matched ([Fortinet](https://community.fortinet.com/fortigate-3/technical-tip-firewall-policy-lookups-95196)) |
 | `get vpn ipsec tunnel summary` | IPsec overview |
 | `diagnose vpn ike gateway list` | IKE (phase 1) gateways |
 | `diagnose vpn tunnel list` | IPsec (phase 2) tunnels with selectors, counters and SPIs |
@@ -75,7 +76,7 @@ Lab: use a disposable FortiGate VM under appropriate licensing. Record the basel
 
 - Whether `execute cfg reload` restarts the unit on a given release.
 - The `diagnose sys session clear` behaviour with no filter is long-standing Fortinet guidance and was not re-read on 2026-12-12.
-- A policy-lookup command that answers "which policy would match this flow" was not confirmed; the vendor's policy lookup is documented for the web interface.
+- `diagnose firewall iprope lookup` comes from a Fortinet community article, not the CLI reference. Fortinet notes that older firmware may not match policies that use authentication.
 - Hardware-offloaded (NPU) sessions and per-model differences.
 
 ## 📎 See Also

@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter04/test_fast_flux.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 from scapy.all import rdpcap
 from scapy.layers.dns import DNSRR
 

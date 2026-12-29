@@ -135,7 +135,7 @@ On a Linux SBC, run **read-only** environment checks first:
 
 ```bash
 uname -a
-lsusb -nn
+lsusb
 ip -brief link
 iw dev
 bluetoothctl list

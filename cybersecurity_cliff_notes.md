@@ -441,13 +441,13 @@ Cellebrite, Oxygen Forensics
 
 ### Incident Response
 ```bash
-# Volatile data collection order
-1. Network connections: netstat -ano
-2. Logged-in users: who, w
-3. Running processes: ps aux, tasklist
-4. Open files: lsof
-5. System information: systeminfo, uname -a
-6. Memory dump: FTK Imager, winpmem
+# Volatile data collection order (memory first: every command below overwrites some of it)
+1. Memory dump: FTK Imager, winpmem, AVML
+2. Network connections: netstat -ano
+3. Logged-in users: who, w
+4. Running processes: ps aux, tasklist
+5. Open files: lsof
+6. System information: systeminfo, uname -a
 7. Disk image: dd, dcfldd
 ```
 

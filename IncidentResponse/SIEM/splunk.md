@@ -204,7 +204,7 @@ wget -O splunk.deb "<PASTE-DIRECT-DOWNLOAD-URL-FROM-SPLUNK-WEBSITE>"
 **Debian/Ubuntu:**
 
 ```bash
-sudo dpkg -i /tmp/splunk-*.deb
+sudo dpkg -i /tmp/splunk.deb
 ```
 
 **RHEL/CentOS:**

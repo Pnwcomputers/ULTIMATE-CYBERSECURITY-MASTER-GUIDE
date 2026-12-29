@@ -22,7 +22,7 @@ _Last reviewed: 2026-11-29 (sources checked against the primary documents listed
 > [!NOTE]
 > This section is the repository's reference set for the **recovery** part of incident response: getting systems, identity and data back to a trusted state after a destructive event such as ransomware. Detection, containment and forensics live elsewhere in [Incident Response](../README.md) and are linked rather than repeated.
 
-**Prerequisites:** [Incident Response index](../README.md) · [Cybersecurity playbooks: ransomware incident](../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · [Blue Team incident response (enhanced)](../../PlayBooks/BlueTeam_IncResp_Enhanced.md)
+**Prerequisites:** [Incident Response index](../README.md) · [Ransomware Response Playbook](../../PlayBooks/ransomware-response-playbook.md) · [Cybersecurity playbooks: ransomware incident](../../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident) · [Blue Team incident response (enhanced)](../../PlayBooks/BlueTeam_IncResp_Enhanced.md)
 
 ## 🎯 Purpose
 

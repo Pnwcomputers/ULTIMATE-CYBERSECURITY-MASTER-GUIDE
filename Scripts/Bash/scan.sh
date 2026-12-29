@@ -99,7 +99,8 @@ cleanup() {
     echo -e "${PURPLE}╔════════════════════════════════════════════════════════════╗${NC}"
     echo -e "${PURPLE}║                 SCAN TERMINATED                          ║${NC}"
     echo -e "${PURPLE}╚════════════════════════════════════════════════════════════╝${NC}"
-    echo -e "${GREEN}[✓] Scan completed. Returning to normal mode.${NC}"
+    echo -e "${GREEN}[✓] Scan stopped.${NC}"
+    echo -e "${YELLOW}[!] $iface is still in monitor mode. To go back: sudo airmon-ng stop $iface${NC}"
     exit 0
 }
 

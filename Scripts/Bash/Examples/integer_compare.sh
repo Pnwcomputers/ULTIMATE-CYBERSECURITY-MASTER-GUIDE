@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch02/integer_comparison.sh); see NOTICE.md.
 
 # Integer Comparison Example
 

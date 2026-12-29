@@ -3,6 +3,9 @@ import socket
 import threading
 
 
+SCREEN_LOCK = threading.Lock()
+
+
 def port_scan(tgt_host, tgt_ports):
     try:
         tgt_ip = socket.gethostbyname(tgt_host)
@@ -24,20 +27,28 @@ def port_scan(tgt_host, tgt_ports):
 
 
 def conn_scan(tgt_host, tgt_port):
-    screen_lock = threading.Semaphore()
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as conn_skt:
         try:
             conn_skt.connect((tgt_host, tgt_port))
-            conn_skt.send(b'ViolentPython\r\n')
-            results = conn_skt.recv(100).decode('utf-8')
-            screen_lock.acquire()
-            print(f'[+] {tgt_port}/tcp open')
-            print(f'   [>] {results}')
-        except OSError:
-            screen_lock.acquire()
-            print(f'[-] {tgt_port}/tcp closed')
-        finally:
-            screen_lock.release()
+        except ConnectionRefusedError:
+            state, results = 'closed', None
+        except TimeoutError:
+            state, results = 'filtered (no answer)', None
+        except OSError as err:
+            state, results = f'error ({err})', None
+        else:
+            # Connected means open. Many services say nothing until spoken to,
+            # so a missing banner must not turn an open port into a closed one.
+            state = 'open'
+            try:
+                conn_skt.send(b'ViolentPython\r\n')
+                results = conn_skt.recv(100).decode('utf-8', errors='replace')
+            except OSError:
+                results = ''
+    with SCREEN_LOCK:
+        print(f"[{'+' if state == 'open' else '-'}] {tgt_port}/tcp {state}")
+        if state == 'open':
+            print(f"   [>] {results or '(no banner)'}")
 
 
 if __name__ == '__main__':

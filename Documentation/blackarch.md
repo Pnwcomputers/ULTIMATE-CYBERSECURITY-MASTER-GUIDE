@@ -452,7 +452,8 @@ sudo pacman -Syu
 # 2. Update AUR packages including git-tracking ones
 yay -Syu --devel
 
-# 3. Remove orphaned packages
+# 3. Remove orphaned packages: read the list first, it can include tools you installed as a dependency and still use
+pacman -Qdt
 sudo pacman -Rns $(pacman -Qdtq)
 
 # 4. Clean old package cache (keep last 3 versions)

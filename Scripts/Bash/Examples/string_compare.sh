@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch02/string_comparison.sh); see NOTICE.md.
 
 # String Comparison Example
 

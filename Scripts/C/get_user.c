@@ -1,3 +1,4 @@
+/* License: MIT, Copyright (c) 2024 Dolev Farhi. Adapted from Black Hat Bash (ch09/getuser.c); see NOTICE.md. */
 #include <stdio.h>
 #include <stdlib.h>
 

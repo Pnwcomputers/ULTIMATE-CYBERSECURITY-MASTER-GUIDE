@@ -45,7 +45,7 @@ Never assume Wifite's automated "target selection" respects client boundaries on
 
 ```bash
 # No wireless transmission, no tool execution against an AP:
-lsusb -nn
+lsusb
 iw dev
 uname -r
 command -v wifite || true

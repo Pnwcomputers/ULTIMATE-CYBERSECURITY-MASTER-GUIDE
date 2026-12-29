@@ -818,6 +818,9 @@ In-circuit reading (device powered off):
   4. Use flashrom to read
 ```
 
+> [!WARNING]
+> **Check the programmer's voltage before you clip on.** The common black CH341A board powers the chip at 3.3 V but drives the data lines at just under 5 V, which can damage a 3.3 V flash chip ([flashrom CH341A notes](https://www.flashrom.org/supported_hw/supported_prog/ch341ab.html)). Measure the data pins, and use a board that is 3.3 V throughout or has been modified. A 1.8 V chip needs a 1.8 V adapter. Read the chip twice and compare hashes before you write anything.
+
 ```bash
 # Read SPI flash with flashrom
 flashrom -p buspirate_spi:dev=/dev/ttyUSB0,spispeed=1M -r firmware.bin

@@ -318,15 +318,16 @@ Get-MgUser -UserId jsmith@example.com | Format-List
 
 **Did the attacker get in?**
 
+Windows: success after failures from the same IP.
+
 ```spl
-# Windows - Success after failures from same IP
 index=windows source="WinEventLog:Security" EventCode=4624 
   Account_Name="jsmith" Source_Network_Address="203.0.113.19"
 | table _time, Account_Name, Logon_Type, Source_Network_Address
 ```
 
 ```kql
-# Azure AD - Success after failures
+// Azure AD - Success after failures
 SigninLogs
 | where UserPrincipalName == "jsmith@example.com"
 | where ResultType == "0"
@@ -338,8 +339,9 @@ SigninLogs
 
 If successful login detected, investigate:
 
+All activity from the compromised account:
+
 ```spl
-# All activity from compromised account
 index=* user="jsmith" OR Account_Name="jsmith"
 | timechart span=1h count by sourcetype
 ```
@@ -416,14 +418,14 @@ Impossible travel alerts trigger when a user authenticates from two geographic l
 
 **Azure Portal:**
 1. Microsoft Entra ID → Security → Risky sign-ins
-2. Filter by risk type: "Impossible travel"
+2. Filter by risk type: "Atypical travel" (`unlikelyTravel` in the logs) and "Impossible travel" (`impossibleTravel`)
 
 **KQL Query:**
 
 ```kql
 SigninLogs
 | where TimeGenerated > ago(7d)
-| where RiskEventTypes_V2 contains "impossibleTravel"
+| where RiskEventTypes_V2 contains "unlikelyTravel" or RiskEventTypes_V2 contains "impossibleTravel"
 | project TimeGenerated, UserPrincipalName, IPAddress, Location, 
           AppDisplayName, RiskLevelDuringSignIn, RiskDetail
 | sort by TimeGenerated desc
@@ -594,7 +596,7 @@ Set-ADUser -Identity jsmith -ChangePasswordAtLogon $true
 
 ```powershell
 # Block sign-in (Microsoft Graph PowerShell - AzureAD module deprecated March 30, 2024; retirement after July 1, 2025)
-Update-MgUser -UserId jsmith@example.com -AccountEnabled $false
+Update-MgUser -UserId jsmith@example.com -AccountEnabled:$false
 
 # Revoke all refresh tokens
 Revoke-MgUserSignInSession -UserId jsmith@example.com
@@ -659,8 +661,11 @@ New-NetFirewallRule -DisplayName "Block Attacker" -Direction Inbound -Action Blo
 **Email Rules (Exchange Online):**
 
 ```powershell
-# Check inbox rules
-Get-InboxRule -Mailbox jsmith@example.com | Format-List Name, Description, Enabled, ForwardTo, RedirectTo, DeleteMessage
+# Check inbox rules (-IncludeHidden also lists rules that Outlook does not show)
+Get-InboxRule -Mailbox jsmith@example.com -IncludeHidden | Format-List Name, Description, Enabled, ForwardTo, RedirectTo, DeleteMessage
+
+# Save a copy as evidence before you remove anything
+Get-InboxRule -Mailbox jsmith@example.com -IncludeHidden | Export-Clixml .\jsmith-inbox-rules.xml
 
 # Remove suspicious rules
 Remove-InboxRule -Mailbox jsmith@example.com -Identity "Suspicious Rule Name"
@@ -753,7 +758,9 @@ VERIFICATION
 Get-MessageTraceV2 -SenderAddress jsmith@example.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date)  # requires ExchangeOnlineManagement 3.7.0+
 
 # Mailbox audit log
-Search-UnifiedAuditLog -UserIds jsmith@example.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -RecordType ExchangeItem
+# Search-UnifiedAuditLog returns only 100 records unless you set -ResultSize (maximum 5000).
+# If you get exactly 5000, narrow the dates or page through with -SessionId and -SessionCommand ReturnLargeSet.
+Search-UnifiedAuditLog -UserIds jsmith@example.com -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -RecordType ExchangeItem -ResultSize 5000
 
 # Mail-read evidence (MailItemsAccessed, RecordType ExchangeItemAggregated)
 Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds jsmith@example.com -Operations MailItemsAccessed -ResultSize 5000
@@ -762,14 +769,14 @@ Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -Us
 **Unified Audit Log:**
 
 ```powershell
-Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds jsmith@example.com -RecordType ExchangeItem
+Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds jsmith@example.com -RecordType ExchangeItem -ResultSize 5000
 ```
 
 #### File Access (SharePoint/OneDrive)
 
 ```powershell
 # Unified Audit Log for file activity
-Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds jsmith@example.com -RecordType SharePointFileOperation | Select-Object -ExpandProperty AuditData | ConvertFrom-Json
+Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds jsmith@example.com -RecordType SharePointFileOperation -ResultSize 5000 | Select-Object -ExpandProperty AuditData | ConvertFrom-Json
 ```
 
 **KQL (Microsoft Sentinel):**
@@ -900,8 +907,9 @@ index=windows source="WinEventLog:Security" EventCode=4625
 | bucket _time span=5m
 | stats count by Account_Name, Source_Network_Address, _time
 | where count > 10
-# Save this search as a scheduled alert; SPL has no "alert" search command
 ```
+
+Save this search as a scheduled alert; SPL has no "alert" search command.
 
 **Microsoft Sentinel Analytics Rule:**
 
@@ -1101,20 +1109,24 @@ Revoke-MgUserSignInSession -UserId user@example.test
 
 ### Investigation Queries
 
-```spl
-# Splunk - Failed logins
-index=windows EventCode=4625 | stats count by Account_Name, src_ip
+Splunk: failed logins.
 
-# Splunk - Success after failures
+```spl
+index=windows EventCode=4625 | stats count by Account_Name, src_ip
+```
+
+Splunk: success after failures.
+
+```spl
 index=windows (EventCode=4625 OR EventCode=4624) | transaction Account_Name
 ```
 
 ```kql
-# Azure - Failed logins
+// Azure - Failed logins
 SigninLogs | where ResultType == "50126" | summarize count() by UserPrincipalName, IPAddress
 
-# Azure - Impossible travel
-SigninLogs | where RiskEventTypes_V2 contains "impossibleTravel"
+// Azure - Impossible travel
+SigninLogs | where RiskEventTypes_V2 contains "unlikelyTravel" or RiskEventTypes_V2 contains "impossibleTravel"
 ```
 
 ---

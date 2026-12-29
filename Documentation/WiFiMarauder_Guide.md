@@ -170,7 +170,7 @@ firmware and release. Confirm those details before selecting a workflow.
 - Best for standalone portable operations.
 
 **Option 3: ESP32 Marauder Mini ($60–$80)**  
-- Smaller form factor; OLED; typically no SD; smaller battery.  
+- Smaller form factor; OLED; microSD slot; smaller battery.  
 - Best for covert testing and pocket carry.
 
 **Option 4: ESP32 Marauder Kits ($100–$150+)**  

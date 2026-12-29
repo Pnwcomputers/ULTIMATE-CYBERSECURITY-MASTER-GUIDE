@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter05/dup.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 from scapy.layers.dot11 import RadioTap, Dot11
 from scapy.layers.l2 import SNAP, LLC
 from scapy.layers.inet import IP, UDP

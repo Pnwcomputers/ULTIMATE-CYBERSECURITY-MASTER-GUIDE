@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter04/spoof_detect.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 import argparse
 from scapy.all import sr1, sniff, conf
 from scapy.layers.inet import IP, ICMP

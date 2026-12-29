@@ -55,7 +55,7 @@ This stages and discards a change; it is not a production deployment. For an app
 <a id="backups-and-troubleshooting"></a>
 ## 🩹 Backups & Troubleshooting
 
-Keep a protected off-device configuration archive through the supported backup workflow. The usual boot configuration is /config/config.boot; it can include secrets. Confirm compatibility before restore. Use the documented archive/rollback process or restore the original setting and commit/save only after approval. Do not assume reboot is a safe rollback.
+Keep a protected off-device configuration archive through the supported backup workflow. The usual boot configuration is /config/config.boot; it can include secrets. Confirm compatibility before restore. Use the documented archive/rollback process or restore the original setting and commit/save only after approval. Do not assume reboot is a safe rollback. The archive `rollback N` command itself [reboots the router](https://help.uisp.com/hc/en-us/articles/22591188157079-EdgeRouter-Archiving-and-Managing-the-Configuration-Files), so plan an outage window for it.
 
 <a id="official-references"></a>
 ## 📚 References

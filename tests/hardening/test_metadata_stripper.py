@@ -31,7 +31,7 @@ class StripTests(unittest.TestCase):
 
     def run_strip(self):
         code = (f'set -o pipefail; RED=; GREEN=; YELLOW=; NC=; OUTPUT_DIR="{self.out}"; LOG_FILE="{self.out}/log"; '
-                f'REPORT_FILE="{self.out}/report"; log(){{ echo "$1"; }}\n' + func("strip_metadata")
+                f'REPORT_FILE="{self.out}/report"; log(){{ echo "$1"; }}\n' + func("stripped_name") + func("strip_metadata")
                 + f'\nstrip_metadata "{self.src}"')
         env = {"PATH": f"{self.root/'bin'}:{os.environ['PATH']}", "HOME": str(self.root)}
         r = subprocess.run(["bash", "-c", code], capture_output=True, text=True, env=env)

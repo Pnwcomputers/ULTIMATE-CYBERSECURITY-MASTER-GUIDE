@@ -246,7 +246,7 @@
     {
      "type": "catalog",
      "title": "TCP & UDP",
-     "filters": ["tcp.flags.syn == 1 and tcp.flags.ack == 0", "tcp.flags.reset == 1", "tcp.analysis.retransmission", "tcp.analysis.duplicate_ack", "tcp.analysis.zero_window", "tcp.options.mss_val < 1300", "tcp.analysis.ack_rtt > 0.2", "tcp.stream == 0", "udp.length > 1472"]
+     "filters": ["tcp.flags.syn == 1 and tcp.flags.ack == 0", "tcp.flags.reset == 1", "tcp.analysis.retransmission", "tcp.analysis.duplicate_ack", "tcp.analysis.zero_window", "tcp.options.mss_val < 1300", "tcp.analysis.ack_rtt > 0.2", "tcp.stream == 0", "udp.length > 1480"]
     },
     {
      "type": "catalog",

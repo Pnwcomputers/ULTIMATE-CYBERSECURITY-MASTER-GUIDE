@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch04/curl_banner_grab.sh); see NOTICE.md.
 DEFAULT_PORT="80"
 
 read -r -p "Type a target IP address: " ip

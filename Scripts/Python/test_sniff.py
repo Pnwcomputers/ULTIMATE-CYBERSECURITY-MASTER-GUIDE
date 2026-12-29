@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter05/test_sniff.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 from scapy.all import sniff, conf
 from scapy.layers.dot11 import Dot11Beacon, Dot11ProbeReq
 from scapy.layers.inet import TCP

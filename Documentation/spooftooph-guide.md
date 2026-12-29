@@ -33,7 +33,7 @@ Bluetooth Classic and BLE differ substantially; do not assume a Classic spoofing
 Only use a dedicated, resettable Bluetooth adapter, separated from personal devices.
 
 ```bash
-lsusb -nn
+lsusb
 bluetoothctl list
 bluetoothctl show
 spooftooph -h 2>&1 | head -n 45

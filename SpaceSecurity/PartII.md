@@ -181,7 +181,8 @@ before decoding.
 
 ```bash
 # Receive-only example. Confirm the frequency and collection authority first.
-hackrf_transfer -r capture.iq -f 437500000 -s 2000000 -g 40 -l 32
+# 8 MS/s is the lowest rate Great Scott Gadgets recommends; decimate to a lower rate in software afterwards.
+hackrf_transfer -r capture.iq -f 437500000 -s 8000000 -g 40 -l 32
 
 # SatDump example for a signal and receiver supported by the installed build.
 # Legacy NOAA POES (NOAA-15/18/19) were decommissioned in 2025; this uses MetOp AHRPT.

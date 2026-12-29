@@ -1,16 +1,20 @@
+# License: GPL-3.0. Adapted from InfosecMatter Minimalistic-offensive-security-tools (port-scan-tcp.ps1); modified 2026 by Pacific Northwest Computers. See NOTICE.md.
 Function port-scan-tcp {
-  param($hosts,$ports)
+  param($hosts,$ports,[switch]$Rescan)
   if (!$ports) {
     Write-Host "usage: port-scan-tcp <host|hosts> <port|ports>"
-    Write-Host " e.g.: port-scan-tcp 192.168.1.2 445`n"
+    Write-Host " e.g.: port-scan-tcp 192.168.1.2 445"
+    Write-Host " Ports already in .\scanresults.txt are shown from that file; add -Rescan to test them again.`n"
     return
   }
   $out = ".\scanresults.txt"
   foreach($p in [array]$ports) {
    foreach($h in [array]$hosts) {
-    $x = (gc $out -EA SilentlyContinue | select-string "^$h,tcp,$p,")
-    if ($x) {
-      gc $out | select-string "^$h,tcp,$p,"
+    # Resume: an earlier result is reused, and marked, because the port may have changed since.
+    # The host is escaped so that a dot matches only a dot; the newest line for the port wins.
+    $x = (gc $out -EA SilentlyContinue | select-string ("^" + [regex]::Escape("$h,tcp,$p,")) | select-object -Last 1)
+    if ($x -and -not $Rescan) {
+      Write-Host "$($x.Line) (cached from $out; use -Rescan to test again)"
       continue
     }
     $msg = "$h,tcp,$p,"

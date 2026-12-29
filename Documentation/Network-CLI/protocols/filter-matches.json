@@ -861,7 +861,7 @@
       "tcp_retransmit_5",
       "tcp_reset"
     ],
-    "udp.length > 1472": [
+    "udp.length > 1480": [
       "ip_fragment_last",
       "udp_jumbo_df"
     ],

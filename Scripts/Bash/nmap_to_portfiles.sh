@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch04/nmap_to_portfiles.sh); see NOTICE.md.
 HOSTS_FILE="172-16-10-hosts.txt"
 RESULT=$(nmap -iL ${HOSTS_FILE} --open  | grep "Nmap scan report\|tcp open")
 

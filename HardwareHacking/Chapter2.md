@@ -111,9 +111,12 @@ Speed: Up to tens of MHz; typically 1–25 MHz for flash
 
 **Flash chip targeting:** Use only a supported flash part and adapter at the documented voltage. In-circuit reads may fail or disturb a powered board; isolate power and follow the board/programmer documentation.
 
+> [!WARNING]
+> **Check the programmer's voltage before you clip on.** The common black CH341A board powers the chip at 3.3 V but drives the data lines at just under 5 V, which can damage a 3.3 V flash chip ([flashrom CH341A notes](https://www.flashrom.org/supported_hw/supported_prog/ch341ab.html)). Measure the data pins, and use a board that is 3.3 V throughout or has been modified. A 1.8 V chip needs a 1.8 V adapter. Read the chip twice and compare hashes before you write anything.
+
 ```bash
-# Read SPI flash with flashrom (in-circuit or removed)
-flashrom -p ch341a_spi -r firmware_dump.bin
+flashrom -p ch341a_spi -r firmware_dump.bin   # read SPI flash (in-circuit or removed): twice, then compare
+flashrom -p ch341a_spi -r firmware_dump_2.bin && sha256sum firmware_dump*.bin   # the two hashes must match
 
 # Read with Bus Pirate
 # Set SPI mode, correct speed and CPOL/CPHA for target chip

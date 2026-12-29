@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch02/test_if_file_exists.sh); see NOTICE.md.
 
 # File Search Example
 

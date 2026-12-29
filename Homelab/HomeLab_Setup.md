@@ -428,6 +428,7 @@ Use these for all lab networks:
 - Fortinet FortiGate
 - $50-200 on eBay
 - ⚠️ May need licensing for updates
+- ⚠️ Lab use only for the ASA 5505 and 5506: Cisco support has ended (5506: [August 31, 2026](https://www.cisco.com/c/en/us/products/collateral/security/asa-5500-series-next-generation-firewalls/eos-eol-notice-c51-744797.html))
 
 ### Example Implementation: Proxmox + OPNsense
 
@@ -725,7 +726,10 @@ qm create 202 --name win11-attacker --memory 8192 --cores 4 \
     --net0 virtio,bridge=vmbr1,tag=20 \
     --cdrom "local:iso/$WIN11_ISO" \
     --scsi0 local-lvm:80 --scsihw virtio-scsi-pci \
-    --ostype win11
+    --ostype win11 --bios ovmf --machine q35 \
+    --efidisk0 local-lvm:1,efitype=4m,pre-enrolled-keys=1 \
+    --tpmstate0 local-lvm:1,version=v2.0
+# Windows 11 setup requires UEFI, Secure Boot and TPM 2.0, so keep the last three lines.
 
 # Add VirtIO drivers ISO
 # Select and checksum-verify a currently supported VirtIO driver ISO compatible with the guest.
@@ -818,10 +822,18 @@ test -f "$WIN11_ISO" || { echo "Set WIN11_ISO to a verified local ISO"; exit 1; 
 qm create 310 --name wks-template --memory 4096 --cores 2 \
     --net0 virtio,bridge=vmbr1,tag=30 \
     --cdrom "local:iso/$WIN11_ISO" \
-    --scsi0 local-lvm:60 --scsihw virtio-scsi-pci
+    --scsi0 local-lvm:60 --scsihw virtio-scsi-pci \
+    --ostype win11 --bios ovmf --machine q35 \
+    --efidisk0 local-lvm:1,efitype=4m,pre-enrolled-keys=1 \
+    --tpmstate0 local-lvm:1,version=v2.0
 
-# Install Windows 11, join to domain
-# Clone template 5 times
+# Install Windows 11 and updates, but do NOT join the domain yet.
+# In the VM, generalize it so each clone gets its own machine SID, then let it shut down:
+#   C:\Windows\System32\Sysprep\sysprep.exe /generalize /oobe /shutdown
+# Duplicate SIDs break Kerberos and NTLM sign-ins between clones on current Windows updates (KB5070568).
+qm template 310
+
+# Clone template 5 times, finish setup in each, rename it, then join it to the domain
 qm clone 310 311 --name wks01
 qm clone 310 312 --name wks02
 # ... etc

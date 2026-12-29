@@ -235,7 +235,8 @@ Do not change execute permissions on binaries under `C:\Windows\System32` with a
 ### PowerShell Hardening
 
 ```powershell
-# Enable Script Block Logging
+# Enable Script Block Logging (the key does not exist by default, so create it first)
+New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging" -Force | Out-Null
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging" `
     -Name "EnableScriptBlockLogging" -Value 1
 
@@ -250,6 +251,8 @@ Disable-WindowsOptionalFeature -Online -FeatureName "MicrosoftWindowsPowerShellV
 
 ### ASR Rules (Attack Surface Reduction)
 
+Pilot each rule with `AuditMode` in place of `Enabled` before you enforce it.
+
 ```powershell
 # Block Office from creating child processes
 Add-MpPreference -AttackSurfaceReductionRules_Ids "d4f940ab-401b-4efc-aadc-ad5f3c50688a" `
@@ -261,8 +264,9 @@ Add-MpPreference -AttackSurfaceReductionRules_Ids "d3e037e1-3eb8-44c8-a917-57927
     -AttackSurfaceReductionRules_Actions Enabled
 
 # Block process creations originating from PSExec and WMI commands
+# Start in audit mode: remote-management tools use both. Microsoft warns against it on Configuration Manager clients, which rely on WMI.
 Add-MpPreference -AttackSurfaceReductionRules_Ids "d1e49aac-8f56-4280-b9ba-993a6d77406c" `
-    -AttackSurfaceReductionRules_Actions Enabled
+    -AttackSurfaceReductionRules_Actions AuditMode
 ```
 
 <a id="references"></a>

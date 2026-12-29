@@ -3,7 +3,7 @@
 **⚡ Jump to:** [aiov2_ctl: Full Command Reference](#️-aiov2_ctl-full-command-reference) · [Troubleshooting](#-troubleshooting)
 
 > [!NOTE]
-> **Reviewed November 19, 2026** against the [HackerGadgets AIO V2 setup guide](https://hackergadgets.com/pages/hackergadgets-uconsole-rtl-sdr-lora-gps-rtc-usb-hub-all-in-one-extension-board-setup-guide), the [`aiov2_ctl` source](https://github.com/hackergadgets/aiov2_ctl), the [Upgrade Kit thread](https://forum.clockworkpi.com/t/hackergadgets-uconsole-upgrade-kit-adding-nvme-ssd-pcie-rj45-ethernet-and-usb-3-0-to-your-uconsole/20019) and the [Raspberry Pi PCIe documentation](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/raspberry-pi/pcie.adoc). Corrections: RJ45 comes from the expansion board (not the AIO v2), CM5 needs no `cmdline.txt` edit for GPS, the CM5 RTC block has no `i2c_arm` line, an existing `dtparam=pciex1=off` must be edited, the non-HAT+ NVMe board needs `PCIE_PROBE=1` for booting, and the `aiov2_ctl` venv/symlink steps were wrong. Run `sudo bash scripts/uconsole-cm5-setup.sh --hw-check` (read-only) to audit a device. The conservative CM5 setup procedure is retained. A detected NVMe device does not itself establish NVMe **boot support**; confirm carrier support, EEPROM boot order and a verified bootable image before changing startup storage. Read the [official Raspberry Pi Compute Module documentation](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/compute-module/introduction.adoc) and [uConsole review](./CM4-SAFETY-REVIEW.md). No automated hardware validation was performed.
+> **Reviewed November 19, 2026** against the [HackerGadgets AIO V2 setup guide](https://hackergadgets.com/pages/hackergadgets-uconsole-rtl-sdr-lora-gps-rtc-usb-hub-all-in-one-extension-board-setup-guide), the [`aiov2_ctl` source](https://github.com/hackergadgets/aiov2_ctl), the [Upgrade Kit thread](https://forum.clockworkpi.com/t/hackergadgets-uconsole-upgrade-kit-adding-nvme-ssd-pcie-rj45-ethernet-and-usb-3-0-to-your-uconsole/20019) and the [Raspberry Pi PCIe documentation](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/raspberry-pi/pcie.adoc). Corrections: the AIO v2's RJ45 and USB 3.0 ports work only with the Upgrade Kit boards, CM5 needs no `cmdline.txt` edit for GPS, the CM5 RTC block has no `i2c_arm` line, an existing `dtparam=pciex1=off` must be edited, the non-HAT+ NVMe board needs `PCIE_PROBE=1` for booting, and the `aiov2_ctl` venv/symlink steps were wrong. Run `sudo bash scripts/uconsole-cm5-setup.sh --hw-check` (read-only) to audit a device. The conservative CM5 setup procedure is retained. A detected NVMe device does not itself establish NVMe **boot support**; confirm carrier support, EEPROM boot order and a verified bootable image before changing startup storage. Read the [official Raspberry Pi Compute Module documentation](https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/compute-module/introduction.adoc) and [uConsole review](./CM4-SAFETY-REVIEW.md). No automated hardware validation was performed.
 
 ## 🎯 Purpose
 
@@ -498,7 +498,7 @@ See Kali's [Raspberry Pi Wi-Fi support notes](https://www.kali.org/blog/raspberr
 ```bash
 # Identify the adapter and interface before selecting a driver.
 iw dev
-lsusb -nn
+lsusb
 uname -r
 
 # This package is Kali-specific. Use it only on native Kali when the exact
@@ -517,7 +517,7 @@ iw dev
 <a id="step-13-lan-pentesting-via-rj45"></a>
 ## 🧪 Step 13: LAN Pentesting Via RJ45
 
-Gigabit RJ45 is provided by the **RJ45 & USB 3.0 expansion board** of the Upgrade Kit, wired directly to the CM5.
+The AIO v2's Gigabit RJ45 jack works only with the Upgrade Kit's adapter board, which links it to the CM5. Without the AIO v2, the Upgrade Kit's own **RJ45 & USB 3.0 expansion board** provides the port.
 
 > [!CAUTION]
 > DHCP and Responder can disrupt networks and capture authentication material.
@@ -627,7 +627,7 @@ PCIE_PROBE=1        # required for non-HAT+ PCIe boards so the bootloader probes
 | SDR Boot State | Defaults HIGH (ON) at boot (CM4 defaults OFF) |
 | Serial Console | No `cmdline.txt` change needed (`serial0` is the debug UART `ttyAMA10`); only remove `console=ttyAMA0` if present |
 | PCIe / NVMe | PCIe Gen 2 by default; needs `dtparam=pciex1` (edit any existing `=off`). NVMe boot needs `BOOT_ORDER` with `6`. Set `PCIE_PROBE=1` for a non-HAT+ board |
-| USB 3.0 | Only via the RJ45 & USB 3.0 expansion board (USB 2.0 on CM4) |
+| USB 3.0 | Needs the Upgrade Kit adapter board plus either the AIO v2 or the RJ45 & USB 3.0 expansion board (USB 2.0 on CM4) |
 
 <a id="aio-v2-board-hardware-reference"></a>
 ## 🔌 AIO v2 Board: Hardware Reference

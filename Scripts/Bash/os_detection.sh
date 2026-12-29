@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch04/os_detection.sh); see NOTICE.md.
 HOSTS="$*"
 
 if [[ "${EUID}" -ne 0 ]]; then

@@ -178,7 +178,7 @@ Step-by-step containment, eradication, and recovery guides.
 
 | Playbook | Scenario | Focus |
 |----------|----------|-------|
-| **[Malware Outbreak](../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident)** | Ransomware / Worms | Isolation, identification, and eradication steps. |
+| **[Ransomware Response](../PlayBooks/ransomware-response-playbook.md)** | Ransomware / Worms | Full response from first sign to recovery; [short checklist](../PlayBooks/cybersecurity_playbooks.md#playbook-2-ransomware-incident). |
 | **[Incident Recovery & Ransomware Resilience](./Recovery/README.md)** | Recovery After Destructive Events | Backup isolation, dependency order, identity & DNS recovery, clean rebuild, RPO/RTO, exercises and dated decision records. |
 | **[Backup & Restore Recovery Lab](./Recovery/labs/backup-restore/README.md)** | Ransomware Resilience (CI lab) | Append-only backup, simulated destructive event, pre-event restore verified by SHA-256, `restic check --read-data`. |
 | **[Phishing Analysis](../PlayBooks/sop_phishing_analysis.md)** | Malicious Emails | Header analysis, attachment detonation, URL scanning. |
@@ -194,8 +194,8 @@ Post-incident artifact extraction and timeline reconstruction.
 | Domain | Description | Primary Tools |
 |--------|-------------|---------------|
 | **[Memory Analysis](./Digital-Forensics/Memory)** | Cheatsheets for extracting malware, processes, and keys from RAM. | Volatility 3, MemProcFS |
-| **[Disk Forensics](./Digital-Forensics/Disks)** | Guides for parsing NTFS artifacts, registry hives, and event logs. | Autopsy, KAPE, FTK Imager |
-| **[Live Response](./Digital-Forensics/LiveData/live_data_collection.md)** | Scripts for gathering volatile data safely from a compromised host. | KAPE, Custom Scripts |
+| **[Disk Forensics](./Digital-Forensics/Disks)** | Guides for parsing NTFS artifacts, registry hives, and event logs. | Autopsy, KAPE (not for paid engagements), FTK Imager |
+| **[Live Response](./Digital-Forensics/LiveData/live_data_collection.md)** | Scripts for gathering volatile data safely from a compromised host. | KAPE (not for paid engagements), Custom Scripts |
 | **[Tsurugi Bento Portable DFIR](./Digital-Forensics/tsurugi-bento-portable-dfir-guide.md)** | Windows-first field response USB, triage workflows, evidence export and verification. | Bento / SyMenu, Sysinternals, imaging and hashing tools |
 
 <a id="pnwc-field-response-toolkit-jwrapper-and-screenconnect-abuse"></a>

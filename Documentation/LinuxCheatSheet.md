@@ -134,6 +134,9 @@ This covers installing the `rtl88xxau` or `rtl8812au` driver, often needed for h
 sudo apt install realtek-rtl88xxau-dkms
 ```
 
+> [!NOTE]
+> **Kernel 6.13 and newer already include drivers for RTL8812AU and RTL8821AU (`rtw88`).** Plug the adapter in and try it before you install anything. The aircrack-ng `rtl8812au` project is marked deprecated in favor of the in-kernel driver. Use the options here only on an older kernel, or if the built-in driver does not work for you.
+
 **Option 2: Compile from Source (for `rtl8812au`)**
 ```bash
 sudo apt install git dkms build-essential
@@ -198,6 +201,8 @@ This section is for **standard Linux installs** - desktops, servers, VMs, LXC co
 
 This script installs a comprehensive suite of development, network, and security tools.
 
+`apt` installs nothing if one name is unknown. The list below is for Debian and Kali; on Ubuntu, replace `linux-cpupower` with `linux-tools-generic`.
+
 ```bash
 sudo apt update && sudo apt upgrade -y && \
 sudo apt install -y \
@@ -223,6 +228,8 @@ sudo apt-get install screen tmux
 
 This adds USB serial tools, microcontroller flashers, SDR utilities, reverse engineering tools, logic analyzers, and Bluetooth hardware support. Bare-metal Linux has full access to USB devices, kernel modules, and Wi-Fi monitor mode - none of the WSL workarounds in Section 12 are needed.
 
+The list below is for Debian and Kali. On Ubuntu, replace `usbip` with `linux-tools-generic`.
+
 ```bash
 sudo apt update && \
 sudo apt install -y \
@@ -244,7 +251,11 @@ gh pandoc imagemagick ffmpeg
 
 **Add yourself to device groups (one-time, then log out and back in):**
 ```bash
-sudo usermod -aG plugdev,dialout,wireshark,tty,uucp $USER
+# Creates the wireshark group: answer Yes to letting non-superusers capture packets
+sudo dpkg-reconfigure wireshark-common
+
+# Add only the groups that exist here (uucp is Arch's serial group; usermod adds nothing if one is missing)
+for g in plugdev dialout wireshark tty uucp; do getent group "$g" >/dev/null && sudo usermod -aG "$g" "$USER"; done
 ```
 
 #### 11.3 Python Tools Via pipx (Bare-Metal)
@@ -357,7 +368,7 @@ ncdu htop btop lshw lsof parted \
 psmisc moreutils figlet lolcat screenfetch
 ```
 
-> **Note:** `aircrack-ng` and `hashcat` install fine and are useful for working with capture files (`.pcap`, `.hccapx`) - they just can't capture live traffic without a passed-through Wi-Fi adapter.
+> **Note:** `aircrack-ng` and `hashcat` install fine and are useful for working with capture files (`.pcap`, `.pcapng`, `.hc22000`) - they just can't capture live traffic without a passed-through Wi-Fi adapter.
 
 #### 12.5 Hardware Hacking & Programming Add-On (WSL)
 
@@ -387,7 +398,11 @@ linux-tools-generic hwdata
 
 **Add yourself to device groups:**
 ```bash
-sudo usermod -aG plugdev,dialout,wireshark,tty,uucp $USER
+# Creates the wireshark group: answer Yes to letting non-superusers capture packets
+sudo dpkg-reconfigure wireshark-common
+
+# Add only the groups that exist here (uucp is Arch's serial group; usermod adds nothing if one is missing)
+for g in plugdev dialout wireshark tty uucp; do getent group "$g" >/dev/null && sudo usermod -aG "$g" "$USER"; done
 ```
 
 #### 12.6 Register The WSL `usbip` Client

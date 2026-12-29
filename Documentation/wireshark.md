@@ -479,6 +479,9 @@ RouterOS has a built-in packet sniffer with its own syntax, separate from Wiresh
 
 ### Firewall Logging Rules
 
+> [!CAUTION]
+> `add` puts a rule at the **bottom** of the list, below any drop rule, so a logging rule there may never match. Use `place-before=0` to put it first. Turn on [Safe Mode](https://help.mikrotik.com/docs/spaces/ROS/pages/328155/Configuration+Management) and save a backup before you change the `input` chain, because a wrong rule can lock you out.
+
 ```routeros
 # Log HTTP/HTTPS (passthrough - does not block)
 /ip firewall filter add chain=forward protocol=tcp dst-port=80,443 action=passthrough log=yes
@@ -492,9 +495,11 @@ RouterOS has a built-in packet sniffer with its own syntax, separate from Wiresh
 # Drop and log invalid state connections
 /ip firewall filter add chain=input connection-state=invalid action=drop log=yes
 
-# SYN flood basic protection
-/ip firewall filter add chain=input protocol=tcp connection-state=new limit=25,5:packet action=accept
-/ip firewall filter add chain=input protocol=tcp connection-state=new action=drop log=yes
+# SYN flood basic protection: connections within the limit go back to your normal input rules; the rest are dropped.
+# Do not use action=accept for the limit: on the input chain it would open the router's own services to the internet.
+/ip firewall filter add chain=syn-limit limit=25,5:packet action=return
+/ip firewall filter add chain=syn-limit action=drop log=yes
+/ip firewall filter add chain=input protocol=tcp connection-state=new action=jump jump-target=syn-limit place-before=0
 
 # View firewall log
 /log print where topics~"firewall"

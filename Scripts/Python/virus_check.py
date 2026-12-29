@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter07/virus_check.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 # HISTORICAL: vscan.novirusthanks.org no longer resolves in DNS (the last Wayback Machine
 # capture of its home page is from 2013-11-02), so this example cannot run. Under Python 3 it also mixes
 # str and bytes (multipart body, re.findall on the response) and would raise TypeError.

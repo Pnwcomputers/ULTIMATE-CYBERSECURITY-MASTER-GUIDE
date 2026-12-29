@@ -174,7 +174,7 @@ udp.port == 53
 
 # TCP flags
 tcp.flags.syn == 1 && tcp.flags.ack == 0   # SYN scan detection
-tcp.flags.rst == 1                           # Connection resets
+tcp.flags.reset == 1                         # Connection resets
 tcp.flags == 0x002                           # SYN only
 
 # HTTP
@@ -255,7 +255,7 @@ Zeek generates high-fidelity protocol logs from network traffic - far more usefu
 | `smtp.log` | Email metadata |
 | `notice.log` | Zeek-generated alerts |
 | `weird.log` | Protocol anomalies |
-| `dpd.log` | Dynamic Protocol Detection - protocol mismatches |
+| `analyzer.log` | Protocol mismatches and analyzer errors (replaced `dpd.log` in Zeek 8) |
 
 ### Zeek Log Analysis With zeek-cut
 
@@ -283,7 +283,7 @@ cat http.log | zeek-cut id.orig_h user_agent uri | grep -v "Mozilla" | head -20
 cat ssl.log | zeek-cut id.orig_h id.resp_h server_name ja3 ja3s | head -20
 
 # Files: find executables downloaded
-cat files.log | zeek-cut mime_type sha256 filename tx_hosts \
+cat files.log | zeek-cut mime_type sha256 filename id.orig_h id.resp_h \
   | grep -i "application/x-dosexec\|application/x-executable"
 ```
 
@@ -346,42 +346,42 @@ cat ssl.log | zeek-cut ja3 id.orig_h server_name | grep "51c64c77e60f3980eea9086
 ```
 action proto src_ip src_port direction dst_ip dst_port (options)
 
-# Example rules:
+# Example rules (each line but the last needs a trailing \ or Suricata rejects the rule):
 
 # Detect Cobalt Strike default stager request
-alert http $HOME_NET any -> $EXTERNAL_NET any (
-    msg:"CS Default Stager URI";
-    flow:established,to_server;
-    http.uri;
-    content:"/ca";
-    depth:3;
-    http.user_agent;
-    content:"Mozilla/5.0 (compatible\; MSIE 9.0\; Windows NT 6.1\; WOW64\; Trident/5.0\; BOIE9\;ENUS)";
-    classtype:trojan-activity;
-    sid:9000001;
-    rev:1;
+alert http $HOME_NET any -> $EXTERNAL_NET any ( \
+    msg:"CS Default Stager URI"; \
+    flow:established,to_server; \
+    http.uri; \
+    content:"/ca"; \
+    depth:3; \
+    http.user_agent; \
+    content:"Mozilla/5.0 (compatible\; MSIE 9.0\; Windows NT 6.1\; WOW64\; Trident/5.0\; BOIE9\;ENUS)"; \
+    classtype:trojan-activity; \
+    sid:9000001; \
+    rev:1; \
 )
 
 # Detect a query using one of these uncommon suffixes; this does not inspect TXT records or response size.
-alert dns any any -> any any (
-    msg:"DNS Query for Listed Uncommon Suffix - Investigate";
-    dns.query;
-    pcre:"/\.(onion|bit|bazar|coin|lib|emc|cyb|fur|bbs|geek)$/i";
-    classtype:policy-violation;
-    sid:9000002;
-    rev:1;
+alert dns any any -> any any ( \
+    msg:"DNS Query for Listed Uncommon Suffix - Investigate"; \
+    dns.query; \
+    pcre:"/\.(onion|bit|bazar|coin|lib|emc|cyb|fur|bbs|geek)$/i"; \
+    classtype:policy-violation; \
+    sid:9000002; \
+    rev:1; \
 )
 
 # Detect PowerShell download cradle
-alert http $HOME_NET any -> $EXTERNAL_NET any (
-    msg:"PowerShell Download Cradle";
-    flow:established,to_server;
-    http.user_agent;
-    content:"PowerShell";
-    nocase;
-    classtype:trojan-activity;
-    sid:9000003;
-    rev:1;
+alert http $HOME_NET any -> $EXTERNAL_NET any ( \
+    msg:"PowerShell Download Cradle"; \
+    flow:established,to_server; \
+    http.user_agent; \
+    content:"PowerShell"; \
+    nocase; \
+    classtype:trojan-activity; \
+    sid:9000003; \
+    rev:1; \
 )
 ```
 
@@ -695,14 +695,20 @@ cat dns.log | zeek-cut qtype_name | sort | uniq -c | sort -rn
 
 # Unbound RPZ integration
 # /etc/unbound/unbound.conf
+server:
+    # RPZ is ignored unless the respip module is loaded first
+    module-config: "respip validator iterator"
 rpz:
     name: "rpz.local"
     zonefile: "/etc/unbound/rpz.zone"
     rpz-log: yes
 
 # Generate RPZ zone from Abuse.ch feed
-curl -s https://urlhaus.abuse.ch/downloads/rpz/ > /etc/unbound/rpz.zone
-unbound-control reload
+# Download to a temporary file, so a failed download cannot empty the zone you are using
+sudo cp -a /etc/unbound/rpz.zone /etc/unbound/rpz.zone.bak 2>/dev/null
+curl -fsS https://urlhaus.abuse.ch/downloads/rpz/ -o /tmp/rpz.zone && test -s /tmp/rpz.zone \
+  && sudo install -m 644 /tmp/rpz.zone /etc/unbound/rpz.zone \
+  && sudo unbound-checkconf && sudo unbound-control reload
 ```
 
 <a id="encrypted-traffic-analysis"></a>
@@ -783,7 +789,9 @@ tcpflow -r capture.pcap -o /evidence/sessions/ 'host SUSPECT_IP'
    tshark -r capture.pcap -Y "tls.handshake.type==1" -T fields -e tls.handshake.extensions_server_name | sort -u
 
 6. Identify data exfiltration candidates
-   tshark -r capture.pcap -q -z conv,tcp | awk '$7 > 1000000' | sort -k7 -rn
+   # Adds up bytes per direction and lists anything over 1 MB. (-z conv,tcp prints sizes like "2005 kB", which awk cannot compare.)
+   tshark -r capture.pcap -T fields -e ip.src -e ip.dst -e frame.len \
+     | awk '{b[$1" -> "$2]+=$3} END {for (k in b) if (b[k] > 1000000) print b[k], k}' | sort -rn
 
 7. Extract files
    tshark -r capture.pcap --export-objects http,/tmp/files/
@@ -805,7 +813,7 @@ tcpflow -r capture.pcap -o /evidence/sessions/ 'host SUSPECT_IP'
 ip.src == 192.168.1.100
 http.uri == "/malicious/path"
 tls.ja3 == "51c64c77e60f3980eea90869b68c58a8"
-dns.query == "evil.domain.com"
+host.dns == "evil.domain.com"
 port.dst == 4444
 
 # Export PCAP from Arkime for specific session

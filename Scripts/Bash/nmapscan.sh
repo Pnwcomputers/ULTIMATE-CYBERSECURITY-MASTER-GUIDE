@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright LCI Technology Group, LLC. From averagesecurityguy/scripts (scan/nmapscan.sh); see NOTICE.md.
 # Excutes a progressive scan on a subnet using nmap.
 #  * Discovery
 #  * Port Scan

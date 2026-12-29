@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter05/uav_sniff.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 import threading
 import dup
 from scapy.all import sniff, conf

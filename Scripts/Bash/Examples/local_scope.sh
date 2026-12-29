@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch01/local_scope_variable.sh); see NOTICE.md.
 
 # Local Scope Variable Example
 

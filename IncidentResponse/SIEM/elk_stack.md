@@ -958,6 +958,9 @@ curl -X PUT "localhost:9200/_ilm/policy/logs-policy" \
   -d @ilm-policy.json
 ```
 
+> [!IMPORTANT]
+> This only creates the policy; nothing is deleted yet. Indices follow it once `index.lifecycle.name` is set in their index template. The `rollover` step also needs a rollover alias or data stream, so remove that step if Logstash writes plain daily indices. See [Elastic: set up a lifecycle policy](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/set-up-lifecycle-policy.html), then check with `GET <index>/_ilm/explain`.
+
 ## 🛡️ Part 9: Security Hardening
 
 ### Enable TLS/SSL
@@ -965,15 +968,24 @@ curl -X PUT "localhost:9200/_ilm/policy/logs-policy" \
 #### Generate Certificates
 
 ```bash
-# Create certs directory
+# Create certs directory on the host; the container's elasticsearch user (UID 1000) must be able to write to it
 mkdir -p ~/elk-stack/certs
-cd ~/elk-stack/certs
+sudo chown 1000:0 ~/elk-stack/certs && sudo chmod 770 ~/elk-stack/certs
+cd ~/elk-stack
+```
 
+Files written elsewhere inside the container are lost when Compose recreates it, so mount the folder first. Add this line under `volumes:` in the elasticsearch service, then run `docker compose up -d elasticsearch`:
+
+```yaml
+      - ./certs:/usr/share/elasticsearch/config/certs
+```
+
+```bash
 # Generate CA
-docker exec -it elasticsearch /usr/share/elasticsearch/bin/elasticsearch-certutil ca --out /usr/share/elasticsearch/config/elastic-stack-ca.p12 --pass ""
+docker exec -it elasticsearch /usr/share/elasticsearch/bin/elasticsearch-certutil ca --out /usr/share/elasticsearch/config/certs/elastic-stack-ca.p12 --pass ""
 
 # Generate node certificate
-docker exec -it elasticsearch /usr/share/elasticsearch/bin/elasticsearch-certutil cert --ca /usr/share/elasticsearch/config/elastic-stack-ca.p12 --out /usr/share/elasticsearch/config/elastic-certificates.p12 --pass ""
+docker exec -it elasticsearch /usr/share/elasticsearch/bin/elasticsearch-certutil cert --ca /usr/share/elasticsearch/config/certs/elastic-stack-ca.p12 --ca-pass "" --dns elasticsearch,localhost --ip 127.0.0.1 --out /usr/share/elasticsearch/config/certs/elastic-certificates.p12 --pass ""
 ```
 
 #### Update Docker Compose For TLS
@@ -983,10 +995,12 @@ Add to elasticsearch service environment:
 ```yaml
 environment:
   - xpack.security.http.ssl.enabled=true
-  - xpack.security.http.ssl.keystore.path=/usr/share/elasticsearch/config/elastic-certificates.p12
+  - xpack.security.http.ssl.keystore.path=/usr/share/elasticsearch/config/certs/elastic-certificates.p12
   - xpack.security.transport.ssl.enabled=true
-  - xpack.security.transport.ssl.keystore.path=/usr/share/elasticsearch/config/elastic-certificates.p12
+  - xpack.security.transport.ssl.keystore.path=/usr/share/elasticsearch/config/certs/elastic-certificates.p12
 ```
+
+After this, port 9200 answers HTTPS only. Change the `http://` addresses in the healthcheck, Kibana, Logstash and your `curl` commands to `https://`, and give each client the CA certificate, or they will stop connecting. These TLS steps were checked against the documentation, not run.
 
 ### Create Dedicated Users
 

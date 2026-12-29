@@ -120,7 +120,7 @@ A higher rating can replace a lower one (CMP can go anywhere CMR or CM can), nev
 |---|---|---|---|---|---|
 | 802.3af (PoE) | Type 1 | 0–3 | 15.4 W | 12.95 W | 2 |
 | 802.3at (PoE+) | Type 2 | 0–4 | 30 W | 25.5 W | 2 |
-| 802.3bt (PoE++) | Type 3 | 0–6 | 60 W | 51 W | 2 or 4 |
+| 802.3bt (PoE++) | Type 3 | 1–6 | 60 W | 51 W | 2 or 4 |
 | 802.3bt (PoE++) | Type 4 | 7–8 | 90 W | 71.3 W | 4 |
 
 Per-class device power under 802.3bt: Class 1 3.84 W, Class 2 6.49 W, Class 3 13 W, Class 4 25.5 W, Class 5 40 W, Class 6 51 W, Class 7 62 W, Class 8 71.3 W. Sources: [Ethernet Alliance 802.3bt overview](https://ethernetalliance.org/wp-content/uploads/2019/12/WP_EA_Overview8023bt_V2p1_FINAL.pdf) · [Cisco UPOE+ white paper](https://www.cisco.com/c/en/us/solutions/collateral/enterprise-networks/nb-06-upoe-plus-it-ot-wp-cte-en.html).

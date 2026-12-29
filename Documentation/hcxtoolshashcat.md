@@ -71,7 +71,7 @@ hashcat -m 22000 hash.hc22000 /path/to/wordlist.txt
 **Using Rules for Advanced Cracking**
 ```bash
 # Apply a rule file to transform the wordlist (e.g., append numbers, capitalization)
-hashcat -m 22000 hash.hc22000 wordlist.txt -r rules/best64.rule
+hashcat -m 22000 hash.hc22000 wordlist.txt -r rules/best66.rule   # hashcat 7 and newer; on 6.x the file is best64.rule
 ```
 
 > [!TIP]

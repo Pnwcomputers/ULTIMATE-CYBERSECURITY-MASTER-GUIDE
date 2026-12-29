@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter02/nmap_scan.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 import nmap
 import argparse
 

@@ -27,7 +27,7 @@ Contracts solely for commercially available off-the-shelf (COTS) items are exclu
 
 | Level | Protects | Requirements | How Assessed | Frequency |
 |---|---|---|---|---|
-| **Level 1** | FCI | 15 basic safeguarding requirements from FAR 52.204-21 | Self-assessment, affirmed in SPRS | Annual |
+| **Level 1** | FCI | 15 basic safeguarding requirements from FAR 52.204-21 (numbered 52.240-93 in contracts using the 2026 FAR overhaul text) | Self-assessment, affirmed in SPRS | Annual |
 | **Level 2** | CUI | 110 requirements of NIST SP 800-171 Rev. 2 | Self-assessment **or** third-party (C3PAO) certification, as the contract states | Every 3 years, with annual affirmation |
 | **Level 3** | CUI facing advanced threats | Level 2 plus 24 selected requirements from NIST SP 800-172 | Government assessment (DCMA DIBCAC) | Every 3 years, with annual affirmation |
 
@@ -53,7 +53,7 @@ Rules: 32 CFR Part 170 (program rule, effective December 2024) and the DFARS acq
 | 1 | Find out from your prime or contracting officer whether you handle FCI only (Level 1) or CUI (Level 2) | — |
 | 2 | Draw the **scope**: which people, systems, cloud services and facilities store, process or transmit FCI/CUI. Shrinking scope (an enclave) shrinks cost | [PCI scoping concepts](./pci-dss-scoping.md) apply by analogy |
 | 3 | Write the System Security Plan (SSP) describing how each requirement is met | — |
-| 4 | Score yourself with the DoD Assessment Methodology and enter the score in SPRS (already required under DFARS 252.204-7019/7020) | — |
+| 4 | Score yourself with the DoD Assessment Methodology and enter the score in SPRS when your contract or a CMMC self-assessment calls for it. Since February 1, 2026, 252.204-7019 is gone and 7020 is renumbered 252.240-7997 without the old basic self-assessment upload; older contracts can still carry the old clauses ([Summit 7](https://www.summit7.us/blog/why-the-rfo-ended-dfars-7019-and-7020)) | — |
 | 5 | Close gaps; keep a Plan of Action & Milestones (POA&M) only for items the rule allows | [Hardening section](../Hardening/README.md) |
 | 6 | Use cloud services that meet FedRAMP Moderate (or equivalent) for CUI; for email, this usually means a government cloud tenant | — |
 | 7 | Affirm annually; prepare evidence as if a C3PAO assessment were coming | — |

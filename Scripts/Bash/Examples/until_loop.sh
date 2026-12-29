@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch02/until_loop.sh); see NOTICE.md.
 
 # Until Loop Example
 # Waits until a file has content

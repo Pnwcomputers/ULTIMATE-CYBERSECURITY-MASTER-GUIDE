@@ -140,11 +140,11 @@ Give a security operations team a single field guide covering the most common da
 Get-MgAuditLogSignIn -Filter "userPrincipalName eq 'user@example.test'" | Select-Object CreatedDateTime, UserPrincipalName, IPAddress, Location, Status
 
 # Recent activities
-Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds user@example.test
+Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds user@example.test -ResultSize 5000   # default is only 100 records
 
 # Mailbox rule changes
 # -StartDate/-EndDate are mandatory for Search-UnifiedAuditLog
-Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds user@example.com -Operations New-InboxRule,Set-InboxRule,UpdateInboxRules
+Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-7) -EndDate (Get-Date) -UserIds user@example.com -Operations New-InboxRule,Set-InboxRule,UpdateInboxRules -ResultSize 5000
 # Per Microsoft Purview audit activities: New-/Set-InboxRule = rules created/modified in Outlook on the web;
 # UpdateInboxRules = rules created, modified, or removed from the Outlook client
 ```
@@ -178,6 +178,9 @@ Get-Content "$env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_hi
 
 ### Playbook 2: Ransomware Incident
 
+> [!IMPORTANT]
+> **On a live incident, work from the [Ransomware Response Playbook](ransomware-response-playbook.md).** It covers insurer, counsel and evidence decisions in more detail. This section is the shorter checklist. In both, protect backups and call the insurer's breach hotline **first**, and rebuild affected computers rather than cleaning them.
+
 #### Trigger Indicators
 - Multiple files encrypted with unusual extensions
 - Ransom notes appearing on systems
@@ -192,6 +195,8 @@ Get-Content "$env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_hi
 ```
 □ Avoid unplanned reboots; incident lead decides based on safety, encryption/key state and volatile-evidence needs
 □ Isolate infected systems from network (pull cable)
+□ Disconnect or lock backups NOW, before anything else can reach them
+□ Call the cyber-insurance breach hotline before hiring help or changing systems
 □ Alert security team and management IMMEDIATELY
 □ Activate incident response team
 □ Document everything with timestamps
@@ -207,7 +212,7 @@ Get-Content "$env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_hi
 □ Check backup integrity
 □ Disable user accounts on infected systems
 □ Block C2 domains/IPs at firewall
-□ Disconnect backups from network
+□ Confirm backups are still disconnected from the network (first done in Phase 1)
 ```
 
 ##### Phase 3: Assessment (30 Minutes - 2 Hours)
@@ -254,7 +259,10 @@ exiftool encrypted_file
 ```text
 # Do not make payment decisions from this checklist. Involve incident leadership, legal counsel, insurer and applicable sanctions guidance.
 
-# Remove infection
+# Preserve evidence (memory and disk images) first, then wipe and rebuild from known-clean media.
+# The cleaning steps below help you find what the attacker left. They do not make a computer safe to return to use.
+
+# Find and record the infection
 □ Boot into safe mode or live USB
 □ Run antimalware scans
 □ Remove scheduled tasks
@@ -264,14 +272,15 @@ exiftool encrypted_file
 □ Verify removal with multiple tools
 ```
 
-```bash
-# Windows cleanup
-# Safe mode boot
-# Run in Command Prompt (Admin)
-sfc /scannow
+```bat
+:: Windows system-file repair: not a ransomware removal step, and it changes the disk.
+:: Use it only on a computer you have already imaged or ruled out as affected.
+:: Safe mode boot
+:: Run in Command Prompt (Admin)
 DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
 
-# Remove persistence
+:: List persistence (read-only; record what you find)
 reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Run
 reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run
 schtasks /query /fo LIST /v
@@ -282,7 +291,7 @@ schtasks /query /fo LIST /v
 # Restore from backups
 □ Verify backup integrity
 □ Test restore on isolated system
-□ Restore critical systems first
+□ Rebuild from known-clean media, then restore critical systems first
 □ Validate restored data
 □ Check for persistence mechanisms
 □ Apply security patches
@@ -301,9 +310,9 @@ NIST CSF 2.0 RC.RP-03 asks that "the integrity of backups and other restoration 
 # Visit No More Ransom Project
 # https://www.nomoreransom.org/
 
-# File recovery attempts (if no backup)
-photorec /dev/sda1
-testdisk /dev/sda
+# File recovery attempts (if no backup), on the forensic copy and never on /dev/sda
+photorec /cases/CASE-ID/disk-copy.dd
+testdisk /cases/CASE-ID/disk-copy.dd
 ```
 
 ##### Phase 7: Post-Incident
@@ -317,7 +326,7 @@ testdisk /dev/sda
 □ Backup validation process
 □ Incident report to management
 □ Law enforcement notification (if required)
-□ Insurance notification
+□ Insurance follow-up (first notice belongs in Phase 1)
 ```
 
 #### Prevention Checklist
@@ -989,6 +998,7 @@ bloodhound-python -d domain.com -u username -p password -ns dc_ip -c All
 responder -I eth0 -v   # Responder 3.2.x has no -r/-f options; add -w only if rogue WPAD is in scope
 
 # SMB relay
+# First set SMB = Off and HTTP = Off in Responder.conf, or Responder answers on the ports ntlmrelayx needs
 impacket-ntlmrelayx -tf targets.txt -smb2support   # ntlmrelayx.py outside Kali packaging
 
 # Kerberoasting

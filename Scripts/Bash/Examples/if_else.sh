@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch02/if_elif.sh); see NOTICE.md.
 
 # IF-ELSE-IF Loop Example
 # Usage: ./if_else_if.sh <file_or_directory>

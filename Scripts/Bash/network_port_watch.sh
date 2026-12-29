@@ -1,4 +1,5 @@
 #!/bin/bash 
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch04/port_watchdog.sh); see NOTICE.md.
 LOG_FILE="watchdog.log"
 IP_ADDRESS="${1}"
 WATCHED_PORT="${2}"

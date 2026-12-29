@@ -207,7 +207,7 @@ ctfr.py -d example.test
  
 # DNS brute force (active - makes DNS queries)
 amass enum -brute -d example.test -w /opt/wordlists/subdomains-top1million.txt
-gobuster dns -d example.test -w /opt/SecLists/Discovery/DNS/bitquark-subdomains-top100000.txt
+gobuster dns --domain example.test -w /opt/SecLists/Discovery/DNS/bitquark-subdomains-top100000.txt
  
 # Combine and deduplicate
 cat amass.txt subfinder.txt assetfinder.txt | sort -u > all_subdomains.txt

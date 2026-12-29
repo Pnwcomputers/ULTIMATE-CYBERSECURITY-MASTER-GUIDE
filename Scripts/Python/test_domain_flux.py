@@ -1,3 +1,4 @@
+# License: none granted. From violent-python3 (chapter04/test_domain_flux.py), code for Violent Python by TJ O'Connor; see NOTICE.md.
 from scapy.all import rdpcap
 from scapy.layers.inet import UDP
 from scapy.layers.dns import DNS, DNSQR

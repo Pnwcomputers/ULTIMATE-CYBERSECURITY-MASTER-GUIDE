@@ -1,4 +1,5 @@
 #!/bin/bash
+# License: MIT, Copyright (c) 2024 Dolev Farhi. Copied from Black Hat Bash (ch01/ping_with_arguments.sh); see NOTICE.md.
 
 # This script will ping any address provided as an argument.
 

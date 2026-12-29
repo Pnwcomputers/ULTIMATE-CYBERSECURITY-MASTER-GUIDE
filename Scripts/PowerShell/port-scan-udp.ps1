@@ -1,3 +1,4 @@
+# License: GPL-3.0. Adapted from InfosecMatter Minimalistic-offensive-security-tools (port-scan-udp.ps1); modified 2026 by Pacific Northwest Computers. See NOTICE.md.
 function port-scan-udp {
   param($hosts, $ports)
 

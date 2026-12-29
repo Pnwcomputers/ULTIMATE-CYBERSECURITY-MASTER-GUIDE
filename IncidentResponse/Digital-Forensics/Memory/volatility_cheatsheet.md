@@ -379,7 +379,10 @@ python3 vol.py -f memory.dmp windows.psscan
 # Compare pslist vs psscan
 python3 vol.py -f memory.dmp windows.pslist > pslist.txt
 python3 vol.py -f memory.dmp windows.psscan > psscan.txt
-diff pslist.txt psscan.txt
+# The two lists differ in order and offsets, so compare process IDs (first column), not whole lines
+awk '$1 ~ /^[0-9]+$/ {print $1}' pslist.txt | sort -u > pslist.pids
+awk '$1 ~ /^[0-9]+$/ {print $1}' psscan.txt | sort -u > psscan.pids
+comm -13 pslist.pids psscan.pids   # PIDs only psscan found: hidden, or simply already exited (check ExitTime)
 ```
 
 ### windows.cmdline
@@ -1155,7 +1158,7 @@ Enable IR analysts to extract actionable intelligence from memory dumps: running
 <a id="related-files"></a>
 ## 📎 See Also
 
-- [../../../README.md](../../../README.md) - IncidentResponse section index
+- [../../README.md](../../README.md) - IncidentResponse section index
 - [../LiveData/live_data_collection.md](../LiveData/live_data_collection.md) - How the memory dump was captured
 - [../Disks/autopsy_kape.md](../Disks/autopsy_kape.md) - Disk forensics for persistence artifacts after memory analysis
 - [../../SIEM/splunk.md](../../SIEM/splunk.md) - SIEM correlation of memory-derived IOCs
