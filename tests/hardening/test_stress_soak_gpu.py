@@ -28,6 +28,7 @@ class SoakGpuTests(unittest.TestCase):
         poller.peak_cpu_temp.side_effect = lambda: temps[0]
         poller.has_fresh_temperature.return_value = True
         poller.summary.return_value = {}
+        poller.fan_summary.return_value = []
         poller.time_above.return_value = 0
         watcher.throttle_count.return_value = watcher.hw_error_count.return_value = 0
         watcher.sysfs_throttle_delta.return_value = None
