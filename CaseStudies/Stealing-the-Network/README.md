@@ -1,6 +1,6 @@
 <a id="stealing-the-network--cybersecurity-study-companion"></a>
 
-# 📚 Stealing the Network — Cybersecurity Study Companion
+# 📚 Stealing The Network — Cybersecurity Study Companion
 
 <!-- section-navigation -->
 [Networking Hub](../../Networking/README.md) · [Parent Section](../README.md) · [Master Index](../../README.md) · [Start Here](../../START_HERE.md) · [Documentation Index](../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../LEGAL.md)

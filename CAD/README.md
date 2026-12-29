@@ -1,4 +1,4 @@
-# 🛠️ CAD & 3D Printing for Security Hardware
+# 🛠️ CAD & 3D Printing For Security Hardware
 
 <!-- section-navigation -->
 [Master Index](../README.md) · [Start Here](../START_HERE.md) · [Documentation Index](../DOCUMENTATION_INDEX.md) · [Legal Notice](../LEGAL.md)
@@ -41,12 +41,12 @@ Design a printable part from measured hardware, check it for clashes in software
 
 ## 📑 Table Of Contents
 
-- [Why CAD Skills And a Capable 3D Printer Belong Together](#-why-cad-skills-and-a-capable-3d-printer-belong-together)
+- [Why CAD Skills And A Capable 3D Printer Belong Together](#-why-cad-skills-and-a-capable-3d-printer-belong-together)
 - [Start Here](#-start-here)
 - [Typical Projects](#-typical-projects)
 - [See Also](#-see-also)
 
-## 💡 Why CAD Skills And a Capable 3D Printer Belong Together
+## 💡 Why CAD Skills And A Capable 3D Printer Belong Together
 
 A 3D printer on its own mostly prints other people's files. Pair it with the ability to **design**, and it becomes a small in-house workshop. You stop asking "does anyone sell a part for this?" and start asking "what are the dimensions?"
 

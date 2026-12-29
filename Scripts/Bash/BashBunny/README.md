@@ -44,7 +44,7 @@ Help defenders safely identify Bash Bunny devices, test a benign marker in an is
 - [Overview](#-overview)
 - [Initial Bash Bunny Setup](#-initial-bash-bunny-setup)
 - [Payload Deployment](#-payload-deployment)
-- [Historical Payload Syntax Is Not a Safe Example](#️-historical-payload-syntax-is-not-a-safe-example)
+- [Historical Payload Syntax Is Not A Safe Example](#️-historical-payload-syntax-is-not-a-safe-example)
 - [Authorized Field Assessment Labs & Deployment Examples](#-authorized-field-assessment-labs--deployment-examples)
 - [Retired Repository Payloads](#-retired-repository-payloads)
 - [Official & Third-Party Payload Library: Controlled Installation](#-official--third-party-payload-library-controlled-installation)
@@ -63,7 +63,7 @@ The Bash Bunny is a USB device with model- and firmware-specific behavior. Treat
 <a id="initial-bash-bunny-setup"></a>
 ## 🚀 Initial Bash Bunny Setup
 
-### First-time Configuration
+### First-Time Configuration
 
 1. **Connect Bash Bunny in Arming Mode**
    - Set switch to position closest to USB connector (Switch 3)
@@ -96,7 +96,7 @@ The Bash Bunny is a USB device with model- and firmware-specific behavior. Treat
 <a id="payload-deployment"></a>
 ## 📦 Payload Deployment
 
-### Switch-based Operation
+### Switch-Based Operation
 
 The Bash Bunny has a **3-position switch**:
 
@@ -119,7 +119,7 @@ The Bash Bunny has a **3-position switch**:
 7. **Plug into target** - payload executes automatically
 
 <a id="historical-payload-syntax-is-not-a-safe-example"></a>
-## ⚠️ Historical Payload Syntax Is Not a Safe Example
+## ⚠️ Historical Payload Syntax Is Not A Safe Example
 
 Earlier versions of this guide contained host keystroke, file collection, USB networking, and scanning snippets. They have been removed because their host assumptions, paths, firmware compatibility, and effects were not verified. Do not reconstruct or run those examples from cached copies.
 
@@ -147,7 +147,7 @@ This section turns the setup and device-identification notes above into **repeat
 4. Stop immediately if keystrokes reach an unexpected application, a privileged action occurs, a route/DNS setting changes unexpectedly, or an out-of-scope host enumerates the device.
 5. Preserve expected **and** actual observations, not just successful outcomes.
 
-### Lab 1 — Non-destructive HID Marker
+### Lab 1 — Non-Destructive HID Marker
 
 **Goal:** validate HID acceptance and monitoring without opening commands or collecting data.
 

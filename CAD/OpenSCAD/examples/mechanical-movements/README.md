@@ -1,4 +1,4 @@
-# ⚙️ Example: Mechanical Movements for Security Hardware
+# ⚙️ Example: Mechanical Movements For Security Hardware
 
 <!-- section-navigation -->
 [Parent Section](../../README.md) · [Master Index](../../../../README.md) · [Start Here](../../../../START_HERE.md) · [Documentation Index](../../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../../LEGAL.md)

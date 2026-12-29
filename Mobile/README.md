@@ -77,7 +77,7 @@ This directory contains **mobile security resources for penetration testers, for
 | **[mobile_pentest_sop.md](mobile_pentest_sop.md)** | Engagement-level mobile assessment planning, passive review, authorized asset review, defensive validation, detection, minimized evidence, teardown, and reporting | ✅ Complete |
 | **[Nethunter_SOP.md](OnePlus_A6003/Nethunter_SOP.md)** | OnePlus 6 device setup, scope confirmation, passive diagnostics, defensive configuration review, evidence handling, and teardown; offensive features are discussed only as risks and detection topics | ✅ Complete |
 
-### Oneplus 6 / Kali Nethunter (Device-specific)
+### Oneplus 6 / Kali Nethunter (Device-Specific)
 
 | File | Description | Status |
 |------|-------------|--------|
@@ -324,7 +324,8 @@ This section contains attack techniques and tools for:
 
 ### Legal Requirements For Mobile Security Testing
 
-#### Scope and authorization planning
+<a id="scope-and-authorization-planning"></a>
+#### Scope & Authorization Planning
 
 Before testing systems or devices you do not own or administer, confirm authority, targets, permitted methods, timing, stop conditions, data handling, and recovery steps. Documenting scope in writing is good practice and may be required by law, contract, or organizational policy.
 - Specific devices, apps, networks, and SSIDs in scope

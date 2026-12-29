@@ -558,7 +558,7 @@ These security playbooks contain operational procedures for:
 
 ---
 
-### Playbook-specific Warnings
+### Playbook-Specific Warnings
 
 #### Blue Team & Incident Response
 

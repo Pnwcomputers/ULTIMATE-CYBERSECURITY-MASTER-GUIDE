@@ -191,7 +191,8 @@ The script creates no AppArmor policy and does not disable the AppImage sandbox.
 **Complex (6+ blocks):**
 - CompanyOSINT
 
-### Provider Access, Quotas, and Data Handling
+<a id="provider-access-quotas-and-data-handling"></a>
+### Provider Access, Quotas & Data Handling
 
 Provider requirements depend on the specific endpoint and subscription:
 

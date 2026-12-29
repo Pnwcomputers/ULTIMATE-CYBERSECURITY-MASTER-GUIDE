@@ -83,7 +83,7 @@ This directory covers **operational security for authorized security work and pr
 
 **Operational Security (OPSEC)** is a process for identifying sensitive information, understanding how it could be exposed, and applying proportionate safeguards.
 
-### The Five-step OPSEC Process
+### The Five-Step OPSEC Process
 
 | Step | Question | Example |
 |------|----------|---------|
@@ -118,7 +118,6 @@ This directory covers **operational security for authorized security work and pr
 | **[press-freedom/README.md](./press-freedom/README.md)** | Protect journalists, newsrooms and confidential sources. | [Computers/phones/networks](./press-freedom/device-network-protection.md), [retention/disposal](./press-freedom/data-retention-removal.md), and [duress/seizure response](./press-freedom/duress-seizure-response.md). |
 | **[five-nine-fourteen-eyes.md](./five-nine-fourteen-eyes.md)** | What the Five, Nine and Fourteen Eyes intelligence alliances are, who belongs, what they do and how they are overseen. | UKUSA history, member agencies, SSEUR/SSPAC, FIORC oversight, myths vs facts, UK/Australia/US lawful-access laws, provider-choice guidance. |
 | **[anonymity-layering.md](./anonymity-layering.md)** | Choose network routes and compartments by task and threat model; VPN use is optional. | Threat-model-driven layering, self-owned VPS exits, paid residential proxy workflows, proxychains-ng leak prevention. |
-
 | **[Proxy types and Froxy research](./proxy-reference-froxy.md)** | Understand HTTP/HTTPS/SOCKS, DNS leaks and free-list discovery risks. | Lab-only Froxy library review; why untrusted proxies are inappropriate for client evidence and source protection. |
 
 <a id="press-freedom"></a>
@@ -302,7 +301,7 @@ Tails' [VPN FAQ](https://tails.net/support/faq/index.en.html#vpn) says it does n
 - Treat NAT as a networking mode, not as proof that a VM cannot contact the host, LAN, or Internet. [^virtualbox]
 
 <a id="5-need-to-know-and-data-minimization"></a>
-### 5. Need-to-know & Data Minimization
+### 5. Need-to-Know & Data Minimization
 
 - Grant access only to people who need the information.
 - Keep client material out of unrelated accounts and devices.
@@ -330,7 +329,7 @@ Tails' [VPN FAQ](https://tails.net/support/faq/index.en.html#vpn) says it does n
 - [ ] Preserve required evidence; dispose of remaining data under the agreed retention policy.
 
 <a id="osint-and-privacy-focused-research"></a>
-### OSINT & Privacy-focused Research
+### OSINT & Privacy-Focused Research
 
 - Keep research accounts, recovery contacts, and browser state separate from personal identities.
 - Select Tails, Whonix, or an ordinary isolated research VM based on the task.
@@ -464,7 +463,7 @@ Avoid guarantees such as “untraceable,” “zero leaks,” or “leaves no ev
 - [Unsafe Browser](https://tails.net/doc/anonymous_internet/unsafe_browser/index.en.html)
 - [Upgrading Tails](https://tails.net/doc/upgrade/index.en.html)
 
-### Off-grid Secure Messaging (Separate From Tor Anonymity)
+### Off-Grid Secure Messaging (Separate From Tor Anonymity)
 
 - [Reticulum](https://github.com/markqvist/Reticulum) is a cryptography-based transport/network stack for experimenting with resilient low-bandwidth links.
 - [Sideband](https://github.com/markqvist/Sideband) is an LXMF-compatible messaging client for supported platforms, useful for explicitly scoped off-grid communications exercises.

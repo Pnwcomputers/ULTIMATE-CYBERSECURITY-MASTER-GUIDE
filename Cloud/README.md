@@ -128,7 +128,8 @@ The same issues appear across all three providers:
 - **Identity gaps** - no MFA, long-lived access keys, stale accounts. See
   [Cloud Identity Security](Identity/README.md) for the cross-provider identity guides.
 
-### Logging defaults and coverage
+<a id="logging-defaults-and-coverage"></a>
+### Logging Defaults & Coverage
 
 The baseline differs by provider, so validate the exact event types and sources a
 detection or investigation needs:
@@ -182,7 +183,8 @@ Primary references: [AWS CloudTrail Event history](https://docs.aws.amazon.com/a
 
 Provider-native options include **AWS** IAM Access Analyzer, GuardDuty, and Security Hub; **Azure** Microsoft Defender for Cloud; and **Google Cloud** Security Command Center. Select services and features for the assessment objective rather than treating any one product as complete coverage.
 
-### Scope collection and protect results
+<a id="scope-collection-and-protect-results"></a>
+### Scope Collection & Protect Results
 
 ```mermaid
 flowchart LR

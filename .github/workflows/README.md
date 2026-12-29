@@ -117,7 +117,7 @@ These run real tools against synthetic fixtures so the guides' claims are reprod
 | [Publish Project Wiki](./publish-wiki.yml) | On push to `main` | Rebuilds the GitHub Wiki from the Markdown sources |
 | Dependabot ([config](../dependabot.yml)) | Weekly | PRs for pinned action SHAs and the Rust lab lockfile |
 
-### Worker-created pull requests
+### Worker-Created Pull Requests
 
 The housekeeping worker uses the repository's GitHub token. GitHub documents that PRs opened or updated using `GITHUB_TOKEN` can create approval-required workflow runs. A maintainer must approve those runs if prompted and wait for the required checks; never bypass the ruleset or switch to privileged PR execution to avoid approval. [GitHub token event behavior](https://docs.github.com/en/actions/concepts/security/github_token).
 
@@ -136,7 +136,7 @@ Formatting can be proven by a script. Truth cannot, so these checks find what de
 
 When a finding is correct but intentional, such as an archived project in a history page, add it to [`metadata/source-status-reviewed.json`](../../metadata/source-status-reviewed.json) with the reason. Keys look like `repo-archived:owner/name`, `eol:ubuntu 20.04` or `rfc:rfc 5246`.
 
-### Turn on the AI fact check
+### Turn On The AI Fact Check
 
 GitHub Models, the free option that worked with the built-in token, [closed on July 30, 2026](https://github.blog/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/). The check now needs an endpoint that accepts OpenAI-style chat requests. There are two ways to run it.
 

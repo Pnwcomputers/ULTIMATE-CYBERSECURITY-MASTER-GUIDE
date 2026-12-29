@@ -54,7 +54,7 @@ Learning network behavior or reproducing a fault in an authorized disposable env
 - [Run: Mininet](#️-run-mininet)
 - [Run: Containerlab With OSPF](#️-run-containerlab-with-ospf)
 - [Exercises](#-exercises)
-- [Check a Page's Commands Against Real Software](#-check-a-pages-commands-against-real-software)
+- [Check A Page's Commands Against Real Software](#-check-a-pages-commands-against-real-software)
 - [See Also](#-see-also)
 
 <a id="verification-status"></a>
@@ -195,7 +195,7 @@ Capture practice: run `sudo ./lab.sh exec r1 tcpdump -n -i eth0 -c 20` while pin
 Offline review practice: save the output of the read-only commands that `netkit collect` lists for Linux from inside `r1`, then run the [netkit toolkit](../toolkit/README.md) checks against the saved files. With the namespace lab up, `./collect-with-netkit.sh` (run as an ordinary user with `sudo` rights, not as root) does this over a real SSH session and removes its keys and server afterwards.
 
 <a id="check-a-pages-commands-against-real-software"></a>
-## ✅ Check a Page's Commands Against Real Software
+## ✅ Check A Page's Commands Against Real Software
 
 `check_page_commands.py` reads the inspection table of a platform page and runs each command, so a command that the installed software rejects is found by a machine and not by a reader.
 

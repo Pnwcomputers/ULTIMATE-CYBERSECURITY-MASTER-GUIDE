@@ -112,7 +112,7 @@ s1pdiff.py diff baseline.s1p current.s1p
 s1pdiff.py diff baseline.s1p current.s1p --band 902 928 --warn-db 1.5 --fail-db 3
 ```
 
-### Machine-readable Output
+### Machine-Readable Output
 
 ```bash
 s1pdiff.py diff base.s1p curr.s1p --format json

@@ -142,7 +142,7 @@ FIPS 206) and HQC for standardization, but these are still in development; use
 finalized standards and supported implementations for deployments. See the
 [current NIST PQC project status](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography).
 
-### Migration planning path
+### Migration Planning Path
 
 ```mermaid
 flowchart LR

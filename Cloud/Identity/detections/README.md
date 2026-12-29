@@ -1,6 +1,6 @@
 <a id="identity-detections-for-entra-id-aws--google-cloud"></a>
 
-# 🪪 Identity Detections for Entra ID, AWS & Google Cloud
+# 🪪 Identity Detections For Entra ID, AWS & Google Cloud
 
 <!-- section-navigation -->
 [Parent Section](../README.md) · [Master Index](../../../README.md) · [Start Here](../../../START_HERE.md) · [Documentation Index](../../../DOCUMENTATION_INDEX.md) · [Legal Notice](../../../LEGAL.md)
@@ -84,7 +84,7 @@ Give reviewers a reproducible record of what each rule converts to, plus a small
 
 The rule references cite the Microsoft Learn, AWS and Google Cloud pages these field names and activity names come from, plus the ATT&CK technique page. ATT&CK IDs were checked against Enterprise ATT&CK v20.1.
 
-### Field naming
+### Field Naming
 
 - **Entra ID:** column names from the Azure Monitor `AuditLogs` and `SigninLogs` table references (`Category`, `ActivityDisplayName`, `UserId`). SigmaHQ's Azure rules mix in other spellings such as `properties.message`, `operationName` and `OperationName`. Map these fields to whatever your collector writes.
 - **AWS:** native CloudTrail JSON paths, as SigmaHQ's CloudTrail rules use them.

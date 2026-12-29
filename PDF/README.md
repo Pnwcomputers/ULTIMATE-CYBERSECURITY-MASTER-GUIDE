@@ -508,7 +508,7 @@ circumstances. Do not infer a legal conclusion from a tool label or checklist.
 ☐ Stop if scope or impact is uncertain
 ```
 
-### Content-specific Warnings
+### Content-Specific Warnings
 
 #### Active Directory Attacks
 
@@ -945,7 +945,7 @@ These PDFs are imported third-party reference material. The source PDFs have not
 | [Zero-Day Hunter](./zero-day-hunter.pdf) | A novelty-style, unverified resource list, not an authoritative guide or vetted route into vulnerability research. |
 | [SAST Scanners Cheat Sheet](../Documentation/SAST.Scanners.-.We.Hack.Purple.Cheat.Sheet.pdf) | Dated January 2022; use as a historical tool catalogue and check active support before selecting a scanner. |
 
-### Follow-up reference screening (2026-11-20)
+### Follow-Up Reference Screening (2026-11-20)
 
 | PDF | Finding and current reference |
 | --- | --- |

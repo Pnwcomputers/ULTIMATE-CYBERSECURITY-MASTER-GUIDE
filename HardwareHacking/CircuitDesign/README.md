@@ -251,7 +251,7 @@ For I²C, estimate the upper pull-up resistance as allowed rise time divided by 
 
 [NXP UM10204 I²C specification](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
 
-### Worked Example — Measure a 1S Battery With an ADC
+### Worked Example — Measure A 1S Battery With An ADC
 
 ![Schematic of a battery voltage divider with two 47 kΩ resistors and a 100 nF capacitor from the sense node to ground](../../assets/diagrams/adc-battery-sense.svg)
 
@@ -310,7 +310,7 @@ flowchart TD
   DRC -->|"Pass"| Fabrication["Gerbers, drills and board review"]
 ```
 
-### Tutorial 1 — Lay Out the Battery Sense Circuit
+### Tutorial 1 — Lay Out The Battery Sense Circuit
 
 Build the [battery divider and ADC filter](#worked-example--measure-a-1s-battery-with-an-adc) as a small bench coupon. The coupon uses a current-limited bench supply in place of the cell and connects to a separately powered ADC board for measurement.
 
@@ -320,7 +320,7 @@ Build the [battery divider and ADC filter](#worked-example--measure-a-1s-battery
 4. **Check and export.** Run DRC and fix unconnected items and clearance violations. Plot Gerbers, generate drill files, and reopen the outputs in Gerber Viewer. Verify the copper, mask openings, legend orientation, outline and hole alignment. Record component values, footprints and part numbers in the BOM.
 5. **Measure.** Confirm continuity with power off. Apply 3.0 V, 3.7 V and 4.2 V from the bench supply and measure approximately 1.50 V, 1.85 V and 2.10 V at `SENSE`. Then attach a separately powered, compatible ADC with common ground. Compare readings and observe the node with a high-impedance probe after a voltage step. Evaluate measurement loading and ADC acquisition time before putting the circuit on the logger.
 
-### Tutorial 2 — Design a Single PCB With Multiple Circuits
+### Tutorial 2 — Design A Single PCB With Multiple Circuits
 
 Use the [logger architecture](#requirements--architecture) as the project’s root sheet. Make one physical PCB and use hierarchical sheets to keep the schematic readable.
 
@@ -333,7 +333,7 @@ Use the [logger architecture](#requirements--architecture) as the project’s ro
 
 Connect the parent sheet’s ports deliberately. Use hierarchical labels for sheet interfaces and reserve global labels for nets intended to cross the entire project. Review all exports in the schematic before pressing **Update PCB from Schematic**. In the board editor, place the USB and power circuitry near the input, isolate the MCU antenna keepout, keep high-current loops compact, and place the analog network away from switching and digital clocks. Follow the MCU reference layout and board fabricator’s stackup for USB routing. Treat ERC and DRC as checks on the model, then measure power, signal levels, and temperature on assembled hardware.
 
-### Tutorial 3 — Split the Logger Into a Baseboard & a Front Panel
+### Tutorial 3 — Split The Logger Into A Baseboard & A Front Panel
 
 ![Conceptual PCB placement showing the USB, power, MCU and microSD on the baseboard and the display, controls and sensor on a separate front panel](../../assets/diagrams/kicad-logger-board-partition.svg)
 
@@ -365,7 +365,7 @@ These exercises expand the single-board logger. Build and validate each circuit 
 2. **Draw the regulator sheet.** For a 5 V bench-powered 3.3 V board, choose a buck regulator with suitable input range and enough load margin for the radio, display and card. Start from the chosen IC’s application circuit and recommended layout. Recalculate component values for your input range and load. In KiCad, keep the input capacitor against VIN and its power return, the switch-node copper compact, and the feedback connection away from the switch node. Keep an uninterrupted reference plane for the USB pair. Check the enable and soft-start states.
 3. **Verify on the bench.** With the battery absent, test continuity, then power the designated input with a current-limited supply. Confirm idle input current and 3.3 V at the MCU and card. Add a controlled load, then test USB enumeration in both plug orientations. Scope the rail at the loads during startup and a combined card write and display refresh.
 
-### 2. Step Down, Step Up & Maintain a Rail as the Battery Falls
+### 2. Step Down, Step Up & Maintain A Rail As The Battery Falls
 
 | Exercise | Source & load | Example part to study | What to prove |
 |---|---|---|---|
@@ -375,7 +375,7 @@ These exercises expand the single-board logger. Build and validate each circuit 
 
 Draw one technology per power rail. Use the IC's reference values and check inductor saturation current, ceramic capacitor derating, thermal performance and the feedback network before ordering. For a 5 V accessory drawing 300 mA, the load is 1.5 W. At 3.0 V input and assumed 85% efficiency, the boost stage draws about 0.59 A on average. Size the source and connector for that demand plus startup and other loads. Use the datasheet to calculate inductor peak current separately. Test at low, nominal and high input voltage with a bench supply and a controlled load. Keep the accessory output distinct from USB input VBUS.
 
-### 3. Battery Charging & Running the Board at the Same Time
+### 3. Battery Charging & Running The Board At The Same Time
 
 ```mermaid
 flowchart TD
@@ -427,7 +427,7 @@ The ESP32-S3 shares 2.4 GHz radio time between Wi-Fi and Bluetooth LE. Record la
 
 [WIZnet W5500 documentation](https://docs.wiznet.io/Product/Chip/Ethernet/W5500) · [Espressif RF coexistence guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/coexist.html)
 
-### 7. Integrate the Circuits & Test Combined Loads
+### 7. Integrate The Circuits & Test Combined Loads
 
 | Test | Record | Pass when |
 |---|---|---|
@@ -463,7 +463,7 @@ flowchart TD
   Review -->|"Approve"| Order["Order prototype and inspect incoming boards"]
 ```
 
-### Choose Parts Before Committing the Layout
+### Choose Parts Before Committing The Layout
 
 1. **Write the minimum specifications.** For a regulator, record the input range, rail tolerance, load, peak current, package and temperature. Do the same for the inductor, power capacitors and protection parts. For connectors, include pitch, mounting style, pin numbering and mating part.
 2. **Search by manufacturer part number.** Compare the manufacturer datasheet with listings from authorized distributors such as [DigiKey](https://www.digikey.com/), [Mouser](https://www.mouser.com/) and [LCSC](https://www.lcsc.com/), plus the assembler's catalog if ordering assembly. Verify the full suffix, stock for the build quantity, lot size, lead time and packaging. Ask the assembler whether a part can be sourced, reserved or supplied by you before committing to a layout.
@@ -477,7 +477,7 @@ flowchart TD
 | J1, J2 | Connector pitch, pad pattern, orientation and mating plug | BOM and assembly notes, plus placement if assembled |
 | Test pads | Footprint and accessibility | PCB fabrication files |
 
-### Send the Correct Files for the Service
+### Send The Correct Files For The Service
 
 ![Gerber and drill files describe the board, the BOM identifies parts, and placement data provides coordinates, side and rotation](../../assets/diagrams/kicad-assembly-file-handoff.svg)
 

@@ -102,7 +102,8 @@ Inspect provenance and source before running downloaded scripts.
 
 This directory contains historical and current examples across several languages. Some files have been retired as inert stubs; the remaining files are not certified safe or current. Verify each file, dependencies, scope and effects before use.
 
-### ⚠️ Use and Scope
+<a id="️-use-and-scope"></a>
+### ⚠️ Use & Scope
 
 This collection includes read-only utilities, active scanners, and tools that can access or change systems. For active testing, use only targets and methods within your authority and documented scope. Written approval is useful evidence of scope, but the required form and legal rules depend on the engagement and jurisdiction.
 
@@ -431,13 +432,13 @@ Review a selected script's source, dependencies, expected network or system effe
 
 Scripts range from local utilities to active network and system operations. A category or risk label in this index is only a triage aid, not a legal classification or guarantee that a command is safe.
 
-### Establish scope before active testing
+### Establish Scope Before Active Testing
 
 For an engagement, record the approving authority, in-scope systems and accounts, allowed techniques, time window, data-handling limits, contacts, stop conditions and rollback plan. Confirm that the person granting permission can authorize the target and that the scope covers the specific method. Written approval is good practice; no single form is a universal legal requirement for every activity.
 
 The [CFAA statute (18 U.S.C. § 1030)](https://uscode.house.gov/us/usc/119-134/t18/s1030/) contains several distinct offenses and penalty provisions. Application depends on statutory elements and facts. The [DOJ charging policy](https://www.justice.gov/jm/jm-9-48000-computer-fraud) is guidance for federal prosecutors, not a complete account of every federal, state, civil or international rule. Avoid relying on blanket claims such as “any unauthorized use is a federal crime” or one fixed prison term.
 
-### Match precautions to the tool
+### Match Precautions To The Tool
 
 | Tool class | Main operational concern | Safer practice |
 |---|---|---|
@@ -457,7 +458,7 @@ Nuclei templates may use out-of-band application security testing (OAST). The wr
 
 *Conceptual flow based on ProjectDiscovery's `-no-interactsh` flag; no scan or callback was performed. [ProjectDiscovery Nuclei CLI](https://github.com/projectdiscovery/nuclei/blob/dev/cmd/nuclei/main.go#L417-L425)*
 
-### Practical checklist
+### Practical Checklist
 
 **Before:** validate the target and scope, inspect the script and dependencies, test in an isolated lab where feasible, prepare monitoring and rollback, and identify an escalation contact.
 
@@ -465,7 +466,7 @@ Nuclei templates may use out-of-band application security testing (OAST). The wr
 
 **After:** report results, protect captured data, remove temporary access or test artifacts as agreed, verify recovery, and retain only the records required by the engagement.
 
-### Isolated practice
+### Isolated Practice
 
 Use intentionally vulnerable local VMs, CTF environments or systems specifically provided for training. Keep test networks isolated where practical, snapshot targets, and avoid connecting practice tools to unrelated or public systems.
 
