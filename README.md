@@ -35,6 +35,7 @@
 | [Start Here](./START_HERE.md) | Role-based learning and practical starting points |
 | [Browse By Area](#-navigate-by-area) | Topic hubs and related guides |
 | **[Hardware & Firmware Quick Access](#-hardware--firmware-quick-access)** | ESP32 boards, M5Stack, CYD, radio devices, firmware catalogs and installers |
+| **[Field Quick Access](#-field-quick-access)** | Checklists, cheat sheets, commands and troubleshooting for use on site |
 | [Complete Documentation Index](./DOCUMENTATION_INDEX.md) | Every indexed Markdown page |
 | [Programming Hub](./Programming/README.md) | Scripts, development environments, AI coding and testing |
 | [Project Wiki](https://github.com/Pnwcomputers/ULTIMATE-CYBERSECURITY-MASTER-GUIDE/wiki) | Readable online reference |
@@ -75,6 +76,21 @@ For the full collection, see [DIY Hardware & Firmware References](#diy-hardware-
 
 ---
 
+## 📋 Field Quick Access
+
+Open these on site. Guides with a checklist, commands or a quick reference also have a **Jump to** line under the title.
+
+| Need | Open |
+|---|---|
+| **Checklists** | [All Checklists](./Checklists/README.md) · [Windows Build Review](./Checklists/Windows-Build-Review-Checklist.md) · [Active Directory](./Checklists/ActiveDirectory.md) · [Linux Privilege Escalation](./Checklists/Linux-Privilege-Escalation.md) · [VoIP](./Checklists/voip-checklist.md) |
+| **Network Commands & Faults** | [Cross-Vendor CLI Cheat Sheet](./Documentation/Network-CLI/cheat-sheet.md) · [Troubleshooting Playbooks](./Documentation/Network-CLI/troubleshooting/README.md) · [Printable Sheets](./Documentation/Network-CLI/printables/README.md) |
+| **Packet Capture** | [Wireshark Cheat Sheet](./Documentation/wireshark-cheatsheet.md) · [Wireshark Filter List](./Documentation/wireshark-master-filters.md) |
+| **System Commands** | [Debian-Based Linux](./Documentation/LinuxCheatSheet.md) · [Arch Linux](./Documentation/ArchLinux_CheatSheet.md) · [CLI Field Reference](./Documentation/devhints-cli-field-reference.md) · [Docker](./ContainerSecurity/docker-cli-operations-reference.md) |
+| **Wireless, RF & Devices** | [Wardriving Field Workflow](./Wardriving/field-workflow.md) · [Portable Device Checkouts](./Documentation/portable-device-checkouts.md) · [NanoVNA Quick Reference](./SDR/nanovna/07-quick-reference.md) · [Marauder Cheat Sheet](./Documentation/WifiMarauder_CheatSheet.md) |
+| **Incident & Evidence** | [Incident Response Playbook](./PlayBooks/BlueTeam_IncResp_Simple.md) · [Volatility Cheat Sheet](./IncidentResponse/Digital-Forensics/Memory/volatility_cheatsheet.md) · [Drive Assessment & Write Blocking](./IncidentResponse/Digital-Forensics/Disks/drive-assessment-write-blocking.md) · [Report Templates](./Templates/README.md) |
+
+---
+
 ## 🧭 About This Index
 
 This landing page routes readers to section READMEs, specialist guides and the three [primary master guides](#primary-master-guides). Each hub provides a readable starting point; the file browser is optional. Use the complete documentation index when you need an exhaustive catalog.
@@ -82,6 +98,7 @@ This landing page routes readers to section READMEs, specialist guides and the t
 ## 📑 Contents
 
 - [🔧 Hardware & Firmware Quick Access](#-hardware--firmware-quick-access)
+- [📋 Field Quick Access](#-field-quick-access)
 - [🎯 Start Here](#-start-here)
 - [🧭 Navigate By Area](#-navigate-by-area)
 - [📚 Primary Master Guides](#-primary-master-guides)
@@ -704,7 +721,7 @@ release, file license and legal scope before operational reuse.
 <details>
 <summary><strong>🛠️ Key Tools & Frameworks</strong></summary>
 
-#### Exploitation & Post-exploitation
+### Exploitation & Post-exploitation
 
 | Resource | Notes |
 |---|---|
@@ -719,7 +736,7 @@ release, file license and legal scope before operational reuse.
 | [PEASS-ng](https://github.com/peass-ng/PEASS-ng) | Carlos Polop |
 | [Responder](https://github.com/lgandx/Responder) | Laurent Gaffié |
 
-#### OSINT
+### OSINT
 
 | Resource | Notes |
 |---|---|
@@ -737,7 +754,7 @@ release, file license and legal scope before operational reuse.
 | [Michael Bazzell / IntelTechniques](https://inteltechniques.com/) | OSINT and privacy books, training and investigation resources |
 | [Trace Labs projects](https://github.com/tracelabs) | Nonprofit coordinating crowdsourced OSINT searches for missing people |
 
-#### Network & Web Security
+### Network & Web Security
 
 | Resource | Notes |
 |---|---|
@@ -757,7 +774,7 @@ release, file license and legal scope before operational reuse.
 | [SecLists](https://github.com/danielmiessler/SecLists) | Wordlists and test data for security assessments |
 | [ExploitDB](https://www.exploit-db.com/) | Public archive of exploit references, proof-of-concept code and security papers |
 
-#### Password & Credentials
+### Password & Credentials
 
 | Resource | Notes |
 |---|---|
@@ -766,7 +783,7 @@ release, file license and legal scope before operational reuse.
 | [Hydra](https://github.com/vanhauser-thc/thc-hydra) | THC tool for authorized network login and password auditing |
 | [Mimikatz](https://github.com/gentilkiwi/mimikatz) | Benjamin Delpy |
 
-#### Wireless & RF
+### Wireless & RF
 
 | Resource | Notes |
 |---|---|
@@ -778,7 +795,7 @@ release, file license and legal scope before operational reuse.
 | [OpenOCD](https://openocd.org/) | On-chip debugging, programming and boundary-scan support |
 | [Bus Pirate](https://docs.buspirate.com/) | Hardware interface tool for interacting with embedded serial buses |
 
-#### Forensics & Reverse Engineering
+### Forensics & Reverse Engineering
 
 | Resource | Notes |
 |---|---|
@@ -793,7 +810,7 @@ release, file license and legal scope before operational reuse.
 | [MalwareBazaar](https://bazaar.abuse.ch/) | malware sample and research libraries |
 | [Sysinternals Suite](https://learn.microsoft.com/en-us/sysinternals/) | Mark Russinovich |
 
-#### Monitoring & Defense
+### Monitoring & Defense
 
 | Resource | Notes |
 |---|---|
@@ -808,7 +825,7 @@ release, file license and legal scope before operational reuse.
 | [Security Onion](https://securityonionsolutions.com/) | Integrated platform for network security monitoring and threat hunting |
 | [nzyme](https://nzyme.org/) | Network defense platform for traffic visibility and threat detection |
 
-#### Honeypots & Deception
+### Honeypots & Deception
 
 | Resource | Notes |
 |---|---|
